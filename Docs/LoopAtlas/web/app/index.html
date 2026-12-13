@@ -185,6 +185,27 @@ html.th-nacre #bg img{mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg
 #card details.more[open] summary::before{transform:rotate(45deg)}
 #card details.more summary:hover{color:var(--tx)}
 #card details.more>p:first-of-type{margin-top:8px}
+/* Froglet Analytics on a card (js/analytics.js): words and times, small dots, no big numbers */
+#card.wide{width:min(520px,calc(100% - 36px));max-height:min(80%,760px)}
+.fa-an{margin-top:12px;border-top:1px solid var(--ln);padding-top:8px}
+.fa-an h3 .fa-sample{margin-left:6px;font:700 8.5px/1 var(--disp);letter-spacing:.14em;color:var(--a3);border:1px solid color-mix(in srgb,var(--a3) 55%,transparent);padding:3px 5px 2px;vertical-align:1px}
+.fa-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.fa-st{font-size:13px}.fa-st b{font-weight:600}
+.fa-quiet{font-size:12px;color:var(--tx2)!important}
+.fa-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:2px 0 8px}.fa-legend b{font-weight:600;color:var(--tx2);margin-left:3px}
+.fa-ctl{display:flex;gap:8px;margin:4px 0 6px}
+.fa-ctl select{flex:1;min-width:0;height:32px;padding:0 8px;background:var(--sf2);color:var(--tx);border:1px solid var(--ln);font:inherit;font-size:12.5px}
+.fa-who button[aria-pressed=true]{border-color:var(--a1);color:var(--tx)}
+.fa-feed{list-style:none;margin:0 0 8px;padding:0;max-height:min(46vh,380px);overflow:auto;scrollbar-width:thin;border-top:1px solid var(--ln)}
+.fa-feed li{display:grid;grid-template-columns:56px 1fr;column-gap:10px;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--ln) 70%,transparent);font-size:12.5px}
+.fa-feed li.fa-quiet{display:block}
+.fa-feed time{grid-row:span 4;color:var(--tx2);font-size:11.5px;padding-top:2px}
+.fa-feed li>button{justify-self:start;padding:0;font:600 12.5px/1.3 var(--mono,ui-monospace,monospace);color:var(--tx)}
+.fa-feed li>button:hover{color:var(--a1)}
+.fa-feed small{color:var(--tx2);font-size:11.5px}
+.fa-feed .fa-p{color:color-mix(in srgb,var(--tx) 80%,var(--tx2));font-size:11.5px;overflow-wrap:anywhere}
+.fa-feed .fa-miss{font-size:11.5px;color:var(--tx2)}
+.fa-foot{margin-top:4px}
 #cardx{position:absolute;right:8px;top:8px;width:32px;height:32px;font-size:18px;color:var(--tx2)}
 #cardx:hover{color:var(--tx)}
 /* first run */
@@ -468,6 +489,7 @@ body.panel-on #forms{visibility:hidden}
 <script src="js/audio.js"></script>
 <script src="js/forms.js"></script><!-- the four views: Dynamic, Circles, Grid, Branches (web/FORMS.md) -->
 <script src="js/studio.js"></script>
+<script src="js/analytics.js"></script><!-- Froglet Analytics over the Instrumentation map, and the Live test -->
 <script>FA.start();</script>
 </body>
 </html>

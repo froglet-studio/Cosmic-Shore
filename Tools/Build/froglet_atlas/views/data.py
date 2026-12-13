@@ -43,7 +43,8 @@ def _series_values(snap, key):
 
 
 def build(ctx):
-    schema = ctx.json("Docs/Analytics/EVENT_SCHEMA.json", {}).get("events", {})
+    full = ctx.json("Docs/Analytics/EVENT_SCHEMA.json", {})
+    schema = full.get("events", {})
     imap = ctx.yaml("Docs/LoopAtlas/instrumentation.yaml", {}) or {}
     modes = ctx.json("Tools/Analytics/server/mode_elements.json", {}).get("modes", {})
     snap_path = ctx.snapshot("analytics") / "live.json"
@@ -54,11 +55,16 @@ def build(ctx):
                 blurb="Every analytics event and KPI, the loops each one measures, and the live numbers behind them. Blind "
                       "spots is the plan to measure every loop; colour any view by Measurement to see which loops wait.",
                 kinds={"group": {"label": "Group"}, "event": {"label": "Event", "color": "#58b4f0"},
+                       "param": {"label": "Parameter", "color": "#8fc9f5"},
+                       "field": {"label": "Envelope field", "color": "#9aa7b8"},
+                       "property": {"label": "Player property", "color": "#b49af0"},
+                       "query": {"label": "Query", "color": "#f7c948"},
+                       "live": {"label": "Live test", "color": "#5bd38a"},
                        "metric": {"label": "KPI", "color": "#5bd38a"}, "mode": {"label": "Game mode"},
                        "gap": {"label": "Blind spot", "color": "#e8452c"}},
                 status={"sent": "#5bd38a", "proposed": "#f7c948", "blind": "#e8452c", "quiet": "#9aa7b8"},
                 rels={"measures": "Measures", "wouldMeasure": "Would measure (proposed)", "code": "Fires in (code)",
-                      "about": "The loop"}, lens="instrumented",
+                      "about": "The loop", "reads": "Reads"}, lens="instrumented",
                 src=["Docs/Analytics/EVENT_SCHEMA.json", "Docs/LoopAtlas/instrumentation.yaml",
                      "Docs/LoopAtlas/instrumentation-plan.yaml", "Docs/LoopAtlas/views-in/analytics/live.json"], color="#58b4f0")
     ev_root = v.bucket("data", "events", "Events", d="What the game sends to Froglet Analytics and UGS, by family.")
@@ -90,6 +96,10 @@ def build(ctx):
               d=link.get("note") or fa.first_sentences(meta.get("description", "")), f=facts,
               st="sent" if e in schema else "proposed", tg=[link.get("group", "")] + list(params)[:8],
               m={"rows": rows[e]} if e in rows else None, src="Docs/Analytics/EVENT_SCHEMA.json")
+        for name, spec in params.items():   # every parameter its own place under the event (Shombith, 2026-12-13)
+            v.add(f"evp:{e}.{name}", "param", name, rid, d=(spec or {}).get("description", ""),
+                  f=_param_facts(spec or {}, meta.get("sinks")), tg=[(spec or {}).get("type", "")],
+                  src="Docs/Analytics/EVENT_SCHEMA.json")
         if targets:
             v.rel(rid, "measures", targets, reverse=False)
             for t in targets:
@@ -143,6 +153,7 @@ def build(ctx):
             kpi_values[rid] = val
         if targets:
             v.rel(rid, "measures", targets, reverse=False)
+    _schema_parts(v, full)
     plan_summary = _plan(v, ctx, loops, measured_by, schema, v.records)
     # game modes -> round loops (instrumentation.yaml modes)
     mm = imap.get("modes") or {}
@@ -198,6 +209,68 @@ def build(ctx):
                               ["Events proposed to cover the blind spots", plan_summary["events"]],
                               ["Snapshot", (snap.get("fetched") or "none yet")[:10]]]
     return v
+
+
+SINK_NAMES = {"froglet": "Froglet Analytics", "ugs": "UGS Analytics"}
+
+
+def _sinks(names) -> str:
+    return " and ".join(SINK_NAMES.get(x, x) for x in names) if names else "Froglet Analytics and UGS"
+
+
+def _param_facts(spec: dict, event_sinks=None) -> list:
+    """A parameter's card: its type and the rules the schema sets on it, in words."""
+    f = [["Type", spec.get("type", "string")], ["Optional", "yes" if spec.get("optional") else "no, always sent"],
+         ["Sent to", _sinks(spec.get("sinks") or event_sinks)]]
+    if spec.get("authority"):
+        f.append(["Set by", "the server (the host)" if spec["authority"] == "server" else spec["authority"]])
+    if spec.get("privacy"):
+        f.append(["Privacy", spec["privacy"]])
+    if spec.get("encoding"):
+        f.append(["Encoding", spec["encoding"]])
+    return f
+
+
+def _schema_parts(v, full: dict):
+    """The rest of EVENT_SCHEMA.json, so the atlas holds all of it: the envelope every event carries, the player
+    properties, the documented queries, and the Live test place (the app fills it from Froglet Analytics)."""
+    env = full.get("common_envelope") or {}
+    box = v.bucket("data", "envelope", "Stamped on every event",
+                   d=fa.first_sentences(env.get("$comment", "")) or "What Froglet Analytics stamps on every event.",
+                   src="Docs/Analytics/EVENT_SCHEMA.json")
+    for name, spec in env.items():
+        if name.startswith("$") or not isinstance(spec, dict):
+            continue
+        v.add(f"env:{name}", "field", name, box, d=spec.get("description", ""), f=_param_facts(spec, ["froglet"]),
+              tg=[spec.get("type", "")], src="Docs/Analytics/EVENT_SCHEMA.json")
+    people = full.get("person_properties") or {}
+    box = v.bucket("data", "player-properties", "Player properties",
+                   d=fa.first_sentences(people.get("$comment", "")) or "What a player's profile holds.",
+                   src="Docs/Analytics/EVENT_SCHEMA.json")
+    for name, spec in people.items():
+        if name.startswith("$") or not isinstance(spec, dict):
+            continue
+        v.add(f"pp:{name}", "property", name, box, d=spec.get("description", ""), f=_param_facts(spec, ["froglet"]),
+              tg=[spec.get("type", "")], src="Docs/Analytics/EVENT_SCHEMA.json")
+    queries = full.get("queries") or {}
+    if queries:
+        box = v.bucket("data", "queries", "Questions the events answer",
+                       d="The questions the schema was built to answer, and the parameters each one needs.",
+                       src="Docs/Analytics/EVENT_SCHEMA.json")
+        for name, q in queries.items():
+            needs = q.get("requires") or []
+            v.add(f"query:{name}", "query", name.replace("_", " ").capitalize(), box,
+                  d=" ".join(x for x in (q.get("description"), q.get("note")) if x),
+                  f=[["Needs", ", ".join(needs)]], src="Docs/Analytics/EVENT_SCHEMA.json")
+            users = [f"ev:{e}" for e, spec in (full.get("events") or {}).items()
+                     if set(needs) & set((spec or {}).get("parameters") or {})]
+            if users:
+                v.rel(f"query:{name}", "reads", users, reverse=False)
+    v.add("live:test", "live", "Live test", "data",
+          d="Watch a play test as it happens: every event the game sends, newest first, with its build, version and "
+            "device, and which of its parameters arrived. Each player shows as a short tag, never their id.",
+          f=[["Reads", "Froglet Analytics /v1/live, through the atlas's own server"]],
+          src="Tools/Analytics/server/analytics_instrumentation.py")
 
 
 MEASURABLE = {  # what closes each Current loop's blind spot, best first; the `measurable` lens names each loop's one

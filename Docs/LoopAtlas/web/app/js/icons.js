@@ -120,7 +120,8 @@ const KIND = {
   tool: 'wrench', wf: 'flow', summary: 'sec', module: 'wrench', bloodline: 'route', card: 'card', foe: 'foe', table: 'sheet',
   link: 'chain', thing: 'gem', aspect: 'eye', dir: 'folder', kind: 'tag', measure: 'chart', 'studio-fact': 'doc',
   'flight-fact': 'doc', 'elements-fact': 'doc', 'games-fact': 'doc', 'sea-fact': 'doc', studio: 'star', flight: 'vessel',
-  elements: 'omni', games: 'game', sea: 'map', era: 'era',
+  elements: 'omni', games: 'game', sea: 'map', era: 'era', param: 'tag', field: 'tag', property: 'person', query: 'spark',
+  live: 'radar',
 };
 // a loop's tier (`loop.term`) says more than its kind
 const TERM = { Era: 'era', Arc: 'arc', Session: 'session', Round: 'round', Role: 'role', Combo: 'chain', Verb: 'bolt', Pulse: 'pulse', Kit: 'kit' };

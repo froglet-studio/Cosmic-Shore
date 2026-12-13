@@ -479,7 +479,7 @@ function select(id, path, vid) {
   FA.audio && FA.audio.sfx('select');
 }
 FA.select = select;
-function closeCard() { $('#card').classList.add('off'); S.sel = null; S.selPath = null; S.selWorld = null; wake(); }
+function closeCard() { $('#card').classList.add('off'); $('#card').classList.remove('wide'); S.sel = null; S.selPath = null; S.selWorld = null; wake(); }
 // Froglet and the shelves: what each part of the studio is, and the places inside it
 const SHELF_IS = { froglet: 'Everything Froglet makes and knows: our games, how they are made, what happens next, the people who make them, and where it is all written.' };
 function selectWorld(w) {
@@ -489,7 +489,7 @@ function selectWorld(w) {
     : SHELVES.map((x) => `<button type="button" data-w="shelf:${esc(x.id)}">${esc(x.name)}</button>`).join('');
   $('#cardbody').innerHTML = `<div class="kind"><i>${FA.icon.svg(sh ? FA.icon.shelf(sh.id) : 'compass')}</i><span class="cap">${sh ? 'Part of the studio' : 'The studio'}</span></div><h2>${esc(sh ? sh.name : 'Froglet')}</h2>`
     + `<p class="lead">${esc(sh ? sh.is || '' : SHELF_IS.froglet)}</p><h3 class="cap">Inside</h3><div class="chips">${chips}</div>`;
-  $('#card').classList.remove('off'); $('#card').scrollTop = 0; wake(); FA.audio && FA.audio.sfx('select');
+  $('#card').classList.remove('off', 'wide'); $('#card').scrollTop = 0; wake(); FA.audio && FA.audio.sfx('select');
 }
 FA.selectWorld = selectWorld;
 function shortText(t, n) { // the first sentence or two, cut where a sentence ends
@@ -529,6 +529,7 @@ function showCard() {
   h += `<div class="acts">${acts.join('')}</div>`;
   if (more) h += `<details class="more"><summary class="cap">More about it</summary>${more}</details>`;
   $('#cardbody').innerHTML = h; $('#card').classList.remove('off'); $('#card').scrollTop = 0;
+  FA.analytics && FA.analytics.card(vid, id, r); // what Froglet Analytics received, and the Live test (analytics.js)
   FA.onCard && FA.onCard(vid, id, r); // sticky notes (studio.js)
   FA.onCardForms && FA.onCardForms(vid, id, r); // why Dynamic chose this node's form, and teach it (forms.js)
 }

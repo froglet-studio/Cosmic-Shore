@@ -71,6 +71,7 @@ jobs:
           GUEST_CODE: ${{ secrets.ATLAS_GUEST_CODE }}
           GOOGLE_ID: ${{ secrets.ATLAS_GOOGLE_CLIENT_ID }}
           GOOGLE_SECRET: ${{ secrets.ATLAS_GOOGLE_CLIENT_SECRET }}
+          ANALYTICS_KEY: ${{ secrets.ATLAS_ANALYTICS_READ_KEY }}
         working-directory: Docs/LoopAtlas/web/server
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_ATLAS_TOKEN yet: built and checked, not deployed."; exit 0; fi
@@ -88,8 +89,9 @@ jobs:
           $W deploy ${ATLAS_ROLES:+--var "ATLAS_ROLES:$ATLAS_ROLES"} ${ATLAS_GUEST:+--var "ATLAS_GUEST:$ATLAS_GUEST"} | tee deploy.log
           # The Worker's secrets, from this environment's secrets, each only when it is set.
           # Google sign-in shows once both ATLAS_GOOGLE_CLIENT_ID and ATLAS_GOOGLE_CLIENT_SECRET are set (web/PORT.md).
-          jq -n --arg s "$STEWARD_SECRET" --arg r "$READER_TOKEN" --arg g "$RUN_TOKEN" --arg c "$GUEST_CODE" --arg gi "$GOOGLE_ID" --arg gs "$GOOGLE_SECRET" \
-            '{STEWARD_SECRET: $s, READER_TOKEN: $r, GITHUB_TOKEN: $g, ATLAS_GUEST_CODE: $c, GOOGLE_CLIENT_ID: $gi, GOOGLE_CLIENT_SECRET: $gs} | with_entries(select(.value != ""))' > secrets.json
+          # Froglet Analytics shows in the atlas once ATLAS_ANALYTICS_READ_KEY is set (a VM read key; src/analytics.js).
+          jq -n --arg s "$STEWARD_SECRET" --arg r "$READER_TOKEN" --arg g "$RUN_TOKEN" --arg c "$GUEST_CODE" --arg gi "$GOOGLE_ID" --arg gs "$GOOGLE_SECRET" --arg ak "$ANALYTICS_KEY" \
+            '{STEWARD_SECRET: $s, READER_TOKEN: $r, GITHUB_TOKEN: $g, ATLAS_GUEST_CODE: $c, GOOGLE_CLIENT_ID: $gi, GOOGLE_CLIENT_SECRET: $gs, ANALYTICS_READ_KEY: $ak} | with_entries(select(.value != ""))' > secrets.json
           if [ "$(jq length secrets.json)" -gt 0 ]; then $W secret bulk secrets.json; fi
           rm -f secrets.json
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)

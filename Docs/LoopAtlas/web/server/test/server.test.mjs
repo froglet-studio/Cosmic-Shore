@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { route, rulesOf } from '../src/index.js';
 import { memoryDocs, runQuery, Refusal } from '../src/store.js';
 import { AtlasHub } from '../src/hub.js';
+import { PAGES } from '../src/analytics.js';
 import { memoryAccounts, sha256, signInCosmicShore } from '../src/accounts.js';
 
 const access = {
@@ -49,7 +50,7 @@ async function seedAccounts(accounts, tokens = TOKENS) {
   }
 }
 
-function world(extraEnv = {}) {
+function world(extraEnv = {}, fetcher) {
   const docs = memoryDocs();
   const rules = rulesOf(access);
   const accounts = memoryAccounts();
@@ -70,7 +71,7 @@ function world(extraEnv = {}) {
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     await seeded;
     try {
-      return await route(new Request('https://atlas.test' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }), env, null, { docs, rules, accounts });
+      return await route(new Request('https://atlas.test' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }), env, null, { docs, rules, accounts, fetch: fetcher });
     } catch (e) {
       if (e instanceof Refusal) return Response.json({ error: e.code, message: e.message }, { status: e.status });
       throw e;
@@ -626,4 +627,48 @@ test('the page provider serves the artifact database surface against the server 
   const run = await win.claude.use('run');
   const res = await run.start({ prompt: 'Make it', item: 'x' });
   assert.ok(res.run && res.queued);
+});
+
+test('Froglet Analytics: Froglets and Frogs read the VM through the Worker, with its key, totals only', async () => {
+  const seen = [];
+  const vm = async (url, opt) => {
+    seen.push({ url: String(url), auth: opt.headers.Authorization });
+    if (String(url).includes('/v1/errors')) return new Response(JSON.stringify({ error: 'boom' }), { status: 500 });
+    return Response.json({ page: new URL(url).pathname, q: Object.fromEntries(new URL(url).searchParams) });
+  };
+  const on = { ANALYTICS_URL: 'https://vm.test/', ANALYTICS_READ_KEY: 'read-key-xyz' };
+  const w = world(on, vm);
+  // anyone on the roster may ask whether it is on; only Froglets and Frogs see numbers
+  assert.deepEqual(await (await w.call('GET', '/api/analytics', { token: 'tview' })).json(), { on: true, mayRead: false });
+  assert.deepEqual(await (await w.call('GET', '/api/analytics', { token: 'tplan' })).json(), { on: true, mayRead: true });
+  for (const t of ['tview', 'tprop']) assert.equal((await w.call('GET', '/api/analytics/instrumentation', { token: t })).status, 403, t);
+  assert.equal(seen.length, 0);
+  let r = await w.call('GET', '/api/analytics/instrumentation?build=web&secret=x&days=' + 'x'.repeat(90), { token: 'tplan' });
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.page, '/v1/instrumentation');
+  assert.deepEqual(body.q, { build: 'web' }); // only the read pages' parameters, and short ones
+  assert.equal(seen[0].auth, 'Bearer read-key-xyz');
+  assert.equal(seen[0].url.startsWith('https://vm.test/v1/instrumentation'), true);
+  assert.equal(JSON.stringify(body).includes('read-key-xyz'), false);
+  r = await w.call('GET', '/api/analytics/live?minutes=10&build=editor', { token: 'tcore' });
+  assert.deepEqual((await r.json()).q, { minutes: '10', build: 'editor' });
+  // player profiles, the schema and SQL are never reachable from the atlas
+  for (const p of ['people', 'person', 'segments', 'schema', 'query', 'ask']) {
+    assert.equal(PAGES.has(p), false, p);
+    assert.equal((await w.call('GET', '/api/analytics/' + p, { token: 'tcore' })).status, 404, p);
+  }
+  assert.equal(seen.some((s) => /people|person|segments|schema|query/.test(s.url)), false);
+  // the VM's own refusals come back as errors, a key problem as 502 (never as the atlas's own 401)
+  assert.equal((await w.call('GET', '/api/analytics/errors', { token: 'tplan' })).status, 500);
+  const refusing = world(on, async () => new Response(JSON.stringify({ error: 'bad key' }), { status: 401 }));
+  assert.equal((await refusing.call('GET', '/api/analytics/health', { token: 'tplan' })).status, 502);
+  const down = world(on, async () => { throw new Error('down'); });
+  assert.equal((await down.call('GET', '/api/analytics/health', { token: 'tplan' })).status, 502);
+  // without the key it says so, and asks nobody
+  const off = world({}, vm);
+  assert.deepEqual(await (await off.call('GET', '/api/analytics', { token: 'tplan' })).json(), { on: false, mayRead: true });
+  assert.equal((await off.call('GET', '/api/analytics/health', { token: 'tplan' })).status, 503);
+  // signed-out people never reach it
+  assert.notEqual((await w.call('GET', '/api/analytics/health')).status, 200);
 });

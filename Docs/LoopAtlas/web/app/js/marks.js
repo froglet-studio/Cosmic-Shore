@@ -32,6 +32,8 @@ function info(vid, id) {
     o.kicker = l.term ? l.term : r.k === 'group' ? (r.kind ? FA.kindLabel(vid, r.kind, true) : '') : r.k && r.k !== 'root' ? FA.kindLabel(vid, r.k) : '';
     if (o.kicker && String(r.n || '').toLowerCase().startsWith(o.kicker.toLowerCase())) o.kicker = ''; // "Time: built" needs no "Time" over it
     if (r.st && typeof r.st === 'string') { const pal = (v && v.vj.status) || {}; o.st = r.st; o.stCol = pal[r.st] || FALLBACK[r.st] || null; o.open = OPEN.has(r.st); }
+    const an = FA.analytics && FA.analytics.status(vid, id); // what Froglet Analytics has received (js/analytics.js)
+    if (an) { o.st = an.key; o.stCol = an.col; o.open = an.open; o.word = an.word; }
     const p = r.p && FA.rec(vid, r.p);
     if (typeof l.at === 'number' && p && p.loop && Array.isArray(p.loop.ph) && l.at < p.loop.ph.length) o.at = l.at;
     const reps = parseInt(l.reps, 10); if (reps > 1) o.reps = reps;
@@ -191,6 +193,6 @@ function facts(r, x, y, w, h, fs, T) {
   return yy - y;
 }
 /* A status word for the grid's text cards. */
-const stWord = (o) => (o.st ? ST_WORD[o.st] || o.st : '');
+const stWord = (o) => o.word || (o.st ? ST_WORD[o.st] || o.st : '');
 FA.marks = { info, forget, order, orb, rim, glyph, kicker, header, badges, row, track, facts, stWord, arcText };
 })();

@@ -97,6 +97,25 @@ it); the address keeps the map, the node and the view (`#v=loops&n=L:fleet&m=rel
 HyperSea set (Photic, Nocturne, Octopus, Nacre), with its fonts (Chakra Petch over Inter), cut corners and backdrop.
 Motion is only a camera move, a hover or a change of place; every transition stops under `prefers-reduced-motion`.
 
+### Froglet Analytics (`js/analytics.js`; Shombith, 2026-12-13)
+
+"The instrumentation that we have in Froglet Analytics should be completely added to the atlas." The Instrumentation
+map holds all of `Docs/Analytics/EVENT_SCHEMA.json`: every event with each parameter as its own place (type, optional,
+set by, sinks, privacy), the envelope stamped on every event, the player properties and the questions the events
+answer, beside the KPIs and the blind-spot plan. Over it, from Froglet Analytics through the atlas's server
+(`server/src/analytics.js`, Froglets and Frogs only, the key stays on the server):
+
+- each sent event's **rim**: green when the newest build sent it, gold when only older builds did, amber when it has
+  been quiet a month, red when it was never seen; its card says when, on which builds and versions, and on which
+  devices; the map's card and the Events group carry a small legend and the newest version of each build;
+- the **Live test** place: open its card during a play test and it lists the newest events every few seconds, with
+  build, version, device, which parameters arrived (values only for numbers and categories) and what is missing; a
+  player is a short tag, never an id, and a tag narrows the list to one person.
+
+Not connected yet, it says so in one line. The claude.ai preview shows marked sample data. The VM console's other
+pages (overview, sessions, play types, errors, dashboards, notebook) come next; the console is retired once they are
+here.
+
 ## The HyperSea behind the map
 
 The sea runs under the whole page, the rail included, centred on the map. Going a layer deeper in the atlas dives a
