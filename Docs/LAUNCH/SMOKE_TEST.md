@@ -38,7 +38,8 @@ runs, put back to 4 when a hit-stop or celebration resets it to exactly 1) and t
 
 **What it does not check:** a player build (IL2CPP, stripping; this is the editor, Mono), Relay, UGS, a second
 client, a human's input, more than one intensity per mode, frame rate, what anything looks or sounds like, and any
-mode a person cannot reach from the shipped rosters.
+mode a person cannot reach from the shipped rosters. It also does not go through the launch panel: it writes the
+launch data itself. The fidelity run below does.
 
 ### The end conditions are the shipped ones
 
@@ -48,6 +49,131 @@ real target at 4x instead. The summary records `endConditionsMatchBuild`: false 
 from the Build baseline a player build ships (`EndConditionBuildRestore`), so that run did not play the shipped
 targets. To shorten a mode for the smoke, do not edit that asset; lower `matchBudgetSeconds` only if the mode really
 is that long.
+
+## The fidelity run: what the launch panel shows is what plays
+
+Added 2026-12-13 (Yash: "whatever is there in the config panel should come in the game"). The plain smoke above
+writes the launch data itself, at one fixed setup, so it cannot see a panel that shows one thing and launches another.
+The fidelity run is the same runner (`ModeSmokeLauncher`, one fresh Play session per entry, the same seven checks) with
+the launch replaced: **every card is launched from its real launch panel**, several times, once per SETUP.
+
+Status (2026-12-13): **played on Amoebius, not yet in Unity.** The quick set and the full set ran on Amoebius in the
+session that built it (results: `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). The Unity side passes the reference
+compile; its first run is the 2026-12-13 "Arcade real-play fidelity" entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### The setups of one card
+
+| Setup | What is pressed |
+|---|---|
+| `default` | The card is opened through its own click handler (`ArcadeExploreView.SelectGame`), nothing is touched, Start is pressed. On an arena card the hull picker's Select is pressed first: the panel holds Start until a hull is confirmed. The default also presses **Play Again** on the end screen (the rematch check, `fidelityRematch`). |
+| `r1`, `r2`, ... | `fidelityPresses` seeded-random presses first (`RealPlayPanelDriver`): the intensity row's pips, an open seat or a tile's + AI, an AI's ✕, the seat card's team tiles for the pilot's own seat or a selected AI's, the AI difficulty row for every AI or a selected AI's, the arena carousel's arrows for the pilot's hull or a selected AI's. The seed is `fidelityBaseSeed + mode id x 1000 + n`, and is in the report. |
+| `remembered` (full set only) | The card is opened once more and started untouched: what the panel REMEMBERS from the launches before it must also be what plays. |
+
+Every press is a `Button.onClick` on the panel's own button (the event a pointer or a pad's Submit raises), and a
+button that is hidden or not interactable is not pressed. Nothing writes `ArcadeGameConfigSO` or `GameDataSO`. The
+seat-count and domain-count steppers (`pcStepper`, `dcStepper`) are not wired in the shipped menu scene, so they are
+not pressed: seats change by adding and removing AI, as they do for a player.
+
+### The four stages
+
+Each setup records four stages with the same fields (`intensity`, `seatCount`, `domainCount`,
+`humans[{clientId, name, domain, hull}]`, `ai[{ordinal, name, domain, level, hull}]`), each read where a player or the
+match gets it (`RealPlayProbe`):
+
+| Stage | Read from | When |
+|---|---|---|
+| `shown` | The panel's WIDGETS: the lit pip of the intensity row; each taken pedestal's team (the pool of light's tint matched against the live palette), name, status line ("Hard AI", matched against the lineup's authored names) and hull icon (matched against the vessels' icons). Never the panel's config. | The moment Start is pressed |
+| `launched` | `GameDataSO`: `SelectedIntensity`, `SelectedPlayerCount`, `RequestedAIBackfillCount`, `RequestedAIDomains` / `Difficulties` / `Vessels`, `LaunchDomains`, `RequestedDomainCount` | `ArcadeGameConfigureModal.LaunchDataSynced`, raised right after `SyncAllGameDataForLaunch` |
+| `seated` | The game scene: each `Player`'s replicated `NetDomain`, the hull its vessel is, the level stamped on its AI pilot (`GameDataSO.AIDifficultyFor`, the one every handicap reads), and the intensity the arena was BUILT for (`Cell.BuiltIntensity`, the place of the cell's config in its intensity list). Where the mode's cell is not picked by intensity, it is `GameDataSO.SelectedIntensity` as the controller reads it in the scene, and the record says so. | Every shown seat has a vessel, before Ready |
+| `reported` | The scoreboard's TEXT: its mode line ("Skim Race - Intensity 2") and each pilot row's name and team-and-hull line ("Ruby  ·  Squirrel"), parsed back through the board's own templates | Once the board draws a row for every seat after the game-over event |
+
+A value a stage does not state is recorded as not stated (0 or "") with the reason in `unread`, and is not compared:
+the end screen prints no AI level; an AI seat on a card that offers no difficulty says only "AI"; an arena AI seat
+nobody picked a hull for draws no hull icon.
+
+**A setup fails when any stage differs from `shown`**, naming the card, the setup, the seed, the stage, the field and
+both values (the eighth check, `ModeSmokeResult.FidelityFailure`; `RealPlayCompare`). The launch lists are compared
+seat by seat (entry i is AI seat i on the panel); the seated and reported AI are compared as a set, because the match
+and the end screen order them their own way. A stage that was never read fails the setup too. After Play Again the
+re-seated pilots are compared with the first match's (`rematch`).
+
+### What it does not check
+
+A party of more than one human (the run is one host, offline); a guest's panel; the weekly challenge's pinned terms;
+Maelstrom (excluded, as above); Switchback's seed picker; the arena's vessel-selection MODE (the run leaves it on
+"choose"); the crew seats; AI pilot names and portraits; scores and ranking; anything a setup's random presses did not
+reach (a failure is replayed from its seed, a pass says only that those presses were faithful). Whether an AI flies
+LIKE its level is the AI's own tests' job: this checks the level it was seated with.
+
+### Run it
+
+In the editor: `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set` (the config's six fidelity cards,
+default + one random each) or `Run Fidelity Every Card` (every rostered card: default, `fidelityRandomSetups` randoms,
+remembered). Results in `Logs/ModeFidelity/`.
+
+Headless (one Unity per project: close the editor, or use another checkout):
+
+```
+# quick: 6 cards x 2 setups
+Unity -batchmode -projectPath <checkout> -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run \
+  -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -
+
+# full: every rostered card x (default + 2 random + remembered)
+Unity -batchmode -projectPath <checkout> -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run \
+  -smokeFidelity full -smokeOut Logs/ModeFidelity -smokeQuit -logFile -
+```
+
+`-smokeModes SkimRace,Joust` narrows either to named cards.
+
+With an editor already open, start it from the two menu items (by hand, or through the `unity` CLI's way of
+executing a menu item: `unity --help` for the installed version is authoritative, `Docs/unity-cli-setup.md`). `Run()`
+reads its options from the editor's command line, so it is the batchmode entry only. Do not poll the run with `eval`:
+`Logs/ModeFidelity/summary.json` is rewritten after every setup, read that.
+
+`bash Tools/Build/verify_unity.sh --project <full worktree> --filter RealPlayCompareTests` compiles with the real
+editor and runs the verdict's EditMode tests (add `ModeSmokeReportTests` with a second run); it does not play
+matches.
+
+Then:
+
+```
+python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity            # per card: setups, clean, mismatches by field; exit 1 on any
+python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity --markdown # the same two tables for a report
+python3 Tools/Launch/smoke_report.py check    Logs/ModeFidelity            # one row per card (fidelity-<mode>), the seven checks included
+```
+
+`smoke_report.py` compares the four stages AGAIN from the recorded facts (its own copy of the rules), so a result
+that lists no mismatch while its stages differ still fails. Its self-test holds the negative controls: a faithful
+setup passes; nine spoiled ones fail and name their field (the panel showed intensity 4 and the match ran 1; the end
+screen put an AI on another team; an AI shown Hard seated Easy; ...).
+
+**How long:** not measured in Unity yet. On Amoebius a setup takes 50 to 180 real seconds with three players at once
+(the quick set: 12 setups in 7 minutes). In Unity each setup is a Play session from Bootstrap at time scale 4, so
+expect the plain smoke's one to three minutes each: about half an hour for the quick set, and several hours for the
+full set (91 cards x 4 setups on 2026-12-13). Run the quick set on a change to the launch panel, the full set
+overnight.
+
+### Without Unity: the same run on Amoebius
+
+The probe, the panel driver and the play loop are runtime code (`Assets/_Scripts/System/RealPlayFidelity/`, editor
+and development builds only), so the same run plays in a running game through the `fidelity` console command
+(`fidelity <Mode> <default|seed> <out.json> [rematch]`, the diagnostics HUD's command box or Amoebius's control port):
+
+```
+dotnet build Port/src/CosmicShore.Player
+python3 Tools/Launch/realplay_amoebius.py --set quick --out Logs/ModeFidelityAmoebius --jobs 3
+python3 Tools/Launch/realplay_amoebius.py --set full  --out Logs/ModeFidelityAmoebius --jobs 3
+python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelityAmoebius
+```
+
+One fresh headless player per setup, one throwaway profile per card, offline. A player uses about 3.3 GB, so three at
+once on a 16 GB machine. A mismatch Amoebius shows is in the game's own code path (the same `Assets/_Scripts`) and is
+worth a look; a pass there is not a Unity pass (scene loading, uGUI and Netcode are the engine's own).
+
+### Adding a card
+
+Nothing to register: a card on the rosters is played by the full set the day it is listed. Put it in
+`fidelityQuickModes` only when its panel offers something the six there do not.
 
 ## What it plays
 
@@ -121,6 +247,10 @@ start (no config, an unknown mode name).
 | `summary.json` | the run: commit, Unity version, time scale, `endConditionsMatchBuild`, `uncoveredBuildScenes`, and one entry per planned mode (written before the first match, rewritten after each, so a crash leaves what finished and names what never ran) |
 | `modes/<Mode>.json` | one mode's facts: `inBuild`, `reachedMenu`, `sceneLoaded`, `turnStarted`, `seats`, `aiSeats`, `movingSeats`, `gameEnded`, `errors`, `exceptions` (boot / match / exit), `gameSeconds`, `wallSeconds`, `notes`, the first 8 errors |
 | `junit.xml` | one `testcase` per mode: failure with the first failed check, `skipped` with the exclusion reason |
+
+A fidelity run writes the same files with one entry per SETUP (`modes/<Mode>.<setup>.json`, test case
+`<Mode>.<setup>`); each entry also carries `setup`, `setupLabel`, `seed` and `fidelity` (the presses, the four stages,
+the mismatches).
 
 Error lines are cut to one line of 300 characters and anything token-shaped (40+ unbroken characters, a URL's query)
 is replaced before it is written: the files are CI artifacts on a public repository.

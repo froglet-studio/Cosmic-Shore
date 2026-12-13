@@ -571,6 +571,13 @@ namespace CosmicShore.UI
             for (int i = 0; i < placements.Count; i++)
                 config.AddAISeat(placements[i], placedByHand[i]);
 
+            // The restored bots declare their domains before the seats are counted, as a live placement does
+            // (AddAiToDomain): the seat count is capped at three a team of the domain count it FINDS (TeamSeatCap),
+            // and a solo card opens on one domain, so a remembered four-seat roster on three teams was capped at
+            // three seats and the reconcile dropped its last bot (the fidelity run, 2026-12-13: Skim Race launched
+            // with AI on Ruby, Jade and Gold re-opened with Ruby and Jade).
+            config.DomainCount = Mathf.Max(config.DomainCount, DomainPrefixCount(config.AIDomains));
+
             // Seat count first (it bounds the domain count), then the domain count against the
             // new bound - the same order a live placement takes through AddAiToDomain.
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
@@ -3073,6 +3080,7 @@ namespace CosmicShore.UI
             {
                 audioSystem.PlayMenuAudio(MenuAudioCategory.LetsGo);
                 SyncAllGameDataForLaunch();
+                RaiseLaunchDataSynced();
             }
 
             // Arm (or stand down) the weekly challenge on EVERY instance, not just the launch
