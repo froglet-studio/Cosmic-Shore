@@ -324,8 +324,32 @@ namespace CosmicShore.Engine.Networking
         public static int GetWriteSize<T>(in T value) where T : unmanaged => System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
         public static int GetWriteSize<T>() where T : unmanaged => System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
 
+        /// <summary>A struct's own NetworkSerialize, written into this buffer field by field.</summary>
+        public void WriteNetworkSerializable<T>(in T value) where T : INetworkSerializable
+        {
+            var copy = value;
+            copy.NetworkSerialize(new BufferSerializer<FastBufferRW>(new FastBufferRW(this)));
+        }
+
         public byte[] ToArray() => _s?.Bytes.ToArray() ?? Array.Empty<byte>();
         public void Dispose() { }
+    }
+
+    /// <summary>The <see cref="IReaderWriter"/> behind Write/ReadNetworkSerializable: one buffer, one direction.</summary>
+    public readonly struct FastBufferRW : IReaderWriter
+    {
+        readonly FastBufferWriter _w;
+        readonly FastBufferReader _r;
+        readonly bool _reading;
+        public FastBufferRW(FastBufferWriter w) { _w = w; _r = default; _reading = false; }
+        public FastBufferRW(FastBufferReader r) { _w = default; _r = r; _reading = true; }
+        public bool IsReader => _reading;
+        public bool IsWriter => !_reading;
+        public void SerializeValue<T>(ref T value) where T : unmanaged
+        {
+            if (_reading) _r.ReadValueSafe(out value);
+            else _w.WriteValueSafe(in value);
+        }
     }
 
     /// <summary>
@@ -381,6 +405,13 @@ namespace CosmicShore.Engine.Networking
             int n = System.Runtime.CompilerServices.Unsafe.SizeOf<T>();
             int at = Take(n);
             value = System.Runtime.InteropServices.MemoryMarshal.Read<T>(new ReadOnlySpan<byte>(_s.Bytes, at, n));
+        }
+
+        /// <summary>A struct read back through its own NetworkSerialize.</summary>
+        public void ReadNetworkSerializable<T>(out T value) where T : INetworkSerializable, new()
+        {
+            value = new T();
+            value.NetworkSerialize(new BufferSerializer<FastBufferRW>(new FastBufferRW(this)));
         }
 
         public void ReadValueSafe(out bool value) { ReadByteSafe(out byte b); value = b != 0; }

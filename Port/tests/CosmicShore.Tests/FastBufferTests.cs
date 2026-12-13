@@ -45,6 +45,28 @@ public class FastBufferTests
         Assert.Throws<OverflowException>(() => growable.WriteValueSafe((byte)1));
     }
 
+    struct Pair : INetworkSerializable
+    {
+        public ushort A; public float B;
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref A);
+            serializer.SerializeValue(ref B);
+        }
+    }
+
+    [Fact]
+    public void ANetworkSerializable_RoundTripsThroughItsOwnSerialize()
+    {
+        var w = new FastBufferWriter(16, Allocator.Temp);
+        w.WriteNetworkSerializable(new Pair { A = 513, B = 2.5f });
+        Assert.Equal(2 + 4, w.Length);
+        var r = new FastBufferReader(w, Allocator.Temp);
+        r.ReadNetworkSerializable(out Pair got);
+        Assert.Equal((ushort)513, got.A);
+        Assert.Equal(2.5f, got.B);
+    }
+
     [Fact]
     public void ReadingPastTheEnd_Throws()
     {
