@@ -31702,9 +31702,9 @@ engine's own.
    (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then
    `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity`. **Pass:** 12 setups (6 cards x default + r1);
    each opens the card's launch panel, presses, starts, plays to the end screen; the table shows every setup clean, or
-   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: the four
-   arena cards' default setup reports `rematch ai{...}` (Play Again deals the unpicked AI another hull); say whether
-   Unity does the same.
+   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: Regatta's
+   default setup reports `rematch ai{...}` (Play Again deals the unpicked AI another hull; Brood Rush did the same in
+   the wide set); say whether Unity does the same.
 4. What only Unity can say, per setup, in `Logs/ModeFidelity/modes/<Mode>.<setup>.json`: `fidelity.shown.unread` is
    empty or names only what the panel really does not draw (an unpicked arena AI's hull; "AI level" on a card with no
    difficulty). If it says "the pedestal's tint matches no single team colour" or "the icon is no vessel's", the

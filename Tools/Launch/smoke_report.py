@@ -262,11 +262,14 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
             cards.setdefault(str(m.get("mode") or "unknown"), []).append(m)
     if not cards:
         raise ValueError("the summary holds no fidelity setups (was it a plain smoke run?)")
-    rows, details, bad_setups, total = [], [], 0, 0
+    rows, details, bad_setups, total, never = [], [], 0, 0, 0
     for mode, setups in cards.items():
-        played = [m for m in setups if m.get("status") != SKIPPED]
+        played = [m for m in setups if m.get("status") not in (SKIPPED, NOT_RUN)]
+        waiting = sum(1 for m in setups if m.get("status") == NOT_RUN)
+        never += waiting
         if not played:
-            rows.append((mode, 0, 0, "skipped: " + _safe(setups[0].get("skipReason", ""), 80)))
+            rows.append((mode, 0, 0, "never ran (the run stopped before this card)" if waiting
+                         else "skipped: " + _safe(setups[0].get("skipReason", ""), 80)))
             continue
         by_field: dict[str, int] = {}
         clean = 0
@@ -301,9 +304,12 @@ def fidelity_report(summary: dict, markdown: bool = False) -> tuple[str, int]:
             lines.append("")
             lines += [f"{d[0]} {d[1]} seed {d[2]}: {d[3]} {d[4]}: shown '{_safe(d[5], 120)}', actual '{_safe(d[6], 160)}'" for d in details]
     lines.append("")
-    lines.append(f"{total - bad_setups} of {total} setups clean across {len(cards)} card(s) "
-                 f"({summary.get('engine') or 'unity'}, {summary.get('fidelity') or '?'} set)")
-    return "\n".join(lines), bad_setups
+    played_cards = sum(1 for r in rows if r[1] > 0)
+    lines.append(f"{total - bad_setups} of {total} setups clean across {played_cards} card(s) played "
+                 f"({summary.get('engine') or 'unity'}, {summary.get('fidelity') or '?'} set)"
+                 + (f"; {never} setup(s) of {len(cards) - played_cards} card(s) NEVER RAN" if never else ""))
+    # A setup that never ran is not a pass: the exit code says so, the table says which.
+    return "\n".join(lines), bad_setups + never
 
 
 def _card_record(mode: str, setups: list[dict], summary: dict) -> dict:

@@ -57,8 +57,9 @@ writes the launch data itself, at one fixed setup, so it cannot see a panel that
 The fidelity run is the same runner (`ModeSmokeLauncher`, one fresh Play session per entry, the same seven checks) with
 the launch replaced: **every card is launched from its real launch panel**, several times, once per SETUP.
 
-Status (2026-12-13): **played on Amoebius, not yet in Unity.** The quick set and the full set ran on Amoebius in the
-session that built it (results: `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). The Unity side passes the reference
+Status (2026-12-13): **played on Amoebius, not yet in Unity.** The quick set and a 20-card wide set (80 setups) ran
+on Amoebius in the session that built it (results: `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`); the whole roster has
+not been played anywhere yet. The Unity side passes the reference
 compile; its first run is the 2026-12-13 "Arcade real-play fidelity" entry in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ### The setups of one card
@@ -151,9 +152,9 @@ setup passes; nine spoiled ones fail and name their field (the panel showed inte
 screen put an AI on another team; an AI shown Hard seated Easy; ...).
 
 **How long:** not measured in Unity yet. On Amoebius (a 4-core, 16 GB cloud machine, three players at once) a setup
-takes 35 to 220 real seconds, and one whose match never ends runs to the 600 game-second budget or the runner's
-420 s limit: the quick set took 7 minutes (12 setups), a card's four setups 6 to 11 minutes, so the whole roster
-(91 cards x 4 setups on 2026-12-13) is about six hours there. In Unity each setup is a Play session from Bootstrap at
+takes 35 to 250 real seconds, and one whose match never ends runs to the 600 game-second budget or the runner's
+420 s limit: the quick set took 7 minutes (12 setups) and 20 cards x 4 setups took 88 minutes, so the whole roster
+(91 cards x 4 setups on 2026-12-13) is six to seven hours there. In Unity each setup is a Play session from Bootstrap at
 time scale 4, so expect the plain smoke's one to three minutes each: about half an hour for the quick set, and a
 night for the full set. Run the quick set on a change to the launch panel, the full set overnight.
 
