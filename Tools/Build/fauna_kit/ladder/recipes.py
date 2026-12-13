@@ -153,12 +153,12 @@ def converge(have, keys=None, tiers=TIER_ORDER):
     return (best[1], best[2]) if best else None
 
 
-def split(members):
+def split(members, keys=None):
     """A colony's members (a token multiset) split into the forms they can make, largest first, and the leftovers."""
     left = collections.Counter(members)
     made = []
     while True:
-        got = converge(left)
+        got = converge(left, keys)
         if not got:
             break
         key, c = got

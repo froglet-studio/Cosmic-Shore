@@ -39,10 +39,12 @@ namespace CosmicShore.Gameplay
 
         // per colony, per crystal count from its HurtTo to its Hi: the recipe's token counts
         readonly int[][][] _recipes;
+        readonly bool[] _buds;
 
-        ShapeshifterRecipes(ShapeshifterLibrary lib, int[][] stationTokens)
+        ShapeshifterRecipes(ShapeshifterLibrary lib, int[][] stationTokens, bool[] buds)
         {
             _lib = lib;
+            _buds = buds;
             StationTokens = stationTokens;
             _recipes = new int[lib.Colonies.Length][][];
             for (int ci = 0; ci < lib.Colonies.Length; ci++)
@@ -84,11 +86,19 @@ namespace CosmicShore.Gameplay
             var lines = text.Replace("\r", "").Split('\n');
             if (lines.Length == 0 || lines[0].Trim() != "SSR1") throw new FormatException("not a recipe table (SSR1)");
             var tokens = new int[lib.Colonies.Length][];
+            var buds = new bool[lib.Colonies.Length];
             for (int li = 1; li < lines.Length; li++)
             {
                 var line = lines[li].Trim();
                 if (line.Length == 0) continue;
                 var cells = line.Split(' ');
+                if (cells[0] == "@buds")
+                {
+                    // "@buds <colony>": it reproduces by budding daughters (the Volvox)
+                    int bi = cells.Length == 2 ? lib.FindColony(cells[1]) : -1;
+                    if (bi >= 0) buds[bi] = true;
+                    continue;
+                }
                 if (cells.Length < 2) throw new FormatException($"line {li + 1}: too short");
                 int ci = lib.FindColony(cells[0]);
                 if (ci < 0) continue;                       // a colony the library does not hold
@@ -105,10 +115,23 @@ namespace CosmicShore.Gameplay
             }
             for (int ci = 0; ci < tokens.Length; ci++)
                 if (tokens[ci] == null) throw new FormatException($"colony {lib.Colonies[ci].Key} has no recipe");
-            return new ShapeshifterRecipes(lib, tokens);
+            return new ShapeshifterRecipes(lib, tokens, buds);
         }
 
         public static ShapeshifterRecipes Parse(byte[] bytes, ShapeshifterLibrary lib) => Parse(Encoding.UTF8.GetString(bytes), lib);
+
+        /// <summary>True when the colony has a recipe at that count.</summary>
+        public bool Has(int colony, int crystals) => Recipe(colony, crystals) != null;
+
+        /// <summary>True for a colony that reproduces by budding daughters (the Volvox): the table's "@buds" line.</summary>
+        public bool BudsDaughters(int colony) => _buds != null && colony >= 0 && colony < _buds.Length && _buds[colony];
+
+        /// <summary>True when <paramref name="have"/> holds the colony's recipe at that count (false outside its counts).</summary>
+        public bool Holds(int colony, int crystals, int[] have)
+        {
+            var need = Recipe(colony, crystals);
+            return need != null && Subset(need, have);
+        }
 
         static bool Subset(int[] need, int[] have)
         {

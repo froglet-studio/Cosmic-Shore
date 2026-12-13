@@ -83,6 +83,21 @@ namespace CosmicShore.Gameplay
         [Tooltip("How near a merge partner must be, a multiple of the two bodies' reaches added.")]
         [SerializeField, Min(1f)] float mergeReach = 2f;
 
+        [Header("Colonies (Garrett, 2026-12-13, items 5 and 12: merge by subset, converge first)")]
+        [Tooltip("Born in any of the four domains rather than the cell's, so a swarm can hold the many-domain recipes " +
+                 "of the Big, Giant and Kaiju colonies. Off: the cell's domain, as every other fauna.")]
+        [SerializeField] bool bornInAnyDomain;
+
+        [Tooltip("How far round it a crowded shapeshifter counts its school's crystals when it looks for a colony they " +
+                 "can make together, in units.")]
+        [SerializeField, Min(1f)] float gatherReach = 600f;
+
+        [Tooltip("Seconds a swarm converges (swims together to where it will merge) before it becomes the colony.")]
+        [SerializeField, Min(0.5f)] float convergeSeconds = 6f;
+
+        [Tooltip("The colony tiers a swarm may merge into: 1 Big, 2 Giant, 4 Kaiju, added (7: all three).")]
+        [SerializeField, Range(0, 7)] int colonyTiers = 7;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -104,8 +119,18 @@ namespace CosmicShore.Gameplay
         // spent, its next look at its school, and (a split's child only) the parent's prisms it is born with
         const int MostMinted = 4;
         float _lastFed, _towardMint, _nextKin;
-        int _minted;
-        bool _settle;
+        // each minted crystal is a token (ShapeshifterRecipes.Token): its element and the domain of what it ate
+        readonly List<int> _minted = new(MostMinted);
+        bool _settle, _domainGiven;
+
+        // converging: the swarm it is swimming with toward a merge, where they meet and when they merge (the lead
+        // holds the list and the colony they converged to)
+        ShapeshifterFauna _gatherLead;
+        Vector3 _gatherAt;
+        float _gatherUntil;
+        List<ShapeshifterFauna> _gathered;
+        static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
+        static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
         List<HealthPrism> _adopt;
 
         // the tour: when it last rested at each form (never: -infinity), and the search's scratch (shared, main thread)
@@ -120,7 +145,47 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>Crystals it has minted by eating and not yet spent on a split.</summary>
-        public int Minted => _minted;
+        public int Minted => _minted.Count;
+
+        /// <summary>Its heart's token: its element and its domain (<see cref="ShapeshifterRecipes.Token"/>).</summary>
+        public int Token => ShapeshifterRecipes.Token((int)Element, (int)domain);
+
+        /// <summary>True while it swims with a swarm toward a merge.</summary>
+        public bool IsConverging => _gatherLead && !_gatherLead._leaving;
+
+        /// <summary>The nearest free shapeshifter in <paramref name="cell"/> whose heart is <paramref name="token"/> and
+        /// that is free to be taken in (not converging, leaving or immune), and its squared distance; null when none.</summary>
+        public static ShapeshifterFauna NearestFree(Vector3 at, int token, Cell cell, out float sq)
+        {
+            ShapeshifterFauna best = null;
+            sq = float.MaxValue;
+            for (int i = 0; i < s_school.Count; i++)
+            {
+                var o = s_school[i];
+                if (!o || o._leaving || o._body == null || o._gatherLead || o.IsPredationImmune || o.HostCell != cell || o.Token != token) continue;
+                float d = (o.transform.position - at).sqrMagnitude;
+                if (d < sq) { sq = d; best = o; }
+            }
+            return best;
+        }
+
+        /// <summary>It is taken into a colony: its heart passes in (none drops, decision 3B) and its body implodes into
+        /// <paramref name="into"/>. False when it cannot be taken (dying, immune).</summary>
+        public bool PassInto(string byName, Transform into)
+        {
+            if (_leaving || IsPredationImmune) return false;
+            if (crystal) crystal.gameObject.SetActive(false);
+            _minted.Clear();
+            return Predated(byName, into);
+        }
+
+        /// <summary>Add its crystals (its heart and every minted one) to token counts.</summary>
+        public void CountTokens(int[] counts)
+        {
+            int t = Token;
+            if (t >= 0) counts[t]++;
+            for (int i = 0; i < _minted.Count; i++) counts[_minted[i]]++;
+        }
 
         /// <summary>Its live body prisms.</summary>
         public int PrismCount => _body?.PrismCount ?? 0;
@@ -150,6 +215,8 @@ namespace CosmicShore.Gameplay
         {
             // The body exists before the base class looks for it: LightFauna.Initialize colours, initialises and
             // armours whatever HealthPrisms it finds under the root.
+            // a shapeshifter of any domain (the many-domain colonies need them); a split's or a colony's child is given its own
+            if (bornInAnyDomain && !_domainGiven) domain = (Domains)Random.Range(1, 5);
             if (!_built && !Build()) return;
             base.Initialize(cell);
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
@@ -234,6 +301,8 @@ namespace CosmicShore.Gameplay
             if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
             // the flock's speeds; an intent slower than the least is a brake (it hovers to eat), and a hover is not stalling
             float top = Mathf.Max(LeashTopSpeed, intent.magnitude), least = LeashMinSpeed;
+            // converging: it swims for where its swarm meets (and the school still keeps each one's room)
+            if (IsConverging) intent = Vector3.ClampMagnitude((_gatherAt - transform.position) / 1.5f, top);
             if (intent.magnitude < 0.99f * least) least = 0f;
             ShapeshifterSchool.Steer(s_swimmers, s_count, _seat, s_small, s_large, intent.x, intent.y, intent.z,
                 top, least, dt, out float vx, out float vy, out float vz);
@@ -392,6 +461,13 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (!IsSimAuthority) return;
+            // a swarm converging to a colony does nothing else until it merges (the lead merges it when the time is up)
+            if (_gatherLead)
+            {
+                if (_gatherLead._leaving) EndConverging();
+                else if (_gatherLead == this && Time.time >= _gatherUntil) MergeIntoColony();
+                return;
+            }
             if (_settle)
             {
                 _settle = false;
@@ -462,14 +538,16 @@ namespace CosmicShore.Gameplay
             _lastFed = Time.time;
             // no more than a full ladder's worth is ever banked
             _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
-            // a crystal is minted only from what it eats (Garrett, 2026-12-13)
+            // a crystal is minted only from what it eats (Garrett, 2026-12-13): its element, the domain of what it ate
+            var ate = LastBiteFrame == Time.frameCount && LastBiteDomain >= Domains.Jade && LastBiteDomain <= Domains.Gold ? LastBiteDomain : domain;
             _towardMint += volume;
-            while (_towardMint >= mintVolume && _minted < MostMinted)
+            while (_towardMint >= mintVolume && _minted.Count < MostMinted)
             {
                 _towardMint -= mintVolume;
-                _minted++;
+                int t = ShapeshifterRecipes.Token((int)Element, (int)ate);
+                if (t >= 0) _minted.Add(t);
             }
-            if (_minted >= MostMinted) _towardMint = Mathf.Min(_towardMint, mintVolume);
+            if (_minted.Count >= MostMinted) _towardMint = Mathf.Min(_towardMint, mintVolume);
         }
 
         // ── The lifecycle (Garrett, 2026-12-13) ──────────────────────────────────────────────────────────────────
@@ -504,7 +582,8 @@ namespace CosmicShore.Gameplay
             int wanted = ShapeshifterKin.Wanted(reach, s_small, s_large);
             return ShapeshifterKin.Judge(company, wanted, crowdedAt, sparseAt) switch
             {
-                ShapeshifterKin.Verdict.Merge => TryMerge(live),
+                // a crowd first looks for a colony its swarm can make together, and only then fuses pairwise
+                ShapeshifterKin.Verdict.Merge => TryConverge() || TryMerge(live),
                 ShapeshifterKin.Verdict.Split => TrySplit(live),
                 _ => false,
             };
@@ -538,11 +617,11 @@ namespace CosmicShore.Gameplay
             if (!best) return false;
 
             int got = best.PrismCount;
-            int minted = best._minted;
+            var minted = new List<int>(best._minted);
             // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
             if (!best.Predated(name, transform)) return false;
             _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
-            _minted = Mathf.Min(MostMinted, _minted + minted);
+            for (int i = 0; i < minted.Count && _minted.Count < MostMinted; i++) _minted.Add(minted[i]);
             return true;
         }
 
@@ -553,7 +632,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         bool TrySplit(int live)
         {
-            if (_minted <= 0 || live < 2 || !IsSimAuthority) return false;
+            if (_minted.Count <= 0 || live < 2 || !IsSimAuthority) return false;
             var config = SourceConfig;
             var host = HostCell;
             if (!config || !host || host.IsFaunaAtCap(config) || config.FaunaPrefab is not ShapeshifterFauna prefab) return false;
@@ -574,17 +653,167 @@ namespace CosmicShore.Gameplay
             CacheBodyPrisms();
             if (given.Count == 0) return false;
 
-            var born = Instantiate(prefab, transform.position, transform.rotation);
+            // the child's heart is the last crystal it minted: the domain of what it ate then
+            int token = _minted[^1];
+            _minted.RemoveAt(_minted.Count - 1);
+            BornFrom(prefab, config, host, transform.position, transform.rotation, (Domains)ShapeshifterRecipes.DomainOf(token), given, Goal);
+            return true;
+        }
+
+        /// <summary>
+        /// A free shapeshifter born of another body (a split's child, or a colony member that went free): in
+        /// <paramref name="bornDomain"/>, under <paramref name="config"/> (whose element it takes), with the prisms it is
+        /// given ridden to its seats. Through the calls every birth makes.
+        /// </summary>
+        public static ShapeshifterFauna BornFrom(ShapeshifterFauna prefab, FaunaConfigurationSO config, Cell host, Vector3 at,
+            Quaternion facing, Domains bornDomain, List<HealthPrism> given, Vector3 goal)
+        {
+            var born = Instantiate(prefab, at, facing);
             born._adopt = given;
-            born.domain = domain;
-            born.Goal = Goal;
+            born.domain = bornDomain;
+            born._domainGiven = true;
+            born.Goal = goal;
             if (born is ISpeciesDataOverride worldData) worldData.BindSpeciesData(config);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);
             FaunaNetworkSync.ServerSpawn(born);
-            _minted--;
+            return born;
+        }
+
+        // ── Converge, then merge into a colony (Garrett, 2026-12-13, decision sheet items 5 and 12) ─────────────────
+        // "lets have merger require the larger form as a subset of the swarm. and splits only form into what they can as
+        // well"; "we can have swarms converge before merging ... so the form they converge to has a connection to the
+        // form they merge to". A crowded shapeshifter counts the crystals (element x domain) its school holds round it.
+        // When they hold the recipe of a Big, Giant or Kaiju colony, the largest such colony, nearest their mix, is the
+        // form they converge to: the nearest of them who between them hold that recipe swim together for
+        // convergeSeconds, then merge into it. A used heart passes into the colony (decision 3B); a heart the recipe had
+        // no room for is freed as an active crystal (Fauna.Die); every prism implodes into the new body.
+
+        bool TryConverge()
+        {
+            var recipes = shapes.Recipes;
+            var host = HostCell;
+            if (recipes == null || colonyTiers == 0 || !host || !shapes.ColonyConfig || shapes.ColonyConfig.FaunaPrefab is not ShapeshifterColony) return false;
+
+            s_candidates.Clear();
+            var here = transform.position;
+            float reachSq = gatherReach * gatherReach;
+            for (int j = 0; j < s_count; j++)
+            {
+                var o = s_school[j];
+                if (!o || o._leaving || o._body == null || o._gatherLead || o.IsPredationImmune || o.HostCell != host) continue;
+                float sq = (o.transform.position - here).sqrMagnitude;
+                if (sq <= reachSq) s_candidates.Add((o, sq));
+            }
+            System.Array.Clear(s_have, 0, s_have.Length);
+            for (int i = 0; i < s_candidates.Count; i++) s_candidates[i].who.CountTokens(s_have);
+            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return false;
+
+            // the nearest who between them hold the recipe: each one taken holds a crystal it still needs
+            s_candidates.Sort((a, b) => a.sq.CompareTo(b.sq));
+            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
+            int owed = 0;
+            for (int t = 0; t < s_need.Length; t++) owed += s_need[t];
+            _gathered = new List<ShapeshifterFauna>();
+            var meet = Vector3.zero;
+            for (int i = 0; i < s_candidates.Count && owed > 0; i++)
+            {
+                var o = s_candidates[i].who;
+                int took = o.Spend(s_need);
+                if (took == 0) continue;
+                owed -= took;
+                _gathered.Add(o);
+                meet += o.transform.position;
+            }
+            if (owed > 0 || _gathered.Count == 0)
+            {
+                _gathered = null;           // cannot happen when the counts converged; kept honest
+                return false;
+            }
+            meet /= _gathered.Count;
+            float until = Time.time + convergeSeconds;
+            for (int i = 0; i < _gathered.Count; i++)
+            {
+                var o = _gathered[i];
+                o._gatherLead = this;
+                o._gatherAt = meet;
+                o._gatherUntil = until;
+            }
+            if (_gatherLead != this)
+            {
+                // the crowd that asked is not one of those it needs: one of them leads (the nearest)
+                var lead = _gathered[0];
+                lead._gathered = _gathered;
+                _gathered = null;
+                for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
+            }
             return true;
+        }
+
+        /// <summary>Take from <paramref name="need"/> every crystal of this one's it still holds a place for; how many.</summary>
+        int Spend(int[] need)
+        {
+            int took = 0, t = Token;
+            if (t >= 0 && need[t] > 0) { need[t]--; took++; }
+            for (int i = 0; i < _minted.Count; i++)
+                if (need[_minted[i]] > 0) { need[_minted[i]]--; took++; }
+            return took;
+        }
+
+        void EndConverging()
+        {
+            _gatherLead = null;
+            _gathered = null;
+        }
+
+        void MergeIntoColony()
+        {
+            var swarm = _gathered;
+            _gathered = null;
+            if (swarm == null) { EndConverging(); return; }
+            // who is still here and still with it
+            swarm.RemoveAll(o => !o || o._leaving || o._gatherLead != this || o._body == null || o.IsPredationImmune);
+            for (int i = 0; i < swarm.Count; i++) swarm[i].EndConverging();
+            EndConverging();
+
+            var recipes = shapes.Recipes;
+            var host = HostCell;
+            var config = shapes.ColonyConfig;
+            if (recipes == null || !host || !config || config.FaunaPrefab is not ShapeshifterColony prefab || swarm.Count == 0) return;
+            // the colony is what they hold NOW (one may have been eaten on the way): still the largest their crystals make
+            System.Array.Clear(s_have, 0, s_have.Length);
+            var meet = Vector3.zero;
+            for (int i = 0; i < swarm.Count; i++)
+            {
+                swarm[i].CountTokens(s_have);
+                meet += swarm[i].transform.position;
+            }
+            meet /= swarm.Count;
+            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return;
+
+            var born = Instantiate(prefab, meet, transform.rotation);
+            born.domain = domain;
+            born.Prepare(colony, crystals, meet);
+            born.Initialize(host);
+            born.AssignLineage(host, config);
+            host.RegisterSpawnedObject(born.gameObject);
+            FaunaNetworkSync.ServerSpawn(born);
+
+            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
+            for (int i = 0; i < swarm.Count; i++)
+            {
+                var o = swarm[i];
+                int t = o.Token;
+                bool heartUsed = t >= 0 && s_need[t] > 0;
+                if (heartUsed) s_need[t]--;
+                for (int k = 0; k < o._minted.Count; k++)
+                    if (s_need[o._minted[k]] > 0) s_need[o._minted[k]]--;
+                o._minted.Clear();
+                // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
+                if (heartUsed && o.crystal) o.crystal.gameObject.SetActive(false);
+                o.Predated(born.name, born.transform);
+            }
         }
 
         /// <summary>A split's child rides the prisms it was given to the seats of its form: a change to a neighbour of

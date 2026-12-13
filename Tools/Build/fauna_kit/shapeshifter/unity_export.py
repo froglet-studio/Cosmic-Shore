@@ -296,7 +296,8 @@ def recipes_text(colonies):
     beside the library so the library's binary format does not change:
       SSR1
       <colony key> <n>  then n tokens "ED" in station-id order (the library's Station.Id): E the game's Element 1..4
-      (Charge, Mass, Space, Time), D the game's Domains 1..4 (Jade, Ruby, Blue, Gold)."""
+      (Charge, Mass, Space, Time), D the game's Domains 1..4 (Jade, Ruby, Blue, Gold)
+      @buds <colony key>  a colony that reproduces by budding daughters (the Volvox)."""
     import recipes as RC
     lines = ["SSR1"]
     table = RC.export()
@@ -309,6 +310,11 @@ def recipes_text(colonies):
             e, d = toks[sid]
             row[i] = f"{e + 1}{d}"
         lines.append(f"{c['key']} {len(row)} " + " ".join(row))
+    # a colony that reproduces by budding daughters (Garrett, 2026-12-13: "the real volvox should reproduce like a real
+    # volvox"): COLONY["buds"] in its colony file
+    for c in colonies:
+        if CO.load_colony(c["key"]).COLONY.get("buds"):
+            lines.append(f"@buds {c['key']}")
     return "\n".join(lines) + "\n"
 
 
@@ -327,8 +333,8 @@ def recipe_reference(colonies):
         return v
 
     def case(have):
-        got = RC.converge(have)
-        made, left = RC.split(have)
+        got = RC.converge(have, keys)
+        made, left = RC.split(have, keys)
         cases.append({"have": vec(have), "converge": [keys.index(got[0]), got[1]] if got else [-1, 0],
                       "split": [[keys.index(k), n] for k, n in made], "left": vec(left)})
     for c in colonies:

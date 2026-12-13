@@ -965,9 +965,13 @@ namespace CosmicShore.Gameplay
                 if (!prism.GnawArmour(ArmourBite(props.IsSuperShielded))) return BiteResult.Gnawed;
                 devastate = true;   // cracked: plain mass now, eaten in the same bite
             }
+            (LastBiteDomain, LastBiteFrame) = (prism.Domain, Time.frameCount);   // before the consume re-teams it
             prism.Consume(mouth, eaterDomain, eaterName, devastate, true);
             return prism.destroyed ? BiteResult.Ate : BiteResult.None;
         }
+        /// <summary>The last prism <see cref="BiteMass"/> bit: its domain and the frame (a shapeshifter mints in it).</summary>
+        protected Domains LastBiteDomain { get; private set; }
+        protected int LastBiteFrame { get; private set; } = -1;
 
         /// <summary>What a <see cref="BiteMass"/> did.</summary>
         protected enum BiteResult { None, Gnawed, Ate }

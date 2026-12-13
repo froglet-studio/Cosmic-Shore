@@ -221,6 +221,15 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
   each flies to its station as its old wire retracts and the new grows, and prisms are conserved (kept + freed = old
   count). So a species needs a body worth handing over at its `hurt_to` count. The Swarm is the same machine run on
   tadpoles: one tadpole a prism, each to a distinct seat. Tests: `test/colony_kind.js`.
+- **Every colony is one multi-element, multi-domain form (Garrett, 2026-12-13, item 5).** Each member is one crystal of
+  one element and one domain: the colony file ends with `EXPRESSES = (element, domain)` (what it leads with) and a
+  `RECIPE` list of `(selector, element, domain)`, first match wins (a part, a role, a chain prefix or an id regex).
+  `python3 ladder/recipes.py check` must PASS: every station has a token, the lead matches the shares, and across the
+  roster each tier's elements and domains lead equally (8 forms a tier: each element and domain leads two). A new form
+  takes the lead its tier lacks (`recipes.py table`). `solve <tokens>` answers which colony a swarm converges to (the
+  largest count whose recipe is a subset, then the nearest mix) and how members split; `sheet <dir>` renders the roster
+  (wire by domain, prisms by element). The game reads the same table (`ShapeshifterRecipes.bytes`, `/shapeshifter`).
+  `COLONY["buds"] = True` makes a colony reproduce by budding at its full count (the Volvox).
 - To hand a species to another maker, send `references/brief_colony.md`.
 - Bars C0 to C7 are printed by `colony.py check <species>`; all must pass. Then sheets at the top count, the bottom
   count and one above `hurt_to`: a stranger must name the animal at all three.

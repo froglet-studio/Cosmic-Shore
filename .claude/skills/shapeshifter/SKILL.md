@@ -31,13 +31,18 @@ correspondence, so a straight walk between two genomes (the turning line) is a b
 | starve | 45 s without a meal sheds one prism as a skeleton (never the last); it steps down | `ShapeshifterFauna.Starve` |
 | mint | every 64 volume eaten mints a crystal (merged mass mints nothing) | `OnFed` |
 | merge / split | like-sized school company over 1.5 x its size's company: devour a like-sized neighbour (heart drops lime); under 0.5 x with a minted crystal: half its prisms become a new shapeshifter | `ShapeshifterKin`, `TryMerge`, `TrySplit` |
+| converge, merge into a colony | a crowded one first counts the crystals (tokens: element x domain) within `gatherReach`; if they hold a colony's recipe the nearest who hold it swim together `convergeSeconds`, then merge into the largest colony they hold (used hearts pass in) | `TryConverge`, `MergeIntoColony`, `ShapeshifterRecipes` |
 
 A change is never interrupted. What happens during one waits until the body next rests.
 
 A KAIJU is a colony: a heartless anchor (`ShapeshifterColony`) and 50 to 100 members (`ShapeshifterMember`), each a
 lifeform with its own heart and a body that is one colony PART. It circles the cell outside the membrane. When a
-member dies the rest close ranks into the layout for the new count, and below its bracket it becomes the smaller
-colony the library names.
+member dies the rest close ranks: with the recipe table (`ShapeshifterRecipes.bytes`, every station one crystal of one
+element and one domain) the body is the largest count of its colony its members still hold, else the largest colony
+they make, and members with no station go free as shapeshifters. A colony a SWARM merged into (`Prepare`) is born
+where the swarm met: Big and Giant circle inside the cell and take in the free shapeshifter their next count needs; a
+Kaiju spirals out and leaves with every crystal. A Giant carries a sealed omni crystal, a Kaiju a little cell round
+one (freed when it dies). The Volvox (`@buds`) ripens at its full count and becomes two. Docs: SHAPESHIFTERS.md s13.
 
 ## 2. Where everything is
 
@@ -63,14 +68,15 @@ The nine classes, and which may use Unity:
 | `ShapeshifterLibrary` | no | reads the library; `BodyOfCount`, `Distance`, `ColonyAt`, `Form.ElementScale` |
 | `ShapeshifterGenome` | no | `Decode` (genome to skin), `Shift` (the turning line), `PaceSeconds` |
 | `ShapeshifterColonyPose` | no | a member's place in its colony at a time; a colony's extent |
-| `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane |
+| `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane; `Through` (a merged colony, bar B19) |
 | `ShapeshifterSerpent` | no | a serpent colony's path (the dragon): circle + swell + its own S, every member on the head's trail |
 | `ShapeshifterSchool` | no | how free shapeshifters swim together by size: room, company, speed and agility (`Steer`, `MannerOf`) |
+| `ShapeshifterRecipes` | no | every colony station's crystal (element x domain); `Converge`, `Split`, `Holds` (twin of `ladder/recipes.py`, bar B18) |
 | `ShapeshifterLibraryAsset` | yes | the ScriptableObject: parse once, shared meshes per form, a decode budget a frame, the species table |
 | `ShapeshifterBody` | yes | one body: its prisms, `Begin` / `Tick` / `Finish` of a change, seats |
 | `ShapeshifterFauna` | yes | the free shapeshifter (a `LightFauna`) |
 | `ShapeshifterMember` | yes | one colony member (a `Fauna` with its own heart) |
-| `ShapeshifterColony` | yes | the anchor: births, the orbit (or a serpent's path), closing ranks |
+| `ShapeshifterColony` | yes | the anchor: births, the orbit (or a serpent's path), closing ranks, growing, budding, leaving, omni hearts |
 
 The pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
 Unity type**, or the proof is lost.
@@ -202,8 +208,9 @@ show. After any prefab change, ask for `FrogletTools > Ecology > Validate Lifefo
 
 - **Missions, hold and steer.** The fixing artifact (`ShapeshifterFixer`) converts; extinction, restoration and the
   artifact's other two verbs are a written proposal (`SHAPESHIFTERS.md` section 6), Garrett's to decide.
-- **Kaiju lifecycle.** Colonies neither merge nor split; free shapeshifters do not merge into a kaiju.
-- **Swarms that fuse into a giant** (the lab's tadpole-to-whale automaton) are on the page only.
+- **Colony with colony.** Two colonies never merge; a colony takes in only free shapeshifters' hearts (not minted
+  crystals); a split keeps the largest form and frees the rest (only budding makes two colonies).
+- **A real fauna for every colony** (item 17): the 24 colonies have no species configs, so none converts.
 - **Galaxy rarity** (common at the rim, rare toward the centre) is `galaxy.py` in the lab; no cell reads it.
 - **Shapeshifters in any other cell.** Add the four configs to a cell's spawn profile only with `/ecology`: it changes
   that cell's collider budget and ladder.

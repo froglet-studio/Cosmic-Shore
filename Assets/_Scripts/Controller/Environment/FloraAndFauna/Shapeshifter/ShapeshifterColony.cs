@@ -82,6 +82,33 @@ namespace CosmicShore.Gameplay
         [Tooltip("How fast the circle's radius follows a body that has shrunk, in units a second.")]
         [SerializeField, Min(0f)] float orbitRadiusRate = 40f;
 
+        [Header("A colony a swarm merged into (Garrett, 2026-12-13, items 5 and 12)")]
+        [Tooltip("The widest circle a Big or Giant colony born inside its cell swims, as a share of the membrane's radius " +
+                 "(it is born where its swarm met and circles the cell's centre through there).")]
+        [SerializeField, Range(0.1f, 0.95f)] float insideShare = 0.8f;
+
+        [Tooltip("Seconds a Kaiju born of a merge stays in sight before it starts to leave its cell (Garrett: \"kaiju " +
+                 "leaving a cell is how a cell can deal with too many shifters\").")]
+        [SerializeField, Min(0f)] float kaijuLingerSeconds = 20f;
+
+        [Tooltip("How fast a leaving Kaiju's circle widens, in units a second.")]
+        [SerializeField, Min(1f)] float leaveRadiusRate = 150f;
+
+        [Tooltip("How far a leaving Kaiju swims before it has left, as a multiple of the membrane's radius. It takes " +
+                 "every crystal it is made of with it: none drops in the cell.")]
+        [SerializeField, Min(1.5f)] float leftAtMembranes = 5f;
+
+        [Header("Growing (Garrett, 2026-12-13: forms grow toward Large, Giant and Kaiju)")]
+        [Tooltip("Seconds between looks for a free shapeshifter whose crystal is the next its recipe asks for.")]
+        [SerializeField, Min(0.5f)] float absorbSeconds = 4f;
+
+        [Tooltip("How near (to the nearest member) a free shapeshifter must be to be taken in, in units.")]
+        [SerializeField, Min(1f)] float absorbReach = 300f;
+
+        [Tooltip("Seconds a colony that buds daughters (the Volvox) holds its full count before its wall breaks and it " +
+                 "becomes two (Garrett, 2026-12-13: \"the real volvox should reproduce like a real volvox\").")]
+        [SerializeField, Min(1f)] float ripenSeconds = 90f;
+
         // One row a live member.
         sealed class Slot
         {
@@ -91,6 +118,11 @@ namespace CosmicShore.Gameplay
             public Quaternion Facing, FromFacing;
             public float Scale, FromScale;
             public float MovedAt = float.NegativeInfinity;
+            public int Token = -1;                // its crystal: element x domain (ShapeshifterRecipes.Token), -1 with no table
+            public bool Freed;                    // it went free when the body closed ranks
+            public Vector3 FromWorld;             // a member that came from outside the body swims in from here (world)
+            public Quaternion FromWorldFacing;
+            public float JoinedAt = float.NegativeInfinity;
         }
 
         readonly List<Slot> _slots = new();
@@ -103,6 +135,22 @@ namespace CosmicShore.Gameplay
         float _sigma, _ahead, _behind;
         bool _born, _closeRanksOwed;
 
+        // a colony a swarm merged into: which colony, how many crystals, where its swarm met; whether it lives inside the
+        // cell, and (a Kaiju) when it starts to leave and whether it is leaving
+        int _givenColony = -1, _givenCrystals;
+        Vector3 _metAt;
+        bool _inside, _departing;
+        float _leaveAt = float.PositiveInfinity;
+        ShapeshifterRecipes _recipes;
+        List<(ShapeshifterMember member, int token)> _adopted;    // a budded daughter's members, taken over at birth
+        float _nextAbsorb, _ripeAt = float.PositiveInfinity;
+
+        // its heart (Garrett, 2026-12-13): a Giant's is an omni crystal, a Kaiju's a little cell with its own omni crystal;
+        // a Big colony's members' crystals are its hearts
+        Transform _heart;
+        Crystal _omni;
+        int _heartTier;
+
         public override float CurrentSpeed => swimSpeed;
 
         /// <summary>Live members (one crystal each).</summary>
@@ -114,12 +162,39 @@ namespace CosmicShore.Gameplay
         /// <summary>True once every member it was born with exists.</summary>
         public bool IsBorn => _born;
 
+        /// <summary>True for a colony born inside its cell (a swarm's merge into a Big or Giant colony).</summary>
+        public bool IsInside => _inside;
+
+        /// <summary>True once a Kaiju born of a merge has started to leave its cell.</summary>
+        public bool IsLeaving => _departing;
+
+        /// <summary>
+        /// Before <see cref="Initialize"/>: be the colony a swarm merged into, <paramref name="colony"/> at
+        /// <paramref name="crystals"/>, born where the swarm met. A Big or Giant colony then circles inside its cell
+        /// through there; a Kaiju circles out of it and leaves.
+        /// </summary>
+        public void Prepare(int colony, int crystals, Vector3 metAt)
+        {
+            _givenColony = colony;
+            _givenCrystals = crystals;
+            _metAt = metAt;
+        }
+
+        /// <summary>The crystal (token) of each live member, added to <paramref name="counts"/>.</summary>
+        public void CountTokens(int[] counts)
+        {
+            for (int i = 0; i < _slots.Count; i++)
+                if (_slots[i].Token >= 0) counts[_slots[i].Token]++;
+        }
+
         // A colony is not prey: its members are.
         public override bool Predated(string predatorName, Transform devourTarget) => false;
 
         protected override void ProvisionHeart(Element element)
         {
             _element = element;
+            // with the recipe table every member is its own station's element (and domain): the lineage's roll does not reach it
+            if (_recipes != null) return;
             for (int i = 0; i < _slots.Count; i++)
                 if (_slots[i].Member) _slots[i].Member.ReprovisionHeart(element);
         }
@@ -134,23 +209,45 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            _colony = RandomColony();
+            _recipes = shapes.Recipes;
+            bool merged = _givenColony >= 0 && _givenColony < _lib.Colonies.Length;
+            _colony = merged ? _givenColony : RandomColony();
             if (_colony < 0)
             {
                 CSDebug.LogError($"{nameof(ShapeshifterColony)} on {name}: the library has no colony of tier {tier}.");
                 return;
             }
             var colony = _lib.Colonies[_colony];
-            int lo = Mathf.Clamp(Mathf.Min(bornWithCrystals.x, bornWithCrystals.y), colony.Lo, colony.Hi);
-            int hi = Mathf.Clamp(Mathf.Max(bornWithCrystals.x, bornWithCrystals.y), lo, colony.Hi);
-            int crystals = Random.Range(lo, hi + 1);
+            int crystals;
+            if (merged) crystals = Mathf.Clamp(_givenCrystals, colony.Lo, colony.Hi);
+            else
+            {
+                int lo = Mathf.Clamp(Mathf.Min(bornWithCrystals.x, bornWithCrystals.y), colony.Lo, colony.Hi);
+                int hi = Mathf.Clamp(Mathf.Max(bornWithCrystals.x, bornWithCrystals.y), lo, colony.Hi);
+                crystals = Random.Range(lo, hi + 1);
+            }
 
             Vector3 centre = cell ? cell.transform.position : transform.position;
-            transform.position = centre;
-            _wantRadius = OrbitRadius(colony, crystals);
-            _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, _wantRadius,
-                Random.Range(orbitTiltDegrees.x, orbitTiltDegrees.y) * Mathf.Deg2Rad, Random.Range(0f, Mathf.PI * 2f));
-            _theta = Random.Range(0f, Mathf.PI * 2f);
+            if (merged)
+            {
+                // born where its swarm met, circling the cell's centre through there: a Big or Giant colony inside its
+                // cell, a Kaiju on its way out of it
+                bool kaiju = colony.Tier == (int)ShapeshifterColonyTier.Kaiju;
+                _inside = !kaiju;
+                _orbit = ShapeshifterOrbit.Through(centre.x, centre.y, centre.z, _metAt.x, _metAt.y, _metAt.z);
+                _wantRadius = _orbit.Radius = Mathf.Clamp(_orbit.Radius, InsideLeast(colony, crystals), Mathf.Max(InsideLeast(colony, crystals), insideShare * MembraneRadius));
+                _theta = 0f;
+                if (kaiju) _leaveAt = Time.time + kaijuLingerSeconds;
+                transform.position = _metAt;        // the swarm implodes into it here
+            }
+            else
+            {
+                transform.position = centre;
+                _wantRadius = OrbitRadius(colony, crystals);
+                _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, _wantRadius,
+                    Random.Range(orbitTiltDegrees.x, orbitTiltDegrees.y) * Mathf.Deg2Rad, Random.Range(0f, Mathf.PI * 2f));
+                _theta = Random.Range(0f, Mathf.PI * 2f);
+            }
             if (colony.IsSerpent)
             {
                 _path = new ShapeshifterSerpent { Orbit = _orbit };
@@ -160,7 +257,9 @@ namespace CosmicShore.Gameplay
                 _path.Trace(_sigma, _ahead, _behind);
             }
 
-            if (isActiveAndEnabled) StartCoroutine(Bear(colony.Layout(crystals)));
+            _nextAbsorb = Time.time + absorbSeconds * (1f + Random.value);
+            if (_adopted != null) TakeOver(colony, crystals);
+            else if (isActiveAndEnabled) StartCoroutine(Bear(colony.Layout(crystals)));
         }
 
         int RandomColony()
@@ -185,8 +284,16 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>The least circle a body fits round without meeting its own tail.</summary>
+        float InsideLeast(ShapeshifterLibrary.Colony colony, int crystals)
+        {
+            ShapeshifterColonyPose.Extent(_lib, colony, crystals, out float length, out _, out _);
+            return length / (2f * Mathf.PI * ShapeshifterOrbit.MostOfCircle);
+        }
+
         float OrbitRadius(ShapeshifterLibrary.Colony colony, int crystals)
         {
+            if (_inside) return Mathf.Clamp(_orbit.Radius, InsideLeast(colony, crystals), Mathf.Max(InsideLeast(colony, crystals), insideShare * MembraneRadius));
             ShapeshifterColonyPose.Extent(_lib, colony, crystals, out float length, out float halfWidth, out _);
             if (colony.IsSerpent) halfWidth += colony.ShapeAt(crystals).Ax;   // its S weaves toward the cell (the swell only sways out)
             return ShapeshifterOrbit.RadiusFor(MembraneRadius, orbitClearance, halfWidth, length);
@@ -217,25 +324,34 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < layout.Length; i++)
             {
                 // head first: the body grows back along its own length
-                var station = colony.Records[layout[i]];
-                var slot = new Slot { Record = layout[i], Scale = station.S, FromScale = station.S };
-                Pose(colony, slot, out Vector3 at, out Quaternion facing);
-                var member = Instantiate(memberPrefab, at, facing);
-                member.name = $"{colony.Name} {station.Id}";
-                member.domain = domain;
-                member.Colony = this;
-                member.transform.localScale = Vector3.one * station.S;
-                member.Configure(station.Form, _element);
-                member.Initialize(HostCell);
-                member.ApplyHeartSize();
-                if (HostCell) HostCell.RegisterSpawnedObject(member.gameObject);
-                FaunaNetworkSync.ServerSpawn(member);
-                slot.Member = member;
-                _slots.Add(slot);
+                _slots.Add(BearMember(colony, layout[i]));
                 if ((i + 1) % membersBornAFrame == 0) yield return null;
             }
             _born = true;
             if (_closeRanksOwed) CloseRanks();
+        }
+
+        /// <summary>A new member at a station of the colony it is: its part, and (with the table) its station's crystal.</summary>
+        Slot BearMember(ShapeshifterLibrary.Colony colony, int record)
+        {
+            var station = colony.Records[record];
+            var slot = new Slot { Record = record, Scale = station.S, FromScale = station.S };
+            Pose(colony, slot, out Vector3 at, out Quaternion facing);
+            var member = Instantiate(memberPrefab, at, facing);
+            member.name = $"{colony.Name} {station.Id}";
+            // every member is its station's crystal: its element and its domain (the recipe table); without the table,
+            // the colony's own (one domain, one element)
+            slot.Token = _recipes != null ? _recipes.TokenOfRecord(_colony, record) : -1;
+            member.domain = slot.Token >= 0 ? (Domains)ShapeshifterRecipes.DomainOf(slot.Token) : domain;
+            member.Colony = this;
+            member.transform.localScale = Vector3.one * station.S;
+            member.Configure(station.Form, slot.Token >= 0 ? (Element)ShapeshifterRecipes.ElementOf(slot.Token) : _element);
+            member.Initialize(HostCell);
+            member.ApplyHeartSize();
+            if (HostCell) HostCell.RegisterSpawnedObject(member.gameObject);
+            FaunaNetworkSync.ServerSpawn(member);
+            slot.Member = member;
+            return slot;
         }
 
         /// <summary>Where a slot's member is in the world now: its station under the colony's wave, bent along the circle.</summary>
@@ -265,6 +381,15 @@ namespace CosmicShore.Gameplay
             else _orbit.Place(_theta, p.x, p.y, p.z, out wx, out wy, out wz, out fx, out fy, out fz, out fw);
             at = new Vector3(wx, wy, wz);
             facing = new Quaternion(fx, fy, fz, fw) * q;
+
+            // a member that came from outside the body (taken in, or a mother's cell a daughter took over) swims in
+            float joined = (Time.time - slot.JoinedAt) / closeRanksSeconds;
+            if (joined < 1f)
+            {
+                float e = joined <= 0f ? 0f : joined * joined * (3f - 2f * joined);
+                at = Vector3.Lerp(slot.FromWorld, at, e);
+                facing = Quaternion.Slerp(slot.FromWorldFacing, facing, e);
+            }
         }
 
         void Update()
@@ -279,10 +404,22 @@ namespace CosmicShore.Gameplay
 
             float dt = Time.deltaTime;
             _clock += dt;
-            if (_path != null) SwimThePath(dt);
+            if (_born && !_departing && Time.time >= _leaveAt)
+            {
+                // a Kaiju born of a merge leaves its cell: its circle widens until it is gone
+                _departing = true;
+                _wantRadius = leftAtMembranes * MembraneRadius;
+            }
+            if (_departing && _orbit.Radius >= _wantRadius - 1f)
+            {
+                Depart();
+                return;
+            }
+            float radiusRate = _departing ? leaveRadiusRate : orbitRadiusRate;
+            if (_path != null) SwimThePath(dt, radiusRate);
             else
             {
-                _orbit.Radius = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt);
+                _orbit.Radius = Mathf.MoveTowards(_orbit.Radius, _wantRadius, radiusRate * dt);
                 _theta += swimSpeed / Mathf.Max(1f, _orbit.Radius) * dt;
             }
 
@@ -301,6 +438,22 @@ namespace CosmicShore.Gameplay
                 }
                 slot.Member.SyncBodyPrismsToIndex();
             }
+
+            if (!_born || _departing) return;
+            KeepHeart(colony);
+            if (_recipes == null || !IsSimAuthority) return;
+            if (Time.time >= _nextAbsorb)
+            {
+                _nextAbsorb = Time.time + absorbSeconds;
+                TryAbsorb(colony);
+            }
+            // a colony that buds daughters ripens at its full count, then its wall breaks and it is two
+            if (_recipes.BudsDaughters(_colony) && _slots.Count >= colony.Hi)
+            {
+                if (float.IsPositiveInfinity(_ripeAt)) _ripeAt = Time.time + ripenSeconds;
+                else if (Time.time >= _ripeAt) Bud(colony);
+            }
+            else _ripeAt = float.PositiveInfinity;
         }
 
         /// <summary>
@@ -308,11 +461,11 @@ namespace CosmicShore.Gameplay
         /// is walked so every member finds its place. The circle only ever widens (a body that lost crystals needs no
         /// more room, and a fixed circle keeps the path where it is in space); when it widens the head keeps its angle.
         /// </summary>
-        void SwimThePath(float dt)
+        void SwimThePath(float dt, float radiusRate)
         {
             if (_wantRadius > _orbit.Radius)
             {
-                float r = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt), g = r / _orbit.Radius;
+                float r = Mathf.MoveTowards(_orbit.Radius, _wantRadius, radiusRate * dt), g = r / _orbit.Radius;
                 _sigma *= g;
                 _path.Rescale(g);
                 _orbit.Radius = r;
@@ -346,16 +499,42 @@ namespace CosmicShore.Gameplay
         readonly List<Slot> _loose = new();
 
         /// <summary>
-        /// Take the layout for the crystals the body has now. A member whose station the layout still has keeps it; the
-        /// others take the stations left open, nearest first, change into those stations' parts and swim there. Below
-        /// its bracket the colony is the next one down the ladder, and every member is placed anew.
+        /// Take the layout for the crystals the body has now. With the recipe table (Garrett, 2026-12-13: "splits only
+        /// form into what they can"), the body is the largest count of its own colony whose recipe its members still
+        /// hold; below its bracket, the largest colony its members make (a split, largest first). Without the table, the
+        /// count it has, and below its bracket the smaller colony the ladder names. A member whose station the layout
+        /// still has keeps it; the others take the open stations of their own crystal, nearest first, change into those
+        /// stations' parts and swim there; a member with no station left goes free as a shapeshifter of its crystal.
         /// </summary>
         void CloseRanks()
         {
             _closeRanksOwed = false;
             int crystals = _slots.Count;
-            int now = _lib.ColonyAt(_colony, crystals);
-            if (now < 0) return;                            // the ladder's end: the last members keep their places
+            int now;
+            if (_recipes != null)
+            {
+                System.Array.Clear(s_have, 0, s_have.Length);
+                CountTokens(s_have);
+                now = -1;
+                var own = _lib.Colonies[_colony];
+                for (int c = Mathf.Min(own.Hi, crystals); c >= own.HurtTo; c--)
+                    if (_recipes.Holds(_colony, c, s_have)) { now = _colony; crystals = c; break; }
+                if (now < 0 && !_recipes.Converge(s_have, out now, out crystals))
+                {
+                    // they make no colony at all: every member goes free
+                    for (int i = _slots.Count - 1; i >= 0; i--) GoFree(_slots[i]);
+                    _slots.Clear();
+                    FreeColonyHeart();
+                    StopAllCoroutines();
+                    Destroy(gameObject);
+                    return;
+                }
+            }
+            else
+            {
+                now = _lib.ColonyAt(_colony, crystals);
+                if (now < 0) return;                        // the ladder's end: the last members keep their places
+            }
             var colony = _lib.Colonies[now];
             var layout = colony.Layout(crystals);
             bool same = now == _colony;
@@ -372,16 +551,23 @@ namespace CosmicShore.Gameplay
             }
 
             float t = Time.time;
-            for (int i = 0; i < _loose.Count && _open.Count > 0; i++)
+            for (int i = 0; i < _loose.Count; i++)
             {
                 var slot = _loose[i];
-                int best = 0;
+                int best = -1;
                 float bestSq = float.MaxValue;
                 for (int k = 0; k < _open.Count; k++)
                 {
+                    // with the table a member takes only a station of its own crystal
+                    if (_recipes != null && _recipes.TokenOfRecord(now, _open[k]) != slot.Token) continue;
                     var st = colony.Records[_open[k]];
                     float sq = (new Vector3(st.Px, st.Py, st.Pz) - slot.At).sqrMagnitude;
                     if (sq < bestSq) { bestSq = sq; best = k; }
+                }
+                if (best < 0)
+                {
+                    if (_recipes != null) GoFree(slot);
+                    continue;
                 }
                 slot.FromAt = slot.At;
                 slot.FromFacing = slot.Facing;
@@ -391,6 +577,7 @@ namespace CosmicShore.Gameplay
                 _open.RemoveAt(best);
                 slot.Member.BecomePart(colony.Records[slot.Record].Form);
             }
+            if (_recipes != null) _slots.RemoveAll(sl => sl.Freed);
 
             _colony = now;
             _wantRadius = OrbitRadius(colony, crystals);
@@ -402,6 +589,47 @@ namespace CosmicShore.Gameplay
                 _path.Retarget(shape, colony.IsSerpent ? colony.SwellRise : 0f, colony.IsSerpent ? colony.SwellOut : 0f, _sigma);
                 Reach(colony, crystals);
             }
+        }
+
+        static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens];
+        readonly List<HealthPrism> _given = new();
+
+        /// <summary>
+        /// A member the body has no station for goes free: a free shapeshifter of its crystal (its element's config,
+        /// its domain) is born where it is, from its prisms, and its heart passes into it. When the cell has no room for
+        /// one more (or the configs are missing) the member dies its own way instead, freeing its heart.
+        /// </summary>
+        void GoFree(Slot slot)
+        {
+            slot.Freed = true;
+            var member = slot.Member;
+            if (!member || member.IsDead) return;
+            var host = HostCell;
+            var config = slot.Token >= 0 ? shapes.FreeConfig((Element)ShapeshifterRecipes.ElementOf(slot.Token)) : null;
+            if (host && config && config.FaunaPrefab is ShapeshifterFauna prefab && !host.IsFaunaAtCap(config))
+            {
+                _given.Clear();
+                if (member.GiveUpPrisms(host.transform, _given) > 0)
+                {
+                    var tr = member.transform;
+                    ShapeshifterFauna.BornFrom(prefab, config, host, tr.position, tr.rotation,
+                        (Domains)ShapeshifterRecipes.DomainOf(slot.Token), new List<HealthPrism>(_given), host.transform.position);
+                    member.Depart();
+                    return;
+                }
+            }
+            member.Disband();
+        }
+
+        /// <summary>A Kaiju born of a merge has left its cell: every member goes with it, each with its heart (none drops
+        /// in the cell), and so does the anchor.</summary>
+        void Depart()
+        {
+            for (int i = 0; i < _slots.Count; i++)
+                if (_slots[i].Member) _slots[i].Member.Depart();
+            _slots.Clear();
+            StopAllCoroutines();
+            Destroy(gameObject);
         }
 
         readonly Dictionary<long, float> _pace = new();
@@ -431,8 +659,206 @@ namespace CosmicShore.Gameplay
         /// the anchor is left: remove it. It has no crystal by design.</summary>
         protected override void OnDeath(string killerName = "")
         {
+            FreeColonyHeart();
             StopAllCoroutines();
             Destroy(gameObject);
+        }
+
+        // ── The heart of a Giant and a Kaiju (Garrett, 2026-12-13) ──────────────────────────────────────────────────
+        // "Giant fauna should have an omni crystal as their heart, where a small fauna would have a crystal. the ark is
+        // mimicking giant fauna. kaiju should have a little cell with its own omnicrystal in place of their heartcrystal."
+        // Like the Ark's, the omni rides sealed at the
+        // core while the body lives (no collider: it cannot be taken out of a living body); when the colony dies, or
+        // falls out of its tier, it is freed into the cell as a collectible omni crystal and the little cell's membrane
+        // goes. A Kaiju that leaves its cell takes its little cell with it.
+
+        void KeepHeart(ShapeshifterLibrary.Colony colony)
+        {
+            int want = colony.Tier >= (int)ShapeshifterColonyTier.Giant ? colony.Tier : 0;
+            if (want != _heartTier)
+            {
+                FreeColonyHeart();
+                if (want != 0) GrowHeart(want == (int)ShapeshifterColonyTier.Kaiju);
+                _heartTier = want;
+            }
+            if (!_heart || _slots.Count == 0) return;
+            // at the body's middle: its centre when that is inside the body, else its middle member (a long body)
+            var c = Vector3.zero;
+            for (int i = 0; i < _slots.Count; i++) c += _slots[i].Member.transform.position;
+            c /= _slots.Count;
+            float nearestSq = float.MaxValue;
+            for (int i = 0; i < _slots.Count; i++) nearestSq = Mathf.Min(nearestSq, (_slots[i].Member.transform.position - c).sqrMagnitude);
+            float within = 2f * shapes.SeedCellRadius + 100f;
+            _heart.position = nearestSq <= within * within ? c : _slots[_slots.Count / 2].Member.transform.position;
+        }
+
+        void GrowHeart(bool cell)
+        {
+            var omni = shapes.OmniCrystal;
+            if (!omni) return;
+            _heart = new GameObject(cell ? "Kaiju heart cell" : "Giant omni heart").transform;
+            _heart.SetParent(transform, false);
+            if (cell)
+            {
+                float r = shapes.SeedCellRadius;
+                if (shapes.SeedMembrane) Instantiate(shapes.SeedMembrane, _heart).transform.localScale = Vector3.one * r;
+                if (shapes.SeedNucleus) Instantiate(shapes.SeedNucleus, _heart).transform.localScale = Vector3.one * (0.3f * r);
+            }
+            _omni = Instantiate(omni, _heart);
+            _omni.transform.localPosition = Vector3.zero;
+            _omni.gameObject.SetActive(true);
+            if (_omni.TryGetComponent<SphereCollider>(out var col)) col.enabled = false;      // sealed while the body lives
+        }
+
+        /// <summary>Free the omni crystal into the cell as a collectible and let the little cell's membrane go.</summary>
+        void FreeColonyHeart()
+        {
+            _heartTier = 0;
+            if (!_heart) return;
+            var host = HostCell;
+            if (_omni && host && gameObject.scene.isLoaded)
+            {
+                _omni.transform.SetParent(host.transform, true);
+                _omni.ActivateCrystal();
+            }
+            _omni = null;
+            Destroy(_heart.gameObject);
+            _heart = null;
+        }
+
+        // ── Growing: a colony takes in the free shapeshifter its recipe asks for next ───────────────────────────────
+        // A colony at c crystals whose recipe at c + 1 asks one more crystal of a token takes in a free shapeshifter
+        // whose heart is that token: its heart passes into the new member, its prisms implode into it, and the body
+        // closes ranks at c + 1. This is how forms grow toward Large, Giant and Kaiju once their swarm has merged.
+
+        void TryAbsorb(ShapeshifterLibrary.Colony colony)
+        {
+            int c = _slots.Count;
+            if (c >= colony.Hi || !_recipes.Has(_colony, c) || !_recipes.Has(_colony, c + 1)) return;
+            var now = _recipes.Recipe(_colony, c);
+            var next = _recipes.Recipe(_colony, c + 1);
+            int token = -1;
+            for (int t = 0; t < ShapeshifterRecipes.Tokens && token < 0; t++)
+                if (next[t] > now[t]) token = t;
+            if (token < 0) return;
+            ShapeshifterFauna free = null;
+            float bestSq = absorbReach * absorbReach;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var near = ShapeshifterFauna.NearestFree(_slots[i].Member.transform.position, token, HostCell, out float sq);
+                if (near && sq < bestSq) { bestSq = sq; free = near; }
+            }
+            if (!free) return;
+
+            // the station it takes: the one of its crystal that the body at c + 1 has and this body's members do not hold
+            int record = -1;
+            var layout = colony.Layout(c + 1);
+            for (int i = 0; i < layout.Length && record < 0; i++)
+            {
+                if (_recipes.TokenOfRecord(_colony, layout[i]) != token) continue;
+                int id = colony.Records[layout[i]].Id;
+                bool held = false;
+                for (int k = 0; k < _slots.Count && !held; k++) held = colony.Records[_slots[k].Record].Id == id;
+                if (!held) record = layout[i];
+            }
+            if (record < 0) return;
+
+            var from = free.transform;
+            var slot = BearMember(colony, record);
+            slot.FromWorld = from.position;
+            slot.FromWorldFacing = from.rotation;
+            slot.JoinedAt = Time.time;
+            _slots.Add(slot);
+            // its heart is the new member's (3B: it passes in, none drops); its body implodes into the new member
+            free.PassInto(slot.Member.name, slot.Member.transform);
+            CloseRanks();
+        }
+
+        // ── Budding: a Volvox reproduces like a real Volvox ────────────────────────────────────────────────────────
+        // A real Volvox carries juvenile spheres inside her that are freed when her wall breaks down. Here a colony the
+        // recipe table marks as budding (the Volvox) holds its full count for ripenSeconds, then its wall breaks: its
+        // crystals become two colonies of its kind, each the largest its share of crystals holds (the members on the
+        // side of its second daughter go with her), and any crystal neither has room for goes free. No crystal is made.
+
+        void Bud(ShapeshifterLibrary.Colony colony)
+        {
+            _ripeAt = float.PositiveInfinity;
+            var config = shapes.ColonyConfig;
+            var host = HostCell;
+            if (!host || !config || config.FaunaPrefab is not ShapeshifterColony prefab) return;
+            System.Array.Clear(s_have, 0, s_have.Length);
+            CountTokens(s_have);
+            int n = _slots.Count, first = -1, second = -1;
+            for (int c = n - colony.Lo; c >= colony.Lo && first < 0; c--)
+                if (_recipes.Holds(_colony, c, s_have)) first = c;
+            if (first < 0) return;
+            var share = _recipes.Recipe(_colony, first);
+            for (int t = 0; t < s_have.Length; t++) s_have[t] -= share[t];
+            for (int c = n - first; c >= colony.Lo && second < 0; c--)
+                if (_recipes.Holds(_colony, c, s_have)) second = c;
+            if (second < 0) return;
+
+            // her members: the crystals her recipe asks for, from the side of the body she buds from (its -y half first)
+            var need = (int[])_recipes.Recipe(_colony, second).Clone();
+            _loose.Clear();
+            _loose.AddRange(_slots);
+            _loose.Sort((a, b) => a.At.y.CompareTo(b.At.y));
+            var hers = new List<(ShapeshifterMember, int)>();
+            var meet = Vector3.zero;
+            for (int i = 0; i < _loose.Count; i++)
+            {
+                var slot = _loose[i];
+                if (slot.Token < 0 || need[slot.Token] <= 0) continue;
+                need[slot.Token]--;
+                hers.Add((slot.Member, slot.Token));
+                meet += slot.Member.transform.position;
+                _slots.Remove(slot);
+            }
+            if (hers.Count == 0) return;
+            meet /= hers.Count;
+
+            var born = Instantiate(prefab, meet, transform.rotation);
+            born.domain = domain;
+            born.Prepare(_colony, second, meet);
+            born._adopted = hers;
+            born.Initialize(host);
+            born.AssignLineage(host, config);
+            host.RegisterSpawnedObject(born.gameObject);
+            FaunaNetworkSync.ServerSpawn(born);
+            // the mother keeps the rest: the largest of her kind they hold, and what has no station goes free
+            CloseRanks();
+        }
+
+        /// <summary>A budded daughter takes over the members it was given: each to a station of its own crystal, swimming
+        /// there from where it is.</summary>
+        void TakeOver(ShapeshifterLibrary.Colony colony, int crystals)
+        {
+            var layout = colony.Layout(crystals);
+            _open.Clear();
+            for (int i = 0; i < layout.Length; i++) _open.Add(layout[i]);
+            float t = Time.time;
+            for (int i = 0; i < _adopted.Count; i++)
+            {
+                var (member, token) = _adopted[i];
+                if (!member || member.IsDead) continue;
+                int at = -1;
+                for (int k = 0; k < _open.Count && at < 0; k++)
+                    if (_recipes == null || _recipes.TokenOfRecord(_colony, _open[k]) == token) at = k;
+                if (at < 0) continue;
+                var station = colony.Records[_open[at]];
+                var slot = new Slot
+                {
+                    Member = member, Record = _open[at], Token = token, Scale = station.S, FromScale = station.S,
+                    FromWorld = member.transform.position, FromWorldFacing = member.transform.rotation, JoinedAt = t,
+                };
+                _open.RemoveAt(at);
+                member.Colony = this;
+                member.BecomePart(station.Form);
+                _slots.Add(slot);
+            }
+            _adopted = null;
+            _born = true;
+            if (_slots.Count < crystals) CloseRanks();     // one of hers died on the way: the body closes ranks
         }
     }
 }
