@@ -2,8 +2,9 @@
 """
 Author the UNTESTED LIFEFORMS cell - a freestyle Cell-Selector world that holds one of each of the
 newest, never-played lifeforms in each of its four elements, so a person can meet all of them in one
-place and judge which stay: the twelve alpine flora (author_alpine_flora_assets.py) and twelve grown
-fauna taken to Unity from the Fauna Lab (Tools/Build/fauna_kit/unity_port.py). 24 species, 96 configs.
+place and judge which stay: the twelve alpine flora (author_alpine_flora_assets.py), the two lab flora Garrett
+approved from the triage page (author_lab_flora_assets.py, 2026-12-13) and twelve grown fauna taken to Unity from
+the Fauna Lab (Tools/Build/fauna_kit/unity_port.py). 26 species, 104 configs.
 
 Garrett, 2026-12-09: "make a new cell in the toybox cell spawner that populates the cell with all 24
 of the untested lifeforms ... i will test all 24 lifeforms by selecting that cell in bleeding edge."
@@ -36,6 +37,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import author_alpine_flora_assets as alpine  # noqa: E402
+import author_lab_flora_assets as lab  # noqa: E402
 import alpine_flora_preview as preview  # noqa: E402
 import author_arboretum_cell as arboretum  # noqa: E402  (shared cell visuals, YAML header, scene patch)
 
@@ -50,7 +52,8 @@ CELL_NAME = "Untested Lifeforms"
 PREFIX = "Untested"
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 
-FLORA = tuple(alpine.SPECIES)
+FLORA = tuple(alpine.SPECIES) + tuple(lab.SPECIES)
+FLORA_TABLE = {**alpine.SPECIES, **lab.SPECIES}
 # Twelve grown creatures with their own four forms, all passing fauna.py check, elements.py --check and the
 # full silhouette (Docs/Studios/FAUNA_LAB.md round 15): the three grazers whose forms were written for this
 # cell, and nine round-14 bodies picked for nine different body plans.
@@ -86,7 +89,8 @@ def guid_for(name):
 def source(kingdom, species, element):
     path = os.path.join(LIFEFORMS, f"{species} {kingdom} {element}.asset")
     if not os.path.exists(path):
-        tool = "author_alpine_flora_assets.py" if kingdom == "Flora" else f"fauna_kit/unity_port.py {species.lower()}"
+        tool = ("author_lab_flora_assets.py" if species in lab.SPECIES else "author_alpine_flora_assets.py") \
+            if kingdom == "Flora" else f"fauna_kit/unity_port.py {species.lower()}"
         raise SystemExit(f"{os.path.relpath(path, REPO)} is missing - run Tools/Build/{tool}")
     return read(path)
 
@@ -132,7 +136,7 @@ def garden():
     rows = []
     contract = alpine.element_contract()
     for species in FLORA:
-        s = alpine.SPECIES[species][1]
+        s = FLORA_TABLE[species][1]
         for e in ELEMENTS:
             c = contract[e]
             leaf = (s["leafSize"][0] * c["leaf"][0] * preview.LEAF_LAW[e],
@@ -166,8 +170,8 @@ def ladder(rows):
 def verify(rows):
     t, L = totals(rows), ladder(rows)
     problems = []
-    if len(FLORA) != 12 or len(FAUNA) != 12:
-        problems.append(f"{len(FLORA)} flora and {len(FAUNA)} fauna species, not the 12 and 12 this cell is for")
+    if len(FLORA) != 14 or len(FAUNA) != 12:
+        problems.append(f"{len(FLORA)} flora and {len(FAUNA)} fauna species, not the 14 and 12 this cell is for")
     if len(set(FLORA) & set(FAUNA)):
         problems.append("a species name is both a flora and a fauna")
     if L["FrenzyExitVolume"] <= t["volume"] or L["FrenzyExit"] <= t["prisms"]:
@@ -228,7 +232,7 @@ def cell_asset(rows):
     m, n, c, mod = arboretum.MEMBRANE, arboretum.NUCLEUS, arboretum.CYTOPLASM, arboretum.MODIFIER
     return arboretum.HEADER % (arboretum.SCRIPT["cell"], name) + (
         f"  CellName: {CELL_NAME}\n"
-        "  Description: Every new lifeform nobody has played yet - twelve alpine flora and twelve\n"
+        "  Description: Every new lifeform nobody has played yet - fourteen flora and twelve\n"
         "    grown creatures, one of each in each element - to meet and judge\n"
         f"  Icon: {{fileID: 21300000, guid: {arboretum.ICON}, type: 3}}\n"
         "  Difficulty: 2\n"
