@@ -26,8 +26,12 @@ namespace CosmicShore.Gameplay
     /// long each change takes) comes from the library, which is generated from the repository's mesh genomes; nothing
     /// about a form is typed here. A change is never interrupted: what happens during one is queued.</para>
     ///
-    /// <para>Not replicated (no fauna species of this kind is): every peer would run its own, so a shapeshifter is for
-    /// worlds one simulation owns.</para>
+    /// <para><b>Networked</b> (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): on the fauna stream, the authority decides
+    /// every drift, step down, step up and convert exactly as alone, and publishes each decision as a form event
+    /// (<see cref="ShapeshifterFormState"/>, <see cref="FaunaExtraChannel.ShapeshifterForm"/>). A puppet applies each
+    /// event through the same change code (<see cref="ApplyChange"/>, <see cref="AddGrownPrism"/>); no timer, rest or meal
+    /// decides a puppet's form (<see cref="ShapeshifterFormReplica.MayDecide"/>). Every peer decodes the same genome
+    /// from the same library, so no vertex crosses the wire.</para>
     /// </summary>
     public class ShapeshifterFauna : LightFauna
     {
@@ -57,8 +61,10 @@ namespace CosmicShore.Gameplay
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
         readonly List<HealthPrism> _freed = new();
+        readonly ShapeshifterFormReplica _replica = new();
+        readonly byte[] _formBytes = new byte[ShapeshifterFormState.Size];
         float _restUntil, _bank;
-        bool _leaving, _built;
+        bool _leaving, _built, _published;
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -170,17 +176,150 @@ namespace CosmicShore.Gameplay
             return Mathf.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
         }
 
+        /// <summary>The authority's decision: the change to <paramref name="to"/>, then its form event.</summary>
         bool Change(int to, float librarySeconds)
         {
+            float seconds = ChangeSeconds(to, librarySeconds);
+            int from = _body.Form;
+            if (!ApplyChange(to, seconds)) return false;
+            _changeSeconds = seconds;
+            Publish(from, to, ShapeshifterNetClock.Now, seconds);
+            return true;
+        }
+
+        /// <summary>
+        /// Start the change to <paramref name="to"/> over <paramref name="seconds"/>: the ONE code path a change takes,
+        /// on the authority (its own decision) and on a puppet (the authority's, from a form event).
+        /// </summary>
+        bool ApplyChange(int to, float seconds)
+        {
             _freed.Clear();
-            if (!_body.Begin(to, ChangeSeconds(to, librarySeconds), _freed)) return false;
+            if (!_body.Begin(to, seconds, _freed)) return false;
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
             // a body's own lines never leave a prism over; the nearest-body fallback can
             for (int i = 0; i < _freed.Count; i++)
                 if (_freed[i] && !_freed[i].destroyed)
                     _freed[i].LeaveAsSkeleton(cell ? cell.transform : null, recycleWhenDestroyed: true);
-            if (_freed.Count > 0) CacheBodyPrisms();
+            // Re-index the body at every change, on every peer: a prism loss names an index of the body as the last
+            // form event left it (the stream's PrismLoss, guarded by AcceptsReplicatedPrismLoss).
+            CacheBodyPrisms();
             return true;
+        }
+
+        // ── The form on the stream (ECOLOGY_SYNC_PLAN S4; Docs/ECOSYSTEM_NETWORK_SYNC.md §3.7) ──────────────────────
+
+        /// <summary>The authority's form event (sends nothing when this shapeshifter is not streamed).</summary>
+        void Publish(int from, int to, float startTime, float seconds)
+        {
+            if (!_replica.MayDecide) return;
+            // the live prisms of the body for this form: a puppet grows to it, and a loss indexed past it is dropped
+            var state = _replica.Decide(from, to, _body.PrismCount, startTime, seconds);
+            state.Write(_formBytes);
+            _published |= PublishExtraState(FaunaExtraChannel.ShapeshifterForm, _formBytes);
+        }
+
+        /// <summary>The authority's first event, once the stream holds it (it is put on the stream after its birth).</summary>
+        void PublishCurrent()
+        {
+            if (_body.Changing)
+                Publish(_body.Form, _body.Target, ShapeshifterNetClock.Now - _body.Progress * _changeSeconds, _changeSeconds);
+            else
+                Publish(_body.Form, _body.Form, ShapeshifterNetClock.Now, 0f);
+        }
+
+        float _changeSeconds;
+
+        protected override void OnEnteredPuppetMode()
+        {
+            base.OnEnteredPuppetMode();
+            _replica.EnterPuppet();
+        }
+
+        protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
+        {
+            if (channel != FaunaExtraChannel.ShapeshifterForm)
+            {
+                base.OnReplicatedExtraState(channel, payload);
+                return;
+            }
+            if (_body == null || _leaving || !ShapeshifterFormState.TryRead(payload, out var state)) return;
+            Settle(_replica.Receive(state, _body.Changing, _body.Form), state);
+        }
+
+        /// <summary>A puppet carries out what the form event says (<see cref="ShapeshifterFormReplica"/> decided which).</summary>
+        void Settle(ShapeshifterFormAction action, in ShapeshifterFormState state)
+        {
+            if (!IsValidForm(state.Form) || !IsValidForm(state.Target)) return;
+            switch (action)
+            {
+                case ShapeshifterFormAction.Reseat:
+                    Reseat(state.Form, state.Prisms);
+                    if (state.IsChanging) JoinChange(state);
+                    break;
+                case ShapeshifterFormAction.Rest:
+                    MatchPrismCount(state.Prisms);
+                    CacheBodyPrisms();
+                    break;
+                case ShapeshifterFormAction.Begin:
+                    MatchPrismCount(state.Prisms);
+                    JoinChange(state);
+                    break;
+            }
+        }
+
+        bool IsValidForm(int form) => _lib != null && form >= 0 && form < _lib.Forms.Length;
+
+        /// <summary>Start the event's change, as far along its turning line as the host is now.</summary>
+        void JoinChange(in ShapeshifterFormState state)
+        {
+            float progress = state.ProgressAt(ShapeshifterNetClock.Now);
+            if (!ApplyChange(state.Target, state.Seconds)) return;
+            _changeSeconds = state.Seconds;
+            if (progress > 0f) _body.Advance(progress);
+        }
+
+        /// <summary>
+        /// Grow prisms at the heart until the body has <paramref name="prisms"/> (the host stepped up: its new prism was
+        /// born at the heart before the change began). A puppet never sheds one here: a prism the host lost reached it
+        /// as a PrismLoss, and the change's own seat assignment frees any the new form has no place for.
+        /// </summary>
+        void MatchPrismCount(int prisms)
+        {
+            int want = Mathf.Clamp(prisms, 0, 20);
+            bool grew = false;
+            while (_body.PrismCount < want) { AddGrownPrism(); grew = true; }
+            if (grew) ArmourBody();
+        }
+
+        /// <summary>
+        /// Become <paramref name="form"/> at rest with <paramref name="prisms"/> prisms, at once. Only for a puppet's
+        /// FIRST event (it is born on the frame its event arrives, or one frame before it: the body it rolled for itself
+        /// is replaced before it is seen) or a body that no longer matches the host's. Surplus prisms are removed
+        /// outright: they were never the host's.
+        /// </summary>
+        void Reseat(int form, int prisms)
+        {
+            int want = Mathf.Clamp(prisms, 1, 20);
+            while (_body.PrismCount > want)
+            {
+                var hp = _body.PrismAt(_body.PrismCount - 1);
+                _body.Remove(hp);
+                if (hp) Destroy(hp.gameObject);
+            }
+            while (_body.PrismCount < want) AddGrownPrism();
+            _body.Rest(form);
+            _body.SeatAtRest();
+            for (int i = 0; i < _body.PrismCount; i++) Size(i);
+            CacheBodyPrisms();
+            ArmourBody();
+            ApplyElementScale();
+        }
+
+        /// <summary>A loss aimed at an older body (an index past the last form event's prisms) is dropped (S2's warning).</summary>
+        public override void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
+        {
+            if (!_replica.AcceptsPrismLoss(prismIndex)) return;
+            base.ApplyReplicatedBodyPrismLoss(prismIndex, killerName);
         }
 
         /// <summary>The seconds the library gives the line from the body's form to <paramref name="to"/>, or 0 when it
@@ -220,13 +359,23 @@ namespace CosmicShore.Gameplay
         {
             if (_body == null || _leaving) return;
             ApplyElementScale();
+            if (_replica.MayDecide && !_published && Stream) PublishCurrent();
             if (_body.Changing)
             {
                 if (_body.Tick(Time.deltaTime))
+                {
                     _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
+                    // a puppet: the event that came during the change is applied now (a change is never interrupted)
+                    if (!_replica.MayDecide)
+                    {
+                        var action = _replica.TakePending(_body.Form, out var pending);
+                        if (action != ShapeshifterFormAction.Ignore) Settle(action, pending);
+                    }
+                }
                 return;
             }
-            if (!IsSimAuthority) return;
+            // A puppet decides nothing: no rest timer, no meal and no prism count moves its form. The host's events do.
+            if (!IsSimAuthority || !_replica.MayDecide) return;
 
             // At rest. What happened during the last change comes first: the body must match its prism count.
             int live = _body.PrismCount;
@@ -266,18 +415,25 @@ namespace CosmicShore.Gameplay
 
         void Grow(int up)
         {
-            // born at the heart, from nothing (continuity: it grows in, it does not pop), then rides to its seat
-            var hp = _body.AddPrism(crystal ? body.transform.InverseTransformPoint(crystal.transform.position) : Vector3.zero);
-            hp.ChangeTeam(domain);
-            hp.Initialize("FaunaPrefab");
-            CacheBodyPrisms();
+            AddGrownPrism();
             Change(up, LineSeconds(up));
             ArmourBody();       // the element's law reaches the new prism (Mass shielded, Charge dangerous)
         }
 
+        /// <summary>A new prism, born at the heart from nothing (continuity: it grows in, it does not pop); the next
+        /// change carries it to its seat. The host's step up, and a puppet's copy of it.</summary>
+        void AddGrownPrism()
+        {
+            var hp = _body.AddPrism(crystal ? body.transform.InverseTransformPoint(crystal.transform.position) : Vector3.zero);
+            hp.ChangeTeam(domain);
+            hp.Initialize("FaunaPrefab");
+            CacheBodyPrisms();
+        }
+
         protected override void OnFed(float volume)
         {
-            if (_leaving) return;
+            // a puppet still grazes its own peer's mass (the movers contract), but its meals decide nothing: the host's do
+            if (_leaving || !_replica.MayDecide) return;
             // no more than a full ladder's worth is ever banked
             _bank = Mathf.Min(_bank + Mathf.Max(0f, volume), growthVolume * 20f);
         }
