@@ -204,6 +204,10 @@ namespace CosmicShore.Gameplay
         public abstract void Plant();
         public virtual bool TryPreviewGrowth(int budget, int seed, List<SpawnPoint> into) => false;
         protected bool TryGetPlantPositionOverride(out Vector3 position) { position = default; return false; }
+        // The replicated planting facts (Flora.cs, Docs/ECOSYSTEM_NETWORK_SYNC.md §4): no harness plant is a replicated copy.
+        protected bool TryGetPlantRotationOverride(out Quaternion rotation) { rotation = default; return false; }
+        public bool IsOffspring { get; private set; }
+        protected virtual void OnReplicatedOffspring() { }
         protected Vector3 ResolveDispersalPoint(float legacyRadius) => default;
         protected virtual bool PrismSizeFixedByGrowthRule => false;
         protected virtual int PrismBudget => 0;

@@ -40,7 +40,7 @@ namespace UnityEngine
         public static float Dot(Vector3 a, Vector3 b) => 0;
     }
     public struct Vector4 { public float x, y, z, w; }
-    public struct Quaternion { public static Quaternion LookRotation(Vector3 f) => default; public static Quaternion LookRotation(Vector3 f, Vector3 u) => default; }
+    public struct Quaternion { public static Quaternion LookRotation(Vector3 f) => default; public static Quaternion LookRotation(Vector3 f, Vector3 u) => default; public static Vector3 operator *(Quaternion q, Vector3 v) => v; }
     public static class Mathf { public const float PI = 3.14159265f; public static float Max(float a, float b) => a; public static int Max(int a, int b) => a; public static float Abs(float a) => a; public static float Sqrt(float a) => a; public static float Cos(float a) => a; public static float Sin(float a) => a; public static float Tan(float a) => a; }
     public static class Random { public static Vector3 insideUnitSphere; public static float Range(float a, float b) => a; }
     public static class Time { public static float time, deltaTime; public static int frameCount; }
@@ -190,6 +190,10 @@ namespace CosmicShore.Gameplay
         public abstract void Grow();
         public abstract void Plant();
         protected bool TryGetPlantPositionOverride(out Vector3 position) { position = default; return false; }   // :119
+        // The replicated planting facts (Flora.cs, Docs/ECOSYSTEM_NETWORK_SYNC.md §4): no harness plant is a replicated copy.
+        protected bool TryGetPlantRotationOverride(out Quaternion rotation) { rotation = default; return false; }
+        public bool IsOffspring { get; private set; }
+        protected virtual void OnReplicatedOffspring() { }
         protected virtual bool PrismSizeFixedByGrowthRule => false;                                               // :386
         public override void AddHealthBlock(HealthPrism healthPrism) { }                                           // :388
         protected virtual int PrismBudget => 0;                                                                   // :479
