@@ -34,9 +34,12 @@ namespace CosmicShore.Tests
         public void WeeklyChallenge_EveryCard_ShowsLaunchesAndSeatsTheChallengesTerms()
         {
             var failures = new List<string>();
+            int n = 0;
             foreach (var card in AllCards())
             {
                 _rig.ForgetLaunches();
+                // Every other card with a new player's ceiling: the challenge keeps its pinned level regardless.
+                if (n++ % 2 == 0) _rig.SetUnlockCeiling(card.Mode, _rig.NewPlayerCeiling);
                 var failure = WeeklyChallenge(card, card.MaxIntensity, Domains.Ruby, null);
                 if (failure == null && _rig.TakeErrors() is { Count: > 0 } errors) failure = "logged an error: " + errors[0];
                 if (failure != null) failures.Add($"{card.name} [weekly challenge I{card.MaxIntensity} Ruby] {failure}");
@@ -47,7 +50,7 @@ namespace CosmicShore.Tests
             // Negative control: a challenge whose pinned intensity is changed behind the panel is caught.
             var slingshot = Card(_rig.ArcadeGames, GameModes.Slingshot);
             LogAssert.ignoreFailingMessages = true;
-            StringAssert.Contains("SHOWN -> LAUNCHED intensity: 4 -> 1",
+            Caught("SHOWN -> LAUNCHED intensity: 4 -> 1",
                                   WeeklyChallenge(slingshot, 4, Domains.Ruby, () => _rig.Config.Intensity = 1));
         }
 
@@ -175,7 +178,7 @@ namespace CosmicShore.Tests
 
             // Negative control: a round launched with an AI moved off its dealt domain is caught.
             LogAssert.ignoreFailingMessages = true;
-            StringAssert.Contains("ai[0].domain", MaelstromTournament(card, 1, round =>
+            Caught("ai[0].domain", MaelstromTournament(card, 1, round =>
             {
                 var seat = _rig.Maelstrom.MaelstromAISeats[0];
                 seat.Domain = seat.Domain == Domains.Jade ? Domains.Ruby : Domains.Jade;
@@ -334,7 +337,7 @@ namespace CosmicShore.Tests
             LogAssert.ignoreFailingMessages = true;
 
             _rig.Open(card);
-            StringAssert.Contains("MATCH -> NEXT RUNG ai[0].domain", StartAndCheck(card, null, null, null, seated =>
+            Caught("MATCH -> NEXT RUNG ai[0].domain", StartAndCheck(card, null, null, null, seated =>
             {
                 var other = With(seated, seated.domainCount);
                 other.ai = new List<ArcadeLaunchTerms.Ai> { new() { ordinal = 0, domain = Domains.Gold, level = seated.ai[0].level } };
@@ -345,7 +348,7 @@ namespace CosmicShore.Tests
             // And a crossing that launched at another intensity than the one its line names.
             _rig.Open(card);
             _rig.PressIntensity(4);
-            StringAssert.Contains("CROSSING intensity", StartAndCheck(card, null, null, null, seated =>
+            Caught("CROSSING intensity", StartAndCheck(card, null, null, null, seated =>
             {
                 _rig.BreathLaunch(arena, 3);
                 _rig.LoadGameScene();

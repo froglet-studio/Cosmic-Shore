@@ -121,6 +121,7 @@ namespace CosmicShore.Tests
         public void Dispose()
         {
             Application.logMessageReceived -= OnLog;
+            if (Progression) DeveloperUnlockGate.AllUnlocked = _developerUnlock;
             if (_network && _network.IsListening) _network.Shutdown();
             foreach (var o in _owned) if (o) Object.Destroy(o);
             GameData.ResetAllData();
@@ -222,6 +223,24 @@ namespace CosmicShore.Tests
             Modal.gameObject.SetActive(true);
         }
 
+        /// <summary>
+        /// The menu writes the shared fields on its own schedule, also while a card is open: its seed
+        /// (<c>MainMenuController.ConfigureMenuGameData</c>: intensity, hull, the host's own hull, the arena flags)
+        /// and the seat count the reset paths write (1). Nothing of it may reach the launch: Start writes what the
+        /// panel shows.
+        /// </summary>
+        public void MenuSeedsWhileCardOpen()
+        {
+            GameData.selectedVesselClass.Value = MenuVesselClass;
+            GameData.SelectedIntensity.Value = MenuIntensity;
+            GameData.SelectedPlayerCount.Value = 1;
+            GameData.PublishStartingElements(null);
+            GameData.IsArenaMatch = false;
+            GameData.OpponentAIVesselClass = VesselClassType.Random;
+            Humans[0].NetDefaultVesselType.Value = MenuVesselClass;
+            Frame();
+        }
+
         /// <summary>The scene load between Start and the match's spawn (<c>SceneLoader</c>: the runtime reset).</summary>
         public void LoadGameScene()
         {
@@ -305,6 +324,61 @@ namespace CosmicShore.Tests
                 return !button.IsLocked;
             }
             return false;
+        }
+
+        // ── What the player has unlocked ────────────────────────────────────
+
+        /// <summary>The real progression service once <see cref="StandProgression"/> ran; null means the rig's
+        /// first state, where no service exists and the panel treats every level as unlocked.</summary>
+        public GameModeProgressionService Progression { get; private set; }
+        bool _developerUnlock;
+
+        /// <summary>
+        /// Stand the game's own <see cref="GameModeProgressionService"/> (the panel asks it which levels are
+        /// unlocked), with every listed mode unlocked to the top. Its cloud data service is an empty object: the rig
+        /// has no backend, and the unlock state is set through the service's own debug setters.
+        /// </summary>
+        public void StandProgression()
+        {
+            if (Progression) return;
+            // The master developer unlock opens every level on a development machine; a player does not have it.
+            _developerUnlock = DeveloperUnlockGate.AllUnlocked;
+            DeveloperUnlockGate.AllUnlocked = false;
+            var go = Own(new GameObject("GameModeProgressionService"));
+            go.SetActive(false);
+            Progression = go.AddComponent<GameModeProgressionService>();
+            Set(Progression, "progressionConfig", Load<ScriptableObject>("Assets/_SO_Assets/GameModeQuest/ProgressionConfig.asset"));
+            Set(Progression, "_ugsDataService",
+                System.Runtime.Serialization.FormatterServices.GetUninitializedObject(Field(Progression, "_ugsDataService").FieldType));
+            go.SetActive(true);
+            foreach (var list in new[] { ArcadeGames, ArenaGames })
+                foreach (var card in list.Games)
+                    if (card) SetUnlockCeiling(card.Mode, 4);
+            Frame();
+        }
+
+        /// <summary>The level a new player has unlocked on a mode they have (the shipped progression config's
+        /// DefaultMaxIntensity: 3).</summary>
+        public int NewPlayerCeiling => Progression.Config.DefaultMaxIntensity;
+
+        /// <summary>The highest level of <paramref name="mode"/> the player has unlocked, from
+        /// <see cref="NewPlayerCeiling"/> to 4; 0 for a mode they have not unlocked at all.</summary>
+        public void SetUnlockCeiling(GameModes mode, int ceiling)
+        {
+            Progression.DebugSetModeUnlocked(mode, ceiling > 0);
+            if (ceiling > 0) Progression.DebugSetMaxIntensity(mode, ceiling);
+        }
+
+        /// <summary>The highest level the open panel may light for <paramref name="card"/>.</summary>
+        public int UnlockCeiling(SO_ArcadeGame card) =>
+            Progression ? Progression.GetMaxUnlockedIntensity(card.Mode) : card.MaxIntensity;
+
+        /// <summary>Light a button on the intensity row as a redraw would, without the press that writes the card
+        /// (a negative control's break).</summary>
+        public void LightIntensityButtonOnly(int level)
+        {
+            foreach (var button in Panel.IntensityButtons)
+                if (button) button.SetSelected(button.Intensity == level);
         }
 
         // ── The other ways into a match ─────────────────────────────────────
