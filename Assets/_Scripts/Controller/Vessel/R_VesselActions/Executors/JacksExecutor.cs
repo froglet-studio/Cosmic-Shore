@@ -1225,7 +1225,7 @@ namespace CosmicShore.Gameplay
             var cell = NearestCell(JacksCentre);
             if (!cell) return;
             var cfg = FloorSpecies(cell);
-            if (!cfg || (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority)) return;
+            if (!cfg || FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority, cell.IsSatellite, FaunaPopulationSync.Streams(cell))) return;
             int i = _herd.Count;
             float th = i * 2.39996323f, rad = Ring * 0.6f * Mathf.Sqrt((i + 1f) / Mathf.Max(1f, config.MinHerd));
             Vector3 at = OnPlane(JacksCentre - _f * Ring + (_r * Mathf.Cos(th) + _f * Mathf.Sin(th)) * rad);

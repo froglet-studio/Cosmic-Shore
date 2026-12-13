@@ -308,3 +308,55 @@ nothing was played or MPPM'd.
   - the interpolation delay against a real link's jitter;
   - a late joiner's first frames;
   - whether `Cell.IsPostInitialized` is true on a guest in every minigame (the subscribe waits on it).
+
+### S5, the virtual-body fauna and toy-released life (`claude/ecosync-s5-virtual-fauna`, 2026-12-13)
+
+**What landed** (design: `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.8 virtual bodies, §3.9 toys; protocol **54**, history
+entry written):
+- **The swarm and the NCA creature ride the stream** (`FaunaNetworkSync.StreamFlies`, widened in its own
+  `StreamFliesVirtualBody` helper so S4's line is untouched). Opted in, generators included: the Swarm cell's three
+  swarms, the 13 Spawn Matrix bench swarms (cloned from them by `author_spawn_matrix_roster.py`), the NCA lizard.
+  - A swarm's ANCHOR is a stream creature; its census (`VirtualBodyCensus`, 13 B) rides channel 18 on change, at most
+    2 Hz. A puppet seeds the host's count, swims to the streamed anchor, grazes without banking, sheds through the
+    ordinary victim path while it holds more and is funded to lay while it holds fewer. Members are each peer's own
+    motion (the flora rule applied to a population); no member is dropped (LOCKED rule).
+  - An NCA creature's pose is streamed; its open wounds (`NcaScarSet`, 4 + 7 B a wound) and the network's age ride
+    channel 18. A puppet holds exactly the host's wounds; a late joiner pre-grows to the host's age.
+  - A guest's kill (swarm) or bite (NCA) is reported to the host: `FaunaStreamRequest.VirtualLoss` (3). The swarm
+    host sheds its nearest member of that element without credit (the guest's own kill credited once); the NCA host
+    takes the bite with the killer's name.
+  - `SwarmTadpoleFauna` is the swarm's body (proxies, never streamed). Channel 17 is not used by S5.
+- **Kept local, written down with what it would take** (§3.8): `BuilderColonyFauna` (its body is each peer's own
+  stolen prisms, which have no network identity), `SubstrateFauna` + `SubstrateAgentFauna` (one cell-wide core that
+  decides in-core predation; needs a "follow" mode), `BoidManager` / `LightFaunaManager` (no multiplayer consumer,
+  members have no config), Tandava's two directed swarms (a per-peer director).
+- **Toy-released life through the host**: `FaunaStreamRequest.ToyRelease` (4), `EcologyToyRelay`. A guest's Spawn
+  Matrix press runs the host's Spawn Matrix population release (`IEcologyPopulationRelease`) in the guest's colour; a
+  guest's conveyor scene asks for each creature (at its point) and plant. The Spawn Matrix lineage clone is named on
+  the wire by its authored config (`EcologySpeciesCatalog.RegisterLineageClone`). The guest-asks rule mirrors the
+  spawner's client gate (a test holds it).
+- **Flora outside a profile**: `FloraNetworkSync.TryCatalogIndex` / `CatalogConfigAt` filled; a serialized `catalog`
+  field wired on all 90 cells that carry the component (89 scenes + Menu_Main), falling back to the cell stream's
+  catalog. Generators adopt committed scenes, so no generator change was needed. No slot change.
+- **The four client gates S2 named** now use `ComputeClientSkipsSeeding(..., FaunaPopulationSync.Streams(cell))`
+  (fauna) and `FloraNetworkSync.CanReplicate` (the Angler's flora seeds). Approvals queued for Garrett.
+- Files touched outside S5's own: `FaunaStreamWire.cs` (two enum members, a doc line), `FaunaPopulationSync.cs`
+  (`partial`, one `default:` case; S5's code is in `FaunaPopulationSync.S5.cs`), `EcologySpeciesCatalog.cs` (the
+  clone alias), `NcaVoxelCore.cs` (`ReplaceScars`), `FaunaNetworkSync.cs` (StreamFlies).
+
+**Untested.** No editor here: not compiled in Unity, `VirtualBodyWireTests` (16) compiled but not run, nothing played.
+Proven headless: `unity_refcompile` player and editor (0 errors in project code), the catalog, NCA, roster and flora
+sync generator checks, `check_console_logging`, `check_using_directives`, `check_network_prefab_hashes`;
+`check_agent_first` reports exactly the base's findings. `author_swarm_fauna.py --check` fails on four
+`Swarm*FaunaConfig.asset` files on the base too (not the flipped configs). `ship/gates.sh` fails on the five base gates (doc_summaries, card_short_lines, colour_trace SwarmFauna, colour_grade, pilot portrait drift) plus two not S5's: `author_shapeshifter_cell.py --check` (S4's, S2's hand-off) and `generated_assets` (the Skim Race shark config no profile lists). MPPM steps: the S5 entry in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` (a swarm cell with a guest, the Spawn Matrix by host and by guest, the
+conveyor on a guest, a late joiner).
+
+**What the next slices need.**
+- **S4**: `StreamFlies` now ends in `|| StreamFliesVirtualBody(prefab)`; widen it for the shapeshifter on the
+  `prefab is not ShapeshifterFauna` clause. Channel 17 is all yours. On the protocol merge keep the higher number
+  (54) and both history entries.
+- **S6**: a swarm whose host goes extinct removes its anchor after `ExtinctLingerSeconds`; a guest that still holds
+  members then loses them without a wither (the census normally drains them first). If MPPM shows it, delay the
+  Remove of a virtual-body anchor until its census is empty on every guest.
+- **Builders / substrate** (whoever takes them): §3.8's "what it would take" is the brief.

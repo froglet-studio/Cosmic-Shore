@@ -105,13 +105,21 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The creature classes the stream flies today: a <see cref="LightFauna"/> (the grown bodies included) and a
         /// <see cref="Boid"/> (the bee included), whose body is its prefab's own hierarchy and whose pose is one
-        /// transform. Not yet: a shapeshifter (its FORM must ride the stream first, S4), a colony (its TOPOLOGY, S4/S5)
-        /// and the virtual-body fauna (S5). An opt-in on any other class is a DEAD opt-in - the client would skip
-        /// seeding a species its puppets cannot show - and the Audit Stray Network Objects tool reports it as an error.
-        /// A slice that teaches the stream a new class widens this, in the same commit as its opt-ins.
+        /// transform; and (S5) the two virtual bodies that carry their body state on channel 18 - a
+        /// <see cref="SwarmFauna"/> (its anchor + its census) and an <see cref="NcaCreatureFauna"/> (its pose + its
+        /// wounds). Not yet: a shapeshifter (its FORM must ride the stream first, S4), a colony (its TOPOLOGY, S4), a
+        /// builder colony and a substrate population (kept local, Docs/ECOSYSTEM_NETWORK_SYNC.md §3.8 says why). An
+        /// opt-in on any other class is a DEAD opt-in - the client would skip seeding a species its puppets cannot show -
+        /// and the Audit Stray Network Objects tool reports it as an error. A slice that teaches the stream a new class
+        /// widens this, in the same commit as its opt-ins.
         /// </summary>
         public static bool StreamFlies(Fauna prefab) =>
-            prefab && prefab is not ShapeshifterFauna && (prefab is LightFauna || prefab is Boid);
+            prefab && prefab is not ShapeshifterFauna &&
+            (prefab is LightFauna || prefab is Boid || StreamFliesVirtualBody(prefab));
+
+        /// <summary>S5: the virtual-body classes the stream flies (kept apart so S4's widening and this one never touch
+        /// the same line).</summary>
+        static bool StreamFliesVirtualBody(Fauna prefab) => prefab is SwarmFauna || prefab is NcaCreatureFauna;
 
         // ------------------------------------------------------------------
         //  The leash's mark on the wire (FaunaExtraChannel.LeashMark)
