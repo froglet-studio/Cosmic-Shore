@@ -28,6 +28,60 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
+        /// A weekly challenge pins the pilot's domain, and a pinned domain other than Jade has to be REQUESTED, not
+        /// just shown selected: the tiles and the lineup reflect <c>Player.NetDomain</c>, and lighting one without
+        /// the server round trip is the "UI claims a domain the server never got" case
+        /// <see cref="HandleDomainSelected"/> refuses to create.
+        /// <para>Asked for AFTER the card's commit. It was asked for in <see cref="InitializeDomainSelection"/>,
+        /// before the commit, and the commit puts every human back on Jade: a challenge on Ruby lit the Ruby tile,
+        /// kept the pilot on Jade and was flown on Jade, on every card (found by ArcadeLaunchFidelityMatrixTests,
+        /// WeeklyChallenge_EveryCard_ShowsLaunchesAndSeatsTheChallengesTerms).</para>
+        /// </summary>
+        void RequestChallengeDomain()
+        {
+            if (!_weeklyChallengeLocked || _weeklyChallengeDomain == Domains.Jade) return;
+
+            var player = ResolveLocalOwnedPlayer();
+            if (player != null) player.RequestSetDomain_ServerRpc(_weeklyChallengeDomain);
+            else
+                CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{_weeklyChallengeDomain}' DROPPED " +
+                                 "- no owned local Player resolved. The run would be flown on " +
+                                 "whatever domain the player already had.");
+        }
+
+        /// <summary>Per frame, while an arena card is open, on every machine: the hulls the panel shows are the
+        /// hulls held now.</summary>
+        void KeepShownHullsTrue()
+        {
+            ReleaseAiHullsPilotsClaimed();
+            RedrawLineupWhenAPilotsHullChanged();
+        }
+
+        // The pilots' hulls the lineup was last drawn with (each pilot's claim and own hull, in roster order).
+        int _shownPilotHulls;
+
+        /// <summary>
+        /// Another pilot's hull lands on this machine as replicated state (their claim, their own hull) and nothing
+        /// that redraws the lineup hears it, so the lineup kept the hull they had when it was last drawn: a guest who
+        /// pressed SELECT VESSEL after the host stood on the host's panel in their old hull, and flew the new one
+        /// (found by ArcadeLaunchFidelityMatrixTests, every arena card). The lineup is redrawn when any pilot's
+        /// claim or hull differs from what it was drawn with.
+        /// </summary>
+        void RedrawLineupWhenAPilotsHullChanged()
+        {
+            if (gameData == null) return;
+            int hulls = 17;
+            var players = gameData.Players;
+            for (int i = 0; i < players.Count; i++)
+                if (players[i] is Player p && p && p.IsSpawned && !p.NetIsAI.Value)
+                    hulls = unchecked((hulls * 31 + (int)p.ArenaHullClaim) * 31 + (int)p.NetDefaultVesselType.Value);
+            if (hulls == _shownPilotHulls) return;
+
+            _shownPilotHulls = hulls;
+            RefreshSeatLineup();
+        }
+
+        /// <summary>
         /// HOST, while an arena card is open: an AI whose picked hull a pilot has since claimed goes back to no pick,
         /// and its seat shows no hull decided - which is what flies, because the match's spawn seats the humans'
         /// hulls first and deals such an AI another (<c>ServerPlayerVesselInitializerWithAI.SeatAIHull</c>: "already

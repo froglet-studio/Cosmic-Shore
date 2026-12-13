@@ -520,6 +520,7 @@ namespace CosmicShore.UI
             // every human to Jade, spawns the chips and opens the same panel on the clients.
             // Deferring it would leave the domain tiles inert on a panel already showing them.
             CommitConfiguration();
+            RequestChallengeDomain();   // after the commit, which puts every human back on Jade
 
             // AFTER the commit, deliberately: the commit publishes the lobby (so the placements
             // can be broadcast at all - NotifyRosterChanged refuses a closed lobby) and resets
@@ -598,7 +599,7 @@ namespace CosmicShore.UI
         ///
         /// <para>A squad going in wins over that memory (Docs/MENU_REDESIGN_B.md section 96): the squad the player took in
         /// from the Ark (<see cref="SquadLaunchIntent"/>), or, for a guest, their active squad when the party holds one of
-        /// its mates. A squad domain the card's domain count does not reach falls back to Jade, as a remembered one does.
+        /// its mates. A squad domain the card does not seat (TeamsOnCard) falls back to Jade, as a remembered one does.
         /// The player can still press another tile.</para>
         /// </summary>
         void RestoreRememberedDomain()
@@ -606,14 +607,14 @@ namespace CosmicShore.UI
             if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
             if (TryGetSquadDomain(out var squadDomain))
             {
-                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, config.DomainCount);
+                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, TeamsOnCard);
                 if (squad != Domains.Jade) HandleDomainSelected(squad);
                 return;
             }
             if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
             if (!remembered.HasPilotChoice) return;
 
-            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, config.DomainCount);
+            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, TeamsOnCard);
             if (domain == Domains.Jade) return;
 
             HandleDomainSelected(domain);
@@ -1963,7 +1964,7 @@ namespace CosmicShore.UI
         void TickArenaHullClaim()
         {
             if (!ArenaHullsExclusive || !_activePanel || _availableShips.Count == 0) return;
-            ReleaseAiHullsPilotsClaimed();
+            KeepShownHullsTrue();
             var self = LocalOwnedPlayerQuiet();
 
             if (ArenaHullClaimPending)
@@ -2084,20 +2085,6 @@ namespace CosmicShore.UI
 
             if (config != null)
                 config.SelectedDomain = domain;
-
-            // A pinned domain other than Jade has to be REQUESTED, not just shown selected: the
-            // tiles reflect Player.NetDomain, and highlighting one without the server round trip
-            // is exactly the "UI claims a domain the server never got" case HandleDomainSelected
-            // refuses to create.
-            if (_weeklyChallengeLocked && domain != Domains.Jade)
-            {
-                var player = ResolveLocalOwnedPlayer();
-                if (player != null) player.RequestSetDomain_ServerRpc(domain);
-                else
-                    CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{domain}' DROPPED " +
-                                   "- no owned local Player resolved. The run would be flown on " +
-                                   "whatever domain the player already had.");
-            }
 
             RefreshTileVisibility();
         }
