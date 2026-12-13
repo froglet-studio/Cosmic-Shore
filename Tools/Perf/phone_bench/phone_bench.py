@@ -359,6 +359,18 @@ def clear_stale_git_lock(wt):
     log(f"  moved a stale git lock aside: {moved}")
 
 
+BUILD_OUT = os.environ.get("PHONE_BENCH_OUT", r"C:\CosmicShoreBuild\out")
+
+
+def drop_symbol_backups():
+    """Unity writes a ~1.6 GB IL2CPP symbols backup beside every APK; bench dev builds never need it, and 14 of them
+    filled C: on night 3 (Garrett OK'd deleting them, 2026-12-13)."""
+    for d in glob.glob(os.path.join(BUILD_OUT, "*_BackUpThisFolder_ButDontShipItWithYourGame")):
+        if os.path.isdir(d):
+            shutil.rmtree(d, ignore_errors=True)
+            log(f"  deleted symbols backup {os.path.basename(d)}")
+
+
 def build(item):
     ps = os.path.join(REPO, ".claude", "skills", "androidbuild", "androidbuild.ps1")
     log(f"build {item['id']}: {item['branch']}")
@@ -366,6 +378,7 @@ def build(item):
     with turn(TURN_OWNER, 90, f"APK build {item['branch']}"):  # ~45-50 min on Gbox
         r = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", ps, "-Branch", item["branch"]],
                            capture_output=True, text=True, timeout=3 * 3600)
+    drop_symbol_backups()
     last = (r.stdout.strip().splitlines() or ["FAIL no output"])[-1]
     log(f"  {last}")
     return find_apk(item) if last.startswith("RESULT") else None
