@@ -173,6 +173,14 @@ namespace CosmicShore.UI
         private RectTransform _scoreboardRect;
         private Sequence _entranceSeq;
         private readonly List<PlayerScoreCard> _spawnedCards = new();
+
+        /// <summary>The pilot rows the board draws now, and its mode line ("Skim Race - Intensity 2"): what the end
+        /// screen tells the player, read back by the arcade fidelity run (ArcadeFidelityProbe). Read-only.</summary>
+        public IReadOnlyList<PlayerScoreCard> ShownCards => _spawnedCards;
+        public string ShownModeLine => modeText ? modeText.text : string.Empty;
+        public string ModeLineTemplate => modeLine;
+        public string PilotLineTemplate => pilotLine;
+        public string PilotNoVesselLineTemplate => pilotNoVesselLine;
         private readonly List<ScoreboardTeamHeader> _spawnedHeaders = new();
 
         // Mode rule's team-total domain placement for the game just shown (index 0 = 1st);
