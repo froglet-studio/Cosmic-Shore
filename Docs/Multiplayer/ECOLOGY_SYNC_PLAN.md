@@ -215,6 +215,7 @@ The MPPM steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` (Rampage's cactus b
   once they fly on the stream, a puppet bee is not bound to its hive (`BeeFauna.BindHive`) and deposits nothing, so a
   client's comb stays at its seed. That is growth (local by the contract), recorded, not fixed.
 - **Protocol:** S3 took 51. When the slices merge, keep the highest number and every history entry.
+
 ### S2, the fauna stream (`claude/ecosync-s2-fauna-stream`, 2026-12-12)
 
 **What landed** (commits in order: catalog, stream, seam, migration, scene fileID fix, opt-ins, config-swap entry
@@ -238,11 +239,20 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
     `DefaultNetworkPrefabs`. No creature prefab carries a NetworkObject.
   - Fauna's replication code moved to `Fauna.Replication.cs` (partial; Fauna.cs is back under its size baseline).
   - Husks are removed by each peer after its own wither, with no despawn grace.
-- **Opted in:** every `LightFauna` and `Boid` config, 248 in all (76 LightFauna, 128 GrownFauna, 40 Boid,
+- **Opted in:** every `LightFauna` and `Boid` config, 247 in all (75 LightFauna; the orphan Skim Race shark config, which nothing spawns, left off, 128 GrownFauna, 40 Boid,
   4 BeeFauna). The WL, Dogfight and Bee generators now author the opt-in. The audit (Audit Stray Network Objects)
   errors on a dead opt-in: a config missing from the catalog, or a class `StreamFlies` rejects.
-- **Protocol 50**, history entry in `Docs/claude/MULTIPLAYER_AND_SOCIAL.md`. S1 holds 49. On the merge keep 50 and
-  both entries.
+- **Protocol 52** (pre-claimed 50; raised to 52 on merging the integration branch, which holds S1's 49 and S3's 51;
+  S4 moves to 53). The history entry is in `Docs/claude/MULTIPLAYER_AND_SOCIAL.md`.
+- **Merged with the integration branch (S1 + S3), 2026-12-13:**
+  - The stream is wired to S1's seam: `Cell.ConfigChosen` (`IsSwap`) calls `NotifyConfigSwapStarted`, and
+    `Cell.PopulationReady` calls `NotifyPopulationReady`. A client takes births only while
+    `Cell.CanPlaceReplicatedLife`, and subscribes only once it holds.
+  - `FaunaPopulationSync` is on Menu_Main's Cell as a fourth `m_AddedComponents` entry (fileID `186846094014784190`).
+  - The flora client gate in `CellLifeSpawnerBase.SpawnFlora` is now `FloraNetworkSync.CanReplicate`.
+  - S3's two catalog bodies are filled: `FloraNetworkSync.TryCatalogIndex` and `CatalogConfigAt` read the catalog
+    from the Cell's `FaunaPopulationSync.Catalog`. So flora no profile names (the Spawn Matrix, a vessel's planting)
+    now replicate too.
 - **Bandwidth** (measured from the wire structs at the shipped 4 Hz): about **51 B per creature per second**. At
   **Wildlife Liberation's cap of 1,198** that is **61 KB/s per guest**, and the host uploads ~183 KB/s for three
   guests. The levers, if E6 shows it is too much, are in `ECOSYSTEM_NETWORK_SYNC.md` §3.1; never fewer creatures.
@@ -270,7 +280,7 @@ points; design in `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5, §7):
 - A form change rebuilds the body prisms, so a `PrismLoss` index names a prism of the CURRENT form. Carry the
   form's prism count in the form payload, and drop a loss whose index is past it.
 
-**S1, what Menu_Main's Cell needs, and the seam this stream uses:**
+**S1, done on the merge (kept for the record):**
 - Add `FaunaPopulationSync` as a fourth `m_AddedComponents` entry on the Cell instance:
   - the stripped GameObject stub is `&1490282485947835047`, the Cell stub `&3397805542362590645`;
   - fields `cell` (the Cell stub), `catalog` = `{fileID: 11400000, guid: d2b31f49d7077d251814f7542ed8dae9, type: 2}`,
