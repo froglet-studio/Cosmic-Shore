@@ -5,6 +5,7 @@ that join shapeshifters into one.
     python3 Tools/Build/fauna_kit/ladder/recipes.py check            # every colony's recipe against the rules, and the roster's balance
     python3 Tools/Build/fauna_kit/ladder/recipes.py table [--md]     # each colony: tier, element and domain shares at its top count
     python3 Tools/Build/fauna_kit/ladder/recipes.py solve Mass/Jade*3 Time/Blue*2 ...   # what a swarm of those crystals converges to
+    python3 Tools/Build/fauna_kit/ladder/recipes.py sheet <dir>      # the roster drawn by tier: wire = domain, prisms = element
     python3 Tools/Build/fauna_kit/ladder/recipes.py --self-test
 
 Garrett, 2026-12-13 (shapeshifter decision sheet, item 5): "lets have only one form for large, giant, and Kaiju fauna.
@@ -259,6 +260,86 @@ def export():
     return out
 
 
+# ------------------------------------------------------------------ the roster sheet (what Garrett looks at)
+
+DOMAIN_RGB = {"Jade": (0, 190, 120), "Ruby": (235, 40, 95), "Blue": (50, 130, 255), "Gold": (255, 200, 30)}
+ELEMENT_RGB = {"Charge": (255, 255, 255), "Mass": (150, 150, 160), "Space": (190, 150, 255), "Time": (255, 140, 40)}
+
+
+def _tile(g, origin, size, key, c):
+    """Side and above of colony `key` at c: each member's wire in its DOMAIN's colour, its prisms in its ELEMENT's."""
+    m = CO.load_colony(key)
+    sts = m.layout(c)
+    tok = {sid: (e, d) for sid, e, d in tokens(key, c)}
+    W, H = size
+    half = W // 2
+    per = []
+    for st in sts:
+        segs, boxes, hearts = CO._gather([st])
+        per.append((tok[st["id"]], segs, boxes, hearts))
+    allp = [q for _, segs, boxes, hearts in per for a, b, _ in segs for q in (a, b)] + [h for *_, hs in per for h in hs]
+    views = [(2, 1, "side"), (2, 0, "above"), (0, 1, "ahead")]
+    span = lambda a: max(q[a] for q in allp) - min(q[a] for q in allp)
+    views = sorted(views, key=lambda v: -span(v[0]) * span(v[1]))[:2]       # the two views that show the most of it
+    views.sort(key=lambda v: ("side", "above", "ahead").index(v[2]))
+    for vi, (hx, vx, name) in enumerate(views):
+        ox = origin[0] + vi * half
+        lo = [min(q[i] for q in allp) for i in range(3)]
+        hi = [max(q[i] for q in allp) for i in range(3)]
+        sc = 0.86 / max((hi[hx] - lo[hx]) / half, (hi[vx] - lo[vx]) / (H - 40), 1e-9)
+        ch, cv = (hi[hx] + lo[hx]) / 2, (hi[vx] + lo[vx]) / 2
+        px = lambda q: (ox + half / 2 - (q[hx] - ch) * sc, origin[1] + 20 + (H - 40) / 2 - (q[vx] - cv) * sc)
+        for (e, d), segs, boxes, hearts in per:
+            col = DOMAIN_RGB[d]
+            dim = tuple(int(v * 0.45) for v in col)
+            for a, b, mem in segs:
+                g.line([px(a), px(b)], fill=dim if mem else col, width=1)
+        for (e, d), segs, boxes, hearts in per:
+            col = ELEMENT_RGB[e]
+            for cs, kind in boxes:
+                pts = [px(q) for q in cs]
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                g.rectangle([min(xs), min(ys), max(xs) + 1, max(ys) + 1], outline=col)
+        g.text((ox + 6, origin[1] + 4), name, fill=(150, 160, 180))
+    col_ = m.COLONY
+    el, do = shares(recipe(key, c))
+    line = (f"{col_['name']} ({col_['tier']}, {c} crystals)   " + " ".join(f"{e} {round(100 * el[e])}" for e in ELEMENTS if el[e])
+            + "   |   " + " ".join(f"{d} {round(100 * do[d])}" for d in DOMAINS if do[d]))
+    g.text((origin[0] + 6, origin[1] + H - 16), line, fill=(225, 230, 240))
+
+
+def sheet(out_dir, tiers=TIER_ORDER, top=True):
+    from PIL import Image, ImageDraw
+    os.makedirs(out_dir, exist_ok=True)
+    made = []
+    for tier in tiers:
+        keys = sorted(k for k in CO.colony_keys() if getattr(CO.load_colony(k), "RECIPE", None) and bracket(k)[0] == tier)
+        cols, W, H = 2, 1200, 520
+        rows = (len(keys) + cols - 1) // cols
+        img = Image.new("RGB", (cols * W, rows * H + 60), (8, 12, 24))
+        g = ImageDraw.Draw(img)
+        for i, key in enumerate(keys):
+            t, lo, hi, _ = bracket(key)
+            _tile(g, ((i % cols) * W, (i // cols) * H), (W - 8, H - 8), key, hi if top else lo)
+        y = rows * H + 8
+        x = 10
+        g.text((x, y), "wire = domain:", fill=(200, 210, 230))
+        x += 110
+        for d, rgb in DOMAIN_RGB.items():
+            g.rectangle([x, y + 2, x + 14, y + 12], fill=rgb); g.text((x + 18, y), d, fill=rgb); x += 80
+        x += 40
+        g.text((x, y), "prisms = element:", fill=(200, 210, 230))
+        x += 130
+        for e, rgb in ELEMENT_RGB.items():
+            g.rectangle([x, y + 2, x + 14, y + 12], outline=rgb); g.text((x + 18, y), e, fill=rgb); x += 90
+        g.text((10, y + 24), f"{tier} forms at their {'top' if top else 'smallest'} crystal count. Each crystal (member) is one element and one domain; "
+               "a swarm whose crystals hold a form's recipe converges to it and merges.", fill=(160, 170, 190))
+        p = os.path.join(out_dir, f"roster_{tier.lower()}{'' if top else '_floor'}.png")
+        img.save(p)
+        made.append(p)
+    return made
+
+
 def parse_tokens(args):
     have = collections.Counter()
     for a in args:
@@ -313,6 +394,11 @@ def main(argv):
         print(f"{sum(have.values())} crystals converge to: {got[0]} at {got[1]}" if got else "nothing: no form's recipe is a subset")
         if got:
             print("  crystals left over:", dict(have - recipe(*got)))
+        return 0
+    if cmd == "sheet":
+        out = argv[2] if len(argv) > 2 else "/tmp/ladder/roster"
+        for p in sheet(out) + sheet(out, top=False):
+            print(p)
         return 0
     if cmd == "export":
         print(json.dumps(export(), separators=(",", ":"))[:400])
