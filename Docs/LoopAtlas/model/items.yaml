@@ -233,3 +233,21 @@ items:
     by: Garrett
     at: '2026-12-11'
     branch: claude/live-graph-views-47qh
+- id: signoff-offers-done
+  name: A right sign-off offers Done
+  area: tooling
+  is: 'When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed
+    off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md''s build orders
+    as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all
+    merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done
+    decision named after the presser) instead of leaving the steward unable to close it.'
+  in: x
+  prop:
+    s: add
+    note: 'When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed
+      off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md''s build orders
+      as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768),
+      all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes
+      a done decision named after the presser) instead of leaving the steward unable to close it.'
+  src:
+  - atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders

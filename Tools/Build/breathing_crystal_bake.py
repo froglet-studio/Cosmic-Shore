@@ -23,11 +23,16 @@ the hearts are the reservoir. Every pairing is made a whole symmetric set at a t
 
 WHAT STATE A STRUT WEARS
 ------------------------
-The struts are the edges of polyhedral cages. A strut that is an edge of a COMPLETE rhombic
-triacontahedron (60 edges, the most symmetric cage the lattice holds) is DANGEROUS; one that
-is an edge of a complete rhombic icosahedron (40 edges) and of no complete triacontahedron is
-SHIELDED; the rest are bare. As struts move, cages break and others complete, so struts pass
-through all six changes between the three states. A strut takes its new state when it arrives.
+The struts are the edges of polyhedral cages, and each ELEMENT answers to one kind of cage
+(Garrett, 2026-12-12): MASS to the thin rhombohedron (12 edges), CHARGE to the rhombic
+icosahedron (40), SPACE to the rhombic dodecahedron (24), TIME to the rhombic triacontahedron
+(60). A strut that is an edge of a COMPLETE cage of its element's kind is CAGED; the rest are
+bare. What a caged strut wears is the game's choice (Mass and Space shield, Charge and Time
+make danger: BreathingCrystalConfigSO). As struts move, cages break and others complete, so
+struts keep passing between bare and caged. A strut takes its new state when it arrives.
+
+The struts move the same way for every element; only the changes of state differ. So there
+is one table per element, each baked with bake(dict(family=...)).
 
 THE OUTPUT
 ----------
@@ -44,6 +49,7 @@ the bake's numbers and verifies them; it writes nothing. The writer is
 author_breathing_crystal_assets.py.
 """
 
+import itertools
 import math
 import struct
 import sys
@@ -96,8 +102,7 @@ DEFAULTS = dict(
     grow_flux=300.0,    # struts that form per second while the crystal grows, at pace 1
     pair_reach=2.6,     # a leaving strut is paired with an arriving one no farther than this (edge lengths)
     turning=False,      # may a strut turn as it glides? off: one that would is drawn into its heart instead
-    grand=DANGER,       # the state an edge of a complete triacontahedron takes
-    lesser=SHIELD,      # the state an edge of a complete icosahedron takes, where no triacontahedron claims it
+    family="triacontahedron",   # the kind of cage whose complete edges are caged: a key of FAMILIES
 )
 
 
@@ -159,10 +164,31 @@ def zonohedron(axes):
     return list(edges.values())
 
 
-# Kind 0: the rhombic triacontahedron (all six axes; 60 edges). Kinds 1 to 6: the rhombic
-# icosahedron that leaves out one axis (five-fold about it, 40 edges).
-CAGES = [zonohedron([0, 1, 2, 3, 4, 5])] + [zonohedron([a for a in range(6) if a != skip]) for skip in range(6)]
-CAGE_BY_AXIS = [[(kind, o) for kind, edges in enumerate(CAGES) for o, a in edges if a == axis] for axis in range(6)]
+def _volume(triple):
+    a, b, c = (PAR[i] for i in triple)
+    return abs(dot(a, cross(b, c)))
+
+
+# Each kind of cage is the zonohedron spanned by some of the six strut directions, in every
+# orientation the lattice allows. Three directions span a rhombohedron: ten of the twenty are
+# thick and ten thin, told apart by volume.
+_TRIPLES = list(itertools.combinations(range(6), 3))
+_THIN_BELOW = (min(map(_volume, _TRIPLES)) + max(map(_volume, _TRIPLES))) / 2
+FAMILY_AXES = dict(
+    thin=[t for t in _TRIPLES if _volume(t) < _THIN_BELOW],     # 12 edges, ten orientations
+    icosahedron=list(itertools.combinations(range(6), 5)),      # 40 edges, six orientations
+    dodecahedron=list(itertools.combinations(range(6), 4)),     # 24 edges, fifteen orientations
+    triacontahedron=[tuple(range(6))],                          # 60 edges, one orientation
+)
+FAMILIES = {name: [zonohedron(list(axes)) for axes in sets] for name, sets in FAMILY_AXES.items()}
+# The table carries the family's code, so the game can tell which cage a file was baked for.
+FAMILY_CODE = dict(thin=0, icosahedron=1, dodecahedron=2, triacontahedron=3)
+FAMILY_NAMES = dict(thin="thin rhombohedra", icosahedron="icosahedra", dodecahedron="dodecahedra",
+                    triacontahedron="triacontahedra")
+# The cage each element answers to (Garrett, 2026-12-12). The state a caged strut wears is not
+# baked: BreathingCrystalConfigSO names it (Mass and Space shield, Charge and Time make danger).
+ELEMENT_FAMILY = dict(Mass="thin", Charge="icosahedron", Space="dodecahedron", Time="triacontahedron")
+CAGED = 1
 
 
 # ── The symmetries ──────────────────────────────────────────────────────────
@@ -290,7 +316,7 @@ class Edge:
 
 
 class Rec:
-    __slots__ = ("ek", "mk", "axis", "in30", "in20", "shown", "worn", "due")
+    __slots__ = ("ek", "mk", "axis", "caged", "shown", "worn", "due")
 
 
 def bake(params=None):
@@ -405,18 +431,20 @@ def bake(params=None):
         return min(orbit_of(ek, SYMS[sym]["image"])) if sym >= 0 else ek
 
     # ── The logical crystal the events are worked out on ──
-    laid, cage_count, cages, busy, events = {}, {}, [0, 0], {}, []
+    kinds = FAMILIES[B["family"]]
+    by_axis = [[(kind, o) for kind, hull in enumerate(kinds) for o, a in hull if a == axis] for axis in range(6)]
+    laid, cage_count, cages, busy, events = {}, {}, [0], {}, []
     cage_log = []
 
     def state_of(rec):
-        return B["grand"] if rec.in30 > 0 else B["lesser"] if rec.in20 > 0 else NORMAL
+        return CAGED if rec.caged > 0 else NORMAL
 
     def cage_edge(rec, delta, touched):
         """A strut stood up or came down: every cage that could hold it gains or loses an edge."""
-        for kind, o in CAGE_BY_AXIS[rec.axis]:
+        for kind, o in by_axis[rec.axis]:
             base = rec.mk - o
-            key = base * 7 + kind
-            full = len(CAGES[kind])
+            key = base * len(kinds) + kind
+            full = len(kinds[kind])
             had = cage_count.get(key, 0)
             has = had + delta
             if has:
@@ -426,15 +454,12 @@ def bake(params=None):
             completed, broken = has == full, had == full
             if not completed and not broken:
                 continue
-            cages[1 if kind else 0] += 1 if completed else -1
-            for eo, ea in CAGES[kind]:
+            cages[0] += 1 if completed else -1
+            for eo, ea in kinds[kind]:
                 e = laid.get((base + eo) * 6 + ea)
                 if e is None:
                     continue
-                if kind:
-                    e.in20 += 1 if completed else -1
-                else:
-                    e.in30 += 1 if completed else -1
+                e.caged += 1 if completed else -1
                 touched[e.ek] = e
 
     def group(t, sym, moves, appears, sinks, travel, how):
@@ -458,7 +483,7 @@ def bake(params=None):
         def arrive(ek, shown):
             e = edges[ek]
             rec = Rec()
-            rec.ek, rec.mk, rec.axis, rec.in30, rec.in20, rec.shown, rec.worn, rec.due = ek, e.mk, e.axis, 0, 0, shown, shown, []
+            rec.ek, rec.mk, rec.axis, rec.caged, rec.shown, rec.worn, rec.due = ek, e.mk, e.axis, 0, shown, shown, []
             laid[ek] = rec
             cage_edge(rec, 1, touched)
             touched[ek] = rec
@@ -499,7 +524,7 @@ def bake(params=None):
                         rec.worn = x["b"]
                 rec.due = keep + [entry]
             rec.shown = now
-        cage_log.append((t + travel, cages[0], cages[1]))
+        cage_log.append((t + travel, cages[0]))
 
     def sets(leaving, arriving, sym):
         """Pair each leaving strut with a nearby place that has just opened, a whole symmetric set at a
@@ -569,7 +594,7 @@ def bake(params=None):
     growth = [e for e in events if not e.get("dead")]
     growth.sort(key=lambda e: e["t"])
     grown_at = last + B["born"] + 1
-    growth_cages = (cages[0], cages[1])
+    growth_cages = cages[0]
     del events[:]
     check("grown", 0, S0)
     busy.clear()
@@ -684,7 +709,7 @@ def bake(params=None):
 # ── The table the game reads (BreathingCrystalTable.cs is its other half) ──
 #
 # Little-endian, every block padded to four bytes:
-#   "BRXL", u16 version, u16 0
+#   "BRXL", u16 version, u16 family (FAMILY_CODE: the kind of cage this table was baked for)
 #   u32 places, hearts, home, growth events, loop events
 #   f32 period, grown_at, move_time, born, blend_time, reach
 #   3 x f32[3]   the five-, three- and two-fold axes the window slides along (unit, physical space)
@@ -694,18 +719,16 @@ def bake(params=None):
 #   home x u16   the places that hold a strut at rest
 #   growth: f32[] time, u16[] a, u16[] b, u8[] kind      loop: the same
 #   u32 sum of every byte before it
-# Lengths are in lattice edges, the founder at the origin. A STATE event's b is the CAGE CLASS the
-# strut now belongs to (0 none, 1 an icosahedron's edge, 2 a triacontahedron's): which state a
-# class wears is the game's choice (BreathingCrystalConfigSO).
+# Lengths are in lattice edges, the founder at the origin. A STATE event's b says whether the
+# strut is now an edge of a complete cage of the table's family (1) or of none (0): which state
+# a caged strut wears is the game's choice, per element (BreathingCrystalConfigSO).
 
 TABLE_MAGIC = b"BRXL"
-TABLE_VERSION = 1
+TABLE_VERSION = 2
 
 
 def pack(data):
     P = data["params"]
-    if (P["lesser"], P["grand"]) != (1, 2):
-        raise ValueError("the table writes cage classes: bake with lesser=1 (SHIELD) and grand=2 (DANGER)")
     places, hearts, home, growth, loop = data["places"], data["hearts"], data["home"], data["growth"], data["loop"]
     if len(places) > 65535 or len(hearts) > 65535:
         raise ValueError("the table indexes places and hearts with sixteen bits")
@@ -717,7 +740,7 @@ def pack(data):
             out.append(0)
 
     out.extend(TABLE_MAGIC)
-    out.extend(struct.pack("<HH", TABLE_VERSION, 0))
+    out.extend(struct.pack("<HH", TABLE_VERSION, FAMILY_CODE[P["family"]]))
     out.extend(struct.pack("<5I", len(places), len(hearts), len(home), len(growth), len(loop)))
     out.extend(struct.pack("<6f", data["period"], data["grown_at"], P["move_time"], P["born"], P["blend_time"], data["reach"]))
     block("f", [c for ray in data["rays"] for c in ray])
@@ -756,8 +779,8 @@ def snapshot_lines(data, laps=2):
         h = 2166136261
         for i in range(n):
             h = ((h ^ ((cls[i] + 1) if occupied[i] else 0)) * 16777619) & 0xFFFFFFFF
-        counts = [sum(1 for i in range(n) if occupied[i] and cls[i] == c) for c in range(3)]
-        return f"{tag} struts {sum(counts)} bare {counts[0]} lesser {counts[1]} grand {counts[2]} hash {h:08x}"
+        counts = [sum(1 for i in range(n) if occupied[i] and cls[i] == c) for c in range(2)]
+        return f"{tag} struts {sum(counts)} bare {counts[0]} caged {counts[1]} hash {h:08x}"
 
     lines = []
     for ev in data["growth"]:
@@ -843,17 +866,16 @@ def replay(data, laps=2):
             problems.append(f"lattice check '{tag}': {missing} missing, {extra} extra")
     if not data["closed"]:
         problems.append("the loop does not close")
-    for a in (NORMAL, SHIELD, DANGER):
-        for b in (NORMAL, SHIELD, DANGER):
-            if a != b and not transitions.get((a, b)):
-                problems.append(f"the loop never changes a strut from state {a} to state {b}")
+    for a, b in ((NORMAL, CAGED), (CAGED, NORMAL)):
+        if not transitions.get((a, b)):
+            problems.append(f"the loop never changes a strut from state {a} to state {b}")
     return problems, transitions
 
 
 def summary(data):
     loop = data["loop"]
     kinds = [sum(1 for e in loop if e[1] == k) for k in range(5)]
-    rest_states = [0, 0, 0]
+    rest_states = [0, 0]
     n = len(data["places"])
     state = [None] * n
     for t, kind, a, b in data["growth"]:
@@ -877,24 +899,28 @@ def summary(data):
 
 
 def main():
-    data = bake()
-    s = summary(data)
-    problems, transitions = replay(data)
-    print(f"struts at rest {s['struts']} on {s['places']} places, {s['hearts']} hearts; "
-          f"cages at rest: {s['cages_at_rest'][0]} triacontahedra, {s['cages_at_rest'][1]} icosahedra")
-    print(f"at rest: {s['rest_states'][0]} bare, {s['rest_states'][1]} shielded, {s['rest_states'][2]} dangerous")
-    print(f"growth: {s['growth_events']} events over {s['grown_at']:.1f} s")
-    print(f"loop: {s['period']:.1f} s, {s['loop_events']} events ({s['per_second']:.0f} a second, busiest second "
-          f"{s['busiest_second']}): {s['glides']} glides, {s['rises']} out of a heart, {s['sinks']} into a heart, "
-          f"{s['state_changes']} state changes")
-    names = ("bare", "shield", "danger")
-    print("state changes over two laps: " + ", ".join(f"{names[a]}->{names[b]} {c}" for (a, b), c in sorted(transitions.items())))
-    for tag, struts, missing, extra in data["checks"]:
-        print(f"  lattice check {tag}: {struts} struts, {missing} missing, {extra} extra")
-    for p in problems[:20]:
-        print("FAIL:", p)
-    print("breathing crystal bake:", "OK" if not problems else f"{len(problems)} problem(s)")
-    return 1 if problems else 0
+    failed = 0
+    for element, family in ELEMENT_FAMILY.items():
+        data = bake(dict(family=family))
+        s = summary(data)
+        problems, transitions = replay(data)
+        print(f"{element}: {FAMILY_NAMES[family]}")
+        print(f"  struts at rest {s['struts']} on {s['places']} places, {s['hearts']} hearts; "
+              f"{s['cages_at_rest']} complete {FAMILY_NAMES[family]} at rest, {s['rest_states'][1]} struts caged")
+        print(f"  growth: {s['growth_events']} events over {s['grown_at']:.1f} s")
+        print(f"  loop: {s['period']:.1f} s, {s['loop_events']} events ({s['per_second']:.0f} a second, busiest second "
+              f"{s['busiest_second']}): {s['glides']} glides, {s['rises']} out of a heart, {s['sinks']} into a heart, "
+              f"{s['state_changes']} state changes")
+        print("  state changes over two laps: " + ", ".join(
+            f"{('bare', 'caged')[a]}->{('bare', 'caged')[b]} {c}" for (a, b), c in sorted(transitions.items())))
+        for tag, struts, missing, extra in data["checks"]:
+            if missing or extra:
+                print(f"  lattice check {tag}: {struts} struts, {missing} missing, {extra} extra")
+        for p in problems[:20]:
+            print("  FAIL:", p)
+        failed += len(problems)
+    print("breathing crystal bake:", "OK" if not failed else f"{failed} problem(s)")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

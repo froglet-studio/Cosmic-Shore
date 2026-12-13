@@ -152,8 +152,11 @@ def form(spec, element, refit=True):
         limbs.append(s)
     out["spindles"] = limbs
 
-    if element == "Space":      # the law's erosion, limb by limb, and each prism the law's needle in its socket
-        grown = [s for s in limbs if s.get("mesh") == "grown"]
+    grown = [s for s in limbs if s.get("mesh") == "grown"]
+    # A body of braid spindles only (the Bee, the Manta) has no grown limb to erode here: the game's own
+    # Fauna.ErodeSpindle thins its braids and refits its prisms at run time, as for every braid body, so the Space
+    # form keeps the law's span and is not marked "authored". Taking max() of no limbs used to raise ValueError.
+    if element == "Space" and grown:      # the law's erosion, limb by limb, and each prism the law's needle in its socket
         ref = E.reference(max(max(s["girth"]) for s in grown))
         by = {s["name"]: s for s in limbs}
         if refit:
@@ -368,6 +371,12 @@ def self_test():
             break
     if sp.get("eroded") != "authored" or plain.get("eroded"):
         fails.append("only the Space form is authored eroded")
+    braid = C.load("bee")             # a body of braid spindles only: its Space form must still be made (the Bee, the Manta)
+    try:
+        if form(braid, "Space").get("eroded"):
+            fails.append("a braid-only body's Space form was marked authored eroded (the game erodes braids at run time)")
+    except ValueError as e:
+        fails.append(f"a braid-only body has no Space form: {e!r}")
     # a form may not touch a limb the body has not got, or add one it has
     bad = copy.deepcopy(base)
     bad.setdefault("forms", {}).setdefault("Mass", {})["change"] = {"NoSuchLimb": {"strands": 9}}

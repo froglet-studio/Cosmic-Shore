@@ -11,7 +11,8 @@ pending obligations (what each teammate owes today), and the roster with Claude 
   - the tour's steps that need a left-out view (`needs:` in model/tour.yaml); a step with `unless:` stands in
 
 Everything else (who worked on what, owners, lanes, tasks, history) is unchanged: it was on the guest map before.
-The froglet.games site (`--web`, web/PORT.md: roster-only Worker) is always the full build.
+The froglet.games site (`--web`, web/PORT.md) is the full build for Tadpoles and up; its Guests read _guest/, which
+holds only WEB_GUEST_VIEWS (Onboarding for now; write_web_guest in __main__.py, web_guest_leaks below).
 """
 from __future__ import annotations
 
@@ -24,6 +25,45 @@ LEFT_OUT_LENSES = {"approval-queue"}
 LEFT_OUT_RELS = {"queue", "handoffs"}
 LEFT_OUT_METRICS = {"queue"}
 LEFT_OUT_FILES = ("access.json",)
+
+# What a Guest may inspect on the froglet.games site (`--web` writes it to _guest/, the Worker serves it below
+# Tadpole). Garrett 2026-12-12: "the guests are only going to see onboarding for now and we will increase what they
+# can inspect over time. right now tadpoles or higher permission level should get access." Add a view here to open it.
+WEB_GUEST_VIEWS = {"onboarding"}
+
+
+def only(views: list[View], xref: dict, keep: set[str]) -> None:
+    """Keep only the views in `keep`, in place, with the cross-references among them."""
+    views[:] = [v for v in views if v.id in keep]
+    for id in list(xref):
+        xref[id] = [w for w in xref[id] if w in keep]
+        if not xref[id]:
+            del xref[id]
+
+
+def only_shelves(data: list, keep: set[str]) -> list:
+    """The view picker's shelves holding only the views in `keep`, with no page links; empty shelves dropped."""
+    out = [dict(sh, views=[v for v in sh.get("views") or [] if v in keep], pages=[]) for sh in data]
+    return [sh for sh in out if sh["views"]]
+
+
+def web_guest_leaks(guest_dir, keep: set[str] = WEB_GUEST_VIEWS) -> list[str]:
+    """What the site's _guest/ must not hold beyond guest.leaks: any view, lens or file outside `keep`."""
+    import json  # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
+    views = Path(guest_dir) / "views"
+    out = leaks(guest_dir)
+    for d in views.iterdir() if views.is_dir() else []:
+        if d.is_dir() and d.name not in keep and d.name != "lenses":
+            out.append(f"_guest/views/{d.name}/ is not a guest view")
+    aj = views / "atlas.json"
+    if aj.exists():
+        idx = json.loads(aj.read_text(encoding="utf-8"))
+        out += [f"_guest atlas.json lists {v['id']}" for v in idx.get("views", []) if v["id"] not in keep]
+        out += [f"_guest atlas.json has lens {l['id']}" for l in idx.get("lenses", []) if l.get("view") not in keep]
+        if any(sh.get("pages") for sh in idx.get("shelves", [])):
+            out.append("_guest atlas.json shelves link pages")
+    return out
 
 
 def _subtree(v: View, root: str) -> set[str]:

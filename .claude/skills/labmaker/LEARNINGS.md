@@ -2125,3 +2125,14 @@ Entries are grouped by family; within a family, the newest goes at the bottom.
 - Evidence: `FAUNA_LAB.md` round 14; the closest pair went 0.25 -> 0.40 after five reshapes.
 - Promoted: `/fauna-maker` step 5
 
+### L-STU-204 — When a lab graduates, hold the game's code to the lab with a harness that compiles the game's own files
+- Lab: Shapeshifters (`Tools/Build/fauna_kit/shapeshifter/`) · Branch: `claude/fauna-members-motion-1796966753` · Date: 2026-12-12
+- What happened: the lab's decoder (Python and the page's JavaScript) was ported to C# with no Unity to run it. A reference compile only proves the port binds; it says nothing about whether a decoded skin is the lab's skin.
+- Do instead: keep the port's maths in plain C# files with no engine types, compile those same files into a small .NET console (`Tools/Build/shapeshifter_harness/`), export a reference from the lab (`reference.json`: skins, lines, layouts), and state bars against it. Run it from the tool that rebuilds the game's data, so a change to either side shows.
+- Evidence: 11 bars, measured 2026-12-12 by `shapeshifter_harness/run.sh` (the worst skin vertex 0.0012 u from the lab's).
+
+### L-STU-205 — A gate that reads TRACKED files must be run again after the commit
+- Lab: Shapeshifters (`Tools/Build/author_shapeshifter_cell.py`) · Branch: `claude/fauna-members-motion-1796966753` · Date: 2026-12-12
+- What happened: the cell generator's guid ownership check reads the index (`git grep --cached`) so a sparse checkout sees every meta. It passed while its own files were untracked and raised `KeyError` the moment they were committed, because the library's meta was then tracked and missing from the table of files the generator writes.
+- Do instead: after the first commit of a generator's output, run its `--check` once more before pushing, and plant a duplicate guid to prove the check still fires.
+- Evidence: fixed in 6a186eccf6; the planted second meta fails the gate.

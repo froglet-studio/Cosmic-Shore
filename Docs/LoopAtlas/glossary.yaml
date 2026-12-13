@@ -160,6 +160,34 @@ terms:
   code: View.bucket(), `bucket:` ids
   aka: [bucket]
   see: [container]
+- id: forms
+  term: the four views
+  group: hub
+  is: How the atlas draws any map, picked in the bar at the bottom of the website (Garrett, 2026-12-12). Circles for
+    meaning and pictures (sizes say something), Grid for a rigid table of text cards, Branches for big graphs with
+    many links and loops (children over the top, other parents round the bottom), and Dynamic, which picks the best
+    form for each node and learns from how the team uses the atlas. Every node draws the same form wherever it
+    appears, zoom never rotates, and zooming out always goes to a node's home parent.
+  code: web/app/js/forms.js, web/FORMS.md
+  aka: [view forms]
+  see: [dynamic, size-by, view]
+- id: dynamic
+  term: Dynamic
+  group: hub
+  is: The fourth view. It scores Circles, Grid and Branches for each node from what the node holds, adds what it has
+    learned, and takes the best; where none fits it reaches into its toolkit (timeline, spiral, orbit, ladder, rows),
+    which nobody picks by hand. It learns from use (a node held five seconds in one form) and from teaching (Reads best
+    as, on the card), and Tadpoles and up share what it learns through the atlas database.
+  code: forms.js scores(), atlas/viewvotes/<user>, web/FORMS.md section 4
+  see: [forms]
+- id: size-by
+  term: size by
+  group: hub
+  is: The measure that sizes circles in Circles, Branches and Dynamic, picked beside the views. Content inside is the
+    default (things, words and pictures, pictures weighing more in Circles and words in Grid); the others are things
+    inside, words, pictures, connections, recent, equal, and every measure the map's records carry.
+  code: forms.js metricOf(), web/FORMS.md section 2
+  see: [forms, lens]
 - id: index
   term: index
   group: hub

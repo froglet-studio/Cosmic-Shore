@@ -25,6 +25,13 @@ namespace CosmicShore.Gameplay
     /// team's mass and creatures' bodies are never food, and what is eaten fills the stomach
     /// (<see cref="Fauna.EatNearest"/>). How the body MOVES is not here: the wave is the spindle shader's and the
     /// turn's answers are <see cref="GrownLimbDriver"/>'s.</para>
+    ///
+    /// <para><b>How it swims on its own</b> (Garrett, 2026-12-13: "fluid motions, variance in their behaviors"): in a
+    /// <see cref="FaunaMood"/> of its own temperament - cruising, gliding, darting, hovering - whose speed it swims at and
+    /// whose stroke rate and size it hands its <see cref="GrownLimbDriver"/>, so its strokes quicken as it spurts and
+    /// slow as it coasts. Its long-run speed is its own: a mood is how it spends it. A PULSE swimmer
+    /// (<see cref="pulsePeriod"/> above 0) also surges on its power stroke and coasts through the recovery, read off
+    /// its own wave (<see cref="GrownLimbDriver.ThrustPhase"/>), wild or ridden: the arms snap shut and it shoots.</para>
     /// </summary>
     public sealed class GrownFauna : LightFauna
     {
@@ -72,6 +79,17 @@ namespace CosmicShore.Gameplay
         [Tooltip("The share of a rider's turn rate it answers with during the glide (it turns in the glide, not the kick).")]
         [Range(0.05f, 1f)] [SerializeField] float pulseGlideTurnScale = 1f;
 
+        [Header("Swimming on its own")]
+        [Tooltip("It swims in moods of its own temperament (cruise, glide, dart, hover), its strokes keeping pace. Off = it swims at the flock's speed with a steady stroke.")]
+        [SerializeField] bool moods = true;
+
+        [Tooltip("A pulse swimmer's thrust over one stroke: 2 rises and falls like a jet, 4 snaps. Its mean over a stroke is always 1.")]
+        [Range(1, 4)] [SerializeField] int pulseSharpness = 2;
+
+        FaunaMood _mood;
+        GrownLimbDriver _driver;
+        bool _driverSought;
+
         [Header("Its size to a rider (0 = the base's)")]
         [Tooltip("The body's radius at body scale 1, in world units: a rider's camera stands back by it and a rider's reach for a vessel adds it. 0 = the root's scale, like every creature.")]
         [Min(0f)] [SerializeField] float riddenBodyRadius;
@@ -79,12 +97,75 @@ namespace CosmicShore.Gameplay
         [Tooltip("The half-angle, in degrees, of the cone ahead in which a rider's attack finds a vessel. 50 is every creature's; a body that is all reach attacks all round (180).")]
         [Range(5f, 180f)] [SerializeField] float aimConeDegrees = 50f;
 
-        /// <summary>True while a pulsing swimmer is in the kick of its pulse.</summary>
-        bool Kicking => pulsePeriod > 0f && Mathf.Repeat(Time.time, pulsePeriod) < pulsePeriod * pulseKickShare;
+        /// <summary>The body's driver, found once (a body without one swims at a steady stroke).</summary>
+        GrownLimbDriver Driver
+        {
+            get
+            {
+                if (!_driverSought)
+                {
+                    _driverSought = true;
+                    _driver = GetComponentInChildren<GrownLimbDriver>(true);
+                }
+                return _driver;
+            }
+        }
+
+        /// <summary>Where a pulse swimmer is in its stroke, from the wave its body draws: true with the stroke's phase
+        /// relative to its power stroke when the body has a stroke to read.</summary>
+        bool TryStroke(out float fromThrust)
+        {
+            fromThrust = 0f;
+            var d = Driver;
+            if (pulsePeriod <= 0f || !d || !d.HasStroke || !d.TryStrokePhase(out float phase)) return false;
+            fromThrust = phase - d.ThrustPhase;
+            return true;
+        }
+
+        /// <summary>True while a pulsing swimmer is in the kick of its pulse: on its power stroke when its body has one
+        /// to read, else by the clock as before.</summary>
+        bool Kicking => pulsePeriod > 0f && (TryStroke(out float from)
+            ? Mathf.Cos(from) > 0f
+            : Mathf.Repeat(Time.time, pulsePeriod) < pulsePeriod * pulseKickShare);
 
         protected override float LeashTurnScale => pulsePeriod > 0f && !Kicking ? pulseGlideTurnScale : riddenTurnScale;
         protected override float LeashSpeedEase => riddenSpeedEase;
-        protected override float LeashSpeedScale => pulsePeriod > 0f ? (Kicking ? pulseKickSpeed : pulseGlideSpeed) : 1f;
+        protected override float LeashSpeedScale => pulsePeriod > 0f
+            ? (TryStroke(out float from) ? FaunaGait.StrokeThrust(from, 0f, pulseGlideSpeed, pulseSharpness)
+                                        : (Kicking ? pulseKickSpeed : pulseGlideSpeed))
+            : 1f;
+
+        /// <summary>
+        /// Its own swim between flock ticks: the flock's velocity at the mood's speed (times the stroke's thrust for a
+        /// pulse swimmer), with the mood's stroke handed to the body. Feeding holds it in a cruise.
+        /// </summary>
+        protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
+        {
+            velocity = intent;
+            if (!moods) return false;
+            if (!_moodStarted)
+            {
+                _mood.Start((uint)GetInstanceID() * 2654435761u);
+                _moodStarted = true;
+            }
+            _mood.Tick(dt, FeedingEngaged);
+            float speed = _mood.Speed;
+            if (TryStroke(out float from)) speed *= FaunaGait.StrokeThrust(from, 0f, pulseGlideSpeed, pulseSharpness);
+            var d = Driver;
+            if (d) d.SetMood(_mood.Beat, _mood.Sweep);
+            velocity = intent * speed;
+            return true;
+        }
+
+        bool _moodStarted;
+
+        protected override void OnPossessionChanged(bool possessed)
+        {
+            base.OnPossessionChanged(possessed);
+            // a rider swims it at its own pace: the body's stroke goes back to its kind's
+            var d = Driver;
+            if (possessed && d) d.SetMood(1f, 1f);
+        }
 
         protected override Vector3 LeashUp(Vector3 heading) =>
             carriesRiderUp && Leash is IFaunaLeashFrame frame && frame.TryFrameUp(this, out var up) ? up : base.LeashUp(heading);

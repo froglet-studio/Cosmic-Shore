@@ -237,6 +237,18 @@ entries:
     refs: [crew]
     feeds: [crew]
     shown_in: [tumult:link]
+  - id: before-the-sky
+    name: Before the Sky
+    kind: concept
+    layer: planned
+    summary: >-
+      The action game on Tumult, the counterpart to Windrift. It shares Cosmic Shore's places to play, elements and
+      domains; its vessels carry a kit of four (Mass adds to the land, Time manoeuvres, Space takes away, Charge
+      attacks); out of the vessel a player has Windrift's biological abilities and a pet; its core is building
+      contraptions on etherion physics, with near-zero inventory. Characters move between it and Windrift.
+    sources: [Docs/BeforeTheSky/README.md]
+    cites: ['notion:2a840e33b3f58038ad4de587c17bac22']
+    refs: [tumult, tumult-world, triple-hybrid, domains, factions, etherion-laws, terminal]
   # ---- the story's spine (finding:story-missing, 2026-12-11): the station, its commander, the Cataclysm and the first
   # chapter of the saga, from the 2025 board, the 2025 tutorial and Notion's Main Story Track (2026-07-03). Written in
   # 2025-2026 and not yet in the game (the first hour runs through Activation's Mentor today), so `planned`.
