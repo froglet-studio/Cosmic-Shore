@@ -64,14 +64,15 @@ The nine classes, and which may use Unity:
 | `ShapeshifterGenome` | no | `Decode` (genome to skin), `Shift` (the turning line), `PaceSeconds` |
 | `ShapeshifterColonyPose` | no | a member's place in its colony at a time; a colony's extent |
 | `ShapeshifterOrbit` | no | bends a colony round a circle; `RadiusFor` keeps it outside the membrane |
+| `ShapeshifterSerpent` | no | a serpent colony's path (the dragon): circle + swell + its own S, every member on the head's trail |
 | `ShapeshifterSchool` | no | how free shapeshifters swim together by size: room, company, speed and agility (`Steer`, `MannerOf`) |
 | `ShapeshifterLibraryAsset` | yes | the ScriptableObject: parse once, shared meshes per form, a decode budget a frame, the species table |
 | `ShapeshifterBody` | yes | one body: its prisms, `Begin` / `Tick` / `Finish` of a change, seats |
 | `ShapeshifterFauna` | yes | the free shapeshifter (a `LightFauna`) |
 | `ShapeshifterMember` | yes | one colony member (a `Fauna` with its own heart) |
-| `ShapeshifterColony` | yes | the anchor: births, the orbit, closing ranks |
+| `ShapeshifterColony` | yes | the anchor: births, the orbit (or a serpent's path), closing ranks |
 
-The five pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
+The pure classes are compiled as they ship by the harness and held to the lab's Python. **Keep them free of any
 Unity type**, or the proof is lost.
 
 ## 3. Rules a change must keep
@@ -133,6 +134,18 @@ a change), keeps the larger body's room from every other (surface to surface, mo
 smaller gives way), schools with its nearest like-sized company, and swims and turns at its size's speed and agility.
 A hover to eat is never forced to swim; possession, the leash and the wither bypass the school. Bar B12 swims the
 cell's 24 with and without it. Tune `Small` / `Large` and run the harness; B12 must stay green.
+
+## 4.6 The serpent (Garrett, 2026-12-13)
+
+A wingless eastern dragon should travel "in a 3d hierarchical sinusoidal pattern", its motion locked to its geometry
+"so the dragon traces through its own path". A colony whose `MOTION` has a `path` block (only `dragon.py`) is a
+SERPENT: `unity_export.py` draws its stations STRAIGHT (`serpent.straighten`: z = -distance along the spine, x and y
+and facing in the spine's frame) and fits its S per crystal count (`serpent.fit_shape`); the game's
+`ShapeshifterSerpent` swims the head along circle + swell + that S and places every member at its arc length behind
+the head (B16 holds the C# to `serpent.py`; B17: a member is on the head's trail within 0.01 u, a new S starts at the
+head without moving anything behind it, no lap enters the membrane's clearance). A serpent's orbit only widens, never
+shrinks (a shrinking circle would move the path under the body). Do not put the S back into a serpent's stations, and
+do not add a dance wave to its spine: either fights the path.
 
 ## 5. Colliders (the hard gate)
 

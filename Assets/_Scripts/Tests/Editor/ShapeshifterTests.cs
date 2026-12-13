@@ -175,16 +175,30 @@ namespace CosmicShore.Tests
                 for (int n = c.Lo; n <= c.Hi; n += Mathf.Max(1, (c.Hi - c.Lo) / 4))
                 {
                     ShapeshifterColonyPose.Extent(lib, c, n, out float length, out float halfWidth, out _);
+                    // a serpent's S is in its path, not its stations: the circle leaves room for its sway toward the cell
+                    if (c.IsSerpent) halfWidth += c.ShapeAt(n).Ax;
                     float radius = ShapeshifterOrbit.RadiusFor(membrane, clearance, halfWidth, length);
                     Assert.LessOrEqual(length, 2f * Mathf.PI * radius * ShapeshifterOrbit.MostOfCircle + 1f, $"{c.Name} at {n}: its head meets its tail");
                     var orbit = ShapeshifterOrbit.Around(0f, 0f, 0f, radius, 0.4f, 1.1f);
+                    ShapeshifterSerpent path = null;
+                    if (c.IsSerpent)
+                    {
+                        path = new ShapeshifterSerpent { Orbit = orbit };
+                        path.Set(c.ShapeAt(n), c.SwellWave, c.SwellRise, c.SwellOut);
+                    }
                     foreach (int r in c.Layout(n))
                     {
                         ref readonly var s = ref c.Records[r];
                         for (int k = 0; k < 4; k++)
                         {
                             ShapeshifterColonyPose.Posed(c, s, k * 0.37f, out float x, out float y, out float z, out _, out _, out _, out _);
-                            orbit.Place(0.9f, x, y, z, out float px, out float py, out float pz, out _, out _, out _, out _);
+                            float px, py, pz;
+                            if (path != null)
+                            {
+                                path.Trace(0.9f * radius + k * 1700f, 2000f, length + 200f);
+                                path.Place(x, y, z, out px, out py, out pz, out _, out _, out _, out _);
+                            }
+                            else orbit.Place(0.9f, x, y, z, out px, out py, out pz, out _, out _, out _, out _);
                             float from = Mathf.Sqrt(px * px + py * py + pz * pz);
                             Assert.Greater(from, membrane, $"{c.Name} at {n} crystals: a member swims inside the membrane ({from:0} u from the centre)");
                         }

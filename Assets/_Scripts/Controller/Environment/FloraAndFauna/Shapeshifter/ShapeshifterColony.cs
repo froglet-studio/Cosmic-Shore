@@ -28,6 +28,13 @@ namespace CosmicShore.Gameplay
     /// as tight as the body allows (its whole width stays outside the membrane's clearance, and its head never meets
     /// its tail).</para>
     ///
+    /// <para><b>A serpent swims along its own S.</b> A colony the library marks a serpent (the dragon, a wingless
+    /// eastern dragon) has its S in its path, not its stations (<see cref="ShapeshifterSerpent"/>): the head swims a
+    /// path fixed in space (the circle, a slow swell, the body's own S) and every member rides it at its distance
+    /// behind the head, so the whole body passes where the head passed and the humps stay where they are while the
+    /// body slides through them. When it loses crystals the head starts drawing the shorter body's S and the body swims
+    /// on into it; a serpent that becomes a colony that is not one swims on into the plain circle.</para>
+    ///
     /// <para><b>Dying down the ladder.</b> When a member dies the body has one crystal fewer and takes the layout for
     /// that count: the member whose station that layout no longer has changes into the dead member's part and swims to
     /// its place. Below its tier the colony becomes the smaller colony the ladder names (a dragon hurt below 30
@@ -92,6 +99,8 @@ namespace CosmicShore.Gameplay
         Element _element = Element.None;
         int _colony = -1;
         float _theta, _clock, _wantRadius;
+        ShapeshifterSerpent _path;                 // a serpent's path, or null: then the stations are bent along the circle
+        float _sigma, _ahead, _behind;
         bool _born, _closeRanksOwed;
 
         public override float CurrentSpeed => swimSpeed;
@@ -142,6 +151,14 @@ namespace CosmicShore.Gameplay
             _orbit = ShapeshifterOrbit.Around(centre.x, centre.y, centre.z, _wantRadius,
                 Random.Range(orbitTiltDegrees.x, orbitTiltDegrees.y) * Mathf.Deg2Rad, Random.Range(0f, Mathf.PI * 2f));
             _theta = Random.Range(0f, Mathf.PI * 2f);
+            if (colony.IsSerpent)
+            {
+                _path = new ShapeshifterSerpent { Orbit = _orbit };
+                _path.Set(colony.ShapeAt(crystals), colony.SwellWave, colony.SwellRise, colony.SwellOut);
+                _sigma = _theta * _orbit.Radius;
+                Reach(colony, crystals);
+                _path.Trace(_sigma, _ahead, _behind);
+            }
 
             if (isActiveAndEnabled) StartCoroutine(Bear(colony.Layout(crystals)));
         }
@@ -171,7 +188,24 @@ namespace CosmicShore.Gameplay
         float OrbitRadius(ShapeshifterLibrary.Colony colony, int crystals)
         {
             ShapeshifterColonyPose.Extent(_lib, colony, crystals, out float length, out float halfWidth, out _);
+            if (colony.IsSerpent) halfWidth += colony.ShapeAt(crystals).Ax;   // its S weaves toward the cell (the swell only sways out)
             return ShapeshifterOrbit.RadiusFor(MembraneRadius, orbitClearance, halfWidth, length);
+        }
+
+        /// <summary>How far a serpent's path must be walked ahead of its head and behind it for this layout.</summary>
+        void Reach(ShapeshifterLibrary.Colony colony, int crystals)
+        {
+            ShapeshifterColonyPose.Extent(_lib, colony, crystals, out float length, out _, out _);
+            float ahead = 0f;
+            var layout = colony.Layout(crystals);
+            for (int i = 0; i < layout.Length; i++)
+            {
+                ref readonly var s = ref colony.Records[layout[i]];
+                ahead = Mathf.Max(ahead, s.Pz + _lib.Forms[s.Form].Scale * s.S);
+            }
+            // a member closing ranks may still be on its way from a longer body
+            _ahead = Mathf.Max(_ahead, ahead + 50f);
+            _behind = Mathf.Max(_behind, length + 50f);
         }
 
         // The colony steers itself round its cell; it has no goal to chase.
@@ -226,7 +260,9 @@ namespace CosmicShore.Gameplay
             slot.Facing = q;
             slot.Scale = scale;
 
-            _orbit.Place(_theta, p.x, p.y, p.z, out float wx, out float wy, out float wz, out float fx, out float fy, out float fz, out float fw);
+            float wx, wy, wz, fx, fy, fz, fw;
+            if (_path != null) _path.Place(p.x, p.y, p.z, out wx, out wy, out wz, out fx, out fy, out fz, out fw);
+            else _orbit.Place(_theta, p.x, p.y, p.z, out wx, out wy, out wz, out fx, out fy, out fz, out fw);
             at = new Vector3(wx, wy, wz);
             facing = new Quaternion(fx, fy, fz, fw) * q;
         }
@@ -243,8 +279,12 @@ namespace CosmicShore.Gameplay
 
             float dt = Time.deltaTime;
             _clock += dt;
-            _orbit.Radius = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt);
-            _theta += swimSpeed / Mathf.Max(1f, _orbit.Radius) * dt;
+            if (_path != null) SwimThePath(dt);
+            else
+            {
+                _orbit.Radius = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt);
+                _theta += swimSpeed / Mathf.Max(1f, _orbit.Radius) * dt;
+            }
 
             var colony = _lib.Colonies[_colony];
             for (int i = 0; i < _slots.Count; i++)
@@ -261,6 +301,26 @@ namespace CosmicShore.Gameplay
                 }
                 slot.Member.SyncBodyPrismsToIndex();
             }
+        }
+
+        /// <summary>
+        /// A serpent's head swims along its path at <see cref="swimSpeed"/> (path length, not circle length), and the path
+        /// is walked so every member finds its place. The circle only ever widens (a body that lost crystals needs no
+        /// more room, and a fixed circle keeps the path where it is in space); when it widens the head keeps its angle.
+        /// </summary>
+        void SwimThePath(float dt)
+        {
+            if (_wantRadius > _orbit.Radius)
+            {
+                float r = Mathf.MoveTowards(_orbit.Radius, _wantRadius, orbitRadiusRate * dt), g = r / _orbit.Radius;
+                _sigma *= g;
+                _path.Rescale(g);
+                _orbit.Radius = r;
+            }
+            _path.Orbit = _orbit;
+            _sigma += swimSpeed * dt / Mathf.Max(0.1f, _path.PathPerCarrier(_sigma));
+            _path.Trace(_sigma, _ahead, _behind);
+            _path.Forget(_path.CarrierAt(_behind));
         }
 
         /// <summary>A member died: the body has one crystal fewer and closes ranks round the hole.</summary>
@@ -334,6 +394,14 @@ namespace CosmicShore.Gameplay
 
             _colony = now;
             _wantRadius = OrbitRadius(colony, crystals);
+            if (_path != null)
+            {
+                // the head starts drawing the shorter body's S (or the plain circle, for a colony that is not a serpent)
+                // and the body swims on into it: nothing behind the head moves
+                var shape = colony.IsSerpent ? colony.ShapeAt(crystals) : default;
+                _path.Retarget(shape, colony.IsSerpent ? colony.SwellRise : 0f, colony.IsSerpent ? colony.SwellOut : 0f, _sigma);
+                Reach(colony, crystals);
+            }
         }
 
         readonly Dictionary<long, float> _pace = new();
