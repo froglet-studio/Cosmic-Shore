@@ -31698,7 +31698,10 @@ Urchin. Never run in the editor or on a device.
 - [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
 - [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
-- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Roll alignment (2026-12-14, `railRollAlignRate` 6): on a rail, yaw a little across it: the hull rolls (about its own nose, aim unchanged) until its up is square to the rail. Looking dead along the rail, nothing rolls.
+- [ ] Hold the stick straight up (pitch) on a rail: the hull rolls a quarter turn and keeps walking you round the rail the same way, without flip-flopping between left and right.
+- [ ] Half-pipe: up stays the floor normal on walls and crests (no roll drift). Guided flight: as the network takes you onto a strut the hull rolls square to it, gently; set `guidedFlight.rollAlignRate` 0 and it does not.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `railRollAlignRate` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
 
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)

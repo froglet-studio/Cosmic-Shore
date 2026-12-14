@@ -43,6 +43,15 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds with no prism of the volume in reach before the ride lets go.")]
         [SerializeField] float letGoAfter = 0.35f;
 
+        [Tooltip("How fast (1/s) the hull rolls about its own forward to keep its up square to the line the network " +
+                 "guides along - a rail's roll, in a volume - at full guidance. 0 = off.")]
+        [SerializeField] float rollAlignRate = 4f;
+
+        [Tooltip("Degrees the nose must be off the guided line for the roll alignment to work at full rate.")]
+        [Range(1f, 90f)] [SerializeField] float rollAlignFullAt = 20f;
+
+        int _rollSide = 1;
+
         object _scape;
         float _reach, _spacing, _out;
         Vector3 _guide;
@@ -85,6 +94,18 @@ namespace CosmicShore.Gameplay
             _hasGuide = false;
             Guidance = 0f;
             _bonds.Clear();
+        }
+
+        /// <summary>
+        /// This frame's roll (radians, about <paramref name="forward"/>) that keeps the hull's up square to the line the
+        /// network is guiding along - the 1D rail's rule (<see cref="PrismscapeRideMath.RollToClearRadians"/>), scaled
+        /// by how strongly the network carries you.
+        /// </summary>
+        public float RollToClear(Vector3 forward, Vector3 up, float dt)
+        {
+            if (!_active || !_hasGuide || rollAlignRate <= 0f || Guidance <= 1e-3f) return 0f;
+            return PrismscapeRideMath.RollToClearRadians(forward, up, _guide, rollAlignRate * Guidance, rollAlignFullAt,
+                                                         dt, ref _rollSide);
         }
 
         /// <summary>The terrain speed at full guidance.</summary>

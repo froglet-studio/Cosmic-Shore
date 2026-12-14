@@ -177,3 +177,19 @@ be set back:
 The formulas are in `PrismscapeRideMath` (tests: `PrismscapeRideMathTests`). In the game, touching a prism pays the
 payoff (steal, grow, restore), so a flora prism you touched is yours: guided flight through flora runs at the own speed,
 where the lab (which never stole) showed 47 u/s. Hand tests: "Urchin rides" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Roll alignment (2026-12-14).** Garrett: "one thumb flying does not give control over the roll axis ... on a prism
+scape it has be influenced by the prism-scape such that the up vector is as orthogonal as it can get, by rotating around
+the urchin's forward vector, to the attached prism's forward vector ... for 2-d prismscapes we will want this vector to
+be parallel to the z vector of the prism. for 3d prism-scapes we can go use the same logic as 1D." The stick stays the
+flight stick on every dimension; the scape supplies the roll, always about the hull's own forward, so the aim never moves:
+
+| Dimension | Up is turned toward | Rate (field) |
+|---|---|---|
+| 1D rail | square to the rail's smoothed axis (trail prisms lie with +Z along the trail) | `railRollAlignRate` 6/s, full once the nose is `railRollAlignFullAt` 20 degrees off the rail |
+| 2D surface | the floor normal, the blended prism +Z (`PrismscapeHalfPipe` builds its attitude as `LookRotation(nose, floor normal)`, so this held already) | the half-pipe's `floorSmoothing` |
+| 3D volume | square to the line the network guides along, scaled by guidance | `guidedFlight.rollAlignRate` 4/s, `rollAlignFullAt` 20 |
+
+Looking straight along the line there is no roll to make, so none is made. Pitch the nose straight off a rail and the
+two square rolls tie; the hull rolls the way it last rolled, so holding the pitch walks you on round the rail (the ride
+height follows the up, `RideSurfaceOffset`). Math: `PrismscapeRideMath.RollToClearRadians`.
