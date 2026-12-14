@@ -245,4 +245,57 @@ public class RenderParityTests : IDisposable
         Assert.Equal(0, prog.Cull);
         Assert.Equal(1, prog.ZWrite);
     }
+
+    [Fact]
+    public void InstancedArrays_BecomeEachInstancesOwnValue()
+    {
+        // PilotSightMarks: one RenderMeshInstanced with _MarkColor / _MarkRadius arrays; instance k reads element k.
+        int color = Shader.PropertyToID("_MarkColor"), radius = Shader.PropertyToID("_MarkRadius"), floor = Shader.PropertyToID("_MinScreenRadius");
+        var src = new MaterialPropertyBlock();
+        src.SetVectorArray(color, new[] { new Vector4(1, 0, 0, 1), new Vector4(0, 0.5f, 0, 2) });
+        src.SetFloatArray(radius, new[] { 3f, 7f });
+        src.SetFloat(floor, 0.02f);
+        Assert.True(src.HasInstanceArrays);
+        var one = new MaterialPropertyBlock();
+        one.CopyInstance(src, 1);
+        Assert.Equal(new Vector4(0, 0.5f, 0, 2), one.GetVector(color));   // raw, as a vector array is uploaded
+        Assert.Equal(7f, one.GetFloat(radius));
+        Assert.Equal(0.02f, one.GetFloat(floor));
+        one.CopyInstance(src, 0);
+        Assert.Equal(3f, one.GetFloat(radius));
+    }
+
+    [Fact]
+    public void RenderMeshInstanced_DrawsTheSliceStartInstanceNames_AndTheRendererSeesIt()
+    {
+        var mesh = new Mesh { name = "immediate-test" };
+        var mats = new CosmicShore.Engine.Matrix4x4[4];
+        for (int i = 0; i < 4; i++) mats[i] = CosmicShore.Engine.Matrix4x4.Translate(new Vector3(i, 0, 0));
+        var block = new MaterialPropertyBlock();
+        block.SetFloatArray("_MarkRadius", new[] { 5f });
+        var rp = new RenderParams(new Material(Shader.Find("Universal Render Pipeline/Unlit"))) { matProps = block };
+        bool was = Graphics.CaptureImmediateDraws;
+        try
+        {
+            Graphics.CaptureImmediateDraws = true;
+            Graphics.ImmediateDraw seen = null;
+            for (int attempt = 0; attempt < 3 && seen == null; attempt++)   // another test may step the frame between
+            {
+                Graphics.RenderMeshInstanced(rp, mesh, 0, mats, 2, 1);
+                block.SetFloatArray("_MarkRadius", new[] { 9f });        // a block reused after the call keeps the call's values
+                var list = new List<Graphics.ImmediateDraw>();
+                Graphics.CollectImmediateDraws(list);
+                seen = list.LastOrDefault(d => d.Mesh == mesh);
+                block.SetFloatArray("_MarkRadius", new[] { 5f });
+            }
+            Assert.NotNull(seen);
+            Assert.Equal(2, seen.Count);
+            Assert.Equal(1f, seen.Matrices[0].m03);
+            Assert.Equal(2f, seen.Matrices[1].m03);
+            Assert.Equal(5f, seen.Props.GetFloatArray(Shader.PropertyToID("_MarkRadius"))[0]);
+            var rec = Graphics.InstancedSubmissions.LastOrDefault(r => r.mesh == mesh);
+            if (rec.mesh != null) Assert.Equal(1f, rec.instanceData[0].m03);
+        }
+        finally { Graphics.CaptureImmediateDraws = was; }
+    }
 }

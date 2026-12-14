@@ -16,7 +16,8 @@ namespace CosmicShore.Player
     /// </summary>
     static class ShaderCheck
     {
-        public static int Run(Func<CosmicShore.Engine.ShaderGraphProgram, bool, string> link, Func<UiCustomShaders.Def, bool, string> linkUi)
+        public static int Run(Func<CosmicShore.Engine.ShaderGraphProgram, bool, string> link, Func<UiCustomShaders.Def, bool, string> linkUi,
+            (string Name, Func<bool, string> Link)[] passes = null)
         {
             var root = AssetDatabase.FindProjectRoot();
             if (root == null) { Console.WriteLine("[shader-check] no project root (set COSMIC_SHORE_PROJECT)"); return 1; }
@@ -60,7 +61,16 @@ namespace CosmicShore.Player
                     if ((error = linkUi(def, asEs)) != null) { Console.WriteLine($"[shader-check] FAIL {def.Name} ({(asEs ? "GLSL ES 3.00" : "GLSL 3.30")}): {error}"); break; }
                 if (error == null) uiOk++; else failed++;
             }
-            Console.WriteLine($"[shader-check] {ok} of {ok + failed} graphs and hand shaders linked ({approximate} with approximations), {uiOk} of {UiCustomShaders.ByName.Count} UI shaders{(es ? ", desktop and ES" : ", desktop only (no GL_ARB_ES3_compatibility)")}; {failed} failed");
+            // The renderer's own programs that read game data (the uGUI default with the colour grade, the baked sky).
+            int passOk = 0;
+            foreach (var (name, linkPass) in passes ?? Array.Empty<(string, Func<bool, string>)>())
+            {
+                string error = null;
+                foreach (bool asEs in es ? new[] { false, true } : new[] { false })
+                    if ((error = linkPass(asEs)) != null) { Console.WriteLine($"[shader-check] FAIL {name} ({(asEs ? "GLSL ES 3.00" : "GLSL 3.30")}): {error}"); break; }
+                if (error == null) passOk++; else failed++;
+            }
+            Console.WriteLine($"[shader-check] {ok} of {ok + failed} graphs and hand shaders linked ({approximate} with approximations), {uiOk} of {UiCustomShaders.ByName.Count} UI shaders, {passOk} of {passes?.Length ?? 0} renderer passes{(es ? ", desktop and ES" : ", desktop only (no GL_ARB_ES3_compatibility)")}; {failed} failed");
             return failed;
         }
     }

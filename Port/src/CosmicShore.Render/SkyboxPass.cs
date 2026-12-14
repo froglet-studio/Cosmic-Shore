@@ -44,19 +44,31 @@ void main(){
 
         // StaticSkyPanorama.shader's fragment: the direction to the panorama's uv exactly as
         // Tools/Build/bake_static_skybox.py inverts it, sampled at level 0 (the texture has no mips).
-        // The colour grade (COSMIC_COLOR_GRADE) is not applied: Photic, the default set, has none.
+        // A worn colour set other than Photic grades it (COSMIC_GRADE_WORLD, ColorGradeGlsl).
         const string PanoramaFrag = @"#version 330 core
 in vec2 vNdc;
 uniform mat4 uInvViewProj;
 uniform sampler2D _MainTex;
 out vec4 frag;
+" + ColorGradeGlsl.Source + @"
 void main(){
   vec4 p = uInvViewProj * vec4(vNdc, 1.0, 1.0);
   vec3 d = normalize(p.xyz / p.w);
   vec2 uv = vec2(0.5 - atan(d.z, d.x) * (0.5 / 3.14159265359),
                  1.0 - acos(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
   frag = textureLod(_MainTex, uv, 0.0);
+  frag.rgb = COSMIC_GRADE_WORLD(frag.rgb);
 }";
+
+        /// <summary>Links the baked sky's program as desktop GLSL or ES: null when it links (the shader check).</summary>
+        public static string TryLinkPanorama(GL gl, bool es)
+        {
+            bool previous = GlCaps.ForceEsTranslation;
+            GlCaps.ForceEsTranslation = es;
+            try { using var p = new GlProgram(gl, Vert, PanoramaFrag, "static-sky-panorama" + (es ? ".es" : "")); return null; }
+            catch (Exception e) { return e.Message.Trim(); }
+            finally { GlCaps.ForceEsTranslation = previous; }
+        }
 
         public const string HyperSeaShaderName = "CosmicShore/HyperSeaSkybox";
         public const string PanoramaShaderName = "CosmicShore/StaticSkyPanorama";
@@ -108,6 +120,7 @@ void main(){
                 _panorama.Use();
                 _panorama.Set("uInvViewProj", ndcToDirection);
                 _panorama.Set("_MainTex", 0);
+                ColorGradeGlsl.Bind(_gl, _panorama, _textures);
                 _gl.ActiveTexture(TextureUnit.Texture0);
                 var tex = sky.GetTexture("_MainTex");
                 _gl.BindTexture(TextureTarget.Texture2D, tex != null ? _textures.Get(tex) : _textures.Solid(0, 0, 0, 255));

@@ -77,11 +77,17 @@ void main(){
 in vec2 vUv; in vec4 vColor; in vec4 vClip; in vec2 vPos; in vec4 vSdf; in vec4 vOutline; flat in float vMode;
 uniform sampler2D uTex;
 out vec4 frag;
+" + ColorGradeGlsl.Source + @"
 void main(){
   // RectMask2D: hard clip against the (screen-pixel) clip rect.
   if (vPos.x < vClip.x || vPos.y < vClip.y || vPos.x > vClip.z || vPos.y > vClip.w) discard;
   if (vMode < 0.5) {
     frag = texture(uTex, vUv) * vColor;
+  } else if (vMode > 1.5) {
+    // CosmicShore/UI/GradedDefault: UI/Default with the texel through the worn set's colour grade.
+    vec4 t = texture(uTex, vUv);
+    t.rgb = COSMIC_GRADE_UI(t.rgb);
+    frag = t * vColor;
   } else {
     // TextMeshPro SDF: distance d in [0,1], 0.5 = glyph edge; vSdf.x converts SDF units to screen pixels.
     float d = texture(uTex, vUv).r;
@@ -192,6 +198,7 @@ void main(){
             _program.Use();
             _program.Set("uScreen", _screenW, _screenH);
             _program.Set("uTex", 0);
+            ColorGradeGlsl.Bind(_gl, _program, _textures);
             _gl.ActiveTexture(TextureUnit.Texture0);
 
             foreach (var (canvas, _, _) in layers)
@@ -400,6 +407,8 @@ void main(){
             float rootScale = root != null ? root.transform.lossyScale.x : 1f;
             var offset = custom?.VertexOffset != null ? custom.VertexOffset(g.materialForRendering, Time.timeSinceLevelLoad) * rootScale : default;
             bool uv1 = custom is { UsesUv1: true };
+            // The game's ColorGrade makes CosmicShore/UI/GradedDefault every material-less Graphic's default.
+            float mode = custom == null && g.materialForRendering is { shader: { } gs } && gs.name == GradedDefaultShader ? 2f : 0f;
             foreach (var v in _mesh.vertices)
             {
                 var p = toWorld.Apply(v.position);
@@ -408,13 +417,24 @@ void main(){
                 var lc = ColorSpace.Linear(vc);
                 lc.W *= alpha;
                 var sdf = uv1 ? new Vector4(v.uv1.x, v.uv1.y, v.uv1.z, v.uv1.w) : default;
-                Push(p.x + offset.X, p.y + offset.Y, v.uv0.x, v.uv0.y, lc, clip, sdf, default, 0f);
+                Push(p.x + offset.X, p.y + offset.Y, v.uv0.x, v.uv0.y, lc, clip, sdf, default, mode);
             }
             foreach (var i in _mesh.indices) _idx.Add(baseIndex + (uint)i);
             if (custom != null) FlushCustom(custom, g, tex, root);
         }
 
+        const string GradedDefaultShader = "CosmicShore/UI/GradedDefault";
         readonly Dictionary<string, GlProgram> _customPrograms = new();
+
+        /// <summary>Links the default uGUI program (UI/Default, GradedDefault, TMP's SDF) as desktop GLSL or ES: null when it links.</summary>
+        public static string TryLinkDefault(GL gl, bool es)
+        {
+            bool previous = GlCaps.ForceEsTranslation;
+            GlCaps.ForceEsTranslation = es;
+            try { using var p = new GlProgram(gl, Vert, Frag, "ugui" + (es ? ".es" : "")); return null; }
+            catch (Exception e) { return e.Message.Trim(); }
+            finally { GlCaps.ForceEsTranslation = previous; }
+        }
 
         /// <summary>Links a translated UI shader on <paramref name="gl"/> (as GLSL ES 3.00 when <paramref name="es"/>): null when it links, else the driver's message.</summary>
         public static string TryLinkCustom(GL gl, UiCustomShaders.Def def, bool es)
@@ -452,7 +472,7 @@ void main(){
             int tw = mainTex != null ? Math.Max(mainTex.width, 1) : 1, th = mainTex != null ? Math.Max(mainTex.height, 1) : 1;
             program.Set("_MainTex_TexelSize", 1f / tw, 1f / th, tw, th);
             program.Set("_MainTex", 0);
-            _gl.ActiveTexture(TextureUnit.Texture0);
+            ColorGradeGlsl.Bind(_gl, program, _textures);
             _batchTexture = texture;   // Flush binds it
             foreach (var n in def.Floats) program.Set(n, material.GetFloat(n));
             foreach (var n in def.Vectors)

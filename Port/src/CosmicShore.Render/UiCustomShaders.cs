@@ -168,7 +168,7 @@ vec4 uiShade(vec2 uv){
                 // units (the vertex stage, applied here on the CPU), clipped where it lands; the texel is UI/Default's.
                 Name = "CosmicShore/UI/CardDrift",
                 Glsl = Tinted + @"
-vec4 uiShade(vec2 uv){ return texture(_MainTex, uv) * uiTint(); }
+vec4 uiShade(vec2 uv){ vec4 t = texture(_MainTex, uv); t.rgb = COSMIC_GRADE_UI(t.rgb); return t * uiTint(); }
 ",
                 VertexOffset = (m, t) =>
                 {
@@ -340,6 +340,7 @@ uniform vec4 _Lift, _RimColor;
 uniform float _Gain, _RimWidth, _RimIntensity;
 vec4 uiShade(vec2 uv){
   vec4 tex = texture(_MainTex, uv);
+  tex.rgb = COSMIC_GRADE_UI(tex.rgb);
   vec2 t = _MainTex_TexelSize.xy * _RimWidth;
   float aN = min(min(texture(_MainTex, uv + vec2(0.0, t.y)).a, texture(_MainTex, uv - vec2(0.0, t.y)).a),
                  min(texture(_MainTex, uv + vec2(t.x, 0.0)).a, texture(_MainTex, uv - vec2(t.x, 0.0)).a));
@@ -456,6 +457,7 @@ vec4 presenceBondTo(vec2 p, float t, vec2 member, vec4 colour, float width, floa
             + "in vec2 vUv; in vec4 vColor; in vec4 vClip; in vec2 vPos; in vec4 vSdf; in vec4 vOutline; flat in float vMode;\n"
             + "out vec4 frag;\n"
             + "uniform vec4 _Time; uniform vec4 _Color; uniform sampler2D _MainTex; uniform vec4 _MainTex_TexelSize; uniform vec4 uCanvas;\n"
+            + ColorGradeGlsl.Source
             + "vec2 uiCanvasPos(){ return (vPos - uCanvas.xy) * uCanvas.zw; }\n"
             + "#define vUv1 vSdf\n"
             + def.Glsl
