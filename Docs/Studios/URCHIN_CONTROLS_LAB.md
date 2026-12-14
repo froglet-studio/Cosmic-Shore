@@ -8,6 +8,43 @@
 it reached bleeding-edge) should aim and orbit on a rail. Garrett flew bleeding-edge on 2026-12-11/12 and reported the
 controls "did not work well". The lab ports the shipped rail model line for line and sets four alternatives beside it.
 
+## Round 5 (2026-12-14, branch `claude/urchin-controls-lab`)
+
+Garrett, after PR 2925 put the roll alignment in the game: "if this is working well you should be able to predict a
+path along the faces of the prisms further ahead in a 1-d prismscape. and light up those prisms. then as players control
+the urchin they will see different faces go lit and unlit based on the current trajectory along the prismscape. you
+could do this for all 3 dimensions of prismscape."
+
+**What changed in the lab**
+- **Roll alignment, as the game has it since PR 2925.** `rollToClear` is `PrismscapeRideMath.RollToClearRadians` line for
+  line. On a rail it runs after the stick and before the carve (`rollAlign` 6/s, full at `rollAlignFull` 20 deg); in a
+  volume against the guided line, x guidance (`volRollAlign` 4/s). The half-pipe already kept up on the floor normal.
+- **The path light (proposal, not in the game).** `pathAhead` copies the hull and runs the ride's own step (rail,
+  half-pipe, guided flight, or flight into a latch) at 60 Hz with the stick and triggers held as they are, for
+  `litSecs` 1.2 s or `litDist` 180 u, one point every 1/30 s (at most 48). The ghost lays no wake and touches nothing.
+  The path goes to the GPU as one uniform array; each box face tests itself against it in the vertex stage (a face's
+  four corners share its centre, so the whole face lights as one): lit when the path runs over the face within
+  `litAbove` 7 u, softened over `litMargin` 1.5 u past its rim, dimmer toward the far end by `litFade` 0.65. `faceLit`
+  is the same test on the CPU, for the checks. New Path light tab; `litLine` draws the path for tuning.
+
+**Measured** (`window.__lab.pathCheck()`, seed 7)
+
+| Ride | Ghost vs real after 1 s held | Faces lit ahead (>= half) | Prediction cost a frame |
+|---|---|---|---|
+| Long straight rail, RT + stick 0.35 across | 0.000 u | 26, across 2 sides; the far side never | 0.3 ms |
+| Test half-pipe, RT | 0.000 u | 19, a lane that curves up the wall and stops where you would get air | 1.0 ms |
+| Quasicrystal, RT (guided) | 0.000 u | 2: the lane sits 3 u off a strut's axis, so only the faces you skim light | 2.0 ms |
+
+**Into the game, what it would take.** `PrismLit` (`Docs/LIT.md`) is the game's shared prism light and already has the
+right shape (a global uniform every prism reads, never a per-prism write: `Docs/PRISM_ANIMATION.md` 4.7), but it lights
+whole prisms inside a cone, sphere or cylinder, in 8 shared slots. A path along faces is a new channel: a path uniform
+and a per-face test in the prism shader (`PrismDestructionSight.hlsl` or its sibling), as the lab does. `Docs/LIT.md`
+records why the skim field was cut: always on, and spoken only to its own pilot. The path light is both, so it must not
+take a shared slot, and its colour must come from the colour set. The shader cannot be compiled or seen without Unity.
+
+**Decisions for Garrett:** is the path light worth taking into the game; how far ahead (1.2 s, capped at 180 u); should
+volumes glow more (raise `litAbove`); and do rivals see your path, or only you.
+
 ## Round 4 (2026-12-13, branch `claude/urchin-controls-lab`)
 
 **Garrett, after round 3:** "use the in game camera settings and feel. i should not see the trail i am producing. the

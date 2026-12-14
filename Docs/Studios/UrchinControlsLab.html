@@ -133,7 +133,7 @@
   // Prefab = Assets/_Prefabs/Spacevessels/Urchin.prefab. GVT = GunVesselTransformer.
   // Keys with no game field are marked "lab" and are proposals or lab-only conveniences.
   // =====================================================================================
-  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 4, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
+  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 5, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
   const SHIPPED = {
     scheme: 0,               // lab: which rail scheme (0 = the shipped one-thumb sphere, GVT.RailAim)
     railRollRate: 120,       // prefab GVT.railRollRate (deg/s round the rail at full stick)
@@ -229,6 +229,20 @@
     volLaneRate: 0.8,        // volume: 1/s you drift into the lane
     volReach: 1.4,           // volume: the network is felt within this x the scape's prism spacing
     volSmooth: 6,            // volume: 1/s the felt line changes (smooths struts sliding in and out of reach)
+    // ---- round 5 (Garrett 2026-12-14): the prismscape supplies the roll one thumb cannot (game PR 2925), and "predict a path
+    // along the faces of the prisms further ahead ... and light up those prisms". SHIPPED stays the game before PR 2907.
+    rollAlign: 0,            // rail: 1/s the hull rolls about its own nose until its up is square to the rail (GVT.railRollAlignRate, 6 since PR 2925)
+    rollAlignFull: 20,       // rail and volume: degrees the nose is off the line when that roll works at full rate (railRollAlignFullAt)
+    volRollAlign: 0,         // volume: the same roll against the line the network guides along, x guidance (PrismscapeCurrent.rollAlignRate, 4 since PR 2925)
+    litOn: 0,                // path light: 1 = the faces your controls, held as they are, will carry you over light up (proposal, not in the game)
+    litSecs: 1.2,            // path light: how far ahead it looks (s)
+    litDist: 180,            // path light: and at most this far (u)
+    litAbove: 7,             // path light: a face lights when the path runs within this height above it (u); the rail ride sits 1.5 above its face, the half-pipe 3
+    litMargin: 1.5,          // path light: soft edge past a face's rim (u), so the light slides from face to face instead of popping
+    litGain: 1,              // path light: brightness
+    litFade: 0.65,           // path light: how much dimmer the far end is than the near end (0 = even)
+    litLine: 0,              // path light: 1 = also draw the predicted path as a line (for tuning)
+    litFly: 0,               // path light: 1 = also while flying (the path shows where you would latch on); 0 = only while riding a prismscape
   };
   // Round 2 opens on Garrett's pick ("Same as flying", decision log) with the proposed assists switched on.
   const ROUND2 = { scheme: 4, curveCarry: 1, edgeMode: 1, cornerRound: 1 };
@@ -238,6 +252,9 @@
   // Round 4 (Garrett 2026-12-13): the game's camera (no longer a proposal), the wake hidden until you are clear of it (the game's rule), and speed as the reward.
   const ROUND4 = Object.assign({}, ROUND3, { terrainSpeed: 1 });
   const R3KEYS = ['dimOfScape', 'surfModel', 'volModel', 'terrainSpeed'];
+  // Round 5 (Garrett 2026-12-14): the game's roll alignment (PR 2925) on rails and in volumes, and the path light (proposal).
+  const ROUND5 = Object.assign({}, ROUND4, { rollAlign: 6, volRollAlign: 4, litOn: 1 });
+  const R5KEYS = ['rollAlign', 'volRollAlign', 'litOn'];
   const CAM_K = 2.4;          // the lab hull is 2.4x the game's ball, so every camera distance is scaled by this
 
   const SCHEMES = [
@@ -342,15 +359,27 @@
     ['Volume 3D', 'volReach', 0.5, 3, 0.05, 'Network reach (x spacing)', 'Prisms within this x the scape\'s spacing are felt. Out of every prism\'s reach for 0.35 s and you are flying again.'],
     ['Volume 3D', 'volSmooth', 0.5, 30, 0.5, 'Pull smoothing (1/s)', 'How fast the felt line changes as struts slide in and out of reach.'],
     ['Rules', 'dimOfScape', 0, 1, 1, 'Route by: 0 each prism, 1 the scape', '0 = the game: each prism is routed by its own census, so a volume\'s outer struts (fewer neighbours) read 2D and touching one rolls the surface ride. 1 = proposal: every prism of a scape starts the ride of the scape\'s majority dimension.'],
+    ['Rail 1D', 'rollAlign', 0, 20, 0.5, 'Roll square to the rail (1/s)', 'Round 5, in the game since PR 2925 (GVT.railRollAlignRate 6). One thumb has no roll, so the rail rolls you: about your own nose (your aim never moves) until your up is square to the rail. Looking straight along the rail there is nothing to roll. Pitch straight off it and it rolls the way it last rolled, so holding the pitch walks you on round the rail. 0 = off.'],
+    ['Rail 1D', 'rollAlignFull', 1, 90, 1, 'Roll at full rate past (deg)', 'GVT.railRollAlignFullAt 20 (and PrismscapeCurrent.rollAlignFullAt): the roll eases in until the nose is this far off the line.'],
+    ['Volume 3D', 'volRollAlign', 0, 20, 0.5, 'Roll square to the strut (1/s)', 'Round 5, in the game since PR 2925 (PrismscapeCurrent.rollAlignRate 4): the rail\'s roll, against the line the network is guiding you along, as strong as the guidance. 0 = off.'],
+    ['Path light', 'litOn', 0, 1, 1, 'Path light: 0 off, 1 on', 'Garrett, round 5: "predict a path along the faces of the prisms further ahead ... and light up those prisms. then as players control the urchin they will see different faces go lit and unlit based on the current trajectory". The lab runs your ride ahead with your stick and triggers held as they are, and every prism face the path runs over lights. Not in the game.'],
+    ['Path light', 'litSecs', 0.2, 3, 0.1, 'Look ahead (s)', 'How far ahead the path is run, in seconds of your ride.'],
+    ['Path light', 'litDist', 20, 400, 10, 'Look ahead at most (u)', 'And no further than this: at 225 u/s a second is 37 rail prisms.'],
+    ['Path light', 'litAbove', 1, 15, 0.5, 'Lights faces within (u)', 'A face lights when the path runs over it within this height. The rail ride sits 1.5 above its face (rideSurfaceClearance), the half-pipe 3 (Ride height); a guided lane 3 off a strut\'s axis. Too high and the faces either side of an edge both light.'],
+    ['Path light', 'litMargin', 0, 4, 0.1, 'Soft edge (u)', 'How far past a face\'s rim the light fades out. 0 = faces snap lit and unlit; higher = the light slides across an edge onto the next face.'],
+    ['Path light', 'litGain', 0, 3, 0.05, 'Brightness', ''],
+    ['Path light', 'litFade', 0, 1, 0.05, 'Far end dimmer by', 'The near end of the path is brightest; the far end is dimmer by this share, so you read how soon you get there.'],
+    ['Path light', 'litLine', 0, 1, 1, 'Draw the path (tuning)', '1 = also draw the predicted path as a thin line, so you can see what the light is following.'],
+    ['Path light', 'litFly', 0, 1, 1, 'Also while flying', '0 = only while riding a rail, surface or volume. 1 = also in flight, where the path shows where you would latch on (it latches, rides and lights ahead like the real ride).'],
   ];
   // Tabs appear in this order; each experience is tuned on its own tab.
-  const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Rules', 'Proposals', 'Abilities'];
+  const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Path light', 'Rules', 'Proposals', 'Abilities'];
   SPEC.sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]));
 
-  const LS_KEY = 'lab:' + LAB.name + ':P4';     // round 4 stores every number under a new key, so it opens on the round 4 proposal
+  const LS_KEY = 'lab:' + LAB.name + ':P5';     // round 5 stores every number under a new key, so it opens on the round 5 proposal
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
-  const P = Object.assign({}, SHIPPED, ROUND4, lsGet(LS_KEY, {}));
+  const P = Object.assign({}, SHIPPED, ROUND5, lsGet(LS_KEY, {}));
   for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
   P.plantIndexRoll = 0;
 
@@ -714,6 +743,22 @@
     if (launched) leaveRide(w, true, false);
   }
 
+  // PrismscapeRideMath.RollToClearRadians (game PR 2925), line for line: this frame's roll (radians, about the hull's own
+  // forward F) that turns up U toward square to the line. The two square rolls are a and a - pi; take the nearer, and
+  // when they tie (within 20 deg) the way it last rolled (st.side), so a held pitch walks you round instead of dithering.
+  function rollToClear(F, U, line, rate, fullAtDeg, dt, st) {
+    const ll = len(line); if (ll < 1e-6 || rate <= 0 || dt <= 0) return 0;
+    const z = mul(line, 1 / ll), off = len(perpTo(z, F)), d = dot(U, z);
+    if (off < 1e-4 || Math.abs(d) < 1e-5) return 0;
+    const g = dot(cross(F, U), z), a = Math.atan2(-d, g), b = a > 0 ? a - Math.PI : a + Math.PI;
+    const side = st.side == null ? 1 : st.side;
+    let phi;
+    if (Math.abs(Math.abs(a) - Math.abs(b)) < 20 * D2R) phi = (a > 0 ? 1 : -1) === (side >= 0 ? 1 : -1) ? a : b;
+    else phi = Math.abs(a) < Math.abs(b) ? a : b;
+    if (Math.abs(phi) > 1e-3) st.side = phi > 0 ? 1 : -1;
+    const fullAt = Math.sin(clamp(fullAtDeg, 1, 90) * D2R), weight = clamp(off / fullAt, 0, 1);
+    return phi * (1 - Math.exp(-rate * weight * dt));
+  }
   function railAttitude(w, dt, inp, S, axis) {
     const h = w.h, R = h.ride;
     if (S.aim === 'free') {                                                       // same as flying: pitch + yaw, the rail carries you
@@ -727,6 +772,8 @@
       const cone = Math.cos(35 * D2R), lean = mode === 2 ? clamp((Math.abs(dot(F, axis)) - cone) / (1 - cone), 0, 1) : 0;
       q = qNorm(qMul(qAxis(cross(F, U), inp.ly * P.pitchScaler * dt * D2R), q));
       q = qNorm(qMul(qAxis(upOf(q), -inp.lx * (1 - 0.75 * lean) * P.yawScaler * dt * D2R), q));
+      // Roll alignment (round 5, game PR 2925): the rail rolls the hull about its own nose until its up is square to it.
+      if (P.rollAlign > 0) { F = fwdOf(q); const ra = rollToClear(F, upOf(q), axis, P.rollAlign, P.rollAlignFull, dt, R); if (ra) q = qNorm(qMul(qAxis(F, ra), q)); }
       // Edge roll (proposal): orbit the rail. Rotating the hull about the rail axis moves its up, and the ride
       // position follows the up (RideSurfaceOffset), so this walks you over the prism's edge onto the next face.
       F = fwdOf(q); U = upOf(q);
@@ -1381,10 +1428,113 @@
       if (ang > 1e-3 && step > 0) { h.q = qNorm(qMul(qSlerp(QI, qFromTo(m, V.T), step / ang), h.q)); V.turn = step / dt; }
       const L = len(f.lane), lc = L > 6 ? mul(f.lane, 6 / L) : f.lane;
       h.p = add(h.p, mul(lc, 1 - Math.exp(-P.volLaneRate * ks * V.s * dt)));
+      // Roll alignment (round 5, game PR 2925): the rail's roll, against the guided line, as strong as the guidance.
+      if (P.volRollAlign > 0) { const Fq = fwdOf(h.q), ra = rollToClear(Fq, upOf(h.q), V.T, P.volRollAlign * V.s, P.rollAlignFull, dt, V); if (ra) h.q = qNorm(qMul(qAxis(Fq, ra), h.q)); }
     }
     layWake(w, h);
     if (f.near <= 0) { V.out += dt; if (V.out > 0.35) leaveVolume(w); } else V.out = 0;
     if (w.t >= h.phaseUntil) { tryLatch(w, inp); if (!h.ride) tryScapeLatch(w); }
+  }
+
+  // ---- Round 5: the path light. Garrett 2026-12-14: "predict a path along the faces of the prisms further ahead in a 1-d
+  // prismscape. and light up those prisms ... you could do this for all 3 dimensions". The prediction IS the ride: a ghost
+  // copy of your hull runs the same step (rail, half-pipe, guided flight, or flight into a latch) with your stick and
+  // triggers held as they are, so the path bends exactly as the ride will. Nothing the ghost does reaches the world: it
+  // lays no wake, fires nothing, scores nothing. The rails and scapes are shared, read only.
+  function ghostCopy(v) {
+    if (Array.isArray(v)) return v.slice();
+    if (!v || typeof v !== 'object') return v;
+    if (v.pts) return v;                                                         // a rail: shared, never copied
+    const o = {}; for (const k in v) o[k] = ghostCopy(v[k]); return o;
+  }
+  const PATH_MAX = 48, PATH_DT = 1 / 30;
+  function pathAhead(w, out) {
+    out.length = 0;
+    const h0 = w.h, riding = !!(h0.ride || h0.surf || h0.vol);
+    if (P.litOn < 0.5 || (!riding && P.litFly < 0.5)) return out;
+    const g = { t: w.t, seed: w.seed, rails: w.rails, gates: [], gi: 0, targets: [], spikes: [], drill: 'test', clock: null, done: false, score: 0, ownMetres: 0,
+      h: ghostCopy(h0), prev: {}, events: [], railMeters: 0, latches: 0, SC: w.SC, lastInp: w.lastInp, lastRefused: w.lastRefused };
+    const inp = Object.assign({}, w.lastInp || {}, { A: false, B: false, X: false, Y: false, Adown: false, Bdown: false, Xdown: false, Ydown: false, Aup: false, Bup: false, Xup: false, Yup: false });
+    let dist = 0, prev = h0.p;
+    out.push(h0.p);
+    const steps = Math.min(PATH_MAX - 1, Math.ceil(P.litSecs / PATH_DT)), nsub = Math.max(1, Math.round(PATH_DT / DT));
+    for (let i = 0; i < steps; i++) {
+      for (let k = 0; k < nsub; k++) {                                           // the ride's own time step, so the path is the ride
+        const h = g.h; g.t += DT;
+        if (h.surf) (h.surf.hp ? hpStep : surfStep)(g, DT, inp); else if (h.ride) rideStep(g, DT, inp); else if (h.vol) volStep(g, DT, inp); else flyStep(g, DT, inp);
+      }
+      dist += len(sub(g.h.p, prev)); prev = g.h.p; out.push(g.h.p);
+      if (dist >= P.litDist) break;
+    }
+    return out;
+  }
+  // The face test the shader runs, on the CPU, for the checks: is face (centre C, outward normal N, in-face half-extents
+  // e1 e2 along unit tangents t1 t2) under the path? Strength 0..1 (the same soft edges and near-to-far fade).
+  function faceLit(path, C, N, t1, e1, t2, e2) {
+    let best = 0; const n = path.length;
+    for (let i = 0; i + 1 < n; i++) {
+      const A = path[i], B = path[i + 1], AB = sub(B, A), L2 = dot(AB, AB);
+      const u = L2 > 1e-9 ? clamp(dot(sub(C, A), AB) / L2, 0, 1) : 0, Q = add(A, mul(AB, u)), d = sub(Q, C);
+      const up = dot(d, N); if (up < -0.5 || up > P.litAbove + P.litMargin) continue;
+      const x1 = Math.abs(dot(d, t1)), x2 = Math.abs(dot(d, t2)), m = Math.max(P.litMargin, 1e-3);
+      const sIn = (1 - smooth01(e1, e1 + m, x1)) * (1 - smooth01(e2, e2 + m, x2)) * (1 - smooth01(P.litAbove, P.litAbove + m, up));
+      const k = (i + u) / Math.max(1, n - 1), s = sIn * (1 - P.litFade * k);
+      if (s > best) best = s;
+    }
+    return best;
+  }
+  // Every face of a box prism: centre, outward normal, in-face axes and half-extents. Rail prisms are 3 x 3 x 6 along the tangent.
+  function boxFaces(c, X, Y, Z, hx, hy, hz) {
+    const ax = [[X, hx], [Y, hy], [Z, hz]], out = [];
+    for (let a = 0; a < 3; a++) for (const sg of [1, -1]) {
+      const [n, hn] = ax[a], [t1, e1] = ax[(a + 1) % 3], [t2, e2] = ax[(a + 2) % 3];
+      out.push({ C: add(c, mul(n, sg * hn)), N: mul(n, sg), t1, e1, t2, e2, axis: a, sign: sg });
+    }
+    return out;
+  }
+  // Checks (headless): the path is the ride (the ghost lands where the real hull does), and the faces it lights are the
+  // ones you will be on. Holding the stick on a rail: the lit faces wind round the rail and never include the far side.
+  function pathCheck() {
+    const out = {};
+    const run = (w, raw) => { const path = pathAhead(w, []); if (path.length < 2) return { path, err: null, n: path.length }; const want = path[Math.min(path.length - 1, Math.round(1 / PATH_DT))]; const sim = Math.round(1 / DT); for (let i = 0; i < sim; i++) simStep(w, DT, raw); return { path, err: len(sub(w.h.p, want)), n: path.length }; };
+    // 1D: latch the straight test rail (rail 0) and hold RT with a little stick to the side, so the carve and the roll wind you round
+    withP({ litOn: 1, litSecs: 1.2, litDist: 400 }, () => {
+      const w = makeWorld(7, 'test'); const rail = w.rails[0], sm = sampleRail(rail, 10);
+      w.h = newHull(add(sm.p, [0, 3.2, 0]), sm.t); w.h.speed = 60; tryLatch(w, readInput(w, { rt: 1 }));
+      for (let i = 0; i < 30; i++) simStep(w, DT, { rt: 1, lx: 0.35 });
+      // which faces of the rail's prisms light, and do they ever include the side opposite the hull
+      const path = pathAhead(w, []); let lit = 0, wrong = 0, sides = new Set();
+      for (let i = 0; i < rail.pts.length; i++) {
+        const p = rail.pts[i], t = rail.tan[i], fr = railFrame(t);
+        for (const fc of boxFaces(p, fr.x, fr.y, t, 1.5, 1.5, 3)) {
+          const s = faceLit(path, fc.C, fc.N, fc.t1, fc.e1, fc.t2, fc.e2); if (s < 0.5) continue;
+          lit++; if (fc.axis < 2) sides.add(fc.axis + ':' + fc.sign);
+          // the far side: the hull (or its path) is never on it, so a lit face must face the path point nearest it
+          let near = path[0], nd = 1e9; for (const q of path) { const d = len(sub(q, fc.C)); if (d < nd) { nd = d; near = q; } }
+          if (dot(sub(near, fc.C), fc.N) < -0.5) wrong++;
+        }
+      }
+      const c0 = performance.now(); for (let k = 0; k < 20; k++) pathAhead(w, []); const ms = +((performance.now() - c0) / 20).toFixed(2);
+      const r = run(w, { rt: 1, lx: 0.35 });
+      out.rail = { msPerFrame: ms, onRail: !!w.h.ride, err: r.err == null ? null : +r.err.toFixed(3), points: r.n, litFaces: lit, sidesLit: sides.size, farSideLit: wrong };
+    });
+    // 2D: the half-pipe test scape; 3D: the quasicrystal. Ride each, then compare the path with the ride.
+    for (const [id, raw] of [['halfpipe', { rt: 1, lx: 0.4 }], ['quasicrystal', { rt: 1 }]]) {
+      withP({ litOn: 1, litSecs: 1.2, litDist: 400, surfModel: 1, volModel: 1, dimOfScape: 1, scapeOwned: 1 }, () => {
+        const w = makeWorld(7, 'free'), sc = w.SC.scapes.find((x) => x.id === id);
+        const pr = w.SC.prisms[sc.list[Math.floor(sc.list.length / 2)]];
+        w.h = newHull(add(pr.p, mul(pr.z, 4)), perpTo([0, 0, -1], pr.z)); w.h.speed = 40;
+        for (let i = 0; i < 120 && !(w.h.surf || w.h.vol); i++) simStep(w, DT, raw);
+        for (let i = 0; i < 40; i++) simStep(w, DT, raw);
+        const kind = w.h.surf ? 'surface' : w.h.vol ? 'volume' : w.h.ride ? 'rail' : 'flying';
+        const path = pathAhead(w, []); let lit = 0;
+        for (const i of sc.list) { const q = w.SC.prisms[i]; for (const fc of boxFaces(q.p, q.x, q.y, q.z, q.s[0] / 2, q.s[1] / 2, q.s[2] / 2)) if (faceLit(path, fc.C, fc.N, fc.t1, fc.e1, fc.t2, fc.e2) >= 0.5) lit++; }
+        const c0 = performance.now(); for (let k = 0; k < 20; k++) pathAhead(w, []); const ms = +((performance.now() - c0) / 20).toFixed(2);
+        const r = run(w, raw);
+        out[id] = { msPerFrame: ms, ride: kind, err: r.err == null ? null : +r.err.toFixed(3), points: r.n, litFaces: lit };
+      });
+    }
+    return out;
   }
 
   // =====================================================================================
@@ -1773,7 +1923,7 @@
     withP({ scapeOwned: 0 }, () => { out.rival = rideTest(SC, SC.scapes.find((x) => x.id === 'quasicrystal')); });
     return out;
   }
-  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS)) o[k] = SHIPPED[k]; return o; }
+  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS, R5KEYS)) o[k] = SHIPPED[k]; return o; }
   // ---- Round 4: the game's camera (CustomCameraController with UrchinCameraSettingsSO, mode 0 = fixed camera) ----
   // Hard-attached: position = hull + rotation * followOffset, looking at the hull, up = the hull's up, no smoothing.
   // Riding keeps the same offset: GVT asks CameraManager.SetNormalizedCloseCameraDistance(1), whose body is commented out.
@@ -1957,7 +2107,63 @@
     const scope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -360)]), new THREE.LineBasicMaterial({ color: 0x6fe0a0, transparent: true, opacity: 0.55 }));
     hull.add(scope);
     const boxG = new THREE.BoxGeometry(3, 3, 6);
-    const mats = { mine: new THREE.MeshStandardMaterial({ color: 0x2fa9c9, emissive: 0x08303a }), rival: new THREE.MeshStandardMaterial({ color: 0xe0405a, emissive: 0x3a0812 }), own: new THREE.MeshStandardMaterial({ color: 0x3fd1c0, emissive: 0x0b4a40 }) };
+    // Round 5, the path light: the faces the predicted path runs over light up. The game's shape for live prism data is a
+    // global uniform every prism reads (Docs/PRISM_ANIMATION.md 4.7, PrismLit), never a per-prism write, so the lab does the
+    // same: the path is one uniform array, and each box face tests itself against it in the vertex stage (a face's four
+    // corners share its centre, so the whole face lights as one). faceLit() is this test on the CPU, for the checks.
+    const LITU = { uPath: { value: Array.from({ length: PATH_MAX }, () => new THREE.Vector4()) }, uPathN: { value: 0 }, uAbove: { value: 7 }, uMargin: { value: 1.5 },
+      uFade: { value: 0.65 }, uLitCol: { value: new THREE.Color(0xff9a1f) }, uGain: { value: 1 } };
+    const LIT_VERT = `
+      uniform vec4 uPath[${PATH_MAX}]; uniform int uPathN; uniform float uAbove; uniform float uMargin; uniform float uFade;
+      varying float vLit;
+      float faceLight(vec3 pos, vec3 nrm, mat4 M) {
+        vec3 hl = abs(pos), nl = normalize(nrm);
+        vec3 a1 = abs(nl.x) > 0.5 ? vec3(0., 1., 0.) : vec3(1., 0., 0.);
+        vec3 a2 = abs(nl.z) > 0.5 ? vec3(0., 1., 0.) : vec3(0., 0., 1.);
+        vec3 C = (M * vec4(nl * dot(pos, nl), 1.)).xyz, N = normalize(mat3(M) * nl);
+        vec3 T1 = mat3(M) * (a1 * hl), T2 = mat3(M) * (a2 * hl);
+        float e1 = length(T1), e2 = length(T2); vec3 t1 = T1 / max(e1, 1e-4), t2 = T2 / max(e2, 1e-4);
+        float best = 0., m = max(uMargin, 1e-3), last = float(max(uPathN - 1, 1));
+        for (int i = 0; i < ${PATH_MAX - 1}; i++) {
+          if (i >= uPathN - 1) break;
+          vec3 A = uPath[i].xyz, B = uPath[i + 1].xyz, AB = B - A; float L2 = dot(AB, AB);
+          float u = L2 > 1e-9 ? clamp(dot(C - A, AB) / L2, 0., 1.) : 0.;
+          vec3 d = A + AB * u - C; float up = dot(d, N);
+          if (up < -0.5 || up > uAbove + m) continue;
+          float s = (1. - smoothstep(e1, e1 + m, abs(dot(d, t1)))) * (1. - smoothstep(e2, e2 + m, abs(dot(d, t2)))) * (1. - smoothstep(uAbove, uAbove + m, up));
+          best = max(best, s * (1. - uFade * (float(i) + u) / last));
+        }
+        return best;
+      }
+`;
+    function litPatch(mat) {
+      mat.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, LITU);
+        sh.vertexShader = LIT_VERT + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+          #ifdef USE_INSTANCING
+            vLit = uPathN > 1 ? faceLight(position, normal, modelMatrix * instanceMatrix) : 0.;
+          #else
+            vLit = uPathN > 1 ? faceLight(position, normal, modelMatrix) : 0.;
+          #endif`);
+        sh.fragmentShader = 'uniform vec3 uLitCol; uniform float uGain; varying float vLit;\n' + sh.fragmentShader
+          .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix(diffuseColor.rgb, uLitCol, clamp(vLit * uGain * 0.55, 0., 1.));')
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += uLitCol * vLit * uGain * 0.9;');
+      };
+      mat.customProgramCacheKey = () => 'pathlit';
+      return mat;
+    }
+    const mats = { mine: litPatch(new THREE.MeshStandardMaterial({ color: 0x2fa9c9, emissive: 0x08303a })), rival: litPatch(new THREE.MeshStandardMaterial({ color: 0xe0405a, emissive: 0x3a0812 })), own: litPatch(new THREE.MeshStandardMaterial({ color: 0x3fd1c0, emissive: 0x0b4a40 })) };
+    const litPath = [], pathGeo = new THREE.BufferGeometry(), pathBuf = new Float32Array(PATH_MAX * 3);
+    pathGeo.setAttribute('position', new THREE.BufferAttribute(pathBuf, 3));
+    const pathLine = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ color: 0xff9a1f })); pathLine.frustumCulled = false; scene.add(pathLine);
+    function syncPathLight() {
+      pathAhead(W, litPath);
+      const n = litPath.length;
+      pathLine.visible = P.litLine >= 0.5 && n > 1;
+      if (pathLine.visible) { for (let i = 0; i < n; i++) pathBuf.set(litPath[i], i * 3); pathGeo.setDrawRange(0, n); pathGeo.attributes.position.needsUpdate = true; }
+      for (let i = 0; i < PATH_MAX; i++) { const p = litPath[Math.min(i, Math.max(0, n - 1))] || [0, 0, 0]; LITU.uPath.value[i].set(p[0], p[1], p[2], 1); }
+      LITU.uPathN.value = n > 1 ? n : 0; LITU.uAbove.value = P.litAbove; LITU.uMargin.value = P.litMargin; LITU.uFade.value = P.litFade; LITU.uGain.value = P.litGain;
+    }
     const railMeshes = new Map(), dummy = new THREE.Object3D();
     const gateG = new THREE.TorusGeometry(1, 0.06, 8, 40), gates = [];
     const tgG = new THREE.OctahedronGeometry(4), tgM = new THREE.MeshStandardMaterial({ color: 0xc8f7ff, emissive: 0x1a4a55 }), tgLit = new THREE.MeshStandardMaterial({ color: 0xc6ff5a, emissive: 0x4a7a00 }), targets = [];
@@ -1981,7 +2187,7 @@
       }
       if (!scapeMeshes.length) {
         for (const sc of SC.scapes) {
-          const mesh = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.1 }), sc.list.length);
+          const mesh = new THREE.InstancedMesh(unitBox, litPatch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.1 })), sc.list.length);
           sc.list.forEach((i, k) => mesh.setMatrixAt(k, prismMatrix(SC.prisms[i], 1)));
           mesh.instanceMatrix.needsUpdate = true; scene.add(mesh); scapeMeshes.push(mesh);
           const lb = document.createElement('div'); lb.className = 'lbl'; lb.textContent = sc.name + ' · ' + DIM_SHORT[sc.expect] + (sc.planted ? ' (planted defect)' : ''); labelBox.appendChild(lb); labels.push(lb);
@@ -2026,7 +2232,7 @@
     function draw() {
       const r = canvas.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), hgt = Math.max(1, Math.round(r.height));
       if (renderer.domElement.width !== Math.round(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.round(hgt * renderer.getPixelRatio())) { renderer.setSize(w, hgt, false); cam.aspect = w / hgt; cam.updateProjectionMatrix(); }
-      syncRails(); syncScapes();
+      syncRails(); syncScapes(); syncPathLight();
       const h = W.h, F = fwdOf(h.q), U = upOf(h.q);
       groundBox.visible = normalArrow.visible = !!h.surf;
       if (h.surf) { const g = W.SC.prisms[h.surf.g]; groundBox.matrix.copy(prismMatrix(g, 1.12)); normalArrow.position.set(...h.p); normalArrow.setDirection(new THREE.Vector3(...h.surf.n)); }
@@ -2190,10 +2396,11 @@
 
   function controlsPanel() {
     const box = el('div');
+    box.appendChild(el('p', 'hint', 'Round 5: the prismscape rolls you, about your own nose, square to a rail or to the strut a volume guides you along (in the game since PR 2925), and the PATH LIGHT: the ride runs ahead with your stick and triggers held as they are, and every prism face it will carry you over lights up, so steering changes which faces are lit (Path light tab). Game today below means the game before PR 2907.'));
     box.appendChild(el('p', 'hint', 'Round 4: the game\'s camera in every mode (6.67 back, 0.83 up, hard-attached, with its G feel), your trail stays hidden until you are clear of it and then grows in behind the camera (the game\'s rule), so you never see the wake you are producing, and speed is the reward for riding: your own rail 225, your own surface up to 180, your own volume up to 112, flight 65; anything not yours slows you to 20. The three experiences from round 3 stand: RAIL 1D is fast (it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, walls trade speed for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it carries you along it, LT rides it back.'));
-    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 4 proposal'), bGame = el('button', 'btn', 'Game today');
+    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 5 proposal'), bGame = el('button', 'btn', 'Game today');
     const syncSliders = () => { for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
-    bR2.onclick = () => { for (const k of Object.keys(ROUND4)) setParam(k, ROUND4[k]); syncSliders(); };
+    bR2.onclick = () => { for (const k of Object.keys(ROUND5)) setParam(k, ROUND5[k]); syncSliders(); };
     bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); };
     pr2.append(bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
     for (const S of [...SCHEMES].sort((a, b) => (b.chosen ? 1 : 0) - (a.chosen ? 1 : 0))) {
@@ -2225,6 +2432,13 @@
   }
 
   // Round 3: three experiences, each measured on its own terms (Feel tab; Prismscapes for every scape and element).
+  const FINDINGS5 = [
+    ['The path is the ride, not a guess.', 'A ghost copy of your hull runs the very step the ride runs (rail, half-pipe, guided flight, or flight into a latch) at the ride\'s own 60 Hz, with your stick and triggers held as they are, for 1.2 s or 180 u. It lays no wake and touches nothing. Held controls, one second on: the ghost and the real hull end 0.000 u apart on the long straight, the test half-pipe and the quasicrystal. Change the stick and the path, and the lit faces, change the same frame.', 'pathCheck (window.__lab.pathCheck)'],
+    ['On a rail the lit faces wind round it as you steer.', 'Holding RT with a little stick across the rail (carve plus the roll alignment), the path spirals round the rail and lights 26 faces across 2 of its sides in the next 1.2 s; the side opposite you never lights. Looking straight along it, one stripe of faces lights ahead of you. At 225 u/s 1.2 s is 270 u, 34 prisms: Look ahead at most (Path light tab) shortens it.', 'pathCheck: rail'],
+    ['Surfaces light a lane; volumes light only the struts you will touch.', 'The half-pipe lights a lane of 19 floor faces ahead, curving up the wall where the swing will take you and stopping where you would get air. The quasicrystal lights only 2 faces in 1.2 s: guided flight holds you in a lane 3 u off a strut\'s axis, so the light falls on the strut faces you skim and nothing else. If the volume should glow more, raise Lights faces within (Path light tab) or look further ahead.', 'pathCheck: halfpipe, quasicrystal; Go to: Test half-pipe, Quasicrystal'],
+    ['It costs a second ride each frame.', 'Running the ride ahead takes 0.3 ms a frame on a rail, 1.0 ms on the half-pipe (its floor is a blend of every prism near you) and 2.0 ms in the quasicrystal in this browser. In the game that is one hull, the local pilot only; the face test itself runs on the GPU (each face tests itself against the path, a 48-point uniform array, in the vertex stage).', 'pathCheck: msPerFrame'],
+    ['Taking it into the game is a new kind of LIT light.', 'The game already lights prisms through PrismLit (Docs/LIT.md): one global uniform every prism reads, never a per-prism write, which is the shape this needs. But LIT lights whole prisms inside a cone, sphere or cylinder, in 8 shared slots, and a path along faces is none of those, so it would be its own channel: a path uniform tested per face in the prism shader, as here. Docs/LIT.md also records why the skim field was cut: it was on all the time and spoke only to its own pilot. The path light is both, so it should not take a shared slot (it would evict lights rivals need to read), and its colour must come from the colour set.', 'Docs/LIT.md, Docs/PRISM_ANIMATION.md 4.7'],
+  ];
   const FINDINGS4 = [
     ['The game\'s Urchin camera is one fixed chase camera, and riding never pulls it in.', 'UrchinCameraSettingsSO is mode 0, a fixed camera: hard-attached 6.67 behind and 0.83 above the hull, looking at the hull, with no smoothing (its 0.2 s and 5/s smoothing only apply to a dynamic camera). GunVesselTransformer asks to pull the camera in while riding, but CameraManager.SetNormalizedCloseCameraDistance has its body commented out, so rails and scapes ride at the same 6.67. Lab rounds 1 to 3 got this wrong (they pulled in to 5 on a ride, and round 3 put the flying camera at the hull). Round 4 ports the game\'s camera in every mode, plus CameraFeel\'s G: the view lags a push by up to 6% of its distance (a 1.3 Hz spring) and tilts up to 1.5 deg of pitch and 3.5 deg of roll.', 'Feel: Camera; Flight tab (Camera distance, height, field of view, Camera feel)'],
     ['You never see the trail you are producing: the game hides each prism until you are clear of it.', 'The Urchin lays its trail at the hull centre (VesselPrismController offset 0), but waitTillOutsideSkimmer keeps each new prism invisible for (skimmer 15 + prism 6) / speed, at most 2 s, and then it grows in at 5% a frame. By then it is 21 u behind you, and the camera is at 6.67. The lab drew every prism full-size the instant it was laid, which put your own wake in front of the camera on 86% of frames across five flight tapes. With the game\'s rule it is 0% flying straight, turning, looping and slaloming. Braking into reverse flies you back over the trail you just laid, so it shows then (54% of that tape), in the game too. No trail is laid while riding (the game lays nothing while attached).', 'Feel: Camera (Fresh wake on screen); Flight tab (Wake hides until clear)'],
@@ -2265,6 +2479,8 @@
   ];
   function findingsPanel() {
     const box = el('div');
+    box.appendChild(el('h3', null, 'Round 5: the prismscape rolls you, and the path ahead lights the faces you will ride'));
+    for (const [t, why, col] of FINDINGS5) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 4: the game\'s camera, your trail out of sight, speed as the reward'));
     for (const [t, why, col] of FINDINGS4) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 3: three experiences, each tuned on its own (its camera is replaced by the game\'s in round 4)'));
@@ -2485,6 +2701,7 @@
   function aboutPanel() {
     const box = el('div');
     box.appendChild(el('p', null, LAB.name + ' · round ' + LAB.round + ' · ' + LAB.branch + ' · write-up ' + LAB.doc + ' · numbers read from ' + LAB.built + '.'));
+    box.appendChild(el('p', null, 'Round 5 (Garrett): one thumb has no roll, so on a prismscape the prismscape supplies it: up square to the rail (1D), parallel to the floor\'s normal (2D, the half-pipe already did), square to the guided strut (3D); the game has it since PR 2925 and the lab now matches. Then: "if this is working well you should be able to predict a path along the faces of the prisms further ahead ... and light up those prisms. then as players control the urchin they will see different faces go lit and unlit based on the current trajectory ... you could do this for all 3 dimensions." The path light is a proposal; it is not in the game.'));
     box.appendChild(el('p', null, 'Round 4 (Garrett): use the game\'s camera settings and feel, never show the trail you are producing, and keep the camera back; speed on a trail is the reward for riding, so every ride takes its speed from the game\'s terrain speeds (your own fast, anything else slow).'));
     box.appendChild(el('p', null, 'Round 3 (Garrett): no z offset on the flying camera, and rails, surfaces and volumes become three experiences tuned on their own: rails fast, surfaces a half-pipe marble, volumes flight the network gently guides. Each has its own tab of numbers and its own camera, and the Feel tab measures each on its own terms.'));
     box.appendChild(el('p', null, 'Round 1 decided the rail scheme: Same as flying (Garrett). Round 2 decides two assists for it on a 1D rail (curve carry; carve or lean over the edge) and checks that the game\'s 2D and 3D prismscapes respect the dimension rules the Urchin rides by. Drills follow the element rule: Time is a race, Space destruction (Snipe crystals), Mass creation (ride the trail you laid). Charge (a dogfight) is NOT built: Burst has no aim to test.'));
@@ -2532,6 +2749,7 @@
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
     reset, runBatch, setParam, record, testsFor, goTo, ROUND3, ROUND4, camera: () => feelCamera(),
     feel: () => feelBatch(),
+    pathCheck: () => pathCheck(), ROUND5, path: () => pathAhead(W, []).map((p) => p.map((v) => +v.toFixed(2))),
     elementMatrix: () => elementMatrix().map((row) => ({ flora: row.name, expect: DIM_SHORT[row.expect], cells: row.cells.map((r) => r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' ') + (r.pass ? ' PASS' : ' FAIL')) })),
     checkScapes: (el) => checkAllScapes(el).map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
     score: () => ({ drill: W.drill, score: drillScore(W), t: +W.t.toFixed(2), latches: W.latches, railMeters: Math.round(W.railMeters) }),
