@@ -130,6 +130,24 @@ namespace CosmicShore.Engine
             return _vectors.TryGetValue(nameID, out value);
         }
 
+        /// <summary>
+        /// Amoebius: this block becomes <paramref name="source"/> as instance <paramref name="instance"/> of an instanced
+        /// draw sees it. Every float or vector array also sets the scalar of its name to the instance's element, which is
+        /// what a shader's per-instance property (UNITY_DEFINE_INSTANCED_PROP) reads in Unity.
+        /// </summary>
+        public void CopyInstance(MaterialPropertyBlock source, int instance)
+        {
+            CopyFrom(source);
+            if (source == null) return;
+            foreach (var kv in source._floatArrays)
+                if ((uint)instance < (uint)kv.Value.Length) _floats[kv.Key] = kv.Value[instance];
+            foreach (var kv in source._vectorArrays)
+                if ((uint)instance < (uint)kv.Value.Length) { _colors.Remove(kv.Key); _vectors[kv.Key] = kv.Value[instance]; }
+        }
+
+        /// <summary>True when the block holds a float or vector array (its values differ per instance).</summary>
+        public bool HasInstanceArrays => _floatArrays.Count > 0 || _vectorArrays.Count > 0;
+
         /// <summary>Overwrite this block's contents with <paramref name="source"/>'s (cleared if null).</summary>
         internal void CopyFrom(MaterialPropertyBlock source)
         {

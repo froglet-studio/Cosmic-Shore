@@ -1127,6 +1127,7 @@ void main(){
             _program = new GlProgram(gl, Vert, Frag, "scene");
             _graphs = new GraphProgramCache(gl, textures);
             _instanceVbo = gl.GenBuffer();
+            Graphics.CaptureImmediateDraws = true;  // RenderMesh / RenderMeshInstanced now draw (AppendImmediateDraws)
         }
 
         /// <summary>Draws the scene as seen by <paramref name="camera"/> into the bound target.</summary>
@@ -1158,6 +1159,7 @@ void main(){
             var viewProj = proj * view;
             var camPos = camera.transform.position;
             _camPos = camPos;
+            _drawCamera = camera;
             int mask = camera.cullingMask;
 
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1658,6 +1660,8 @@ void main(){
             long th = System.Diagnostics.Stopwatch.GetTimestamp();
             EntityDraws.Collect?.Invoke(_entities);
             _entityHandTicks = System.Diagnostics.Stopwatch.GetTimestamp() - th;
+            int ecsCount = _entities.Count;
+            AppendImmediateDraws(mask);
             for (int i = 0; i < _entities.Count; i++)
             {
                 if ((mask & (1 << _entities.Layers[i])) == 0) continue;
@@ -1665,7 +1669,7 @@ void main(){
                 var m = _entities.Materials[i];
                 if (mesh == null || mesh.vertexCount == 0 || m == null) continue;
                 var st = StateFor(m);
-                if (!EntityVisible(i, mesh, st)) continue;
+                if (i < ecsCount && !EntityVisible(i, mesh, st)) continue;
                 int subs = mesh.RenderSubmeshCount;
                 var item = new Item { Mesh = mesh, Submesh = Math.Clamp(_entities.Submeshes[i], 0, Math.Max(subs - 1, 0)), Material = m, State = st, Entity = i + 1 };
                 if (st.Transparent)
@@ -1677,6 +1681,50 @@ void main(){
                 else _opaque.Add(item);
             }
         }
+
+        Camera _drawCamera;
+        readonly List<Graphics.ImmediateDraw> _immediate = new();
+        readonly List<MaterialPropertyBlock> _immBlocks = new();     // per immediate entity, from _immStart; null = none
+        readonly List<MaterialPropertyBlock> _immPool = new();
+        int _immStart = int.MaxValue, _immPoolUsed;
+
+        /// <summary>
+        /// This frame's Graphics.RenderMesh / RenderMeshInstanced submissions, one entity per instance, so they draw
+        /// through the same routes as everything else (graph, hand, family). Unity culls them by worldBounds, which the
+        /// game sets wide (often 1e7); they are not frustum-culled here. A block's float and vector arrays become each
+        /// instance's own values (MaterialPropertyBlock.CopyInstance), as instanced properties do in Unity.
+        /// </summary>
+        void AppendImmediateDraws(int mask)
+        {
+            _immediate.Clear();
+            _immBlocks.Clear();
+            _immPoolUsed = 0;
+            _immStart = _entities.Count;
+            Graphics.CollectImmediateDraws(_immediate);
+            foreach (var d in _immediate)
+            {
+                var rp = d.Params;
+                if (rp.material == null || d.Mesh == null) continue;
+                if (rp.camera != null && rp.camera != _drawCamera) continue;
+                if ((mask & (1 << rp.layer)) == 0) continue;
+                bool perInstance = d.Props != null && d.Props.HasInstanceArrays;
+                for (int k = 0; k < d.Count; k++)
+                {
+                    _entities.Add(d.Mesh, rp.material, d.Submesh, d.Matrices[k], rp.layer);
+                    MaterialPropertyBlock block = d.Props;
+                    if (perInstance)
+                    {
+                        if (_immPoolUsed == _immPool.Count) _immPool.Add(new MaterialPropertyBlock());
+                        block = _immPool[_immPoolUsed++];
+                        block.CopyInstance(d.Props, k);
+                    }
+                    _immBlocks.Add(block);
+                }
+            }
+        }
+
+        /// <summary>An immediate draw's property block for entity <paramref name="ent"/>; null for an ECS entity or none.</summary>
+        MaterialPropertyBlock ImmediateBlock(int ent) => ent >= _immStart && ent - _immStart < _immBlocks.Count ? _immBlocks[ent - _immStart] : null;
 
         /// <summary>The cached state for a material, re-derived whenever the material was edited at runtime.</summary>
         MatState StateFor(Material m)
@@ -2158,7 +2206,7 @@ void main(){
             void* offset = (void*)(entry.SubmeshStart[first.Submesh] * sizeof(uint));
             bool perItem = false;
             foreach (var it in items)
-                if ((it.Renderer != null && it.Renderer.HasPropertyBlock()) || (it.Entity > 0 && _entities.Mask[it.Entity - 1] != 0)) { perItem = true; break; }
+                if ((it.Renderer != null && it.Renderer.HasPropertyBlock()) || (it.Entity > 0 && (_entities.Mask[it.Entity - 1] != 0 || ImmediateBlock(it.Entity - 1) != null))) { perItem = true; break; }
             bool offsetDepth = e.Graph.OffsetFactor != 0f || e.Graph.OffsetUnits != 0f;
             if (offsetDepth)
             {
@@ -2210,6 +2258,7 @@ void main(){
         /// </summary>
         MaterialPropertyBlock EntityBlock(int ent)
         {
+            if (ImmediateBlock(ent) is { } imm) return imm;
             ulong mask = _entities.Mask[ent];
             if (mask == 0) return null;
             _entityBlock.Clear();
@@ -2629,7 +2678,15 @@ void main(){
             Color dark = st.Dark, bright = st.Bright;
             float growStart = 0f, growRate = 0f;
             Vector4 frac = new(1, 1, 1, 0);
-            if (ent >= 0)
+            if (ent >= 0 && ImmediateBlock(ent) is { } ib)
+            {
+                // Graphics.RenderMesh's matProps: a colour linearised, a vector raw, as a renderer's block.
+                if (st.DarkId != 0 && ib.TryGetShaderVector(st.DarkId, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);
+                if (st.BrightId != 0 && ib.TryGetShaderVector(st.BrightId, out var bv)) bright = new Color(bv.x, bv.y, bv.z, bv.w);
+                if (ib.HasFloat(IdGrowRate)) { growRate = ib.GetFloat(IdGrowRate); growStart = ib.GetFloat(IdGrowStart); }
+                if (ib.HasVector(IdGrowFrac)) frac = ib.GetVector(IdGrowFrac);
+            }
+            else if (ent >= 0)
             {
                 // Entities Graphics: [MaterialProperty] overrides, uploaded verbatim.
                 if (st.DarkId != 0 && _entities.TryGet(ent, SlotDark, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);

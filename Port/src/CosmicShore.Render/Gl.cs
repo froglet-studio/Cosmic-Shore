@@ -127,6 +127,44 @@ namespace CosmicShore.Render
             return h;
         }
 
+        readonly ConditionalWeakTable<Texture3D, Entry> _volumes = new();
+        uint _empty3D;
+
+        /// <summary>
+        /// A volume texture (the colour grade's tables): RGBA8 as stored (x fastest, then y, then z, GL's own order),
+        /// linear between voxels when its filter is not Point, clamped at the ends. Re-uploaded when its pixels change.
+        /// </summary>
+        public unsafe uint Get3D(Texture3D texture)
+        {
+            if (texture == null) return Empty3D;
+            var data = texture.GetRawTextureData();
+            if (data == null) return Empty3D;
+            if (_volumes.TryGetValue(texture, out var e) && ReferenceEquals(e.Data, data)) return e.Handle;
+            if (e != null) _gl.DeleteTexture(e.Handle);
+            uint h = Upload3D(data, texture.width, texture.height, texture.depth, texture.filterMode != EngineFilter.Point);
+            _volumes.AddOrUpdate(texture, new Entry { Handle = h, Data = data });
+            return h;
+        }
+
+        /// <summary>A 1x1x1 black volume, for a sampler3D with nothing to read.</summary>
+        public uint Empty3D => _empty3D != 0 ? _empty3D : _empty3D = Upload3D(new byte[] { 0, 0, 0, 255 }, 1, 1, 1, false);
+
+        unsafe uint Upload3D(byte[] data, int w, int h, int d, bool linear)
+        {
+            uint tex = _gl.GenTexture();
+            _gl.BindTexture(TextureTarget.Texture3D, tex);
+            fixed (byte* p = data)
+                _gl.TexImage3D(TextureTarget.Texture3D, 0, InternalFormat.Rgba8, (uint)w, (uint)h, (uint)d, 0, PixelFormat.Rgba, PixelType.UnsignedByte, p);
+            int f = linear ? (int)TextureMinFilter.Linear : (int)TextureMinFilter.Nearest;
+            _gl.TexParameter(TextureTarget.Texture3D, TextureParameterName.TextureMinFilter, f);
+            _gl.TexParameter(TextureTarget.Texture3D, TextureParameterName.TextureMagFilter, f);
+            _gl.TexParameter(TextureTarget.Texture3D, TextureParameterName.TextureWrapS, (int)GlWrap.ClampToEdge);
+            _gl.TexParameter(TextureTarget.Texture3D, TextureParameterName.TextureWrapT, (int)GlWrap.ClampToEdge);
+            _gl.TexParameter(TextureTarget.Texture3D, TextureParameterName.TextureWrapR, (int)GlWrap.ClampToEdge);
+            _all.Add(tex);
+            return tex;
+        }
+
         /// <summary>Uploads a single-channel (Alpha8/R8) atlas, e.g. a TMP SDF atlas.</summary>
         public unsafe uint UploadAlpha8(byte[] data, int w, int h, bool linearFilter = true)
         {

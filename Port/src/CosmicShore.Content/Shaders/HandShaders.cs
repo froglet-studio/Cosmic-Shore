@@ -41,6 +41,7 @@ namespace CosmicShore.Content.Shaders
             ["dd64da08d275420c881c546e12e14a12"] = ("SoftSpark", "Assets/_Graphics/Materials/Graphs/SoftSpark.shader"),
             ["6c2b9d4a1e7f43b58a03c6e5d2f7b891"] = ("EchoSightHalo", "Assets/_Graphics/Materials/Graphs/EchoSightHalo.shader"),
             ["93028aac81a047388d157b961c06d0f2"] = ("BallTrail", "Assets/_Graphics/Materials/Graphs/BallTrail.shader"),
+            ["3121a1594e0345e98955ada658ac739a"] = ("PilotSightMark", "Assets/_Graphics/Materials/Graphs/PilotSightMark.shader"),
         };
 
         /// <summary>What a translation knowingly leaves out, by translation name (shown as the program's approximations).</summary>
