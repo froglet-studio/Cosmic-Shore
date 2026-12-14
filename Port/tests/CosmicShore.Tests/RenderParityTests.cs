@@ -175,4 +175,16 @@ public class RenderParityTests : IDisposable
         Assert.Null(mat.GetTexture("_BaseMap"));          // the stale URP slot the flare must not read
         Assert.Equal(MathF.Pow(4f, 2.2f), mat.GetShaderColor(Shader.PropertyToID("_Color")).r, 2);
     }
+    // GraphicsCuts swaps the live HyperSea sky for its baked panorama on the presets with bakedSky
+    // (Very Low to Medium) and on the platform profiles that replace it; Unity draws that panorama,
+    // so the sky pass must too. Any other skybox still leaves the camera's background colour.
+    [Theory]
+    [InlineData("CosmicShore/HyperSeaSkybox", true)]
+    [InlineData("CosmicShore/StaticSkyPanorama", true)]
+    [InlineData("Skybox/Procedural", false)]
+    public void SkyPass_DrawsTheLiveSkyAndItsBakedPanorama(string shader, bool drawn)
+    {
+        Assert.Equal(drawn, SkyboxPass.CanDraw(new Material(Shader.Find(shader))));
+        Assert.False(SkyboxPass.CanDraw(null));
+    }
 }
