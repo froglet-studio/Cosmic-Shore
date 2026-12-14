@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
-    "reportId": "3f6d84f6ddca",
-    "timestamp": "2026-12-14T22:33:44.3778505Z",
+    "reportId": "41cfe21cbacb",
+    "timestamp": "2026-12-14T23:13:21.3077544Z",
     "source": {
         "origin": 0,
         "platform": "WindowsEditor",
@@ -10,7 +10,7 @@
     },
     "gitBranch": "claude/caleb-arena",
     "gitCommitHash": "11b8433540",
-    "trigger": "Cell swap -> Ourobor",
+    "trigger": "Cell swap -> Yggdra",
     "loadKind": "launch",
     "completionReason": "Cell swap: the new world is laid and grown, the veil lifts",
     "interrupted": false,
@@ -24,15 +24,15 @@
     "isMultiplayer": false,
     "networkRole": "Host",
     "connectedClients": 1,
-    "totalMs": 6729.88037109375,
+    "totalMs": 5479.03857421875,
     "visualReadyMs": -1.0,
-    "waitMs": 1013.0072021484375,
+    "waitMs": 1079.0107421875,
     "humanWaitMs": 0.0,
-    "workMs": 5716.873046875,
-    "unattributedMs": 141.0030517578125,
-    "framesDuringLoad": 201,
-    "avgFpsDuringLoad": 29.866802215576173,
-    "worstFrameMs": 204.5004119873047,
+    "workMs": 4400.02783203125,
+    "unattributedMs": 70.97557067871094,
+    "framesDuringLoad": 207,
+    "avgFpsDuringLoad": 37.78034973144531,
+    "worstFrameMs": 194.90440368652345,
     "droppedSpans": 0,
     "spans": [
         {
@@ -42,10 +42,10 @@
             "label": "Cell swap: the retiring world suctions away (1.1s)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 97.08910369873047,
-            "endMs": 1110.0963134765625,
-            "durationMs": 1013.0072021484375,
-            "exclusiveMs": 1013.0072021484375,
+            "startMs": 25.57859992980957,
+            "endMs": 1104.58935546875,
+            "durationMs": 1079.0107421875,
+            "exclusiveMs": 1079.0107421875,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -55,13 +55,13 @@
             "id": 1,
             "parentId": -1,
             "depth": 0,
-            "label": "Cell swap: 8951 pooled trail prisms return to their pool",
+            "label": "Cell swap: 899 pooled trail prisms return to their pool",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 1110.107666015625,
-            "endMs": 1644.034423828125,
-            "durationMs": 533.9267578125,
-            "exclusiveMs": 533.9267578125,
+            "startMs": 1104.593994140625,
+            "endMs": 1138.8502197265625,
+            "durationMs": 34.2562255859375,
+            "exclusiveMs": 34.2562255859375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -74,10 +74,10 @@
             "label": "Cell swap: the retired world is released (500 prisms a frame)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 1644.0379638671875,
-            "endMs": 2027.6083984375,
-            "durationMs": 383.5704345703125,
-            "exclusiveMs": 382.724853515625,
+            "startMs": 1138.8516845703125,
+            "endMs": 1429.1502685546875,
+            "durationMs": 290.298583984375,
+            "exclusiveMs": 290.298583984375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -85,15 +85,15 @@
         },
         {
             "id": 3,
-            "parentId": 2,
-            "depth": 1,
-            "label": "Flora spawn (LanternFlora)",
-            "category": 6,
-            "categoryName": "Flora",
-            "startMs": 1746.0711669921875,
-            "endMs": 1746.916748046875,
-            "durationMs": 0.8455810546875,
-            "exclusiveMs": 0.8455810546875,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1429.944580078125,
+            "endMs": 1431.6407470703125,
+            "durationMs": 1.6961669921875,
+            "exclusiveMs": 1.6961669921875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -103,13 +103,13 @@
             "id": 4,
             "parentId": -1,
             "depth": 0,
-            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "label": "Cell environment spawn (cell 0, SpawnableYggdra)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 2028.6241455078125,
-            "endMs": 2030.760009765625,
-            "durationMs": 2.1358642578125,
-            "exclusiveMs": 2.1358642578125,
+            "startMs": 1431.6474609375,
+            "endMs": 1603.713623046875,
+            "durationMs": 172.066162109375,
+            "exclusiveMs": 2.3970947265625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -117,15 +117,15 @@
         },
         {
             "id": 5,
-            "parentId": -1,
-            "depth": 0,
-            "label": "Cell environment spawn (cell 0, SpawnableOurobor)",
+            "parentId": 4,
+            "depth": 1,
+            "label": "Spawnable node: SpawnableYggdra (SpawnableYggdra)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 2030.774658203125,
-            "endMs": 2204.320556640625,
-            "durationMs": 173.5458984375,
-            "exclusiveMs": 2.6343994140625,
+            "startMs": 1434.0445556640625,
+            "endMs": 1592.2291259765625,
+            "durationMs": 158.1845703125,
+            "exclusiveMs": 1.002685546875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -134,14 +134,14 @@
         {
             "id": 6,
             "parentId": 5,
-            "depth": 1,
-            "label": "Spawnable node: SpawnableOurobor (SpawnableOurobor)",
+            "depth": 2,
+            "label": "Prism layout bake: SpawnableYggdra",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 2033.4090576171875,
-            "endMs": 2192.537109375,
-            "durationMs": 159.1280517578125,
-            "exclusiveMs": 1.9688720703125,
+            "startMs": 1434.0592041015625,
+            "endMs": 1440.2794189453125,
+            "durationMs": 6.22021484375,
+            "exclusiveMs": 6.22021484375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -149,15 +149,15 @@
         },
         {
             "id": 7,
-            "parentId": 6,
+            "parentId": 5,
             "depth": 2,
-            "label": "Prism layout bake: SpawnableOurobor",
+            "label": "Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 2033.4508056640625,
-            "endMs": 2038.148681640625,
-            "durationMs": 4.6978759765625,
-            "exclusiveMs": 4.6978759765625,
+            "startMs": 1441.2674560546875,
+            "endMs": 4733.5,
+            "durationMs": 3292.232421875,
+            "exclusiveMs": 3292.232421875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -165,15 +165,15 @@
         },
         {
             "id": 8,
-            "parentId": 6,
-            "depth": 2,
-            "label": "Streamed prism lay (SpawnableOurobor::BLOCK, 37889 prisms)",
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 2040.0758056640625,
-            "endMs": 5938.07421875,
-            "durationMs": 3897.99853515625,
-            "exclusiveMs": 3897.99853515625,
+            "startMs": 4777.90087890625,
+            "endMs": 5478.849609375,
+            "durationMs": 700.94873046875,
+            "exclusiveMs": 698.04638671875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -181,15 +181,15 @@
         },
         {
             "id": 9,
-            "parentId": -1,
-            "depth": 0,
-            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "startMs": 5980.50634765625,
-            "endMs": 6729.44384765625,
-            "durationMs": 748.9375,
-            "exclusiveMs": 739.83447265625,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Flora spawn (GyroidFlora)",
+            "category": 6,
+            "categoryName": "Flora",
+            "startMs": 4778.00830078125,
+            "endMs": 4778.99755859375,
+            "durationMs": 0.9892578125,
+            "exclusiveMs": 0.9892578125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -197,15 +197,15 @@
         },
         {
             "id": 10,
-            "parentId": 9,
+            "parentId": 8,
             "depth": 1,
             "label": "Flora spawn (GyroidFlora)",
             "category": 6,
             "categoryName": "Flora",
-            "startMs": 5980.6318359375,
-            "endMs": 5986.359375,
-            "durationMs": 5.7275390625,
-            "exclusiveMs": 5.7275390625,
+            "startMs": 4779.0048828125,
+            "endMs": 4779.38623046875,
+            "durationMs": 0.38134765625,
+            "exclusiveMs": 0.38134765625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -213,15 +213,15 @@
         },
         {
             "id": 11,
-            "parentId": 9,
+            "parentId": 8,
             "depth": 1,
             "label": "Flora spawn (GyroidFlora)",
             "category": 6,
             "categoryName": "Flora",
-            "startMs": 5986.3779296875,
-            "endMs": 5986.82275390625,
-            "durationMs": 0.44482421875,
-            "exclusiveMs": 0.44482421875,
+            "startMs": 4779.39111328125,
+            "endMs": 4779.94189453125,
+            "durationMs": 0.55078125,
+            "exclusiveMs": 0.55078125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -229,15 +229,15 @@
         },
         {
             "id": 12,
-            "parentId": 9,
+            "parentId": 8,
             "depth": 1,
-            "label": "Flora spawn (GyroidFlora)",
+            "label": "Flora spawn (SchwarzPFlora)",
             "category": 6,
             "categoryName": "Flora",
-            "startMs": 5986.828125,
-            "endMs": 5987.4091796875,
-            "durationMs": 0.5810546875,
-            "exclusiveMs": 0.5810546875,
+            "startMs": 4779.947265625,
+            "endMs": 4780.49072265625,
+            "durationMs": 0.54345703125,
+            "exclusiveMs": 0.54345703125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -245,31 +245,15 @@
         },
         {
             "id": 13,
-            "parentId": 9,
-            "depth": 1,
-            "label": "Flora spawn (SchwarzPFlora)",
-            "category": 6,
-            "categoryName": "Flora",
-            "startMs": 5987.41552734375,
-            "endMs": 5988.92431640625,
-            "durationMs": 1.5087890625,
-            "exclusiveMs": 1.5087890625,
-            "isWait": false,
-            "isHumanWait": false,
-            "truncated": false,
-            "offMainThread": false
-        },
-        {
-            "id": 14,
-            "parentId": 9,
+            "parentId": 8,
             "depth": 1,
             "label": "Flora spawn (QuasicrystalFlora)",
             "category": 6,
             "categoryName": "Flora",
-            "startMs": 5988.93115234375,
-            "endMs": 5989.77197265625,
-            "durationMs": 0.8408203125,
-            "exclusiveMs": 0.8408203125,
+            "startMs": 4780.49658203125,
+            "endMs": 4780.93408203125,
+            "durationMs": 0.4375,
+            "exclusiveMs": 0.4375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -280,45 +264,45 @@
         {
             "category": 5,
             "name": "Cell & Environment",
-            "attributedMs": 5565.92138671875,
-            "percent": 82.7046127319336,
+            "attributedMs": 4326.14990234375,
+            "percent": 78.95819091796875,
             "spanCount": 8,
             "waitMs": 0.0
         },
         {
             "category": 2,
             "name": "Scripted Delays",
-            "attributedMs": 1013.0072021484375,
-            "percent": 15.052380561828614,
+            "attributedMs": 1079.0107421875,
+            "percent": 19.693431854248048,
             "spanCount": 1,
-            "waitMs": 1013.0072021484375
+            "waitMs": 1079.0107421875
         },
         {
             "category": -1,
             "name": "Unattributed (engine & other)",
-            "attributedMs": 141.0030517578125,
-            "percent": 2.0951790809631349,
+            "attributedMs": 70.97557067871094,
+            "percent": 1.295401930809021,
             "spanCount": 0,
             "waitMs": 0.0
         },
         {
             "category": 6,
             "name": "Flora",
-            "attributedMs": 9.9486083984375,
-            "percent": 0.1478274166584015,
-            "spanCount": 6,
+            "attributedMs": 2.90234375,
+            "percent": 0.052971769124269488,
+            "spanCount": 5,
             "waitMs": 0.0
         }
     ],
     "topCosts": [
         {
-            "label": "Streamed prism lay (SpawnableOurobor::BLOCK, 37889 prisms)",
+            "label": "Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)",
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 3897.99853515625,
-            "exclusiveMs": 3897.99853515625,
-            "maxSingleMs": 3897.99853515625,
+            "totalMs": 3292.232421875,
+            "exclusiveMs": 3292.232421875,
+            "maxSingleMs": 3292.232421875,
             "isWait": false
         },
         {
@@ -326,9 +310,9 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 1013.0072021484375,
-            "exclusiveMs": 1013.0072021484375,
-            "maxSingleMs": 1013.0072021484375,
+            "totalMs": 1079.0107421875,
+            "exclusiveMs": 1079.0107421875,
+            "maxSingleMs": 1079.0107421875,
             "isWait": true
         },
         {
@@ -336,19 +320,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 748.9375,
-            "exclusiveMs": 739.83447265625,
-            "maxSingleMs": 748.9375,
-            "isWait": false
-        },
-        {
-            "label": "Cell swap: 8951 pooled trail prisms return to their pool",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 533.9267578125,
-            "exclusiveMs": 533.9267578125,
-            "maxSingleMs": 533.9267578125,
+            "totalMs": 700.94873046875,
+            "exclusiveMs": 698.04638671875,
+            "maxSingleMs": 700.94873046875,
             "isWait": false
         },
         {
@@ -356,9 +330,39 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 383.5704345703125,
-            "exclusiveMs": 382.724853515625,
-            "maxSingleMs": 383.5704345703125,
+            "totalMs": 290.298583984375,
+            "exclusiveMs": 290.298583984375,
+            "maxSingleMs": 290.298583984375,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: 899 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 34.2562255859375,
+            "exclusiveMs": 34.2562255859375,
+            "maxSingleMs": 34.2562255859375,
+            "isWait": false
+        },
+        {
+            "label": "Prism layout bake: SpawnableYggdra",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 6.22021484375,
+            "exclusiveMs": 6.22021484375,
+            "maxSingleMs": 6.22021484375,
+            "isWait": false
+        },
+        {
+            "label": "Cell environment spawn (cell 0, SpawnableYggdra)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 172.066162109375,
+            "exclusiveMs": 2.3970947265625,
+            "maxSingleMs": 172.066162109375,
             "isWait": false
         },
         {
@@ -366,29 +370,9 @@
             "category": 6,
             "categoryName": "Flora",
             "count": 3,
-            "totalMs": 6.75341796875,
-            "exclusiveMs": 6.75341796875,
-            "maxSingleMs": 5.7275390625,
-            "isWait": false
-        },
-        {
-            "label": "Prism layout bake: SpawnableOurobor",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 4.6978759765625,
-            "exclusiveMs": 4.6978759765625,
-            "maxSingleMs": 4.6978759765625,
-            "isWait": false
-        },
-        {
-            "label": "Cell environment spawn (cell 0, SpawnableOurobor)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 173.5458984375,
-            "exclusiveMs": 2.6343994140625,
-            "maxSingleMs": 173.5458984375,
+            "totalMs": 1.92138671875,
+            "exclusiveMs": 1.92138671875,
+            "maxSingleMs": 0.9892578125,
             "isWait": false
         },
         {
@@ -396,19 +380,19 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 2.1358642578125,
-            "exclusiveMs": 2.1358642578125,
-            "maxSingleMs": 2.1358642578125,
+            "totalMs": 1.6961669921875,
+            "exclusiveMs": 1.6961669921875,
+            "maxSingleMs": 1.6961669921875,
             "isWait": false
         },
         {
-            "label": "Spawnable node: SpawnableOurobor (SpawnableOurobor)",
+            "label": "Spawnable node: SpawnableYggdra (SpawnableYggdra)",
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 159.1280517578125,
-            "exclusiveMs": 1.9688720703125,
-            "maxSingleMs": 159.1280517578125,
+            "totalMs": 158.1845703125,
+            "exclusiveMs": 1.002685546875,
+            "maxSingleMs": 158.1845703125,
             "isWait": false
         },
         {
@@ -416,19 +400,9 @@
             "category": 6,
             "categoryName": "Flora",
             "count": 1,
-            "totalMs": 1.5087890625,
-            "exclusiveMs": 1.5087890625,
-            "maxSingleMs": 1.5087890625,
-            "isWait": false
-        },
-        {
-            "label": "Flora spawn (LanternFlora)",
-            "category": 6,
-            "categoryName": "Flora",
-            "count": 1,
-            "totalMs": 0.8455810546875,
-            "exclusiveMs": 0.8455810546875,
-            "maxSingleMs": 0.8455810546875,
+            "totalMs": 0.54345703125,
+            "exclusiveMs": 0.54345703125,
+            "maxSingleMs": 0.54345703125,
             "isWait": false
         },
         {
@@ -436,43 +410,43 @@
             "category": 6,
             "categoryName": "Flora",
             "count": 1,
-            "totalMs": 0.8408203125,
-            "exclusiveMs": 0.8408203125,
-            "maxSingleMs": 0.8408203125,
+            "totalMs": 0.4375,
+            "exclusiveMs": 0.4375,
+            "maxSingleMs": 0.4375,
             "isWait": false
         }
     ],
     "stalls": [
         {
-            "atMs": 200.8459014892578,
-            "durationMs": 204.5004119873047,
-            "during": "Cell swap: the retiring world suctions away (1.1s)"
+            "atMs": 1633.689453125,
+            "durationMs": 194.90440368652345,
+            "during": "Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)"
         },
         {
-            "atMs": 2222.7783203125,
-            "durationMs": 198.82839965820313,
-            "during": "Streamed prism lay (SpawnableOurobor::BLOCK, 37889 prisms)"
+            "atMs": 4374.74853515625,
+            "durationMs": 157.07699584960938,
+            "during": "Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)"
         },
         {
-            "atMs": 4025.922607421875,
-            "durationMs": 171.9925994873047,
-            "during": "Streamed prism lay (SpawnableOurobor::BLOCK, 37889 prisms)"
+            "atMs": 4604.82666015625,
+            "durationMs": 152.5030975341797,
+            "during": "Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)"
         }
     ],
     "marks": [
         {
             "atMs": 0.0,
-            "label": "Load started — Cell swap -> Ourobor"
+            "label": "Load started — Cell swap -> Yggdra"
         },
         {
-            "atMs": 5989.7998046875,
+            "atMs": 4780.95556640625,
             "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
         }
     ],
     "counters": [
         {
-            "name": "Flora spawned during load",
-            "value": 6
+            "name": "Suction: prisms not created yet (invisible; creation cancelled)",
+            "value": 14
         },
         {
             "name": "Prisms reused from the environment pool",
@@ -480,63 +454,61 @@
         },
         {
             "name": "Prisms laid during load",
-            "value": 37889
+            "value": 34340
         },
         {
             "name": "Prisms cloned by InstantiateAsync",
-            "value": 33630
+            "value": 30081
         },
         {
             "name": "Frames an async clone batch waited to integrate",
-            "value": 67
+            "value": 60
+        },
+        {
+            "name": "Flora spawned during load",
+            "value": 5
         },
         {
             "name": "Active prisms when load ended",
-            "value": 38436
+            "value": 34389
         }
     ],
     "accumulators": [
         {
             "label": "Prism clone: InstantiateAsync batch, call to integrated (wall time)",
-            "count": 17,
-            "totalMs": 3161.118408203125,
-            "maxSingleMs": 312.0035095214844
+            "count": 15,
+            "totalMs": 2622.660400390625,
+            "maxSingleMs": 205.6833953857422
         },
         {
             "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
-            "count": 37946,
-            "totalMs": 1037.5224609375,
-            "maxSingleMs": 90.61650085449219
+            "count": 34406,
+            "totalMs": 797.5238037109375,
+            "maxSingleMs": 1.9190000295639039
         },
         {
             "label": "Prism lay: Initialize (reset + grow coroutine start)",
-            "count": 37889,
-            "totalMs": 199.70559692382813,
-            "maxSingleMs": 0.09120000153779984
+            "count": 34340,
+            "totalMs": 175.2667999267578,
+            "maxSingleMs": 0.09239999949932099
         },
         {
             "label": "Prism lay: team + pose",
-            "count": 37889,
-            "totalMs": 116.53150177001953,
-            "maxSingleMs": 0.0722000002861023
+            "count": 34340,
+            "totalMs": 123.05670166015625,
+            "maxSingleMs": 0.11010000109672547
         },
         {
             "label": "Prism lay: TargetScale (scale-manager registration)",
-            "count": 37889,
-            "totalMs": 16.04129981994629,
-            "maxSingleMs": 0.02889999933540821
+            "count": 34340,
+            "totalMs": 24.44029998779297,
+            "maxSingleMs": 0.061500001698732379
         },
         {
             "label": "Prism lay: kind + trail.Add",
-            "count": 37889,
-            "totalMs": 11.169899940490723,
-            "maxSingleMs": 1.2697999477386475
-        },
-        {
-            "label": "Prism lay: authored-scale admission",
-            "count": 37889,
-            "totalMs": 11.097200393676758,
-            "maxSingleMs": 0.05609999969601631
+            "count": 34340,
+            "totalMs": 12.595600128173829,
+            "maxSingleMs": 0.6288999915122986
         }
     ],
     "errors": [],
@@ -545,7 +517,7 @@
             "id": "scripted-delays",
             "severity": 1,
             "title": "Hardcoded delays are on the critical path",
-            "finding": "1.0s (15%) of this load is fixed UniTask.Delay-style gates.",
+            "finding": "1.1s (20%) of this load is fixed UniTask.Delay-style gates.",
             "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
             "matchedMarker": ""
         },
@@ -553,7 +525,7 @@
             "id": "single-dominator",
             "severity": 1,
             "title": "One cost dominates this load",
-            "finding": "\"Streamed prism lay (SpawnableOurobor::BLOCK, 37889 prisms)\" alone is 58% of the load (3.9s).",
+            "finding": "\"Streamed prism lay (SpawnableYggdra::BLOCK, 34340 prisms)\" alone is 60% of the load (3.3s).",
             "fixAdvice": "See the hot-path breakdown for its per-stage costs. Cut its workload (content/intensity tuning), pool or pre-instantiate its prefabs, or spread the work across frames.",
             "matchedMarker": ""
         },
@@ -561,7 +533,7 @@
             "id": "spawn-heavy",
             "severity": 0,
             "title": "Object spawning is the main workload",
-            "finding": "5.6s (83%) went to spawning environment/lifeforms/AI.",
+            "finding": "4.3s (79%) went to spawning environment/lifeforms/AI.",
             "fixAdvice": "Pool the prefabs, pre-instantiate during the splash, or spread instantiation across more frames.",
             "matchedMarker": ""
         }

@@ -1,0 +1,129 @@
+{
+    "scene": "Menu_Main",
+    "timestamp": "2026-12-14 15:13:53",
+    "label": "",
+    "secondsSinceSceneLoad": 78.22665405273438,
+    "floraObjectsInScene": 12,
+    "faunaObjectsInScene": 21,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Yggdra Cell Config",
+            "spawnProfile": "Blob Cell Spawn Profile",
+            "configChoice": "EnvironmentFree",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Restless",
+            "liveVolume": 354051.90625,
+            "liveEnvironmentVolume": 349384.65625,
+            "livePrismCount": 34581,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 352745.0,
+            "frenzyEnterVolume": 399145.0,
+            "frenzyExitVolume": 389545.0,
+            "frenzyEnterCount": 37940,
+            "frenzyExitCount": 37340,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Jade",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 12,
+            "faunaLiveTotal": 21,
+            "flora": [
+                {
+                    "config": "Blob Mass Gyroid Flora Config Data",
+                    "prefab": "GyroidFlora",
+                    "live": 2,
+                    "initialBatch": 1,
+                    "seedFloor": 4,
+                    "cap": 60,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Blob Time Gyroid Flora Config Data",
+                    "prefab": "GyroidFlora",
+                    "live": 3,
+                    "initialBatch": 1,
+                    "seedFloor": 4,
+                    "cap": 42,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Blob Space Gyroid Flora Config Data",
+                    "prefab": "GyroidFlora",
+                    "live": 2,
+                    "initialBatch": 1,
+                    "seedFloor": 4,
+                    "cap": 33,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Blob SchwarzP Flora Config Data",
+                    "prefab": "SchwarzPFlora",
+                    "live": 3,
+                    "initialBatch": 1,
+                    "seedFloor": 4,
+                    "cap": 22,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Blob Quasicrystal Flora Config Data",
+                    "prefab": "QuasicrystalFlora",
+                    "live": 2,
+                    "initialBatch": 1,
+                    "seedFloor": 4,
+                    "cap": 14,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Blob Fauna Config Data",
+                    "prefab": "MassBrittlestarFauna",
+                    "live": 14,
+                    "initialBatch": 3,
+                    "cap": 15,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Blob Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 5,
+                    "initialBatch": 4,
+                    "cap": 6,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Blob Shark Fauna Config Data",
+                    "prefab": "MassSharkFauna",
+                    "live": 2,
+                    "initialBatch": 1,
+                    "cap": 2,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
