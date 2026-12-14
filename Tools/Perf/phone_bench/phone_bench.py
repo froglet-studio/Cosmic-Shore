@@ -403,6 +403,7 @@ def run_item(item, serial, force=False):
             if not ok:
                 s["status"] = "simulation failed: not sent to the phone"
                 write_report(item["id"], sim_dir, None, budget); save(STATE, st); return
+            s["report"] = write_report(item["id"], sim_dir, None, budget)[0]  # the report shows tonight's sim, not an old one
         if not serial:
             s["status"] = "simulation passed: waiting for the phone"; save(STATE, st); return
         if not install(serial, apk, s, st):
