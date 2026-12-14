@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-14 15:43:32",
+    "timestamp": "2026-12-14 15:52:18",
     "label": "",
-    "secondsSinceSceneLoad": 78.0580825805664,
+    "secondsSinceSceneLoad": 77.86941528320313,
     "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 13,
+    "faunaObjectsInScene": 14,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 2090993.5,
-            "liveEnvironmentVolume": 2058713.125,
-            "livePrismCount": 8135,
+            "liveVolume": 2045957.375,
+            "liveEnvironmentVolume": 2005612.75,
+            "livePrismCount": 8244,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -38,7 +38,7 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 21,
-            "faunaLiveTotal": 13,
+            "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
@@ -85,10 +85,10 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 5,
+                    "live": 6,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
