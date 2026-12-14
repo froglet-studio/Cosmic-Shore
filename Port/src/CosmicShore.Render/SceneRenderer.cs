@@ -2418,6 +2418,7 @@ void main(){
             if ((mask & (1 << go.layer)) == 0 || !go.activeInHierarchy || go.isPrefabAsset) return;
             if (r.renderMode == ParticleSystemRenderMode.None) return;
             if (!r.TryGetComponent<ParticleSystem>(out var ps)) return;
+            CollectParticleTrails(r, ps, camPos);
             int n = ps.GetRenderParticles(ref _particleScratch);
             if (n == 0) return;
             _cShown++;
@@ -2487,6 +2488,76 @@ void main(){
                 st.Cull = 0;
                 _ribbonMats[m] = st;
             }
+            _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
+                                        Distance = (r.transform.position - camPos).sqrMagnitude });
+        }
+
+        readonly ConditionalWeakTable<Renderer, Mesh> _particleTrailMeshes = new();
+        ParticleSystem.TrailVertex[] _trailScratch = new ParticleSystem.TrailVertex[64];
+        readonly List<int> _trailStrips = new();
+
+        /// <summary>
+        /// The trails module (per-particle trails and ribbons) as camera-facing strips in the renderer's trail
+        /// material (its second material slot): each vertex is widened across the view, coloured per vertex, with
+        /// u running 0 at the head to 1 at the tail (Stretch; Tile repeats it per world unit).
+        /// </summary>
+        void CollectParticleTrails(ParticleSystemRenderer r, ParticleSystem ps, EVector3 camPos)
+        {
+            var m = r.trailMaterial;
+            if (m == null) return;
+            int n = ps.GetRenderTrails(ref _trailScratch, _trailStrips);
+            if (n == 0) return;
+            var verts = new EVector3[n * 2];
+            var cols = new Color[n * 2];
+            var uvs = new Vector2[n * 2];
+            int segs = 0;
+            foreach (var c in _trailStrips) segs += c - 1;
+            var tris = new int[segs * 6];
+            bool tile = ps.trails.textureMode == ParticleSystemTrailTextureMode.Tile;
+            int start = 0, ti = 0;
+            foreach (int count in _trailStrips)
+            {
+                float along = 0f, total = 0f;
+                for (int k = 1; k < count; k++) total += (_trailScratch[start + k].Position - _trailScratch[start + k - 1].Position).magnitude;
+                for (int k = 0; k < count; k++)
+                {
+                    ref var v = ref _trailScratch[start + k];
+                    var prev = _trailScratch[start + Math.Max(k - 1, 0)].Position;
+                    var next = _trailScratch[start + Math.Min(k + 1, count - 1)].Position;
+                    var dir = next - prev;
+                    var toCam = camPos - v.Position;
+                    var side = EVector3.Cross(dir, toCam);
+                    side = side.sqrMagnitude > 1e-12f ? side.normalized : _camRight;
+                    if (k > 0) along += (v.Position - _trailScratch[start + k - 1].Position).magnitude;
+                    float u = tile ? along : total > 1e-6f ? along / total : 0f;
+                    int o = (start + k) * 2;
+                    var half = side * (v.Width * 0.5f);
+                    verts[o] = v.Position - half; verts[o + 1] = v.Position + half;
+                    cols[o] = cols[o + 1] = ColorSpaceRules.Linear(v.Color);
+                    uvs[o] = new Vector2(u, 0f); uvs[o + 1] = new Vector2(u, 1f);
+                    if (k > 0)
+                    {
+                        int a = o - 2;
+                        tris[ti++] = a; tris[ti++] = a + 1; tris[ti++] = o;
+                        tris[ti++] = a + 1; tris[ti++] = o + 1; tris[ti++] = o;
+                    }
+                }
+                start += count;
+            }
+            var mesh = _particleTrailMeshes.GetValue(r, _ => new Mesh { name = "particle trails" });
+            mesh.Clear();
+            mesh.vertices = verts;
+            mesh.colors = cols;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
+            if (!_ribbonMats.TryGetValue(m, out var st) || st.Revision != m.Revision)
+            {
+                st = Classify(m);
+                if (!st.Transparent) { st.Transparent = true; st.Src = BlendingFactor.SrcAlpha; st.Dst = BlendingFactor.OneMinusSrcAlpha; st.ZWrite = false; }
+                st.Cull = 0;
+                _ribbonMats[m] = st;
+            }
+            _cShown++;
             _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
                                         Distance = (r.transform.position - camPos).sqrMagnitude });
         }
