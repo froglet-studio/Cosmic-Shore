@@ -608,6 +608,20 @@ FROGLET_ANALYTICS_CONFIG=/tmp/fa.json python3 Tools/Analytics/server/analytics_s
 - Dashboard email: a dashboard's schedule ("mondays 09:00") is stored only; sending it was left out (Shombith,
   2026-11-07: "Leave emails").
 
+## Froglet Atlas reads it (Shombith, 2026-12-13)
+
+The reading moves into Froglet Atlas (Instrumentation map, and its Live test place); ingest stays here. The atlas's
+Worker holds a read key named `atlas` (`key read atlas`, saved as the GitHub `atlas` secret
+`ATLAS_ANALYTICS_READ_KEY`; froglet-tools `atlas/web/PORT.md`) and forwards only the read pages, never `/v1/people`,
+`/v1/person`, `/v1/segments`, `/v1/schema` or SQL. Two pages are made for it (`analytics_instrumentation.py`):
+
+| Route | What |
+|---|---|
+| `GET /v1/instrumentation` | every event of the game's list: status (`current`: the newest version of some build sent it; `recent`: seen in 30 days, not by a newest version; `earlier`; `never`), last seen, first day, each build with its versions, each device; `current` names the newest version per build (the one that first appeared most recently) |
+| `GET /v1/live[?minutes=1-180&build=&version=&device=&who=&limit=]` | the events received in the last minutes, newest first: build, version, device, `ai_test`, a `who` tag (sha256 of the UTC day and the id, 8 letters: the same all day, not reversible), and which of the event's parameters arrived. Values only for numbers, true/false and the categories in `CATEGORIES` (mode, vessel, element ...); ids and other text show only `true` |
+
+Neither carries a player id. The VM's console stays until the atlas covers its pages; then it is retired (Shombith).
+
 ## Funnels and Release compare (Rev 66 A, Shombith 2026-11-17)
 
 `analytics_compare.py`, worked out per player over `events.db` when asked; only counts come back, so any reader key may
