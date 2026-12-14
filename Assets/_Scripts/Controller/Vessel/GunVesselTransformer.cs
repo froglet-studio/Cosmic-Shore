@@ -215,6 +215,15 @@ namespace CosmicShore.Gameplay
                  "(strongest 22.5 degrees off the rail, none along it, none past 45, so aiming wide never carves). 0 = off.")]
         [SerializeField] float railCarveRate = 120f;
 
+        [Tooltip("Same as flying: how fast (1/s) the hull rolls about its own forward to keep its up square to the rail " +
+                 "(a one-thumb sphere has no roll input; this is its roll on a rail). Full strength once the nose is " +
+                 "railRollAlignFullAt degrees off the rail, nothing looking straight along it. 0 = off.")]
+        [SerializeField] float railRollAlignRate = 6f;
+
+        [Tooltip("Degrees the nose must be off the rail for the roll alignment to work at full rate. Below it the " +
+                 "roll eases in, so a nose barely off the rail is rolled gently.")]
+        [Range(1f, 90f)] [SerializeField] float railRollAlignFullAt = 20f;
+
         [Tooltip("Rounds the rail prism's cross-section toward a pipe for the ride height, so rolling over an edge " +
                  "never bumps over the corner. 0 = the exact box, 1 = fully round.")]
         [Range(0f, 1f)] [SerializeField] float railCornerRound = 1f;
@@ -248,6 +257,10 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Guided flight: whether the volume being flown is the pilot's own.</summary>
         bool _volumeOwned;
+
+        /// <summary>Rail roll alignment: the way it last rolled, which breaks a tie (see
+        /// <see cref="PrismscapeRideMath.RollToClearRadians"/>).</summary>
+        int _railRollSide = 1;
 
         /// <summary>Curve carry: the rail's axis last frame.</summary>
         Vector3 _lastRailAxis;
@@ -1130,7 +1143,8 @@ namespace CosmicShore.Gameplay
         /// edge and around a curve"). CURVE CARRY turns the whole commanded attitude with the rail's own turn since last
         /// frame, so a bend or a helix's twist carries the nose and up with it and the stick only adds to that. CARVE
         /// rolls you round the rail when you steer across it while moving; the ride position follows the hull's up
-        /// (<see cref="RideSurfaceOffset"/>), so a held turn walks you over the prism's edge onto the next face.
+        /// (<see cref="RideSurfaceOffset"/>), so a held turn walks you over the prism's edge onto the next face. ROLL
+        /// ALIGNMENT, between the two, rolls the hull about its own forward so its up stays square to the rail.
         /// </summary>
         void RailAssist(Vector3 axis, float dt)
         {
@@ -1142,7 +1156,25 @@ namespace CosmicShore.Gameplay
             _lastRailAxis = axis;
             _hasLastRailAxis = true;
 
-            if (railCarveRate <= 0f || BankIntoTurnSuppressed) return;
+            if (BankIntoTurnSuppressed) return;
+
+            // ROLL ALIGNMENT (Garrett 2026-12-14): a one-thumb sphere has no roll input, so on a rail the rail rolls it -
+            // about the hull's own forward, keeping its up as square to the rail as it can be. The aim never moves. Pitch
+            // the nose off the rail and the hull rolls a quarter turn the way it last went; the ride position follows
+            // the up (RideSurfaceOffset), so holding the pitch walks you on round the rail, and the carve below carries
+            // a nose held across the rail on round it. The ribbon's smoothed axis stands in for the attached prism's
+            // forward: trail prisms are laid with +Z along the trail, and the axis has no step at each block.
+            if (railRollAlignRate > 0f)
+            {
+                Vector3 f = accumulatedRotation * Vector3.forward;
+                Vector3 u = accumulatedRotation * Vector3.up;
+                float roll = PrismscapeRideMath.RollToClearRadians(f, u, axis, railRollAlignRate, railRollAlignFullAt,
+                                                                   dt, ref _railRollSide);
+                if (roll != 0f)
+                    accumulatedRotation = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, f) * accumulatedRotation;
+            }
+
+            if (railCarveRate <= 0f) return;
             Vector3 forward = accumulatedRotation * Vector3.forward;
             Vector3 radial = Vector3.ProjectOnPlane(accumulatedRotation * Vector3.up, axis);
             if (radial.sqrMagnitude < 1e-6f) return;
@@ -1203,6 +1235,14 @@ namespace CosmicShore.Gameplay
             }
             accumulatedRotation = turn * accumulatedRotation;
             transform.position += nudge;
+
+            // The same roll as a rail's (RailAssist): about the hull's own forward, up square to the line the
+            // network is guiding along, as strong as the guidance.
+            if (BankIntoTurnSuppressed) return;
+            Vector3 f = accumulatedRotation * Vector3.forward;
+            float roll = guidedFlight.RollToClear(f, accumulatedRotation * Vector3.up, Time.deltaTime);
+            if (roll != 0f)
+                accumulatedRotation = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, f) * accumulatedRotation;
         }
 
         /// <summary>
