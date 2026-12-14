@@ -1477,7 +1477,7 @@
    "repsOf": "voyage per sitting",
    "now": {
     "s": "part",
-    "note": "V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail starts fresh from home (Shombith, 2026-11-25, commit db10caf70). The networked Ark, rival Arks in the world and meeting other squads are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves only at the dock, where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md)."
+    "note": "V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail starts fresh from home (Shombith, 2026-11-25, commit db10caf70). Since 2026-12-11 (PR #2857, in the 0.4.0 test round) three squads can race the Ark Race, each for its own Ark, on one host's session (Docs/Voyages/ARK_RACE.md, \"Three squads\", step 1 of 4; not run in Unity). Strikes on another squad's Ark, rival people in the world and meetings outside the race are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves only at the dock, where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md)."
    },
    "plan": {
     "note": "V2 to V4: squads meet on arrival, placed by galactic traffic control so the meeting makes sense to both sides' missions. 3 to 6 legs, 20 to 40 minutes."
@@ -1501,6 +1501,11 @@
      "on": "np",
      "q": "The plan says a voyage is 3 to 6 legs and 20 to 40 minutes, but the one job the board offers since 2026-11-21 is the Crystal Run (commit 00373d12f), and its 4-cell run takes about 8 minutes to its stop and 3 more home (commit 9addc48ee, the way home at 2x). Is the Crystal Run the short job by design, or the first leg of the longer voyage?",
      "fill": "The Crystal Run stays the short job (about 11 minutes, one sitting on a phone) and is the first leg the longer voyages chain, so a 20 to 40 minute voyage is 2 to 4 runs with a port between them."
+    },
+    {
+     "on": "npx",
+     "q": "Since 2026-12-11 (PR #2857, Update 0.4) the Lamplighter at Lastlight is the first job that forks on what the crew believes: mend her for 8 or strip her Lamp for 20, and a won strip moves a Merchant pilot -4 and a Pirate +2 (Docs/Voyages/LAMPLIGHTER.md section 4). The port phase says pilots drum up jobs for their factions, but nothing says whether the player sees who will be hurt before choosing, or whether a fork like this is the shape every job family should take.",
+     "fill": "Make the fork a phase of Port, \"Choose what the job costs your crew\": every job family offers a lawful and a lawless path, and the briefing shows each pilot's mood on the open path (CrewMoraleStore.PreviewConscience already does) before Set sail, so morale is a stake the player picks, not only an outcome at the dock."
     },
     {
      "on": "npx",
@@ -1839,7 +1844,11 @@
    },
    "src": [
     "Docs/Voyages/VOYAGES.md sections 6 and 7"
-   ]
+   ],
+   "prop": {
+    "s": "change",
+    "note": "Grow the meeting from the Ark Race. Since 2026-12-11 (PR #2857, Update 0.4) three real squads race one host's session, each for its own Ark, with a Rivals feed and a podium (Docs/Voyages/ARK_RACE.md, Three squads, step 1). That is the first meeting the game has, and its open steps 2 to 4 (strikes shared between machines, crystals by seeded id, crew-vessel seats in the lobby, the next race with the same squads) are the plan's 'one squad hosts, one joins' already in motion. Make the race V2's first meeting, then add a raid and a truce on the same session."
+   }
   },
   {
    "id": "voy.home",
@@ -9294,7 +9303,7 @@
      "ability": "Heavy Hole",
      "does": "Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them. Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).",
      "trigger": "Passive - while your hole is up, and when it dies",
-     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x6.5 a trail prism).",
+     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x2.7 a trail prism up to Mass 4; from level 5 the super-shielded stone is 0.4 of the rule, x1.2 to x1.8, since 2026-12-12).",
      "source": "Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md",
      "arch": "passive",
      "t": [
@@ -11562,6 +11571,42 @@
    },
    "src": [
     "Claude, 2026-12-11"
+   ]
+  },
+  {
+   "id": "a-understand-cosmic-shore-we-should-be-abl-47qh",
+   "name": "Understand Cosmic Shore: We should be able to rearrange different graphs into di",
+   "area": "game",
+   "is": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate."
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-11"
+   ],
+   "on": "onboarding",
+   "build": {
+    "s": "building",
+    "what": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate.",
+    "by": "Garrett",
+    "at": "2026-12-11",
+    "branch": "claude/live-graph-views-47qh"
+   }
+  },
+  {
+   "id": "signoff-offers-done",
+   "name": "A right sign-off offers Done",
+   "area": "tooling",
+   "is": "When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md's build orders as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done decision named after the presser) instead of leaving the steward unable to close it.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md's build orders as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done decision named after the presser) instead of leaving the steward unable to close it."
+   },
+   "src": [
+    "atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders"
    ]
   }
  ],

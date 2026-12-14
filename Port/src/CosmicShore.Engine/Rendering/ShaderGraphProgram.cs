@@ -46,6 +46,8 @@ namespace CosmicShore.Engine
         public int Cull = 2;
         /// <summary>-1 automatic (opaque writes, transparent does not), 0 off, 1 on.</summary>
         public int ZWrite = -1;
+        /// <summary>The depth test as Unity's CompareFunction (2 Less ... 4 LessEqual ... 8 Always); 4 is URP's default.</summary>
+        public int ZTest = 4;
         /// <summary>The target lets each material override surface, blend and cull.</summary>
         public bool AllowMaterialOverride;
         /// <summary>

@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 namespace CosmicShore.Launcher
 {
     /// <summary>
-    /// <c>amoebius://play/MODE?i=2&amp;p=1&amp;seed=7&amp;scene=ID</c>: an Amoebius test scene opened from a link (the
+    /// <c>amoebius://play/MODE?i=2&amp;p=1&amp;seed=7&amp;scene=ID[&amp;at=X,Y&amp;size=WxH]</c>: an Amoebius test scene opened from a link (the
     /// Froglet Atlas's Tests view, a PR comment, a QA item). The launcher starts the game from its workspace as PLAY
     /// does, with the arcade mode opened at that intensity and seat count, so a person can fly it for a feel check and
     /// sign it off on the atlas (Tools/Build/amoebius_scenes.py lists the scenes and makes the links).
@@ -20,7 +20,11 @@ namespace CosmicShore.Launcher
     {
         public const string Scheme = "amoebius";
 
-        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id)
+        /// <summary>Where the scene's window opens, in desktop pixels: <c>at=X,Y&amp;size=WxH</c> on the link. The Froglet
+        /// Hub sets them so the scene plays in place, over the Froglet Atlas circle it was opened from, with no frame.</summary>
+        public sealed record Placement(int X, int Y, int Width, int Height);
+
+        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id, Placement? At = null)
         {
             /// <summary>The extra player arguments for one PLAY (<see cref="LauncherJobs.Play(IReadOnlyList{string})"/>).</summary>
             public IReadOnlyList<string> PlayerArgs()
@@ -29,6 +33,12 @@ namespace CosmicShore.Launcher
                 if (Intensity > 0) { a.Add("--arcade-intensity"); a.Add(Intensity.ToString(CultureInfo.InvariantCulture)); }
                 if (Players > 0) { a.Add("--arcade-players"); a.Add(Players.ToString(CultureInfo.InvariantCulture)); }
                 if (Seed is int s) { a.Add("--seed"); a.Add(s.ToString(CultureInfo.InvariantCulture)); }
+                if (At is { } p)
+                {
+                    a.Add("--position"); a.Add(string.Create(CultureInfo.InvariantCulture, $"{p.X},{p.Y}"));
+                    a.Add("--size"); a.Add(string.Create(CultureInfo.InvariantCulture, $"{p.Width}x{p.Height}"));
+                    a.Add("--borderless");
+                }
                 return a;
             }
 
@@ -56,6 +66,7 @@ namespace CosmicShore.Launcher
             string mode = Uri.UnescapeDataString(parts[1]);
             if (!ModeRx.IsMatch(mode)) { error = $"bad mode '{mode}'"; return null; }
             int intensity = 0, players = 0; int? seed = null; string id = mode;
+            (int x, int y)? at = null; (int w, int h)? size = null;
             foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = pair.IndexOf('=');
@@ -76,10 +87,31 @@ namespace CosmicShore.Launcher
                         if (!IdRx.IsMatch(v) || v.Contains("..")) { error = $"bad scene id '{v}'"; return null; }
                         id = v;
                         break;
+                    case "at":
+                        if (!TryPair(v, ',', -32000, 32000, out var xy)) { error = $"bad position '{v}'"; return null; }
+                        at = xy;
+                        break;
+                    case "size":
+                        if (!TryPair(v, 'x', 160, 16000, out var wh)) { error = $"bad size '{v}'"; return null; }
+                        size = wh;
+                        break;
                     default: break; // unknown keys are ignored, so newer links still open older launchers
                 }
             }
-            return new Scene(mode, intensity, players, seed, id);
+            var place = at is { } a && size is { } b ? new Placement(a.x, a.y, b.w, b.h) : null;
+            return new Scene(mode, intensity, players, seed, id, place);
+        }
+
+        /// <summary>Two integers in [min, max] joined by one separator ("120,-40", "1280x720").</summary>
+        static bool TryPair(string v, char sep, int min, int max, out (int, int) pair)
+        {
+            pair = default;
+            var parts = v.Split(sep);
+            if (parts.Length != 2) return false;
+            if (!int.TryParse(parts[0], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int a) || a < min || a > max) return false;
+            if (!int.TryParse(parts[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int b) || b < min || b > max) return false;
+            pair = (a, b);
+            return true;
         }
 
         /// <summary>

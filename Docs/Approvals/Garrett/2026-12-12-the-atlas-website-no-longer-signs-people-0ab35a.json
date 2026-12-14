@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-12-the-atlas-website-no-longer-signs-people-0ab35a",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-12T17:24:46+00:00",
+  "area": "Froglet Atlas website sign-in",
+  "summary": "The atlas website no longer signs people in through tumult-api: it keeps its own accounts (username and password, or the Cosmic Shore account through Unity Player Authentication) in its D1, with roles a Frog gives on the People page.",
+  "why": "Shombith, 2026-12-12: the atlas is a universal thing and needs its own server, not Tumult's.",
+  "branch": "claude/project-thread-mmh0pj",
+  "lane": "loop-atlas",
+  "commit": "b5ac34888",
+  "paths": [
+    "Docs/LoopAtlas/web/server"
+  ]
+}

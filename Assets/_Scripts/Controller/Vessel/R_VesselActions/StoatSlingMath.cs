@@ -475,10 +475,28 @@ namespace CosmicShore.Gameplay
         /// <summary>The frame the right stick's aim is read in (<c>StoatSlingConfigSO.aimFrame</c>).</summary>
         public enum AimFrame
         {
-            /// <summary>The camera's right and up: up on the stick is up on the screen, even while the hull banks.</summary>
+            /// <summary>The camera's right and up. Retired as the shipped setting (Yash, 2026-12-13): whenever the camera is
+            /// not behind the hull the stick's directions come out wrong, mirrored when it faces the other way.</summary>
             Camera = 0,
-            /// <summary>The hull's own right and up.</summary>
+            /// <summary>The hull's own right and up, around its nose: the same stick, the same place, at any heading.</summary>
             Hull = 1,
+        }
+
+        /// <summary>
+        /// The reticle plane's right and up in the HULL's frame (Yash, 2026-12-13: "if we rotate 180 degree ... the input
+        /// of up points the reticle downward ... we need to make it calculate based on vessel's forward").
+        /// <see cref="AimFrame.Hull"/>, or no view: the hull's own right and up, whatever the hull's rotation and wherever
+        /// the camera is, so nothing can flip. <see cref="AimFrame.Camera"/>: <paramref name="view"/>'s right and up
+        /// carried into the hull's frame, which mirror once the view faces back along the nose.
+        /// </summary>
+        public static void AimPlaneAxes(AimFrame frame, Quaternion hull, bool hasView, Quaternion view, out Vector3 right, out Vector3 up)
+        {
+            right = Vector3.right;
+            up = Vector3.up;
+            if (frame != AimFrame.Camera || !hasView) return;
+            var toHull = new Quaternion(-hull.x, -hull.y, -hull.z, hull.w); // a rotation's inverse
+            right = toHull * (view * Vector3.right);
+            up = toHull * (view * Vector3.up);
         }
 
         /// <summary>The angle each hole pulls for this frame (<see cref="SwingPull.Want"/>), from how evenly the two pull now.</summary>
@@ -488,6 +506,64 @@ namespace CosmicShore.Gameplay
             a.Want = PairPullDegrees(a.AloneDegrees, minDegrees, maxDegrees, balance);
             b.Want = PairPullDegrees(b.AloneDegrees, minDegrees, maxDegrees, balance);
         }
+
+        // ------------------------------------------------------------------ the left stick corrects a swing (Yash, 2026-12-12)
+
+        /// <summary>
+        /// How hard the left stick pushes WITH (+) or AGAINST (-) the swing's turn, -1..1 (Yash, 2026-12-12: "if we are
+        /// rotating leftwards using a blackhole, and we feel we will rotate too much, we can push our left-thumbstick
+        /// towards right side"). <paramref name="stickAxis"/> is the turn the stick asks for as a world axis x its push
+        /// (0..1); <paramref name="swingAxis"/> is the swing's unit turn axis. The part along it, past
+        /// <paramref name="deadZone"/>, shaped by <paramref name="curve"/> (under 1: a small push counts for more).
+        /// A push across the swing's plane (up or down out of it) is 0: that is plain steering.
+        /// </summary>
+        public static float SwingCorrectTarget(Vector3 stickAxis, Vector3 swingAxis, float deadZone, float curve)
+        {
+            float along = Mathf.Clamp(Vector3.Dot(stickAxis, swingAxis), -1f, 1f);
+            float push = Mathf.Abs(along), dead = Mathf.Clamp(deadZone, 0f, 0.95f);
+            if (push <= dead) return 0f;
+            return Mathf.Sign(along) * Mathf.Pow((push - dead) / (1f - dead), Mathf.Max(0.1f, curve));
+        }
+
+        /// <summary>The correction follows the stick over <paramref name="seconds"/> (the same ease as
+        /// <see cref="EaseTurn"/>), so a jab of the thumb cannot end a swing in one frame.</summary>
+        public static float EaseCorrect(float now, float target, float dt, float seconds) =>
+            seconds <= 1e-4f ? target : Mathf.Lerp(now, target, 1f - Mathf.Exp(-Mathf.Max(0f, dt) / seconds));
+
+        /// <summary>The angle a hole pulls for under the stick's correction: a full push against the turn takes
+        /// <paramref name="cut"/> of it away (the hole lets go that much sooner), a full push with it adds
+        /// <paramref name="add"/>. 0 correction: <paramref name="want"/> unchanged.</summary>
+        public static float SwingCorrectWant(float want, float correct, float cut, float add)
+        {
+            float c = Mathf.Clamp(correct, -1f, 1f);
+            return want * (c < 0f ? 1f + Mathf.Clamp01(cut) * c : 1f + Mathf.Max(0f, add) * c);
+        }
+
+        /// <summary>How long the turn takes to die away after the throw while the stick pushes against it: a full push
+        /// takes <paramref name="cut"/> of <paramref name="seconds"/> away, so the hull stops turning sooner (Yash,
+        /// 2026-12-12: "I can't stop earlier, it still turns me lot more than I want to"). No push, or a push with the
+        /// turn: <paramref name="seconds"/> unchanged.</summary>
+        /// <remarks><paramref name="rateScale"/> (<see cref="SwingCorrectRateScale"/>) shortens the cut time again in a fast
+        /// turn, so the degrees the hull coasts are the same at any turn rate.</remarks>
+        public static float CorrectedTailSeconds(float seconds, float correct, float cut, float rateScale = 1f)
+        {
+            float against = Mathf.Clamp01(-correct);
+            return Mathf.Max(0f, seconds) * Mathf.Lerp(1f, Mathf.Min(1f, (1f - Mathf.Clamp01(cut)) * Mathf.Max(0f, rateScale)), against);
+        }
+
+        /// <summary>
+        /// The correction's times are authored for a swing turning at <paramref name="reference"/> degrees a second; a
+        /// swing turning at <paramref name="rate"/> scales them by this (Yash, 2026-12-12: "still it is hard to recorrect
+        /// direction during a high speed turn, we need to be able to redirect correctly during any turn speeds"). A time
+        /// x this is the same ANGLE of turn at any rate, so a counter-push stops the hull within the same degrees whether
+        /// the swing is slow or fast. Held between 0.25 and 2; 0 <paramref name="reference"/> = off (1).
+        /// </summary>
+        public static float SwingCorrectRateScale(float rate, float reference) =>
+            reference <= 1e-3f ? 1f : Mathf.Clamp(reference / Mathf.Max(1e-3f, rate), 0.25f, 2f);
+
+        /// <summary>The share of the swing's own turn rate the hull turns at under the stick's correction: a full push
+        /// against the turn takes <paramref name="cut"/> of it away at once, whatever the rate is. With the turn: 1.</summary>
+        public static float SwingCorrectTurnShare(float correct, float cut) => 1f - Mathf.Clamp01(cut) * Mathf.Clamp01(-correct);
 
         // A hole's pull after the other trigger's lean takes its share (SwingPull.Dampen).
         static float DampedPullRate(in SwingPull pull, float speed) => SwingPullRate(speed, pull.Distance) * (1f - Mathf.Clamp01(pull.Dampen));

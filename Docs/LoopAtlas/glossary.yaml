@@ -160,6 +160,34 @@ terms:
   code: View.bucket(), `bucket:` ids
   aka: [bucket]
   see: [container]
+- id: forms
+  term: the four views
+  group: hub
+  is: How the atlas draws any map, picked in the bar at the bottom of the website (Garrett, 2026-12-12). Circles for
+    meaning and pictures (sizes say something), Grid for a rigid table of text cards, Branches for big graphs with
+    many links and loops (children over the top, other parents round the bottom), and Dynamic, which picks the best
+    form for each node and learns from how the team uses the atlas. Every node draws the same form wherever it
+    appears, zoom never rotates, and zooming out always goes to a node's home parent.
+  code: web/app/js/forms.js, web/FORMS.md
+  aka: [view forms]
+  see: [dynamic, size-by, view]
+- id: dynamic
+  term: Dynamic
+  group: hub
+  is: The fourth view. It scores Circles, Grid and Branches for each node from what the node holds, adds what it has
+    learned, and takes the best; where none fits it reaches into its toolkit (timeline, spiral, orbit, ladder, rows),
+    which nobody picks by hand. It learns from use (a node held five seconds in one form) and from teaching (Reads best
+    as, on the card), and Tadpoles and up share what it learns through the atlas database.
+  code: forms.js scores(), atlas/viewvotes/<user>, web/FORMS.md section 4
+  see: [forms]
+- id: size-by
+  term: size by
+  group: hub
+  is: The measure that sizes circles in Circles, Branches and Dynamic, picked beside the views. Content inside is the
+    default (things, words and pictures, pictures weighing more in Circles and words in Grid); the others are things
+    inside, words, pictures, connections, recent, equal, and every measure the map's records carry.
+  code: forms.js metricOf(), web/FORMS.md section 2
+  see: [forms, lens]
 - id: index
   term: index
   group: hub
@@ -198,10 +226,34 @@ terms:
   code: views-out/lenses/<lens>.json, a record's `m`, VIEWS.md section 7
   aka: [colour by]
   see: [measure, view]
+- id: arrange
+  term: arrange
+  group: hub
+  is: Pick how a container lays out what it holds (Packed, Web, Ladder, Tree or Rows) from the card's Arrange row. The
+    choice is kept in your browser; the view's usual form is marked.
+  code: page/froglet.template.html arrangeHTML, formOf; localStorage fa.arr
+  see: [container, unravelled]
+- id: unravelled
+  term: unravelled tree
+  group: hub
+  is: A card's connections grown into a tree you unfold branch by branch. A thing reached twice shows again where it is
+    reached (marked with a repeat sign), so a graph with loops never folds the tree back; an edge coloured by view
+    crosses into another view, a bridge to the same thing there.
+  code: page/froglet.template.html unravelHTML
+  see: [arrange, view, node]
 - id: find
   term: Find
   group: hub
   is: The search box over every loaded view's names, tags and ids.
+- id: dictionary
+  term: dictionary
+  group: hub
+  is: The atlas as a lookup for people and agents on the website. Every record by its id, one search over all of them,
+    and this glossary, answered by the website's API and as MCP tools that Claude Code sessions and the Amoebius agent
+    call instead of re-reading the repo.
+  code: "`/api/find`, `/api/define/<word>`, `/api/node/<id>`, `/mcp` (web/server/src/know.js, mcp.js); files from
+    froglet_atlas/know.py; web/KNOW.md"
+  see: [find, record, canonical-id]
 - id: layer-filter
   term: layer menu
   group: hub

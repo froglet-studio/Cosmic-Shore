@@ -7356,7 +7356,7 @@ fauna:
 | | Charge | Mass | Space | Time |
 |---|---|---|---|---|
 | direction from the cell centre, seen from above | +X | +Z | −X | −Z |
-| **upper ring** (28° above the equator) | star shields + phason drift | ← | ← | ← |
+| **upper ring** (28° above the equator) | breathing by its cages (37.17) since 2026-12-12; star shields + phason drift before | ← | ← | ← |
 | **lower ring** (28° below) | as shipped: static, growing | ← | ← | ← |
 
 Each element's two colonies sit one directly above the other on a shell at 0.62 of the membrane
@@ -7399,7 +7399,299 @@ carried both; `auto` after `on` kept both with the window; `off` then `auto` lef
 standing and set the new one drifting again; 0 B allocated in 6,000 frames of both sweeps. Not
 run: the cell itself, in the editor.
 
+### 37.15 The breathing crystal — struts glide in symmetric sets and cages decide the states (Dec 2026)
+
+Garrett, 2026-12-11, of the browser model: *"these are exactly what I want. the look is perfect"*,
+then *"now port the breathing crystal into the game so [it] can be spawned in the matrix and
+appears with 3 of each element in their own cell in the cell selector."* Earlier in the same
+thread: *"we will want to keep the original and also have these"* — so this is a NEW species beside
+the quasicrystal flora, whose lattice, offset constant and behaviour are untouched.
+
+**What it is.** One plant is one whole crystal of the same lattice (37.1), cut with its window
+centred on the founder. The window slides out and back along a five-fold ray, then a three-fold,
+then a two-fold, and the struts follow it:
+
+- **Struts move, and only then change state.** A strut whose place closes glides to a place of the
+  same axis that has just opened, within 2.6 edge lengths; it never turns. A strut with no such
+  place sinks into the lattice node its plant-of-origin would have had as a heart, and one with no
+  strut to receive rises out of that node. Struts set off in whole symmetric sets: five on the
+  five-fold breath, three on the three-fold, two on the two-fold.
+- **Cages decide the states.** A strut on a complete cage wears a state, bare otherwise, and takes
+  its new state when it arrives. Which cage, and which state, is the element's (37.16, which
+  replaced the first cut's rule of triacontahedra for danger and icosahedra for shield on every
+  crystal).
+- **The loop closes.** After 69.4 s the crystal is strut for strut and state for state what it was.
+
+**The numbers** (`python3 Tools/Build/breathing_crystal_bake.py`):
+
+| | |
+|---|---|
+| struts at rest / at the fullest moment | 2,766 / 2,876, on 4,096 places |
+| growth | 14.9 s of timeline |
+| loop | 69.4 s: 3,408 glides, 890 rises, 890 sinks, and the element's state changes (37.16) |
+| table | one for each element, 208 to 294 KB, one copy for every crystal of that element |
+
+**How it runs.** Nothing is decided at play time.
+
+- `Tools/Build/breathing_crystal_bake.py` computes the whole life once and checks itself: at eight
+  checkpoints the struts are exactly the lattice's (none missing, none extra), a per-strut replay
+  never contradicts itself, and the loop closes. `author_breathing_crystal_assets.py` packs it as
+  `Resources/BreathingCrystalTable_{Element}.bytes` (`BreathingCrystalTable.For(element)`,
+  checksummed; a damaged file is refused and the species simply does not grow).
+- `BreathingCrystalPlayer` is a cursor on that table: growth once, then the loop for ever. It
+  holds one byte a place and allocates nothing.
+- `BreathingCrystalFlora` (a `Flora`) turns the cursor's four orders into prisms: stand up, draw
+  in, glide, wear. A glide moves the transform, collider and spatial index at once and stamps the
+  existing flight stamp so only the picture travels; a sink is the existing suction stamp into the
+  node, then the pool; a state is `PrismStateManager.SetAmbientShield` / the new
+  `SetAmbientDanger`, silent, with the shield folding and not shattering (PRISM_ANIMATION 4.8.3).
+- `BreathingCrystals` is the one driver. Each frame it gives every crystal the same slice of
+  timeline inside a time budget (`frameBudgetMs`, 1 ms) and an order budget; a crystal that runs
+  out holds its clock at that moment and carries on next frame, so an overloaded device sees a
+  slower breath, never a torn one. A symmetric set of moves is never split; a burst of state
+  changes may be. New prisms are rationed (`newStrutsPerSecond`, 300) and crystals grow one after
+  another. The `breathe` console command (`on | off | auto | pace <n> | weight <0..1> | bud`)
+  reports and steers it; `breathe pace 0` holds every crystal still.
+
+**What it is not.** It grows no spindles and does not sway: it stands on its struts and one
+heart at the founder (`LifeForm.DiesWithoutSpindles`). Its element shapes its struts and sets its
+lattice scale exactly as the quasicrystal's does, but the element's own armour laws are off
+(`Flora.ElementArmsLeaves`): the cages are the only thing that arms or shields a strut. It never
+seeds a daughter onto its own lattice; it buds a whole new crystal beside itself (37.16). A strut a
+pilot destroys is regrown out of its node a few at a time
+(`regrowPerTick`); a strut a pilot carries off is let go. Killing the heart kills the crystal as
+any plant.
+
+**Where it is.**
+
+- **Spawn Matrix:** a `Breathing Crystal` row with the four element stations
+  (`Lifeforms/Breathing Crystal Flora {Element}.asset`, three alive at most per element).
+- **Cell Selector:** `Breathing Crystals`, twelve crystals and no fauna, three of each element. The
+  twelve stand on the vertices of an icosahedron at 0.62 of the membrane radius; each element takes
+  the three corners of one face (Charge, Mass, Space, Time on four faces that share no vertex).
+  Space and Mass are about 270 u in radius, Charge and Time about 140 u.
+
+**Verified outside Unity only.** The bake's own checks pass. Against the shipped sources under
+stand-ins: the C# table and cursor reproduce the Python reference after growth and after each of
+three laps; the five logic tests of `BreathingCrystalTests` pass; and the flora, the driver and the
+cursor together, with twelve crystals (34,000 struts), a creation delay like the game's and a
+vandal destroying a prism every few frames for thirty seconds, end with every place the timeline
+fills holding one prism in the state its cage asks, none anywhere else, 0 B allocated over 1,200
+breathing frames, twelve crystals grown 2.4 minutes after the first is planted (one alone: 11.5 s).
+That run found and fixed one real fault: a strut destroyed while sinking could be handed out again
+by the pool and then released from under its new owner. `unity_refcompile` shows no error in any
+changed file, player and editor. **Not run:** anything in the editor — the look, a glide or a
+fold on a real prism, the profiler, a device. The dials ship unprofiled.
+
+**Known limits.** A glide's transform and spatial index are at the destination from its first frame
+(its collider too until 2026-12-13; it now follows the picture for vessels, 37.18). The cell's
+density grids are not re-filed by a glide. A strut gliding across the edge of the view may pop,
+because culling uses where it is going. A shield draws as a long octahedron (PRISM_ANIMATION 4.8),
+so a shielded cage may read as a tangle. Twelve crystals are 34,000 prisms in one cell.
+
+### 37.16 One cage for each element, and a crystal that buds new crystals (Dec 2026)
+
+Garrett, 2026-12-12, of the browser model that showed it: *"Mass should shield Rhombohedrons, thin
+only; Charge should make the icosahedrons dangerous; space should make dodecahedrons shielded; time
+should make triacontahedrons dangerous"*, and of the two species: one *"reproduces into a single
+growing crystal the other produces new spherical bushes at new orientations so they remain their
+own spherical bushes. both should keep their spacing"*. Then: *"the budding can reproduce much
+slower."* The breathing crystal is the one that buds bushes.
+
+**The element picks the cage.** The struts of every breathing crystal move the same way (37.15);
+what differs is the one kind of cage a crystal watches and the one state it wears on it. A cage is
+a zonohedron on some of the lattice's six strut directions, and it counts only while every one of
+its edges stands.
+
+| Element | Cage | Directions / edges / orientations | State | Complete at rest | Struts in the state at rest | State changes in a lap | Loop entries a second |
+|---|---|---|---|---|---|---|---|
+| Mass | thin rhombohedron | 3 / 12 / 10 | shield | 190 | 1,640 of 2,766 | 15,574 | 299 |
+| Charge | rhombic icosahedron | 5 / 40 / 6 | danger | 22 | 700 | 9,021 | 205 |
+| Space | rhombic dodecahedron | 4 / 24 / 15 | shield | 100 | 1,691 | 13,232 | 265 |
+| Time | rhombic triacontahedron | 6 / 60 / 1 | danger | 33 | 1,465 | 6,165 | 164 |
+
+- A crystal has two states now, bare and its element's, so two of the six transitions occur on any
+  one crystal. All three states are on screen only where crystals of two kinds stand together.
+- The bake runs once for each element and writes four tables,
+  `Resources/BreathingCrystalTable_{Mass,Charge,Space,Time}.bytes` (table version 2: the header
+  names the cage family). `BreathingCrystalTable.For(element)` loads each on first use; an element
+  with no rule of its own breathes as Time does. A crystal's element is read once, as it is planted.
+- The four states are dials on `BreathingCrystalConfigSO` (`massMakes`, `chargeMakes`, `spaceMakes`,
+  `timeMakes`); the cage each element watches is baked and is changed in
+  `breathing_crystal_bake.py` (`ELEMENT_FAMILY`).
+- Mass and Space raise and drop shields, the dearer change, and at the two highest rates. The frame
+  budget of 37.15 still holds, so the cost of too many is a slower breath. Unprofiled.
+
+**Budding.** A grown crystal asks to bud once every `lapsPerBud` breaths (4, about four and a half
+minutes; 0 never buds). The bud is a whole new crystal of the same species and element:
+
+- it stands one diameter and `budGapEdges` (1.2 edge lengths) from its parent's centre, in a
+  direction drawn at random; up to `budTries` (24) directions are tried, and a place is taken only
+  if the whole crystal is inside the membrane, outside a control-zone nucleus, and clear of every
+  other breathing crystal by the same gap (`BreathingCrystals.IsClear`);
+- it is turned to an orientation drawn at random, so no two bushes line up, and it keeps that turn
+  (`Plant` only turns a crystal that was spawned unturned; another peer's copy of a crystal arrives
+  already turned the same way);
+- it goes through the one flora spawn path (`Flora.TrySpawnOneOffspring`), so the species' live cap
+  and the cell's planting switch apply. A crystal that finds no room waits its breaths again.
+
+`breathe bud` asks every grown crystal to bud now. The Spawn Matrix species may hold three crystals
+an element, so a founder buds twice. The twelve of the Breathing Crystals cell are one crystal a
+species (cap 1) and never bud there.
+
+**Verified outside Unity only.** The bake's self-checks pass for all four elements (eight lattice
+checkpoints, the replay, the loop closing, both state changes occurring). Seven logic tests of
+`BreathingCrystalTests` pass against the shipped sources under stand-ins, among them that the four
+tables agree on every place and differ in the cage family. The flora, driver and cursor together
+under stand-ins, one founder of each element: every crystal breathed whole in its element's state;
+three budded on their own after four breaths (at 289 to 313 s) to the stand-in cap of seven; each
+bud stood exactly the gap clear of its parent, inside the membrane, turned; the cap then refused
+more; after a vandal and a hold, every one of 19,781 struts stood in its place in the right state;
+0 B allocated over 1,200 breathing frames. `unity_refcompile` shows no error in any changed file,
+player and editor. **Not run:** anything in the editor.
+
 ---
+
+### 37.17 The shipped colony breathes too: cage states and hops, opt-in (Dec 2026)
+
+Garrett, 2026-12-12, of the browser model: *"show me what happens if the shipped crystal gets random
+moves on each lifeform in the colony and obeys the same color rules as the breathing. so they both
+breath. they differ in that one reproduces into a single growing crystal the other produces new
+spherical bushes at new orientations"*. Then, of the result: *"this is good."* The breathing crystal
+(37.15, 37.16) is the one that buds bushes. This section is the other one: the quasicrystal flora as
+shipped, one growing crystal of many plants on one lattice, which now breathes when its config asks.
+
+**Opt-in, and the original stays.** `FloraVariantTuning.QuasicrystalCageBreath`. The founder stamps
+it on the colony's `QuasicrystalLatticeFrame` (`CageBreath`, `CageElement`), every daughter shares
+the frame, and no shipped config outside the Quasicrystal Lab sets it (`QuasicrystalLabCellTests`).
+A colony that did not ask grows and stands exactly as before.
+
+**The cage decides the state.** The same rule as 37.16, read live instead of from a baked table:
+
+| Element | Cage (a zonohedron on some of the six strut directions) | Edges | Orientations | State on its edges |
+|---|---|---|---|---|
+| Mass | thin rhombohedron (3 directions) | 12 | 10 | shield |
+| Charge | rhombic icosahedron (5) | 40 | 6 | danger |
+| Space | rhombic dodecahedron (4) | 24 | 15 | shield |
+| Time | rhombic triacontahedron (6) | 60 | 1 | danger |
+
+A cage counts only while every one of its edges is a standing strut. `QuasicrystalCages` holds the
+shapes as lattice offsets; `QuasicrystalCageBook` keeps, for each colony, a count of standing edges
+for every cage position a strut could belong to, so a strut arriving or leaving costs one pass over
+the cages through that edge (12 to 60 of them) and reports exactly the struts whose state changed.
+The elemental armour laws (65) are off for such a colony: the cages own its struts' states. Star
+shields and the phason drift (37.12, 37.13) are off for it too.
+
+**The hop.** A rhombic dodecahedron in the lattice holds one vertex inside it, where four struts
+meet, and that vertex has two possible seats, mirror images through the cage's middle. Each plant,
+on its own clock (`secondsPerHop`, 1.6 s, give or take a third), tries to move one such foursome to
+the other seat and brings it back 3 to 9 seconds later. The four glide without turning (one
+point-to-point stamp each, the breathing crystal's). A hop is allowed only when:
+
+- the crystal holds the whole cage (every hull edge is a lattice edge, standing or not yet grown,
+  and none is in flight);
+- the four struts are at home on the lattice, formed, and not carried, sealed or super-shielded;
+- the other seat is empty, and no strut touches a heart at either seat (a strut at a heart is
+  shortened to clear the crystal; hearts never move).
+
+While the four are away their places are **held**: `QuasicrystalLatticeFrame.Hold` makes growth see
+the place as taken, so a plant does not fill the gap its own strut will come back to. A strut
+destroyed while away has nothing to bring home; its place is released when the hop comes home and
+the plant regrows it. A hop that cannot come home whole for 20 s (a pilot is holding one of its
+struts) brings home what can move and gives up the rest.
+
+**Move first, then change state.** A strut that moved is busy for the glide (0.55 s); the struts
+whose cages it broke or closed change state when it lands. States go through the quiet shield path
+(`SetAmbientShield` with the fold, `SetAmbientDanger`). Budgets, for all breathing colonies together:
+2 hops and 24 state changes a frame, and a sweep of 96 struts a frame that notices destroyed ones.
+
+**Packed births.** `FloraVariantTuning.QuasicrystalPackedBirths`: a colony's next plant takes the
+open heart nearest its founder (`QuasicrystalColonyFrontier.TryPopNearest`) where the shipped order
+picks one at random. The shipped order scatters plants too widely for the larger cages to close.
+Simulated on the shipped lattice with packed births:
+
+| Plants | Struts | Mass (thin rhombohedra) | Charge (icosahedra) | Space (dodecahedra) | Time (triacontahedra) |
+|---|---|---|---|---|---|
+| 13 | 821 | 36 cages, 39% of struts | 0 | 15 cages, 33% | 0 |
+| 28 | 1,690 | | 2 cages, 4% | | 0 |
+| 36 | 2,140 | | 9 cages, 13% | | 2 cages, 5% |
+| 45 | 2,591 | 159 cages, 50% | 9 cages, 11% | 65 cages, 40% | 9 cages, 17% |
+
+Those are the grown crystal at rest. Hopping breaks large cages more than it makes them: over five
+minutes at 45 plants the share of struts on a cage averaged 53% (Mass), 10% (Charge), 37% (Space)
+and 9% (Time), with about 11 hops a second and 55 to 200 state changes a second for the colony.
+
+**The Quasicrystal Lab's upper ring now breathes** (37.14). It wore the star shields and the phason
+drift until this change; those are still in the game and `quasistars on` / `quasiphason on` still
+switch them on for the lower ring. The breathing Charge and Time colonies cap at 45 plants (the
+others at 24) so their cages can close.
+
+**Console.** `quasicages` reports colonies, plants, struts, complete cages, hops out and state
+changes; `quasicages off` stops new hops and lets those out come home; `on` forces them; `auto`
+returns to the config. Dials: `Resources/QuasicrystalCageBreathConfig.asset`.
+
+**What it does not do.**
+
+- **Only the prism moves.** A strut's spindle limb stays at its home edge while the prism is away,
+  because a spindle is parented to its parent strut's spindle and carries the sway and LOD state.
+- **Projectiles and fauna meet a gliding strut at its destination.** As in 37.15, the transform and
+  the spatial index are there from the first frame of a glide; vessels meet it where it is drawn
+  (37.18).
+- **A strut stranded by a given-up hop** stays off the lattice until it is destroyed, and never
+  hops again.
+- **Not synchronised.** Hops are drawn from `UnityEngine.Random` on each client, like the colony's
+  growth, so two players see different hops on the same crystal.
+- **A destroyed strut regrows** only once its object is gone, as for every quasicrystal colony. A
+  recycled strut component now gives up its old place in a breathing colony when it is reused.
+
+**Checked outside Unity** (2026-12-12): the real assembler, lattice, cage book and driver under
+stand-ins, one colony of each element at 13 and at 45 plants, grown by the real growth rule, then
+five minutes of hopping with a vandal destroying a strut every four seconds and a pool recycling a
+fifth of them. At every sample the book matched a brute-force cage count; no strut ever grew on a
+held place; after hops were switched off every strut was back on a lattice edge at its exact
+position, in the right state, with no place still held and the same cages as before; 0 B allocated
+over 1,200 breathing frames. The simulation found two faults that are fixed: a strut that was
+already away could be taken by a second hop and left off the lattice; a recycled strut's old place
+stayed taken. Seven edit-mode tests cover the cage
+shapes, the hops, the book and the hold (`QuasicrystalCageBreathTests`). **Nothing here has run in
+the editor**; the hand tests are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 37.18 What a gliding strut collides with: vessels where it is drawn, the rest where it is going (Dec 2026)
+
+Garrett, 2026-12-13, answering 37.17's open question (should a crystal with no vessel near ignore
+projectiles and creatures?): *"vessels and projectiles should still destroy and consume the flora but
+the moving prisms don't need to be accurate for them."* Then: *"so the moving prisms can use the cheat
+of their colider being at their final location for projectiles and fauna."* And: *"but vessels shoud
+still collide with the moving prisms."*
+
+**No proximity switch.** Every strut that is not gliding, in a breathing crystal (37.15) or a breathing
+colony (37.17), is an ordinary health prism: vessels, projectiles and creatures destroy and consume it
+with or without a vessel nearby. The vessel-in-radius collision 37.17 asked about is not built, because
+nothing should ignore the flora. (The game's collider LOD already drops far colliders by proximity to
+vessels and projectiles, as for every prism.)
+
+**A gliding strut is two things at once** for the glide's half second:
+
+| Who | Meets the strut at | Through |
+|---|---|---|
+| Projectiles, explosions, fauna, growth | its destination | the transform and `PrismSpatialIndex` (the projectile sweep, AOE and fauna queries), unchanged |
+| Vessels and their skimmers, unshielded strut | the picture | the PhysX `BoxCollider`, whose `center` is offset every frame to sit under the picture |
+| Vessels and their skimmers, shielded strut | the picture | the shell view (`PrismShellContactManager`), whose centre adds the same offset |
+
+`PrismContactGlide` keeps the list of prisms in flight. `BreathingCrystalFlora.StampGlide`, the one
+place both flora stamp a point-to-point glide (and the rise out of a heart), starts one; each frame
+the driver poses the box at `OffsetAt(travelled, t, duration)`, the flight stamp's own quarter sine
+(`PrismClockAnimation.hlsl`, `PrismFlightClock`), and puts it back when the glide ends, when the strut
+is destroyed or carried, and when a pooled prism starts a new life (`Prism.ResetState`). The shield
+shells read the box's authored centre, never the live one. Cost: one collider centre write a gliding
+strut a frame (a shell refresh if shielded), nothing when none glide, no allocation once the list has
+grown. `quasicages glide off` puts the box back at the destination for an A/B in the editor.
+
+**What it does not do.** The cell's density grids and the collider LOD read the destination. A vessel
+that the PhysX tick samples at 25 Hz can pass through the gap between two poses of a fast strut, as it
+can between two of its own. Prism-on-prism motion (PrismMotion) uses the destination. **Not run in the
+editor**; five edit-mode tests hold the curve (`PrismContactGlideTests`), and the hand tests are in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 38. TIME breeds faster — the second elemental law (Aug 2026)
 
@@ -13581,3 +13873,98 @@ Which invariants it touches, and how each holds:
 A bite runs on the machine that simulates fauna only (`FaunaNetworkSync.IsSimAuthority`), one walk of the members per
 bite, never per frame. Below Charge 5 the same latch kills one small creature by the same `Predated`; it never
 targets a population's anchor or a creature inside its spawn grace.
+
+---
+
+## 71. The shapeshifters: a fauna whose body is a state, and a cell of nothing else (Garrett, 2026-12-12)
+
+> "the fauna ladder and the mesh genomes ... hybridized into a single robust solution that becomes a special class of
+> shapeshifting fauna", then "lets get it fully fleshed out and into cosmic shore ... a new cell in the cell selector
+> that is 100% shapeshifters including a random kaiju the swims around the cell".
+
+Design and measurements: `Docs/Studios/SHAPESHIFTERS.md` (section 12 is the game). Skills: `/shapeshifter`,
+`/shapeshifter-sync`. **Compiled against Unity's reference assemblies; not opened in the editor** (hand tests in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+
+### 71.1 What it is, in this system's terms
+
+A `ShapeshifterFauna` is a `LightFauna`: one heart, one to twenty body prisms, the same swimming, senses, diet and
+death as any other. What is its own is that its BODY is built at run time from a library
+(`Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes`: every body of the fauna ladder as a mesh genome in one
+correspondence, each prism's seat, and the lines between bodies with the least seconds each may take). At rest it is
+one of those bodies; it drifts to a neighbour of the same prism count, steps down when a prism is destroyed, and steps
+up when it has eaten 16 volume. The size ladder's rule ("as prisms are killed, a fauna morphs into the fauna that
+matches its prism count") is the mechanic.
+
+A KAIJU is a colony, on the worm colony's pattern: a heartless anchor (`ShapeshifterColony`) and 50 to 100 members
+(`ShapeshifterMember`), each a lifeform with its own heart and a body that is one colony part. When a member dies the
+rest close ranks into the layout the library holds for the new count.
+
+### 71.2 The invariants, one by one
+
+- **Continuity of existence.** A change is a continuous walk between two bodies; a grown prism is born at the heart
+  and rides to its seat; a prism the new body has no seat for is left as a skeleton, never destroyed; a change of size
+  eases with the skin. A change is never interrupted. Kaiju members are born a few a frame, head first.
+- **No imposed death.** A shapeshifter dies when its last prism does (the base rule, unchanged) and in no other way:
+  it does not starve (`starvationSeconds 0`, its cell grows no food) and has no lifespan.
+- **No domain asymmetry.** None added: domain comes from the spawner as for every fauna.
+- **Wither-to-crystal and mass conservation.** Every free shapeshifter and every colony member drops its one heart.
+  A step up creates a prism from eaten volume: 16 volume in, one prism out (the body's own prisms are not nominal
+  size, so this is a rate, not an exact exchange; the same is true of every fauna that grows).
+- **Volume is the spine.** The cell's ladder rides the measured standing volume of the free shapeshifters' bodies
+  (71.4). The kaiju swims outside the membrane and is not the cell's mass.
+- **One heart a lifeform; a colony root is heartless.** Held by `ShapeshifterTests` and the heart-collection gate.
+- **Endogenous selection only.** No fitness is scripted. Which body a shapeshifter is follows from what it lost and
+  what it ate. Its drift between same-count bodies is random, and is the one thing here that is not earned.
+- **Conversion mints a heart.** `TryConvert()` gives birth to the real species where the shapeshifter rests and the
+  shapeshifter is devoured into it (`Predated`), which leaves its own heart behind as any predation does. One
+  shapeshifter in, one fauna and one loose heart out. **This is the owner's to accept or change** before any artifact
+  calls it; nothing in the game calls it today.
+
+### 71.3 The one change to shared code
+
+`Fauna.NotifyFed` calls a new `protected virtual void OnFed(float volume)` before `TryReproduce`. It is empty on the
+base class, so no existing fauna changes. It exists so a body that grows on what it eats can hear a meal without
+overriding the feeding path.
+
+2026-12-13 (Garrett: groups should "know their size", "big ones shove into each other too much"): `LightFauna.Update`
+calls a new `protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)` before it moves the
+body. The default returns false and the tick's velocity, so no existing fauna changes; it is skipped while possessed,
+leashed or withering. `ShapeshifterFauna` overrides it with `ShapeshifterSchool.Steer`: the free shapeshifters school
+by size every frame (room by the larger body's reach, company by like size, speed and agility by size). The tick still
+decides goal, meal and starvation; the school only bends how the body swims there.
+
+### 71.4 The Shapeshifters cell
+
+`Tools/Build/author_shapeshifter_cell.py` (with `--check`) authors it: no flora, no environment, 6 free shapeshifters
+of each element (floor = cap, `FeedsPerOffspring 0`) and 1 kaiju whose element is rolled at birth (`SpreadElements`).
+It is in Menu_Main's `Cell.CellConfigs`, which is the Cell Selector's list.
+
+- **Each form is its species' own size in its element** (the library's element scales: a Mass body grown until its
+  heart's swing clears its shields, a Space body 1.6477 times that; shipped species from their own configs). The
+  configs state no body scale. Sizes run from 1 to 7.5 (Mass) and 1.65 to 12.4 (Space) times the Time-space body.
+- **The ladder.** A shapeshifter's volume is a state, so the generator draws the cell's standing volume 20,000 times
+  as the game draws a newborn: median 6,001, mean 8,946, under 36,362 ninety-nine times in a hundred. The baseline is
+  that last number (rounded to 36,000) plus the freestyle trail deltas: Restless at 47,200 volume, Frenzy at 93,600.
+  The cost of a baseline that high is that at the median a pilot must lay about 41,000 volume before the cell turns
+  Restless, against 11,200 in a cell with a fixed baseline.
+- **Colliders (the hard gate).** 248 always on (two a heart: 24 free and 100 members). Prism colliders are live only
+  within 200 u of a vessel or a shot (`PrismColliderLodManager`); the most kaiju prisms inside one such bubble is 224
+  (the Kraken), and four of the largest free bodies beside one vessel add 80: 552 against 1,200. With the collider LOD
+  switched off the cell would hold about 2,500, so this cell depends on it.
+- **The kaiju's orbit.** Radius = the larger of (membrane radius x 1.15 + the body's half width) and (its length /
+  (2 pi x 0.85)), so its nearest edge clears the membrane and its head never meets its tail: 1,700 to 5,400 u for
+  the three kaiju at 50 to 100 crystals.
+
+### 71.5 Keeping it current
+
+A new or reshaped fauna reaches the shapeshifters through one command,
+`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`, and `sync.py --check` fails while any ladder body or any
+game fauna species is not a form. 22 of the game's 23 fauna species with element configs are forms; the Whale is in
+the library as a colony.
+
+### 71.6 Not built
+
+No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
+rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
+simulation owns).

@@ -315,6 +315,57 @@ namespace CosmicShore.Gameplay
         private float _vesselDistanceScale = 1f;
 
         /// <summary>
+        /// A vessel-owned widening of the field of view, degrees, on top of the player's own (a graphics setting): 0 = the
+        /// player's field of view. Driven only by the Stoat (<c>StoatChaseCamera</c>, Yash 2026-12-12): the straight
+        /// slingshot widens the view so the fastest moment still shows what is ahead. On a vessel whose settings name a
+        /// <see cref="CameraSettingsSO.framingFieldOfView"/> the camera also moves nearer as it widens (<see cref="FramingScale"/>),
+        /// so the hull keeps its size on screen while the world round it opens out.
+        ///
+        /// <para>Written to the camera at the start of each update and taken off again before the next, so whatever else
+        /// sets the field of view (the graphics settings, the third eye) keeps its value underneath: a value written by
+        /// someone else since the last update is the new base. Faded out under a spectate vantage (the Stoat's Lookout
+        /// owns the view while it is up) and during a placement. Reset with the follow target.</para>
+        /// </summary>
+        public float VesselFieldOfViewAdd
+        {
+            get => _vesselFovAdd;
+            set => _vesselFovAdd = Mathf.Clamp(value, -60f, 60f);
+        }
+        private float _vesselFovAdd;
+        private float _fovApplied;   // the degrees this controller has added to Camera.fieldOfView right now
+        private float _fovWritten;   // the field of view it wrote, to tell its own write from someone else's
+
+        /// <summary>The field of view a camera whose base is <paramref name="baseFov"/> shows with
+        /// <paramref name="add"/> degrees on top, faded by <paramref name="spectate01"/> (smoothstepped, as the vantage
+        /// blends in). Pure, so it is tested directly.</summary>
+        public static float VesselFieldOfView(float baseFov, float add, float spectate01) =>
+            Mathf.Clamp(baseFov + add * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(spectate01))), 1f, 179f);
+
+        private void ApplyVesselFieldOfView()
+        {
+            var cam = Camera;
+            if (!cam || cam.orthographic) return;
+            if (_fovApplied == 0f && _vesselFovAdd == 0f) return;
+            // Someone else wrote the field of view since our last write: theirs is the new base.
+            if (_fovApplied != 0f && !Mathf.Approximately(cam.fieldOfView, _fovWritten)) _fovApplied = 0f;
+            float baseFov = cam.fieldOfView - _fovApplied;
+            float add = PlacementAnchor.HasValue ? 0f : _vesselFovAdd;
+            float fov = VesselFieldOfView(baseFov, add, _spectateBlend);
+            _fovApplied = fov - baseFov;
+            if (Mathf.Approximately(_fovApplied, 0f)) _fovApplied = 0f;
+            cam.fieldOfView = fov;
+            _fovWritten = fov;
+        }
+
+        private void UndoVesselFieldOfView()
+        {
+            var cam = Camera;
+            if (_fovApplied != 0f && cam && Mathf.Approximately(cam.fieldOfView, _fovWritten))
+                cam.fieldOfView = _fovWritten - _fovApplied;
+            _fovApplied = 0f;
+        }
+
+        /// <summary>
         /// The surround framing applied to an offset: blend toward straight behind (or straight ahead, under the
         /// rear view's mirror) at the offset's own length, then scale the distance. Pure, so it is tested directly.
         /// </summary>
@@ -644,6 +695,7 @@ namespace CosmicShore.Gameplay
         private void OnDisable()
         {
             VesselCameraFeel.Unregister(this);
+            UndoVesselFieldOfView();
             UndoFeel();
             Feel.Reset();
         }
@@ -676,6 +728,9 @@ namespace CosmicShore.Gameplay
             // framed point sweeps the whole cell) and would then fire it on the frame the anchor
             // is released.
             Vector3 followPoint = FollowPoint;
+
+            // Before any offset is read: FramingScale reads the field of view this writes.
+            ApplyVesselFieldOfView();
 
             if (_spectateBlend > 0f)
                 transform.SetPositionAndRotation(_followPosePosition, _followPoseRotation);
@@ -1004,6 +1059,8 @@ namespace CosmicShore.Gameplay
                 _surroundFraming01 = 0f;
                 _surroundDistanceScale = 1f;
                 _vesselDistanceScale = 1f;
+                _vesselFovAdd = 0f;
+                UndoVesselFieldOfView();
                 FramingPan = Vector3.zero;
                 FollowFrameOverride = null;
                 _followFrameOverride01 = 0f;

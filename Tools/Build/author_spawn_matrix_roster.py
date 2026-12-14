@@ -143,6 +143,14 @@ FAUNA = [
     ("Fortress Builders", ["Cell Configs/Swarm Cell/Swarm Fortress Builder Fauna Config Data.asset"]),
     ("Thief Nest", ["Cell Configs/Swarm Cell/Swarm Thief Nest Builder Fauna Config Data.asset"]),
     ("Wearer Builders", ["Cell Configs/Swarm Cell/Swarm Wearer Builder Fauna Config Data.asset"]),
+    # every remaining fauna prefab a config spawns (2026-12-13, Garrett: "all flora and fauna in the game should be
+    # spawnable in the spawn toy"): the siege, Tandava's two swarms, the NCA lizard and the shapeshifters
+    ("Siege", ["Substrate Fauna/Substrate Siege Fauna Config Data.asset"]),
+    ("Tandava Swarm", ["Cell Configs/Tandava Cell/Tandava Swarm Fauna Config Data.asset"]),
+    ("Severing Swarm", ["Cell Configs/Tandava Severing Cell/Tandava Severing Swarm Fauna Config Data.asset"]),
+    ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
+    ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
+    ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -164,6 +172,11 @@ FAUNA = [
     ("Heron", [f"Lifeforms/Heron Fauna {e}.asset" for e in ELEMENTS]),
     ("Copepod", [f"Lifeforms/Copepod Fauna {e}.asset" for e in ELEMENTS]),
     ("Tern", [f"Lifeforms/Tern Fauna {e}.asset" for e in ELEMENTS]),
+    # the murmuration bodies and flocks (Tools/Build/author_murmuration_cell.py, 2026-12-13): approved lab flock rules
+    ("Swift", [f"Lifeforms/Swift Fauna {e}.asset" for e in ELEMENTS]),
+    ("Dragonfly", [f"Lifeforms/Dragonfly Fauna {e}.asset" for e in ELEMENTS]),
+    *[(flock, [f"Cell Configs/Murmurations Cell/Murmuration {flock} Fauna {e} Config Data.asset" for e in ELEMENTS])
+      for flock in ("Spindle Swifts", "Kite Tail", "Hourglass Swarm", "Flashburst")],
 ]
 
 FLORA = [
@@ -173,6 +186,9 @@ FLORA = [
     *[(n, lifeform_set(n)) for n in
       ("MossCampion", "Saxifrage", "Llareta", "Haircap", "StarMoss", "PixieCup", "MapLichen", "BeardLichen",
        "ReindeerLichen", "RockJasmine", "RockTripe", "GlacierMouse")],
+    # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
+    # untested, also in the Untested Lifeforms cell
+    *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -185,6 +201,9 @@ FLORA = [
     ("Snap Trap", ["Threat Flora/Swarm Snap Trap Flora Time Config Data.asset"]),
     # a flora slot that raises fauna: the hive is the plant, its bees its members (author_bee_assets.py)
     ("Bee Hive", lifeform_set("Bee Hive")),
+    # the breathing crystal (Tools/Build/author_breathing_crystal_assets.py; Docs/ECOSYSTEM.md 37.15): one whole
+    # crystal a spawn, played from a baked table - untested in the editor, also in the Breathing Crystals cell
+    ("Breathing Crystal", lifeform_set("Breathing Crystal")),
 ]
 
 # ── Species descriptions ───────────────────────────────────────────────────────
@@ -242,6 +261,18 @@ DESCRIPTIONS = {
                   "home to a visible hoard. Space crystals. Fly a trail near them.",
     "Wearer Builders": "Hearts that steal your trail and wear it as a body, fuse together, then rear "
                        "and lunge. Ram one to strip the prisms back. Fly a trail to feed them.",
+    "Siege": "A cloud of 150 that stalks you, wraps you in a closing shell, glows, then all dive at once. "
+             "Escape through the iris before it shuts. One crystal per member.",
+    "Tandava Swarm": "Tandava's dancing swarm: the Sort swarm's body, scaled for the Tandava arena, that forms "
+                     "its animal and strikes. Eats flora only.",
+    "Severing Swarm": "Tandava's Severing fork: the dancing swarm that can be cut apart and re-forms. Eats "
+                      "flora only.",
+    "NCA Lizard": "A creature whose body is a grown neural network of voxels rather than prisms: it swims "
+                  "with no animation and heals. Time. Eats flora.",
+    "Shapeshifter": "A fauna that is always one body of the size ladder: it shifts form, loses a prism at a "
+                    "time when starving and grows one when it eats, merging and splitting with its kin.",
+    "Kaiju": "A shapeshifter colony longer than three cells: one-crystal members orbiting a little cell "
+             "with its own omni crystal. It circles the cell, then leaves.",
     # Flora
     "Gyroid": "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about "
               "every 30s into one endless lattice. Space grows needles.",
@@ -249,6 +280,8 @@ DESCRIPTIONS = {
                 "of pipes. Space tiles are five times wider.",
     "Quasicrystal": "A colony of 110-strut stars of a lattice that never repeats, budding outward. Space "
                     "struts run long, Mass beams short.",
+    "Breathing Crystal": "One whole crystal of about 2,800 struts on a lattice that never repeats. Its struts "
+                         "glide between places in sets of five, three and two; each element arms one kind of closed cage.",
     "Branching": "A tree that grows toward the cell's crystal, forking two or three ways at up to 60 "
                  "degrees, with up to 5,000 leaves.",
     "Cacti": "An upright trunk throwing five to nine right-angle arms per node, slowly crusted with "
@@ -309,6 +342,12 @@ DESCRIPTIONS = {
     "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
     "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
     "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
+    "Swift": "The sprinter of a murmuration: a short cigar of light with three crescent blades and a forked tail. Untested.",
+    "Dragonfly": "A tandem-winged darter: four glassy vanes across a bright hub and a long straight tail. It hangs, then dashes. Untested.",
+    "Spindle Swifts": "A flock of swifts in twin whirlpools spinning against each other, trading birds through the waist. Release several.",
+    "Kite Tail": "A flock of dragonflies: a dense head chasing a lure and a long tail that replays the head's path. Release several.",
+    "Hourglass Swarm": "A flock of terns that parts round a vessel like an hourglass, then pours back into one. Release several.",
+    "Flashburst": "A school of QuadFish: a tight silver ball that bursts outward from a vessel, then snaps back. Release several.",
     "MossCampion": "An untested alpine plant: A tight hemispherical dome dotted with flowers: many short tips fanned wide, a small whorl at every node and a flower crown on each tip. Each element is its own plant.",
     "Saxifrage": "An untested alpine plant: A mound of small rosettes: five short stalks fanned out, each opening a cupped rosette of seven leaves at every node. Each element is its own plant.",
     "Llareta": "An untested alpine plant: A lumpy noise-displaced dome mat: dense low forking with stubby jittered prisms and no whorls, wandering in every direction. Each element is its own plant.",
@@ -321,6 +360,8 @@ DESCRIPTIONS = {
     "RockJasmine": "An untested alpine plant: A phyllotaxis dome of florets: nine short shoots fanned into a dome, a small whorl at every node turned by a near golden twist and a floret crown on every shoot. Each element is its own plant.",
     "RockTripe": "An untested alpine plant: A wavy leathery disc on a stub: a stub of three segments carrying one wide disc of seven broad jittered blades held almost flat. Each element is its own plant.",
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
+    "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
+    "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "

@@ -256,7 +256,7 @@ not a preference.
 |---|---|---|
 | intensity | `InitializeConfigFromGameDefaults`, so the row, the preview and the commit all see it | the card's range AND the player's unlocks - a saved 4 on a mode whose 3 and 4 are still locked opens on 2, never on a dimmed button drawn selected |
 | AI difficulty | `InitializeConfigFromGameDefaults`, beside the intensity, so the commit replicates it | `AIDifficultyRules.Resolve` - a record saved before difficulty existed reads 0 and opens on Medium; the weekly challenge pins Medium; a card that does not offer the row (§3.3) launches on Medium whatever it remembered |
-| placed AI + domain count | `RestoreRememberedRoster`, AFTER `CommitConfiguration` | Blue dropped; cut to the seats free above the humans present (a party that grew gets fewer bots back); the domain count covers every placement's prefix and stays inside the card's window, through the same `HandlePlayerCountSelected` clamp a live placement takes |
+| placed AI + domain count | `RestoreRememberedRoster`, AFTER `CommitConfiguration` | only bots placed BY HAND come back where they stood (`LaunchPreference.AIPlacedByHand`); the rest come back as default seats and follow the humans (§5), as does every bot of a record saved before 2026-12-12; Blue dropped; cut to the seats free above the humans present (a party that grew gets fewer bots back); the domain count covers every placement's prefix and stays inside the card's window, through the same `HandlePlayerCountSelected` clamp a live placement takes |
 | own domain | `RestoreRememberedDomain`, AFTER the commit on the host, and on a guest's first draw of a NEW lobby generation | only inside `ActiveDomains[0..DC-1]` - a Gold pick on a two-domain lobby falls back to Jade, because lighting a dimmed tile is a promise the spawn would break; routed through `HandleDomainSelected` so it is a real server request, never a lit tile the server never heard about |
 | own hull | `InitializeDefaultShipFromAvailable`, step 0 (ahead of the session's last hull and the legacy loadout file) | must be one the card lists; the arena's per-session confirmation gate is untouched - the carousel opens ON the hull, the pilot still presses SELECT VESSEL |
 
@@ -582,6 +582,18 @@ domain, and carries no ✕ because there is no placement to remove. Both `AddAiT
 kick recompute the count as `BaseSeats + placed`, and the balanced remainder past the placement
 list is what fills the base's auto seats at launch. Placed AI seats wear their domain's **live
 signal colour** (`GetDomainSignalColor`, resolved per draw — never snapshotted).
+
+**Default seats follow the humans; seats set by hand stay put** (Yash, 2026-12-12; this supersedes the auto seat
+above, which since 2026-12-03 is itself a placement with a ✕). Every AI seat is in `AIDomains`, and
+`ArcadeGameConfigSO.AIPlacedByHand` says which kind it is. A seat placed **by hand** (Add AI, a seat moved with
+`MoveAiToDomain`) plays where it was put. Every other seat is a **default seat**, the card's minimum or a stepper seat
+filling itself. `ReconcileAiPlacements` re-derives default seats on every roster redraw, which includes every human
+domain change (`HandlePlayerDomainChanged`), using `ArcadeSeatTerms.ResolveDefaultSeats`: the spawner's balanced pick,
+against the humans on the active domains and the default seats before them. Hand seats are not counted, so building a
+roster by hand never makes a default seat jump. Why: Slingshot launched the pilot and a default bot on Gold. The default
+seats had been placed once (and replayed from the remembered roster) against where the pilot stood before their own
+remembered or squad domain landed. Tests: `DefaultSeatsFollowHumansTests`, including a guard that every
+`Minigame*.unity` seats pilots through `ServerPlayerVesselInitializerWithAI`, so no mode needs its own fix.
 
 **Clients follow the roster in REAL TIME.** Every placement and kick broadcasts
 (`ArcadeConfigSyncManager.NotifyRosterChanged` → playerCount, domainCount, the placement list as

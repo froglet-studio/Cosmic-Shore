@@ -73,6 +73,12 @@ write goes through and the run builds; anyone else's is refused by the database,
 idea proposed minutes ago finds it. A stopped run in Builds says what to do next, links back to its card and offers
 Start again (this browser keeps its own presses' prompts for a week).
 
+**A press aims at the idea you made** (Garrett 2026-12-11, run rmxjf498qd2g1: proposing an idea and pressing Start hit
+the older, already-merged idea listed first on the card). Changes proposed here lists newest first and marks the one
+you just proposed; proposing offers one button, Enact and start it, for that idea; and `start.js` refuses a press on an
+item whose latest run is built (merged, or ready with a PR) or still building, and says so. A stopped run can be
+started again.
+
 ## Routes: where a press lands
 
 Garrett, 2026-12-11: work started from the atlas belongs in the project for that kind of work (the Urchin rework

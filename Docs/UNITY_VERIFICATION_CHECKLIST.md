@@ -13,7 +13,7 @@
 >
 > | Marker | Sections |
 > |---|---|
-> | 🔴 unverified | **45** |
+> | 🔴 unverified | **46** |
 > | 🟡 partially confirmed | **1** |
 > | 🟢 verified in editor | **1** |
 > | **total** | **47** |
@@ -65,6 +65,251 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shapeshifters: 24 Large, Giant and Kaiju forms; swarms converge then merge by subset; colonies grow, split, bud and leave; omni hearts (`claude/multi-element-large-forms`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), SOLVER HELD BY HARNESS BARS B18-B19, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** 17 new colonies (Big nautilus, sailfish, lionfish, mantis shrimp, horseshoe crab, seadragon; Giant
+oarfish, centipede, ankylosaur, pangolin, luna moth, comb jelly; Kaiju aspidochelone, trilobite, scorpion, phoenix,
+basket star) beside the 7 shipped. Every member is one crystal of one element and one domain (its recipe:
+`ShapeshifterRecipes.bytes`). A crowded free shapeshifter counts its school's crystals; when they hold a colony's
+recipe they swim together for 6 s and merge into the largest colony they hold (Big and Giant stay in the cell, a
+Kaiju spirals out after 20 s and leaves with every crystal). Colonies take in the free shapeshifter whose crystal
+their next size needs; a member's death re-converges the body and members with no station go free as shapeshifters.
+The Volvox at 10 ripens 90 s and becomes two. A Giant carries a sealed omni crystal; a Kaiju a little cell (membrane,
+nucleus, omni) - freed when it dies. Free shapeshifters are born in all four domains (`bornInAnyDomain`).
+
+**Verify in editor.**
+1. FrogletTools > Ecology > Validate Lifeform Crystals; then Cell Selector > **Shapeshifters**: the shipped kaiju's
+   members wear several colours (each member its station's domain) and the kaiju carries a small membrane with an
+   omni crystal at its middle.
+2. Free shapeshifters are in all four domain colours.
+3. Feed them trail until a school crowds: a group swims together for about 6 s, then vanishes into a colony born
+   where they met (Big or Giant: it circles inside the cell; Kaiju: it circles outward and is gone in about a minute).
+   No crystal pops out for a heart the colony used; spare hearts drop as lime crystals.
+4. Shoot members of a Big or Giant colony: the body closes ranks, and members it has no room for swim off as free
+   shapeshifters (none appear while the free configs are at their cap: their hearts drop instead).
+5. A living Giant's omni heart is blue (inactive). Kill the Giant entirely: it turns collectible and can be taken. Kill the kaiju: its little cell's omni drops.
+6. A Volvox at 10 crystals: after 90 s it becomes two Volvox, each swimming its own circle; neither drops a crystal.
+7. Profile a merge (many Predated calls in one frame) and a Giant's omni position update; report the collider line.
+
+**First-pass tuning.** gatherReach 600, convergeSeconds 6, colonyTiers 7, insideShare 0.8, kaijuLingerSeconds 20,
+leaveRadiusRate 150, leftAtMembranes 5, absorbSeconds 4, absorbReach 300, ripenSeconds 90, seedCellRadius 120.
+### 🔴 Fauna motion, round 2: every player sees a possessed host's attack and boost; a ridden kaiju attacks and boosts; shapeshifters swim in school moods (`claude/fauna-motion-round2`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in each changed file was reported), CELL GENERATOR --check OK, NOT COMPILED IN UNITY, NOT PLAYED
+
+What changed: `JewelWaspExecutor.ShowHostTriggers` (a client's own copy of the host, found at the relay's nest, plays the
+attack when the attack recharge jumps full and the boost on the burst bit's rising edge; nothing new on the wire);
+`ShapeshifterColony.PlayPossessionAttack/PlayPossessionBoost` (the head and the 6 members nearest the target strike; a
+boost streamlines every member in a ripple from head to tail over 35% of the burst; stations and path untouched);
+`ShapeshifterFauna` moods (one `FaunaMood` a school, ticked once a frame; a large body changes pace half as much; each
+body ±6% of its own; feeding keeps its own pace).
+
+1. **Two players, a wasp in a fauna.** Host + one client (MPPM). The host's wasp possesses a creature and fires RT at the
+   client's vessel, then LT. **Pass:** on the CLIENT's screen the creature whips its limbs at the vessel and streamlines
+   for the burst, the same as on the host. Repeat with the client's wasp (the server decides; the client's own screen
+   must show both).
+2. **Ride the kaiju.** Shapeshifters cell; sting a dragon or kraken member (the wasp takes the whole colony). LT.
+   **Pass:** a stretch-and-pulse runs down the body from the head to the tail; the body still traces its own S (no
+   member leaves the path). RT near a vessel: the head and the members nearest the vessel strike at it.
+3. **School moods.** Shapeshifters cell, watch a school for a minute. **Pass:** the school as a whole speeds up (dart),
+   slows (glide, hover) and cruises, staying together; big pods change pace less; no body is left behind by a dart.
+
+### 🔴 Fauna motion: moods, stroke-locked jets, Jewel Wasp boost and attack on any host, the eight-arm Octopus (`claude/fauna-motion-skills`, 2026-12-13, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), ARITHMETIC HELD TO THE LAB BY gait.py --check (golden.json), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** Every grown fauna (`GrownFauna` + `GrownLimbDriver`) swims in moods of its own temperament (cruise,
+glide, dart, hover: `FaunaMood`), its stroke quickening and slowing with them; its long-run speed is unchanged. A pulse
+swimmer (Octopus, Umbrel, Nettle, Ammon...) surges on its power stroke, read off the wave the shader draws, wild and
+ridden. The shader's wave changes pace without skipping (`FaunaGait.Retime`) and phase-locks home before the skins get
+the authored numbers back. The Jewel Wasp's LT burst now plays a BOOST on the host (limbs fold and stroke fast; a
+shapeshifter stretches and pulses; a grown wave beats x1.8) and RT's attack winds up, strikes at 0.35 and recoils.
+The Octopus spec has eight true arms (the old body is the Umbrel); both refitted for the shapeshifters.
+`.claude/skills/fauna-motion` is the skill; `Tools/Build/fauna_kit/motion/animate.py` renders the motion.
+
+**Verify in editor.**
+1. Edit-mode tests: `FaunaGaitTests` (all pass).
+2. Untested Lifeforms / any cell with grown fauna: watch one for a minute. It spurts, coasts and idles; two of a kind
+   do not move in step. No limb or prism ever jumps when its pace changes. Prisms stay on their limbs.
+3. A Nettle or Ammon (pulse swimmers): the body surges as the bell/arms close, coasts as they open.
+4. Jewel Wasp: possess a grown fauna, hold LT: the host streamlines and strokes faster for the burst, then relaxes.
+   RT at a vessel: it draws back, strikes, recoils. Repeat on a shapeshifter (the whole body lunges/stretches as one,
+   the prisms with it) and on the Brittlestar (arms whip; in a boost they fold back).
+5. Profiler: `Fauna.Light.Update` and `GrownLimbDriver` show no GC alloc per frame; renderers of a creature cruising at
+   rest are SRP-batched again within a few seconds of its last turn or mood change.
+
+**Not built.** A networked client's copy of a host shows no attack/boost (the relay sends no host); kaiju colonies under
+a rider; moods on shapeshifters (`.claude/skills/fauna-motion` section 7).
+### 🔴 The dragon kaiju swims along its own S (`claude/dragon-serpent-path`, 2026-12-13, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files; a planted error in the new class was reported), PATH HELD TO THE LAB BY HARNESS BARS B16-B17 (15 OF 15), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** Garrett played the dragon kaiju: "it was not flying in the elegant way one would expect that form to
+travel: in a 3d hierarchical sinusoidal pattern ... the motion and animation must lock up with the geometry so the
+dragon traces through its own path." The dragon's S is no longer in its station places (where it rode with the body
+round a plain circle): the library draws the body straight and gives the S to the PATH (`ShapeshifterSerpent`, a new
+pure class): the circle round the cell, a slow 3D swell (2.7 S-wavelengths long, never toward the membrane) and the
+body's own S (fitted from the layout by `fauna_kit/shapeshifter/serpent.py`, 5,046 u long, 790 u rise, 235 u weave at
+100 crystals). Every member rides the path at its distance behind the head, so it passes where the head passed; the
+dance's rise and fall of the rings is gone (the limbs still paddle, the whiskers still stream). When it loses crystals
+the head starts drawing the shorter dragon's S and the body swims on into it; as a kraken it swims into the plain
+circle. Library format 3. Other colonies are unchanged.
+
+**Verify in editor.**
+1. Cell Selector > **Shapeshifters** until the kaiju is the dragon (re-enter the cell; it is one of three). Watch it
+   for a minute from outside the membrane: the humps stay where they are in space and the body slides through them,
+   head first; no ring cuts a corner the head did not take.
+2. Fly along beside the tail: it follows the head's line, up and down and side to side, a 3D wave over a slower swell.
+3. Shoot members until it has lost about ten: the body closes ranks with no jump; the head draws a shorter S and the
+   rest follows it in. Keep going past 30 crystals: it becomes a kraken and swims into a plain circle without a jump.
+4. Watch the whiskers, antlers and limbs at the S's steepest point: they should ride the head and rings, not lag off.
+5. Nowhere does any member come inside the membrane (the orbit is 2,202 u at 100 crystals, was 2,174).
+
+**First-pass tuning (chosen, in `dragon.py` MOTION["path"]):** swell 2.7 S-wavelengths long, rising as high as the S,
+swaying 0.5 of that outward; the swim speed is the prefab's 90 u/s (a hump passes a point in about a minute).
+
+---
+
+### 🔴 Shapeshifters: a conversion passes its heart on; Space bodies are thinned (`claude/shapeshifter-decisions-3-4-5`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), THINNING HELD BY HARNESS BAR B14 (14 OF 14), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett's decisions 3B and 4B. A conversion puts the shapeshifter's heart out before the devour, so the
+new species' heart is the only one (no loose lime crystal). A Space shapeshifter (and a Space kaiju member) decodes its
+skin with strands 0.6 as wide (`ShapeshifterGenome.Decode` `strandWidth`; `spaceStrandWidth` on the Shapes asset). Merges
+and splits also check the library holds a body for each result. Any vessel carrying the artifact converts (item 17: `playersOnly` now off). A resting shapeshifter now tours every body of its prism count, longest-unseen first (item 21, `ShapeshifterTour`, bar B15).
+
+**Verify in editor.**
+1. Convert one with the fixing artifact: the species appears, and no lime crystal is left where the shapeshifter was.
+2. Shapeshifters cell: the Space ones read as thinner, wispier versions of the same bodies; other elements unchanged.
+   A Space body that changes form stays thin through the change (no flash to full width).
+3. A Space kaiju's members are thin too.
+4. Shoot one down to, say, 5 prisms and stop feeding it: over its next rests it becomes a different 5-prism body each
+   time and does not repeat one until it has been all of them.
+
+### 🔴 Shapeshifters: the fixing artifact converts them; they starve, grow, merge and split (`claude/shapeshifter-conversion-artifact`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in the new class was reported), MERGE/SPLIT RULE HELD BY HARNESS BAR B13 (13 OF 13), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett, 2026-12-13: "make a conversion in game artifact now so that conversion is not a stub", and
+the lifecycle (starve one prism at a time, grow while eating, grow instead of breeding, merge when crowded, split when
+sparse, crystals minted only from eaten prisms, a merge frees the extra crystal as a lime crystal). `ShapeshifterFixer`
+(on `Shapeshifter.prefab`) spills one loose artifact `shapeshifter-fix` (the payload system's `ArtifactPickup`, placeholder
+octahedron) where the shapeshifters swim; a player's vessel takes it with RB, and while it carries it within 60 u of a
+shapeshifter that rests at a real species' form (match 0.9+), 2.5 s converts it (`TryConvert`). `ShapeshifterFauna`: 45 s
+without a meal sheds one prism as a skeleton (never the last); every 64 volume eaten mints a crystal; every 4 s it counts
+its like-sized school (`ShapeshifterKin`): over 1.5 x its size's company it devours a like-sized neighbour (prisms <= 20;
+the neighbour's heart drops as a lime crystal, its prisms regrow here a rung at a time); under 0.5 x, with a minted crystal
+and 2+ prisms, half its prisms leave and become a new shapeshifter's body. Configs: seed floor 1, cap 12 per element.
+
+**Verify in editor.**
+1. Cell Selector > **Shapeshifters**: a small faceted artifact floats near the shapeshifters. Fly to it, RB: it rides
+   your hull. RB again: it is let go where you are (no Ark here).
+2. Carrying it, stay beside a shapeshifter at rest (FrogletTools fauna inspector or `FormName`: a species name such as
+   Shark): within about 2.5 s a real Shark is born there and the shapeshifter is devoured into it, its heart left lime.
+   Without the artifact, nothing converts. An AI vessel never converts.
+3. Do not lay trail for a minute: shapeshifters shed one prism every 45 s and step down a rung each time; none dies of
+   hunger. Lay trail: they eat it and step up.
+4. Merge: a crowd of small ones (spawn more with the seeder or wait for splits) fuses pairwise; each merge leaves one lime
+   crystal and the survivor grows rung by rung. Split: a well-fed one alone divides; the child's prisms ride from the
+   parent to their seats (nothing pops), and the parent steps down.
+5. A split child's prisms take hits, count for its death and are its element's colour (they were the parent's).
+6. Profiler: no new spike; a merge/split look is one 24 x 24 pass every 4 s per shapeshifter.
+
+### 🔴 Shapeshifters shift a third as often and school by size; big ones stop shoving (`claude/shapeshifter-schools`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files; a planted error in each changed file was reported), SCHOOL HELD BY A HARNESS SIM (12 OF 12 BARS, B12 NEW), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Garrett played the Shapeshifters cell (2026-12-13): "shift about 30% as often", groups should "know
+their size and follow appropriate swarm dynamics", and "big ones shove into each other too much". The rest between
+drifts is 20 to 47 s (was 6 to 14; written by `author_shapeshifter_cell.py`). A new pure class `ShapeshifterSchool`
+steers every free shapeshifter every frame by its own size (small ones school tight and quick, large ones pod loose
+and slow, company is by size, every pair keeps the larger body's room). One change to shared code: `LightFauna.Update`
+calls a new virtual `SwimThisFrame` (default: the tick's velocity, as before); only `ShapeshifterFauna` overrides it.
+Harness bar B12 swims the cell's 24 with and without the school: big bodies touching 84% of the time before, 0% after.
+
+**Verify in editor.**
+1. Cell Selector > **Shapeshifters**. Watch one for two minutes: it holds a body about half a minute between drifts
+   (a change after losing or eating a prism still comes at once).
+2. Watch the big ones (Mass and Space, many prisms): they keep a body's width or more between them and never pass
+   through each other. Small ones gather in quicker, tighter groups; big ones in loose twos and threes, slower.
+3. No jitter: a body near another eases away, it does not shake. Possess one (Fauna Possession) and it flies as
+   before; let go and it rejoins a group.
+4. Profiler: `Fauna.Light.Update` for 24 shapeshifters grows by well under 0.1 ms (24 x 24 distance checks a frame).
+
+### 🔴 The multiplayer debug overlay no longer searches the scene on each refresh (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `MultiplayerDebugOverlay` (Ctrl+Shift+M; the test-purpose picker opens it) ran
+`FindObjectsByType<Player>` and, while no `FriendsInitializer` existed, `FindAnyObjectByType<FriendsInitializer>` on
+every 0.5 s refresh: 50-85 ms each (8.5 ms a frame on average in Yash's S2-4min at `ce530747aa`). It now reads
+`Player.Spawned` (new read-only view of the list `Player` already kept for the namesake check) and the one
+`FriendsDataSO` asset, found once.
+
+**Verify in editor.**
+1. Play Menu_Main with the overlay shown (Ctrl+Shift+M); in the Profiler, `MultiplayerDebugOverlay.Update` stays under
+   1 ms on its refresh frames, and no `FindObjectsOfType` sits under it.
+2. The overlay's text is unchanged: Friends lists every friend with presence, and Network (RTT) lists every spawned
+   Player (AI marked [AI]) with its RTT, host and a joined guest both.
+3. A guest leaves: its row disappears on the next refresh.
+
+---
+
+### 🔴 TrailDiagnostics no longer costs 24-68 ms: the local vessel comes from GameDataSO, rows only while the HUD shows them (`claude/ecstatic-mccarthy-niktjs`, 2026-12-12, Yash) — COMPILED WITH UNITY'S ROSLYN (player and player-dev), NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** The 2026-12-12 perf hunt found `TrailDiagnostics.Update` (the F7 HUD's Trail section, editor and dev
+builds only) as the top cost of S2 and Menu_Main captures on three machines: its `FindObjectsByType<VesselStatus>`
+local-vessel search cost 48-68 ms each time it ran (the worst frame of every S2 capture, once a second), and with no
+local pilot (autopilot, menu) it ran every frame (24-53 ms a frame; Yash's S2-4min fell to 12 fps at `ce530747aa`).
+It now reads `GameDataSO.LocalPlayer`, rescans once a second whether or not one was found, and builds its rows only
+while `DiagnosticsHUD.StatsShown` (new: up, not hidden, not minimized), every `DiagnosticsHUD.StatsRefreshSeconds`
+(0.25 s, the HUD's own refresh). The lay and own-hit records still count every prism.
+
+**Verify in editor.**
+1. Code Optimization = Release; play Menu_Main through S2-4min and let it auto-capture. In the capture (or the Profiler),
+   `TrailDiagnostics.Update` is under 0.1 ms a frame and is not the spike frame; S2-4min CPU busy is back near the
+   10-12 ms of 2026-12-11 on the same machine.
+2. Fly any vessel yourself with F7 up: the Trail section shows your vessel, input, drift, lay, last gap, nearest own prism
+   and own prisms hit, updating smoothly; on autopilot it reads "none (no local pilot)".
+3. Fly into your own trail: "own prisms hit" counts the hit and the "laid ..." line names how the prism was laid.
+4. F7 to hide or minimize the HUD, fly, open it again: the section returns and the hit count kept counting.
+
+---
+
+### 🔴 The shapeshifters, a kaiju that circles the cell, and the Shapeshifters cell (`claude/fauna-members-motion-1796966753`, 2026-12-12, Garrett) — REF-COMPILED (player and editor configurations, 0 errors in changed files), DECODER HELD TO THE LAB BY A HARNESS (11 OF 11 BARS), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** A new fauna class whose body is built at run time from a library of every fauna-ladder body
+(`Docs/Studios/SHAPESHIFTERS.md` section 12, `Docs/ECOSYSTEM.md` section 71, `/shapeshifter`): nine classes under
+`Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/`, `Shapeshifter.prefab`, `ShapeshifterMember.prefab`,
+`ShapeshifterColony.prefab`, the library `Assets/_SO_Assets/Shapeshifters/`, ten configs, the cell
+`Assets/_SO_Assets/Cell Configs/Shapeshifter Cell/` and its entry in Menu_Main's `Cell.CellConfigs`. One change to
+shared code: `Fauna.NotifyFed` calls a new empty virtual `OnFed(float)`. Everything but the C# is generated by
+`Tools/Build/author_shapeshifter_cell.py` (`--check` passes). The prefabs were made by text from the QuadFish donor and
+have never been imported.
+
+**Verify in editor.**
+1. Let Unity import and compile. No console error; `Shapeshifter Shapes.asset` shows a library, a prism and 22 species
+   rows with no missing reference. Run `FrogletTools > Ecology > Validate Lifeform Crystals`.
+2. Test Runner, Edit Mode: `ShapeshifterTests` (12 tests) pass.
+3. Menu_Main > Toy Box > Cell Selector: the list shows **Shapeshifters**; pick it. Within about 5 s, 24 free
+   shapeshifters appear (6 of each element) with no flora and no environment, and no console error.
+4. Watch one for a minute: it holds a body, then changes smoothly into another with the same number of prisms. The
+   skin never tears or flashes, the prisms ride the skin to their new seats, and the heart stays one size and in place.
+   A Mass one is visibly larger and shielded, a Charge one is all danger prisms, a Space one is the largest.
+5. Shoot one prism off a shapeshifter: after its current change ends it becomes a smaller body (one prism fewer).
+   Shoot all of them: it dies and drops one heart you can collect.
+6. Lay trail where shapeshifters graze: one that eats grows a prism out of its heart and becomes a bigger body.
+7. The kaiju: over about a second a body of 50 to 100 members forms outside the membrane and swims round the cell on a
+   tilted circle. It never enters the membrane and its head never reaches its tail. Is it readable from inside the
+   cell? Can a vessel fly out to it, and is that wanted?
+8. Fly beside the kaiju and shoot a member dead: it drops its heart, and over about 6 s the others close ranks into a
+   smaller whole body with no gap and no member jumping. Prisms near you can be hit; far ones cannot (the collider LOD).
+9. Profiler with the kaiju in view: frame time, and `Physics` with a vessel beside it. The generator's figure is at
+   most 224 live prism colliders of the kaiju in one 200 u bubble, 248 heart colliders always on.
+10. A Mass kaiju: do its members' shields crowd their hearts? (Members are not resized by element.)
+11. Leave the cell and pick another: nothing of the shapeshifters or the kaiju is left behind, and no error.
+
+**For the owner to judge.** Whether the kaiju should circle outside the membrane (it does, at 1.15 radii:
+`orbitClearance` on `ShapeshifterColony.prefab`); whether 24 free shapeshifters is the right crowd; whether the skin on
+the shared spindle material reads as a creature mid-change; whether a body's drift should be random.
+
+**First-pass tuning (starting points).** `restSeconds` 6 to 14, `leastChangeSeconds` 0.8 (members 1.5),
+`growthVolume` 16, `swimSpeed` 90, `closeRanksSeconds` 6, `decodesAFrame` 8, the ladder (Restless 47,200 volume,
+Frenzy 93,600) derived from the bodies' drawn standing volume.
+
+**Not verifiable anywhere yet.** `TryConvert()` (a shapeshifter made into the species whose form it holds) has no
+caller in the game. To try it: select a resting shapeshifter in a form with a species row and call it from a debug
+inspector; the species should appear in its place and the shapeshifter be drawn into it, leaving a heart.
+
+---
+
 ### 🔴 Sparrow Sky Burst lays thinner prisms (`claude/caleb-arena`, 2026-12-11, Caleb) — JUDGED IN AMOEBIUS, NOT OPENED IN UNITY, NOT PLAYED
 
 `AOEConicSkyBurst.prefab` `baseBlockScale` 3 x 3 x 10 to 1.95 x 1.95 x 10 (Caleb's pick in the Sky Burst shaper): same 72 shielded
@@ -72,6 +317,8 @@ prisms on the same cone, each 0.65 as thick. Judge: Sparrow Brood Rush index 1.4
 - [ ] Fly the Sparrow in the Toybox, fire a Sky Burst: the blast sphere is unchanged, then a cone of thinner shielded prisms lands ahead of it.
 - [ ] The nearest, smallest prisms still read as prisms (the pool's 0.5 floor keeps them from vanishing).
 - [ ] Brood Rush with an AI Sparrow: its score is no longer far ahead of the field.
+
+---
 
 ### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
 
@@ -115,6 +362,21 @@ prisms on the same cone, each 0.65 as thick. Judge: Sparrow Brood Rush index 1.4
 
 **First-pass tuning.** `momentumRetained` 0.5 on the Manta's asset; `RedlineRuins.ChordClearance` 30 u; the kinds per
 rung (`RedlineRuins.KindsByRung`). None are settled.
+
+### 🔴 Giant Kelp and Veil Lantern: two lab flora in the Untested Lifeforms cell (`claude/lab-flora-kelp-veil-lantern`, 2026-12-13, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** Two PhyllotacticFlora species Garrett approved from the NCA lab triage page
+(`Tools/Build/author_lab_flora_assets.py`, donor `RosetteFlora.prefab`, element contract and checks from the alpine
+tool): **GiantKelp** (a thin wandering stipe ten nodes high, one flat blade per node alternating sides) and
+**VeilLantern** (a short stalk hanging three widening rings of ten thin strands). Both are in the Untested Lifeforms
+cell (now 14 flora + 12 fauna) and the Spawn Matrix.
+
+1. Toy Box > Cell Selector > Untested Lifeforms. Find a GiantKelp and a VeilLantern in each element. Pass: each grows
+   from its crystal as one connected plant; kelp blades sit on alternating sides of the stalk; the lantern's strand
+   rings hang DOWN from the stalk top (if they cup upward, flip `leafPitchDegrees` sign in the generator).
+2. Size: both are small plants (kelp about 26 u tall). Note whether the kelp should be grown whole (PlantScale) to read
+   as giant.
+3. Shoot one: it withers from its crystal outward like the alpine species.
 
 ### 🔴 The Untested Lifeforms cell: twelve alpine flora and twelve grown fauna, one of each in each element (`claude/untested-lifeforms-cell`, 2026-12-09, Garrett) — NO C#, GENERATED ASSETS ONLY, NOT OPENED IN UNITY, NOT PLAYED
 
@@ -328,11 +590,30 @@ EditMode tests outside Unity. Nothing ran in the editor and no one has flown it.
    with Time petals collected it gets clearly faster. Check it is still steerable at Time 5 and at Time 10 (Regatta
    starts it at Time 10).
 7. Decision 14 (`claude/stoat-straight-sling`, same checks ran, not flown): RT with the right stick at rest, fly at the
-   hole: the Stoat keeps speeding up all the way in (67 -> 87 u/s) and comes out fast, easing back over about 6 s.
+   hole: the Stoat keeps speeding up all the way in (67 -> 105 u/s since decision 15, `claude/stoat-straight-sling-faster`, not flown; 87 before) and comes out fast, easing back over about 6 s.
    A full-tilt swing feels as it did before.
 8. Smaller stones (`claude/stoat-smaller-stones`, same checks ran, not seen): feed a hole 3 or more prisms at Mass 10:
    the stone it leaves is about 4.5 x a trail prism (6.5 before), its collider the same size as its look; at Mass 0 it
    is 1.5 x as before. The omni crystal's super prism is the same size.
+9. Smaller super stones (`claude/stoat-super-stone-smaller`, same checks ran, not seen): at Mass 5 or more the stone is
+   super-shielded and small (about 1.2 x a trail prism at Mass 5, 1.8 x at Mass 10), collider the same size as its look;
+   a Mass 4 shielded stone is larger (2.7 x). Judge whether that step down looks wrong. The omni crystal's super prism
+   at low Mass is smaller than a trail prism (0.6 x at Mass 0).
+10. The left stick corrects a swing (`claude/stoat-swing-correct`, same checks ran, not flown): lay a hole for a full
+   turn, and once it swings you push the left stick against the turn: the Stoat leaves the hole early, about half way
+   round, with no snap and its speed kept; a short jab barely changes it; pushing with the turn goes a little further
+   round; hands off it flies the swing as before. AI Stoats swing as before.
+11. Stronger correction (decision 17, `claude/stoat-swing-correct-stronger`, same checks ran, not flown): on a full 180
+   swing, a full counter-push stops the turn within about 25 degrees of where you pushed, without a snap.
+12. Any turn speed (decision 18, `claude/stoat-swing-correct-any-speed`, same checks ran, not flown): the same
+   counter-push stops the turn in about the same angle (under 20 degrees) in a slow wide swing, an ordinary one, and a
+   fast one with Time petals; it must not feel snappy at speed. Hands off, swings are unchanged.
+13. The reticle in the vessel's frame (decision 20, `claude/stoat-reticle-vessel-frame`, same checks ran, not flown):
+    hold the right stick up and note where the reticle sits against the hull. Swing round 180 degrees and hold up
+    again: it sits on the same side of the hull, never the opposite one. Repeat after a half loop over the top and
+    after ending a swing rolled over; and with right, left and down. Through a slow pull up past vertical the reticle
+    never jumps. Judge: while the camera still trails a sharp swing, does up on the stick read as up on the screen
+    closely enough?
 
 ### 🔴 Stoat: the reticle rests straight ahead, the bend follows the tilt (`claude/stoat-rest-straight`, 2026-12-10, Yash) — COMPILED WITH UNITY'S ROSLYN, PURE TESTS RUN OUTSIDE UNITY, NOT FLOWN
 
@@ -31261,3 +31542,192 @@ Branch `claude/atlas-whats-new-vessels`. A new top entry in `Assets/Resources/Wh
 Branch `claude/atlas-maelstrom-host-start`. Code only: the button is a copy of Ready made at runtime (no scene edit); place a real `startWithoutButton` in the Maelstrom scene if the copy sits badly.
 - [ ] Maelstrom with 2+ pilots (MPPM), finish a round or start fresh. One pilot readies, the other never does. After 60 s the HOST (only) sees "Start without them" by the Ready button; the guest never does. Pressing it launches the round at once.
 - [ ] In that round the unready pilot's hull flies itself (their sticks do nothing) for the whole game, scores for their team, and they are still in the party. Back in the hub the flag is gone: if they ready, the next round is theirs to fly.
+
+## 🔴 Breathing crystal: struts glide in symmetric sets and cages decide the states (2026-12-11, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-11: port the browser model's breathing crystal into the game, spawnable from the Spawn Matrix and with three of
+each element in its own cell (`Docs/ECOSYSTEM.md` 37.15). A new flora species played from one baked table; the quasicrystal flora is
+untouched. Not run in Unity. Verified outside it only: the bake's self-checks; the C# table and cursor against the Python reference;
+the flora, driver and cursor together under stand-ins (twelve crystals, a vandal, 0 B a frame); `unity_refcompile` clean for every
+changed file. Three shared hooks changed: `LifeForm.DiesWithoutSpindles`, `Flora.ElementArmsLeaves`, `PrismStateManager.SetAmbientDanger`
+(and an ambient danger now folds a shield it covers instead of shattering it).
+- [ ] Run BreathingCrystalTests in the Test Runner: all ten pass. Run QuasicrystalLabCellTests, QuasicrystalStarFieldTests and QuasicrystalPhasonTests: still all pass.
+- [ ] Menu_Main, Cell Selector: "Breathing Crystals" is offered, and Menu_Main still boots into the world it booted into before.
+- [ ] Open Breathing Crystals: twelve crystals grow one after another, about ten seconds each, three each of Charge, Mass, Space and Time, each element's three round one face of an icosahedron about the nucleus. None touches another, the nucleus or the membrane. No fauna appears. Note how long the twelfth takes and the frame rate while they grow.
+- [ ] The cell does not reach Frenzy (which would stop a destroyed strut regrowing): watch the phase in the HUD with all twelve grown.
+- [ ] One grown crystal, watched from outside along its five-fold axis (the line from the nucleus through its heart): struts set off five at a time and glide to their new places without turning; then three at a time; then two. No strut snaps, and none is left hanging off the lattice.
+- [ ] A glide close up: the strut leaves smoothly, eases into its place and stops there (the flight stamp). If it overshoots, stops short or jumps at the end, note which and by how much.
+- [ ] A rise and a sink close up: a strut comes out of a lattice node and one draws into a node and is gone, with no debris and no sound.
+- [ ] States: cages turn to shield and to danger only once their struts have arrived. A shield that drops folds back into its strut (no shards); a strut going from shield to danger folds too. All three states are on screen at once and each changes into both others over a lap (69 s).
+- [ ] The look of a shielded icosahedron: forty long octahedra meeting at its corners. If it reads as a tangle, say so; the cure is a shorter shield shape for this species, not built.
+- [ ] `breathe` in the HUD console reports the crystals, laps, struts and frames over budget. `breathe pace 0` holds every crystal still and everything settles; `breathe pace 4` is quick and still whole; `breathe off` stops the breathing and `breathe auto` gives it back to the config.
+- [ ] Spawn Matrix in the Barren cell: the Flora kingdom has a "Breathing Crystal" row with four element stations, each with an icon that looks like the crystal. Each station plants one crystal that grows and breathes; a fourth press on one element founds a new population.
+- [ ] Shoot struts out of a breathing crystal: they are destroyed as any flora prism, and regrow out of their nodes a few at a time. Kill its heart: the crystal dies as any plant and the driver forgets it (`breathe` counts one fewer).
+- [ ] Ride it with the Urchin: a strut that glides away under the Urchin lets it go as a destroyed one would; nothing throws an error.
+- [ ] Leave the cell mid-breath and enter another, then come back: no prism re-issued from the pool is drawn mid-flight, shielded or dangerous when it should not be.
+- [ ] Profiler, Breathing Crystals cell, all twelve grown: the `BreathingCrystals.Play` marker's time a frame (the budget is 1 ms), GC Alloc (expected 0 B from the driver), total frame time against the Barren cell, and `breathe`'s frames over budget after a minute. Then one crystal alone in Barren. On a phone or Switch 2 class device, the same. If twelve are too many, lower `newStrutsPerSecond`, `frameBudgetMs` or the pace in `Resources/BreathingCrystalConfig` and note what held.
+- [ ] Any cell with Mass or Charge flora of another species: their own armour and danger behave exactly as before (`ElementArmsLeaves` defaults on), and any plant with spindles still dies when it loses them all.
+
+## Stoat: the chase camera's three distances, and the straight slingshot 10% faster (2026-12-12)
+
+Branch `claude/stoat-chase-camera`. `Docs/Stoat/CONTROLS_PLAN.md` decision 18. Not run in Unity: Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (Unity's own references and defines), and a dotnet reflection runner ran `StoatAimTests.TheStraightSlingshot...` and the `StoatChaseCameraTests` that need no AssetDatabase (the others' numbers re-checked from the asset by hand). In the editor, with a gamepad, flying the Stoat:
+- [ ] EditMode: `StoatChaseCameraTests` (6) and `StoatAimTests` green.
+- [ ] Fly straight: the default chase, unchanged. Small left-stick corrections: the camera moves only a little (a 60 degree a second stick turn is about x1.14) and does not pump.
+- [ ] Full-tilt RT tap (a 180 degree swing): the camera eases back (about x1.9; x1.52 for a 90 degree swing; raised 2026-12-12 from x1.45, which Yash could not see) as the swing starts, never snaps, and eases back in over about a second after the throw. A swing cut short by a left-stick counter-push closes it sooner.
+- [ ] A hole on the nose line (straight slingshot): the view widens toward the hole (+20 degrees), the hull about 22% bigger; the speed at the hole reads about 116 u/s, faster than a turning swing.
+- [ ] The swing reticle reads at every distance. Pick an omni crystal: the Lookout's pull-back still wins and its reticle sizes right; close it: the chase comes back with no jump in the field of view.
+- [ ] Settings > field of view changed mid-flight: the new value sticks after a straight slingshot (no drift). Other vessels (e.g. Squirrel, Swordfish) fly with their camera unchanged.
+- [ ] Judge `turnDistanceScale` (1.9), `straightFieldOfViewAdd` (20) and `straightDistanceScale` (0.82) in `StoatChaseCameraConfig.asset`.
+
+## 🔴 Two Tumult players' pilots and a Raccoon species (2026-12-12, claude/tumult-friends-pilots, NOT COMPILED, NOT RUN IN EDITOR)
+
+`AnimalSpecies` gained `Raccoon = 90` (after `LastRollable`, so painted only; never rolled). The cloud session that
+made it worked in a sparse clone and could run neither `unity_refcompile` nor `gates.sh`.
+- [ ] The project compiles with `Raccoon = 90` in `Assets/_Scripts/Data/Inventory/AnimalSpecies.cs`; no switch over `AnimalSpecies` warns or throws on it.
+- [ ] Ark > Pilots: a crew holding Figor (RAMPART, hedgehog and tardigrade) or O'daddy (BANDIT, raccoon and raven) shows their avatar and opens their profile page with the full scene. O'daddy's species line reads "Raccoon" and "Raven".
+- [ ] Daro is gone: no crew, picker or catalog entry asks for `Avatar_Daro` or `Scenes/Daro`, and nothing logs a missing sprite.
+
+## Arcade configure: default AI seats follow the humans (2026-12-12, claude/modest-hawking-7n6ic8)
+
+Yash, Slingshot: the pilot and one AI launched on Gold, the other AI on Jade. The default AI seats (the card's minimum
+filling itself) were placed once, against wherever the pilot stood at that moment, and the remembered roster replayed
+them on the next open. The pilot's own domain (a remembered pick, the squad's, a tap) landed afterwards, onto a domain a
+default bot already held. Now every AI seat is either placed by hand (Add AI, a moved seat: it never moves) or a default
+seat that is re-derived from the humans' domains on every roster redraw (`ArcadeSeatTerms.ResolveDefaultSeats`). The
+remembered roster keeps the by-hand flags, and a record saved before this restores all its bots as default seats.
+Verified: refcompile player and editor (0 project errors), the gates (the four that fail also fail on bleeding-edge
+without this change). Not run: the EditMode tests (`DefaultSeatsFollowHumansTests`) or anything in Unity.
+- [ ] Slingshot solo, 3 seats, untouched: you on Jade, the two AI on Ruby and Gold. Tap Gold: one AI moves off Gold right away (on the panel), Start: three domains, one pilot each.
+- [ ] Re-open Slingshot after that launch (you remembered on Gold): the panel opens with you on Gold and the AI on Jade and Ruby, and that is what plays.
+- [ ] Add AI on Gold while you are on Gold (an ally on purpose), then tap Ruby yourself: the hand-placed AI stays on Gold; only default seats move.
+- [ ] Build a 3v3 by hand on a two-team card: no AI hops teams as you add them.
+- [ ] Party host with one guest: the guest changes domain; the host's default AI seats move on both screens.
+
+## Arcade launch: a pilot flies the domain they pressed Start on (2026-12-13, claude/modest-hawking-7n6ic8)
+
+Yash, Slingshot (on bleeding-edge 67526790a6, after the default-seat fix): the panel showed the pilot on Ruby and the AI
+on Jade and Gold; the AI launched as shown, and the pilot reached the race on Gold (flight
+`flight_Slingshot_Stoat_20261213_014109`: domain Gold from the start; the race before it was SkimRace). The writer was
+not found by reading the code. Now the launch holds every human's domain as the panel shows it
+(`GameDataSO.LaunchDomains`, `LaunchDomainLock`), the match's spawn (`ServerPlayerVesselInitializerWithAI`) seats them
+there before anything reads where they stand and again as their own vessel spawns, and any server write that moves a
+held human logs one red `[ArcadeLaunch] <name> pressed Start on <held> and was moved to <new> by:` with the stack, so the
+next Bug Ledger send names the writer. Cleared when the next card commits and when the menu takes the pilots back.
+Verified: refcompile player and editor (0 errors in the changed files). Not run: `LaunchDomainLockTests` or anything in Unity.
+- [ ] SkimRace solo (you on Ruby), back to the menu, open Slingshot: you on Ruby, AI on Jade and Gold. Start: you fly Ruby; the end screen is the three-way ladder, not the two-team board.
+- [ ] Same run, the console: if a red `[ArcadeLaunch] ... was moved to ... by:` appears, send it - its stack is the bug.
+- [ ] Play Again from the end screen: you stay on the domain you launched on.
+- [ ] Party host with one guest on Gold: both fly what their chips showed; no red `[ArcadeLaunch]` line.
+- [ ] Voyage, and the Toybox domain toy in a match: no red `[ArcadeLaunch]` line (the menu clears the hold; a change once the turn runs is not reported).
+
+## Bug Ledger: old play-test reports are retired (2026-12-12, claude/modest-hawking-7n6ic8)
+
+Yash: "keep deleting old test reports, once we secure improved results". Each "Send to Claude" now drops old
+DIAGNOSTICS (perf, load, net, crash, red-console logs) from the sender's `bugledger/<user>` branch: anything older than
+14 days, and in each series (the same report of the same scene) all but the newest two. Their results are secured
+elsewhere (perf baselines in `Docs/perf/baselines.json`, errors as ledger issues). After the send, this machine's
+report files older than 14 days are deleted. Flights and fun cards stay on the branch, because the AI learns from every
+flight and fun cards are sign-offs. Locally they go only once the branch holds them. A dry run on yskha's branch
+retires 1,456 of 1,942 files (115 MB of 329 MB). Rule: `BugHuntReportRetention`; tests: `BugHuntReportRetentionTests`.
+Verified: refcompile editor config, 0 errors in the changed files. Not run in Unity.
+- [ ] Send to Claude once: the Console says the send went through, its commit message names "N old report(s) retired", and `git ls-tree -r --name-only origin/bugledger/<you> BugLedger/shared/reports` holds no perf/load/net/crash file older than 14 days.
+- [ ] `Documents/CosmicShore Diagnostics` and `Logs/CrashDetector` hold no file older than 14 days after the send (a "[BugLedger] Deleted N play-test report file(s)" line in the Console).
+- [ ] Your flights folder still holds every flight that is not yet on your branch.
+
+## 🔴 Breathing crystal: one cage for each element, and budding (2026-12-12, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-12 (`Docs/ECOSYSTEM.md` 37.16): Mass shields thin rhombohedra, Charge makes icosahedra dangerous, Space shields
+rhombic dodecahedra, Time makes triacontahedra dangerous; and a breathing crystal buds whole new crystals at new orientations, slowly,
+keeping their spacing. Four baked tables in place of one. Not run in Unity. Verified outside it only: the bake's self-checks for all
+four elements; seven logic tests of BreathingCrystalTests; the flora, driver and cursor under stand-ins with one founder of each
+element budding to a cap of seven (spacing exact, 0 B a frame); `unity_refcompile` clean for every changed file. This supersedes the
+"States" line of the 2026-12-11 section above: a crystal now shows two states, not three.
+- [ ] Run BreathingCrystalTests in the Test Runner: all twelve pass.
+- [ ] Breathing Crystals cell: the three Mass crystals show shields on small closed cells (thin rhombohedra) and never danger; Charge shows danger on icosahedra and never a shield; Space shows shields on dodecahedra; Time shows danger on triacontahedra. Roughly 60% of a Mass or Space crystal and 25% (Charge) or 50% (Time) is in its state at any moment.
+- [ ] Mass and Space raise and drop the most shields (up to about 300 loop entries a second each). With all twelve grown, `breathe` after a minute: note frames over budget, and whether Mass and Space breathe visibly slower than Charge and Time. If they do, say so; the cure is the budget dials or fewer shield changes, not decided.
+- [ ] The look of a shielded thin rhombohedron and a shielded dodecahedron on Space's long struts (the shield is a long octahedron on each edge). If it reads as a tangle, say so.
+- [ ] Spawn Matrix, Barren cell, one Breathing Crystal of any element: after four breaths (about four and a half minutes; or type `breathe bud` once it is grown) a second crystal grows beside it, about one diameter away, not touching, turned a different way. A third follows; then no more (three is the species' cap). `breathe bud` past the cap reports 0.
+- [ ] A bud never stands through the membrane or inside a control-zone nucleus. In a small cell with no room, `breathe bud` reports 0 and nothing is planted.
+- [ ] The twelve crystals of the Breathing Crystals cell never bud (one crystal a species).
+- [ ] Multiplayer, if to hand: a bud appears on every peer at the same place and the same turn.
+- [ ] Judge `lapsPerBud` (4) and `budGapEdges` (1.2) in `Resources/BreathingCrystalConfig.asset`.
+
+## 🔴 Gliding struts: vessels hit the picture, projectiles and fauna the destination (2026-12-13, claude/quasicrystal-glide-collision, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-13 (`Docs/ECOSYSTEM.md` 37.18): while a breathing crystal's or breathing colony's strut glides, its transform and
+spatial index are at the destination (projectiles, explosions and fauna meet it there) and the BoxCollider's centre and the shield
+shell follow the picture (vessels and skimmers meet it where it is drawn). `PrismContactGlide` drives it; `quasicages glide on|off`
+switches it. Verified outside Unity only: five edit-mode tests (PrismContactGlideTests) hold the curve against the shader's;
+`unity_refcompile` clean for every changed file. Never run in the editor.
+- [ ] Run PrismContactGlideTests (five) in the Test Runner: all pass.
+- [ ] Quasicrystal Lab, upper ring, `breathe`/`quasicages` running. Select a gliding strut in the Scene view with Gizmos on: its green BoxCollider wire moves with the strut's picture and ends on it. When nothing glides, every strut's box is centred on it (pick a few).
+- [ ] Fly an unshielded vessel (Squirrel or Sparrow) through the path a strut is gliding along: it hits the strut mid-glide (destroyed or consumed as for a standing strut). Then fly through the empty destination slot while the strut is still on its way: no hit there.
+- [ ] Same with a SHIELDED gliding strut (Mass or Space colony): the shield contact happens at the picture, not at the destination.
+- [ ] Shoot a gliding strut's DESTINATION with a projectile vessel: the strut dies (the agreed cheat). Shooting the picture mid-glide may miss; that is expected.
+- [ ] A creature grazing the crystal eats gliding struts at their destination; nothing errors.
+- [ ] `quasicages glide off`: boxes sit at the destination from the first frame of every glide (as before); `quasicages glide on` restores the follow. `quasicages glide` reports how many are gliding.
+- [ ] Destroy a strut mid-glide, and let the pool reuse it elsewhere: its box is centred on it in its new life.
+- [ ] Profiler, all four upper colonies grown and a breathing crystal cell: PrismContactGlide.Tick cost and 0 B GC a frame.
+
+## 🔴 Breathing colony: the shipped quasicrystal flora with cage states and hops (2026-12-12, cece/upbeat-fermat-ex7sws, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-12 (`Docs/ECOSYSTEM.md` 37.17): the shipped quasicrystal colony, opted in by `Variant.QuasicrystalCageBreath`, takes its
+shield and danger states from complete cages (Mass thin rhombohedra shield, Charge icosahedra danger, Space dodecahedra shield, Time
+triacontahedra danger) and each plant hops four struts across a rhombic dodecahedron and back. The Quasicrystal Lab's upper ring now does
+this in place of the star shields and the phason drift. Not run in Unity. Verified outside it only: the real assembler, lattice, cage
+book and driver under stand-ins (13 and 45 plants of each element, five minutes of hops with a vandal and a recycling pool: book equals
+a brute-force count, no growth on a held place, everything home and in the right state afterwards, 0 B a frame); seven logic tests of
+QuasicrystalCageBreathTests; `unity_refcompile` clean for every changed file.
+- [ ] Run QuasicrystalCageBreathTests (seven) and QuasicrystalLabCellTests in the Test Runner: all pass.
+- [ ] Quasicrystal Lab, upper ring. Mass: shields on small closed cells, never danger. Space: shields on dodecahedra. Charge and Time: danger only once the colony is large (Charge from about 28 plants, Time from about 36; both cap at 45, about four minutes). A breathing Charge colony is NOT all danger and a breathing Mass colony does NOT armour itself on a clock.
+- [ ] Lower ring unchanged: no hops, no cage states, the element laws as shipped (Charge all danger, Mass armoured).
+- [ ] A hop: four struts that meet at one point glide together to the mirror point inside their cage in about half a second, without turning, and come back 3 to 9 seconds later. States change after the struts land, never during the glide.
+- [ ] THE SPINDLE: only the prism moves. While a strut is away its spindle limb stays at the home edge. Say whether an empty limb is visible and whether it reads as wrong; if it does, the fix is to hide or carry the limb.
+- [ ] No gap is filled behind a hop: growth never lays a strut on a place whose strut is away (watch a young colony that is still growing).
+- [ ] Shoot a strut that is away: its hop still comes home with three, and the plant regrows the fourth at home once the dead strut's limb has faded.
+- [ ] Ride a hop with the Urchin: since 2026-12-13 the box a vessel touches follows the strut's picture during the glide (see "Gliding struts: vessels hit the picture" below). Note what the ride feels like when the strut under you leaves.
+- [ ] `quasicages`: plausible counts. `quasicages off`: within about ten seconds no hops are out and every strut is on the lattice; cage states stay. `quasicages on` / `auto` resume.
+- [ ] Profiler, all four upper colonies grown: QuasicrystalCageBreath.Tick, and the cost of the shield and danger changes it causes (simulated at 55 to 200 state changes a second for one 45-plant colony, 11 hops a second). GC alloc 0 B a frame once grown. If it is too much, `secondsPerHop`, `maxHopsPerFrame` and `maxStateChangesPerFrame` in `Resources/QuasicrystalCageBreathConfig.asset` are the dials.
+- [ ] Packed births: the upper colonies fill in from the founder as one solid crystal; the lower ones scatter as before.
+- [ ] Leave the cell and come back, and swap cells: no hop survives, no error, `quasicages` reports 0 colonies in a cell without one.
+- [ ] Multiplayer, if to hand: hops are local to each client (like growth). Say whether two players seeing different hops matters.
+- [ ] `quasistars on` and `quasiphason on` still light and re-tile the LOWER ring and leave the upper ring alone.
+
+## 🔴 Urchin rides: rail same as flying, half-pipe surfaces, guided volumes (2026-12-13, claude/urchin-ride-feel, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-13, after four rounds of the Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html` on
+`claude/urchin-controls-lab`): "rails are fast, surfaces are fun, and volumes are closer to flying but with a feeling
+like the quasicrystal or other network is helping guide you subtly" - "i guess we need to take this into the game and
+feel it there." `GunVesselTransformer` gains three switches, all defaulting to the lab's picks: `railControl`
+(SameAsFlying, with `railCurveCarry` 1, `railCarveRate` 120, `railCornerRound` 1; Arc = the shipped rework),
+`surfaceRide` (HalfPipe = `PrismscapeHalfPipe`; Marble = `BlockscapeFollower`), `volumeRide` (GuidedFlight =
+`PrismscapeCurrent`; Marble = the shipped surface ride), and `routeByPlant` (a flora plant rides as the majority of its
+prisms). Verified outside Unity only: `unity_refcompile` (player and editor configs) clean for every changed file; eleven
+edit-mode tests (`PrismscapeRideMathTests`). No prefab or asset changed: the new fields take their code defaults on the
+Urchin. Never run in the editor or on a device.
+- [ ] Run PrismscapeRideMathTests in the Test Runner: all pass.
+- [ ] Urchin, gamepad. Latch a rail and hold RT: stick up/down pitches and left/right yaws exactly as in flight; nothing orbits on the stick alone.
+- [ ] On a curving rail and a helix, hands off the stick with RT held: the nose and up swing round with the bends (curve carry), no camera whip at latch.
+- [ ] Steer about 20 degrees across the rail while grinding: you roll round it over the prism's edge onto the next face, smoothly, with no bump at the corner; aiming 50+ degrees off (to look or shoot) does not roll you.
+- [ ] Pull LT to reverse on a rail and push RT again: the run swings through a stop and reverses without flipping the camera.
+- [ ] Land on a gyroid, Schwarz or Borromean plant: it rides as the half-pipe. Push RT on the floor, let go on a wall: you rise, slow, and roll back down; pumping builds speed; carving with the stick turns the roll; over a crest at speed you fly a short arc and land again. Flying off the rim returns you to free flight at your speed, and the same plant does not catch you again for 0.6 s.
+- [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
+- [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
+- [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
+
+Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by
+`MurmurationCore` through `MurmurationFlock` from `LightFauna.Update` (Docs/MURMURATION_FAUNA.md). Verified outside Unity
+only: `unity_refcompile` clean for every changed file; `Tools/Build/murmuration_harness/run.sh` (the shipped core, all four
+rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py swift|dragonfly --check`.
+- [ ] Toy Box > Cell Selector > Murmurations: four flocks gather within a minute of the first fauna wave.
+- [ ] Spindle Swifts fly two side-by-side wheels turning opposite ways in a vertical plane, birds crossing through the waist.
+- [ ] Kite Tail: a tight head of dragonflies with a long tail that follows the head's path.
+- [ ] Fly through the Terns: they part into two lobes round you, then pour back into one after you pass.
+- [ ] Dive into the QuadFish ball: it bursts outward from you, then snaps back together.
+- [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
+- [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
+- [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.

@@ -130,6 +130,8 @@ namespace CosmicShore.Gameplay
                 ? StoatSlingMath.StoneScale(slingConfig.MassPetals(_status), slingConfig.StoneScaleAtZero, slingConfig.StoneScalePerPetal,
                     slingConfig.StoneScaleMin, slingConfig.StoneScaleMax)
                 : _config.PrismScale;
+            // It is always super-shielded, so the stone rule's size takes the super stone's own scale (the hole's Mass 5 stone does too).
+            if (_config.PrismUsesStoneScale && slingConfig) scale *= slingConfig.SuperStoneScale;
             var prism = StoatStone.Lay(_status, at, hull ? hull.rotation : Quaternion.identity, scale, SeedWallActionSO.ShieldMode.SuperShield);
             CSDebug.LogVerbose(CSLogChannel.BlackHole, prism ? $"[Stoat] lookout: prism laid x{scale:F1}" : "[Stoat] lookout: the prism spawn was refused");
         }
