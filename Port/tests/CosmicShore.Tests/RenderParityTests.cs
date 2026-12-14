@@ -199,11 +199,50 @@ public class RenderParityTests : IDisposable
         {
             var source = sources.SingleOrDefault(s => System.Text.RegularExpressions.Regex.IsMatch(s, @"^Shader\s*""" + System.Text.RegularExpressions.Regex.Escape(def.Name) + "\"", System.Text.RegularExpressions.RegexOptions.Multiline));
             Assert.True(source != null, $"no .shader declares {def.Name}");
-            foreach (var prop in def.Floats.Concat(def.Colors).Concat(def.Vectors))
+            foreach (var prop in def.Floats.Concat(def.Colors).Concat(def.Vectors).Concat(def.Textures))
                 Assert.True(System.Text.RegularExpressions.Regex.IsMatch(source, @"\b" + prop + @"\s*\("), $"{def.Name}: {prop} is not a property of the original");
         }
         // The style-B menu's shaders in shipped prefabs are translated.
-        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond" })
+        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond", "CosmicShore/UI/ArkPass" })
             Assert.True(UiCustomShaders.ByName.ContainsKey(name), name);
+    }
+
+    [Fact]
+    public void HandShaders_AreKeyedByTheGuidOfTheFileTheyName()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        foreach (var (guid, (glsl, path)) in HandShaders.ByGuid)
+        {
+            var meta = System.IO.Path.Combine(ContentYamlTests.ProjectRoot, path + ".meta");
+            Assert.True(System.IO.File.Exists(meta), $"{glsl}: {path} is gone");
+            Assert.Contains("guid: " + guid, System.IO.File.ReadAllText(meta));
+            Assert.NotNull(HandShaders.Glsl(glsl));
+        }
+    }
+
+    [Fact]
+    public void HlslInclude_BecomesGlslAndNamesAMissingFile()
+    {
+        const string hlsl = "// a — comment\nstatic const float3 K = float3(1, 2, 3);\nfloat2 F(float4 v) { return lerp(frac(v.xy), saturate(v.zw), 0.5); } /* end */";
+        var glsl = HandShaders.HlslToGlsl(hlsl);
+        Assert.Equal("\nconst vec3 K = vec3(1, 2, 3);\nvec2 F(vec4 v) { return mix(fract(v.xy), sg_saturate(v.zw), 0.5); }  ", glsl);
+        Assert.All(glsl, c => Assert.True(c < 128));
+        HandShaders.ExpandIncludes("// @include \"Nowhere.hlsl\"\nvoid f(){}", System.IO.Path.GetTempPath(), out var missing);
+        Assert.Equal("Nowhere.hlsl", missing);
+    }
+
+    [Fact]
+    public void CollisionBurst_DrawsTheGamesOwnBurstMaths()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        const string path = "Assets/_Graphics/Materials/Graphs/PrismCollisionBurst.shader";
+        var prog = HandShaders.For("8c81436bbcb64574939e277dfd351312", System.IO.Path.Combine(ContentYamlTests.ProjectRoot, path), path);
+        Assert.NotNull(prog);
+        Assert.Null(prog.Error);
+        // The include is the game's file, translated: its fragment, roll and suction poses are all there.
+        foreach (var fn in new[] { "PrismBurstFragmentPose", "PrismBurstRoll", "PrismBurstSuctionPose", "PrismBurstPose", "PrismBurstClipped" })
+            Assert.Contains(" " + fn + "(", prog.Functions);
+        Assert.Equal(0, prog.Cull);
+        Assert.Equal(1, prog.ZWrite);
     }
 }
