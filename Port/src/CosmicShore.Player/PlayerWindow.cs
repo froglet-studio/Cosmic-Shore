@@ -23,6 +23,7 @@ namespace CosmicShore.Player
         TextureCache _textures;
         FrameTarget _frame;
         FrameTarget _scene3d;
+        RenderGraphPasses _injected;
         SceneRenderer _sceneRenderer;
         SkyboxPass _skybox;
         EnvironmentLighting _environment;
@@ -157,7 +158,8 @@ namespace CosmicShore.Player
             if (CheckShaders)
             {
                 Environment.ExitCode = ShaderCheck.Run((g, es) => GraphProgramCache.TryLink(_gl, g, es), (d, es) => UguiRenderer.TryLinkCustom(_gl, d, es),
-                    new (string, Func<bool, string>)[] { ("ugui default", es => UguiRenderer.TryLinkDefault(_gl, es)), ("static sky panorama", es => SkyboxPass.TryLinkPanorama(_gl, es)) });
+                    new (string, Func<bool, string>)[] { ("ugui default", es => UguiRenderer.TryLinkDefault(_gl, es)), ("static sky panorama", es => SkyboxPass.TryLinkPanorama(_gl, es)) },
+                    (fragment, es) => RenderGraphPasses.TryLink(_gl, fragment, es));
                 _window.Close();
                 return;
             }
@@ -356,6 +358,7 @@ namespace CosmicShore.Player
                 post.KeepAlpha = false;   // the window's own frame is opaque; only a camera's RenderTexture keeps its alpha
                 _gpu?.Begin(2);
                 _environment.Update(_skybox);
+                RenderGraphPasses.BeginCamera(cam);
                 BeginCamera(cam);
                 _skybox.Draw(cam);
                 _gpu?.Begin(3);
@@ -363,6 +366,8 @@ namespace CosmicShore.Player
                 _sceneRenderer.Render(cam, sw, sh);
                 _sceneRenderer.GpuPass = null;
                 DrawWorldText(cam);
+                _injected ??= new RenderGraphPasses(_gl, _textures);
+                _injected.Run(cam, _scene3d);
                 EndCamera(cam);
                 float tanY = MathF.Tan(cam.fieldOfView * 0.5f * MathF.PI / 180f);
                 post.TanHalfFovY = tanY;

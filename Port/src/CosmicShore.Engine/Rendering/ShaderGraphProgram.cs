@@ -68,6 +68,20 @@ namespace CosmicShore.Engine
         public bool Ok => Error == null;
     }
 
+    /// <summary>
+    /// One pass of a hand-written full-screen shader (a lens a ScriptableRenderPass draws with DrawProcedural), as the
+    /// content layer translated it: the GLSL fragment source and the pass's fixed state. Pure data.
+    /// </summary>
+    public sealed class ScreenPassProgram
+    {
+        public string Fragment, Error, Name;
+        /// <summary>Blend factors as Unity's BlendMode values (-1 = Blend Off); ZTest as CompareFunction (8 = Always).</summary>
+        public int BlendSrc = -1, BlendDst = -1, ZTest = 8;
+        public bool ZWrite;
+        /// <summary>The pass's vertex stage draws a mesh (a DrawMesh pass), not the full-screen triangle; not translated.</summary>
+        public bool MeshPass;
+    }
+
     public sealed partial class Shader
     {
         /// <summary>Port: the guid of the shader asset materials reference (null for built-ins).</summary>
@@ -93,6 +107,9 @@ namespace CosmicShore.Engine
         static Func<Shader, ShaderGraphProgram> s_graphCompiler;
         ShaderGraphProgram _graph;
         bool _graphResolved;
+
+        /// <summary>Port hook: translates pass N of a hand-written full-screen shader. Set by the content layer.</summary>
+        public static Func<Shader, int, ScreenPassProgram> ScreenPassCompiler { get; set; }
 
         /// <summary>Port hook: compiles a shader's graph source. Set by the content layer.</summary>
         public static Func<Shader, ShaderGraphProgram> GraphCompiler
