@@ -1,0 +1,88 @@
+{
+    "scene": "MinigameTrawl",
+    "timestamp": "2026-12-14 00:05:33",
+    "label": "",
+    "secondsSinceSceneLoad": 110.15167999267578,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 37,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Harvest Cell Config 4",
+            "spawnProfile": "Harvest I4 Spawn Profile",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 862624.1875,
+            "liveEnvironmentVolume": 853781.625,
+            "livePrismCount": 6088,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 895086.0,
+            "frenzyEnterVolume": 941486.0,
+            "frenzyExitVolume": 931886.0,
+            "frenzyEnterCount": 8161,
+            "frenzyExitCount": 7561,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 0.0,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Jade",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 30,
+            "flora": [],
+            "fauna": [
+                {
+                    "config": "Harvest I4 Shark Fauna Config Data",
+                    "prefab": "MassSharkFauna",
+                    "live": 0,
+                    "initialBatch": 2,
+                    "cap": 3,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Harvest I4 Piranha Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 30,
+                    "initialBatch": 6,
+                    "cap": 10,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Harvest I4 Brittlestar Fauna Config Data",
+                    "prefab": "MassBrittlestarFauna",
+                    "live": 0,
+                    "initialBatch": 2,
+                    "cap": 4,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Harvest I4 Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 0,
+                    "initialBatch": 4,
+                    "cap": 6,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
