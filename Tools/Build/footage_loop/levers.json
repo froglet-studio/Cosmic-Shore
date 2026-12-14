@@ -768,6 +768,51 @@
    ],
    "hypothesis": "One shot per take, so nothing is shown twice (TG 1.4).",
    "learned_from": "Garrett 2026-12-13: far from the quality we need; ship-bar critic"
+  },
+  {
+   "id": "s_reference_frame",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 2,
+   "prior": 0.6,
+   "targets": [
+    "j_reference_points",
+    "j_one_second",
+    "j_maneuver",
+    "j_ground"
+   ],
+   "variants": [
+    {
+     "director": "camera on the hull's root with world-up kept (no roll, no gun-seat or turret transform); fly the subject past fixed mass (prism walls, shard clouds, crystals) inside 5-20 u so the static things stream by; reject a take where nothing still is in frame",
+     "script": [
+      "arcade Shatterplane 4 2 Squirrel",
+      "shields off",
+      "sky _CellOverlayStrength 0",
+      "hud off",
+      "sec 8",
+      "chase local 18 4 0",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
+    },
+    {
+     "director": "rail or three-quarter camera fixed in the world beside a wall; the hull passes the lens with the wall as the reference",
+     "script": [
+      "arcade Headlong 4 2 Rhino",
+      "shields off",
+      "sky _CellOverlayStrength 0",
+      "hud off",
+      "sec 10",
+      "rail local 12 3",
+      "slowmo 2",
+      "record {name} 720",
+      "menu"
+     ]
+    }
+   ],
+   "hypothesis": "A viewer reads speed only against things that stay still; framing every moving shot against nearby fixed mass with a level camera makes motion legible and stops the odd-angle follow.",
+   "learned_from": "Garrett 2026-12-14: the camera follows ships like the Orca at very strange angles (maybe a gun seat); points of reference are very important to every shot, which is why the shards matter"
   }
  ]
 }
