@@ -1,40 +1,79 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-13 22:18 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-14 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**7 new flight(s)** since the last learn.
+**6 new flight(s)** since the last learn.
 
-## Slingshot
+## BroodRush
 
-New flights: Stoat 7.
+New flights: Grizzly 1, Meerkat 1, Rhino 2, Thresher 1.
 
-- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
+- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/RhinoAIBoostPolicy_BroodRush.asset, Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_BroodRush.asset, Assets/Resources/AIBoostPolicies/MantaSoarAITuning_BroodRush.asset.
+- `learn_drives_from_flights --check`: OK. check: OK
+
+- **Grizzly: measured, not written** - its AI bombs through GrizzlyTriggerBombConfigSO's autopilot fields, which do not load per mode, and jtgjones's grizzly-v3 is reworking the bomb triggers (15 unmerged commits): learn it once that lands.
+- **Meerkat: measured, not written** - its boost policy StoatAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Stoat | I1 | 47 | 16 | 48 s | 18 of 47 | 2026-12-13 01:41 |
-| Stoat | I2 | 22 | 1 | 75 s | 1 of 21 | 2026-12-13 22:08 |
-| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
-| Stoat | I4 | 57 | 0 | - | 1 of 51 | 2026-12-12 22:48 |
+| Dolphin | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
+| Dolphin | I2 | 9 | 0 | - | 1 of 3 | 2026-11-23 13:14 |
+| Grizzly | I2 | 1 | 0 | - | 0 of 1 | 2026-12-14 12:17 |
+| Manta | I1 | 3 | 0 | - | 1 of 1 | 2026-11-02 16:18 |
+| Manta | I2 | 3 | 0 | - | 1 of 3 | 2026-11-30 15:13 |
+| Meerkat | I2 | 1 | 0 | - | 1 of 1 | 2026-12-14 00:09 |
+| Rhino | I1 | 1 | 0 | - | 1 of 1 | 2026-11-02 16:21 |
+| Rhino | I2 | 2 | 0 | - | 1 of 2 | 2026-12-14 11:17 |
+| Sparrow | I2 | 2 | 0 | - | 1 of 2 | 2026-11-14 21:35 |
+| Squirrel | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
+| Swordfish | I2 | 5 | 0 | - | 0 of 2 | 2026-11-19 20:17 |
+| Thresher | I2 | 1 | 0 | - | 0 of 1 | 2026-12-14 12:38 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat        294     15   14.8   140       0%     1%  129/294  0: 89, 1: 39, 5: 28, 7: 22
+```
+
+## Trawl
+
+New flights: Jacks 1.
+
+- **Jacks: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy RhinoAIBoostPolicy).
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Jacks | I1 | 3 | 0 | - | - | 2026-11-22 20:08 |
+| Jacks | I4 | 1 | 0 | - | 1 of 1 | 2026-12-14 00:07 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
 ```
 
 ## Files the learners changed
 
-- none (no hull had three finished races yet, or nothing moved)
+- The learner wrote `DolphinAIBoostPolicy_BroodRush` (`stickBand` 0.291 -> 0.909, `engageRunwaySeconds` 1.795 -> 0.659,
+  `alignDegrees` 90 -> 87.24, `spendAtCharge01` 0.92 -> 0.96), a first `RhinoAIBoostPolicy_BroodRush` and a first
+  `MantaSoarAITuning_BroodRush` (`BoostStickBand` 0.025). **All three dropped by the sweep**: Brood Rush is held (see
+  Waiting on). Nothing under `Assets/Resources/AIBoostPolicies` changed.
 
-## What the sweep judged (2026-12-13)
+## What the sweep judged (2026-12-14)
 
-7 new flights, all Slingshot (Stoat): report only while the Stoat's kit is being made (Yash, 2026-11-10), so not
-judged and nothing written. No asset under `Assets/Resources/AIBoostPolicies` changed; `promote_trained_drives.py
---check`: OK. Every "Waiting on" item below carries over unchanged.
+6 new flights: Brood Rush 5 (Grizzly 1, Meerkat 1, Rhino 2, Thresher 1, all I2) and Trawl 1 (Jacks I4).
+- **Brood Rush:** not written. It is still an arena game the learner writes into, with no decision on `HOLD`, so the
+  Dolphin numbers (the same ones dropped on 2026-11-25 and 2026-12-01), the Manta's 0.025 Soar band (the band its AI
+  cannot fly) and a first Rhino variant were all dropped. No rival rows were recorded in Brood Rush, so the AI could
+  not be judged from samples; from the result table the AI side won 3 of the 5 new matches (Grizzly, Thresher and one
+  Rhino), which is no longer the "AI seats took 0 broods" picture of 2026-11-23.
+- **Grizzly and Meerkat (Brood Rush), Jacks (Trawl):** report only, as before (bomb-trigger rework, borrowed Stoat
+  policy, no `RampBoostAIPolicySO` measure). The person won the Trawl I4 match.
+- `promote_trained_drives.py --check`: OK.
 
 ## Waiting on
 
@@ -97,3 +136,5 @@ judged and nothing written. No asset under `Assets/Resources/AIBoostPolicies` ch
   finish); Corona joins the no-rival-rows item and the "finished" mismatch item with Friction.
 - **2026-12-12:** Breakwater's Sparrow I2 still has no race a person finished (2 races), so its I2 drive waits on one; Skim Race's rival ring progress still reads 0 of 80, though the result table now shows an AI winning.
 - **2026-12-13:** only Stoat races (7, Slingshot I1-I4); nothing new to wait on.
+- **2026-12-14:** Brood Rush joins the no-rival-rows item (5 races, no rival samples); Trawl adds 1 Jacks race to the
+  `RampBoostAIPolicySO` item (Trawl 4 now); the Brood Rush "0 broods" item now reads AI wins in 3 of 5 new matches.
