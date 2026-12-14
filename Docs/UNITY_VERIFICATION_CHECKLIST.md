@@ -30943,6 +30943,25 @@ workflow on PR #2711 builds and renders SkimRace/I2.
 - [ ] A bad link (`amoebius://play/Skim%20Race`) is refused with a line in Amoebius's log and starts nothing.
 - [ ] Sign off a scene on the live atlas: it shows at once under Test scenes; "Something is off" also adds a test request on the game.
 
+## 🔴 Vortex ring R4: the rim lit by what it bends, no tint (2026-12-14, branch claude/project-thread-fu5uc0)
+
+Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, 33 elsewhere from
+packages the sandbox could not fetch; `verify_vortex_ring_lens.py` A6/A8 and B pass, A1/A3 fail on bleeding-edge
+itself, see below; C skipped, no glslang). PR only, not merged. Offline side by side, rendered from the shipped HLSL:
+`/mnt/project-files/world-look/vortex-ring-r4-side-by-side.mp4`. In the editor:
+
+1. EditMode: `VortexRingLensTests` green.
+2. Goby Pistol: fire a vortex ring over the reef's cells. The ring bends the cells round its core as before; its
+   tube's edge shows the cells' own light, a little brighter, and no cyan anywhere. Over open dark sky the edge is
+   nearly invisible (only the bend shows): that is the clause, not a bug.
+3. A fall through a gap: the two portal rings (pop out, pop in) read the same way, swirling opposite ways.
+4. The Pistol's off-axis seat view and the chase camera both draw the rim on the tube; no seam, no flicker as the
+   ring turns edge-on; a vessel in front of the ring is drawn unbent and unlit.
+5. Bloom: the rim's brightened cells may bloom a little; it must not flash white. If it reads too strong or too
+   faint, the one knob is `_VRRim` on `Resources/VortexRingLens.mat` (0.8).
+6. Known, not this round's: `verify_vortex_ring_lens.py` A1/A3 fail on bleeding-edge since the 3-step fast nearest
+   point; watch a nearly edge-on ring for a crease along its long axis.
+
 ## 🔴 Orca missile and Grizzly bomb R3: casing shell, braided comet, missile burst (2026-12-09, branch claude/project-thread-v6zfuy)
 
 Not run in Unity (no editor in the cloud session; `unity_refcompile` 0 errors in the changed files, player and editor

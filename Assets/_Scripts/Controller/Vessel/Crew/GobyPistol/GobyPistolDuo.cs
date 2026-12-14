@@ -2426,13 +2426,13 @@ namespace CosmicShore.Gameplay
             // each vortex ring bends the light behind it round its core: a subtle toroidal lens, the black holes' kin
             foreach (var run in _rings)
                 VortexRingLens.Set(run.Ring, run.Ring.C, run.Ring.N, _vs.pVortexR, _vs.pVortexR * VortexRing.Tube,
-                    VortexRingLens.LifeFade(run.Ring.Age, run.Ring.Life), VortexRingLens.DefaultTint, _vs.pVortexSpin);
+                    VortexRingLens.LifeFade(run.Ring.Age, run.Ring.Life), _vs.pVortexSpin);
             // the portals of a fall through a gap: where it went in and where it came out, facing the side view
             if (_popOut != null)
             {
                 float life = Config.FallPopSeconds, r = Config.FallRingRadius, fade = VortexRingLens.LifeFade(_popT, life - _popT, 0.08f, 0.3f);
-                VortexRingLens.Set(_popOut, _popOutAt, _f.M, r, r * VortexRing.Tube * 2f, fade, VortexRingLens.DefaultTint, _vs.pVortexSpin);
-                VortexRingLens.Set(_popIn, _popInAt, _f.M, r, r * VortexRing.Tube * 2f, fade, VortexRingLens.DefaultTint, -_vs.pVortexSpin);
+                VortexRingLens.Set(_popOut, _popOutAt, _f.M, r, r * VortexRing.Tube * 2f, fade, _vs.pVortexSpin);
+                VortexRingLens.Set(_popIn, _popInAt, _f.M, r, r * VortexRing.Tube * 2f, fade, -_vs.pVortexSpin);
             }
             // where a charging dart will stop is a fact in the world too (Perch Run, 2026-11-07: the length of a dart is the
             // Goby's whole skill, and the charge gauge alone says how much, not where): a small lit ring there, at the

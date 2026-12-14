@@ -243,3 +243,15 @@ R3.6. **A plate shape is an element word: triangles are Mass's.** The bomb's cas
    Charge pentagon, Time rhombus. Pick a plate by the element the thing means, never by the geometry it sits on.
    Garrett then chose "make all Space plates darts": the crystal capture's Space shards, the omni mix and the Orca
    missile's Space seat are darts too (the omni crystal MODEL itself still has its Space squares).
+
+## 2026-12-14 - R4, the vortex ring's rim (the lens clause's first test; `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md` §8)
+
+R4.1. **Read what the last round left before redrawing.** The "flat ring of 2026-10-24" was already a lens; the one
+    thing still against the language was a single line, the rim's fixed cyan ADDED on the tube's edge. The round was
+    the rim, not the ring.
+R4.2. **A lens lit by what it bends still sends light on.** The first cut only MIXED the mirrored world into the edge
+    (nothing added at all) and the doughnut vanished into ghost scraps over dark sky. The edge that reads as glass
+    shows the pixel plus a share of the light it gathers (behind it and the world just outside it, mirrored): the
+    light's colour is the scene's, its amount is the lens's.
+R4.3. **A lens has no prefab, so its gate is its verifier.** The clause became a check (the ring's colour row changes
+    nothing) with a negative control (the tint put back fails), the twin of the audit's prefab gate.
