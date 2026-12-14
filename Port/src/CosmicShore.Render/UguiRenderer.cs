@@ -394,6 +394,12 @@ void main(){
             else if (tex != _batchTexture) { Flush(); _batchTexture = tex; }
             uint baseIndex = (uint)(_verts.Count / Floats);
             var toWorld = rt.PointToWorld;
+            // A translated UI shader's vertex stage: an offset in canvas units (CardDrift), moved before
+            // the clip so the mask stays still, and uv1 carried in the (unused) SDF slot.
+            var root = custom != null ? g.canvas?.rootCanvas : null;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            var offset = custom?.VertexOffset != null ? custom.VertexOffset(g.materialForRendering, Time.timeSinceLevelLoad) * rootScale : default;
+            bool uv1 = custom is { UsesUv1: true };
             foreach (var v in _mesh.vertices)
             {
                 var p = toWorld.Apply(v.position);
@@ -401,10 +407,11 @@ void main(){
                 vc = new EngineColor(vc.r * crColor.r, vc.g * crColor.g, vc.b * crColor.b, vc.a);
                 var lc = ColorSpace.Linear(vc);
                 lc.W *= alpha;
-                Push(p.x, p.y, v.uv0.x, v.uv0.y, lc, clip, default, default, 0f);
+                var sdf = uv1 ? new Vector4(v.uv1.x, v.uv1.y, v.uv1.z, v.uv1.w) : default;
+                Push(p.x + offset.X, p.y + offset.Y, v.uv0.x, v.uv0.y, lc, clip, sdf, default, 0f);
             }
             foreach (var i in _mesh.indices) _idx.Add(baseIndex + (uint)i);
-            if (custom != null) FlushCustom(custom, g.materialForRendering);
+            if (custom != null) FlushCustom(custom, g, tex, root);
         }
 
         readonly Dictionary<string, GlProgram> _customPrograms = new();
@@ -424,13 +431,35 @@ void main(){
         }
 
         /// <summary>Draws the pending vertices with a translated UI shader, the material's values bound, then restores the uGUI program.</summary>
-        void FlushCustom(UiCustomShaders.Def def, Material material)
+        void FlushCustom(UiCustomShaders.Def def, Graphic graphic, uint texture, Canvas root)
         {
+            var material = graphic.materialForRendering;
             if (!_customPrograms.TryGetValue(def.Name, out var program))
                 _customPrograms[def.Name] = program = new GlProgram(_gl, Vert, UiCustomShaders.Fragment(def), "ugui-" + def.Name.Replace('/', '-'));
             program.Use();
             program.Set("uScreen", _screenW, _screenH);
+            // Unity's _Time (t/20, t, 2t, 3t), t the time since the scene loaded.
+            float t = Time.timeSinceLevelLoad;
+            program.Set("_Time", t / 20f, t, 2f * t, 3f * t);
+            // Canvas space (the shader's worldPosition): the root canvas's local units, origin at its pivot.
+            var rootPos = root != null ? root.transform.position : default;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            float inv = rootScale != 0f ? 1f / rootScale : 1f;
+            program.Set("uCanvas", rootPos.x, rootPos.y, inv, inv);
+            var tint = material.GetShaderColor(Shader.PropertyToID("_Color"));
+            program.Set("_Color", tint.r, tint.g, tint.b, tint.a);
+            var mainTex = graphic.mainTexture;
+            int tw = mainTex != null ? Math.Max(mainTex.width, 1) : 1, th = mainTex != null ? Math.Max(mainTex.height, 1) : 1;
+            program.Set("_MainTex_TexelSize", 1f / tw, 1f / th, tw, th);
+            program.Set("_MainTex", 0);
+            _gl.ActiveTexture(TextureUnit.Texture0);
+            _batchTexture = texture;   // Flush binds it
             foreach (var n in def.Floats) program.Set(n, material.GetFloat(n));
+            foreach (var n in def.Vectors)
+            {
+                var v = material.GetVector(n);
+                program.Set(n, v.x, v.y, v.z, v.w);
+            }
             foreach (var n in def.Colors)
             {
                 // The GPU's value: a plain colour property linearised (ColorSpaceRules).
