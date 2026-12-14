@@ -404,6 +404,7 @@ def cmd_try(root, lever_id, variant=None):
     variant = vs[0] if variant is None else variant
     best_recipe = jload(os.path.join(root, "recipe.json"))
     rcp = copy.deepcopy(best_recipe)
+    rcp.pop("pinned", None)              # a pinned cast belongs to the finishing experiment that set it, never to the next
     rcp[l["layer"]].update(copy.deepcopy(l["variants"][variant]))
     rcp["active"] = [a for a in rcp["active"] if a["id"] != lever_id] + [{"id": lever_id, "variant": variant}]
     lg = ledger(root)
@@ -481,6 +482,7 @@ def cmd_add_footage(root, clip, exp=None):
         s["kind"] = "gameplay"
         s["order"] = 100 + len(pool["shots"])
         s["from_exp"] = exp
+        s["game_audio"] = cutter.has_audio(dst)     # a Gbox take's audio is the game's own sound (the SFX layer uses it)
     pool["shots"].extend(new)
     jsave(os.path.join(root, "pool.json"), pool)
     if exp:

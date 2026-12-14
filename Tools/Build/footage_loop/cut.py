@@ -209,8 +209,9 @@ def has_audio(path):
 
 def sfx_segment(shot, a, b, length, src_len, path):
     """The take's own game audio for one cut segment (slowed with the picture), or silence when the take has none.
-    Returns (path, had_audio, length)."""
-    if has_audio(shot["src"]):
+    Returns (path, had_audio, length). Only a take marked game_audio counts: a shot cut from an earlier reel carries
+    that reel's music, and layering it over the new music doubles the track (2026-12-14, iteration 018)."""
+    if shot.get("game_audio") and has_audio(shot["src"]):
         slow = length / max(0.001, src_len)
         tempo = []
         r = 1.0 / slow
