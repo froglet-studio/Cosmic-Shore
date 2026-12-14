@@ -17,6 +17,9 @@ Source: `Port/src/CosmicShore.Launcher` (C#, Dear ImGui on our own Silk.NET wind
   `Port/dist/Amoebius-Windows.zip` instead; press START in Amoebius once (it installs its own SDK) and
   later launches build from source. Source: `Assets/_Scripts/Editor/LaunchAmoebius.cs`.
 - Without Unity: `Port/dist/Amoebius-Windows.zip` (one file), or double-click `Port\build-launcher.bat`.
+- Newest build, no Unity and no .NET: https://github.com/froglet-studio/Cosmic-Shore/releases/download/amoebius-latest/Amoebius.exe
+  (`.github/workflows/amoebius-release.yml` rebuilds it on every launcher change on bleeding-edge). The Froglet Hub's
+  Setup tab installs it from there into `%LOCALAPPDATA%\Programs\Amoebius\`.
 
 | Needed | Why | If missing |
 |---|---|---|
