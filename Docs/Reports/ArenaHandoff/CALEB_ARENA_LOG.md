@@ -58,6 +58,10 @@ rival or neutral prisms a hole swallows gives the Stoat a Mass petal (`prismsPer
 the next stone 0.305x a trail prism bigger per side (1.5x at Mass 0, cap 5.6x). Dense space feeds Mass fast, so stones
 (and the hole's pull) climb quickly. Below Mass 5 a stone is shielded; from Mass 5 it is super-shielded and then
 shrunk to 40% (`superStoneScale`), which is why a super stone can be smaller than a shielded one.
+Confirmed by Caleb in the Toybox (Yggdra, dense patches): at Mass 10 the Stoat's stones are huge on their own. Match 1
+(dense nucleus by mid-match) is explained by Mass 10 stones without the Urchin; the judge's 90 matches show no
+Stoat gain with the Urchin as team-mate (0.60 together, n=9, vs 0.59 apart, n=39). Whether the Urchin adds on top is
+untested (fly it over a fresh stone). Lead question for Yash: the stone's size at high Mass in dense space.
 Questions for Garrett and Yash: should growing a team-mate's prism credit the grower, and should super-shielded
 prisms grow at all? Urchin top in both matches and Thresher bottom in both agree with the judge.
 
