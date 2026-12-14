@@ -47,6 +47,11 @@ Finding (Caleb's idea, backed by the code, not yet seen frame by frame): the Urc
 it rides (URCHIN_TRAIL_RIDER.md: "your own grows" is the team's domain), and `StatsManager.PrismVolumeModified`
 credits growth to the prism's OWNER. Riding a team-mate Stoat's super-shielded stones balloons them and books all of
 it to the Stoat at the super-shield volume. Split apart, the Stoat fell to near last, as the judge had it (0.59), and Caleb saw no massive Gold (Stoat) prisms: the stones alone stay normal-sized.
+Match 3 (Stoat with Grizzly and Rhino, Urchin on Gold): Jade won. Grizzly 45k, Stoat 44k, Sparrow 27k, Thresher
+(Caleb) 21k, TigerMoth 19k, Urchin 18k, Orca 15k, Squirrel 14k, Rhino 13k. Caleb again saw a couple of massive
+super-shielded Jade prisms, source unclear. Only the Urchin grows existing prisms (`GunVesselTransformer`); the Grizzly
+does not, so these were likely the Stoat's own super stones (Mass 5 or omni crystal), which count about 12x their box
+in the books. Without the Urchin the Stoat scored 7k and 44k, never the 427k of match 1.
 Questions for Garrett and Yash: should growing a team-mate's prism credit the grower, and should super-shielded
 prisms grow at all? Urchin top in both matches and Thresher bottom in both agree with the judge.
 
