@@ -77,6 +77,9 @@ namespace CosmicShore.Player
         /// <summary>--position X,Y: the window's top-left on the desktop (null = the platform's choice).</summary>
         public static (int x, int y)? StartPosition;
 
+        /// <summary>--borderless: a window with no frame or title bar (a scene laid over a Froglet Atlas circle).</summary>
+        public static bool StartBorderless;
+
         public void Run()
         {
             var options = WindowOptions.Default with
@@ -91,6 +94,7 @@ namespace CosmicShore.Player
             if (StartFullscreen) options = options with { WindowState = WindowState.Fullscreen };
             if (StartHidden) options = options with { IsVisible = false };
             if (StartPosition is { } pos) options = options with { Position = new Vector2D<int>(pos.x, pos.y) };
+            if (StartBorderless) options = options with { WindowBorder = WindowBorder.Hidden };
             // COSMIC_SHORE_GLES=1 runs the desktop player on an OpenGL ES 3.0 context — the exact
             // render path a phone takes, so the mobile build can be checked without one.
             if (Environment.GetEnvironmentVariable("COSMIC_SHORE_GLES") == "1")

@@ -35,6 +35,9 @@ namespace CosmicShore.Launcher.Tests
         [InlineData("amoebius://play/SkimRace?seed=1e9")]
         [InlineData("amoebius://play/SkimRace?scene=../../x")]
         [InlineData("amoebius://play/SkimRace/extra")]
+        [InlineData("amoebius://play/SkimRace?at=1,2,3&size=800x600")]
+        [InlineData("amoebius://play/SkimRace?at=0,0&size=10x10")]
+        [InlineData("amoebius://play/SkimRace?size=800x600%20--headless")]
         public void Parse_RefusesAnythingButTheFixedShape(string link)
         {
             Assert.Null(TestSceneLink.Parse(link, out var err));
@@ -47,6 +50,18 @@ namespace CosmicShore.Launcher.Tests
             var s = TestSceneLink.Parse("amoebius://play/Regatta?i=1&branch=claude/x&view=chase", out _);
             Assert.NotNull(s);
             Assert.Equal(new[] { "--arcade", "Regatta", "--arcade-intensity", "1" }, s!.PlayerArgs());
+        }
+
+        [Fact]
+        public void Parse_PlacesTheWindow_WhenTheHubPlaysItInPlace()
+        {
+            var s = TestSceneLink.Parse("amoebius://play/DogFight?i=1&p=2&at=-120,40&size=1280x720", out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(new[] { "--arcade", "DogFight", "--arcade-intensity", "1", "--arcade-players", "2",
+                "--position", "-120,40", "--size", "1280x720", "--borderless" }, s!.PlayerArgs());
+            var half = TestSceneLink.Parse("amoebius://play/DogFight?at=10,10", out _);
+            Assert.Null(half!.At); // a place with no size is no placement: the window opens where it always does
         }
 
         [Fact]
