@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-14 11:43:15",
+    "timestamp": "2026-12-14 12:33:29",
     "label": "",
-    "secondsSinceSceneLoad": 258.3031311035156,
-    "floraObjectsInScene": 20,
+    "secondsSinceSceneLoad": 77.65619659423828,
+    "floraObjectsInScene": 21,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 1609168.125,
-            "liveEnvironmentVolume": 1590461.625,
-            "livePrismCount": 11703,
-            "floraPlantingEnabled": false,
+            "phase": "Calm",
+            "liveVolume": 2064813.125,
+            "liveEnvironmentVolume": 2046719.875,
+            "livePrismCount": 8217,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 20,
+            "floraLiveTotal": 21,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 4,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -115,7 +115,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
-    ]
+    "notes": []
 }
