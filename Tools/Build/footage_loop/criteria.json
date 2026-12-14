@@ -12,6 +12,20 @@
  "pass_score": 80,
  "criteria": [
   {
+   "id": "j_game_story",
+   "kind": "judged",
+   "gate": true,
+   "weight": 5,
+   "source": "Garrett 2026-12-14: a game about galactic adventure, squads protecting an Ark from pirates and fauna, taking cells from flora, regrowing the Ark and sailing on",
+   "question": "Does the reel show what this game IS: squads of different vessels, their Ark, a living cell with fauna, flora and threats, and a goal they fight for? A few vessels flying past prisms tells none of it.",
+   "anchors": [
+    "0 vessels fly past prisms or through rings; nothing says what the game is",
+    "1 one piece of the world (a squad, a creature, a cell) with no goal",
+    "2 the Ark or a cell at stake and a squad acting for it, in part",
+    "3 a stranger could say: my squad guards our Ark, takes cells and sails the HyperSea"
+   ]
+  },
+  {
    "id": "hook_motion",
    "kind": "measured",
    "gate": true,
@@ -476,13 +490,13 @@
    "kind": "judged",
    "gate": true,
    "weight": 2,
-   "source": "TG 1.4: never show the same thing more than three times; Loot River: each shot a different nuance",
-   "question": "Does every shot show something new (a different vessel, place, mechanic or scale), with nothing shown more than three times?",
+   "source": "TG 1.4: never show the same thing more than three times; Loot River: each shot a different nuance; Garrett 2026-12-14",
+   "question": "Does every shot show something new in what HAPPENS (a new mechanic, role, place or turn in the story)? A different vessel or backdrop doing the same thing is not new.",
    "anchors": [
-    "0 the same kind of shot over and over",
-    "1 a few kinds, repeated",
-    "2 mostly new, one repeat",
-    "3 every shot adds something"
+    "0 the same action over and over, whatever the hull or scene",
+    "1 a few actions; swaps of vessel or scene for the same action (Garrett 2026-12-14: 'not even close')",
+    "2 mostly new actions, one repeat",
+    "3 every shot moves the story or shows a new mechanic"
    ]
   },
   {

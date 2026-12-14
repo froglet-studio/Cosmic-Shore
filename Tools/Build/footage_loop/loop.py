@@ -158,6 +158,12 @@ def score(root, it):
          "ready": (not measured_only) and all(r["pass"] for r in gates) and len(gates) == sum(1 for r in rows if r["gate"]),
          "criteria": rows, "tells": (j or {}).get("tells", [])}
     s["ready"] = s["ready"] and (s["score"] or 0) >= cr["pass_score"]
+    # A reel that does not tell the game's story is capped, however clean its frames (Garrett 2026-12-14: squirrels
+    # flying past prisms, then rhinos doing the same, are "not even close"). Story 0 caps at 20, story 1 at 35.
+    story = next((r.get("value") for r in rows if r["id"] == "j_game_story"), None)
+    if story is not None and s["score"] is not None and story < 2:
+        s["story_cap"] = 20.0 if story < 1 else 35.0
+        s["score"] = min(s["score"], s["story_cap"])
     # The ship bar: every judged test at 3 and every gate passing. Reported first, before any score, so a reel is
     # read by how far it is from a shipped trailer, not by how much it beat our own last reel (Garrett 2026-12-13).
     gaps = [r for r in rows if not r.get("guard") and r.get("pass") is not None
