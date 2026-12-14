@@ -8,8 +8,11 @@ namespace CosmicShore.Render
 {
     /// <summary>
     /// Draws <see cref="RenderSettings.skybox"/> behind everything for a camera that clears
-    /// to Skybox. The project's one skybox, CosmicShore/HyperSeaSkybox, runs its own
-    /// procedural shader (translated); any other skybox material falls back to its tint.
+    /// to Skybox. The project's live skybox, CosmicShore/HyperSeaSkybox, runs its own
+    /// procedural shader (translated). Its baked stand-in, CosmicShore/StaticSkyPanorama (the
+    /// equirectangular panorama GraphicsCuts swaps in on the presets with bakedSky, Very Low to
+    /// Medium, and on the platform profiles that replace the sky), is one texture sample per pixel
+    /// with the shader's own mapping. Any other skybox leaves the camera's background colour.
     /// </summary>
     public sealed class SkyboxPass : IDisposable
     {
@@ -39,14 +42,38 @@ void main(){
             "_AtmosphereStrength", "_AtmosphereHeight", "_AtmosphereFalloff", "_DriftSpeed",
         };
 
+        // StaticSkyPanorama.shader's fragment: the direction to the panorama's uv exactly as
+        // Tools/Build/bake_static_skybox.py inverts it, sampled at level 0 (the texture has no mips).
+        // The colour grade (COSMIC_COLOR_GRADE) is not applied: Photic, the default set, has none.
+        const string PanoramaFrag = @"#version 330 core
+in vec2 vNdc;
+uniform mat4 uInvViewProj;
+uniform sampler2D _MainTex;
+out vec4 frag;
+void main(){
+  vec4 p = uInvViewProj * vec4(vNdc, 1.0, 1.0);
+  vec3 d = normalize(p.xyz / p.w);
+  vec2 uv = vec2(0.5 - atan(d.z, d.x) * (0.5 / 3.14159265359),
+                 1.0 - acos(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+  frag = textureLod(_MainTex, uv, 0.0);
+}";
+
+        public const string HyperSeaShaderName = "CosmicShore/HyperSeaSkybox";
+        public const string PanoramaShaderName = "CosmicShore/StaticSkyPanorama";
+
         readonly GL _gl;
+        readonly TextureCache _textures;
         readonly GlProgram _hyperSea;
+        readonly GlProgram _panorama;
         readonly uint _vao;
 
-        public SkyboxPass(GL gl)
+        /// <param name="textures">Resolves the baked panorama's texture; without it only the live sky draws.</param>
+        public SkyboxPass(GL gl, TextureCache textures = null)
         {
             _gl = gl;
+            _textures = textures;
             _hyperSea = new GlProgram(gl, Vert, HyperSeaSkyboxGlsl.Fragment, "hypersea-skybox");
+            if (textures != null) _panorama = new GlProgram(gl, Vert, PanoramaFrag, "static-sky-panorama");
             _vao = gl.GenVertexArray();
         }
 
@@ -55,6 +82,7 @@ void main(){
         {
             var sky = RenderSettings.skybox;
             if (camera.clearFlags != CameraClearFlags.Skybox || !CanDraw(sky)) return false;
+            if (IsPanorama(sky) && _panorama == null) return false;
 
             // Rotation-only view so the sky sits at infinity.
             var view = camera.worldToCameraMatrix;
@@ -65,7 +93,7 @@ void main(){
         }
 
         /// <summary>True when <see cref="RenderSettings.skybox"/> is a skybox this pass can draw.</summary>
-        public static bool CanDraw(Material sky) => sky != null && sky.shader?.name == "CosmicShore/HyperSeaSkybox";
+        public static bool CanDraw(Material sky) => sky != null && sky.shader?.name is HyperSeaShaderName or PanoramaShaderName;
 
         /// <summary>
         /// Draws the skybox over the bound target with <paramref name="ndcToDirection"/> taking each
@@ -74,6 +102,19 @@ void main(){
         /// </summary>
         public void DrawSky(Material sky, System.Numerics.Matrix4x4 ndcToDirection)
         {
+            if (IsPanorama(sky))
+            {
+                if (_panorama == null) return;
+                _panorama.Use();
+                _panorama.Set("uInvViewProj", ndcToDirection);
+                _panorama.Set("_MainTex", 0);
+                _gl.ActiveTexture(TextureUnit.Texture0);
+                var tex = sky.GetTexture("_MainTex");
+                _gl.BindTexture(TextureTarget.Texture2D, tex != null ? _textures.Get(tex) : _textures.Solid(0, 0, 0, 255));
+                DrawFullScreen();
+                return;
+            }
+
             _hyperSea.Use();
             _hyperSea.Set("uInvViewProj", ndcToDirection);
             _hyperSea.Set("uTime", Time.time);
@@ -89,7 +130,13 @@ void main(){
             }
             foreach (var n in FloatProps)
                 _hyperSea.Set(n, sky.GetFloat(n));
+            DrawFullScreen();
+        }
 
+        static bool IsPanorama(Material sky) => sky.shader?.name == PanoramaShaderName;
+
+        void DrawFullScreen()
+        {
             _gl.Disable(EnableCap.DepthTest);
             _gl.DepthMask(false);
             _gl.Disable(EnableCap.Blend);
@@ -102,6 +149,7 @@ void main(){
         public void Dispose()
         {
             _hyperSea.Dispose();
+            _panorama?.Dispose();
             _gl.DeleteVertexArray(_vao);
         }
     }

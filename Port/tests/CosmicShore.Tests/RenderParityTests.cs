@@ -175,4 +175,35 @@ public class RenderParityTests : IDisposable
         Assert.Null(mat.GetTexture("_BaseMap"));          // the stale URP slot the flare must not read
         Assert.Equal(MathF.Pow(4f, 2.2f), mat.GetShaderColor(Shader.PropertyToID("_Color")).r, 2);
     }
+    // GraphicsCuts swaps the live HyperSea sky for its baked panorama on the presets with bakedSky
+    // (Very Low to Medium) and on the platform profiles that replace it; Unity draws that panorama,
+    // so the sky pass must too. Any other skybox still leaves the camera's background colour.
+    [Theory]
+    [InlineData("CosmicShore/HyperSeaSkybox", true)]
+    [InlineData("CosmicShore/StaticSkyPanorama", true)]
+    [InlineData("Skybox/Procedural", false)]
+    public void SkyPass_DrawsTheLiveSkyAndItsBakedPanorama(string shader, bool drawn)
+    {
+        Assert.Equal(drawn, SkyboxPass.CanDraw(new Material(Shader.Find(shader))));
+        Assert.False(SkyboxPass.CanDraw(null));
+    }
+    // The translated UI shaders read the same properties their originals declare: a property renamed or
+    // removed in a .shader would otherwise bind 0 here and draw nothing, silently.
+    [Fact]
+    public void TranslatedUiShaders_ReadOnlyPropertiesTheirOriginalsDeclare()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        var dir = System.IO.Path.Combine(ContentYamlTests.ProjectRoot, "Assets/_Graphics/Materials/Shaders/UI");
+        var sources = System.IO.Directory.GetFiles(dir, "*.shader").Select(System.IO.File.ReadAllText).ToList();
+        foreach (var def in UiCustomShaders.ByName.Values)
+        {
+            var source = sources.SingleOrDefault(s => System.Text.RegularExpressions.Regex.IsMatch(s, @"^Shader\s*""" + System.Text.RegularExpressions.Regex.Escape(def.Name) + "\"", System.Text.RegularExpressions.RegexOptions.Multiline));
+            Assert.True(source != null, $"no .shader declares {def.Name}");
+            foreach (var prop in def.Floats.Concat(def.Colors).Concat(def.Vectors))
+                Assert.True(System.Text.RegularExpressions.Regex.IsMatch(source, @"\b" + prop + @"\s*\("), $"{def.Name}: {prop} is not a property of the original");
+        }
+        // The style-B menu's shaders in shipped prefabs are translated.
+        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond" })
+            Assert.True(UiCustomShaders.ByName.ContainsKey(name), name);
+    }
 }
