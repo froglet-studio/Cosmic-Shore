@@ -69,7 +69,10 @@ namespace CosmicShore.Gameplay
 
         static readonly List<Prism> s_query = new(256);
         static readonly List<Prism> s_bondQuery = new(64);
-        readonly Dictionary<Prism, Vector3[]> _bonds = new();
+        Dictionary<Prism, Vector3[]> _bonds = new();
+
+        // A copy made by CopyFrom shares its original's bond cache and must never clear it.
+        bool _sharesBonds;
 
         /// <summary>Enter (or, from another prism of the same volume, keep) the ride.</summary>
         public void Enter(Prism prism)
@@ -93,8 +96,45 @@ namespace CosmicShore.Gameplay
             _active = false;
             _hasGuide = false;
             Guidance = 0f;
-            _bonds.Clear();
+            if (!_sharesBonds) _bonds.Clear();
         }
+
+        /// <summary>
+        /// Become a copy of <paramref name="other"/>, tuning and guidance alike, so <see cref="Step"/> on this one
+        /// predicts the other's flight without touching it (the Urchin's path light). The bond cache is shared, not
+        /// copied: bonds are facts about the prisms, and this copy never clears them. Every field, so a field added
+        /// to the current must be added here.
+        /// </summary>
+        public void CopyFrom(PrismscapeCurrent other)
+        {
+            ownTerrainSpeed = other.ownTerrainSpeed;
+            rivalTerrainSpeed = other.rivalTerrainSpeed;
+            coneDegrees = other.coneDegrees;
+            guideRate = other.guideRate;
+            stickYield = other.stickYield;
+            laneDistance = other.laneDistance;
+            laneRate = other.laneRate;
+            smoothing = other.smoothing;
+            reach = other.reach;
+            letGoAfter = other.letGoAfter;
+            rollAlignRate = other.rollAlignRate;
+            rollAlignFullAt = other.rollAlignFullAt;
+
+            _rollSide = other._rollSide;
+            _scape = other._scape;
+            _reach = other._reach;
+            _spacing = other._spacing;
+            _out = other._out;
+            _guide = other._guide;
+            _hasGuide = other._hasGuide;
+            Guidance = other.Guidance;
+            _active = other._active;
+            _bonds = other._bonds;
+            _sharesBonds = true;
+        }
+
+        /// <summary>The scape's prism spacing (u): how far apart its prisms stand.</summary>
+        public float Spacing => _spacing;
 
         /// <summary>
         /// This frame's roll (radians, about <paramref name="forward"/>) that keeps the hull's up square to the line the
