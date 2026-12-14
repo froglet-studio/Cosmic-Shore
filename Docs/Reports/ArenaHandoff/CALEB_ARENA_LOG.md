@@ -46,7 +46,7 @@ Orca 10k, Manta 9k, Stoat 7k, Rhino 7k, Thresher 2k.
 Finding (Caleb's idea, backed by the code, not yet seen frame by frame): the Urchin grows every prism of its own team
 it rides (URCHIN_TRAIL_RIDER.md: "your own grows" is the team's domain), and `StatsManager.PrismVolumeModified`
 credits growth to the prism's OWNER. Riding a team-mate Stoat's super-shielded stones balloons them and books all of
-it to the Stoat at the super-shield volume. Split apart, the Stoat fell to near last, as the judge had it (0.59).
+it to the Stoat at the super-shield volume. Split apart, the Stoat fell to near last, as the judge had it (0.59), and Caleb saw no massive Gold (Stoat) prisms: the stones alone stay normal-sized.
 Questions for Garrett and Yash: should growing a team-mate's prism credit the grower, and should super-shielded
 prisms grow at all? Urchin top in both matches and Thresher bottom in both agree with the judge.
 
