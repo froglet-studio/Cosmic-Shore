@@ -190,6 +190,8 @@ the replicated edges; the squeeze does not, and the reticle is local to the pilo
 | `superStoneScale` | 0.4 | a SUPER-shielded stone (Mass 5, and the omni crystal's prism) is this x the size the stone rule gives: x1.21 at Mass 5, x1.82 at Mass 10 (Yash, 2026-12-12; 1 before). A shielded stone is not scaled |
 | `stoneScaleAtZero`, `stoneScalePerPetal`, `stoneScaleMin` / `stoneScaleMax` | 1.5, 0.305, 1 / 5.6 | the stone's size x the trail prism, linear in your Mass petals when the hole dies: x1.5 at Mass 0, x4.55 at Mass 10 (the growth and the most cut to 70% on 2026-12-10, Yash: 0.5, 8 and x6.5 before) (`StoatSlingMath.StoneScale`, the replicated count, so every peer lays the same stone) |
 | `stoneLifetime` | 0 | 0 = the stone lives as a trail prism does |
+
+**The trail (Caleb, 2026-12-14): ONE rail.** A one-thumb flyer lays a single trail. `VesselPrismController`: `Gap 0` / `MinimumGap 0` (was 18.5, two rails), `BaseScale.x 1.5` (was 20; the single-rail lay halves x, so each prism stays 0.75 x 0.75 x 5.5), `initialWavelength 9` (was 7; the Squirrel's spacing). The stone is x `TrailBaseScale`, so it is now x the real trail prism (1.5 wide, not 20).
 | `swingReach` × `orbitReach` | 100 u × (Space ×1 → ×1.4) | where the swing starts — Space is reach (55 u before 2026-12-04) |
 | `swingCatchDegrees` | 90° | the swing starts once the hole is level with you, so the hole is the centre of the turn (2026-12-03; was 40°) |
 | `swingMinDegrees` / `swingMaxDegrees` | 15° / 180° | the trigger's range: a touch .. all the way in (2026-12-03; the stick's 15° / 90° before) |

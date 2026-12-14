@@ -776,9 +776,9 @@ MonoBehaviour:
   _onPrismSpawnedEventChannel: {fileID: 11400000, guid: 765004a68c88ffb439febbdf47d892db,
     type: 2}
   skimmer: {fileID: 708149374973573223}
-  BaseScale: {x: 20, y: 0.75, z: 5.5}
+  BaseScale: {x: 1.5, y: 0.75, z: 5.5}
   prismType: 4
-  initialWavelength: 7
+  initialWavelength: 9
   minWavelength: 5
   defaultWaitTime: 0.5
   minBlockScale: 1
@@ -793,8 +793,8 @@ MonoBehaviour:
     element: 0
   driftShieldsTrail: 0
   offset: 0
-  Gap: 18.5
-  MinimumGap: 18.5
+  Gap: 0
+  MinimumGap: 0
   TargetScale: {x: 0, y: 0, z: 0}
   spawnerEnabled: 1
   startDelay: 2
