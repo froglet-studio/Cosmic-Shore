@@ -2686,20 +2686,25 @@ void main(){
             bool hasN = norms.Length == n, hasUv = uvs.Length == n, hasC = cols.Length == n, hasT = tans.Length == n;
             e.HasColors = hasC;
             bool hasU1 = uv1 != null && uv1.Length == n;
-            const int VF = 20;
+            // Per vertex: position 3, normal 3, uv0 4 (TEXCOORD0 at full width: a Vector4 SetUVs(0, ...)
+            // carries data in zw, CrystalChargeArcs' kind and intensity), colour 4, tangent 4, uv1 4.
+            const int VF = 22;
+            var uv0 = mesh.RenderUvWide(0);
+            bool hasU0 = uv0 != null && uv0.Length == n;
             var data = new float[n * VF];
             for (int i = 0; i < n; i++)
             {
                 int o = i * VF;
-                if (hasT) { data[o + 12] = tans[i].x; data[o + 13] = tans[i].y; data[o + 14] = tans[i].z; data[o + 15] = tans[i].w; }
-                else { data[o + 12] = 1f; data[o + 15] = 1f; }
-                if (hasU1) { data[o + 16] = uv1[i].x; data[o + 17] = uv1[i].y; data[o + 18] = uv1[i].z; data[o + 19] = uv1[i].w; }
+                if (hasT) { data[o + 14] = tans[i].x; data[o + 15] = tans[i].y; data[o + 16] = tans[i].z; data[o + 17] = tans[i].w; }
+                else { data[o + 14] = 1f; data[o + 17] = 1f; }
+                if (hasU1) { data[o + 18] = uv1[i].x; data[o + 19] = uv1[i].y; data[o + 20] = uv1[i].z; data[o + 21] = uv1[i].w; }
                 data[o] = verts[i].x; data[o + 1] = verts[i].y; data[o + 2] = verts[i].z;
                 if (hasN) { data[o + 3] = norms[i].x; data[o + 4] = norms[i].y; data[o + 5] = norms[i].z; }
                 else data[o + 4] = 1f;
                 if (hasUv) { data[o + 6] = uvs[i].x; data[o + 7] = uvs[i].y; }
-                if (hasC) { data[o + 8] = cols[i].r; data[o + 9] = cols[i].g; data[o + 10] = cols[i].b; data[o + 11] = cols[i].a; }
-                else { data[o + 8] = data[o + 9] = data[o + 10] = data[o + 11] = 1f; }
+                if (hasU0) { data[o + 8] = uv0[i].z; data[o + 9] = uv0[i].w; }
+                if (hasC) { data[o + 10] = cols[i].r; data[o + 11] = cols[i].g; data[o + 12] = cols[i].b; data[o + 13] = cols[i].a; }
+                else { data[o + 10] = data[o + 11] = data[o + 12] = data[o + 13] = 1f; }
             }
             int total = 0;
             e.SubmeshStart = new int[subs];
@@ -2735,10 +2740,10 @@ void main(){
             uint stride = VF * sizeof(float);
             _gl.EnableVertexAttribArray(0); _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, stride, (void*)0);
             _gl.EnableVertexAttribArray(1); _gl.VertexAttribPointer(1, 3, VertexAttribPointerType.Float, false, stride, (void*)(3 * sizeof(float)));
-            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 2, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
-            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(8 * sizeof(float)));
-            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(12 * sizeof(float)));
-            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(16 * sizeof(float)));
+            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 4, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
+            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(10 * sizeof(float)));
+            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(14 * sizeof(float)));
+            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(18 * sizeof(float)));
             var bw = mesh.RenderBoneWeights;
             e.HasSkin = bw != null && bw.Length == n;
             e.SkinRef = bw;

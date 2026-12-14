@@ -32,11 +32,14 @@ namespace CosmicShore.Content.Shaders
             ["c451cf0afd834429a6f4e6652dad5b50"] = ("ProjectileChargeField", "Assets/_Graphics/Materials/Graphs/ProjectileChargeField.shader"),
             ["3c26ca90a8014ba2894f6d3007b6fdae"] = ("ChargeCrystal", "Assets/_Graphics/Materials/Graphs/ChargeCrystal.shader"),
             ["1b0aa366a170fb99b7d63b228298811a"] = ("Wormhole", "Assets/_Graphics/Materials/Graphs/Wormhole.shader"),
+            ["0979e966bf522ddf32cac152d0784867"] = ("CrystalChargeArcsShader", "Assets/_Graphics/Materials/Shaders/CrystalChargeArcsShader.shader"),
+            ["37b2f57f9f40086be2bfd7f1092aa88c"] = ("OmniDepthPrismShader", "Assets/_Graphics/Materials/Shaders/OmniDepthPrismShader.shader"),
         };
 
         /// <summary>What a translation knowingly leaves out, by translation name (shown as the program's approximations).</summary>
         static readonly Dictionary<string, string> s_approximations = new(StringComparer.Ordinal)
         {
+            ["OmniDepthPrismShader"] = "LeavingPrism pass not drawn: while CrystalDepthPrisms drives a plate, the prism fading out (the arriving prism's complementary dither) is missing; at rest the shader is exact",
             ["Wormhole"] = "Panorama: the partner's six-face capture is a texture array Amoebius does not have (copyTextureSupport None, so the game never readies one); the void colour stands in",
         };
 
