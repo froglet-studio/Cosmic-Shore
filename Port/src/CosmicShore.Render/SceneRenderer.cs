@@ -959,6 +959,7 @@ void main(){
             new("_SliceTiming", 0, 4), new("_SlicePlane", 4, 4), new("_SliceCentre", 8, 4),
             new("_SlicePivot", 12, 4), new("_SliceAxis", 16, 4), new("_SliceDrift", 20, 3),
         };
+        static readonly int SlotSliceTiming = EntityDrawList.Slot("_SliceTiming");
         static readonly int SlotDark = EntityDrawList.Slot("_DarkColor"), SlotBright = EntityDrawList.Slot("_BrightColor");
         static readonly int SlotGrowStart = EntityDrawList.Slot("_GrowStartTime"), SlotGrowRate = EntityDrawList.Slot("_GrowRate"), SlotGrowFrac = EntityDrawList.Slot("_GrowStartFrac");
         static Vector4 ToV4(Color c) => new(c.r, c.g, c.b, c.a);
@@ -1126,6 +1127,7 @@ void main(){
             _program = new GlProgram(gl, Vert, Frag, "scene");
             _graphs = new GraphProgramCache(gl, textures);
             _instanceVbo = gl.GenBuffer();
+            Graphics.CaptureImmediateDraws = true;  // RenderMesh / RenderMeshInstanced now draw (AppendImmediateDraws)
         }
 
         /// <summary>Draws the scene as seen by <paramref name="camera"/> into the bound target.</summary>
@@ -1157,6 +1159,7 @@ void main(){
             var viewProj = proj * view;
             var camPos = camera.transform.position;
             _camPos = camPos;
+            _drawCamera = camera;
             int mask = camera.cullingMask;
 
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1643,6 +1646,7 @@ void main(){
         bool EntityVisible(int i, Mesh mesh, in MatState st)
         {
             if (st.PrismGraph == 2 || st.Family == 8) return true;     // debris / slice halves fly off their transform
+            if (_entities.TryGet(i, SlotSliceTiming, out _)) return true;  // a collision burst rides the slice's stamps and flies too
             if (_entities.TryGet(i, SlotFlightDuration, out var fd) && fd.x > 0f
                 && _entities.TryGet(i, SlotFlightStart, out var fs) && _cullClock < fs.x + fd.x) return true;
             if (_entities.TryGet(i, SlotSuctionDuration, out var sd) && sd.x > 0f
@@ -1656,6 +1660,8 @@ void main(){
             long th = System.Diagnostics.Stopwatch.GetTimestamp();
             EntityDraws.Collect?.Invoke(_entities);
             _entityHandTicks = System.Diagnostics.Stopwatch.GetTimestamp() - th;
+            int ecsCount = _entities.Count;
+            AppendImmediateDraws(mask);
             for (int i = 0; i < _entities.Count; i++)
             {
                 if ((mask & (1 << _entities.Layers[i])) == 0) continue;
@@ -1663,7 +1669,7 @@ void main(){
                 var m = _entities.Materials[i];
                 if (mesh == null || mesh.vertexCount == 0 || m == null) continue;
                 var st = StateFor(m);
-                if (!EntityVisible(i, mesh, st)) continue;
+                if (i < ecsCount && !EntityVisible(i, mesh, st)) continue;
                 int subs = mesh.RenderSubmeshCount;
                 var item = new Item { Mesh = mesh, Submesh = Math.Clamp(_entities.Submeshes[i], 0, Math.Max(subs - 1, 0)), Material = m, State = st, Entity = i + 1 };
                 if (st.Transparent)
@@ -1675,6 +1681,50 @@ void main(){
                 else _opaque.Add(item);
             }
         }
+
+        Camera _drawCamera;
+        readonly List<Graphics.ImmediateDraw> _immediate = new();
+        readonly List<MaterialPropertyBlock> _immBlocks = new();     // per immediate entity, from _immStart; null = none
+        readonly List<MaterialPropertyBlock> _immPool = new();
+        int _immStart = int.MaxValue, _immPoolUsed;
+
+        /// <summary>
+        /// This frame's Graphics.RenderMesh / RenderMeshInstanced submissions, one entity per instance, so they draw
+        /// through the same routes as everything else (graph, hand, family). Unity culls them by worldBounds, which the
+        /// game sets wide (often 1e7); they are not frustum-culled here. A block's float and vector arrays become each
+        /// instance's own values (MaterialPropertyBlock.CopyInstance), as instanced properties do in Unity.
+        /// </summary>
+        void AppendImmediateDraws(int mask)
+        {
+            _immediate.Clear();
+            _immBlocks.Clear();
+            _immPoolUsed = 0;
+            _immStart = _entities.Count;
+            Graphics.CollectImmediateDraws(_immediate);
+            foreach (var d in _immediate)
+            {
+                var rp = d.Params;
+                if (rp.material == null || d.Mesh == null) continue;
+                if (rp.camera != null && rp.camera != _drawCamera) continue;
+                if ((mask & (1 << rp.layer)) == 0) continue;
+                bool perInstance = d.Props != null && d.Props.HasInstanceArrays;
+                for (int k = 0; k < d.Count; k++)
+                {
+                    _entities.Add(d.Mesh, rp.material, d.Submesh, d.Matrices[k], rp.layer);
+                    MaterialPropertyBlock block = d.Props;
+                    if (perInstance)
+                    {
+                        if (_immPoolUsed == _immPool.Count) _immPool.Add(new MaterialPropertyBlock());
+                        block = _immPool[_immPoolUsed++];
+                        block.CopyInstance(d.Props, k);
+                    }
+                    _immBlocks.Add(block);
+                }
+            }
+        }
+
+        /// <summary>An immediate draw's property block for entity <paramref name="ent"/>; null for an ECS entity or none.</summary>
+        MaterialPropertyBlock ImmediateBlock(int ent) => ent >= _immStart && ent - _immStart < _immBlocks.Count ? _immBlocks[ent - _immStart] : null;
 
         /// <summary>The cached state for a material, re-derived whenever the material was edited at runtime.</summary>
         MatState StateFor(Material m)
@@ -2150,12 +2200,13 @@ void main(){
             }
             _gl.DepthMask(st.ZWrite);
             if (st.Transparent) _gl.BlendFunc(st.Src, st.Dst);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunctionOf(e.Graph.ZTest));
 
             uint count = (uint)entry.SubmeshCount[first.Submesh];
             void* offset = (void*)(entry.SubmeshStart[first.Submesh] * sizeof(uint));
             bool perItem = false;
             foreach (var it in items)
-                if (it.Renderer != null && it.Renderer.HasPropertyBlock()) { perItem = true; break; }
+                if ((it.Renderer != null && it.Renderer.HasPropertyBlock()) || (it.Entity > 0 && (_entities.Mask[it.Entity - 1] != 0 || ImmediateBlock(it.Entity - 1) != null))) { perItem = true; break; }
             bool offsetDepth = e.Graph.OffsetFactor != 0f || e.Graph.OffsetUnits != 0f;
             if (offsetDepth)
             {
@@ -2174,7 +2225,8 @@ void main(){
                 for (int i = 0; i < items.Count; i++)
                 {
                     var it = items[i];
-                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh) : null;
+                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh)
+                              : it.Entity > 0 ? EntityBlock(it.Entity - 1) : null;
                     _graphs.Bind(e, it.Material, block, st.Transparent, st.GraphAlphaClip, st.AlphaMode);
                     BindInstanceAttributes(i);
                     BindGraphUv23(entry);
@@ -2183,9 +2235,42 @@ void main(){
                 }
             }
             if (offsetDepth) _gl.Disable(EnableCap.PolygonOffsetFill);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunction.Lequal);
             BindInstanceAttributes();
             Instances += items.Count;
             _program.Use();
+        }
+
+        /// <summary>Unity's CompareFunction as GL's depth function.</summary>
+        static DepthFunction DepthFunctionOf(int compare) => compare switch
+        {
+            1 => DepthFunction.Never, 2 => DepthFunction.Less, 3 => DepthFunction.Equal, 5 => DepthFunction.Greater,
+            6 => DepthFunction.Notequal, 7 => DepthFunction.Gequal, 8 => DepthFunction.Always, _ => DepthFunction.Lequal,
+        };
+
+        readonly MaterialPropertyBlock _entityBlock = new();
+        static readonly int[] s_slotIds = new int[EntityDrawList.MaxSlots];
+
+        /// <summary>
+        /// A render entity's [MaterialProperty] overrides as a property block, so a compiled graph or hand
+        /// translation reads them as Entities Graphics does (a burst's _SliceTiming, its colours). Values go
+        /// verbatim (the game converts colours itself); a float override is its x.
+        /// </summary>
+        MaterialPropertyBlock EntityBlock(int ent)
+        {
+            if (ImmediateBlock(ent) is { } imm) return imm;
+            ulong mask = _entities.Mask[ent];
+            if (mask == 0) return null;
+            _entityBlock.Clear();
+            for (int slot = 0; slot < EntityDrawList.MaxSlots && mask != 0; slot++, mask >>= 1)
+            {
+                if ((mask & 1UL) == 0 || !_entities.TryGet(ent, slot, out var v)) continue;
+                int id = s_slotIds[slot];
+                if (id == 0) id = s_slotIds[slot] = Shader.PropertyToID(EntityDrawList.SlotName(slot));
+                _entityBlock.SetVector(id, v);
+                _entityBlock.SetFloat(id, v.x);
+            }
+            return _entityBlock;
         }
 
         static readonly int IdImpactPos = Shader.PropertyToID("_ImpactPositions"), IdImpactParams = Shader.PropertyToID("_ImpactParams"), IdImpactCount = Shader.PropertyToID("_ImpactCount");
@@ -2593,7 +2678,15 @@ void main(){
             Color dark = st.Dark, bright = st.Bright;
             float growStart = 0f, growRate = 0f;
             Vector4 frac = new(1, 1, 1, 0);
-            if (ent >= 0)
+            if (ent >= 0 && ImmediateBlock(ent) is { } ib)
+            {
+                // Graphics.RenderMesh's matProps: a colour linearised, a vector raw, as a renderer's block.
+                if (st.DarkId != 0 && ib.TryGetShaderVector(st.DarkId, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);
+                if (st.BrightId != 0 && ib.TryGetShaderVector(st.BrightId, out var bv)) bright = new Color(bv.x, bv.y, bv.z, bv.w);
+                if (ib.HasFloat(IdGrowRate)) { growRate = ib.GetFloat(IdGrowRate); growStart = ib.GetFloat(IdGrowStart); }
+                if (ib.HasVector(IdGrowFrac)) frac = ib.GetVector(IdGrowFrac);
+            }
+            else if (ent >= 0)
             {
                 // Entities Graphics: [MaterialProperty] overrides, uploaded verbatim.
                 if (st.DarkId != 0 && _entities.TryGet(ent, SlotDark, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);
@@ -2686,20 +2779,25 @@ void main(){
             bool hasN = norms.Length == n, hasUv = uvs.Length == n, hasC = cols.Length == n, hasT = tans.Length == n;
             e.HasColors = hasC;
             bool hasU1 = uv1 != null && uv1.Length == n;
-            const int VF = 20;
+            // Per vertex: position 3, normal 3, uv0 4 (TEXCOORD0 at full width: a Vector4 SetUVs(0, ...)
+            // carries data in zw, CrystalChargeArcs' kind and intensity), colour 4, tangent 4, uv1 4.
+            const int VF = 22;
+            var uv0 = mesh.RenderUvWide(0);
+            bool hasU0 = uv0 != null && uv0.Length == n;
             var data = new float[n * VF];
             for (int i = 0; i < n; i++)
             {
                 int o = i * VF;
-                if (hasT) { data[o + 12] = tans[i].x; data[o + 13] = tans[i].y; data[o + 14] = tans[i].z; data[o + 15] = tans[i].w; }
-                else { data[o + 12] = 1f; data[o + 15] = 1f; }
-                if (hasU1) { data[o + 16] = uv1[i].x; data[o + 17] = uv1[i].y; data[o + 18] = uv1[i].z; data[o + 19] = uv1[i].w; }
+                if (hasT) { data[o + 14] = tans[i].x; data[o + 15] = tans[i].y; data[o + 16] = tans[i].z; data[o + 17] = tans[i].w; }
+                else { data[o + 14] = 1f; data[o + 17] = 1f; }
+                if (hasU1) { data[o + 18] = uv1[i].x; data[o + 19] = uv1[i].y; data[o + 20] = uv1[i].z; data[o + 21] = uv1[i].w; }
                 data[o] = verts[i].x; data[o + 1] = verts[i].y; data[o + 2] = verts[i].z;
                 if (hasN) { data[o + 3] = norms[i].x; data[o + 4] = norms[i].y; data[o + 5] = norms[i].z; }
                 else data[o + 4] = 1f;
                 if (hasUv) { data[o + 6] = uvs[i].x; data[o + 7] = uvs[i].y; }
-                if (hasC) { data[o + 8] = cols[i].r; data[o + 9] = cols[i].g; data[o + 10] = cols[i].b; data[o + 11] = cols[i].a; }
-                else { data[o + 8] = data[o + 9] = data[o + 10] = data[o + 11] = 1f; }
+                if (hasU0) { data[o + 8] = uv0[i].z; data[o + 9] = uv0[i].w; }
+                if (hasC) { data[o + 10] = cols[i].r; data[o + 11] = cols[i].g; data[o + 12] = cols[i].b; data[o + 13] = cols[i].a; }
+                else { data[o + 10] = data[o + 11] = data[o + 12] = data[o + 13] = 1f; }
             }
             int total = 0;
             e.SubmeshStart = new int[subs];
@@ -2735,10 +2833,10 @@ void main(){
             uint stride = VF * sizeof(float);
             _gl.EnableVertexAttribArray(0); _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, stride, (void*)0);
             _gl.EnableVertexAttribArray(1); _gl.VertexAttribPointer(1, 3, VertexAttribPointerType.Float, false, stride, (void*)(3 * sizeof(float)));
-            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 2, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
-            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(8 * sizeof(float)));
-            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(12 * sizeof(float)));
-            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(16 * sizeof(float)));
+            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 4, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
+            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(10 * sizeof(float)));
+            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(14 * sizeof(float)));
+            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(18 * sizeof(float)));
             var bw = mesh.RenderBoneWeights;
             e.HasSkin = bw != null && bw.Length == n;
             e.SkinRef = bw;
