@@ -452,12 +452,28 @@ def render(pool, recipe, out_dir):
         sfx = os.path.join(tmp, "sfx.wav")
         run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", sl, "-c", "pcm_s16le", sfx])
         gain = cut.get("sfx_gain", 1.0)
-        fc = (f"[1:a]aresample=48000,asplit=2[m][m2];[2:a]volume={gain},asplit=2[s][sk];"
+        # loudness is measured on the finished MIX, not the music alone: the music's numbers applied after ducking
+        # left the reel at -17.3 LUFS once most shots carried game sound (2026-12-14, iteration 021)
+        pre = [x for x in af if not x.startswith("loudnorm") and not x.startswith("aresample")]
+        fc = (f"[1:a]aresample=48000,anull[m];[2:a]volume={gain},asplit=2[s][sk];"
               f"[m][sk]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250[md];"
-              f"[md][s]amix=inputs=2:normalize=0,{','.join(af)}[a]")
-        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
-             "-i", sfx, "-filter_complex", fc.replace("asplit=2[m][m2]", "anull[m]"), "-map", "0:v", "-map", "[a]",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out])
+              f"[md][s]amix=inputs=2:normalize=0,{','.join(pre)}[a]")
+        mix = os.path.join(tmp, "mix.wav")
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+             "-i", sfx, "-filter_complex", fc.replace("[1:a]", "[0:a]").replace("[2:a]", "[1:a]"), "-map", "[a]",
+             "-c:a", "pcm_s16le", mix])
+        post = []
+        if ln:
+            probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", mix, "-af",
+                                    f"loudnorm=I={ln['I']}:TP={ln['TP']}:LRA={ln['LRA']}:print_format=json",
+                                    "-f", "null", "-"], capture_output=True, text=True).stderr
+            js = json.loads(probe[probe.rfind("{"): probe.rfind("}") + 1])
+            post = [f"loudnorm=I={ln['I']}:TP={ln['TP']}:LRA={ln['LRA']}:measured_I={js['input_i']}:"
+                    f"measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:"
+                    f"measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", "aresample=48000"]
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", mix, "-map", "0:v", "-map", "1:a"]
+            + (["-af", ",".join(post)] if post else []) +
+            ["-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out])
     else:
         run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
              "-map", "0:v", "-map", "1:a", "-af", ",".join(af), "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
