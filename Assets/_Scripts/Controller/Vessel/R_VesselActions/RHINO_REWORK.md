@@ -1,0 +1,173 @@
+# Rhino rework rw-rhino-ubcxqh: the throttle plough (design pass, NOT BUILT)
+
+**Status:** design pass, order 1 of the work order `Docs/LoopAtlas/reworks/rw-rhino-ubcxqh.md`. Proposed and enacted by
+Garrett from the atlas Vessel workbench on 2026-12-14 (20:40 UTC, live run `rmxnqljzhw6l5`). No Rhino code has changed
+yet: `RHINO_PLOUGH.md` and `RHINO_RAMP_BOOST.md` still describe the shipped Rhino until order 2 lands. Every number below
+is a first pick with its reason; a person flies it and signs off fun. Three questions for Garrett are in section 9.
+
+Garrett's why, in short: the freight-train flight (slow ramp to a very high top speed, inertia, oversteer, the
+slide-out fling, ploughing costs no speed) is still true but stops being the Time ability: it becomes **the vessel
+itself**. The Rhino becomes a **one-mouse flyer like the Sparrow** with a **set-and-hold throttle** the player can see,
+and its Charge and Space level-5s are **two chain reactions tuned to combo and consume a lot**.
+
+## 0. The kit at a glance
+
+| Element | Was | Becomes | Trigger | Scales with the element | Level 5 |
+|---|---|---|---|---|---|
+| Time | Momentum (passive ramp) | **Rush**: a quick forward burst; while rushing the horn breaks super-shielded mass | A / LMB / one big button | Rush cooldown 4.0 s at rest to 1.5 s at Time 10 | **Invulnerable** |
+| Charge | Gore | **Energize Prisms**: ploughed prisms are energized and burst when they stop, a spherical wave that knocks petals off vessels; the horn tip gores rivals | Passive | Wave radius 12 u at rest to 40 u at Charge 10 | **Recharge**: the wave breaks prisms it touches and each becomes its own wave, five generations at most |
+| Mass | Heft | **Braker Maker**: while the throttle is coming down the trail's prisms grow | LT / wheel down / lower the throttle bar | Prism growth x1.5 at rest to x3.0 at Mass 10 | **Berm** (name kept): a prism laid while slowing arrives shielded |
+| Space | Blade | **Plow**: a cone with its tip on the horn tip | Passive | Cone base radius 7 u at rest to 20 u at Space 10 | **Avalanche** (unchanged): the shove's chain reaction |
+
+The two chain reactions are Charge's Recharge (waves set off waves) and Space's Avalanche (a thrown prism throws the
+next). They combo because an Avalanche throw is a plough throw: every prism it moves is energized and bursts where it
+stops, so one ram can start a shove chain whose every link starts a wave chain.
+
+## 1. The vessel: freight train, now base (no element)
+
+Kept exactly as `RHINO_RAMP_BOOST.md` § "Inertia and Slingshot (2026-11-19)" ships it, but read by no element:
+
+- Top speed 1400 u/s, climb 110 u/s per second (the Time-rest value, now fixed: Time no longer scales the climb because
+  it scales Rush), bleed 90, coast 60, inertial grip and oversteer unchanged.
+- **Slingshot becomes base** (it was the Time level 5): out of a slide of 12 degrees or more that settles under 4, the
+  hull gains up to 30% of its speed (at most 350 u/s) for a 35 degree slide, never past top speed. Garrett's preserved
+  text lists it among the things that stay true, so it is no longer gated.
+- Ploughing costs no speed (no `VesselChangeSpeedByPrismEffect`, as today).
+- The **Momentum ward** (danger prisms cannot drain the Rhino above half its top speed) is the one piece of the old Time
+  text that Garrett's preserved text does not repeat. Section 9, question 2.
+
+## 2. Controls: one mouse, a throttle you can see
+
+The Rhino joins the one-thumb fleet (`SingleStickMouseInputStrategy`, `MouseFlightConfigSO`: Sparrow, Serpent, Grizzly,
+Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6), so the one-thumb model loses nothing.
+
+| Control | Gamepad | Mouse and keyboard | Phone | Does |
+|---|---|---|---|---|
+| Steer | left stick | the mouse (one-mouse scheme) | the flight thumb | Pitch and yaw, no roll |
+| Throttle up | **RT** (hold) | **wheel up** | drag the throttle bar up | Raise the set throttle |
+| Throttle down (Mass) | **LT** (hold) | **wheel down** | drag the throttle bar down | Lower the set throttle; Braker Maker grows the trail while it falls |
+| Rush (Time) | **A** | **left mouse** | one big button | Section 3 |
+
+- **Set and hold.** The throttle is a value from 0 to 1 that stays where it was set, written to the replicated manual
+  channel `InputStatus.Throttle` (owner-write), the one the Scarab's phone slider already writes
+  (`TouchThrottleSlider`). The speed target is `throttle x top speed`, reached through the ramp's own climb and bleed,
+  so the freight train still takes its time getting there.
+- **Rates.** A full trigger pull moves the throttle 0.8 per second (empty to full in 1.25 s: quick enough to react,
+  slow enough that a tap is a fine adjustment); a half pull moves it half as fast. One wheel notch is 0.1 (ten notches
+  end to end, the same count as element levels). On the bar, a tap or drag sets a new target and the throttle moves to
+  it at the same 0.8 per second, so a phone pilot and a pad pilot change speed equally fast.
+- **The bar.** A vertical throttle on the right-hand side under the toast container: a marker for the set throttle and
+  a fill for the actual speed (so the player sees the freight train catching up). On touch and with a cursor it is
+  the input above; on a pad it only shows. Colours from the colour set (LOCKED, `colour_trace.py --check`); its label
+  is a serialized field (player-facing text rule).
+- **Code path.** `SingleStickVesselTransformer.ComputeThrottleTarget` is `ThrottleScaler x boost + MinimumSpeed` with no
+  throttle axis in it, so the Rhino gets its own transformer override that reads `InputStatus.Throttle` instead. The
+  Rhino's `DefaultMinimumSpeed` is already 0, so throttle 0 is a real stop through `MinimumThrottleBrake`.
+- The LT / RT plough steer (`RhinoPloughSteerActionSO`, the shove on press and the steer while held) retires: the
+  triggers are the throttle now. Every ploughed prism goes to the side (now: the direction, section 6) it already sat
+  in. Garrett built the steer (2026-11-07/09) and is the one retiring it, so no approvals entry is owed.
+
+## 3. Time: Rush, and Invulnerable
+
+- **Rush** (tap): a forward burst of `max(150 u/s, 35% of current speed)` for 0.4 s, eased out like the Grizzly's rush
+  (`GRIZZLY_RUSH.md`, cosine ease-out). It goes through the ramp's speed channel, not `ModifyVelocity`: the fleet's
+  velocity-modifier channel clamps at 100 u/s, which is nothing to a hull that cruises in the hundreds. 150 u/s is three
+  cruises from a standstill (a real jolt at low throttle); 35% at top speed is about 490 u/s, enough to read as a lunge
+  at 1400. It may pass top speed for the burst only; the ramp bleeds it back.
+- **Cooldown** (the Time scaling, `ElementalFloat`, replicated level): 4.0 s at rest to 1.5 s at Time 10 ("medium
+  short"). One charge, no bank: the Rhino is not the Grizzly.
+- **While rushing** (the 0.4 s plus a 0.1 s grace for the trailing contact), the horn tip and the cone destroy
+  super-shielded prisms instead of ploughing them (section 6). This is the Rhino's one way through a wall.
+- **Invulnerable (Time level 5, `IsUpgradeActive(Time)`):** the Rhino cannot lose petals or take any debuff (silence
+  included) from any source: danger prisms, vessels, fauna, blasts. Reuse `VesselTimedElementalWard` warding everything,
+  exactly what the Stampede already does (`RhinoStampedeByCrystalEffectSO`). Window: the rush plus 1.0 s (section 9,
+  question 1, asks whether Garrett meant always).
+- HUD: the Time card's veil counts the cooldown back, as the Grizzly's does.
+
+## 4. Charge: Energize Prisms, and Recharge
+
+- **Energized.** Every prism the plough moves (a shove, an Avalanche throw) is energized. When its slide ends
+  (`slideSeconds` 0.25 s, the moment the visual settles) it is destroyed, scored to the Rhino's pilot, and sends out a
+  **spherical debuff wave** centred on where it stopped.
+- **The wave** (Charge scaling, replicated level): radius 12 u at rest to 40 u at Charge 10. 12 u is about one hull
+  length, so at rest a wave only punishes a rival riding the furrow; 40 u covers a lane. It expands over 0.15 s so it
+  reads as a ring, not a flash. A rival vessel inside it loses petals as a `CombatHitClass.Debuff` hit (12 points, the
+  fleet's area-debuff class), at most once per rival per 1.0 s per Rhino, so a chain is not a shredder on one hull.
+  Decided on the Rhino's owner (`ElementalTransfer.IsDecidedHere`), as the gore is.
+- **The horn tip gores.** "Hit a rival vessel with your horn tip and its petals come loose": the existing gore
+  (`VesselCombatHitByGore`, a Strike, 8 points, once per 1.4 s per rival), moved from the whole hull to the horn tip,
+  and with **no ram-speed floor** (`RhinoGoreSpeed` retires: Charge now scales the wave, and a horn is a weapon at any
+  speed).
+- **Recharge (Charge level 5, `IsUpgradeActive(Charge)`):** a wave breaks every plain or shielded prism it touches, and
+  each broken prism sends out its own wave one generation later, **five generations at most** (the first wave is
+  generation 1). Each generation waits 0.12 s, so a chain reads as a ripple running across the field. Super-shielded
+  prisms stop a wave; only the plough (or a rush) moves them.
+- **Budget, so a chain consumes a lot without a frame spike.** At most 32 prisms broken per wave and 160 per chain
+  (five full generations), over the prism collision-burst budget the plough already respects (`Docs/PRISM_ANIMATION.md`
+  4.12: bursts while the budget allows, the ordinary explosion after). These are caps on a new effect, not fewer prisms
+  than the design asks for, so the performance rule does not apply; if play shows chains want more, raise the caps.
+- Retires: Carry (`carryDistance`: a thrown prism now bursts instead of flying on), and Gore Steal (Charge L5).
+
+## 5. Mass: Braker Maker, and Berm
+
+- **While the throttle is coming down** (the set throttle is below the actual speed and the hull is slowing), the
+  trail's prisms are laid larger: scale `1 + (growth - 1) x slowing`, where `slowing` is the deceleration as a fraction
+  of the bleed rate (0 to 1) and `growth` is the Mass scaling, x1.5 at rest to x3.0 at Mass 10. Holding speed or
+  speeding up lays the normal trail. "A consolation for losing speed", so the bigger the brake, the bigger the prisms.
+- **Berm (Mass level 5, label kept: the change left it blank, and it still means "lands shielded"):** a prism laid while
+  slowing arrives shielded. The path exists: `VesselPrismController.turnUpgradeShieldsTrail` already shields prisms laid
+  under a condition at a level 5; Braker Maker adds "while slowing" as a second condition beside "while turning".
+  This is what turns braking into cultivation at L5: big, shielded walls laid where the Rhino chose to slow down.
+- The Mass card stays bound to its input (LOCKED 4.ac3): LT on the pad, wheel down, the bar on touch.
+- Retires: Heft (`furrowDistance` stops scaling with Mass; it keeps its rest value, 20 u, so the plough still throws
+  clear).
+
+## 6. Space: Plow (a cone on the horn), and Avalanche
+
+- **The cone.** A convex cone with its tip on the horn tip and its base at the fuselage's front: 16 u long (the blade's
+  7.5 u forward offset plus the hull's nose), base radius 7 u at rest to 20 u at Space 10 (the old blade's 14 to 40 u
+  width, halved to a radius). Unity has no cone collider, so it is a runtime-built 8-sided convex `MeshCollider`
+  (trigger, `ImpactCollider` routed to the `VesselImpactor`, so `HullColliders` includes it, as the blade did),
+  rebuilt only when the replicated Space level changes. `RhinoPloughBlade` becomes `RhinoPloughCone`.
+- **The camera has no y-offset**: it looks straight down the horn, so the cone is centred and symmetric on screen and
+  the Rhino has no reason to roll (it would roll about a fixed point in view).
+- **The horn tip** (a 1.5 u sphere at the tip): a prism it touches is **destroyed**, unless it is super-shielded, which
+  is ploughed. While **rushing** it destroys super-shielded prisms too.
+- **The rest of the cone ploughs.** A prism it catches is thrown clear of the whole cone, outward from the cone's axis in
+  the direction it already sat (the old left/right side choice generalised to a radial direction, so a prism above the
+  nose goes up). Clearance, throw by speed (`speed x 0.12 s`, at most 90 u), idempotence, the moving-prism sweep and
+  the strike-both-break rule are all kept from `RHINO_PLOUGH.md`. Super-shielded mass is still ploughed (base
+  Unstoppable), so linings and tracks can still be pushed out of line.
+- **Avalanche (Space level 5, unchanged):** after a strike, the next prism down the line is thrown on, up to 5 links,
+  reach 30 u. With Energize every link bursts where it lands (section 0).
+
+## 7. What else changes
+
+- **Omni crystal (Stampede):** unchanged (surge, invulnerable, length earned by ploughing). Its "every gore at the
+  Charge 10 ram speed" clause is moot once the gore has no speed floor.
+- **Fleet Codex, HUD lockup, control hints, touch profile:** orders 3 and 5, after the build.
+- **AI genes riding the old kit:** The windrow (Mass), Straight spool (Time), The landslide (Space), The cruising gore
+  (Charge). Order 6 rewrites their cues on the Proposed layer for the AI owner (Yash) to plan.
+- **Tests that pin the old kit** (`RhinoPloughTests`, `RhinoReworkTests`, `RhinoLevelFiveKeysTests`,
+  `RhinoMomentumCardTests`, `RhinoRampDriveTests`, `RhinoInertiaTests`) are rewritten with order 2, never skipped.
+
+## 8. Build orders left (from the work order)
+
+| # | Order | State |
+|---|---|---|
+| 1 | Design the change into the docs | **this file** |
+| 2 | Build it: throttle transformer + bar, Rush action, Energize/Recharge effect, Braker Maker in `VesselPrismController`, the cone, retire steer/Carry/Gore Steal/Heft scaling; `Rhino.asset` labels; tests; `element_ability_table.py Rhino --gaps` clean | open: needs the answers in section 9, and a Unity compile (no .NET in the cloud session; CI compiles only after merge) |
+| 3 | Rename where players read it | open, with 2 |
+| 4 | Redraw the four icons (`/ability-icon`) | open |
+| 5 | Fleet Codex | open, after 2 |
+| 6 | Retune the AI genes (Proposed layer) | open |
+| 7 | `loop_atlas.py done rw-rhino-ubcxqh --status part` | open, a person's step |
+
+## 9. Questions for Garrett (each has a default the build will use if unanswered)
+
+1. **Invulnerable: always at Time 5, or for the rush?** Default: the rush plus 1.0 s. Always-on at level 5 would make a
+   five-Time Rhino immune to every danger prism and every rival for the rest of the round.
+2. **Keep the base Momentum ward** (danger prisms cannot drain the Rhino above half top speed)? Default: drop it, so
+   Invulnerable is the Rhino's one protection and is earned.
+3. **The cone's size: does Space still scale it** (7 u to 20 u base radius)? The change gave Space no "more of the
+   element" line. Default: yes, as the Blade's width did.
