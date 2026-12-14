@@ -959,6 +959,7 @@ void main(){
             new("_SliceTiming", 0, 4), new("_SlicePlane", 4, 4), new("_SliceCentre", 8, 4),
             new("_SlicePivot", 12, 4), new("_SliceAxis", 16, 4), new("_SliceDrift", 20, 3),
         };
+        static readonly int SlotSliceTiming = EntityDrawList.Slot("_SliceTiming");
         static readonly int SlotDark = EntityDrawList.Slot("_DarkColor"), SlotBright = EntityDrawList.Slot("_BrightColor");
         static readonly int SlotGrowStart = EntityDrawList.Slot("_GrowStartTime"), SlotGrowRate = EntityDrawList.Slot("_GrowRate"), SlotGrowFrac = EntityDrawList.Slot("_GrowStartFrac");
         static Vector4 ToV4(Color c) => new(c.r, c.g, c.b, c.a);
@@ -1643,6 +1644,7 @@ void main(){
         bool EntityVisible(int i, Mesh mesh, in MatState st)
         {
             if (st.PrismGraph == 2 || st.Family == 8) return true;     // debris / slice halves fly off their transform
+            if (_entities.TryGet(i, SlotSliceTiming, out _)) return true;  // a collision burst rides the slice's stamps and flies too
             if (_entities.TryGet(i, SlotFlightDuration, out var fd) && fd.x > 0f
                 && _entities.TryGet(i, SlotFlightStart, out var fs) && _cullClock < fs.x + fd.x) return true;
             if (_entities.TryGet(i, SlotSuctionDuration, out var sd) && sd.x > 0f
@@ -2150,12 +2152,13 @@ void main(){
             }
             _gl.DepthMask(st.ZWrite);
             if (st.Transparent) _gl.BlendFunc(st.Src, st.Dst);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunctionOf(e.Graph.ZTest));
 
             uint count = (uint)entry.SubmeshCount[first.Submesh];
             void* offset = (void*)(entry.SubmeshStart[first.Submesh] * sizeof(uint));
             bool perItem = false;
             foreach (var it in items)
-                if (it.Renderer != null && it.Renderer.HasPropertyBlock()) { perItem = true; break; }
+                if ((it.Renderer != null && it.Renderer.HasPropertyBlock()) || (it.Entity > 0 && _entities.Mask[it.Entity - 1] != 0)) { perItem = true; break; }
             bool offsetDepth = e.Graph.OffsetFactor != 0f || e.Graph.OffsetUnits != 0f;
             if (offsetDepth)
             {
@@ -2174,7 +2177,8 @@ void main(){
                 for (int i = 0; i < items.Count; i++)
                 {
                     var it = items[i];
-                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh) : null;
+                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh)
+                              : it.Entity > 0 ? EntityBlock(it.Entity - 1) : null;
                     _graphs.Bind(e, it.Material, block, st.Transparent, st.GraphAlphaClip, st.AlphaMode);
                     BindInstanceAttributes(i);
                     BindGraphUv23(entry);
@@ -2183,9 +2187,41 @@ void main(){
                 }
             }
             if (offsetDepth) _gl.Disable(EnableCap.PolygonOffsetFill);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunction.Lequal);
             BindInstanceAttributes();
             Instances += items.Count;
             _program.Use();
+        }
+
+        /// <summary>Unity's CompareFunction as GL's depth function.</summary>
+        static DepthFunction DepthFunctionOf(int compare) => compare switch
+        {
+            1 => DepthFunction.Never, 2 => DepthFunction.Less, 3 => DepthFunction.Equal, 5 => DepthFunction.Greater,
+            6 => DepthFunction.Notequal, 7 => DepthFunction.Gequal, 8 => DepthFunction.Always, _ => DepthFunction.Lequal,
+        };
+
+        readonly MaterialPropertyBlock _entityBlock = new();
+        static readonly int[] s_slotIds = new int[EntityDrawList.MaxSlots];
+
+        /// <summary>
+        /// A render entity's [MaterialProperty] overrides as a property block, so a compiled graph or hand
+        /// translation reads them as Entities Graphics does (a burst's _SliceTiming, its colours). Values go
+        /// verbatim (the game converts colours itself); a float override is its x.
+        /// </summary>
+        MaterialPropertyBlock EntityBlock(int ent)
+        {
+            ulong mask = _entities.Mask[ent];
+            if (mask == 0) return null;
+            _entityBlock.Clear();
+            for (int slot = 0; slot < EntityDrawList.MaxSlots && mask != 0; slot++, mask >>= 1)
+            {
+                if ((mask & 1UL) == 0 || !_entities.TryGet(ent, slot, out var v)) continue;
+                int id = s_slotIds[slot];
+                if (id == 0) id = s_slotIds[slot] = Shader.PropertyToID(EntityDrawList.SlotName(slot));
+                _entityBlock.SetVector(id, v);
+                _entityBlock.SetFloat(id, v.x);
+            }
+            return _entityBlock;
         }
 
         static readonly int IdImpactPos = Shader.PropertyToID("_ImpactPositions"), IdImpactParams = Shader.PropertyToID("_ImpactParams"), IdImpactCount = Shader.PropertyToID("_ImpactCount");

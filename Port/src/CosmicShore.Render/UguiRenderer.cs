@@ -466,6 +466,14 @@ void main(){
                 var c = material.GetShaderColor(Shader.PropertyToID(n));
                 program.Set(n, c.r, c.g, c.b, c.a);
             }
+            for (int i = 0; i < def.Textures.Length; i++)
+            {
+                var extra = material.GetTexture(def.Textures[i]);
+                _gl.ActiveTexture(TextureUnit.Texture1 + i);
+                _gl.BindTexture(TextureTarget.Texture2D, extra != null ? _textures.Get(extra) : _textures.Solid(0, 0, 0, 255));
+                program.Set(def.Textures[i], 1 + i);
+            }
+            _gl.ActiveTexture(TextureUnit.Texture0);
             Flush();
             _program.Use();
             _batchTexture = 0;

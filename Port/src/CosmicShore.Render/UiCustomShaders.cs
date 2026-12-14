@@ -11,8 +11,8 @@ namespace CosmicShore.Render
     /// <c>_MainTex</c> (the graphic's texture) and its <c>_MainTex_TexelSize</c>, the position in
     /// canvas units (<c>uiCanvasPos()</c>, the original's worldPosition) and uv1 (<c>vUv1</c>, for
     /// meshes such as KitRimMesh that write it). The HUD's team-volume gauge and the style-B menu's
-    /// shaders (Assets/_Graphics/Materials/Shaders/UI) are here; ArkPass (the Ark's room
-    /// transition) is not yet, so it draws its resting picture through UI/Default.
+    /// shaders (Assets/_Graphics/Materials/Shaders/UI), ArkPass (the Ark's room transition) among them,
+    /// are here.
     /// </summary>
     public static class UiCustomShaders
     {
@@ -22,6 +22,8 @@ namespace CosmicShore.Render
             public string[] Floats = System.Array.Empty<string>(), Colors = System.Array.Empty<string>();
             /// <summary>Vector properties, bound as they are stored (never colour-converted).</summary>
             public string[] Vectors = System.Array.Empty<string>();
+            /// <summary>Further 2D textures the shader samples (bound on units 1 and up), each to black when unset.</summary>
+            public string[] Textures = System.Array.Empty<string>();
             public string Glsl;
             /// <summary>The mesh's uv1 is read (<c>vUv1</c>).</summary>
             public bool UsesUv1;
@@ -178,6 +180,111 @@ vec4 uiShade(vec2 uv){ return texture(_MainTex, uv) * uiTint(); }
                     float slow = tau * Frac(t / (seconds * 1.37f));
                     return new System.Numerics.Vector2(System.MathF.Sin(phase) * m.GetFloat("_DriftX"), System.MathF.Sin(slow + 1.3f) * m.GetFloat("_DriftY"));
                 },
+            },
+
+            ["CosmicShore/UI/ArkPass"] = new Def
+            {
+                // ArkPass.shader: the Ark's room transition. _Mode 0 shows the room left (_MainTex), 1 dissolves
+                // to the room reached (_ToTex), 2 passes through by _Style: the membrane, the ripple from the tab
+                // pressed (_Origin) or the caustic veil. Clip rect and alpha clip are uGUI's, done by the renderer.
+                Name = "CosmicShore/UI/ArkPass",
+                Floats = new[] { "_Pass", "_Mode", "_Dir", "_Clock", "_Aspect", "_FromOn", "_ToOn", "_Style",
+                                 "_Width", "_Lens", "_Sheen", "_Crest", "_Split", "_Push", "_Drift", "_Dip", "_Caustics" },
+                Vectors = new[] { "_Origin" },
+                Textures = new[] { "_ToTex" },
+                Glsl = Tinted + @"
+uniform sampler2D _ToTex;
+uniform vec4 _Origin;
+uniform float _Pass, _Mode, _Dir, _Clock, _Aspect, _FromOn, _ToOn, _Style;
+uniform float _Width, _Lens, _Sheen, _Crest, _Split, _Push, _Drift, _Dip, _Caustics;
+const float ARK_PI = 3.14159265;
+vec3 arkFrom(vec2 uv){ return texture(_MainTex, clamp(uv, 0.0, 1.0)).rgb * _FromOn; }
+vec3 arkTo(vec2 uv){ return texture(_ToTex, clamp(uv, 0.0, 1.0)).rgb * _ToOn; }
+float arkLuma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+float arkCaustic(vec2 q, float t){
+  float v = sin(q.x * 3.1 + t) + sin(q.y * 3.7 - t * 1.3) + sin((q.x + q.y) * 2.3 + t * 0.7) + sin(length(q - 1.0) * 4.0 - t);
+  return pow(clamp(0.5 + 0.125 * v, 0.0, 1.0), 4.0);
+}
+vec3 arkHyperSeaPass(vec2 uv, float p, float t){
+  float s = _Dir >= 0.0 ? 1.0 : -1.0;
+  float x = s > 0.0 ? 1.0 - uv.x : uv.x;
+  float yc = uv.y * 2.0 - 1.0;
+  float bow = 0.14 * yc * yc;
+  float wob = 0.022 * sin(uv.y * 8.0 + t * 2.6) + 0.012 * sin(uv.y * 21.0 - t * 4.3);
+  float front = mix(-0.3, 1.3, p);
+  float d = x - (front - bow + wob);
+  float band = exp(-d * d / (_Width * _Width));
+  float edge = exp(-d * d / (0.035 * 0.035));
+  vec2 c = uv - 0.5;
+  vec2 uo = 0.5 + c / (1.0 + _Push * p) + vec2(s * _Drift * p, 0.0);
+  vec2 un = 0.5 + c / (1.0 + _Push * (1.0 - p)) - vec2(s * _Drift * (1.0 - p), 0.0);
+  float lens = -d * band * _Lens;
+  float rip = sin(d * 48.0 - t * 7.0 + uv.y * 6.0) * band;
+  vec2 off = vec2(s * (lens + rip * 0.006), rip * 0.004 + 0.012 * band * yc);
+  vec2 ds = vec2(s * (0.004 + 0.006 * abs(rip)) * band, 0.003 * rip) * _Split;
+  vec3 o = vec3(arkFrom(uo + off + ds).r, arkFrom(uo + off).g, arkFrom(uo + off - ds).b);
+  vec3 n = vec3(arkTo(un - off + ds).r, arkTo(un - off).g, arkTo(un - off - ds).b);
+  float m = smoothstep(-0.03, 0.03, d);
+  vec3 col = mix(n, o, m);
+  float lum = arkLuma(col);
+  col += (col * 0.8 + lum * 0.5) * band * _Sheen + (col + lum) * edge * _Crest;
+  float behind = (1.0 - m) * exp(min(d, 0.0) * 5.0);
+  col += col * arkCaustic(vec2(uv.x * _Aspect, uv.y) * 5.0, t * 1.4) * behind * _Caustics;
+  col *= 1.0 - _Dip * sin(ARK_PI * p);
+  return col;
+}
+vec3 arkRipple(vec2 uv, float p, float t){
+  vec2 o = _Origin.xy;
+  vec2 q = (uv - o) * vec2(_Aspect, 1.0);
+  float r = length(q);
+  vec2 dirv = r > 0.0 ? q / r : vec2(0.0);
+  float d = r - p * 2.2;
+  float band = exp(-d * d / (0.09 * 0.09));
+  float edge = exp(-d * d / (0.025 * 0.025));
+  float wave = sin(d * 55.0 - t * 8.0) * band;
+  float trail = sin(d * 26.0 - t * 5.0) * exp(min(d, 0.0) * 3.5) * (1.0 - p) * step(d, 0.0);
+  vec2 toUv = dirv / vec2(_Aspect, 1.0);
+  vec2 off = toUv * (-d * band * _Lens * 0.9 + wave * 0.012 + trail * 0.008);
+  vec2 ds = toUv * 0.006 * band * _Split;
+  vec3 a = vec3(arkFrom(uv + off + ds).r, arkFrom(uv + off).g, arkFrom(uv + off - ds).b);
+  vec2 un = o + (uv - o) / (1.0 + 0.08 * (1.0 - p));
+  vec3 n = vec3(arkTo(un + off + ds).r, arkTo(un + off).g, arkTo(un + off - ds).b);
+  float m = smoothstep(-0.02, 0.02, d);
+  vec3 col = mix(n, a, m);
+  float l = arkLuma(col);
+  col += (col * 0.7 + l * 0.5) * band * (_Sheen * 0.9) + (col + l) * edge * (_Crest * 0.9);
+  return col * (1.0 - _Dip * 0.8 * sin(ARK_PI * p));
+}
+vec3 arkCausticVeil(vec2 uv, float p, float t){
+  vec2 q = vec2(uv.x * _Aspect, uv.y) * 5.0;
+  float cpat = arkCaustic(q, t * 1.1);
+  float slow = 0.5 + 0.5 * sin(uv.x * 3.0 + uv.y * 2.0 + t * 0.6);
+  float v = 1.0 - (0.8 * sqrt(cpat) + 0.2 * slow);
+  float m = smoothstep(p * 1.2 - 0.12, p * 1.2, v);
+  const float e = 0.01;
+  vec2 g = vec2(arkCaustic(q + vec2(e, 0.0), t * 1.1) - cpat, arkCaustic(q + vec2(0.0, e), t * 1.1) - cpat) / e;
+  float k = sin(ARK_PI * p);
+  vec2 off = g * 0.0025 * k;
+  vec3 a = arkFrom(uv + off);
+  vec3 n = arkTo(uv - off * 1.5);
+  vec3 col = mix(n, a, m);
+  float h = (m - 0.5) * 3.0;
+  float rim = exp(-h * h);
+  float l = arkLuma(col);
+  col += (col + l * 0.6) * rim * (_Crest * 1.15) * k;
+  col += col * cpat * (_Caustics * 0.55) * k;
+  return col * (1.0 - _Dip * 0.7 * k);
+}
+vec4 uiShade(vec2 uv){
+  vec3 rgb;
+  if (_Mode < 0.5) rgb = arkFrom(uv);
+  else if (_Mode < 1.5) rgb = mix(arkFrom(uv), arkTo(uv), _Pass);
+  else if (_Style < 0.5) rgb = arkHyperSeaPass(uv, _Pass, _Clock);
+  else if (_Style < 1.5) rgb = arkRipple(uv, _Pass, _Clock);
+  else rgb = arkCausticVeil(uv, _Pass, _Clock);
+  return vec4(rgb, 1.0) * uiTint();
+}
+",
             },
 
             ["CosmicShore/UI/ElementRim"] = new Def
