@@ -251,3 +251,27 @@ items:
       a done decision named after the presser) instead of leaving the steward unable to close it.'
   src:
   - atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders
+- id: restore-a-species
+  name: Restore a species with the fixing artifact
+  area: game
+  is: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing
+    artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter
+    for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6,
+    which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form,
+    fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one lost species,
+    counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6,
+    Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour
+    now guarantees visits every body of a count.'
+  in: x
+  prop:
+    s: add
+    note: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one
+      fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting
+      shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md
+      section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count
+      and form, fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one
+      lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer
+      (section 6, Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift,
+      which the tour now guarantees visits every body of a count.'
+  src:
+  - 'Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)'
