@@ -52,6 +52,12 @@ Match 3 (Stoat with Grizzly and Rhino, Urchin on Gold): Jade won. Grizzly 45k, S
 super-shielded Jade prisms, source unclear. Only the Urchin grows existing prisms (`GunVesselTransformer`); the Grizzly
 does not, so these were likely the Stoat's own super stones (Mass 5 or omni crystal), which count about 12x their box
 in the books. Without the Urchin the Stoat scored 7k and 44k, never the 427k of match 1.
+Toybox follow-up (Caleb): the Stoat's black holes in a dense cell (Yggdra) leave very large shielded and super-shielded
+stones; in a sparse one (Garland) only slightly oversized ones. From `StoatSlingExecutor` / `StoatSlingConfig`: every 10
+rival or neutral prisms a hole swallows gives the Stoat a Mass petal (`prismsPerFeedLevel`), and each Mass petal makes
+the next stone 0.305x a trail prism bigger per side (1.5x at Mass 0, cap 5.6x). Dense space feeds Mass fast, so stones
+(and the hole's pull) climb quickly. Below Mass 5 a stone is shielded; from Mass 5 it is super-shielded and then
+shrunk to 40% (`superStoneScale`), which is why a super stone can be smaller than a shielded one.
 Questions for Garrett and Yash: should growing a team-mate's prism credit the grower, and should super-shielded
 prisms grow at all? Urchin top in both matches and Thresher bottom in both agree with the judge.
 
