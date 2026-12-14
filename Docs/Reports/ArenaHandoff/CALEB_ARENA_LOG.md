@@ -36,6 +36,20 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-14: Caleb's Brood Rush playtests in Unity (Medium, 3 teams of 3, Pick)
+
+Match 1: Jade won. Stoat (AI, Jade) 427k (423k VC), Grizzly 53k, Urchin (AI, Jade) 53k, Rhino (Caleb) 52k,
+TigerMoth 43k, Sparrow 43k, Thresher 25k, Honeyguide 23k, Orca 3k. Caleb saw MASSIVE super-shielded Jade prisms.
+Match 2 (Stoat and Urchin on different teams): Jade won. Urchin 37k, Sparrow 34k, Grizzly (Caleb) 23k, TigerMoth 14k,
+Orca 10k, Manta 9k, Stoat 7k, Rhino 7k, Thresher 2k.
+
+Finding (Caleb's idea, backed by the code, not yet seen frame by frame): the Urchin grows every prism of its own team
+it rides (URCHIN_TRAIL_RIDER.md: "your own grows" is the team's domain), and `StatsManager.PrismVolumeModified`
+credits growth to the prism's OWNER. Riding a team-mate Stoat's super-shielded stones balloons them and books all of
+it to the Stoat at the super-shield volume. Split apart, the Stoat fell to near last, as the judge had it (0.59).
+Questions for Garrett and Yash: should growing a team-mate's prism credit the grower, and should super-shielded
+prisms grow at all? Urchin top in both matches and Thresher bottom in both agree with the judge.
+
 ## 2026-12-14: Brood Rush and Broadside re-measured on the new Stoat
 
 Tables: [`ARENA_REMEASURE_2026-12-14.md`](ARENA_REMEASURE_2026-12-14.md) (ffc14444, 90 Brood Rush and 45 Broadside
