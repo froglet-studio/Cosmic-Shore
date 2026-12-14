@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-14 11:47:15",
+    "timestamp": "2026-12-14 14:26:00",
     "label": "",
-    "secondsSinceSceneLoad": 498.2752685546875,
-    "floraObjectsInScene": 15,
-    "faunaObjectsInScene": 13,
+    "secondsSinceSceneLoad": 498.34130859375,
+    "floraObjectsInScene": 21,
+    "faunaObjectsInScene": 14,
     "cells": [
         {
             "id": 0,
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 1028398.875,
-            "liveEnvironmentVolume": 1009732.4375,
-            "livePrismCount": 15097,
-            "floraPlantingEnabled": false,
+            "phase": "Calm",
+            "liveVolume": 1092585.25,
+            "liveEnvironmentVolume": 1073817.875,
+            "livePrismCount": 9648,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -33,21 +33,21 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Ruby",
+            "controllingDomain": "Jade",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 15,
-            "faunaLiveTotal": 13,
+            "floraLiveTotal": 21,
+            "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 3,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -63,11 +63,11 @@
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 3,
+                    "live": 7,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -85,10 +85,10 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 5,
+                    "live": 6,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
@@ -115,7 +115,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
-    ]
+    "notes": []
 }
