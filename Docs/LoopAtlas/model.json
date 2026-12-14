@@ -2957,12 +2957,18 @@
      "on": "x",
      "q": "The step \"Spawns and fauna shift with the phase\" names no shift a pilot can see. Round 14's twenty predator and prey pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round 14), wired to nothing in the game or the lab.",
      "fill": "Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt, so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel's path and the Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and their reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.",
+     "fill": "Seat the two reacting flocks in Mass-Space cells and let the phase set how hard they react (agility and burst reach rising from Calm to Frenzy), so a pilot reads the cell's mood from how the flocks scatter before any hunter arrives."
     }
    ],
    "src": [
     "Assets/_Scripts/Data/Enums/CellPhase.cs",
     "Assets/_Scripts/Controller/Environment/Cell.cs",
-    "Docs/Studios/FAUNA_LAB.md round 14"
+    "Docs/Studios/FAUNA_LAB.md round 14",
+    "Docs/MURMURATION_FAUNA.md"
    ]
   },
   {
@@ -11453,10 +11459,11 @@
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py."
+    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py. Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies, and the Swift has no Time, Mass or Space anatomy of its own."
    },
    "src": [
-    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14",
+    "Docs/MURMURATION_FAUNA.md (PRs"
    ]
   },
   {

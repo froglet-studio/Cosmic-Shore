@@ -71,9 +71,15 @@ items:
     note: 'The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40
       predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the
       three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks:
-      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.'
+      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.
+      Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass
+      Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant
+      Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them
+      (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies,
+      and the Swift has no Time, Mass or Space anatomy of its own.'
   src:
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
+  - Docs/MURMURATION_FAUNA.md (PRs #2912, #2913, #2914, 2026-12-13)
 - id: a-blind-spots-these-should-all-be-instrume-8zs6
   name: 'Blind spots: These should all be instrumented'
   area: app
