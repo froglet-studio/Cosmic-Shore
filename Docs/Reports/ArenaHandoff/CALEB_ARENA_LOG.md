@@ -36,6 +36,13 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-14: Brood Rush and Broadside re-measured on the new Stoat
+
+Tables: [`ARENA_REMEASURE_2026-12-14.md`](ARENA_REMEASURE_2026-12-14.md) (ffc14444, 90 Brood Rush and 45 Broadside
+matches). Brood Rush: 4 of 17 inside the bar, everything reshuffled by Garrett's 12-09 nucleus-only scoring (Grizzly
+2.08, Urchin 1.58, Thresher 0.36, Stoat 0.59). Broadside: the new Stoat scores 1.93, which pushes Meerkat, Orca and
+Grizzly under the bar. PR #2659 closed (same fix landed as fa66192e3). Nothing re-tuned.
+
 ## 2026-12-10: Broadside re-measured without the Thresher
 
 Table: [`BROADSIDE_REMEASURE_2026-12-10.md`](BROADSIDE_REMEASURE_2026-12-10.md). 45 matches, 4v4, rest start, the six
