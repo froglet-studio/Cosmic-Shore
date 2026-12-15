@@ -97,7 +97,7 @@ namespace CosmicShore.Editor
             bool anyLeft = false;
             foreach (var item in queue.Items)
             {
-                if (item.State != ReplayUploadState.Queued) continue;
+                if (item.State != ReplayUploadState.Queued || !item.Selected) continue;
                 anyLeft = true;
                 if (item.NextAttemptUtcTicks > now) continue;
                 lock (Running)

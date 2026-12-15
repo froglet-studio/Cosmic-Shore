@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using CosmicShore.Gameplay;
 using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 using UnityEditor;
@@ -13,7 +15,7 @@ namespace CosmicShore.Editor
     /// <summary>
     /// Renders an MP4 of each replay waiting for a video, outside the match it came from: enters Play mode, waits for
     /// the menu, watches the replay as the match ("replay watch &lt;file&gt;", Docs/REPLAYS.md) on the chase camera behind
-    /// the recorded pilot, and has Unity Recorder record the main camera from the replay's Go to its end at a constant
+    /// the recorded pilot, and has Unity Recorder record the camera the player looks through from the replay's Go to its end at a constant
     /// frame rate (game time follows the capture, so a slow frame never drops from the video). One thumbnail is grabbed
     /// a third of the way in. Then the next replay, then back to Edit mode, and the uploads go.
     ///
@@ -29,6 +31,8 @@ namespace CosmicShore.Editor
         const string KeyPhase = "ReplayUploader.Render.Phase";
         const string KeyFile = "ReplayUploader.Render.File";
         const string KeySince = "ReplayUploader.Render.Since";
+        const string KeyTotal = "ReplayUploader.Render.Total";
+        const string MainCameraTag = "MainCamera";
         const float BootTimeout = 120f;
         const float GoTimeout = 180f;
         const float SettleSeconds = 3f;
@@ -36,12 +40,54 @@ namespace CosmicShore.Editor
         static RecorderController _recorder;
         static double _thumbnailAt;
         static bool _thumbnailTaken;
+        static readonly Dictionary<Camera, string> _retagged = new();
+        static ReplayMatchDirector _director;
 
         /// <summary>True while a render session holds the editor (uploads wait for it).</summary>
         public static bool IsBusy => SessionState.GetBool(KeyBusy, false);
 
         /// <summary>The replay being rendered, by its recording's file name.</summary>
         public static string Current => SessionState.GetString(KeyFile, string.Empty);
+
+        /// <summary>Replays this session set out to render (the window's "N of M").</summary>
+        public static int SessionTotal => SessionState.GetInt(KeyTotal, 0);
+
+        /// <summary>Replays this session has finished, with or without a video.</summary>
+        public static int SessionDone =>
+            Math.Max(0, SessionTotal - ReplayUploadQueue.Instance.WaitingForVideo().Count);
+
+        /// <summary>What the render is doing now, for the window.</summary>
+        public static string PhaseText => State switch
+        {
+            Phase.Booting => "Starting the game",
+            Phase.WaitingForGo => "Loading the replay",
+            Phase.Recording => "Recording",
+            Phase.Leaving => "Back to the menu",
+            _ => string.Empty,
+        };
+
+        /// <summary>How far the replay being recorded is, 0 to 1 (0 before its Go).</summary>
+        public static float CurrentProgress
+        {
+            get
+            {
+                if (State != Phase.Recording || !ReplayMatch.IsPlaying) return 0f;
+                float duration = ReplayMatch.Recording?.Duration ?? 0f;
+                if (duration <= 0f) return 0f;
+                if (!_director) _director = UnityEngine.Object.FindAnyObjectByType<ReplayMatchDirector>();
+                return _director ? Mathf.Clamp01(_director.Position / duration) : 0f;
+            }
+        }
+
+        /// <summary>Seconds recorded and the replay's length, for the window.</summary>
+        public static (float position, float duration) CurrentTimes
+        {
+            get
+            {
+                float duration = ReplayMatch.Recording?.Duration ?? 0f;
+                return (CurrentProgress * duration, duration);
+            }
+        }
 
         static Phase State
         {
@@ -73,6 +119,7 @@ namespace CosmicShore.Editor
             if (IsBusy || EditorApplication.isPlayingOrWillChangePlaymode) return;
             if (ReplayUploadQueue.Instance.WaitingForVideo().Count == 0) return;
             SessionState.SetBool(KeyBusy, true);
+            SessionState.SetInt(KeyTotal, ReplayUploadQueue.Instance.WaitingForVideo().Count);
             State = Phase.Booting;
             ReplayUploadPump.Report("rendering replay videos (Play mode will start and stop by itself)");
             EditorApplication.EnterPlaymode();
@@ -162,6 +209,16 @@ namespace CosmicShore.Editor
 
         static void TickRecording()
         {
+            TagViewCamera();
+            if (_recorder != null && !_recorder.IsRecording())
+            {
+                // The recorder stopped by itself (it logs why): no video from this replay. The match plays out
+                // and returns to the menu by itself; the next replay starts from there.
+                StopRecorder();
+                FinishCurrent(success: false, note: "Render failed: the recorder stopped (see the Console)");
+                State = Phase.Leaving;
+                return;
+            }
             if (!_thumbnailTaken && EditorApplication.timeSinceStartup >= _thumbnailAt) TakeThumbnail();
             float limit = (ReplayMatch.Recording?.Duration ?? 600f) * 3f + 120f;
             if (ReplayMatch.IsPlaying && Elapsed < limit) return;
@@ -179,7 +236,7 @@ namespace CosmicShore.Editor
 
         static string RecordingPathForCurrent()
         {
-            foreach (var item in ReplayUploadQueue.Instance.WaitingForVideo())
+            foreach (var item in ReplayUploadQueue.Instance.WaitingForVideo(tickedOnly: false))
                 if (Path.GetFileName(item.RecordingPath) == Current) return item.RecordingPath;
             return string.Empty;
         }
@@ -208,6 +265,8 @@ namespace CosmicShore.Editor
             movie.CaptureAudio = false;
             movie.ImageInputSettings = new CameraInputSettings
             {
+                // MainCamera, resolved every frame, with the camera the player looks through tagged as it
+                // (TagViewCamera): in a match the gameplay rig carries no tag and Camera.main is null.
                 Source = ImageSource.MainCamera,
                 OutputWidth = settings.VideoWidth,
                 OutputHeight = settings.VideoHeight,
@@ -220,6 +279,8 @@ namespace CosmicShore.Editor
             controllerSettings.FrameRate = settings.FrameRate;
             controllerSettings.CapFrameRate = true;
 
+            TagViewCamera();
+            _director = null;
             _recorder = new RecorderController(controllerSettings);
             _recorder.PrepareRecording();
             _recorder.StartRecording();
@@ -233,12 +294,40 @@ namespace CosmicShore.Editor
             if (_recorder == null) return;
             if (_recorder.IsRecording()) _recorder.StopRecording();
             _recorder = null;
+            RestoreCameraTags();
+        }
+
+        /// <summary>
+        /// Makes the camera the player looks through (<see cref="CameraManager.ViewCamera"/>: the chase rig the replay
+        /// drives) the one <c>Camera.main</c> answers, for the recorder. Every other enabled MainCamera-tagged camera is
+        /// untagged meanwhile. Only while a render records; <see cref="RestoreCameraTags"/> puts every tag back.
+        /// </summary>
+        static void TagViewCamera()
+        {
+            var view = CameraManager.ViewCamera;
+            if (!view) return;
+            if (!view.CompareTag(MainCameraTag)) Retag(view, MainCameraTag);
+            foreach (var camera in Camera.allCameras)
+                if (camera != view && camera.CompareTag(MainCameraTag)) Retag(camera, "Untagged");
+        }
+
+        static void Retag(Camera camera, string tag)
+        {
+            if (!_retagged.ContainsKey(camera)) _retagged[camera] = camera.tag;
+            camera.tag = tag;
+        }
+
+        static void RestoreCameraTags()
+        {
+            foreach (var pair in _retagged)
+                if (pair.Key) pair.Key.tag = pair.Value;
+            _retagged.Clear();
         }
 
         static void TakeThumbnail()
         {
             _thumbnailTaken = true;
-            var camera = Camera.main;
+            var camera = CameraManager.ViewCamera;
             string path = ThumbnailPathFor(RecordingPathForCurrent());
             if (!camera || string.IsNullOrEmpty(path)) return;
             const int width = 1280, height = 720;
@@ -314,6 +403,7 @@ namespace CosmicShore.Editor
         {
             SessionState.SetBool(KeyBusy, false);
             SessionState.SetInt(KeyPhase, (int)Phase.Idle);
+            SessionState.SetInt(KeyTotal, 0);
             SessionState.SetString(KeyFile, string.Empty);
             ReplayUploadQueue.Instance.SaveIfDirty();
             if (exitPlayMode && EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
