@@ -1,54 +1,89 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-14 22:19 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-15 22:23 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
 **6 new flight(s)** since the last learn.
 
-## BroodRush
+## Breakwater
 
-New flights: Grizzly 1, Meerkat 1, Rhino 2, Thresher 1.
+New flights: Sparrow 1.
 
-- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/RhinoAIBoostPolicy_BroodRush.asset, Assets/Resources/AIBoostPolicies/DolphinAIBoostPolicy_BroodRush.asset, Assets/Resources/AIBoostPolicies/MantaSoarAITuning_BroodRush.asset.
+- `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
-
-- **Grizzly: measured, not written** - its AI bombs through GrizzlyTriggerBombConfigSO's autopilot fields, which do not load per mode, and jtgjones's grizzly-v3 is reworking the bomb triggers (15 unmerged commits): learn it once that lands.
-- **Meerkat: measured, not written** - its boost policy StoatAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Dolphin | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
-| Dolphin | I2 | 9 | 0 | - | 1 of 3 | 2026-11-23 13:14 |
-| Grizzly | I2 | 1 | 0 | - | 0 of 1 | 2026-12-14 12:17 |
-| Manta | I1 | 3 | 0 | - | 1 of 1 | 2026-11-02 16:18 |
-| Manta | I2 | 3 | 0 | - | 1 of 3 | 2026-11-30 15:13 |
-| Meerkat | I2 | 1 | 0 | - | 1 of 1 | 2026-12-14 00:09 |
-| Rhino | I1 | 1 | 0 | - | 1 of 1 | 2026-11-02 16:21 |
-| Rhino | I2 | 2 | 0 | - | 1 of 2 | 2026-12-14 11:17 |
-| Sparrow | I2 | 2 | 0 | - | 1 of 2 | 2026-11-14 21:35 |
-| Squirrel | I1 | 2 | 0 | - | 2 of 2 | 2026-11-21 06:19 |
-| Swordfish | I2 | 5 | 0 | - | 0 of 2 | 2026-11-19 20:17 |
-| Thresher | I2 | 1 | 0 | - | 0 of 1 | 2026-12-14 12:38 |
+| Sparrow | I1 | 9 | 5 | 73 s | 1 of 3 | 2026-12-03 02:35 |
+| Sparrow | I2 | 3 | 1 | 80 s | 2 of 2 | 2026-12-12 05:05 |
+| Sparrow | I3 | 4 | 3 | 128 s | 3 of 4 | 2026-11-20 16:00 |
+| Sparrow | I4 | 7 | 4 | 89 s | 2 of 5 | 2026-11-25 02:20 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+sparrow       43     22    9.7   106       8%     7%    7/43   0: 39, 1: 23, 5: 18, 10: 14
 ```
 
-## Trawl
+## BrittleStarTime
 
-New flights: Jacks 1.
+New flights: BrittleStar 1.
 
-- **Jacks: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy RhinoAIBoostPolicy).
+- **BrittleStar: measured, not written** - no measure for BrittleStarSpeedModeAIPolicySO yet (its policy BrittleStarAIBoostPolicy).
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Jacks | I1 | 3 | 0 | - | - | 2026-11-22 20:08 |
-| Jacks | I4 | 1 | 0 | - | 1 of 1 | 2026-12-14 00:07 |
+| BrittleStar | I1 | 1 | 1 | 175 s | 1 of 1 | 2026-11-02 23:14 |
+| BrittleStar | I2 | 1 | 1 | 79 s | 1 of 1 | 2026-12-10 01:21 |
+| BrittleStar | I4 | 1 | 1 | 135 s | 1 of 1 | 2026-11-02 23:17 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+brittlestar     4     14    8.7    39       1%     3%    0/4    0: 3, 1: 3, 3: 2, 4: 2
+```
+
+## Redline
+
+New flights: Manta 2.
+
+- `learn_drives_from_flights --write`: OK. nothing.
+- `learn_drives_from_flights --check`: OK. check: OK
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Manta | I1 | 4 | 2 | 78 s | 3 of 4 | 2026-12-04 06:31 |
+| Manta | I2 | 1 | 0 | - | 0 of 1 | 2026-12-11 15:32 |
+| Manta | I3 | 1 | 0 | - | 1 of 1 | 2026-12-10 01:18 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+manta         20     54   29.7   432       0%     1%    4/20   0: 4, 1: 3, 2: 1
+```
+
+## Scurry
+
+New flights: Squirrel 2.
+
+- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset.
+- `learn_drives_from_flights --check`: OK. check: OK
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Squirrel | I1 | 11 | 0 | - | - | 2026-12-04 14:49 |
+| Squirrel | I2 | 2 | 0 | - | - | 2026-11-21 01:29 |
+| Squirrel | I4 | 2 | 0 | - | 2 of 2 | 2026-12-10 01:15 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
@@ -58,22 +93,28 @@ hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (ind
 
 ## Files the learners changed
 
-- The learner wrote `DolphinAIBoostPolicy_BroodRush` (`stickBand` 0.291 -> 0.909, `engageRunwaySeconds` 1.795 -> 0.659,
-  `alignDegrees` 90 -> 87.24, `spendAtCharge01` 0.92 -> 0.96), a first `RhinoAIBoostPolicy_BroodRush` and a first
-  `MantaSoarAITuning_BroodRush` (`BoostStickBand` 0.025). **All three dropped by the sweep**: Brood Rush is held (see
-  Waiting on). Nothing under `Assets/Resources/AIBoostPolicies` changed.
+- `Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset`
+- `Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset.meta`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Breakwater.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Redline.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Scurry.md`
 
-## What the sweep judged (2026-12-14)
+## What the sweep judged (2026-12-15)
 
-6 new flights: Brood Rush 5 (Grizzly 1, Meerkat 1, Rhino 2, Thresher 1, all I2) and Trawl 1 (Jacks I4).
-- **Brood Rush:** not written. It is still an arena game the learner writes into, with no decision on `HOLD`, so the
-  Dolphin numbers (the same ones dropped on 2026-11-25 and 2026-12-01), the Manta's 0.025 Soar band (the band its AI
-  cannot fly) and a first Rhino variant were all dropped. No rival rows were recorded in Brood Rush, so the AI could
-  not be judged from samples; from the result table the AI side won 3 of the 5 new matches (Grizzly, Thresher and one
-  Rhino), which is no longer the "AI seats took 0 broods" picture of 2026-11-23.
-- **Grizzly and Meerkat (Brood Rush), Jacks (Trawl):** report only, as before (bomb-trigger rework, borrowed Stoat
-  policy, no `RampBoostAIPolicySO` measure). The person won the Trawl I4 match.
-- `promote_trained_drives.py --check`: OK.
+6 new flights: Breakwater 1 (Sparrow I2, belac), Redline 2 (Manta), Scurry 2 (Squirrel I4, shombith), Brittle Star
+Time 1 (report only).
+- **Scurry (kept, first variant):** `SquirrelAIBoostPolicy_Scurry` is the Squirrel's first Scurry variant, learned
+  now that the two I4 races of 2026-12-10 (both won by the person) give 9 boost ring moments (6 needed). Checked
+  against how the mode's AI aims: `ScurryController` does not steer the AI (no `SetExternalTargetProvider`), so the
+  Squirrel's `AIPilot` aims at the nearest crystal, the same target the learner measures `SkimRingAIPolicySO`'s ring
+  gate against. Only the ring gate moved: `ringStickBand` 0.15 -> 0.862 and `ringAlignDegrees` 2.5 -> 10 (the field's
+  maximum; the person laid rings a median 73 deg off the crystal, so the AI lays more rings but still only when it
+  faces its crystal). The AI cannot be judged yet: Scurry records no rival rows (the 2026-12-04 item).
+- **Breakwater:** the asset did not change (`--write`: nothing); Breakwater's Sparrow I2 now has a race a person
+  finished (80 s), which closes the 2026-12-12 wait. Rivals across all races: 7 of 43 finished, most stalls at ring 0.
+- **Redline:** nothing written. Manta rivals 4 of 20 finished at 29.7 rings/min with almost no circling or stalls.
+- **Brittle Star Time:** report only (no `BrittleStarSpeedModeAIPolicySO` measure); Flatline item in To build.
+- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK for every mode.
 
 ## Waiting on
 
@@ -134,7 +175,11 @@ hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (ind
   there counts 0 finished while the learner counts 9 of 10: check both in the same recorder fix.
 - **2026-12-11:** Corona's Manta AI left 13 blooms when the person won in 139 s (second match that the AI does not
   finish); Corona joins the no-rival-rows item and the "finished" mismatch item with Friction.
-- **2026-12-12:** Breakwater's Sparrow I2 still has no race a person finished (2 races), so its I2 drive waits on one; Skim Race's rival ring progress still reads 0 of 80, though the result table now shows an AI winning.
 - **2026-12-13:** only Stoat races (7, Slingshot I1-I4); nothing new to wait on.
 - **2026-12-14:** Brood Rush joins the no-rival-rows item (5 races, no rival samples); Trawl adds 1 Jacks race to the
   `RampBoostAIPolicySO` item (Trawl 4 now); the Brood Rush "0 broods" item now reads AI wins in 3 of 5 new matches.
+- **2026-12-12 (closed 2026-12-15):** Breakwater's Sparrow I2 now has a finished race (belac, 80 s).
+- **2026-12-15:** Scurry's first Squirrel variant was written from person-won I4 races; judge it once Scurry records
+  rival rows (the no-rival-rows item) and races are flown on a build with it. Scurry's person table still counts 0
+  finished while the learner counts 7 of 15: same "finished" mismatch as Friction and Corona. Brittle Star Time adds
+  1 race to the Brittle Star measure in To build.
