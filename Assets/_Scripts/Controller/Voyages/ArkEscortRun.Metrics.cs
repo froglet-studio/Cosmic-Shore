@@ -121,6 +121,7 @@ namespace CosmicShore.Gameplay
         void PrepareCellMetrics(Cell cell, int leg)
         {
             cell.ArmourIsFood = _escort.PlatesAreFood;
+            if (_escort.ShowNucleusHolder) cell.ShowControl(true, _escort.NucleusEaseSeconds);
             PrepareChaos(cell);
             if (leg >= 0 && leg < _cellOfLeg.Length) _cellOfLeg[leg] = cell;
 
@@ -355,6 +356,7 @@ namespace CosmicShore.Gameplay
                 if (cell)
                 {
                     cell.ArmourIsFood = false;
+                    cell.ShowControl(false);
                     // The tuning stays on a cell its creatures still read; only the scales go back for the next run.
                     cell.RuntimeFaunaFloorScale = 1f;
                     cell.RuntimeFaunaCapScale = 1f;
@@ -428,6 +430,7 @@ namespace CosmicShore.Gameplay
                 cell.ArmourIsFood = false;
                 cell.SetModeControlOverride(squad);
                 int turned = before - HostileCount(cell, squad);   // a creature that refuses a re-colour stays hostile
+                cell.FlareNucleus(_escort.PacifyFlareSeconds, _escort.PacifyFlareGain);   // the turn, on screen
 
                 r.Pacified = true;
                 r.PacifiedAt = Time.time;

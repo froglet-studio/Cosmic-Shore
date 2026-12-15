@@ -86,8 +86,34 @@ namespace CosmicShore.Gameplay
         void EnsureNucleusControlTint()
         {
             if (_nucleusControlTint || !nucleus) return;
-            if (!ModeRules || !ModeRules.ShowControlAndFrenzy) return;
+            if (!ShowsControl && (!ModeRules || !ModeRules.ShowControlAndFrenzy)) return;
             _nucleusControlTint = NucleusControlTint.For(this);
+        }
+
+        /// <summary>
+        /// A mode that runs without a rule set can still ask this ONE cell's nucleus to wear its holder's colour (the Ark
+        /// escort's worlds, so a hostile world reads as the enemy's and the turn to the squad shows on screen). Seconds is
+        /// the ease between colours. Pass false to hand the nucleus back to its authored colours.
+        /// </summary>
+        public void ShowControl(bool show, float easeSeconds = 1.5f)
+        {
+            ShowsControl = show;
+            ShowControlEaseSeconds = Mathf.Max(0.01f, easeSeconds);
+            if (show) EnsureNucleusControlTint();
+        }
+
+        /// <summary>True while a mode asked this cell's nucleus to show who holds it (<see cref="ShowControl"/>).</summary>
+        public bool ShowsControl { get; private set; }
+
+        /// <summary>The ease between holder colours while <see cref="ShowsControl"/> (a rule set's own ease wins).</summary>
+        public float ShowControlEaseSeconds { get; private set; } = 1.5f;
+
+        /// <summary>Flare the nucleus (a claim won): it glows <paramref name="gain"/> times brighter and settles over
+        /// <paramref name="seconds"/>. Nothing when the nucleus does not show its holder.</summary>
+        public void FlareNucleus(float seconds, float gain)
+        {
+            EnsureNucleusControlTint();
+            if (_nucleusControlTint) _nucleusControlTint.Flare(seconds, gain);
         }
 
         /// <summary>The worn colour set (the theme's), or null in a tooling scene with no theme.</summary>

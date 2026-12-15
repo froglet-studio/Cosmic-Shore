@@ -65,6 +65,13 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Ark escort: a squad with no Squirrel takes worlds; the nucleus shows who holds it and flares on the turn (`claude/project-thread-l245ht`, 2026-12-15, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] `-arkEscortSim "1:Sparrow,Rhino,Manta"` at d4: the last seat leaves for a hostile world's nucleus when fewer than 2 creatures threaten the Ark, weaves through it, comes back when they rise; the report shows `Pacified` on at least one hostile leg (none turned in the E020 shoot).
+- [ ] With a Squirrel in the squad nothing changes: the Squirrel cultivates, no other seat leaves (ClaimSeat returns -1).
+- [ ] Each escort world's nucleus wears its holder's colour from the worn colour set (a hostile world's in the enemy's), eases to the squad's as the claim grows, and flares about three times brighter for 3 s when the world turns; at the run's end the nuclei go back to their authored colours.
+- [ ] A voyage that sets its own wingmate errands (VoyageRun) still flies its own duties: OfferClaim skips a pilot whose Errand is set.
+
 ### 🔴 Shapeshifters: 24 Large, Giant and Kaiju forms; swarms converge then merge by subset; colonies grow, split, bud and leave; omni hearts (`claude/multi-element-large-forms`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), SOLVER HELD BY HARNESS BARS B18-B19, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** 17 new colonies (Big nautilus, sailfish, lionfish, mantis shrimp, horseshoe crab, seadragon; Giant
