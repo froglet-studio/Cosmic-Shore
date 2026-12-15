@@ -233,7 +233,11 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] bool stoneEnabled = true;
         [Tooltip("A hole that fed on fewer prisms than this leaves nothing, so empty swings leave no litter.")]
         [SerializeField, Range(0, 50)] int stoneMinSwallowed = 3;
-        [Tooltip("The stone's size at Mass 0, x the hull's trail prism (VesselPrismController.TrailBaseScale).")]
+        [Tooltip("The stone's base size, before the Mass rule below multiplies it. 20 x 0.75 x 5.5 is the Stoat's old " +
+                 "two-rail trail slab, which the stone was sized from until the Stoat laid one trail (Caleb, 2026-12-14); " +
+                 "kept so the stones did not change size with the trail.")]
+        [SerializeField] Vector3 stoneBaseScale = new(20f, 0.75f, 5.5f);
+        [Tooltip("The stone's size at Mass 0, x the stone's base size.")]
         [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1.5f;
         [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
         [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.5f;
@@ -428,6 +432,7 @@ namespace CosmicShore.ScriptableObjects
         public float StoneScalePerPetal => stoneScalePerPetal;
         public float StoneScaleMin => stoneScaleMin;
         public float StoneScaleMax => stoneScaleMax;
+        public Vector3 StoneBaseScale => stoneBaseScale;
         public float SuperStoneScale => Mathf.Clamp(superStoneScale, 0.1f, 2f);
         public float StoneLifetime => Mathf.Max(0f, stoneLifetime);
 
