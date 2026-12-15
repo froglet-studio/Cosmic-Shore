@@ -16,7 +16,8 @@ now a weapon: rush through a wall. (2026-11-16, the weakest-abilities pass: the 
 - Cost = `EnergyCost`, flat. Single Energy pool (same resource the cannon charges from —
   rushing trades firepower for position).
 - **Time is the refill**: `refillSeconds` (ElementalFloat, 6 s at rest -> 2.5 s at Time 10, never under 1),
-  read per charge. With the bank empty the Time card's veil counts the next charge back; every ram flashes the card.
+  read per charge. Time also owns Dig In's refill since 2026-12-11 (`GrizzlyDigInActionSO.dugInFill`, x2 -> x5 while
+  planted; GRIZZLY_DIG_IN.md), so Time is the Grizzly's whole energy tempo. With the bank empty the Time card's veil counts the next charge back; every ram flashes the card.
 - The ram sweeps (`ramTickSeconds`, 0.05 s) run on the vessel's authority only, so a prism breaks once.
 - Charges: executor-instance state (`MaxCharges`, refill one per
   `ChargeRefillSeconds`) — NEVER stored on the shared SO asset. HUD pips via

@@ -430,6 +430,11 @@ counts (All), and each build kind has its ladder too.
   the furthest step, matches with no level), the first day any pair reached each step, and per game a table of the
   pairs that reached each step, how many stand on it as their highest, and the first day.
 - Tests: `test_analytics_pairs.py`.
+- **The game shows it** (2026-12-11, Loop Atlas arc.social hole 4): after a won coop match the scoreboard names the
+  pair's rung on that card ("You two beat Easy. Next: Medium.", `ScoreboardCoopRung`). Same rule in C#
+  (`Assets/_Scripts/Data/Retention/CoopPairLadder.cs`), the same `ai_difficulty` reader (`OpponentAiLevel`), kept on
+  the device per pair (a hash of the two ids) and card in PlayerPrefs; nothing is posted. Change the rule here and
+  there together.
 
 ## Sign-ins, and the browser Toybox's data (2026-12-02)
 
@@ -482,6 +487,39 @@ Froglet's browser tabletop game (`froglet-studio/TumultTTG`); its web version se
 
 This replaced the plan of 2026-11-20 to run Tumult as a second instance of the server beside this one (its own service,
 port, keys and address): that instance was never set up, so its address never answered and no Tumult data was kept.
+
+## The website's traffic sources (Shombith, 2026-12-15)
+
+Asked for: "from where the traffic came from is it linkedin, tiktok, google and provide us with an analytics in the
+analytics console ... and the atlas too. We need to get all the data of the website in an authentic way."
+
+**The sender.** froglet.games (froglet-studio/Cosmic-Shore-landing-page) has its own counter, `js/traffic.js`, and is a
+third "game" here, `website` (`GAMES`, on by default in `games`): its own store, its event list and public key read
+nightly from that repository's `_analytics/` on `main`. Four events: `site_visit_started` (the first page of a visit,
+with its UTM tags, the referring host, which ad click id was present, which app's built-in browser it is),
+`page_viewed`, `page_engaged` (10 s in view, a quarter scrolled, or a click) and `link_clicked` (a store, the Toybox,
+Windrift, Discord, another site).
+
+**Authentic, by rules a reader can check** (`analytics_traffic.py`):
+- **Bots.** The page sends nothing from a browser that says it is automated (`navigator.webdriver`), a crawler or link
+  preview user agent, or a prerender nobody opened. Here, a visitor-day past 200 page views is set aside as scripted
+  and the page shows how many.
+- **Consent.** Nothing with Global Privacy Control, Do Not Track or after Reject. Before Accept the id lasts one visit
+  (sessionStorage); after Accept a random id is kept so a returning visitor counts once.
+- **Three numbers, never one.** Visits, engaged visits and unique visitors (counted per window here, never written
+  with an id to `aggregates.db`).
+- **Source, first rule that applies:** UTM tags; an ad click id (gclid, msclkid, ttclid, li_fat_id, twclid; fbclid is
+  Organic social); the referring host (search engines, social networks, mail, else Referral; froglet.games is not a
+  source); the in-app browser (LinkedIn and TikTok's apps often send no referrer); else Direct. The raw fields stay in
+  `events.db`, so a rule change re-counts every visit at the next rebuild.
+
+**Where to read it.** The console's game switch shows **froglet.games**; its **Traffic** page (`console/traffic.js`,
+`GET /v1/traffic?game=website&build&days&device`) has visits per day by channel, channels, sources, campaigns,
+landing pages, pages, countries, devices and clicks out by source. The Froglet Atlas's `data` view shows the same
+channels and sources as **Website traffic** (`fetch_analytics.py` writes `website.traffic` into its snapshot).
+
+**On the VM.** If `config.json` sets `games`, add `"website"` to it. The website's files must be on
+the landing page's `main` before the server can open it (it says "waiting" until then).
 
 ## Backups and restore
 
@@ -602,6 +640,20 @@ FROGLET_ANALYTICS_CONFIG=/tmp/fa.json python3 Tools/Analytics/server/analytics_s
 - `build_kind` stamped by the client (would split development builds from release; today they count as release).
 - Dashboard email: a dashboard's schedule ("mondays 09:00") is stored only; sending it was left out (Shombith,
   2026-11-07: "Leave emails").
+
+## Froglet Atlas reads it (Shombith, 2026-12-13)
+
+The reading moves into Froglet Atlas (Instrumentation map, and its Live test place); ingest stays here. The atlas's
+Worker holds a read key named `atlas` (`key read atlas`, saved as the GitHub `atlas` secret
+`ATLAS_ANALYTICS_READ_KEY`; froglet-tools `atlas/web/PORT.md`) and forwards only the read pages, never `/v1/people`,
+`/v1/person`, `/v1/segments`, `/v1/schema` or SQL. Two pages are made for it (`analytics_instrumentation.py`):
+
+| Route | What |
+|---|---|
+| `GET /v1/instrumentation` | every event of the game's list: status (`current`: the newest version of some build sent it; `recent`: seen in 30 days, not by a newest version; `earlier`; `never`), last seen, first day, each build with its versions, each device; `current` names the newest version per build (the one that first appeared most recently) |
+| `GET /v1/live[?minutes=1-180&build=&version=&device=&who=&limit=]` | the events received in the last minutes, newest first: build, version, device, `ai_test`, a `who` tag (sha256 of the UTC day and the id, 8 letters: the same all day, not reversible), and which of the event's parameters arrived. Values only for numbers, true/false and the categories in `CATEGORIES` (mode, vessel, element ...); ids and other text show only `true` |
+
+Neither carries a player id. The VM's console stays until the atlas covers its pages; then it is retired (Shombith).
 
 ## Funnels and Release compare (Rev 66 A, Shombith 2026-11-17)
 

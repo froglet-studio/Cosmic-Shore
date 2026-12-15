@@ -451,7 +451,7 @@ def do_import(page_path: Path, model_dir: Path = MODEL_DIR, template: Path = TEM
 # ------------------------------------------------------------------------------------- the lifecycle: what moves where
 
 # The three layers are three kinds of work (Garrett, 2026-11-19): changing Proposed is brainstorming, changing Planned
-# is planning, changing Now is development. An idea graduates Proposed -> Planned -> Now; reaching Now opens a build
+# is planning, changing Current (data key `now`) is development. An idea graduates Proposed -> Planned -> Current; reaching Current opens a build
 # order, and the build order closes when the game has it. Every move is one line in ledger.jsonl and shows on BOARD.md.
 LEDGER = ROOT / "ledger.jsonl"
 BOARD = ROOT / "BOARD.md"
@@ -493,8 +493,10 @@ def _find_loop(loop_id: str, model_dir: Path = MODEL_DIR):
 
 
 def new_item(item_id: str, area: str, name: str, note: str, by: str, src: str | None = None, is_: str | None = None,
-             ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
-    """Brainstorm a new piece of product work in any area: an item on the Proposed layer only."""
+             ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER, on: str | None = None,
+             frm: str | None = None) -> str:
+    """Brainstorm a new piece of product work in any area: an item on the Proposed layer only. `on` is the atlas id
+    it was sparked from (any card); `frm` the item it branches, so the Ideas view grows it inside that idea."""
     if not (area and name and note):
         raise AtlasError("idea needs --area, --name and --note")
     if not re.fullmatch(r"[a-z][a-z0-9_.-]*", item_id):
@@ -509,8 +511,13 @@ def new_item(item_id: str, area: str, name: str, note: str, by: str, src: str | 
     data = _load_yaml(path)
     if area not in {a["id"] for a in data["areas"]}:
         raise AtlasError(f"no area '{area}'; areas: {', '.join(a['id'] for a in data['areas'])}")
-    data["items"].append({"id": item_id, "name": name, "area": area, "is": is_ or note, "in": "x",
-                          "prop": {"s": "add", "note": note}, "src": [src or f"{by}, {_today()}"]})
+    item = {"id": item_id, "name": name, "area": area, "is": is_ or note, "in": "x",
+            "prop": {"s": "add", "note": note}, "src": [src or f"{by}, {_today()}"]}
+    if on and isinstance(on, str) and len(on) < 300:
+        item["on"] = on.strip()
+    if frm and isinstance(frm, str) and frm in {i["id"] for i in data["items"]}:
+        item["from"] = frm
+    data["items"].append(item)
     _rewrite(path, data)
     _log({k: v for k, v in {"verb": "idea", "target": item_id, "by": by, "text": f"{name}: {note}", "ref": ref}.items()
           if v is not None}, ledger)
@@ -556,6 +563,8 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         return _move_proposal(verb, target, by, note, branch, why, model_dir, ledger, ref)
     if target.startswith("rw-"):
         return _move_rework(verb, target, by, note, branch, why, status, model_dir, ledger, ref)
+    if target.startswith("fl-"):
+        return _move_flow(verb, target, by, note, model_dir, ledger, ref)
     path, data, n = _find_loop(target, model_dir)
     entry = {"verb": verb, "target": target, "by": by, "ref": ref}
 
@@ -584,7 +593,7 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         n["plan"] = {"s": "decided", "note": text}
         _add_layer(n, "p")
         entry["text"] = text
-    elif verb == "develop":  # graduate to Now: open a build order
+    elif verb == "develop":  # enact: graduate to Current by opening a build order
         if "build" in n:
             raise AtlasError(f"'{target}' already has a build order ({n['build']['s']})")
         text = note or n.get("plan", {}).get("note") or n.get("prop", {}).get("note")
@@ -600,7 +609,7 @@ def move(verb: str, target: str, by: str, note: str | None = None, hole: int | N
         if branch:
             b["branch"] = branch
         entry["branch"] = branch
-    elif verb == "done":  # the game has it: Now is rewritten, the build order closes
+    elif verb == "done":  # the game has it: Current is rewritten, the build order closes
         b = n.pop("build", None)
         if not b:
             raise AtlasError(f"'{target}' has no build order to close")
@@ -676,7 +685,53 @@ def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: st
     return f"propose {r['id']} ({vessel}): {r['title']}"
 
 
-DECISION_STEPS = ("idea", "rework", "propose", "plan", "develop", "drop")
+def _fc():
+    """The flow charts module (Tools/Build/froglet_atlas/flows.py), loaded when a flow chart step needs it."""
+    from froglet_atlas import flows  # noqa: PLC0415
+    return flows
+
+
+def _flows_root(model_dir: Path) -> Path:
+    return model_dir.parent / "flows"
+
+
+def propose_flow(slug: str, ops: list, by: str, name: str = "", note: str = "", new: str = "", std: dict | None = None,
+                 ref: str | None = None, model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> str:
+    """File an edit of a flow chart (Docs/LoopAtlas/flows/) on the Proposed layer: flows/changes/<id>.json."""
+    try:
+        path, ch = _fc().propose(slug, ops, by, name=name, note=note, ref=ref, new=new, std=std,
+                                       root=_flows_root(model_dir))
+    except _fc().FlowError as e:
+        raise AtlasError(str(e)) from e
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(ch, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _log({k: v for k, v in {"verb": "propose", "target": ch["id"], "by": by, "text": f"flow chart {slug}: {ch['name']}",
+                             "ref": ref}.items() if v is not None}, ledger)
+    return f"propose {ch['id']} (flow chart {slug}): {ch['name']}"
+
+
+def _move_flow(verb, cid, by, note, model_dir, ledger, ref=None) -> str:
+    try:
+        writes, msg = _fc().move(verb, cid, by, note=note, root=_flows_root(model_dir))
+    except _fc().FlowError as e:
+        raise AtlasError(str(e)) from e
+    for path, text in writes:
+        path.write_text(text, encoding="utf-8")
+    _log({k: v for k, v in {"verb": verb, "target": cid, "by": by, "text": msg, "ref": ref}.items() if v is not None},
+         ledger)
+    return msg
+
+
+DECISION_STEPS = ("idea", "rework", "flow", "propose", "plan", "develop", "drop")
+MODEL_OWNER = "Garrett"  # owns the loop model (strategy doc, 2026-11-19); may decide in every area
+OWNED_STEPS = ("plan", "develop", "drop")  # graduation in an area with an owner waits for that owner
+
+
+def area_owner(model: dict, target: str) -> str:
+    """The owner of the area an item sits in, or "" (no item, or the area names nobody)."""
+    item = next((i for i in model.get("items", []) if i["id"] == target), None)
+    area = next((a for a in model.get("areas", []) if item and a["id"] == item.get("area")), None)
+    return (area or {}).get("owner", "")
 
 
 def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: Path = LEDGER) -> list[dict]:
@@ -704,9 +759,14 @@ def apply_decisions(decisions: list[dict], model_dir: Path = MODEL_DIR, ledger: 
             if step == "rework":
                 msg = propose_rework(d["vessel"], d.get("changes") or {}, by, title=d.get("name", ""),
                                      why=d.get("note", ""), ref=did, model_dir=model_dir, ledger=ledger)
+            elif step == "flow":
+                msg = propose_flow(d["flow"], d.get("ops") or [], by, name=d.get("name", ""), note=d.get("note", ""),
+                                   new=d.get("new", ""), std=d.get("std") or None, ref=did, model_dir=model_dir,
+                                   ledger=ledger)
             elif step == "idea":
                 msg = new_item(d["target"], d.get("area", ""), d.get("name", ""), d.get("note", ""), by,
-                               src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger)
+                               src=f"map idea, {by}, {_today()}", ref=did, model_dir=model_dir, ledger=ledger,
+                               on=d.get("on"), frm=d.get("from"))
             else:
                 msg = move(step, d["target"], by, note=d.get("note") or None, hole=d.get("hole"), why=d.get("why"),
                            model_dir=model_dir, ledger=ledger, ref=did)
@@ -726,41 +786,128 @@ def _db_docs(folder: Path, collection: str) -> dict:
     return out
 
 
-def gather(folder: Path, names: dict, model: dict, ledger: list[dict]) -> tuple[list[dict], list[str]]:
+def _access() -> dict:
+    """The atlas's roles and roster (Docs/LoopAtlas/model/access.yaml, ACCESS.md)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from froglet_atlas import access  # noqa: PLC0415
+    return access.load()
+
+
+def _has_build(model: dict, target: str) -> bool:
+    """Whether a loop, item or rework has an open build order (dropping one needs initiate, not plan)."""
+    for n in model.get("nodes", []) + model.get("items", []):
+        if n.get("id") == target:
+            return "build" in n
+    for v in (model.get("fleet") or {}).values():
+        for r in v.get("reworks", []):
+            if r.get("id") == target:
+                return r.get("stage") == "building"
+    return any(p.get("id") == target and p.get("stage") == "building" for p in model.get("proposals", []))
+
+
+def gather(folder: Path, names: dict, model: dict, ledger: list[dict],
+           access: dict | None = None) -> tuple[list[dict], list[str]]:
     """Turn the map's database (exported by the steward with ArtifactData into `folder`) into the list `apply` takes.
     Brainstorming needs nobody's yes, so ideas and accepted suggestions go in as they are; plan, develop and drop come
-    only from `decisions`, which only an editor can write. `names` maps person ids to names. Returns (decisions,
-    notes for the steward: things it has to do by hand)."""
+    only from `decisions` (which only an editor can write) and `moves/<author id>` (which only that author can write).
+    Every entry must also be within its author's role (model/access.yaml): what is not goes to the hand list, and so
+    does graduation in an area with an owner who did not decide it. `names` maps person ids to names. Returns
+    (decisions, notes for the steward: things it has to do by hand)."""
     reqs, decs = _db_docs(folder, "requests"), _db_docs(folder, "decisions")
     applied, notes, verdicts = _db_docs(folder, "applied"), _db_docs(folder, "notes"), _db_docs(folder, "verdicts")
+    moves = _db_docs(folder, "moves")
     done = set(applied) | {e.get("ref") for e in ledger}
     node_ids = {n["id"] for n in model["nodes"]}
     out, hand = [], []
+    acc = access if access is not None else _access()
+    order = [r["id"] for r in acc["roles"]]
 
     def name(pid):
         return names.get(pid or "", "") or ""
+
+    def role(pid):
+        """The roster's role for a map id (its claude id, else the name the steward resolved for it)."""
+        for p in acc.get("people") or []:
+            if pid and (p.get("ids") or {}).get("claude") == pid:
+                return p["role"]
+        nm = name(pid).lower()  # a name can be chosen and an id cannot: a name alone counts as Propose at most
+        for p in acc.get("people") or []:
+            if nm and p["name"].lower() == nm and not (p.get("ids") or {}).get("claude"):
+                return p["role"] if order.index(p["role"]) <= 1 else "propose"
+        return acc.get("default", "none") if pid else acc.get("guest", "none")
+
+    def allowed(pid, step, target=""):
+        """"" when the author's role allows the step, else why not (for the hand list)."""
+        if step == "drop" and _has_build(model, target):
+            step = "drop-build"
+        need = (acc.get("steps") or {}).get(step, "initiate")
+        have = role(pid)
+        if have in order and order.index(have) >= order.index(need):
+            return ""
+        return f"{name(pid) or pid or 'someone'} has {have}, and {step} needs {need} (model/access.yaml)"
     # vessel reworks proposed on the workbench go in first, so a decision on one in the same run finds it
     for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
         if rid in done or r.get("step") != "rework":
             continue
+        if why := allowed(r.get("by"), "rework"):
+            hand.append(f"rework {rid} not applied: {why}")
+            continue
         out.append({"id": rid, "step": "rework", "target": vessel_rework.new_id(r.get("vessel", ""), rid),
                     "vessel": r.get("vessel", ""), "changes": r.get("changes") or {}, "name": r.get("name", ""),
                     "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
-    for did, d in sorted(decs.items(), key=lambda kv: kv[1].get("at", "")):
+    # flow chart edits from flows.html: filed as changes on the Proposed layer before any decision on them
+    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
+        if rid in done or r.get("step") != "flow":
+            continue
+        if why := allowed(r.get("by"), "flow"):
+            hand.append(f"flow chart edit {rid} not applied: {why}")
+            continue
+        out.append({"id": rid, "step": "flow", "target": _fc().new_id(str(r.get("flow", "")), rid),
+                    "flow": r.get("flow", ""), "ops": r.get("ops") or [], "std": r.get("std") or {},
+                    "new": r.get("new", ""), "name": r.get("name", ""), "note": r.get("note", ""),
+                    "by": name(r.get("by")) or "a teammate"})
+    # ideas go in before decisions too, so pressing Start on an idea just proposed (an enact in the same run) finds it
+    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
+        if rid in done or r.get("step") != "idea":
+            continue
+        if why := allowed(r.get("by"), "idea"):
+            hand.append(f"idea {rid} not applied: {why}")
+            continue
+        out.append({"id": rid, "step": "idea", "target": r["target"], "area": r.get("area", ""), "name": r.get("name", ""),
+                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate",
+                    **{k: r[k] for k in ("on", "from") if r.get(k)}})
+    # signed moves: moves/<author id> {list: [{id, step, target, note, at}]}; the database lets only the author write
+    # their own document, so the author is the document's id, not a `by` the page wrote
+    signed = {}
+    for uid, doc in moves.items():
+        for m in (doc or {}).get("list") or []:
+            if isinstance(m, dict) and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", str(m.get("id", ""))):
+                # a move that answers a request is filed under the request's id, as an editor's decision is
+                key = m["req"] if re.fullmatch(r"[A-Za-z0-9_-]{1,60}", str(m.get("req", ""))) else f"mv-{uid}-{m['id']}"
+                if key not in decs:
+                    signed[key] = {**m, "by": uid}
+    for did, d in sorted([*decs.items(), *signed.items()], key=lambda kv: kv[1].get("at", "")):
         if did in done or d.get("step") == "decline":
             continue
         if not name(d.get("by")):
             hand.append(f"decision {did}: no name for {d.get('by')}; resolve it with ArtifactData profiles")
             continue
+        if why := allowed(d.get("by"), d.get("step", ""), d.get("target", "")):
+            hand.append(f"decision {did} ({d.get('step')} {d.get('target')}) not applied: {why}")
+            continue
+        owner = area_owner(model, d.get("target", "")) if d.get("step") in OWNED_STEPS else ""
+        if owner and name(d["by"]).lower() not in (owner.lower(), MODEL_OWNER.lower()):
+            hand.append(f"decision {did}: {name(d['by'])} chose {d['step']} on {d['target']}, but its area is "
+                        f"{owner}'s; ask {owner} (or {MODEL_OWNER}) to decide it on the map")
+            continue
         out.append({"id": did, "step": d["step"], "target": d["target"], "by": name(d["by"]),
                     "note": d.get("note") or None, "why": d.get("note") or None})
-    for rid, r in sorted(reqs.items(), key=lambda kv: kv[1].get("at", "")):
-        if rid in done or r.get("step") != "idea":
-            continue
-        out.append({"id": rid, "step": "idea", "target": r["target"], "area": r.get("area", ""), "name": r.get("name", ""),
-                    "note": r.get("note", ""), "by": name(r.get("by")) or "a teammate"})
     for nid, n in sorted(notes.items(), key=lambda kv: kv[1].get("at", "")):
         if (verdicts.get(nid) or {}).get("s") != "accepted" or nid in done:
+            continue
+        vby = (verdicts.get(nid) or {}).get("by")  # verdicts are editors' only; an old one may name nobody
+        if why := allowed(n.get("by"), "note") or (allowed(vby, "verdict") if vby else ""):
+            hand.append(f"note {nid} not applied: {why}")
             continue
         if n.get("loop") in node_ids:
             out.append({"id": nid, "step": "propose", "target": n["loop"], "note": n.get("text", ""),
@@ -826,7 +973,7 @@ def board_text(model: dict, ledger: list[dict]) -> str:
 
 
 def _layer_word(s: str) -> str:
-    return {"x": "Proposed", "px": "Planned", "npx": "Now"}.get(s, s)
+    return {"x": "Proposed", "px": "Planned", "npx": "Current"}.get(s, s)
 
 
 def genes_text(model: dict) -> str:
@@ -996,7 +1143,7 @@ def _lifecycle_test() -> int:
         move("done", lid, "Garrett", model_dir=md, ledger=ledger)
         n = _find_loop(lid, md)[2]
         if "in" in n or "build" in n or "plan" in n or n["now"]["s"] != "built":
-            problems.append(f"done did not land the loop on Now: {n}")
+            problems.append(f"done did not land the loop on Current: {n}")
         errs = validate(assemble(md))
         if errs:
             problems.append(f"the model is invalid after the walk: {errs[0]}")
@@ -1010,7 +1157,7 @@ def _lifecycle_test() -> int:
 
         # map decisions: an idea in any area, planned and built, and a repeat run that changes nothing
         decided = [{"id": "d1", "step": "idea", "target": "test.idea", "area": "tooling", "name": "A test idea",
-                    "note": "Try it.", "by": "Someone"},
+                    "note": "Try it.", "by": "Someone", "on": "V:Squirrel"},
                    {"id": "d2", "step": "plan", "target": "test.idea", "by": "Garrett"},
                    {"id": "d3", "step": "develop", "target": "test.idea", "by": "Garrett"},
                    {"id": "d4", "step": "plan", "target": "test.idea", "by": "Claude"},
@@ -1027,6 +1174,8 @@ def _lifecycle_test() -> int:
         if not all(r.get("skipped") for r in apply_decisions(decided[:3], md, ledger)):
             problems.append("a repeated map decision was applied twice")
         item = _find_loop("test.idea", md)[2]
+        if item.get("on") != "V:Squirrel":
+            problems.append(f"a sparked idea lost the card it was sparked from: {item}")
         if item.get("in") != "px" or item.get("build", {}).get("s") != "queued":
             problems.append(f"the idea did not reach a build order: {item}")
         move("propose", "test.idea", "Claude", note="A second thought.", model_dir=md, ledger=ledger)
@@ -1052,11 +1201,57 @@ def _lifecycle_test() -> int:
                                 ("applied", "g4", {"ok": True}), ("decisions", "g4", {"step": "plan", "target": "x", "by": "u_g"})):
             (db / coll).mkdir(parents=True, exist_ok=True)
             (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
-        todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger))
+        acc = {"roles": [{"id": r} for r in ("view", "propose", "plan", "initiate")], "default": "view",
+               "guest": "view", "steps": {"idea": "propose", "note": "propose", "rework": "propose", "flow": "propose", "plan": "plan",
+                                          "verdict": "plan", "drop": "plan", "develop": "initiate"},
+               "people": [{"name": n, "role": "initiate", "ids": {"claude": i}}
+                          for n, i in (("Garrett", "u_g"), ("Sam", "u_s"), ("Yash", "u_y"))]}
+        todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
         if sorted((d["id"], d["step"], d["by"]) for d in todo) != [("g1", "drop", "Garrett"), ("g3", "idea", "Sam")]:
             problems.append(f"gather took the wrong moves (a request is not a decision; applied ones skip): {todo}")
+        if [d["id"] for d in todo].index("g3") > [d["id"] for d in todo].index("g1"):
+            problems.append("gather put a decision before an idea: an enact on an idea just proposed would find nothing")
 
-        # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Now
+        # owners approve graduation in their area: an editor who is not the owner goes to the hand list
+        for coll, did, data in (("decisions", "o1", {"step": "plan", "target": "test.g", "by": "u_s"}),
+                                ("decisions", "o2", {"step": "plan", "target": "test.g", "by": "u_y"})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        owned = assemble(md)
+        owned["items"].append({"id": "test.g", "area": "ai"})
+        todo, hand = gather(db, {"u_g": "Garrett", "u_s": "Sam", "u_y": "Yash"}, owned, read_ledger(ledger), acc)
+        took = {d["id"] for d in todo}
+        if "o2" not in took or "o1" in took or not any("o1" in h and "Yash" in h for h in hand):
+            problems.append(f"area owners: only the AI area's owner may plan its item: {sorted(took)} {hand}")
+        for did in ("o1", "o2"):
+            (db / "decisions" / f"{did}.json").unlink()
+
+        # roles (model/access.yaml): each step needs a least role; signed moves/<id> carry their author in the path
+        racc = {**acc, "people": acc["people"] + [{"name": "Vic", "role": "view", "ids": {"claude": "u_v"}},
+                                                  {"name": "Pat", "role": "plan", "ids": {"claude": "u_p"}}]}
+        rnames = {"u_g": "Garrett", "u_v": "Vic", "u_p": "Pat", "u_x": "Xan"}
+        for coll, did, data in (("requests", "r1", {"step": "idea", "target": "test.v", "area": "game", "name": "V",
+                                                    "note": "n", "by": "u_v"}),
+                                ("requests", "r2", {"step": "idea", "target": "test.x", "area": "game", "name": "X",
+                                                    "note": "n", "by": "u_x"}),
+                                ("moves", "u_p", {"list": [{"id": "m1", "step": "plan", "target": "test.free"},
+                                                           {"id": "m2", "step": "develop", "target": "test.free"}]}),
+                                ("moves", "u_g", {"list": [{"id": "m3", "step": "develop", "target": "test.free"}]})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        todo, hand = gather(db, rnames, assemble(md), read_ledger(ledger), racc)
+        took = {d["id"]: d for d in todo}
+        if ("r1" in took or "r2" in took or "mv-u_p-m2" in took or "mv-u_p-m1" not in took
+                or took.get("mv-u_g-m3", {}).get("by") != "Garrett"
+                or not any("r1" in h and "Vic has view" in h for h in hand)
+                or not any("r2" in h and "Xan has view" in h for h in hand)
+                or not any("mv-u_p-m2" in h and "develop needs initiate" in h for h in hand)):
+            problems.append(f"roles: View may not propose, Plan may not enact, a stranger reads as View: "
+                            f"{sorted(took)} {hand}")
+        for coll, did in (("requests", "r1"), ("requests", "r2"), ("moves", "u_p"), ("moves", "u_g")):
+            (db / coll / f"{did}.json").unlink()
+
+        # vessel reworks: proposed on the workbench, planned and enacted by an editor, built, landed on Current
         for coll, did, data in (("requests", "RqW1", {"step": "rework", "vessel": "Sparrow", "name": "Bastion",
                                                       "note": "walls", "by": "u_s", "at": "2026-12-08T00:00:01",
                                                       "changes": {"Mass": {"ability": "Bastion", "arch": "hold"}}}),
@@ -1064,7 +1259,7 @@ def _lifecycle_test() -> int:
                                                        "at": "2026-12-08T00:00:02"})):
             (db / coll).mkdir(parents=True, exist_ok=True)
             (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
-        todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger))
+        todo, _ = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
         todo = [t for t in todo if t["id"].startswith("RqW")]
         if [t["id"] for t in todo] != ["RqW1", "RqW2"]:
             problems.append(f"gather did not put the rework before the decision on it: {todo}")
@@ -1094,6 +1289,38 @@ def _lifecycle_test() -> int:
             problems.append("MISSED  a rework of a field the matrix does not have")
         except AtlasError as e:
             print(f"  refused  a rework of a field the matrix does not have: {e}")
+        # flow charts: an edit sent from flows.html is filed as a change, a planner's decision writes it in
+        shutil.copytree(_flows_root(MODEL_DIR), _flows_root(md), ignore=shutil.ignore_patterns("changes"))
+        slug = _fc().slugs(_flows_root(md))[0]
+        first = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]["id"]
+        for coll, did, data in (("requests", "RqF1", {"step": "flow", "flow": slug, "name": "Rename", "by": "u_s",
+                                                      "at": "2026-12-11T00:00:01",
+                                                      "ops": [{"op": "set", "id": first, "t": "Renamed here"}]}),
+                                ("decisions", "RqF2", {"step": "plan", "target": f"fl-{slug}-rqf1", "by": "u_g",
+                                                       "at": "2026-12-11T00:00:02"})):
+            (db / coll).mkdir(parents=True, exist_ok=True)
+            (db / coll / f"{did}.json").write_text(json.dumps({"id": did, "data": data}), encoding="utf-8")
+        todo, hand = gather(db, {"u_g": "Garrett", "u_s": "Sam"}, assemble(md), read_ledger(ledger), acc)
+        todo = [t for t in todo if t["id"].startswith("RqF")]
+        res = apply_decisions(todo, md, ledger)
+        shown = _fc().load(_fc().path_of(slug, _flows_root(md)))["nodes"][0]
+        if [t["id"] for t in todo] != ["RqF1", "RqF2"] or not all(r["ok"] for r in res) or shown["t"] != "Renamed here":
+            problems.append(f"a flow chart edit did not go from proposed to planned into the chart: {todo} {res} {hand}")
+        # a rework of the vessel's own game card (game:<Asset>), from the workbench's game page
+        try:
+            propose_rework("Sparrow", {"game:Breakwater": {"players": "2-6", "scoring": "lowest"}}, "Claude",
+                           title="Smaller Breakwater", model_dir=md, ledger=ledger)
+            gw = next((r for r in assemble(md)["fleet"]["Sparrow"].get("reworks", [])
+                       if "game:Breakwater" in r["changes"]), None)
+            if not gw or "Breakwater" not in vessel_rework.prompts("Sparrow", assemble(md)["fleet"]["Sparrow"], gw)["all"]:
+                problems.append("a game-card rework did not reach its prompts")
+        except AtlasError as e:
+            problems.append(f"a game-card rework was refused: {e}")
+        try:
+            propose_rework("Sparrow", {"game:Breakwater": {"colour": "red"}}, "Claude", model_dir=md, ledger=ledger)
+            problems.append("MISSED  a game-card rework of a field the card does not have")
+        except AtlasError as e:
+            print(f"  refused  a game-card rework of a field the card does not have: {e}")
         errs = validate(assemble(md))
         if errs:
             problems.append(f"the model is invalid after the rework walk: {errs[0]}")
@@ -1130,7 +1357,7 @@ def main(argv=None) -> int:
     ap_.add_argument("file", type=Path)
     pr = sub.add_parser("propose-rework", help="brainstorm: a vessel rework (an edit of its ability matrix)")
     pr.add_argument("vessel")
-    pr.add_argument("--changes", required=True, help='JSON {element: {field: new value}}; fields in model/rework.yaml')
+    pr.add_argument("--changes", required=True, help='JSON {element or game:<Asset>: {field: new value}}; fields and game_fields in model/rework.yaml')
     pr.add_argument("--title", default="")
     pr.add_argument("--why", default="")
     pr.add_argument("--by", required=True)
@@ -1138,21 +1365,26 @@ def main(argv=None) -> int:
     ga.add_argument("folder", type=Path, help="where ArtifactData saved requests/, decisions/, applied/, notes/, verdicts/")
     ga.add_argument("--names", type=Path, help="JSON {person id: name} from ArtifactData profiles")
     ga.add_argument("--out", type=Path, required=True)
+    ga.add_argument("--only", action="append", default=[], help="keep only entries for this item (its id or target; "
+                    "repeatable): a live run started from the atlas applies its one item at once (LIVE_RUNS.md)")
     for verb, what in (("propose", "brainstorm: write a loop's Proposed layer"),
                        ("plan", "planning: graduate the proposal (or --hole N's fill) to Planned"),
-                       ("develop", "development: graduate to Now by opening a build order"),
+                       ("develop", "development (enact): graduate to Current by opening a build order"),
+                       ("enact", "the same step as develop: graduate to Current by opening a build order"),
                        ("start", "a build order is being built (--branch)"),
-                       ("done", "the game has it: rewrite Now, close the build order"),
+                       ("done", "the game has it: rewrite Current, close the build order"),
                        ("drop", "drop a proposal or build order (--why)")):
         m = sub.add_parser(verb, help=what)
         m.add_argument("target", help="a loop or item id, a proposal P<n>, or a vessel rework rw-<id>")
         m.add_argument("--by", required=True, help="who decided it (a person, or Claude for propose)")
         m.add_argument("--note", help="the text; defaults to the layer below's")
         m.add_argument("--hole", type=int, help="plan: graduate this hole's fill (0-based)")
-        m.add_argument("--status", default="built", choices=["built", "part", "signed"], help="done: Now's status")
+        m.add_argument("--status", default="built", choices=["built", "part", "signed"], help="done: Current's status")
         m.add_argument("--branch", help="start/done: the branch")
         m.add_argument("--why", help="drop: the reason")
     args = ap.parse_args(argv)
+    if args.cmd == "enact":  # the glossary's word for develop (Docs/LoopAtlas/GLOSSARY.md)
+        args.cmd = "develop"
 
     try:
         if args.cmd == "import":
@@ -1171,6 +1403,10 @@ def main(argv=None) -> int:
         if args.cmd == "gather":
             names = json.loads(args.names.read_text(encoding="utf-8")) if args.names else {}
             todo, hand = gather(args.folder, names, assemble(), read_ledger())
+            if args.only:
+                keep = set(args.only)
+                todo = [t for t in todo if t["id"] in keep or t.get("target") in keep]
+                hand = [h for h in hand if any(k in h for k in keep)]
             args.out.write_text(json.dumps(todo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print(f"{len(todo)} to apply -> {args.out}")
             for h in hand:

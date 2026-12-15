@@ -30,6 +30,8 @@ give me a vessel, ark, and prism cluster to attack."
   Ammon, Nettle) each with four element forms of its own, the Manta (braid kit), 24 murmuration flyers (round 12),
   three burrowing grazers (Rootvole, Glasscud, Plowsnout; round 13, no forms of their own yet), forty predator and
   prey creatures with four forms each (round 14), five archived round-1 proposals.
+- **In Unity (round 15):** twelve more grown creatures (Rootvole, Glasscud, Plowsnout, Wisp, Whale, Spore, Weaver,
+  Salp, Beetle, Heron, Copepod, Tern), each four element prefabs, on the Spawn Matrix and in the Untested Lifeforms cell.
 - **In Unity:** the five grown creatures, each as four element prefabs (`<Name>`, `<Name>Charge`, `<Name>Mass`,
   `<Name>Space`) on the Spawn Matrix and in no cell. One class, `GrownFauna`. No network rig. Not opened in the editor.
 - **How a grown body moves in the game:** its wave is in the spindle shader (`SpindleGrownSway`), from what each mesh
@@ -55,6 +57,37 @@ give me a vessel, ark, and prism cluster to attack."
 | No Codex page for any grown creature | - | - |
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
+
+## Round 16 (2026-12-11): the fauna ladder (not in this lab yet)
+
+Nineteen new one-crystal bodies were made in the kit for the size ladder (one body for every prism count from 1 to
+20), with colonies above them: `Docs/Studios/FAUNA_LADDER.md`, `/fauna-ladder`. **None of them is in this lab:**
+`lab_export.py` and its `NEW_SPECIES` are unchanged and `lab_export.py --check` reads current. Adding them is the
+owner's decision (that document, section 6, item 7). Three things this lab should know:
+- **The outline bar in a sparse checkout is wrong.** Without the vessel hull models `elements.py --silhouette` prints
+  0.522; with them the bar is 0.406, this document's "bar 0.41". `ladder/outline.py` measures every body against
+  every body with the hulls read from git.
+- **A blind naming test exists** (`ladder/blind.py`): fresh readers named 13% of this lab's 79 bodies outright from
+  an unlabelled four-view picture, under a rule we wrote. The table is in that document, section 2.
+- `fauna.py sheet` now draws a grown limb's edges (`dossier.py`, 2 lines); until then a sheet showed membranes and
+  prisms only.
+
+## Round 15 (2026-12-09): twelve creatures into Unity, and the grazers' own forms
+
+Garrett, 2026-12-09: "complete a full batch ... including all four of their elements, then get all 12 new flora and 12
+new fauna into unity and make a new cell in the toybox cell spawner that populates the cell with all 24".
+
+- **The grazers' forms:** Rootvole (sprinter, gouger, excavator, rootling), Glasscud (rover, ramhorn, bulwark,
+  driftglass), Plowsnout (furrower, coulter, ox, fallow). Plowsnout's harrow tines were lengthened (15/19/17 to
+  17/22/19.5) so its base clears Dart (0.40 to 0.45). Glasscud's Charge is lightened x1.9: its base body already was
+  before any form (24 band arcs); the form does not add to it.
+- **Picked from round 14** for nine different body plans, every base and form over the 0.406 bar: Wisp, Whale, Spore,
+  Weaver, Salp, Beetle, Heron, Copepod, Tern. Salp's Mass form read as the Ripple Midge (0.375): its hub fan became a
+  fin flung out past each barrel (0.448). Lurker was dropped: a Substrate Lurker already exists on the Spawn Matrix.
+- **Into Unity:** `unity_port.py` for all twelve (48 prefabs, 48 configs), Spawn Matrix rows, and the cell
+  (`Tools/Build/author_untested_lifeforms_cell.py`). Gates: `fauna.py check`, `celestial.py --all`,
+  `spindle.py --budget --check`, `elements.py --check`, `unity_port.py --check` and `--self-test`, network hashes,
+  heart collection and seat. Not opened in the editor: `Docs/UNITY_VERIFICATION_CHECKLIST.md` has the hand test.
 
 ## Round 14 (2026-12-06): forty predator and prey creatures (twenty pairs)
 

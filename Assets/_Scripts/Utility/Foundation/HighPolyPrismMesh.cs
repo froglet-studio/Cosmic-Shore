@@ -378,9 +378,10 @@ namespace CosmicShore.Utility
         }
 
         // The face layout both variants share: u × v == n is Unity's front-facing winding.
-        static readonly Vector3[] FaceNormals = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
-        static readonly Vector3[] FaceU = { Vector3.up,      Vector3.forward, Vector3.forward, Vector3.right,   Vector3.right, Vector3.up };
-        static readonly Vector3[] FaceV = { Vector3.forward, Vector3.up,      Vector3.right,   Vector3.forward, Vector3.up,    Vector3.right };
+        // Internal, not private: PrismFoldMesh lays its box out face for face as this file does.
+        internal static readonly Vector3[] FaceNormals = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
+        internal static readonly Vector3[] FaceU = { Vector3.up,      Vector3.forward, Vector3.forward, Vector3.right,   Vector3.right, Vector3.up };
+        internal static readonly Vector3[] FaceV = { Vector3.forward, Vector3.up,      Vector3.right,   Vector3.forward, Vector3.up,    Vector3.right };
 
         /// <summary>
         /// Rewrite <paramref name="mesh"/> as the subdivided unit prism. Called once per

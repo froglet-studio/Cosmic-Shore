@@ -60,6 +60,9 @@ namespace CosmicShore.Gameplay
         readonly MaelstromStateMachine _stateMachine = new();
 
         public MaelstromPhase Phase => _stateMachine.Current;
+
+        /// <summary>The session's game data, for the scene-free helpers that act on it (<see cref="MaelstromStandInPilot"/>).</summary>
+        public GameDataSO GameData => _gameData;
         public bool IsActive => _tournament != null && _tournament.IsActive;
 
         /// <summary>True while the Maelstrom results screen is up (after the last game). Read by the scene view.</summary>

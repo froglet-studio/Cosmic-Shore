@@ -1,5 +1,13 @@
 # CLAUDE.md — Cosmic Shore / Froglet Inc.
 
+## Froglet's first rule: the canon of the HyperSea is Froglet's (LOCKED, Garrett, 2026-12-12; outranks everything)
+
+Code is open (MIT, publicly readable, only the team writes). Fan works are welcome and fans must never fear trouble.
+The one thing Froglet owns and controls is the canon: the HyperSea's story, world, characters, names and marks. Never
+put canon under an open license (no Creative Commons, no CC0, no MIT on lore); nothing becomes canon except through the
+final gate (`Docs/Canon/STAGE_GATES.md`); unreleased canon stays out of public repos. Full text:
+[`Docs/Canon/OWNERSHIP.md`](Docs/Canon/OWNERSHIP.md). When a change would break it, stop and ask Garrett.
+
 ## Prime Directive
 
 You are expected to work autonomously and persistently. Complete the entire task before stopping. Do not pause to ask for confirmation, approval, or clarification unless you are genuinely blocked on ambiguous requirements. If you encounter an error, debug and fix it yourself — attempt at least 3 different approaches before reporting the issue. Do not checkpoint, summarize progress, or ask "should I continue?" mid-task. Continue until all steps are done or you hit a hard wall.
@@ -99,6 +107,7 @@ Each rule's full text, its owner's words and why are in `Docs/claude/LOCKED_RULE
 - Performance never changes the design (LOCKED, Yash, 2026-11-27): fewer prisms, trails, creatures or effects needs a
   person's yes and `Design-approved-by:` in the commit; run `python3 Tools/Build/check_perf_design.py`.
 - Every colour comes from the colour set (LOCKED, Garrett, 2026-11-10): `python3 Tools/Build/colour_trace.py --check`.
+- Trails tell the story of the flight (LOCKED, Caleb, 2026-11-19): keep every per-vessel trail modifier; fix its hazard, never flatten it.
 - Also LOCKED, in their topic files: PvP is petals only and every sound is an exposed field
   (`IMPACT_EFFECTS_AND_AUDIO.md`), the four-icon ability row (`VESSEL_HUD_AND_ELEMENTS.md`), the ecosystem principles,
   the guided-path rule (`FTUE_DIALOGUE_AI.md`), nothing in the world looks flat and world facts shown in 3D

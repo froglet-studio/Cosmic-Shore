@@ -24,6 +24,13 @@ MonoBehaviour:
   - Grouper
   CrewNameTemplate: '{0} and {1}'
   SeatCount: 2
+  CrewSeats:
+  - Name: Grouper
+    ElementLabel: 
+    Anchor: {x: 0.78, y: 0.25}
+  - Name: Wrasse
+    ElementLabel: 
+    Anchor: {x: 0.13, y: 0.71}
   PrimaryElement: 0
   Element: {fileID: 0}
   InitialResourceLevels:

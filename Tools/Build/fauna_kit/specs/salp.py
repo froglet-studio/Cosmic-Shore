@@ -66,7 +66,7 @@ def crown():
 
 def raft():
     """MASS, the raft: calm. Every barrel is braced to the next by a heavy hoop, so the wheel becomes one rim, and a
-    short broad fan stands behind the hub."""
+    broad fin stands out past every barrel's mouth."""
     add, webs = [], []
     for k, a in enumerate(K.angles(N)):
         P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
@@ -79,8 +79,13 @@ def raft():
                       girth=(0.5, 0.4), design="rib", step=2.0)
         rim["to_limb"] = f"HoopB{nxt}"
         add.append(rim)
-        add.append(K.grown(f"FanA{k}", "Hub", [[0, 0, -12.5], P(5.0, -16.0, -0.25), P(9.0, -18.0, -0.3)], girth=(0.4, 0.2), design="spar", step=2.0))
-        add.append(K.grown(f"FanB{k}", "Hub", [[0, 0, -12.5], P(5.0, -16.0, 0.25), P(9.0, -18.0, 0.3)], girth=(0.4, 0.2), design="spar", step=2.0))
+        # A broad fin flung OUT past every barrel's mouth (a hub fan filled the wheel in and read as the Ripple Midge).
+        ra, za = _tip(f"HoopA{k}", 0.97)
+        rb, zb = _tip(f"HoopB{k}", 0.97)
+        add.append(K.grown(f"FanA{k}", f"HoopA{k}", [K.along(K.find(limbs, f"HoopA{k}"), 0.97)[0], P(ra + 8.0, za + 1.0, 0.12),
+                                                    P(ra + 17.0, za + 0.5, 0.14)], girth=(0.4, 0.2), design="spar", step=2.0))
+        add.append(K.grown(f"FanB{k}", f"HoopB{k}", [K.along(K.find(limbs, f"HoopB{k}"), 0.97)[0], P(rb + 8.0, zb - 2.0, -0.12),
+                                                    P(rb + 15.0, zb - 4.0, -0.14)], girth=(0.4, 0.2), design="spar", step=2.0))
         webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
     return {"feeling": "the raft: calm and old. One braced rim, slow as a tide.", "add": add, "membranes": webs}
 

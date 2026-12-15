@@ -66,6 +66,22 @@ namespace CosmicShore.Gameplay
             ChainRangeScale   = reach;
             ChainRangeFalloff = falloff;
 
+            // A counted cascade (the reworked Urchin's Burst): this volley is the host's size,
+            // its children carry one fewer, and a volley of none is terminal. The points override
+            // stops FireSpherical's own energy--, so the depth step is taken here instead.
+            int volleySize = _host ? _host.ChainVolleySize : 0;
+            if (volleySize > 0)
+            {
+                // The spiral needs two points, so a one-spike volley is where the count runs out.
+                if (volleySize < 2) return -1;
+                ChainVolleySize = volleySize - 1;
+                FireGun(transform, speed * reach, Vector3.zero, 1, true,
+                        projectileTime, 0, FiringPatterns.Spherical, volleyEnergy - 1,
+                        sphericalPoints: volleySize);
+                return volleyEnergy - 1;
+            }
+
+            ChainVolleySize = 0;
             FireGun(transform, speed * reach, Vector3.zero, 1, true,
                     projectileTime, 0, firingPattern, volleyEnergy);
 

@@ -746,6 +746,10 @@ namespace CosmicShore.Gameplay
             {
                 gameData.RequestedDomainCount = domainCount;
 
+                // A new card: the last launch's held domains are history, and the Jade reset below must not read
+                // as a pilot moved off them.
+                gameData.LaunchDomains.Clear();
+
                 foreach (var ip in gameData.Players)
                 {
                     if (ip is Player pl && !pl.NetIsAI.Value)

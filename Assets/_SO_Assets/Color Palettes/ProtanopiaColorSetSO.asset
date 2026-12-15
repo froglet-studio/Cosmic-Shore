@@ -739,7 +739,7 @@ MonoBehaviour:
     Note: '1 use: Assets/_Graphics/Materials/CrystalMaterials/CrystalMaterial.mat Material(Shader Graphs/CrystalGraph)'
   - Id: world:0007FF
     Color: {r: 0.866666675, g: 0.709803939, b: 0.996078432, a: 1}
-    Note: '30 uses: Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph); Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)'
+    Note: '78 uses: Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph); Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)'
   - Id: world:000811
     Color: {r: 0.0514831468, g: 0.0336725302, b: 0.0665512234, a: 1}
     Note: '6 uses: Assets/_Graphics/Materials/BlockMaterials/DangerBlockMaterial.mat Material(Shader Graphs/BlockGraph); Assets/_Graphics/Materials/BlockMaterials/ExplodingBlockMaterial.mat Material(Shader Graphs/ExplodingBlockGraph)'
@@ -890,9 +890,6 @@ MonoBehaviour:
   - Id: world:0EC0B6
     Color: {r: 0.0800663531, g: 0.754716456, b: 0.63138032, a: 1}
     Note: '1 use: Assets/_Graphics/Materials/FresnelMaterial.mat Material(Shader Graphs/FresnelGraph)'
-  - Id: world:0EC1B6
-    Color: {r: 0.164943621, g: 0.754999995, b: 0.692678869, a: 1}
-    Note: '1 use: Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)'
   - Id: world:0F157B
     Color: {r: 0.415740103, g: 0.335923344, b: 0.482352942, a: 1}
     Note: '2 uses: Assets/_Prefabs/Projectile/AOEConicExplosion.prefab ParticleSystem; Assets/_Prefabs/Projectile/AOEConicSkyBurst.prefab ParticleSystem'
@@ -1153,7 +1150,7 @@ MonoBehaviour:
     Note: '1 use: Assets/_Graphics/Materials/SparrowProjectileMaterial.mat Material(Custom/SpreadFresnelShader)'
   - Id: world:5E65F4
     Color: {r: 0.830649495, g: 0.680482447, b: 0.955974817, a: 1}
-    Note: '29 uses: Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph); Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)'
+    Note: '77 uses: Assets/_Graphics/Materials/AssemblySpindleMaterial.mat Material(Shader Graphs/SpindleGraph); Assets/_Graphics/Materials/Fauna/AmmonChargeSpindle.mat Material(Shader Graphs/SpindleGraph)'
   - Id: world:5F670C
     Color: {r: 0.380242407, g: 0.405660391, b: 0.00374152395, a: 1}
     Note: '1 use: Assets/_Graphics/Materials/YellowConicExplosionMaterial.mat Material(Shader Graphs/LaserGraph)'
@@ -1295,9 +1292,6 @@ MonoBehaviour:
   - Id: world:99FF99
     Color: {r: 0.95214051, g: 1, b: 0.453870118, a: 1}
     Note: '2 uses: Assets/Resources/Voyages/Voyage.asset VoyageToyDefinitionSO; Assets/_Scripts/ScriptableObjects/Voyages/VoyageToyDefinitionSO.cs code'
-  - Id: world:99FFF7
-    Color: {r: 0.620435417, g: 1, b: 0.945218205, a: 1}
-    Note: '1 use: Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat Material(Custom/ViewAngleBasedColorBlendHDR)'
   - Id: world:9DFF2E
     Color: {r: 0.945098042, g: 1, b: 0.0274509806, a: 1}
     Note: '6 uses: Assets/_Prefabs/Spacevessels/Goby.prefab GobyPistolHUDController; Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset GobyPistolConfigSO'

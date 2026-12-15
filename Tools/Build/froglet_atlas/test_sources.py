@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_analytics as FA  # noqa: E402
+import fetch_figma as FG  # noqa: E402
 import fetch_notion as FN  # noqa: E402
 
 
@@ -41,6 +42,35 @@ class Notion(unittest.TestCase):
         self.assertIn("V:Squirrel", found)
         self.assertIn("L:arcade", found)
         self.assertEqual(FN.Linker().find("Quarterly budget"), [])
+
+
+class Figma(unittest.TestCase):
+    RAW = {"key": "aB3dE5fG7hJ9kL1mN3pQ5r", "name": "Flow (Jane's Copy)", "type": "figjam",
+           "comments": [["2025-07-01T10:00:00Z", "Jane Doe", "0:1", "Jane: the Sparrow loop needs a fail state"],
+                        ["2025-07-02T10:00:00Z", "Garrett Milliron", "0:1", "agreed, ask Jane", "resolved"]]}
+
+    def norm(self):
+        return FG.norm_file(self.RAW, FG.Scrub({"Jane Doe", "Garrett Milliron"}), FN.Linker())
+
+    def test_people_reduced_to_team(self):
+        f = self.norm()
+        self.assertEqual(f["comments"]["by_person"], {"others": 1, "Garrett": 1})
+        self.assertEqual(f["comments"]["resolved"], 1)
+
+    def test_other_names_removed(self):
+        f = self.norm()
+        self.assertNotIn("Jane", __import__("json").dumps(f))
+        self.assertEqual(f["name"], "Flow (someone's Copy)")
+        self.assertEqual(f["url"], "https://www.figma.com/board/aB3dE5fG7hJ9kL1mN3pQ5r")
+
+    def test_links_by_name(self):
+        self.assertIn("V:Sparrow", self.norm()["auto"])
+
+    def test_refuses_private_data(self):
+        self.assertTrue(FG.check_clean({"x": "mail a@b.co"}))
+        self.assertTrue(FG.check_clean({"userId": "123"}))
+        self.assertTrue(FG.check_clean({"u": "https://s3/x?X-Amz-Signature=abc"}))
+        self.assertFalse(FG.check_clean(self.norm()))
 
 
 if __name__ == "__main__":

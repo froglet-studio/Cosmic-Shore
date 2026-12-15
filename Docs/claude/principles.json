@@ -158,7 +158,7 @@
    },
    "kind": "quote",
    "area": "ai",
-   "retired": "",
+   "retired": "Regatta as the AI training ground (the learning sweep reports Regatta races and learns nothing from them)",
    "test": "Name the minigame the AI trains in; a Regatta or arena training run fails.",
    "status": "drafted"
   },
@@ -176,7 +176,10 @@
    "area": "ai",
    "retired": "Regatta as the AI training ground (the learning sweep reports Regatta races and learns nothing from them)",
    "test": "Does the AI work learn from or tune in an arena game? If yes it is out; the vessel's own Time game is where it learns.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ai-10",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-ai-12",
@@ -362,7 +365,7 @@
    "rule": "A seat's special view (the Pistol's side view) is the real game drawn by the real renderer with real meshes and materials, never a stylised stand-in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 8458
+    "line": 8502
    },
    "kind": "quote",
    "area": "camera",
@@ -394,7 +397,7 @@
    "rule": "A scope is a picture-in-picture, never a zoom of the whole gameplay camera.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7127
+    "line": 7171
    },
    "kind": "decision",
    "area": "camera",
@@ -535,10 +538,10 @@
    "owner": "Garrett",
    "date": "2026-10-21",
    "words": "when spindles wither or die lets have them instead morph into a new shard that gets added to the shard list.",
-   "rule": "A dying limb condenses into a cytoplasm shard on its own fade clock (one limb in five; the rest evaporate), so nothing pops and no shard is ever removed to make room.",
+   "rule": "A dying limb may condense into a cytoplasm shard on its own fade clock (one limb in five, after Garrett toned it down 5x the same day; the rest evaporate), so nothing pops; a shard carries no mass and no collider, and no shard is ever culled to make room.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12258
+    "line": 12279
    },
    "kind": "quote",
    "area": "ecology",
@@ -608,7 +611,10 @@
    "area": "ecology",
    "retired": "",
    "test": "Do shards keep the ordered wither ordered, carry no mass, and never get culled?",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ecology-02",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-ecology-07",
@@ -634,7 +640,7 @@
    "rule": "Every creature is scaled to the one crystal size keeping its designed heart:body proportion; body-measured lengths (spacing, reach, bite) scale with it, speeds stay in world units.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12390
+    "line": 12411
    },
    "kind": "quote",
    "area": "ecology",
@@ -650,7 +656,7 @@
    "rule": "A Mass creature has size: its body holds the Mass heart's full segment swing clear of every shield, so the crystal's columns never clip the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12514
+    "line": 12535
    },
    "kind": "quote",
    "area": "ecology",
@@ -666,7 +672,7 @@
    "rule": "A Space creature is scaled whole beyond its Mass sibling (by the lattice's own Space:Mass reach) and eroded thinner where it is thickest, so Space takes room: more spread, more reach, a spindlier body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12566
+    "line": 12587
    },
    "kind": "quote",
    "area": "ecology",
@@ -682,7 +688,7 @@
    "rule": "An elemental form reshapes only a creature's own body skins; the heart crystal is never stretched, eroded or scaled with the body.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12587
+    "line": 12608
    },
    "kind": "quote",
    "area": "ecology",
@@ -695,14 +701,14 @@
    "owner": "Garrett",
    "date": "2026-10-28",
    "words": "We are going to loose the 'chunky' prisms now that we have these scaled up versions of mass. Lets also shift the shielding affect from charge to mass ... Then the new charge affect will be to make all of its prisms danger prism, not just the select ones the other elements have.",
-   "rule": "Mass is the armoured element (its shield carries its volume, hearts seated clear), Charge makes every prism of its lifeform a danger prism, and no element has chunky prisms.",
+   "rule": "On plants and creatures alike Mass is the armoured element (its prisms shielded and re-armoured for life, the shield carrying its volume at 3x the prism, hearts seated clear), Charge makes every prism of its lifeform a danger prism and never shields, every element keeps its authored danger, Space always out-spans Mass (greater span, less volume), and no element has chunky prisms.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12643
+    "line": 12664
    },
    "kind": "quote",
    "area": "ecology",
-   "retired": "the chunky Mass prisms; Charge as the shielding element",
+   "retired": "the chunky Mass prisms; Charge as the shielding element; CHARGE armours its mass (the rule until 2026-10-28); the \"chunky\" Mass plate",
    "test": "Does a lifeform's Mass form carry the shield and its Charge form make all its prisms danger? Any other mapping breaks the fleet law.",
    "status": "drafted"
   },
@@ -714,7 +720,7 @@
    "rule": "Space always out-spans Mass with significantly less volume (spindlier, thinner at its thickest), and Mass's shielding is what adds volume; a Mass form never out-spans its Space sibling.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12650
+    "line": 12671
    },
    "kind": "quote",
    "area": "ecology",
@@ -730,7 +736,7 @@
    "rule": "A vessel's own construction (the Serpent's wall) is never also a plant: the Wall flora is retired so the wall reads as the vessel's, not as ecology.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12696
+    "line": 12717
    },
    "kind": "quote",
    "area": "ecology",
@@ -746,7 +752,7 @@
    "rule": "Every lifeform, the data-driven ones (swarms, builder colonies, substrates) included, expresses all four elements by the one fleet law (heart, armour, danger, span), complete and consistent.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12849
+    "line": 12870
    },
    "kind": "quote",
    "area": "ecology",
@@ -784,7 +790,10 @@
    "area": "ecology",
    "retired": "CHARGE armours its mass (the rule until 2026-10-28); the \"chunky\" Mass plate",
    "test": "Does the lifeform's Mass form shield, its Charge form arm every prism, and its Space form out-span Mass?",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ecology-12",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-ecology-18",
@@ -794,7 +803,7 @@
    "rule": "A pollinator is a third fauna role beside herbivore and predator: it produces (hastens plants, builds comb), takes a productive flora's slot and budget, and is prey like every non-predator.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12913
+    "line": 12934
    },
    "kind": "quote",
    "area": "ecology",
@@ -826,7 +835,7 @@
    "rule": "Pollination is mutualism across all three domains: a bee hastens plants of any domain and builds its comb from all three; it is not a team fight.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12966
+    "line": 12987
    },
    "kind": "quote",
    "area": "ecology",
@@ -842,7 +851,7 @@
    "rule": "A creature is a celestial Etherion lifeform, never an Earth animal: a wireframe spindle body Space can thin, health prisms round it, a long skinny danger prism as its stinger, an Etherion heart that leads, and no sense of up.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12980
+    "line": 13001
    },
    "kind": "quote",
    "area": "ecology",
@@ -858,7 +867,7 @@
    "rule": "A creature's danger prism (stinger, tooth, spine) is an ordinary prism: it thins on Space with the rest and stays in the skeleton like every other body prism; no special case.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 13011
+    "line": 13032
    },
    "kind": "quote",
    "area": "ecology",
@@ -887,7 +896,7 @@
    "owner": "unattributed",
    "date": "",
    "words": "Invariant — mass is conserved (no passive decay) ... A prism — whether a lifeform's health-prism or vessel-spawned — is only ever removed by an active force",
-   "rule": "A prism is removed only by an active force (a vessel's ability, or fauna eating it); there is no passive decay, lifespan, timed culler, trail cap or idle removal, and a large accumulation is a valid state the food web resolves (two signed-off exceptions only: the Wanderway tether; the MobileLow Skim Race and Joust trail cap).",
+   "rule": "A prism is removed only by an active force (a vessel's ability, or fauna eating it); there is no passive decay, lifespan, timed culler, decay oscillator, trail cap or idle removal in any scene the simulation runs in (the menu lava lamp included), and a large accumulation is a valid state the food web resolves (two signed-off exceptions only: the Wanderway tether; the MobileLow Skim Race and Joust trail cap).",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
     "line": 14
@@ -906,7 +915,7 @@
    "rule": "Every creature in a cell wears the cell's one fauna colour; taming or leashing never recolours it, because a squad is a leash, not a team.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 11831
+    "line": 11852
    },
    "kind": "LOCKED",
    "area": "ecology",
@@ -1306,7 +1315,7 @@
    "rule": "Every elemental crystal is one size (the Ark converter's) and grants exactly one petal; the omni crystal is one size too.",
    "source": {
     "file": "Docs/ECOSYSTEM.md",
-    "line": 12321
+    "line": 12342
    },
    "kind": "quote",
    "area": "economy",
@@ -1962,7 +1971,7 @@
    "rule": "Controls for a 2D seat are designed for touch first, then gamepad, then mouse and keyboard.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 6651
+    "line": 6695
    },
    "kind": "decision",
    "area": "other",
@@ -2039,7 +2048,7 @@
    "owner": "unattributed",
    "date": "",
    "words": "Cosmic Shore ships two everyday haptic feels, both local-human-pilot-only, plus one rare alert reserved for match-changing events and one continuous texture fenced to a held full-auto trigger. Everything else is deliberately silent.",
-   "rule": "Haptics are minimal and legible: a skim pulse (reward), a punish thud (mistake), one rare alert for match-changing events and fenced textures for a held trigger; everything else is silent and nothing fights.",
+   "rule": "Haptics are minimal and legible, for the local human pilot only: two everyday feels (the skim pulse for a reward, the prism-punish thud for a mistake), one rare alert shake for match-changing events, and textures each fenced to one held state (the full-auto spray, the Rhino's bind grind, the drift rumble) at the bottom of the priority order; everything else is silent and a texture never cuts off an event.",
    "source": {
     "file": "Docs/HAPTICS.md",
     "line": 3
@@ -2080,7 +2089,10 @@
    "area": "other",
    "retired": "",
    "test": "Does the design add a haptic outside these five, or one that fires for an AI or remote pilot? It fails.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-other-09",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-other-12",
@@ -2375,7 +2387,7 @@
    "owner": "unattributed",
    "date": "",
    "words": "CLAUDE.md's danger-prism rule is LOCKED: danger prisms are not safe to their own domain, and a danger-prism effect must not GATE on domain.",
-   "rule": "A danger prism punishes every vessel that touches it, its own domain included; the prism's domain only chooses how the loss lands (opposing-domain danger burns crystals out of the match, own-domain danger is the temporary debuff), never whether an effect runs.",
+   "rule": "A danger prism punishes every vessel that touches it, its own domain included; the prism's domain only chooses how the loss lands (opposing-domain danger burns crystals out of the match, own-domain danger is the temporary debuff), never whether an effect runs; danger and both shield tiers are mutually exclusive.",
    "source": {
     "file": "Docs/ELEMENTAL_ECONOMY.md",
     "line": 172
@@ -2400,7 +2412,10 @@
    "area": "prisms",
    "retired": "",
    "test": "List every path that removes a prism in the design; each must be an ability or consumption, never a clock, cap or TTL.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ecology-24",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-prisms-14",
@@ -2464,7 +2479,10 @@
    "area": "prisms",
    "retired": "",
    "test": "For every contact the design cannot resolve as destruction, what does the player see? Nothing fails.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-world-look-03",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-prisms-18",
@@ -2480,7 +2498,10 @@
    "area": "prisms",
    "retired": "",
    "test": "Does any danger-prism effect gate on domain, or does any prism carry danger and a shield at once? Either fails.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-prisms-12",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-prisms-19",
@@ -2570,7 +2591,7 @@
    "rule": "A gunner seat is two buttons under the right thumb with aim on the left, and no vessel gets a UI-breaking text row unique to itself.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7061
+    "line": 7105
    },
    "kind": "quote",
    "area": "ui",
@@ -2647,14 +2668,14 @@
    "owner": "Garrett",
    "date": "2026-10-24",
    "words": "Elements have no colour (LOCKED, Garrett 2026-10-24). The team colours in §3 never stand for an element: jade is not Time, gold is not Charge, blue is not Mass, ruby is not Space. An element is told by shape and position only.",
-   "rule": "A domain colour (Jade, Ruby, Gold, Blue) never stands for an element; an element is told by shape and position only.",
+   "rule": "An element has no colour: Charge, Mass, Space and Time are told by the glyph's shape, its position, animation and effects, never by a fixed hue; a domain colour (Jade, Ruby, Gold, Blue) never stands for an element, and no UI surface, HUD or board colours one.",
    "source": {
     "file": "Docs/STYLE_FOUNDATION.md",
     "line": 208
    },
    "kind": "LOCKED",
    "area": "ui",
-   "retired": "the lockup's rev 3 element colouring",
+   "retired": "the lockup's rev 3 element colouring; the Rev 3 HUD element colours, the ElementRim materials, the Mass/Space/Time button variants, the lockup's elementColour",
    "test": "Does the design use a team colour to mean an element, or an element position out of the fixed order? If yes it breaks the rule.",
    "status": "drafted"
   },
@@ -2704,7 +2725,10 @@
    "area": "ui",
    "retired": "the Rev 3 HUD element colours, the ElementRim materials, the Mass/Space/Time button variants, the lockup's elementColour",
    "test": "Does any element glyph, bar, card or effect carry a fixed hue that means the element? If yes it breaks the LOCKED rule.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ui-10",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-ui-14",
@@ -2954,7 +2978,7 @@
    "rule": "Element marks everywhere in the menus (control panels, cards) use the Codex's element shapes, never the HUD petal sprite.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 3244
+    "line": 3288
    },
    "kind": "quote",
    "area": "ui",
@@ -3095,7 +3119,7 @@
    "owner": "unattributed",
    "date": "",
    "words": "The icons run charge → mass → space → time, left to right — the same order as the element flowers above them.",
-   "rule": "Every vessel HUD shows exactly four ability icons in the lower right, one per ability, in the order Charge, Mass, Space, Time under the element flowers that upgrade them.",
+   "rule": "Every vessel HUD shows exactly four elemental ability icons in the lower right, one per ability, Charge, Mass, Space, Time left to right under the element flowers that upgrade them, plus the omni card; the upgrade is signalled by an authored sprite swap, an element badge and a scale bump, and a gauge colour is never overloaded with upgrade meaning.",
    "source": {
     "file": "Docs/ElementalAbilitySystem/ARCHITECTURE.md",
     "line": 227
@@ -3120,7 +3144,10 @@
    "area": "ui",
    "retired": "",
    "test": "Is any player-facing string a C# literal or a code-built sentence? If yes it must move to an authored field.",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ui-37",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-ui-40",
@@ -3168,7 +3195,10 @@
    "area": "ui",
    "retired": "",
    "test": "Does the HUD show four elemental icons in element order under their flowers, with the upgrade signal in all three layers?",
-   "status": "drafted"
+   "status": "drafted",
+   "superseded_by": "P-ui-38",
+   "superseded_how": "merged",
+   "superseded_note": "The same rule said twice (finding:ledger-duplicates, 2026-12-11); this source stands as the live entry's second source."
   },
   {
    "id": "P-vessel-01",
@@ -3274,7 +3304,7 @@
    "rule": "Every crew vessel shares one notion: a seat on the hull (ICrewSeat), one card naming both, the shared seat rules, the shared two-view layout and seat camera, and the Vessel Changer as the way in.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 8423
+    "line": 8467
    },
    "kind": "quote",
    "area": "vessel",
@@ -3328,7 +3358,10 @@
    "area": "vessel",
    "retired": "",
    "test": "Does the design add a way to take petals without silencing by worth, or silence anything beyond harm (movement, Mass, Time)? Either breaks the fleet-wide silence rule.",
-   "status": "confirmed"
+   "status": "confirmed",
+   "superseded_by": "P-vessel-14",
+   "superseded_how": "replaced",
+   "superseded_note": "Garrett's first words on silence (2026-10-20) silenced only Charge and Space attacks; his next words, which SILENCE.md section 1 and the impact rules state, make every ability harmless while silenced (finding:silence-ledger-stale, 2026-12-11)."
   },
   {
    "id": "P-vessel-12",
@@ -3642,7 +3675,7 @@
    "rule": "A destroyed stretch of the Goby's trail is a real gap the Pistol must clear; a fall never hits phantom prisms and never leaves the best path uncrossable: it restores the gap it touched and sets the Pistol down beyond it.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 4623
+    "line": 4667
    },
    "kind": "quote",
    "area": "vessel",
@@ -3898,7 +3931,7 @@
    "rule": "A blast's reach is shown by lighting what it will destroy in the world, never by a ring; projectiles carry enough fidelity not to feel cheap.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 7082
+    "line": 7126
    },
    "kind": "quote",
    "area": "world-look",
@@ -4042,7 +4075,7 @@
    "rule": "Shield feedback is Lime, grow and restore are a lit domain colour (never cyan, which is Jade), and the juice plays on landing, not while it happens.",
    "source": {
     "file": "Docs/UNITY_VERIFICATION_CHECKLIST.md",
-    "line": 4558
+    "line": 4602
    },
    "kind": "quote",
    "area": "world-look",

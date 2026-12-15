@@ -29,6 +29,39 @@ namespace CosmicShore.Gameplay
         [Tooltip("A sting gives up when its host is still this far after this long (s): it fled or died.")]
         [SerializeField, Min(0.5f)] float stingMaxSeconds = 4f;
 
+        [Header("The ring hop (RT at a gate race's next ring; JEWEL_WASP.md section 1a)")]
+        [Tooltip("How far the wasp can hop to its next race ring on a cold hop (u). Time scales it: the wasp's Time " +
+                 "ability in a race (Garrett, 2026-12-09: \"jumping through rings should be the fun part\"). Burrow " +
+                 "Run's course is laid from these numbers (BurrowRunCourse; its generator checks they agree).")]
+        [SerializeField] ElementalFloat ringHopReach = ElementalFloat.Multiplier(140f, 280f, Element.Time, 100f);
+        [Tooltip("A hop let go inside the last hop's chain window reaches this much further per hop in a row, as a " +
+                 "share of the cold reach (0.25 = x1.25 after one hop, x1.5 after two).")]
+        [SerializeField, Range(0f, 1f)] float ringChainBonus = 0.25f;
+        [Tooltip("The most hops in a row the chain bonus counts.")]
+        [SerializeField, Range(0, 6)] int ringChainMaxLinks = 2;
+        [Tooltip("After a hop comes out of its ring, a hop let go within this long is CHAINED (s): no wait and the " +
+                 "chain's reach. Miss it and the next hop is cold.")]
+        [SerializeField, Min(0.05f)] float ringChainSeconds = 0.5f;
+        [Tooltip("RT let go this long before a hop comes out of its ring counts as let go at the exit (s): the " +
+                 "chain's early grace.")]
+        [SerializeField, Min(0f)] float ringChainEarlySeconds = 0.15f;
+        [Tooltip("How fast the wasp darts through a ring (u/s). Never over Burrow Run's detection clamp " +
+                 "(maxPlausibleSpeed), or a hop would not thread its ring.")]
+        [SerializeField, Min(10f)] float ringHopSpeed = 1100f;
+        [Tooltip("The hop is taken only from IN FRONT of the ring: the direction to it within this of the ring's " +
+                 "axis (degrees).")]
+        [SerializeField, Range(5f, 89f)] float ringHopFunnelDegrees = 50f;
+        [Tooltip("...and only with the ring this close to the nose (degrees). A chained hop to a ring off this " +
+                 "line asks for a turn inside the chain window.")]
+        [SerializeField, Range(5f, 89f)] float ringHopAimDegrees = 30f;
+        [Tooltip("How far past the ring's centre the hop comes out, along its axis (u).")]
+        [SerializeField, Min(0f)] float ringHopExitDistance = 30f;
+        [Tooltip("How much a hop-ready ring breathes for its pilot (its drawing shrinks by up to this share; never " +
+                 "drawn larger than its mouth).")]
+        [SerializeField, Range(0f, 0.5f)] float ringHopCueDepth = 0.18f;
+        [Tooltip("An AI wasp lets go of a chained hop this long after the exit, at most (s; spread per hop).")]
+        [SerializeField, Min(0f)] float aiChainDelaySeconds = 0.3f;
+
         [Header("The hull")]
         [Tooltip("The hull model's scale flying free (1 = the stand-in airframe's own size).")]
         [SerializeField, Min(0.01f)] float hullScale = 0.45f;
@@ -179,6 +212,8 @@ namespace CosmicShore.Gameplay
         [SerializeField] FMODUnity.EventReference burstEvent;
         [Tooltip("A held trigger chooses a new creature or plant.")]
         [SerializeField] FMODUnity.EventReference selectEvent;
+        [Tooltip("A hop through a race ring (ships empty).")]
+        [SerializeField] FMODUnity.EventReference ringHopEvent;
 
         public float AimConeDegrees => aimConeDegrees;
         public float StingRangeOutsideCell => stingRangeOutsideCell;
@@ -186,6 +221,18 @@ namespace CosmicShore.Gameplay
         public float StingSeconds => stingSeconds;
         public float StingCooldown => stingCooldown;
         public float StingMaxSeconds => stingMaxSeconds;
+        public ElementalFloat RingHopReach => ringHopReach;
+        public float RingChainBonus => ringChainBonus;
+        public int RingChainMaxLinks => ringChainMaxLinks;
+        public float RingChainSeconds => ringChainSeconds;
+        public float RingChainEarlySeconds => ringChainEarlySeconds;
+        public float RingHopSpeed => ringHopSpeed;
+        public float RingHopFunnelDegrees => ringHopFunnelDegrees;
+        public float RingHopAimDegrees => ringHopAimDegrees;
+        public float RingHopExitDistance => ringHopExitDistance;
+        public float RingHopCueDepth => ringHopCueDepth;
+        public float AIChainDelaySeconds => aiChainDelaySeconds;
+        public FMODUnity.EventReference RingHopEvent => ringHopEvent;
         public float HullScale => hullScale;
         public float NestedScale => nestedScale;
         public float StingCurlDegrees => stingCurlDegrees;

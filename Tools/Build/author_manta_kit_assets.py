@@ -189,7 +189,7 @@ FILES[_BOMB_DEBUFF_ASSET] = (
              "  debuffMagnitude: %s\n" % _live_bomb_debuff_magnitude() +
              "  debuffDuration: 4\n"
              # Charge does NOT scale the bloom's petals (Garrett, 2026-11-10: a petal is a whole unit, too coarse a
-             # dial to tune). It scaled them x1 -> x2 from 2026-11-07; Charge now sets the fuse (fuseScale below).
+             # dial to tune). It scaled them x1 -> x2 from 2026-11-07; Charge now sizes the blooms (blastScale below).
              "  magnitudeAtFullCharge: 1\n"
              "  cooldown: 1\n"
              "  elements:\n"
@@ -218,14 +218,15 @@ FILES["Assets/_SO_Assets/VesselActions/Manta/MantaStingConfig.asset"] = (
              "  explosiveLift: 0.55\n"
              "  explosiveLiftFadeSeconds: 0.25\n"
              "  fuseSeconds: 20\n"
-             # CHARGE -> the fuse (Garrett, 2026-11-10): a plant resets the shared fuse to fuseSeconds x this, read
-             # at the planter's Charge: 20 s at rest, 30 s at Charge 10, floored at half.
+             # TIME -> the fuse: a plant resets the shared fuse to fuseSeconds x this, read at the planter's Time:
+             # 20 s at rest, 30 s at Time 10, floored at half. Charge scaled it 2026-11-10 to 2026-12-11; a duration
+             # is Time's verb (Canon finding:tempo-leaks), so it moved with the same numbers.
              "  fuseScale:\n"
              "    Enabled: 1\n"
              "    Value: 1\n"
              "    Min: 1\n"
              "    Max: 1.5\n"
-             "    element: 1\n"
+             "    element: 4\n"
              "    UseFloor: 1\n"
              "    Floor: 0.5\n"
              "  plantSpeedMargin: 0\n"
@@ -233,6 +234,16 @@ FILES["Assets/_SO_Assets/VesselActions/Manta/MantaStingConfig.asset"] = (
              f"  - {{fileID: {AOE_EXPLOSION_COMPONENT_FILEID}, guid: {BLOOM_PREFAB_GUID}, type: 3}}\n"
              "  bloomMaterial: {fileID: 0}\n"
              "  fuseBlastScale: 70\n"
+             # CHARGE -> every bloom's size (Canon finding:tempo-leaks, 2026-12-11): x1 at rest, x1.5 at Charge 10,
+             # snapshotted per bomb at plant; the Contagion catch reads the same scale. Petals stay flat.
+             "  blastScale:\n"
+             "    Enabled: 1\n"
+             "    Value: 1\n"
+             "    Min: 1\n"
+             "    Max: 1.5\n"
+             "    element: 1\n"
+             "    UseFloor: 1\n"
+             "    Floor: 0.5\n"
              "  kabloomBlastScale: 140\n"
              "  omniScalePerExtraBomb: 0.35\n"
              "  omniScaleMultiplierMax: 3\n"
@@ -354,9 +365,9 @@ MAP_BODY = """  vesselClass: 1
   - Element: 1
     AbilityLabel: Sting
     AbilityDescription: Skimming a rival plants a bomb that costs one bomb of energy. Every
-      bomb shares ONE fuse, reset by each plant, so they all go off together. Charge sets how
-      long the fuse runs when a plant resets it (MantaStingConfig.asset fuseSeconds x fuseScale,
-      20 s at rest to 30 s at level 10).
+      bomb shares ONE fuse, reset by each plant, so they all go off together. Charge makes every
+      bloom of a bomb bigger (MantaStingConfig.asset blastScale, x1 at rest to x1.5 at level 10,
+      snapshotted when the bomb goes on), so a harder sting catches more of a pack.
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -392,7 +403,9 @@ MAP_BODY = """  vesselClass: 1
     AbilityLabel: Yawstery
     AbilityDescription: 'Hard flat turns on the turn pair. Time makes the Manta faster:
       cruise speed (VesselTransformer.ThrottleScalerMultiplier, x1.5 at level 10) and the
-      soaring speed (BoostSpeedMultiplier, x1.3 at level 10). Time also whips the flat turns round faster (YawsteryActionSO.turnRateMultiplier, x1.5 at level 10). Speed shapes the trail, never
+      soaring speed (BoostSpeedMultiplier, x1.3 at level 10). Time also whips the flat turns round faster (YawsteryActionSO.turnRateMultiplier, x1.5 at level 10). Time also makes the shared
+      bomb fuse run longer when a plant resets it (MantaStingConfig.asset fuseSeconds x fuseScale,
+      20 s at rest to 30 s at level 10). Speed shapes the trail, never
       an element: tall at a crawl, long and thin at Soar, and a Yawstery bends both rails.'
     Input: 12
     UnlockLevel: 5

@@ -5,6 +5,7 @@ Platforms (Windows/Steam, macOS, iOS, Android, Web) with their readiness section
 list in Docs/LAUNCH/READINESS.md section 10: risk, effort, who, phase) ; launch > Needs a human.
 Reads Docs/LAUNCH/READINESS.md and .claude/skills/launch-flow/references/STAGES.md.
 """
+import collections
 import re
 
 import froglet_atlas as fa
@@ -89,6 +90,20 @@ def build(ctx):
             txt = fa.plain(re.sub(r"\s+", " ", m.group(2)))
             v.add(f"launch:human/{m.group(1)}", "step", f"{m.group(1)}. " + txt.split(":")[0][:80], "launch/human",
                   d=txt)
+    # ordered lists stay in their order (form rows), and each says at far zoom what it holds
+    R = v.records
+    for gid in ("launch/stages", "launch/blockers", "launch/human"):
+        if gid in R:
+            R[gid]["form"] = "rows"
+    if cur and "launch/stages" in R:
+        R["launch/stages"]["hl"] = f"Now: {cur.group(1)}"
+    bl = [R[c] for c in R.get("launch/blockers", {}).get("c", [])]
+    if bl:
+        by = collections.Counter(b.get("st") or "unrated" for b in bl)
+        R["launch/blockers"]["hl"] = f"{len(bl)} blockers: " + ", ".join(
+            f"{n} {k.lower()}" for k, n in sorted(by.items(), key=lambda kv: -RISK.get(kv[0].lower(), 0))[:2])
+    if "launch/human" in R:
+        R["launch/human"]["hl"] = f"{len(R['launch/human'].get('c', []))} steps for a person"
     v.lens_add("launch-risk", "Blocker risk", risk, unit="risk (1-4)", rollup="max")
     v.lens = "launch-risk"
     return v

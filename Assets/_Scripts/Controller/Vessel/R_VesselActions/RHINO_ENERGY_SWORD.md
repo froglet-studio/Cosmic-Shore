@@ -436,23 +436,30 @@ v2's code-built `RhinoSwordVisualizer` (deleted). Four layers:
    `sparkIntensity` / `sparkSeconds` / `sparkWorldRadius`); a dim **denied spark**
    (`deniedSparkIntensity`) when a non-energized blade binds in a super-shield. A surge
    opens with a whole-blade crackle.
-4. **Blade tracers — a comb of hairlines, authored on the components.** FIVE **authored**
-   `TrailRenderer` children of the fuselage (`RhinoSwordBladeTracer0..4` in `Rhino.prefab`, all
-   wearing `SwordfishSwordTracerMaterial.mat` — no runtime construction, no `Shader.Find` fallback),
+4. **Blade tracers — a comb of fine volumes, authored on the components.** FIVE **authored**
+   `VolumeTrail` children of the fuselage (`RhinoSwordBladeTracer0..4` in `Swordfish.prefab`, all
+   wearing `SwordfishSwordTrailMaterial.mat` on `CosmicShore/VolumeTrail` — no runtime material, no
+   `Shader.Find` fallback). **Since 2026-12-09 (world-look R2) each is a VOLUME, not a ribbon**: a square
+   diamond swept along the emitter's path (one diagonal down the blade, `SeatTracers` sets the axis),
+   opaque, writing depth, in the fleet's facing two-tone (a dark body, a bright face), tapering to a
+   point over its life instead of fading. Until then they were five 0.5 u camera-facing `TrailRenderer`s
+   on `SwordfishSwordTracerMaterial.mat` (`Custom/ViewAngleBasedColorBlendHDR`), the look audit's worst flat
+   offender (10 of 72 signals); restore from the commit before the R2 merge. Spec and gates:
+   `Tools/Build/look_kit/specs/swordfish_blade_trail.json`, `verify.py swordfish_blade_trail`.
    fuselage-parented so the blade's scale can never distort their shape. They are spread evenly
    down the blade, **element 0 on the tip, the last on the hilt**, so a swing draws a comb of
    fine streaks that reads the sword's sweep instead of one slab.
 
-   **Their look is yours on the components** — `widthMultiplier`, `time`, the width curve, the
-   colour gradient, material. Nothing in code writes any of them, and the COUNT is data too:
+   **Their look is yours on the components** — `time`, `headWidth`, `depthRatio`, the width curve,
+   material. Nothing in code writes any of them, and the COUNT is data too:
    `SwordfishSwordFXController.bladeTracers` is an array and the spread is derived from its length,
-   so add or remove entries freely. `SeatTracers` owns placement only, and the spacing is EVEN
+   so add or remove entries freely. `SeatTracers` owns placement and the width axis only, and the spacing is EVEN
    by construction: ONE span serves the whole set, inset at each end by half the head width of
-   the streak sitting there (head width = `widthMultiplier` × the width curve at t=0) so
+   the streak sitting there (head width = `headWidth` × the width curve at t=0, `VolumeTrail.HeadWidth`) so
    widening an end streak grows it INTO the blade rather than out past the point. Insetting each
    streak by its own width instead would give every streak a different span and the spacing
-   would drift apart the moment two were tuned to different widths. Authored hairline:
-   `widthMultiplier` 0.5, `time` 0.15; their prefab rest transforms are authored spread along the
+   would drift apart the moment two were tuned to different widths. Authored: `headWidth`
+   1.2 (0.12 of the blade's ~10 u thickness; the old ribbons were 0.5), `depthRatio` 1, `time` 0.15; their prefab rest transforms are authored spread along the
    blade too, so the set reads correctly in the editor rather than stacked at the fuselage origin.
 
    All five are tinted from the same live blade colour as the body, so **the streaks change with
@@ -547,7 +554,7 @@ same-GameObject pieces (`Skimmer`, `SkimmerSwingKinematics`, crackle, body rende
 | Capsule crackle surface mode | `Controller/Vessel/ForcefieldCrackleController.cs` (`CrackleSurface`) |
 | Capsule crackle math | `_Graphics/Materials/Graphs/ForcefieldCrackle.hlsl` (`ForcefieldCrackleCapsule_float`) |
 | Capsule crackle shader / material | `_Graphics/Materials/Graphs/ForcefieldCrackleCapsule.shader` / `_Graphics/Materials/RhinoBladeCrackleMaterial.mat` |
-| Authored tracer material | `_Graphics/Materials/SwordfishSwordTracerMaterial.mat` (TrailViewer family) |
+| Authored tracer material | `_Graphics/Materials/SwordfishSwordTrailMaterial.mat` (`Shaders/VolumeTrailShader.shader`, the facing two-tone); the streak itself `Controller/FX/VolumeTrail.cs` + `VolumeTrailGeometry.cs`, tests `Tests/Editor/VolumeTrailGeometryTests.cs` |
 | Hilt anchoring (sword, not staff) | `Executors/ShieldSwipeActionExecutor.cs` (`AnchorOffsetLocal`, `ApplyShieldPose`) |
 | Growth-translation compensation | `Vessel/SkimmerSwingKinematics.cs` (`RemoveGrowthTranslation`) + `SkimmerSwingKinematicsConfigSO.compensateGrowthTranslation` |
 | Skimmer hook | `Vessel/Skimmer.cs` (`SwordState`) |

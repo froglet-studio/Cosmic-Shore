@@ -16,18 +16,17 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Catch Orbit
-    AbilityDescription: 'Triggers: LT on the left, RT on the right. One trigger lays one black hole
-      close by on the pressed side, for a turn; both within 0.1 s lay two holes ahead, one each
-      side, and a pass between them slingshots you straight forward (the harder squeeze bends
-      it its way). Only you see the swing reticle, the path the swing will fly. Fly past beside it and it SWINGS you round toward
-      itself until you have turned the angle your stick asks - toward the hole the most,
-      away from it the least, at rest the middle - then lets you go on that heading,
-      keeping the swing''s speed. Let go of the trigger mid-swing
-      to leave at once. Passed or out of time, the hole collapses and throws the Charge
-      ripple. A hole you own never pulls you in. Space is the swing''s reach - one dial, read
-      live: x1 -> x1.4 at level 10 (StoatSlingConfigSO.orbitReach). R_VesselActions/STOAT_DIPOLE.md
-      section 1b.'
-    Input: 2
+    AbilityDescription: 'Right stick: where you hold it is where the hole reticle is. RT: place a black hole there. The left stick
+      flies - one thumb. The reticle is a wireframe hole with the space round it bent and an arrow
+      along the path you will fly; let go of the stick and it returns to rest. Place the hole and fly past beside it:
+      it SWINGS you round toward itself, then lets you go on that heading, keeping the swing''s speed.
+      A tap is a half turn; hold RT and squeeze for more, and let go mid-swing to leave at once. A
+      placed hole lives its full time (swingSeconds) held or not. Place a second hole on the other
+      side while the first is up and a pass between them slingshots you straight forward. Collapsing,
+      a hole throws the Charge ripple. A hole you own never pulls you in. Space is the swing''s reach
+      and the reticle''s - one dial, read live: x1 -> x1.4 at level 10 (StoatSlingConfigSO.orbitReach).
+      Docs/Stoat/CONTROLS_PLAN.md.'
+    Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
@@ -53,38 +52,43 @@ MonoBehaviour:
       is never faster than the fastest one swing in it, so a pair''s forward slingshot
       carries through the single swings after it (StoatSlingConfigSO.timeUpgradeChains).'
   - Element: 1
-    AbilityLabel: Ripple
-    AbilityDescription: 'Passive, anti-vessel and anti-creature. Every black hole of yours that collapses - a
-      swing''s hole passed, let go or out of time - throws a SPACE-TIME
-      RIPPLE from where the hole was: a spherical wave that bends the scene as it passes.
-      Where its front sweeps over them, rival vessels are STRIPPED of one whole petal of
-      every element they hold (shed as crystals around them; a ward against blasts stops
-      it) and creatures are killed. It touches no prism, and never you or a teammate. The
-      ripple''s reach is the swing''s ripple separation x0.6 (StoatSlingConfigSO.rippleSeparation)
-      - Charge scales it x1 -> x2 at level 10 (StoatRippleConfigSO.reach, replicated
-      level).'
-    Input: 0
+    AbilityLabel: Neck Bite
+    AbilityDescription: 'Left trigger. A ring marks the creature or rival nearest the middle of your screen,
+      inside a 12 degree cone and 300 u. Press and you LUNGE at it, laying your ribbon all the
+      way, bite, and fly on at the speed you had. A creature dies and leaves its heart. A
+      rival loses one petal of every element it holds, shed round it as crystals (a ward
+      against contact stops it): it is never killed, moved or slowed. Pressing during a
+      swing lets go of the swing first. 1.2 s between latches; the ring is dashed while it
+      cools. Charge scales the reach x1 -> x2 at level 10 (StoatLatchConfigSO.reach,
+      replicated level).'
+    Input: 2
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Siphon
-    UpgradeDescription: 'The petals the ripple strips come straight to YOU instead of being shed as crystals
-      - a rival''s level becomes yours. Gated on IsUpgradeActive(Charge), replicated, so
-      every peer moves the same petals (StoatRippleConfigSO.siphonOnChargeUpgrade).'
+    UpgradeLabel: Big Game
+    UpgradeDescription: 'The ring passes over small creatures and marks GIANTS instead: a swarm, a school, the
+      worm. Each latch takes a bite out of the giant - one eighth of its living members,
+      24 at most (2 segments of the worm) - and every member bitten leaves its own heart.
+      Rivals are still prey. Gated on IsUpgradeActive(Charge), replicated, so every peer
+      hunts the same prey (StoatLatchConfigSO.bigGameOnChargeUpgrade).'
   - Element: 2
     AbilityLabel: Heavy Hole
-    AbilityDescription: 'Passive. Mass is the weight of your swing''s black hole: it pulls prisms
-      harder and from further out, and swallows more of them - x1 at rest -> x3 at
-      level 10, read when you lay it (StoatSlingConfigSO.holePull). It never pulls a
-      vessel and never changes your swing. Mass also powers a second push as the swing
-      lets you go (x1 -> x2.5, StoatSlingConfigSO.launchPower), which ships off
-      (swingKickShare 0).'
+    AbilityDescription: 'Passive. Mass is the weight of your black hole: it pulls prisms harder and from
+      further out, and swallows more of them - x1 at rest -> x3 at level 10, read when you place it
+      (StoatSlingConfigSO.holePull). It never pulls a vessel and never changes your swing. The hole
+      feeds you: every 10 rival or neutral prisms it swallows is one Mass petal (your own trail pays
+      nothing), so a hole placed in a crowd makes the next one heavier. When a hole that swallowed 3
+      prisms or more dies it leaves a STONE: one shielded prism of your colour where the hole was,
+      bigger the more Mass you have - x1.5 a trail prism at Mass 0 -> x6.5 at Mass 10
+      (StoatSlingConfigSO.stoneScaleAtZero, stoneScalePerPetal). Docs/Stoat/MASS_PLAN.md.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Armoured Wake
-    UpgradeDescription: 'The prisms you lay while a launch''s kick lasts (1.5 s) arrive SHIELDED. Gated on
-      IsUpgradeActive(Mass), replicated: every peer runs the replicated release, so every peer
-      lays the same tier (StoatSlingConfigSO.massUpgradeShieldsLaunchTrail).'
-  omniAbilityLabel: Fulmen
+    UpgradeLabel: Neutron Star
+    UpgradeDescription: 'The stone a dead hole leaves is SUPER-shielded: nothing shoots it down, no black hole
+      moves or swallows it, and no one steals it. At Mass 5 it is at least x4 a trail prism. A stone keeps
+      the shield it was laid with, so stones already laid stay super if your Mass falls. Gated on
+      IsUpgradeActive(Mass), replicated, so every peer lays the same tier
+      (StoatSlingConfigSO.massUpgradeSuperStone). Docs/Stoat/MASS_L5_PLAN.md.'
+  omniAbilityLabel: Lookout

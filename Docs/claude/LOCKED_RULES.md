@@ -2,6 +2,14 @@
 
 CLAUDE.md lists each rule in one line; this is each rule's full text, its owner's words and why.
 
+## The canon of the HyperSea is Froglet's (LOCKED rule, Garrett, 2026-12-12; Froglet's first rule)
+
+This rule outranks every other rule in this file and in every Froglet repository. Its full text, Garrett's words and
+what it means in practice are in [`Docs/Canon/OWNERSHIP.md`](../Canon/OWNERSHIP.md); it is `law:canon-is-froglets`,
+the first law in `Docs/Canon/laws.yaml`. In short: code is MIT and open to all; fan works are welcome and their makers
+never need to fear trouble; the HyperSea's story, world, characters, names and marks are Froglet's alone, never under
+an open license, and become canon only through the final gate (`Docs/Canon/STAGE_GATES.md`).
+
 ## AI learning is automatic (LOCKED rule, Yash, 2026-10-26)
 
 "I don't wanna click any commands or anything. Never." Every race played in the editor is recorded and sent on its own
@@ -79,3 +87,12 @@ game was authored in. No area, vessel or owner is exempt and none decides otherw
 set is a bug to fix (route it through the set: `ColorTrace.Retrace`, a domain material set, a set field, the texture
 grade), never a choice to keep or a question for someone. `python3 Tools/Build/colour_trace.py --check` fails on a new
 colour that is not traced. How it works and what is still unfinished: `Docs/VesselModels/COLOR_TRACE.md`.
+
+## Trails tell the story of the flight (LOCKED rule, Caleb, 2026-11-19)
+
+A vessel's trail records how it moved: drifts, turns, boosts, speed. Every per-vessel modifier to the general lay
+equation (the drift reorient and stretch, shielded drift lines, turn flares, the Manta's speed shape, the fleet stretch,
+boost sizing, Mass growth) is part of that story and **is preserved**. When a modifier causes a problem, fix the
+problem (move the prism, time its collider, make the rider tolerate it) and keep its visible effect; never switch it
+off or flatten it. The modifier table and the Dolphin's worked example are in
+`Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md` § Trails tell the story of the flight.

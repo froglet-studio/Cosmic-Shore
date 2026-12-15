@@ -112,6 +112,7 @@ namespace CosmicShore.Gameplay
             public Projectile Shot;
             public int ShotGeneration;
             public float Size01;
+            public float BlastMul = 1f;   // Charge: a bomb fired while dug in blasts wider (config.DugInBlastFor)
             public float FrozenSince;
 
             // Autopilot: the input event this trigger is bound to, and an outstanding command.
@@ -132,6 +133,11 @@ namespace CosmicShore.Gameplay
         bool _warnedAmmoIndex;
         float _aiLastFireTime = float.NegativeInfinity;
         readonly List<ShipActionSO> _bindScratch = new();
+
+        // The hull's place at the end of the last two frames, and the teleport tally at the older one, so a blast
+        // tests the path the hull flew rather than only where it is (LaunchSelf). Simulating machine only.
+        Vector3 _hullAtLastFrame, _hullAtFrameBefore;
+        int _hullTeleportsAtFrameBefore, _hullTeleportsAtLastFrame, _hullSamples;
 
         public GrizzlyTriggerBombConfigSO Config => config;
 
@@ -156,6 +162,7 @@ namespace CosmicShore.Gameplay
             _resources = shipStatus.ResourceSystem;
             if (gun) gun.Initialize(shipStatus);
             ResetSlots();
+            _hullSamples = 0;
 
             // The bombs are OFF while another weapon is active (design ask, 2026-10-16): the
             // triggers belong to that weapon, and leaving Explosives retires any live bomb.
@@ -218,6 +225,32 @@ namespace CosmicShore.Gameplay
 
             if (BombsActive && IsAutopilotDriven && IsSimAuthority(_status))
                 AutopilotDrive(input);
+        }
+
+        /// <summary>Remember where the hull ended this frame (after it moved: LateUpdate), for <see cref="LaunchSelf"/>.</summary>
+        void LateUpdate()
+        {
+            if (_status == null || !IsSimAuthority(_status)) { _hullSamples = 0; return; }
+            var hull = _status.Transform;
+            var transformer = _status.VesselTransformer;
+            if (!hull || !transformer) { _hullSamples = 0; return; }
+            _hullAtFrameBefore = _hullAtLastFrame;
+            _hullTeleportsAtFrameBefore = _hullTeleportsAtLastFrame;
+            _hullAtLastFrame = hull.position;
+            _hullTeleportsAtLastFrame = transformer.TeleportCount;
+            if (_hullSamples < 2) _hullSamples++;
+        }
+
+        /// <summary>
+        /// How close the hull's path from <paramref name="from"/> to <paramref name="to"/> came to a blast at
+        /// <paramref name="centre"/>: the distance from the centre to the nearest point of the segment.
+        /// </summary>
+        public static float ClosestApproach(Vector3 centre, Vector3 from, Vector3 to)
+        {
+            Vector3 d = to - from;
+            float len2 = d.sqrMagnitude;
+            float t = len2 > 1e-6f ? Mathf.Clamp01(Vector3.Dot(centre - from, d) / len2) : 1f;
+            return Vector3.Distance(from + d * t, centre);
         }
 
         static void Track(Slot s, float analog)
@@ -333,7 +366,7 @@ namespace CosmicShore.Gameplay
 
             gun.FireGun(
                 gunTf,
-                config.ProjectileSpeed,
+                config.ProjectileSpeedFor(_status),    // Space: the throw's reach
                 inherited,
                 config.ProjectileScaleForSize(size),
                 true,                                  // ignoreCooldown - each trigger owns its rhythm
@@ -356,6 +389,7 @@ namespace CosmicShore.Gameplay
             // No fuse, no drag, no range: it flies on at this velocity until it is frozen.
             s.Shot.Cruises = true;
             s.Size01 = size;
+            s.BlastMul = config.DugInBlastFor(_status);
             s.ShotGeneration = s.Shot.FlightGeneration;
             if (s.Shot.TryGetComponent<GrizzlyBombVisual>(out var visual))
                 visual.Arm(BombColor(s.Side), _status.Domain);
@@ -438,11 +472,12 @@ namespace CosmicShore.Gameplay
             var rot = shot.transform.rotation;
             var di = shot.TryGetComponent<ProjectileImpactor>(out var impactor) ? impactor.DIContainer : null;
             float size = s.Size01;
+            float blastMul = s.BlastMul;
 
             Forget(s);
             shot.ReturnToFactory();
             SetState(s, BombState.Idle);
-            SpawnBlast(s, pos, rot, size, di);
+            SpawnBlast(s, pos, rot, size, di, blastMul);
         }
 
         /// <summary>
@@ -452,11 +487,12 @@ namespace CosmicShore.Gameplay
         /// blast. The pilot's own launch is applied here, AWAY from the bomb - see
         /// <see cref="LaunchSelf"/>.
         /// </summary>
-        void SpawnBlast(Slot s, Vector3 pos, Quaternion rot, float size01, Reflex.Core.Container di)
+        void SpawnBlast(Slot s, Vector3 pos, Quaternion rot, float size01, Reflex.Core.Container di, float blastMul = 1f)
         {
             if (!config || config.AoePrefabs == null || _status == null) return;
 
-            float scale = config.BlastScaleForSize(size01);
+            // Charge (Dig In): a bomb fired while dug in blasts wider, captured at the fire (Slot.BlastMul).
+            float scale = config.BlastScaleForSize(size01) * Mathf.Max(1f, blastMul);
             float blastSeconds = 0f;
             foreach (var prefab in config.AoePrefabs)
             {
@@ -510,11 +546,22 @@ namespace CosmicShore.Gameplay
 
             float radius = blastScale * 0.5f;
             Vector3 away = hull.position - blastPos;
-            float distance = away.magnitude;
+
+            // The blast catches the hull if the PATH it flew over the last frame came inside it, not only if the
+            // hull is inside it now. At a low frame rate one frame carries a fast Grizzly a long way, and a pilot
+            // who released as they passed their bomb could be tested on the far side of it and thrown nowhere
+            // (Garrett, 2026-12-09). The path starts where the hull ended the frame before last - so it holds at
+            // least one whole frame of flight whichever of this and the mover ran first - unless it teleported.
+            Vector3 from = hull.position;
+            if (_hullSamples >= 2 && _hullTeleportsAtFrameBefore == transformer.TeleportCount)
+                from = _hullAtFrameBefore;
+            float distance = ClosestApproach(blastPos, from, hull.position);
             if (distance > radius) return;
 
-            // Sitting on the bomb has no "away"; the one direction the pilot controls stands in.
-            Vector3 direction = distance > 0.01f ? away / distance : hull.forward;
+            // Away from the bomb as the hull is NOW, so one that flew past it is thrown on. Sitting on the bomb has
+            // no "away"; the one direction the pilot controls stands in.
+            float awayDistance = away.magnitude;
+            Vector3 direction = awayDistance > 0.01f ? away / awayDistance : hull.forward;
             float falloff = Mathf.Lerp(1f, config.SelfLaunchEdgeStrength, radius > 0f ? distance / radius : 0f);
             float speed = blastScale / blastSeconds * config.SelfLaunchMultiplier * falloff;
 

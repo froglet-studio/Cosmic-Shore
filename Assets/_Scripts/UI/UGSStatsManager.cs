@@ -257,6 +257,31 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
+        /// Lights a petal of <paramref name="vesselTypeName"/>'s flower (Loop Atlas P8; <see cref="VesselFlowerRules"/>
+        /// decides which result earns it). Lands in HANGAR_DATA on the vessel's own record, so it roams with the rest of
+        /// what the player has done with that hull. Returns true only when the petal was not lit before, so the
+        /// scoreboard says it once.
+        /// </summary>
+        public bool ReportPetal(string vesselTypeName, ArcadeCategory petal)
+        {
+            if (!_isReady || string.IsNullOrWhiteSpace(vesselTypeName) || !VesselFlowerRules.IsPetal(petal)) return false;
+
+            var record = _hangar.GetOrCreate(vesselTypeName);
+            if (record == null || !record.LightPetal(petal.ToString())) return false;
+
+            CSDebug.LogVerbose(CSLogChannel.CloudData, $"[UGSStats] {vesselTypeName}'s {petal} petal is lit.");
+            SaveHangar();
+            return true;
+        }
+
+        /// <summary>Whether <paramref name="vesselTypeName"/>'s <paramref name="petal"/> is lit (false before the cloud
+        /// data has loaded).</summary>
+        public bool HasPetal(string vesselTypeName, ArcadeCategory petal) =>
+            _isReady && !string.IsNullOrWhiteSpace(vesselTypeName) &&
+            _hangar.Vessels.TryGetValue(vesselTypeName, out var record) && record != null &&
+            record.HasPetal(petal.ToString());
+
+        /// <summary>
         /// Records the vessel the player deliberately selected. Previously nothing wrote
         /// HANGAR_DATA.SelectedVessel, which is why it was always empty.
         /// </summary>

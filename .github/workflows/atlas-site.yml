@@ -1,0 +1,96 @@
+# The Froglet Atlas on our own servers (Docs/LoopAtlas/web/PORT.md): builds the whole site with no artifact limits
+# (`froglet_atlas build --web site`) and deploys it with its Worker (Docs/LoopAtlas/web/server) to Cloudflare.
+# Runs on every push to bleeding-edge that touches the atlas, twice a day (so git activity, PRs and the team's work
+# show up without a push to the atlas itself), and by hand. Until the CLOUDFLARE_ATLAS_TOKEN secret exists in the
+# `atlas` environment it builds, checks, and skips the deploy (and passes). The deploy sets itself up: it finds or
+# makes the D1 database and pushes the Worker's secrets (PORT.md, "Going live").
+name: Atlas site
+
+on:
+  push:
+    branches: [bleeding-edge]
+    paths:
+      - "Docs/LoopAtlas/**"
+      - "Docs/Lore/**"
+      - "Docs/Onboarding/**"
+      - "Tools/Build/froglet_atlas/**"
+      - "Tools/Build/loop_atlas.py"
+      - "Tools/Build/vessel_rework.py"
+      - "Tools/Build/asset_previews.py"
+      - "Tools/Build/code_atlas.py"
+      - ".github/workflows/atlas-site.yml"
+  schedule:
+    - cron: "20 5,17 * * *" # twice a day, 05:20 and 17:20 UTC (Shombith, 2026-12-12)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-site
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: atlas
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Python packages the builders use
+        run: python -m pip install --quiet "pyyaml==6.0.2" "pillow==11.0.0" "jsonschema==4.23.0" "numpy==2.1.3"
+      - name: Server tests (roles, store, queries, sign-in, files behind roles, runs)
+        run: node --test Docs/LoopAtlas/web/atlas-rules.test.mjs Docs/LoopAtlas/web/server/test/*.test.mjs
+      - name: Model previews and meshes, pilot pictures, the Code Atlas (each optional; the site builds without)
+        run: |
+          python Tools/Build/asset_previews.py build || echo "::warning::asset previews not built"
+          python Tools/Build/lore.py pictures || echo "::warning::pilot pictures not built"
+          python Tools/Build/code_atlas.py build || echo "::warning::Code Atlas not built"
+      - name: ffmpeg for the website's soundtrack (optional; without it only the game's MP3s ship, web/WEBSITE.md)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) || echo "::warning::ffmpeg not installed"
+      - name: Build the site
+        run: |
+          python Tools/Build/froglet_atlas build --web site
+          cp Docs/LoopAtlas/views-out/access.json Docs/LoopAtlas/web/server/access.json
+      - name: Deploy (skipped until the Cloudflare token exists)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ATLAS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ATLAS_ROLES: ${{ vars.ATLAS_ROLES }}
+          STEWARD_SECRET: ${{ secrets.ATLAS_STEWARD_SECRET }}
+          READER_TOKEN: ${{ secrets.ATLAS_READER_TOKEN }}
+          RUN_TOKEN: ${{ secrets.ATLAS_GITHUB_TOKEN }}
+          ATLAS_GUEST: ${{ vars.ATLAS_GUEST }}
+          GUEST_CODE: ${{ secrets.ATLAS_GUEST_CODE }}
+          GOOGLE_ID: ${{ secrets.ATLAS_GOOGLE_CLIENT_ID }}
+          GOOGLE_SECRET: ${{ secrets.ATLAS_GOOGLE_CLIENT_SECRET }}
+        working-directory: Docs/LoopAtlas/web/server
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_ATLAS_TOKEN yet: built and checked, not deployed."; exit 0; fi
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID is missing from the atlas environment (PORT.md)"; exit 1; }
+          W="npx --yes wrangler@4"
+          # The database: found by name, made on the first run. Its id goes into this run's wrangler.toml only.
+          CF="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"; AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          id=$(curl -sf -H "$AUTH" "$CF/d1/database?name=froglet-atlas" | jq -r '[.result[]? | select(.name == "froglet-atlas") | .uuid][0] // empty')
+          if [ -z "$id" ]; then id=$(curl -sf -X POST -H "$AUTH" -H "Content-Type: application/json" -d '{"name":"froglet-atlas"}' "$CF/d1/database" | jq -r '.result.uuid // empty'); fi
+          [ -n "$id" ] || { echo "::error::could not find or create the D1 database froglet-atlas"; exit 1; }
+          sed -i "s/REPLACE-WITH-D1-ID/$id/" wrangler.toml
+          $W d1 migrations apply froglet-atlas --remote
+          # ATLAS_ROLES lets the first people in before their ids are in model/access.yaml ("u_...:initiate,...").
+          # ATLAS_GUEST ("open" or "off") overrides wrangler.toml's guest door; ATLAS_GUEST_CODE makes it ask for a code.
+          $W deploy ${ATLAS_ROLES:+--var "ATLAS_ROLES:$ATLAS_ROLES"} ${ATLAS_GUEST:+--var "ATLAS_GUEST:$ATLAS_GUEST"} | tee deploy.log
+          # The Worker's secrets, from this environment's secrets, each only when it is set.
+          # Google sign-in shows once both ATLAS_GOOGLE_CLIENT_ID and ATLAS_GOOGLE_CLIENT_SECRET are set (web/PORT.md).
+          jq -n --arg s "$STEWARD_SECRET" --arg r "$READER_TOKEN" --arg g "$RUN_TOKEN" --arg c "$GUEST_CODE" --arg gi "$GOOGLE_ID" --arg gs "$GOOGLE_SECRET" \
+            '{STEWARD_SECRET: $s, READER_TOKEN: $r, GITHUB_TOKEN: $g, ATLAS_GUEST_CODE: $c, GOOGLE_CLIENT_ID: $gi, GOOGLE_CLIENT_SECRET: $gs} | with_entries(select(.value != ""))' > secrets.json
+          if [ "$(jq length secrets.json)" -gt 0 ]; then $W secret bulk secrets.json; fi
+          rm -f secrets.json
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          { echo "Deployed to $url."; echo; echo "Health: $(curl -s "$url/api/health")"; } >> "$GITHUB_STEP_SUMMARY"

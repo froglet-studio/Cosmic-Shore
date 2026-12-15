@@ -20,7 +20,8 @@ def build(ctx):
                        "sec": {"label": "Section"}},
                 status={"law": "#e8452c", "drafted": "#f7c948", "confirmed": "#5bd38a", "retired": "#9aa7b8"},
                 rels={"code": "Classes and folders", "docs": "Explained in", "uses": "References", "usedBy":
-                      "Referenced by"},
+                      "Referenced by", "feeds": "Feeds", "fedBy": "Fed by", "same": "Same as",
+                      "supersededBy": "Superseded by", "supersedes": "Supersedes (history)"},
                 src=["Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", "Docs/claude/", "Assets/**/*.asmdef",
                      "Docs/claude/principles.json"], color="#4fc1c6")
     names = {}
@@ -54,6 +55,41 @@ def build(ctx):
             if code:
                 v.rel(sid, "code", code, reverse=False)
             v.rel(sid, "docs", "f:Docs/claude/KEY_SYSTEMS_AND_CONVENTIONS.md", reverse=False)
+    # links to other games: Tumult shares Cosmic Shore's accounts and sends its pilots into the crew
+    if ctx.exists("Docs/Pilots/TUMULT_PILOTS.md"):
+        v.add("systems/links", "group", "Links to other games", "systems", path="Docs/Pilots/TUMULT_PILOTS.md",
+              d="Systems that join Cosmic Shore to Froglet's other games. Tumult (the web tabletop game) signs in "
+                "with Cosmic Shore accounts, and the pilots made there join the player's crew.", form="web")
+        links = [
+            ("sys:ugs-accounts", "UGS accounts (shared)", "Unity Gaming Services player accounts: Cosmic Shore signs "
+             "in with them, and Tumult's Worker checks a Cosmic Shore username and password against the same "
+             "Username & Password sign-in, keeping only the UGS player id.", ["UgsRequestPolicy"], []),
+            ("sys:tumult-worker", "Tumult's Worker", "Tumult's Cloudflare Worker (froglet-studio/TumultTTG, "
+             "server/src/cosmicshore.js) owns the pilots made in Tumult and answers GET /api/cosmicshore/pilots for "
+             "a UGS player id, with a shared secret.", [], []),
+            ("sys:tumult-pilots", "Tumult pilots in the crew", "The UGS Cloud Code script tumult-pilots asks "
+             "Tumult's Worker once a run; TumultPilotsService takes the answer and TumultCrew.Reconcile makes the "
+             "crew's Tumult pilots match it (new join, changed rewritten, deleted leave).",
+             ["TumultPilotsService", "TumultCrew", "PilotRecord"],
+             ["Tools/UGS/CloudCode/tumult-pilots.js", "Assets/_Scripts/System/CloudData/TumultPilotsService.cs",
+              "Assets/_Scripts/Data/Inventory/TumultCrew.cs"]),
+        ]
+        for sid, title, d, classes, paths in links:
+            v.add(sid, "system", title, "systems/links", d=d, tg=["Tumult"] + classes,
+                  f=[["Classes", ", ".join(classes)]] if classes else None, url="https://github.com/froglet-studio/"
+                  "TumultTTG" if sid == "sys:tumult-worker" else None)
+            code = [names[c] for c in classes if c in names] + [fa.file_id(p) for p in paths if ctx.exists(p)]
+            if code:
+                v.rel(sid, "code", code, reverse=False)
+            v.rel(sid, "docs", "f:Docs/Pilots/TUMULT_PILOTS.md", reverse=False)
+        v.rel("sys:tumult-worker", "uses", "sys:ugs-accounts")
+        v.rel("sys:tumult-pilots", "uses", "sys:ugs-accounts")
+        v.rel("sys:tumult-worker", "feeds", "sys:tumult-pilots")
+        # the same link, step by step, in the Tumult view
+        v.rel("sys:tumult-worker", "same", ["tumult:link/worker", "tumult:server/server/src/cosmicshore.js"],
+              reverse=False)
+        v.rel("sys:tumult-pilots", "same", "tumult:link", reverse=False)
+        v.rel("sys:tumult-pilots", "feeds", "lore:crew", reverse=False)
     # architecture topics
     v.add("systems/topics", "group", "Architecture docs", "systems", d="The topic files every session reads "
           "before touching their area (CLAUDE.md index).")
@@ -117,20 +153,34 @@ def build(ctx):
         v.add("systems/principles", "group", "Principles", "systems", path="Docs/claude/principles.json",
               d=f"The principles ledger (measured {pr.get('measured', '')}): each rule in its owner's words, "
                 "with the question that tests it.")
+        merged: dict[str, list[dict]] = {}
+        for e in pr["entries"]:
+            if e.get("superseded_by") and e.get("superseded_how") == "merged":
+                merged.setdefault(e["superseded_by"], []).append(e)
         for e in pr["entries"]:
             gid = v.bucket("systems/principles", f"area/{e.get('area', 'other')}", e.get("area", "other").capitalize())
             pid = f"rule:{e['id']}"
+            srcs = [e.get("source") or {}] + [m.get("source") or {} for m in merged.get(e["id"], [])]
+            fields = [["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
+                      ["Kind", e.get("kind", "")], ["Source", "; ".join(f"{s.get('file', '')}:{s.get('line', '')}" for s in srcs)]]
+            if e.get("retired"):
+                fields.append(["Retires", e["retired"]])
+            if e.get("superseded_by"):
+                fields.append(["Superseded by", f"{e['superseded_by']} ({e.get('superseded_how', '')}): {e.get('superseded_note', '')}"])
             v.add(pid, "principle", fa.first_sentences(e.get("rule", ""), 1, 100), gid, d=e.get("rule"),
-                  body=e.get("words"), st="retired" if e.get("retired") else e.get("status"),
-                  who=[f"P:{e['owner']}"] if e.get("owner") else None, t=[e["date"], e["date"]] if e.get("date") else None,
-                  f=[["Owner", e.get("owner", "")], ["Date", e.get("date", "")], ["Test", e.get("test", "")],
-                     ["Kind", e.get("kind", "")], ["Source", f"{e.get('source', {}).get('file', '')}:"
-                                                             f"{e.get('source', {}).get('line', '')}"]])
-            src = (e.get("source") or {}).get("file")
-            if src:
-                v.rel(pid, "docs", "f:" + src, reverse=False)
-            if e.get("owner"):
-                v.rel(pid, "by", f"P:{e['owner']}", reverse=False)
+                  body=e.get("words"), st="retired" if e.get("superseded_by") else e.get("status"),
+                  who=[f"P:{w.strip()}" for w in re.split(r",\s*|\s+and\s+", e.get("owner") or "")
+                       if re.fullmatch(r"[A-Z][\w.' -]*", w.strip())] or None, t=[e["date"], e["date"]] if e.get("date") else None,
+                  f=fields)
+            for s in srcs:
+                if s.get("file"):
+                    v.rel(pid, "docs", "f:" + s["file"], reverse=False)
+            for who in re.split(r",\s*|\s+and\s+", e.get("owner") or ""):
+                if re.fullmatch(r"[A-Z][\w.' -]*", who.strip()):  # "Shombith and Yash" is two people; "the designer" none
+                    v.rel(pid, "by", f"P:{who.strip()}", reverse=False)
+        for e in pr["entries"]:  # after every entry exists, so the live entry gets the reverse (supersedes) link
+            if e.get("superseded_by"):
+                v.rel(f"rule:{e['id']}", "supersededBy", f"rule:{e['superseded_by']}")
     v.lens_add("cs-lines", "C# lines", lines, unit="lines", rollup="none", scale="sqrt")
     v.lens = "cs-lines"
     return v

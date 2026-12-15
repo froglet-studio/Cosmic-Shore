@@ -7,7 +7,7 @@ verbs:
     does: Every prism you skim past gives you boost energy, and that energy is your speed. Keep threading close to mass
       to stay fast.
     trigger: Passive - skim prisms
-    scales: More Time gives more boost energy for each prism you skim.
+    scales: More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.
     source: Docs/ElementalAbilitySystem/FLEET_MAPS.md
     arch: passive
     t: [2, 15]
@@ -26,7 +26,7 @@ verbs:
     does: Drops a ring of danger prisms ahead of you to fly through the middle of. Grazing it boosts you, but it slams any
       vessel that hits it, yours included. Twenty-second cooldown.
     trigger: Tap
-    scales: More Mass shortens the cooldown between rings.
+    scales: More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SQUIRREL_TUBE.md
     arch: tap
     t: [2, 20]

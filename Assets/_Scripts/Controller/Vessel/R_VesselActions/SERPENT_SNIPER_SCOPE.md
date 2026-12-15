@@ -9,7 +9,7 @@
 >
 > | Element | Card | Input | Parameter | Level 5 |
 > |---|---|---|---|---|
-> | Charge | **Scope** | LT | the SNIPER's recovery, 12 s → 5.4 s; the zoom is one fixed 12° | **Hunter's Sight**: rivals leave afterimages while scoped (0.25 s apart, 1 s each); a round through one strips that rival (`ScopeAfterimages.cs`) |
+> | Charge | **Scope** | LT | the SNIPER's strike: petals each round knocks out of every opposing pilot it crosses, 1 → 2 of every element (`stripMultiplierAtFullCharge`; the recovery moved to Time 2026-12-11, see the box below); the zoom is one fixed 12° | **Hunter's Sight**: rivals leave afterimages while scoped (0.25 s apart, 1 s each); a round through one strips that rival (`ScopeAfterimages.cs`) |
 > | Space | **Cloak / Sniper Shot** | RT | the Seed Wall's steal reach (unchanged) | **Shield Steal** (the wall half of Deep Focus; Space 5 is still Garrett's call) |
 >
 > The round breaks super-shielded mass at every level (Pierce is retired). The SPACE card swaps its
@@ -19,6 +19,18 @@
 > `CloakGhost.mat` tinted with the rival's domain colour. Everything below this box is the history
 > of the old split and is kept for the reasoning; where it names Space's magnification, Deep Focus
 > or Pierce, this box wins.
+
+> **Recut 2026-12-11 (canon, `finding:tempo-leaks`):** the sniper's RECOVERY is a rate, Time's verb,
+> so it moved from Charge to **Time** with the same numbers (`cooldownMultiplierAtFullTime` 0.45,
+> renamed with `[FormerlySerializedAs("cooldownMultiplierAtFullCharge")]`: 12 s at rest → 5.4 s at
+> Time 10). Time already burns each pellet longer; the two Time scalings sit side by side. **Charge
+> is now the round's STRIKE**: `stripMultiplierAtFullCharge` (×1 → ×2, floored at ×0.5) multiplies
+> `vesselStripPerElement`, so a round knocks one petal of every element out of each opposing pilot
+> at rest and two at Charge 10. It is read at the shooter's LIVE Charge inside `StripVessels`, only
+> where the strip is decided (`ElementalTransfer.IsDecidedHere`, the shooter's owner, which is the
+> one machine holding that level), so nothing else has to agree with it. Prisms are untouched: the
+> cone, range and pierce are the same at every level. PvP stays petals only. Everything below that
+> says "Charge sets the recovery" is history.
 
 Hold the **left trigger**: a magnified view down the vessel's own nose opens in an eyepiece beside
 the flight view, zoomed by the trigger's own depth, and a **reticle at the shot's true angular
@@ -244,8 +256,9 @@ for the retired Steady Eye bleed; round 4 removed the bleed and the field with i
 
 | Field | Ships at | What it does |
 |---|---|---|
-| `cooldownSeconds` | 12 | wait between shots at resting Charge — the ability's whole cost |
-| `cooldownMultiplierAtFullCharge` | 0.45 | → 5.4 s at Charge 10 |
+| `cooldownSeconds` | 12 | wait between shots at resting Time — the ability's whole cost |
+| `cooldownMultiplierAtFullTime` | 0.45 | → 5.4 s at Time 10 (was `cooldownMultiplierAtFullCharge`, Charge's until 2026-12-11) |
+| `stripMultiplierAtFullCharge` | 2 | CHARGE: × `vesselStripPerElement` at Charge 10 (1 petal of every element per pilot at rest → 2), floored ×0.5 |
 | `rangeUnits` | 3000 | the whole flight; there is no projectile to outrun |
 | `coneHalfAngleDegrees` | 1.5° | angular half-width of the hitscan — **78.5 u** at 3,000 u (round 10; it was 0.5° = 26 u, then 10° = 529 u for one playtest) |
 | `minPathRadius` | 6 u | radius floor near the muzzle; the angular term takes over past **229 u** |
@@ -1445,7 +1458,7 @@ the cheaper-to-undo one switchable.**
 ## Known limitations
 
 - **The cooldown's element scaling is owner-local.** Element levels never replicate, so a remote
-  replica cannot derive the owner's Charge-scaled cooldown. The *press* does replicate and the
+  replica cannot derive the owner's Time-scaled cooldown (Charge-scaled until 2026-12-11). The *press* does replicate and the
   owner is the only machine that can produce one, so the owner's cooldown is the only one that can
   be authoritative: a non-owner therefore enforces only a **floor** (the fastest the ability can
   ever recover), which can never refuse a shot the owner admitted while still bounding a duplicated
@@ -1532,7 +1545,9 @@ constant) both firing.
     ring must grow while covering the same mass, which is the whole claim. It must NOT move when
     you accelerate.
 14. **The recharge arc:** fire, then watch the arc fill clockwise from the top over ~12 s and flash
-    once as it completes. Raise Charge to 10 and confirm it fills in ~5.4 s instead.
+    once as it completes. Raise **Time** to 10 and confirm it fills in ~5.4 s instead (Charge 10
+    must NOT change it since 2026-12-11; Charge 10 makes a hit on a rival take two petals of every
+    element instead of one).
 15. **The tracer:** fire into empty space — expect a beam to the full 3,000 u and **no** flare.
     Fire at mass — expect the beam to stop at the kill and a flare there. Fire twice in quick
     succession (Charge 10) and confirm the second beam does not start from where the first ended,

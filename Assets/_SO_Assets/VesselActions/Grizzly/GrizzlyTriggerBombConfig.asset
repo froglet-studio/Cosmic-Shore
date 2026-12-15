@@ -22,6 +22,22 @@ MonoBehaviour:
   minProjectileScale: 2
   maxProjectileScale: 4
   sideYawDegrees: 3
+  throwReach:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.35
+    element: 3
+    UseFloor: 1
+    Floor: 1
+  dugInBlast:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.5
+    element: 1
+    UseFloor: 1
+    Floor: 1
   aoePrefabs:
   - {fileID: 3479271500403630839, guid: 8713aea50e6b47119e57afc2ce603771, type: 3}
   minBlastScale: 20

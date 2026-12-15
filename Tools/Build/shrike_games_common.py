@@ -52,8 +52,8 @@ def config_range(g, key):
 AUTOPILOT_NEEDLES = (
     "if (_status.AutoPilotEnabled && IsAuthority()) Autopilot();",
     "Vector3 toTarget = ai.TargetPosition - pos;",
-    "Mode want = _aiEnemyAhead && MissilesReady > 0 ? Mode.Charge",
-    ": _aiTargetsAhead >= config.AiLanceMinTargets ? Mode.Space",
+    "Mode want = _aiEnemyAhead && MissilesReady > 0 ? Mode.Paint",
+    ": _aiTargetsAhead >= config.AiLanceMinTargets ? Mode.Lance",
     "if (Docked && _dockedFor >= config.AiDockSeconds && _slingCd <= 0f",
     "public int MissilesReady",
 )

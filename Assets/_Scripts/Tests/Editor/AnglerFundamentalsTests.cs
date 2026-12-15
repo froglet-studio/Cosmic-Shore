@@ -71,11 +71,26 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void AtFullChargeAHunterBitesEveryFourTenthsOfASecond()
+        public void AtFullChargeAHunterBitesTwoAndAHalfTimesAsOften()
         {
+            // The cooldown itself is a balance number (Yash raised it 1 -> 5.25 s for Broadside, 2026-11-19); Charge divides it.
             var config = Config();
             float rate = Field(config, "biteRate").EvaluateAtNormalizedLevel(1f);
-            Assert.AreEqual(0.4f, config.LockBiteCooldown / rate, 1e-4f);
+            Assert.AreEqual(config.LockBiteCooldown / 2.5f, config.LockBiteCooldown / rate, 1e-4f);
+        }
+
+        [Test]
+        public void MassGrowsTheSchoolAndNeverShrinksIt()
+        {
+            // Canon finding empty-scalings (2026-12-11): Mass = substance, more bodies in the school.
+            var config = Config();
+            var f = Field(config, "schoolScale");
+            Assert.IsTrue(f.Enabled, "schoolScale is switched off");
+            Assert.AreEqual(Element.Mass, f.ScaledElement);
+            Assert.AreEqual(1f, f.EvaluateAtNormalizedLevel(0f), 1e-5f, "at rest");
+            Assert.AreEqual(2f, f.EvaluateAtNormalizedLevel(1f), 1e-5f, "at level 10");
+            Assert.AreEqual(1f, f.EvaluateAtNormalizedLevel(-0.5f), 1e-5f, "a deficit never frees a creature you lead");
+            Assert.AreEqual(config.SquadCap, config.SquadCapFor(null), "off a vessel the cap is the lab's own");
         }
     }
 }

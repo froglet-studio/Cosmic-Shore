@@ -109,7 +109,9 @@ first-run heuristic off (a browser hides the real hardware), starts at the Low p
 a smaller Wanderway belt (8 scenes of 600 prisms) with its lifeforms and crystals, menus off while flying, a
 quarter of the cytoplasm shards (thinned, never removed: they point at the crystal). The reason is CPU: wasm runs
 single-threaded, without Burst, at roughly half native speed. Because it starts on the Low preset, the Low preset's
-render cuts apply in the browser too (`Docs/PLATFORM_UNIFICATION.md` §3.10).
+render cuts apply in the browser too (`Docs/PLATFORM_UNIFICATION.md` §3.10), except HDR: `keepHdr` keeps it through
+Low's `disableHdr` cut, which is a mobile tile-bandwidth cut a browser's desktop GPU does not need. Without it, HDR
+crystal cores and emissives clamped to 1 before bloom on the website (Garrett, 2026-12-11).
 
 **Threads.** A WebGL player has none. `CrystalHullFusion`'s fallback solve runs inline there (at vessel spawn, and only
 for a missing or stale bake); `TextureScale` scales in one slice. Swarm, Substrate and the NCA creatures already ran

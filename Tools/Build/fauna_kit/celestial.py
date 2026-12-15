@@ -35,6 +35,7 @@ PRISM_REACH = 2.5           # a body prism's nearest point must lie within this 
 TERRESTRIAL = ("leg", "belly", "back", "dorsal", "ventral", "eye", "antenna", "foot", "feet", "head", "torso",
                "thorax", "abdomen", "wing")   # Earth anatomy; a celestial body names its parts by what they are
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
+PRISM_STATES = ("health", "danger")   # L4: a lifeform's prism is a health prism in a plain or a danger state (shield is a third, set by element)
 # Garrett 2026-11-01: "time makes them faster, but it is the base essentially". Time is the base body (scale 1), moving
 # faster by the shipped tadpole's Time:base speed band (15-20 against 10-15 u/s, midpoints 17.5 / 12.5).
 TIME_SPEED = 1.4
@@ -267,9 +268,13 @@ def check(spec):
         near = min(line_dist(c, s) for c in box_corners(p) + [p["at"]])
         want(near <= PRISM_REACH, f"L3 prism '{p['name']}' is {near:.2f} u from its spindle '{s['name']}': it must sit on its limb")
 
-    # L4 health prisms around the body
-    health = [p for p in prisms if p.get("kind") == "health"]
-    want(len(health) >= 3, f"L4 {len(health)} health prisms: a body needs health prisms around it (3 at least) - its conserved mass and its killable surface")
+    # L4 every prism on a lifeform is a health prism (Garrett 2026-12-13: "all prisms on a lifeform should be
+    # healthprisms, regardless of shield or danger state"). 'danger' is a STATE a health prism is in (the stinger, a
+    # Charge form), as a shield is; no count is required. Trail prisms are not a lifeform's prisms and never appear here.
+    want(len(prisms) >= 1, "L4 the body has no prisms: its prisms are its conserved mass and its killable surface")
+    for p in prisms:
+        want(p.get("kind") in PRISM_STATES,
+             f"L4 prism '{p.get('name')}' is kind '{p.get('kind')}': every prism on a lifeform is a health prism, in one of the states {PRISM_STATES}")
 
     # L5 the stinger: one long skinny authored danger prism at the trailing extremity, on a terminal limb
     danger = [p for p in prisms if p.get("kind") == "danger"]
@@ -415,8 +420,8 @@ def check_shipped(spec):
                     break
             else:
                 errs.append("L6 the prisms repeat round the travel axis in no order from 3 to 6: the body has an up")
-        if sum(1 for p in prisms if p["kind"] == "health") < 3:
-            errs.append(f"L4 {sum(1 for p in prisms if p['kind'] == 'health')} health prism(s): a body needs three at least")
+        if not prisms or any(p["kind"] not in PRISM_STATES for p in prisms):
+            errs.append("L4 every prism on a lifeform is a health prism (health or danger state), and it has at least one")
         st = [p for p in prisms if p["kind"] == "danger" and max(p["size"]) >= STINGER_MIN_LENGTH / scale
               and max(p["size"]) >= STINGER_ASPECT * sorted(p["size"])[1]]
         if not st:
@@ -464,6 +469,7 @@ def self_test():
     planted("a Mass heart inside its shields", lambda s: s["elements"]["Mass"].update(body_scale=2.5), "L8")
     planted("a Mass body shrunk under the base body", lambda s: (s["elements"]["Mass"].update(body_scale=0.6),
                                                                   s["elements"]["Space"].update(body_scale=0.6 * SPACE_OVER_MASS)), "L8")
+    planted("a trail prism on the body", lambda s: s["prisms"][0].update(kind="trail"), "L4")
     planted("a leg by name", lambda s: s["spindles"][1].update(name="Leg1") or [p.update(spindle="Leg1") for p in s["prisms"] if p["spindle"] == base["spindles"][1]["name"]], "L9")
 
     def overlap(s):

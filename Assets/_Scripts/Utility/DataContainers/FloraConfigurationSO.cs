@@ -341,6 +341,29 @@ namespace CosmicShore.Utility
                  "Tools/Build/fit_quasicrystal_strut_sizes.py (Docs/ECOSYSTEM.md 65). -1 = keep prefab.")]
         public float HeartSeatInset = -1f;
 
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config wears the STAR SHIELDS (Docs/ECOSYSTEM.md 37.12) " +
+                 "whether or not the global switch in Resources/QuasicrystalStarShieldConfig is on. The founder stamps it " +
+                 "on the colony's lattice, so every daughter has it too. Off = follow the global switch.")]
+        public bool QuasicrystalStarShields = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config re-tiles under the PHASON DRIFT " +
+                 "(Docs/ECOSYSTEM.md 37.13) whether or not the global switch in Resources/QuasicrystalPhasonDriftConfig " +
+                 "is on. Stamped on the colony's lattice by the founder. Off = follow the global switch.")]
+        public bool QuasicrystalPhasonDrift = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config BREATHES BY ITS CAGES (Docs/ECOSYSTEM.md 37.17). " +
+                 "Its plants hop struts across dodecahedra and back, and a strut wears the element's state while a cage " +
+                 "it is on is complete (Mass: thin rhombohedra, shield; Charge: icosahedra, danger; Space: dodecahedra, " +
+                 "shield; Time: triacontahedra, danger). The element's own armour laws are off for such a colony, and it " +
+                 "takes no part in the star shields or the phason drift. Stamped on the colony's lattice by the founder.")]
+        public bool QuasicrystalCageBreath = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config buds its NEAREST open heart first, so it fills in " +
+                 "from its founder as one solid crystal (Docs/ECOSYSTEM.md 37.17). Same hearts, same spacing; off is the " +
+                 "shipped order, a draw among every open heart, which leaves the large cages of Charge and Time open " +
+                 "for a long while.")]
+        public bool QuasicrystalPackedBirths = false;
+
         [Tooltip("PHYLLOTACTIC species only: scales the WHOLE plant uniformly - every segment, every whorl " +
                  "and every prism's cross-section - so its shape and prism count are identical and its volume is " +
                  "x PlantScale^3. It is how a cell grows more food without more plants or colliders (Docs/ECOSYSTEM.md " +

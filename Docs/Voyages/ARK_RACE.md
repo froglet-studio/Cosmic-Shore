@@ -171,9 +171,41 @@ shows its strikes (`ArkStrikes`, armed by `VoyageRun.ShowRaceStrikes`; the plate
 `raceKickSeconds`, `raceSpeedLines`, `raceWhooshSound`, `raceFinishSound` (both shipped empty), `raceFinishSeconds`. Every word is a
 `VoyageLines` Race* line (`VoyageLines.ArkRace.cs`, authored in `voyage_slice.json` under `hud`).
 
+## Three squads, their own Arks (Shombith, 2026-12-08; Frogma Rev 181, picked Lobby A, HUD C, End A)
+
+"3 squads can play this ark racing voyage, so 3 squads controlling separate arks with multi seat vessel support." Step 1
+of the Rev 181 networking plan is built (`VoyageRun.ArkRace.Squads.cs`, `VoyageRaceLink.cs`):
+
+- **Lobby A, step 1.** On the Your Ark page of the race the domain row reads JOIN AN ARK: Jade, Ruby, Gold with how
+  many people race for each. Everyone presses the Ark they race for (`VoyageLobbyLink.PickSquad`, message
+  `cosmicshore.race.seat`); the host carries every pick in its lobby (`VoyageLobbySeat.Squad`, `VoyageLobbyState.Squads`).
+  Your squad's seats show only the people of your Ark; the AI flies the rest.
+- **One order.** The Arks stand Jade 0, Ruby 1, Gold 2 on every machine (`ArkRaceRoutes.Order`); each machine races as
+  its own Ark's index, so every machine deals the same lanes and routes.
+- **Domains.** A person's vessel and their machine's own Ark fly their squad's domain (`VoyageLobbyLink.SquadOf`, read by
+  `MenuServerPlayerVesselInitializer` and `VoyageRun.LiveDomain`); outside the race everyone still flies the one Ark domain.
+- **The host sails all three Arks** and sends them five times a second (`cosmicshore.race.arks`, with the race phase);
+  every friend's machine puts its three Arks where the host's are on the first message, then pulls them along.
+- **One start.** Every person presses Ready; a friend's goes to the host (`cosmicshore.race.ready`), the host counts
+  everyone in the session, and its countdown starts every machine's (`VoyageArkRace.StartNow`). After 45 s from the
+  host's own press it starts anyway.
+- **Holds.** A friend racing for another Ark than the host's reports each crystal it banks with its Ark
+  (`VoyagePartyReport.Squad`); the host adds it to that Ark's tally, and every machine reads the three holds from the
+  host's tally course (`VoyageCourse.RaceCrewPerson` marks the people among the crew rows).
+- **Crews.** The host launches an Ark's AI crew only for the seats nobody holds (people fly her first seats).
+- **HUD C, step 1.** A Rivals feed on the right: another Ark banked, passed (you or another Ark), went out, came in. The
+  standings' route line says how many people race for each Ark when squads race.
+- **End A.** The end cards stand as a podium: the winner in the middle and highest, second left, third right, a step
+  lower each; people are named on their rows, and each card says how many people raced for her.
+- Network protocol 47 (bleeding-edge was at 46 when this was built).
+
+Not in step 1 (the plan's steps 2-4): strikes on another squad's Ark shared between machines (each machine still breaks
+plates in its own world), crystals by seeded id, crew vessels' seats (Orca, Goby and Pistol) in the lobby, brackets on
+rival people in the world, the full three-column Docks lobby screen, the next race with the same squads.
+
 ## Not done yet
 
-- A friend's Ready in a party (the race starts on the local press).
+- Steps 2-4 of the three-squad networking plan (above).
 - The crews' AI trained on how Shombith plays (for now they fly their set voyage actions).
 - The whoosh and finish sounds (their slots ship empty).
 - Run in Unity: see `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Ark Race".

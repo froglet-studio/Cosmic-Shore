@@ -90,14 +90,14 @@ EXISTING["ScarabBallForgeEffect"] = lib.existing_guid(
 EXISTING["Event_CombatHitStats"] = lib.existing_guid("Assets/_SO_Assets/Event Channels/Event_CombatHitStats.asset")
 
 # ── The race ─────────────────────────────────────────────────────────────────
-# A BEND is 3, a KILL is 1 (UndertowScoringRuleSO), so 12 is four clean bends, twelve kills, or
-# any mix. Kept in sync with EndConditionOverridesSO.DefaultUndertowPointTarget.
+# A BEND is 3 (UndertowScoringRuleSO), so 12 is four clean bends. Creatures pay through the Charge standard
+# (author_charge_wildlife.py, Garrett 2026-12-09): every fifth kill pays one bend's worth, so 12 is also twenty
+# kills, or any mix. Kept in sync with EndConditionOverridesSO.DefaultUndertowPointTarget.
 POINT_TARGET = 12
 BEND_POINTS = 3
-KILL_POINTS = 1
 
 # Comeback - a FUNCTION OF THE TARGET. The comeback system reads the SCORE deficit
-# (UndertowScoringRuleSO.DomainValue: bends x 3 + kills x 1, since 2026-09 - it used to read bends
+# (DomainValue: CombatPoints, which holds bends x 3 and the wildlife payouts since 2026-12-09 - it used to read bends
 # alone), so a quarter of the race behind (3 points, e.g. one bend) buys 1.5 element levels. The assert below is the gate this family keeps re-learning.
 COMEBACK_RATE = 0.5
 
@@ -160,10 +160,10 @@ g.emit(CONTAINER_PATH,
 """)
 
 # ── 4. Scoring rule ──────────────────────────────────────────────────────────
-# metric 8 = ScoringMetric.CombatPoints (bends); kills are folded in by the rule's DomainValue.
+# metric 8 = ScoringMetric.CombatPoints (bends); kills pay into it through the Charge standard (author_charge_wildlife.py).
 g.emit_asset("Assets/_SO_Assets/Scoring Rules/UndertowScoringRule.asset", G_ASSET["UndertowScoringRule"],
              lib.header_for(G_SCRIPT["UndertowScoringRuleSO"], "UndertowScoringRule") +
-             f"  metric: 8\n  golfRules: 1\n  bendPoints: {BEND_POINTS}\n  killPoints: {KILL_POINTS}\n  gunneryPoints: 0\n")
+             f"  metric: 8\n  golfRules: 1\n  bendPoints: {BEND_POINTS}\n  gunneryPoints: 0\n")
 
 # ── 5. Mode settings ─────────────────────────────────────────────────────────
 g.emit_asset("Assets/_SO_Assets/Games/UndertowSettings.asset", G_ASSET["UndertowSettings"],
@@ -187,8 +187,8 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameUndertow.asset", G_ASSET["Arcade
   DisplayName: Undertow
   Description: Scarabs only, loose in the wildlife cages, with no guns anywhere. Dash beside
     a rival and the cavitation plate drags them through the undertow - every element they
-    have stripped for four seconds. Drag the swarm through it too and the creatures die.
-    A pilot is three points, a creature one; first team to the target wins.
+    have stripped for four seconds. Drag the wildlife through it too and the creatures die.
+    First team to the target wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Undertow')}, type: 3}}
@@ -309,10 +309,8 @@ errors = []
 if 0.25 * POINT_TARGET * COMEBACK_RATE < 1.0:
     errors.append(f"comeback rate {COMEBACK_RATE} is dead against target {POINT_TARGET}: a quarter-of-target "
                   f"deficit buys {0.25 * POINT_TARGET * COMEBACK_RATE:.2f} element levels (< 1)")
-if BEND_POINTS < 1 or KILL_POINTS < 1:
-    errors.append("a bend or a kill is worth nothing - half the mode would score nothing")
-if BEND_POINTS <= KILL_POINTS:
-    errors.append("a pilot must be worth more than a creature, or the wildlife decides the duel")
+if BEND_POINTS < 1:
+    errors.append("a bend is worth nothing - the mode would score nothing")
 
 sc = g.files[f"{lib.SCENES_DIR}/MinigameUndertow.unity"]
 for name in ("BendsController", "BendsPointTurnMonitor", "BendsScoringRule"):

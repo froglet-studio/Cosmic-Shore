@@ -13,6 +13,8 @@ namespace CosmicShore.UI
     /// with the face of whoever sits at each of its seats on the seat's own place (<see cref="SO_Vessel.CrewSeats"/>), and
     /// the seats as a list beside it - the seat, the element it plays, who sits there, and what a press does. Shown only
     /// for a vessel with crew seats; the card's rows move down under it (<see cref="ConfigureSeatCard"/>).
+    /// An empty seat a friend could take carries an Invite (its face's pill, and its row when a press cannot seat you there;
+    /// the atlas's arc.social proposal): <see cref="OnInvitePressed"/>.
     ///
     /// <para>It is a VIEW. The modal hands it the seats (<see cref="Show"/>) and answers <see cref="OnSeatPressed"/>.</para>
     /// </summary>
@@ -35,6 +37,14 @@ namespace CosmicShore.UI
             public Image Face;
             [Tooltip("The small AI plate on the face's corner, shown for a seat the AI flies.")]
             public CanvasGroup AiBadge;
+            [Tooltip("The Invite pill under the face (the atlas's arc.social proposal: a crew vessel's empty seat is the " +
+                     "invite): shown on an empty seat a friend could take; a press opens the party panel's friends list. " +
+                     "Unwired: the seat's row still offers the invite.")]
+            public Button Invite;
+            [Tooltip("The Invite pill's group: hidden on a seat someone holds.")]
+            public CanvasGroup InviteGroup;
+            [Tooltip("The Invite pill's word (the stage's Invite field).")]
+            public TMP_Text InviteWord;
         }
 
         /// <summary>One seat of the list beside the picture.</summary>
@@ -52,7 +62,7 @@ namespace CosmicShore.UI
             public TMP_Text Element;
             [Tooltip("Who sits there.")]
             public TMP_Text Occupant;
-            [Tooltip("What a press does: your seat, sit here, or taken.")]
+            [Tooltip("What a press does: your seat, sit here, invite, or taken.")]
             public TMP_Text Verb;
         }
 
@@ -68,6 +78,8 @@ namespace CosmicShore.UI
             public bool You;
             /// <summary>True when a press seats this person there.</summary>
             public bool CanSit;
+            /// <summary>True when the seat is empty (the AI flies it) and a friend could take it: it offers the invite.</summary>
+            public bool CanInvite;
             public Vector2 Anchor;
         }
 
@@ -92,6 +104,9 @@ namespace CosmicShore.UI
         [SerializeField] private string sitHere = "Sit here";
         [Tooltip("The verb on a seat a friend holds.")]
         [SerializeField] private string taken = "Taken";
+        [Tooltip("The word on an empty seat a friend could take (its face's pill, and its row when a press cannot seat " +
+                 "you there): a press opens the friends list. Empty hides the pill.")]
+        [SerializeField] private string invite = "Invite";
 
         [Header("Colour")]
         [Tooltip("The domain palette: a friend's ring takes the team's colour.")]
@@ -102,12 +117,16 @@ namespace CosmicShore.UI
         /// <summary>A seat was pressed (its index on the hull).</summary>
         public event Action<int> OnSeatPressed;
 
+        /// <summary>An empty seat's Invite was pressed (its index on the hull).</summary>
+        public event Action<int> OnInvitePressed;
+
         void Awake()
         {
             for (int i = 0; i < spots.Length; i++)
             {
                 int seat = i;
                 if (spots[i].Button) spots[i].Button.onClick.AddListener(() => OnSeatPressed?.Invoke(seat));
+                if (spots[i].Invite) spots[i].Invite.onClick.AddListener(() => OnInvitePressed?.Invoke(seat));
             }
             for (int i = 0; i < rows.Length; i++)
             {
@@ -154,6 +173,10 @@ namespace CosmicShore.UI
                 }
                 KitVisibility.SetShown(spot.AiBadge, s.Ai);
                 if (spot.Button) spot.Button.interactable = s.CanSit;
+                bool offer = s.CanInvite && !string.IsNullOrEmpty(invite);
+                KitVisibility.SetShown(spot.InviteGroup, offer);
+                if (spot.InviteWord) spot.InviteWord.text = invite ?? string.Empty;
+                if (spot.Invite) spot.Invite.interactable = offer;
             }
 
             for (int i = 0; i < rows.Length; i++)
@@ -168,11 +191,13 @@ namespace CosmicShore.UI
                 if (row.Occupant) row.Occupant.text = s.Ai ? aiName : s.Occupant ?? string.Empty;
                 if (row.Verb)
                 {
-                    row.Verb.text = s.You ? yourSeat : s.CanSit ? sitHere : s.Ai ? string.Empty : taken;
-                    row.Verb.color = s.CanSit ? pick : s.You ? lit : quiet;
+                    // a seat a press cannot take but a friend could reads Invite: the row's press then opens the friends list
+                    row.Verb.text = s.You ? yourSeat : s.CanSit ? sitHere : s.CanInvite ? invite ?? string.Empty
+                        : s.Ai ? string.Empty : taken;
+                    row.Verb.color = s.CanSit || s.CanInvite ? pick : s.You ? lit : quiet;
                 }
                 if (row.Picked) row.Picked.enabled = s.You;
-                if (row.Button) row.Button.interactable = s.CanSit;
+                if (row.Button) row.Button.interactable = s.CanSit || s.CanInvite;
             }
         }
     }

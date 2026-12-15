@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-mass-mode-s-ball-trail-lays-one-tile-per-80ba9b",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-09T20:29:10+00:00",
+  "area": "the Thresher kit (Mass Mode ball trail, chain own-mass shielding)",
+  "summary": "Mass Mode's ball trail lays one tile per spacing along the ball's whole path (both the chain step and the boost's carry) and points each tile from the one before, so tiles stay in line in the slingshot boost; mass laid in the 1 s grace before a plant stays fresh to the ball and chain through the spin, so a quick plant no longer shields the tiles at the sling point. The chain still shields older own mass; Mass L5 still lays the trail shielded.",
+  "why": "Caleb's Thresher fly test, 2026-12-09 (Docs/Manta/POLISH.md).",
+  "branch": "claude/fervent-pascal-o28ftt",
+  "commit": "bbe6a0caf",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherBallTrail.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherExecutor.cs"
+  ]
+}

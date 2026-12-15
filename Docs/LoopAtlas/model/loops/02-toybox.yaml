@@ -90,11 +90,10 @@
   - n: Swap again
   drivers: [find, joy]
   now:
-    s: built
-    note: Every new vessel is done when it can be flown from the Vessel Changer.
-  prop:
-    s: change
-    note: After a few minutes in a hull you do not own, offer its Time game at I1.
+    s: part
+    note: 'Every new vessel is done when it can be flown from the Vessel Changer. Since 2026-12-11 (PR 2821): after 120
+      s in a hull picked in the Vessel Changer, leaving flight offers that hull''s Time game at I1, once per hull per run;
+      the not-owned condition is not built. Not flown.'
   src:
   - Docs/ToySystem/ARCHITECTURE.md (Vessel Changer, Domain Changer, Element Charger)
 - id: toy.matrix

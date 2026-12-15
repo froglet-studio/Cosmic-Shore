@@ -46,7 +46,8 @@ namespace CosmicShore.Gameplay
                  "a cylinder of 10x the hull radius (~45u) sweeping sideways from the hull and " +
                  "MIRRORED behind it, so a rival inside roughly this range is claimed whichever " +
                  "side they are on; past it a dash spends the plate's cooldown on open water. " +
-                 "Retune with ScarabCavitationBlast.radiusPerVesselRadius.")]
+                 "Sized for the RESTING plate: Charge widens it (up to x1.5 at Charge 10), so this stays a safe " +
+                 "range. Retune with ScarabCavitationBlast.radiusPerVesselRadius.")]
         [Min(1f)] public float aiDashRange = 60f;
 
         [Tooltip("An AI ALSO dashes when the densest hostile mass (the cages, the wildlife's " +
@@ -55,7 +56,7 @@ namespace CosmicShore.Gameplay
                  "pilot for the dash.")]
         [Min(1f)] public float aiWildlifeDashRange = 50f;
 
-        [Tooltip("Seconds between an AI's dash attempts. The plate carries its own CHARGE-scaled " +
+        [Tooltip("Seconds between an AI's dash attempts. The plate carries its own TIME-scaled " +
                  "cooldown and the juke refuses while a roll is live, so this only paces how " +
                  "often the AI ASKS.")]
         [Min(0.1f)] public float aiDashSampleSeconds = 0.4f;

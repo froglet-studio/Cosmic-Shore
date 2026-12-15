@@ -88,6 +88,21 @@ namespace CosmicShore.UI
             ArcadeSeatTerms.WriteAiSeats(config, gameData, OffersAIDifficulty, AllyHullPickerAvailable);
         }
 
+        /// <summary>
+        /// At the launch: hold the domain every human stands on now - what their chip on the panel shows - so the
+        /// match seats them there (<see cref="LaunchDomainLock"/>). The host reads the server's own values, so a
+        /// guest is held where the server has them, the same value their chip draws.
+        /// </summary>
+        void HoldLaunchDomains()
+        {
+            if (!gameData) return;
+            gameData.LaunchDomains.Clear();
+            foreach (var ip in gameData.Players)
+                if (ip is Player p && p && p.IsSpawned && p.NetworkObject.IsPlayerObject && !p.IsInitializedAsAI &&
+                    !p.NetIsAI.Value)
+                    gameData.LaunchDomains.Hold(p.OwnerClientId, p.NetDomain.Value);
+        }
+
         void SyncGameDataShip(SO_Vessel ship)
         {
             if (!gameData || !gameData.selectedVesselClass)

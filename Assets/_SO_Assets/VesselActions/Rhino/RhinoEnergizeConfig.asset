@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4333cda75a6f4d61b52a6ff4f2e64c2d, type: 3}
+  m_Name: RhinoEnergizeConfig
+  m_EditorClassIdentifier: 
+  radius:
+    Enabled: 1
+    Value: 12
+    Min: 12
+    Max: 40
+    element: 1
+    UseFloor: 1
+    Floor: 6
+  expandSeconds: 0.15
+  burstDelaySeconds: 0
+  hitCooldownSeconds: 1
+  shedSpeed: 30
+  onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152, type: 2}
+  rechargeUpgradeElement: 1
+  maxGenerations: 5
+  generationDelaySeconds: 0.12
+  maxBrokenPerWave: 32
+  maxBrokenPerChain: 160
+  breakImpactSpeed: 60
+  look: {fileID: 11400000, guid: 2d356a82e5ba41bf9b8230d059810de9, type: 2}
+  burstEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

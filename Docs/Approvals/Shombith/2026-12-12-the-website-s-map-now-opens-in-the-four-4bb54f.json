@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-12-the-website-s-map-now-opens-in-the-four-4bb54f",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-12T20:00:40+00:00",
+  "area": "the atlas website (web/app)",
+  "summary": "The website's map now opens in the four views (Dynamic by default, then Circles, Grid, Branches) from a bar at the bottom; Depth is unchanged and still opens with #m=depth but is no longer the default. core.js gained three small hooks (default view, &m= in the address, FA.onCardForms).",
+  "why": "Garrett, 2026-12-12: get the view lab's four views into the web atlas as the fundamental way everything is viewed. Whether Depth's glass look becomes Circles' look, or Depth joins the bar, is yours and Garrett's call (web/FORMS.md section 6).",
+  "branch": "claude/atlas-four-views",
+  "commit": "596bfa3be",
+  "paths": [
+    "Docs/LoopAtlas/web/app/index.html",
+    "Docs/LoopAtlas/web/app/js/core.js",
+    "Docs/LoopAtlas/web/app/js/forms.js"
+  ]
+}

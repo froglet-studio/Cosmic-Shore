@@ -12,11 +12,11 @@ verbs:
     arch: mode
     t: [5, 30]
   Charge:
-    ability: Targeting Array
-    does: Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile
-      launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.
-    trigger: Select mode, then hold fire to paint
-    scales: More Charge does not change the missiles; it widens your Void Lance's beam.
+    ability: Void Lance
+    does: Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest
+      you sit in. A rival hull on the line takes a scored petal hit.
+    trigger: Select mode, then hold fire
+    scales: More Charge widens your Void Lance's beam.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md
     arch: mode
     t: [5, 30]
@@ -30,11 +30,11 @@ verbs:
     arch: passive
     t: [2, 15]
   Space:
-    ability: Void Lance
-    does: Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest
-      you sit in. A rival hull on the line takes a scored petal hit.
-    trigger: Select mode, then hold fire
-    scales: More Space does not change the lance; it widens the Targeting Array's lock cone.
+    ability: Targeting Array
+    does: Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile
+      launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.
+    trigger: Select mode, then hold fire to paint
+    scales: More Space widens your Targeting Array's lock cone.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md
     arch: mode
     t: [5, 30]

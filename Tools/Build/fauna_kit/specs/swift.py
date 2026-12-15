@@ -33,6 +33,21 @@ for k, a in enumerate(K.angles(N)):
     prisms.append({"name": f"Sting{k}", "spindle": tine["name"], "kind": "danger", "role": "stinger", "at": P(6.5, -32.0),
                    "size": [0.5, 0.5, 4.0], "axis": [0, 0, 1]})
 
+
+blades = [K.find(limbs, f"Blade{k}") for k in range(N)]
+
+
+def reaper():
+    """Charge: a long hooked scythe flung out from the elbow of every blade, swept back past its tip."""
+    add = []
+    for k, a in enumerate(K.angles(N)):
+        P = lambda r, z, a=a: K.polar(r, a, z)
+        at = K.along(blades[k], 0.4)[0]
+        r, z = K.rz(at)
+        add.append(K.grown(f"Scythe{k}", f"Blade{k}", [at, P(r + 6.0, z + 1.0), P(r + 14.0, z - 3.0), P(r + 19.0, z - 10.0)],
+                           girth=(0.35, 0.05), design="spar", step=2.0))
+    return {"feeling": "the reaper: danger. A hooked scythe flung out from every blade.", "add": add}
+
 SPEC = {
     "species": "Swift",
     "premise": "The sprinter of the flock: a short cigar of light with three long crescent blades swept back like "
@@ -49,6 +64,7 @@ SPEC = {
     "membranes": [],
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": {"Charge": reaper()},
     "possession": {"top_speed": 34.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 4.0, "speed_ease": 1.6,
                    "feel": "Fast and committed: it scythes in long arcs and bleeds little speed in the turn."},
 }

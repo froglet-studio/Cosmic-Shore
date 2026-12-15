@@ -171,7 +171,8 @@ namespace CosmicShore.UI
             var content = voyage.Content;
             var lines = voyage.Lines;
 
-            var escort = style ? style.ArkEscort : null;
+            // An archived escort (VoyageToyDefinitionSO.archivedVoyageTypes) is not on the board at all.
+            var escort = style && !VoyageToyDefinitionSO.Archived(NamedVoyage.EscortType) ? style.ArkEscort : null;
             if (board && RefreshBoard(content, lines, style, harbour, escort)) return;
             if (harbour && harbour.IsEscorting && escort)
             {
@@ -383,9 +384,14 @@ namespace CosmicShore.UI
                     Frame(map, _offers[^1].Course);
                 }
             }
-            // The open job is always one the quay stands (Rev 138 Board): a first look opens its first card.
+            // A forked lore's two paths are one card; the briefing's fork switches between them (Frogma Rev 180 A).
+            VoyageBoard.Offer.LinkForks(_offers, id => content.Voyage(id)?.Fork);
+            // The open job is always one the quay stands (Rev 138 Board), or the other path of its fork: a first look opens
+            // its first card.
             VoyageQuay.Order(_offers, _quayOrder);
-            if (_quayOrder.Count > 0 && !_quayOrder.Contains(_open))
+            bool forkOpen = _open >= 0 && _open < _offers.Count && _offers[_open]?.Fork is { } other
+                            && _quayOrder.Contains(_offers.IndexOf(other));
+            if (_quayOrder.Count > 0 && !_quayOrder.Contains(_open) && !forkOpen)
             {
                 _open = _quayOrder[0];
                 Refresh();
@@ -404,7 +410,8 @@ namespace CosmicShore.UI
             int added = 0;
             foreach (var info in content.VoyageTypes)
             {
-                if (info == null || info.Type == NamedVoyage.EscortType || jobs.Exists(j => j != null && j.TemplateId == info.Type))
+                if (info == null || info.Type == NamedVoyage.EscortType || VoyageToyDefinitionSO.Archived(info.Type)
+                    || jobs.Exists(j => j != null && j.TemplateId == info.Type))
                     continue;
                 var giver = content.Person(info.Giver) ?? new CrewPerson { PilotId = info.Giver, Name = string.Empty };
                 var job = VoyageRaid.NamedOfTheDay(state, content, info.Type, here, giver);
@@ -534,6 +541,12 @@ namespace CosmicShore.UI
                 Element = kind != null ? kind.RewardElement : Element.Omni,
                 Recommended = job.Difficulty > 0 ? VoyageDifficulty.Clamp(job.Difficulty) : VoyageDifficulty.Recommended(job.Intensity),
             };
+            // A path of a forked lore (Frogma Rev 180 A): its button words for the briefing's fork.
+            if (!string.IsNullOrEmpty(job.VoyageId) && content.Voyage(job.VoyageId) is { } named && !string.IsNullOrEmpty(named.Fork))
+            {
+                offer.Path = named.Path;
+                offer.PathLine = named.PathLine;
+            }
             if (sea != null) foreach (var p in sea.Points) offer.Course.Add(VoyageMapGraphic.MapPoint(p));
             if (route != null)
                 for (int i = 1; i < route.Count; i++)

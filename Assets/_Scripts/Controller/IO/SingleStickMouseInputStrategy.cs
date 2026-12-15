@@ -106,6 +106,11 @@ namespace CosmicShore.Gameplay
 
         Vector2 stick;
 
+        /// <summary>The flown hull AIMS with its right stick (<c>IVesselStatus.AimsWithRightStick</c>, the Stoat's hole
+        /// reticle): the mouse then drives the RIGHT stick and WASD alone flies, because a mouse is far better at placing
+        /// a point than four keys are. Every other one-thumb hull leaves this off and the mouse is the flight stick.</summary>
+        public bool MouseAims { get; set; }
+
         /// <summary>Seconds the stick has been continuously out past the hold band's inner edge —
         /// the dwell that separates a flick from a committed hold. Owned here, advanced by
         /// <see cref="MouseVirtualStick.Step"/>.</summary>
@@ -556,7 +561,9 @@ namespace CosmicShore.Gameplay
             // both can never publish past full lock. The keys never touch the mouse stick's STATE:
             // releasing them leaves the mouse exactly where it was.
             mouseDeflection = MouseVirtualStick.Deflection(stick, Config.DeadZone);
-            Vector2 reported = Vector2.ClampMagnitude(mouseDeflection + keys, 1f);
+            // MouseAims: the mouse is the right stick (the aim) and the keys alone fly.
+            Vector2 reported = MouseAims ? Vector2.ClampMagnitude(keys, 1f) : Vector2.ClampMagnitude(mouseDeflection + keys, 1f);
+            if (MouseAims) rightKeys = Vector2.ClampMagnitude(mouseDeflection + rightKeys, 1f);
             publishedDeflection = reported;
 
             Vector2 aimed = inputStatus.InvertYEnabled ? new Vector2(reported.x, -reported.y) : reported;

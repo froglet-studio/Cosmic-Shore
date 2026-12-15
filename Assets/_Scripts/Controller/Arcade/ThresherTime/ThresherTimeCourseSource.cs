@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using CosmicShore.Data;
-using CosmicShore.ScriptableObjects;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Thresher Time's course: Headlong's solver cut to the Thresher's settings
-    /// (<see cref="ThresherTimeCourse.ForIntensity"/>). A closed circuit that cannot fail - the
-    /// shared solver relaxes toward a regular ring rather than walking and backtracking.
+    /// Thresher Time's course: CLUMPS of rings on opposite sides of the cell, closed into a lap
+    /// (<see cref="ThresherTimeCourse.Build"/>, since 2026-12-09; Headlong's octagon before). It cannot fail: the
+    /// clumps are a regular shape with a bounded wander, so there is nothing to solve or retry. The lap's ring count is
+    /// a property of the rung (<see cref="ThresherTimeCourse.RingsPerLap"/>), so the authored target is laps x that.
     /// </summary>
     public sealed class ThresherTimeCourseSource : RaceCourseSource
     {
@@ -21,19 +21,19 @@ namespace CosmicShore.Gameplay
 
         public override int LapsPerRace(int intensity) => Mathf.Max(1, Laps);
 
-        public override int AuthoredGateTarget(int intensity)
-        {
-            var overrides = EndConditionOverridesSO.Instance;
-            return overrides != null
-                ? overrides.GetThresherTimeGateTarget()
-                : EndConditionOverridesSO.DefaultThresherTimeGateTarget;
-        }
+        /// <summary>
+        /// Laps x the rung's rings a lap (18 / 18 / 24 / 24 at two laps). The race length is the laid course's either
+        /// way (<c>RaceGateTurnMonitor</c> reads <c>GateRaceController.AuthoritativeGateCount</c>); answering the same
+        /// number keeps the monitor from warning that the two disagree. <c>thresherTimeGateTarget</c> in the End Game
+        /// Conditions sized Headlong's octagon (eight rings a lap) and no longer shapes this course.
+        /// </summary>
+        public override int AuthoredGateTarget(int intensity) =>
+            ThresherTimeCourse.RingsPerLap(intensity) * LapsPerRace(intensity);
 
         public override List<RaceGate> Build(in RaceCourseRequest request, out string failure)
         {
             failure = null;
-            return HeadlongCourseSource.BuildCircuit(ThresherTimeCourse.ForIntensity(request.Intensity),
-                                                     request, LapsPerRace(request.Intensity));
+            return ThresherTimeCourse.Build(request.Seed, request.Intensity);
         }
     }
 }

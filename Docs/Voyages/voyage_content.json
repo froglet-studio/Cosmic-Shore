@@ -565,6 +565,28 @@
    "RestBloom": 0,
    "Uncharted": true,
    "RestockDays": 0
+  },
+  {
+   "Id": "loc.lastlight",
+   "Name": "Lastlight",
+   "Blurb": "The last lit cell before the Dark, where the kaiju water begins. Nothing anchors here on purpose.",
+   "Experience": 7,
+   "Home": 3,
+   "ChartX": 12,
+   "ChartY": -6,
+   "ChartZ": 5,
+   "Charted": true,
+   "GalaxyX": 2380,
+   "GalaxyY": 1320,
+   "GalaxyZ": -150,
+   "Cell": 22,
+   "Vaults": 0,
+   "Finds": [],
+   "HoldSeconds": 60,
+   "RestPressure": 1.5,
+   "RestBloom": 0,
+   "Uncharted": true,
+   "RestockDays": 0
   }
  ],
  "Lanes": [
@@ -828,6 +850,18 @@
    "From": "loc.maw",
    "To": "loc.shrine.ninefold",
    "Cells": 2,
+   "Profile": []
+  },
+  {
+   "From": "loc.maw",
+   "To": "loc.lastlight",
+   "Cells": 2,
+   "Profile": []
+  },
+  {
+   "From": "loc.cinder.shoal",
+   "To": "loc.lastlight",
+   "Cells": 1,
    "Profile": []
   }
  ],
@@ -1456,6 +1490,86 @@
    "AvoidsOwnDomain": false,
    "RivalsMayTake": true,
    "ChronicleLine": "Stole the heart of {rival}'s Ark at {to}.",
+   "Always": true,
+   "CountsUnderway": false,
+   "Cells": 0,
+   "VentureGoal": 0,
+   "VentureCells": 0,
+   "GoalPerCell": 0
+  },
+  {
+   "Id": "job.wreck.mend",
+   "Kind": 2,
+   "Faction": 1,
+   "Needs": 0,
+   "Goes": 7,
+   "Title": "{pilot}: mend the Lamplighter at {to}",
+   "Summary": "A Brass Lantern Company Ark broke down at {to}, the last lit cell before the Dark. Her hold spilled across the cell. Gather it, bank it in her and she relights.",
+   "SuccessLine": "{pilot} relit the Lamplighter at {to}. The Brass Lantern Company paid, and remembered.",
+   "FailLine": "The Lamplighter stayed dark at {to}.",
+   "SuccessLines": [
+    "{pilot} relit the Lamplighter at {to}. The Brass Lantern Company paid, and remembered.",
+    "The Lamplighter sailed out of {to} under her own light, with your crystals in her hold."
+   ],
+   "FailLines": [
+    "The Lamplighter stayed dark at {to}."
+   ],
+   "Reward": 8,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 8,
+   "Goal": 0,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 3,
+   "Tier": 0,
+   "StandingDelta": 1,
+   "NotorietyDelta": 0,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Mended the Lamplighter at {to}.",
+   "Always": true,
+   "CountsUnderway": false,
+   "Cells": 0,
+   "VentureGoal": 0,
+   "VentureCells": 0,
+   "GoalPerCell": 0
+  },
+  {
+   "Id": "job.wreck.strip",
+   "Kind": 14,
+   "Faction": 4,
+   "Needs": 0,
+   "Goes": 7,
+   "Title": "{pilot}: strip the Lamplighter at {to}",
+   "Summary": "A Brass Lantern Company Ark lies broken at {to}, too weak to fight. Break what is left of her hull, take what spills, and carry her Lamp home.",
+   "SuccessLine": "{pilot} stripped the Lamplighter at {to} and carried off her Lamp. The sea heard about it.",
+   "FailLine": "The Lamplighter's Lamp stayed in her at {to}.",
+   "SuccessLines": [
+    "{pilot} stripped the Lamplighter at {to} and carried off her Lamp. The sea heard about it.",
+    "The Lamplighter went dark for good at {to}. Her Lamp hangs in your hold now."
+   ],
+   "FailLines": [
+    "The Lamplighter's Lamp stayed in her at {to}."
+   ],
+   "Reward": 20,
+   "RewardElement": 5,
+   "OnSuccess": "",
+   "OnFail": "",
+   "Verb": 8,
+   "Goal": 0,
+   "HullFloor": 0,
+   "NoKill": false,
+   "Role": 2,
+   "Tier": 0,
+   "StandingDelta": 0,
+   "NotorietyDelta": 2,
+   "GoesUncharted": false,
+   "AvoidsOwnDomain": false,
+   "RivalsMayTake": true,
+   "ChronicleLine": "Stripped the Lamplighter at {to} and took her Lamp.",
    "Always": true,
    "CountsUnderway": false,
    "Cells": 0,
@@ -3648,6 +3762,43 @@
    "OnBoard": true
   },
   {
+   "Type": "job.wreck.mend",
+   "Giver": "pilot.callsign.volt",
+   "Say": "She is one of ours. Bring her hold home to her and the Company will not forget your name.",
+   "Lore": "The Lamplighter carried lamp oil and crystal for the Brass Lantern Company, and broke down at Lastlight, the last lit cell before the Dark. Her hold burst and spilled across the cell. Bank six crystals of every element back in her and she relights. The Company pays the crew that brings her home.",
+   "Keen": [
+    1,
+    14,
+    16
+   ],
+   "Reluctant": [
+    4,
+    8
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
+   "Type": "job.wreck.strip",
+   "Giver": "pilot.callsign.galleon",
+   "Say": "A broken Ark is a gift. Nobody out there to see it, nobody to stop us. Break her and take the Lamp.",
+   "Lore": "The Lamplighter lies broken at Lastlight with nobody to guard her but her own cracked hull. Break what is left of her plates and her hold bursts open. Her Lamp, the light that guided her through the Dark, is worth more than the rest of her together. Carry it home and nobody will ask where it came from. Your crew will know.",
+   "Keen": [
+    4,
+    8
+   ],
+   "Reluctant": [
+    1,
+    3,
+    15,
+    16,
+    14,
+    13
+   ],
+   "Refuse": [],
+   "OnBoard": true
+  },
+  {
    "Type": "job.hunt.kaiju",
    "Giver": "pilot.callsign.talon",
    "Say": "It wants the Ark. Give it something it wants more. Lay trail across its nose and drag it where we choose.",
@@ -3708,7 +3859,10 @@
    "Difficulty": 2,
    "Cells": 2,
    "Line": "A salvage run at the far end of Aurum Banks: the shallows still shine where a merchant Ark broke up last season. Calm water, slow drift, the first run anyone should sail.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.salvage.glassmere",
@@ -3719,7 +3873,10 @@
    "Difficulty": 4,
    "Cells": 4,
    "Line": "An Ark burst at Glassmere and her crystal is spread across four cells. Black Tide heard about it at the same time you did.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.salvage.cinder",
@@ -3730,7 +3887,10 @@
    "Difficulty": 6,
    "Cells": 5,
    "Line": "The richest drift in Carmine Drift, burning in cells the Ruby crews hold. Kaiju wait between the cells.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.escort.lanterns",
@@ -3741,7 +3901,10 @@
    "Difficulty": 2,
    "Cells": 3,
    "Line": "Carry the Lantern Reach keepers home through quiet water. The first escort, and a short one.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.race.tollmoor",
@@ -3752,7 +3915,10 @@
    "Difficulty": 5,
    "Cells": 4,
    "Line": "Three Arks leave Tollmoor together, Jade, Ruby and Gold, and race through Gullfold and Hookwater to Gullbone. Every Ark sails the thicket, the kaiju water and the badlands once. The most crystals banked wins.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.escort.maw",
@@ -3763,7 +3929,10 @@
    "Difficulty": 8,
    "Cells": 6,
    "Line": "Six cells of the Deep with a wounded crew aboard. Every cell is held against you.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.bounty.spear",
@@ -3774,7 +3943,10 @@
    "Difficulty": 2,
    "Cells": 2,
    "Line": "A young crew with more nerve than skill. Catch them before they learn better.",
-   "Rival": "rival.quiet-spear"
+   "Rival": "rival.quiet-spear",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.bounty.tide",
@@ -3785,7 +3957,10 @@
    "Difficulty": 4,
    "Cells": 3,
    "Line": "Black Tide strip wrecks they did not sink. Catch them between Gullbone and the port that hides them.",
-   "Rival": "rival.black-tide"
+   "Rival": "rival.black-tide",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.bounty.grin",
@@ -3796,7 +3971,10 @@
    "Difficulty": 8,
    "Cells": 4,
    "Line": "The Rusted Grin, strength 3 and greedy. They will come for your hold before you come for theirs.",
-   "Rival": "rival.rusted-grin"
+   "Rival": "rival.rusted-grin",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.hold.verdigris",
@@ -3807,7 +3985,10 @@
    "Difficulty": 1,
    "Cells": 1,
    "Line": "A short hold under a calm core while the wardens rest. One wave, no rival.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.hold.ironmouth",
@@ -3818,7 +3999,10 @@
    "Difficulty": 4,
    "Cells": 2,
    "Line": "Another domain is laying mass at Ironmouth's core faster than the wardens can clear it.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.hold.ninefold",
@@ -3829,7 +4013,10 @@
    "Difficulty": 8,
    "Cells": 3,
    "Line": "The oldest shrine in the sea, under the Leviathan's shadow. Three waves and a kaiju.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.heist.undertow",
@@ -3840,7 +4027,10 @@
    "Difficulty": 3,
    "Cells": 2,
    "Line": "Black Tide moored the Undertow among the derelicts at Pale Anchorage and went to sleep on their winnings. Her heart is the brightest thing in the harbour.",
-   "Rival": "rival.black-tide"
+   "Rival": "rival.black-tide",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.heist.oldjaw",
@@ -3851,7 +4041,38 @@
    "Difficulty": 7,
    "Cells": 4,
    "Line": "The Rusted Grin keep Old Jaw at Gullbone Landing, in their own water, with their own guns. Nobody has ever taken anything from her. Be the first.",
-   "Rival": "rival.rusted-grin"
+   "Rival": "rival.rusted-grin",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
+  },
+  {
+   "Id": "voyage.lamplighter.mend",
+   "Type": "job.wreck.mend",
+   "Name": "The Lamplighter at Lastlight",
+   "From": "",
+   "To": "loc.lastlight",
+   "Difficulty": 3,
+   "Cells": 2,
+   "Line": "The Lamplighter, a Brass Lantern Company merchant Ark, broke down at Lastlight, the last lit cell before the Dark. Her hold spilled across the cell and her lamp still burns in her well.",
+   "Rival": "",
+   "Fork": "voyage.lamplighter.strip",
+   "Path": "Mend her",
+   "PathLine": "Bank her spilled hold back in her. She relights and the Company pays. Lower pay, the crew stays easy."
+  },
+  {
+   "Id": "voyage.lamplighter.strip",
+   "Type": "job.wreck.strip",
+   "Name": "The Lamplighter at Lastlight",
+   "From": "",
+   "To": "loc.lastlight",
+   "Difficulty": 5,
+   "Cells": 2,
+   "Line": "The Lamplighter, a Brass Lantern Company merchant Ark, broke down at Lastlight, the last lit cell before the Dark. Her hold spilled across the cell and her lamp still burns in her well.",
+   "Rival": "",
+   "Fork": "voyage.lamplighter.mend",
+   "Path": "Strip her",
+   "PathLine": "Break what is left of her and take her Lamp. Far more pay, but only pirates sleep well after."
   },
   {
    "Id": "voyage.leviathan.gnawreach",
@@ -3862,7 +4083,10 @@
    "Difficulty": 3,
    "Cells": 3,
    "Line": "A young Leviathan has started following Arks out of Celadon. Draw it off the hull with your trails, all the way to Gnawreach, and fell it there.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   },
   {
    "Id": "voyage.leviathan.maw",
@@ -3873,7 +4097,10 @@
    "Difficulty": 7,
    "Cells": 5,
    "Line": "The old one. It has eaten three Arks this season, and it grows in every cell it follows you through. Lure it into the Maw and finish it.",
-   "Rival": ""
+   "Rival": "",
+   "Fork": "",
+   "Path": "",
+   "PathLine": ""
   }
  ]
 }

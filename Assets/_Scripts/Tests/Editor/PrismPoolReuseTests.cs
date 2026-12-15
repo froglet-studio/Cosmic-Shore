@@ -37,21 +37,23 @@ namespace CosmicShore.Tests
         [Test]
         public void ADeadAnimatorDropsTheNextSize_TheDefectThisFixes()
         {
-            var animator = DeadAnimatorAt(new Vector3(1f, 1.5f, 48f));
-            animator.SetTargetScale(new Vector3(1f, 1.5f, 8f));
-            Assert.AreEqual(48f, animator.TargetScale.z, 1e-4f, "switched off, the next life's size is dropped");
+            // Inside the animator's default scale window (0.5-10 per axis), so neither size is clamped: the old
+            // numbers (48 then 8) clamped the dead size to 10 and could never read 48.
+            var animator = DeadAnimatorAt(new Vector3(1f, 1.5f, 9f));
+            animator.SetTargetScale(new Vector3(1f, 1.5f, 3f));
+            Assert.AreEqual(9f, animator.TargetScale.z, 1e-4f, "switched off, the next life's size is dropped");
         }
 
         [Test]
         public void ReArmedForPoolReuse_TheNextSizeIsTaken()
         {
-            var animator = DeadAnimatorAt(new Vector3(1f, 1.5f, 48f));
-            _go.transform.localScale = new Vector3(1f, 1.5f, 48f);
+            var animator = DeadAnimatorAt(new Vector3(1f, 1.5f, 9f));
+            _go.transform.localScale = new Vector3(1f, 1.5f, 9f);
             animator.RearmForPoolReuse();
             Assert.IsTrue(animator.enabled, "re-armed");
             Assert.AreEqual(Vector3.zero, _go.transform.localScale, "the next life blooms from zero");
-            animator.SetTargetScale(new Vector3(1f, 1.5f, 8f));
-            Assert.AreEqual(8f, animator.TargetScale.z, 1e-4f, "the spawner's size is taken");
+            animator.SetTargetScale(new Vector3(1f, 1.5f, 3f));
+            Assert.AreEqual(3f, animator.TargetScale.z, 1e-4f, "the spawner's size is taken");
         }
 
         [Test]

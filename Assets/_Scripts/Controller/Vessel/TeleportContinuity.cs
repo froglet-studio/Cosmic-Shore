@@ -42,6 +42,7 @@ namespace CosmicShore.Gameplay
     public static class TeleportContinuity
     {
         static readonly List<TrailRenderer> TrailScratch = new();
+        static readonly List<VolumeTrail> VolumeScratch = new();
 
         /// <summary>
         /// Ignore jumps shorter than this — a pose written in place (a vessel swap inheriting
@@ -118,6 +119,14 @@ namespace CosmicShore.Gameplay
                 trail.Clear();
                 trail.AddPosition(arriveAt);
             }
+
+            // A VolumeTrail (a streak drawn as a volume, the Swordfish's blade tracers) lives a
+            // fraction of a second, so it is simply started again at the arrival: no ghost needed,
+            // and no volume drawn across the jump.
+            VolumeScratch.Clear();
+            vessel.GetComponentsInChildren(false, VolumeScratch);
+            for (int i = 0; i < VolumeScratch.Count; i++)
+                if (VolumeScratch[i]) VolumeScratch[i].Clear();
         }
     }
 }

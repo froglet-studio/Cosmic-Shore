@@ -499,6 +499,26 @@
    "restPressure": 0.5,
    "uncharted": true,
    "blurb": "The lantern keeper's last anchorage, off the chart and unlit."
+  },
+  {
+   "id": "loc.lastlight",
+   "name": "Lastlight",
+   "experience": "Derelict",
+   "chart": [
+    12,
+    -6,
+    5
+   ],
+   "galaxy": [
+    2380,
+    1320,
+    -150
+   ],
+   "cell": 22,
+   "hold": 60,
+   "restPressure": 1.5,
+   "uncharted": true,
+   "blurb": "The last lit cell before the Dark, where the kaiju water begins. Nothing anchors here on purpose."
   }
  ],
  "lanes": [
@@ -728,6 +748,16 @@
    "from": "loc.maw",
    "to": "loc.shrine.ninefold",
    "cells": 2
+  },
+  {
+   "from": "loc.maw",
+   "to": "loc.lastlight",
+   "cells": 2
+  },
+  {
+   "from": "loc.cinder.shoal",
+   "to": "loc.lastlight",
+   "cells": 1
   }
  ],
  "crew": [
@@ -1186,6 +1216,62 @@
    "onSuccess": "",
    "onFail": "",
    "chronicle": "Stole the heart of {rival}'s Ark at {to}.",
+   "always": true
+  },
+  {
+   "id": "job.wreck.mend",
+   "kind": "Salvage",
+   "faction": "Merchant",
+   "needs": "None",
+   "goes": "Derelict",
+   "verb": "Meet",
+   "goal": 0,
+   "role": "Cultivator",
+   "tier": 0,
+   "standing": 1,
+   "notoriety": 0,
+   "title": "{pilot}: mend the Lamplighter at {to}",
+   "summary": "A Brass Lantern Company Ark broke down at {to}, the last lit cell before the Dark. Her hold spilled across the cell. Gather it, bank it in her and she relights.",
+   "success": [
+    "{pilot} relit the Lamplighter at {to}. The Brass Lantern Company paid, and remembered.",
+    "The Lamplighter sailed out of {to} under her own light, with your crystals in her hold."
+   ],
+   "fail": [
+    "The Lamplighter stayed dark at {to}."
+   ],
+   "reward": 8,
+   "element": "Omni",
+   "onSuccess": "",
+   "onFail": "",
+   "chronicle": "Mended the Lamplighter at {to}.",
+   "always": true
+  },
+  {
+   "id": "job.wreck.strip",
+   "kind": "Raid",
+   "faction": "Pirate",
+   "needs": "None",
+   "goes": "Derelict",
+   "verb": "Meet",
+   "goal": 0,
+   "role": "Destroyer",
+   "tier": 0,
+   "standing": 0,
+   "notoriety": 2,
+   "title": "{pilot}: strip the Lamplighter at {to}",
+   "summary": "A Brass Lantern Company Ark lies broken at {to}, too weak to fight. Break what is left of her hull, take what spills, and carry her Lamp home.",
+   "success": [
+    "{pilot} stripped the Lamplighter at {to} and carried off her Lamp. The sea heard about it.",
+    "The Lamplighter went dark for good at {to}. Her Lamp hangs in your hold now."
+   ],
+   "fail": [
+    "The Lamplighter's Lamp stayed in her at {to}."
+   ],
+   "reward": 20,
+   "element": "Omni",
+   "onSuccess": "",
+   "onFail": "",
+   "chronicle": "Stripped the Lamplighter at {to} and took her Lamp.",
    "always": true
   },
   {
@@ -1936,6 +2022,32 @@
    "rival": "rival.rusted-grin"
   },
   {
+   "id": "voyage.lamplighter.mend",
+   "type": "job.wreck.mend",
+   "name": "The Lamplighter at Lastlight",
+   "from": "",
+   "to": "loc.lastlight",
+   "difficulty": 3,
+   "cells": 2,
+   "line": "The Lamplighter, a Brass Lantern Company merchant Ark, broke down at Lastlight, the last lit cell before the Dark. Her hold spilled across the cell and her lamp still burns in her well.",
+   "fork": "voyage.lamplighter.strip",
+   "path": "Mend her",
+   "pathLine": "Bank her spilled hold back in her. She relights and the Company pays. Lower pay, the crew stays easy."
+  },
+  {
+   "id": "voyage.lamplighter.strip",
+   "type": "job.wreck.strip",
+   "name": "The Lamplighter at Lastlight",
+   "from": "",
+   "to": "loc.lastlight",
+   "difficulty": 5,
+   "cells": 2,
+   "line": "The Lamplighter, a Brass Lantern Company merchant Ark, broke down at Lastlight, the last lit cell before the Dark. Her hold spilled across the cell and her lamp still burns in her well.",
+   "fork": "voyage.lamplighter.mend",
+   "path": "Strip her",
+   "pathLine": "Break what is left of her and take her Lamp. Far more pay, but only pirates sleep well after."
+  },
+  {
    "id": "voyage.leviathan.gnawreach",
    "type": "job.hunt.kaiju",
    "name": "The Gnawreach Shadow",
@@ -2054,6 +2166,43 @@
    ],
    "refuse": [],
    "onBoard": true
+  },
+  {
+   "type": "job.wreck.mend",
+   "giver": "pilot.callsign.volt",
+   "onBoard": true,
+   "say": "She is one of ours. Bring her hold home to her and the Company will not forget your name.",
+   "lore": "The Lamplighter carried lamp oil and crystal for the Brass Lantern Company, and broke down at Lastlight, the last lit cell before the Dark. Her hold burst and spilled across the cell. Bank six crystals of every element back in her and she relights. The Company pays the crew that brings her home.",
+   "keen": [
+    "Merchant",
+    "FirstResponder",
+    "Diplomat"
+   ],
+   "reluctant": [
+    "Pirate",
+    "Thief"
+   ],
+   "refuse": []
+  },
+  {
+   "type": "job.wreck.strip",
+   "giver": "pilot.callsign.galleon",
+   "onBoard": true,
+   "say": "A broken Ark is a gift. Nobody out there to see it, nobody to stop us. Break her and take the Lamp.",
+   "lore": "The Lamplighter lies broken at Lastlight with nobody to guard her but her own cracked hull. Break what is left of her plates and her hold bursts open. Her Lamp, the light that guided her through the Dark, is worth more than the rest of her together. Carry it home and nobody will ask where it came from. Your crew will know.",
+   "keen": [
+    "Pirate",
+    "Thief"
+   ],
+   "reluctant": [
+    "Merchant",
+    "Aristocrat",
+    "Priest",
+    "Diplomat",
+    "FirstResponder",
+    "Preservationist"
+   ],
+   "refuse": []
   },
   {
    "type": "job.hunt.kaiju",
@@ -3939,7 +4088,44 @@
   "RaceEndAi": "AI",
   "RaceEndFriend": "Friend",
   "RaceEndTop": "Top haul of the race: {vessel}, {count}",
-  "RaceEndBest": "Your best: {vessel}, {count}"
+  "RaceEndBest": "Your best: {vessel}, {count}",
+  "ToastLampMet": "THE LAMPLIGHTER LIES DARK",
+  "ToastLampMetMend": "Her hold spilled across the cell. Bank six of every element back in her.",
+  "ToastLampMetStrip": "Break her plates. When she breaks, her Lamp falls out of her well.",
+  "ToastLampElement": "{element} IS FULL",
+  "ToastLampElementSub": "{left} more elements and she relights.",
+  "ToastLampRelit": "SHE RELIGHTS",
+  "ToastLampRelitSub": "The Lamplighter burns again. The Company pays.",
+  "ToastLampBroke": "SHE BREAKS",
+  "ToastLampBrokeSub": "Her hold bursts and her Lamp floats free. Take it to your Ark.",
+  "ToastLampTaken": "{name} HAS THE LAMP",
+  "ToastLampTakenSub": "Carry it to your Ark.",
+  "ToastLampDropped": "THE LAMP IS LOOSE",
+  "ToastLampDroppedSub": "Take it back before the Dark does.",
+  "ToastLampBanked": "LAMP BANKED",
+  "ToastLampBankedSub": "The Lamplighter goes dark for good. Your crew will remember this.",
+  "ToastLampLost": "THE DARK TOOK HER",
+  "ToastLampLostSub": "The Lamplighter sank into the Dark.",
+  "ObjectiveLampGoal": "The Lamplighter at {to}",
+  "ObjectiveLampReach": "The Lamplighter lies dark at {to}. Get there.",
+  "ObjectiveLampMend": "Bank her hold back in her: {banked} of {goal}",
+  "ObjectiveLampMendCarried": "Carrying {carried}. Fly them to her hold.",
+  "ObjectiveLampStrip": "Break her plates: {hull} of her hull left, she breaks at {breakAt}",
+  "ObjectiveLampLoose": "Her Lamp floats loose. Take it to your Ark.",
+  "ObjectiveLampCarried": "{name} carries her Lamp to the Ark",
+  "ObjectiveLampCarriedYou": "You carry her Lamp. Fly it to the Ark.",
+  "ObjectiveLampFigure": "{time} before the Dark takes her",
+  "ScoreLampMendTitle": "The Lamplighter relit",
+  "ScoreLampStripTitle": "The Lamplighter stripped",
+  "ScoreLampLostTitle": "The Lamplighter lost to the Dark",
+  "ScoreLampStats": "{name} - {path} - {banked} crystals banked in her",
+  "ScoreLampLamp": "The Lamplighter's Lamp, in your hold",
+  "ScoreLampMood": "The crew's mood: {moves}",
+  "ScoreLampMove": "{name} {delta}",
+  "ScoreLampLeaves": "{name} leaves at the dock",
+  "BriefForkHead": "What will you do?",
+  "BriefForkMood": "The crew's mood",
+  "BriefForkMove": "{name} {delta}"
  },
  "toy": {
   "id": "voyage",

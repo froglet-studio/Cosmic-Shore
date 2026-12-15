@@ -25,6 +25,7 @@ namespace CosmicShore.Editor
         {
             DrillProgressStore.ResetForTesting();
             DrillResume.Clear();
+            MentorPetalTip.ForgetSession();
             Debug.Log(Application.isPlaying
                 ? "[Drill] Lesson keys, seen tips and resume marks cleared (local and, if loaded, cloud)."
                 : "[Drill] Lesson keys and seen tips cleared on this machine. Run again in play mode to " +

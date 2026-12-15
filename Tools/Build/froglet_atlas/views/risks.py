@@ -11,6 +11,9 @@ import froglet_atlas as fa
 
 COLOR = {"🔴": "red", "🟡": "yellow", "🟢": "green", "🔵": "blue", "⚪": "white"}
 LABEL = {"red": "Not verified", "yellow": "Partly verified", "green": "Verified", "blue": "Open", "white": "Other"}
+# the Status colouring's legend: the words say what a colour means across every group in the view
+STATUS_LABEL = {"red": "Not verified or broken", "yellow": "Partly verified or debt", "green": "Verified or fixed",
+                "blue": "Open", "white": "Other"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DATE = re.compile(r"(20\d\d-[01]\d-[0-3]\d)")
 PEOPLE = re.compile(r"\b(Garrett|Shombith|Caleb|Yash|Iggy|Andrew)\b")
@@ -20,8 +23,9 @@ def build(ctx):
     v = fa.View("risks", "Risks", "risks", order=95, root_name="Open risks",
                 blurb="Unverified changes, trunk incidents, dev tasks, code-health debt, design holes, launch risks.",
                 kinds={"risk": {"label": "Risk", "color": "#e8452c"}, "group": {"label": "Group"}},
-                status={"red": "#e8452c", "yellow": "#f7c948", "green": "#5bd38a", "blue": "#58b4f0",
-                        "white": "#9aa7b8"},
+                status={k: {"label": STATUS_LABEL[k], "color": c} for k, c in
+                        {"red": "#e8452c", "yellow": "#f7c948", "green": "#5bd38a", "blue": "#58b4f0",
+                         "white": "#9aa7b8"}.items()},
                 rels={"code": "Touches", "docs": "Written in", "riskTo": "Risk to", "holes": "Holes", "by": "By"},
                 src=["Docs/UNITY_VERIFICATION_CHECKLIST.md", "Docs/Reports/TRUNK_HEALTH.md", "Docs/QA/DEV_TASKS.md",
                      "Tools/Build/agent_first_baseline.json", "Docs/LoopAtlas/model.json"], color="#e8452c")

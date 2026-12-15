@@ -175,4 +175,127 @@ public class RenderParityTests : IDisposable
         Assert.Null(mat.GetTexture("_BaseMap"));          // the stale URP slot the flare must not read
         Assert.Equal(MathF.Pow(4f, 2.2f), mat.GetShaderColor(Shader.PropertyToID("_Color")).r, 2);
     }
+    // GraphicsCuts swaps the live HyperSea sky for its baked panorama on the presets with bakedSky
+    // (Very Low to Medium) and on the platform profiles that replace it; Unity draws that panorama,
+    // so the sky pass must too. Any other skybox still leaves the camera's background colour.
+    [Theory]
+    [InlineData("CosmicShore/HyperSeaSkybox", true)]
+    [InlineData("CosmicShore/StaticSkyPanorama", true)]
+    [InlineData("Skybox/Procedural", false)]
+    public void SkyPass_DrawsTheLiveSkyAndItsBakedPanorama(string shader, bool drawn)
+    {
+        Assert.Equal(drawn, SkyboxPass.CanDraw(new Material(Shader.Find(shader))));
+        Assert.False(SkyboxPass.CanDraw(null));
+    }
+    // The translated UI shaders read the same properties their originals declare: a property renamed or
+    // removed in a .shader would otherwise bind 0 here and draw nothing, silently.
+    [Fact]
+    public void TranslatedUiShaders_ReadOnlyPropertiesTheirOriginalsDeclare()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        var dir = System.IO.Path.Combine(ContentYamlTests.ProjectRoot, "Assets/_Graphics/Materials/Shaders/UI");
+        var sources = System.IO.Directory.GetFiles(dir, "*.shader").Select(System.IO.File.ReadAllText).ToList();
+        foreach (var def in UiCustomShaders.ByName.Values)
+        {
+            var source = sources.SingleOrDefault(s => System.Text.RegularExpressions.Regex.IsMatch(s, @"^Shader\s*""" + System.Text.RegularExpressions.Regex.Escape(def.Name) + "\"", System.Text.RegularExpressions.RegexOptions.Multiline));
+            Assert.True(source != null, $"no .shader declares {def.Name}");
+            foreach (var prop in def.Floats.Concat(def.Colors).Concat(def.Vectors).Concat(def.Textures))
+                Assert.True(System.Text.RegularExpressions.Regex.IsMatch(source, @"\b" + prop + @"\s*\("), $"{def.Name}: {prop} is not a property of the original");
+        }
+        // The style-B menu's shaders in shipped prefabs are translated.
+        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond", "CosmicShore/UI/ArkPass" })
+            Assert.True(UiCustomShaders.ByName.ContainsKey(name), name);
+    }
+
+    [Fact]
+    public void HandShaders_AreKeyedByTheGuidOfTheFileTheyName()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        foreach (var (guid, (glsl, path)) in HandShaders.ByGuid)
+        {
+            var meta = System.IO.Path.Combine(ContentYamlTests.ProjectRoot, path + ".meta");
+            Assert.True(System.IO.File.Exists(meta), $"{glsl}: {path} is gone");
+            Assert.Contains("guid: " + guid, System.IO.File.ReadAllText(meta));
+            Assert.NotNull(HandShaders.Glsl(glsl));
+        }
+    }
+
+    [Fact]
+    public void HlslInclude_BecomesGlslAndNamesAMissingFile()
+    {
+        const string hlsl = "// a — comment\nstatic const float3 K = float3(1, 2, 3);\nfloat2 F(float4 v) { return lerp(frac(v.xy), saturate(v.zw), 0.5); } /* end */";
+        var glsl = HandShaders.HlslToGlsl(hlsl);
+        Assert.Equal("\nconst vec3 K = vec3(1, 2, 3);\nvec2 F(vec4 v) { return mix(fract(v.xy), sg_saturate(v.zw), 0.5); }  ", glsl);
+        Assert.All(glsl, c => Assert.True(c < 128));
+        HandShaders.ExpandIncludes("// @include \"Nowhere.hlsl\"\nvoid f(){}", System.IO.Path.GetTempPath(), out var missing);
+        Assert.Equal("Nowhere.hlsl", missing);
+    }
+
+    [Fact]
+    public void CollisionBurst_DrawsTheGamesOwnBurstMaths()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        const string path = "Assets/_Graphics/Materials/Graphs/PrismCollisionBurst.shader";
+        var prog = HandShaders.For("8c81436bbcb64574939e277dfd351312", System.IO.Path.Combine(ContentYamlTests.ProjectRoot, path), path);
+        Assert.NotNull(prog);
+        Assert.Null(prog.Error);
+        // The include is the game's file, translated: its fragment, roll and suction poses are all there.
+        foreach (var fn in new[] { "PrismBurstFragmentPose", "PrismBurstRoll", "PrismBurstSuctionPose", "PrismBurstPose", "PrismBurstClipped" })
+            Assert.Contains(" " + fn + "(", prog.Functions);
+        Assert.Equal(0, prog.Cull);
+        Assert.Equal(1, prog.ZWrite);
+    }
+
+    [Fact]
+    public void InstancedArrays_BecomeEachInstancesOwnValue()
+    {
+        // PilotSightMarks: one RenderMeshInstanced with _MarkColor / _MarkRadius arrays; instance k reads element k.
+        int color = Shader.PropertyToID("_MarkColor"), radius = Shader.PropertyToID("_MarkRadius"), floor = Shader.PropertyToID("_MinScreenRadius");
+        var src = new MaterialPropertyBlock();
+        src.SetVectorArray(color, new[] { new Vector4(1, 0, 0, 1), new Vector4(0, 0.5f, 0, 2) });
+        src.SetFloatArray(radius, new[] { 3f, 7f });
+        src.SetFloat(floor, 0.02f);
+        Assert.True(src.HasInstanceArrays);
+        var one = new MaterialPropertyBlock();
+        one.CopyInstance(src, 1);
+        Assert.Equal(new Vector4(0, 0.5f, 0, 2), one.GetVector(color));   // raw, as a vector array is uploaded
+        Assert.Equal(7f, one.GetFloat(radius));
+        Assert.Equal(0.02f, one.GetFloat(floor));
+        one.CopyInstance(src, 0);
+        Assert.Equal(3f, one.GetFloat(radius));
+    }
+
+    [Fact]
+    public void RenderMeshInstanced_DrawsTheSliceStartInstanceNames_AndTheRendererSeesIt()
+    {
+        var mesh = new Mesh { name = "immediate-test" };
+        var mats = new CosmicShore.Engine.Matrix4x4[4];
+        for (int i = 0; i < 4; i++) mats[i] = CosmicShore.Engine.Matrix4x4.Translate(new Vector3(i, 0, 0));
+        var block = new MaterialPropertyBlock();
+        block.SetFloatArray("_MarkRadius", new[] { 5f });
+        var rp = new RenderParams(new Material(Shader.Find("Universal Render Pipeline/Unlit"))) { matProps = block };
+        bool was = Graphics.CaptureImmediateDraws;
+        try
+        {
+            Graphics.CaptureImmediateDraws = true;
+            Graphics.ImmediateDraw seen = null;
+            for (int attempt = 0; attempt < 3 && seen == null; attempt++)   // another test may step the frame between
+            {
+                Graphics.RenderMeshInstanced(rp, mesh, 0, mats, 2, 1);
+                block.SetFloatArray("_MarkRadius", new[] { 9f });        // a block reused after the call keeps the call's values
+                var list = new List<Graphics.ImmediateDraw>();
+                Graphics.CollectImmediateDraws(list);
+                seen = list.LastOrDefault(d => d.Mesh == mesh);
+                block.SetFloatArray("_MarkRadius", new[] { 5f });
+            }
+            Assert.NotNull(seen);
+            Assert.Equal(2, seen.Count);
+            Assert.Equal(1f, seen.Matrices[0].m03);
+            Assert.Equal(2f, seen.Matrices[1].m03);
+            Assert.Equal(5f, seen.Props.GetFloatArray(Shader.PropertyToID("_MarkRadius"))[0]);
+            var rec = Graphics.InstancedSubmissions.LastOrDefault(r => r.mesh == mesh);
+            if (rec.mesh != null) Assert.Equal(1f, rec.instanceData[0].m03);
+        }
+        finally { Graphics.CaptureImmediateDraws = was; }
+    }
 }

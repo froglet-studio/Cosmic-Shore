@@ -15,14 +15,22 @@ namespace CosmicShore.UI
         {
             if (!panel) return;
             if (panel.SeatCard) panel.SeatCard.OnDomainPicked += HandleSeatDomainPicked;
-            if (panel.SeatCard && panel.SeatCard.Crew) panel.SeatCard.Crew.OnSeatPressed += HandleCrewSeatPressed;
+            if (panel.SeatCard && panel.SeatCard.Crew)
+            {
+                panel.SeatCard.Crew.OnSeatPressed += HandleCrewSeatPressed;
+                panel.SeatCard.Crew.OnInvitePressed += HandleCrewInvitePressed;
+            }
         }
 
         void UnwireSeatCard(ArcadeLaunchPanel panel)
         {
             if (!panel) return;
             if (panel.SeatCard) panel.SeatCard.OnDomainPicked -= HandleSeatDomainPicked;
-            if (panel.SeatCard && panel.SeatCard.Crew) panel.SeatCard.Crew.OnSeatPressed -= HandleCrewSeatPressed;
+            if (panel.SeatCard && panel.SeatCard.Crew)
+            {
+                panel.SeatCard.Crew.OnSeatPressed -= HandleCrewSeatPressed;
+                panel.SeatCard.Crew.OnInvitePressed -= HandleCrewInvitePressed;
+            }
         }
 
         /// <summary>The picked seat's place in <see cref="_lineupSeats"/>: the selected AI's, else your own; -1 when

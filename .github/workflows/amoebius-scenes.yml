@@ -1,0 +1,81 @@
+# Amoebius test scenes: build the game in Amoebius (no Unity) and render test scenes, so a person can look at the
+# stills, fly the scene from its amoebius:// link, and sign the build off on the Froglet Atlas (Tests view).
+#
+# Started from the atlas (a card's Build action > "Amoebius build + test scenes" opens this workflow's Run button),
+# by hand, or on a pull request that touches the scene tooling. Never required: it is a fast feel-and-smoke pass
+# beside the Unity batch tests, not a gate (Yash, 2026-10-25: PRs into bleeding-edge are not held on Amoebius).
+#
+#   scenes: space-separated ids from `python3 Port/tools/amoebius_scenes.py list` (SkimRace/I2 Joust/I1 ...),
+#           or "changed" for the scenes the branch's diff against bleeding-edge touches (at most 4, one per mode).
+name: Amoebius test scenes
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "Scene ids (SkimRace/I2 ...) or 'changed'"
+        required: false
+        default: changed
+  pull_request:
+    paths:
+      - Port/tools/amoebius_scenes.py
+      - Port/tools/amoebius_scenes.yaml
+      - Port/src/CosmicShore.Player/ArcadeAutoStart.cs
+      - Port/src/CosmicShore.Launcher/TestSceneLink.cs
+      - .github/workflows/amoebius-scenes.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amoebius-scenes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 200
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Tools (PyYAML; xvfb and Mesa for software GL)
+        run: |
+          pip install -q pyyaml
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+      - name: The scene catalogue builds
+        run: python3 Port/tools/amoebius_scenes.py check
+      - name: Launcher links parse strictly (TestSceneLink tests)
+        run: dotnet test Port/tests/CosmicShore.Launcher.Tests -p:AmoebiusPlainTarget=true --filter TestSceneLinkTests -nologo -v q
+      - name: Build the Amoebius player (Release, the game's own source compiled live)
+        run: dotnet build Port/src/CosmicShore.Player -c Release -nologo -v q
+      - name: Render the scenes
+        env:
+          SCENES: ${{ github.event.inputs.scenes || 'changed' }}
+        run: |
+          git fetch -q --depth=200 origin bleeding-edge || true
+          if [ "$SCENES" = "changed" ]; then
+            ARGS="--changed origin/bleeding-edge --max 4"
+            # a PR on the tooling itself: one reference scene proves the render end to end
+            [ "${{ github.event_name }}" = "pull_request" ] && ARGS="SkimRace/I2"
+          else
+            ARGS="$SCENES"
+          fi
+          python3 Port/tools/amoebius_scenes.py render $ARGS --out out/scenes --no-build
+      - name: Job summary
+        if: always()
+        run: |
+          [ -f out/scenes/run.json ] && python3 Port/tools/amoebius_scenes.py summary out/scenes >> "$GITHUB_STEP_SUMMARY" || echo "No scenes rendered." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: amoebius-scenes
+          path: out/scenes/
+          retention-days: 14
