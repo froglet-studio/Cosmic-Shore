@@ -123,7 +123,7 @@ PROFILES = [
     profile("Urchin", "TotemButtons"),
     profile("Sparrow", "TotemButtons"),
     profile("Serpent", "TotemButtons", toggles=["Space"]),
-    # The Grizzly's weapons are all on the triggers (grizzly-v3): X is unbound, so the Charged Cannon (Space) card shows
+    # The Grizzly's weapons are all on the triggers (grizzly-v3): X is unbound, so the Trigger Bombs (Space) card shows
     # what Space scales and presses nothing; the two bomb buttons follow the active weapon like LT / RT.
     profile("Grizzly", "TotemButtons", displayOnly=["Space"], extras=[
         button("LeftStick", "TouchIcon_Bomb", primary=True),

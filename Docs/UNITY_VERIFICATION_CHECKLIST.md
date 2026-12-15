@@ -31754,3 +31754,18 @@ and `--self-test`, `author_touch_profiles.py --check`, `author_bullrush/landslid
 - [ ] Phone: the throttle slider sets speed, the big Rush button rushes, holding the Mass card lowers the throttle.
 - [ ] Two machines: a remote Rhino's speed follows its owner's throttle; a rush and its wall-breaking happen on both.
 - [ ] Headlong, Bullrush, Windrow, Landslide each still start and score with a Rhino seated (their numbers were tuned on the old kit).
+
+## 🔴 Grizzly HUD on a phone, the Trigger Bombs card and the Resupply omni crystal (2026-12-15, claude/grizzly-hud-mobile-matrix, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-15: "grizzly has no icons and doesn't work on mobile". The Grizzly's HUD was its own root Canvas, so it
+had no touch raycaster, no safe area, and the lockup stretched the canvas itself; it now sits under a `ShipHUDContainer`
+canvas like every hull (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, phone section). Verified outside Unity only:
+`unity_refcompile`, `icon_kit/author.py grizzly --check`, `author_touch_profiles.py --check`,
+`element_ability_table.py Grizzly` (0 disagreements), `hud_icons.py --hull Grizzly` (all five cards bound),
+`loop_atlas.py --check`. Edit-mode tests to run: `VesselHudCanvasTests`, `GrizzlyTriggerBombTests`.
+- [ ] Open `Grizzly.prefab`: `ShipHUDContainer` (Canvas + CanvasScaler) holds `GrizzlyHUD`; no missing-script or missing-reference warnings.
+- [ ] Toybox, Grizzly, pad: the row shows five cards with art - Resupply (omni), Dig In, Weapon Systems, Trigger Bombs, Rush - plus the energy and ammo bars, rush pips and the weapon label (EXPLOSIVES / PLASMA CLAW / SNIPER as Y cycles).
+- [ ] Phone (or Device Simulator with touch): tap the Dig In card - the hull digs in; tap Rush - it rams; tap Weapon Systems - the label cycles. The two bomb buttons beside the cards fire, freeze and blow a bomb. A thumb that starts on a card does not steer.
+- [ ] Phone with a notch: the cards and buttons stay inside the safe area.
+- [ ] Fly into an omni crystal with the energy and ammo bars low: both fill to the top and the phone buzzes.
+- [ ] Sniper mode: hold LT, the scope picture-in-picture still opens and the reticle colours rivals red.

@@ -22,7 +22,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | voy.meet | Round | V2 and V3. One squad hosts, one joins, in a managed peer-to-peer instance. |
 | era.meta | Era | Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs fewer people. |
 
-## Brainstorm: proposed (46)
+## Brainstorm: proposed (47)
 
 | Loop or item | Tier or area | The proposal |
 | --- | --- | --- |
@@ -72,6 +72,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | stale-proposal-review | Tooling | Steward asks keep, park or drop for proposals that wait 30 days: froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person. |
 | a-understand-cosmic-shore-we-should-be-abl-47qh | Game | Understand Cosmic Shore: We should be able to rearrange different graphs into di: On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate. |
 | signoff-offers-done | Tooling | A right sign-off offers Done: When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md's build orders as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done decision named after the presser) instead of leaving the steward unable to close it. |
+| rw-grizzly-063223 | Grizzly rework | Space 5: Cluster Bomb replaces the retired cannon's Safe Detonation: The Space level-5 upgrade (Safe Detonation, friendly fire off) is still gated on the retired charged cannon (GrizzlyChargedShotActionExecutor), and the trigger bombs already spare your own domain, so reaching Space 5 does nothing today. Space is the bombs' reach, so its upgrade should carry the blast further. Found 2026-12-15 while completing the Grizzly's matrix. |
 
 ## Holes: undecided (67)
 
@@ -149,6 +150,7 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 
 | Date | Step | Loop or item | By | What |
 | --- | --- | --- | --- | --- |
+| 2026-12-15 | propose | rw-grizzly-063223 | Claude | Grizzly rework: Space 5: Cluster Bomb replaces the retired cannon's Safe Detonation |
 | 2026-12-14 | start | rw-rhino-ubcxqh | Garrett | Time, Charge, Mass, Space rework |
 | 2026-12-14 | develop | rw-rhino-ubcxqh | Garrett | Time, Charge, Mass, Space rework |
 | 2026-12-14 | propose | rw-rhino-ubcxqh | Garrett | Rhino rework: Time, Charge, Mass, Space rework |
@@ -173,4 +175,3 @@ How work moves: `Docs/LoopAtlas/PROCESS.md`.
 | 2026-12-11 | done | sys.petals | Garrett | Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown. Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds petals. |
 | 2026-12-11 | start | sys.petals | Claude |  |
 | 2026-12-11 | develop | sys.petals | Garrett | Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup's petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md. |
-| 2026-12-11 | plan | sys.petals | Garrett | Make a petal source part of every Charge card: the card lays elemental crystals that grow back, like Dustup's petal bank (18 / 12 / 8 / 6 by rung, back 10 s after taken, DustupController.Bank.cs), and its generator checks that one is there. Source: commit 9c76d7744, Assets/_Scripts/Controller/Arcade/DUSTUP.md. |

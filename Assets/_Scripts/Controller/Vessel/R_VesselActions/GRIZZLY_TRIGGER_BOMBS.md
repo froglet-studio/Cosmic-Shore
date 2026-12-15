@@ -311,7 +311,7 @@ button reaches the shared bindings in the table above.
 |---|---|---|
 | Dig In card / Rush card | `Button1Action` (A) / `Button2Action` (B) | Dig In, Rush |
 | Weapon Systems card | `Button4Action` (Y) | cycle weapon |
-| Charged Cannon card (held) | `Button3Action` (X) | nothing: X is unbound (every weapon is on the triggers), so the touch profile drops this card |
+| Trigger Bombs card | `Button3Action` (X) | nothing: X is unbound (every weapon is on the triggers), so the touch profile shows it as display only |
 | **Bomb** buttons, two (held, primary) | `LeftStickAction` (LT) / `RightStickAction` (RT) | the left and right bomb; they follow the weapon like the triggers (claws, scope / fire) |
 
 A bomb button's press and release are the trigger's, so the whole cycle runs from it: press arms,
@@ -320,6 +320,24 @@ trigger depth (`Left/RightTriggerAnalog` stay 0), so `ConsumePressure` reads eve
 **every phone bomb is full size** — the desktop's rule. When the pool cannot buy a full bomb,
 `AffordableSize` shrinks it to what the ammo buys, as it does for a full pull on a pad. A size dialled
 by pressure has no phone equivalent.
+
+**2026-12-15, "grizzly has no icons and doesn't work on mobile" (Garrett).** Until this date every card and both
+bomb buttons were deaf to touch. The Grizzly was the one hull whose HUD (`GrizzlyHUD`) was itself a root Canvas, and
+`AbilityLockupView.Awake` adds its touch `GraphicRaycaster` only together with the nested Canvas it adds to a HUD that
+has none - so the Grizzly got neither, and no pointer event reached `AbilityCardPress` or `TouchButtonView`. The safe
+area could not wrap it either (`SafeAreaLayer.Wrap` needs a canvas ABOVE the HUD root), and `NormaliseHudRoot`
+stretched the canvas itself instead of a HUD inside one. Fixed twice over: `Grizzly.prefab` now carries the HUD under a
+`ShipHUDContainer` canvas exactly as `Dolphin.prefab` does (the Canvas and CanvasScaler moved up, unchanged), and the
+lockup ensures the raycaster on its own (`VesselHudCanvasTests`). The Space card's art is the trigger bombs now
+(`Grizzly_TriggerBombs.png`, the old `Grizzly_ChargedCannon.png` renamed with its guid kept).
+
+## The omni crystal: Resupply (2026-12-15)
+
+An omni crystal fills **Energy** (index 0: the rushes and the dig-in's tank) and **Ammo** (index 1: the bomb rack) to
+the top, with the crystal haptic (`GrizzlyEnergyRefillByCrystalEffect`, `GrizzlyAmmoRefillByCrystalEffect`,
+`VesselHapticsByCrystalEffect` in `GrizzlyImpactorDataContainer.vesselCrystalEffects`). Before this the list held one
+entry pointing at a deleted asset, so a Grizzly's omni crystal did nothing. The omni card shows `Grizzly_Resupply.png`
+(a bomb and a plus); the configure window reads "refills its energy and its bombs" (`omniAbilityLabel`).
 
 ## Multiplayer
 
