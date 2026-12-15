@@ -85,9 +85,13 @@ namespace CosmicShore.Editor
                         EditorApplication.delayCall += ReplayVideoRenderer.Cancel;
                 }
                 else if (FrogletEditorPalette.ColorButton("Render videos", FrogletEditorPalette.Slate, 110,
-                             tooltip: "Render the replays waiting for a video now (enters Play mode by itself).",
+                             tooltip: "Render every ticked replay that has no video yet, uploaded ones included (enters and leaves Play mode by itself, once per replay).",
                              enabled: !EditorApplication.isPlaying))
-                    EditorApplication.delayCall += ReplayVideoRenderer.StartIfWaiting;
+                    EditorApplication.delayCall += () =>
+                    {
+                        ReplayUploadQueue.Instance.QueueMissingVideos();
+                        ReplayVideoRenderer.StartIfWaiting();
+                    };
                 if (FrogletEditorPalette.ColorButton("Upload all", FrogletEditorPalette.Ok, 100,
                         tooltip: "Queue every local replay, retry failed ones, and upload now.", enabled: settings.IsConfigured))
                     EditorApplication.delayCall += ReplayUploadPump.UploadAll;
@@ -186,6 +190,18 @@ namespace CosmicShore.Editor
                         tooltip: "Skip every replay until you tick it again. Nothing is deleted."))
                     EditorApplication.delayCall += () => ReplayUploadQueue.Instance.SetSelected(null, false);
             }
+            var settings = ReplayUploaderSettings.instance;
+            int complete = 0;
+            foreach (var item in items) if (item.IsComplete) complete++;
+            if (complete > 0)
+            {
+                bool show = EditorGUILayout.ToggleLeft($"Show uploaded ({complete})", settings.ShowUploaded);
+                if (show != settings.ShowUploaded)
+                {
+                    settings.ShowUploaded = show;
+                    settings.SaveNow();
+                }
+            }
             if (items.Count == 0)
             {
                 EditorGUILayout.LabelField("Nothing yet. Play a match, or press Sync local footage.", FrogletEditorPalette.CardBodyWrapped);
@@ -193,6 +209,7 @@ namespace CosmicShore.Editor
             }
             foreach (var item in items)
             {
+                if (item.IsComplete && !settings.ShowUploaded) continue;
                 var row = EditorGUILayout.BeginVertical(GUILayout.MinHeight(44));
                 FrogletEditorPalette.DrawCard(row, FrogletEditorPalette.SurfaceRaised, FrogletEditorPalette.Surface);
                 FrogletEditorPalette.DrawAccentStripe(row, StateColor(item.State));

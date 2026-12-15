@@ -55,6 +55,9 @@ namespace CosmicShore.Editor
         [SerializeField, Tooltip("Leave the game's on-screen UI out of the video.")]
         bool hideHud = true;
 
+        [SerializeField, Tooltip("List replays that are fully uploaded (data and video). Off: the queue shows only what still has work left.")]
+        bool showUploaded = false;
+
         [SerializeField, Range(1, 4), Tooltip("Files uploaded at the same time.")]
         int maxParallelUploads = 2;
 
@@ -69,6 +72,7 @@ namespace CosmicShore.Editor
         public bool RecordInEditor { get => recordInEditor; set => recordInEditor = value; }
         public bool UploadAllAfterEachPlay { get => uploadAllAfterEachPlay; set => uploadAllAfterEachPlay = value; }
         public bool UploadInBackground { get => uploadInBackground; set => uploadInBackground = value; }
+        public bool ShowUploaded { get => showUploaded; set => showUploaded = value; }
         public bool TickNewReplays { get => tickNewReplays; set => tickNewReplays = value; }
         public bool UploadWhilePlaying { get => uploadWhilePlaying; set => uploadWhilePlaying = value; }
         public bool RenderVideoAfterPlay { get => renderVideoAfterPlay; set => renderVideoAfterPlay = value; }
