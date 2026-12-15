@@ -486,6 +486,9 @@ namespace CosmicShore.Player
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
             fixed (byte* p = pixels)
                 _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, p);
+            // A .rgba path is a live-view frame (Amoebius's FOCUS page): the raw read-back, bottom row first,
+            // with no PNG encode, so the game can be watched several times a second at little cost.
+            if (path.EndsWith(".rgba", StringComparison.OrdinalIgnoreCase)) { System.IO.File.WriteAllBytes(path, pixels); return; }
             CosmicShore.Client.MiniPng.Write(path, pixels, w, h, flipY: true);
         }
     }
