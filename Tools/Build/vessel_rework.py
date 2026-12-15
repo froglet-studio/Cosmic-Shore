@@ -333,8 +333,15 @@ def propose(vessel: str, changes: dict, by: str, title: str = "", why: str = "",
     if not clean:
         raise ReworkError("the rework changes nothing")
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    taken = {r["id"] for r in data.get("reworks", [])}
+    if not rid and not ref:  # two proposals in one second (the clock is the id's tail): step to a free one
+        rid = new_id(vessel)
+        n = 0
+        while rid in taken:
+            n += 1
+            rid = new_id(vessel, f"{datetime.datetime.now():%m%d%H%M%S}{n}")
     rid = rid or new_id(vessel, ref)
-    if any(r["id"] == rid for r in data.get("reworks", [])):
+    if rid in taken:
         raise ReworkError(f"rework '{rid}' already exists")
     r = {"id": rid, "title": (title or f"{', '.join(k.replace(GAME, '') for k in clean)} rework")[:80], "stage": "proposed", "why": why or "",
          "by": by, "at": _today(), "changes": clean}
