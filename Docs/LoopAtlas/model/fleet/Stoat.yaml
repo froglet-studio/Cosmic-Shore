@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Stoat. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Stoat
+identity:
+  playerPitch: Never flies straight for long. Squeeze one trigger to lay a black hole on that side and fly past it to swing round;
+    squeeze both to lay two holes ahead and slingshot straight through them, faster. A faint reticle only you see shows
+    the path. Every hole that collapses throws a space-time ripple that strips rivals.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Timed Slingshot

@@ -57,8 +57,9 @@ disagreement left) and add the hand test to Docs/UNITY_VERIFICATION_CHECKLIST.md
 
 ## 3. Rename it where players read it (/vessel)
 
-The name changed for Time, Charge, Mass, Space. Update the ability map labels, the HUD lockup text, the control hints and the
-touch profile row for the Rhino so every place a player reads the name agrees.
+The name or the words players read changed for Time, Charge, Mass, Space. Update the ability map labels, the HUD lockup text, the control hints and the
+touch profile row for the Rhino so every place a player reads the name agrees. A changed "What players read"
+goes into the ability map's AbilityDescription, word for word.
 
 ## 4. Redraw the ability icon (/ability-icon)
 
@@ -81,4 +82,4 @@ never graduate them yourself).
 
 In the same PR: `python3 Tools/Build/loop_atlas.py done rw-rhino-ubcxqh --by <person> --status part` (a person turns it to
 signed after flying it). That rewrites the Rhino's Current kit in Docs/LoopAtlas/model/fleet/Rhino.yaml from
-the change and rebuilds model.json, BOARD.md and the work orders. Commit them with the build.
+the change (and its identity: pitch, superlative, vibe, identity, controls) and rebuilds model.json, BOARD.md and the work orders. Commit them with the build.

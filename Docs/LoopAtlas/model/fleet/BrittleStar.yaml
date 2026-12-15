@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel BrittleStar. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Brittle Star
+identity:
+  playerPitch: A one-touch flyer built round a cockpit and a five-pointed support ring. Swap between Speed, Creation, Space and
+    Charge modes - five guns that overheat, or five cords that whip and stiffen into sabers - turn the ring to bring a turret
+    to bear, and throw spare rings as bombs.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Speed Mode
