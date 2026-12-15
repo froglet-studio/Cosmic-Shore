@@ -133,8 +133,9 @@ what the carve-out silently broke — see the traps below.
   it**. Implement in both, or state why one is deliberately excluded.
 - **A POPULATION's cadence must read `Cell.CurrentFaunaSpawnPeriod`, never
   `OnFaunaWaveSpawned`.** This is the spawner-swap trap wearing a different hat: the wave
-  EVENT is raised by `RandomLifeSpawner` alone, so subscribing to it makes a colony's
-  production dead code in every `IntensityWise` cell — and it is dead in exactly the modes
+  EVENT is raised only by `RandomLifeSpawner` and the opt-in scored wave clock (off by
+  default, `Docs/ECOSYSTEM.md` §13), so subscribing to it makes a colony's production dead
+  code in every `IntensityWise` cell without that clock — and it is dead in exactly the modes
   (Rampage, Cleave, Scarab Scramble, Wildlife Liberation…) most likely to want it. The
   PERIOD is served by the `Cell` itself off `SpawnProfileSO.BaseFaunaSpawnTime` and is
   therefore correct under both spawners; both `AssembledFlora`'s colony cycle and

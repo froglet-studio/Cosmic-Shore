@@ -28,7 +28,7 @@ namespace CosmicShore.Tests
             // the victim's name, which falls back with a warning.
             ["PublishEject_ClientRpc"] = "the peer would lose crystals",
             // A strike starts a chain that the later burn messages refer to, so skipping it drops the burns.
-            // ApplyStrike reads the igniter's domain, which can still log the missing pilot: a follow-up.
+            // The igniter's domain rides in the message, and ApplyStrike reads the name only from a paired pilot.
             ["FulmenStrike_ClientRpc"] = "the chain's later burns refer to it",
             ["FulmenChild_ClientRpc"] = "reads no pilot",
             ["FulmenBurns_ClientRpc"] = "reads no pilot",

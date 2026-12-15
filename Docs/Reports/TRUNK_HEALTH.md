@@ -58,6 +58,32 @@ Output of `trunk_doctor.py history --pages 9 --diagnose`, 2026-11-12 16:50 UTC:
 One entry per incident `/trunk-doctor` handled, newest first. Shape: went red, cause, introduced by, red for, fix,
 pushes while red, notes.
 
+### 2026-12-10 18:04 UTC: the Stoat check still pins the stone sizes #2719 shrank
+
+- **Went red:** guard run 48611772347 (run 1841) on `18e2df615d` (#2718, docs and a model constant only). The cause
+  was the push before it, #2719 (`claude/stoat-smaller-stones`, Yash), whose own run was cancelled by #2718's push.
+  Last green: run 1837, `7454ee78e0`.
+- **Cause (class: generator):** `author_stoat_assets.py --check`: "the Mass row 'stoneScalePerPetal: 0.5' / 'stoneScaleMax:
+  8' is missing or changed". #2719 shrank the stone to 70% (0.305, 5.6) on purpose and did not update the pinned rows.
+  Passes on `7454ee78e`, fails on `ad329791fc`.
+- **Fix:** fix forward (Caleb, 2026-12-10): the pinned rows and the negative control read the new values. 120 generators
+  OK. Tracking issue: #2720.
+
+### 2026-12-09 19:47 UTC: the Stoat feel pass moves Regatta's modelled spread past 6.1x
+
+- **Went red:** guard run 48389967694 (run 1822) on `e92d9ab7c6`, #2707 (`claude/stoat-feel-pass`) by Yash, merged by
+  Yash. Last green: run 1816, `85e9ac404e`. Two more pushes (Garrett, #2706 and #2714) landed on the red trunk.
+- **Cause (class: generator):** `author_regatta_assets.py --check`: "tuned lap-time spread exceeds 6.1x" at I1 7.93x,
+  I2 7.30x, I3 6.72x, I4 6.64x. #2707 lowered the Stoat's cruise (48 -> 42) and `catchWarpShare` (1.15 -> 0.8), both
+  read by `regatta_balance.py`'s `stoat_model`, so its modelled Time-10 race went to 141-172 s against the Rhino's
+  17.8-25.9 s. The change was right for the vessel; the Regatta model had no rung that reached it. Passes on
+  `e92d9ab7c^1`, fails on `e92d9ab7c`.
+- **Fix:** fix forward (Caleb, 2026-12-10): the Stoat held out of `regatta_balance.py`'s field while it is judge-only
+  (`PULLED_FROM_MODEL`), no Stoat file touched. It has been off Regatta's card since 2026-11-17, so no seat changed.
+  `--check` green, 120 generators OK. Yash's #2710 had already fixed it at the vessel (guard green at 17:18, run
+  1837), so the Stoat went back into the model the same day: `REGATTA_BALANCE_PLAN.md`, "The Stoat in the model".
+- **Tracking issue:** #2709.
+
 ### 2026-12-01 17:40 UTC: the Glasshouse check compares a line the Gyroid fix rewrote
 
 - **Went red:** guard run 46705081913 on `6423177d83` (#2496). Static validation failed at 17:40:21. A newer push then

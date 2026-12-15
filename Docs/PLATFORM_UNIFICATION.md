@@ -570,7 +570,10 @@ number is a field there):
 **How it is wired.**
 - `GraphicsCuts` (`_Scripts/System/Platform/`) is the one reader: it merges the device tier's cuts
   (`PlatformProfile.Current`) with the preset's. A flag is on if either asks, and a cap is the tighter
-  of the two, so a preset never undoes a MobileLow cut. `CapsuleMembrane`, `SnowChanger`, `WormholeView`,
+  of the two, so a preset never undoes a MobileLow cut. One exception, the other way: a tier with
+  `keepHdr` (only `PlatformProfile_Web`, 2026-12-11) keeps HDR through a preset's HDR cut. The browser
+  starts on Low for CPU reasons, and Low's HDR cut is for a phone's tile memory, so HDR crystal cores and
+  emissives were clamping to 1 before bloom on the website. `CapsuleMembrane`, `SnowChanger`, `WormholeView`,
   `PlatformRenderApplier` and `GraphicsSettingsApplier` read it instead of the profile.
 - **Cytoplasm shards are thinned, never removed.** They point at the cell's crystal (Garrett, 2026-10-21),
   so `cytoplasmDensity` (on the tier profiles and the preset rows) is a fraction, with a floor of

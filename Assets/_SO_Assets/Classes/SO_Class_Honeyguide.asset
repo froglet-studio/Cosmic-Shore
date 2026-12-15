@@ -23,6 +23,13 @@ MonoBehaviour:
   - Honeyguide
   - Ratel
   CrewNameTemplate: '{0} and {1}'
+  CrewSeats:
+  - Name: Honeyguide
+    ElementLabel: 
+    Anchor: {x: 0.8, y: 0.27}
+  - Name: Ratel
+    ElementLabel: 
+    Anchor: {x: 0.63, y: 0.31}
   PrimaryElement: 0
   Element: {fileID: 0}
   InitialResourceLevels:

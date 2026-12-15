@@ -140,12 +140,13 @@ PROFILES = [
     profile("BrittleStar", "TotemButtons", extras=[
         button("RightStick", "TouchIcon_Fire", aims=True, primary=True, tint="Space"),
         button("LeftStick", "TouchIcon_Ring", aims=True, primary=True, tint="Charge")]),
-    # Two orbit buttons and nothing else (Yash, 2026-11-02): LT the left orbit (anti-clockwise), RT the right (clockwise);
-    # a thumb anywhere else steers, as in every TotemButtons hull. The Space card shows the orbit's reach but presses
-    # nothing (LT is its disc); the Mass card is passive since Mass mode was removed. The pad's A hold has no phone button.
+    # One hole button (Yash, 2026-12-10, Docs/Stoat/CONTROLS_PLAN.md): hold the RT disc and drag to move the hole reticle,
+    # lift to place the hole there (StoatSlingConfigSO.touchPlacesOnLift); a thumb anywhere else flies, as in every
+    # TotemButtons hull. The Space card shows the hole's reach but presses nothing (RT is its disc); the Mass card is
+    # passive. LT is free for the neck latch (Docs/Stoat/CHARGE_PLAN.md), which adds its own disc. The pad's A hold has
+    # no phone button.
     profile("Stoat", "TotemButtons", displayOnly=["Space"], extras=[
-        button("LeftStick", "TouchIcon_OrbitLeft", primary=True, tint="Space"),
-        button("RightStick", "TouchIcon_OrbitRight", primary=True, tint="Space")]),
+        button("RightStick", "TouchIcon_OrbitRight", aims=True, primary=True, tint="Space")]),
     # The Angler's squad pick and recall were retired on 2026-10-21 (two alternating groups, ANGLER.md §1m): its four cards
     # are everything, so it takes no extra buttons.
     profile("Angler", "TotemButtons"),

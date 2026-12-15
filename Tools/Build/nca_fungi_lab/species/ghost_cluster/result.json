@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "ghost_cluster",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.23,
+  "grown_iou": 0.228,
+  "stability_iou": 0.26,
+  "stability_drift": 0.000673,
+  "regen_iou": 0.273,
+  "wall_secs": 341
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.00818,
+   "iou": 0.0,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.00777,
+   "iou": 0.113,
+   "secs": 60
+  },
+  {
+   "it": 100,
+   "loss": 0.00735,
+   "iou": 0.169,
+   "secs": 113
+  },
+  {
+   "it": 150,
+   "loss": 0.00724,
+   "iou": 0.142,
+   "secs": 171
+  },
+  {
+   "it": 200,
+   "loss": 0.00673,
+   "iou": 0.221,
+   "secs": 227
+  },
+  {
+   "it": 250,
+   "loss": 0.00647,
+   "iou": 0.23,
+   "secs": 287
+  },
+  {
+   "it": 299,
+   "loss": 0.00667,
+   "iou": 0.215,
+   "secs": 339
+  }
+ ]
+}

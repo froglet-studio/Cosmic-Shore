@@ -55,6 +55,9 @@ STATIC = [
     ('maelstrom_tiers_self_test', 'Tools/Build/maelstrom_tiers.py', ['--self-test']),
     ('hud_onscreen', 'Tools/Build/check_hud_onscreen.py', []),
     ('junie_skills', 'Tools/Build/check_junie_skills.py', []),
+    # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files (2026-12-03).
+    ('claude_md_size', 'Tools/Build/check_claude_md_size.py', []),
+    ('claude_md_size_self_test', 'Tools/Build/check_claude_md_size.py', ['--self-test']),
     ('retire_call_to_action', 'Tools/Build/retire_call_to_action.py', ['--check']),
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
@@ -70,6 +73,12 @@ STATIC = [
     ('ship_triage_self_test', 'Tools/Build/ship_triage.py', ['--self-test']),
     ('editor_themes', 'Tools/Build/author_editor_themes.py', ['--check']),
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),
+    ('card_short_lines', 'Tools/Build/author_card_short_lines.py', ['--check']),
+    ('card_short_lines_self_test', 'Tools/Build/author_card_short_lines.py', ['--self-test']),
+    ('charge_wildlife', 'Tools/Build/author_charge_wildlife.py', ['--check']),
+    ('charge_wildlife_self_test', 'Tools/Build/author_charge_wildlife.py', ['--self-test']),
+    ('card_acts', 'Tools/Build/author_card_acts.py', ['--check']),
+    ('card_acts_self_test', 'Tools/Build/author_card_acts.py', ['--self-test']),
     # Every colour comes from the colour set (Garrett, 2026-11-10, LOCKED; Docs/VesselModels/COLOR_TRACE.md): every
     # authored colour is traced, every set's values are kept apart, and every coloured texture is graded.
     ('colour_trace', 'Tools/Build/colour_trace.py', ['--check']),
@@ -89,7 +98,11 @@ STATIC = [
 # Every asset generator's drift gate, plus the two generators whose names do not end in _assets.
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'
 GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/author_lifeform_heart_sizes.py',
-                   'Tools/Build/pilot_art/author.py']   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/pilot_art/author.py',   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
+                   # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
+                   # a fauna species gains configs and the table was not regenerated: run the script (no --check).
+                   'Tools/Build/author_shapeshifter_cell.py']
 
 
 def generators(root=ROOT):

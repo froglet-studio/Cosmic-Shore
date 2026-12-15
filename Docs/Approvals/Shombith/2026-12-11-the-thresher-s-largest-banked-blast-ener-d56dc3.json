@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-the-thresher-s-largest-banked-blast-ener-d56dc3",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T08:53:37+00:00",
+  "area": "Thresher element scaling (Harvest)",
+  "summary": "The Thresher's largest banked blast (energyMaxDiameterScale x4->x8) now scales with Charge, not Space; Space now lets the slack chain out further (chainReachScale x1->x1.4 on maxLen). Harvest's Space levers (I2 Space 5 start, I3 team Space crystals, comeback levels) now buy chain reach and Breaker, not a bigger blast.",
+  "why": "Canon finding strike-in-space; Garrett 2026-12-11 overnight build",
+  "branch": "claude/canon-thresher-grammar",
+  "commit": "fa352601c",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/Thresher/ThresherConfig.asset",
+    "Assets/_Scripts/Controller/Arcade/HARVEST.md"
+  ]
+}

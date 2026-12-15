@@ -683,6 +683,17 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// A struck hull flinches: the puppetry jolts by <paramref name="kick"/> (pitch, yaw, roll, speed, each in
+        /// [-1, 1]) at once and eases back at the model's own response, so the jets and wings shudder with the blow.
+        /// </summary>
+        public void Flinch(Vector4 kick)
+        {
+            _input += kick;
+            _input = new Vector4(Mathf.Clamp(_input.x, -1f, 1f), Mathf.Clamp(_input.y, -1f, 1f),
+                Mathf.Clamp(_input.z, -1f, 1f), Mathf.Clamp(_input.w, -1f, 1f));
+        }
+
+        /// <summary>
         /// The actions ease toward what the world says: the lance out for a while after the hold hands a payload over,
         /// the hangar open while a squadmate is in the hold's grab reach (and never on a fallen Ark).
         /// </summary>

@@ -79,8 +79,8 @@ namespace CosmicShore.Gameplay
             go.AddComponent<CosmicShore.UI.VoyagePauseChart>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageVotePanel>().Configure(harbour);
             go.AddComponent<CosmicShore.UI.VoyageRivalPlate>().Configure(harbour);
-            // The Ark Race's standings, top right where a rival's plate stands (Shombith, 2026-11-30).
-            go.AddComponent<CosmicShore.UI.VoyageRacePlate>().Configure(harbour);
+            // The Ark Race's screen: the strip, the standings, the race map on its side, the orders (Frogma Rev 157).
+            go.AddComponent<CosmicShore.UI.VoyageRaceHud>().Configure(harbour);
             ArkEscortRun.Finished += harbour.OnEscortFinished;
             // Missions' cell rules (Frenzy on one domain's volume, the fauna cadence, the nucleus and timer-ring read)
             // hold for every cell while the harbour stands, and only then: the worlds are shared with freestyle.

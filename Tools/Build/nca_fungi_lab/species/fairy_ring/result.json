@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "fairy_ring",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.248,
+  "grown_iou": 0.215,
+  "stability_iou": 0.264,
+  "stability_drift": 0.002382,
+  "regen_iou": 0.291,
+  "wall_secs": 359
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.01661,
+   "iou": 0.005,
+   "secs": 2
+  },
+  {
+   "it": 50,
+   "loss": 0.01357,
+   "iou": 0.18,
+   "secs": 65
+  },
+  {
+   "it": 100,
+   "loss": 0.01254,
+   "iou": 0.233,
+   "secs": 121
+  },
+  {
+   "it": 150,
+   "loss": 0.01225,
+   "iou": 0.239,
+   "secs": 179
+  },
+  {
+   "it": 200,
+   "loss": 0.01052,
+   "iou": 0.222,
+   "secs": 243
+  },
+  {
+   "it": 250,
+   "loss": 0.01159,
+   "iou": 0.17,
+   "secs": 301
+  },
+  {
+   "it": 299,
+   "loss": 0.01007,
+   "iou": 0.248,
+   "secs": 356
+  }
+ ]
+}

@@ -49,6 +49,8 @@ namespace CosmicShore.UI
             public int[] Counts;
             public bool CanChangeTeam;
             public bool ShowDifficulty;
+            /// <summary>True when the picked seat's hull has crew seats: the crew stage shows, the rows sit under it.</summary>
+            public bool ShowCrew;
         }
 
         [Header("Seat")]
@@ -72,6 +74,14 @@ namespace CosmicShore.UI
         [Tooltip("The team tiles, in the order Jade, Ruby, Gold.")]
         [SerializeField] private DomainTile[] tiles = { };
 
+        [Header("Crew (Rev 170 B)")]
+        [Tooltip("The crew stage under the seat's head: the hull with a face on each seat, and the seats' list. Optional; " +
+                 "shown only for a vessel with crew seats.")]
+        [SerializeField] private ConfigureCrewStage crewStage;
+        [SerializeField] private CanvasGroup crewStageGroup;
+        [Tooltip("How far the rows under the crew stage move up while it is hidden (its height and the gap under it).")]
+        [SerializeField] private float crewShift;
+
         [Header("Colour")]
         [Tooltip("The domain palette: the dots and the picked plate take the team's colour.")]
         [SerializeField] private SO_ColorSet colorSet;
@@ -80,6 +90,9 @@ namespace CosmicShore.UI
 
         /// <summary>A team's tile was pressed: move the picked seat there.</summary>
         public event Action<Domains> OnDomainPicked;
+
+        /// <summary>The crew stage, or null on a card without one.</summary>
+        public ConfigureCrewStage Crew => crewStage;
 
         float _domainY, _difficultyY;
 
@@ -106,12 +119,21 @@ namespace CosmicShore.UI
             if (nameText) nameText.text = state.Name ?? string.Empty;
             if (roleText) roleText.text = state.Role ?? string.Empty;
 
+            bool crew = state.ShowCrew && crewStage;
+            KitVisibility.SetShown(crewStageGroup, crew);
+            float lift = crew ? 0f : crewShift;
             KitVisibility.SetShown(difficultyRow, state.ShowDifficulty);
             KitVisibility.SetShown(domainRow, state.Teams > 1);
+            if (difficultyRowRect)
+            {
+                var at = difficultyRowRect.anchoredPosition;
+                at.y = _difficultyY + lift;
+                difficultyRowRect.anchoredPosition = at;
+            }
             if (domainRowRect && difficultyRowRect)
             {
                 var at = domainRowRect.anchoredPosition;
-                at.y = state.ShowDifficulty ? _domainY : _difficultyY;
+                at.y = (state.ShowDifficulty ? _domainY : _difficultyY) + lift;
                 domainRowRect.anchoredPosition = at;
             }
 

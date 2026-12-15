@@ -462,7 +462,10 @@ namespace CosmicShore.Gameplay
         [ClientRpc]
         void SyncGameEnd_ClientRpc()
         {
-            MatchRejoin.Forget();   // the match is over: nothing to rejoin (section 103)
+            // The match is over: nothing to rejoin (section 103). A Maelstrom is not over - the next round follows -
+            // so a guest keeps the TOURNAMENT on file instead, and a crash or a Leave between rounds can come back.
+            if (gameData.IsMaelstromMode && !IsServer) MatchRejoin.Remember(gameData.PartyId, GameModes.Maelstrom);
+            else MatchRejoin.Forget();
             if (!ShowEndGameSequence) return;
 
             gameData.SortRoundStats(UseGolfRules);
@@ -559,6 +562,32 @@ namespace CosmicShore.Gameplay
             int humans = SpectatorSession.CountHumanClients(NetworkManager.Singleton);
             AnnounceRematchVote_ClientRpc(playerName, domain, RematchVoteCount, humans);
         }
+
+        /// <summary>
+        /// A guest's NEXT on a Maelstrom scoreboard (Shombith, 2026-12-08). The party moves on the host's Continue,
+        /// so like a rematch press this is a vote: the same per-Player flag, counted on the host's button. It never
+        /// raises the rematch toast - nobody asked for this game again. The flag is cleared when this controller
+        /// despawns, which the next round's load does.
+        /// </summary>
+        [ServerRpc(RequireOwnership = false)]
+        internal void RequestNextRound_ServerRpc(ServerRpcParams rpcParams = default)
+        {
+            if (!IsServer) return;
+
+            var voter = FindVoter(rpcParams.Receive.SenderClientId);
+            if (voter == null)
+            {
+                CSDebug.LogWarning($"[MultiplayerController] Next vote from client {rpcParams.Receive.SenderClientId} has no Player - ignored.");
+                return;
+            }
+            if (voter.HasVotedRematch) return;
+            voter.SetRematchVoteServer(true);
+
+            AnnounceVoteTally_ClientRpc(RematchVoteCount, SpectatorSession.CountHumanClients(NetworkManager.Singleton));
+        }
+
+        [ClientRpc]
+        void AnnounceVoteTally_ClientRpc(int votes, int humans) => OnRematchVotesChanged?.Invoke(votes, humans);
 
         /// <summary>
         /// The Player behind a connection. Resolved through the connection's own

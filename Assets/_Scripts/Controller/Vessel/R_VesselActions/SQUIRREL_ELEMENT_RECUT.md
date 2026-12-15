@@ -9,11 +9,23 @@ owns the thing it is **named** for on this hull:
 | Element | Ability | Input | Scaling | L5 |
 |---|---|---|---|---|
 | **Charge** | Crystal Joust | passive | the least speed a joust needs, 90 → 45 u/s *(2026-11-11; was petals stolen per overtake ×1 → ×2.5 from 2026-09-28)* | **Shepherd** *(moved from Space)* |
-| **Mass** | Boost Ring *(moved from Time)* | RT | cooldown ×1 → ×0.5 | **Twin Rings** |
+| **Mass** | Boost Ring *(moved from Time)* | RT | prisms per ring 8 → 12 *(2026-12-11; was cooldown ×1 → ×0.5, now on Time)* | **Twin Rings** |
 | **Space** | Steal | passive | skimmer sphere 15 → 30 *(unchanged)* | **Iron Grip** *(new)* |
 | **Time** | Skimming *(moved from Charge)* | passive | skim energy ×1 → ×2 | **Live Wire** |
 
 Mass's old row — trail VOLUME and the `Heavy Trail` L5 — is **retired to base**, not moved.
+
+## Mass is how MUCH the ring lays, Time how OFTEN (2026-12-11, canon `finding:tempo-leaks`)
+
+The re-cut carried the ring's cooldown scaling over from Time with the ability, so Mass read as a rate. The canon's
+element grammar (Time = tempo, Mass = substance) flagged it, and Garrett's 2026-12-11 overnight build moved it: the
+cooldown multiplier is Time's again with its number (`cooldownMultiplierAtFullTime`, ×0.5 at level 10; the asset key
+never changed, `[FormerlySerializedAs]` covers the Mass name), and Mass now adds prisms to every ring
+(`segmentsMultiplierAtFullMass` ×1.5: 8 → 12 at level 10, rounded, never below the resting count; at radius 8 twelve
+prisms of 4 still fit the circumference, about 48 of 50 u). It is read at the replicated level, per deploy, because
+every peer lays the ring for itself. The re-cut's organising idea holds better than before: *Mass creates mass*. Time
+now owns the ring's cadence alongside the skim energy and cruise speed. The Mass card keeps the cooldown veil, since
+it is the ring's card; Twin Rings stays the Mass L5.
 
 ## Charge is the joust's SPEED (re-cut 2026-11-11, Garrett)
 

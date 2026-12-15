@@ -289,7 +289,8 @@ namespace CosmicShore.Gameplay
             foreach (var c in carrierColliders) if (c) c.enabled = false;
             if (!_swarmRoot)
             {
-                _swarmRoot = new GameObject("StarlingSwarm").transform;
+                // NotVesselHull: the members fly free in world space, so nothing that measures the hull may count them.
+                _swarmRoot = new GameObject("StarlingSwarm", typeof(NotVesselHull)).transform;
                 _swarmRoot.SetParent(transform, false);
             }
             if (memberModel) _modelRenderer = memberModel.GetComponentInChildren<SkinnedMeshRenderer>(true);

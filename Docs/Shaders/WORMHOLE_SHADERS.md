@@ -1355,7 +1355,7 @@ light (§19), the camera kept inside the tube (§19.2) and the tunnel's life (§
 | What | How | Fields (tunnel / network) |
 |---|---|---|
 | The universe | Clear. Never tinted, dimmed, covered or ringed. | none |
-| A still middle | The middle of the view does not move, out to the Ride's `SteadyCentre` (0.2 screen heights). | `ride.SteadyCentre` |
+| A still middle | The middle of the view does not move, out to the Ride's `SteadyCentre` (0.2 screen heights), and neither does the way ahead when a bend moves it aside. | `ride.SteadyCentre` |
 | The throat's lens | Toward the edges of the view, space is drawn a little toward the tube's line, so the world there stretches out toward you. Where the tube bends, the line bends with it. | `InsideLens` 0.07 / 0.06 (share of the way to the line, at the edges) |
 | Swells | Slow swells of bent space run out from the way ahead: prisms at the edges bow and straighten as one passes. Light gathers a few per cent where a swell squeezes space. Their speed does not follow your speed, so a fast ride is no busier. | `InsideStretch` 0.03 / 0.025 (depth), `InsideWaves` 1.2 (per e-fold of distance from the way ahead), `InsideFlow` 0.15 / s (capped by Comfort's `MaxFlowSpeed`) |
 | A slight turn | Space at the edges is turned a little round the tube's line, signed by the way you ride. | `InsideSwirl` 0.05 / 0.04 rad |
@@ -1374,7 +1374,9 @@ search of §18 is unchanged and gives, for the place the pixel's ray meets the w
 radius on screen `r` and the distance ahead `d`. A pixel inside every ring takes the last ring (the way out). With
 `q = p - c`, `rho = |q|`:
 
-- `reach = smoothstep(0.5 * steady, steady + 0.45, rho) * unbend * free`, where `unbend = 1 - smoothstep(0.15, 0.9, R_out)`
+- `reach = smoothstep(0.5 * steady, steady + 0.45, min(rho, |p|)) * unbend * free` (`|p|` the distance from the middle of
+  the screen: still round the way ahead AND round the middle, so on a bend where the way ahead slides aside the middle
+  still does not swell; 2026-12-03 polish), where `unbend = 1 - smoothstep(0.15, 0.9, R_out)`
   (`R_out` the way out's radius on screen: one number a frame, so no edge can show where a flaring mouth makes far rings
   look larger than near ones, which an earlier per-pixel fade did) and `free` is 1 except within 1.6 of a rider's disc;
 - `phase = 2 pi (ln(rho) * InsideWaves - flow)`, `pull = reach * (InsideLens + InsideStretch * sin(phase))`,

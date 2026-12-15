@@ -430,6 +430,11 @@ counts (All), and each build kind has its ladder too.
   the furthest step, matches with no level), the first day any pair reached each step, and per game a table of the
   pairs that reached each step, how many stand on it as their highest, and the first day.
 - Tests: `test_analytics_pairs.py`.
+- **The game shows it** (2026-12-11, Loop Atlas arc.social hole 4): after a won coop match the scoreboard names the
+  pair's rung on that card ("You two beat Easy. Next: Medium.", `ScoreboardCoopRung`). Same rule in C#
+  (`Assets/_Scripts/Data/Retention/CoopPairLadder.cs`), the same `ai_difficulty` reader (`OpponentAiLevel`), kept on
+  the device per pair (a hash of the two ids) and card in PlayerPrefs; nothing is posted. Change the rule here and
+  there together.
 
 ## Sign-ins, and the browser Toybox's data (2026-12-02)
 
@@ -602,6 +607,20 @@ FROGLET_ANALYTICS_CONFIG=/tmp/fa.json python3 Tools/Analytics/server/analytics_s
 - `build_kind` stamped by the client (would split development builds from release; today they count as release).
 - Dashboard email: a dashboard's schedule ("mondays 09:00") is stored only; sending it was left out (Shombith,
   2026-11-07: "Leave emails").
+
+## Froglet Atlas reads it (Shombith, 2026-12-13)
+
+The reading moves into Froglet Atlas (Instrumentation map, and its Live test place); ingest stays here. The atlas's
+Worker holds a read key named `atlas` (`key read atlas`, saved as the GitHub `atlas` secret
+`ATLAS_ANALYTICS_READ_KEY`; froglet-tools `atlas/web/PORT.md`) and forwards only the read pages, never `/v1/people`,
+`/v1/person`, `/v1/segments`, `/v1/schema` or SQL. Two pages are made for it (`analytics_instrumentation.py`):
+
+| Route | What |
+|---|---|
+| `GET /v1/instrumentation` | every event of the game's list: status (`current`: the newest version of some build sent it; `recent`: seen in 30 days, not by a newest version; `earlier`; `never`), last seen, first day, each build with its versions, each device; `current` names the newest version per build (the one that first appeared most recently) |
+| `GET /v1/live[?minutes=1-180&build=&version=&device=&who=&limit=]` | the events received in the last minutes, newest first: build, version, device, `ai_test`, a `who` tag (sha256 of the UTC day and the id, 8 letters: the same all day, not reversible), and which of the event's parameters arrived. Values only for numbers, true/false and the categories in `CATEGORIES` (mode, vessel, element ...); ids and other text show only `true` |
+
+Neither carries a player id. The VM's console stays until the atlas covers its pages; then it is retired (Shombith).
 
 ## Funnels and Release compare (Rev 66 A, Shombith 2026-11-17)
 

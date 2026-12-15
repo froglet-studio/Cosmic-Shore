@@ -80,6 +80,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The pilots line up abreast this far behind ring 0, this far apart, all on the equator.</summary>
         public const float StartStandoff = 260f, StartSpacing = 34f;
+        /// <summary>Ring 0's narrowest mouth (I4): the start row aims inside it at every intensity.</summary>
+        public const float StartMouthRadius = 48f;
 
         /// <summary>No leg passes closer than this outside the nucleus shell.</summary>
         public const float CoreMargin = 60f;
@@ -152,21 +154,15 @@ namespace CosmicShore.Gameplay
         // ── The start ────────────────────────────────────────────────────
 
         /// <summary>
-        /// The spawn poses, cell-local: abreast on flat 0, <see cref="StartStandoff"/> behind ring 0, all flying +X with
+        /// The spawn poses, cell-local: abreast on flat 0, <see cref="StartStandoff"/> behind ring 0, flying toward +X with
         /// the cell's up as their up, so every pilot's board IS flat 0 from the first frame. Every slot is the same distance
-        /// behind the start line's plane; they are spread across it, slot 0 at one end.
+        /// behind the start line's plane; they are spread across it, slot 0 at one end, and each is aimed at its own point
+        /// inside ring 0's mouth, on the flat (<see cref="RaceStartGrid.BuildRow"/>), so the outer slots of a full row
+        /// thread ring 0 too.
         /// </summary>
-        public static Pose[] StartPoses(int count)
-        {
-            count = Mathf.Max(1, count);
-            var poses = new Pose[count];
-            Vector3 across = Vector3.Cross(StartAxis, StartFlatNormal).normalized;   // in the equator, square to the axis
-            Vector3 line = StartRing - StartAxis * StartStandoff;
-            var facing = Quaternion.LookRotation(StartAxis, StartFlatNormal);
-            for (int i = 0; i < count; i++)
-                poses[i] = new Pose(line + across * ((i - 0.5f * (count - 1)) * StartSpacing), facing);
-            return poses;
-        }
+        public static Pose[] StartPoses(int count) =>
+            RaceStartGrid.BuildRow(count, StartRing, StartAxis, StartFlatNormal, StartStandoff, StartSpacing,
+                                   RaceStartGrid.MouthAimFraction * StartMouthRadius);
 
         // ── The walk ─────────────────────────────────────────────────────
 

@@ -96,7 +96,7 @@ Input: a board, a round or a tab ("Rev 54 A", "the Toasts board", "SGButtons").
 Then the repo's gates: `bash Tools/Build/unity_refcompile/run.sh` and `--config editor` (it needs a .NET 8 SDK:
 `bash dotnet-install.sh --channel 8.0 --install-dir /root/.dotnet` when `/root/.dotnet` is missing),
 `bash .claude/skills/ship/gates.sh`, and the `author_menu_*.py --check` sweep when a menu emitter or Menu_Main moved
-(`/ui-redesign-tracker` T9). `/verify-unity` (`bash Tools/Build/verify_unity.sh`) when an editor is reachable;
+(`/ui-redesign-tracker` T9). `bash Tools/Build/verify_unity.sh --project <worktree>` when an editor is reachable;
 otherwise say so plainly and add the hand test to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 5. Prove

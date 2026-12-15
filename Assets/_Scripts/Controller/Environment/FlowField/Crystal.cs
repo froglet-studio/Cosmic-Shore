@@ -483,21 +483,22 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Paints one frame of a CAPTURE: the latched base colours scaled by
-        /// <paramref name="flareMultiplier"/> (a brightness flare in linear HDR - the element's hue
-        /// survives, per Docs/PALETTE.md, where washing toward white would read as a different
-        /// crystal) and the opacity driven to <paramref name="opacity01"/> for the dissolve that
-        /// ends the absorb.
+        /// Paints one frame of a CAPTURE: the latched bright (face) colour scaled by
+        /// <paramref name="faceMultiplier"/> and the dull (body) colour by
+        /// <paramref name="bodyMultiplier"/> - a CONTRAST flare, the facets parting rather than the
+        /// whole crystal washing into one bright band (LOOK_LANGUAGE rule 4). RGB only, so the hue
+        /// survives (Docs/PALETTE.md). The opacity is driven to <paramref name="opacity01"/> for the
+        /// dissolve that ends the absorb.
         ///
         /// Goes through <see cref="WriteTint"/> like every other tint write, so the block keeps ONE
         /// writer and the recorded resting pair stays honest. Nothing is restored afterwards
         /// because the crystal is destroyed at the end of the capture.
         /// </summary>
-        public void ApplyCaptureVisual(float flareMultiplier, float opacity01)
+        public void ApplyCaptureVisual(float faceMultiplier, float bodyMultiplier, float opacity01)
         {
             if (_captureHasColors)
-                WriteTint(_captureBaseBright.ScaleRGB(flareMultiplier),
-                          _captureBaseDull.ScaleRGB(flareMultiplier), opacity01);
+                WriteTint(_captureBaseBright.ScaleRGB(faceMultiplier),
+                          _captureBaseDull.ScaleRGB(bodyMultiplier), opacity01);
             else
                 WriteTint(_tintBright, _tintDull, opacity01);
         }

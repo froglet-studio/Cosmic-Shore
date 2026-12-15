@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-hangarupgradestore-getlevel-caps-the-leg-bb5443",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T20:53:30+00:00",
+  "area": "Hangar upgrade store / arcade cards",
+  "summary": "HangarUpgradeStore.GetLevel caps the legacy device level before comparing, so a device level above 5 is adopted once and no longer loops into a StackOverflow on the arcade cards (E-7ce2c75c91, E-a42cb07a70, E-b208cbd1a4). Same change as 255d91a65d on Ys-bleeding-edge, which never reached bleeding-edge.",
+  "branch": "claude/hangar-level-adoption-loop-1208",
+  "commit": "f1a5fa52d"
+}

@@ -52,6 +52,15 @@ namespace CosmicShore.UI
         [Tooltip("Menu SFX category played when an invite appears.")]
         [SerializeField] private MenuAudioCategory inviteReceivedAudio = MenuAudioCategory.Confirmed;
 
+        // The popup's parts, read by the Vessel Changer's crossing offer (ToyCrossingOffer), which copies this popup at
+        // runtime the way the scoreboard's breath copies Play again, so one popup design carries both cards.
+        internal TMP_Text NameText => inviterNameText;
+        internal Image AvatarImage => inviterAvatarImage;
+        internal Button AcceptButton => acceptButton;
+        internal Button DeclineButton => declineButton;
+        internal TMP_Text PartyCountText => partyCountText;
+        internal KitDrain TimerBar => timerBar;
+
         private PartyInviteData? _pendingInvite;
         private float _timer;
         private bool _responding;

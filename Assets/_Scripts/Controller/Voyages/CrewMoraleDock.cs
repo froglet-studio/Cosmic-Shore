@@ -65,6 +65,7 @@ namespace CosmicShore.Gameplay
                 VoyageScoreboard.Kind.Bounty => CrewWork.Bounty,
                 VoyageScoreboard.Kind.Heist => CrewWork.Heist,
                 VoyageScoreboard.Kind.Leviathan => CrewWork.Leviathan,
+                VoyageScoreboard.Kind.Lamplighter => board.LampPath == LampPath.Strip ? CrewWork.LampStrip : CrewWork.LampMend,
                 _ => CrewWork.None,
             },
         };

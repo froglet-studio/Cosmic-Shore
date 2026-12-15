@@ -105,6 +105,7 @@ import analytics_views as V  # noqa: E402
 import analytics_notebook as NB  # noqa: E402  the Notebook page's routes
 import analytics_compare as CMP  # noqa: E402  Rev 66 A: the Funnel builder and Release compare
 import analytics_pairs as P  # noqa: E402  the coop pair ladder (nightly, with player ids in events.db)
+import analytics_instrumentation as INS  # noqa: E402  Froglet Atlas: each event's last sighting, and the live feed
 
 CONFIG_PATH = os.path.expanduser(os.environ.get("FROGLET_ANALYTICS_CONFIG", "~/.froglet-analytics/config.json"))
 CONSOLE_DIR = os.path.normpath(os.path.join(HERE, "..", "console"))
@@ -842,6 +843,38 @@ def _releases(h):
     return 200, page
 
 
+def _schema_parameters(app, _cache={}):
+    """The game's event parameters from its EVENT_SCHEMA.json, read again only when the file changes."""
+    path = os.path.join(app.game_dir, GAME_FILES[0]) if app.game_dir else app.config["schema_path"]
+    try:
+        stamp = os.stat(path).st_mtime_ns
+    except OSError:
+        return {}
+    hit = _cache.get(path)
+    if not hit or hit[0] != stamp:
+        with open(path, encoding="utf-8") as handle:
+            hit = _cache[path] = (stamp, INS.schema_parameters(json.load(handle)))
+    return hit[1]
+
+
+def _instrumentation(h):
+    """Froglet Atlas (Shombith, 2026-12-13): every event, when and where it was last seen. Totals only."""
+    app = _app(h)
+    agg = V._open(app.agg)
+    try:
+        return 200, _with_events(h, lambda db: INS.instrumentation(db, agg, set(app.store.allowed_events)))
+    finally:
+        if agg is not None:
+            agg.close()
+
+
+def _live(h):
+    """Froglet Atlas: the newest events of the last minutes, with a day tag per player in place of the id."""
+    app = _app(h)
+    q = h._params()
+    return 200, _with_events(h, lambda db: INS.live(db, q, _schema_parameters(app)))
+
+
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
            "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors),
            "/v1/signins": _r67_page(V.signins), "/v1/pairladder": _r67_page(V.pair_ladder)}
@@ -857,6 +890,7 @@ REV65_DELETE = {"/v1/queries": _queries_delete, "/v1/dashboards": _dashboards_de
                 "/v1/segments": _segments_delete, "/v1/presets": _presets_delete}
 REV65_GET.update(R67_GET)
 REV65_GET.update({"/v1/funnel/steps": _funnel_steps, "/v1/releases": _releases})
+REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live})
 REV65_POST["/v1/funnel"] = _funnel
 # The Notebook (analytics_notebook.py) mounts its routes into the tables above.
 for _routes, _nb in ((REV65_GET, NB.GET), (REV65_POST, NB.POST), (REV65_PUT, NB.PUT), (REV65_DELETE, NB.DELETE)):

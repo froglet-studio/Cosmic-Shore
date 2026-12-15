@@ -77,6 +77,16 @@ namespace CosmicShore.Data
         /// <summary>Tally: every seat's take on this leg (the host's count; names are the seats' player names).</summary>
         public List<VoyageRaidTally.Seat> Tally = new();
 
+        /// <summary>Tally, the Ark Race: each Ark's banked hold by its index, and every rival crew vessel's take with the
+        /// Ark it flies for (<see cref="RaceCrewArk"/>, parallel). The rival crews fly only on the host, so a friend's race
+        /// reads its rival Arks' holds and crews from here (Shombith, 2026-12-03). Empty outside the race.</summary>
+        public List<int> RaceHolds = new();
+        public List<VoyageRaidTally.Seat> RaceCrewTally = new();
+        public List<int> RaceCrewArk = new();
+        /// <summary>Parallel to <see cref="RaceCrewTally"/>: true for a person of another squad (Shombith, 2026-12-08: three
+        /// squads racing their own Arks), false for an AI crew vessel.</summary>
+        public List<bool> RaceCrewPerson = new();
+
         /// <summary>The home pose as (position, rotation x/y/z/w); identity rotation when unset.</summary>
         public void SetHome(float x, float y, float z, float qx, float qy, float qz, float qw)
         {
@@ -133,5 +143,9 @@ namespace CosmicShore.Data
         public bool NearArk;
         /// <summary>The leg the friend counted it on (a report from the last leg is dropped).</summary>
         public int LegSerial;
+
+        /// <summary>The Ark Race with squads: the domain (an int: <c>Domains</c>) of the Ark the friend races for, so the host
+        /// credits the crystal to that Ark's hold (0: the host's own squad, as before squads).</summary>
+        public int Squad;
     }
 }

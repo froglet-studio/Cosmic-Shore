@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11-the-web-profile-now-keeps-hdr-through-th-8a572b",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T05:56:51+00:00",
+  "area": "the browser Toybox's Web profile",
+  "summary": "The Web profile now keeps HDR through the Low preset's HDR cut (new keepHdr flag), so HDR colours bloom on the website; Low's other cuts still apply",
+  "why": "HDR crystal cores and emissives clamped to 1 before bloom in every browser; Low's HDR cut is a phone tile-bandwidth cut, the browser is on Low for CPU reasons",
+  "branch": "cece/practical-planck-fuq2v8",
+  "commit": "cf6f62097",
+  "paths": [
+    "Assets/_SO_Assets/Platform/PlatformProfile_Web.asset",
+    "Assets/_Scripts/System/Platform/GraphicsCuts.cs",
+    "Docs/WEBGL_TOYBOX.md"
+  ]
+}

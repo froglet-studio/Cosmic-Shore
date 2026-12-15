@@ -300,6 +300,7 @@ BUILD = {   # by the face animal: the body under the clothes follows the head it
     "Armadillo": "short, round-backed and solid, low to the ground",
     "Axolotl": "small and compact, soft-shouldered and quick",
     "Badger": "short, broad and low-slung, thick in the neck and heavy in the forearm",
+    "Raccoon": "lean and quick, light on the feet",
     "Basilisk": "light, lean and quick, long in the leg, always about to move",
     "Beetle": "broad, compact and heavy for its height, slow to start and hard to stop",
     "Bison": "huge in the chest and shoulder, heavy-necked, narrow in the hip",

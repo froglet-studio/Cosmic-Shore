@@ -21,6 +21,9 @@ is on `bleeding-edge` until Yash has played it in the editor.
 - **2026-12-03, after Yash flew it:** the opaque inside and the glowing rings are replaced (section 1,
   `WORMHOLE_SHADERS.md` §19). Compiled with Unity's Roslyn and `fxc`; the new EditMode tests, the look in the real
   renderer and the cost have NOT been run in the editor (`Docs/UNITY_VERIFICATION_CHECKLIST.md`).
+- **2026-12-03, one Mass-Space game (Yash):** Undermine (`GameModes` 129) merges Warren and Cave-in into one timed team
+  race on the volume books: build with the trail and exit portals, raid by tunnelling. Branch
+  `claude/meerkat-undermine-7c41`, not merged, not played in Unity (`Controller/Arcade/UNDERMINE.md`).
 - **None of it has been played by a person in the Unity editor yet.** That is the next step (section 5).
 
 ## 1. In one minute

@@ -67,7 +67,7 @@ namespace CosmicShore.Gameplay
             Rig = new OrcaHullRig(crew.Hull, crew.Config ? crew.Config.HullRadius : 9f);
             var litTemplate = Resources.Load<Material>(LitTemplateResource);
             if (crew.Config)
-                for (int s = 1; s < OrcaCrew.Seats; s++) _missileVisuals[s] = new OrcaMissileVisual(crew.Config, litTemplate, $"OrcaMissile{s}");
+                for (int s = 1; s < OrcaCrew.Seats; s++) _missileVisuals[s] = new OrcaMissileVisual(crew.Config, litTemplate, $"OrcaMissile{s}", s);
         }
 
         // A screen-space canvas under the HUD (the GameCanvas sorts at 1) holding the crosshair. No words: a weapon's

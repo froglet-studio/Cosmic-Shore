@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-added-a-validity-rule-a-capture-taken-on-2a12c4",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T17:55:23+00:00",
+  "area": "perf-hunt skill and perf_capture_report.py",
+  "summary": "Added a validity rule: a capture taken on battery whose main thread waits for the GPU present (5 ms and 15% of the frame) is an ERROR, so the sweep does not compare it; four lines in the perf-hunt skill say so. Why: Sirocco was reported at 12 fps from battery captures.",
+  "branch": "claude/distracted-lumiere-feccf5",
+  "commit": "494948a81"
+}

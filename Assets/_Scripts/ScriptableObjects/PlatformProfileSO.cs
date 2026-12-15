@@ -61,6 +61,14 @@ namespace CosmicShore.ScriptableObjects
                  "highlights) clamp, so they bloom less. Off = the URP asset's own setting.")]
         [SerializeField] bool disableHdr;
 
+        [Tooltip("Keep HDR on this tier even when the quality preset in force cuts it " +
+                 "(QualityPresetCutsSO's disableHdr on Very Low and Low). For a tier that starts on a " +
+                 "low preset for CPU reasons rather than GPU bandwidth - the Web profile: wasm is " +
+                 "single-threaded, but a browser's GPU is a desktop or laptop GPU. Without it, HDR " +
+                 "crystal cores and emissive highlights clamp to 1 before bloom. This tier's own " +
+                 "disableHdr still wins.")]
+        [SerializeField] bool keepHdr;
+
         [Tooltip("Skybox materials replaced on this tier: when a scene's RenderSettings.skybox is an " +
                  "entry's authored material, the replacement draws instead (PlatformRenderApplier, on " +
                  "every scene load). MobileLow swaps the 767-line procedural HyperSea sky for its offline " +
@@ -149,6 +157,9 @@ namespace CosmicShore.ScriptableObjects
 
         /// <summary>True when this tier turns the URP asset's HDR off.</summary>
         public bool DisableHdr => disableHdr;
+
+        /// <summary>True when this tier keeps HDR through a quality preset's HDR cut.</summary>
+        public bool KeepHdr => keepHdr;
 
         /// <summary>Highest CapsuleMembrane subdivision level drawn on this tier; -1 = no cap.</summary>
         public int MembraneMaxSubdivisions => membraneMaxSubdivisions;

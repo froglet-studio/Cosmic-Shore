@@ -48,7 +48,9 @@ namespace CosmicShore.Gameplay
 
             if (attackerName != null && prism.DeflectsSilenced(attackerName, 0f)) return Outcome.Deflected;
 
-            prism.DeactivateShields();
+            // Broken BY the attacker: the shell's volume is their VD and its owner's loss (VolumeLedger).
+            if (attackerName != null) prism.BreakShieldsBy(attackerName);
+            else prism.DeactivateShields();
             if (super)
             {
                 if (leaveRegularShield) prism.ActivateShield();

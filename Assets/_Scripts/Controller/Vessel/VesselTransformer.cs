@@ -39,7 +39,7 @@ namespace CosmicShore.Gameplay
 /// bit-identical to before the flag existed, and a vessel with it ON differs only inside the
 /// drift window.
 /// </summary>
-public class VesselTransformer : MonoBehaviour
+public partial class VesselTransformer : MonoBehaviour
 {
     protected const float LERP_AMOUNT = 1.5f;
 

@@ -1,0 +1,522 @@
+# Flow chart: Tutorial Mind Map. Edit on the atlas (flows.html#tutorial-mind-map) or here.
+# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.
+schema: 1
+id: "tutorial-mind-map"
+name: "Tutorial Mind Map"
+section: "planning"
+origin: {"tool": "figjam", "key": "64SnbAwYENeVP9SiU92hJ1", "url": "https://www.figma.com/board/64SnbAwYENeVP9SiU92hJ1", "authored": ["2025-06-19", "2025-09-17"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
+status: {"age": "Authored 2025-06-19 to 2025-09-17 (Shombith's FTUE mind map).", "standing": "Out of date in its route, current in its intent. The first hour now runs through Activation (a spotlight guide, a Lesson per ship, a Mentor), not Cornelius and the XP track; Hex Race was renamed. The CTA-per-step rule became the locked guided-path rule.", "use": "Mine it for Cornelius's lines and the order players meet things; check every unlock against the quest chain."}
+sections:
+- {"id": "220:378", "name": "Shombith's Shenanigans", "x": -3808.0, "y": -3168.0, "w": 6720.0, "h": 6686.0, "fill": "lighter-gray"}
+- {"id": "1:465", "name": "FTUE", "x": -2688.0, "y": -544.0, "w": 2816.0, "h": 1472.0, "fill": "lighter-gray", "in": "220:378"}
+- {"id": "1:466", "name": "Template", "x": -800.0, "y": 2256.0, "w": 2209.0, "h": 677.1, "fill": "lighter-gray", "in": "220:378"}
+nodes:
+- {"id": "1:424", "s": "ELLIPSE", "t": "Player gets introduced to our comic style story narration through a dialog", "x": -2352.0, "y": -144.0, "w": 208.0, "h": 208.0, "fill": "violet", "in": "1:465"}
+- {"id": "1:425", "s": "ELLIPSE", "t": "Player opens Cosmic Shore for the first time", "x": -2640.0, "y": -127.6, "w": 176.0, "h": 176.0, "fill": "violet", "in": "1:465"}
+- {"id": "1:670", "s": "ELLIPSE", "t": "Dialog (and optionally CTA) guides player to  Free style match by clicking in the center of the main menu", "x": -2016.0, "y": -160.0, "w": 240.0, "h": 240.0, "fill": "violet", "in": "1:465"}
+- {"id": "1:711", "s": "SQUARE", "t": "Captain can introduce player to our world / game lore.", "x": -2344.0, "y": 192.0, "w": 192.0, "h": 128.0, "fill": "light-green", "in": "1:465"}
+- {"id": "2:75", "s": "ELLIPSE", "t": "Player spawns as sparrow, then enters a dialog for next step", "x": -1632.0, "y": -144.0, "w": 208.0, "h": 208.0, "fill": "violet", "in": "1:465"}
+- {"id": "2:157", "s": "ELLIPSE", "t": "We introduce our player to the flight, ability, and crystal activation effects of Sparrow, and thus how those mechanics are activated for most ships.", "x": -1264.0, "y": -200.0, "w": 320.0, "h": 320.0, "fill": "red", "in": "1:465"}
+- {"id": "2:323", "s": "ELLIPSE", "t": "Dialogue invites player to enjoy immersive environment, and they can leave for menu when ready", "x": -784.0, "y": -151.0, "w": 224.0, "h": 222.0, "fill": "violet", "in": "1:465"}
+- {"id": "2:395", "s": "SQUARE", "t": "This is where things get immersive. We animate out our main menu and zoom in our camera and drop them in the environment in the background.", "x": -2000.0, "y": -480.0, "w": 208.0, "h": 208.0, "fill": "light-red", "in": "1:465"}
+- {"id": "2:465", "s": "DIAMOND", "t": "They click “quit game” or whatever equivalent we are using to re-enter menu", "x": -456.0, "y": -191.0, "w": 304.0, "h": 301.3, "fill": "violet", "in": "1:465"}
+- {"id": "2:505", "s": "ELLIPSE", "t": "Player sees a menu with Hangar and Home Screen populated, and a dialog pops up saying they received (x) exp (and anything else we want)", "x": -435.0, "y": 454.0, "w": 262.2, "h": 242.5, "fill": "violet", "in": "1:465"}
+- {"id": "2:946", "s": "SQUARE", "t": "An alternate style to this is we enter the player directly into the environment scene. Or, the Main Menu.", "x": -2352.0, "y": -496.0, "w": 208.0, "h": 208.0, "fill": "light-red", "in": "1:465"}
+- {"id": "4:982", "s": "SQUARE", "t": "If the player stays idle for some time, we can vibrate the controls and show movement tips to the player by highlighting UI elements.", "x": -1216.0, "y": -512.0, "w": 224.0, "h": 222.0, "fill": "light-red", "in": "1:465"}
+- {"id": "116:690", "s": "ELLIPSE", "t": "This dialog gives CTA to Sparrow training minigame, which brings them to the Hangar, where we WON’T show all it’s mechanics atm", "x": -792.0, "y": 454.0, "w": 240.0, "h": 242.5, "fill": "violet", "in": "1:465"}
+- {"id": "116:1540", "s": "DIAMOND", "t": "Player clicks to Hangar and begins next instruction set", "x": -1224.0, "y": 454.0, "w": 240.0, "h": 242.5, "fill": "violet", "in": "1:465"}
+- {"id": "116:744", "s": "DIAMOND", "t": "Player clicks XP Track", "x": -1584.0, "y": 1264.0, "w": 192.0, "h": 194.0, "fill": "violet", "in": "220:378"}
+- {"id": "116:617", "s": "ELLIPSE", "t": "CTA on first reward, the Hangar", "x": -1216.0, "y": 1296.0, "w": 192.0, "h": 194.0, "fill": "violet", "in": "220:378"}
+- {"id": "116:195", "s": "ELLIPSE", "t": "We can have our main character (captain) to welcome the user.", "x": -2016.0, "y": 976.0, "w": 208.0, "h": 208.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1146", "s": "TEXT", "t": "3 - Play Duel for the Cell (ON HOLD)", "x": -2688.0, "y": -2593.0, "w": 3579.5, "h": 300.0, "in": "220:378"}
+- {"id": "5:1147", "s": "ELLIPSE", "t": "Upon completing track, player unlocks Port", "x": -1357.0, "y": -2175.0, "w": 210.1, "h": 201.0, "fill": "red", "in": "220:378"}
+- {"id": "5:1148", "s": "ELLIPSE", "t": "Call to Action highlight ushers player to Squad configuration on bottom of screen (I think to access squads you just click anywhere on the menu? Or do you click on an individual squadmate/yourself to open just that configuration menu?)", "x": -2164.0, "y": -2257.0, "w": 361.2, "h": 365.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1149", "s": "DIAMOND", "t": "We can implement Yash’s Multiplayer setup.", "x": -1732.0, "y": -2214.0, "w": 272.0, "h": 277.3, "fill": "violet", "in": "220:378"}
+- {"id": "5:1153", "s": "ELLIPSE", "t": "Player Clicks on Duel Cell", "x": -2668.0, "y": -2257.0, "w": 361.2, "h": 365.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1082", "s": "TEXT", "t": "2 - Complete Sparrow Training games", "x": -2688.0, "y": -1694.0, "w": 3579.5, "h": 300.0, "in": "220:378"}
+- {"id": "5:1083", "s": "ELLIPSE", "t": "CTA on first training minigame for Sparrow", "x": -1771.0, "y": -1356.0, "w": 237.0, "h": 226.7, "fill": "violet", "in": "220:378"}
+- {"id": "5:1084", "s": "DIAMOND", "t": "Player clicks on the first minigame", "x": -1439.0, "y": -1348.0, "w": 210.1, "h": 210.1, "fill": "violet", "in": "220:378"}
+- {"id": "5:1086", "s": "ELLIPSE", "t": "Minigame loads and plays normally, intensity 1, 1 player", "x": -1134.0, "y": -1361.0, "w": 237.0, "h": 237.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1088", "s": "DIAMOND", "t": "Player completes the minigame", "x": -814.0, "y": -1361.0, "w": 237.0, "h": 237.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1091", "s": "ELLIPSE", "t": "CTA on Sparrow from Hangar", "x": -2688.0, "y": -1326.3, "w": 176.0, "h": 176.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1092", "s": "DIAMOND", "t": "Player clicks Sparrow", "x": -2400.0, "y": -1326.3, "w": 176.0, "h": 176.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1095", "s": "DIAMOND", "t": "Player clicks Main Menu from minigame completion screen", "x": -490.0, "y": -1371.0, "w": 247.8, "h": 256.0, "fill": "red", "in": "220:378"}
+- {"id": "5:1096", "s": "ELLIPSE", "t": "Dialogue that guides player towards XP track with CTA", "x": -154.0, "y": -1371.0, "w": 247.8, "h": 256.0, "fill": "violet", "in": "220:378"}
+- {"id": "5:1097", "s": "DIAMOND", "t": "Player clicks on XP Track", "x": 182.0, "y": -1371.0, "w": 247.8, "h": 256.0, "fill": "violet", "in": "220:378"}
+- {"id": "4:1058", "s": "ELLIPSE", "t": "Circles show a game state or an action done by a game", "x": -3328.0, "y": -544.0, "w": 476.0, "h": 444.0, "fill": "dark-green", "in": "220:378"}
+- {"id": "4:1059", "s": "ELLIPSE", "t": "CTA means “Call to Action”, which is the thing the players click", "x": -3328.0, "y": 16.0, "w": 476.0, "h": 444.0, "fill": "dark-green", "in": "220:378"}
+- {"id": "4:1060", "s": "SQUARE", "t": "Squares are notes/comments", "x": -3328.0, "y": 624.0, "w": 476.0, "h": 492.0, "fill": "deep-blue", "in": "220:378"}
+- {"id": "4:1046", "s": "TEXT", "t": "1 - First time playing Cosmic Shore", "x": -2688.0, "y": -876.7, "w": 2004.5, "h": 168.0, "in": "220:378"}
+- {"id": "1:467", "s": "ELLIPSE", "t": "Invisible timer spawns in for 60 seconds", "x": 643.0, "y": 2356.0, "w": 238.0, "h": 232.0, "fill": "violet", "in": "1:466"}
+- {"id": "1:468", "s": "ELLIPSE", "t": "Player enters Freeplay mode with Sparrow on intensity 1", "x": -509.0, "y": 2368.0, "w": 208.0, "h": 208.0, "fill": "violet", "in": "1:466"}
+- {"id": "1:469", "s": "ELLIPSE", "t": "Player opens Cosmic Shore for the first time", "x": -752.0, "y": 2384.4, "w": 176.0, "h": 176.0, "fill": "violet", "in": "1:466"}
+- {"id": "1:471", "s": "ELLIPSE", "t": "Once timer is up, pause button receives CTA and an attention-grabbing animation", "x": 1123.0, "y": 2351.0, "w": 238.0, "h": 243.0, "fill": "violet", "in": "1:466"}
+- {"id": "1:472", "s": "SQUARE", "t": "The full reward will be given upon next boot, if the player quits the game at this point in the path", "x": 666.0, "y": 2628.0, "w": 288.0, "h": 257.1, "fill": "deep-blue", "in": "1:466"}
+- {"id": "1:473", "s": "DIAMOND", "t": "Player clicks “Go”", "x": 307.0, "y": 2368.0, "w": 208.0, "h": 208.0, "fill": "violet", "in": "1:466"}
+- {"id": "1:476", "s": "ELLIPSE", "t": "Popup text with “Go” underneath it shows. Text reads: (Learn how to soar with Sparrow?)", "x": -165.0, "y": 2304.0, "w": 336.0, "h": 336.0, "fill": "red", "in": "1:466"}
+- {"id": "4:1073", "s": "DIAMOND", "t": "Diamonds show a player action or decision", "x": -3410.0, "y": 1232.0, "w": 640.0, "h": 572.0, "fill": "dark-green", "in": "220:378"}
+- {"id": "116:932", "s": "ELLIPSE", "t": "Dialog explains why to do training missions (involves a touch of lore), along with the expected reward (more on this later)", "x": -2105.0, "y": -1356.0, "w": 237.0, "h": 237.0, "fill": "violet", "in": "220:378"}
+- {"id": "116:1097", "s": "ELLIPSE", "t": "CTA on (X) Omnicrystals reward, enough to buy another ship", "x": 518.0, "y": -1371.0, "w": 247.8, "h": 256.0, "fill": "violet", "in": "220:378"}
+- {"id": "116:1249", "s": "DIAMOND", "t": "Player accepts omnicrystals and it populates wherever it showes how much currency they have", "x": 854.0, "y": -1408.0, "w": 320.0, "h": 330.7, "fill": "violet", "in": "220:378"}
+- {"id": "116:1291", "s": "ELLIPSE", "t": "Dialogue introduces player to where they get more things (Store), and sets a CTA on it.", "x": 1232.0, "y": -1386.0, "w": 277.4, "h": 286.7, "fill": "violet", "in": "220:378"}
+- {"id": "116:1325", "s": "DIAMOND", "t": "Player navigates to Store", "x": 1567.0, "y": -1386.0, "w": 277.4, "h": 286.7, "fill": "violet", "in": "220:378"}
+- {"id": "116:1352", "s": "ELLIPSE", "t": "Player has enough currency to buy whatever ship they want, and is teased about the expanding crew size function for later updates", "x": 1920.0, "y": -1386.0, "w": 277.4, "h": 286.7, "fill": "violet", "in": "220:378"}
+- {"id": "116:1372", "s": "ELLIPSE", "t": "Player optionally purchases a ship, but as soon as they navigate to any other part of the menu, they get a dialog for the next learning phase (duel for the cell)", "x": 2273.0, "y": -1386.0, "w": 277.4, "h": 286.7, "fill": "violet", "in": "220:378"}
+- {"id": "198:340", "s": "SQUARE", "t": "Dialogue invites player to enjoy immersive environment, and informs to click on screen maybe?", "x": 4752.0, "y": -3027.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:650", "s": "SQUARE", "t": "Dialogue invites player to enjoy immersive environment, and informs to click on screen maybe?", "x": 31730.0, "y": -2849.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "660:1034", "s": "SQUARE", "t": "Player presses start", "x": 30864.0, "y": -2849.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "317:454", "s": "SQUARE", "t": "3 years ago at the Cosmic Shore", "x": 4752.0, "y": -3328.8, "w": 567.7, "h": 142.2, "fill": "violet"}
+- {"id": "524:651", "s": "SQUARE", "t": "3 years ago at the Cosmic Shore", "x": 31730.0, "y": -3080.0, "w": 567.7, "h": 142.2, "fill": "violet"}
+- {"id": "339:511", "s": "SPEECH_BUBBLE", "t": "Cornelius: Welcome, pilot, to the Cosmic Shore: The first and largest space station in the Hypersea. I am its leader, Cornelius Stone. I summoned you to the station because I need your help saving it from annihilation.", "x": 4752.0, "y": -3600.0, "w": 567.7, "h": 160.0, "fill": "violet"}
+- {"id": "524:652", "s": "SPEECH_BUBBLE", "t": "Cornelius: Welcome, pilot, to the Cosmic Shore: The first and largest space station in the Hypersea. I am the station commander, Cornelius Stone. I summoned you here because I need your help saving Cosmic Shore from a terrible catastrophe.", "x": 31730.0, "y": -3328.0, "w": 567.7, "h": 160.0, "fill": "violet"}
+- {"id": "436:660", "s": "SPEECH_BUBBLE", "t": "Cornelius: I realize you’re new to this, so I’ll help get you oriented before sending you out there to save us all. Let’s familiarize you with the Sparrow since that’s what you’ll be flying on this mission.", "x": 4752.0, "y": -3871.0, "w": 567.7, "h": 142.2, "fill": "violet"}
+- {"id": "524:653", "s": "SPEECH_BUBBLE", "t": "Cornelius: I realize you’re new to this, so I’ll help get you oriented before sending you out there to save us all. Go ahead and take out my personal Serpent class ship while we finish outfitting a Sparrow gunship for you.", "x": 31730.0, "y": -3578.8, "w": 567.7, "h": 160.0, "fill": "violet"}
+- {"id": "322:806", "s": "SPEECH_BUBBLE", "t": "Cornelius: Go ahead and read the Sparrow’s abilities, then train with it by clearing the fauna away from your Ark. Bring back some of their elemental crystals to upgrade your vessel.", "x": 4815.0, "y": -528.0, "w": 567.7, "h": 152.0, "fill": "violet"}
+- {"id": "524:654", "s": "SPEECH_BUBBLE", "t": "Cornelius: Go ahead and read the Sparrow’s abilities, then train with it by clearing the fauna away from your Ark. Bring back some of their elemental crystals to upgrade your vessel.", "x": 31793.0, "y": -356.0, "w": 567.7, "h": 152.0, "fill": "violet"}
+- {"id": "323:506", "s": "SPEECH_BUBBLE", "t": "Cornelius: The Hypersea is a dangerous place and your Ark provides energy and shielding to your squad that makes you impervious to harm, but it is vulnerable to attack itself.", "x": 6931.0, "y": -704.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:655", "s": "SPEECH_BUBBLE", "t": "Cornelius: The Hypersea is a dangerous place and your Ark provides energy and shielding to your squad that makes you impervious to harm, but it is vulnerable to attack itself.", "x": 33909.0, "y": -532.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "497:716", "s": "SPEECH_BUBBLE", "t": "Cornelius: At the heart of every life form in the Hypersea you will find a crystal that is a concentrated form of one of the four universal elements: Mass, Charge, Space, and Time.", "x": 6931.0, "y": -272.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:656", "s": "SPEECH_BUBBLE", "t": "Cornelius: At the heart of every life form in the Hypersea you will find a crystal that is a concentrated form of one of the four universal elements: Mass, Charge, Space, and Time.", "x": 33909.0, "y": -100.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "377:651", "s": "SPEECH_BUBBLE", "t": "Cornelius: When you collect an Elemental crystal it will immediately upgrade that element on your vessel. This upgrade is temporary and will only last until the end of a mission. However, with enough crystals you can make it last.", "x": 10297.0, "y": -272.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:657", "s": "SPEECH_BUBBLE", "t": "Cornelius: When you collect an Elemental crystal it will immediately upgrade that element on your vessel. This upgrade is temporary and will only last until the end of a mission. However, with enough crystals you can make it last.", "x": 37275.0, "y": -100.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "377:673", "s": "SPEECH_BUBBLE", "t": "Cornelius: Go ahead and collect [X] more crystals from those [training game lifeform name] then come back and I’ll show you where you can use them to permanently upgrade your vessel.", "x": 10297.0, "y": -500.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:658", "s": "SPEECH_BUBBLE", "t": "Cornelius: Go ahead and collect [X] more crystals from those [training game lifeform name] then come back and I’ll show you where you can use them to permanently upgrade your vessel.", "x": 37275.0, "y": -328.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "382:791", "s": "SQUARE", "t": "Cornelius:", "x": 5540.0, "y": 1728.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:659", "s": "SQUARE", "t": "Cornelius:", "x": 32518.0, "y": 1900.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "371:561", "s": "SPEECH_BUBBLE", "t": "Cornelius: If you destroy all of the health prisms on a life form then its elemental crystal heart will activate. You can collect activated elemental crystals to upgrade your vessels.", "x": 6931.0, "y": -496.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:660", "s": "SPEECH_BUBBLE", "t": "Cornelius: If you destroy all of the health prisms on a life form then its elemental crystal heart will activate. You can collect activated elemental crystals to upgrade your vessels.", "x": 33909.0, "y": -324.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "325:528", "s": "SPEECH_BUBBLE", "t": "Cornelius: Rather than elemental crystals, Arks have omni crystals at their core that fauna and enemy vessels will be drawn to. The omni crystal is protected as long as your Ark still has all of it’s health prisms.", "x": 6931.0, "y": -928.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:661", "s": "SPEECH_BUBBLE", "t": "Cornelius: Rather than elemental crystals, Arks have omni crystals at their core that fauna and enemy vessels will be drawn to. The omni crystal is protected as long as your Ark still has all of it’s health prisms.", "x": 33909.0, "y": -756.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "469:880", "s": "SPEECH_BUBBLE", "t": "Cornelius: Here in the Hangar you can buy new vessels, check your vessels’ specs, upgrade their elemental values, and access training exercises for them.", "x": 4815.0, "y": -272.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:662", "s": "SPEECH_BUBBLE", "t": "Cornelius: Here in the Hangar you can buy new vessels, check your vessels’ specs, upgrade their elemental values, and access training exercises for them.", "x": 31793.0, "y": -100.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "487:662", "s": "SPEECH_BUBBLE", "t": "Cornelius: Every vessel has a unique set of abilities and their elemental values are each linked to one of these abilities. For instance, Sparrow’s time element is tied to its Velocity Surge ability, so upgrading its time element will increase your boost speed.", "x": 8325.0, "y": -272.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:663", "s": "SPEECH_BUBBLE", "t": "Cornelius: Every vessel has a unique set of abilities and their elemental values are each linked to one of these abilities. For instance, Sparrow’s time element is tied to its Velocity Surge ability, so upgrading its time element will increase your boost speed.", "x": 35303.0, "y": -100.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "497:893", "s": "SPEECH_BUBBLE", "t": "Cornelius: To upgrade one of your vessels elemental values you’ll need at least ten elemental crystals per level of upgrade. Select the element you want to upgrade (go ahead and pick Time for now) then click the ‘Upgrade’ button. Click ‘Yes’ to spend your crystals.", "x": 4815.0, "y": 2240.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:664", "s": "SPEECH_BUBBLE", "t": "Cornelius: To upgrade one of your vessels elemental values you’ll need at least ten elemental crystals per level of upgrade. Select the element you want to upgrade (go ahead and pick Time for now) then click the ‘Upgrade’ button. Click ‘Yes’ to spend your crystals.", "x": 31793.0, "y": 2412.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "322:741", "s": "SPEECH_BUBBLE", "t": "Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.", "x": 7587.0, "y": -3800.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "524:665", "s": "SPEECH_BUBBLE", "t": "Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.", "x": 34565.0, "y": -3448.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "527:1210", "s": "SPEECH_BUBBLE", "t": "Cornelius:  Go ahead and fly around until you’ve collected an omni crystal, Then I’ll bring you back and show you how to track your progress.", "x": 30192.0, "y": -440.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "393:645", "s": "SPEECH_BUBBLE", "t": "Cornelius: The Sparrow is a one-stick gunship, so your left control stick will steer you up, down, left, and right. Your right and left triggers will fire your lasers and your rockets, respectively.", "x": 7587.0, "y": -3215.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "524:666", "s": "SPEECH_BUBBLE", "t": "Cornelius: The Serpent has a one-stick helm, so your left control stick will steer you up, down, left, and right, while your right stick does nothing on this vessel. Your right trigger will make you temporarily invisible while leaving a stationary decoy in your place. Your left trigger does nothing.", "x": 34565.0, "y": -3043.0, "w": 567.7, "h": 179.0, "fill": "violet"}
+- {"id": "527:1211", "s": "SPEECH_BUBBLE", "t": "Cornelius: The Sparrow is a one-stick gunship, so your left control stick will steer you up, down, left, and right. Your right and left triggers will fire your lasers and your rockets, respectively.", "x": 30192.0, "y": 145.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "393:648", "s": "SPEECH_BUBBLE", "t": "Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.", "x": 7587.0, "y": -3424.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:667", "s": "SPEECH_BUBBLE", "t": "Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.", "x": 33760.0, "y": -3448.0, "w": 567.7, "h": 150.0, "fill": "violet"}
+- {"id": "527:1212", "s": "SPEECH_BUBBLE", "t": "Cornelius: You can collect the lime green omni crystals to replace any rockets you’ve used. There is only one omni crystal in a Cell at a time, and the small white shards you see scattered around are always pointing at it.", "x": 30192.0, "y": -64.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "393:651", "s": "SPEECH_BUBBLE", "t": "Cornelius: Pressing the ‘A’ button will bring you to a full stop. Press it again to resume flight. Holding the ‘B’ button down will boost your speed.", "x": 7587.0, "y": -3612.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "524:668", "s": "SPEECH_BUBBLE", "t": "Cornelius: Pressing the ‘B’ button will bring you to a full stop and start building a wall at your location. Press it again to resume flight. The ‘A’ button will use one of your four speed boosts.", "x": 34565.0, "y": -3260.0, "w": 567.7, "h": 123.0, "fill": "violet"}
+- {"id": "527:1213", "s": "SPEECH_BUBBLE", "t": "Cornelius: Pressing the ‘A’ button will bring you to a full stop. Press it again to resume flight. Holding the ‘B’ button down will boost your speed.", "x": 30192.0, "y": -252.0, "w": 567.7, "h": 112.0, "fill": "violet"}
+- {"id": "317:553", "s": "SPEECH_BUBBLE", "t": "Cornelius: I hope you enjoyed flying the Sparrow. You can practice with it anytime in your hangar. You can unlock your hangar now in your XP track.", "x": 10437.0, "y": -3243.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:669", "s": "SPEECH_BUBBLE", "t": "Cornelius: I hope you enjoyed flying the Sparrow. You can practice with it anytime in your hangar. You can unlock your hangar now in your XP track.", "x": 37415.0, "y": -3071.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "463:642", "s": "SPEECH_BUBBLE", "t": "Cornelius:The XP track is both the timeline of main events and a sequence of your primary objectives. It will display any rewards or changes associated with those events and objectives.", "x": 10437.0, "y": -3448.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:670", "s": "SPEECH_BUBBLE", "t": "Cornelius:The XP track is both the timeline of main events and a sequence of your primary objectives. It will display any rewards or changes associated with those events and objectives.", "x": 37415.0, "y": -3276.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "383:882", "s": "SPEECH_BUBBLE", "t": "Cornelius:  You can check your XP track anytime from your profile to see what tools or toys you’ll unlock next. Collect your Hangar then close the track for now.", "x": 10437.0, "y": -3653.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "524:671", "s": "SPEECH_BUBBLE", "t": "Cornelius:  You can check your XP track anytime from your profile to see what tools or toys you’ll unlock next. Collect your Hangar then close the track for now.", "x": 37415.0, "y": -3481.0, "w": 567.7, "h": 128.0, "fill": "violet"}
+- {"id": "198:210", "s": "ELLIPSE", "t": "omni crystals", "x": 4064.0, "y": 3957.0, "w": 879.1, "h": 954.4, "fill": "green"}
+- {"id": "524:672", "s": "ELLIPSE", "t": "omni crystals", "x": 31042.0, "y": 4129.0, "w": 879.1, "h": 954.4, "fill": "green"}
+- {"id": "198:211", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 12567.4, "y": 692.8, "w": 616.0, "h": 668.8, "fill": "green"}
+- {"id": "524:673", "s": "ELLIPSE", "t": "elemental crystals (4 types)", "x": 39545.4, "y": 864.8, "w": 616.0, "h": 668.8, "fill": "green"}
+- {"id": "198:213", "s": "ELLIPSE", "t": "Minigames", "x": 5956.8, "y": 5744.4, "w": 844.3, "h": 939.9, "fill": "violet"}
+- {"id": "524:674", "s": "ELLIPSE", "t": "Minigames", "x": 32934.8, "y": 5916.4, "w": 844.3, "h": 939.9, "fill": "violet"}
+- {"id": "198:215", "s": "SQUARE", "t": "Earn omni crystals through daily challenge", "x": 8231.3, "y": 9006.0, "w": 879.1, "h": 950.0, "fill": "light-violet"}
+- {"id": "524:675", "s": "SQUARE", "t": "Earn omni crystals through daily challenge", "x": 35209.3, "y": 9178.0, "w": 879.1, "h": 950.0, "fill": "light-violet"}
+- {"id": "198:217", "s": "SQUARE", "t": "Earn elemental crystals through training", "x": 11729.0, "y": 624.0, "w": 616.0, "h": 759.6, "fill": "light-blue"}
+- {"id": "524:676", "s": "SQUARE", "t": "Earn elemental crystals through training", "x": 38707.0, "y": 796.0, "w": 616.0, "h": 759.6, "fill": "light-blue"}
+- {"id": "198:218", "s": "SQUARE", "t": "Upgrade vessels", "x": 5769.4, "y": 3179.5, "w": 656.1, "h": 712.4, "fill": "light-green"}
+- {"id": "524:677", "s": "SQUARE", "t": "Upgrade vessels", "x": 32747.4, "y": 3351.5, "w": 656.1, "h": 712.4, "fill": "light-green"}
+- {"id": "198:222", "s": "SQUARE", "t": "Train", "x": 6572.0, "y": 673.8, "w": 616.0, "h": 668.8, "fill": "light-blue"}
+- {"id": "524:678", "s": "SQUARE", "t": "Train", "x": 33550.0, "y": 845.8, "w": 616.0, "h": 668.8, "fill": "light-blue"}
+- {"id": "198:224", "s": "SQUARE", "t": "Arcade", "x": 4815.0, "y": 5744.4, "w": 844.3, "h": 939.9, "fill": "light-violet"}
+- {"id": "524:679", "s": "SQUARE", "t": "Arcade", "x": 31793.0, "y": 5916.4, "w": 844.3, "h": 939.9, "fill": "light-violet"}
+- {"id": "198:228", "s": "SQUARE", "t": "two thumb Flying", "x": 7042.6, "y": 9005.7, "w": 879.1, "h": 954.4, "fill": "light-teal"}
+- {"id": "524:680", "s": "SQUARE", "t": "two thumb Flying", "x": 34020.6, "y": 9177.7, "w": 879.1, "h": 954.4, "fill": "light-teal"}
+- {"id": "198:229", "s": "SQUARE", "t": "Cultivators", "x": 5938.8, "y": 9005.7, "w": 879.1, "h": 954.4, "fill": "light-teal"}
+- {"id": "524:681", "s": "SQUARE", "t": "Cultivators", "x": 32916.8, "y": 9177.7, "w": 879.1, "h": 954.4, "fill": "light-teal"}
+- {"id": "198:230", "s": "SQUARE", "t": "Elemental crystals", "x": 10054.4, "y": 673.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "524:682", "s": "SQUARE", "t": "Elemental crystals", "x": 37032.4, "y": 845.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "198:231", "s": "SQUARE", "t": "Omni Crystals", "x": 10504.0, "y": -1489.0, "w": 865.7, "h": 940.0, "fill": "light-teal"}
+- {"id": "524:683", "s": "SQUARE", "t": "Omni Crystals", "x": 43874.0, "y": -988.0, "w": 865.7, "h": 940.0, "fill": "light-teal"}
+- {"id": "198:232", "s": "SQUARE", "t": "Lifeform as Ark threat", "x": 9165.4, "y": 673.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "524:684", "s": "SQUARE", "t": "Lifeform as Ark threat", "x": 36143.4, "y": 845.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "198:233", "s": "SQUARE", "t": "Fauna spawning and mass control", "x": 10205.0, "y": 3162.0, "w": 656.1, "h": 712.4, "fill": "light-teal"}
+- {"id": "524:685", "s": "SQUARE", "t": "Fauna spawning and mass control", "x": 43632.0, "y": -2052.0, "w": 656.1, "h": 712.4, "fill": "light-teal"}
+- {"id": "198:234", "s": "SQUARE", "t": "Trail Prisms", "x": 9110.0, "y": 3162.0, "w": 656.1, "h": 729.6, "fill": "light-teal"}
+- {"id": "524:686", "s": "SQUARE", "t": "Trail Prisms", "x": 42537.0, "y": -2052.0, "w": 656.1, "h": 729.6, "fill": "light-teal"}
+- {"id": "198:235", "s": "SQUARE", "t": "Vessel Archetypes (destroyer vs. guardian)", "x": 11313.0, "y": 3180.0, "w": 656.1, "h": 712.0, "fill": "light-teal"}
+- {"id": "524:687", "s": "SQUARE", "t": "Vessel Archetypes (destroyer vs. guardian)", "x": 44740.0, "y": -2034.0, "w": 656.1, "h": 712.0, "fill": "light-teal"}
+- {"id": "198:236", "s": "SQUARE", "t": "Arks", "x": 7436.5, "y": 685.2, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "524:688", "s": "SQUARE", "t": "Arks", "x": 34414.5, "y": 857.2, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "198:237", "s": "SQUARE", "t": "Play fake daily challenge (locked on Squirrel training game)", "x": 4815.0, "y": 9016.5, "w": 857.3, "h": 939.6, "fill": "light-violet"}
+- {"id": "524:689", "s": "SQUARE", "t": "Play fake daily challenge (locked on Squirrel training game)", "x": 31793.0, "y": 9188.5, "w": 857.3, "h": 939.6, "fill": "light-violet"}
+- {"id": "198:238", "s": "SQUARE", "t": "Play Minigame", "x": 8432.2, "y": 5744.4, "w": 1458.4, "h": 939.6, "fill": "light-violet"}
+- {"id": "524:690", "s": "SQUARE", "t": "Play Minigame", "x": 35410.2, "y": 5916.4, "w": 1458.4, "h": 939.6, "fill": "light-violet"}
+- {"id": "198:239", "s": "SQUARE", "t": "Configure minigame", "x": 7194.5, "y": 5744.4, "w": 844.3, "h": 939.9, "fill": "light-violet"}
+- {"id": "524:691", "s": "SQUARE", "t": "Configure minigame", "x": 34172.5, "y": 5916.4, "w": 844.3, "h": 939.9, "fill": "light-violet"}
+- {"id": "198:242", "s": "TRIANGLE_UP", "t": "Serpent from XP track earned from upgrading a vessel", "x": 6801.0, "y": 3180.0, "w": 775.4, "h": 712.0, "fill": "yellow"}
+- {"id": "524:693", "s": "TRIANGLE_UP", "t": "Serpent from XP track earned from upgrading a vessel", "x": 33779.0, "y": 3352.0, "w": 775.4, "h": 712.0, "fill": "yellow"}
+- {"id": "198:243", "s": "TRIANGLE_UP", "t": "Cellular Brawl minigame and Arcade from serpent training", "x": 12345.0, "y": 3162.0, "w": 1318.0, "h": 730.0, "fill": "yellow"}
+- {"id": "524:694", "s": "TRIANGLE_UP", "t": "Cellular Brawl minigame and Arcade from serpent training", "x": 45772.0, "y": -2052.0, "w": 1318.0, "h": 730.0, "fill": "yellow"}
+- {"id": "198:244", "s": "TRIANGLE_UP", "t": "Elemental Crystals from training", "x": 10810.4, "y": 654.8, "w": 728.0, "h": 729.6, "fill": "teal"}
+- {"id": "524:695", "s": "TRIANGLE_UP", "t": "Elemental Crystals from training", "x": 37788.4, "y": 826.8, "w": 728.0, "h": 729.6, "fill": "teal"}
+- {"id": "198:245", "s": "TRIANGLE_UP", "t": "Ark unlocks from enough Element crystals", "x": 13323.0, "y": 655.0, "w": 1061.0, "h": 729.0, "fill": "yellow"}
+- {"id": "524:696", "s": "TRIANGLE_UP", "t": "Ark unlocks from enough Element crystals", "x": 40301.0, "y": 827.0, "w": 1061.0, "h": 729.0, "fill": "yellow"}
+- {"id": "198:246", "s": "TRIANGLE_UP", "t": "Vessel purchasing unlocks from gaining omnicrystals", "x": 11907.0, "y": 9005.4, "w": 1213.7, "h": 954.4, "fill": "yellow"}
+- {"id": "524:697", "s": "TRIANGLE_UP", "t": "Vessel purchasing unlocks from gaining omnicrystals", "x": 38885.0, "y": 9177.4, "w": 1213.7, "h": 954.4, "fill": "yellow"}
+- {"id": "198:247", "s": "TRIANGLE_UP", "t": "omni crystals granted from daily challenge", "x": 10543.8, "y": 9006.0, "w": 1097.2, "h": 950.0, "fill": "teal"}
+- {"id": "524:698", "s": "TRIANGLE_UP", "t": "omni crystals granted from daily challenge", "x": 37521.8, "y": 9178.0, "w": 1097.2, "h": 950.0, "fill": "teal"}
+- {"id": "198:248", "s": "TRIANGLE_UP", "t": "Daily challenge unlocked by playing cellular brawl", "x": 11571.0, "y": 5757.0, "w": 1023.1, "h": 927.5, "fill": "yellow"}
+- {"id": "524:699", "s": "TRIANGLE_UP", "t": "Daily challenge unlocked by playing cellular brawl", "x": 38549.0, "y": 5929.0, "w": 1023.1, "h": 927.5, "fill": "yellow"}
+- {"id": "198:250", "s": "SQUARE", "t": "Prisms and health prisms", "x": 8300.9, "y": 673.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "524:700", "s": "SQUARE", "t": "Prisms and health prisms", "x": 35278.9, "y": 845.8, "w": 616.0, "h": 668.8, "fill": "light-teal"}
+- {"id": "198:251", "s": "SQUARE", "t": "Cells - membrane, nucleus, cytoplasm (shards)", "x": 8015.0, "y": 3162.0, "w": 656.1, "h": 729.6, "fill": "light-teal"}
+- {"id": "524:701", "s": "SQUARE", "t": "Cells - membrane, nucleus, cytoplasm (shards)", "x": 41442.0, "y": -2052.0, "w": 656.1, "h": 729.6, "fill": "light-teal"}
+- {"id": "198:209", "s": "ELLIPSE", "t": "Vessels", "x": 5693.5, "y": 673.8, "w": 616.0, "h": 677.7, "fill": "blue"}
+- {"id": "524:702", "s": "ELLIPSE", "t": "Vessels", "x": 32671.5, "y": 845.8, "w": 616.0, "h": 677.7, "fill": "blue"}
+- {"id": "198:212", "s": "ELLIPSE", "t": "App shell functionality granted through XP track", "x": 10595.6, "y": -2343.0, "w": 683.8, "h": 576.8, "fill": "violet"}
+- {"id": "524:703", "s": "ELLIPSE", "t": "App shell functionality granted through XP track", "x": 37573.6, "y": -2171.0, "w": 683.8, "h": 576.8, "fill": "violet"}
+- {"id": "198:214", "s": "ELLIPSE", "t": "XP", "x": 9863.5, "y": -2055.5, "w": 567.7, "h": 616.3, "fill": "green"}
+- {"id": "524:704", "s": "ELLIPSE", "t": "XP", "x": 36841.5, "y": -1883.5, "w": 567.7, "h": 616.3, "fill": "green"}
+- {"id": "198:216", "s": "SQUARE", "t": "Earned prizes through XP track", "x": 11443.9, "y": -2358.0, "w": 567.7, "h": 616.3, "fill": "light-yellow"}
+- {"id": "524:705", "s": "SQUARE", "t": "Earned prizes through XP track", "x": 38421.9, "y": -2186.0, "w": 567.7, "h": 616.3, "fill": "light-yellow"}
+- {"id": "198:219", "s": "SQUARE", "t": "Play in lobby", "x": 7380.0, "y": -2080.0, "w": 567.7, "h": 662.9, "fill": "light-yellow"}
+- {"id": "524:706", "s": "SQUARE", "t": "Play in lobby", "x": 34358.0, "y": -1908.0, "w": 567.7, "h": 662.9, "fill": "light-yellow"}
+- {"id": "198:220", "s": "SQUARE", "t": "CTA", "x": 8186.3, "y": -2033.4, "w": 567.7, "h": 616.3, "fill": "lime"}
+- {"id": "524:707", "s": "SQUARE", "t": "CTA", "x": 35164.3, "y": -1861.4, "w": 567.7, "h": 616.3, "fill": "lime"}
+- {"id": "198:241", "s": "TRIANGLE_UP", "t": "Hangar unlocked from playing lobby", "x": 12260.0, "y": -2343.0, "w": 1197.0, "h": 601.5, "fill": "yellow"}
+- {"id": "524:708", "s": "TRIANGLE_UP", "t": "Hangar unlocked from playing lobby", "x": 39238.0, "y": -2171.0, "w": 1197.0, "h": 601.5, "fill": "yellow"}
+- {"id": "198:221", "s": "SQUARE", "t": "Change settings", "x": 6573.6, "y": -2080.0, "w": 567.7, "h": 662.9, "fill": "light-yellow"}
+- {"id": "524:709", "s": "SQUARE", "t": "Change settings", "x": 33551.6, "y": -1908.0, "w": 567.7, "h": 662.9, "fill": "light-yellow"}
+- {"id": "198:223", "s": "SQUARE", "t": "Hanger", "x": 4815.0, "y": 685.2, "w": 616.0, "h": 668.8, "fill": "light-blue"}
+- {"id": "524:710", "s": "SQUARE", "t": "Hanger", "x": 31793.0, "y": 857.2, "w": 616.0, "h": 668.8, "fill": "light-blue"}
+- {"id": "198:225", "s": "SQUARE", "t": "Ark", "x": 4815.0, "y": 3180.0, "w": 656.1, "h": 712.4, "fill": "light-green"}
+- {"id": "524:711", "s": "SQUARE", "t": "Ark", "x": 31793.0, "y": 3352.0, "w": 656.1, "h": 712.4, "fill": "light-green"}
+- {"id": "198:226", "s": "SQUARE", "t": "Home", "x": 5767.2, "y": -2037.0, "w": 567.7, "h": 616.3, "fill": "light-yellow"}
+- {"id": "524:712", "s": "SQUARE", "t": "Home", "x": 32745.2, "y": -1865.0, "w": 567.7, "h": 616.3, "fill": "light-yellow"}
+- {"id": "198:227", "s": "SQUARE", "t": "basic Flying", "x": 9057.2, "y": -2052.0, "w": 567.7, "h": 616.3, "fill": "light-teal"}
+- {"id": "524:713", "s": "SQUARE", "t": "basic Flying", "x": 36035.2, "y": -1880.0, "w": 567.7, "h": 616.3, "fill": "light-teal"}
+- {"id": "198:249", "s": "TRIANGLE_UP", "t": "Sparrow", "x": 4848.0, "y": -2055.5, "w": 670.9, "h": 616.3, "fill": "green"}
+- {"id": "524:714", "s": "TRIANGLE_UP", "t": "Serpent", "x": 31826.0, "y": -1883.5, "w": 670.9, "h": 616.3, "fill": "green"}
+- {"id": "205:298", "s": "ELLIPSE", "t": "Purple circle shows an action the player does", "x": 5872.0, "y": -5376.0, "w": 669.0, "h": 662.9, "fill": "violet"}
+- {"id": "524:715", "s": "ELLIPSE", "t": "Purple circle shows an action the player does", "x": 32850.0, "y": -5204.0, "w": 669.0, "h": 662.9, "fill": "violet"}
+- {"id": "696:1046", "s": "ELLIPSE", "t": "An action the player does", "x": 13913.0, "y": 14928.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "697:1143", "s": "ELLIPSE", "t": "Player opens app for 1st time ever", "x": 13408.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "698:1213", "s": "ELLIPSE", "t": "Player presses Arcade button", "x": 16150.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "698:1231", "s": "ELLIPSE", "t": "Player presses Hex Race button", "x": 18892.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "703:1350", "s": "ELLIPSE", "t": "Player presses Confirm button", "x": 21604.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "703:1421", "s": "ELLIPSE", "t": "Player presses Start Game button", "x": 24220.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "706:1474", "s": "ELLIPSE", "t": "Player presses Go button", "x": 26836.0, "y": 16912.0, "w": 640.0, "h": 616.0, "fill": "green"}
+- {"id": "205:299", "s": "SQUARE", "t": "Purple square means a dialogue explaining anything", "x": 6780.0, "y": -5329.0, "w": 640.0, "h": 616.3, "fill": "violet"}
+- {"id": "524:716", "s": "SQUARE", "t": "Purple square means a dialogue explaining anything", "x": 33758.0, "y": -5157.0, "w": 640.0, "h": 616.3, "fill": "violet"}
+- {"id": "696:1047", "s": "SQUARE", "t": "Goals of attached Dialog", "x": 14722.0, "y": 14928.0, "w": 640.0, "h": 616.3, "fill": "violet"}
+- {"id": "698:1270", "s": "SQUARE", "t": "Inform player we will explain the settings later and lock in 1:1:1 for now", "x": 19709.0, "y": 16912.0, "w": 568.0, "h": 616.3, "fill": "violet"}
+- {"id": "703:1365", "s": "SQUARE", "t": "Tell player we’ll worry about teams another time", "x": 22389.0, "y": 16912.0, "w": 568.0, "h": 616.3, "fill": "violet"}
+- {"id": "205:300", "s": "SQUARE", "t": "Blue squares are notes/comments", "x": 7518.0, "y": -5329.0, "w": 567.7, "h": 616.0, "fill": "deep-blue"}
+- {"id": "524:717", "s": "SQUARE", "t": "Blue squares are notes/comments", "x": 34496.0, "y": -5157.0, "w": 567.7, "h": 616.0, "fill": "deep-blue"}
+- {"id": "696:1048", "s": "SQUARE", "t": "Current on-screen modal, process, or display", "x": 16222.0, "y": 14928.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "697:1149", "s": "SQUARE", "t": "1st time welcome message then points player at Arcade", "x": 14240.0, "y": 16912.0, "w": 567.7, "h": 616.0, "fill": "violet"}
+- {"id": "698:1219", "s": "SQUARE", "t": "Direct player to Hex Race", "x": 16982.0, "y": 16912.0, "w": 567.7, "h": 616.0, "fill": "violet"}
+- {"id": "701:1308", "s": "SQUARE", "t": "Arcade modal. Only Hex Race thumbnail/button is displayed.", "x": 16982.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "701:1299", "s": "SQUARE", "t": "Main Menu. As message displays All clickable elements except Settings and Arcade become inactive and turn grey.", "x": 14240.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "698:1237", "s": "SQUARE", "t": "Hex Race modal. Clickable elements are greyed until the moment they are mentioned in dialog then greyed again after. Only confirm button is active and colored at end of dialog.", "x": 19709.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "703:1374", "s": "SQUARE", "t": "Team Select modal. Team elements are greyed and inactive with selector locked on ‘Random’. Only Start Game button is colored and active.", "x": 22389.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "706:1436", "s": "SQUARE", "t": "Start of Hex Race. ‘Go’ button is inactive while NPC identifies and explains basic game elements. Camera  zooms in on each element as NPC names and explains it.", "x": 25005.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "gray"}
+- {"id": "697:1131", "s": "SQUARE", "t": "Notes/comments", "x": 19190.0, "y": 14928.0, "w": 567.7, "h": 616.0, "fill": "deep-blue"}
+- {"id": "697:1125", "s": "SQUARE", "t": "What the player needs to know", "x": 15515.0, "y": 14928.0, "w": 567.7, "h": 616.0, "fill": "light-teal"}
+- {"id": "706:1524", "s": "SQUARE", "t": "Crystals", "x": 25718.0, "y": 17680.0, "w": 567.7, "h": 616.0, "fill": "light-teal"}
+- {"id": "697:1158", "s": "SQUARE", "t": "On-screen text to the player when we don’t want dialog", "x": 15515.0, "y": 14586.0, "w": 568.0, "h": 214.0, "fill": "light-teal"}
+- {"id": "436:742", "s": "SQUARE", "t": "As soon as player collects an omni crystal AFTER last dialogue a 3 second count down is displayed then the player is brought back to the Home screen", "x": 7587.0, "y": -4080.0, "w": 568.0, "h": 183.0, "fill": "deep-blue"}
+- {"id": "524:718", "s": "SQUARE", "t": "As soon as player collects an omni crystal AFTER last dialogue a 3 second count down is displayed then the player is brought back to the Home screen", "x": 34565.0, "y": -3808.0, "w": 568.0, "h": 183.0, "fill": "deep-blue"}
+- {"id": "205:301", "s": "CHEVRON", "t": "Purple Chevron means Call to Action (CTA) and what it is pointing them to (does not include exact steps)", "x": 8202.0, "y": -5697.0, "w": 973.0, "h": 616.0, "fill": "violet"}
+- {"id": "524:719", "s": "CHEVRON", "t": "Purple Chevron means Call to Action (CTA) and what it is pointing them to (does not include exact steps)", "x": 35180.0, "y": -5525.0, "w": 973.0, "h": 616.0, "fill": "violet"}
+- {"id": "696:1049", "s": "CHEVRON", "t": "Call to Action (CTA) and what it is pointing them to (does not include exact steps)", "x": 16906.0, "y": 14560.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "698:1207", "s": "CHEVRON", "t": "CTA on Arcade", "x": 15000.0, "y": 16912.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "698:1225", "s": "CHEVRON", "t": "CTA on Hex Race", "x": 17742.0, "y": 16912.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "703:1356", "s": "CHEVRON", "t": "CTA on Start Game", "x": 23102.0, "y": 16912.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "706:1500", "s": "CHEVRON", "t": "CTA on Confirm", "x": 20454.0, "y": 16912.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "706:1475", "s": "CHEVRON", "t": "CTA on Go", "x": 25718.0, "y": 16912.0, "w": 973.0, "h": 616.0, "fill": "green"}
+- {"id": "317:629", "s": "CHEVRON", "t": "Teal Chevron means Mission objective", "x": 8202.0, "y": -5008.0, "w": 973.0, "h": 616.0, "fill": "light-teal"}
+- {"id": "524:720", "s": "CHEVRON", "t": "Teal Chevron means Mission objective", "x": 35180.0, "y": -4836.0, "w": 973.0, "h": 616.0, "fill": "light-teal"}
+- {"id": "696:1050", "s": "CHEVRON", "t": "Mission objective", "x": 16906.0, "y": 15249.0, "w": 973.0, "h": 616.0, "fill": "light-teal"}
+- {"id": "205:388", "s": "CHEVRON", "t": "CTA glow on the center of the screen (all else disabled)", "x": 5469.0, "y": -3027.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:721", "s": "CHEVRON", "t": "CTA glow on the center of the screen (all else disabled)", "x": 32447.0, "y": -2855.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "205:423", "s": "CHEVRON", "t": "reminder to go to overview after dialog disappears", "x": 9094.0, "y": -3028.0, "w": 567.7, "h": 576.0, "fill": "light-teal"}
+- {"id": "524:724", "s": "CHEVRON", "t": "reminder to go to overview after dialog disappears", "x": 36072.0, "y": -2856.0, "w": 567.7, "h": 576.0, "fill": "light-teal"}
+- {"id": "317:616", "s": "CHEVRON", "t": "CTA on main menu and leave game", "x": 8340.0, "y": -3023.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:725", "s": "CHEVRON", "t": "CTA on main menu and leave game", "x": 35318.0, "y": -2851.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "205:442", "s": "SQUARE", "t": "I don’t think there needs to be any CTA on Change Settings, but it is clickable", "x": 6288.0, "y": -3024.0, "w": 524.0, "h": 576.0, "fill": "deep-blue"}
+- {"id": "524:726", "s": "SQUARE", "t": "I don’t think there needs to be any CTA on Change Settings, but it is clickable", "x": 33266.0, "y": -2852.0, "w": 524.0, "h": 576.0, "fill": "deep-blue"}
+- {"id": "205:467", "s": "ELLIPSE", "t": "Player plays freestyle", "x": 6931.0, "y": -3021.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:727", "s": "ELLIPSE", "t": "Player plays freestyle", "x": 33909.0, "y": -2849.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:491", "s": "SQUARE", "t": "One stick flight instructions for Sparrow.\nFlight practice ends with the collection of an omni crystal.", "x": 7587.0, "y": -3021.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:728", "s": "SQUARE", "t": "One stick flight instructions for Serpent.\nFlight practice ends with the collection of an omni crystal.", "x": 34565.0, "y": -2849.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:518", "s": "SQUARE", "t": "Dialogue about XP track and why to use it", "x": 10437.0, "y": -3030.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:729", "s": "SQUARE", "t": "Dialogue about XP track and why to use it", "x": 37415.0, "y": -2858.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:527", "s": "CHEVRON", "t": "CTA on XP track", "x": 9765.0, "y": -3028.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:730", "s": "CHEVRON", "t": "CTA on XP track", "x": 36743.0, "y": -2856.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "465:776", "s": "CHEVRON", "t": "CTA on Hangar", "x": 4128.0, "y": -48.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:731", "s": "CHEVRON", "t": "CTA on Hangar", "x": 31106.0, "y": 124.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "205:536", "s": "ELLIPSE", "t": "Player gets hangar in XP track, and anything else we want", "x": 11112.0, "y": -3029.5, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:732", "s": "ELLIPSE", "t": "Player gets hangar in XP track, and anything else we want", "x": 38090.0, "y": -2857.5, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:545", "s": "SQUARE", "t": "Dialog about hangar, what vessels are, and what must be learned in the training session", "x": 4815.0, "y": -48.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:733", "s": "SQUARE", "t": "Dialog about hangar, what vessels are, and what must be learned in the training session", "x": 31793.0, "y": 124.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:554", "s": "CHEVRON", "t": "CTA on Wildlife blitz (sparrow training game 1)", "x": 5540.0, "y": -48.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:734", "s": "CHEVRON", "t": "CTA on Wildlife blitz (sparrow training game 1)", "x": 32518.0, "y": 124.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "205:583", "s": "ELLIPSE", "t": "Player starts and plays the training mode", "x": 6266.0, "y": -48.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:735", "s": "ELLIPSE", "t": "Player starts and plays the training mode", "x": 33244.0, "y": 124.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "205:610", "s": "SQUARE", "t": "Dialog that covers the 4 teal blocks down there, but it doesn’t pause gameplay and it doesn’t all show at the same time. It should probably pop up contextually when relevant in-game.", "x": 6931.0, "y": -45.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:736", "s": "SQUARE", "t": "Dialog that covers the 4 teal blocks down there, but it doesn’t pause gameplay and it doesn’t all show at the same time. It should probably pop up contextually when relevant in-game.", "x": 33909.0, "y": 127.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:628", "s": "CHEVRON", "t": "Once all things are taught and game has been played for at least a few minutes, CTA towards main menu OR DIALOG", "x": 7634.0, "y": -45.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:737", "s": "CHEVRON", "t": "Once all things are taught and game has been played for at least a few minutes, CTA towards main menu OR DIALOG", "x": 34612.0, "y": 127.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "207:637", "s": "SQUARE", "t": "Dialog that discusses the elemental crystals they got, plus how to use them", "x": 8325.0, "y": -44.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:738", "s": "SQUARE", "t": "Dialog that discusses the elemental crystals they got, plus how to use them", "x": 35303.0, "y": 128.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:646", "s": "CHEVRON", "t": "CTA on whatever training game required to get more elemental crystals", "x": 8990.0, "y": -44.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:739", "s": "CHEVRON", "t": "CTA on whatever training game required to get more elemental crystals", "x": 35968.0, "y": 128.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "207:655", "s": "ELLIPSE", "t": "Player plays the training to get more elemental crystals", "x": 9641.0, "y": -41.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:740", "s": "ELLIPSE", "t": "Player plays the training to get more elemental crystals", "x": 36619.0, "y": 131.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:664", "s": "SQUARE", "t": "Dialogue could say, after a while, that they can leave anytime to get their elemental crystals", "x": 10297.0, "y": -48.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:741", "s": "SQUARE", "t": "Dialogue could say, after a while, that they can leave anytime to get their elemental crystals", "x": 37275.0, "y": 124.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:673", "s": "CHEVRON", "t": "CTA on XP track probably? to get elemental crystals? Unless it all happens in-game? And possibly CTA on Ark too?", "x": 11753.0, "y": -44.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:742", "s": "CHEVRON", "t": "CTA on XP track probably? to get elemental crystals? Unless it all happens in-game? And possibly CTA on Ark too?", "x": 38731.0, "y": 128.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "207:687", "s": "ELLIPSE", "t": "Player is allowed to leave once they get enough crystals, animation shows them that they did it", "x": 11024.0, "y": -41.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:743", "s": "ELLIPSE", "t": "Player is allowed to leave once they get enough crystals, animation shows them that they did it", "x": 38002.0, "y": 131.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:701", "s": "SQUARE", "t": "If CTA on Ark, dialog gives more lore and details for Ark before player goes in", "x": 12480.0, "y": -48.0, "w": 567.7, "h": 573.0, "fill": "blue"}
+- {"id": "524:744", "s": "SQUARE", "t": "If CTA on Ark, dialog gives more lore and details for Ark before player goes in", "x": 39458.0, "y": 124.0, "w": 567.7, "h": 573.0, "fill": "blue"}
+- {"id": "207:710", "s": "SQUARE", "t": "Dialog explains upgrading vessels and anything else we want", "x": 4815.0, "y": 2464.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:745", "s": "SQUARE", "t": "Dialog explains upgrading vessels and anything else we want", "x": 31793.0, "y": 2636.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "207:719", "s": "CHEVRON", "t": "CTA modal that hyperlinks player to the xp track and then highlights serpent", "x": 5471.0, "y": 2467.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:746", "s": "CHEVRON", "t": "CTA modal that hyperlinks player to the xp track and then highlights serpent", "x": 32449.0, "y": 2639.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "208:728", "s": "CHEVRON", "t": "CTA to serpent training mode", "x": 6776.0, "y": 2467.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:747", "s": "CHEVRON", "t": "CTA to serpent training mode", "x": 33754.0, "y": 2639.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "208:737", "s": "ELLIPSE", "t": "Players gets serpent from xp track", "x": 6127.0, "y": 2461.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:748", "s": "ELLIPSE", "t": "Players gets serpent from xp track", "x": 33105.0, "y": 2633.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "208:761", "s": "SQUARE", "t": "Dialog maybe about some minigame options, good configurations, something like that. Possibly about the rewards too.", "x": 6225.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:749", "s": "SQUARE", "t": "Dialog maybe about some minigame options, good configurations, something like that. Possibly about the rewards too.", "x": 33203.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "209:775", "s": "ELLIPSE", "t": "Player plays the serpent game mode", "x": 7447.0, "y": 2461.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:750", "s": "ELLIPSE", "t": "Player plays the serpent game mode", "x": 40874.0, "y": -2753.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "210:784", "s": "SQUARE", "t": "If a player is playing the mode that covers these items, the dialog could explain some of the items WITHOUT interrupting gameplay", "x": 8118.0, "y": 2461.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:751", "s": "SQUARE", "t": "If a player is playing the mode that covers these items, the dialog could explain some of the items WITHOUT interrupting gameplay", "x": 41545.0, "y": -2753.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "213:793", "s": "CHEVRON", "t": "CTA on Cellular brawl mode in XP track", "x": 8817.0, "y": 2452.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "524:752", "s": "CHEVRON", "t": "CTA on Cellular brawl mode in XP track", "x": 42244.0, "y": -2762.0, "w": 567.7, "h": 576.0, "fill": "violet"}
+- {"id": "213:802", "s": "SQUARE", "t": "Dialog from xp track after unlocking Arcade and what is in there, what can be, configuration details", "x": 4815.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:753", "s": "SQUARE", "t": "Dialog from xp track after unlocking Arcade and what is in there, what can be, configuration details", "x": 31793.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "213:811", "s": "CHEVRON", "t": "CTA on the Arcade", "x": 5520.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:754", "s": "CHEVRON", "t": "CTA on the Arcade", "x": 32498.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "213:835", "s": "ELLIPSE", "t": "Player configures and starts a minigame, plays it to completion.", "x": 6930.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:755", "s": "ELLIPSE", "t": "Player configures and starts a minigame, plays it to completion.", "x": 33908.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "213:859", "s": "SQUARE", "t": "Dialog congratulates, explains daily challenge (and maybe how it will shift stuff?), what to use Omni crystals on.", "x": 7576.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:756", "s": "SQUARE", "t": "Dialog congratulates, explains daily challenge (and maybe how it will shift stuff?), what to use Omni crystals on.", "x": 34554.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "214:868", "s": "CHEVRON", "t": "CTA to cellular brawl", "x": 8281.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:757", "s": "CHEVRON", "t": "CTA to cellular brawl", "x": 35259.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "234:378", "s": "ELLIPSE", "t": "Player plays cellular brawl", "x": 8892.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:758", "s": "ELLIPSE", "t": "Player plays cellular brawl", "x": 35870.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "234:389", "s": "SQUARE", "t": "Dialog says to unlock daily challenge, or something like that", "x": 9597.0, "y": 4976.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:759", "s": "SQUARE", "t": "Dialog says to unlock daily challenge, or something like that", "x": 36575.0, "y": 5148.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "234:398", "s": "CHEVRON", "t": "CTA to daily challenge", "x": 4815.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:760", "s": "CHEVRON", "t": "CTA to daily challenge", "x": 31793.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "234:412", "s": "ELLIPSE", "t": "Player begins playing daily challenge", "x": 5520.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:761", "s": "ELLIPSE", "t": "Player begins playing daily challenge", "x": 32498.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "235:421", "s": "SQUARE", "t": "in-game dialog explains two thumb flying and it’s differences from one, plus cultivation. Encourages flying around a little extra", "x": 6225.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:762", "s": "SQUARE", "t": "in-game dialog explains two thumb flying and it’s differences from one, plus cultivation. Encourages flying around a little extra", "x": 33203.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "235:439", "s": "ELLIPSE", "t": "Player completes daily challenge and gets omni crystals", "x": 6930.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:763", "s": "ELLIPSE", "t": "Player completes daily challenge and gets omni crystals", "x": 33908.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "235:448", "s": "SQUARE", "t": "Dialog being very happy about omnicrystals, possibly offering further explanation beyond the previous scene’s explanation of them", "x": 7635.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:764", "s": "SQUARE", "t": "Dialog being very happy about omnicrystals, possibly offering further explanation beyond the previous scene’s explanation of them", "x": 34613.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "235:462", "s": "CHEVRON", "t": "CTA on XP track to get vessel unlocking", "x": 8340.0, "y": 8272.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "524:765", "s": "CHEVRON", "t": "CTA on XP track to get vessel unlocking", "x": 35318.0, "y": 8444.0, "w": 567.7, "h": 573.0, "fill": "violet"}
+- {"id": "325:600", "s": "TEXT", "t": "←Stopping point", "x": 6124.0, "y": 1720.0, "w": 543.0, "h": 288.0}
+- {"id": "524:792", "s": "TEXT", "t": "←Stopping point", "x": 35216.0, "y": -4147.0, "w": 543.0, "h": 288.0}
+- {"id": "440:568", "s": "SQUARE", "t": "Game feature/toy", "x": 1436.0, "y": -6682.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:882", "s": "SQUARE", "t": "Game feature/toy", "x": 108.0, "y": -6770.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:627", "s": "SQUARE", "t": "Game feature/toy", "x": 1372.0, "y": -7274.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:578", "s": "SQUARE", "t": "App feature/toy", "x": 1868.0, "y": -6682.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:883", "s": "SQUARE", "t": "App feature/toy", "x": 540.0, "y": -6770.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:628", "s": "SQUARE", "t": "App feature/toy", "x": 1612.0, "y": -7274.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:624", "s": "SQUARE", "t": "FTUE - Basic Activation", "x": 748.0, "y": -7274.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "440:676", "s": "SPEECH_BUBBLE", "t": "dialog", "x": 1516.0, "y": -6858.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:886", "s": "SPEECH_BUBBLE", "t": "dialog", "x": 124.0, "y": -6946.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:697", "s": "SPEECH_BUBBLE", "t": "dialog", "x": 1900.0, "y": -6858.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:887", "s": "SPEECH_BUBBLE", "t": "dialog", "x": 572.0, "y": -6946.0, "w": 176.0, "h": 176.0, "fill": "white"}
+- {"id": "440:705", "s": "ELLIPSE", "t": "CTA", "x": 1436.0, "y": -6426.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "440:888", "s": "ELLIPSE", "t": "CTA", "x": 108.0, "y": -6514.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "440:757", "s": "ELLIPSE", "t": "CTA", "x": 1868.0, "y": -6426.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "440:889", "s": "ELLIPSE", "t": "CTA", "x": 540.0, "y": -6514.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "440:827", "s": "SQUARE", "t": "Railroad", "x": -192.0, "y": -6946.0, "w": 176.0, "h": 176.0, "fill": "green"}
+- {"id": "524:1185", "s": "TEXT", "t": "Serpent first Track", "x": 32361.0, "y": -6788.2, "w": 5405.0, "h": 900.0}
+- {"id": "690:1043", "s": "TEXT", "t": "New FTUE Path", "x": 19504.0, "y": 13808.0, "w": 5312.0, "h": 1110.0}
+- {"id": "690:1048", "s": "SQUARE", "t": "Hypersea is discovered by Tumult", "x": -4080.0, "y": 19728.0, "w": 816.0, "h": 736.0, "fill": "white"}
+- {"id": "691:1051", "s": "SQUARE", "t": "Hilma reenters the galactic plane", "x": 62208.0, "y": 19392.0, "w": 1136.0, "h": 1136.0, "fill": "white"}
+- {"id": "696:1061", "s": "TRIANGLE_UP", "t": "App Shell unlock", "x": 18048.0, "y": 14928.0, "w": 973.0, "h": 616.0, "fill": "yellow"}
+- {"id": "697:1071", "s": "TRIANGLE_UP", "t": "Item unlock", "x": 18144.0, "y": 14272.0, "w": 800.0, "h": 616.0, "fill": "violet"}
+- {"id": "697:1074", "s": "TRIANGLE_UP", "t": "Rewards", "x": 18144.0, "y": 15584.0, "w": 800.0, "h": 616.0, "fill": "teal"}
+- {"id": "697:1094", "s": "TEXT", "t": "Symbol Key", "x": 15376.0, "y": 13921.9, "w": 1618.0, "h": 450.0}
+- {"id": "697:1107", "s": "SPEECH_BUBBLE", "t": "In-game Dialog", "x": 14722.0, "y": 14586.0, "w": 640.0, "h": 214.0, "fill": "violet"}
+- {"id": "697:1173", "s": "SPEECH_BUBBLE", "t": "Cornelius??: Hello, Pilot. Welcome to the Cosmic Shore. Let’s go to the Arcade for now, and we’ll get you flying in no time.", "x": 14204.0, "y": 16480.0, "w": 640.0, "h": 304.0, "fill": "violet"}
+- {"id": "701:1317", "s": "SPEECH_BUBBLE", "t": "Cornelius??: We’ll use one of the empty race tracks to train you on the Squirrel vessel.", "x": 16946.0, "y": 16480.0, "w": 640.0, "h": 304.0, "fill": "violet"}
+- {"id": "698:1293", "s": "SPEECH_BUBBLE", "t": "Cornelius??: I’ll go ahead and set up our session this time. In the future you’ll be able to see an explanation of each setting by hovering over it.", "x": 19673.0, "y": 16480.0, "w": 640.0, "h": 304.0, "fill": "violet"}
+- {"id": "703:1380", "s": "SPEECH_BUBBLE", "t": "Cornelius??: We’ll worry about teams when we’re actually racing. let’s just get you flying.", "x": 22353.0, "y": 16480.0, "w": 640.0, "h": 304.0, "fill": "violet"}
+- {"id": "706:1437", "s": "SPEECH_BUBBLE", "t": "Cornelius??:", "x": 24969.0, "y": 16480.0, "w": 640.0, "h": 304.0, "fill": "violet"}
+- {"id": "706:1435", "s": "SQUARE", "t": "Defer explanation of Hex Race to identify and explain basic game elements (crystal, trails/track, shards, etc).", "x": 25005.0, "y": 16912.0, "w": 568.0, "h": 616.0, "fill": "violet"}
+edges:
+- {"id": "1:426", "a": "1:425", "b": "1:424"}
+- {"id": "2:76", "a": "1:670", "b": "2:75"}
+- {"id": "2:158", "a": "2:75", "b": "2:157"}
+- {"id": "2:396", "a": "1:670", "b": "2:395"}
+- {"id": "2:446", "a": "2:395", "b": "2:75"}
+- {"id": "2:947", "a": "1:424", "b": "2:946"}
+- {"id": "4:1039", "a": "4:982", "b": "2:157"}
+- {"id": "116:332", "a": "1:424", "b": "1:670"}
+- {"id": "116:408", "a": "1:711", "b": "1:424"}
+- {"id": "116:489", "a": "2:157", "b": "2:323"}
+- {"id": "116:538", "a": "2:323", "b": "2:465"}
+- {"id": "116:559", "a": "2:465", "b": "2:505"}
+- {"id": "116:1511", "a": "2:505", "b": "116:690"}
+- {"id": "116:1541", "a": "116:690", "b": "116:1540"}
+- {"id": "5:1150", "a": "5:1148", "b": "5:1149"}
+- {"id": "5:1151", "a": "5:1149", "b": "5:1147"}
+- {"id": "5:1154", "a": "5:1148", "b": "5:1153"}
+- {"id": "5:1085", "a": "5:1083", "b": "5:1084"}
+- {"id": "5:1087", "a": "5:1084", "b": "5:1086"}
+- {"id": "5:1089", "a": "5:1086", "b": "5:1088"}
+- {"id": "5:1093", "a": "5:1091", "b": "5:1092"}
+- {"id": "5:1094", "a": "5:1092", "b": "5:1083"}
+- {"id": "5:1098", "a": "5:1096", "b": "5:1097"}
+- {"id": "5:1099", "a": "5:1095", "b": "5:1096"}
+- {"id": "5:1100", "a": "5:1095", "b": "5:1088"}
+- {"id": "1:470", "a": "1:469", "b": "1:468"}
+- {"id": "1:474", "a": "1:473", "b": "1:467"}
+- {"id": "1:475", "a": "1:467", "b": "1:471"}
+- {"id": "1:477", "a": "1:468", "b": "1:476"}
+- {"id": "1:478", "a": "1:476", "b": "1:473"}
+- {"id": "116:933", "a": "5:1092", "b": "116:932"}
+- {"id": "116:1098", "a": "5:1097", "b": "116:1097"}
+- {"id": "116:1250", "a": "116:1097", "b": "116:1249"}
+- {"id": "116:1292", "a": "116:1249", "b": "116:1291"}
+- {"id": "116:1326", "a": "116:1291", "b": "116:1325"}
+- {"id": "116:1353", "a": "116:1325", "b": "116:1352"}
+- {"id": "116:1373", "a": "116:1352", "b": "116:1372"}
+- {"id": "198:240", "a": "198:232", "b": "198:230"}
+- {"id": "524:692", "a": "524:684", "b": "524:682"}
+- {"id": "205:408", "a": "198:340", "b": "205:388"}
+- {"id": "524:722", "a": "524:650", "b": "524:721"}
+- {"id": "252:417", "a": "198:340", "b": "205:388"}
+- {"id": "524:723", "a": "524:650", "b": "524:721"}
+- {"id": "252:437", "a": "205:442", "b": "205:467"}
+- {"id": "524:767", "a": "524:726", "b": "524:727"}
+- {"id": "252:441", "a": "205:467", "b": "205:491"}
+- {"id": "524:768", "a": "524:727", "b": "524:728"}
+- {"id": "252:449", "a": "205:423", "b": "205:527"}
+- {"id": "524:770", "a": "524:724", "b": "524:730"}
+- {"id": "252:461", "a": "205:536", "b": "198:212"}
+- {"id": "524:771", "a": "524:732", "b": "524:703"}
+- {"id": "252:465", "a": "205:545", "b": "205:554"}
+- {"id": "524:772", "a": "524:733", "b": "524:734"}
+- {"id": "252:469", "a": "205:554", "b": "205:583"}
+- {"id": "524:773", "a": "524:734", "b": "524:735"}
+- {"id": "252:473", "a": "205:583", "b": "205:610"}
+- {"id": "524:774", "a": "524:735", "b": "524:736"}
+- {"id": "252:481", "a": "205:610", "b": "207:628"}
+- {"id": "524:775", "a": "524:736", "b": "524:737"}
+- {"id": "252:485", "a": "207:628", "b": "207:637"}
+- {"id": "524:776", "a": "524:737", "b": "524:738"}
+- {"id": "252:489", "a": "207:637", "b": "207:646"}
+- {"id": "524:777", "a": "524:738", "b": "524:739"}
+- {"id": "252:493", "a": "207:646", "b": "207:655"}
+- {"id": "524:778", "a": "524:739", "b": "524:740"}
+- {"id": "252:497", "a": "207:655", "b": "207:664"}
+- {"id": "524:779", "a": "524:740", "b": "524:741"}
+- {"id": "252:501", "a": "207:664", "b": "207:687"}
+- {"id": "524:780", "a": "524:741", "b": "524:743"}
+- {"id": "252:505", "a": "207:687", "b": "207:673"}
+- {"id": "524:781", "a": "524:743", "b": "524:742"}
+- {"id": "252:509", "a": "207:673", "b": "207:701"}
+- {"id": "524:782", "a": "524:742", "b": "524:744"}
+- {"id": "317:466", "a": "198:340", "b": "317:454"}
+- {"id": "524:783", "a": "524:650", "b": "524:651"}
+- {"id": "339:519", "a": "317:454", "b": "339:511"}
+- {"id": "524:784", "a": "524:651", "b": "524:652"}
+- {"id": "436:675", "a": "317:454", "b": "339:511"}
+- {"id": "524:785", "a": "524:651", "b": "524:652"}
+- {"id": "317:565", "a": "205:518", "b": "317:553"}
+- {"id": "524:786", "a": "524:729", "b": "524:669"}
+- {"id": "317:687", "a": "205:491", "b": "317:616"}
+- {"id": "524:787", "a": "524:728", "b": "524:725"}
+- {"id": "325:576", "a": "323:506", "b": "325:528"}
+- {"id": "524:790", "a": "524:655", "b": "524:661"}
+- {"id": "382:765", "a": "207:664", "b": "377:651"}
+- {"id": "524:793", "a": "524:741", "b": "524:657"}
+- {"id": "382:776", "a": "377:651", "b": "377:673"}
+- {"id": "524:794", "a": "524:657", "b": "524:658"}
+- {"id": "393:686", "a": "205:491", "b": "393:645"}
+- {"id": "524:795", "a": "524:728", "b": "524:666"}
+- {"id": "436:721", "a": "339:511", "b": "436:660"}
+- {"id": "524:796", "a": "524:652", "b": "524:653"}
+- {"id": "436:818", "a": "393:645", "b": "393:648"}
+- {"id": "524:797", "a": "524:666", "b": "524:668"}
+- {"id": "527:1215", "a": "527:1211", "b": "527:1212"}
+- {"id": "436:855", "a": "393:648", "b": "393:651"}
+- {"id": "527:1216", "a": "527:1212", "b": "527:1213"}
+- {"id": "436:863", "a": "393:651", "b": "322:741"}
+- {"id": "524:799", "a": "524:668", "b": "524:665"}
+- {"id": "527:1217", "a": "527:1213", "b": "527:1210"}
+- {"id": "436:878", "a": "322:741", "b": "436:742"}
+- {"id": "524:800", "a": "524:665", "b": "524:718"}
+- {"id": "439:935", "a": "205:491", "b": "205:527"}
+- {"id": "524:803", "a": "524:728", "b": "524:730"}
+- {"id": "440:603", "a": "440:568", "b": "440:578"}
+- {"id": "440:884", "a": "440:882", "b": "440:883"}
+- {"id": "440:629", "a": "440:627", "b": "440:628"}
+- {"id": "440:617", "a": "440:578", "b": "440:568"}
+- {"id": "440:885", "a": "440:883", "b": "440:882"}
+- {"id": "440:630", "a": "440:628", "b": "440:627"}
+- {"id": "440:650", "a": "440:624", "b": "440:627"}
+- {"id": "440:729", "a": "440:705", "b": "440:568"}
+- {"id": "440:890", "a": "440:888", "b": "440:882"}
+- {"id": "440:769", "a": "440:757", "b": "440:578"}
+- {"id": "440:891", "a": "440:889", "b": "440:883"}
+- {"id": "440:956", "a": "440:827", "b": "440:886"}
+- {"id": "464:725", "a": "317:553", "b": "463:642"}
+- {"id": "524:804", "a": "524:669", "b": "524:670"}
+- {"id": "464:733", "a": "463:642", "b": "383:882"}
+- {"id": "524:805", "a": "524:670", "b": "524:671"}
+- {"id": "464:754", "a": "205:527", "b": "205:518"}
+- {"id": "524:806", "a": "524:730", "b": "524:729"}
+- {"id": "464:762", "a": "205:518", "b": "205:536"}
+- {"id": "524:807", "a": "524:729", "b": "524:732"}
+- {"id": "465:860", "a": "465:776", "b": "205:545"}
+- {"id": "524:808", "a": "524:731", "b": "524:733"}
+- {"id": "487:693", "a": "469:880", "b": "322:806"}
+- {"id": "524:809", "a": "524:662", "b": "524:654"}
+- {"id": "497:754", "a": "497:716", "b": "371:561"}
+- {"id": "524:810", "a": "524:656", "b": "524:660"}
+- {"id": "497:783", "a": "371:561", "b": "323:506"}
+- {"id": "524:811", "a": "524:660", "b": "524:655"}
+- {"id": "497:876", "a": "207:637", "b": "487:662"}
+- {"id": "524:812", "a": "524:738", "b": "524:663"}
+- {"id": "502:1013", "a": "207:710", "b": "497:893"}
+- {"id": "524:813", "a": "524:745", "b": "524:664"}
+- {"id": "660:1062", "a": "660:1034", "b": "524:650"}
+- {"id": "697:1179", "a": "697:1149", "b": "697:1173"}
+- {"id": "697:1183", "a": "697:1149", "b": "697:1173"}
+- {"id": "697:1195", "a": "697:1143", "b": "697:1149"}
+- {"id": "697:1199", "a": "697:1149", "b": "698:1207"}
+- {"id": "698:1250", "a": "698:1207", "b": "698:1213"}
+- {"id": "698:1254", "a": "698:1213", "b": "698:1219"}
+- {"id": "698:1258", "a": "698:1219", "b": "698:1225"}
+- {"id": "698:1262", "a": "698:1225", "b": "698:1231"}
+- {"id": "698:1285", "a": "698:1231", "b": "698:1270"}
+- {"id": "698:1289", "a": "698:1270", "b": "698:1293"}
+- {"id": "703:1389", "a": "698:1270", "b": "706:1500"}
+- {"id": "703:1393", "a": "703:1350", "b": "703:1365"}
+- {"id": "703:1397", "a": "703:1365", "b": "703:1356"}
+- {"id": "703:1401", "a": "703:1365", "b": "703:1380"}
+- {"id": "706:1438", "a": "706:1435", "b": "706:1437"}
+- {"id": "703:1405", "a": "703:1365", "b": "703:1374", "cap": "none"}
+- {"id": "706:1439", "a": "706:1435", "b": "706:1436", "cap": "none"}
+- {"id": "703:1409", "a": "698:1270", "b": "698:1237", "cap": "none"}
+- {"id": "703:1413", "a": "698:1219", "b": "701:1308", "cap": "none"}
+- {"id": "703:1417", "a": "697:1149", "b": "701:1299", "cap": "none"}
+- {"id": "703:1427", "a": "703:1356", "b": "703:1421"}
+- {"id": "706:1476", "a": "706:1475", "b": "706:1474"}
+- {"id": "703:1431", "a": "698:1219", "b": "701:1317"}
+- {"id": "706:1470", "a": "703:1421", "b": "706:1435"}
+- {"id": "706:1496", "a": "706:1435", "b": "706:1475"}
+- {"id": "706:1520", "a": "706:1500", "b": "703:1350"}

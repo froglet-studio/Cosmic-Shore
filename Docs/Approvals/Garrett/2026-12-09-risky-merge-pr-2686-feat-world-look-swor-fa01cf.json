@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2686-feat-world-look-swor-fa01cf",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T11:05:58+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2686 (feat(world-look): Swordfish blade tracers R2 - faceted volumes in place of hairline ribbons) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Swordfish.prefab",
+  "branch": "claude/project-thread-uuy8st",
+  "pr": 2686,
+  "commit": "c811db68e",
+  "paths": [
+    ".claude/skills/world-look/SKILL.md",
+    ".claude/skills/world-look/references/LESSONS.md",
+    ".claude/skills/world-look/references/VOCABULARY.md",
+    "Assets/_Graphics/Materials/Shaders/VolumeTrailShader.shader",
+    "Assets/_Graphics/Materials/Shaders/VolumeTrailShader.shader.meta",
+    "Assets/_Graphics/Materials/SwordfishSwordTracerMaterial.mat",
+    "Assets/_Graphics/Materials/SwordfishSwordTrailMaterial.mat",
+    "Assets/_Graphics/Materials/SwordfishSwordTrailMaterial.mat.meta",
+    "Assets/_Prefabs/Spacevessels/Swordfish.prefab",
+    "Assets/_SO_Assets/Color",
+    "Assets/_Scripts/Controller/FX/VolumeTrail.cs",
+    "Assets/_Scripts/Controller/FX/VolumeTrail.cs.meta",
+    "Assets/_Scripts/Controller/FX/VolumeTrailGeometry.cs",
+    "Assets/_Scripts/Controller/FX/VolumeTrailGeometry.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/SwordfishSwordFXController.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_ENERGY_SWORD.md",
+    "Assets/_Scripts/Controller/Vessel/TeleportContinuity.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselTailAndJets.cs",
+    "Assets/_Scripts/Tests/Editor/VolumeTrailGeometryTests.cs",
+    "Assets/_Scripts/Tests/Editor/VolumeTrailGeometryTests.cs.meta",
+    "Docs/SKILL_TRAINING_PLAN.md",
+    "Docs/Shaders/WORLD_LOOK_AUDIT.md",
+    "Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/VesselModels/colour_trace.json",
+    "Palettes/PhoticColorSetSO.asset",
+    "Tools/Build/look_kit/clip_trail.py",
+    "Tools/Build/look_kit/effect.py",
+    "Tools/Build/look_kit/specs/swordfish_blade_trail.json",
+    "Tools/Build/look_kit/verify.py"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Swordfish.prefab"
+    }
+  ]
+}

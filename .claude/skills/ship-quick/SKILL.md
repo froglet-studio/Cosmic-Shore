@@ -8,8 +8,8 @@ description: The fast lane of the ship protocol - for a small, low-risk branch t
 **Read `.claude/skills/ship/SKILL.md` first.** This file only says what changes.
 
 **§0.05 (the verify rule) applies here in full:** C# passes `unity_refcompile` plus `gates.sh`,
-and the `unity` CLI when an editor is open. `/verify-unity` is not required until that skill
-merges. Do not stand up a syntax-only compiler, do not treat "CI is green" as a ship requirement
+and the `unity` CLI (or headless `bash Tools/Build/verify_unity.sh --project <worktree>`) when an
+editor is available. Do not stand up a syntax-only compiler, do not treat "CI is green" as a ship requirement
 (`unity-ci.yml` has no runner), and do not wait on or watch checks. If neither refcompile nor the
 CLI ran, report verification honestly as "not compiled", add the checklist entry, and name what a
 human must check in-editor.
@@ -20,7 +20,8 @@ exactly the things a rushed ship drops, so they are the things this mode keeps w
 
 **Start with the triage** (`python3 Tools/Build/ship_triage.py`, `/ship` §0.0): its `depth` line measures the refusal
 rules below for you, and its trap and LAB / CODEX lines say what this branch still needs. Start the gates in the
-background straight away. **End with `/ship` §6.5** (offer the hand-off) on a GO.
+background straight away. **End with `/ship` §6.5** (offer the hand-off) on a GO, then §6.6 (suggest archiving the thread once everything is
+done).
 
 ## Refuse the fast lane when
 

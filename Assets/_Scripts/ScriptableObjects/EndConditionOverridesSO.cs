@@ -309,6 +309,10 @@ namespace CosmicShore.ScriptableObjects
         /// TIMED: its score is the volume books (built plus taken), which only ever grow, so only the clock ends it.</summary>
         public const int DefaultTreelineRoundSeconds = 90;
 
+        /// <summary>Undermine round length in seconds, used when <see cref="undermineRoundSeconds"/> is 0. Undermine is
+        /// TIMED: its score is the volume books (built plus taken), which only ever grow, so only the clock ends it.</summary>
+        public const int DefaultUndermineRoundSeconds = 90;
+
         /// <summary>Sirocco hostile-prism target used when <see cref="siroccoPrismTarget"/> is 0.
         /// Far under Rampage's 2000: the dust takes one prism in three it touches, where a Dolphin
         /// cone takes hundreds at once. What a ONE-pilot team needs: <c>SiroccoPrismTurnMonitor</c> adds a share
@@ -638,9 +642,9 @@ namespace CosmicShore.ScriptableObjects
                  "and the size of the circuit. 10 = two laps of five. 0 uses the default.")]
         [Min(0)] public int warplineGateTarget = 10;
 
-        [Tooltip("Thresher Time: gate threadings that win the race - LAPS x RINGS, not rings. The " +
-                 "controller lays target/laps rings, so this one number is both the finish line " +
-                 "and the size of the circuit. 16 = two laps of eight. 0 uses the default.")]
+        [Tooltip("Thresher Time: the pre-race placeholder only. Since 2026-12-09 the laid course of " +
+                 "clumps decides the finish line (two laps of 9 / 9 / 12 / 12 rings at I1-I4); 16 " +
+                 "sized the old eight-ring circuit. 0 uses the default.")]
         [Min(0)] public int thresherTimeGateTarget = 16;
 
         [Tooltip("Wrasse Run: gate threadings that win the race - LAPS x RINGS, not rings. The " +
@@ -926,6 +930,11 @@ namespace CosmicShore.ScriptableObjects
                  "wins. 0 = default (90).")]
         [Min(0)] public int treelineRoundSeconds = 90;
 
+        [Tooltip("Undermine: round length in SECONDS, the Meerkat's mass-space game. The mode is timed - the domain " +
+                 "whose pilots built and took the most volume (the volume books, VC + VD) when the clock runs out " +
+                 "wins. 0 = default (90).")]
+        [Min(0)] public int undermineRoundSeconds = 90;
+
         [Tooltip("Sirocco: hostile prisms (Rampage's cactus forest, rival trails, fauna bodies) a " +
                  "DOMAIN must destroy with the Scale Dust to win (race to N); your own team's " +
                  "mass never counts. What a ONE-pilot team needs; each further pilot on the largest team " +
@@ -1030,6 +1039,7 @@ namespace CosmicShore.ScriptableObjects
         [Min(0)] public int marionetteStrikeTargetBuild = 12;
         [Min(0)] public int gorgeRoundSecondsBuild = 90;
         [Min(0)] public int treelineRoundSecondsBuild = 90;
+        [Min(0)] public int undermineRoundSecondsBuild = 90;
         [Min(0)] public int podHuntBlastTargetBuild = 15;
         [Min(0)] public int iceShelfRoundSecondsBuild = 90;
         [Min(0)] public int depthChargePrismTargetBuild = 1500;
@@ -1315,7 +1325,7 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>
         /// Thresher Time race length ("thread N gates", i.e. laps x rings): the configured value
         /// when &gt; 0, otherwise <see cref="DefaultThresherTimeGateTarget"/>. Read by
-        /// <c>ThresherTimeController.AuthoredGateTarget</c>, which the turn monitor asks in turn.
+        /// <c>ThresherTimeController.AuthoredGateTarget</c>; since 2026-12-09 the course source answers instead.
         /// </summary>
         public int GetThresherTimeGateTarget() =>
             thresherTimeGateTarget > 0 ? thresherTimeGateTarget : DefaultThresherTimeGateTarget;
@@ -1792,6 +1802,13 @@ namespace CosmicShore.ScriptableObjects
             treelineRoundSeconds > 0 ? treelineRoundSeconds : DefaultTreelineRoundSeconds;
 
         /// <summary>
+        /// Undermine round length in seconds: the configured value when &gt; 0, otherwise
+        /// <see cref="DefaultUndermineRoundSeconds"/>. Read by UndermineTimeTurnMonitor at StartMonitor on every peer.
+        /// </summary>
+        public int GetUndermineRoundSeconds() =>
+            undermineRoundSeconds > 0 ? undermineRoundSeconds : DefaultUndermineRoundSeconds;
+
+        /// <summary>
         /// Sirocco prism target ("race to N" hostile prisms destroyed): the configured value when
         /// &gt; 0, otherwise <see cref="DefaultSiroccoPrismTarget"/>. Compared against a DOMAIN's
         /// summed destruction count, so teammates pool.
@@ -2046,6 +2063,7 @@ namespace CosmicShore.ScriptableObjects
             marionetteStrikeTarget == marionetteStrikeTargetBuild &&
             gorgeRoundSeconds == gorgeRoundSecondsBuild &&
             treelineRoundSeconds == treelineRoundSecondsBuild &&
+            undermineRoundSeconds == undermineRoundSecondsBuild &&
             podHuntBlastTarget == podHuntBlastTargetBuild &&
             iceShelfRoundSeconds == iceShelfRoundSecondsBuild &&
             depthChargePrismTarget == depthChargePrismTargetBuild &&
@@ -2150,6 +2168,7 @@ namespace CosmicShore.ScriptableObjects
             marionetteStrikeTarget = marionetteStrikeTargetBuild;
             gorgeRoundSeconds = gorgeRoundSecondsBuild;
             treelineRoundSeconds = treelineRoundSecondsBuild;
+            undermineRoundSeconds = undermineRoundSecondsBuild;
             podHuntBlastTarget = podHuntBlastTargetBuild;
             iceShelfRoundSeconds = iceShelfRoundSecondsBuild;
             depthChargePrismTarget = depthChargePrismTargetBuild;
@@ -2255,6 +2274,7 @@ namespace CosmicShore.ScriptableObjects
             marionetteStrikeTargetBuild = marionetteStrikeTarget;
             gorgeRoundSecondsBuild = gorgeRoundSeconds;
             treelineRoundSecondsBuild = treelineRoundSeconds;
+            undermineRoundSecondsBuild = undermineRoundSeconds;
             podHuntBlastTargetBuild = podHuntBlastTarget;
             iceShelfRoundSecondsBuild = iceShelfRoundSeconds;
             depthChargePrismTargetBuild = depthChargePrismTarget;

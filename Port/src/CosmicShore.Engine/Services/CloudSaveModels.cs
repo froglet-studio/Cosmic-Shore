@@ -33,6 +33,15 @@ namespace CosmicShore.Engine.Services.Models
         public EntityData(string id, List<Item> data) { Id = id; Data = data; }
     }
 
+    /// <summary>One value to save with the write lock it was last read under (original:
+    /// Unity.Services.CloudSave.Models.SaveItem). The local store keeps no locks, so the lock is carried, not checked.</summary>
+    public class SaveItem
+    {
+        public object Value { get; }
+        public string WriteLock { get; }
+        public SaveItem(object value, string writeLock) { Value = value; WriteLock = writeLock; }
+    }
+
     public class ItemKey
     {
         public string Key { get; }

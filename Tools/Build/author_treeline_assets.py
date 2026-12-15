@@ -527,8 +527,8 @@ for field in ("pilotScoreText", "pilotBooksLine", "teamBooksLine", "victoryHeade
 if "PrismEffectHelper.Steal(prismImpactee, status, superSteal);" not in g.read(STEAL_CS):
     errors.append("SkimmerStealPrismEffectSO no longer steals on a skim - Treeline's Space verb is that steal")
 stats_cs = g.read("Assets/_Scripts/Controller/Managers/StatsManager.cs")
-for needle in ("ledger?.AddCreated(thief.Name, ledgerVolume >= 0f ? ledgerVolume : volume);",
-               "gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);"):
+for needle in ("ledger.AddCreated(thief.Name, volume);",
+               "if (InBooks(prismStats)) gameData.VolumeLedger.AddCreated(roundStats.Name, prismStats.Volume);"):
     if needle not in stats_cs:
         errors.append(f"StatsManager no longer has '{needle}' - Treeline relies on the platform keeping the books")
 controller = g.read(SCRIPT_PATHS["TreelineController"])

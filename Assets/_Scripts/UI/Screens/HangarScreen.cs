@@ -266,6 +266,18 @@ namespace CosmicShore.UI
             UpdateLegacyViews(ship);
         }
 
+        /// <summary>
+        /// Opens the Hangar on <paramref name="ship"/> next time it loads (and now, when it is already built): the way in
+        /// from elsewhere in the menu (<see cref="ScreenSwitcher.OpenHangarOn"/>; the Voyage window's Vessels page, for a
+        /// vessel not in your hangar yet).
+        /// </summary>
+        public void Preselect(SO_Vessel ship)
+        {
+            if (!ship) return;
+            SelectedShip = ship;
+            if (UsesList && _tiles.Count > 0) SelectVesselForDetail(ship);
+        }
+
         #endregion
 
         #region Legacy Support

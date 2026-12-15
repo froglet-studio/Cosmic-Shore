@@ -340,6 +340,23 @@ void PrismSway_float(vec3 PositionOS, float Clock, vec3 SpanX, vec3 SpanY, vec3 
 }
 
 // ---------------------------------------------------------------------------------------------
+// Assets/_Graphics/Materials/Graphs/SpindleGrownSway.hlsl (4f9b67f57b5756decf996335ef94260e)
+// A grown body's wave (TEXCOORD1/2 hold each vertex's sine and cosine parts), the turn's lag bend,
+// the outside-of-the-turn stroke and the aileron twist; Strength 0 is an exact no-op.
+// ---------------------------------------------------------------------------------------------
+void SpindleGrownSway_float(vec3 PositionOS, vec3 SwaySin, vec3 SwayCos, float Clock, float Phase, float Strength,
+                            float Frequency, float BendX, float BendY, float BendZ, float StrokeX, float StrokeY,
+                            float Twist, out vec3 Out)
+{
+  float t = Clock * Frequency + Phase;
+  vec3 p = PositionOS;
+  vec3 wave = (SwaySin * sin(t) + SwayCos * cos(t)) * max(0.0, 1.0 + StrokeX * p.x + StrokeY * p.y);
+  vec3 lag = cross(vec3(BendX, BendY, BendZ), p) * length(p);
+  vec3 aileron = cross(vec3(Twist * p.x, 0.0, 0.0), p);
+  Out = p + Strength * (wave + lag + aileron);
+}
+
+// ---------------------------------------------------------------------------------------------
 // Assets/_Graphics/Materials/Graphs/CrystalMorph.hlsl (5b3d90c14f7a4e6ea0d5c2183be97f41)
 // ---------------------------------------------------------------------------------------------
 float sgCrystalMorphEase(vec4 Target, float Clock, vec3 Morph)

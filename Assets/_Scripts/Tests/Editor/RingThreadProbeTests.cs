@@ -98,5 +98,119 @@ namespace CosmicShore.Tests
             Assert.IsTrue(sample.Advance(probe, MaxStepSqr, out var prev, out var cur));
             Assert.AreEqual(GatePlaneCrossing.InsideMouth, RaceGateRing.PlaneCrossing(prev, cur, centre, axis, radius), "the ball");
         }
+
+        // ── Several bodies (IRingThreadProbeSet): the Orca's flown missiles, one a gunner seat (Garrett, 2026-12-09) ──
+
+        sealed class FakeSet : IRingThreadProbeSet
+        {
+            public readonly FakeProbe[] Slots = { new() { Live = false }, new() { Live = false }, new() { Live = false } };
+            public System.Collections.Generic.IReadOnlyList<IRingThreadProbe> RingProbes => Slots;
+        }
+
+        static bool Threads(RingThreadProbeSample sample, Vector3 centre, Vector3 axis, float radius) =>
+            sample.AnyCrossed((centre, axis, radius), static (g, a, b) =>
+                RaceGateRing.PlaneCrossing(a, b, g.centre, g.axis, g.radius) == GatePlaneCrossing.InsideMouth);
+
+        // The point of it: a missile flown through the ring threads it, whichever seat fired it.
+        [Test]
+        public void AMissile_ThreadsARingTheHullNeverReached()
+        {
+            var set = new FakeSet();
+            var sample = new RingThreadProbeSample();
+            Assert.AreEqual(0, sample.Advance(set, MaxStepSqr), "no missile in the air");
+
+            var missile = set.Slots[2];
+            missile.Live = true;
+            missile.Position = new Vector3(3f, 0f, -6f);
+            Assert.AreEqual(0, sample.Advance(set, MaxStepSqr), "the launch seeds");
+            missile.Position = new Vector3(3f, 0f, 6f);
+            Assert.AreEqual(1, sample.Advance(set, MaxStepSqr));
+            Assert.IsTrue(Threads(sample, Vector3.zero, Vector3.forward, 20f), "through the mouth");
+            Assert.IsFalse(Threads(sample, new Vector3(100f, 0f, 0f), Vector3.forward, 20f), "a ring it did not go through");
+        }
+
+        [Test]
+        public void EverySlot_IsTestedOnItsOwn()
+        {
+            var set = new FakeSet();
+            var sample = new RingThreadProbeSample();
+            set.Slots[0].Live = set.Slots[1].Live = true;
+            set.Slots[0].Position = new Vector3(500f, 0f, -6f);   // far off the ring
+            set.Slots[1].Position = new Vector3(0f, 2f, -6f);
+            sample.Advance(set, MaxStepSqr);
+            set.Slots[0].Position = new Vector3(500f, 0f, 6f);
+            set.Slots[1].Position = new Vector3(0f, 2f, 6f);
+            Assert.AreEqual(2, sample.Advance(set, MaxStepSqr));
+            Assert.IsTrue(Threads(sample, Vector3.zero, Vector3.forward, 20f), "the second missile threads it");
+        }
+
+        // A seat's next missile is a new body: the line from where the last one burst to where this one launched is a
+        // jump, and threads nothing, even when a ring stands on it.
+        [Test]
+        public void ANewMissile_IsAReSeed()
+        {
+            var set = new FakeSet();
+            var sample = new RingThreadProbeSample();
+            var slot = set.Slots[0];
+            slot.Live = true;
+            slot.Position = new Vector3(0f, 0f, -6f);
+            sample.Advance(set, MaxStepSqr);
+            slot.Epoch++;                                          // burst and relaunched between two samples
+            slot.Position = new Vector3(0f, 0f, 6f);
+            Assert.AreEqual(0, sample.Advance(set, MaxStepSqr));
+            Assert.IsFalse(Threads(sample, Vector3.zero, Vector3.forward, 20f));
+        }
+
+        // A set's bodies ADD to the hull and never stand in for it: Wrasse Run's "the kite threads instead of the hull"
+        // rule (GateRaceController.HullThreadsWhileProbeLive) reads Live, and a missile in the air must not stop the hull.
+        [Test]
+        public void ASetsBodies_AreNotTheHullsOwnSecondBody()
+        {
+            var set = new FakeSet();
+            var sample = new RingThreadProbeSample();
+            set.Slots[0].Live = true;
+            sample.Advance(set, MaxStepSqr);
+            sample.Advance(set, MaxStepSqr);
+            Assert.IsFalse(sample.Live);
+        }
+
+        [Test]
+        public void Forget_DropsEverySlot()
+        {
+            var set = new FakeSet();
+            var sample = new RingThreadProbeSample();
+            set.Slots[1].Live = true;
+            sample.Advance(set, MaxStepSqr);
+            sample.Forget();
+            set.Slots[1].Position = Vector3.forward;
+            Assert.AreEqual(0, sample.Advance(set, MaxStepSqr));
+        }
+
+        // ── The step guard: a low frame rate is still flight (RingStepGuard) ──
+
+        [Test]
+        public void A_long_frame_measured_on_the_short_frame_after_it_is_still_flight()
+        {
+            // A Manta on Soar at 1100 u/s with Redline's 1400 u/s guard: a 0.2 s frame (5 fps) carries it 220 u.
+            // A ring system that runs before the mover sees that step on the NEXT frame, which may be 0.02 s long.
+            const float speed = 1100f, guard = 1400f, longFrame = 0.2f, shortFrame = 0.02f;
+            float step = speed * longFrame;
+            Assert.Greater(step, guard * shortFrame * 2f + 5f, "the old guard (this frame's delta alone) refused it");
+            Assert.LessOrEqual(step, RingStepGuard.MaxStep(guard, shortFrame, longFrame), "a real flight across a slow frame");
+            Assert.LessOrEqual(step, RingStepGuard.MaxStep(guard, longFrame, shortFrame), "whichever order the frames came in");
+        }
+
+        [Test]
+        public void A_jump_is_still_refused_at_a_steady_frame_rate()
+        {
+            // A respawn across the arena (2000 u) at 60 fps is no flight.
+            Assert.Greater(2000f, RingStepGuard.MaxStep(1400f, 1f / 60f, 1f / 60f));
+        }
+
+        [Test]
+        public void The_guard_is_the_old_one_when_both_frames_are_equal()
+        {
+            Assert.AreEqual(400f * 0.05f * 2f + 5f, RingStepGuard.MaxStep(400f, 0.05f, 0.05f), 1e-4f);
+        }
     }
 }

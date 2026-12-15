@@ -1,4 +1,13 @@
-# The Meerkat's arcade games (Sentry, Warren, Cave-in)
+# The Meerkat's arcade games (Sentry, Undermine; Warren and Cave-in until deleted)
+
+**2026-12-03: Undermine (`GameModes.Undermine = 129`, [UNDERMINE.md](UNDERMINE.md)) is the Meerkat's one Mass-Space
+game.** It merges Warren (Mass) and Cave-in (Space) under Yash's core game rule (2026-12-02,
+`Docs/ArcadeRestructure/PLAN.md`): a timed team race on the volume books (VC + VD per pilot, Treeline's shape), the
+build being the trail and exit portals and the raid being the soliton's swallow and fire, with Warren's bare cell at I1
+and Cave-in's Shatterplane plates from I2. Warren and Cave-in stay in the tree until Yash approves the exact deletion
+list; their rows below describe them as they are.
+
+The Meerkat's kit is now three core games: Warpline (Time), Sentry (Charge), Undermine (Mass-Space).
 
 Built 2026-11-15 from `Docs/ElementalLoop/GAME_KIT_ROSTER.md` rows 15-17 (Garrett: "make all the missing games you
 can"). The Meerkat already had its Time game (Burrow Run then; Warpline alone since 2026-11-22, when Burrow Run moved to
@@ -9,6 +18,7 @@ the Jewel Wasp). These three give it one game per remaining element:
 | 15 | Charge | Sentry | 105 | 180 `SentryHint` | Sentinel Mode | Corona's shells | [SENTRY.md](SENTRY.md) |
 | 16 | Mass | Warren | 106 | 181 `WarrenHint` | Exit Portal | the bare Barren cell | [WARREN.md](WARREN.md) |
 | 17 | Space | Cave-in | 107 | 182 `CaveInHint` | Soliton swallow and fire | Shatterplane's plates | [CAVEIN.md](CAVEIN.md) |
+| - | Mass-Space | **Undermine** (replaces 16 and 17) | 129 | 211 `UndermineHint` | Exit Portal + swallow and fire, on the volume books | Barren-nucleus cell, Shatterplane's plates from I2 | [UNDERMINE.md](UNDERMINE.md) |
 
 ## What the three share
 
@@ -25,11 +35,11 @@ the Jewel Wasp). These three give it one game per remaining element:
 - **Difficulty is the seat's AI level** (`GameDataSO.AIDifficultyFor`), never the intensity. Every AI ladder has four
   rungs (Easy, Medium, Hard, Legendary) and is monotone toward harder. The generator asserts both and that the C#
   initializers match the authored asset.
-- **Generators**: `Tools/Build/author_{sentry,warren,cavein}_assets.py`, sharing `Tools/Build/meerkat_games_common.py`
+- **Generators**: `Tools/Build/author_{sentry,warren,cavein,undermine}_assets.py`, sharing `Tools/Build/meerkat_games_common.py`
   (self-test: `python3 Tools/Build/meerkat_games_common.py`). Each has been watched failing `--check` on a mutated
   file and on a drifted C# ladder.
 
 ## Status
 
-None of the three has been opened or played in Unity. Code was checked by the reference compile and the generators'
+None of the four has been opened or played in Unity. Code was checked by the reference compile and the generators'
 own validation only. Every target, ladder and comeback rate is a first estimate that needs a timed match.

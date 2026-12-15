@@ -50,6 +50,10 @@ namespace CosmicShore.Engine.Networking
         /// the membership); UGS surface subset, the party layer rejoins on it (Block 5).</summary>
         event System.Action RemovedFromSession;
 
+        /// <summary>Original contract: raised after the SDK refreshed the session. The local engine never refreshes one,
+        /// so the default accessors keep every implementation compiling and the event never fires.</summary>
+        event System.Action Changed { add { } remove { } }
+
         /// <summary>
         /// The session roster (party-system arc: <c>PartyMemberService.SyncFromSession</c>
         /// reconciles the SOAP member list against it). The services phase maintains it live;

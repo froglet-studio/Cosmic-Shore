@@ -23,7 +23,7 @@ Naming trap that applies everywhere: file names renamed Ship→Vessel before cla
 `VesselHelper.cs` → `ShipHelper` · `VesselActions.cs` → `enum ShipActions`.
 **Grep by class name.** Every class an asset binds to now matches its file (2026-10-25,
 `Docs/REFACTOR_BACKLOG.md` M5): `R_VesselElementStatsHandler` and `VesselHUD` were
-`R_ShipElementStatsHandler` and `ShipHUD` until then. (`VesselCardView.cs` → `ShipCardView` was on this list until the
+`R_ShipElementStatsHandler` and `ShipHUD` until then. (`VesselCardView.cs` → `ShipCardView`, now retired, was on this list until the
 freestyle vessel-selection panel was retired, 2026-09-23.)
 
 ---
@@ -73,7 +73,7 @@ the Butterfly shipped with seven empty and what reached the pilot was *a hull th
 throttle and whose triggers do nothing*, while the console blamed
 `R_VesselActionHandler.SubscribeToInputEvents` and `AIPilot.OnEnable` — every symptom pointing at
 flight code, none at the seven empty fields. Copy them from a donor hull rather than listing them
-(`ButterflyVesselSetup.AdoptSharedAssetReferences`), **assets only**: a donor's reference to one of
+(the retired `ButterflyVesselSetup.AdoptSharedAssetReferences` did this, deleted 2026-10-14), **assets only**: a donor's reference to one of
 its own children is a pointer into the donor prefab, so `Component` and `GameObject` values never
 travel and stay explicit. `python3 Tools/Build/check_vessel_shared_channels.py` is the gate — it
 derives the required set from the fleet (a field is required on a vessel only when it is the ONLY
@@ -122,7 +122,7 @@ DEPENDENCY ORDER (`<VesselAnimation subclass>` → `VesselStatus` → `VesselCon
 `ResourceSystem`, `VesselImpactor`) and take, never re-add, what Unity auto-added along the way —
 `VesselStatus` pulls in `VesselCameraCustomizer`, `R_VesselActionHandler`, `VesselCustomization`
 and `R_VesselElementStatsHandler`, none of which carries `[DisallowMultipleComponent]`, so a second
-`AddComponent` of any of them silently mints a duplicate. `ButterflyVesselSetup.Require<T>` is the
+`AddComponent` of any of them silently mints a duplicate. The deleted `ButterflyVesselSetup.Require<T>` was the
 shape: existing-or-add, and report the TYPE when the add comes back null.
 
 **And the base HUD prefab carries a MISSING SCRIPT, which blocks SAVING a variant of it.**
@@ -314,14 +314,12 @@ Canon: `Docs/ElementalAbilitySystem/ARCHITECTURE.md` §7.1–7.4. The distilled 
   Serpent bug). Some icons may live in the vessel prefab, not the variant (the Rhino carried 3 of
   4 that way — `LaserTargeting` / `Crystal` / `ForceField` — until 2026-10-16, when they were deleted
   with its pre-lockup status cluster; its row now binds 4/4 from `RhinoHUDVariant`).
-- **Control hints bind to abilities, never positions**: `hint.binding` → `InputHintBindingMap`
-  → `InputEvents` → map `Input` (fallback: `CollectBoundActions` shared-asset intersection) →
-  `TryGetAbilityIcon`. `InputDeviceIconSetSwitcher.BindHintsToAbilities` runs once from
-  `VesselHUDController.Initialize`; without a switcher on the HUD nothing places hints (they
-  strand on reorder) and Xbox/PS sets render simultaneously. Never reparent a hint; **never
-  write a hint's size** (zero-sizeDelta stretch rects — collapsing the anchor span destroys
-  their size); use `InverseLerpUnclamped` (anchor fractions far outside 0..1 are correct);
-  `WarnIfPlacedOffScreen` closes the loop.
+- **Control hints bind to abilities, never positions**: each ability card draws its own control chip from
+  `InputHintBindingMap` (the map's `Input` → the physical control; fallback: `CollectBoundActions` shared-asset
+  intersection; icons via `TryGetAbilityIcon`). `InputDeviceIconSetSwitcher` is only a device detector
+  (`Current`, `IsKeyboard`, `OnSetChanged`): `VesselHUDController.Initialize` ensures one on the HUD and forwards
+  its device to `baseView.SetControlDevice`. The authored hint glyphs and their placement pass (`SetHintActive`,
+  `BindHintsToAbilities`) were deleted 2026-08-26 (0bd36b3aee): never author a second glyph display beside the chip.
 - **Auditor**: `FrogletTools > Vessels > Audits > Audit Vessel Ability Rows` — asset-only; checks map
   completeness, 4 icons one-per-element, order, uniform size/pitch (1.5 px on a deterministic
   1920×1080 canvas), switcher + hint coverage. Blind spots: <2 resolved icons skips geometry;

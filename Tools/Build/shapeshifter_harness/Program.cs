@@ -1,0 +1,644 @@
+// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent: pure C#, compiled
+// here exactly as they ship) to the lab's Python. reference.json is written by
+// Tools/Build/fauna_kit/shapeshifter/unity_export.py from the same corpus as the library, so a decoder that drifts from
+// the lab fails here and not in a cell.
+//
+//   bash Tools/Build/shapeshifter_harness/run.sh
+using System;
+using System.IO;
+using System.Text.Json;
+using CosmicShore.Gameplay;
+
+public static class Program
+{
+    static int _fail;
+
+    static void Bar(string name, bool ok, string detail)
+    {
+        Console.WriteLine($"  {(ok ? "PASS" : "FAIL")}  {name}: {detail}");
+        if (!ok) _fail++;
+    }
+
+    public static int Main(string[] args)
+    {
+        var lib = ShapeshifterLibrary.Parse(File.ReadAllBytes(args[0]));
+        using var doc = JsonDocument.Parse(File.ReadAllText(args[1]));
+        var root = doc.RootElement;
+        var genome = new ShapeshifterGenome(lib);
+        int nv = genome.VertexCount, dim = lib.Dim;
+        Console.WriteLine($"library: {lib.Forms.Length} forms, {lib.Colonies.Length} colonies, {dim} numbers a genome, {nv} vertices a skin");
+
+        // B1. The library's own shape.
+        int bodies = 0, parts = 0, lines = 0, badSeat = 0, badLine = 0;
+        for (int i = 0; i < lib.Forms.Length; i++)
+        {
+            var f = lib.Forms[i];
+            if (f.IsPart) parts++; else bodies++;
+            foreach (var p in f.Prisms) if (p.Vertex < 0 || p.Vertex >= nv) badSeat++;
+            void Line(int to, float seconds, int want)
+            {
+                if (to < 0) return;
+                lines++;
+                if (to >= lib.Forms.Length || seconds <= 0f || float.IsNaN(seconds)) { badLine++; return; }
+                if (want != 0 && lib.Forms[to].PrismCount != f.PrismCount + want) badLine++;
+                if (want == 0 && lib.Forms[to].PrismCount != f.PrismCount) badLine++;
+            }
+            Line(f.Down, f.DownSeconds, -1); Line(f.Up, f.UpSeconds, +1);
+            for (int k = 0; k < f.Side.Length; k++) Line(f.Side[k], f.SideSeconds[k], 0);
+        }
+        Bar("B1 library shape", badSeat == 0 && badLine == 0 && bodies > 0, $"{bodies} bodies, {parts} parts, {lines} lines; {badSeat} seats off the skin, {badLine} lines to the wrong count");
+
+        // B2. Every body can be walked down to one prism and every count 1..20 has a body.
+        int stranded = 0; var has = new bool[21];
+        for (int i = 0; i < lib.Forms.Length; i++)
+        {
+            var f = lib.Forms[i];
+            if (f.IsPart) continue;
+            if (f.PrismCount <= 20) has[f.PrismCount] = true;
+            int at = i, guard = 0;
+            while (lib.Forms[at].PrismCount > 1 && lib.Forms[at].Down >= 0 && guard++ < 32) at = lib.Forms[at].Down;
+            if (lib.Forms[at].PrismCount > 1) stranded++;
+        }
+        int counts = 0; for (int n = 1; n <= 20; n++) if (has[n]) counts++;
+        Bar("B2 the ladder is whole", counts == 20, $"{counts} of 20 prism counts have a body; {stranded} bodies have no viable line all the way down (they step down by the nearest body instead)");
+
+        // B3. Skins on the reference lines (root space), against the lab's decoder.
+        var skin = new float[nv * 3]; var normals = new float[nv * 3]; var g = new float[dim];
+        float worst = 0f, worstRel = 0f;
+        foreach (var ln in root.GetProperty("lines").EnumerateArray())
+        {
+            int a = ln.GetProperty("a").GetInt32(), b = ln.GetProperty("b").GetInt32(), step = ln.GetProperty("step").GetInt32();
+            float t = (float)ln.GetProperty("t").GetDouble();
+            var fa = lib.Forms[a]; var fb = lib.Forms[b];
+            genome.Shift(lib.Genomes, a * dim, lib.Genomes, b * dim, t, g);
+            float s = MathF.Exp((1f - t) * MathF.Log(fa.Scale) + t * MathF.Log(fb.Scale));
+            genome.Decode(g, 0, (1f - t) * fa.Cx + t * fb.Cx, (1f - t) * fa.Cy + t * fb.Cy, (1f - t) * fa.Cz + t * fb.Cz, s, skin, normals);
+            var v = ln.GetProperty("v"); int k = 0; float far = 0f;
+            for (int i = 0; i < nv; i += step)
+                for (int c = 0; c < 3; c++)
+                    far = MathF.Max(far, MathF.Abs(skin[i * 3 + c] - (float)v[k++].GetDouble()));
+            float unit = 0f;
+            for (int i = 0; i < nv * 3; i += 3)
+            {
+                float nn = normals[i] * normals[i] + normals[i + 1] * normals[i + 1] + normals[i + 2] * normals[i + 2];
+                unit = MathF.Max(unit, MathF.Abs(MathF.Sqrt(nn) - 1f));
+            }
+            Console.WriteLine($"        {fa.Name} -> {fb.Name} at {t:0.00}: worst vertex {far:0.0000} u of a {s:0.0} u body ({100f * far / s:0.000}%), normals off unit by {unit:0.0000}");
+            worst = MathF.Max(worst, far); worstRel = MathF.Max(worstRel, far / s);
+            if (unit > 1e-3f) _fail++;
+        }
+        Bar("B3 the skin is the lab's", worstRel < 0.005f, $"worst vertex {worst:0.0000} u, {100f * worstRel:0.000}% of the body (bar 0.5%: the library stores half floats)");
+
+        // B4. A line's ends are its forms exactly (no jump when a change starts or ends).
+        float ends = 0f; var sa2 = new float[nv * 3];
+        for (int a = 0; a < lib.Forms.Length; a += 9)
+        {
+            int b = (a * 7 + 3) % lib.Forms.Length;
+            genome.Decode(lib.Genomes, a * dim, 0, 0, 0, 1, sa2);
+            genome.Shift(lib.Genomes, a * dim, lib.Genomes, b * dim, 0f, g); genome.Decode(g, 0, 0, 0, 0, 1, skin);
+            for (int i = 0; i < nv * 3; i++) ends = MathF.Max(ends, MathF.Abs(skin[i] - sa2[i]));
+            genome.Decode(lib.Genomes, b * dim, 0, 0, 0, 1, sa2);
+            genome.Shift(lib.Genomes, a * dim, lib.Genomes, b * dim, 1f, g); genome.Decode(g, 0, 0, 0, 0, 1, skin);
+            for (int i = 0; i < nv * 3; i++) ends = MathF.Max(ends, MathF.Abs(skin[i] - sa2[i]));
+        }
+        Bar("B4 a line ends on its forms", ends < 1e-4f, $"worst end error {ends:0.000000} of a unit body");
+
+        // B5. The pace rule.
+        float paceWorst = 0f; var sb2 = new float[nv * 3];
+        foreach (var p in root.GetProperty("pace").EnumerateArray())
+        {
+            int a = p.GetProperty("a").GetInt32(), b = p.GetProperty("b").GetInt32();
+            float want = (float)p.GetProperty("seconds").GetDouble();
+            var fa = lib.Forms[a]; var fb = lib.Forms[b];
+            float got = genome.PaceSeconds(lib.Genomes, a * dim, lib.Genomes, b * dim, new[] { fa.Cx, fa.Cy, fa.Cz }, new[] { fb.Cx, fb.Cy, fb.Cz }, fa.Scale, fb.Scale, sa2, sb2, g);
+            Console.WriteLine($"        {fa.Name} -> {fb.Name}: {got:0.000} s (lab {want:0.000} s; the library says {fa.DownSeconds:0.000} s)");
+            paceWorst = MathF.Max(paceWorst, MathF.Abs(got - want) / want);
+        }
+        Bar("B5 the pace is the lab's", paceWorst < 0.01f, $"worst difference {100f * paceWorst:0.00}% (bar 1%)");
+
+        // B6. Colony stations under the motion formula.
+        float posWorst = 0f, rotWorst = 0f; int seen = 0;
+        foreach (var c in root.GetProperty("colony").EnumerateArray())
+        {
+            var col = lib.Colonies[c.GetProperty("colony").GetInt32()];
+            int n = c.GetProperty("count").GetInt32(); float t = (float)c.GetProperty("t").GetDouble();
+            var layout = col.Layout(n); var P = c.GetProperty("p"); var Q = c.GetProperty("q");
+            if (layout.Length != P.GetArrayLength()) { Bar("B6 colony layout", false, $"{col.Name} at {n}: {layout.Length} stations, the lab has {P.GetArrayLength()}"); continue; }
+            float reach = 0f;
+            for (int i = 0; i < layout.Length; i++)
+            {
+                ShapeshifterColonyPose.Posed(col, in col.Records[layout[i]], t, out float px, out float py, out float pz, out float qx, out float qy, out float qz, out float qw);
+                float ex = (float)P[i][0].GetDouble(), ey = (float)P[i][1].GetDouble(), ez = (float)P[i][2].GetDouble();
+                posWorst = MathF.Max(posWorst, MathF.Max(MathF.Abs(px - ex), MathF.Max(MathF.Abs(py - ey), MathF.Abs(pz - ez))));
+                reach = MathF.Max(reach, MathF.Abs(ez));
+                float dot = qx * (float)Q[i][0].GetDouble() + qy * (float)Q[i][1].GetDouble() + qz * (float)Q[i][2].GetDouble() + qw * (float)Q[i][3].GetDouble();
+                rotWorst = MathF.Max(rotWorst, 1f - MathF.Abs(dot));
+                seen++;
+            }
+            ShapeshifterColonyPose.Extent(lib, col, n, out float len, out float hw, out float hh);
+            Console.WriteLine($"        {col.Name} at {n} crystals: {layout.Length} members, {len:0} u long, {2 * hw:0} u wide, {2 * hh:0} u tall");
+        }
+        Bar("B6 colony stations are the lab's", posWorst < 0.05f && rotWorst < 1e-4f && seen > 0, $"{seen} members; worst place {posWorst:0.0000} u, worst facing 1 - |dot| = {rotWorst:0.000000}");
+
+        // B7. Every colony has a layout for every crystal count it can hold, each a member more than the last, ids kept.
+        int badLayout = 0, kaiju = 0;
+        foreach (var col in lib.Colonies)
+        {
+            if (col.Tier == 3) kaiju++;
+            for (int n = col.HurtTo; n <= col.Hi; n++)
+            {
+                var l = col.Layout(n);
+                if (l.Length != n) badLayout++;
+                foreach (int r in l) if (r < 0 || r >= col.Records.Length || col.Records[r].Form < 0 || !lib.Forms[col.Records[r].Form].IsPart) badLayout++;
+            }
+            if (col.Becomes >= lib.Colonies.Length) badLayout++;
+        }
+        Bar("B7 colony layouts", badLayout == 0 && kaiju >= 1, $"{lib.Colonies.Length} colonies, {kaiju} kaiju; {badLayout} bad layouts");
+
+        // B8. The mesh topology: every index on the skin, every quad both ways.
+        var tris = genome.BuildTriangles(); var uvs = genome.BuildUvs(); int badIndex = 0;
+        foreach (int i in tris) if (i < 0 || i >= nv) badIndex++;
+        Bar("B8 mesh topology", badIndex == 0 && tris.Length % 6 == 0 && uvs.Length == nv * 2, $"{tris.Length / 3} triangles, {badIndex} bad indices");
+
+        // B9. Decode cost (what a shifting body pays a frame).
+        var sw = System.Diagnostics.Stopwatch.StartNew(); const int reps = 400;
+        for (int r = 0; r < reps; r++) { genome.Shift(lib.Genomes, 0, lib.Genomes, dim, (r % 100) / 100f, g); genome.Decode(g, 0, 0, 0, 0, 1, skin, normals); }
+        double ms = sw.Elapsed.TotalMilliseconds / reps;
+        Bar("B9 a shifting body's frame", ms < 1.0, $"{ms:0.000} ms a shift and decode with normals on this machine (bar 1 ms)");
+
+
+        // B10. The orbit: a kaiju bent round a cell stays outside it, keeps its length and never meets its own tail.
+        int orbitBad = 0; float nearest = float.MaxValue, arcWorst = 0f, frameWorst = 0f, lapShare = 0f; const float membrane = 1200f, clearance = 1.15f;
+        foreach (var col in lib.Colonies)
+        {
+            if (col.Tier != 3) continue;
+            ShapeshifterColonyPose.Extent(lib, col, col.Hi, out float len, out float hw, out float hh);
+            float R = ShapeshifterOrbit.RadiusFor(membrane, clearance, hw, len);
+            var orbit = ShapeshifterOrbit.Around(10f, -20f, 30f, R, 0.4f, 1.1f);
+            lapShare = MathF.Max(lapShare, len / (2f * MathF.PI * R));
+            var layout = col.Layout(col.Hi);
+            float px0 = 0, py0 = 0, pz0 = 0; bool have = false; float z0 = 0f;
+            foreach (int ri in layout)
+            {
+                var st = col.Records[ri];
+                orbit.Place(0.7f, st.Px, st.Py, st.Pz, out float px, out float py, out float pz, out float qx, out float qy, out float qz, out float qw);
+                float d = MathF.Sqrt((px - 10f) * (px - 10f) + (py + 20f) * (py + 20f) + (pz - 30f) * (pz - 30f));
+                nearest = MathF.Min(nearest, d);
+                if (d < membrane * clearance - 0.5f) orbitBad++;
+                frameWorst = MathF.Max(frameWorst, MathF.Abs(qx * qx + qy * qy + qz * qz + qw * qw - 1f));
+                if (MathF.Abs(st.Px) < 1e-3f && MathF.Abs(st.Py) < 1e-3f)
+                {
+                    if (have)
+                    {
+                        float chord = MathF.Sqrt((px - px0) * (px - px0) + (py - py0) * (py - py0) + (pz - pz0) * (pz - pz0));
+                        float want = 2f * R * MathF.Abs(MathF.Sin((st.Pz - z0) / (2f * R)));
+                        arcWorst = MathF.Max(arcWorst, MathF.Abs(chord - want));
+                    }
+                    px0 = px; py0 = py; pz0 = pz; z0 = st.Pz; have = true;
+                }
+            }
+            Console.WriteLine($"        {col.Name}: orbit radius {R:0} u round a {membrane:0} u membrane, the body covers {100f * len / (2f * MathF.PI * R):0}% of the circle");
+        }
+        Bar("B10 the orbit", orbitBad == 0 && frameWorst < 1e-4f && arcWorst < 0.5f && lapShare <= ShapeshifterOrbit.MostOfCircle + 1e-3f,
+            $"{orbitBad} stations inside the membrane's clearance (nearest {nearest:0} u, clearance {membrane * clearance:0} u); arc length off by {arcWorst:0.000} u; frames off unit by {frameWorst:0.000000}; most of a circle covered {100f * lapShare:0}%");
+
+        // B11. The element sizes: every body states a size for each element, a Space body is never smaller than the
+        // Mass one, and a member part is the size its station gives it. A line between two bodies never asks the root
+        // to change size faster than the skin's own pace allows (the size eases with the skin).
+        int badScale = 0;
+        float mostRatio = 1f;
+        for (int i = 0; i < lib.Forms.Length; i++)
+        {
+            var f = lib.Forms[i];
+            for (int e = 1; e <= 4; e++)
+            {
+                float s = f.ElementScale(e);
+                if (!(s > 0f) || float.IsInfinity(s) || (f.IsPart && s != 1f)) badScale++;
+            }
+            if (!f.IsPart && f.SpaceScale < f.MassScale) badScale++;
+            if (f.IsPart) continue;
+            void Line(int to)
+            {
+                if (to < 0) return;
+                for (int e = 1; e <= 4; e++)
+                {
+                    float r = lib.Forms[to].ElementScale(e) / f.ElementScale(e);
+                    mostRatio = MathF.Max(mostRatio, MathF.Max(r, 1f / r));
+                }
+            }
+            Line(f.Down); Line(f.Up);
+            for (int k = 0; k < f.Side.Length; k++) Line(f.Side[k]);
+        }
+        Bar("B11 element sizes", badScale == 0 && lib.Forms[0].ElementScale(0) == 1f, $"{badScale} bad sizes; the largest change of size along one line is x{mostRatio:0.00}");
+
+        School(lib);
+        Kin(lib);
+        Serpent(lib, root);
+        Thin(lib, genome);
+        Tour(lib);
+        Recipes(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+                args.Length > 3 ? args[3] : Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "recipe_reference.json"));
+
+        Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
+        return _fail == 0 ? 0 : 1;
+    }
+
+    // B12. The school (ShapeshifterSchool, as it ships): the Shapeshifters cell's 24 free shapeshifters (six of each
+    // element, a random body of 1 to 20 prisms each, as ShapeshifterFauna.Build rolls it) all seek the crystal within
+    // the prefab's 60 u goal orbit, as LightFauna's flock tick sends them (a new heading every 2 s at a speed of 8 to
+    // 18 u/s). Swum twice from the same start: without the school (the game before 2026-12-13) and with it.
+    static void School(ShapeshifterLibrary lib)
+    {
+        ShapeshifterSchool.SizeRange(lib, out float small, out float large);
+        const int N = 24, Fps = 30;
+        const float Tick = 2f, Orbit = 60f, Warm = 30f, Span = 150f, Top = 18f, Least = 8f;
+        var rng = new Random(12);
+        float Gauss() => (float)(Math.Sqrt(-2 * Math.Log(1 - rng.NextDouble())) * Math.Cos(2 * Math.PI * rng.NextDouble()));
+        var byCount = new System.Collections.Generic.List<int>[21];
+        for (int i = 0; i < lib.Forms.Length; i++)
+            if (!lib.Forms[i].IsPart) (byCount[lib.Forms[i].PrismCount] ??= new()).Add(i);
+        var start = new ShapeshifterSchool.Swimmer[N];
+        var goal = new float[N * 3];
+        var speed = new float[N];
+        var phase = new float[N];
+        for (int i = 0; i < N; i++)
+        {
+            int e = 1 + i % 4, count;
+            do count = rng.Next(1, 21); while (byCount[count] == null);
+            var f = lib.Forms[byCount[count][rng.Next(byCount[count].Count)]];
+            start[i] = new ShapeshifterSchool.Swimmer
+                { X = 400f * Gauss(), Y = 400f * Gauss(), Z = 400f * Gauss(), Reach = f.Reach * f.ElementScale(e) };
+            float gx = Gauss(), gy = Gauss(), gz = Gauss(), gl = MathF.Sqrt(gx * gx + gy * gy + gz * gz);
+            goal[i * 3] = gx / gl * Orbit; goal[i * 3 + 1] = gy / gl * Orbit; goal[i * 3 + 2] = gz / gl * Orbit;
+            speed[i] = 8f + 10f * (float)rng.NextDouble();
+            phase[i] = Tick * (float)rng.NextDouble();
+        }
+        var reaches = new float[N];
+        for (int i = 0; i < N; i++) reaches[i] = start[i].Reach;
+        Array.Sort(reaches);
+        float median = reaches[N / 2];
+        Console.WriteLine($"        school sizes: small {small:0.0} u, large {large:0.0} u (reach); this cell's 24 run {reaches[0]:0.0} to {reaches[N - 1]:0.0} u, median {median:0.0} u");
+
+        (float bigOverlap, float worstPierce, float sorting, float smallGap, float bigGap, float centre, float speed, float smallSpeed, float bigSpeed) Swim(bool school)
+        {
+            var s = (ShapeshifterSchool.Swimmer[])start.Clone();
+            var intent = new float[N * 3];
+            var next = new float[N * 3];
+            float dt = 1f / Fps, t = 0f;
+            long bigPairs = 0, bigTouching = 0;
+            double sortSum = 0, smallGapSum = 0, bigGapSum = 0, centreSum = 0, speedSum = 0, smallSpeed = 0, bigSpeed = 0; long sortN = 0, smallN = 0, bigN = 0, centreN = 0;
+            float pierce = 0f;
+            var nextTick = new float[N];
+            for (int step = 0; t < Warm + Span; step++, t += dt)
+            {
+                for (int i = 0; i < N; i++)
+                {
+                    if (step > 0 && t < nextTick[i]) continue;
+                    nextTick[i] = step == 0 ? phase[i] : nextTick[i] + Tick;
+                    float dx = goal[i * 3] - s[i].X, dy = goal[i * 3 + 1] - s[i].Y, dz = goal[i * 3 + 2] - s[i].Z;
+                    float dl = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+                    if (dl < 1e-3f) continue;
+                    intent[i * 3] = dx / dl * speed[i]; intent[i * 3 + 1] = dy / dl * speed[i]; intent[i * 3 + 2] = dz / dl * speed[i];
+                }
+                for (int i = 0; i < N; i++)
+                {
+                    if (school)
+                        ShapeshifterSchool.Steer(s, N, i, small, large, intent[i * 3], intent[i * 3 + 1], intent[i * 3 + 2], Top, Least, dt,
+                            out next[i * 3], out next[i * 3 + 1], out next[i * 3 + 2]);
+                    else { next[i * 3] = intent[i * 3]; next[i * 3 + 1] = intent[i * 3 + 1]; next[i * 3 + 2] = intent[i * 3 + 2]; }
+                }
+                for (int i = 0; i < N; i++)
+                {
+                    s[i].Vx = next[i * 3]; s[i].Vy = next[i * 3 + 1]; s[i].Vz = next[i * 3 + 2];
+                    s[i].X += s[i].Vx * dt; s[i].Y += s[i].Vy * dt; s[i].Z += s[i].Vz * dt;
+                }
+                if (t < Warm) continue;
+                for (int i = 0; i < N; i++)
+                {
+                    float nearest = float.MaxValue, kin = float.MaxValue; int nj = -1;
+                    for (int j = 0; j < N; j++)
+                    {
+                        if (j == i) continue;
+                        float dx = s[j].X - s[i].X, dy = s[j].Y - s[i].Y, dz = s[j].Z - s[i].Z;
+                        float d = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+                        float touch = s[i].Reach + s[j].Reach;
+                        if (j > i && s[i].Reach >= median && s[j].Reach >= median)
+                        {
+                            bigPairs++;
+                            if (d < touch) { bigTouching++; pierce = MathF.Max(pierce, 1f - d / touch); }
+                        }
+                        float gap = d - touch;
+                        if (gap < nearest) { nearest = gap; nj = j; }
+                        if ((s[i].Reach < median) == (s[j].Reach < median)) kin = MathF.Min(kin, d / touch);
+                    }
+                    sortSum += Math.Abs(Math.Log(s[i].Reach / s[nj].Reach)); sortN++;
+                    float ratio = kin;
+                    if (s[i].Reach < median) { smallGapSum += ratio; smallN++; }
+                    else { bigGapSum += ratio; bigN++; }
+                    float cr = MathF.Sqrt(s[i].X * s[i].X + s[i].Y * s[i].Y + s[i].Z * s[i].Z);
+                    float sp = MathF.Sqrt(s[i].Vx * s[i].Vx + s[i].Vy * s[i].Vy + s[i].Vz * s[i].Vz);
+                    centreSum += cr; speedSum += sp; centreN++;
+                    if (s[i].Reach < median) smallSpeed += sp; else bigSpeed += sp;
+                }
+            }
+            return ((float)bigTouching / Math.Max(1, bigPairs), pierce, (float)(sortSum / Math.Max(1, sortN)),
+                    (float)(smallGapSum / Math.Max(1, smallN)), (float)(bigGapSum / Math.Max(1, bigN)),
+                    (float)(centreSum / Math.Max(1, centreN)), (float)(speedSum / Math.Max(1, centreN)),
+                    (float)(smallSpeed / Math.Max(1, smallN)), (float)(bigSpeed / Math.Max(1, bigN)));
+        }
+
+        double randomPair = 0; int rp = 0;
+        for (int i = 0; i < N; i++) for (int j = i + 1; j < N; j++) { randomPair += Math.Abs(Math.Log(start[i].Reach / start[j].Reach)); rp++; }
+        randomPair /= rp;
+        var before = Swim(false);
+        var after = Swim(true);
+        Console.WriteLine($"        without the school: big bodies touching {100f * before.bigOverlap:0.0}% of the time, deepest {100f * before.worstPierce:0}% into each other; nearest neighbour's size off by x{Math.Exp(before.sorting):0.00}");
+        Console.WriteLine($"        with the school:    big bodies touching {100f * after.bigOverlap:0.0}% of the time, deepest {100f * after.worstPierce:0}% into each other; nearest neighbour's size off by x{Math.Exp(after.sorting):0.00} (any two: x{Math.Exp(randomPair):0.00})");
+        Console.WriteLine($"        nearest body of its own half's distance over the two reaches (1 = touching): small {after.smallGap:0.00}, large {after.bigGap:0.00} (without: {before.smallGap:0.00}, {before.bigGap:0.00})");
+        Console.WriteLine($"        mean distance from the crystal {after.centre:0} u (without: {before.centre:0} u), mean speed {after.speed:0.0} u/s (without: {before.speed:0.0} u/s): small {after.smallSpeed:0.0} u/s, large {after.bigSpeed:0.0} u/s");
+        Bar("B12 the school by size", after.bigOverlap <= 0.01f && after.bigOverlap <= 0.2f * before.bigOverlap && after.worstPierce < 0.25f
+                                      && after.sorting < randomPair && after.smallSpeed > after.bigSpeed,
+            $"big bodies touch {100f * after.bigOverlap:0.0}% of the time (was {100f * before.bigOverlap:0.0}%), deepest {100f * after.worstPierce:0}%; " +
+            $"nearest neighbour's size off by x{Math.Exp(after.sorting):0.00} (any two x{Math.Exp(randomPair):0.00}); small bodies swim {after.smallSpeed:0.0} u/s, large {after.bigSpeed:0.0} u/s");
+    }
+
+    // B13. Merge and split (ShapeshifterKin, as it ships; Garrett, 2026-12-13): a body counts its like-sized company and
+    // fuses when crowded, splits when alone. A tight school of the smallest bodies, more than half again their company,
+    // must merge; one large body alone must split; a body among exactly the company its size keeps must stay; and a
+    // body of very different size is not company.
+    static void Kin(ShapeshifterLibrary lib)
+    {
+        ShapeshifterSchool.SizeRange(lib, out float small, out float large);
+        ShapeshifterKin.Verdict Of(ShapeshifterSchool.Swimmer[] s, int n) =>
+            ShapeshifterKin.Judge(ShapeshifterKin.Company(s, n, 0, small, large), ShapeshifterKin.Wanted(s[0].Reach, small, large), 1.5f, 0.5f);
+        ShapeshifterSchool.Swimmer At(float x, float reach) => new() { X = x, Reach = reach };
+
+        int wantSmall = ShapeshifterKin.Wanted(small, small, large), wantLarge = ShapeshifterKin.Wanted(large, small, large);
+        var crowd = new ShapeshifterSchool.Swimmer[wantSmall * 2 + 1];
+        for (int i = 0; i < crowd.Length; i++) crowd[i] = At(i * small, small);
+        var alone = new[] { At(0f, large), At(1e6f, large) };
+        var even = new ShapeshifterSchool.Swimmer[wantLarge + 1];
+        for (int i = 0; i < even.Length; i++) even[i] = At(i * 2f * large, large);
+        var mixed = new ShapeshifterSchool.Swimmer[wantLarge + 1 + 20];
+        for (int i = 0; i < wantLarge + 1; i++) mixed[i] = At(i * 2f * large, large);
+        for (int i = wantLarge + 1; i < mixed.Length; i++) mixed[i] = At(i * small, small);
+        var crowdV = Of(crowd, crowd.Length);
+        var aloneV = Of(alone, alone.Length);
+        var evenV = Of(even, even.Length);
+        var mixedV = Of(mixed, mixed.Length);
+        Bar("B13 merge and split", crowdV == ShapeshifterKin.Verdict.Merge && aloneV == ShapeshifterKin.Verdict.Split
+                                   && evenV == ShapeshifterKin.Verdict.Stay && mixedV == ShapeshifterKin.Verdict.Stay,
+            $"a crowd of {crowd.Length} small bodies (company {wantSmall}): {crowdV}; a large body alone: {aloneV}; " +
+            $"a large body with its {wantLarge}: {evenV}; the same among 20 small ones: {mixedV}");
+    }
+
+    // B16-B17. The serpent (ShapeshifterSerpent, as it ships): its path is the lab's (serpent.py), and its body traces
+    // its own path: a member d u behind the head is where the head was when it was d u back, the S's phase at the head
+    // holds when the body's shape changes, and a lap never brings the body inside the membrane's clearance.
+    static void Serpent(ShapeshifterLibrary lib, JsonElement root)
+    {
+        float placeWorst = 0f, wayWorst = 0f; int seen = 0;
+        foreach (var r in root.GetProperty("serpent").EnumerateArray())
+        {
+            var col = lib.Colonies[r.GetProperty("colony").GetInt32()];
+            int n = r.GetProperty("count").GetInt32();
+            var path = new ShapeshifterSerpent { Orbit = ShapeshifterOrbit.Around(10f, -20f, 30f, r.GetProperty("radius").GetSingle(), 0.4f, 1.1f), Step = r.GetProperty("step").GetSingle() };
+            path.Set(col.ShapeAt(n), col.SwellWave, col.SwellRise, col.SwellOut);
+            float head = r.GetProperty("head").GetSingle();
+            path.Trace(head, 2000f, 20000f);
+            foreach (var pt in r.GetProperty("points").EnumerateArray())
+            {
+                var at = pt.GetProperty("at"); var want = pt.GetProperty("p"); var wz = pt.GetProperty("z");
+                path.Place(at[0].GetSingle(), at[1].GetSingle(), at[2].GetSingle(), out float px, out float py, out float pz, out float qx, out float qy, out float qz, out float qw);
+                float dx = px - want[0].GetSingle(), dy = py - want[1].GetSingle(), dz = pz - want[2].GetSingle();
+                placeWorst = MathF.Max(placeWorst, MathF.Sqrt(dx * dx + dy * dy + dz * dz));
+                // the frame's z (travel) from the quaternion
+                float zx = 2f * (qx * qz + qy * qw), zy = 2f * (qy * qz - qx * qw), zz = 1f - 2f * (qx * qx + qy * qy);
+                wayWorst = MathF.Max(wayWorst, 1f - (zx * wz[0].GetSingle() + zy * wz[1].GetSingle() + zz * wz[2].GetSingle()));
+                seen++;
+            }
+        }
+        Bar("B16 the serpent's path is the lab's", seen > 0 && placeWorst < 0.5f && wayWorst < 1e-4f, $"{seen} points; worst place {placeWorst:0.000} u, worst travel 1 - dot = {wayWorst:0.000000}");
+
+        float trailWorst = 0f, headJump = 0f, kinkWorst = 0f, nearest = float.MaxValue; int serpents = 0, inside = 0;
+        const float membrane = 1200f, clearance = 1.15f, Ahead = 1200f;
+        foreach (var col in lib.Colonies)
+        {
+            if (!col.IsSerpent) continue;
+            serpents++;
+            int n = col.Hi;
+            var shape = col.ShapeAt(n);
+            ShapeshifterColonyPose.Extent(lib, col, n, out float len, out float hw, out _);
+            float R = ShapeshifterOrbit.RadiusFor(membrane, clearance, hw + shape.Ax, len);
+            var path = new ShapeshifterSerpent { Orbit = ShapeshifterOrbit.Around(0f, 0f, 0f, R, 0.3f, 0.2f) };
+            path.Set(shape, col.SwellWave, col.SwellRise, col.SwellOut);
+            var layout = col.Layout(n);
+
+            // follow the leader: move the head 400 u of path on, and every spine member is where the one 400 u ahead was
+            float head = 777f;
+            path.Trace(head, Ahead, len + 600f);
+            var was = new float[layout.Length * 3];
+            for (int i = 0; i < layout.Length; i++)
+            {
+                var st = col.Records[layout[i]];
+                path.Place(0f, 0f, st.Pz, out was[i * 3], out was[i * 3 + 1], out was[i * 3 + 2], out _, out _, out _, out _);
+            }
+            float on = path.CarrierAt(-400f);
+            path.Trace(on, Ahead, len + 600f);
+            for (int i = 0; i < layout.Length; i++)
+            {
+                var st = col.Records[layout[i]];
+                if (MathF.Abs(st.Px) > 1e-3f || MathF.Abs(st.Py) > 1e-3f) continue;      // the spine: on the path itself
+                path.Place(0f, 0f, st.Pz - 400f, out float px, out float py, out float pz, out _, out _, out _, out _);
+                float dx = px - was[i * 3], dy = py - was[i * 3 + 1], dz = pz - was[i * 3 + 2];
+                trailWorst = MathF.Max(trailWorst, MathF.Sqrt(dx * dx + dy * dy + dz * dz));
+            }
+
+            // a lap: every member stays outside the membrane's clearance
+            for (float s = 0f; s < 2f * MathF.PI * R; s += 97f)
+            {
+                path.Trace(s, Ahead, len + 600f);
+                foreach (int ri in layout)
+                {
+                    var st = col.Records[ri];
+                    path.Place(st.Px, st.Py, st.Pz, out float px, out float py, out float pz, out _, out _, out _, out _);
+                    float d = MathF.Sqrt(px * px + py * py + pz * pz);
+                    nearest = MathF.Min(nearest, d);
+                    if (d < membrane * clearance - 0.5f) inside++;
+                }
+            }
+
+            // a shorter body, then the plain circle: the head starts a new stretch, and nothing at or behind it moves
+            var before = new float[30];
+            for (int k = 0; k < 10; k++) path.Point(head - 300f * k, out before[k * 3], out before[k * 3 + 1], out before[k * 3 + 2], out _, out _, out _);
+            path.Retarget(col.ShapeAt(col.HurtTo), col.SwellRise, col.SwellOut, head);
+            path.Retarget(default, 0f, 0f, head + 900f);
+            for (int k = 0; k < 10; k++)
+            {
+                path.Point(head - 300f * k, out float x, out float y, out float z, out _, out _, out _);
+                headJump = MathF.Max(headJump, MathF.Sqrt((x - before[k * 3]) * (x - before[k * 3]) + (y - before[k * 3 + 1]) * (y - before[k * 3 + 1]) + (z - before[k * 3 + 2]) * (z - before[k * 3 + 2])));
+            }
+            // the blend is smooth: the travel turns no more than a few degrees between two samples a step apart (the S of a
+            // 31-crystal dragon turns 2.9 degrees a step on its own; this drops it from 100 crystals to that and to the circle at once)
+            for (float s = head - 50f; s < head + 4000f; s += path.Step)
+            {
+                path.Point(s, out _, out _, out _, out float ax, out float ay, out float az);
+                path.Point(s + path.Step, out _, out _, out _, out float bx, out float by, out float bz);
+                float c = (ax * bx + ay * by + az * bz) / MathF.Sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz));
+                kinkWorst = MathF.Max(kinkWorst, MathF.Acos(MathF.Min(1f, c)) * 180f / MathF.PI);
+            }
+            Console.WriteLine($"        {col.Name}: S of {shape.Wave:0} u, rising {shape.Ay:0} u and weaving {shape.Ax:0} u, on a swell of {col.SwellWave:0} u; orbit radius {R:0} u");
+        }
+        Bar("B17 the serpent traces its own path", serpents > 0 && trailWorst < 1f && headJump < 0.01f && kinkWorst < 6f && inside == 0,
+            $"{serpents} serpents; a member off the head's trail by {trailWorst:0.000} u; the path at and behind the head moved {headJump:0.000} u when the S changed, turning at most {kinkWorst:0.00} degrees a {12} u step; {inside} placements inside the clearance (nearest {nearest:0} u, clearance {membrane * clearance:0} u)");
+    }
+
+    // B14. A Space body is thinned (Garrett, 2026-12-13, decision 4B): decoded at a strand width of 0.6, every vertex is
+    // 0.6 as far from its strand's own line as at 1 (the line is the decode at width ~0), so the body keeps its shape and
+    // only its strands narrow.
+    static void Thin(ShapeshifterLibrary lib, ShapeshifterGenome genome)
+    {
+        int n = lib.VertexCount * 3;
+        float worst = 0f;
+        for (int form = 0; form < lib.Forms.Length; form += 7)
+        {
+            var f = lib.Forms[form];
+            float[] line = new float[n], full = new float[n], thin = new float[n];
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, line, null, 1e-6f);
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, full, null, 1f);
+            genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, thin, null, 0.6f);
+            double a = 0, b = 0;
+            for (int i = 0; i < n; i += 3)
+            {
+                a += Math.Sqrt(Sq(full[i] - line[i]) + Sq(full[i + 1] - line[i + 1]) + Sq(full[i + 2] - line[i + 2]));
+                b += Math.Sqrt(Sq(thin[i] - line[i]) + Sq(thin[i + 1] - line[i + 1]) + Sq(thin[i + 2] - line[i + 2]));
+            }
+            if (a > 0) worst = Math.Max(worst, (float)Math.Abs(b / a - 0.6));
+        }
+        Bar("B14 Space thins its strands", worst < 0.01f, $"at width 0.6 every strand is 0.6 as wide, worst off by {worst:0.0000}");
+        static double Sq(double x) => x * x;
+    }
+
+    // B15. The tour (ShapeshifterTour, as it ships; Garrett, 2026-12-13, item 21): a shapeshifter held at a prism count
+    // drifts through EVERY body of that count, from every start, and keeps coming back to each. For each count and each
+    // start: two full rounds of drifts; every body must be visited in each round. Also reported: how many bodies only a
+    // direct change reaches (no same-count line), and the most drifts between two visits to one body.
+    static void Tour(ShapeshifterLibrary lib)
+    {
+        int n = lib.Forms.Length, missed = 0, direct = 0, worstGap = 0, starts = 0, drifts = 0, islands = 0, maxBodies = 0;
+        var seen = new float[n];
+        var queue = new int[n];
+        var from = new int[n];
+        for (int count = 1; count <= 20; count++)
+        {
+            var bodies = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < n; i++) if (!lib.Forms[i].IsPart && lib.Forms[i].PrismCount == count) bodies.Add(i);
+            if (bodies.Count < 2) continue;
+            maxBodies = Math.Max(maxBodies, bodies.Count);
+            // islands: bodies of the count no same-count line joins (components of the line graph, both ways)
+            var comp = new System.Collections.Generic.Dictionary<int, int>();
+            foreach (int b in bodies) comp[b] = b;
+            int Root(int x) { while (comp[x] != x) x = comp[x] = comp[comp[x]]; return x; }
+            foreach (int b in bodies)
+                foreach (int v in lib.Forms[b].Side)
+                    if (comp.ContainsKey(v)) comp[Root(v)] = Root(b);
+            var roots = new System.Collections.Generic.HashSet<int>();
+            foreach (int b in bodies) roots.Add(Root(b));
+            islands += roots.Count - 1;
+            foreach (int start in bodies)
+            {
+                starts++;
+                for (int i = 0; i < n; i++) seen[i] = float.NegativeInfinity;
+                int at = start;
+                float t = 0f;
+                seen[at] = t;
+                var last = new System.Collections.Generic.Dictionary<int, int> { [at] = 0 };
+                var visited = new System.Collections.Generic.HashSet<int> { at };
+                int steps = 0, rounds = 0;
+                for (; steps < 8 * bodies.Count * bodies.Count && rounds < 2; steps++)
+                {
+                    int next = ShapeshifterTour.Next(lib, at, seen, queue, from, out _);
+                    if (next < 0) break;
+                    bool linked = System.Array.IndexOf(lib.Forms[at].Side, next) >= 0 || System.Array.IndexOf(lib.Forms[next].Side, at) >= 0;
+                    if (!linked) direct++;
+                    drifts++;
+                    at = next;
+                    t += 1f;
+                    seen[at] = t;
+                    if (last.TryGetValue(at, out int prev)) worstGap = Math.Max(worstGap, steps + 1 - prev);
+                    last[at] = steps + 1;
+                    visited.Add(at);
+                    if (visited.Count == bodies.Count) { rounds++; visited.Clear(); visited.Add(at); }
+                }
+                if (rounds < 2) missed++;
+            }
+        }
+        Bar("B15 a held count tours every body", missed == 0,
+            $"{starts} starts, {missed} missed a body in two rounds; {direct} of {drifts} drifts were direct changes ({islands} extra islands of same-count lines across the 20 counts); " +
+            $"most drifts between visits to one body {worstGap} (the largest count has {maxBodies} bodies)");
+    }
+
+    // B18. The recipes (ShapeshifterRecipes, as it ships; Garrett, 2026-12-13, items 5 and 12): every station of every
+    // colony is one crystal of one element and one domain; a swarm converges to the largest colony whose recipe it
+    // holds as a subset, and a colony splits only into what its members can make. Every case recipe_reference.json
+    // holds (written by unity_export.py from ladder/recipes.py) must come out the same: the colony, its count, the
+    // forms a split makes and what goes free.
+    static void Recipes(ShapeshifterLibrary lib, string tablePath, string referencePath)
+    {
+        var table = ShapeshifterRecipes.Parse(File.ReadAllBytes(tablePath), lib);
+        using var doc = JsonDocument.Parse(File.ReadAllText(referencePath));
+        var keys = doc.RootElement.GetProperty("colonies");
+        int keyBad = 0;
+        for (int i = 0; i < keys.GetArrayLength(); i++)
+            if (i >= lib.Colonies.Length || lib.Colonies[i].Key != keys[i].GetString()) keyBad++;
+        int cases = 0, bad = 0, made = 0;
+        string first = "";
+        var split = new System.Collections.Generic.List<(int colony, int crystals)>();
+        foreach (var c in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            cases++;
+            var have = new int[ShapeshifterRecipes.Tokens];
+            for (int t = 0; t < have.Length; t++) have[t] = c.GetProperty("have")[t].GetInt32();
+            table.Converge(have, out int ci, out int n);
+            var want = c.GetProperty("converge");
+            bool ok = ci == want[0].GetInt32() && (ci < 0 || n == want[1].GetInt32());
+            var members = (int[])have.Clone();
+            table.Split(members, split);
+            var ws = c.GetProperty("split");
+            ok &= split.Count == ws.GetArrayLength();
+            for (int k = 0; ok && k < split.Count; k++)
+                ok &= split[k].colony == ws[k][0].GetInt32() && split[k].crystals == ws[k][1].GetInt32();
+            for (int t = 0; ok && t < members.Length; t++) ok &= members[t] == c.GetProperty("left")[t].GetInt32();
+            made += split.Count;
+            if (!ok) { bad++; if (first.Length == 0) first = $"; first miss: case {cases}, game {(ci < 0 ? "-" : lib.Colonies[ci].Key)} {n}"; }
+        }
+        // every colony's own recipe at its top makes it (a form the roster names can be reached)
+        int unreachable = 0;
+        for (int ci = 0; ci < lib.Colonies.Length; ci++)
+        {
+            var col = lib.Colonies[ci];
+            table.Converge((int[])table.Recipe(ci, col.Hi).Clone(), out int got, out int n);
+            if (got != ci || n != col.Hi) unreachable++;
+        }
+        Bar("B18 recipes: converge, merge by subset, split", keyBad == 0 && bad == 0 && unreachable == 0 && cases > 0,
+            $"{cases} swarms, {made} forms made, {bad} answered unlike the lab{first}; {unreachable} of {lib.Colonies.Length} colonies not reached from their own recipe");
+
+        // B19. A colony a swarm merged into is born where the swarm met: its circle round the cell passes through there
+        // (angle 0), its frame is orthonormal and its plane is as level as the point allows.
+        float throughWorst = 0f, frameWorst = 0f;
+        var rng = new Random(20261213);
+        for (int k = 0; k < 200; k++)
+        {
+            float px = (float)(rng.NextDouble() * 2 - 1) * 900f, py = (float)(rng.NextDouble() * 2 - 1) * 900f, pz = (float)(rng.NextDouble() * 2 - 1) * 900f;
+            if (k == 0) { px = 0f; pz = 0f; py = 500f; }            // straight above the centre
+            var o = ShapeshifterOrbit.Through(10f, -20f, 30f, 10f + px, -20f + py, 30f + pz);
+            o.Place(0f, 0f, 0f, 0f, out float wx, out float wy, out float wz, out _, out _, out _, out _);
+            throughWorst = Math.Max(throughWorst, Math.Abs(wx - 10f - px) + Math.Abs(wy + 20f - py) + Math.Abs(wz - 30f - pz));
+            float uu = o.Ux * o.Ux + o.Uy * o.Uy + o.Uz * o.Uz, nn = o.Nx * o.Nx + o.Ny * o.Ny + o.Nz * o.Nz, vv = o.Vx * o.Vx + o.Vy * o.Vy + o.Vz * o.Vz;
+            float un = o.Ux * o.Nx + o.Uy * o.Ny + o.Uz * o.Nz, uv = o.Ux * o.Vx + o.Uy * o.Vy + o.Uz * o.Vz;
+            frameWorst = Math.Max(frameWorst, Math.Abs(uu - 1f) + Math.Abs(nn - 1f) + Math.Abs(vv - 1f) + Math.Abs(un) + Math.Abs(uv));
+        }
+        Bar("B19 a merged colony circles through where its swarm met", throughWorst < 0.05f && frameWorst < 1e-4f,
+            $"200 meeting points; the circle passes within {throughWorst:0.000} u of each, frames off by {frameWorst:0.000000}");
+    }
+}

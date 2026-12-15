@@ -147,7 +147,7 @@ applies to new abilities, new resources on the meter list, and anything that add
    **"Stateless" includes not WRITING your own serialized field for a while** — the shape that
    slips through is a temporary effect implemented as save-multiply-await-restore, because each
    step reads as correct in isolation and the asset is back to normal when it finishes.
-   `GrowSkimmerActionSO.ApplyMaxSizeDebuff` did this (`maxSize.Value = original * mul`, await,
+   `GrowSkimmerActionSO.ApplyMaxSizeDebuff` (deleted 2026-10-16) did this (`maxSize.Value = original * mul`, await,
    write it back) on an asset every Rhino shares, so two debuffed pilots race and the second
    restore stores the FIRST one's already-multiplied value as "original" — the effect then never
    fully lifts. `_isMaxSizeDebuffed` was an early-out on the SO, which guards one caller and is
@@ -397,7 +397,7 @@ applies to new abilities, new resources on the meter list, and anything that add
     upgrade description. Per-vessel reality differs: the Dolphin carries the slow and an energy
     halving, its boost effect is a `retainedFraction` halving that deliberately **skips its
     correction while drifting** (i.e. exactly inside a drift-gated ward's window), and the input
-    mute (`SparrowDebuffByRhinoDangerPrismEffectSO`) — which this rule once said was wired into
+    mute (`SparrowDebuffByRhinoDangerPrismEffectSO`, deleted 2026-10-17) — which this rule once said was wired into
     no container, when the Sparrow's and Grizzly's both carried it — is **deleted** (2026-10-17;
     the Grizzly's container held only the mute and had no danger burn at all). Resolve every guid in the vessel's `VesselImpactorDataContainerSO` /
     `SkimmerImpactorDataContainerSO` and read the effects you are about to make claims about —
@@ -1027,8 +1027,11 @@ applies to new abilities, new resources on the meter list, and anything that add
     0 -> 10 on a 1.2-petal bite moves it by about one petal and there is nothing in between to tune. Three hulls were
     re-cut on `cece/cool-dijkstra-4puf92` and they are the pattern: the take goes flat (its priced value), and the
     element moves something continuous the pilot plays with - the Manta's shared FUSE length at each reset
-    (`MantaStingConfigSO.fuseScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
+    (`MantaStingConfigSO.fuseScale`; moved to TIME 2026-12-11, a duration being Time's verb, and the Manta's Charge
+    now sizes every bloom, `blastScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
     jousts), the Scarab's shove COOLDOWN (`ScarabCavitationBlast.cooldownScale`, snapshotted when it fires). Read it
+    (`MantaStingConfigSO.fuseScale`), the Squirrel's minimum JOUST SPEED (`JoustSpeedConfigSO`, vessel and lifeform
+    jousts), the Scarab's shove COOLDOWN (`ScarabCavitationBlast.cooldownScale`, snapshotted when it fires; moved to TIME on 2026-12-11 as a tempo leak, Charge now widens the plate, `plateRadiusScale`). Read it
     at the REPLICATED level wherever more than one machine decides the outcome (a joust, a blast every peer fires)
     and at the live level where only one does (the Manta's fuse runs on the bomb's simulating machine only). Still
     coupled when this was written, and each the owner's call: the Swordfish's sword steal, the Thresher's ball hit,
@@ -1396,9 +1399,9 @@ objects no-ops off the server (`Docs/claude/MULTIPLAYER_AND_SOCIAL.md`).
   pathfinder, an AI's lead, an aim-assist line). `VesselTransformer` turns a COMMAND (`CommandedRotation`)
   that the visible hull slerps after at `RotationFollowRate` (1.5 /s, a 0.67 s lag), and eases `speed` to
   `CurrentThrottleTarget` at the same rate. A body that turns at the stick's rate at once is 15–73 u off the
-  real path within 3 s of starting a held turn (measured 2026-10-13, `StoatDipoleMath.HullResponse` fixed it
+  real path within 3 s of starting a held turn (measured 2026-10-13, `StoatDipoleMath.HullResponse`, since deleted, fixed it
   to within 2 u). Seed the predictor from `CommandedRotation`, the follow rate and the throttle target, and
-  pin it with a test against a frame-stepped model of the transformer (`StoatDipoleTests` has one).
+  pin it with a test against a frame-stepped model of the transformer (the deleted `StoatDipoleTests` had one until 2026-11-21; no test replaces it yet).
 
 ### 4.ac2 An ability that takes prisms: `IsEnvironmentOwned` is NOT "a mode's track" (the Jacks' net, 2026-10-25)
 

@@ -1034,36 +1034,7 @@ namespace CosmicShore.Core
         /// (<see cref="GameDataSO.AIDifficultyFor"/>); a GUEST reads the level the server replicated on each
         /// pilot (<c>Player.NetAIDifficulty</c>, the coop pair ladder) and sends nothing when one has none.
         /// </summary>
-        string ResolveOpponentAiDifficulty()
-        {
-            bool authority = IsMatchAuthority();
-            var local = _gameData.LocalPlayer;
-            var players = _gameData.Players;
-            if (players == null)
-                return null;
-            var levels = new List<AIDifficulty>();
-            var stamped = new List<int>();
-            foreach (var player in players)
-            {
-                if (!UnityLiveness.Alive(player) || !player.IsInitializedAsAI)
-                    continue;
-                if (local != null && player.Domain == local.Domain)
-                    continue;
-                if (authority)
-                    levels.Add(_gameData.AIDifficultyFor(player));
-                else
-                    stamped.Add(player is Player networked ? networked.NetAIDifficulty.Value : 0);
-            }
-
-            return authority ? MatchStanding.AiDifficultyLabel(levels) : MatchStanding.StampedAiDifficultyLabel(stamped);
-        }
-
-        /// <summary>True on the host or server, and in a game with no network session at all.</summary>
-        static bool IsMatchAuthority()
-        {
-            var nm = NetworkManager.Singleton;
-            return nm == null || !nm.IsListening || nm.IsServer;
-        }
+        string ResolveOpponentAiDifficulty() => OpponentAiLevel.Label(_gameData);
 
         // ── match_abandoned ──
 

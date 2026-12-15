@@ -94,6 +94,9 @@ namespace CosmicShore.Gameplay
             }
 
             init.RequestSwap(target);
+            // The toy's verb: flight in a hull picked here counts toward offering its Time game when the flight ends
+            // (the Vessel Changer's crossing, ToyCrossingRules / ToyCrossingOffer).
+            ToyCrossingRules.NotePicked(target);
             RestoreControlAfterSwap(this.GetCancellationTokenOnDestroy()).Forget();
 
             // The cloud record's "last hull the player deliberately picked". This moved here from

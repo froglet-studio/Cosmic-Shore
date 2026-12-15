@@ -25,6 +25,7 @@ DONOR = bgc.DONOR
 DONOR_CELLS = bgc.DONOR_CELLS
 cell_list = bgc.cell_list
 spawn_block = bgc.spawn_block
+RAMPAGE_RING_FLOORS = bgc.RAMPAGE_RING_FLOORS
 clone_or_stand_down = bgc.clone_or_stand_down
 
 HONEYGUIDE_ID = lib.VESSEL_CLASS_ID["Honeyguide"]

@@ -44,6 +44,13 @@ namespace CosmicShore.Core
         /// than reading emptiness as "unknown".
         /// </summary>
         public List<Domains> AIDomains;
+        /// <summary>
+        /// Parallel to <see cref="AIDomains"/>: whether the host placed that bot BY HAND (Add AI, a moved seat). A
+        /// bot that was not is a default seat - the card's minimum filling itself - and is restored as one, so it
+        /// is re-derived from where the humans stand when the card opens again rather than replayed where it stood
+        /// last time. Null on every record saved before 2026-12-12: all its bots restore as default seats.
+        /// </summary>
+        public List<bool> AIPlacedByHand;
 
         /// <summary>
         /// How well the AI flies, as the host launched it. 0 = never written (every record saved
@@ -77,12 +84,14 @@ namespace CosmicShore.Core
         public readonly LaunchPreference WithHostTerms(int intensity, int domainCount,
                                                        IList<Domains> aiDomains,
                                                        AIDifficulty aiDifficulty,
-                                                       Domains domain, VesselClassType vessel)
+                                                       Domains domain, VesselClassType vessel,
+                                                       IList<bool> aiPlacedByHand = null)
         {
             var next = WithPilotChoice(domain, vessel);
             next.Intensity    = intensity;
             next.DomainCount  = domainCount;
             next.AIDomains    = aiDomains != null ? new List<Domains>(aiDomains) : new List<Domains>();
+            next.AIPlacedByHand = aiPlacedByHand != null ? new List<bool>(aiPlacedByHand) : new List<bool>();
             next.AIDifficulty = aiDifficulty;
             next.HasHostTerms = true;
             return next;
@@ -93,6 +102,7 @@ namespace CosmicShore.Core
         {
             var next = this;
             next.AIDomains      = AIDomains != null ? new List<Domains>(AIDomains) : new List<Domains>();
+            next.AIPlacedByHand = AIPlacedByHand != null ? new List<bool>(AIPlacedByHand) : null;
             next.Domain         = domain;
             next.Vessel         = vessel;
             next.HasPilotChoice = true;
@@ -126,17 +136,29 @@ namespace CosmicShore.Core
         /// their saved order, cut to the seats the card still has free above the humans present.
         /// A party that grew since the last launch simply gets fewer of its bots back.
         /// </summary>
-        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, int freeSeats)
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, int freeSeats) =>
+            ResolveAiPlacements(saved, null, freeSeats, out _);
+
+        /// <summary>
+        /// <see cref="ResolveAiPlacements(IList{Domains}, int)"/> with each kept bot's by-hand flag carried beside it
+        /// (<paramref name="savedPlacedByHand"/> is read in step with <paramref name="saved"/>; a missing flag, as on
+        /// a record saved before the flags existed, restores the bot as a default seat).
+        /// </summary>
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, IList<bool> savedPlacedByHand,
+                                                        int freeSeats, out List<bool> placedByHand)
         {
             var result = new List<Domains>();
+            placedByHand = new List<bool>();
             if (saved == null || freeSeats <= 0) return result;
 
-            foreach (var d in saved)
+            for (int i = 0; i < saved.Count; i++)
             {
+                var d = saved[i];
                 if (result.Count >= freeSeats) break;
                 if (d == Domains.Blue) continue;
                 if (Array.IndexOf(GameDataSOActiveDomains, d) < 0) continue;
                 result.Add(d);
+                placedByHand.Add(savedPlacedByHand != null && i < savedPlacedByHand.Count && savedPlacedByHand[i]);
             }
             return result;
         }

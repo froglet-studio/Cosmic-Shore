@@ -8,8 +8,9 @@ THE GEOMETRY IS THE ARTIFACT'S OWN. `ark_round_geometry.js` is the artifact's ge
 spec runs it through node and turns what it draws into the model: every surface polygon becomes the mesh (in the four
 slots), every prism block becomes a SOCKET in the rig table (the game lays a live prism of that tier there), and every
 part the artifact turns becomes a bone the game turns. Nothing is re-modelled by hand, so the game shows the shape the
-team looked at. The one difference is PRISM_CELL: the game paves the hull with fewer, longer blocks (~580 sockets, not
-the page's 1,985), because every hull prism is a live prism the Ark re-files every frame (ArkReverse carried 108).
+team looked at. The one difference is the prism layout: the game paves the hull with fewer blocks (724 sockets, not the
+page's 1,846), because every hull prism is a live prism the Ark re-files every frame (ArkReverse carried 108). Since
+2026-12-07 that is LAYOUT "broken" (Broken rows, Shombith's pick): smaller cells, uneven heights, more gaps.
 
 THE SHIP (the artifact's frame: x the nose axis, y up; the round Ark is radially symmetric about x):
   the mouth (bow)   a solid back wall, a stack of four decks paved with prisms, a glass dome at the nose, two ring gates
@@ -52,7 +53,8 @@ MESH_NODE = "mesh"
 SLOTS = ("Domain", "Body", "Window", "Engine")
 
 NOSE_TO_JETS = 196.0      # as ArkReverse: half a standard nucleus radius (the voyages' framing was tuned to it)
-PRISM_CELL = 2.2          # the game's paving: 1 reproduces the artifact's 1,985 blocks exactly; 2.2 lays ~580
+PRISM_CELL = 1.7          # the game's paving: 1 reproduces the artifact exactly; 1.7 with LAYOUT lays 724
+LAYOUT = "broken"         # ark_round_geometry.js LAYOUTS: Broken rows (Shombith, 2026-12-07; was the page's rows at 2.2, 625)
 PITCH, YAW = 6.0, 6.0     # how far a bell vectors in a full take, degrees (6 keeps every bell clear of its neighbours)
 
 # The artifact's surfaces -> the model's four slots. The page draws hull, panel, metal and dark as four shades of black
@@ -67,10 +69,10 @@ OCTA_BLOCK = 0.7          # a stern danger spike (an octahedron on the page) is 
 SLOT_SIDE = ("Port", "Starboard", "Top")   # hangar.slot / hangar.exit index = the formation slot (ArkFormation.Slot)
 
 
-def geometry(pc=PRISM_CELL):
+def geometry(pc=PRISM_CELL, layout=LAYOUT):
     """Run the artifact's geometry through node: the polygons, prisms, turning parts and constants (the artifact frame)."""
     js = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ark_round_geometry.js")
-    out = subprocess.run(["node", js, repr(pc)], capture_output=True, check=True, text=True).stdout
+    out = subprocess.run(["node", js, repr(pc)] + ([layout] if layout else []), capture_output=True, check=True, text=True).stdout
     return json.loads(out)
 
 

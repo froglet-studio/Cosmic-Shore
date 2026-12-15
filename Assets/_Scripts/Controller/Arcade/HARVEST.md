@@ -168,6 +168,12 @@ lab says a reaper's rate falls 10 to 25 % from I1 to I4, so one target for all f
    If a pilot who ignores the bank and just flies through sheaves keeps up, the Space card is not the game.
 2. **The opening.** A pilot who misses the "press A" hint scores chain cuts only.
 
+> **2026-12-11, the Thresher's element re-cut (canon `finding:strike-in-space`):** the largest blast the bank can buy
+> (x4 -> x8) now scales with **Charge**, and Space lets the slack chain out further (x1 -> x1.4 on `maxLen`). The
+> numbers above still hold at rest and at level 10, but the ladder's Space levers (I2's Space 5 start, I3's team Space
+> crystals, the comeback's levels) now buy chain reach and Breaker, not a bigger blast. Whether Harvest should hand out
+> Charge for the blast instead is the game owner's call (approvals heads-up to Shombith).
+
 ## AI: the reaper (plan step `space-arcade`)
 
 `HarvestReaper` steers every AI Thresher with `AIPilot.SetExternalTargetProvider`. It presses **one** input of the

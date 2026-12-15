@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-the-hub-s-caption-now-names-the-pilots-n-bb704c",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T10:30:52+00:00",
+  "area": "Maelstrom between-games hub",
+  "summary": "The hub's caption now names the pilots not yet ready (\"Waiting on: <names>\", authored field hubWaitingOn, filled with TemplateText.Fill from the replicated ready flags) while at least one pilot is ready and one is not. No timer comes back; your 2026-12-02 no-timer call stands.",
+  "why": "Atlas round.party hole: since 3b0821297 a pilot who never readies holds the party and nobody can see who; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-maelstrom-ready",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Maelstrom/MaelstromSceneView.cs"
+  ]
+}
