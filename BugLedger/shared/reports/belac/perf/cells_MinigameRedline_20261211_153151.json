@@ -1,10 +1,10 @@
 {
-    "scene": "MinigameGrizzlyTime",
-    "timestamp": "2026-12-01 16:00:45",
+    "scene": "MinigameRedline",
+    "timestamp": "2026-12-11 15:31:51",
     "label": "",
-    "secondsSinceSceneLoad": 107.4776611328125,
+    "secondsSinceSceneLoad": 108.63790130615235,
     "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 46,
+    "faunaObjectsInScene": 0,
     "cells": [
         {
             "id": 0,
@@ -14,13 +14,13 @@
             "configChoice": "Random",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
-            "postInitialized": true,
+            "postInitialized": false,
             "postInitDeferred": false,
-            "activeSpawner": "RandomLifeSpawner",
+            "activeSpawner": "",
             "phase": "Frenzy",
-            "liveVolume": 821702.4375,
-            "liveEnvironmentVolume": 821378.0625,
-            "livePrismCount": 1173,
+            "liveVolume": 1260796.5,
+            "liveEnvironmentVolume": 1260796.5,
+            "livePrismCount": 21988,
             "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -33,7 +33,7 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Ruby",
+            "controllingDomain": "Jade",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
@@ -65,6 +65,7 @@
         }
     ],
     "notes": [
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet.",
         "Cell 0: planting is OFF because the phase is Frenzy."
     ]
 }

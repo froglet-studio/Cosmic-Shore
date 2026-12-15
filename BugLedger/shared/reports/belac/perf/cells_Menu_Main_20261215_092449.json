@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-14 15:46:31",
+    "timestamp": "2026-12-15 09:24:49",
     "label": "",
-    "secondsSinceSceneLoad": 257.1446533203125,
-    "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 14,
+    "secondsSinceSceneLoad": 77.38725280761719,
+    "floraObjectsInScene": 20,
+    "faunaObjectsInScene": 13,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1607894.75,
-            "liveEnvironmentVolume": 1578242.625,
-            "livePrismCount": 10307,
+            "liveVolume": 1945484.125,
+            "liveEnvironmentVolume": 1921681.75,
+            "livePrismCount": 6268,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
-            "faunaLiveTotal": 14,
+            "floraLiveTotal": 20,
+            "faunaLiveTotal": 13,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 4,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -95,10 +95,10 @@
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 8,
+                    "live": 7,
                     "initialBatch": 4,
                     "cap": 8,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },

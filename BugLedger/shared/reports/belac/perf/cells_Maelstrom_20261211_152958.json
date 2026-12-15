@@ -1,10 +1,10 @@
 {
-    "scene": "MinigameLanternRun",
-    "timestamp": "2026-12-01 16:04:44",
+    "scene": "Maelstrom",
+    "timestamp": "2026-12-11 15:29:58",
     "label": "",
-    "secondsSinceSceneLoad": 107.75369262695313,
+    "secondsSinceSceneLoad": 12.87843132019043,
     "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 85,
+    "faunaObjectsInScene": 16,
     "cells": [
         {
             "id": 0,
@@ -14,14 +14,14 @@
             "configChoice": "Random",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
-            "postInitialized": true,
+            "postInitialized": false,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 1477614.0,
-            "liveEnvironmentVolume": 1476915.375,
-            "livePrismCount": 1657,
-            "floraPlantingEnabled": false,
+            "phase": "Calm",
+            "liveVolume": 3604.772705078125,
+            "liveEnvironmentVolume": 3423.659423828125,
+            "livePrismCount": 722,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 128000.0,
@@ -38,23 +38,23 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 0,
-            "faunaLiveTotal": 40,
+            "faunaLiveTotal": 16,
             "flora": [],
             "fauna": [
                 {
                     "config": "Skim Race Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 40,
+                    "live": 12,
                     "initialBatch": 12,
                     "cap": 40,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Skim Race Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 0,
+                    "live": 4,
                     "initialBatch": 4,
                     "cap": 16,
                     "atCap": false,
@@ -65,6 +65,6 @@
         }
     ],
     "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
     ]
 }
