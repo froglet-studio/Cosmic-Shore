@@ -5278,6 +5278,18 @@
       2,
       12
      ]
+    },
+    "Omni": {
+     "ability": "Resupply",
+     "does": "Flying into an omni crystal fills your energy tank and your bomb rack to the top, so a rush and a full pair of bombs are ready at once.",
+     "trigger": "Pick up an omni crystal",
+     "scales": "",
+     "source": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset",
+     "arch": "omni",
+     "t": [
+      10,
+      60
+     ]
     }
    },
    "board": {
@@ -5287,7 +5299,9 @@
     "Space": "b b ."
    },
    "missing": "",
-   "arenas": [],
+   "arenas": [
+    "Brood Rush"
+   ],
    "games": {
     "Time": [
      "Grizzly Time"
@@ -5537,7 +5551,23 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md",
+   "reworks": [
+    {
+     "id": "rw-grizzly-063223",
+     "title": "Space 5: Cluster Bomb replaces the retired cannon's Safe Detonation",
+     "stage": "proposed",
+     "why": "The Space level-5 upgrade (Safe Detonation, friendly fire off) is still gated on the retired charged cannon (GrizzlyChargedShotActionExecutor), and the trigger bombs already spare your own domain, so reaching Space 5 does nothing today. Space is the bombs' reach, so its upgrade should carry the blast further. Found 2026-12-15 while completing the Grizzly's matrix.",
+     "by": "Claude",
+     "at": "2026-12-15",
+     "changes": {
+      "Space": {
+       "upgrade": "Cluster Bomb",
+       "upgradeDoes": "When a bomb blows, three bomblets fly on along its path and blow a beat later, carrying the blast further down the line."
+      }
+     }
+    }
+   ]
   },
   "Honeyguide": {
    "label": "Honeyguide",

@@ -172,6 +172,12 @@
    "trigger": "Tap",
    "scales": "More Time refills a spent rush faster and refills your energy faster while dug in.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
+  },
+  "Omni": {
+   "ability": "refills its energy and its bombs",
+   "does": "Flying into an omni crystal fills your energy tank and your bomb rack to the top, so a rush and a full pair of bombs are ready at once.",
+   "trigger": "Pick up an omni crystal",
+   "source": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset"
   }
  },
  "Honeyguide": {
