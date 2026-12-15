@@ -8,6 +8,57 @@
 it reached bleeding-edge) should aim and orbit on a rail. Garrett flew bleeding-edge on 2026-12-11/12 and reported the
 controls "did not work well". The lab ports the shipped rail model line for line and sets four alternatives beside it.
 
+## Round 6 (2026-12-15, branch `claude/urchin-controls-lab`)
+
+Garrett: keep "same as flying", but try versions where RT/LT drive you the way the Urchin LOOKS, not along the
+prisms' z: the stick alone never rolls you round the trail; you move forward or back and where you look sets the
+pitch of the helix round a 1D prismscape. The lit faces show that helix, and the predicted path is measured against
+the ridden path with a fixed input.
+
+**Versions** (Controls tab cards; `railDrive` 0-4; tuning on the Look drive tab):
+
+| # | Version | How the trigger moves you on a rail |
+|---|---|---|
+| 0 | Along the rail (round 5, the game today) | along the rail; the stick carves and the roll alignment rolls you |
+| 1 | Look drive | along your nose projected onto the rail's surface, at full ride speed |
+| 2 | Look drive, spin limit | as 1, but winding is capped at `driveSpin` (1.5 turns/s); a steeper look slows you instead |
+| 3 | Grind + wind | along the rail at full speed; the look adds a wind round it of up to `driveWind` (40 u/s) |
+| 4 | Look drive with momentum | as 2, but the motion round the rail chases the target at `driveInertia` (4/s) |
+
+The hull rolls so its up stays the rail's radial (`driveUpRate`), so the look across the rail is a yaw, as in flight.
+
+**Helix on the straight rail at full speed (225 u/s target):**
+
+| Version | 20 deg look | 60 deg look | stick held right |
+|---|---|---|---|
+| 1 | 4.1 turns/s, 225 u/s | 10.3 turns/s | 14 deg, 2.8 turns/s |
+| 2 | 1.5 turns/s, 83 u/s | 1.5 turns/s, 33 u/s | 14 deg, 1.3 turns/s, 139 u/s |
+| 3 | 3-7 deg, 0.5-1.5 turns/s, about 225 u/s | | |
+| 4 | like 2 | | 10 deg, 1.1 turns/s, 161 u/s |
+
+**Prediction vs ride (Prediction tab; `__lab.predictionTest()`):** 5 fixed inputs (RT looking 20 and 60 deg across,
+RT with the stick held right, RT with the stick held up, LT looking 30 deg across) on a straight rail, an arc and the
+helix rail, 1.5 s each. Worst gap between the predicted and ridden path, and the worst agreement of lit faces:
+
+| Version | ride's step | uneven frames | game's 1/30 ghost | faces (ride's step) | faces (1/30 ghost) |
+|---|---|---|---|---|---|
+| 0 | 0.000 | 0.119 | 0.469 | 1.00 | 0.97 |
+| 1 | 0.000 | 0.930 | 1.778 | 1.00 | 0.79 |
+| 2 | 0.000 | 0.309 | 1.778 | 1.00 | 0.79 |
+| 3 | 0.000 | 0.158 | 0.207 | 1.00 | 0.97 |
+| 4 | 0.000 | 0.474 | 2.591 | 1.00 | 0.80 |
+
+"Test my input" (Prediction tab) arms a live test: ride a rail, squeeze a trigger past half, and your input is frozen
+for 1.5 s; the predicted path (amber) and the ridden one (white) are drawn and the gap reported.
+
+**For the game:** the game's ghost (`GunVesselTransformer.PathLight`, PR 2926) steps at 1/30 s. That is fine along
+the rail (0.47 u) but costs up to 2.6 u and 20% of lit faces with a look drive, so a look drive needs the ghost at
+1/60 or with substeps. The lab cannot run Unity: once a version is picked, the in-game check is an edit/play-mode test
+that rides the same fixed inputs in `GunVesselTransformer` and compares against `TickPathLight`'s points.
+
+**Decisions for Garrett:** which version (or none); the spin cap and wind values; whether the game's ghost moves to
+1/60 when the look drive goes in.
+
 ## Round 5 (2026-12-14, branch `claude/urchin-controls-lab`)
 
 Garrett, after PR 2925 put the roll alignment in the game: "if this is working well you should be able to predict a

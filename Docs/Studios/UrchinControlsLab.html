@@ -133,7 +133,7 @@
   // Prefab = Assets/_Prefabs/Spacevessels/Urchin.prefab. GVT = GunVesselTransformer.
   // Keys with no game field are marked "lab" and are proposals or lab-only conveniences.
   // =====================================================================================
-  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 5, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
+  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 6, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
   const SHIPPED = {
     scheme: 0,               // lab: which rail scheme (0 = the shipped one-thumb sphere, GVT.RailAim)
     railRollRate: 120,       // prefab GVT.railRollRate (deg/s round the rail at full stick)
@@ -243,6 +243,14 @@
     litFade: 0.65,           // path light: how much dimmer the far end is than the near end (0 = even)
     litLine: 0,              // path light: 1 = also draw the predicted path as a line (for tuning)
     litFly: 0,               // path light: 1 = also while flying (the path shows where you would latch on); 0 = only while riding a prismscape
+    // ---- round 6 (Garrett 2026-12-15): "the forward and backward triggers are not simply aligned to the z of the prisms but
+    // direction the urchin is looking ... the direction they are looking determines the pitch of their trajectories helix".
+    railDrive: 0,            // rail: 0 = the triggers run you along the rail (round 5, the game); 1-4 = they drive you the way you look, over the rail's surface (DRIVES)
+    driveSpin: 1.5,          // look drive 2-4: the most turns round the rail per second; looking further across slows you instead of spinning you faster (rev/s)
+    driveWind: 40,           // look drive 3: your speed ROUND the rail at full sideways look (u/s); ALONG it you keep the full grind
+    driveInertia: 4,         // look drive 4: 1/s your velocity over the rail's surface chases the way you look (lower = more momentum)
+    driveUpRate: 8,          // look drive: 1/s your up settles onto the rail's surface normal, rolling about your own nose, so stick left/right turns your heading ON the rail
+    ghostStep: 0,            // path light: the ghost ride's time step. 0 = the ride's own (1/60); 1 = the game's pathLightStep (1/30)
   };
   // Round 2 opens on Garrett's pick ("Same as flying", decision log) with the proposed assists switched on.
   const ROUND2 = { scheme: 4, curveCarry: 1, edgeMode: 1, cornerRound: 1 };
@@ -255,6 +263,22 @@
   // Round 5 (Garrett 2026-12-14): the game's roll alignment (PR 2925) on rails and in volumes, and the path light (proposal).
   const ROUND5 = Object.assign({}, ROUND4, { rollAlign: 6, volRollAlign: 4, litOn: 1 });
   const R5KEYS = ['rollAlign', 'volRollAlign', 'litOn'];
+  // Round 6 (Garrett 2026-12-15): the triggers drive you the way you look, so the look sets the helix round a rail. Opens on
+  // version 2 (spin limit); the path light looks further ahead so the whole helix shows.
+  const ROUND6 = Object.assign({}, ROUND5, { railDrive: 2, litSecs: 2.5, litDist: 400 });
+  const R6KEYS = ['railDrive', 'litSecs', 'litDist'];
+  const DRIVES = [
+    { id: 0, name: 'Along the rail (round 5)', short: 'Along rail',
+      what: 'The game today (PR 2907 + 2925): RT runs you along the rail whichever way you look, LT back. Rolling round the rail comes from the carve and the roll alignment.' },
+    { id: 1, name: '1. Look drive', short: 'Look drive',
+      what: 'RT drives you the way you look, at the full grind speed, over the rail\'s surface: the part of your look along the rail carries you along it, the part round it carries you round it. Your heading on the rail IS the helix\'s pitch. Honest and extreme: at 225 u/s on a 3 u pipe even 10 degrees across is about 2 turns a second.' },
+    { id: 2, name: '2. Look drive, spin limit', short: 'Spin limit',
+      what: 'Version 1, but round the rail you turn at most Spin limit (1.5 turns/s). Look further across and the WHOLE speed drops so you still go exactly where you look: steep helixes are slow, shallow ones fast. Looking straight along the rail is the full grind.' },
+    { id: 3, name: '3. Grind + wind', short: 'Grind + wind',
+      what: 'Along the rail you always keep the full grind (rails are fast); the look only adds a slow wind round it (Wind speed at full sideways look, under the spin limit). The look sets the helix monotonically but gently: at 225 u/s the steepest helix is about 10 degrees.' },
+    { id: 4, name: '4. Look drive with momentum', short: 'Momentum',
+      what: 'Version 2\'s target, with weight: your velocity over the rail\'s surface chases the way you look (Momentum 1/s), so changing heading carves smoothly from one helix into another and a fast wind keeps winding for a moment after you look away.' },
+  ];
   const CAM_K = 2.4;          // the lab hull is 2.4x the game's ball, so every camera distance is scaled by this
 
   const SCHEMES = [
@@ -362,6 +386,12 @@
     ['Rail 1D', 'rollAlign', 0, 20, 0.5, 'Roll square to the rail (1/s)', 'Round 5, in the game since PR 2925 (GVT.railRollAlignRate 6). One thumb has no roll, so the rail rolls you: about your own nose (your aim never moves) until your up is square to the rail. Looking straight along the rail there is nothing to roll. Pitch straight off it and it rolls the way it last rolled, so holding the pitch walks you on round the rail. 0 = off.'],
     ['Rail 1D', 'rollAlignFull', 1, 90, 1, 'Roll at full rate past (deg)', 'GVT.railRollAlignFullAt 20 (and PrismscapeCurrent.rollAlignFullAt): the roll eases in until the nose is this far off the line.'],
     ['Volume 3D', 'volRollAlign', 0, 20, 0.5, 'Roll square to the strut (1/s)', 'Round 5, in the game since PR 2925 (PrismscapeCurrent.rollAlignRate 4): the rail\'s roll, against the line the network is guiding you along, as strong as the guidance. 0 = off.'],
+    ['Look drive', 'railDrive', 0, 4, 1, 'Version: 0 along rail, 1-4 look drive', 'Garrett, round 6: "the forward and backward triggers are not simply aligned to the z of the prisms but direction the urchin is looking". 0 = round 5 (the game). 1 look drive, 2 with a spin limit, 3 grind + wind, 4 with momentum (the Look drive tab of the Controls panel describes each). Same as flying only.'],
+    ['Look drive', 'driveSpin', 0.25, 4, 0.25, 'Spin limit (turns/s)', 'Versions 2-4: the most turns round the rail per second. Version 2 and 4 slow the whole ride to stay under it (you still go exactly where you look); version 3 caps the wind.'],
+    ['Look drive', 'driveWind', 5, 150, 5, 'Wind speed (u/s)', 'Version 3: your speed round the rail at full sideways look. Along it you keep the full grind, so the steepest helix is atan(wind / grind): 10 deg at 40 / 225.'],
+    ['Look drive', 'driveInertia', 0.5, 20, 0.5, 'Momentum (1/s)', 'Version 4: how fast your velocity over the rail\'s surface turns to the way you look. Lower = heavier, longer carves between helixes.'],
+    ['Look drive', 'driveUpRate', 0, 20, 0.5, 'Up onto the surface (1/s)', 'Look drive: your up settles onto the rail\'s surface normal by rolling about your own nose (the half-pipe\'s rule), so stick left/right turns your heading ON the rail, which is the helix\'s pitch. 0 = never (your up stays where flight left it).'],
+    ['Path light', 'ghostStep', 0, 1, 1, 'Ghost step: 0 ride, 1 game', 'The path\'s ghost ride steps at the ride\'s own 1/60 s (0, the lab before round 6) or at the game\'s pathLightStep 1/30 s (1). The Prediction tab measures what the coarser step costs.'],
     ['Path light', 'litOn', 0, 1, 1, 'Path light: 0 off, 1 on', 'Garrett, round 5: "predict a path along the faces of the prisms further ahead ... and light up those prisms. then as players control the urchin they will see different faces go lit and unlit based on the current trajectory". The lab runs your ride ahead with your stick and triggers held as they are, and every prism face the path runs over lights. Not in the game.'],
     ['Path light', 'litSecs', 0.2, 3, 0.1, 'Look ahead (s)', 'How far ahead the path is run, in seconds of your ride.'],
     ['Path light', 'litDist', 20, 400, 10, 'Look ahead at most (u)', 'And no further than this: at 225 u/s a second is 37 rail prisms.'],
@@ -376,10 +406,10 @@
   const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Path light', 'Rules', 'Proposals', 'Abilities'];
   SPEC.sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]));
 
-  const LS_KEY = 'lab:' + LAB.name + ':P5';     // round 5 stores every number under a new key, so it opens on the round 5 proposal
+  const LS_KEY = 'lab:' + LAB.name + ':P6';     // round 5 stores every number under a new key, so it opens on the round 5 proposal
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
-  const P = Object.assign({}, SHIPPED, ROUND5, lsGet(LS_KEY, {}));
+  const P = Object.assign({}, SHIPPED, ROUND6, lsGet(LS_KEY, {}));
   for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
   P.plantIndexRoll = 0;
 
@@ -681,9 +711,80 @@
     h.ride = null; h.lastLay = null;
   }
 
+  // ---- round 6: LOOK DRIVE (Garrett 2026-12-15). The triggers drive you the way you look, over the rail's surface: the part
+  // of your look along the rail carries you along it, the part round it carries you round it, so the way you look IS the
+  // pitch of the helix you wind round the rail. The stick only turns the nose, exactly as in flight; on its own it never
+  // moves you round the rail. Four versions (DRIVES). The path light runs this same step, so the lit faces are the helix.
+  function radialOf(v, axis) {
+    let r = perpTo(v, axis); if (len(r) > 1e-6) return norm(r);
+    r = perpTo([0, 1, 0], axis); if (len(r) < 1e-3) r = perpTo([1, 0, 0], axis); return norm(r);
+  }
+  function driveStep(w, dt, inp) {
+    const h = w.h, R = h.ride, rail = R.rail, mode = clamp(P.railDrive | 0, 1, 4);
+    const axis = sampleRail(rail, R.s).t;
+    const thr = throttleOf(inp);
+    R.grind += (thr - R.grind) * (1 - Math.exp(-P.trailInertiaRate * dt));
+
+    // the nose: flight's pitch and yaw; the rail carries your nose, up and place round it through its bends
+    let q = R.acc || h.q, r = R.r || upOf(q);
+    if (R.lastAxis) { const bend = qFromTo(R.lastAxis, axis); if (P.curveCarry > 0) q = qNorm(qMul(qSlerp([0, 0, 0, 1], bend, clamp(P.curveCarry, 0, 1)), q)); r = qRot(bend, r); }
+    R.lastAxis = axis;
+    r = radialOf(r, axis);
+    let F = fwdOf(q), U = upOf(q);
+    q = qNorm(qMul(qAxis(cross(F, U), inp.ly * P.pitchScaler * dt * D2R), q));
+    q = qNorm(qMul(qAxis(upOf(q), -inp.lx * P.yawScaler * dt * D2R), q));
+    // up onto the surface normal, rolling about the nose (the half-pipe's rule): stick left/right then turns your heading ON the rail
+    F = fwdOf(q);
+    if (P.driveUpRate > 0 && Math.abs(dot(F, r)) < 0.97) q = qSlerp(q, qLook(F, r), 1 - Math.exp(-P.driveUpRate * dt));
+
+    // the speed: the grind's, as along the rail (TrailFollower's chase); its direction: the way you look, on the surface
+    const terrain = rail.dom === 'rival' ? P.hostileSpeed : P.friendlySpeed, top = terrain * P.rideSpeedMul;
+    R.rideSpeed += (Math.abs(R.grind) * top - R.rideSpeed) * (1 - Math.exp(-P.speedTrackingRate * dt));
+    if (Math.abs(R.grind) > P.throttleDeadband) R.sg = R.grind > 0 ? 1 : -1;
+    const sg = R.sg || 1, V = R.rideSpeed, radius = Math.max(0.5, rideRadius(r, axis)), circ = cross(axis, r);
+    F = fwdOf(q);
+    let d = perpTo(F, r); const dl = len(d);
+    let a = 0, c = 0;
+    if (dl > 0.05) { d = mul(d, 1 / dl); a = dot(d, axis); c = dot(d, circ); }
+    const cap = P.driveSpin * 2 * Math.PI * radius;
+    let vA, vC;
+    if (mode === 3) {                                                            // grind + wind
+      if (Math.abs(a) > 0.15) R.axSign = a > 0 ? 1 : -1;
+      vA = sg * V * (R.axSign || (R.dir || 1));
+      vC = sg * P.driveWind * c * (top > 1 ? Math.min(1, V / top) : 0);
+      if (Math.abs(vC) > cap) vC = Math.sign(vC) * cap;
+    } else {                                                                     // the look's own direction
+      vA = sg * V * a; vC = sg * V * c;
+      if (mode >= 2 && Math.abs(vC) > cap) { const k = cap / Math.abs(vC); vA *= k; vC *= k; }
+    }
+    if (mode === 4 && R.vA != null) { const k = 1 - Math.exp(-P.driveInertia * dt); vA = R.vA + (vA - R.vA) * k; vC = R.vC + (vC - R.vC) * k; }
+    R.vA = vA; R.vC = vC;
+    R.helix = { pitch: Math.atan2(Math.abs(vC), Math.abs(vA)) * R2D, revs: Math.abs(vC) / (2 * Math.PI * radius), speed: Math.hypot(vA, vC) };
+
+    // move: along the rail by the axial part, round it by the rest; turning round the rail carries the hull with it
+    const ds = vA * dt, dphi = vC * dt / radius;
+    R.s += ds; w.railMeters += Math.hypot(ds, vC * dt); if (rail.own) w.ownMetres += Math.abs(ds);
+    if (Math.abs(ds) > 1e-9) R.dir = ds > 0 ? 1 : -1;
+    let launched = false;
+    if (!rail.loop && (R.s < 0 || R.s > rail.L)) { R.s = clamp(R.s, 0, rail.L); launched = true; }
+    if (rail.loop) R.s = ((R.s % rail.L) + rail.L) % rail.L;
+    if (dphi) { r = rollAbout(r, axis, dphi); q = qNorm(qMul(qAxis(axis, dphi), q)); }
+    R.acc = q;
+    const gap = qAngle(h.q, q), maxStep = P.noseCatchUp * dt;
+    h.q = gap <= maxStep || gap < 1e-4 ? q : qSlerp(h.q, q, maxStep / gap);
+
+    const sm = sampleRail(rail, R.s);
+    r = radialOf(r, sm.t);
+    R.off = mul(R.off, Math.exp(-P.railSettleRate * dt));
+    R.r = r; R.rad = r; R.radius = rideRadius(r, sm.t);
+    h.p = add(add(sm.p, mul(r, R.radius)), R.off);
+    if (launched) leaveRide(w, true, false);
+  }
+
   function rideStep(w, dt, inp) {
     const h = w.h, R = h.ride, rail = R.rail, S = SCHEMES[P.scheme | 0] || SCHEMES[0];
     if (!rail.scape && !w.rails.includes(rail)) { leaveRide(w, false, false); return; }
+    if (P.railDrive >= 1 && S.aim === 'free') { driveStep(w, dt, inp); return; }
     const axis = sampleRail(rail, R.s).t;                                      // index-order axis at the rider
     const thr = throttleOf(inp);
     R.grind += (thr - R.grind) * (1 - Math.exp(-P.trailInertiaRate * dt));
@@ -1447,7 +1548,7 @@
     if (v.pts) return v;                                                         // a rail: shared, never copied
     const o = {}; for (const k in v) o[k] = ghostCopy(v[k]); return o;
   }
-  const PATH_MAX = 48, PATH_DT = 1 / 30;
+  const PATH_MAX = 96, PATH_DT = 1 / 30;
   function pathAhead(w, out) {
     out.length = 0;
     const h0 = w.h, riding = !!(h0.ride || h0.surf || h0.vol);
@@ -1457,11 +1558,12 @@
     const inp = Object.assign({}, w.lastInp || {}, { A: false, B: false, X: false, Y: false, Adown: false, Bdown: false, Xdown: false, Ydown: false, Aup: false, Bup: false, Xup: false, Yup: false });
     let dist = 0, prev = h0.p;
     out.push(h0.p);
-    const steps = Math.min(PATH_MAX - 1, Math.ceil(P.litSecs / PATH_DT)), nsub = Math.max(1, Math.round(PATH_DT / DT));
+    const gdt = P.ghostStep >= 0.5 ? PATH_DT : DT;                              // round 6: the game's coarser step, to measure it
+    const steps = Math.min(PATH_MAX - 1, Math.ceil(P.litSecs / PATH_DT)), nsub = Math.max(1, Math.round(PATH_DT / gdt));
     for (let i = 0; i < steps; i++) {
       for (let k = 0; k < nsub; k++) {                                           // the ride's own time step, so the path is the ride
-        const h = g.h; g.t += DT;
-        if (h.surf) (h.surf.hp ? hpStep : surfStep)(g, DT, inp); else if (h.ride) rideStep(g, DT, inp); else if (h.vol) volStep(g, DT, inp); else flyStep(g, DT, inp);
+        const h = g.h; g.t += gdt;
+        if (h.surf) (h.surf.hp ? hpStep : surfStep)(g, gdt, inp); else if (h.ride) rideStep(g, gdt, inp); else if (h.vol) volStep(g, gdt, inp); else flyStep(g, gdt, inp);
       }
       dist += len(sub(g.h.p, prev)); prev = g.h.p; out.push(g.h.p);
       if (dist >= P.litDist) break;
@@ -1535,6 +1637,98 @@
       });
     }
     return out;
+  }
+
+  // =====================================================================================
+  // Round 6: does the light show the ride? Garrett: "you should be able to measure the difference between a predicted path
+  // and a unity tested path with a fixed input to confirm that the input and prediction are in agreement." Latch a rail,
+  // hold ONE input, take the path the light would show, then ride it with that same input held and measure how far apart
+  // the two are at the same moments, and whether they light the same faces. Three ways to run the ride: the lab's steady
+  // 1/60 frames, uneven frames (1/90 to 1/40 s, as a phone delivers them), and with the ghost at the game's 1/30 step.
+  // =====================================================================================
+  // Long enough that 1.5 s at the full grind either way stays on the rail (a launch would measure flight, not the ride).
+  const PRED_RAILS = [['Straight', 0], ['Arc', 1], ['Helix', 2]];
+  function predRails() {
+    return [makeRail(line([0, 0, 0], [1600, 0, 0]), { name: 'test straight' }), makeRail(arc([0, 0, 0], 200, 0, 300, 0), { name: 'test arc' }), staticRails()[3]];
+  }
+  const PRED_INPUTS = [
+    ['RT, looking 20 deg across', { rt: 1 }, 20], ['RT, looking 60 deg across', { rt: 1 }, 60],
+    ['RT, stick held right', { rt: 1, lx: 0.4 }, 0], ['RT, stick held up', { rt: 1, ly: 0.4 }, 0], ['LT, looking 30 deg across', { lt: 1 }, 30],
+  ];
+  const PRED_SECS = 1.5;
+  function axesOf(raw) { const yS = P.invertY >= 0.5 ? -1 : 1; return { lx: ease(raw.lx || 0), ly: yS * ease(raw.ly || 0), rx: 0, ry: 0, rt: clamp(raw.rt || 0, 0, 1), lt: clamp(raw.lt || 0, 0, 1) }; }
+  // Distances between a predicted path (one point per PATH_DT from t0) and the ride's own record [[t, p], ...].
+  function pathError(pred, rec, t0) {
+    let max = 0, sum = 0, n = 0, last = 0, j = 0;
+    for (let k = 1; k < pred.length; k++) {
+      const tk = t0 + k * PATH_DT;
+      while (j + 1 < rec.length && rec[j + 1][0] < tk) j++;
+      if (j + 1 >= rec.length) break;
+      const [ta, pa] = rec[j], [tb, pb] = rec[j + 1], f = tb > ta ? clamp((tk - ta) / (tb - ta), 0, 1) : 0;
+      const e = len(sub(lerp3(pa, pb, f), pred[k])); max = Math.max(max, e); sum += e; n++; last = e;
+    }
+    return { max, mean: n ? sum / n : 0, last, n };
+  }
+  // The faces of a rail's prisms each path lights; agreement = shared / either (1 = the same faces).
+  function litAgreement(rail, a, b) {
+    const box = (path) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const q of path) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], q[i]); hi[i] = Math.max(hi[i], q[i]); } return [lo, hi]; };
+    const [lo, hi] = box(a.concat(b)), pad = P.litAbove + 8;
+    let both = 0, either = 0;
+    for (let i = 0; i < rail.pts.length; i++) {
+      const p = rail.pts[i]; if (p.some((v, k) => v < lo[k] - pad || v > hi[k] + pad)) continue;
+      const t = rail.tan[i], fr = railFrame(t);
+      for (const fc of boxFaces(p, fr.x, fr.y, t, 1.5, 1.5, 3)) {
+        const la = faceLit(a, fc.C, fc.N, fc.t1, fc.e1, fc.t2, fc.e2) >= 0.5, lb = faceLit(b, fc.C, fc.N, fc.t1, fc.e1, fc.t2, fc.e2) >= 0.5;
+        if (la || lb) either++; if (la && lb) both++;
+      }
+    }
+    return either ? both / either : 1;
+  }
+  function predictionRun(ver, railIdx, raw, across, how) {
+    return withP({ scheme: 4, railDrive: ver, litOn: 1, litSecs: PRED_SECS, litDist: 4000, ghostStep: how === 'game' ? 1 : 0 }, () => {
+      const w = emptyWorld(7); w.rails = predRails();
+      const rail = w.rails[railIdx], sm = sampleRail(rail, rail.L / 2), up0 = railFrame(sm.t).y;
+      w.h = newHull(add(sm.p, mul(up0, 3.2)), sm.t); w.h.speed = 60; tryLatch(w, readInput(w, { rt: 1 }));
+      const R = w.h.ride; if (!R) return null;
+      // start already at the grind's speed, heading `across` degrees off the rail, up on the surface normal
+      const r = radialOf(R.r || up0, sm.t), q0 = qNorm(qMul(qAxis(r, -across * D2R), qLook(sm.t, r)));
+      w.h.q = q0; R.acc = q0; R.r = r; R.lastAxis = sm.t; R.off = [0, 0, 0]; R.vA = null;
+      const thr = throttleOf(axesOf(raw)), top = (rail.dom === 'rival' ? P.hostileSpeed : P.friendlySpeed) * P.rideSpeedMul;
+      R.grind = thr; R.rideSpeed = Math.abs(thr) * top; R.sg = thr >= 0 ? 1 : -1; R.dir = R.sg;
+      rideStep(w, 1e-4, axesOf(raw));                                              // settle the pose onto the surface
+      w.lastInp = axesOf(raw);
+      const pred = pathAhead(w, []), t0 = w.t, rec = [[t0, w.h.p.slice()]];
+      const rnd = mulberry32(railIdx * 97 + across * 13 + ver);
+      let pitch = 0, revs = 0, speedSum = 0, hn = 0;
+      while (w.t < t0 + PRED_SECS + 2 * PATH_DT) {
+        const dt = how === 'uneven' ? 1 / 90 + rnd() * (1 / 40 - 1 / 90) : DT;
+        simStep(w, dt, raw); rec.push([w.t, w.h.p.slice()]);
+        if (w.h.ride && w.h.ride.helix) { pitch += w.h.ride.helix.pitch; revs += w.h.ride.helix.revs; speedSum += w.h.ride.helix.speed; hn++; }
+      }
+      const real = []; for (let k = 0; k < pred.length; k++) { const tk = t0 + k * PATH_DT; let j = 0; while (j + 1 < rec.length && rec[j + 1][0] < tk) j++; const [ta, pa] = rec[j], [tb, pb] = rec[Math.min(j + 1, rec.length - 1)]; real.push(lerp3(pa, pb, tb > ta ? clamp((tk - ta) / (tb - ta), 0, 1) : 0)); }
+      const e = pathError(pred, rec, t0);
+      return { err: e, agree: litAgreement(rail, pred, real), pitch: hn ? pitch / hn : null, revs: hn ? revs / hn : null, speed: hn ? speedSum / hn : null, riding: !!w.h.ride };
+    });
+  }
+  function predictionTest() {
+    const rows = [];
+    for (const D of DRIVES) for (const [rname, ri] of PRED_RAILS) for (const [iname, raw, across] of PRED_INPUTS) {
+      const steady = predictionRun(D.id, ri, raw, across, 'steady');
+      if (!steady) { rows.push({ ver: D.id, rail: rname, input: iname, fail: 'no latch' }); continue; }
+      const uneven = predictionRun(D.id, ri, raw, across, 'uneven'), game = predictionRun(D.id, ri, raw, across, 'game');
+      rows.push({ ver: D.id, rail: rname, input: iname, steady: steady.err.max, uneven: uneven.err.max, game: game.err.max, gameLast: game.err.last,
+        agree: steady.agree, agreeGame: game.agree, pitch: steady.pitch, revs: steady.revs, speed: steady.speed });
+    }
+    return rows;
+  }
+  function predictionSummary(rows) {
+    return DRIVES.map((D) => {
+      const r = rows.filter((x) => x.ver === D.id && !x.fail), worst = (k) => Math.max(...r.map((x) => x[k]));
+      const flat = r.filter((x) => x.rail === 'Straight');
+      return { ver: D.id, name: D.short, steady: worst('steady'), uneven: worst('uneven'), game: worst('game'),
+        agree: Math.min(...r.map((x) => x.agree)), agreeGame: Math.min(...r.map((x) => x.agreeGame)),
+        helix: flat.map((x) => x.input + ': ' + (x.pitch == null ? 'n/a' : x.pitch.toFixed(0) + ' deg, ' + x.revs.toFixed(2) + ' turns/s, ' + x.speed.toFixed(0) + ' u/s')) };
+    });
   }
 
   // =====================================================================================
@@ -1923,7 +2117,7 @@
     withP({ scapeOwned: 0 }, () => { out.rival = rideTest(SC, SC.scapes.find((x) => x.id === 'quasicrystal')); });
     return out;
   }
-  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS, R5KEYS)) o[k] = SHIPPED[k]; return o; }
+  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS, R5KEYS, R6KEYS)) o[k] = SHIPPED[k]; return o; }
   // ---- Round 4: the game's camera (CustomCameraController with UrchinCameraSettingsSO, mode 0 = fixed camera) ----
   // Hard-attached: position = hull + rotation * followOffset, looking at the hull, up = the hull's up, no smoothing.
   // Riding keeps the same offset: GVT asks CameraManager.SetNormalizedCloseCameraDistance(1), whose body is commented out.
@@ -2081,7 +2275,7 @@
 
   // ---- three.js view ----
   const canvas = $('stage');
-  let R3 = null;
+  let R3 = null, liveTest = null;
   function initThree() {
     if (!window.THREE) { $('noGL').hidden = false; return null; }
     let renderer;
@@ -2156,7 +2350,18 @@
     const litPath = [], pathGeo = new THREE.BufferGeometry(), pathBuf = new Float32Array(PATH_MAX * 3);
     pathGeo.setAttribute('position', new THREE.BufferAttribute(pathBuf, 3));
     const pathLine = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ color: 0xff9a1f })); pathLine.frustumCulled = false; scene.add(pathLine);
+    const testGeo = [0, 1].map(() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PATH_MAX * 3), 3)); return g; });
+    const testLines = [new THREE.Line(testGeo[0], new THREE.LineBasicMaterial({ color: 0xffd27a })), new THREE.Line(testGeo[1], new THREE.LineBasicMaterial({ color: 0xffffff }))];
+    for (const l of testLines) { l.frustumCulled = false; l.visible = false; scene.add(l); }
+    function syncTestLines() {
+      const L = liveTest, on = L && L.state === 'done' && performance.now() < L.shownUntil;
+      [L && L.pred, L && L.real].forEach((pts, i) => {
+        testLines[i].visible = !!(on && pts && pts.length > 1);
+        if (testLines[i].visible) { const buf = testGeo[i].attributes.position; for (let k = 0; k < Math.min(pts.length, PATH_MAX); k++) buf.array.set(pts[k], k * 3); testGeo[i].setDrawRange(0, Math.min(pts.length, PATH_MAX)); buf.needsUpdate = true; }
+      });
+    }
     function syncPathLight() {
+      syncTestLines();
       pathAhead(W, litPath);
       const n = litPath.length;
       pathLine.visible = P.litLine >= 0.5 && n > 1;
@@ -2300,7 +2505,8 @@
     }
     const ref = W.events.length && W.events[W.events.length - 1].e === 'refused' && W.t - W.events[W.events.length - 1].t < 1.5 ? '   (' + W.events[W.events.length - 1].scape + ': 0D, refused)' : '';
     lines.push((R ? 'RIDING ' + (R.rail.name || R.rail.kind) + (R.rail.dom === 'rival' ? ' (rival)' : '') : W.t < h.phaseUntil ? 'PHASED (Roll)' : 'FLYING') + '   ' + (R ? R.rideSpeed : Math.abs(h.speed)).toFixed(0) + ' u/s' + (h.speed < -1 && !R ? ' reverse' : '') + ref);
-    if (R) lines.push('nose vs travel ' + angle(F, tr).toFixed(0) + ' deg   ' + (R.rideSpeed < 1 ? 'parked' : R.dir === R.facing ? 'going forward' : 'backing up') + (S.aim === 'abs' ? '   arc side ' + (R.chir > 0 ? 'right' : 'left') : ''));
+    if (R && R.helix && P.railDrive >= 1 && S.aim === 'free') lines.push('LOOK DRIVE ' + DRIVES[clamp(P.railDrive | 0, 1, 4)].short + '   helix ' + R.helix.pitch.toFixed(0) + ' deg   ' + R.helix.revs.toFixed(2) + ' turns/s   ' + R.helix.speed.toFixed(0) + ' u/s');
+    else if (R) lines.push('nose vs travel ' + angle(F, tr).toFixed(0) + ' deg   ' + (R.rideSpeed < 1 ? 'parked' : R.dir === R.facing ? 'going forward' : 'backing up') + (S.aim === 'abs' ? '   arc side ' + (R.chir > 0 ? 'right' : 'left') : ''));
     lines.push('Make Trail ' + (W.t - h.cdB >= P.makeTrailCooldown ? 'ready' : (P.makeTrailCooldown - (W.t - h.cdB)).toFixed(0) + ' s') + '   Snipe ' + (R ? 'live' : 'only on a rail'));
     if (padName) lines.push('pad: ' + padName.slice(0, 40));
     return lines.join('\n');
@@ -2384,7 +2590,48 @@
 
   let dockShown = '', bottomShown = '';
   const dockTabs = [{ name: 'Controls', build: controlsPanel }, ...[...new Set(SPEC.map((r) => r[0]))].map((g) => ({ name: g, build: () => sliderGroup(g) }))];
-  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Feel', build: feelPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
+  let lastPred = null;
+  function predictionPanel() {
+    const box = el('div');
+    box.appendChild(el('p', 'hint', 'Does the light show the ride? Hold one input, take the path the light shows at that moment, ride it with the same input held for ' + PRED_SECS + ' s, and measure how far apart the two are at the same moments (u), and what share of the faces they light are the same.'));
+    const live = el('div', 'find');
+    live.appendChild(el('b', null, 'Test my input'));
+    const L = liveTest;
+    const msg = !L ? 'Arm it, then ride a rail and squeeze a trigger with the stick where you like: your input freezes there for ' + PRED_SECS + ' s.'
+      : L.state === 'armed' ? 'Armed: ride a rail and squeeze RT or LT (over half). Your stick and triggers freeze at that moment.'
+      : L.state === 'running' ? 'Running: your input is frozen...'
+      : 'Version ' + L.result.ver + ', input ' + JSON.stringify(L.result.input) + ': predicted vs ridden, worst ' + L.result.e.max.toFixed(3) + ' u, mean ' + L.result.e.mean.toFixed(3) + ' u, at the end ' + L.result.e.last.toFixed(3) + ' u; same faces lit ' + (L.result.agree == null ? 'n/a' : Math.round(L.result.agree * 100) + '%') + '. Both paths are drawn for 6 s: amber = predicted, white = ridden.';
+    live.appendChild(el('p', null, msg));
+    const bArm = el('button', 'btn primary', L && L.state === 'armed' ? 'Armed' : 'Arm the test');
+    bArm.onclick = () => { liveTest = { state: 'armed' }; showBottom('Prediction'); };
+    live.appendChild(bArm); box.appendChild(live);
+
+    const p = el('p'); const b = el('button', 'btn primary', 'Run the fixed-input test');
+    p.append(b, el('span', 'hint', '  every version x 3 rails (straight, arc, helix) x 5 inputs, each ridden 3 ways; a few seconds'));
+    box.appendChild(p);
+    const out = el('div', 'scroll'); box.appendChild(out);
+    const draw = (rows) => {
+      out.replaceChildren();
+      const t = el('table'), hd = el('tr');
+      for (const c of ['Version', 'Worst gap, lab frames (u)', 'Worst gap, uneven frames (u)', 'Worst gap, game 1/30 ghost (u)', 'Same faces lit (worst)', 'Same faces, game ghost', 'Helix on the straight']) hd.appendChild(el('th', null, c));
+      t.appendChild(hd);
+      for (const r of predictionSummary(rows)) {
+        const tr = el('tr');
+        for (const v of [r.name, r.steady.toFixed(3), r.uneven.toFixed(3), r.game.toFixed(3), Math.round(r.agree * 100) + '%', Math.round(r.agreeGame * 100) + '%']) tr.appendChild(el('td', null, v));
+        const td = el('td'); for (const hx of r.helix) td.appendChild(el('div', null, hx)); tr.appendChild(td);
+        t.appendChild(tr);
+      }
+      out.appendChild(t);
+      const det = el('details'); det.appendChild(el('summary', null, 'Every run'));
+      const t2 = el('table'), h2 = el('tr'); for (const c of ['Version', 'Rail', 'Input', 'Lab', 'Uneven', 'Game ghost', 'Game ghost at 1.5 s', 'Faces', 'Helix deg', 'turns/s', 'u/s']) h2.appendChild(el('th', null, c)); t2.appendChild(h2);
+      for (const r of rows) { const tr = el('tr'); const f = (v, d) => v == null ? '-' : v.toFixed(d); for (const v of [DRIVES[r.ver].short, r.rail, r.input, f(r.steady, 3), f(r.uneven, 3), f(r.game, 3), f(r.gameLast, 3), r.agree == null ? '-' : Math.round(r.agree * 100) + '%', f(r.pitch, 0), f(r.revs, 2), f(r.speed, 0)]) tr.appendChild(el('td', null, v)); t2.appendChild(tr); }
+      det.appendChild(t2); out.appendChild(det);
+    };
+    if (lastPred) draw(lastPred);
+    b.onclick = () => { b.disabled = true; b.textContent = 'Running...'; setTimeout(() => { lastPred = predictionTest(); draw(lastPred); b.disabled = false; b.textContent = 'Run the fixed-input test'; }, 30); };
+    return box;
+  }
+  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Prediction', build: predictionPanel }, { name: 'Feel', build: feelPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
   function tabs(barId, bodyId, list, key, onShow) {
     const bar = $(barId), body = $(bodyId);
     function show(name) { for (const b of bar.children) b.setAttribute('aria-selected', String(b.dataset.name === name)); body.replaceChildren(list.find((t) => t.name === name).build()); lsSet(key, name); onShow(name); }
@@ -2396,13 +2643,26 @@
 
   function controlsPanel() {
     const box = el('div');
+    box.appendChild(el('p', 'hint', 'Round 6: LOOK DRIVE. On a rail, RT drives you the way you LOOK, over the rail\'s surface (LT the opposite way), so where you look sets the pitch of the helix you wind round it, and the lit faces show that helix. The stick only turns your nose, as in flight: it never moves you round the rail on its own. Pick a version below; the Prediction tab measures that the light shows the ride.'));
     box.appendChild(el('p', 'hint', 'Round 5: the prismscape rolls you, about your own nose, square to a rail or to the strut a volume guides you along (in the game since PR 2925), and the PATH LIGHT: the ride runs ahead with your stick and triggers held as they are, and every prism face it will carry you over lights up, so steering changes which faces are lit (Path light tab). Game today below means the game before PR 2907.'));
     box.appendChild(el('p', 'hint', 'Round 4: the game\'s camera in every mode (6.67 back, 0.83 up, hard-attached, with its G feel), your trail stays hidden until you are clear of it and then grows in behind the camera (the game\'s rule), so you never see the wake you are producing, and speed is the reward for riding: your own rail 225, your own surface up to 180, your own volume up to 112, flight 65; anything not yours slows you to 20. The three experiences from round 3 stand: RAIL 1D is fast (it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, walls trade speed for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it carries you along it, LT rides it back.'));
-    const pr2 = el('p'); const bR2 = el('button', 'btn', 'Round 5 proposal'), bGame = el('button', 'btn', 'Game today');
+    const pr2 = el('p'); const bR6 = el('button', 'btn', 'Round 6 proposal'), bR2 = el('button', 'btn', 'Round 5'), bGame = el('button', 'btn', 'Game today');
     const syncSliders = () => { for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
-    bR2.onclick = () => { for (const k of Object.keys(ROUND5)) setParam(k, ROUND5[k]); syncSliders(); };
-    bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); };
-    pr2.append(bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
+    bR6.onclick = () => { for (const k of Object.keys(ROUND6)) setParam(k, ROUND6[k]); syncSliders(); showDock('Controls'); };
+    bR2.onclick = () => { for (const k of Object.keys(ROUND5)) setParam(k, ROUND5[k]); setParam('railDrive', 0); syncSliders(); showDock('Controls'); };
+    bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); showDock('Controls'); };
+    pr2.append(bR6, document.createTextNode(' '), bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
+    box.appendChild(el('h3', null, 'Round 6: on a rail, the triggers drive you'));
+    for (const D of DRIVES) {
+      const c = el('div', 'scheme'); c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', String((P.railDrive | 0) === D.id)); c.tabIndex = 0;
+      c.appendChild(el('h3', null, D.name)); c.appendChild(el('p', null, D.what));
+      const pick = () => { setParam('railDrive', D.id); if ((P.scheme | 0) !== 4) setParam('scheme', 4); showDock('Controls'); };
+      c.onclick = pick; c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+      box.appendChild(c);
+    }
+    const q6 = el('p'); const b6 = el('button', 'btn primary', 'I prefer this version'); b6.onclick = async () => { const where = await record('Rail drive (round 6)', DRIVES[clamp(P.railDrive | 0, 0, 4)].name, ''); b6.textContent = where === 'shared' ? 'Recorded in the shared log' : 'Recorded in this browser'; };
+    q6.appendChild(b6); box.appendChild(q6);
+    box.appendChild(el('h3', null, 'Rail scheme (rounds 1-5)'));
     for (const S of [...SCHEMES].sort((a, b) => (b.chosen ? 1 : 0) - (a.chosen ? 1 : 0))) {
       const c = el('div', 'scheme'); c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', String((P.scheme | 0) === S.id)); c.tabIndex = 0;
       c.appendChild(el('h3', null, S.name + (S.chosen ? '  (chosen)' : ''))); c.appendChild(el('p', null, S.what));
@@ -2432,6 +2692,15 @@
   }
 
   // Round 3: three experiences, each measured on its own terms (Feel tab; Prismscapes for every scape and element).
+  const FINDINGS6 = [
+    ['The triggers can drive you the way you look, and the helix comes from where you look.', 'With a look drive on, RT carries you along your nose projected onto the rail\'s surface (LT the opposite way). Look straight along the rail and you run straight; look across it and the same push winds you round it, so where you point sets the pitch of the helix. The stick only turns your nose, as in flight: with no trigger nothing moves you round the rail.', 'predictionSummary, straight rail rows (window.__lab.predictionSummary)'],
+    ['Version 1, the pure look drive, spins hard.', 'At full rail speed (225 u/s) a 20 deg look winds 4.1 turns a second and a 60 deg look 10.3; holding the stick right turns you to a 14 deg helix at 2.8 turns a second. It is the most literal reading of the idea and the dizziest.', 'predictionSummary, version 1'],
+    ['Version 2 caps the spin by trading speed for it.', 'Winding is limited to 1.5 turns a second; look further across and the ride slows instead of spinning faster: 20 deg runs 83 u/s, 60 deg runs 33 u/s, stick right 139 u/s at 1.3 turns a second. Steep helixes cost speed, so looking along the rail is still the fast line.', 'predictionSummary, version 2'],
+    ['Version 3 keeps rails fast and makes the look a gentle wind.', 'Speed along the rail stays the grind (about 225 u/s) whichever way you look, and the look adds a wind of up to 40 u/s round it: helixes of 3 to 7 deg at 0.5 to 1.5 turns a second. Fast, readable, but the helix is shallow.', 'predictionSummary, version 3'],
+    ['Version 4 is version 2 with momentum.', 'Your motion round the rail chases the look drive at 4/s instead of snapping to it, so turning your look eases the helix in: stick right settles at a 10 deg helix, 1.1 turns a second, 161 u/s.', 'predictionSummary, version 4'],
+    ['The lit faces are the ride: the predicted and ridden paths agree to 0.000 u.', 'Fixed input test: 5 held inputs on a straight rail, an arc and a helix rail, 1.5 s each. Running the ghost at the ride\'s own step, the predicted path and the ridden path end 0.000 u apart in every version and light the same faces (agreement 1.00). Uneven frame times (1/90 to 1/40 s) open gaps of 0.12 u (along the rail) to 0.93 u (version 1).', 'predictionTest (window.__lab.predictionTest), and the Test my input button'],
+    ['The game\'s 1/30 ghost step is too coarse for a look drive.', 'The game predicts at 1/30 s. That costs 0.47 u and 3% of the lit faces riding along the rail, but up to 1.8 to 2.6 u and 20% of the lit faces in versions 1, 2 and 4, worst with the stick held. Taking a look drive into the game needs the ghost at the ride\'s step (1/60) or substeps, then a Unity play-mode test of the same fixed inputs.', 'predictionTest, game 1/30 ghost column'],
+  ];
   const FINDINGS5 = [
     ['The path is the ride, not a guess.', 'A ghost copy of your hull runs the very step the ride runs (rail, half-pipe, guided flight, or flight into a latch) at the ride\'s own 60 Hz, with your stick and triggers held as they are, for 1.2 s or 180 u. It lays no wake and touches nothing. Held controls, one second on: the ghost and the real hull end 0.000 u apart on the long straight, the test half-pipe and the quasicrystal. Change the stick and the path, and the lit faces, change the same frame.', 'pathCheck (window.__lab.pathCheck)'],
     ['On a rail the lit faces wind round it as you steer.', 'Holding RT with a little stick across the rail (carve plus the roll alignment), the path spirals round the rail and lights 26 faces across 2 of its sides in the next 1.2 s; the side opposite you never lights. Looking straight along it, one stripe of faces lights ahead of you. At 225 u/s 1.2 s is 270 u, 34 prisms: Look ahead at most (Path light tab) shortens it.', 'pathCheck: rail'],
@@ -2479,6 +2748,8 @@
   ];
   function findingsPanel() {
     const box = el('div');
+    box.appendChild(el('h3', null, 'Round 6: the triggers drive you the way you look, and the lit faces show the helix'));
+    for (const [t, why, col] of FINDINGS6) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 5: the prismscape rolls you, and the path ahead lights the faces you will ride'));
     for (const [t, why, col] of FINDINGS5) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 4: the game\'s camera, your trail out of sight, speed as the reward'));
@@ -2732,11 +3003,33 @@
 
   // ---- loop, with a manual clock for recorders and the verifier ----
   let manualClock = false, last = performance.now(), acc = 0;
+  // Round 6 live test: armed in the Prediction tab; starts the moment you ride a rail with a trigger held, freezes your input
+  // there for PRED_SECS, and compares the ride with the path the light showed at that moment.
+  function liveInput(raw) {
+    const L = liveTest; if (!L) return raw;
+    if (L.state === 'armed' && W.h.ride && Math.max(raw.rt || 0, raw.lt || 0) > 0.5) {
+      L.raw = { lx: raw.lx || 0, ly: raw.ly || 0, rt: raw.rt || 0, lt: raw.lt || 0 };
+      W.lastInp = axesOf(L.raw);
+      withP({ litSecs: PRED_SECS, litDist: 4000 }, () => { L.pred = pathAhead(W, []); });
+      L.t0 = W.t; L.rec = [[W.t, W.h.p.slice()]]; L.state = 'running'; L.rail = W.h.ride.rail;
+    }
+    return L.state === 'running' ? L.raw : raw;
+  }
+  function liveTick() {
+    const L = liveTest; if (!L || L.state !== 'running') return;
+    L.rec.push([W.t, W.h.p.slice()]);
+    if (W.t < L.t0 + PRED_SECS + 2 * PATH_DT) return;
+    const e = pathError(L.pred, L.rec, L.t0);
+    const real = []; for (let k = 0; k < L.pred.length; k++) { const tk = L.t0 + k * PATH_DT; let j = 0; while (j + 1 < L.rec.length && L.rec[j + 1][0] < tk) j++; real.push(L.rec[j][1]); }
+    L.result = { e, agree: L.rail ? litAgreement(L.rail, L.pred, real) : null, input: L.raw, ver: DRIVES[clamp(P.railDrive | 0, 0, 4)].short };
+    L.real = real; L.state = 'done'; L.shownUntil = performance.now() + 6000;
+    if (bottomShown === 'Prediction') showBottom('Prediction');
+  }
   function frame(now) {
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
     if (!manualClock) {
-      lastRaw = deviceInput();
-      if (!paused) { acc += dt; let n = 0; while (acc >= DT && n < 6) { simStep(W, DT, lastRaw); acc -= DT; n++; } if (n === 6) acc = 0; }
+      lastRaw = liveInput(deviceInput());
+      if (!paused) { acc += dt; let n = 0; while (acc >= DT && n < 6) { simStep(W, DT, lastRaw); liveTick(); acc -= DT; n++; } if (n === 6) acc = 0; }
       render();
     }
     requestAnimationFrame(frame);
@@ -2749,7 +3042,17 @@
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
     reset, runBatch, setParam, record, testsFor, goTo, ROUND3, ROUND4, camera: () => feelCamera(),
     feel: () => feelBatch(),
-    pathCheck: () => pathCheck(), ROUND5, path: () => pathAhead(W, []).map((p) => p.map((v) => +v.toFixed(2))),
+    pathCheck: () => pathCheck(), ROUND5, ROUND6, DRIVES, predictionTest: () => predictionTest(), predictionSummary: (rows) => predictionSummary(rows || predictionTest()),
+    predictionRun: (ver, rail, raw, across, how) => predictionRun(ver, rail, raw, across, how),
+    // for recorders: put the live hull on rail `ri` of the current world, mid-rail, heading `across` deg off it, at the grind's speed
+    stageRail(ri, across) {
+      const rail = W.rails[ri], sm = sampleRail(rail, rail.L / 2), up0 = railFrame(sm.t).y;
+      W.h = newHull(add(sm.p, mul(up0, 3.2)), sm.t); W.h.speed = 60; tryLatch(W, readInput(W, { rt: 1 }));
+      const R = W.h.ride; if (!R) return false;
+      const r = radialOf(R.r || up0, sm.t), q0 = qNorm(qMul(qAxis(r, -(across || 0) * D2R), qLook(sm.t, r)));
+      W.h.q = q0; R.acc = q0; R.r = r; R.lastAxis = sm.t; R.off = [0, 0, 0]; R.grind = 1; R.sg = 1; R.rideSpeed = P.friendlySpeed * P.rideSpeedMul;
+      if (R3) R3.snapCam(); render(); return true;
+    }, path: () => pathAhead(W, []).map((p) => p.map((v) => +v.toFixed(2))),
     elementMatrix: () => elementMatrix().map((row) => ({ flora: row.name, expect: DIM_SHORT[row.expect], cells: row.cells.map((r) => r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' ') + (r.pass ? ' PASS' : ' FAIL')) })),
     checkScapes: (el) => checkAllScapes(el).map(({ sc, r }) => ({ scape: sc.name, planted: !!sc.planted, expect: DIM_SHORT[sc.expect], reads: r.hist.map((v, i) => v ? DIM_SHORT[i] + ':' + v : '').filter(Boolean).join(' '), kernel: r.kernels, kernelOK: r.kernelOK, normals: r.normals == null ? null : +r.normals.toFixed(0), islands: r.islands, lone: r.lone, stack: r.stackUp == null ? null : [+r.stackUp.toFixed(0), +r.stackNext.toFixed(0)], ride: r.ride, pass: r.pass })),
     score: () => ({ drill: W.drill, score: drillScore(W), t: +W.t.toFixed(2), latches: W.latches, railMeters: Math.round(W.railMeters) }),
