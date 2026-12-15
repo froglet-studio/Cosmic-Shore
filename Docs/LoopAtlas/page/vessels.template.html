@@ -224,7 +224,7 @@ nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:upper
 </head>
 <body>
 <header>
-  <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
+  <a class="btn" id="toAtlas" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
   <span class="brand">Workbench</span>
   <select id="pick" aria-label="Vessel" class="btn" style="border-radius:8px"></select>
   <span class="seg" role="group" aria-label="Layer">
@@ -727,6 +727,8 @@ function sanitize(c) { // shared data is untrusted: keep only known elements and
 }
 
 // ---------------------------------------------------------------- start
+// opened inside the atlas website or the Froglet Hub (the app's Bench page, an iframe): "Atlas" closes it there
+if (window.parent !== window) { try { if (window.parent.location.origin === location.origin) $('#toAtlas').onclick = e => { e.preventDefault(); window.parent.postMessage({type: 'froglet-workbench-close'}, location.origin); }; } catch (e) {} }
 $('#pick').innerHTML = D.order.map(v => `<option value="${esc(v)}">${esc(D.fleet[v].label)}</option>`).join('');
 $('#pick').onchange = () => go($('#pick').value);
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.layer = b.dataset.l; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
