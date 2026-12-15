@@ -1,0 +1,17 @@
+{
+  "id": "H-20261215-stoat-a4fec6",
+  "kind": "open",
+  "lane": "stoat",
+  "laneName": "Stoat",
+  "laneKind": "vessel",
+  "by": "Caleb",
+  "on": "2026-12-15T21:37:16+00:00",
+  "branch": "claude/intelligent-wright-rb0q34",
+  "note": "Merged #2933 into bleeding-edge: the Stoat lays ONE trail (Gap 0, BaseScale.x 1.5, each prism still 0.75 x 0.75 x 5.5), spaced as the Squirrel's (initialWavelength 9). Stones keep their size through StoatSlingConfigSO.stoneBaseScale (20 x 0.75 x 5.5). Flown by Caleb in the editor. Next: Yash is resizing the stones (too big at Mass 10). Start from bleeding-edge.",
+  "signals": {
+    "laneKind": "vessel",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}
