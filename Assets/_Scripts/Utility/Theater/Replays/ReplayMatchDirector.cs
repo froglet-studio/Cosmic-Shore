@@ -185,6 +185,7 @@ namespace CosmicShore.Utility
             _goTime = Time.time - ReplayMatch.StartAt;
             _actionCursor = 0;
             _phase = Phase.Playing;
+            ReplayMatch.IsPlaying = true;
             // Actions before the start point are skipped; their effects are what the fast-forward replays.
             if (ReplayMatch.StartAt > 0f)
             {
@@ -365,6 +366,7 @@ namespace CosmicShore.Utility
             if (_phase == Phase.Leaving) return;
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Replay] leaving at {Position:0.0}s of {_recording.Duration:0.0}s: {why}");
             _phase = Phase.Leaving;
+            ReplayMatch.IsPlaying = false;
             Time.timeScale = 1f;
             ReplayMatch.Clear();
             var loader = FindAnyObjectByType<SceneLoader>();
