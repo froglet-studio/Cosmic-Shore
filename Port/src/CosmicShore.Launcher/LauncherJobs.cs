@@ -383,6 +383,54 @@ namespace CosmicShore.Launcher
             return true;
         }
 
+        /// <summary>How long a build stays good enough to start with no launcher window: after this the launcher
+        /// opens as before, pulls the branch and builds, so a PC that only ever plays from links still gets updates.</summary>
+        static readonly TimeSpan DirectFresh = TimeSpan.FromHours(24);
+
+        /// <summary>
+        /// Start the game at once, with no launcher window (an amoebius:// link from the Froglet Hub or Atlas: one
+        /// circle's part of the game, opened as its own light instance). Only when nothing has to be done first:
+        /// the workspace has no unsaved changes, the player was built from the commit it holds, and that build is
+        /// under a day old. Returns false otherwise, and the caller opens the launcher, which pulls and builds as
+        /// PLAY always has. Offline, like START. The session still leaves its report for the CLAUDE page.
+        /// </summary>
+        public bool TryPlayDirect(IReadOnlyList<string> extraArgs)
+        {
+            try
+            {
+                if (!_ws.HasEngine) return false;
+                string cfg = _s.ReleaseBuild ? "Release" : "Debug", exe = PlayerExeFor(cfg), stampFile = BuildStamp(cfg);
+                if (!File.Exists(exe) || !File.Exists(stampFile)) return false;
+                if (DateTime.UtcNow - File.GetLastWriteTimeUtc(stampFile) > DirectFresh) return false;
+                var from = BuiltFrom();
+                if (from == null || File.ReadAllText(stampFile).Trim() != from) return false;
+
+                var psi = new ProcessStartInfo(exe)
+                {
+                    WorkingDirectory = Path.Combine(_ws.Dir, "Port"),
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                };
+                _oneShotArgs = extraArgs;
+                foreach (var a in PlayerArgs()) psi.ArgumentList.Add(a);
+                _oneShotArgs = null;
+                foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
+                psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
+                if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
+                psi.Environment["COSMIC_SHORE_NET"] = "off";
+                if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
+                if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+                Directory.CreateDirectory(SessionsDir);
+                psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+                psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
+                psi.Environment["COSMIC_SHORE_COMMIT"] = from.Length > 7 ? from[..7] : from;
+                PruneSessions();
+                using var game = Process.Start(psi);
+                return game != null;
+            }
+            catch (Exception) { return false; } // anything unexpected: the launcher opens and says what is wrong
+        }
+
         /// <summary>Raised when a game started from PLAY closes (its session report is written by then, or a moment later).</summary>
         public event Action? GameExited;
 
