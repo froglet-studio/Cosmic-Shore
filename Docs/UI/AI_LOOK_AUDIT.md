@@ -4,6 +4,10 @@ A score out of 100 for how much a screen reads as generated and unedited, area b
 points and the fix for each. For the website, Windrift, Cosmic Shore's menus and anything else Froglet shows people.
 Asked for by Shombith, 2026-12-15, before marketing work begins on the website. Owner: Shombith.
 
+**See it:** the AI-look hub, https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi. One tab per target: the score, a
+bar for each area, every page with its thumbnail and score, and each finding as a row that opens to its fix and the
+places. Choose an area to see only its findings. A `/ai-look` session rebuilds it (`Tools/Build/ai_look/hub.py`).
+
 **In a Claude session:** `/ai-look` and name the target ("/ai-look the website", "/ai-look Windrift's home screen").
 **By hand:** `python3 Tools/Build/ai_look/audit.py <folder or file> --profile website --md report.md`.
 

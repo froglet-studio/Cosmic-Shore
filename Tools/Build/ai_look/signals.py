@@ -214,7 +214,8 @@ def stock_font(facts, prof):
     places = [pl for f in stock for pl in where.get(f, [])]
     names = ", ".join(f"{f.title()} ({n / total:.0%})" for f, n in sorted(stock.items(), key=lambda kv: -kv[1]))
     unit = "of the text on screen" if screen else "of the font rules"
-    return Finding("stock-font", "Type", "Stock fonts", _clamp(8 + 22 * share, 0, 30), sum(stock.values()),
+    return Finding("stock-font", "Type", "Stock fonts", _clamp(8 + 22 * share, 0, 30),
+                   len(places) or len(stock),
                    "These are the faces a model reaches for first, so a page set in them reads as a default.",
                    prof["fix"]["fonts"], places, note=f"{names} {unit}.")
 

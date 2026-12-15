@@ -250,7 +250,7 @@ def read_markup(text, src, facts):
     # <style> and <script> blocks are read as CSS and script, then blanked so their text is not taken for copy
     for m in re.finditer(r"<style\b[^>]*>(.*?)</style>", text, flags=re.S | re.I):
         parse_css(m.group(1), src, facts, line0=text.count("\n", 0, m.start(1)) + 1)
-    for m in re.finditer(r"<script\b(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>(.*?)</script>", text, flags=re.S | re.I):
+    for m in re.finditer(r"<script\b(?![^>]*\bsrc=)(?![^>]*(?:ld\+json|application/json))[^>]*>(.*?)</script>", text, flags=re.S | re.I):
         read_script(m.group(1), src, facts, line0=text.count("\n", 0, m.start(1)) + 1)
     body = re.sub(r"<(style|script)\b.*?</\1>", _blank, body, flags=re.S | re.I)
     body = re.sub(r"<!--.*?-->", _blank, body, flags=re.S)

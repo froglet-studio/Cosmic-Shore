@@ -24,7 +24,12 @@ fix. 100 means none were found. Say this plainly whenever you hand over a score;
    and judge the three areas the tool cannot measure, by `references/EYE_REVIEW.md`. Write the review JSON.
 4. **Report.** Run the audit again with `--review`, send the Markdown report, and lead your reply with the score,
    the three biggest losses and their fixes. Say which parts were measured and which you judged.
-5. **Fix only when asked.** The audit reports; it changes nothing. A fix to a page is its own change, checked
+5. **Update the hub.** People look at the hub, not at the report: the one artifact **AI-look hub**
+   (https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi, slug `8adc5df8-a7d8-4320-8e38-b7a1f710a71d`). Write each
+   target's result with `--json`, build the page with `hub.py`, and republish it to that same artifact (the
+   Artifact tool, with the artifact's current version as the base). Give every target that has a tab, or say which
+   tab is older. Then give the person the link and the three biggest losses in a few lines; never paste the report.
+6. **Fix only when asked.** The audit reports; it changes nothing. A fix to a page is its own change, checked
    against the page's owner (`/swimlanes`) and, for anything drawn, a Frogma round (`/frogma`).
 
 ## 2. Commands
@@ -48,6 +53,10 @@ python3 Tools/Build/ai_look/audit.py <folder or file> --profile froglet --md rep
 # Cosmic Shore in Unity: there is no CSS to read, so the look sheet is judged by eye (section 3)
 python3 Tools/Build/unity_look/look.py menu HOME,HANGAR,PORT,PROFILE,CODEX
 python3 Tools/Build/ai_look/audit.py Logs/LookSheet/*.png --review review.json --md report.md
+
+# the hub: one page for every target (tabs in the order given)
+python3 Tools/Build/ai_look/audit.py ... --json Logs/AiLook/website.json      # once per target
+python3 Tools/Build/ai_look/hub.py "Website=Logs/AiLook/website.json" "Windrift=Logs/AiLook/windrift.json" --out Logs/AiLook/hub/index.html
 
 # with the eye review; the gate; the controls
 python3 Tools/Build/ai_look/audit.py <target> --review review.json --md report.md
@@ -96,6 +105,6 @@ its colours and words). Say so in the report; do not present a three-area score 
 
 - `Tools/Build/ai_look/audit.py` (the command, scoring, report, `--check`, `--self-test`), `signals.py` (every tell,
   its price and its fix), `facts.py` (the CSS, markup and script readers), `render.js` (the browser capture),
-  `profiles.json` (house rules and fixes), `fixtures/` (the two controls).
+  `hub.py` (the hub page), `profiles.json` (house rules and fixes), `fixtures/` (the two controls).
 - `Docs/UI/AI_LOOK_AUDIT.md`: the plain-words guide for the team. `references/EYE_REVIEW.md`: the eye rubric.
 - Owner: Shombith (tooling, UI). The style rules the fixes quote: `Docs/UI_STYLE_GUIDE.md`.
