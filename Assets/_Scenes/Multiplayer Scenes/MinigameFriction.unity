@@ -835,6 +835,7 @@ MonoBehaviour:
   livesPerCatch: 1
   onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152,
     type: 2}
+  localLivesChannel: {fileID: 11400000, guid: 7c1a4e62b9d84f0ab35e8d6f2a07c941, type: 2}
   rhinoUnlockReward: {fileID: 11400000, guid: ec97e344adb08f847a8f7649ab79088e, type: 2}
   rhinoUnlockAtIntensity: 4
   allHumansEliminatedMonitor: {fileID: 600000009}
@@ -881,20 +882,20 @@ MonoBehaviour:
     - {x: 235, y: 567, z: -303}
     - {x: 483, y: 275, z: -368}
   - positions:
-    - {x: 700, y: 0, z: 0}
-    - {x: 370.11, y: 0, z: 358.74}
+    - {x: 680.52, y: 0, z: 0}
+    - {x: 366.52, y: 0, z: 344.61}
     - {x: -361.22, y: 20, z: 60}
     - {x: -1053.74, y: -20, z: 60}
     - {x: -1746.26, y: 20, z: 60}
     - {x: -2438.78, y: -20, z: 60}
-    - {x: -3170.11, y: 0, z: 358.74}
-    - {x: -3500, y: 0, z: 0}
-    - {x: -3170.11, y: 0, z: -358.74}
+    - {x: -3166.52, y: 0, z: 344.61}
+    - {x: -3480.52, y: 0, z: 0}
+    - {x: -3166.52, y: 0, z: -344.61}
     - {x: -2438.78, y: 20, z: -60}
     - {x: -1746.26, y: -20, z: -60}
     - {x: -1053.74, y: 20, z: -60}
     - {x: -361.22, y: -20, z: -60}
-    - {x: 370.11, y: 0, z: -358.74}
+    - {x: 366.52, y: 0, z: -344.61}
   - positions:
     - {x: 693, y: -0.51, z: 68.34}
     - {x: 350.79, y: -41.29, z: 337.46}
@@ -922,12 +923,20 @@ MonoBehaviour:
     - {x: -236.12, y: 186.7, z: 444.23}
     - {x: 83.64, y: 81.03, z: 58.02}
     - {x: 436.66, y: 0.8, z: -231.07}
-  anchorJitterRadius: 35
+  anchorJitterRadius: 0
   noNucleusSpawnRadius: 0
-  crystalCountMode: 1
+  crystalCountMode: 2
   fixedCrystalCount: 1
   extraCrystalsToSpawnBeyondPlayerCount: 0
-  crystalCountByIntensity: []
+  crystalCountByIntensity:
+  - CrystalsPerPlayer: 1
+    ExtraCrystals: -2
+  - CrystalsPerPlayer: 1
+    ExtraCrystals: -3
+  - CrystalsPerPlayer: 1
+    ExtraCrystals: -4
+  - CrystalsPerPlayer: 1
+    ExtraCrystals: -5
   placementMode: 0
   laneRingRadius: 1120
   laneOffsetFromCenter: 420

@@ -734,11 +734,14 @@ namespace CosmicShore.Gameplay
             // roster lands a hit by ARRIVING (a Rhino's sword, a Squirrel's joust, a Manta's
             // bomb), so the shared opponent lock IS the AI for those hulls. Its controller adds
             // only the two triggers that are stick gestures and therefore inert under autopilot.
+            // Friction seeks players on its HUNTERS only (the FrictionHunterTag its initializer stamps before this
+            // runs). Its racers and a person's own hull handed to the AI (the Third Eye's You / AI toggle) are
+            // there to collect crystals; flagging every Friction pilot sent them chasing pilots, never a crystal.
             bool shouldSeekPlayers =
                 gameData.GameMode == GameModes.Joust ||
                 gameData.GameMode == GameModes.DogFight ||
                 gameData.GameMode == GameModes.Broadside ||
-                gameData.GameMode == GameModes.Friction;
+                (gameData.GameMode == GameModes.Friction && aiPilot.GetComponentInParent<FrictionHunterTag>() != null);
             // An arena card has no intensity row (it always plays SO_ArcadeGame.ArenaIntensity), so its autopilot skill
             // follows the AI difficulty the host picked instead; every other card keeps intensity x 0.25.
             float skill = skillOverride.HasValue

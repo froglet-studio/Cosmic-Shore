@@ -20,6 +20,11 @@ namespace CosmicShore.Gameplay
     /// (as <see cref="GameDataSO.AddPlayer"/> does) parked the whole pack directly
     /// behind the player at the countdown. <see cref="OnAIPlayerInitialized"/> re-poses
     /// each hunter onto its own slot around the arena instead.
+    ///
+    /// <para>Beside the pack, every AI seat the launch panel holds is a Squirrel RACER on a real domain, dealt
+    /// before the hunters. The base's <c>ConfigureAIPilot</c> hands each racer the Skim Race pilot
+    /// (<see cref="SkimRaceAIDeployment"/> claims Friction's Squirrels), so the racers skim the ring for their
+    /// domain's crystals exactly as Skim Race's AI do; the Rhinos keep the autopilot and the hunter pilot.</para>
     /// </summary>
     public class FrictionHunterVesselInitializer : ServerPlayerVesselInitializerWithAI
     {
@@ -88,22 +93,27 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// THE ROSTER IS THE PACK PLUS THE RACERS, and the racers used to be dropped on the floor.
+        /// THE ROSTER IS THE RACERS PLUS THE PACK, and the racers used to be dropped on the floor.
         ///
         /// <para>This override returned the hunter count alone, so <c>RequestedAIBackfillCount</c> — every AI
         /// opponent the launch panel was asked for — was discarded at every intensity. The card authors
-        /// MinPlayers 1 / MaxPlayers 4 and the panel offers both a player count and an AI difficulty
+        /// MaxPlayers 4 and the panel offers both a player count and an AI difficulty
         /// (<c>AIDifficultyRules.IsOfferedFor</c> excludes only <c>Random</c>), so a host could add three AI,
         /// launch, and race alone: reported as "the AI opponents didn't load into the match on any Intensity".
         /// A control that silently does nothing is the defect here, not the count.</para>
         ///
-        /// <para>Hunters are dealt FIRST so the roster is [hunters..., racers...]. Every per-seat override below
-        /// keys off that ordering, and this is the one place it is established.</para>
+        /// <para>Racers are dealt FIRST so the roster is [racers..., hunters...]: racer j is the base's seat j,
+        /// which is the launch panel's AI seat j, so every per-seat list the base reads by seat index (the
+        /// placement, the hull pick, the seat's own difficulty, which the Skim Race pilot's handicap is read from)
+        /// lands on the racer it was picked for. Dealt the other way round, a racer read the list at
+        /// <c>HunterCount + j</c> — past its end, so the match's default — and a hunter took the racer's pick.
+        /// Every per-seat override below keys off this ordering, and this is the one place it is established.</para>
         /// </summary>
         protected override int ResolveAICount()
         {
             _seatsDealt = 0;
             _seatIsHunter = false;
+            _racerCount = Mathf.Max(0, gameData.RequestedAIBackfillCount);
 
             // The three per-intensity curves are int[]/float[] authored in the SCENE, and a curve that arrives
             // EMPTY degrades to something that reads exactly like a bug already fixed twice here: no hunters at
@@ -121,8 +131,18 @@ namespace CosmicShore.Gameplay
                                  "hunters fall back to the match's AI difficulty instead of the pack curve");
             }
 
-            return HunterCount + Mathf.Max(0, gameData.RequestedAIBackfillCount);
+            return _racerCount + HunterCount;
         }
+
+        /// <summary>How many of this match's AI seats are Squirrel racers: the launch panel's AI seats, all of
+        /// them. Fixed by <see cref="ResolveAICount"/> for the whole deal, since the seat kind is read from it.</summary>
+        int _racerCount;
+
+        /// <summary>Whether base seat <paramref name="seat"/> is a hunter: racers take seats 0..racerCount-1.</summary>
+        public static bool IsHunterSeat(int seat, int racerCount) => seat >= Mathf.Max(0, racerCount);
+
+        /// <summary>The stalking-ring slot of the hunter in base seat <paramref name="seat"/> (0..HunterCount-1).</summary>
+        public static int HunterRingSlot(int seat, int racerCount) => Mathf.Max(0, seat - Mathf.Max(0, racerCount));
 
         bool _curvesReported;
 
@@ -157,12 +177,12 @@ namespace CosmicShore.Gameplay
             // so this is one field handed along one iteration, never across seats. It exists only because those
             // two virtuals take no seat index; if the base ever passes one, read it there and delete this.
             int seat = _seatsDealt++;
-            _seatIsHunter = seat < HunterCount;
+            _seatIsHunter = IsHunterSeat(seat, _racerCount);
             if (_seatIsHunter) return Domains.Blue;
 
-            // Hunters are dealt first, so racer j sits at seat HunterCount + j and reads placement j. Through the
-            // base's own pure helper, so the bounds and the Blue-means-unset rule are not restated here.
-            var placed = PlacedAIDomain(honorsPlacements: true, gameData.RequestedAIDomains, seat - HunterCount);
+            // Racers are dealt first, so racer j IS seat j and reads placement j. Through the base's own pure helper,
+            // so the bounds and the Blue-means-unset rule are not restated here.
+            var placed = PlacedAIDomain(honorsPlacements: true, gameData.RequestedAIDomains, seat);
             return placed != Domains.Blue ? placed : GetBalancedDomain(totalCounts, humanCounts);
         }
 
@@ -231,9 +251,10 @@ namespace CosmicShore.Gameplay
         ///
         /// <para>HUNTERS ONLY. A racer KEEPS the pose it drew, because it starts the race with the party it is
         /// racing — scattering it onto the hunters' stalking ring would put a rival a thousand units from the
-        /// first crystal. The ring is indexed by HUNTER, not by seat: hunters are dealt first
-        /// (<see cref="ResolveAICount"/>), so a hunter's seat index is its ring slot, but the slot COUNT must be
-        /// the pack's size and not the whole roster's or the pack spreads around an arc sized for the racers too.</para>
+        /// first crystal. The ring is indexed by HUNTER, not by seat: racers are dealt first
+        /// (<see cref="ResolveAICount"/>), so a hunter's ring slot is its seat minus the racer count, and the slot
+        /// COUNT must be the pack's size and not the whole roster's or the pack spreads around an arc sized for
+        /// the racers too.</para>
         /// </summary>
         protected override void OnAIPlayerInitialized(Player aiPlayer, int aiIndex, int aiCount)
         {
@@ -245,7 +266,7 @@ namespace CosmicShore.Gameplay
 
             if (aiPlayer.NetDomain.Value != Domains.Blue) return;
 
-            aiPlayer.Vessel.SetPose(ResolveHunterPose(aiIndex, HunterCount));
+            aiPlayer.Vessel.SetPose(ResolveHunterPose(HunterRingSlot(aiIndex, _racerCount), HunterCount));
             SeedHunterCharge(aiPlayer);
         }
 

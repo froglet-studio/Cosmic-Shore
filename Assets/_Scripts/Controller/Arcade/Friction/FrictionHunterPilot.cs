@@ -162,10 +162,20 @@ namespace CosmicShore.Gameplay
             IPlayer best = null;
             float bestCost = float.PositiveInfinity;
             var players = _gameData.Players;
+
+            // The pack hunts the PEOPLE. AI racers (Friction seats them by default) are prey only once no person is
+            // left, unless the tuning says otherwise: with racers in the pool the crowd penalty spread the pack over
+            // them, so most hunters tailed racers near the ring, read as Rhinos dogfighting each other, and only the
+            // odd one came for the player.
+            bool anyPersonLive = false;
+            for (int i = 0; i < players.Count && !anyPersonLive; i++)
+                anyPersonLive = IsLivePrey(players[i]) && !players[i].IsInitializedAsAI;
+
             for (int i = 0; i < players.Count; i++)
             {
                 var p = players[i];
                 if (!IsLivePrey(p)) continue;
+                if (!FrictionPursuit.InPreyPool(!p.IsInitializedAsAI, anyPersonLive, _tuning.chaseRacers)) continue;
                 Vector3 to = p.Vessel.Transform.position - self.position;
                 float cost = FrictionPursuit.PreyCost(to.magnitude, Vector3.Angle(self.forward, to),
                                                       Recovering(p, now), HuntersOn(p, h),

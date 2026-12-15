@@ -50,6 +50,14 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Whether a live non-hunter is in the pack's prey pool. A person always is. An AI racer is only when
+        /// <paramref name="chaseRacers"/> is on or no person is left alive, so the pack hunts the players and does
+        /// not spread itself over the AI Squirrels flying beside them.
+        /// </summary>
+        public static bool InPreyPool(bool isPerson, bool anyPersonLive, bool chaseRacers) =>
+            isPerson || chaseRacers || !anyPersonLive;
+
+        /// <summary>
         /// A chase whose clock ran out counts as a MISS only when it is already close to its prey
         /// (<paramref name="distanceToPrey"/> within <paramref name="closeRange"/>). A hunter still hundreds of units
         /// out has not missed anything: it has not got there yet, so its clock restarts and the chase goes on. Without

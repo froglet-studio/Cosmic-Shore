@@ -23,6 +23,8 @@ namespace CosmicShore.Gameplay
     /// track's ribbon, the target is this domain's crystal, progress is crystals.</item>
     /// <item><b>Regatta</b> (<see cref="RegattaRingObjective"/>): the course is this domain's rail,
     /// the target is the pilot's next ring, progress is gates threaded.</item>
+    /// <item><b>Friction</b> (<see cref="CrystalTrackObjective"/>, as Skim Race): its Squirrel racers skim
+    /// the mode's own waypoint ring for their domain's crystal under the Rhino hunters.</item>
     /// </list>
     ///
     /// One instance per pilot: an objective may hold per-pilot state (the crystal it is locked
@@ -40,6 +42,7 @@ namespace CosmicShore.Gameplay
             {
                 GameModes.SkimRace => new CrystalTrackObjective(gameData),
                 GameModes.Regatta => new RegattaRingObjective(gameData),
+                GameModes.Friction => new CrystalTrackObjective(gameData),
                 _ => null,
             };
         }
@@ -106,7 +109,10 @@ namespace CosmicShore.Gameplay
 
         public CrystalTrackObjective(GameDataSO gameData) : base(gameData) { }
 
-        public override bool RecordsManualRaces => true;
+        // Skim Race only. The recorder files a hand-played race under BenchmarkResults/SkimRaceAI/manual_I<n>, next to
+        // the Skim Race benchmark runs and timed against Skim Race's limits; a Friction race (its own ring, hunters
+        // taking lives) filed there would read as a slow Skim Race AI.
+        public override bool RecordsManualRaces => GameData != null && GameData.GameMode == GameModes.SkimRace;
 
         public override void Reset() => _target = null;
 

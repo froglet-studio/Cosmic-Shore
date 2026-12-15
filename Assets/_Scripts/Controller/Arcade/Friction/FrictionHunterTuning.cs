@@ -36,6 +36,12 @@ namespace CosmicShore.Gameplay
                  "centre is as easy to jink as a pilot that never does). 0 = dead on.")]
         public float[] missRadius = { 24f, 14f, 6f, 0f };
 
+        [Header("Prey")]
+        [Tooltip("Off: the pack hunts the people, and turns on the AI racers only once no person is left alive. " +
+                 "On: racers are prey like people, so the pack spreads over them too and fewer hunters come for " +
+                 "the players.")]
+        public bool chaseRacers = false;
+
         [Header("Harassment (the pack)")]
         [Tooltip("Extra lead each later hunter on the same prey flies, as a fraction of the trailer's: the second " +
                  "hunter leads 1 + this, the third 1 + 2x this. They cut the prey off instead of following it.")]

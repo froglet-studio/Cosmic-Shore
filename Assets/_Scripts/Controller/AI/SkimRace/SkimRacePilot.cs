@@ -159,6 +159,11 @@ namespace CosmicShore.Gameplay
         /// This seat's lane: its rank among the AI seats in the race, ordered by domain then name -
         /// public facts every machine agrees on. Lanes skim at different heights so one AI never
         /// flies at the height of another AI's trail rails.
+        ///
+        /// <para>Only seats on a hull this pilot flies (<see cref="SkimRaceAIDeployment.FliesHull"/>) take a
+        /// lane: any other AI keeps <see cref="AIPilot"/> and lays no rail at a lane height. Counting them
+        /// stacked a Friction racer above every Rhino hunter whose domain (Blue) sorts before its own, so a
+        /// Gold racer under a five-hunter pack skimmed five lanes higher than the racers alone need.</para>
         /// </summary>
         int ResolveLane()
         {
@@ -168,6 +173,8 @@ namespace CosmicShore.Gameplay
             foreach (var p in _gameData.Players)
             {
                 if (p == null || p == me || !p.IsInitializedAsAI) continue;
+                var status = p.Vessel?.VesselStatus;
+                if (status == null || !SkimRaceAIDeployment.FliesHull(status.VesselType)) continue;
                 int c = ((int)p.Domain).CompareTo((int)me.Domain);
                 if (c < 0 || (c == 0 && string.CompareOrdinal(p.Name, me.Name) < 0)) lane++;
             }

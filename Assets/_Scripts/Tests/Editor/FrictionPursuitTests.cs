@@ -52,6 +52,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ThePackHuntsPeople_AndTurnsOnRacersOnlyWhenNoPersonIsLeft()
+        {
+            Assert.IsTrue(FrictionPursuit.InPreyPool(true, true, false), "a person is always prey");
+            Assert.IsFalse(FrictionPursuit.InPreyPool(false, true, false),
+                "an AI racer is not, while a person is alive: it pulled most of the pack off the player");
+            Assert.IsTrue(FrictionPursuit.InPreyPool(false, false, false), "with no person left, racers are hunted");
+            Assert.IsTrue(FrictionPursuit.InPreyPool(false, true, true), "chaseRacers puts them back in the pool");
+        }
+
+        [Test]
         public void AFarChase_IsNotAMiss_AClosePassThatRanOutOfTimeIs()
         {
             Assert.IsFalse(FrictionPursuit.MissedChase(true, 900f, 400f), "900 u out: not there yet, the chase goes on");

@@ -95,11 +95,22 @@ namespace CosmicShore.UI
         /// <summary>Resources path of the secondary clock channel.</summary>
         public const string ClockChannelPath = "Channels/TurnClockChannel";
 
+        [Tooltip("The channel a mode raises the LOCAL pilot's remaining lives on, when a mode can " +
+                 "take one (Friction's hunters). Leave empty to load " +
+                 "Resources/Channels/CatchLivesChannel - no per-scene wiring, like the clock.")]
+        [SerializeField] ScriptableEventString livesChannel;
+
+        /// <summary>Resources path of the secondary lives channel.</summary>
+        public const string LivesChannelPath = "Channels/CatchLivesChannel";
+
         [Header("Content")]
         [Tooltip("What to call the objective when the mode publishes a value that is not a count " +
                  "- the six time-limited scenes. Their monitor raises a clock string, so the row " +
                  "shows it verbatim with no target and no progress bar.")]
         [SerializeField] string clockLabel = "Time remaining";
+
+        [Tooltip("What to call the lives row. Blank it to hide the row even while a mode publishes.")]
+        [SerializeField] string livesLabel = "Lives";
 
         readonly List<GoalEntry> _entries = new();
 
@@ -131,12 +142,15 @@ namespace CosmicShore.UI
             if (!s_live.Contains(this)) s_live.Add(this);
             if (clockChannel == null) clockChannel = Resources.Load<ScriptableEventString>(ClockChannelPath);
             if (clockChannel != null) clockChannel.OnRaised += SetClockPayload;
+            if (livesChannel == null) livesChannel = Resources.Load<ScriptableEventString>(LivesChannelPath);
+            if (livesChannel != null) livesChannel.OnRaised += SetLivesPayload;
         }
 
         void OnDisable()
         {
             s_live.Remove(this);
             if (clockChannel != null) clockChannel.OnRaised -= SetClockPayload;
+            if (livesChannel != null) livesChannel.OnRaised -= SetLivesPayload;
         }
 
         ScoringMetric? _metric;
@@ -144,6 +158,7 @@ namespace CosmicShore.UI
         bool _secondsMode;
         string _payload = string.Empty;
         string _clockPayload = string.Empty;
+        string _livesPayload = string.Empty;
 
         void Awake()
         {
@@ -174,8 +189,24 @@ namespace CosmicShore.UI
         {
             _payload = payload ?? string.Empty;
             // The HUD blanks the objective channel at turn end and on replay. A clock that
-            // stopped ticking would otherwise outlive the turn it was counting down.
-            if (_payload.Length == 0) _clockPayload = string.Empty;
+            // stopped ticking, or a lives count for a turn that is over, would otherwise outlive
+            // the turn it was describing.
+            if (_payload.Length == 0)
+            {
+                _clockPayload = string.Empty;
+                _livesPayload = string.Empty;
+            }
+            Rebuild();
+        }
+
+        /// <summary>
+        /// The LOCAL pilot's remaining lives, raised on <see cref="livesChannel"/> by a mode that can
+        /// take one. Drawn as the quietest row, under the objective and the clock — it is a standing
+        /// state rather than a thing to race, so it must never outrank either.
+        /// </summary>
+        public void SetLivesPayload(string payload)
+        {
+            _livesPayload = payload ?? string.Empty;
             Rebuild();
         }
 
@@ -265,6 +296,11 @@ namespace CosmicShore.UI
             // hiding the one thing the mode can say.
             if (!_secondsMode && !string.IsNullOrEmpty(_clockPayload))
                 _entries.Add(GoalEntry.Text(null, clockLabel, FormatClock(_clockPayload)));
+
+            // Lives last, so it is quieter than both the objective and the clock. The mode publishes
+            // the local pilot's own count, so this row is per-machine and needs no server round trip.
+            if (!string.IsNullOrEmpty(_livesPayload) && !string.IsNullOrEmpty(livesLabel))
+                _entries.Add(GoalEntry.Text(null, livesLabel, _livesPayload));
 
             Draw();
         }

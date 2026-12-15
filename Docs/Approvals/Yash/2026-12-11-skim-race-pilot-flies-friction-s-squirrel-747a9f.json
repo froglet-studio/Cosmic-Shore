@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-11-skim-race-pilot-flies-friction-s-squirrel-747a9f",
+  "to": "Yash",
+  "by": "dbrutus",
+  "date": "2026-12-11T00:00:00+00:00",
+  "area": "Skim Race AI (SkimRaceAIDeployment, SkimRaceObjective, SkimRacePilot)",
+  "summary": "The Skim Race pilot now flies Friction's Squirrel AI racers (prototype-level only: GameModes.Friction does not exist on bleeding-edge). SkimRaceAIDeployment.Claims adds Friction; new FliesHull (Squirrel) and ConfigFor (Skim Race -> PolicyFor, Regatta -> its copy, anything else -> the general policy, since Friction lays its own ring). SkimRaceObjective.For maps Friction to CrystalTrackObjective, whose RecordsManualRaces is now Skim Race only so Friction races stay out of BenchmarkResults/SkimRaceAI/manual_I<n>. SkimRacePilot.ResolveLane now ranks only AI seats on a hull the pilot flies: Friction's Blue Rhino hunters sorted before a Gold racer and lifted it five lanes; no change in Skim Race, and a Regatta ally on another hull no longer takes a lane. Tests: SkimRaceAITests.Deployment_ClaimsFrictionsSquirrelRacers_NotItsHunters.",
+  "branch": "prototype-level",
+  "commit": ""
+}

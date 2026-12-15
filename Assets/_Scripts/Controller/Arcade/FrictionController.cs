@@ -10,6 +10,7 @@ using CosmicShore.Gameplay;
 using CosmicShore.Utility;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
+using CosmicShore.Soap;
 
 namespace CosmicShore.Gameplay
 {
@@ -59,6 +60,12 @@ namespace CosmicShore.Gameplay
                  "a scored contact on, the same one StatsManager scores from. A catch costs a life ONLY " +
                  "for a hit admitted there, which is what keeps the petals and the life one event.")]
         [SerializeField] ScriptableEventCombatHitStats onCombatHitLanded;
+
+        [Tooltip("Drag Resources/Channels/CatchLivesChannel.asset — the goal stack draws it as a quiet " +
+                 "row under the objective. WITHOUT it a catch is untrackable: Friction's rule scores " +
+                 "CRYSTALS, so a gore's combat points are counted and never shown, and Lives reaches no " +
+                 "other UI in the project. Published per-machine from the LOCAL pilot's own stats.")]
+        [SerializeField] ScriptableEventString localLivesChannel;
 
         [Header("Rewards")]
         [Tooltip("Auto-unlocked in the local Hangar when the local player wins at max intensity.")]
@@ -122,6 +129,18 @@ namespace CosmicShore.Gameplay
         {
             base.OnNetworkSpawn();
             gameData.ScoringRule = rule;
+
+            // The lives row's channel is found the way the goal stack finds it - Resources - when the
+            // scene leaves the field empty. It MUST resolve before the turn starts: BindLocalLivesRow
+            // runs inside OnMiniGameTurnStarted, and a throw there stops every listener after it,
+            // including the one that starts the turn monitors - which is how the clock and the crystal
+            // goal vanished from Friction's HUD (2026-12-14).
+            if (localLivesChannel == null)
+                localLivesChannel = Resources.Load<ScriptableEventString>(LocalLivesChannelPath);
+            if (localLivesChannel == null)
+                CSDebug.LogError($"[FrictionController] No lives channel: assign localLivesChannel or keep " +
+                                 $"Resources/{LocalLivesChannelPath}.asset. The lives row will not draw.");
+
             numberOfRounds = 1;
             numberOfTurnsPerRound = 1;
             _matchEnded = false;
@@ -154,6 +173,11 @@ namespace CosmicShore.Gameplay
                 StartSeedPoll();
             }
 
+            // EVERY PEER, outside the server/client chain above: Lives replicates, and each machine
+            // must show its OWN pilot's count. Bound at turn start because LocalRoundStats does not
+            // exist yet here — the player-vessel pair resolves later.
+            gameData.OnMiniGameTurnStarted.OnRaised += BindLocalLivesRow;
+
             ApplyStormVisuals();
         }
 
@@ -164,6 +188,8 @@ namespace CosmicShore.Gameplay
             gameData.OnMiniGameTurnStarted.OnRaised -= HandleTurnStartedForHunters;
             onCrystalCollected.OnRaised -= HandleCrystalCollectedForHunters;
             onCombatHitLanded.OnRaised -= HandleCombatHitForCatchPenalty;
+            gameData.OnMiniGameTurnStarted.OnRaised -= BindLocalLivesRow;
+            DetachLocalLivesRow();
             _hunterPilot.Disarm();
             lightningController?.Deactivate();
             base.OnNetworkDespawn();
@@ -199,13 +225,15 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// Wakes the pack on the first crystal a human takes. Hunters seek players rather
-        /// than crystals, but a Rhino can still clip one in passing — so the collector is
-        /// checked against the hunter roster before releasing them.
+        /// than crystals, but a Rhino can still clip one in passing — and the Squirrel racers
+        /// fly the Skim Race pilot, which takes its first crystal within seconds of the start.
+        /// Checking only "not a hunter" let a racer end the low intensities' quiet start before
+        /// the person had flown to a crystal, so the collector must be a human.
         /// </summary>
         void HandleCrystalCollectedForHunters(CrystalStats crystalStats)
         {
             if (!IsServer || !_huntersDormant) return;
-            if (IsHunterName(crystalStats.PlayerName)) return;
+            if (!gameData.Players.Any(p => p != null && p.Name == crystalStats.PlayerName && !p.IsInitializedAsAI)) return;
 
             _huntersDormant = false;
             ApplyHunterDormancy(false);
@@ -226,6 +254,62 @@ namespace CosmicShore.Gameplay
                 player.Vessel.ToggleAIPilot(!dormant);
             }
         }
+
+        // ── Tracking the catch ─────────────────────────────────────────────
+
+        /// <summary>
+        /// WITHOUT THIS A WORKING PENALTY IS INVISIBLE, which is how it was reported: "the Rhino
+        /// catches the player, nothing seems to happen."
+        ///
+        /// <para>A catch takes petals, silences, scores combat points and costs a life — and Friction
+        /// could show none of it. Its <c>ScoringRuleSO</c> races CRYSTALS, so the combat points
+        /// <c>StatsManager</c> credits are never read by its scoreboard, and <see cref="IRoundStats.Lives"/>
+        /// reaches no UI anywhere in the project. All a caught pilot saw was petals leaving the hull and
+        /// about a second of silence, with no number anywhere that moved.</para>
+        ///
+        /// <para>PER MACHINE, from the LOCAL pilot's own stats. Lives is a NetworkVariable whose change
+        /// callback fires on every peer, so the row needs no server round trip — and must not be published
+        /// BY the server, or a guest would read the host's count. Bound at turn start because
+        /// <c>LocalRoundStats</c> is not resolved at network spawn.</para>
+        /// </summary>
+        void BindLocalLivesRow()
+        {
+            DetachLocalLivesRow();
+
+            _watchedLives = gameData.LocalRoundStats;
+            if (_watchedLives == null) return;
+
+            _watchedLives.OnLivesChanged += HandleLocalLivesChanged;
+            PublishLocalLives(_watchedLives.Lives);
+        }
+
+        void HandleLocalLivesChanged(IRoundStats stats) => PublishLocalLives(stats?.Lives ?? 0);
+
+        /// <summary>
+        /// The lives row is a quiet extra; it must never take the turn start down with it. A missing
+        /// channel was already reported loudly at spawn, so here it is skipped.
+        /// </summary>
+        void PublishLocalLives(int lives)
+        {
+            if (localLivesChannel != null) localLivesChannel.Raise(lives.ToString());
+        }
+
+        /// <summary>Resources path of the lives channel; the same asset <c>GoalStack</c> listens on.</summary>
+        const string LocalLivesChannelPath = "Channels/CatchLivesChannel";
+
+        /// <summary>
+        /// Detach from the EXACT stat we subscribed to, not from whatever is in the roster now.
+        /// <c>RoundStats</c> lives on the PERSISTENT Player object, so a stat survives this scene; the
+        /// roster lists are cleared before this scene's objects are destroyed, so a detach that re-walked
+        /// <c>RoundStatsList</c> would detach from nothing and leak this delegate into the next match.
+        /// </summary>
+        void DetachLocalLivesRow()
+        {
+            if (_watchedLives != null) _watchedLives.OnLivesChanged -= HandleLocalLivesChanged;
+            _watchedLives = null;
+        }
+
+        IRoundStats _watchedLives;
 
         // ── The catch penalty ──────────────────────────────────────────────
 

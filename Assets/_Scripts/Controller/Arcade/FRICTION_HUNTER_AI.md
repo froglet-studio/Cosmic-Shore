@@ -131,19 +131,19 @@ anything: a host could add three AI, launch, and race alone. **A control that si
 the count.** This is the other half of the bug that `HonorsPlacedAIDomains => false` fixed: that stopped the panel's
 *placements* leaking onto the hunters, and this stops its *count* being dropped.
 
-The roster is now `[hunters..., racers...]` — hunters dealt FIRST, which is the ordering every per-seat override keys
-off, established in `ResolveAICount` and nowhere else:
+The roster is now `[racers..., hunters...]` — racers dealt FIRST (changed 2026-12-11, section 4.2), which is the
+ordering every per-seat override keys off, established in `ResolveAICount` and nowhere else:
 
 | Seat | Domain | Hull | Skill | Hunter tag | Start pose |
 |---|---|---|---|---|---|
 | hunter | `Blue`, placements ignored | `hunterVesselClass` (Rhino) | the intensity curve | yes | the stalking ring |
-| racer | the host's placement, else balanced | the base's clamped pick (Squirrel) | **null** → the panel's difficulty | no | the pose it drew |
+| racer | the host's placement, else balanced | the base's clamped pick (Squirrel) | **null** → the panel's difficulty; flies the Skim Race pilot (4.2) | no | the pose it drew |
 
 **Placements are honoured for racers and ignored for hunters, and that split is why the lookup is in this class.**
 `HonorsPlacedAIDomains` has to be off for the mode — on, a placement lands on a HUNTER and the autopilot's
 same-domain skip leaves the pack never chasing anyone — but off in the base means off for the racers too, so a racer
 the host put on Ruby would silently get a balanced pick: the same dead-control defect as the dropped count, one layer
-down. `ResolveAIDomain` therefore reads `RequestedAIDomains[seat - HunterCount]` for a racer through the base's own
+down. `ResolveAIDomain` therefore reads `RequestedAIDomains[seat]` for a racer through the base's own
 `PlacedAIDomain` helper, and returns a placed domain AS GIVEN — the base's note is that quietly moving a seat off Gold
 in a two-domain lobby is the "cannot add to gold" playtest defect.
 
@@ -152,8 +152,9 @@ Four couplings, each of which would be a bug if missed:
 - **The tag is hunters only.** `FrictionHunterTag` is what the pack reads to skip its own and what
   `FrictionController` reads to price a catch, so tagging a racer would make it invisible to the hunters AND exempt
   from the catch penalty — a free win. Read off `aiPlayer.NetDomain.Value`, which the base sets before the hook.
-- **The ring is indexed by HUNTER, not by seat.** Hunters are dealt first so a hunter's seat index is its ring slot,
-  but the slot COUNT must be `HunterCount`; passing `aiCount` would spread the pack over an arc sized for the racers.
+- **The ring is indexed by HUNTER, not by seat.** Racers are dealt first, so a hunter's ring slot is its seat minus the
+  racer count (`HunterRingSlot`), and the slot COUNT must be `HunterCount`; passing `aiCount` would spread the pack over
+  an arc sized for the racers.
 - **A racer keeps the pose it drew.** It starts the race with the party it is racing; the stalking ring would put a
   rival a thousand units from the first crystal.
 - **Skill is null for a racer**, or the host's difficulty pick does nothing.
@@ -164,6 +165,52 @@ A racer needs no change in the pilot: `IsLivePrey` excludes hunters, not AI, so 
 
 **Unverified, and worth a look:** the crowd/flank spreading was tuned against a party of humans; a racer is an AI that
 can out-fly one. A 4-player I4 match is now 1 human + 3 racers + 5 hunters = 9 vessels.
+
+## 4.2 The racers fly the Skim Race pilot, and the card seats them (2026-12-11)
+
+Reported (a playtester): "there are no Squirrel AI opponents in the match on any Intensity level." Two causes:
+
+- **Nobody seated one.** The card opened with `MinPlayersAllowed: 1`, the number of seats the launch screen OPENS
+  with (`SO_ArcadeGame`'s tooltip: "with fewer pilots in the party, AIs fill up to it"), so a solo launch at any
+  intensity had zero AI seats and the roster was the pack alone. The card now opens with **4** (its maximum): a solo
+  host starts with three placed racers, and can still remove each one (the floor is `FewestSeats`, one).
+- **A racer flew the platform autopilot**, which knows nothing of skimming. `SkimRaceAIDeployment` now claims Friction:
+  every Squirrel AI seat (and a person's own Squirrel handed to the AI with the Third Eye's You / AI toggle) flies
+  `SkimRacePilot` with a `CrystalTrackObjective`, exactly as Skim Race's AI do, on the scene's own
+  `SpawnableWaypointTrack` ring for its domain's crystal. The Rhinos are not Squirrels (`FliesHull`), so they keep
+  `AIPilot` and the hunter pilot. The policy is the GENERAL one (`SkimRaceAIConfigSO.LoadDefault`): the per-intensity
+  tuning files are fingerprinted to Skim Race's maps and Friction lays its own ring. The handicap is the seat's lobby
+  difficulty, as in Skim Race.
+
+What moved with it:
+
+- **Racers are dealt first** (4.1): the base reads the seat's own difficulty, hull pick and placement BY SEAT INDEX, so
+  with the pack first a racer read past the end of the panel's lists and a hunter took its pick. The difficulty is now
+  what the Skim Race handicap is built from, so the misalignment would have been visible.
+- **A lane is a seat this pilot flies.** `SkimRacePilot.ResolveLane` ranked a seat among EVERY AI seat by domain; Blue
+  (3) sorts before Gold, so a Gold racer under a five-hunter pack skimmed five lanes higher than the racers alone need.
+  It now ranks only seats on a hull the pilot flies. No change in Skim Race (every AI is a Squirrel); in Regatta an
+  ally AI on another hull no longer takes a lane it never flies.
+- **The low intensities' quiet start waits for a HUMAN's crystal**, as `HandleCrystalCollectedForHunters` always said;
+  the code checked only "not a hunter", and a racer takes its first crystal within seconds.
+- **A Friction race is not filed with the Skim Race recordings** (`CrystalTrackObjective.RecordsManualRaces` is Skim
+  Race only): `BenchmarkResults/SkimRaceAI/manual_I<n>` would otherwise mix Friction runs in with Skim Race's.
+
+**Not done:** the racers do not dodge the hunters (the pilot has no notion of a pursuer), and a racer the pack
+eliminates keeps flying (`IsEliminated` changes nothing on the hull, as for a human). Not compiled in Unity, not flown.
+
+## 4.3 The pack hunts the people, not the racers (2026-12-11)
+
+Reported: "most of the Rhino chasers don't chase the player, they dog fight with each other; one chased me in I4".
+The hunters never target each other (the pilot skips anything carrying `FrictionHunterTag`, and the stock lock skips
+the Blue hunters' own domain). What changed was the prey pool: since §4.2 the card seats AI racers by default, and the
+pilot treated every non-hunter as prey and spread the pack over them (`crowdPenalty`). With one person and three
+racers most hunters tailed racers near the ring, which reads as Rhinos dogfighting, and only the odd one came for the
+player.
+
+Fix: `FrictionPursuit.InPreyPool`. A person is always prey; an AI racer only once no person is left alive, unless
+`FrictionHunterTuning.chaseRacers` is on (off by default). The pack still spreads and flanks, now over the people.
+Not flown yet.
 
 ## 5. Not done, and open
 

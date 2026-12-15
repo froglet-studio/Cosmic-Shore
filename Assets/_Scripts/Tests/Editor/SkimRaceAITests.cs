@@ -409,6 +409,36 @@ namespace CosmicShore.Tests
             finally { Object.DestroyImmediate(gd); }
         }
 
+        /// <summary>Friction's Squirrel racers fly this pilot at the ring's crystals; its Rhino hunters do not.</summary>
+        [Test]
+        public void Deployment_ClaimsFrictionsSquirrelRacers_NotItsHunters()
+        {
+            var gd = ScriptableObject.CreateInstance<GameDataSO>();
+            try
+            {
+                gd.GameMode = GameModes.Friction;
+                gd.IsTraining = false;
+                Assert.IsTrue(SkimRaceAIDeployment.Claims(gd), "Friction's racers fly the Skim Race pilot");
+                var friction = SkimRaceObjective.For(gd);
+                Assert.IsInstanceOf<CrystalTrackObjective>(friction, "a racer skims for its domain's crystal");
+                Assert.IsFalse(friction.RecordsManualRaces, "a Friction race is not filed with the Skim Race recordings");
+                Assert.AreSame(SkimRaceAIConfigSO.LoadDefault(), SkimRaceAIDeployment.ConfigFor(GameModes.Friction, 3),
+                    "Friction's own ring fits no Skim Race tuning file, so it flies the general policy");
+
+                Assert.IsTrue(SkimRaceAIDeployment.FliesHull(VesselClassType.Squirrel));
+                Assert.IsFalse(SkimRaceAIDeployment.FliesHull(VesselClassType.Rhino), "the hunters keep AIPilot");
+
+                gd.IsTraining = true;
+                Assert.IsFalse(SkimRaceAIDeployment.Claims(gd), "the genetic trainer still owns the seats while training");
+
+                // Control: Skim Race still records its hand-played races, and Regatta keeps its own policy.
+                gd.GameMode = GameModes.SkimRace;
+                Assert.IsTrue(SkimRaceObjective.For(gd).RecordsManualRaces);
+                Assert.AreSame(SkimRaceAIConfigSO.LoadForRegatta(), SkimRaceAIDeployment.ConfigFor(GameModes.Regatta, 3));
+            }
+            finally { Object.DestroyImmediate(gd); }
+        }
+
         // ── Crossing controls (off by default) ───────────────────────────
 
         [Test]

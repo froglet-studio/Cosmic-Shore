@@ -29767,3 +29767,79 @@ every AI opponent the launch panel requested was dropped at every intensity. Rec
 8. **Placements apply to racers, not hunters.** On the launch panel, Add AI and place one on Ruby. Expect that RACER
    on Ruby, and every hunter still Blue (in no domain column). If the racer lands on a balanced domain instead, the
    `seat - HunterCount` placement mapping is off; if a hunter wears Ruby, the pack will ignore that domain's pilots.
+
+## Friction — AI racers and the You / AI toggle collect crystals again (2026-12-09)
+
+Not compiled in Unity and not flown (no editor open, no Python for `unity_refcompile` on this machine). The shared
+`ServerPlayerVesselInitializerWithAI.ConfigureAIPilotForMode` set "seek players" for EVERY AI pilot in Friction, a rule
+from when Friction's only AI were hunters. So the AI racers, and a person's own hull handed to the AI with the Third
+Eye's You / AI toggle, chased pilots and never took a crystal. Now only a hull carrying `FrictionHunterTag` seeks
+players; everything else seeks crystals like any other crystal mode. One condition changed; hunters are unchanged.
+
+1. **The reported bug.** Friction, any intensity, one Squirrel. Hand your hull to the AI (Third Eye, You / AI). Expect it
+   to fly to the crystals and collect them, and the crystal count to rise.
+2. **Racers race.** Friction, 4 players, 1 human. The 3 AI Squirrels collect crystals; none of them chases you.
+3. **Hunters still hunt.** The Rhinos still go for the Squirrels (racers and you), and at I1-I2 still wake on the first
+   crystal anyone but a hunter collects.
+
+## Friction — Squirrel AI racers seated by default and flown by the Skim Race pilot (2026-12-11)
+
+Not compiled in Unity and not flown (no editor run, no Python for `unity_refcompile` on this machine). Reported by a
+playtester: no Squirrel AI opponents on any intensity. The card opened with one seat (`MinPlayersAllowed: 1`), so a solo
+launch had no racers; it now opens with 4. Every Squirrel AI in Friction now flies `SkimRacePilot` (the Skim Race AI from
+bleeding-edge, general policy) instead of the platform autopilot. Racers are now dealt BEFORE the hunters, so item 8 of
+the 2026-12-08 entry reads "seat j" where it says `seat - HunterCount`. Item 3 of the 2026-12-09 entry changes: the
+I1-I2 pack now wakes on a HUMAN's first crystal, not a racer's. Record: `FRICTION_HUNTER_AI.md` §4.2.
+
+1. **The reported bug.** Open Friction solo at each intensity. Expect the launch panel to show three AI pedestals, and in
+   the match three AI Squirrels on real domains beside the Rhino pack (2/3/4/5 hunters at I1-I4).
+2. **They race like Skim Race's AI.** The AI Squirrels skim the track's ribbon and take their own domain's crystal; their
+   domain's crystal count rises steadily. If they wander or circle, the pilot found no course: check the Console for the
+   track and that `[SkimRaceAI]` (AITraining verbose channel) names `CrystalTrackObjective`.
+3. **Lanes.** At I4 (five hunters) a Gold AI skims at about the same height over the ribbon as a Jade or Ruby AI, not
+   visibly higher.
+4. **Removable.** On the panel, remove all three AI; launch. Expect only you and the pack.
+5. **Difficulty reaches the racer.** Select one AI pedestal, set it to Easy, the others Legendary. Expect that one
+   racer to make visibly more mistakes (late turns, missed crystals).
+6. **Quiet start at I1-I2.** Do not collect anything for ~20 s. Expect the hunters to stay parked while the AI racers
+   collect; take one crystal yourself and they wake.
+7. **Hunters still hunt.** The Rhinos chase both you and the AI Squirrels; a caught racer loses lives like you do.
+8. **Skim Race unchanged.** Skim Race, 4 players: its AI race as before (same lane heights, recordings still written in
+   the editor under `BenchmarkResults/SkimRaceAI/manual_I<n>_*.jsonl`).
+
+## Friction: omni crystals sit ON the I3 and I4 ribbon (2026-12-11, prototype-level)
+
+Follow-up to the 2026-12-08 entry: the anchors were on the track but each crystal spawned on a 35 u shell round its
+anchor (`anchorJitterRadius`), so it always sat beside the ribbon. `MinigameFriction.unity`'s `CrystalManager` now has
+`anchorJitterRadius: 0` (scene-wide, so I1/I2 crystals spawn exactly on their anchors too), and the six I3 anchors that
+lay up to 19 u off Friction's straight-segment path were moved onto it. Measured outside Unity: worst anchor-to-ribbon
+distance 0.00 u at I3 and I4. Not run: a Unity compile, the project gates, a Friction match.
+- [ ] Friction I3 and I4: each crystal appears on the ribbon at a wide marker block, not beside it, and respawns at the next anchor on it.
+- [ ] Friction I2: crystals sit 22-35 u off the spline ribbon (the anchors were authored that way for Skim Race); say if that needs the same fix.
+
+## Friction: the timer and the crystal goal are back on the HUD (2026-12-14, prototype-level)
+
+The 2026-12-13 playtest's Editor.log showed `NullReferenceException` at `FrictionController.PublishLocalLives`, raised
+inside `OnMiniGameTurnStarted` (`OnCountdownTimerEnded_ClientRpc` -> `GameDataSO.StartTurn`). `localLivesChannel` was
+never wired in `MinigameFriction.unity`, and a throw inside that event stops every listener after it, so the turn
+monitors never started: no clock, no crystal goal, no lives row. Fixed: the scene field now points at
+`Resources/Channels/CatchLivesChannel.asset`, `OnNetworkSpawn` loads it from Resources when empty (logs an error if it
+cannot), and `PublishLocalLives` skips a missing channel. `CatchLivesChannel.asset` is still UNTRACKED in git: commit it
+with this change or every other machine loses the lives row.
+Verified so far: `verify_unity.sh --no-tests` (Unity 6000.3.17f1 batchmode) built `Assembly-CSharp.dll` and
+`Assembly-CSharp-Editor.dll` with 0 `error CS`, then timed out on the asset reimport that followed (exit 4, no
+verdict), so no EditMode tests ran. `unity_refcompile` was not run (no Python on this machine).
+- [ ] Friction I1: after the countdown the top-left stack shows the crystal goal (0 / 10), `Time remaining` counting
+      down under it, and `Lives 3` under that. No `NullReferenceException` in the Console at turn start.
+- [ ] Get caught by a hunter: the Lives row drops by one. Let the clock reach 0: the run ends with TIME'S UP.
+
+## Friction: no omni crystals for the hunters (2026-12-14, prototype-level)
+
+Crystals are one per roster player, tinted `Players[i].Domain`, and the Rhino hunters are Blue, so each hunter left a
+crystal on the course that no one could use (the "green" ones). `MinigameFriction.unity`'s `CrystalManager` is now
+`crystalCountMode: 2` (IntensityScaled) with `crystalCountByIntensity` = 1 per player minus the pack: ExtraCrystals
+-2 / -3 / -4 / -5 for I1-I4, the same numbers as `FrictionHunterVesselInitializer.hunterCountByIntensity` (02/03/04/05).
+The roster is [human, racers..., hunters...], so the crystals left are the human's and each racer's. Edit both lists
+together if the pack size changes. Not compiled, not flown.
+- [ ] Friction I1-I4: no crystal in the hunters' colour; a solo launch shows 1 crystal, and with 3 racers 4 crystals.
+- [ ] Each racer still has its own crystal and the I3/I4 crystals still respawn on the ribbon.
