@@ -31756,8 +31756,29 @@ Urchin. Never run in the editor or on a device.
 - [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
 - [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
-- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Roll alignment (2026-12-14, `railRollAlignRate` 6): on a rail, yaw a little across it: the hull rolls (about its own nose, aim unchanged) until its up is square to the rail. Looking dead along the rail, nothing rolls.
+- [ ] Hold the stick straight up (pitch) on a rail: the hull rolls a quarter turn and keeps walking you round the rail the same way, without flip-flopping between left and right.
+- [ ] Half-pipe: up stays the floor normal on walls and crests (no roll drift). Guided flight: as the network takes you onto a strut the hull rolls square to it, gently; set `guidedFlight.rollAlignRate` 0 and it does not.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `railRollAlignRate` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Urchin path light: the faces the ride will carry you over light up (2026-12-14, claude/urchin-path-light, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-14: "light up to 100 or untill moving off an edge"; "some trajectories should calculate as helical on a
+1D prismscape and show a fun contours on a 2d prismscape." `GunVesselTransformer.PathLight.cs` runs the ride forward on
+copies of its state and `PrismPathLight` publishes the path; `PrismDestructionSight.hlsl` (`PrismPathFaceFill`) lights
+the faces under it. Verified outside Unity only: `unity_refcompile` clean for every changed file;
+`verify_prism_sight_composition.py` (all properties, the path light's included) over the shipped HLSL;
+`PrismPathLightMathTests` (6) outside Unity. Never compiled as a shader by Unity, never seen in the editor or on a device.
+- [ ] The prism shaders (BlockGraph, ExplodingBlockGraph) compile with no error in the console, on PC and on an Android build.
+- [ ] Run PrismPathLightMathTests in the Test Runner: all pass.
+- [ ] Urchin on a rail, RT held, stick centred: a stripe of lit faces runs ahead along the face you ride, up to 100 prisms or the rail's end, dimming with distance.
+- [ ] Hold the stick a little across the rail: the lit stripe winds round the rail as a helix, and it changes the same frame you move the stick. The far side of the rail never lights.
+- [ ] Half-pipe (gyroid, Schwarz, Borromean): let go on a wall: the lit faces trace the swing's contour across the floor and stop at the rim if you would fly off.
+- [ ] Guided flight in a quasicrystal or nested gyroid: the strut faces the network is carrying you along light.
+- [ ] Leave the ride: the light fades out (no pop); fly freely: nothing is lit. An AI Urchin never lights anything; in a multiplayer match only your own path shows on your screen.
+- [ ] `pathLight` off on the Urchin: nothing lights and the rides are unchanged.
+- [ ] Profiler: `GunVesselTransformer.PathLight` on a rail, on a full gyroid half-pipe and in a grown quasicrystal (ms a frame); GPU frame time with the light on and off on a phone.
 
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
@@ -31773,3 +31794,36 @@ rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py 
 - [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
 - [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
 - [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.
+
+## 🔴 Rhino rework: throttle, Rush, Energize, Braker Maker, the Plow cone (2026-12-15, claude/rework-rhino-ubcxqh, NOT RUN IN EDITOR)
+
+Garrett's rework rw-rhino-ubcxqh (`Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md`). Verified outside
+Unity only: `unity_refcompile` player and editor configs, 0 errors in changed files; `author_swordfish_assets.py --check`
+and `--self-test`, `author_touch_profiles.py --check`, `author_bullrush/landslide/windrow_assets.py --check`,
+`elemental_floor_rule.py`, `element_ability_table.py Rhino` (0 disagreements). Edit-mode tests to run: `RhinoReworkTests`,
+`RhinoThrottleTests`, `RhinoPloughTests`, `RhinoInertiaTests`, `OneThumbVesselCoverageTests`.
+- [ ] Toybox, Rhino, mouse: the cursor steers (one-mouse), the wheel moves the throttle bar's marker a tenth a notch and the speed fill catches up slowly; RMB or Left Shift held lowers it. Clicking or dragging the bar on the right sets the throttle.
+- [ ] Pad: RT raises, LT lowers the throttle (a half pull half as fast); RT never rushes. A rushes.
+- [ ] Rush (LMB, Space, pad A): a forward lunge, then a 4 s cooldown that the Time card counts back; during the lunge a super-shielded lining breaks instead of being shoved. At Time 5 the Time card shows the ward for the rush plus 1 s and a danger prism takes nothing.
+- [ ] The Plow: the cone sits low on the nose with its tip on the horn (check the trigger mesh in the Scene view); prisms it catches fly straight out from the nose, a prism above the nose goes up; the horn tip itself destroys what it touches. Space 10 widens the cone to 20 u.
+- [ ] Energize: every ploughed prism bursts about a quarter second after it lands, a ring (the Stoat's ripple look, shorter); a rival inside loses petals and the Charge card lights. At Charge 5 a burst breaks nearby prisms and the ring runs on through the field, five generations, no frame spike (Profiler: RhinoEnergizeExecutor.Update).
+- [ ] Gore: hit a rival with the horn at any speed: a Strike and loose petals; a rival beside or behind the hull is not gored.
+- [ ] Braker Maker: pull the throttle down hard: the trail's prisms come out visibly bigger while the hull slows (x1.5 at Mass 0, x3 at Mass 10), normal again at steady speed. At Mass 5 those prisms are shielded.
+- [ ] Phone: the throttle slider sets speed, the big Rush button rushes, holding the Mass card lowers the throttle.
+- [ ] Two machines: a remote Rhino's speed follows its owner's throttle; a rush and its wall-breaking happen on both.
+- [ ] Headlong, Bullrush, Windrow, Landslide each still start and score with a Rhino seated (their numbers were tuned on the old kit).
+
+## 🔴 Grizzly HUD on a phone, the Trigger Bombs card and the Resupply omni crystal (2026-12-15, claude/grizzly-hud-mobile-matrix, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-15: "grizzly has no icons and doesn't work on mobile". The Grizzly's HUD was its own root Canvas, so it
+had no touch raycaster, no safe area, and the lockup stretched the canvas itself; it now sits under a `ShipHUDContainer`
+canvas like every hull (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, phone section). Verified outside Unity only:
+`unity_refcompile`, `icon_kit/author.py grizzly --check`, `author_touch_profiles.py --check`,
+`element_ability_table.py Grizzly` (0 disagreements), `hud_icons.py --hull Grizzly` (all five cards bound),
+`loop_atlas.py --check`. Edit-mode tests to run: `VesselHudCanvasTests`, `GrizzlyTriggerBombTests`.
+- [ ] Open `Grizzly.prefab`: `ShipHUDContainer` (Canvas + CanvasScaler) holds `GrizzlyHUD`; no missing-script or missing-reference warnings.
+- [ ] Toybox, Grizzly, pad: the row shows five cards with art - Resupply (omni), Dig In, Weapon Systems, Trigger Bombs, Rush - plus the energy and ammo bars, rush pips and the weapon label (EXPLOSIVES / PLASMA CLAW / SNIPER as Y cycles).
+- [ ] Phone (or Device Simulator with touch): tap the Dig In card - the hull digs in; tap Rush - it rams; tap Weapon Systems - the label cycles. The two bomb buttons beside the cards fire, freeze and blow a bomb. A thumb that starts on a card does not steer.
+- [ ] Phone with a notch: the cards and buttons stay inside the safe area.
+- [ ] Fly into an omni crystal with the energy and ammo bars low: both fill to the top and the phone buzzes.
+- [ ] Sniper mode: hold LT, the scope picture-in-picture still opens and the reticle colours rivals red.

@@ -1,5 +1,8 @@
 # Rhino Plough — the hull shoves prisms aside instead of destroying them
 
+> **2026-12-14: a rework is enacted (rw-rhino-ubcxqh, design pass in `RHINO_REWORK.md`, NOT BUILT).** Until it lands
+> this doc still describes the shipped Rhino.
+
 > **2026-11-19 (Garrett: "lets move its Space and Time L5 abilities to be base abilities and give it more interesting
 > abilities when it is upgrades like the chain reactions of the shove"):** **Unstoppable is base** - the plough moves
 > super-shielded mass at every level (`ploughSuperShielded`, so arena linings and race tracks can be ploughed out of

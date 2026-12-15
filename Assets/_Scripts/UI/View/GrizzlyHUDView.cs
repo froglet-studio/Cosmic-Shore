@@ -31,6 +31,12 @@ namespace CosmicShore.UI
 
         [Header("Weapon mode")]
         [SerializeField] TMP_Text weaponModeLabel;
+        [SerializeField, Tooltip("The label's words while the triggers own the bombs.")]
+        string explosivesWord;
+        [SerializeField, Tooltip("The label's words while the triggers own the plasma claw.")]
+        string clawWord;
+        [SerializeField, Tooltip("The label's words while the triggers own the sniper.")]
+        string sniperWord;
 
         [Header("Dig In")]
         [SerializeField] GameObject dugInIndicator;
@@ -84,7 +90,7 @@ namespace CosmicShore.UI
             SetCharge(0f);
             SetAmmo(1f);
             SetDugIn(false);
-            SetWeaponMode("EXPLOSIVES");
+            SetWeaponMode(GrizzlyWeaponModeExecutor.WeaponMode.Explosives);
             SetScope(false);
         }
 
@@ -113,9 +119,16 @@ namespace CosmicShore.UI
             }
         }
 
-        public void SetWeaponMode(string label)
+        /// <summary>Names the weapon the triggers own, in the authored words (an empty word shows nothing).</summary>
+        public void SetWeaponMode(GrizzlyWeaponModeExecutor.WeaponMode mode)
         {
-            if (weaponModeLabel) weaponModeLabel.text = label;
+            if (!weaponModeLabel) return;
+            weaponModeLabel.text = mode switch
+            {
+                GrizzlyWeaponModeExecutor.WeaponMode.Sniper => sniperWord,
+                GrizzlyWeaponModeExecutor.WeaponMode.Flamethrower => clawWord,
+                _ => explosivesWord,
+            } ?? string.Empty;
         }
 
         public void SetDugIn(bool dugIn)

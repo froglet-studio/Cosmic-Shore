@@ -7,16 +7,18 @@ using CosmicShore.Utility;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The Rhino's HULL is a plough: a prism it rams is shoved aside, to whichever side of the
-    /// hull's centreline it already sat on (or to the side a held trigger steers it,
-    /// <see cref="RhinoPloughSteerExecutor"/>), far enough to clear the hull — it is never destroyed.
-    /// Since 2026-11-07 the plough IS the Rhino (the sword split off into the Swordfish). Since the
-    /// 2026-11-12 rework: Mass (Heft) throws further, Charge carries a thrown prism on to strike another
-    /// (Charge's rival hit is the Gore, <see cref="RhinoGoreBySkimmerEffectSO"/>), the plough moves super-shielded mass
-    /// (Unstoppable, base since 2026-11-19), and two level-5s (Avalanche on Space, the shove's chain reaction; Berm on
-    /// Mass) gate here; Space widens the blade (<see cref="RhinoPloughBlade"/>).
-    /// Replaces <see cref="VesselDamagePrismEffectSO"/> in the Rhino's vessel container only — every
-    /// other hull still rams as before. Design + verification: <c>R_VesselActions/RHINO_PLOUGH.md</c>.
+    /// The Rhino's <b>Plow</b> (Space since the 2026-12-14 rework rw-rhino-ubcxqh, <c>R_VesselActions/RHINO_REWORK.md</c>
+    /// section 6): a cone with its tip on the horn tip (<see cref="RhinoPloughCone"/>). A prism the cone catches is thrown
+    /// clear of the whole cone, straight out from the cone's axis on the side it already sat
+    /// (<see cref="RhinoConeGeometry.RadialOut"/>: a prism above the nose goes up), far enough to clear the hull, and lands
+    /// <b>energized</b>: when its slide ends it bursts (<see cref="RhinoEnergizeExecutor"/>, Charge). The <b>horn tip</b>
+    /// destroys what it touches instead. Super-shielded mass is ploughed, never broken, except while the Rhino is
+    /// <b>rushing</b> (<see cref="RhinoRushExecutor.BreaksSuperShielded"/>, Time): then the tip and the cone break it.
+    /// Avalanche (Space level 5, the shove's chain reaction) gates here. Retired 2026-12-14: the trigger steer, Carry
+    /// (Charge), Heft (Mass scaled the furrow; it is a fixed 20 u now) and Berm on the furrow (Berm now shields the trail
+    /// laid while slowing, <see cref="VesselPrismController"/>).
+    /// Replaces <see cref="VesselDamagePrismEffectSO"/> in the Rhino's vessel container only. Older design:
+    /// <c>R_VesselActions/RHINO_PLOUGH.md</c>.
     ///
     /// <para>The move follows the platform's live-prism mover contract (the same one
     /// <c>ThreatGrove.PoseAndFly</c> and <c>BuilderPrismWorld.Settle</c> use): the transform —
@@ -27,74 +29,62 @@ namespace CosmicShore.Gameplay
     ///
     /// <para><b>A shoved prism is a MOVING prism</b> (<see cref="PrismMotion"/>, Docs/PRISM_MOTION.md): if its
     /// path out of the furrow runs into another prism, it stops there and both are destroyed, scored to the
-    /// Rhino's pilot. Only a clear path completes the shove.</para>
+    /// Rhino's pilot, and its energy bursts there. Only a clear path completes the shove.</para>
     ///
     /// <para>Runs on every peer, like the damage it replaces (prism contact is simulated per peer);
-    /// the side is read off the peer's own hull pose, so it agrees everywhere except for a prism
-    /// struck dead on the centreline.</para>
+    /// the direction is read off the peer's own hull pose, so it agrees everywhere except for a prism
+    /// struck dead on the axis.</para>
     /// </summary>
     [CreateAssetMenu(fileName = "RhinoPloughPrismEffect",
         menuName = "ScriptableObjects/Impact Effects/Vessel - Prism/RhinoPloughPrismEffectSO")]
     public sealed class RhinoPloughPrismEffectSO : VesselPrismEffectSO
     {
         [Header("Clearance")]
-        [Tooltip("Air left between the hull's side and the shoved prism's near face, in world units. " +
+        [Tooltip("Air left between the cone's surface and the shoved prism's near face, in world units. " +
                  "The clearance itself is measured from the hull colliders and the prism's own size, " +
                  "so this is only the gap on top of just-touching.")]
         [SerializeField, Min(0f)] float clearanceMargin = 1f;
 
         [Header("Throw")]
-        [Tooltip("Extra sideways distance per unit of ram speed, in seconds (distance = speed x this). " +
+        [Tooltip("Extra distance per unit of ram speed, in seconds (distance = speed x this). " +
                  "A faster Rhino throws the furrow wider. 0 = every prism lands just clear of the hull.")]
         [SerializeField, Min(0f)] float throwSecondsOfSpeed = 0.12f;   // tripled 2026-11-09 (Garrett)
 
-        [Tooltip("Ceiling on the speed-driven extra throw, in world units, so a ramp-boosted Rhino " +
-                 "(~1,200 u/s) does not fling mass across the arena.")]
+        [Tooltip("Ceiling on the speed-driven extra throw, in world units, so a rushing Rhino " +
+                 "does not fling mass across the arena.")]
         [SerializeField, Min(0f)] float maxThrowDistance = 90f;   // tripled 2026-11-09 (Garrett)
 
-        [Header("Heft (Mass)")]
-        [Tooltip("MASS (Heft): how much further a heavier plough throws - world units added to every throw, at any speed, on top of " +
-                 "the speed-driven throw above. 20 at rest (so Heft is there from the start; 0 until 2026-11-16), 60 at Mass 10, floored at 10 " +
-                 "in the deficit band (Space until 2026-11-12: a heavier hull pushes further). Read at the Rhino's replicated level, so every peer lands the prism alike.")]
-        [SerializeField] ElementalFloat furrowDistance = ElementalFloat.Multiplier(20f, 60f, Element.Mass, 10f);   // tripled 2026-11-09, moved to Mass 2026-11-12 (Garrett), rest 20 by the fleet floor rule 2026-11-16
+        [Tooltip("World units added to every throw, at any speed, on top of the speed-driven throw. Fixed since the " +
+                 "2026-12-14 rework (Heft, Mass, scaled it 20 to 60 until then).")]
+        [SerializeField, Min(0f)] float furrowDistance = 20f;
 
-        [Tooltip("'Unstoppable', BASE since 2026-11-19 (Garrett: move the Space and Time level-5s into the base kit): the plough " +
-                 "moves SUPER-shielded mass too. Off = super-shielded prisms are the immovable tier and only jiggle, unless the " +
-                 "upgrade element below is active.")]
+        [Tooltip("'Unstoppable', base since 2026-11-19: the plough moves SUPER-shielded mass too. Off = super-shielded " +
+                 "prisms are the immovable tier and only jiggle.")]
         [SerializeField] bool ploughSuperShielded = true;
 
-        [Tooltip("A level-5 that grants Unstoppable when Plough Super Shielded is off (Space until 2026-11-19, when it went " +
-                 "into the base kit; the asset authors None). None = never.")]
-        [SerializeField] Element unstoppableUpgradeElement = Element.None;
+        [Header("Horn tip")]
+        [Tooltip("ON: a prism the horn tip touches is destroyed instead of ploughed (super-shielded ones only while rushing).")]
+        [SerializeField] bool hornTipDestroys = true;
 
-        [Header("Carry (Charge)")]
-        [Tooltip("CHARGE: how far past its landing point a thrown prism still flies on to strike another (a thrown " +
-                 "prism that hits one destroys both, PrismMotion). 10 u at rest (0 until 2026-11-16, so Carry did nothing at rest), " +
-                 "40 u at Charge 10, floored at 5. Only the strike reaches further: a prism that strikes nothing " +
-                 "still lands where the furrow puts it.")]
-        [SerializeField] ElementalFloat carryDistance = ElementalFloat.Multiplier(10f, 40f, Element.Charge, 5f);
+        [Tooltip("Speed of the impact the horn hands a prism it destroys, world units per second (throws the debris on).")]
+        [SerializeField, Min(0f)] float hornImpactSpeed = 80f;
 
-        [Tooltip("SPACE level-5 'Avalanche' (the shove's chain reaction; Space since 2026-11-19 - Charge's level-5 until " +
-                 "2026-11-12): with this element's upgrade active a strike carries on - the next prism down the line within " +
-                 "the chain reach is thrown on too, and its own strike can throw the next. None = never.")]
+        [Header("Avalanche (Space level 5)")]
+        [Tooltip("SPACE level-5 'Avalanche' (the shove's chain reaction): with this element's upgrade active a strike " +
+                 "carries on - the next prism down the line within the chain reach is thrown on too, and its own strike can " +
+                 "throw the next. None = never.")]
         [SerializeField] Element avalancheUpgradeElement = Element.Space;
 
         [Tooltip("How many further prisms one Avalanche can throw on, after the first strike.")]
         [SerializeField, Min(0)] int avalancheLinks = 5;
 
-        [Tooltip("Avalanche: how far down the line a strike looks for the next prism, and how far it throws it, in world " +
-                 "units - at least this, or the Carry when that is longer, so the chain works at Charge rest.")]
+        [Tooltip("Avalanche: how far down the line a strike looks for the next prism, and how far it throws it, in world units.")]
         [SerializeField, Min(0f)] float avalancheReach = 30f;
-
-        [Header("Berm (Mass)")]
-        [Tooltip("MASS level-5 'Berm': with this element's upgrade active a ploughed prism LANDS SHIELDED, so the " +
-                 "furrow banks into walls of armour. Only prisms that land; one that strikes another still breaks. " +
-                 "(Mass itself widens the blade: RhinoPloughBlade.) None = never.")]
-        [SerializeField] Element bermUpgradeElement = Element.Mass;
 
         [Header("Slide")]
         [Tooltip("Seconds the prism's VISUAL takes to slide from where it was to where it now rests. " +
-                 "Animation only: its collider is already at rest on the frame of the ram.")]
+                 "Animation only: its collider is already at rest on the frame of the ram. An energized prism bursts " +
+                 "when the slide ends.")]
         [SerializeField, Min(0.01f)] float slideSeconds = 0.25f;
 
         [Header("Attach")]
@@ -110,49 +100,78 @@ namespace CosmicShore.Gameplay
             var prism = prismImpactee.Prism;
             if (!prism || prism.destroyed) return;
 
-            // Super-shielded mass is the immovable tier (arena edge linings among it): it
-            // deflects - the same jiggle a damage hit gets - and stays exactly where it is,
-            // unless the Space level-5 (Unstoppable) is active.
-            // Each level-5 gate is the replicated unlock bit, read per contact (vessel skill rule 3).
-            var abilities = status.ElementalAbilityHandler;
-            bool unstoppable = ploughSuperShielded ||
-                               (unstoppableUpgradeElement != Element.None && abilities &&
-                                abilities.IsUpgradeActive(unstoppableUpgradeElement));
-            if (!unstoppable && prism.AbsorbSuperShieldHit(status.Speed)) return;
+            var execs = status.ActionHandler ? status.ActionHandler.Executors : null;
+            var rush = execs ? execs.Get<RhinoRushExecutor>() : null;
+            var energize = execs ? execs.Get<RhinoEnergizeExecutor>() : null;
+            bool rushing = rush && rush.BreaksSuperShielded;
+            bool super = prism.prismProperties is { IsSuperShielded: true };
 
             var hull = status.ShipTransform;
+            Vector3 forward = hull.forward;
             Vector3 right = hull.right;
-            Vector3 origin = hull.position;
             Vector3 prismPos = prism.transform.position;
+            var cone = ConeOf(impactor.HullColliders);
+            Vector3 tip = cone ? cone.TipWorld : hull.position;
+            Vector3 impact = forward * Mathf.Max(hornImpactSpeed, status.Speed);
 
-            float lateral = Vector3.Dot(prismPos - origin, right);
-            float side = RhinoPlough.SteeredSide(lateral, SteeredSide(status));
+            // While rushing the horn and the cone break the wall itself (Time): the sanctioned break sequence.
+            if (super && rushing)
+            {
+                RhinoStampede.CountPlough(status);
+                prism.DeactivateShields();
+                prism.Damage(impact, status.Domain, status.PlayerName, devastate: true);
+                return;
+            }
 
-            float hullReach = RhinoPlough.HullReach(impactor.HullColliders, origin, right, side);
-            float prismHalf = RhinoPlough.PrismHalfExtentAlong(prism, right);
+            // The horn tip destroys what it touches; super-shielded mass (outside a rush) is ploughed instead.
+            if (hornTipDestroys && cone && !super &&
+                RhinoConeGeometry.TouchesTip(tip, cone.TipRadius, prismPos, RhinoPlough.PrismHalfExtentAlong(prism, forward)))
+            {
+                RhinoStampede.CountPlough(status);
+                prism.Damage(impact, status.Domain, status.PlayerName, devastate: true);
+                return;
+            }
+
+            // Super-shielded mass is the immovable tier unless the plough is Unstoppable (base since 2026-11-19).
+            if (!ploughSuperShielded && prism.AbsorbSuperShieldHit(status.Speed)) return;
+
+            // Out from the cone's axis (through the horn tip along the hull's forward) on the side the prism sat.
+            Vector3 dir = RhinoConeGeometry.RadialOut(prismPos - tip, forward, right);
+            Vector3 origin = hull.position;
+            float lateral = Vector3.Dot(prismPos - origin, dir);
+            float hullReach = RhinoPlough.HullReach(impactor.HullColliders, origin, dir, 1f);
+            float prismHalf = RhinoPlough.PrismHalfExtentAlong(prism, dir);
             float clearance = hullReach + prismHalf + clearanceMargin;
-            float throwDistance = RhinoPlough.ThrowDistance(status.Speed, throwSecondsOfSpeed, maxThrowDistance,
-                furrowDistance.EvaluateReplicated(status));
+            float throwDistance = RhinoPlough.ThrowDistance(status.Speed, throwSecondsOfSpeed, maxThrowDistance, furrowDistance);
 
             // Idempotent by construction: a prism already clear of the hull is not shoved again,
             // so the second trigger callback of a multi-collider hull (or the shell tier and the
             // box tier both reporting one ram) is a no-op rather than a double throw.
-            float shove = RhinoPlough.ShoveToward(lateral, side, clearance, throwDistance);
+            float shove = RhinoPlough.ShoveToward(lateral, 1f, clearance, throwDistance);
             if (shove == 0f) return;
 
             // Every prism thrown buys stampede time for the next omni crystal (RhinoStampedeByCrystalEffectSO).
             RhinoStampede.CountPlough(status);
 
+            var abilities = status.ElementalAbilityHandler;
             var throwSettings = new ThrowSettings
             {
-                Carry = Mathf.Max(0f, carryDistance.EvaluateReplicated(status)),
                 LinksLeft = AvalancheActive(abilities) ? avalancheLinks : 0,
                 ChainReach = avalancheReach,
-                Berm = bermUpgradeElement != Element.None && abilities && abilities.IsUpgradeActive(bermUpgradeElement),
-                Unstoppable = unstoppable,
+                Unstoppable = ploughSuperShielded,
+                Energize = energize,
             };
-            Vector3 land = prismPos + right * shove;
+            Vector3 land = prismPos + dir * shove;
             Throw(prism, prismPos, land, throwSettings, status);
+        }
+
+        /// <summary>The cone among the hull's colliders (it is one of them), or null on a hull without one.</summary>
+        static RhinoPloughCone ConeOf(Collider[] hull)
+        {
+            if (hull == null) return null;
+            for (int i = 0; i < hull.Length; i++)
+                if (hull[i] && hull[i].TryGetComponent(out RhinoPloughCone cone)) return cone;
+            return null;
         }
 
         // Avalanche's gate: the Space level-5 bit, spelled out so the element table attributes it (any other authored
@@ -168,35 +187,32 @@ namespace CosmicShore.Gameplay
         struct ThrowSettings
         {
             public float ChainReach;
-            public float Carry;
             public int LinksLeft;
-            public bool Berm;
             public bool Unstoppable;
+            public RhinoEnergizeExecutor Energize;
         }
 
         /// <summary>
-        /// Moves <paramref name="prism"/> from <paramref name="from"/> toward <paramref name="land"/>. Its path is
-        /// swept <see cref="ThrowSettings.Carry"/> further than the landing point: a prism in the way (or within the
-        /// carry) is struck - a shielded pair bounces, anything else breaks both (and, with Avalanche, throws the
-        /// next prism down the line on). A clear path lands it at <paramref name="land"/>.
+        /// Moves <paramref name="prism"/> from <paramref name="from"/> toward <paramref name="land"/>. A prism in the way is
+        /// struck - a shielded pair bounces, anything else breaks both, the energy bursts there (and, with Avalanche, the
+        /// next prism down the line is thrown on). A clear path lands it at <paramref name="land"/>, energized.
         /// </summary>
         void Throw(Prism prism, Vector3 from, Vector3 land, ThrowSettings settings, IVesselStatus status)
         {
             Vector3 step = land - from;
             Vector3 dir = step.sqrMagnitude > 1e-8f ? step.normalized : Vector3.zero;
-            Vector3 reach = land + dir * settings.Carry;
-            if (PrismMotion.TrySweep(prism, from, reach, out var struck, out var contact))
+            if (PrismMotion.TrySweep(prism, from, land, out var struck, out var contact))
             {
                 if (PrismMotion.Bounces(prism, struck))
                 {
-                    Rebound(prism, from, reach, struck, contact, settings, status);
+                    Rebound(prism, from, land, struck, contact, settings, status);
                     return;
                 }
 
                 // Avalanche: find the next prism down the line BEFORE this pair breaks (the probe sweeps the
                 // struck prism's own box on along the throw).
                 Prism next = null;
-                float chain = Mathf.Max(settings.Carry, settings.ChainReach);
+                float chain = settings.ChainReach;
                 if (settings.LinksLeft > 0 && chain > 0f && dir != Vector3.zero)
                 {
                     Vector3 sp = struck.transform.position;
@@ -207,8 +223,9 @@ namespace CosmicShore.Gameplay
 
                 // Prism motion's collision rule: it stops where it met the other prism, and both go.
                 Place(prism, contact);
-                PrismMotion.Annihilate(prism, struck, (reach - from) / slideSeconds, status.Domain, status.PlayerName,
+                PrismMotion.Annihilate(prism, struck, (land - from) / slideSeconds, status.Domain, status.PlayerName,
                     PrismMotion.SingleMoverLevel());
+                if (settings.Energize) settings.Energize.BurstAt(contact);
 
                 if (next && !next.destroyed &&
                     (settings.Unstoppable || next.prismProperties is not { IsSuperShielded: true }))
@@ -221,7 +238,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            Land(prism, from, land, settings.Berm);
+            Land(prism, from, land, settings);
         }
 
         /// <summary>
@@ -244,29 +261,19 @@ namespace CosmicShore.Gameplay
                     Place(prism, secondContact);
                     PrismMotion.Annihilate(prism, second, (rebound - contact) / slideSeconds, status.Domain, status.PlayerName,
                         PrismMotion.SingleMoverLevel());
+                    if (settings.Energize) settings.Energize.BurstAt(secondContact);
                     return;
                 }
                 rebound = secondContact;
             }
-            Land(prism, from, rebound, settings.Berm);
+            Land(prism, from, rebound, settings);
         }
 
-        void Land(Prism prism, Vector3 from, Vector3 at, bool berm)
+        void Land(Prism prism, Vector3 from, Vector3 at, ThrowSettings settings)
         {
             Slide(prism, from, at, slideSeconds);
-            // Berm (Mass L5): the furrow banks into armour. ActivateShield is the prism's own state change, and
-            // like the move it runs per peer from the same replicated upgrade bit.
-            if (berm && !prism.destroyed && prism.prismProperties is not { IsShielded: true } &&
-                prism.prismProperties is not { IsSuperShielded: true })
-                prism.ActivateShield();
-        }
-
-        static float SteeredSide(IVesselStatus status)
-        {
-            var handler = status.ActionHandler;
-            var execs = handler ? handler.Executors : null;
-            var steer = execs ? execs.Get<RhinoPloughSteerExecutor>() : null;
-            return steer ? steer.SteeredSide : 0f;
+            // Energized (Charge): it bursts when the slide ends.
+            if (settings.Energize && !prism.destroyed) settings.Energize.Energize(prism, at, slideSeconds);
         }
 
         static void Place(Prism prism, Vector3 at)
@@ -310,8 +317,8 @@ namespace CosmicShore.Gameplay
 
     /// <summary>
     /// The plough's geometry, kept pure so it is testable without a scene
-    /// (<c>RhinoPloughTests</c>). Every distance is measured along ONE axis — the hull's right —
-    /// because a plough throws to the side, never up or down.
+    /// (<c>RhinoPloughTests</c>). Every distance is measured along ONE axis: the direction the prism
+    /// is thrown (the hull's right in the tests; out from the cone's axis in play).
     /// </summary>
     public static class RhinoPlough
     {
@@ -326,13 +333,6 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static float LateralShove(float lateral, float clearance, float throwDistance)
             => ShoveToward(lateral, SideOf(lateral), clearance, throwDistance);
-
-        /// <summary>
-        /// The side a prism is thrown to: the STEERED side while a trigger is held (+1 right, -1 left), or the side
-        /// it already sat on when <paramref name="steered"/> is 0 (<see cref="RhinoPloughSteerExecutor"/>).
-        /// </summary>
-        public static float SteeredSide(float lateral, float steered)
-            => steered > 0f ? 1f : steered < 0f ? -1f : SideOf(lateral);
 
         /// <summary>
         /// The signed distance to move a prism along the hull's right axis so it lands on <paramref name="side"/>.

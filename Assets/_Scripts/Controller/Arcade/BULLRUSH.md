@@ -1,5 +1,7 @@
 # Bullrush - the Rhino's Charge game
 
+> **2026-12-15, the Rhino rework (rw-rhino-ubcxqh, `R_VesselActions/RHINO_REWORK.md`):** the gore has no speed floor now (RhinoGoreSpeed retired) and counts only at the horn; Charge scales the Energize wave instead. The card copy says so (`author_bullrush_assets.py`). Whether Bullrush is still the Rhino's Charge game, or the wave needs a game of its own, is open for the loop owner.
+
 `GameModes.Bullrush = 121`, hint toast `BullrushHint = 196` (both reserved for it by
 `Docs/ElementalLoop/GAME_KIT_ROSTER.md` row 31, 2026-11-15). Generator: `Tools/Build/author_bullrush_assets.py`.
 
