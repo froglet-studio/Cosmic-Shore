@@ -363,6 +363,22 @@ thrown forward, away from its bomb, and never leaves one hanging. Triggers alter
 Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb-jump too.
 `aiFireStickBand = 0` turns it off.
 
+**The launch is aimed (2026-12-15, Garrett: "it is far behind in the regatta").** The launch is a straight
+throw away from the bomb that the hull cannot steer, and the drive used to blow every bomb once it was behind,
+wherever the nose pointed: alone on the Regatta judge's calibration course it took 250 s (Squirrel 60 s), its
+nose 30-60 degrees off the next ring most of the time. Now it blows a frozen bomb once the line from the bomb
+through the hull points within **25 degrees** of the next ring (`aiLaunchAimDegrees`, against
+`AIPilot.ObjectivePosition`; at least `aiLaunchMinSeparation` 6 u from the bomb), or as the hull is about to leave
+the blast; and it fires no bomb while that ring is closer than **100 u** (`aiLaunchMinRange`). Judge, 4 fresh
+seeds alone: **250 -> 180 s**. Grizzly Time (2 seeds, Legendary): I1 80 -> 72, I2 68 -> 65, I3 95 -> 85, I4 74 -> 86 s.
+`aiLaunchAimDegrees = 180` restores the old drive.
+
+**Longer launches were measured and are slower** (same judge, 3 seeds each): a 600 u/s ceiling (twice the
+distance) took 308-392 s unaimed and did not finish in 400 s aimed; 2 s launches did not finish; 1.5 s took
+279 s and 400-450 u/s 182-203 s, against 168 s at today's 300 u/s x 1 s. The rings are about 250 u apart, so a
+throw that goes further carries the hull past the ring and it must turn back at its 60 u/s cruise. A further
+launch only pays in a race if it can be steered, which Garrett declined on 2026-11-25 (see the top).
+
 ## Files
 
 | File | Role |
@@ -397,6 +413,7 @@ Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb
 | `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 4.5 / 300 / 1 / 0.5 | The launch away from the bomb |
 | `fallbackDangerColor` / `sideHueShift` | (1, 0.072, 0.105) / 0.045 | Danger shade per trigger |
 | `aiFireStickBand` / `aiFreezeDistance` / `aiDetonateBehindDistance` / `aiFireIntervalSeconds` | 0.35 / 18 / 10 / 0.6 | Autopilot |
+| `aiLaunchAimDegrees` / `aiLaunchMinSeparation` / `aiLaunchMinRange` | 25 / 6 / 100 | Autopilot: aimed launch (180 = unaimed) |
 | `fireEvent` / `detonateEvent` | empty | FMOD — ship silent until audio authors them (LOCKED convention) |
 
 `GrizzlyBomb.prefab` → `GrizzlyBombVisual` (authored by the generator — edit there, re-run):
