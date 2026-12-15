@@ -582,7 +582,8 @@ class TwoGames(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
         config = dict(A.DEFAULTS, data_dir=self.dir, ingest_keys=["in-key"], read_keys={"ian": "read-key"},
-                      admin_keys={"admin": "admin-key"}, extra_events=["client_exception"])
+                      admin_keys={"admin": "admin-key"}, extra_events=["client_exception"],
+                      games=["tumult"])       # the website (test_analytics_traffic.py) is tested on its own
         self.app = A.App(config)
         self.fetch = tumult_repo({"EVENT_SCHEMA.json": TUMULT_SCHEMA, "ingest_key.public": TUMULT_KEY})
         self.app.add_games(self.fetch)
