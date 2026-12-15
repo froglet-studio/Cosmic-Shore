@@ -31704,6 +31704,24 @@ Urchin. Never run in the editor or on a device.
 - [ ] Set `railControl` Arc, `railCornerRound` 0, `railRollAlignRate` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
 
+## 🔴 Urchin path light: the faces the ride will carry you over light up (2026-12-14, claude/urchin-path-light, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-14: "light up to 100 or untill moving off an edge"; "some trajectories should calculate as helical on a
+1D prismscape and show a fun contours on a 2d prismscape." `GunVesselTransformer.PathLight.cs` runs the ride forward on
+copies of its state and `PrismPathLight` publishes the path; `PrismDestructionSight.hlsl` (`PrismPathFaceFill`) lights
+the faces under it. Verified outside Unity only: `unity_refcompile` clean for every changed file;
+`verify_prism_sight_composition.py` (all properties, the path light's included) over the shipped HLSL;
+`PrismPathLightMathTests` (6) outside Unity. Never compiled as a shader by Unity, never seen in the editor or on a device.
+- [ ] The prism shaders (BlockGraph, ExplodingBlockGraph) compile with no error in the console, on PC and on an Android build.
+- [ ] Run PrismPathLightMathTests in the Test Runner: all pass.
+- [ ] Urchin on a rail, RT held, stick centred: a stripe of lit faces runs ahead along the face you ride, up to 100 prisms or the rail's end, dimming with distance.
+- [ ] Hold the stick a little across the rail: the lit stripe winds round the rail as a helix, and it changes the same frame you move the stick. The far side of the rail never lights.
+- [ ] Half-pipe (gyroid, Schwarz, Borromean): let go on a wall: the lit faces trace the swing's contour across the floor and stop at the rim if you would fly off.
+- [ ] Guided flight in a quasicrystal or nested gyroid: the strut faces the network is carrying you along light.
+- [ ] Leave the ride: the light fades out (no pop); fly freely: nothing is lit. An AI Urchin never lights anything; in a multiplayer match only your own path shows on your screen.
+- [ ] `pathLight` off on the Urchin: nothing lights and the rides are unchanged.
+- [ ] Profiler: `GunVesselTransformer.PathLight` on a rail, on a full gyroid half-pipe and in a grown quasicrystal (ms a frame); GPU frame time with the light on and off on a phone.
+
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
 Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by
