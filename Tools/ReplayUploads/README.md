@@ -104,15 +104,22 @@ input. The ability presses and prism deaths are the timeline a scoring pass can 
 
 ## 5. Setup
 
-**Cloudflare (Shombith, once):**
-1. R2 > Create bucket `cosmic-shore-replays` (and `cosmic-shore-replays-dev` for the dev Worker), public access off.
-2. Optional: an Account API token with Object Read & Write on that bucket only, for the replay app to read the bucket
-   directly with an S3 client (rclone, boto3) for bulk downloads. The Worker itself needs no token.
-3. From this folder: `npx wrangler login`, then `npx wrangler deploy` (prints the `workers.dev` address; a custom
-   domain on a zone in the account can be added under the Worker's Settings > Domains & Routes).
-4. Keys: `node scripts/make_key.mjs dev_<name> upload` per developer and `node scripts/make_key.mjs replay_app app` for
-   the app. Collect the printed entries into one JSON object and store it: `npx wrangler secret put REPLAY_KEYS`.
-   Give each person their key once. To revoke one, remove its entry and put the secret again.
+**Cloudflare (Shombith, once).** The GitHub Action `.github/workflows/replay-worker.yml` does the deploy: on every
+push to bleeding-edge that touches the Worker, and by hand from Actions > Replay worker > Run workflow. It makes the
+buckets `cosmic-shore-replays` and `cosmic-shore-replays-dev` if they are missing (private: no public access is ever
+turned on), deploys the Worker, pushes `REPLAY_KEYS`, and writes the Worker's address in the run's summary.
+1. A Cloudflare API token (My Profile > API Tokens > Create Token > Custom token) with Account permissions
+   **Workers Scripts: Edit** and **Workers R2 Storage: Edit**, for your account only.
+2. Keys: `python scripts/make_key.py dev_<name> upload` per developer and `python scripts/make_key.py replay_app app`
+   for the app (`node scripts/make_key.mjs` does the same). Put the printed entries into one JSON object. Give each
+   person their key once. To revoke one, remove its entry, update the secret and run the workflow.
+3. GitHub > the repository's Settings > Environments > New environment `replays`, with three secrets:
+   `CLOUDFLARE_REPLAYS_TOKEN` (step 1), `CLOUDFLARE_ACCOUNT_ID` (the R2 overview page), `REPLAY_KEYS` (step 2's JSON).
+4. Actions > Replay worker > Run workflow. The run's summary shows the Worker's address and its health.
+5. Optional: an Account API token with Object Read & Write on the bucket only, for the replay app to read the bucket
+   directly with an S3 client (rclone, boto3) for bulk downloads. The Worker itself needs no R2 token.
+
+By hand instead: from this folder, `npx wrangler login`, `npx wrangler deploy`, `npx wrangler secret put REPLAY_KEYS`.
 
 **Each developer:** FrogletTools > Services > Replay Uploader > Settings: the Worker address and your key. Start Play
 from the boot scene as usual; the renderer needs the game to reach the menu.
