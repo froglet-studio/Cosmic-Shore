@@ -211,9 +211,6 @@ namespace CosmicShore.Gameplay
         /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
         /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
         public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
-        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
-        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
-        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         /// <summary>The turn the swing plans now, degrees (the chase camera pulls back by it, <see cref="StoatChaseCamera"/>): the
         /// pulling hole's angle for this pass, the left stick's correction included. 0 with no swing, and while two holes pull
         /// against each other (the pair flies straight).</summary>
@@ -228,6 +225,9 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
+        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
+        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         public float StraightPassBonus
         {
             get
