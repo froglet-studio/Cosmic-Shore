@@ -64,15 +64,18 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheRampIsAFreightTrain()
+        public void TheHullIsAFreightTrain()
         {
-            var ramp = AssetDatabase.LoadAssetAtPath<RampBoostActionSO>(
-                "Assets/_SO_Assets/VesselActions/Rhino/RhinoRampBoostAction.asset");
-            Assert.IsNotNull(ramp);
-            Assert.AreEqual(28f, ramp.MaxBoostMultiplier, 1e-4f, "top 50 x 28 = 1400 u/s");
-            Assert.AreEqual(110f, ramp.AccelerationPerSecond, 1e-4f, "a slow build");
-            Assert.That(ramp.BleedPerSecond, Is.LessThanOrEqualTo(100f), "and a slow loss");
-            Assert.That(ramp.ReturnPerSecond, Is.LessThanOrEqualTo(60f));
+            // Since the 2026-12-14 rework (rw-rhino-ubcxqh) the freight train is the hull itself (RhinoVesselTransformer),
+            // not the Time ability's ramp.
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Prefabs/Spacevessels/Rhino.prefab");
+            Assert.IsNotNull(prefab);
+            var rhino = prefab.GetComponentInChildren<RhinoVesselTransformer>(true);
+            Assert.IsNotNull(rhino);
+            var so = new SerializedObject(rhino);
+            Assert.AreEqual(1400f, so.FindProperty("topSpeed").floatValue, 1e-4f, "a very high top speed");
+            Assert.AreEqual(110f, so.FindProperty("climbRate").floatValue, 1e-4f, "a slow build");
+            Assert.That(so.FindProperty("bleedRate").floatValue, Is.LessThanOrEqualTo(100f), "and a slow loss");
         }
     }
 }
