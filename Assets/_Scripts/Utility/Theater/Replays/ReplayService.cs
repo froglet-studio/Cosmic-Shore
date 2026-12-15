@@ -127,7 +127,7 @@ namespace CosmicShore.Utility
             return null;
         }
 
-        /// <summary>Dev console (F7): "replay latest" watches the newest replay as the match; "replay list" lists them.</summary>
+        /// <summary>Dev console (F7): "replay latest" watches the newest replay as the match; "replay list" lists them; "replay watch &lt;file&gt;" watches one.</summary>
         string HandleReplayCommand(string[] args)
         {
             var all = ListOnDevice();
@@ -135,6 +135,13 @@ namespace CosmicShore.Utility
             if (args.Length > 0 && args[0] == "list")
                 return string.Join(" | ", all.ConvertAll(r => $"{r.GameModeName} {r.RecordingFile}"));
             if (ReplayMatch.IsActive) return "a replay is already playing";
+            // "replay watch <file>": one replay by its recording's file name (the Editor-only Replay Uploader's renderer).
+            if (args.Length > 1 && args[0] == "watch")
+            {
+                var named = all.Find(r => r.RecordingFile == args[1]);
+                if (named == null) return $"no replay named {args[1]}";
+                return TryWatchMatch(named, null, out string why) ? $"watching {named.RecordingFile}" : $"cannot watch: {why}";
+            }
             return TryWatchMatch(all[0], null, out string error) ? $"watching {all[0].RecordingFile}" : $"cannot watch: {error}";
         }
 
