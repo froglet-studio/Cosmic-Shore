@@ -193,7 +193,12 @@ def check(quiet: bool = False) -> list[str]:
         if e.get("layer") not in LAYERS:
             errs.append(f"{i}: layer {e.get('layer')!r} is not one of {', '.join(LAYERS)}")
         for s in e.get("sources", []) or []:
-            if not (REPO / s).exists():
+            if s.startswith("froglet-tools:"):  # a file in the shared repo (froglet_tools.py); checked when it is here
+                import froglet_tools  # noqa: PLC0415
+                tools = froglet_tools.root(required=False)
+                if tools and not (tools / s.split(":", 1)[1]).exists():
+                    errs.append(f"{i}: source {s} does not exist in froglet-tools")
+            elif not (REPO / s).exists():
                 errs.append(f"{i}: source {s} does not exist")
         if e.get("layer") == "canon" and not e.get("sources"):
             errs.append(f"{i}: canon names no source")

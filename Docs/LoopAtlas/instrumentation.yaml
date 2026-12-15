@@ -1,7 +1,7 @@
 # Which analytics events and KPIs measure which part of the game: the Froglet Atlas `data` view reads this.
 #
 # Events are the ones in Docs/Analytics/EVENT_SCHEMA.json (sent to Froglet Analytics and UGS) plus every loop
-# `measure.event` in model/loops/*.yaml. Ids follow Docs/LoopAtlas/VIEWS.md: `ev:<event>`, `metric:<slug>`,
+# `measure.event` in model/loops/*.yaml. Ids follow froglet-tools atlas/VIEWS.md: `ev:<event>`, `metric:<slug>`,
 # loops `L:<loop id>`. Live numbers come from the snapshot in views-in/analytics/ (fetch_analytics.py).
 #
 # A loop's own `measure` (model/loops/*.yaml) wins for that loop; this file adds the events the game ALREADY sends.

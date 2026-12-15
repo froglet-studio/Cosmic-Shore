@@ -686,7 +686,9 @@ def propose_rework(vessel: str, changes: dict, by: str, title: str = "", why: st
 
 
 def _fc():
-    """The flow charts module (Tools/Build/froglet_atlas/flows.py), loaded when a flow chart step needs it."""
+    """The flow charts module (froglet-tools atlas/froglet_atlas/flows.py), loaded when a flow chart step needs it."""
+    import froglet_tools  # noqa: PLC0415
+    froglet_tools.use()
     from froglet_atlas import flows  # noqa: PLC0415
     return flows
 
@@ -787,8 +789,9 @@ def _db_docs(folder: Path, collection: str) -> dict:
 
 
 def _access() -> dict:
-    """The atlas's roles and roster (Docs/LoopAtlas/model/access.yaml, ACCESS.md)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    """The atlas's roles and roster (froglet-tools atlas/model/access.yaml, atlas/ACCESS.md)."""
+    import froglet_tools  # noqa: PLC0415
+    froglet_tools.use()
     from froglet_atlas import access  # noqa: PLC0415
     return access.load()
 
@@ -1383,7 +1386,7 @@ def main(argv=None) -> int:
         m.add_argument("--branch", help="start/done: the branch")
         m.add_argument("--why", help="drop: the reason")
     args = ap.parse_args(argv)
-    if args.cmd == "enact":  # the glossary's word for develop (Docs/LoopAtlas/GLOSSARY.md)
+    if args.cmd == "enact":  # the glossary's word for develop (froglet-tools atlas/GLOSSARY.md)
         args.cmd = "develop"
 
     try:

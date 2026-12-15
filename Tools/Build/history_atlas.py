@@ -10,8 +10,8 @@
     python3 Tools/Build/history_atlas.py page /tmp/history   # the History explorer page + its data, ready to publish
     python3 Tools/Build/history_atlas.py self-test
 
-Feeds the Froglet Atlas People and Time views (Tools/Build/froglet_atlas/views/people.py, time.py; contract
-Docs/LoopAtlas/VIEWS.md) and the History explorer page. The method, and how far to trust each number, is in
+Feeds the Froglet Atlas People and Time views (froglet-tools atlas/froglet_atlas/views/people.py, time.py; contract
+froglet-tools atlas/VIEWS.md) and the History explorer page. The method, and how far to trust each number, is in
 Docs/LoopAtlas/HISTORY.md. In short:
 
 WHO. Most commits are written by Claude, so a commit's git author rarely names the person who drove it. Each commit

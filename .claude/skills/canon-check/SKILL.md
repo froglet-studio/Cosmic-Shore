@@ -14,8 +14,8 @@ The canon (`Docs/Canon/`, README there) is what Cosmic Shore *is*, said once: la
 ## 1. Run the checks
 
 ```
-python3 Tools/Build/froglet_atlas canon          # validates Docs/Canon, runs element-grammar, faction-work, ledger-duplicates, canon-ownership
-python3 Tools/Build/froglet_atlas canon --strict # fails on a departure no finding carries
+python3 ../froglet-tools/atlas/froglet_atlas canon          # validates Docs/Canon, runs element-grammar, faction-work, ledger-duplicates, canon-ownership
+python3 ../froglet-tools/atlas/froglet_atlas canon --strict # fails on a departure no finding carries
 ```
 A NEW observation is a departure nobody has written up. Judge each: fix the source, record a verdict (grammar.yaml), or write a finding.
 
@@ -40,7 +40,7 @@ Findings are Proposed: insights for an owner. Never graduate, never change an ow
 
 ## 5. Add a law (rarely)
 
-A law is the one sentence several owner-held rules are instances of, and it must predict a case none of them names. Cite every source with its date, set layer (`canon` only if every instance is owner-held, else `proposed`), authority, abstracts, governs, check. Add a machine check in `Tools/Build/froglet_atlas/canon.py` (`RUNNERS`) when one is possible, plus a negative control in `self-test`.
+A law is the one sentence several owner-held rules are instances of, and it must predict a case none of them names. Cite every source with its date, set layer (`canon` only if every instance is owner-held, else `proposed`), authority, abstracts, governs, check. Add a machine check in `froglet-tools atlas/froglet_atlas/canon.py` (`RUNNERS`) when one is possible, plus a negative control in `self-test`.
 
 ## 6. Finish
 

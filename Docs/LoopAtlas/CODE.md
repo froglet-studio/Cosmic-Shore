@@ -185,7 +185,7 @@ breadcrumbs show the path from the loop.
 python3 Tools/Build/code_atlas.py self-test        # the parser, linker and hash refuse what they must
 python3 Tools/Build/code_atlas.py build --strict   # writes Docs/LoopAtlas/code-out/ (ignored by git)
 python3 Tools/Build/loop_atlas.py build --html /tmp/pub/loops.html
-python3 Tools/Build/froglet_atlas build --html /tmp/pub   # the Froglet Atlas switcher (index.html, views/)
+python3 ../froglet-tools/atlas/froglet_atlas build --html /tmp/pub   # the Froglet Atlas switcher (index.html, views/)
 ```
 
 Publish the page with `code-out/` beside it as `code/` (the `/loop-atlas` skill, section 6, has the call). CI

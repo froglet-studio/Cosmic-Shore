@@ -8,7 +8,7 @@ using UnityEngine;
 namespace CosmicShore.Editor.Atlas
 {
     /// <summary>
-    /// The Froglet Atlas in Unity (<c>Docs/LoopAtlas/VIEWS.md</c> §5.9, roadmap station 9): the editor and the atlas
+    /// The Froglet Atlas in Unity (<c>froglet-tools atlas/VIEWS.md</c> §5.9, roadmap station 9): the editor and the atlas
     /// speak the same ids both ways. <b>Unity to atlas:</b> the selected asset's atlas id (<see cref="AtlasIds"/>),
     /// with Open in atlas (the map's <c>#go/&lt;id&gt;</c> link) and Copy id. <b>Atlas to Unity:</b> a card's Unity
     /// button copies <c>atlas:&lt;id&gt; &lt;path&gt;</c>; while this window is open and following, it notices that on
@@ -30,7 +30,7 @@ namespace CosmicShore.Editor.Atlas
         [FrogletTool(FrogletToolCategory.Utilities, Importance = 3,
             Description = "The Froglet Atlas and Unity speak the same ids: see the selected asset's atlas id and open " +
                           "it on the map, or press Unity on an atlas card and this window selects that asset.",
-            DocPath = "Docs/LoopAtlas/VIEWS.md#59-the-atlas-as-the-ide")]
+            DocPath = "https://github.com/froglet-studio/froglet-tools/blob/main/atlas/VIEWS.md#59-the-atlas-as-the-ide")]
         public static void Open()
         {
             var w = GetWindow<FrogletAtlasWindow>();

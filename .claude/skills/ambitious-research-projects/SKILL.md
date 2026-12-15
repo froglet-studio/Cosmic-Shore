@@ -2,6 +2,8 @@
 name: ambitious-research-projects
 description: Use when taking on an ambitious, open-ended research or R&D project, to plan how to calibrate, verify, prune ideas, and split work across agents and threads.
 ---
+<!-- Shared from froglet-studio/froglet-tools (.claude/skills/ambitious-research-projects). Edit it there: tools/froglet_sync.py overwrites this copy. -->
+
 
 # Running ambitious research projects
 

@@ -330,6 +330,9 @@ def _ability_maps(repo: Path) -> dict:
     sys.path.insert(0, str(repo / "Tools" / "Build"))
     out = {}
     try:
+        import froglet_tools  # noqa: WPS433
+        if not froglet_tools.use(required=False):
+            return out
         from froglet_atlas.views.fleet import ability_map  # noqa: WPS433
     except Exception:  # the page still works without the level-5 column
         return out

@@ -233,7 +233,7 @@ entries:
       The web tabletop game, set in the same world. It signs in with Cosmic Shore accounts: a player who signs in to
       Tumult with their Cosmic Shore account finds the pilots they make there in their crew; Tumult owns those pilots,
       and the crew keeps a copy. Both games draw a pilot with the same painting.
-    sources: [Docs/Pilots/TUMULT_PILOTS.md, Docs/LoopAtlas/views-in/tumult/tumult.json]
+    sources: [Docs/Pilots/TUMULT_PILOTS.md, froglet-tools:atlas/views-in/tumult/tumult.json]
     refs: [crew]
     feeds: [crew]
     shown_in: [tumult:link]

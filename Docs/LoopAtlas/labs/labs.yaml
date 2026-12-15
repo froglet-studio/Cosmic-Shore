@@ -1,7 +1,7 @@
 # The Labs manifest: every lab the Froglet Atlas shows, what it decides, what it belongs to, and where its page lives.
 #
 # A lab is a prototype rig that lets a designer decide a mechanic by looking and playing before it is built in Unity
-# (/labmaker, .claude/skills/labmaker/CATALOG.md). The atlas's Labs view (Tools/Build/froglet_atlas/views/labs.py)
+# (/labmaker, .claude/skills/labmaker/CATALOG.md). The atlas's Labs view (froglet-tools atlas/froglet_atlas/views/labs.py)
 # is built from this file; `froglet_atlas build --html` and `--web` put every lab page that has a home in the repo
 # beside the atlas as labs/<id>.html, so the published atlas runs them without the artifact's old copies.
 #

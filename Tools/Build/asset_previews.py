@@ -7,7 +7,7 @@ and a light 3D mesh you can turn on the card, and every material as a lit sphere
 
 Writes (git-ignored) previews/<slug>.png (256 px) and meshes/<slug>.json ({"b": [lo, hi], "v": [x,y,z quantised to
 0..1023, ...], "t": [i, j, k, ...]}, at most ~6,000 triangles by vertex clustering) under --out. The assets view
-(Tools/Build/froglet_atlas/views/assets.py) names them on the records (`img`, `mesh`, and a material's texture as `tx`)
+(froglet-tools atlas/froglet_atlas/views/assets.py) names them on the records (`img`, `mesh`, and a material's texture as `tx`)
 when they exist, and `froglet_atlas build --html` bundles them beside the page as previews.json and meshes.json, each
 fetched the first time a card or a zoomed-in circle needs one. Materials are an approximation (a lit sphere from the colours and texture the
 material's own shader declares; particle and additive materials show their texture as a sprite), not the shader. A READER of Assets/: it never

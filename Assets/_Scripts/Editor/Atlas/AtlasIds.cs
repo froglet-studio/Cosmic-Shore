@@ -5,7 +5,7 @@ using System.IO;
 namespace CosmicShore.Editor.Atlas
 {
     /// <summary>
-    /// The Froglet Atlas's ids for files in the Unity project, both ways (<c>Docs/LoopAtlas/VIEWS.md</c> §5.9). The
+    /// The Froglet Atlas's ids for files in the Unity project, both ways (<c>froglet-tools atlas/VIEWS.md</c> §5.9). The
     /// atlas names a vessel <c>V:&lt;Vessel&gt;</c> (its ability map), an arcade card <c>G:&lt;Mode&gt;</c>, an
     /// edit-mode suite <c>test:&lt;Suite&gt;</c>, an assembly <c>asm:&lt;Name&gt;</c>, any other file
     /// <c>f:&lt;path&gt;</c> and a folder <c>d:&lt;path&gt;</c>; the atlas build checks these names hold. Pure string
