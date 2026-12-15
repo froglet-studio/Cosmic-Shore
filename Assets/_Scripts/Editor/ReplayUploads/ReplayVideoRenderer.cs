@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using CosmicShore.Data;
 using CosmicShore.Gameplay;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 using UnityEditor;
@@ -37,15 +39,28 @@ namespace CosmicShore.Editor
         /// <summary>No Go this long after the replay loads: the renderer presses the controller's Ready itself.</summary>
         const float ReadyNudgeSeconds = 45f;
         const string MainCameraTag = "MainCamera";
-        const float BootTimeout = 120f;
+        const float BootTimeout = 180f;
         const float GoTimeout = 180f;
-        const float SettleSeconds = 3f;
+        const float SettleSeconds = 5f;
 
         static RecorderController _recorder;
         static double _thumbnailAt;
         static bool _thumbnailTaken;
         static readonly Dictionary<Camera, string> _retagged = new();
         static ReplayMatchDirector _director;
+        static double _menuSince = -1;
+        static ApplicationStateDataVariable _appState;
+
+        /// <summary>The app's phase (the one ApplicationStateData asset the state machine writes).</summary>
+        static ApplicationState AppState()
+        {
+            if (!_appState)
+            {
+                var found = Resources.FindObjectsOfTypeAll<ApplicationStateDataVariable>();
+                _appState = found.Length > 0 ? found[0] : null;
+            }
+            return _appState && _appState.Value != null ? _appState.Value.State : ApplicationState.None;
+        }
 
         /// <summary>True while a render session holds the editor (uploads wait for it).</summary>
         public static bool IsBusy => SessionState.GetBool(KeyBusy, false);
@@ -178,16 +193,24 @@ namespace CosmicShore.Editor
         {
             if (Elapsed > BootTimeout)
             {
-                ReplayUploadPump.Report("rendering stopped: the game never reached the menu (start Play from the boot scene)", error: true);
-                FailAllWaiting("Render failed: the game did not boot");
+                ReplayUploadPump.Report($"rendering stopped: the game never reached the main menu (app state {AppState()}; start Play from the boot scene)", error: true);
+                FailAllWaiting($"Render failed: the game did not reach the menu (app state {AppState()})");
                 EndSession();
                 return;
             }
-            // The replay command exists once the app has booted (ReplayService registers it).
+            // Wait for the main menu itself, not only the replay command: the command is registered while the app is
+            // still bootstrapping, and a replay launched then is torn down when boot loads Authentication over it.
+            if (AppState() != ApplicationState.MainMenu || ReplayMatch.IsActive)
+            {
+                _menuSince = -1;
+                return;
+            }
+            if (_menuSince < 0) _menuSince = EditorApplication.timeSinceStartup;
+            if (EditorApplication.timeSinceStartup - _menuSince < SettleSeconds) return;
             bool ready = false;
             foreach (string name in DiagnosticsHUD.CommandNames)
                 if (name == "replay") { ready = true; break; }
-            if (!ready || Elapsed < SettleSeconds || ReplayMatch.IsActive) return;
+            if (!ready) return;
 
             var next = ReplayUploadQueue.Instance.WaitingForVideo();
             if (next.Count == 0)

@@ -228,7 +228,7 @@ namespace CosmicShore.Editor
                         EditorGUILayout.LabelField(item.Name, FrogletEditorPalette.CardTitle);
                         EditorGUILayout.LabelField(item.Subtitle, FrogletEditorPalette.CardBody);
                     }
-                    EditorGUILayout.LabelField(item.VideoNote, FrogletEditorPalette.CardBody, GUILayout.Width(200));
+                    EditorGUILayout.LabelField(new GUIContent(item.VideoNote, item.VideoNote), FrogletEditorPalette.CardBodyWrapped, GUILayout.Width(200));
                     using (new EditorGUILayout.VerticalScope())
                     {
                         EditorGUILayout.LabelField(StateText(item), FrogletEditorPalette.CardBody);
