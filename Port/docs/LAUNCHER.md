@@ -539,7 +539,8 @@ and signs it off on the atlas.
   with no launcher window and no START to press (`Program.StartDirect`, `LauncherJobs.TryPlayDirect`). That is when
   the workspace has no unsaved changes, the player was built from the commit it holds, and that build is under a day
   old. Otherwise the launcher opens as before, pulls the branch, builds and then plays, so a PC that only ever plays
-  from links still updates once a day. `&ui=1` on a link always opens the launcher. The Froglet Hub uses this to open
+  from links still updates once a day. `&ui=1` on a link always opens the launcher. `amoebius://start` is the whole game with
+  no card opened (what START opens), by the same rules. The Froglet Hub uses this to open
   one circle's part of the game as its own light instance.
 - **Safety**: a link only ever becomes those fixed flags with validated values (`TestSceneLink.Parse`, tested in
   `TestSceneLinkTests`); anything else is refused and logged. A second click opens a second launcher window for now.
