@@ -188,7 +188,7 @@ void main() {
   sg_WorldToObject = inverse(M);
   mat3 NM = transpose(mat3(sg_WorldToObject));
   sg_PosOS = aPos; sg_NrmOS = aNormal; sg_TanOS = aTangent;
-  sg_Uv0 = vec4(aUv, 0.0, 0.0); sg_Uv1 = aUv1; sg_Uv2 = aUv2; sg_Uv3 = aUv3;
+  sg_Uv0 = aUv; sg_Uv1 = aUv1; sg_Uv2 = aUv2; sg_Uv3 = aUv3;
   sg_Color = uVertexColor == 1 ? aColor : vec4(1.0);
   sg_VertexID = float(gl_VertexID);
   sg_FrontFace = true;
@@ -264,7 +264,7 @@ void main() {
         const string Attributes = @"
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec3 aNormal;
-layout(location=2) in vec2 aUv;
+layout(location=2) in vec4 aUv;      // TEXCOORD0 at full width (SceneRenderer.Upload)
 layout(location=3) in vec4 aColor;
 layout(location=4) in vec4 iM0;
 layout(location=5) in vec4 iM1;

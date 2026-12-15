@@ -77,6 +77,10 @@ HTTP:
   The Notebook (a chat, a report and a notebook in one page; analytics_notebook.py holds its routes and rules):
     GET|POST|PUT|DELETE /v1/notebooks    POST /v1/notebooks/run (one cell)    POST /v1/notebooks/ask (Claude)
 
+  2026-12-15 (Shombith): the website's traffic (analytics_traffic.py; game=website).
+    GET  /v1/traffic?game=website&build&days&device   where froglet.games visitors come from: channels, sources,
+                                           campaigns, landing pages, pages, countries, devices, clicks; scripted set aside
+
 Data lives in data_dir (events.db raw, aggregates.db for reading). Standard library only, except the two Claude
 features, which need `pip install anthropic` and ANTHROPIC_API_KEY. Run behind Caddy for HTTPS
 (setup-analytics-vm.sh). README.md beside this file has the whole picture.
@@ -105,6 +109,8 @@ import analytics_views as V  # noqa: E402
 import analytics_notebook as NB  # noqa: E402  the Notebook page's routes
 import analytics_compare as CMP  # noqa: E402  Rev 66 A: the Funnel builder and Release compare
 import analytics_pairs as P  # noqa: E402  the coop pair ladder (nightly, with player ids in events.db)
+import analytics_traffic as TR  # noqa: E402  the website's traffic sources (game `website`)
+import analytics_instrumentation as INS  # noqa: E402  Froglet Atlas: each event's last sighting, and the live feed
 
 CONFIG_PATH = os.path.expanduser(os.environ.get("FROGLET_ANALYTICS_CONFIG", "~/.froglet-analytics/config.json"))
 CONSOLE_DIR = os.path.normpath(os.path.join(HERE, "..", "console"))
@@ -116,7 +122,8 @@ CONSOLE_FILES = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/theme.js": ("theme.js", "text/javascript; charset=utf-8"),
                  "/notebook.js": ("notebook.js", "text/javascript; charset=utf-8"),
                  "/notebook.css": ("notebook.css", "text/css; charset=utf-8"),
-                 "/compare.js": ("compare.js", "text/javascript; charset=utf-8")}
+                 "/compare.js": ("compare.js", "text/javascript; charset=utf-8"),
+                 "/traffic.js": ("traffic.js", "text/javascript; charset=utf-8")}
 CONSOLE_CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                "font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; "
                "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
@@ -152,7 +159,7 @@ DEFAULTS = {
     "geo_csv": "",                     # DB-IP country lite file; default <data_dir>/dbip-country-lite.csv.gz
     # The other games this server also keeps (GAMES below), each in its own store under <data_dir>/games/<id>. Set []
     # in config.json to keep Cosmic Shore only.
-    "games": ["tumult"],
+    "games": ["tumult", "website"],
 }
 
 # Shombith, 2026-12-03: one console for both games, with a Cosmic Shore / Tumult switch. A game besides Cosmic Shore
@@ -165,6 +172,11 @@ GAMES = {
     "tumult": {"name": "Tumult", "repo": "froglet-studio/TumultTTG", "branch": "bleeding-edge",
                "schema": "docs/analytics/EVENT_SCHEMA.json", "key": "docs/analytics/ingest_key.public",
                "ingest_origins": ["https://tumult.froglet.games", "https://www.froglet.games", "https://tumult.pages.dev"]},
+    # Shombith, 2026-12-15: where froglet.games visitors come from (analytics_traffic.py). The website is a "game" here
+    # only so its visits keep a store, event list and public key of their own, apart from either game's players.
+    "website": {"name": "froglet.games", "repo": "froglet-studio/Cosmic-Shore-landing-page", "branch": "main",
+                "schema": "_analytics/EVENT_SCHEMA.json", "key": "_analytics/ingest_key.public",
+                "ingest_origins": ["https://www.froglet.games", "https://froglet.games"]},
 }
 GAME_FILES = ("EVENT_SCHEMA.json", "ingest_key.public")
 
@@ -842,6 +854,51 @@ def _releases(h):
     return 200, page
 
 
+def _schema_parameters(app, _cache={}):
+    """The game's event parameters from its EVENT_SCHEMA.json, read again only when the file changes."""
+    path = os.path.join(app.game_dir, GAME_FILES[0]) if app.game_dir else app.config["schema_path"]
+    try:
+        stamp = os.stat(path).st_mtime_ns
+    except OSError:
+        return {}
+    hit = _cache.get(path)
+    if not hit or hit[0] != stamp:
+        with open(path, encoding="utf-8") as handle:
+            hit = _cache[path] = (stamp, INS.schema_parameters(json.load(handle)))
+    return hit[1]
+
+
+def _instrumentation(h):
+    """Froglet Atlas (Shombith, 2026-12-13): every event, when and where it was last seen. Totals only."""
+    app = _app(h)
+    agg = V._open(app.agg)
+    try:
+        return 200, _with_events(h, lambda db: INS.instrumentation(db, agg, set(app.store.allowed_events)))
+    finally:
+        if agg is not None:
+            agg.close()
+
+
+def _traffic(h):
+    """The Traffic page (game=website): where the website's visitors come from. Counts only, from aggregates.db."""
+    q = h._params()
+    build = q.get("build") or "release"
+    if build not in V.BUILD_FILTERS:
+        raise S.Invalid(f"build must be one of {list(V.BUILD_FILTERS)}")
+    days = int(q["days"]) if (q.get("days") or "").isdigit() else 30
+    if days not in V.WINDOWS:
+        raise S.Invalid(f"days must be one of {list(V.WINDOWS)}")
+    device = h._device_param(q)
+    return 200, TR.traffic(_app(h).agg, None if build == "all" else build, days, S.DEVICE_GROUPS.get(device))
+
+
+def _live(h):
+    """Froglet Atlas: the newest events of the last minutes, with a day tag per player in place of the id."""
+    app = _app(h)
+    q = h._params()
+    return 200, _with_events(h, lambda db: INS.live(db, q, _schema_parameters(app)))
+
+
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
            "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors),
            "/v1/signins": _r67_page(V.signins), "/v1/pairladder": _r67_page(V.pair_ladder)}
@@ -857,6 +914,7 @@ REV65_DELETE = {"/v1/queries": _queries_delete, "/v1/dashboards": _dashboards_de
                 "/v1/segments": _segments_delete, "/v1/presets": _presets_delete}
 REV65_GET.update(R67_GET)
 REV65_GET.update({"/v1/funnel/steps": _funnel_steps, "/v1/releases": _releases})
+REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live, "/v1/traffic": _traffic})
 REV65_POST["/v1/funnel"] = _funnel
 # The Notebook (analytics_notebook.py) mounts its routes into the tables above.
 for _routes, _nb in ((REV65_GET, NB.GET), (REV65_POST, NB.POST), (REV65_PUT, NB.PUT), (REV65_DELETE, NB.DELETE)):

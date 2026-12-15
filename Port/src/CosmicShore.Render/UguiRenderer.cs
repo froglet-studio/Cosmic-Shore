@@ -77,11 +77,17 @@ void main(){
 in vec2 vUv; in vec4 vColor; in vec4 vClip; in vec2 vPos; in vec4 vSdf; in vec4 vOutline; flat in float vMode;
 uniform sampler2D uTex;
 out vec4 frag;
+" + ColorGradeGlsl.Source + @"
 void main(){
   // RectMask2D: hard clip against the (screen-pixel) clip rect.
   if (vPos.x < vClip.x || vPos.y < vClip.y || vPos.x > vClip.z || vPos.y > vClip.w) discard;
   if (vMode < 0.5) {
     frag = texture(uTex, vUv) * vColor;
+  } else if (vMode > 1.5) {
+    // CosmicShore/UI/GradedDefault: UI/Default with the texel through the worn set's colour grade.
+    vec4 t = texture(uTex, vUv);
+    t.rgb = COSMIC_GRADE_UI(t.rgb);
+    frag = t * vColor;
   } else {
     // TextMeshPro SDF: distance d in [0,1], 0.5 = glyph edge; vSdf.x converts SDF units to screen pixels.
     float d = texture(uTex, vUv).r;
@@ -192,6 +198,7 @@ void main(){
             _program.Use();
             _program.Set("uScreen", _screenW, _screenH);
             _program.Set("uTex", 0);
+            ColorGradeGlsl.Bind(_gl, _program, _textures);
             _gl.ActiveTexture(TextureUnit.Texture0);
 
             foreach (var (canvas, _, _) in layers)
@@ -394,6 +401,14 @@ void main(){
             else if (tex != _batchTexture) { Flush(); _batchTexture = tex; }
             uint baseIndex = (uint)(_verts.Count / Floats);
             var toWorld = rt.PointToWorld;
+            // A translated UI shader's vertex stage: an offset in canvas units (CardDrift), moved before
+            // the clip so the mask stays still, and uv1 carried in the (unused) SDF slot.
+            var root = custom != null ? g.canvas?.rootCanvas : null;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            var offset = custom?.VertexOffset != null ? custom.VertexOffset(g.materialForRendering, Time.timeSinceLevelLoad) * rootScale : default;
+            bool uv1 = custom is { UsesUv1: true };
+            // The game's ColorGrade makes CosmicShore/UI/GradedDefault every material-less Graphic's default.
+            float mode = custom == null && g.materialForRendering is { shader: { } gs } && gs.name == GradedDefaultShader ? 2f : 0f;
             foreach (var v in _mesh.vertices)
             {
                 var p = toWorld.Apply(v.position);
@@ -401,13 +416,25 @@ void main(){
                 vc = new EngineColor(vc.r * crColor.r, vc.g * crColor.g, vc.b * crColor.b, vc.a);
                 var lc = ColorSpace.Linear(vc);
                 lc.W *= alpha;
-                Push(p.x, p.y, v.uv0.x, v.uv0.y, lc, clip, default, default, 0f);
+                var sdf = uv1 ? new Vector4(v.uv1.x, v.uv1.y, v.uv1.z, v.uv1.w) : default;
+                Push(p.x + offset.X, p.y + offset.Y, v.uv0.x, v.uv0.y, lc, clip, sdf, default, mode);
             }
             foreach (var i in _mesh.indices) _idx.Add(baseIndex + (uint)i);
-            if (custom != null) FlushCustom(custom, g.materialForRendering);
+            if (custom != null) FlushCustom(custom, g, tex, root);
         }
 
+        const string GradedDefaultShader = "CosmicShore/UI/GradedDefault";
         readonly Dictionary<string, GlProgram> _customPrograms = new();
+
+        /// <summary>Links the default uGUI program (UI/Default, GradedDefault, TMP's SDF) as desktop GLSL or ES: null when it links.</summary>
+        public static string TryLinkDefault(GL gl, bool es)
+        {
+            bool previous = GlCaps.ForceEsTranslation;
+            GlCaps.ForceEsTranslation = es;
+            try { using var p = new GlProgram(gl, Vert, Frag, "ugui" + (es ? ".es" : "")); return null; }
+            catch (Exception e) { return e.Message.Trim(); }
+            finally { GlCaps.ForceEsTranslation = previous; }
+        }
 
         /// <summary>Links a translated UI shader on <paramref name="gl"/> (as GLSL ES 3.00 when <paramref name="es"/>): null when it links, else the driver's message.</summary>
         public static string TryLinkCustom(GL gl, UiCustomShaders.Def def, bool es)
@@ -424,19 +451,49 @@ void main(){
         }
 
         /// <summary>Draws the pending vertices with a translated UI shader, the material's values bound, then restores the uGUI program.</summary>
-        void FlushCustom(UiCustomShaders.Def def, Material material)
+        void FlushCustom(UiCustomShaders.Def def, Graphic graphic, uint texture, Canvas root)
         {
+            var material = graphic.materialForRendering;
             if (!_customPrograms.TryGetValue(def.Name, out var program))
                 _customPrograms[def.Name] = program = new GlProgram(_gl, Vert, UiCustomShaders.Fragment(def), "ugui-" + def.Name.Replace('/', '-'));
             program.Use();
             program.Set("uScreen", _screenW, _screenH);
+            // Unity's _Time (t/20, t, 2t, 3t), t the time since the scene loaded.
+            float t = Time.timeSinceLevelLoad;
+            program.Set("_Time", t / 20f, t, 2f * t, 3f * t);
+            // Canvas space (the shader's worldPosition): the root canvas's local units, origin at its pivot.
+            var rootPos = root != null ? root.transform.position : default;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            float inv = rootScale != 0f ? 1f / rootScale : 1f;
+            program.Set("uCanvas", rootPos.x, rootPos.y, inv, inv);
+            var tint = material.GetShaderColor(Shader.PropertyToID("_Color"));
+            program.Set("_Color", tint.r, tint.g, tint.b, tint.a);
+            var mainTex = graphic.mainTexture;
+            int tw = mainTex != null ? Math.Max(mainTex.width, 1) : 1, th = mainTex != null ? Math.Max(mainTex.height, 1) : 1;
+            program.Set("_MainTex_TexelSize", 1f / tw, 1f / th, tw, th);
+            program.Set("_MainTex", 0);
+            ColorGradeGlsl.Bind(_gl, program, _textures);
+            _batchTexture = texture;   // Flush binds it
             foreach (var n in def.Floats) program.Set(n, material.GetFloat(n));
+            foreach (var n in def.Vectors)
+            {
+                var v = material.GetVector(n);
+                program.Set(n, v.x, v.y, v.z, v.w);
+            }
             foreach (var n in def.Colors)
             {
                 // The GPU's value: a plain colour property linearised (ColorSpaceRules).
                 var c = material.GetShaderColor(Shader.PropertyToID(n));
                 program.Set(n, c.r, c.g, c.b, c.a);
             }
+            for (int i = 0; i < def.Textures.Length; i++)
+            {
+                var extra = material.GetTexture(def.Textures[i]);
+                _gl.ActiveTexture(TextureUnit.Texture1 + i);
+                _gl.BindTexture(TextureTarget.Texture2D, extra != null ? _textures.Get(extra) : _textures.Solid(0, 0, 0, 255));
+                program.Set(def.Textures[i], 1 + i);
+            }
+            _gl.ActiveTexture(TextureUnit.Texture0);
             Flush();
             _program.Use();
             _batchTexture = 0;

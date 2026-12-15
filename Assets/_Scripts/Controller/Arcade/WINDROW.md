@@ -1,5 +1,7 @@
 # Windrow - the Rhino's Mass game
 
+> **2026-12-15, the Rhino rework (rw-rhino-ubcxqh, `R_VesselActions/RHINO_REWORK.md`):** Mass is Braker Maker now (the trail grows while the Rhino slows; Berm shields what it lays while slowing), not Heft and the trigger steer. The card copy says so (`author_windrow_assets.py`); the sections below describe the 2026-11 kit.
+
 `GameModes.Windrow = 122`, hint toast `WindrowHint = 197` (both reserved for it by
 `Docs/ElementalLoop/GAME_KIT_ROSTER.md` row 32, 2026-11-15). Generator: `Tools/Build/author_windrow_assets.py`.
 

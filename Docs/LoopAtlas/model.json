@@ -5290,6 +5290,18 @@
       2,
       12
      ]
+    },
+    "Omni": {
+     "ability": "Resupply",
+     "does": "Flying into an omni crystal fills your energy tank and your bomb rack to the top, so a rush and a full pair of bombs are ready at once.",
+     "trigger": "Pick up an omni crystal",
+     "scales": "",
+     "source": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset",
+     "arch": "omni",
+     "t": [
+      10,
+      60
+     ]
     }
    },
    "board": {
@@ -5299,7 +5311,9 @@
     "Space": "b b ."
    },
    "missing": "",
-   "arenas": [],
+   "arenas": [
+    "Brood Rush"
+   ],
    "games": {
     "Time": [
      "Grizzly Time"
@@ -5549,7 +5563,23 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md",
+   "reworks": [
+    {
+     "id": "rw-grizzly-063223",
+     "title": "Space 5: Cluster Bomb replaces the retired cannon's Safe Detonation",
+     "stage": "proposed",
+     "why": "The Space level-5 upgrade (Safe Detonation, friendly fire off) is still gated on the retired charged cannon (GrizzlyChargedShotActionExecutor), and the trigger bombs already spare your own domain, so reaching Space 5 does nothing today. Space is the bombs' reach, so its upgrade should carry the blast further. Found 2026-12-15 while completing the Grizzly's matrix.",
+     "by": "Claude",
+     "at": "2026-12-15",
+     "changes": {
+      "Space": {
+       "upgrade": "Cluster Bomb",
+       "upgradeDoes": "When a bomb blows, three bomblets fly on along its path and blow a beat later, carrying the blast further down the line."
+      }
+     }
+    }
+   ]
   },
   "Honeyguide": {
    "label": "Honeyguide",
@@ -7413,7 +7443,54 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md",
+   "reworks": [
+    {
+     "id": "rw-rhino-ubcxqh",
+     "title": "Time, Charge, Mass, Space rework",
+     "stage": "building",
+     "why": "preserved from the time text: \"The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Ploughing costs it no speed. Coming out of an oversteer slide flings the Rhino forward: once the nose has swung 12 degrees or more off the travel and settles back under 4, the hull gains speed by the slide's depth - up to 30% of its speed (at most 350 u/s) for a 35 degree slide, never past top speed - and the slow-bleeding ramp holds it for seconds.\" that is all still true but we are doing a big rhino rework that will absorb this into the vessel not tie it to time. On gamepad the right trigger should increase the value of a fixed throttle. players should see a visible throttle on the right hand side under the toast container. on mobile or when using a cursor the throttle display can be an input to set the throttle to a new value that the throttle moves to. this character will be a one mouse character like the sparrow. the mouse wheel should control the throttle.  with this the rhino can upgrade charge and space for two chain reactive effects that we should tune to combo nicely and consume a lot.",
+     "by": "Garrett",
+     "at": "2026-12-14",
+     "changes": {
+      "Charge": {
+       "ability": "Energize Prisms",
+       "does": "Your plough energizes prisms causing them to be destroyed once stopped, and send out a spherical debuff wave, removing petals from vessels.\n\nHit a rival vessel with your horn tip and its petals come loose.",
+       "scales": "More charge increases the size of the debuff wave.",
+       "trigger": "Passive - horntip weapon and explosive prisms",
+       "upgrade": "Recharge",
+       "upgradeDoes": "the debuff wave chain reacts causing other prisms hit to be destroyed in their own debuff wave with a limit of five generations."
+      },
+      "Mass": {
+       "ability": "Braker Maker",
+       "does": "your trail grows larger as the throttle is decreasing. This is a consolation for loosing speed and only becomes a viable method of cultivation at L5.",
+       "scales": "More Mass increases the size of prisms while reducing throttle.",
+       "trigger": "Hold LT to decrease throttle, move mouse wheel down with one mouse flying. select a lower position on the throttle to decrease throttle on mobile",
+       "upgradeDoes": "A prism produced while reducing speed arrives shielded."
+      },
+      "Space": {
+       "ability": "Plow",
+       "does": "A conical plow with the cone tip on the the horn tip. the camera has no y-offset. if the vessel could roll it would roll around a fixed point in the camera's view, but with a cone shape we are giving the rhino no reason to roll. any prism that touches the horn tip is destroyed unless it is a supershielded prism which gets plowed. If the rhino is Rushing then it will destroy supershielded prisms too.\n\n the plow catches the prisms you fly into and throws them clear of the whole cone. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line."
+      },
+      "Time": {
+       "ability": "Rush",
+       "arch": "tap",
+       "does": "Shoot forward in a quick burst with a medium short cooldown. This will destroy supershielded prisms.",
+       "scales": "the cooldown of the rush decreases",
+       "trigger": "A button, left mouse, one big button on mobile.",
+       "upgrade": "Invulnerable",
+       "upgradeDoes": "The rhino can not loose petals or recieve any debuff e.g. silence. this includes all sources e.g. danger prisms, vessels, fauna, etc."
+      }
+     },
+     "ref": "oiv4goptv1e1lgubcxqh",
+     "build": {
+      "s": "building",
+      "by": "Garrett",
+      "at": "2026-12-14",
+      "branch": "claude/rework-rhino-ubcxqh"
+     }
+    }
+   ]
   },
   "Scarab": {
    "label": "Scarab",

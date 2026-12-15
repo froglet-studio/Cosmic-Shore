@@ -104,6 +104,44 @@ namespace CosmicShore.Gameplay
             _airTime = 0f;
         }
 
+        /// <summary>
+        /// Become a copy of <paramref name="other"/>, tuning and ride state alike, so <see cref="Step"/> on this one
+        /// predicts the other's ride without touching it (the Urchin's path light). Every field, so a field added
+        /// to the ride must be added here.
+        /// </summary>
+        public void CopyFrom(PrismscapeHalfPipe other)
+        {
+            ownTopSpeed = other.ownTopSpeed;
+            rivalTopSpeed = other.rivalTopSpeed;
+            referenceSpeed = other.referenceSpeed;
+            gravity = other.gravity;
+            thrust = other.thrust;
+            grip = other.grip;
+            rollingDrag = other.rollingDrag;
+            carve = other.carve;
+            faceTravel = other.faceTravel;
+            hover = other.hover;
+            hoverRate = other.hoverRate;
+            floorSmoothing = other.floorSmoothing;
+            bowlForget = other.bowlForget;
+            floorReach = other.floorReach;
+            maxAirTime = other.maxAirTime;
+            lookLimit = other.lookLimit;
+
+            _scape = other._scape;
+            _reach = other._reach;
+            _n = other._n;
+            _v = other._v;
+            _head = other._head;
+            _down = other._down;
+            _look = other._look;
+            _airTime = other._airTime;
+            _air = other._air;
+            Ground = other.Ground;
+            _fieldNormal = other._fieldNormal;
+            _fieldGround = other._fieldGround;
+        }
+
         public void End()
         {
             _scape = null;
