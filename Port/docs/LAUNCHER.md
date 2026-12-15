@@ -535,6 +535,12 @@ and signs it off on the atlas.
 - **Registration**: an installed `Amoebius.exe` registers the `amoebius` scheme for the current user at start-up
   (`HKCU\Software\Classes\amoebius` on Windows, an xdg `x-scheme-handler` on Linux; macOS not yet). Start Amoebius once
   after updating, then links work. A `dotnet run` host never registers itself.
+- **Straight into the game** (2026-12-15, Shombith): when nothing needs doing first, a link starts the game at once
+  with no launcher window and no START to press (`Program.StartDirect`, `LauncherJobs.TryPlayDirect`). That is when
+  the workspace has no unsaved changes, the player was built from the commit it holds, and that build is under a day
+  old. Otherwise the launcher opens as before, pulls the branch, builds and then plays, so a PC that only ever plays
+  from links still updates once a day. `&ui=1` on a link always opens the launcher. The Froglet Hub uses this to open
+  one circle's part of the game as its own light instance.
 - **Safety**: a link only ever becomes those fixed flags with validated values (`TestSceneLink.Parse`, tested in
   `TestSceneLinkTests`); anything else is refused and logged. A second click opens a second launcher window for now.
 - **The scene plays on the workspace's branch**, whatever branch the link came from: pick the branch first (PLAY page).
