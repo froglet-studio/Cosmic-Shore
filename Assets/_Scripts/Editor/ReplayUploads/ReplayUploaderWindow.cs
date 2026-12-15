@@ -46,6 +46,7 @@ namespace CosmicShore.Editor
                 FrogletEditorPalette.ColorFor(FrogletToolCategory.Services));
 
             DrawToolbar(settings);
+            DrawRenderProgress();
             DrawCounts(items);
             FrogletEditorPalette.HorizontalRule();
 
@@ -137,9 +138,54 @@ namespace CosmicShore.Editor
             FrogletEditorPalette.StatusPill(r, $"{n} {label.ToUpperInvariant()}", accent);
         }
 
+        /// <summary>While videos render: which one of how many, what it is doing, and how far through it is.</summary>
+        static void DrawRenderProgress()
+        {
+            if (!ReplayVideoRenderer.IsBusy) return;
+            int total = Mathf.Max(1, ReplayVideoRenderer.SessionTotal);
+            int done = Mathf.Min(ReplayVideoRenderer.SessionDone, total);
+            float current = ReplayVideoRenderer.CurrentProgress;
+            var (position, duration) = ReplayVideoRenderer.CurrentTimes;
+            string name = System.IO.Path.GetFileNameWithoutExtension(ReplayVideoRenderer.Current);
+            string line = $"Video {Mathf.Min(done + 1, total)} of {total}";
+            if (!string.IsNullOrEmpty(name)) line += $" · {name}";
+            line += $" · {ReplayVideoRenderer.PhaseText}";
+            if (duration > 0f && current > 0f) line += $" {Clock(position)} / {Clock(duration)}";
+
+            GUILayout.Space(4);
+            EditorGUILayout.LabelField(line, FrogletEditorPalette.CardBody);
+            DrawBar(current, FrogletEditorPalette.Info);
+            DrawBar((done + current) / total, FrogletEditorPalette.Ok);
+            EditorGUILayout.LabelField("Play mode replays each match to record it. Leave the Game view alone until it finishes.",
+                FrogletEditorPalette.CardBodyWrapped);
+        }
+
+        static void DrawBar(float fraction, Color fill)
+        {
+            var bar = GUILayoutUtility.GetRect(100, 6, GUILayout.ExpandWidth(true), GUILayout.Height(6));
+            FrogletEditorPalette.DrawRect(bar, FrogletEditorPalette.Surface);
+            FrogletEditorPalette.DrawRect(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(fraction), bar.height), fill);
+            GUILayout.Space(3);
+        }
+
+        static string Clock(float seconds) => $"{(int)(seconds / 60f)}:{(int)(seconds % 60f):00}";
+
         void DrawQueue(System.Collections.Generic.List<ReplayUploadItem> items)
         {
-            EditorGUILayout.LabelField("Queue", FrogletEditorPalette.SectionHeader);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField("Queue", FrogletEditorPalette.SectionHeader);
+                GUILayout.FlexibleSpace();
+                int ticked = 0;
+                foreach (var item in items) if (item.Selected) ticked++;
+                EditorGUILayout.LabelField($"{ticked} of {items.Count} ticked", FrogletEditorPalette.CardBody, GUILayout.Width(110));
+                if (FrogletEditorPalette.ColorButton("Tick all", FrogletEditorPalette.Slate, 70,
+                        tooltip: "Render and upload every replay in the queue."))
+                    EditorApplication.delayCall += () => ReplayUploadQueue.Instance.SetSelected(null, true);
+                if (FrogletEditorPalette.ColorButton("Untick all", FrogletEditorPalette.Slate, 80,
+                        tooltip: "Skip every replay until you tick it again. Nothing is deleted."))
+                    EditorApplication.delayCall += () => ReplayUploadQueue.Instance.SetSelected(null, false);
+            }
             if (items.Count == 0)
             {
                 EditorGUILayout.LabelField("Nothing yet. Play a match, or press Sync local footage.", FrogletEditorPalette.CardBodyWrapped);
@@ -154,6 +200,12 @@ namespace CosmicShore.Editor
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     GUILayout.Space(8);
+                    bool ticked = EditorGUILayout.Toggle(item.Selected, GUILayout.Width(18));
+                    if (ticked != item.Selected)
+                    {
+                        var target = item;
+                        EditorApplication.delayCall += () => ReplayUploadQueue.Instance.SetSelected(target, ticked);
+                    }
                     using (new EditorGUILayout.VerticalScope(GUILayout.Width(260)))
                     {
                         EditorGUILayout.LabelField(item.Name, FrogletEditorPalette.CardTitle);
@@ -163,12 +215,9 @@ namespace CosmicShore.Editor
                     using (new EditorGUILayout.VerticalScope())
                     {
                         EditorGUILayout.LabelField(StateText(item), FrogletEditorPalette.CardBody);
-                        if (item.State == ReplayUploadState.Uploading)
-                        {
-                            var bar = GUILayoutUtility.GetRect(100, 6, GUILayout.ExpandWidth(true), GUILayout.Height(6));
-                            FrogletEditorPalette.DrawRect(bar, FrogletEditorPalette.Surface);
-                            FrogletEditorPalette.DrawRect(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(item.Progress), bar.height), FrogletEditorPalette.Info);
-                        }
+                        if (item.State == ReplayUploadState.Uploading) DrawBar(item.Progress, FrogletEditorPalette.Info);
+                        else if (item.State == ReplayUploadState.WaitingForVideo && item.Activity == "Rendering")
+                            DrawBar(ReplayVideoRenderer.CurrentProgress, FrogletEditorPalette.Info);
                     }
                     if (item.State == ReplayUploadState.Failed &&
                         FrogletEditorPalette.ColorButton("Retry", FrogletEditorPalette.Warn, 60))
@@ -186,6 +235,8 @@ namespace CosmicShore.Editor
 
         static string StateText(ReplayUploadItem item) => item.State switch
         {
+            ReplayUploadState.WaitingForVideo or ReplayUploadState.Queued when !item.Selected && item.Activity != "Rendering" =>
+                "Unticked · skipped",
             ReplayUploadState.WaitingForVideo => item.Activity == "Rendering" ? "Rendering its video" : "Waits for its video",
             ReplayUploadState.Queued when item.NextAttemptUtcTicks > DateTime.UtcNow.Ticks =>
                 $"{item.LastError} · retry in {Math.Max(1, (int)((item.NextAttemptUtcTicks - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerSecond))} s",
@@ -223,6 +274,8 @@ namespace CosmicShore.Editor
                 "Video resolution. 1080p unless you choose otherwise."), settings.Resolution);
             int fps = EditorGUILayout.IntSlider(new GUIContent("Frame rate"), settings.FrameRate, 24, 120);
             bool hideHud = EditorGUILayout.Toggle(new GUIContent("Hide HUD in video"), settings.HideHud);
+            bool tickNew = EditorGUILayout.Toggle(new GUIContent("Tick new replays",
+                "On: new replays render and upload by themselves. Off: they wait in the queue until you tick them."), settings.TickNewReplays);
             bool whilePlaying = EditorGUILayout.Toggle(new GUIContent("Upload while playing",
                 "Off: background uploads pause in Play mode so the game keeps every frame."), settings.UploadWhilePlaying);
             int parallel = EditorGUILayout.IntSlider(new GUIContent("Uploads at once"), settings.MaxParallelUploads, 1, 4);
@@ -238,6 +291,7 @@ namespace CosmicShore.Editor
                 settings.FrameRate = fps;
                 settings.HideHud = hideHud;
                 settings.UploadWhilePlaying = whilePlaying;
+                settings.TickNewReplays = tickNew;
                 settings.MaxParallelUploads = parallel;
                 settings.PartSizeMb = part;
                 settings.MaxAttempts = attempts;

@@ -65,6 +65,8 @@ namespace CosmicShore.Editor
         public int VideoFrameRate;
         public bool VideoHud;
         public ReplayUploadState State;
+        /// <summary>Ticked in the window: only ticked items are rendered and uploaded. Unticked ones wait, untouched.</summary>
+        public bool Selected = true;
         public int Attempts;
         public long NextAttemptUtcTicks;
         public long AddedUtcTicks;
@@ -219,14 +221,25 @@ namespace CosmicShore.Editor
             return true;
         }
 
-        /// <summary>Every item waiting for its video, oldest first (what the renderer works through).</summary>
-        public List<ReplayUploadItem> WaitingForVideo()
+        /// <summary>Every ticked item waiting for its video, oldest first (what the renderer works through);
+        /// with <paramref name="tickedOnly"/> false, the unticked ones too.</summary>
+        public List<ReplayUploadItem> WaitingForVideo(bool tickedOnly = true)
         {
             var list = new List<ReplayUploadItem>();
             lock (_gate)
                 for (int i = _items.Count - 1; i >= 0; i--)
-                    if (_items[i].State == ReplayUploadState.WaitingForVideo) list.Add(_items[i]);
+                    if (_items[i].State == ReplayUploadState.WaitingForVideo && (_items[i].Selected || !tickedOnly))
+                        list.Add(_items[i]);
             return list;
+        }
+
+        /// <summary>Ticks or unticks one item, or every item with null.</summary>
+        public void SetSelected(ReplayUploadItem only, bool selected)
+        {
+            lock (_gate)
+                foreach (var item in _items)
+                    if (only == null || item == only) item.Selected = selected;
+            MarkDirty();
         }
 
         public ReplayUploadItem FindByRecording(string recordingPath)
@@ -277,6 +290,7 @@ namespace CosmicShore.Editor
             return new ReplayUploadItem
             {
                 Name = name,
+                Selected = settings.TickNewReplays,
                 AddedUtcTicks = DateTime.UtcNow.Ticks,
                 GameVersion = Application.version,
                 UnityVersion = Application.unityVersion,

@@ -37,6 +37,9 @@ namespace CosmicShore.Editor
         [SerializeField, Tooltip("Upload on background threads while you keep working. Off: uploads run only when you press Upload all.")]
         bool uploadInBackground = true;
 
+        [SerializeField, Tooltip("New replays start ticked, so they render and upload by themselves. Off: new replays wait until you tick them.")]
+        bool tickNewReplays = true;
+
         [SerializeField, Tooltip("Keep uploading while in Play mode. Off: uploads pause during Play so the game keeps every frame.")]
         bool uploadWhilePlaying = false;
 
@@ -66,6 +69,7 @@ namespace CosmicShore.Editor
         public bool RecordInEditor { get => recordInEditor; set => recordInEditor = value; }
         public bool UploadAllAfterEachPlay { get => uploadAllAfterEachPlay; set => uploadAllAfterEachPlay = value; }
         public bool UploadInBackground { get => uploadInBackground; set => uploadInBackground = value; }
+        public bool TickNewReplays { get => tickNewReplays; set => tickNewReplays = value; }
         public bool UploadWhilePlaying { get => uploadWhilePlaying; set => uploadWhilePlaying = value; }
         public bool RenderVideoAfterPlay { get => renderVideoAfterPlay; set => renderVideoAfterPlay = value; }
         public ReplayVideoResolution Resolution { get => resolution; set => resolution = value; }
