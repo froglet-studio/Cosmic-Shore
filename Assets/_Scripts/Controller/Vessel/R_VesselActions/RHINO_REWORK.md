@@ -1,9 +1,12 @@
-# Rhino rework rw-rhino-ubcxqh: the throttle plough (design pass, NOT BUILT)
+# Rhino rework rw-rhino-ubcxqh: the throttle plough (BUILT 2026-12-15, not yet flown)
 
-**Status:** design pass, order 1 of the work order `Docs/LoopAtlas/reworks/rw-rhino-ubcxqh.md`. Proposed and enacted by
-Garrett from the atlas Vessel workbench on 2026-12-14 (20:40 UTC, live run `rmxnqljzhw6l5`). No Rhino code has changed
-yet: `RHINO_PLOUGH.md` and `RHINO_RAMP_BOOST.md` still describe the shipped Rhino until order 2 lands. Every number below
-is a first pick with its reason; a person flies it and signs off fun. Three questions for Garrett are in section 9.
+**Status:** built (orders 1, 2, 3 and 5 of the work order `Docs/LoopAtlas/reworks/rw-rhino-ubcxqh.md`), compiled
+against the Unity references in the cloud (player and editor configs, 0 errors in changed files), **not yet flown in
+Unity** (`Docs/UNITY_VERIFICATION_CHECKLIST.md`). Proposed and enacted by Garrett from the atlas Vessel workbench on
+2026-12-14 (20:40 UTC, live run `rmxnqljzhw6l5`); he answered the design questions the same day (section 9) and asked for
+the whole build ("do all the changes", "rework the rhino"). This file is the Rhino's design now; `RHINO_PLOUGH.md` and
+`RHINO_RAMP_BOOST.md` are its history. Every number below is a first pick with its reason; a person flies it and signs
+off fun.
 
 Garrett's why, in short: the freight-train flight (slow ramp to a very high top speed, inertia, oversteer, the
 slide-out fling, ploughing costs no speed) is still true but stops being the Time ability: it becomes **the vessel
@@ -33,8 +36,8 @@ Kept exactly as `RHINO_RAMP_BOOST.md` § "Inertia and Slingshot (2026-11-19)" sh
   hull gains up to 30% of its speed (at most 350 u/s) for a 35 degree slide, never past top speed. Garrett's preserved
   text lists it among the things that stay true, so it is no longer gated.
 - Ploughing costs no speed (no `VesselChangeSpeedByPrismEffect`, as today).
-- The **Momentum ward** (danger prisms cannot drain the Rhino above half its top speed) is the one piece of the old Time
-  text that Garrett's preserved text does not repeat. Section 9, question 2.
+- The **Momentum ward** (danger prisms cannot drain the Rhino above half its top speed) is **dropped** (Garrett,
+  2026-12-14): Invulnerable is the Rhino's one protection, and it is earned.
 
 ## 2. Controls: one mouse, a throttle you can see
 
@@ -45,8 +48,8 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
 |---|---|---|---|---|
 | Steer | left stick | the mouse (one-mouse scheme) | the flight thumb | Pitch and yaw, no roll |
 | Throttle up | **RT** (hold) | **wheel up** | drag the throttle bar up | Raise the set throttle |
-| Throttle down (Mass) | **LT** (hold) | **wheel down** | drag the throttle bar down | Lower the set throttle; Braker Maker grows the trail while it falls |
-| Rush (Time) | **A** | **left mouse** | one big button | Section 3 |
+| Throttle down (Mass) | **LT** (hold) | **wheel down**, or hold **right mouse** / Left Shift | drag the bar down, or hold the Mass card | Lower the set throttle; Braker Maker grows the trail while it falls |
+| Rush (Time) | **A** | **left mouse** or Space | one big button (or the Time card) | Section 3 |
 
 - **Set and hold.** The throttle is a value from 0 to 1 that stays where it was set, written to the replicated manual
   channel `InputStatus.Throttle` (owner-write), the one the Scarab's phone slider already writes
@@ -80,8 +83,7 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
   super-shielded prisms instead of ploughing them (section 6). This is the Rhino's one way through a wall.
 - **Invulnerable (Time level 5, `IsUpgradeActive(Time)`):** the Rhino cannot lose petals or take any debuff (silence
   included) from any source: danger prisms, vessels, fauna, blasts. Reuse `VesselTimedElementalWard` warding everything,
-  exactly what the Stampede already does (`RhinoStampedeByCrystalEffectSO`). Window: the rush plus 1.0 s (section 9,
-  question 1, asks whether Garrett meant always).
+  exactly what the Stampede already does (`RhinoStampedeByCrystalEffectSO`). Window: the rush plus 1.0 s (Garrett, 2026-12-14), not always on.
 - HUD: the Time card's veil counts the cooldown back, as the Grizzly's does.
 
 ## 4. Charge: Energize Prisms, and Recharge
@@ -124,9 +126,10 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
 
 ## 6. Space: Plow (a cone on the horn), and Avalanche
 
-- **The cone.** A convex cone with its tip on the horn tip and its base at the fuselage's front: 16 u long (the blade's
-  7.5 u forward offset plus the hull's nose), base radius 7 u at rest to 20 u at Space 10 (the old blade's 14 to 40 u
-  width, halved to a radius). Unity has no cone collider, so it is a runtime-built 8-sided convex `MeshCollider`
+- **The cone.** A convex cone with its tip on the horn tip and its base at the fuselage's front: the tip 6 u ahead of the
+  old blade's spot (7.5 u forward of the hull), 12 u long, base radius 7 u at rest to 20 u at Space 10 (the old blade's 14
+  to 40 u width, halved to a radius; Garrett 2026-12-14: Space scales the radius). The cone stays LOW: its length is an
+  `ElementalFloat` authored 12 u at both ends, so it can be given a slope later if play asks. Unity has no cone collider, so it is a runtime-built 8-sided convex `MeshCollider`
   (trigger, `ImpactCollider` routed to the `VesselImpactor`, so `HullColliders` includes it, as the blade did),
   rebuilt only when the replicated Space level changes. `RhinoPloughBlade` becomes `RhinoPloughCone`.
 - **The camera has no y-offset**: it looks straight down the horn, so the cone is centred and symmetric on screen and
@@ -151,23 +154,21 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
 - **Tests that pin the old kit** (`RhinoPloughTests`, `RhinoReworkTests`, `RhinoLevelFiveKeysTests`,
   `RhinoMomentumCardTests`, `RhinoRampDriveTests`, `RhinoInertiaTests`) are rewritten with order 2, never skipped.
 
-## 8. Build orders left (from the work order)
+## 8. Build orders (from the work order)
 
 | # | Order | State |
 |---|---|---|
-| 1 | Design the change into the docs | **this file** |
-| 2 | Build it: throttle transformer + bar, Rush action, Energize/Recharge effect, Braker Maker in `VesselPrismController`, the cone, retire steer/Carry/Gore Steal/Heft scaling; `Rhino.asset` labels; tests; `element_ability_table.py Rhino --gaps` clean | open: needs the answers in section 9, and a Unity compile (no .NET in the cloud session; CI compiles only after merge) |
-| 3 | Rename where players read it | open, with 2 |
+| 1 | Design the change into the docs | done (this file) |
+| 2 | Build it | done, not flown. `RhinoVesselTransformer` (throttle, Rush burst, Slowing01), `RhinoRushActionSO` + `RhinoRushExecutor` (Rush, Invulnerable), `RhinoThrottleActionSO` (the Mass card's throttle-down hold), `RhinoPloughCone` (Plow, horn tip), `RhinoPloughPrismEffectSO` (radial throw, horn, rush breaks walls, energize on land), `RhinoEnergizeExecutor` + `RhinoEnergizeConfigSO` (wave, Recharge), `RhinoGoreBySkimmerEffectSO` (horn gore, no speed floor), Braker Maker and Berm in `VesselPrismController`, `RhinoHUDController` + `RhinoThrottleBar`, Slingshot base. Retired: the ramp executor on the Rhino, the plough steer, Carry, Heft scaling, Gore Steal, RhinoGoreSpeed, the Momentum ward. Tests: `RhinoReworkTests`, `RhinoThrottleTests`, `RhinoPloughTests`, `RhinoInertiaTests`, `OneThumbVesselCoverageTests` |
+| 3 | Rename where players read it | done: `Rhino.asset` labels and descriptions, the phone profile (slider + Rush button), the Bullrush and Landslide cards |
 | 4 | Redraw the four icons (`/ability-icon`) | open |
-| 5 | Fleet Codex | open, after 2 |
-| 6 | Retune the AI genes (Proposed layer) | open |
-| 7 | `loop_atlas.py done rw-rhino-ubcxqh --status part` | open, a person's step |
+| 5 | Fleet Codex | done in `Docs/FleetCodex/abilities.json`; the published codex page waits for its republish after merge |
+| 6 | Retune the AI genes (Proposed layer) | open: the AI flies full throttle and never rushes until its genes are rewritten |
+| 7 | `loop_atlas.py done rw-rhino-ubcxqh --status part` | open, a person's step after flying it |
 
-## 9. Questions for Garrett (each has a default the build will use if unanswered)
+## 9. Garrett's answers (2026-12-14, in the live-run thread)
 
-1. **Invulnerable: always at Time 5, or for the rush?** Default: the rush plus 1.0 s. Always-on at level 5 would make a
-   five-Time Rhino immune to every danger prism and every rival for the rest of the round.
-2. **Keep the base Momentum ward** (danger prisms cannot drain the Rhino above half top speed)? Default: drop it, so
-   Invulnerable is the Rhino's one protection and is earned.
-3. **The cone's size: does Space still scale it** (7 u to 20 u base radius)? The change gave Space no "more of the
-   element" line. Default: yes, as the Blade's width did.
+1. **Invulnerable** lasts for the rush plus 1.0 s; it is not always on ("sounds good").
+2. **The Momentum ward is dropped** ("yes drop it").
+3. **Space scales the cone's radius** (7 u to 20 u). "The cone height should remain low, but can scale if needed too":
+   its length stays 12 u, authored as an `ElementalFloat` with equal ends.

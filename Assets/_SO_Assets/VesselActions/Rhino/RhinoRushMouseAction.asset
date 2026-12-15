@@ -10,8 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 28b1f9ec28e24ab2b42ae8d3d254575b, type: 3}
-  m_Name: RhinoPloughSteerRightAction
+  m_Name: RhinoRushMouseAction
   m_EditorClassIdentifier: 
-  side: 0
-  shoveSpeed: 90
-  shoveSeconds: 0.25
+  kickFloor: 150
+  kickShare: 0.35
+  rushSeconds: 0.4
+  rushGraceSeconds: 0.1
+  ignoreOnGamepad: 1
+  cooldownSeconds:
+    Enabled: 1
+    Value: 4
+    Min: 4
+    Max: 1.5
+    element: 4
+    UseFloor: 1
+    Floor: 1
+  invulnerableUpgradeElement: 4
+  invulnerableTailSeconds: 1
