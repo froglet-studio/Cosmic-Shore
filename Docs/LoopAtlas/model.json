@@ -1959,12 +1959,18 @@
      "on": "npx",
      "q": "Activation has one door: first launch, the spotlight, a Lesson that flies a Time verb. Two of the six journeys (Mira, the night crew) arrive by invite and never pass through it, and Mira does not want to fly at all.",
      "fill": "Activation starts where the player arrived: an invite starts in the inviter's party and the seat it named, and the Lesson for that seat (a crew board, a hull) runs there."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-15 Froglet Analytics counts every froglet.games visit by where it came from (UTM, ad click id, referrer, in-app browser; scripted visitors set aside) and the atlas shows it as web channels and sources (PR #2929, Tools/Analytics/server/README.md, lens data-website-visits). Activation still starts at first launch, so nothing joins a channel to the door a player then walks through, and the doors cannot be weighed by who each channel brings.",
+     "fill": "Make the visit the loop's first phase. Carry the visit's channel into the install (a store referrer or a link parameter) and on into first launch, so each door (fly, solve, make, crew) is measured per channel and the first-login guide can open on the door that channel's players pick most."
     }
    ],
    "src": [
     "Docs/ACTIVATION.md",
     "Docs/ModePreview/TRAINING_PLAN.md",
-    "Docs/LoopAtlas/sim/REPORT.md"
+    "Docs/LoopAtlas/sim/REPORT.md",
+    "Tools/Analytics/server/README.md (PR"
    ]
   },
   {
@@ -11711,6 +11717,34 @@
    },
    "src": [
     "Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)"
+   ]
+  },
+  {
+   "id": "urchin-ghost-ai",
+   "name": "Urchin AI reads the path light's ghost",
+   "area": "ai",
+   "is": "The Urchin AI plans its rail choices from the same ghost ride that lights the player's path.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-14 the Urchin runs its own ride forward as a ghost each frame (rail, half-pipe and volume, up to 100 prisms or the scape's edge) to light the faces it will cross (d164b0703, GunVesselTransformer.PathLight.cs, TrailFollower.StepGhost). The Urchin AI still decides ride, launch or slip from a separate geometric scan of the rail (UrchinRailAssessment.Decide over UrchinRailScan), so the AI and the player see two different futures, and the roll-to-prismscape change (885ab00e3) reaches only the ghost. Feed the ghost's path (prisms crossed, where it leaves the scape, the helix a held stick carves) into UrchinRailAssessment, so the AI flies only with what the vessel shows, as Garrett asked on 2026-12-11, and one tested predictor serves both."
+   },
+   "src": [
+    "d164b0703, 885ab00e3 (2026-12-14); Assets/_Scripts/Controller/AI/Urchin/UrchinRailAssessment.cs"
+   ]
+  },
+  {
+   "id": "ai-look-lens",
+   "name": "AI-look score as an atlas lens",
+   "area": "tooling",
+   "is": "Colour every screen card on the atlas by its AI-look score, and keep the atlas's own score.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-15 the AI-look audit scores a screen out of 100 for how generated and unedited it reads, area by area, with each finding and its fix (PR #2930, Docs/UI/AI_LOOK_AUDIT.md, hub https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi). Its results live only on the hub. Snapshot the audit's per-page scores into the atlas so menu, HUD, Frogma and website cards carry the score and their top finding, a lens colours them by it, and the atlas's own pages are audited too, so a redesign shows its score change and what is left."
+   },
+   "src": [
+    "Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)"
    ]
   }
  ],
