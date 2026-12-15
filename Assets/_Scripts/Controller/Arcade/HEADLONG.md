@@ -1,5 +1,7 @@
 # Headlong — the Rhino-only circuit race
 
+> **2026-12-15, the Rhino rework (rw-rhino-ubcxqh, `R_VesselActions/RHINO_REWORK.md`):** the freight train is the hull now (a set-and-hold throttle, `RhinoVesselTransformer`), not the Time ability's ramp, and the Momentum ward is dropped (Invulnerable during a Rush is the Time level 5). Headlong's numbers below were measured on the old ramp; the AI now flies at full throttle. Re-measure before tuning Headlong again.
+
 > **2026-11-07: the Rhino has no sword.** The Rhino split in two (`R_VesselActions/SWORDFISH.md`): the sword went to the Swordfish, and the Rhino is the plough with its new kit (`RHINO_PLOUGH.md` § "The plough kit"). Headlong stays the Rhino's. Where this doc says the sword is the interference or the AI swings it, that is no longer true. Watch item: the Mass Blade adds a 14 u plough blade at the nose at rest (40 u at Mass 10), wider than the hull the Stampede hedge model measured.
 
 > `GameModes.Headlong = 49`. A closed loop of switch rings is cut through the cell and every

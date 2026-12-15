@@ -143,6 +143,7 @@ def build(ctx):
             kpi_values[rid] = val
         if targets:
             v.rel(rid, "measures", targets, reverse=False)
+    _website(v, snap)
     plan_summary = _plan(v, ctx, loops, measured_by, schema, v.records)
     # game modes -> round loops (instrumentation.yaml modes)
     mm = imap.get("modes") or {}
@@ -198,6 +199,59 @@ def build(ctx):
                               ["Events proposed to cover the blind spots", plan_summary["events"]],
                               ["Snapshot", (snap.get("fetched") or "none yet")[:10]]]
     return v
+
+
+WEBSITE_SOURCE_NAME = {"linkedin": "LinkedIn", "tiktok": "TikTok", "google": "Google", "bing": "Bing", "facebook": "Facebook",
+                       "instagram": "Instagram", "x": "X (Twitter)", "reddit": "Reddit", "youtube": "YouTube",
+                       "discord": "Discord", "bluesky": "Bluesky", "(direct)": "Direct"}
+
+
+def _website(v, snap):
+    """Website traffic (Shombith, 2026-12-15): where froglet.games visitors come from, from the snapshot's
+    `website.traffic` (Froglet Analytics /v1/traffic?game=website; analytics_traffic.py). One container per channel,
+    one node per source in it, sized by visits; the group is there with no numbers until a snapshot holds them."""
+    t = ((snap.get("website") or {}).get("traffic") or {})
+    ok = isinstance(t, dict) and "_error" not in t and not t.get("empty")
+    totals = t.get("totals") or {} if ok else {}
+    root = v.bucket("data", "website", "Website traffic: where froglet.games visitors come from", k="group",
+                    st="sent" if ok else "quiet",
+                    hl=(f"{totals.get('visits', 0)} visits · {totals.get('engaged_pct')}% engaged · "
+                        f"{totals.get('visitors', 0)} visitors" if ok else "no snapshot yet"),
+                    d="Visits to froglet.games by channel (Organic search, Organic social, Paid, Email, Referral, "
+                      "Direct) and source (LinkedIn, TikTok, Google, ...), from the website's own counter (js/traffic.js "
+                      "in the landing-page repository) on Froglet Analytics. Bots and scripted visitors are set aside; "
+                      "visits, engaged visits and visitors are kept apart. The console's Traffic page has the rest.",
+                    f=[["Visits", totals.get("visits", "no snapshot yet")], ["Engaged visits", totals.get("engaged", "")],
+                       ["Visitors", totals.get("visitors", "")], ["Clicked through to a store or the game", totals.get("clicked", "")],
+                       ["Scripted visitor-days set aside", totals.get("scripted_visitor_days", "")],
+                       ["Window", f"last {t.get('days', '')} days, release" if ok else ""]],
+                    src="Docs/LoopAtlas/views-in/analytics/live.json (website.traffic)")
+    if not ok:
+        return
+    visits = {}
+    for ch in t.get("channels") or []:
+        name = ch.get("channel") or "Unknown"
+        slug = name.lower().replace(" ", "-")
+        box = v.bucket(root, f"website/{slug}", name, k="group",
+                       hl=f"{ch.get('visits', 0)} visits · {ch.get('engaged_pct')}% engaged",
+                       d=f"Visits whose source counts as {name}.",
+                       f=[["Visits", ch.get("visits", 0)], ["Engaged", f"{ch.get('engaged_pct')}%"],
+                          ["Visitors", ch.get("visitors", 0)], ["Clicked through", f"{ch.get('clicked_pct')}%"]])
+        visits[box] = ch.get("visits", 0)
+        for src in (t.get("sources") or []):
+            if src.get("channel") != name:
+                continue
+            sid = f"web:{slug}/{src.get('source')}"
+            v.add(sid, "metric", WEBSITE_SOURCE_NAME.get(src.get("source"), src.get("source")), box, st="sent",
+                  d=f"{src.get('visits', 0)} visits from {src.get('source')} ({name}).",
+                  f=[["Visits", src.get("visits", 0)], ["Visitors", src.get("visitors", 0)],
+                     ["Engaged", f"{src.get('engaged_pct')}%"], ["Pages per visit", src.get("pages_per_visit")],
+                     ["Clicked through", f"{src.get('clicked_pct')}%"]],
+                  m={"visits": src.get("visits", 0)}, src="views-in/analytics/live.json (website.traffic)")
+            visits[sid] = src.get("visits", 0)
+    if visits:
+        v.lens_add("data-website-visits", "Website visits", visits, unit="visits",
+                   src="views-in/analytics/live.json (website.traffic)")
 
 
 MEASURABLE = {  # what closes each Current loop's blind spot, best first; the `measurable` lens names each loop's one

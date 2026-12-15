@@ -9,9 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28b1f9ec28e24ab2b42ae8d3d254575b, type: 3}
-  m_Name: RhinoPloughSteerRightAction
+  m_Script: {fileID: 11500000, guid: 1629219992b52664198e0383fa813be6, type: 3}
+  m_Name: GrizzlyAmmoRefillByCrystalEffect
   m_EditorClassIdentifier: 
-  side: 0
-  shoveSpeed: 90
-  shoveSeconds: 0.25
+  _change:
+    _resourceIndex: 1
+    _resourceAmount: 1
+    _overrideAmount: 1

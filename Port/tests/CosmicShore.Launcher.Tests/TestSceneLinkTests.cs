@@ -65,6 +65,18 @@ namespace CosmicShore.Launcher.Tests
         }
 
         [Fact]
+        public void Parse_Start_IsTheWholeGame_WithNoCard()
+        {
+            var s = TestSceneLink.Parse("amoebius://start/", out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Empty(s!.PlayerArgs());
+            var placed = TestSceneLink.Parse("amoebius://start?at=10,20&size=800x600&i=3", out _);
+            Assert.Equal(new[] { "--position", "10,20", "--size", "800x600", "--borderless" }, placed!.PlayerArgs());
+            Assert.Null(TestSceneLink.Parse("amoebius://start/SkimRace", out _));
+        }
+
+        [Fact]
         public void IsLink_OnlyOurScheme() =>
             Assert.True(TestSceneLink.IsLink("amoebius://play/X") && !TestSceneLink.IsLink("--auto") && !TestSceneLink.IsLink(null));
     }

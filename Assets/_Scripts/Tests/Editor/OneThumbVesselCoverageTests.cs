@@ -38,7 +38,7 @@ namespace CosmicShore.Tests
         /// transformer sets <c>IsSingleStickControls</c>; this list is the roster that must
         /// stay true, so adding a hull here without giving it such a transformer fails.</summary>
         static readonly string[] OneThumbVessels =
-            { "Sparrow", "Serpent", "Grizzly", "Termite", "Falcon", "Shrike", "Scarab", "BrittleStar", "Angler", "Stoat" };
+            { "Sparrow", "Serpent", "Grizzly", "Termite", "Falcon", "Shrike", "Scarab", "BrittleStar", "Angler", "Stoat", "Rhino" };
 
         // Unity fileIDs are SIGNED - a negative anchor is ordinary, and a `&(\d+)` regex
         // silently skips those documents (which is how a first pass of this census lost the
@@ -97,6 +97,7 @@ namespace CosmicShore.Tests
                 [GuidOf("BrittleStarVesselTransformer")] = "BrittleStarVesselTransformer",
                 [GuidOf("AnglerVesselTransformer")] = "AnglerVesselTransformer",
                 [GuidOf("StoatVesselTransformer")] = "StoatVesselTransformer",
+                [GuidOf("RhinoVesselTransformer")] = "RhinoVesselTransformer",
             };
 
             foreach (var path in Directory.GetFiles(VesselDir, "*.prefab"))
@@ -126,6 +127,9 @@ namespace CosmicShore.Tests
             // The Stoat's own transformer sets the flag itself: left-stick flight on the Stoat's warp clock
             // (Docs/Stoat/CONTROLS_PLAN.md), which the scalar SingleStickVesselTransformer would drop.
             string stoat = GuidOf("StoatVesselTransformer");
+            // The Rhino's own transformer sets the flag itself too (rw-rhino-ubcxqh): one-mouse flight with a set-and-hold
+            // throttle on the vector model, which keeps its inertia.
+            string rhino = GuidOf("RhinoVesselTransformer");
 
             foreach (var vessel in OneThumbVessels)
             {
@@ -133,7 +137,7 @@ namespace CosmicShore.Tests
                 Assert.IsTrue(File.Exists(path), $"{vessel}.prefab is missing.");
 
                 var guids = ComponentScriptGuids(File.ReadAllText(path));
-                Assert.IsTrue(guids.Contains(singleStick) || guids.Contains(scarab) || guids.Contains(brittleStar) || guids.Contains(angler) || guids.Contains(stoat),
+                Assert.IsTrue(guids.Contains(singleStick) || guids.Contains(scarab) || guids.Contains(brittleStar) || guids.Contains(angler) || guids.Contains(stoat) || guids.Contains(rhino),
                     $"{vessel} is listed as a one-thumb hull but carries neither " +
                     "SingleStickVesselTransformer nor ScarabVesselTransformer, so it never sets " +
                     "IsSingleStickControls and SingleStickMouseInputStrategy will refuse it " +
@@ -155,6 +159,9 @@ namespace CosmicShore.Tests
             // The Stoat's own transformer sets the flag itself: left-stick flight on the Stoat's warp clock
             // (Docs/Stoat/CONTROLS_PLAN.md), which the scalar SingleStickVesselTransformer would drop.
             string stoat = GuidOf("StoatVesselTransformer");
+            // The Rhino's own transformer sets the flag itself too (rw-rhino-ubcxqh): one-mouse flight with a set-and-hold
+            // throttle on the vector model, which keeps its inertia.
+            string rhino = GuidOf("RhinoVesselTransformer");
 
             foreach (var path in Directory.GetFiles(VesselDir, "*.prefab"))
             {
@@ -162,7 +169,7 @@ namespace CosmicShore.Tests
                 if (OneThumbVessels.Contains(vessel)) continue;
 
                 var guids = ComponentScriptGuids(File.ReadAllText(path));
-                Assert.IsFalse(guids.Contains(singleStick) || guids.Contains(scarab) || guids.Contains(brittleStar) || guids.Contains(angler) || guids.Contains(stoat),
+                Assert.IsFalse(guids.Contains(singleStick) || guids.Contains(scarab) || guids.Contains(brittleStar) || guids.Contains(angler) || guids.Contains(stoat) || guids.Contains(rhino),
                     $"{vessel} carries a single-stick transformer but is not on the one-thumb " +
                     "roster. Either add it to OneThumbVessels (and to " +
                     "ONE_THUMB_MOUSE_CONTROLS.md's table) or give it the transformer it wants.");

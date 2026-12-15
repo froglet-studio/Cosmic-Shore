@@ -6,8 +6,8 @@ Docs/ElementalLoop/GAME_KIT_ROSTER.md row 33 reserved, never "the next free one"
 Landslide is the Rhino's SPACE game: a demolition race through Cleave's four arenas (the Panes, the Swell, the Cage,
 the Twistbands - referenced, not forked). The Rhino's hull destroys nothing; every prism it scores is a STRIKE - a
 prism the plough throws runs into another and both break, scored to the Rhino (PrismMotion.Annihilate). Cleave's
-arenas are corduroys of ribs packed a prism apart, so almost every throw is a strike. SPACE is the Blade (the plough's
-width, 14 -> 40 u): a wider blade catches more ribs per pass. First domain to the hostile-prism target wins.
+arenas are corduroys of ribs packed a prism apart, so almost every throw is a strike. SPACE is the Plow (the cone on the
+horn, base radius 7 -> 20 u since the 2026-12-14 rework): a wider cone catches more ribs per pass. First domain to the hostile-prism target wins.
 
 REUSED, NOT FORKED: the match and the AI cage-breakers are CleaveController's (written for the Rhino before the
 Swordfish took the sword; LandslideController subclasses it to post its hint), the rule is a CleaveScoringRuleSO asset,
@@ -63,7 +63,7 @@ DONOR = {
 SWORDFISH_ID = lib.VESSEL_CLASS_ID["Swordfish"]
 RHINO_ID = lib.VESSEL_CLASS_ID["Rhino"]
 PLOUGH_CS = "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Prism Effects/RhinoPloughPrismEffectSO.cs"
-BLADE_CS = "Assets/_Scripts/Controller/Vessel/RhinoPloughBlade.cs"
+BLADE_CS = "Assets/_Scripts/Controller/Vessel/RhinoPloughCone.cs"
 CLEAVE_PREVIEW = "Assets/_SO_Assets/Mode Previews/ModePreview_Cleave.asset"
 
 # ── The race ─────────────────────────────────────────────────────────────────
@@ -88,9 +88,9 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/LandslideScoringRule.asset", G_ASS
              "  metric: 5\n  golfRules: 1\n")
 
 # ── 3. Arcade card ───────────────────────────────────────────────────────────
-DESCRIPTION = ("Rhinos only - four arenas of packed prism ribs to bring down. Your plough breaks nothing it touches, "
-               "but every prism it throws into another destroys both, and here the ribs sit a prism apart, so "
-               "almost every throw is a strike. Space widens the blade - a wider blade catches more ribs a pass. "
+DESCRIPTION = ("Rhinos only - four arenas of packed prism ribs to bring down. Your plough throws what it catches, "
+               "and every prism it throws into another destroys both, and here the ribs sit a prism apart, so "
+               "almost every throw is a strike. Space widens the plow - a wider cone catches more ribs a pass. "
                "Each intensity is a different place - angled panes, wide wavy roads, a cage, twisted bands. First "
                "team to the target wins.")
 g.emit_asset(CARD_REL, G_ASSET["ArcadeGameLandslide"],
@@ -123,7 +123,7 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Landslide.asset", G_
              lib.toast(50, "{0} is a quarter of the way down - {1}/{2}", tint_domain=1, domain_names=0) +
              lib.toast(51, "{0} is halfway down - {1}/{2}", tint_domain=1, domain_names=0) +
              lib.toast(52, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
-             lib.toast(HINT_TOAST, "Ploughed prisms break what they hit - a wider blade catches more ribs",
+             lib.toast(HINT_TOAST, "Ploughed prisms break what they hit - a wider plow catches more ribs",
                        domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigLandslide"])
@@ -195,11 +195,11 @@ for needle in ("PrismMotion.Annihilate", "status.PlayerName"):
     if needle not in plough_cs:
         errors.append(f"RhinoPloughPrismEffectSO no longer has '{needle}' - Landslide scores the plough's strikes "
                       f"to the Rhino's pilot")
-if "width" not in g.read(BLADE_CS):
-    errors.append("RhinoPloughBlade has no width - the Space lever the card promises is gone")
+if "baseRadius" not in g.read(BLADE_CS):
+    errors.append("RhinoPloughCone has no baseRadius - the Space lever the card promises is gone")
 ability_map = g.read("Assets/Resources/ElementalAbilityMaps/Rhino.asset")
-if "Blade" not in ability_map:
-    errors.append("the Rhino's ability map no longer names the Blade - re-check which element widens the plough")
+if "AbilityLabel: 'Plow'" not in ability_map:
+    errors.append("the Rhino's ability map no longer names the Plow - re-check which element widens the plough")
 
 if f"Landslide = {MODE_ID}," not in g.read("Assets/_Scripts/Data/Enums/GameModes.cs"):
     errors.append(f"GameModes.Landslide is not {MODE_ID} (the roster's reserved id)")

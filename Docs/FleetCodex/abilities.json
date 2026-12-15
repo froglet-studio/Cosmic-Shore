@@ -172,6 +172,12 @@
    "trigger": "Tap",
    "scales": "More Time refills a spent rush faster and refills your energy faster while dug in.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
+  },
+  "Omni": {
+   "ability": "refills its energy and its bombs",
+   "does": "Flying into an omni crystal fills your energy tank and your bomb rack to the top, so a rush and a full pair of bombs are ready at once.",
+   "trigger": "Pick up an omni crystal",
+   "source": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset"
   }
  },
  "Honeyguide": {
@@ -356,32 +362,32 @@
  },
  "Rhino": {
   "Charge": {
-   "ability": "Gore",
-   "does": "Ram a rival vessel while moving faster than it and its petals come loose: a gore is a scored strike, once per 1.4 s per rival. A prism your plough throws flies on and smashes the next prism in its line - both break.",
-   "trigger": "Passive - ram a slower rival",
-   "scales": "More Charge lowers the ram speed a gore needs (150 u/s at rest, 50 u/s at level 10, so a cruising Rhino gores) and lets a thrown prism fly further on to hit another.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Energize Prisms",
+   "does": "Every prism your plow moves is energized and bursts where it stops, sending out a wave that knocks petals off any rival it reaches. Your horn tip gores too: hit a rival with it and its petals come loose.",
+   "trigger": "Passive - plough",
+   "scales": "More Charge widens the wave (12 u at rest, 40 u at level 10).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-12-15); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md"
   },
   "Mass": {
-   "ability": "Heft",
-   "does": "Every prism your hull hits is ploughed aside, never destroyed. Pull a trigger for a shove that way; hold it and everything you plough is thrown to that side, across the centreline. Let go and each prism goes to the side it already sat on.",
-   "trigger": "Hold LT or RT to steer the plough",
-   "scales": "More Mass throws every ploughed prism further, at any speed.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Braker Maker",
+   "does": "Lower the throttle and, while you slow down, your trail is laid in bigger prisms: the harder the brake, the bigger they grow.",
+   "trigger": "LT, the right mouse button or wheel down; drag the throttle bar down or hold the Mass card on a phone",
+   "scales": "More Mass grows the prisms more (x1.5 at rest, x3 at level 10).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-12-15); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md"
   },
   "Space": {
-   "ability": "Blade",
-   "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line.",
+   "ability": "Plow",
+   "does": "A low cone on your nose, its tip on the horn. Prisms it catches are thrown straight out from it, super-shielded ones too; the horn tip destroys what it touches.",
    "trigger": "Passive - plough",
-   "scales": "More Space makes the plough blade wider (14 u at rest, 40 u at level 10), so it reaches more mass.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "scales": "More Space widens the cone (base radius 7 u at rest, 20 u at level 10), so it reaches more mass.",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-12-15); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md"
   },
   "Time": {
-   "ability": "Momentum",
-   "does": "The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Above half its top speed danger prisms cannot drain its elements, and ploughing costs it no speed.",
-   "trigger": "Passive - fly flat out",
-   "scales": "More Time builds speed faster (x1 at rest to x2.5 at level 10); the top speed itself stays the same.",
-   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md"
+   "ability": "Rush",
+   "does": "Shoot forward in a quick burst; while it lasts your horn and plow destroy super-shielded prisms. The Rhino itself is a freight train with a set-and-hold throttle: it builds speed slowly to a very high top speed and keeps it, and slingshots out of every slide.",
+   "trigger": "A, Space or the left mouse button; the big button on a phone",
+   "scales": "More Time shortens the cooldown (4 s at rest, 1.5 s at level 10).",
+   "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-12-15); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md"
   }
  },
  "Scarab": {

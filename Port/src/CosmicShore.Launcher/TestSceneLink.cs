@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 namespace CosmicShore.Launcher
 {
     /// <summary>
-    /// <c>amoebius://play/MODE?i=2&amp;p=1&amp;seed=7&amp;scene=ID[&amp;at=X,Y&amp;size=WxH]</c>: an Amoebius test scene opened from a link (the
+    /// <c>amoebius://play/MODE?i=2&amp;p=1&amp;seed=7&amp;scene=ID[&amp;at=X,Y&amp;size=WxH]</c> (or <c>amoebius://start</c>, the whole game): an Amoebius test scene opened from a link (the
     /// Froglet Atlas's Tests view, a PR comment, a QA item). The launcher starts the game from its workspace as PLAY
     /// does, with the arcade mode opened at that intensity and seat count, so a person can fly it for a feel check and
     /// sign it off on the atlas (Tools/Build/amoebius_scenes.py lists the scenes and makes the links).
@@ -29,7 +29,8 @@ namespace CosmicShore.Launcher
             /// <summary>The extra player arguments for one PLAY (<see cref="LauncherJobs.Play(IReadOnlyList{string})"/>).</summary>
             public IReadOnlyList<string> PlayerArgs()
             {
-                var a = new List<string> { "--arcade", Mode };
+                // amoebius://start is the whole game, as START opens it: no arcade card
+                var a = Mode.Length > 0 ? new List<string> { "--arcade", Mode } : new List<string>();
                 if (Intensity > 0) { a.Add("--arcade-intensity"); a.Add(Intensity.ToString(CultureInfo.InvariantCulture)); }
                 if (Players > 0) { a.Add("--arcade-players"); a.Add(Players.ToString(CultureInfo.InvariantCulture)); }
                 if (Seed is int s) { a.Add("--seed"); a.Add(s.ToString(CultureInfo.InvariantCulture)); }
@@ -42,7 +43,7 @@ namespace CosmicShore.Launcher
                 return a;
             }
 
-            public string Label => $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
+            public string Label => Mode.Length == 0 ? "the whole game" : $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
         }
 
         static readonly Regex ModeRx = new("^[A-Za-z][A-Za-z0-9]{1,40}$", RegexOptions.CultureInvariant);
@@ -62,15 +63,18 @@ namespace CosmicShore.Launcher
             int q = rest.IndexOf('?');
             if (q >= 0) { query = rest[(q + 1)..]; rest = rest[..q]; }
             var parts = rest.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length != 2 || !parts[0].Equals("play", StringComparison.OrdinalIgnoreCase)) { error = "expected amoebius://play/MODE"; return null; }
-            string mode = Uri.UnescapeDataString(parts[1]);
-            if (!ModeRx.IsMatch(mode)) { error = $"bad mode '{mode}'"; return null; }
-            int intensity = 0, players = 0; int? seed = null; string id = mode;
+            // amoebius://start[?at=X,Y&size=WxH]: the whole game with no card opened (the Froglet Hub's Play on a game)
+            bool whole = parts.Length == 1 && parts[0].Equals("start", StringComparison.OrdinalIgnoreCase);
+            if (!whole && (parts.Length != 2 || !parts[0].Equals("play", StringComparison.OrdinalIgnoreCase))) { error = "expected amoebius://play/MODE or amoebius://start"; return null; }
+            string mode = whole ? "" : Uri.UnescapeDataString(parts[1]);
+            if (!whole && !ModeRx.IsMatch(mode)) { error = $"bad mode '{mode}'"; return null; }
+            int intensity = 0, players = 0; int? seed = null; string id = whole ? "game" : mode;
             (int x, int y)? at = null; (int w, int h)? size = null;
             foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = pair.IndexOf('=');
                 string k = eq < 0 ? pair : pair[..eq], v = eq < 0 ? "" : Uri.UnescapeDataString(pair[(eq + 1)..]);
+                if (whole && k is "i" or "p" or "seed" or "scene") continue; // a card's keys mean nothing without a card
                 switch (k)
                 {
                     case "i":
