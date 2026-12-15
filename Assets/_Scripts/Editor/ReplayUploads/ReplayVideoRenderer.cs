@@ -32,6 +32,10 @@ namespace CosmicShore.Editor
         const string KeyFile = "ReplayUploader.Render.File";
         const string KeySince = "ReplayUploader.Render.Since";
         const string KeyTotal = "ReplayUploader.Render.Total";
+        const string KeyRestart = "ReplayUploader.Render.Restart";
+        const string KeyReadyNudged = "ReplayUploader.Render.ReadyNudged";
+        /// <summary>No Go this long after the replay loads: the renderer presses the controller's Ready itself.</summary>
+        const float ReadyNudgeSeconds = 45f;
         const string MainCameraTag = "MainCamera";
         const float BootTimeout = 120f;
         const float GoTimeout = 180f;
@@ -136,6 +140,19 @@ namespace CosmicShore.Editor
 
         static void OnPlayModeChanged(PlayModeStateChange change)
         {
+            // Between two replays: each replay gets a fresh Play session, so one that hangs cannot hold the next.
+            if (SessionState.GetBool(KeyRestart, false))
+            {
+                if (change == PlayModeStateChange.EnteredEditMode)
+                {
+                    SessionState.SetBool(KeyRestart, false);
+                    EditorApplication.delayCall += () =>
+                    {
+                        if (IsBusy && !EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.EnterPlaymode();
+                    };
+                }
+                return;
+            }
             // Play mode stopped by hand in the middle of a render: the session ends with it.
             if (change == PlayModeStateChange.ExitingPlayMode && IsBusy && State != Phase.Idle)
             {
@@ -185,10 +202,11 @@ namespace CosmicShore.Editor
             if (answer == null || !answer.StartsWith("watching"))
             {
                 FinishCurrent(success: false, note: $"Render failed: {answer}");
-                State = Phase.Booting;
+                NextReplay();
                 return;
             }
             item.Activity = "Rendering";
+            SessionState.SetBool(KeyReadyNudged, false);
             State = Phase.WaitingForGo;
         }
 
@@ -200,10 +218,21 @@ namespace CosmicShore.Editor
                 State = Phase.Recording;
                 return;
             }
+            var director = UnityEngine.Object.FindAnyObjectByType<ReplayMatchDirector>();
+            if (Elapsed > ReadyNudgeSeconds && !SessionState.GetBool(KeyReadyNudged, false))
+            {
+                // The replay's own Ready press did not start it: press the controller's Ready once, as a player would.
+                SessionState.SetBool(KeyReadyNudged, true);
+                var controller = UnityEngine.Object.FindAnyObjectByType<MiniGameControllerBase>();
+                string why = director ? director.StartState : "no replay director";
+                ReplayUploadPump.Report($"{Current}: no Go after {ReadyNudgeSeconds:0} s ({why}); pressing Ready", error: true);
+                if (controller) controller.OnReadyClicked();
+            }
             if (Elapsed > GoTimeout || !ReplayMatch.IsActive)
             {
-                FinishCurrent(success: false, note: "Render failed: the replay never started");
-                State = Phase.Leaving;
+                string why = director ? director.StartState : "the replay match was gone";
+                FinishCurrent(success: false, note: $"Render failed: the replay never started ({why})");
+                NextReplay();
             }
         }
 
@@ -216,7 +245,7 @@ namespace CosmicShore.Editor
                 // and returns to the menu by itself; the next replay starts from there.
                 StopRecorder();
                 FinishCurrent(success: false, note: "Render failed: the recorder stopped (see the Console)");
-                State = Phase.Leaving;
+                NextReplay();
                 return;
             }
             if (!_thumbnailTaken && EditorApplication.timeSinceStartup >= _thumbnailAt) TakeThumbnail();
@@ -224,7 +253,21 @@ namespace CosmicShore.Editor
             if (ReplayMatch.IsPlaying && Elapsed < limit) return;
             StopRecorder();
             FinishCurrent(success: File.Exists(VideoPathForCurrent()), note: null);
-            State = Phase.Leaving;
+            NextReplay();
+        }
+
+        /// <summary>Leaves Play mode after each replay, and comes back in for the next one if any is waiting.</summary>
+        static void NextReplay()
+        {
+            if (ReplayUploadQueue.Instance.WaitingForVideo().Count == 0)
+            {
+                EndSession();
+                return;
+            }
+            SessionState.SetBool(KeyRestart, true);
+            State = Phase.Booting;
+            ReplayUploadQueue.Instance.SaveIfDirty();
+            EditorApplication.ExitPlaymode();
         }
 
         static void TickLeaving()
@@ -381,7 +424,9 @@ namespace CosmicShore.Editor
                     item.VideoNote = note ?? "Render failed";
                 }
                 item.Activity = string.Empty;
-                item.State = ReplayUploadState.Queued;
+                // A video sends the item again (only the new files and the metadata go; the rest is marked done).
+                // A failed render leaves an item that was already in the bucket as it was.
+                item.State = success || item.UploadedUtcTicks == 0 ? ReplayUploadState.Queued : ReplayUploadState.Uploaded;
             }
             queue.MarkDirty();
             queue.SaveIfDirty();
@@ -404,6 +449,7 @@ namespace CosmicShore.Editor
             SessionState.SetBool(KeyBusy, false);
             SessionState.SetInt(KeyPhase, (int)Phase.Idle);
             SessionState.SetInt(KeyTotal, 0);
+            SessionState.SetBool(KeyRestart, false);
             SessionState.SetString(KeyFile, string.Empty);
             ReplayUploadQueue.Instance.SaveIfDirty();
             if (exitPlayMode && EditorApplication.isPlaying) EditorApplication.ExitPlaymode();
