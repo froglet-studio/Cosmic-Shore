@@ -3,6 +3,18 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-15: does the element remap explain Brood Rush? No (measure only)
+
+Caleb's ask after talking to Garrett: keep the remap, put element settings back toward the prior mapping where an
+ability's element moved, judge, then decide Grizzly and Stoat. Finding: Brood Rush is played at rest (every hull's four
+elements sit at the same low level, about 0.3-0.9, from the comeback bonus; almost no elemental crystals are taken), so
+which element owns an ability changes nothing there, and swapping starting levels can't either. Judged the current field
+against a local copy with the remap's game changes reverted (Urchin and Stoat untouched), 60 matches each: same shape,
+6 of 17 in the bar both ways; Grizzly 1.92 / 2.22, Thresher 0.35 / 0.37. Report:
+[`BROODRUSH_REMAP_CHECK_2026-12-15.md`](BROODRUSH_REMAP_CHECK_2026-12-15.md). Nothing re-tuned.
+Where it stopped: Grizzly and Stoat options went to Caleb (Grizzly's lead is trail it lays and holds; Stoat is Yash's
+lane and reads opposite in Caleb's playtests).
+
 ## 2026-12-11: reorient onto bleeding-edge, Brood Rush and Broadside re-checked (measure only)
 
 Merged bleeding-edge ce530747a (709 commits) into the project branch; two conflicts (a Port shim comment, the
