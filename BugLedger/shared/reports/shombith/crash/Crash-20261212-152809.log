@@ -1,0 +1,979 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-12 15:28:09 (next editor launch after the abnormal exit)
+session:        20261211-171006465  (pid 6368, Unity 6000.3.17f1)
+started:        2026-12-11T17:10:06.465Z UTC
+last heartbeat: 2026-12-12T05:18:12.996Z UTC
+last state:     EditMode
+main thread:    unresponsive for ~15974s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261211-171006465.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261211-171006465
+started: 2026-12-11T17:10:06.465Z UTC
+unity:   6000.3.17f1
+pid:     6368
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[22:40:52.941] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261211-171006465.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[22:41:12.638] ---- main thread stalled ~66s and RECOVERED — slow, not hung ----
+[23:43:29.686] ---- domain reload begins (script compilation / play-mode transition) ----
+[23:43:39.600] ---- domain reload complete — session re-adopted ----
+[23:45:34.327] ---- entering play mode ----
+[23:45:41.637] ---- play mode running ----
+[23:46:24.798] ---- leaving play mode ----
+[23:46:29.208] ---- edit mode restored ----
+[00:00:37.151] ---- domain reload begins (script compilation / play-mode transition) ----
+[00:00:45.837] ---- domain reload complete — session re-adopted ----
+[00:03:56.445] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261211-171006465.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[00:37:34.984] ---- main thread stalled ~2065s and RECOVERED — slow, not hung ----
+[00:42:13.931] ---- main thread stalled ~183s and RECOVERED — slow, not hung ----
+[00:44:18.832] ---- domain reload begins (script compilation / play-mode transition) ----
+[00:44:49.713] ---- domain reload complete — session re-adopted ----
+[00:46:18.013] [EditMode] Error: Unable to list keys in the keystore. Please make sure the location and password of the keystore is correct. 
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\java.exe -Xmx4096M -Dcom.android.sdkmanager.toolsdir="C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\cmdline-tools\16.0" -Dfile.encoding=UTF8 -jar "C:/Program Files/Unity/Hub/Editor/6000.3.17f1/Editor/Data/PlaybackEngines/AndroidPlayer\Tools\sdktools.jar" -
+
+Environment Variables:
+RlsSvcPort = 22112
+USERDOMAIN = DRAGONSWEAPON
+asl.log = Destination=file
+ProgramFiles = C:\Program Files
+TMP = C:\Users\Shombith\AppData\Local\Temp
+JetBrains Rider = C:\Users\Shombith\AppData\Local\JetBrains\JetBrains Rider 2025.1.4\bin;
+PATHEXT = .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+PROCESSOR_REVISION = 0802
+OS = Windows_NT
+ALLUSERSPROFILE = C:\ProgramData
+PROCESSOR_IDENTIFIER = AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD
+ProgramW6432 = C:\Program Files
+USERPROFILE = C:\Users\Shombith
+JAVA_HOME = C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK
+CommonProgramFiles = C:\Program Files\Common Files
+DriverData = C:\Windows\System32\Drivers\DriverData
+ComSpec = C:\WINDOWS\system32\cmd.exe
+PSModulePath = C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+PUBLIC = C:\Users\Public
+USERNAME = Shombith
+NUMBER_OF_PROCESSORS = 12
+HOMEDRIVE = C:
+TEMP = C:\Users\Shombith\AppData\Local\Temp
+Path = C:\Program Files (x86)\Razer Chroma SDK\bin;C:\Program Files\Razer Chroma SDK\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.2.13-hotspot\bin;C:\Program Files\PlasticSCM5\server;C:\Program Files\PlasticSCM5\client;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\OpenSSL-Win64\bin;C:\Users\Shombith\AppData\Local\GitHubDesktop\app-3.3.14\resources\app\git\cmd;C:\Program Files\NVIDIA Corporation\NVIDIA app\NvDLISR;C:\WINDOWS\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Program Files (x86)\Razer\ChromaBroadcast\bin;C:\Program Files\Razer\ChromaBroadcast\bin;C:\Users\Shombith\AppData\Local\Microsoft\WindowsApps;C:\Users\Shombith\.dotnet\tools;C:\Program Files\JetBrains\JetBrains Rider 2023.3.3\bin;C:\Users\Shombith\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Shombith\AppData\Local\GitHubDesktop\bin;C:\gradle-7.5.1-bin\gradle-7.5.1\bin;C:\Program Files\Git\cmd;C:\Program Files\Git\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\KeePassXC\;C:\Program Files\nodejs\;C:\Users\Shombith\AppData\Local\JetBrains\JetBrains Rider 2025.1.4\bin;C:\Users\Shombith\AppData\Local\Unity\bin;C:\Users\Shombith\AppData\Local\Python\bin;C:\Users\Shombith\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Shombith\AppData\Roaming\npm
+COMPUTERNAME = DRAGONSWEAPON
+PROCESSOR_ARCHITECTURE = AMD64
+SystemDrive = C:
+windir = C:\WINDOWS
+ACSetupSvcPort = 23210
+HOMEPATH = \Users\Shombith
+CommonProgramFiles(x86) = C:\Program Files (x86)\Common Files
+APPDATA = C:\Users\Shombith\AppData\Roaming
+OneDrive = C:\Users\Shombith\OneDrive
+PROCESSOR_LEVEL = 23
+CommonProgramW6432 = C:\Program Files\Common Files
+ProgramFiles(x86) = C:\Program Files (x86)
+SystemRoot = C:\WINDOWS
+LOGONSERVER = \\DRAGONSWEAPON
+LOCALAPPDATA = C:\Users\Shombith\AppData\Local
+VBOX_HWVIRTEX_IGNORE_SVM_IN_USE = 1
+__COMPAT_LAYER = DetectorsAppHealth
+USERDOMAIN_ROAMINGPROFILE = DRAGONSWEAPON
+ProgramData = C:\ProgramData
+
+
+stderr[
+Error: Unable to read 'C:\CosmicShoreSigning\cosmicshore-upload.keystore'
+Error: keystore password was incorrect
+]
+stdout[
+
+]
+exit code: 255
+        0x00007ffa7ad64e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffa7c59f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffa7c59fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffa7ad1587f (Unity) DebugStringToFile
+        0x00007ffa7abd1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001237254051d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x00000123725403a3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001225d84febb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[00:47:59.025] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261211-171006465.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[03:50:16.647] [EditMode] Error: [Build] Android App Bundle check: FAIL
+Bundle: Builds/Android\CosmicShore-0.4.0-496517.aab
+ERROR   The base module is over Play's 200 MB limit. Turn on Player Settings > Android > Publishing Settings > Split Application Binary.
+WARNING 1 native library is not 16 KB-aligned (liblofelt_sdk.so). Play blocks updates without 16 KB support from 1 Feb 2027.
+Package: com.FrogletGames.CosmicShore
+Version: 0.4.0 (code 496517)
+SDK: min 28, target 36
+App category: game
+Debuggable: False
+Permissions: android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.ACCESS_WIFI_STATE, android.permission.MODIFY_AUDIO_SETTINGS, android.permission.RECORD_AUDIO, android.permission.BLUETOOTH_CONNECT, android.permission.BLUETOOTH, android.permission.VIBRATE
+ABIs: arm64-v8a, armeabi-v7a
+  base/lib/arm64-v8a/libVivoxNative.so: LOAD align 16 KB
+  base/lib/arm64-v8a/lib_burst_generated.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libc++_shared.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libfmod.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libfmodstudio.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libil2cpp.so: LOAD align 16 KB
+  base/lib/arm64-v8a/liblofelt_sdk.so: LOAD align 4 KB  <- not 16 KB
+  base/lib/arm64-v8a/libmain.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libresonanceaudio.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libsteam_api.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libswappywrapper.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libunity.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libvivox-sdk.so: LOAD align 16 KB
+Base module, compressed, as one phone downloads it: 436.7 MB (Play's limit is 200 MB)
+Signed: yes
+Native debug symbols: in the bundle
+
+        0x00007ffa7ad64e2e (Unity) StackWalker::ShowCallstack
+        0x00007ffa7c59f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ffa7c59fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ffa7ad1587f (Unity) DebugStringToFile
+        0x00007ffa7abd1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000001237254051d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x00000123725403a3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000001225d84febb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:50:23.744] ---- main thread stalled ~10992s and RECOVERED — slow, not hung ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+ 0.1 kb	 0.0% Assets/_Scripts/System/BuildStamp.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/Audio/AudioSystem.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/AppManager.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageWorld.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageState.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageSea.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageRules.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageRivals.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageRaid.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageMood.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageHeist.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageCourse.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/VoyageChart.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/HyperSeaSky.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/CrewMorale.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/TemplateText.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Structs/SquadSlot.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Structs/SquadBook.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Structs/ScoreResult.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Structs/SavedSquad.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Retention/RetentionPay.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Retention/BreathRules.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/ModeGenre.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/TumultCrew.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/SeededRandom.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/PilotRecord.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/Callsigns.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/ArtifactWire.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/AnimalSpecies.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Enums/IRoundStats.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Enums/FaunaDiet.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Settings/GameSetting.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Player/RoundStats.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableShapeSign.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableShapeBase.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/SkyburstMissiles.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/PrismBlocksShot.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Serpent/SniperScopeAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Grizzly/GrizzlySniperShotAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Dolphin/DeployTeamCrystalAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BroadsideScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Pilots/Transforms/AegisTransform.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/TrawlSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/SiroccoSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/HoneycombSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Toasts/GameToastSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Environment/OmniCrystalCadence.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselCombatHitByMissileShockwave.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/MantaBombDebuffByExplosionEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Crystal Effects/ButterflyScaleDustWitherLifeformEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Effect Containers/SkimmerContainers/ButterflyCrystalSkimmerImpactorDataContainer.asset
+ 0.1 kb	 0.0% Assets/_Graphics/RenderTextures/PipRenderTexture.renderTexture
+ 0.1 kb	 0.0% Assets/Resources/SwarmMemberInstancedFallback.mat
+ 0.1 kb	 0.0% Assets/Resources/ScarabNucleusFieldConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Wrasse_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Thresher_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Stoat_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Sparrow_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Shrike_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Serpent_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Scarab_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Rhino_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Meerkat_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Manta_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Grizzly_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Dolphin_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceLines/Angler_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/PrismSuperShieldJiggleConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/PipFrameStyle.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/StudioListener.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/StudioBankLoader.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/RuntimeManager.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/PlatformGroup.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/PlatformDefault.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/FMODEventTrack.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/EventReference.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/BankRefAttribute.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/AutomatableSlots.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/win/src/PlatformWindows.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/visionos/src/PlatformVisionOS.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/tvos/src/PlatformAppleTV.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/linux/src/PlatformLinux.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/html5/src/PlatformWebGL.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/android/src/PlatformAndroid.cs
+ 0.1 kb	 0.0% Assets/FTUE/Scripts/Graph/QuestPorts.cs
+ 0.1 kb	 0.0% Assets/FTUE/Scripts/Graph/QuestNodeSO.cs
+ 0.1 kb	 0.0% Assets/FTUE/Scripts/Graph/QuestEdge.cs
+ 0.1 kb	 0.0% Assets/FTUE/Scripts/Graph/Nodes/QuestEndNode.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Culling/IClipRegion.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TextMeshPro.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_TextInfo.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_SubMesh.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Style.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Sprite.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Settings.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_MeshInfo.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_LineInfo.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Dropdown.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Asset.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/FastAction.cs
+ 0.1 kb	 0.0% Packages/com.unity.timeline/Runtime/Events/Marker.cs
+ 0.1 kb	 0.0% Packages/com.unity.timeline/Runtime/Events/IMarker.cs
+ 0.1 kb	 0.0% Packages/com.unity.splines/Runtime/Spline.cs
+ 0.1 kb	 0.0% Packages/com.unity.splines/Runtime/ISpline.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.wire/Runtime/websocket-sharp/Ext.cs
+ 0.1 kb	 0.0% Packages/com.unity.services.multiplayer/Runtime/Lobbies/SDK/LobbyUpdates/Internal/LobbyPatcher.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/int4.gen.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/int3.gen.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/int2.gen.cs
+ 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Devices/Pen.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/AspectTypes.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/Common.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/Arm/NEON_ctor.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/Arm/NEON_AArch64.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.assistant/Modules/Unity.AI.Tracing/TraceSinks.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Core/ContainerScope.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Core/ContainerBuilder.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/UniTask.Run.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/SavePng.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/Lit/PrismLit.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/ImageSSU.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/FlipWave.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/Effects/Impact.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Utility/Effects/FadeIn.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Trail.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Skimmer.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Resource.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/JacksNet.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Prism.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/IVessel.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/DriftJet.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Crew/OrcaCrew.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Crew/HiveCore.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Crew/GobyPistol/GobyDen.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Crew/CrewSeat.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Toys/SwapToy.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Timer.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Player/Player.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Player/IPlayer.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Payload/ArkHold.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Payload/ArkFall.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Managers/Hangar.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Managers/Elements.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/IO/TouchControls/TiltMath.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/IO/FlipUI.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/MiniGameObjects/CellItem.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FlowField/ZeroFlow.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FlowField/OvalFlow.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FlowField/Crystal.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Spindle.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeForm.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Flora.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Bees/BeeMath.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Bees/BeeFauna.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/ArkModel.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/ArkHelm.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Camera/ThirdEye/ThirdEye.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Arcade/Chum/ChumReef.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/AI/Jacks/JacksAI.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/AI/Goby/PistolAI.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/AI/AIPilot.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/AI/AIGunner.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/PrismsDamaged.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/Longest Drift.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/CleanCrystals.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Sparrow/ModeSwitchingFire.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Light Fauna Manager Data/MassBrittleStarPopulationDataSO.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_InviteSent.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/BroadsideSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/Event_FriendRequestReceived.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnUpdateTurnMonitorDisplayString.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnSquirrelCrystalExplosion.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnInitializePlayerCamera.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/VesselCombatHitBySword.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/VesselCombatHitByJoust.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/VesselCombatHitByGore.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Projectile Effects/VesselCombatHitByMissileDirect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/SquirrelVesselChangeSpeedByPrism.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/SparrowVesselChangeSpeedByPrism.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/MantaVesselChangeSpeedByPrism.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/DolphinVesselChangeSpeedByPrism.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselCombatHitByMissileBlast.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselCombatHitByGrizzlyBlast.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselCombatHitByCrystalBlast.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/DolphinVesselChangeResourceByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Crystal Effects/ScarabBallForgeBySkimmerCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Explosion Crystal Effects/ScarabCavitationWitherLifeformEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Explosion Crystal Effects/ScarabBallForgeByExplosionEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Explosion Crystal Effects/MissileWarheadWitherLifeformEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Explosion Crystal Effects/ButterflyBloomWitherLifeformEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Effect Containers/SkimmerContainers/NoEffectsSkimmerImpactorDataContainer.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Effect Containers/Projectile Containers/GrizzlyBombProjectileImpactContainer.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Effect Containers/Explosion Containers/SkyBurstExplosionImpactorDataContainer.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/BootstrapConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/SteamConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/SolitonTunnelAdditive.mat
+ 0.1 kb	 0.0% Assets/Resources/PrismCradleConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/IncorporealDepth.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/fmod_studio.cs
+ 0.1 kb	 0.0% Packages/com.unity.visualeffectgraph/Runtime/Utilities/RuntimeResources.asset
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Shadow.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Outline.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Toggle.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Slider.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/RawImage.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/IMask.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Graphic.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/FontData.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Dropdown.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Culling/Clipping.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Button.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/svd.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/math.cs
+ 0.1 kb	 0.0% Packages/com.unity.mathematics/Unity.Mathematics/half.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Transforms/Parent.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Scenes/SceneSystem.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/World.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Types/TypeHash.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Types/Hash128.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Types/Entity.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Types/Chunk.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Stubs/Unity.Assertions/Assert.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Static.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/ISystem.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/SharedStatic.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Ssse3.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Sse4_2.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Sse4_1.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Popcnt.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Common.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/CompilerServices/Hint.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/BurstString.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/BurstRuntime.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.inference/Runtime/Core/Serialization/SentisFlatBuffer/Null.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.inference/Runtime/Core/Serialization/SentisFlatBuffer/Int.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.inference/Runtime/Core/Serialization/SentisFlatBuffer/EDim.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.inference/Runtime/Core/Serialization/SentisFlatBuffer/Byte.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.inference/Runtime/Core/Serialization/SentisFlatBuffer/Bool.cs
+ 0.1 kb	 0.0% Packages/com.unity.ai.assistant/Modules/Unity.AI.Tracing/Trace.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Resolvers/IResolver.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Logging/ReflexLogger.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/UniTask.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/TaskPool.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Progress.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/Sum.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/Min.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/Max.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/Last.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/Any.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Linq/All.cs
+ 0.1 kb	 0.0% Packages/com.cysharp.unitask/Runtime/Channel.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/VolumeUI.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/UITheme.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/PipUI.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitTile.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitText.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitSpark.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitSlant.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitShake.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitDrain.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Kit/KitDive.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Interfaces/IScreen.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/FX/Pulse.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Elements/NavLink.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Elements/NavGroup.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Elements/GoalRow.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Elements/GameCard.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/UGSKeys.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/Squads/Squad.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/RewindSystem/SaveLoad.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/LoadOut/Loadout.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/Audio/Jukebox.cs
+ 0.1 kb	 0.0% Assets/_Scripts/ScriptableObjects/SO_VesselList.cs
+ 0.1 kb	 0.0% Assets/_Scripts/ScriptableObjects/SO_VesselAbility.cs
+ 0.1 kb	 0.0% Assets/_Scripts/ScriptableObjects/Captain.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Voyages/HyperSea.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Data/Inventory/UniqueId.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Managers/Arcade.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/PrismStolen.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyDigInAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyBombRightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyBombLeftAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/DogFightScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BreakwaterScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Light Fauna Manager Data/MassSharkPopulationDataSO.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/UndertowSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnPlayerNetworkSpawnedUlong.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/Event_FriendRequestSent.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnVesselHUDInitialized.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnSkimmerBoostChange.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnRhinoCrystalExplosion.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselCombatHitByCavitation.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Crystal Effects/ButterflyDustNourishLifeformEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/ProjectileDamagePrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Effect Containers/SkimmerContainers/SparrowSkimmerImpactorDataContainer.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Cell Data/Event_OnFaunaWaveSpawned.asset
+ 0.1 kb	 0.0% Assets/Resources/PrismOcclusionConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/GameOfTheWeek.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/RuntimeUtils.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/EventHandler.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/mac/src/PlatformMac.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/platforms/ios/src/PlatformIOS.cs
+ 0.1 kb	 0.0% Assets/FTUE/Scripts/Graph/QuestSO.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/TMP/TMP_Text.cs
+ 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Plugins/UI/UISupport.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Core/TimeData.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Core/Hashes/XXHash.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Sse3.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Sse2.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Sse.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Fma.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/F16C.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Csr.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Bmi2.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Bmi1.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Avx2.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/x86/Avx.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/v64.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/v256.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/v128.cs
+ 0.1 kb	 0.0% Packages/com.unity.burst/Runtime/Intrinsics/Arm/NEON.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Core/IInstaller.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Core/Container.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Vessel/Pip.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Toys/Toy.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Projectiles/Mine.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Projectiles/Gun.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Bone.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/FloraAndFauna/Boid.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/Cell.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Environment/Ark.cs
+ 0.1 kb	 0.0% Assets/_Scripts/Controller/Animation/Pan.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/Jousts Won.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Squirrel/SquirrelJoustSpeed.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Toys/MissionCellRules.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/WildlifeLiberationScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/TandavaSeveringScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BrittleStarTimeScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Maelstrom/Event_MaelstromGameResultRecorded.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_InviteReceived.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnPlayerPairInitialized.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/Event_FriendRemoved.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/Event_FriendAdded.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnPipInitializedPipData.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnExplosionDebuffApplied.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnCrystalCollected.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnButtonReleasedInputEvent.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnButtonPressedInputEvent.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnAbilityExecuted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Projectile Effects/VesselCombatHitBySpike.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Projectile Effects/VesselCombatHitByBullet.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/RhinoPloughFuelByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/DolphinVesselChangeResourceByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/DolphinVesselChangeBoostByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/ScarabSwitchChargeByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Boot Status/Event_BootStatusRequest.asset
+ 0.1 kb	 0.0% Assets/Resources/StoatPathDots.mat
+ 0.1 kb	 0.0% Assets/Resources/ReflexSettings.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceAIRefuelGenes.asset
+ 0.1 kb	 0.0% Assets/Plugins/NativeShare/NativeShare.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Text.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Misc.cs
+ 0.1 kb	 0.0% Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Mask.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Scenes/SubScene.cs
+ 0.1 kb	 0.0% Packages/com.unity.entities/Unity.Entities/Stubs/Unity/Debug.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Diagnosis/Diagnosis.cs
+ 0.1 kb	 0.0% Assets/_Scripts/UI/Views/View.cs
+ 0.1 kb	 0.0% Assets/_Scripts/System/Audio/Song.cs
+ 0.1 kb	 0.0% Assets/_Scripts/ScriptableObjects/SO_Vessel.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselStats/MaxBoost.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Rhino/RhinoGoreSpeed.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/WaystationScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/UndertowScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/ThresherTimeScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SwitchbackScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SerpentTimeScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/ScarabScrambleScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/ScarabRallyScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/LanternRunScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/GrizzlyTimeScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/DustupScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/MenuFreestyle/EventOnMenuStateTransitionStart.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/MenuFreestyle/EventOnMenuStateTransitionEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/MenuFreestyle/EventOnGameStateTransitionStart.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/MenuFreestyle/EventOnGameStateTransitionEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Maelstrom/Event_MaelstromStandingsChanged.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_HostConnectionEstablished.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnToggleReadyButtonBool.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnSkimmerVesselCollision.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnReturnToMainMenuNoParam.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnLifeformDestroyedInt.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Explosion Effects/VesselImpulseByExplosionEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/SerpentWallShieldByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/ScarabBallEnergyByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/JacksOmniWormByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Crystal Effects/SkimmerAdjustElementLevelByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Crystal Effects/UrchinTurncoatByProjectileCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Boot Status/Event_BootStatusRetryRequested.asset
+ 0.1 kb	 0.0% Assets/Resources/StoatRipple.mat
+ 0.1 kb	 0.0% Assets/Resources/SpeedTunnelConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/SkimRaceDifficulty.asset
+ 0.1 kb	 0.0% Assets/Resources/MobileSignInConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/Channels/GameToastChannel.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/fmod_dsp.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/Settings.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/Platform.cs
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/ParamRef.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Core/Binding.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/XP/EpisodeList.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Rhino/RhinoPloughSteerRightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Rhino/RhinoPloughSteerLeftAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/WreckingBallScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/WrasseRunScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/WarplineScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/ThornlineScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/TandavaScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SpearlineScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SlipLineScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SlingshotScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/RegattaScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/RedlineScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/PerchRunScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/HeadlongScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/DecoyRunScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BurrowRunScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BreachScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/BendsScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/AstroLeagueScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Pilots/Transforms/JavelinTransform.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_OnInviteJoinResolved.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnVesselNetworkSpawned.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnSceneTransition.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnMiniGameRoundStart.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/List_OutgoingRequests.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/List_IncomingRequests.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/Event_FriendsServiceReady.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Lifecycle/EventOnSceneUnloading.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Lifecycle/EventOnAppFocusChanged.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnStartGameRequested.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnQueenDroneSpawned.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnMoundDroneSpawned.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnLifeformCreated.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnJoustCollision.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnDoubleDriftStarted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnClickToMainMenuButton.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/TigerMothDustCleanseAllyBySkimmerEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/RhinoGoreBySkimmerEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/VesselDeviationByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/SwordfishVesselSurgeByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/StoatOmniHuntByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/RhinoStampedeByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/MantaPlantBombByLifeformJoustEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/SniperCrackSuperShieldPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Cell Data/Event_OnCellPhaseChanged.asset
+ 0.1 kb	 0.0% Assets/Resources/Channels/ToastNotificationChannel.asset
+ 0.1 kb	 0.0% Assets/Resources/Channels/NotificationChannel.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/fmod_errors.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Swordfish/SwordfishShieldSwipeRightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Swordfish/SwordfishShieldSwipeLeftAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/TollwayScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SkimRaceScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SkeinScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SiroccoScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/ScurryScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/RampageScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/LandslideScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/HijackScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/CleaveScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Maelstrom/Event_MaelstromStarted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Maelstrom/Event_MaelstromCompleted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/List_PartyMembers.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/List_OnlinePlayers.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_PartyJoinCompleted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Host Connection Data/Event_HostConnectionLost.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnWinnerCalculated.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnSessionStarted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnResetForReplay.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnMiniGameTurnStart.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnMiniGameTurnEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnMiniGameRoundEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnInitializeGame.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/List_BlockedPlayers.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Lifecycle/EventOnSceneLoaded.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnModeChanged.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnCrystalSpawned.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnCellItemUpdated.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnActiveSessionEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Projectile Effects/UrchinEnergyByVesselHitEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/VesselRamRewardByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/SquirrelVesselHapticsByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/VesselAbsorbCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/UrchinEnergyVolleyByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/SparrowVesselWardByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/FulmenByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/BrittleStarRingChargeByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Prism Effects/SkimmerWakesSerpentWallPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Crystal Effects/SkimmerHandsCrystalToHullEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/ProjectileEmbedPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/ProjectileChainFirePrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile End Effects/DetonateSparrowProjectileEndEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Application State/EventOnStateChanged.asset
+ 0.1 kb	 0.0% Assets/Resources/VesselElementalMorphConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/RetentionTuning.asset
+ 0.1 kb	 0.0% Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Regatta.asset
+ 0.1 kb	 0.0% Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Redline.asset
+ 0.1 kb	 0.0% Assets/Resources/AIBoostPolicies/MantaSoarAITuning_Bloomrush.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Thresher/ThresherTouchLaunchAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Sparrow/ToggleStationaryModeAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Serpent/ToggleStationaryModeAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Meerkat/MeerkatSolitonShortenAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarRingDetonation.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarDestructionMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Toys/ArkReactor.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/SalvoScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Scoring Rules/JoustScoringRule.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Pilots/Transforms/HydraTransform.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/NetworkMonitor Data/EventOnNetworkLost.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/NetworkMonitor Data/EventOnNetworkFound.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/ShockfrontSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/FlitstrikeSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnMiniGameEnd.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnLaunchGame.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnEndGameScreen.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Game Data/EventOnClientReady.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Lifecycle/EventOnAppQuitting.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Lifecycle/EventOnAppPaused.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnDriftStarted.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnDriftEnded.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventGameplaySFX.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/VesselHapticsBySkimmerEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Skimmer Effects/MantaStingPlantBombVesselEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/VesselRollByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/VesselHapticsByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/ThresherWindmillByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/SquirrelCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/SphereBlastCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/MantaDecoyByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/JewelWaspHatchByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/HoneyguideCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/FaunaBirthCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/DolphinCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Prism Effects/SkimmerStealPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Prism Effects/SkimmerHapticsByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/UrchinEnergyByStealPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Payload Prism Effects/PayloadCrackPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Authentication Data/EventOnSignInFailed.asset
+ 0.1 kb	 0.0% Assets/Unity Assests/Adaptive Performance/Provider/Samsung Android Provider Loader.asset
+ 0.1 kb	 0.0% Assets/Resources/SelfTrailContactConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/RaceAICrystalGenes.asset
+ 0.1 kb	 0.0% Assets/Resources/PrismMotionConfig.asset
+ 0.1 kb	 0.0% Assets/Plugins/FMOD/src/fmod.cs
+ 0.1 kb	 0.0% Packages/com.gustavopsantos.reflex/Resolvers/CallSite.cs
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Urchin/UrchinSlipAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Thresher/ThresherMassModeAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Stoat/StoatSlingRightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Meerkat/MeerkatSolitonFormAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Meerkat/MeerkatSentinelModeAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Manta/MantaAnalogTurnBoostAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarCreationMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarChargeMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Friends Data/List_Friends.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/FlowData/ZeroFlowData.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/Prisms/EventOnSpawnPrismAndReturn.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/VesselHapticsByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/MantaDetonateByPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/ShrikeCrystalMorphByCrystal.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/HoneyguideOmniCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/AnglerTameByCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Skimmer Prism Effects/MantaStingSkimPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Prism Effects/ProjectileStealPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Projectile Mine Effects/ProjectileExplodeMineEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Authentication Data/EventOnSignedOut.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Authentication Data/EventOnSignedIn.asset
+ 0.1 kb	 0.0% Assets/Resources/PrismRenderConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/PerformanceTestRunSettings.json
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Thresher/ThresherWinchAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Thresher/ThresherPlantAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Stoat/StoatSlingLeftAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Starling/StarlingPickSpace.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Starling/StarlingPickCharge.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Manta/MantaSoarBoostAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/JewelWasp/JewelWaspRightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/JewelWasp/JewelWaspLeftAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/JewelWasp/JewelWaspLeaveAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Jacks/JacksTeleportRight.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Jacks/JacksTeleportLeft.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Honeyguide/HoneyguideRTAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Honeyguide/HoneyguideLTAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyCycleWeaponAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Dolphin/EchoSightAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarSpeedMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Pilots/Transforms/AftershockTransform.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/WoodpeckerSettings.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Games/GameLists/AllGames.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Event Channels/EventOnInputEventBlock.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Prism Effects/VesselAttachPrismEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/OrcaOmniCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/KiteOmniCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/GobyOmniCrystalEffect.asset
+ 0.1 kb	 0.0% Assets/Resources/GamepadFlightConfig.asset
+ 0.1 kb	 0.0% Assets/Resources/FleetOrder.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Stoat/StoatHoldAction.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Starling/StarlingPickTime.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Starling/StarlingPickMass.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeTrigger.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeTimeMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeSpaceMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeChargeMode.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Jacks/JacksTeleport.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Common Vessel Action/CrewTriggerRT.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/Common Vessel Action/CrewTriggerLT.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/VesselActions/BrittleStar/BrittleStarFire.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/ProjectileDetonator.asset
+ 0.1 kb	 0.0% Assets/_SO_Assets/Effects/Vessel Crystal Effects/ShrikeCrystalEffect.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Stoat/StoatModeAction.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Stoat/StoatLatchAction.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeZoom.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Shrike/ShrikeMass.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Jacks/JacksWide.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Jacks/JacksCall.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Dolphin/DriftTrailAction.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Common Vessel Action/CrewButton1.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Common Vessel Action/CrewButton0.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Common Vessel Action/BoostAction.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Angler/AnglerPaint.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Angler/AnglerLure.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Angler/AnglerErase.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/VesselActions/Angler/AnglerDash.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/Toast/ToastChannel.asset
+ 0.0 kb	 0.0% Assets/_SO_Assets/GameplayShaderWarmup.shadervariants
+-------------------------------------------------------------------------------
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4699 unused Assets / (29.7 MB). Loaded Objects now: 102425.
+Memory consumption went from 1.24 GB to 1.21 GB.
+Total: 567.086800 ms (FindLiveObjects: 11.653600 ms CreateObjectMapping: 9.788800 ms MarkObjects: 530.064900 ms  DeleteObjects: 15.578000 ms)
+
+DisplayProgressNotification: Build Successful
+Build Finished, Result: Success.
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797027613468,"processId":6368,"steps":[{"description":"Preprocess Player","duration":116468},{"description":"Prepare For Build","duration":9244},{"description":"ProducePlayerScriptAssemblies","duration":84147},{"description":"Verify Build setup","duration":290},{"description":"Prepare assets for target platform","duration":51},{"description":"Prepare splash screen","duration":0},{"description":"Building scenes","duration":711427},{"description":"Build scripts DLLs","duration":102},{"description":"Build GlobalGameManagers file","duration":429},{"description":"Writing asset files","duration":110545},{"description":"Building Resources/unity_builtin_extra","duration":1115},{"description":"Write data build dirty tracking information","duration":5130},{"description":"Postprocess built player","duration":9449649}],"duration":10488597}
+Unloading 118 Unused Serialized files (Serialized files now loaded: 0)
+Refreshing native plugins compatible for Editor in 45.90 ms, found 15 plugins.
+Preloading 2 native plugins for Editor in 0.24 ms.
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            953.843 ms
+	Integration:            1323.023 ms
+	Integration of assets:  49.511 ms
+	Thread Wait Time:       -0.180 ms
+	Total Operation Time:   2326.197 ms
+Unloading 2 unused Assets / (4.3 KB). Loaded Objects now: 103503.
+Memory consumption went from 1.18 GB to 1.18 GB.
+Total: 514.347700 ms (FindLiveObjects: 9.576600 ms CreateObjectMapping: 9.171400 ms MarkObjects: 495.311900 ms  DeleteObjects: 0.286600 ms)
+
+[Build] Succeeded in 03:03:04. Size: 612.1 MB.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Editor.CosmicShoreBuildPipeline:RunAndroid () (at Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs:153)
+CosmicShore.Editor.CosmicShoreBuildPipeline:BuildAndroidRelease () (at Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs:69)
+
+(Filename: Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs Line: 153)
+
+[Build] Android App Bundle check: FAIL
+Bundle: Builds/Android\CosmicShore-0.4.0-496517.aab
+ERROR   The base module is over Play's 200 MB limit. Turn on Player Settings > Android > Publishing Settings > Split Application Binary.
+WARNING 1 native library is not 16 KB-aligned (liblofelt_sdk.so). Play blocks updates without 16 KB support from 1 Feb 2027.
+Package: com.FrogletGames.CosmicShore
+Version: 0.4.0 (code 496517)
+SDK: min 28, target 36
+App category: game
+Debuggable: False
+Permissions: android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, android.permission.ACCESS_WIFI_STATE, android.permission.MODIFY_AUDIO_SETTINGS, android.permission.RECORD_AUDIO, android.permission.BLUETOOTH_CONNECT, android.permission.BLUETOOTH, android.permission.VIBRATE
+ABIs: arm64-v8a, armeabi-v7a
+  base/lib/arm64-v8a/libVivoxNative.so: LOAD align 16 KB
+  base/lib/arm64-v8a/lib_burst_generated.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libc++_shared.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libfmod.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libfmodstudio.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libil2cpp.so: LOAD align 16 KB
+  base/lib/arm64-v8a/liblofelt_sdk.so: LOAD align 4 KB  <- not 16 KB
+  base/lib/arm64-v8a/libmain.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libresonanceaudio.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libsteam_api.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libswappywrapper.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libunity.so: LOAD align 16 KB
+  base/lib/arm64-v8a/libvivox-sdk.so: LOAD align 16 KB
+Base module, compressed, as one phone downloads it: 436.7 MB (Play's limit is 200 MB)
+Signed: yes
+Native debug symbols: in the bundle
+0x00007ffa7ad64e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa7c59f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa7c59fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa7ad1587f (Unity) DebugStringToFile
+0x00007ffa7abd1b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000001237254051d (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x00000123725403a3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000001225d84febb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000001225d84fc40 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000001254de62855 (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000126fe5c2ceb (Mono JIT Code) CosmicShore.Editor.CosmicShoreBuildPipeline:WriteCheckReport (string,CosmicShore.Editor.AndroidBundleCheck/Report) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs:447)
+0x000001254de6b08b (Mono JIT Code) CosmicShore.Editor.CosmicShoreBuildPipeline:RunAndroid () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs:160)
+0x000001254de6a6fb (Mono JIT Code) CosmicShore.Editor.CosmicShoreBuildPipeline:BuildAndroidRelease () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Editor/Build/CosmicShoreBuildPipeline.Android.cs:69)
+0x000001238892d765 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ffa9f486c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffa9f3c8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffa9f3c8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffa7b59fdd4 (Unity) scripting_method_invoke
+0x00007ffa7b5a6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffa7b5a6d7e (Unity) ScriptingInvocation::InvokeChecked
+0x00007ffa7bf10170 (Unity) ScriptCommands::InvokeMenuItemWithContext
+0x00007ffa7bf0d9df (Unity) ScriptCommands::Execute
+0x00007ffa7bc477c6 (Unity) MenuController::ExecuteMenuItem
+0x00007ffa7bbbb6c7 (Unity) ProcessMainWindowMessages
+0x00007ffa7bbf4c1a (Unity) ContainerPlatform::ContainerWndProc
+0x00007ffb483352e6 (USER32) CallWindowProcW
+0x00007ffb48334dac (USER32) CallWindowProcW
+0x00007ffb30b1ced8 (COMCTL32) DefSubclassProc
+0x00007ffb30b1ce08 (COMCTL32) DefSubclassProc
+0x00007ffb418433f3 (AppUINativePlugin) 
+0x00007ffb30b1ced8 (COMCTL32) DefSubclassProc
+0x00007ffb30b1ccaf (COMCTL32) GetWindowSubclass
+0x00007ffb483352e6 (USER32) CallWindowProcW
+0x00007ffb48335dbd (USER32) IsWindowUnicode
+0x00007ffa7bbb9e08 (Unity) MainMessageLoop
+0x00007ffa7bbc1a12 (Unity) UnityMain
+0x00007ff61af82f2a (Unity) __scrt_common_main_seh
+0x00007ffb4908dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb49ab9c6c (ntdll) RtlUserThreadStart
+
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "hwOaHZEY"... (expires: 2026-12-11T23:05:22Z)
+Access token refreshed successfully.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Unity.AI.Toolkit.Accounts.Services.Core.Auth/<ForceRefreshTokenInternal>d__8:MoveNext () (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Toolkit.Accounts/Services/Core/Auth.cs:64)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<System.Threading.Tasks.Task>:TrySetResult (System.Threading.Tasks.Task)
+System.Threading.Tasks.TaskFactory/CompleteOnInvokePromise:Invoke (System.Threading.Tasks.Task)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<bool>:TrySetResult (bool)
+System.Threading.Tasks.TaskCompletionSource`1<bool>:TrySetResult (bool)
+Unity.AI.Toolkit.Accounts.Services.Core.Auth/<>c__DisplayClass8_0:<ForceRefreshTokenInternal>b__0 (bool) (at ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Toolkit.Accounts/Services/Core/Auth.cs:45)
+UnityEditor.Connect.UnityConnect:AccessTokenRefreshed (bool)
+
+(Filename: ./Library/PackageCache/com.unity.ai.assistant@d9bb465c57d1/Modules/Unity.AI.Toolkit.Accounts/Services/Core/Auth.cs Line: 64)
+
+UPID Received '3030fd69-28ab-433f-b4bd-22b9b93c5118'.
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "ZAQc8ZNo"... (expires: 2026-12-12T01:04:48Z)
+UPID Received '3030fd69-28ab-433f-b4bd-22b9b93c5118'.
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+IPCStream (Upm-6368): IPC stream failed to read (Not connected)
+IPCStream (hubIPCService): IPC stream failed to read (Not connected)
+Unexpected transport error from import worker 1 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker1.log
+0x00007ffa7ad64e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa7c59f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa7c59fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa7ad1587f (Unity) DebugStringToFile
+0x00007ffa7d5b0ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffa7d5bda2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffa7d580207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffa7d582aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffa7d5790c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffa7d583f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffa7d590867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffa7d57ca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffa7d57dcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffa7d58d809 (Unity) IOService::Run
+0x00007ffa7d58e46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffa7c592b80 (Unity) Thread::RunThreadWrapper
+0x00007ffb4908dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb49ab9c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 1: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker1.log
+Unexpected transport error from import worker 0 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker0.log
+0x00007ffa7ad64e2e (Unity) StackWalker::ShowCallstack
+0x00007ffa7c59f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffa7c59fbee (Unity) Stacktrace::GetStacktrace
+0x00007ffa7ad1587f (Unity) DebugStringToFile
+0x00007ffa7d5b0ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffa7d5bda2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffa7d580207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffa7d582aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffa7d5790c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffa7d583f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffa7d590867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffa7d57ca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffa7d57dcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffa7d58d809 (Unity) IOService::Run
+0x00007ffa7d58e46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffa7c592b80 (Unity) Thread::RunThreadWrapper
+0x00007ffb4908dda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffb49ab9c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 0: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker0.log
+Scanning for USB devices : 52.316ms
+Scanning for USB devices : 52.418ms
+Scanning for USB devices : 52.498ms
+Scanning for USB devices : 54.579ms
+

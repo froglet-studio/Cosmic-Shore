@@ -1,0 +1,240 @@
+{
+    "schemaVersion": 1,
+    "reportId": "cbb2f1fc7372",
+    "timestamp": "2026-12-15T20:53:58.7635002Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "System Product Name (ASUS)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "20ee7f4809",
+    "trigger": "Game launch — PerchRun → MinigamePerchRun",
+    "loadKind": "launch",
+    "completionReason": "Aborted: landed in non-game scene 'Menu_Main'",
+    "interrupted": false,
+    "sceneFrom": "MinigamePerchRun",
+    "sceneTo": "MinigamePerchRun",
+    "gameMode": "PerchRun",
+    "intensity": 1,
+    "totalPlayers": 2,
+    "humanPlayers": 1,
+    "aiBackfill": 1,
+    "isMultiplayer": true,
+    "networkRole": "Host",
+    "connectedClients": 1,
+    "totalMs": 6944.97216796875,
+    "visualReadyMs": -1.0,
+    "waitMs": 10.756999969482422,
+    "humanWaitMs": 0.0,
+    "workMs": 6934.21533203125,
+    "unattributedMs": 30.514175415039064,
+    "framesDuringLoad": 2,
+    "avgFpsDuringLoad": 0.2879781126976013,
+    "worstFrameMs": 15683.3583984375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4.096499919891357,
+            "endMs": 14.849900245666504,
+            "durationMs": 10.753400802612305,
+            "exclusiveMs": 10.753400802612305,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 14.852399826049805,
+            "endMs": 14.852999687194825,
+            "durationMs": 0.0005998611450195313,
+            "exclusiveMs": 0.0005998611450195313,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 14.85319995880127,
+            "endMs": 14.856100082397461,
+            "durationMs": 0.0029001235961914064,
+            "exclusiveMs": 0.0029001235961914064,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 14.856300354003907,
+            "endMs": 14.856399536132813,
+            "durationMs": 0.00009918212890625,
+            "exclusiveMs": 0.00009918212890625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (MinigamePerchRun)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 14.857600212097168,
+            "endMs": 6918.55859375,
+            "durationMs": 6903.701171875,
+            "exclusiveMs": 6903.701171875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 6903.701171875,
+            "percent": 99.40574645996094,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 30.514175415039064,
+            "percent": 0.4393707513809204,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 10.756999969482422,
+            "percent": 0.1548890322446823,
+            "spanCount": 4,
+            "waitMs": 10.756999969482422
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (MinigamePerchRun)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 6903.701171875,
+            "exclusiveMs": 6903.701171875,
+            "maxSingleMs": 6903.701171875,
+            "isWait": false
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 10.753400802612305,
+            "exclusiveMs": 10.753400802612305,
+            "maxSingleMs": 10.753400802612305,
+            "isWait": true
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.0029001235961914064,
+            "exclusiveMs": 0.0029001235961914064,
+            "maxSingleMs": 0.0029001235961914064,
+            "isWait": true
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.0005998611450195313,
+            "exclusiveMs": 0.0005998611450195313,
+            "maxSingleMs": 0.0005998611450195313,
+            "isWait": true
+        },
+        {
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.00009918212890625,
+            "exclusiveMs": 0.00009918212890625,
+            "maxSingleMs": 0.00009918212890625,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 1174.24365234375,
+            "durationMs": 15683.3583984375,
+            "during": "Scene load → activation (MinigamePerchRun)"
+        },
+        {
+            "atMs": 6944.82470703125,
+            "durationMs": 1270.6346435546875,
+            "during": "Scene load → activation (MinigamePerchRun)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — PerchRun → MinigamePerchRun"
+        },
+        {
+            "atMs": 6944.60107421875,
+            "label": "Unity scene loaded: Menu_Main (Single)"
+        }
+    ],
+    "counters": [],
+    "accumulators": [],
+    "errors": [],
+    "hints": [
+        {
+            "id": "single-dominator",
+            "severity": 1,
+            "title": "One cost dominates this load",
+            "finding": "\"Scene load → activation (MinigamePerchRun)\" alone is 99% of the load (6.9s).",
+            "fixAdvice": "See the hot-path breakdown for its per-stage costs. Cut its workload (content/intensity tuning), pool or pre-instantiate its prefabs, or spread the work across frames.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 15.7s during \"Scene load → activation (MinigamePerchRun)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
