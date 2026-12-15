@@ -432,7 +432,7 @@ def render(pool, recipe, out_dir):
     ln = cut.get("loudnorm")
     music_src = music_of(recipe)["source"]
     if ln:
-        probe = subprocess.run(["ffmpeg", "-hide_banner", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+        probe = subprocess.run(["ffmpeg", "-hide_banner", "-stream_loop", "-1", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
                                 "-vn", "-af", ",".join(af + [f"loudnorm=I={ln['I']}:TP={ln['TP']}:LRA={ln['LRA']}:print_format=json"]),
                                 "-f", "null", "-"], capture_output=True, text=True).stderr
         js = json.loads(probe[probe.rfind("{"): probe.rfind("}") + 1])
@@ -459,7 +459,7 @@ def render(pool, recipe, out_dir):
               f"[m][sk]sidechaincompress=threshold=0.05:ratio=4:attack=5:release=250[md];"
               f"[md][s]amix=inputs=2:normalize=0,{','.join(pre)}[a]")
         mix = os.path.join(tmp, "mix.wav")
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
              "-i", sfx, "-filter_complex", fc.replace("[1:a]", "[0:a]").replace("[2:a]", "[1:a]"), "-map", "[a]",
              "-c:a", "pcm_s16le", mix])
         post = []
@@ -475,7 +475,8 @@ def render(pool, recipe, out_dir):
             + (["-af", ",".join(post)] if post else []) +
             ["-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out])
     else:
-        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{phase:.3f}", "-t", f"{t:.3f}", "-i", music_src,
+        run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-stream_loop", "-1", "-ss", f"{phase:.3f}", "-t", f"{t:.3f}",
+             "-i", music_src,
              "-map", "0:v", "-map", "1:a", "-af", ",".join(af), "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
              "-shortest", out])
     json.dump({"shots": shots, "recipe_cut": cut, "music_phase_s": phase}, open(os.path.join(out_dir, "shots.json"), "w"),

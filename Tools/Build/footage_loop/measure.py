@@ -323,7 +323,8 @@ def measure(path, shots_json=None, stills_dir=None):
     os.makedirs(tmp, exist_ok=True)
     for k in range(len(bounds) - 1):
         a, b = bounds[k], bounds[k + 1]
-        ia, ib = int(a * FPS), max(int(a * FPS) + 1, min(n, int(b * FPS)))
+        ia = min(n - 1, int(a * FPS))   # a list that runs past the decoded frames keeps its last frame
+        ib = max(ia + 1, min(n, int(b * FPS)))
         mot = float(np.nanmedian(motion[ia:ib])) if np.isfinite(motion[ia:ib]).any() else 0.0
         empt = [empty_share(frames[i]) for i in range(ia, ib, 2)]
         mid = frames[min(n - 1, (ia + ib) // 2)]

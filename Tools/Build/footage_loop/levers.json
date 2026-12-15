@@ -813,6 +813,37 @@
    ],
    "hypothesis": "A viewer reads speed only against things that stay still; framing every moving shot against nearby fixed mass with a level camera makes motion legible and stops the odd-angle follow.",
    "learned_from": "Garrett 2026-12-14: the camera follows ships like the Orca at very strange angles (maybe a gun seat); points of reference are very important to every shot, which is why the shards matter"
+  },
+  {
+   "id": "s_ark_voyage",
+   "layer": "shoot",
+   "needs": "gbox",
+   "cost": 3,
+   "prior": 0.6,
+   "targets": [
+    "j_game_story",
+    "b_voyage",
+    "b_squad_roles",
+    "j_variety",
+    "b_promise"
+   ],
+   "variants": [
+    {
+     "director": "film the Ark escort voyage (Voyage.unity, ArkEscortSim, three different classes) in story order: establish the Ark, squad launch from the stern, fauna threat on the hull, defend by role, sail into the next world, the Maw; time scale 1, shields off, Photic, overlay 0, HUD off, game audio, level camera",
+     "script": [
+      "escort 1:Sparrow,Rhino,Manta",
+      "shields off",
+      "sky _CellOverlayStrength 0",
+      "hud off",
+      "waitescort",
+      "arkcam orbit",
+      "record {name} 720",
+      "menu"
+     ]
+    }
+   ],
+   "hypothesis": "The reel can only tell the game's story (squad guards its Ark, takes cells, sails on) if the footage shows the Ark, its threats and a squad of different vessels acting for it.",
+   "learned_from": "Garrett 2026-12-14: a few Squirrels flying past prisms, or a swap to Rhinos doing the same thing, is not even close to the galactic adventure story"
   }
  ]
 }
