@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-16 10:46:17",
+    "timestamp": "2026-12-16 11:05:52",
     "label": "",
-    "secondsSinceSceneLoad": 498.1312255859375,
-    "floraObjectsInScene": 20,
+    "secondsSinceSceneLoad": 258.1648254394531,
+    "floraObjectsInScene": 21,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 1031532.6875,
-            "liveEnvironmentVolume": 1012830.0625,
-            "livePrismCount": 14927,
-            "floraPlantingEnabled": false,
+            "phase": "Calm",
+            "liveVolume": 1645988.25,
+            "liveEnvironmentVolume": 1611021.125,
+            "livePrismCount": 10625,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -37,7 +37,7 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 20,
+            "floraLiveTotal": 21,
             "faunaLiveTotal": 14,
             "flora": [
                 {
@@ -63,11 +63,11 @@
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 6,
+                    "live": 7,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -115,7 +115,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
-    ]
+    "notes": []
 }
