@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-14 15:52:18",
+    "timestamp": "2026-12-16 09:56:02",
     "label": "",
-    "secondsSinceSceneLoad": 77.86941528320313,
-    "floraObjectsInScene": 21,
+    "secondsSinceSceneLoad": 494.5378723144531,
+    "floraObjectsInScene": 18,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 2045957.375,
-            "liveEnvironmentVolume": 2005612.75,
-            "livePrismCount": 8244,
-            "floraPlantingEnabled": true,
+            "phase": "Frenzy",
+            "liveVolume": 1238344.125,
+            "liveEnvironmentVolume": 1219639.75,
+            "livePrismCount": 11949,
+            "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
+            "floraLiveTotal": 18,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 4,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -63,11 +63,11 @@
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 7,
+                    "live": 5,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -115,5 +115,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
