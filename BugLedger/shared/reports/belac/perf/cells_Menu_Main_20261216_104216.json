@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-16 09:52:01",
+    "timestamp": "2026-12-16 10:42:16",
     "label": "",
-    "secondsSinceSceneLoad": 253.7707977294922,
+    "secondsSinceSceneLoad": 257.56561279296877,
     "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 13,
+    "faunaObjectsInScene": 11,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1767268.375,
-            "liveEnvironmentVolume": 1746112.75,
-            "livePrismCount": 10632,
+            "liveVolume": 1485035.5,
+            "liveEnvironmentVolume": 1467132.25,
+            "livePrismCount": 9673,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -38,7 +38,7 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 21,
-            "faunaLiveTotal": 13,
+            "faunaLiveTotal": 11,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
@@ -95,7 +95,7 @@
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 7,
+                    "live": 5,
                     "initialBatch": 4,
                     "cap": 8,
                     "atCap": false,

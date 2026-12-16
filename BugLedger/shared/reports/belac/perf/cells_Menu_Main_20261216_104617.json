@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-16 09:56:02",
+    "timestamp": "2026-12-16 10:46:17",
     "label": "",
-    "secondsSinceSceneLoad": 494.5378723144531,
-    "floraObjectsInScene": 18,
+    "secondsSinceSceneLoad": 498.1312255859375,
+    "floraObjectsInScene": 20,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Frenzy",
-            "liveVolume": 1238344.125,
-            "liveEnvironmentVolume": 1219639.75,
-            "livePrismCount": 11949,
+            "liveVolume": 1031532.6875,
+            "liveEnvironmentVolume": 1012830.0625,
+            "livePrismCount": 14927,
             "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 18,
+            "floraLiveTotal": 20,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 4,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -63,7 +63,7 @@
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 5,
+                    "live": 6,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
