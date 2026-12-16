@@ -382,7 +382,7 @@ namespace CosmicShore.Tests
             StringAssert.Contains("if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;", exec);
             StringAssert.Contains("StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,", exec,
                 "the Stoat's own Mass petals, the replicated count");
-            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));", exec);
+            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));", exec);
             StringAssert.Contains("// A hole dropped this way leaves no stone, and neither does one still fading.\n            _fading.Clear();", exec,
                 "a vessel swap or a reset leaves nothing");
             string stone = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs");
