@@ -1,0 +1,720 @@
+{
+    "schemaVersion": 1,
+    "reportId": "08661b95ee72",
+    "timestamp": "2026-12-16T04:40:40.5260499Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "83DN (LENOVO)",
+        "unityVersion": "6000.4.11f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "4a1f39c8ae",
+    "trigger": "Return to menu — MinigameLandslide → Menu_Main",
+    "loadKind": "menuReturn",
+    "completionReason": "Menu shown - the splash faded",
+    "interrupted": false,
+    "sceneFrom": "MinigameLandslide",
+    "sceneTo": "Menu_Main",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Host",
+    "connectedClients": 1,
+    "totalMs": 12455.1982421875,
+    "visualReadyMs": 7478.8603515625,
+    "waitMs": 3690.45263671875,
+    "humanWaitMs": 0.0,
+    "workMs": 8764.74609375,
+    "unattributedMs": 4074.774658203125,
+    "framesDuringLoad": 154,
+    "avgFpsDuringLoad": 12.364315032958985,
+    "worstFrameMs": 4229.07568359375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 116.63089752197266,
+            "endMs": 171.59429931640626,
+            "durationMs": 54.963401794433597,
+            "exclusiveMs": 54.963401794433597,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 171.59640502929688,
+            "endMs": 1056.4632568359375,
+            "durationMs": 884.8668212890625,
+            "exclusiveMs": 884.8668212890625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1056.46484375,
+            "endMs": 1056.467041015625,
+            "durationMs": 0.002197265625,
+            "exclusiveMs": 0.002197265625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 1056.4671630859375,
+            "endMs": 1056.46728515625,
+            "durationMs": 0.0001220703125,
+            "exclusiveMs": 0.0001220703125,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene load → activation (Menu_Main)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 1056.468017578125,
+            "endMs": 4809.78271484375,
+            "durationMs": 3753.314697265625,
+            "exclusiveMs": 3753.314697265625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": -1,
+            "depth": 0,
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 4884.4921875,
+            "endMs": 7394.85986328125,
+            "durationMs": 2510.36767578125,
+            "exclusiveMs": 2509.8232421875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 5,
+            "depth": 1,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5347.31591796875,
+            "endMs": 5347.67626953125,
+            "durationMs": 0.3603515625,
+            "exclusiveMs": 0.3603515625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 5,
+            "depth": 1,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5347.67919921875,
+            "endMs": 5347.86328125,
+            "durationMs": 0.18408203125,
+            "exclusiveMs": 0.18408203125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 7463.8076171875,
+            "endMs": 7471.27392578125,
+            "durationMs": 7.46630859375,
+            "exclusiveMs": 6.99560546875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 8,
+            "depth": 1,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 7470.16845703125,
+            "endMs": 7470.63916015625,
+            "durationMs": 0.470703125,
+            "exclusiveMs": 0.470703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Pair init - inject + vessel.Initialize (Soncub)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 7471.27978515625,
+            "endMs": 7478.859375,
+            "durationMs": 7.57958984375,
+            "exclusiveMs": 7.57958984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 7478.9560546875,
+            "endMs": 7479.8291015625,
+            "durationMs": 0.873046875,
+            "exclusiveMs": 0.873046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 7479.83935546875,
+            "endMs": 7481.4658203125,
+            "durationMs": 1.62646484375,
+            "exclusiveMs": 1.62646484375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 13,
+            "parentId": -1,
+            "depth": 0,
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 7570.25439453125,
+            "endMs": 7811.05126953125,
+            "durationMs": 240.796875,
+            "exclusiveMs": 240.796875,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 14,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Cell environment spawn (cell 0, SpawnableGarland)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 8409.6650390625,
+            "endMs": 8606.2529296875,
+            "durationMs": 196.587890625,
+            "exclusiveMs": 0.0126953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 15,
+            "parentId": 14,
+            "depth": 1,
+            "label": "Spawnable node: SpawnableGarland (SpawnableGarland)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 8409.677734375,
+            "endMs": 8595.1455078125,
+            "durationMs": 185.4677734375,
+            "exclusiveMs": 0.05078125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 16,
+            "parentId": 15,
+            "depth": 2,
+            "label": "Streamed prism lay (SpawnableGarland::BLOCK, 4259 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 8409.728515625,
+            "endMs": 8642.9130859375,
+            "durationMs": 233.1845703125,
+            "exclusiveMs": 233.1845703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 17,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 8645.009765625,
+            "endMs": 9330.328125,
+            "durationMs": 685.318359375,
+            "exclusiveMs": 685.318359375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 4074.774658203125,
+            "percent": 32.7154541015625,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 3753.314697265625,
+            "percent": 30.134523391723634,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 3690.45263671875,
+            "percent": 29.629817962646486,
+            "spanCount": 6,
+            "waitMs": 3690.45263671875
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 920.7373046875,
+            "percent": 7.392393589019775,
+            "spanCount": 7,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 14.5751953125,
+            "percent": 0.11702097952365875,
+            "spanCount": 2,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 0.873046875,
+            "percent": 0.007009497843682766,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": 10,
+            "name": "Pooling & Prewarm",
+            "attributedMs": 0.470703125,
+            "percent": 0.0037791701033711435,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Scene load → activation (Menu_Main)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 3753.314697265625,
+            "exclusiveMs": 3753.314697265625,
+            "maxSingleMs": 3753.314697265625,
+            "isWait": false
+        },
+        {
+            "label": "preSpawnDelayMs before vessel spawn (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 2510.36767578125,
+            "exclusiveMs": 2509.8232421875,
+            "maxSingleMs": 2510.36767578125,
+            "isWait": true
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 884.8668212890625,
+            "exclusiveMs": 884.8668212890625,
+            "maxSingleMs": 884.8668212890625,
+            "isWait": true
+        },
+        {
+            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 685.318359375,
+            "exclusiveMs": 685.318359375,
+            "maxSingleMs": 685.318359375,
+            "isWait": false
+        },
+        {
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 240.796875,
+            "exclusiveMs": 240.796875,
+            "maxSingleMs": 240.796875,
+            "isWait": true
+        },
+        {
+            "label": "Streamed prism lay (SpawnableGarland::BLOCK, 4259 prisms)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 233.1845703125,
+            "exclusiveMs": 233.1845703125,
+            "maxSingleMs": 233.1845703125,
+            "isWait": false
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 54.963401794433597,
+            "exclusiveMs": 54.963401794433597,
+            "maxSingleMs": 54.963401794433597,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Soncub)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.57958984375,
+            "exclusiveMs": 7.57958984375,
+            "maxSingleMs": 7.57958984375,
+            "isWait": false
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Squirrel)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.46630859375,
+            "exclusiveMs": 6.99560546875,
+            "maxSingleMs": 7.46630859375,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 1.62646484375,
+            "exclusiveMs": 1.62646484375,
+            "maxSingleMs": 1.62646484375,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 1,
+            "totalMs": 0.873046875,
+            "exclusiveMs": 0.873046875,
+            "maxSingleMs": 0.873046875,
+            "isWait": false
+        },
+        {
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 1,
+            "totalMs": 0.470703125,
+            "exclusiveMs": 0.470703125,
+            "maxSingleMs": 0.470703125,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.3603515625,
+            "exclusiveMs": 0.3603515625,
+            "maxSingleMs": 0.3603515625,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.18408203125,
+            "exclusiveMs": 0.18408203125,
+            "maxSingleMs": 0.18408203125,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SpawnableGarland (SpawnableGarland)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 185.4677734375,
+            "exclusiveMs": 0.05078125,
+            "maxSingleMs": 185.4677734375,
+            "isWait": false
+        },
+        {
+            "label": "Cell environment spawn (cell 0, SpawnableGarland)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 196.587890625,
+            "exclusiveMs": 0.0126953125,
+            "maxSingleMs": 196.587890625,
+            "isWait": false
+        },
+        {
+            "label": "Trail release behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.002197265625,
+            "exclusiveMs": 0.002197265625,
+            "maxSingleMs": 0.002197265625,
+            "isWait": true
+        },
+        {
+            "label": "Guest vessels' last writes landing before their despawn",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 0.0001220703125,
+            "exclusiveMs": 0.0001220703125,
+            "maxSingleMs": 0.0001220703125,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 7589.78759765625,
+            "durationMs": 4229.07568359375,
+            "during": "preSpawnDelayMs before vessel spawn (200ms)"
+        },
+        {
+            "atMs": 7892.57861328125,
+            "durationMs": 1766.9697265625,
+            "during": "preSpawnDelayMs before vessel spawn (200ms)"
+        },
+        {
+            "atMs": 11136.5185546875,
+            "durationMs": 1417.845947265625,
+            "during": "—"
+        },
+        {
+            "atMs": 1779.99365234375,
+            "durationMs": 722.2222290039063,
+            "during": "Scene load → activation (Menu_Main)"
+        },
+        {
+            "atMs": 10961.57421875,
+            "durationMs": 363.3843994140625,
+            "during": "—"
+        },
+        {
+            "atMs": 449.6675109863281,
+            "durationMs": 274.531494140625,
+            "during": "Scene exit drain behind the splash"
+        },
+        {
+            "atMs": 172.2700958251953,
+            "durationMs": 237.53579711914063,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        },
+        {
+            "atMs": 8643.23046875,
+            "durationMs": 213.8979949951172,
+            "during": "Streamed prism lay (SpawnableGarland::BLOCK, 4259 prisms)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Return to menu — MinigameLandslide → Menu_Main"
+        },
+        {
+            "atMs": 1057.5108642578125,
+            "label": "Netcode scene load begins: Menu_Main"
+        },
+        {
+            "atMs": 4809.9619140625,
+            "label": "Unity scene loaded: Menu_Main (Single)"
+        },
+        {
+            "atMs": 4891.4609375,
+            "label": "Netcode scene load complete: Menu_Main (client 0)"
+        },
+        {
+            "atMs": 4891.54248046875,
+            "label": "Netcode scene load completed on ALL clients: Menu_Main"
+        },
+        {
+            "atMs": 7478.861328125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 7509.32666015625,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        },
+        {
+            "atMs": 11165.5205078125,
+            "label": "Client ready — splash cleared, vessel visible"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Pool objects prewarmed during load",
+            "value": 10
+        },
+        {
+            "name": "Vessels spawned during load",
+            "value": 1
+        },
+        {
+            "name": "Crystals spawned during load",
+            "value": 1
+        },
+        {
+            "name": "Prisms reused from the environment pool",
+            "value": 4259
+        },
+        {
+            "name": "Prisms laid during load",
+            "value": 4259
+        },
+        {
+            "name": "Active prisms when load ended",
+            "value": 4281
+        }
+    ],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 4291,
+            "totalMs": 59.72850036621094,
+            "maxSingleMs": 0.4438000023365021
+        },
+        {
+            "label": "Prism lay: Initialize (reset + grow coroutine start)",
+            "count": 4259,
+            "totalMs": 47.10210037231445,
+            "maxSingleMs": 0.09510000050067902
+        },
+        {
+            "label": "Prism lay: team + pose",
+            "count": 4259,
+            "totalMs": 26.406600952148439,
+            "maxSingleMs": 0.09600000083446503
+        },
+        {
+            "label": "Prism lay: TargetScale (scale-manager registration)",
+            "count": 4259,
+            "totalMs": 12.500900268554688,
+            "maxSingleMs": 0.14749999344348908
+        },
+        {
+            "label": "Prism lay: kind + trail.Add",
+            "count": 4259,
+            "totalMs": 3.9811999797821047,
+            "maxSingleMs": 0.15929999947547913
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "scripted-delays",
+            "severity": 1,
+            "title": "Hardcoded delays are on the critical path",
+            "finding": "3.7s (30%) of this load is fixed UniTask.Delay-style gates.",
+            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 4.2s during \"preSpawnDelayMs before vessel spawn (200ms)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}
