@@ -43,6 +43,9 @@ namespace CosmicShore.Editor
         [SerializeField, Tooltip("Keep uploading while in Play mode. Off: uploads pause during Play so the game keeps every frame.")]
         bool uploadWhilePlaying = false;
 
+        [SerializeField, Tooltip("Record a real MP4 of each match while you play it (Unity Recorder, the camera you see). The editor's frame rate drops a little while it records.")]
+        bool recordVideoWhilePlaying = true;
+
         [SerializeField, Tooltip("Render an MP4 of each new replay after Play mode ends (the replay plays back on the chase camera while Unity Recorder records it).")]
         bool renderVideoAfterPlay = true;
 
@@ -72,6 +75,7 @@ namespace CosmicShore.Editor
         public bool RecordInEditor { get => recordInEditor; set => recordInEditor = value; }
         public bool UploadAllAfterEachPlay { get => uploadAllAfterEachPlay; set => uploadAllAfterEachPlay = value; }
         public bool UploadInBackground { get => uploadInBackground; set => uploadInBackground = value; }
+        public bool RecordVideoWhilePlaying { get => recordVideoWhilePlaying; set => recordVideoWhilePlaying = value; }
         public bool ShowUploaded { get => showUploaded; set => showUploaded = value; }
         public bool TickNewReplays { get => tickNewReplays; set => tickNewReplays = value; }
         public bool UploadWhilePlaying { get => uploadWhilePlaying; set => uploadWhilePlaying = value; }

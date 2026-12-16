@@ -38,7 +38,6 @@ namespace CosmicShore.Editor
         const string KeyReadyNudged = "ReplayUploader.Render.ReadyNudged";
         /// <summary>No Go this long after the replay loads: the renderer presses the controller's Ready itself.</summary>
         const float ReadyNudgeSeconds = 45f;
-        const string MainCameraTag = "MainCamera";
         const float BootTimeout = 180f;
         const float GoTimeout = 180f;
         const float SettleSeconds = 5f;
@@ -46,7 +45,6 @@ namespace CosmicShore.Editor
         static RecorderController _recorder;
         static double _thumbnailAt;
         static bool _thumbnailTaken;
-        static readonly Dictionary<Camera, string> _retagged = new();
         static ReplayMatchDirector _director;
         static double _menuSince = -1;
         static ApplicationStateDataVariable _appState;
@@ -315,108 +313,21 @@ namespace CosmicShore.Editor
 
         static void StartRecorder()
         {
-            var settings = ReplayUploaderSettings.instance;
-            string video = VideoPathForCurrent();
-            Directory.CreateDirectory(Path.GetDirectoryName(video) ?? ".");
-
-            var controllerSettings = ScriptableObject.CreateInstance<RecorderControllerSettings>();
-            var movie = ScriptableObject.CreateInstance<MovieRecorderSettings>();
-            movie.name = "Replay Uploader";
-            movie.Enabled = true;
-            movie.EncoderSettings = new CoreEncoderSettings
-            {
-                Codec = CoreEncoderSettings.OutputCodec.MP4,
-                EncodingQuality = CoreEncoderSettings.VideoEncodingQuality.High,
-            };
-            movie.CaptureAudio = false;
-            movie.ImageInputSettings = new CameraInputSettings
-            {
-                // MainCamera, resolved every frame, with the camera the player looks through tagged as it
-                // (TagViewCamera): in a match the gameplay rig carries no tag and Camera.main is null.
-                Source = ImageSource.MainCamera,
-                OutputWidth = settings.VideoWidth,
-                OutputHeight = settings.VideoHeight,
-                CaptureUI = !settings.HideHud,
-            };
-            movie.OutputFile = Path.ChangeExtension(video, null);
-            controllerSettings.AddRecorderSettings(movie);
-            controllerSettings.SetRecordModeToManual();
-            controllerSettings.FrameRatePlayback = FrameRatePlayback.Constant;
-            controllerSettings.FrameRate = settings.FrameRate;
-            controllerSettings.CapFrameRate = true;
-
-            TagViewCamera();
             _director = null;
-            _recorder = new RecorderController(controllerSettings);
-            _recorder.PrepareRecording();
-            _recorder.StartRecording();
+            _recorder = ReplayMp4Capture.Start(VideoPathForCurrent(), constantRate: true);
             float duration = ReplayMatch.Recording?.Duration ?? 30f;
             _thumbnailAt = EditorApplication.timeSinceStartup + Mathf.Min(duration / 3f, 20f);
             _thumbnailTaken = false;
         }
 
-        static void StopRecorder()
-        {
-            if (_recorder == null) return;
-            if (_recorder.IsRecording()) _recorder.StopRecording();
-            _recorder = null;
-            RestoreCameraTags();
-        }
+        static void StopRecorder() => ReplayMp4Capture.Stop(ref _recorder);
 
-        /// <summary>
-        /// Makes the camera the player looks through (<see cref="CameraManager.ViewCamera"/>: the chase rig the replay
-        /// drives) the one <c>Camera.main</c> answers, for the recorder. Every other enabled MainCamera-tagged camera is
-        /// untagged meanwhile. Only while a render records; <see cref="RestoreCameraTags"/> puts every tag back.
-        /// </summary>
-        static void TagViewCamera()
-        {
-            var view = CameraManager.ViewCamera;
-            if (!view) return;
-            if (!view.CompareTag(MainCameraTag)) Retag(view, MainCameraTag);
-            foreach (var camera in Camera.allCameras)
-                if (camera != view && camera.CompareTag(MainCameraTag)) Retag(camera, "Untagged");
-        }
-
-        static void Retag(Camera camera, string tag)
-        {
-            if (!_retagged.ContainsKey(camera)) _retagged[camera] = camera.tag;
-            camera.tag = tag;
-        }
-
-        static void RestoreCameraTags()
-        {
-            foreach (var pair in _retagged)
-                if (pair.Key) pair.Key.tag = pair.Value;
-            _retagged.Clear();
-        }
+        static void TagViewCamera() => ReplayMp4Capture.TagViewCamera();
 
         static void TakeThumbnail()
         {
             _thumbnailTaken = true;
-            var camera = CameraManager.ViewCamera;
-            string path = ThumbnailPathFor(RecordingPathForCurrent());
-            if (!camera || string.IsNullOrEmpty(path)) return;
-            const int width = 1280, height = 720;
-            var rt = RenderTexture.GetTemporary(width, height, 24);
-            var previous = camera.targetTexture;
-            var active = RenderTexture.active;
-            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
-            try
-            {
-                camera.targetTexture = rt;
-                camera.Render();
-                RenderTexture.active = rt;
-                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                image.Apply();
-                File.WriteAllBytes(path, image.EncodeToJPG(90));
-            }
-            finally
-            {
-                camera.targetTexture = previous;
-                RenderTexture.active = active;
-                RenderTexture.ReleaseTemporary(rt);
-                UnityEngine.Object.DestroyImmediate(image);
-            }
+            ReplayMp4Capture.TakeThumbnail(ThumbnailPathFor(RecordingPathForCurrent()));
         }
 
         /// <summary>Hands the replay being rendered back to the upload queue, with its video or without one.</summary>
