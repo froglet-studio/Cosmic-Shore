@@ -66,6 +66,7 @@ namespace CosmicShore.Editor
                 var pill = GUILayoutUtility.GetRect(210, 22, GUILayout.Width(210), GUILayout.Height(22));
                 if (!settings.IsConfigured) FrogletEditorPalette.StatusPill(pill, "NOT SET UP: add server and key", FrogletEditorPalette.Warn);
                 else if (ReplayVideoRenderer.IsBusy) FrogletEditorPalette.StatusPill(pill, "RENDERING VIDEOS", FrogletEditorPalette.Info);
+                else if (ReplayLiveRecorder.IsRecording) FrogletEditorPalette.StatusPill(pill, "RECORDING THIS MATCH", FrogletEditorPalette.Info);
                 else FrogletEditorPalette.StatusPill(pill, $"READY · {ReplayUploadPump.ActiveUploads} UPLOADING", FrogletEditorPalette.Ok);
 
                 GUILayout.FlexibleSpace();
@@ -104,8 +105,11 @@ namespace CosmicShore.Editor
                     "When a Play session ends, queue its new replays (and render their videos) and upload them."), settings.UploadAllAfterEachPlay, GUILayout.Width(190));
                 bool background = EditorGUILayout.ToggleLeft(new GUIContent("Upload in background",
                     "Upload on background threads while you work. Off: only when you press Upload all."), settings.UploadInBackground, GUILayout.Width(170));
+                bool live = EditorGUILayout.ToggleLeft(new GUIContent("Record video while I play",
+                    "Record a real MP4 of each match as you play it, so it needs no render afterwards."), settings.RecordVideoWhilePlaying, GUILayout.Width(190));
                 if (EditorGUI.EndChangeCheck())
                 {
+                    settings.RecordVideoWhilePlaying = live;
                     settings.UploadAllAfterEachPlay = after;
                     settings.UploadInBackground = background;
                     settings.SaveNow();

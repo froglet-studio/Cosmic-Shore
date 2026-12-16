@@ -148,6 +148,16 @@ namespace CosmicShore.Utility
         /// <summary>True while a match is being recorded.</summary>
         public bool IsRecording => _recorder != null && _recorder.IsRecording;
 
+        /// <summary>A match started recording its replay. For listeners outside the match, such as the editor's
+        /// live video recorder (Tools/ReplayUploads/README.md); the game itself does not use it.</summary>
+        public static event Action RecordingStarted;
+
+        /// <summary>The match's replay recording stopped (the match ended or was left).</summary>
+        public static event Action RecordingStopped;
+
+        /// <summary>A replay was saved: its .cstheater path.</summary>
+        public static event Action<string> ReplaySaved;
+
         /// <summary>
         /// The replay folder's store, created on first use - not in the constructor, which runs at
         /// DI resolution, before anything should be asking <c>Application</c> for paths.
@@ -258,6 +268,7 @@ namespace CosmicShore.Utility
             RecordLoopAsync(_recorder, _recordCts.Token).Forget();
             CaptureCourseAsync(_pending, _pending.ArenaOrigin, _recordCts.Token).Forget();
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Replay] recording {_gameData.GameMode}");
+            RecordingStarted?.Invoke();
         }
 
         /// <summary>
@@ -383,7 +394,9 @@ namespace CosmicShore.Utility
 
         void StopRecorder()
         {
+            bool wasRecording = _recorder != null && _recorder.IsRecording;
             _recorder?.Stop();
+            if (wasRecording) RecordingStopped?.Invoke();
             _recordCts?.Cancel();
             _recordCts?.Dispose();
             _recordCts = null;
@@ -410,6 +423,7 @@ namespace CosmicShore.Utility
                 return;
             }
 
+            ReplaySaved?.Invoke(path);
             int pruned = store.Prune(ReplayConfigSO.Resolve().KeepNewest);
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Replay] saved {path} ({recording.Tracks.Count} vessels, {recording.Duration:0.0}s, " +
