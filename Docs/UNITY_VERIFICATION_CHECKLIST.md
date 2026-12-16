@@ -31769,3 +31769,15 @@ canvas like every hull (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, phone sectio
 - [ ] Phone with a notch: the cards and buttons stay inside the safe area.
 - [ ] Fly into an omni crystal with the energy and ammo bars low: both fill to the top and the phone buzzes.
 - [ ] Sniper mode: hold LT, the scope picture-in-picture still opens and the reticle colours rivals red.
+
+## 🔴 CameraJitterProbe: tell the Manta's late-session view jitter apart (2026-12-16, claude/brave-cray-qoekdw, NOT RUN IN EDITOR)
+
+Caleb, 2026-12-16: after a while flying the Manta the view jitters, even on the bare skybox. A new read-only tool,
+`Assets/_Scripts/Utility/Tools/CameraJitterProbe.cs`, logs one `[CameraJitter]` line a second: frame-time hitches,
+the rotation wobble of the camera, of the camera with the feel taken off and of the hull, distance from the origin,
+and a verdict (HULL / FEEL / HITCH / FAR / FOLLOW / STEADY), with the first 10 s as the baseline. Verified outside
+Unity only: `unity_refcompile` (0 project errors), `check_console_logging.py`, `check_agent_first.py`.
+- [ ] Play mode, select the Main Camera, Add Component > CameraJitterProbe: no errors, a `[CameraJitter]` line each second and the same line top-left on screen.
+- [ ] Steady flight in a straight line reads STEADY with a low cam wobble; a hard stick wiggle raises cam and hull wobble together and reads HULL.
+- [ ] CameraFeelConfig strength 0 in play: the cam and clean figures match (the feel is taken off correctly).
+- [ ] Fly the Manta until the jitter shows: the verdict and the "xN baseline" figure name the cause.
