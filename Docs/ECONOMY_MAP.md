@@ -34,12 +34,12 @@ Today every non-Maelstrom game pays 200 crystals to the winner and nothing to an
 | What | Is | State |
 |---|---|---|
 | Omnicrystals | The one spendable currency. Today's wallet calls it "crystals" (`ProfileEconomy.CrystalBalance`). | Live |
-| Elemental crystals | Charge, Mass, Space, Time, held between runs; the Ark's converter turns four into one omnicrystal | Designed (the converter plays, with no balances) |
+| Elemental crystals | Charge, Mass, Space, Time, held between runs. They upgrade vessels and artifacts, and the Ark's converter turns four into one omnicrystal | Designed (the converter plays, with no balances) |
 | Artifacts and information | Carried aboard the Ark until it docks home | Live (voyage slice) |
 | Achievements | Steam achievements | Designed |
-| Credibility | Jade standing: rise within Jade, Hypersea authority | Designed |
-| Notoriety | Ruby standing: rise within Ruby; at 3 a bounty is posted on the crew | Live |
-| Wealth | Gold standing: the crystals the crew holds | Designed |
+| Credibility | Jade standing: rise within Jade, Hypersea authority. Lost by taking certain voyages, which grow more enticing the more credibility a crew has | Designed |
+| Notoriety | Ruby standing: rise within Ruby; at 3 a bounty is posted on the crew. Lost on getting caught | Live (loss on capture designed) |
+| Wealth | Gold standing: the crystals the crew holds. Spent and risked on more lucrative Gold missions | Designed |
 
 ## Spend, and what can be lost
 
@@ -47,11 +47,15 @@ Today every non-Maelstrom game pays 200 crystals to the winner and nothing to an
 |---|---|---|
 | A share in a faction (Gold factions are bought into with wealth) | Large | Designed |
 | A vessel | Medium (today 4000 crystals) | Live |
+| Upgrades to vessels and artifacts | Elemental crystals | Designed |
+| More lucrative Gold missions | Wealth, spent and put at risk | Designed |
 | An episode | Medium (today real-money tokens, no store wired) | Designed |
 | Ark bunks, pilot search (recruit one of three) | Omnicrystals | Designed |
 | Better jobs | Opened by standing: richer, riskier voyages | Live (standing pay) |
 | A fall | The stake aboard is lost; a felled Ark's hold goes to the squad that felled it | Live |
 | Rescue fee to Jade | Paid when the Ark's omnicrystal is captured | Designed |
+| Getting caught | Notoriety is lost | Designed |
+| Tempting voyages | Certain voyages cost credibility, and tempt more the more a crew has | Designed |
 
 Scale (Garrett, 2026-12-16): payouts stay small, so a faction share takes a large amount and a vessel or an episode a
 medium one.
@@ -69,3 +73,5 @@ Every scored hit also silences its victim for a while. (`ELEMENTAL_ECONOMY.md`)
 2. Game-end payouts are still plain crystals to the winner; the omnicrystal sources in `PROGRESSION_REWARDS.md` are
    not wired.
 3. Nothing pays or reads achievements, Credibility or Wealth yet.
+4. Every standing can now be lost (Credibility to tempting voyages, Notoriety on capture, Wealth on a failed Gold
+   mission), so each needs its loss rule before it is wired.

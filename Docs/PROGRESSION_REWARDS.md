@@ -30,7 +30,8 @@ Hypersea (loot, plus the standing of the domain they sail for).** Competitive pl
 
 ## 3. Voyages
 
-Every voyage pays **loot**: artifacts, all five crystals (omni, Charge, Mass, Space, Time) and information. On top of
+Every voyage pays **loot**: artifacts, all five crystals (omni, Charge, Mass, Space, Time) and information. The four
+elemental crystals upgrade vessels and artifacts. On top of
 that it pays the two standings, **Notoriety** and **Credibility**, and which domain the voyage is for decides what it
 pays most of.
 
@@ -42,10 +43,12 @@ pays most of.
 
 Each domain is a loop: its voyages pay its standing, and its standing opens better voyages of the same domain.
 
-- **Jade:** credibility, then rank in Jade and Hypersea authority.
-- **Ruby:** notoriety, then better-trusted jobs, then better information and artifacts, then more notoriety.
+- **Jade:** credibility, then rank in Jade and Hypersea authority. Credibility is lost by taking certain voyages, and
+  those grow more enticing the more credibility a crew has.
+- **Ruby:** notoriety, then better-trusted jobs, then better information and artifacts, then more notoriety. Notoriety
+  is lost on getting caught.
 - **Gold:** the crystals a crew holds are its wealth; wealth buys shares in a Gold faction and riskier, more profitable
-  missions, which pay more crystals.
+  missions, which pay more crystals. Wealth is spent, and put at risk, on those more lucrative Gold missions.
 
 ## 4. How much: keep rewards scarce
 
