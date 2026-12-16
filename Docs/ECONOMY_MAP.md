@@ -18,8 +18,9 @@ Live = in the game today. Designed = decided, not built yet.
 |---|---|---|---|
 | Any arcade game | Achievement progress | Designed | `PROGRESSION_REWARDS.md` §2 |
 | Arcade intensity objective | Next intensity (at I3 also the next game; at I4 an achievement) + omnicrystals | Designed (unlocks live through the quest chain) | §2, `MENU_PROGRESSION_AND_IAP.md` §2 |
-| Maelstrom won against AI | Omnicrystals to the whole winning team, more for harder AI | Live as placement crystals {2, 1, 0} | §2, `ECONOMY_AND_PRICING.md` §1 |
+| Maelstrom won by a team of 2+ players against AI | Omnicrystals to the whole winning team, more for harder AI | Live as placement crystals {2, 1, 0} | §2, `ECONOMY_AND_PRICING.md` §1 |
 | Maelstrom against people, arena games | Achievements only | Designed | §2 |
+| Arena daily and tournament modes | Reward discovery and teamwork against AI, mirroring the arcade's | Designed | §2 |
 | Daily challenge | Omnicrystals | Designed (the Weekly Challenge, one try a day) | §2, `WEEKLY_CHALLENGE.md` |
 | Any voyage | Loot (artifacts, all five crystals, information), Notoriety, Credibility | Partly live (standing, notoriety) | §3, `Voyages/DEPTH.md` §6 |
 | Jade voyage | The most Credibility | Designed | §3 |
