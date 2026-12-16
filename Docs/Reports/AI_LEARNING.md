@@ -1,12 +1,69 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-15 22:23 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-16 22:26 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**6 new flight(s)** since the last learn.
+**5 new flight(s)** since the last learn.
 
-## Breakwater
+## Flitstrike
 
-New flights: Sparrow 1.
+New flights: Honeyguide 1.
+
+- **Honeyguide: measured, not written** - its boost policy SparrowAIBoostPolicy (HoldBoostAIPolicySO) presses BoostActionSO, which this hull does not bind - the drive cannot act.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Honeyguide | I1 | 1 | 0 | - | 1 of 1 | 2026-12-09 01:55 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## Landslide
+
+New flights: Rhino 2.
+
+- `learn_drives_from_flights --write`: proposed a first `RhinoAIBoostPolicy_Landslide`; **held back by the sweep** (Landslide's controller steers the AI, see below). Landslide is now report only (`REPORT_ONLY_MODES`).
+- `learn_drives_from_flights --check`: OK. check: OK
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Rhino | I1 | 3 | 0 | - | - | 2026-11-21 00:50 |
+| Rhino | I4 | 3 | 0 | - | 3 of 3 | 2026-12-15 23:40 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## Spearline
+
+New flights: Swordfish 1.
+
+- **Swordfish: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy SwordfishAIBoostPolicy).
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Swordfish | I1 | 7 | 0 | - | 1 of 2 | 2026-12-16 13:54 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+swordfish     18      8   12.1   132       0%     0%    2/18   0: 19, 4: 3, 2: 2, 1: 1
+```
+
+## Switchback
+
+New flights: Dolphin 1.
 
 - `learn_drives_from_flights --write`: OK. nothing.
 - `learn_drives_from_flights --check`: OK. check: OK
@@ -15,106 +72,41 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Sparrow | I1 | 9 | 5 | 73 s | 1 of 3 | 2026-12-03 02:35 |
-| Sparrow | I2 | 3 | 1 | 80 s | 2 of 2 | 2026-12-12 05:05 |
-| Sparrow | I3 | 4 | 3 | 128 s | 3 of 4 | 2026-11-20 16:00 |
-| Sparrow | I4 | 7 | 4 | 89 s | 2 of 5 | 2026-11-25 02:20 |
+| Dolphin | I1 | 33 | 10 | 58 s | 11 of 20 | 2026-11-20 19:54 |
+| Dolphin | I2 | 20 | 12 | 80 s | 8 of 10 | 2026-12-11 15:29 |
+| Dolphin | I3 | 3 | 0 | - | 0 of 2 | 2026-10-29 07:13 |
+| Dolphin | I4 | 20 | 4 | 106 s | 1 of 9 | 2026-11-04 15:41 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-sparrow       43     22    9.7   106       8%     7%    7/43   0: 39, 1: 23, 5: 18, 10: 14
-```
-
-## BrittleStarTime
-
-New flights: BrittleStar 1.
-
-- **BrittleStar: measured, not written** - no measure for BrittleStarSpeedModeAIPolicySO yet (its policy BrittleStarAIBoostPolicy).
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| BrittleStar | I1 | 1 | 1 | 175 s | 1 of 1 | 2026-11-02 23:14 |
-| BrittleStar | I2 | 1 | 1 | 79 s | 1 of 1 | 2026-12-10 01:21 |
-| BrittleStar | I4 | 1 | 1 | 135 s | 1 of 1 | 2026-11-02 23:17 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-brittlestar     4     14    8.7    39       1%     3%    0/4    0: 3, 1: 3, 3: 2, 4: 2
-```
-
-## Redline
-
-New flights: Manta 2.
-
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Manta | I1 | 4 | 2 | 78 s | 3 of 4 | 2026-12-04 06:31 |
-| Manta | I2 | 1 | 0 | - | 0 of 1 | 2026-12-11 15:32 |
-| Manta | I3 | 1 | 0 | - | 1 of 1 | 2026-12-10 01:18 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-manta         20     54   29.7   432       0%     1%    4/20   0: 4, 1: 3, 2: 1
-```
-
-## Scurry
-
-New flights: Squirrel 2.
-
-- `learn_drives_from_flights --write`: OK. Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset.
-- `learn_drives_from_flights --check`: OK. check: OK
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 11 | 0 | - | - | 2026-12-04 14:49 |
-| Squirrel | I2 | 2 | 0 | - | - | 2026-11-21 01:29 |
-| Squirrel | I4 | 2 | 0 | - | 2 of 2 | 2026-12-10 01:15 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+dolphin      145     15    7.5    85       4%     3%   30/145  0: 134, 3: 40, 7: 33, 6: 33
 ```
 
 ## Files the learners changed
 
-- `Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset`
-- `Assets/Resources/AIBoostPolicies/SquirrelAIBoostPolicy_Scurry.asset.meta`
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Breakwater.md`
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Redline.md`
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Scurry.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Landslide.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Switchback.md`
 
-## What the sweep judged (2026-12-15)
+## What the sweep judged (2026-12-16)
 
-6 new flights: Breakwater 1 (Sparrow I2, belac), Redline 2 (Manta), Scurry 2 (Squirrel I4, shombith), Brittle Star
-Time 1 (report only).
-- **Scurry (kept, first variant):** `SquirrelAIBoostPolicy_Scurry` is the Squirrel's first Scurry variant, learned
-  now that the two I4 races of 2026-12-10 (both won by the person) give 9 boost ring moments (6 needed). Checked
-  against how the mode's AI aims: `ScurryController` does not steer the AI (no `SetExternalTargetProvider`), so the
-  Squirrel's `AIPilot` aims at the nearest crystal, the same target the learner measures `SkimRingAIPolicySO`'s ring
-  gate against. Only the ring gate moved: `ringStickBand` 0.15 -> 0.862 and `ringAlignDegrees` 2.5 -> 10 (the field's
-  maximum; the person laid rings a median 73 deg off the crystal, so the AI lays more rings but still only when it
-  faces its crystal). The AI cannot be judged yet: Scurry records no rival rows (the 2026-12-04 item).
-- **Breakwater:** the asset did not change (`--write`: nothing); Breakwater's Sparrow I2 now has a race a person
-  finished (80 s), which closes the 2026-12-12 wait. Rivals across all races: 7 of 43 finished, most stalls at ring 0.
-- **Redline:** nothing written. Manta rivals 4 of 20 finished at 29.7 rings/min with almost no circling or stalls.
-- **Brittle Star Time:** report only (no `BrittleStarSpeedModeAIPolicySO` measure); Flatline item in To build.
-- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK for every mode.
+5 new flights: Landslide 2 (Rhino I4, both won by the person), Switchback 1 (Dolphin I2), Spearline 1 (Swordfish,
+report only), Flitstrike 1 (Honeyguide, report only).
+- **Landslide (dropped, first variant):** the learner proposed a first `RhinoAIBoostPolicy_Landslide`
+  (`alignDegrees` 90, clamped from 113.7; `stickBand` 0.123; `engageRunwaySeconds` 2.668) from the two 2026-12-15 I4
+  races. Checked against how the mode's AI aims: `LandslideController` is a `CleaveController`, whose AI
+  cage-breakers steer each Rhino with `SetExternalTargetProvider` to stations outside the arena (every 4th beat a
+  raid target), never at a crystal; the learner measures the boost angle against the nearest crystal, so the numbers
+  would tune the AI with a measure it does not read (the 114 deg says as much). Not kept; `("Rhino", "Landslide")`
+  added to `REPORT_ONLY_MODES` (the Hood/Jackstraw rule), so later sweeps report it and write nothing. Landslide's
+  rivals record no rows: added to the no-rival-rows item.
+- **Switchback:** nothing written (the one new I2 race moved no number). Dolphin rivals 30 of 145 finished, 134
+  stalls at ring 0: still the start-leg item below.
+- **Spearline:** report only (no `RampBoostAIPolicySO` measure); Swordfish rivals 2 of 18 finished at 12.1 rings/min,
+  19 stalls at index 0 (the Skim Race recorder item).
+- **Flitstrike:** Honeyguide's borrowed `SparrowAIBoostPolicy` cannot act (the borrowed-policy item).
+- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check` and `--self-test`: OK.
 
 ## Waiting on
 
@@ -183,3 +175,9 @@ Time 1 (report only).
   rival rows (the no-rival-rows item) and races are flown on a build with it. Scurry's person table still counts 0
   finished while the learner counts 7 of 15: same "finished" mismatch as Friction and Corona. Brittle Star Time adds
   1 race to the Brittle Star measure in To build.
+- **2026-12-16:** Landslide is report only now (its controller steers the AI); a Landslide learner needs a measure
+  against the cage-breaker stations, not the crystal, if its Rhino should ever learn there; whoever owns the Rhino's
+  Landslide AI (Cleave's cage-breakers; merged by Garrett, #2489). Landslide joins the no-rival-rows item (5 races, no
+  rival samples) and its person table counts 0 finished while the learner counts 4 of 6 (the "finished" mismatch).
+  Flitstrike's Honeyguide (1 race) joins the borrowed-policy item; Spearline adds 1 Swordfish race to the
+  `RampBoostAIPolicySO` item (7 now).
