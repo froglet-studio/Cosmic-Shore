@@ -387,7 +387,8 @@
   drivers: [mastery, crew]
   now:
     s: built
-    note: On Will Bogen's Theater. Reached from Profile and the Arcade.
+    note: 'On Will Bogen''s Theater. Reached from Profile and the Arcade. Recording is switched off for players since
+      2026-12-02 for performance (Yash; ReplayConfigSO Record Matches), so no new match records itself until it is on again.'
   prop:
     s: change
     note: 'The breath offers ''watch the pass that beat you'': a ten-second cut, not the whole match.'
@@ -395,7 +396,14 @@
   - 'on': np
     q: A replay cannot leave the device, so it drives mastery and nothing else.
     fill: Share a ten-second cut as a link that opens the same card at the same rung for whoever taps it.
-  src: [Docs/REPLAYS.md, Docs/THEATER.md]
+  - 'on': x
+    q: 'Since 2026-12-15 a match played in a developer''s Unity editor renders itself to video and uploads, with its raw
+      replay, to a private bucket the replay app makes trailers from (Tools/ReplayUploads, PRs #2938, #2940, #2942). It is
+      editor only, so the only footage that leaves a device is the team''s, and the players'' own replays still cannot.'
+    fill: 'Let the share cut ride the same door: the Worker already dedupes by the replay''s hash, never deletes and gives
+      each key a role, so a player key that may write one short cut and its metadata would turn the np hole''s share link
+      into a stored clip, and the replay app could pick player passes for trailers too.'
+  src: [Docs/REPLAYS.md, Docs/THEATER.md, Tools/ReplayUploads/README.md]
 - id: arc.support
   parent: era
   at: 4

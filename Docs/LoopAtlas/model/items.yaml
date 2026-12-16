@@ -311,3 +311,19 @@ items:
       so a redesign shows its score change and what is left.'
   src:
   - 'Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)'
+- id: atlas-focus-fly
+  name: Fly links open Amoebius FOCUS
+  area: tooling
+  is: A card's Fly link and a live run's human check open Amoebius FOCUS on that scene, with Claude beside the game.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-15 Amoebius has a FOCUS page: the whole window is one Claude prompt beside the live game, and after
+      a turn that changed files it rebuilds and restarts the game by itself (PR #2931); a play link now starts the game
+      at once with no launcher window (PR #2928). The atlas''s amoebius:// fly links and a live run''s ''ready'' checks
+      still open the plain game, so a person who flies a build and finds what is wrong goes back to the atlas or a thread
+      to ask for the fix. Open those links on FOCUS (Amoebius --page focus) with the card''s test scene loaded and the card''s
+      id and run in the prompt''s context, so the check, the fix and the sign-off happen in one window and the sign-off
+      comes back to the run.'
+  src:
+  - 'Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15'

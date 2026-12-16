@@ -1268,8 +1268,17 @@
    "plan": {
     "note": "Balances mobility. What the plateau leaves over is vessel imbalance, tuned on the vessel and sent back through steps 2 to 4."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The Grizzly is not on the Regatta card (REGATTA_AI_ROADMAP.md). Since 2026-12-16 its AI aims each bomb launch at the next ring, and alone on the calibration course it fell from 250 to 180 s (PR #2936), still three times the Squirrel (60 s) and eleven times the Rhino (16 s). Longer or stronger launches were slower: the rings are about 250 u apart, so a further throw carries it past the ring and it turns back at its 60 u/s cruise.",
+     "fill": "Seat the Grizzly only once the regatta judge puts it inside the 1.10x bar. The limit the PR measured is the turn back after a launch, not the launch, so tune that on the vessel (its cruise or turn between rings, or a launch that can be steered) and send it back through steps 2 to 4; until then the Grizzly's Time stays its own Grizzly Time card."
+    }
+   ],
    "src": [
     "Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md",
+    "Docs/AI_SYSTEM/REGATTA_AI_ROADMAP.md",
+    "GrizzlyTriggerBombExecutor AutopilotDrive (PR #2936, 2026-12-16)",
     "Docs/ElementalLoop/STATUS.md section 2"
    ]
   },
@@ -2478,7 +2487,7 @@
    ],
    "now": {
     "s": "built",
-    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade."
+    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade. Recording is switched off for players since 2026-12-02 for performance (Yash; ReplayConfigSO Record Matches), so no new match records itself until it is on again."
    },
    "prop": {
     "s": "change",
@@ -2489,11 +2498,17 @@
      "on": "np",
      "q": "A replay cannot leave the device, so it drives mastery and nothing else.",
      "fill": "Share a ten-second cut as a link that opens the same card at the same rung for whoever taps it."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-15 a match played in a developer's Unity editor renders itself to video and uploads, with its raw replay, to a private bucket the replay app makes trailers from (Tools/ReplayUploads, PRs #2938, #2940, #2942). It is editor only, so the only footage that leaves a device is the team's, and the players' own replays still cannot.",
+     "fill": "Let the share cut ride the same door: the Worker already dedupes by the replay's hash, never deletes and gives each key a role, so a player key that may write one short cut and its metadata would turn the np hole's share link into a stored clip, and the replay app could pick player passes for trailers too."
     }
    ],
    "src": [
     "Docs/REPLAYS.md",
-    "Docs/THEATER.md"
+    "Docs/THEATER.md",
+    "Tools/ReplayUploads/README.md"
    ]
   },
   {
@@ -9398,7 +9413,7 @@
      "ability": "Heavy Hole",
      "does": "Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them. Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).",
      "trigger": "Passive - while your hole is up, and when it dies",
-     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x2.7 a trail prism up to Mass 4; from level 5 the super-shielded stone is 0.4 of the rule, x1.2 to x1.8, since 2026-12-12).",
+     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x2.7 its base slab up to Mass 4; from level 5 the super-shielded stone is 0.4 of the rule, x1.2 to x1.8, since 2026-12-12). Since 2026-12-15 the Stoat lays one thin trail like the other one-thumb flyers, and the stone keeps the old two-rail slab (20 x 0.75 x 5.5) as its own base size (StoatSlingConfigSO.stoneBaseScale, PR #2933).",
      "source": "Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md",
      "arch": "passive",
      "t": [
@@ -11745,6 +11760,20 @@
    },
    "src": [
     "Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)"
+   ]
+  },
+  {
+   "id": "atlas-focus-fly",
+   "name": "Fly links open Amoebius FOCUS",
+   "area": "tooling",
+   "is": "A card's Fly link and a live run's human check open Amoebius FOCUS on that scene, with Claude beside the game.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-15 Amoebius has a FOCUS page: the whole window is one Claude prompt beside the live game, and after a turn that changed files it rebuilds and restarts the game by itself (PR #2931); a play link now starts the game at once with no launcher window (PR #2928). The atlas's amoebius:// fly links and a live run's 'ready' checks still open the plain game, so a person who flies a build and finds what is wrong goes back to the atlas or a thread to ask for the fix. Open those links on FOCUS (Amoebius --page focus) with the card's test scene loaded and the card's id and run in the prompt's context, so the check, the fix and the sign-off happen in one window and the sign-off comes back to the run."
+   },
+   "src": [
+    "Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15"
    ]
   }
  ],

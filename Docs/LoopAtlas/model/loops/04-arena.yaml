@@ -74,8 +74,19 @@
   plan:
     note: Balances mobility. What the plateau leaves over is vessel imbalance, tuned on the vessel and sent back through
       steps 2 to 4.
+  holes:
+  - 'on': x
+    q: 'The Grizzly is not on the Regatta card (REGATTA_AI_ROADMAP.md). Since 2026-12-16 its AI aims each bomb launch at
+      the next ring, and alone on the calibration course it fell from 250 to 180 s (PR #2936), still three times the
+      Squirrel (60 s) and eleven times the Rhino (16 s). Longer or stronger launches were slower: the rings are about
+      250 u apart, so a further throw carries it past the ring and it turns back at its 60 u/s cruise.'
+    fill: 'Seat the Grizzly only once the regatta judge puts it inside the 1.10x bar. The limit the PR measured is the turn
+      back after a launch, not the launch, so tune that on the vessel (its cruise or turn between rings, or a launch that
+      can be steered) and send it back through steps 2 to 4; until then the Grizzly''s Time stays its own Grizzly Time card.'
   src:
   - Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md
+  - Docs/AI_SYSTEM/REGATTA_AI_ROADMAP.md
+  - 'GrizzlyTriggerBombExecutor AutopilotDrive (PR #2936, 2026-12-16)'
   - Docs/ElementalLoop/STATUS.md section 2
 - id: round.broadside
   parent: arena
