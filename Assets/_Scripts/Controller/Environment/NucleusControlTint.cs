@@ -113,7 +113,7 @@ namespace CosmicShore.Gameplay
             _shown = Color.Lerp(_from, _to, eased);
             if (t >= 1f) _easeStart = -1f;
 
-            float pulse = _frenzy && rules
+            float pulse = _frenzy && rules && !flaring
                 ? CosmicShore.Utility.CellRuleSetSO.Pulse(Time.time, rules.FrenzyPulseHz, rules.FrenzyPulseDepth)
                 : 1f;
             pulse *= FlareGain() * _heldGain;

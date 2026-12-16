@@ -65,6 +65,14 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Ark regrowth heals the wound from its rim; a taken world stays below Frenzy (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.
+- [ ] Bite a hole in the Ark (several plates in one area), then hold a taken world's nucleus on an escort: plates grow back into that hole, rim first, one beat at a time, not one by one beside the reactor.
+- [ ] ArkReactorSO.woundRadius 0 restores the old order (nearest the reactor).
+- [ ] An escort world the squad has taken stays Calm or Restless however much mass the squad lays (ArkEscortSO.calmTakenWorlds); its core keeps the squad's colour and heals. With the toggle off, it can still reach Frenzy and heals nothing there.
+- [ ] Leaving the escort clears the ceiling: a cell played afterwards reaches Frenzy as before.
+
 ### 🔴 Ark escort: a squad with no Squirrel takes worlds; the nucleus shows who holds it and flares on the turn (`claude/project-thread-l245ht`, 2026-12-15, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] `-arkEscortSim "1:Sparrow,Rhino,Manta"` at d4: the last seat leaves for a hostile world's nucleus when fewer than 2 creatures threaten the Ark, weaves through it, comes back when they rise; the report shows `Pacified` on at least one hostile leg (none turned in the E020 shoot).
