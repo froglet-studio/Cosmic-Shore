@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-15-an-editor-only-replay-uploader-can-switc-04a44f",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-15T18:31:58+00:00",
+  "area": "match replay recording (Record Matches off, 2026-12-02)",
+  "summary": "An Editor-only Replay Uploader can switch match recording on in a developer's editor (ReplayConfigSO.ForceRecordForUploader); Record Matches stays off and player builds never record.",
+  "why": "Shombith's replay uploads to the private R2 bucket need replays recorded in the editor; also adds 'replay watch <file>' and ReplayMatch.IsPlaying for the video renderer.",
+  "branch": "claude/project-thread-lu3wst",
+  "commit": "00e8b1c73",
+  "paths": [
+    "Assets/_Scripts/ScriptableObjects/ReplayConfigSO.cs",
+    "Assets/_Scripts/Utility/Theater/Replays/ReplayMatch.cs",
+    "Assets/_Scripts/Utility/Theater/Replays/ReplayMatchDirector.cs",
+    "Assets/_Scripts/Utility/Theater/Replays/ReplayService.cs"
+  ]
+}

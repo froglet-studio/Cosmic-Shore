@@ -48,7 +48,7 @@ the game uses that the engine lacks) belongs in `Port/src/CosmicShore.Engine` / 
 | `src/CosmicShore.Render` | The OpenGL renderer (GL 3.3 / GL ES 3.0), post stack, uGUI and TMP drawing |
 | `src/CosmicShore.Player` | `CosmicShore.exe`: window, headless mode, scripted input, **control port** |
 | `src/CosmicShore.Mobile` · `src/CosmicShore.Build` | Phone player · `cs-build` (player data, APK/AAB, iOS) |
-| `src/CosmicShore.Launcher` | `Amoebius.exe` (Dear ImGui): play a branch, phone builds, Project Settings, agent chats, GIT, the EDITOR page (TOOLS, DATA, MODELS) |
+| `src/CosmicShore.Launcher` | `Amoebius.exe` (Dear ImGui): play a branch, phone builds, Project Settings, agent chats, GIT, the EDITOR page (TOOLS, DATA, MODELS), FOCUS (only a Claude prompt and the live game: `LauncherApp.Focus.cs`) |
 | `src/CosmicShore.AssetTool` | `cs-asset`: edit scenes/prefabs/assets without Unity, plus the JSON the EDITOR page and the `asset_*` MCP tools read (`EditorData.cs`) |
 | `src/CosmicShore.Mcp` | `amoebius-mcp`: this engine as an MCP server for Claude Code |
 | `ProjectSettings/AmoebiusProject.json` | The engine's own Player/Scenes/Quality settings; empty fields inherit Unity's |
@@ -66,6 +66,7 @@ the game uses that the engine lacks) belongs in `Port/src/CosmicShore.Engine` / 
 |---|---|---|---|
 | **Amoebius Agent** (powered by Claude) | the game, as it runs in Amoebius | `Assets/` and the rest of the repo, **never `Port/`** | Amoebius's AGENT page |
 | **Engine development / milestones** | the engine, toward a roadmap checkpoint | `Port/` (this file's rules), **never `Assets/`, `Packages/`, `ProjectSettings/`** | Claude Code at the repo root |
+| **FOCUS** (Koto's way of working, 2026-12-15) | the whole development, from one prompt beside the live game | `Assets/` and `Port/`, each change on its own side of the one rule (separate commits, `unity_isolation_check` before an engine commit) | Amoebius's FOCUS page (`--page focus`) |
 | **Tool build** | one FrogletTools tool, made native | `Port/src/CosmicShore.AssetTool`, `Port/tests/CosmicShore.AssetTool.Tests`, `Port/tools/froglet-tools` only | Amoebius's EDITOR > TOOLS > BUILD |
 
 Deny rules on the Claude Code CLI enforce the agent's scope in every mode. Amoebius runs any number of
