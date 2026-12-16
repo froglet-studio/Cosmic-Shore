@@ -1,26 +1,26 @@
 {
-    "scene": "MinigameSirocco",
-    "timestamp": "2026-12-02 00:38:08",
+    "scene": "Maelstrom",
+    "timestamp": "2026-12-15 23:16:01",
     "label": "",
-    "secondsSinceSceneLoad": 142.29867553710938,
-    "floraObjectsInScene": 439,
-    "faunaObjectsInScene": 3,
+    "secondsSinceSceneLoad": 91.01428985595703,
+    "floraObjectsInScene": 315,
+    "faunaObjectsInScene": 12,
     "cells": [
         {
             "id": 0,
             "gameObject": "Cell",
             "config": "Rampage Cell Config 2",
             "spawnProfile": "Rampage Spawn Profile 2",
-            "configChoice": "IntensityWise",
+            "configChoice": "Random",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
-            "postInitialized": true,
+            "postInitialized": false,
             "postInitDeferred": false,
-            "activeSpawner": "IntensityWiseLifeSpawner",
-            "phase": "Restless",
-            "liveVolume": 2380690.0,
-            "liveEnvironmentVolume": 2376005.5,
-            "livePrismCount": 18956,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 137532.890625,
+            "liveEnvironmentVolume": 137017.03125,
+            "livePrismCount": 5799,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -33,21 +33,21 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Jade",
+            "controllingDomain": "Ruby",
             "floraPopulationScale": 3.6700000762939455,
             "floraPrismScale": 1.399999976158142,
             "faunaPopulationScale": 2.0,
-            "floraLiveTotal": 311,
-            "faunaLiveTotal": 3,
+            "floraLiveTotal": 258,
+            "faunaLiveTotal": 12,
             "flora": [
                 {
                     "config": "Rampage Cacti Flora Config Data",
                     "prefab": "CactiFlora",
-                    "live": 143,
+                    "live": 97,
                     "initialBatch": 95,
                     "seedFloor": 95,
                     "cap": 143,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -63,11 +63,11 @@
                 {
                     "config": "Rampage Pine Flora Config Data",
                     "prefab": "PineFlora",
-                    "live": 55,
+                    "live": 48,
                     "initialBatch": 37,
                     "seedFloor": 37,
                     "cap": 55,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -135,17 +135,17 @@
                 {
                     "config": "Blob Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 0,
+                    "live": 12,
                     "initialBatch": 8,
                     "cap": 12,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Blob Shark Fauna Config Data",
                     "prefab": "MassSharkFauna",
-                    "live": 3,
+                    "live": 0,
                     "initialBatch": 2,
                     "cap": 4,
                     "atCap": false,
@@ -155,5 +155,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
+    ]
 }

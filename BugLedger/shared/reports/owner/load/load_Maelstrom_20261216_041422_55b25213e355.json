@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
-    "reportId": "830e340a516b",
-    "timestamp": "2026-12-11T04:09:33.5336851Z",
+    "reportId": "55b25213e355",
+    "timestamp": "2026-12-16T04:14:22.0497872Z",
     "source": {
         "origin": 0,
         "platform": "WindowsEditor",
@@ -9,8 +9,8 @@
         "unityVersion": "6000.4.11f1"
     },
     "gitBranch": "bleeding-edge",
-    "gitCommitHash": "5243667c66",
-    "trigger": "Cell swap -> Skim Race",
+    "gitCommitHash": "4a1f39c8ae",
+    "trigger": "Cell swap -> Rampage",
     "loadKind": "launch",
     "completionReason": "Cell swap: nothing to build behind a veil",
     "interrupted": false,
@@ -24,15 +24,15 @@
     "isMultiplayer": false,
     "networkRole": "Host",
     "connectedClients": 1,
-    "totalMs": 133.73069763183595,
+    "totalMs": 774.2824096679688,
     "visualReadyMs": -1.0,
-    "waitMs": 72.22270202636719,
+    "waitMs": 227.49490356445313,
     "humanWaitMs": 0.0,
-    "workMs": 61.50799560546875,
-    "unattributedMs": 0.9191931486129761,
-    "framesDuringLoad": 4,
-    "avgFpsDuringLoad": 29.910858154296876,
-    "worstFrameMs": 377.4226989746094,
+    "workMs": 546.7874755859375,
+    "unattributedMs": 3.0694031715393068,
+    "framesDuringLoad": 3,
+    "avgFpsDuringLoad": 3.8745553493499758,
+    "worstFrameMs": 796.74267578125,
     "droppedSpans": 0,
     "spans": [
         {
@@ -42,10 +42,10 @@
             "label": "Cell swap: the retiring world suctions away (1.1s)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 0.3400000035762787,
-            "endMs": 72.56269836425781,
-            "durationMs": 72.22270202636719,
-            "exclusiveMs": 72.22270202636719,
+            "startMs": 0.7516999840736389,
+            "endMs": 228.24659729003907,
+            "durationMs": 227.49490356445313,
+            "exclusiveMs": 227.49490356445313,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -58,10 +58,10 @@
             "label": "Cell swap: 0 pooled trail prisms return to their pool",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 72.56890106201172,
-            "endMs": 126.54280090332031,
-            "durationMs": 53.973899841308597,
-            "exclusiveMs": 53.973899841308597,
+            "startMs": 228.25650024414063,
+            "endMs": 386.1802978515625,
+            "durationMs": 157.92379760742188,
+            "exclusiveMs": 157.92379760742188,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -74,10 +74,10 @@
             "label": "Cell swap: the retired world is released (500 prisms a frame)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 126.54540252685547,
-            "endMs": 133.0886993408203,
-            "durationMs": 6.543296813964844,
-            "exclusiveMs": 6.543296813964844,
+            "startMs": 386.18280029296877,
+            "endMs": 771.7813110351563,
+            "durationMs": 385.5985107421875,
+            "exclusiveMs": 385.5985107421875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -90,10 +90,10 @@
             "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 133.65469360351563,
-            "endMs": 133.72630310058595,
-            "durationMs": 0.0716094970703125,
-            "exclusiveMs": 0.0716094970703125,
+            "startMs": 774.073974609375,
+            "endMs": 774.269775390625,
+            "durationMs": 0.19580078125,
+            "exclusiveMs": 0.19580078125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -102,39 +102,49 @@
     ],
     "slices": [
         {
-            "category": 2,
-            "name": "Scripted Delays",
-            "attributedMs": 72.22270202636719,
-            "percent": 54.00607681274414,
-            "spanCount": 1,
-            "waitMs": 72.22270202636719
-        },
-        {
             "category": 5,
             "name": "Cell & Environment",
-            "attributedMs": 60.58880615234375,
-            "percent": 45.30657958984375,
+            "attributedMs": 543.7181396484375,
+            "percent": 70.22219848632813,
             "spanCount": 3,
             "waitMs": 0.0
         },
         {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 227.49490356445313,
+            "percent": 29.381385803222658,
+            "spanCount": 1,
+            "waitMs": 227.49490356445313
+        },
+        {
             "category": -1,
             "name": "Unattributed (engine & other)",
-            "attributedMs": 0.9191931486129761,
-            "percent": 0.6873463988304138,
+            "attributedMs": 3.0694031715393068,
+            "percent": 0.39641907811164858,
             "spanCount": 0,
             "waitMs": 0.0
         }
     ],
     "topCosts": [
         {
+            "label": "Cell swap: the retired world is released (500 prisms a frame)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 385.5985107421875,
+            "exclusiveMs": 385.5985107421875,
+            "maxSingleMs": 385.5985107421875,
+            "isWait": false
+        },
+        {
             "label": "Cell swap: the retiring world suctions away (1.1s)",
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 72.22270202636719,
-            "exclusiveMs": 72.22270202636719,
-            "maxSingleMs": 72.22270202636719,
+            "totalMs": 227.49490356445313,
+            "exclusiveMs": 227.49490356445313,
+            "maxSingleMs": 227.49490356445313,
             "isWait": true
         },
         {
@@ -142,19 +152,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 53.973899841308597,
-            "exclusiveMs": 53.973899841308597,
-            "maxSingleMs": 53.973899841308597,
-            "isWait": false
-        },
-        {
-            "label": "Cell swap: the retired world is released (500 prisms a frame)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 6.543296813964844,
-            "exclusiveMs": 6.543296813964844,
-            "maxSingleMs": 6.543296813964844,
+            "totalMs": 157.92379760742188,
+            "exclusiveMs": 157.92379760742188,
+            "maxSingleMs": 157.92379760742188,
             "isWait": false
         },
         {
@@ -162,23 +162,33 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 0.0716094970703125,
-            "exclusiveMs": 0.0716094970703125,
-            "maxSingleMs": 0.0716094970703125,
+            "totalMs": 0.19580078125,
+            "exclusiveMs": 0.19580078125,
+            "maxSingleMs": 0.19580078125,
             "isWait": false
         }
     ],
     "stalls": [
         {
-            "atMs": 60.74340057373047,
-            "durationMs": 377.4226989746094,
+            "atMs": 227.37210083007813,
+            "durationMs": 796.74267578125,
             "during": "Cell swap: the retiring world suctions away (1.1s)"
+        },
+        {
+            "atMs": 770.6312866210938,
+            "durationMs": 382.31640625,
+            "during": "Cell swap: the retired world is released (500 prisms a frame)"
+        },
+        {
+            "atMs": 384.54071044921877,
+            "durationMs": 215.1094970703125,
+            "during": "Cell swap: 0 pooled trail prisms return to their pool"
         }
     ],
     "marks": [
         {
             "atMs": 0.0,
-            "label": "Load started — Cell swap -> Skim Race"
+            "label": "Load started — Cell swap -> Rampage"
         }
     ],
     "counters": [],
