@@ -232,6 +232,11 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Min(0.01f), Tooltip("Seconds the nucleus eases from one holder's colour to the next.")]
         float nucleusEaseSeconds = 2.5f;
 
+        [SerializeField, Min(1f), Tooltip("How much brighter a nucleus the squad holds glows than an enemy's: in a colour set " +
+                                          "where the squad's colour is also its trails' and the Ark's, a taken core vanished " +
+                                          "into them at 1 (Gbox fix01, 2026-12-15).")]
+        float squadNucleusGlow = 1.8f;
+
         [SerializeField, Min(0f), Tooltip("Seconds the nucleus flares when the world turns to the squad (0 = no flare).")]
         float pacifyFlareSeconds = 3f;
 
@@ -329,6 +334,7 @@ namespace CosmicShore.ScriptableObjects
         public float PacifyMinVolume { get => pacifyMinVolume; set => pacifyMinVolume = Mathf.Max(0f, value); }
         public bool ShowNucleusHolder => showNucleusHolder;
         public float NucleusEaseSeconds => nucleusEaseSeconds;
+        public float SquadNucleusGlow => squadNucleusGlow;
         public float PacifyFlareSeconds => pacifyFlareSeconds;
         public float PacifyFlareGain => pacifyFlareGain;
         public float PacifyNucleusSeconds { get => pacifyNucleusSeconds; set => pacifyNucleusSeconds = Mathf.Max(0f, value); }

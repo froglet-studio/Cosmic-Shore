@@ -121,7 +121,8 @@ namespace CosmicShore.Gameplay
         void PrepareCellMetrics(Cell cell, int leg)
         {
             cell.ArmourIsFood = _escort.PlatesAreFood;
-            if (_escort.ShowNucleusHolder) cell.ShowControl(true, _escort.NucleusEaseSeconds);
+            if (_escort.ShowNucleusHolder)
+                cell.ShowControl(true, _escort.NucleusEaseSeconds, SquadDomain, _escort.SquadNucleusGlow);
             PrepareChaos(cell);
             if (leg >= 0 && leg < _cellOfLeg.Length) _cellOfLeg[leg] = cell;
 
@@ -430,7 +431,7 @@ namespace CosmicShore.Gameplay
                 cell.ArmourIsFood = false;
                 cell.SetModeControlOverride(squad);
                 int turned = before - HostileCount(cell, squad);   // a creature that refuses a re-colour stays hostile
-                cell.FlareNucleus(_escort.PacifyFlareSeconds, _escort.PacifyFlareGain);   // the turn, on screen
+                cell.FlareNucleus(_escort.PacifyFlareSeconds, _escort.PacifyFlareGain, squad);   // the turn, on screen
 
                 r.Pacified = true;
                 r.PacifiedAt = Time.time;

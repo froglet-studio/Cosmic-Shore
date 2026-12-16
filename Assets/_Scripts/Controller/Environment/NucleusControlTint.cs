@@ -39,15 +39,34 @@ namespace CosmicShore.Gameplay
         float _nextSampleAt;
         float _flareStart = -1f, _flareSeconds, _flareGain;
 
-        /// <summary>Glow <paramref name="gain"/> times brighter now and settle back over <paramref name="seconds"/>.</summary>
-        public void Flare(float seconds, float gain)
+        float _heldGain = 1f;
+
+        /// <summary>
+        /// Glow <paramref name="gain"/> times brighter now and settle back over <paramref name="seconds"/>, already in the
+        /// NEW holder's colour (<paramref name="holder"/>, from the worn colour set). The colour snaps rather than eases and
+        /// holds through the flare: easing from the old holder made the Gbox take of 2026-12-15 flare in the ENEMY's red,
+        /// and re-sampling mid-flare restarted the ease, which read as a flicker.
+        /// </summary>
+        public void Flare(float seconds, float gain, Domains holder)
         {
-            if (seconds <= 0f || gain <= 0f) return;
+            if (seconds <= 0f || gain <= 0f || !_cell) return;
             _flareStart = Time.time;
             _flareSeconds = seconds;
             _flareGain = gain;
-            _nextSampleAt = 0f;   // read the new holder this frame, so the flare rides the turn
+            var colors = _cell.WornColorSet;
+            if (!colors) return;
+            var c = colors.GetDomainSignalColor(holder);
+            if (c.a <= 0f) return;
+            _from = _to = _shown = _targetKey = c;
+            _easeStart = -1f;
+            _heldGain = HeldGainFor(holder);
+            _nextSampleAt = Time.time + seconds;   // the colour holds through the flare
         }
+
+        /// <summary>The steady glow for a nucleus <paramref name="holder"/> holds: brighter for the domain a mode
+        /// highlights (the escort's squad), so a taken core does not vanish into trails of its own colour.</summary>
+        float HeldGainFor(Domains holder) =>
+            _cell && _cell.ShowsControl && holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f;
 
         /// <summary>1 with no flare; up to 1 + gain at its start, easing out.</summary>
         float FlareGain()
@@ -97,7 +116,7 @@ namespace CosmicShore.Gameplay
             float pulse = _frenzy && rules
                 ? CosmicShore.Utility.CellRuleSetSO.Pulse(Time.time, rules.FrenzyPulseHz, rules.FrenzyPulseDepth)
                 : 1f;
-            pulse *= FlareGain();
+            pulse *= FlareGain() * _heldGain;
 
             if (_shown.a <= 0.001f && Mathf.Abs(pulse - 1f) <= 0.001f)
             {
@@ -127,6 +146,7 @@ namespace CosmicShore.Gameplay
             _frenzy = UsesRules(rules) && _cell.IsInFrenzy;   // the Frenzy read is the rule set's; a lone cell shows its holder only
             var colors = _cell.WornColorSet;
             Color target = default;   // alpha 0: the authored colours
+            float heldGain = 1f;
             if (colors)
             {
                 if (_frenzy)
@@ -138,11 +158,13 @@ namespace CosmicShore.Gameplay
                 else if (_cell.TryGetNucleusClaim(out var claimant))
                 {
                     target = colors.GetDomainSignalColor(claimant);
+                    heldGain = HeldGainFor(claimant);
                 }
             }
 
             if (wasActive && target == _targetKey && wasFrenzy == _frenzy) return;
             _targetKey = target;
+            _heldGain = heldGain;
             // Ease from what shows now; from the authored look (alpha 0) in the target's hue when nothing is painted.
             var start = _overriding ? _shown : new Color(target.r, target.g, target.b, 0f);
             _from = start;
