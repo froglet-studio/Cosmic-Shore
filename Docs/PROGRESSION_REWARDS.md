@@ -23,14 +23,15 @@ Hypersea (loot, plus the standing of the domain they sail for).** Competitive pl
 |---|---|---|
 | **Any arcade game, played** | Achievement progress | Every game counts toward achievements. |
 | **Arcade intensity objective, completed** | The unlock it opens **+ omnicrystals** | At intensity 1-3: unlocks the next intensity. At intensity 3 it also unlocks the next game in the unlock chain. At intensity 4 (the top): an achievement instead of an unlock. Omnicrystals at every level. |
-| **Maelstrom, won** | Omnicrystals to **every member of the winning team** | The amount scales with the difficulty of the AI opponents. |
+| **Maelstrom, won as a team against AI** | Omnicrystals to **every member of the winning team** | Needs a team of **two or more players** against AI. The amount scales with the difficulty of the AI opponents. |
 | **Maelstrom, competitive (against people)** | Achievements only | No omnicrystals for competitive play. |
 | **Daily challenge** | Omnicrystals | Today this is the Weekly Challenge, with one attempt per day (`Docs/WEEKLY_CHALLENGE.md`). |
-| **Arena games** | Achievements only | |
+| **Arena games** | Achievements only | Arena gets its own **daily and tournament modes**, mirroring the arcade's, which reward discovery and teamwork against AI (designed, Garrett 2026-12-16). |
 
 ## 3. Voyages
 
-Every voyage pays **loot**: artifacts, all five crystals (omni, Charge, Mass, Space, Time) and information. On top of
+Every voyage pays **loot**: artifacts, all five crystals (omni, Charge, Mass, Space, Time) and information. The four
+elemental crystals upgrade vessels and artifacts. On top of
 that it pays the two standings, **Notoriety** and **Credibility**, and which domain the voyage is for decides what it
 pays most of.
 
@@ -42,10 +43,12 @@ pays most of.
 
 Each domain is a loop: its voyages pay its standing, and its standing opens better voyages of the same domain.
 
-- **Jade:** credibility, then rank in Jade and Hypersea authority.
-- **Ruby:** notoriety, then better-trusted jobs, then better information and artifacts, then more notoriety.
+- **Jade:** credibility, then rank in Jade and Hypersea authority. Credibility is lost by taking certain voyages, and
+  those grow more enticing the more credibility a crew has.
+- **Ruby:** notoriety, then better-trusted jobs, then better information and artifacts, then more notoriety. Notoriety
+  is lost on getting caught.
 - **Gold:** the crystals a crew holds are its wealth; wealth buys shares in a Gold faction and riskier, more profitable
-  missions, which pay more crystals.
+  missions, which pay more crystals. Wealth is spent, and put at risk, on those more lucrative Gold missions.
 
 ## 4. How much: keep rewards scarce
 
@@ -64,7 +67,7 @@ Shombith's to set in `ECONOMY_AND_PRICING.md`.
 
 | Today | Target (this doc) | Where |
 |---|---|---|
-| Game end pays plain crystals, winner only; Maelstrom pays {2, 1, 0} by placement | Omnicrystals for intensity objectives, Maelstrom team wins (scaled by AI difficulty) and the daily challenge; arena and competitive play pay none | `Scoreboard.winnerCrystalReward`, `ECONOMY_AND_PRICING.md` §1 |
+| Game end pays plain crystals, winner only; Maelstrom pays {2, 1, 0} by placement | Omnicrystals for intensity objectives, Maelstrom wins by a team of two or more players against AI (scaled by AI difficulty) and the daily challenge; competitive play pays none; arena pays through its own daily and tournament modes | `Scoreboard.winnerCrystalReward`, `ECONOMY_AND_PRICING.md` §1 |
 | Clearing intensity 4 completes the game's quest; claiming it unlocks the next game | Intensity objectives unlock the next intensity, intensity 3 also the next game element, intensity 4 an achievement | `MENU_PROGRESSION_AND_IAP.md` §2a-2b, `GameModeProgressionService` |
 | No achievement system (Steam achievements are planned) | Achievement progress from every arcade game; achievements are the only reward for arena and competitive play | `STEAM_BUSINESS_SETUP.md` |
 | Voyage standing is one counter per faction type, plus notoriety from pirate, thief and bounty work | Credibility (Jade), Notoriety (Ruby), Wealth = crystals held (Gold) | `Voyages/DEPTH.md` §6 |
