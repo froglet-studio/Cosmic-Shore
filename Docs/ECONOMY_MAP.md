@@ -3,6 +3,9 @@
 One picture of Cosmic Shore's whole in-game economy, for review (Garrett, 2026-12-16): every way of earning, what a
 player and a crew hold, and everything it buys or can be lost to. It adds no rule of its own; each line comes from
 the doc named beside it. The picture is [`ECONOMY_MAP.png`](ECONOMY_MAP.png) (source [`ECONOMY_MAP.svg`](ECONOMY_MAP.svg)).
+The content itself is [`ECONOMY_MAP.yaml`](ECONOMY_MAP.yaml): the Froglet Atlas reads it into its **Economy** map
+(Our games > Cosmic Shore > Economy), drawn by the four views. The picture stays as the reference until those views
+make it obsolete.
 
 ![The Cosmic Shore economy](ECONOMY_MAP.png)
 
