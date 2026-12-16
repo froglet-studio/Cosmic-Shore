@@ -3,6 +3,9 @@
 Everything the game charges or pays out, the audit of whether those numbers work, and the
 questionnaire to take to whoever sets prices.
 
+> **Target reward design (Garrett, 2026-12-16):** what every way of playing pays, arcade and voyages, with a diagram:
+> [`PROGRESSION_REWARDS.md`](PROGRESSION_REWARDS.md). Where it differs from the payouts below is in its §4.
+
 Owner: Shombith · Related: `Docs/MENU_PROGRESSION_AND_IAP.md`, `Docs/STEAM_EA_INVESTOR_CHECKPOINT.pdf`
 
 ---
