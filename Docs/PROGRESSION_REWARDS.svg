@@ -33,11 +33,11 @@
 <text x="566.4" y="356.0" font-size="14" fill="#141826" font-weight="700" text-anchor="middle">Omnicrystals</text>
 <rect x="60" y="392" width="580" height="74" rx="10" fill="#222A42" stroke="none" stroke-width="2"/>
 <text x="78" y="418" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="start">   …at level 3</text>
-<text x="78" y="440" font-size="13.5" fill="#9AA4BD" font-weight="400" text-anchor="start">also opens the next game element</text>
-<rect x="202.20000000000005" y="404" width="132.39999999999998" height="26" rx="13" fill="#3A7BD5" stroke="none" stroke-width="2"/>
-<text x="268.40000000000003" y="422" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Next intensity</text>
-<rect x="342.6" y="404" width="158.2" height="26" rx="13" fill="#3A7BD5" stroke="none" stroke-width="2"/>
-<text x="421.70000000000005" y="422" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Next game element</text>
+<text x="78" y="440" font-size="13.5" fill="#9AA4BD" font-weight="400" text-anchor="start">also opens the next game in the unlock chain</text>
+<rect x="271.00000000000006" y="404" width="132.39999999999998" height="26" rx="13" fill="#3A7BD5" stroke="none" stroke-width="2"/>
+<text x="337.20000000000005" y="422" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Next intensity</text>
+<rect x="411.40000000000003" y="404" width="89.39999999999999" height="26" rx="13" fill="#3A7BD5" stroke="none" stroke-width="2"/>
+<text x="456.1" y="422" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Next game</text>
 <rect x="508.8" y="404" width="115.19999999999999" height="26" rx="13" fill="#E9E4FF" stroke="none" stroke-width="2"/>
 <text x="566.4" y="422" font-size="14" fill="#141826" font-weight="700" text-anchor="middle">Omnicrystals</text>
 <rect x="60" y="478" width="580" height="74" rx="10" fill="#222A42" stroke="none" stroke-width="2"/>
@@ -66,7 +66,8 @@
 <text x="78" y="848" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="start">Arena games</text>
 <rect x="465.8" y="838.0" width="158.2" height="26" rx="13" fill="#5B6478" stroke="none" stroke-width="2"/>
 <text x="544.9" y="856.0" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Achievements only</text>
-<text x="64" y="930" font-size="14.5" fill="#C9CFDD" font-weight="600" text-anchor="start">Competitive play pays achievements only, never omnicrystals.</text>
+<text x="64" y="904" font-size="14.5" fill="#C9CFDD" font-weight="600" text-anchor="start">Competitive play pays achievements only, never omnicrystals.</text>
+<text x="64" y="930" font-size="14.5" fill="#C9CFDD" font-weight="600" text-anchor="start">Payouts stay small. Prices: faction share large, vessel and episode medium.</text>
 <rect x="690" y="160" width="670" height="790" rx="14" fill="#1A2033" stroke="#2C3550" stroke-width="2"/>
 <text x="714" y="200" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="start">VOYAGES</text>
 <text x="714" y="224" font-size="15" fill="#8A94AD" font-weight="400" text-anchor="start">builds the crew's place in the Hypersea</text>
@@ -118,13 +119,13 @@
 <rect x="1236.4" y="758" width="63.599999999999994" height="26" rx="13" fill="#FF9B11" stroke="none" stroke-width="2"/>
 <text x="1268.2" y="776" font-size="14" fill="#141826" font-weight="700" text-anchor="middle">Wealth</text>
 <rect x="738" y="816" width="178" height="50" rx="10" fill="#2A3352" stroke="#FF9B11" stroke-width="1.5"/>
-<text x="827.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">Crystals → Wealth</text>
+<text x="827.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">Wealth = crystals held</text>
 <line x1="918" y1="841.0" x2="932" y2="841.0" stroke="#FF9B11" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="936" y="816" width="178" height="50" rx="10" fill="#2A3352" stroke="#FF9B11" stroke-width="1.5"/>
-<text x="1025.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">Invest in riskier missions</text>
+<text x="1025.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">Buy Gold faction shares</text>
 <line x1="1116" y1="841.0" x2="1130" y2="841.0" stroke="#FF9B11" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="1134" y="816" width="178" height="50" rx="10" fill="#2A3352" stroke="#FF9B11" stroke-width="1.5"/>
-<text x="1223.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">More profitable missions</text>
+<text x="1223.0" y="847" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">Riskier, richer missions</text>
 <path d="M1223.0,868 C1223.0,908 827.0,908 827.0,872" fill="none" stroke="#FF9B11" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
 <text x="1025.0" y="914" font-size="13" fill="#9AA4BD" font-weight="400" text-anchor="middle">wealth is how you rise within Gold</text>
 </svg>
