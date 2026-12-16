@@ -1,0 +1,1687 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-16 11:55:09 (next editor launch after the abnormal exit)
+session:        20261214-214025456  (pid 32676, Unity 6000.3.17f1)
+started:        2026-12-14T21:40:25.457Z UTC
+last heartbeat: 2026-12-16T16:53:27.502Z UTC
+last state:     EditMode
+main thread:    unresponsive for ~10s at the last heartbeat — likely a hang / freeze that was then killed
+hang dump:      C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261214-214025456.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261214-214025456
+started: 2026-12-14T21:40:25.457Z UTC
+unity:   6000.3.17f1
+pid:     32676
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[16:41:11.588] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261214-214025456.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[16:41:16.696] ---- main thread stalled ~51s and RECOVERED — slow, not hung ----
+[16:41:20.411] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[16:41:20.930] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:17:07.157] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:17:07.774] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:17:09.921] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:17:10.741] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:23:01.139] ---- entering play mode ----
+[17:23:12.749] ---- play mode running ----
+[17:26:20.190] [PlayMode] Exception: IndexOutOfRangeException: Index was outside the bounds of the array.
+        CosmicShore.Gameplay.Fauna+<RearmourBody>d__249.MoveNext () (at Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.cs:1522)
+        UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <f75b90f651a84d3889ac5b03cf1fde1a>:0)
+        UnityEngine.DebugLogHandler:LogException(Exception, Object)
+        CosmicShore.Utility.FilteringLogHandler:LogException(Exception, Object) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:121)
+        UnityEngine.Debug:CallOverridenDebugHandler(Exception, Object)
+[17:51:21.917] ---- leaving play mode ----
+[17:51:33.857] ---- edit mode restored ----
+[19:16:37.471] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:16:38.126] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:16:39.378] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:16:40.104] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:16:08.666] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:16:09.191] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:16:12.913] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:16:13.740] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:15:36.851] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:15:37.474] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:15:40.878] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002229abdb13e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002229abdaf43 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002229abdabfb (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[00:25:08.472] ---- domain reload begins (script compilation / play-mode transition) ----
+[00:25:42.723] ---- domain reload complete — session re-adopted ----
+[00:26:02.492] ---- entering play mode ----
+[00:26:43.455] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261214-214025456.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[00:27:20.654] ---- play mode running ----
+[00:27:21.155] ---- main thread stalled ~84s and RECOVERED — slow, not hung ----
+[00:27:31.803] [PlayMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[00:34:53.151] ---- leaving play mode ----
+[00:35:02.541] ---- edit mode restored ----
+[00:35:04.216] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[00:35:05.131] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:15:25.946] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:15:26.482] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:15:29.297] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:15:29.940] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:15:30.459] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:15:25.494] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:15:26.142] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:15:28.877] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:15:29.705] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:14:53.746] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:14:54.241] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:14:57.259] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:14:58.027] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:14:58.650] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:14:44.768] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:14:45.354] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:14:49.352] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:14:50.229] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:14:36.036] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:14:37.061] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:14:37.985] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:14:15.391] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:14:15.909] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:14:17.253] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:14:18.000] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x0000022271789b5e (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x0000022271789963 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002227178961b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[12:26:18.776] ---- domain reload begins (script compilation / play-mode transition) ----
+[12:27:10.095] ---- domain reload complete — session re-adopted ----
+[12:27:29.455] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[12:27:29.880] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[13:14:03.010] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[13:14:03.631] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[13:14:04.720] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[13:14:05.447] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[15:13:31.105] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[15:13:31.628] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[15:13:34.323] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[15:13:35.147] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:12:37.150] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:12:37.770] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:12:38.709] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[17:12:39.541] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:11:59.299] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:12:02.528] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:12:03.628] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[19:35:37.860] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\gradi\source\repos\Cosmic-Shore\Logs\CrashDetector\HangDump-20261214-214025456.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[19:35:37.860] ---- main thread stalled ~69s and RECOVERED — slow, not hung ----
+[21:11:43.957] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:11:44.700] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:11:47.763] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[21:11:48.627] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:11:01.697] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:11:02.311] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:11:03.598] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[23:11:04.331] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:10:53.108] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:10:53.774] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:10:57.504] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[01:10:58.372] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:10:07.516] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:10:07.972] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:10:11.996] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[03:10:12.792] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:43.281] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:43.679] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:47.617] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:48.315] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:49.377] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[05:09:50.096] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:09:47.994] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:09:48.542] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:09:51.187] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[07:09:51.950] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:08:55.666] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:08:56.237] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:09:00.421] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[09:09:01.277] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:29.607] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:30.254] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:34.582] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:35.038] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:35.889] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:08:36.614] [EditMode] Error: System.Exception: HTTP/1.1 403 Forbidden
+        0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+        0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+        0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+        0x00007ff983ac587f (Unity) DebugStringToFile
+        0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+        0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+        0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+        0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+        ...
+[11:52:27.572] ---- domain reload begins (script compilation / play-mode transition) ----
+[11:53:17.285] ---- domain reload complete — session re-adopted ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002225e6b681e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000223d054fe3a (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000223a8a0ba87 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:139)
+0x00000223d45fb819 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x00000223d45fb23c (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002214805f908 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff98382b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff984212657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff985c80bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff985c80dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff9841928ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff98421b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff984b8833d (Unity) Application::TickTimer
+0x00007ff984969f7c (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+Project ID request failed, Reason: The requested URL returned error: 403 (403).
+Unknown Unity Connect error (400). Please contact support at support@unity.com while processing request "https://services.unity.com/api/unity/legacy/v1/projects/3030fd69-28ab-433f-b4bd-22b9b93c5118", HTTP error code 403
+.System.Exception: HTTP/1.1 403 Forbidden
+0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+0x00007ff983ac587f (Unity) DebugStringToFile
+0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002225e6b681e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000223d054fe3a (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000223a8a0ba87 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:139)
+0x00000223d45fb819 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x00000223d45fb23c (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002214805f908 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff98382b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff984212657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff985c80bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff985c80dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff9841928ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff98421b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff984b8833d (Unity) Application::TickTimer
+0x00007ff984969f7c (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+System.Exception: HTTP/1.1 403 Forbidden
+0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+0x00007ff983ac587f (Unity) DebugStringToFile
+0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002225e6b681e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000223d054fe3a (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000223a8a0ba87 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:139)
+0x00000223d45fb819 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x00000223d45fb23c (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002214805f908 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff98382b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff984212657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff985c80bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff985c80dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff9841928ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff98421b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff984b8833d (Unity) Application::TickTimer
+0x00007ff984969f7c (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "HWlm_6ss"... (expires: 2026-12-16T18:07:44Z)
+System.Exception: HTTP/1.1 403 Forbidden
+0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+0x00007ff983ac587f (Unity) DebugStringToFile
+0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002225e6b681e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000223d054fe3a (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000223a8a0ba87 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:139)
+0x00000223d45fb819 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x00000223d45fb23c (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002214805f908 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff98382b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff984212657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff985c80bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff985c80dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff9841928ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff98421b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff984b8833d (Unity) Application::TickTimer
+0x00007ff984969f7c (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+Project ID request failed, Reason: The requested URL returned error: 403 (403).
+Unknown Unity Connect error (400). Please contact support at support@unity.com while processing request "https://services.unity.com/api/unity/legacy/v1/projects/3030fd69-28ab-433f-b4bd-22b9b93c5118", HTTP error code 403
+.System.Exception: HTTP/1.1 403 Forbidden
+0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+0x00007ff983ac587f (Unity) DebugStringToFile
+0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002225e6b78de (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002225e6b76e3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002225e6b739b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002225e6b681e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x00000223d054fe3a (Mono JIT Code) UnityEngine.Debug:LogError (object)
+0x00000223a8a0ba87 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:139)
+0x00000223d45fb819 (Mono JIT Code) Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass15_0`1<T_REF>:<CreateJsonResponseHandler>g__JsonResponseHandler|0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:243)
+0x00000223d45fb23c (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x000002214805f908 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff98382b129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ff984212657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ff985c80bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ff985c80dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ff9841928ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ff98421b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ff984b8833d (Unity) Application::TickTimer
+0x00007ff984969f7c (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-3R3R-7XBU-DPUF-F234-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 2475930519505-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.entities/Unity.Scenes.Editor/Internals/Properties/Unity.Properties.Internals.asmref has no target assembly definition
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+AssetDatabase: script compilation time: 0.340312s
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-3R3R-7XBU-DPUF-F234-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 2475930519505-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 138.6369ms
+Starting: C:\Unity\6000.3.17f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/gradi/source/repos/Cosmic-Shore
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Current configuration matches the requested one, skipping
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 92.6257ms
+ExitCode: 4 Duration: 34s
+[2358/3174  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aEDbg-inputdata.json
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll (+2 others)
+[BUSY      16s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll (+2 others)
+[BUSY      26s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll (+2 others)
+[3166/3174 33s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll (+2 others)
+Assets\_Scripts\UI\NetworkVolumeUIController.cs(67,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\HijackController.cs(307,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\HijackController.cs(319,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\MultiplayerDomainGamesController.cs(121,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\MultiplayerMiniGameControllerBase.cs(544,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\MultiplayerMiniGameControllerBase.cs(572,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\MultiplayerMiniGameControllerBase.cs(1019,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\Racing\GateRaceController.cs(807,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\Tandava\TandavaController.cs(888,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\TandavaSevering\TandavaSeveringController.cs(944,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Arcade\TurnMonitors\NetworkJoustCollisionTurnMonitor.cs(154,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Environment\FloraAndFauna\FaunaNetworkSync.cs(350,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Environment\FloraAndFauna\Swarm\SwarmFauna.cs(386,22): warning CS0108: 'SwarmFauna.StomachVolume(int)' hides inherited member 'Fauna.StomachVolume'. Use the new keyword if hiding was intended.
+
+Assets\_Scripts\Controller\Environment\FloraAndFauna\Swarm\SwarmFauna.cs(401,21): warning CS0108: 'SwarmFauna.IsStarving' hides inherited member 'Fauna.IsStarving'. Use the new keyword if hiding was intended.
+
+Assets\_Scripts\Controller\Environment\FlowField\NetworkCrystalManager.cs(335,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Environment\FlowField\NetworkCrystalManager.cs(356,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Environment\FlowField\NetworkCrystalManager.cs(385,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Environment\FlowField\NetworkCrystalManager.cs(416,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\ImpactEffects\Impactors\NetworkVesselImpactor.cs(146,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\ImpactEffects\Impactors\NetworkVesselImpactor.cs(174,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\ImpactEffects\Impactors\NetworkVesselImpactor.cs(255,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\ImpactEffects\Impactors\NetworkVesselImpactor.cs(322,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ArcadeConfigSyncManager.cs(550,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ArcadeConfigSyncManager.cs(992,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ArcadeConfigSyncManager.cs(1014,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ArcadeConfigSyncManager.cs(1043,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(218,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(239,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(413,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Multiplayer\ClientPlayerVesselInitializer.cs(428,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\R_VesselActionHandler.cs(844,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\R_VesselActionHandler.cs(974,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\R_VesselActionHandler.cs(1013,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\VesselController.cs(506,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\VesselController.cs(516,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Vessel\VesselController.cs(529,20): warning CS0618: 'ServerRpcAttribute.RequireOwnership' is obsolete: 'ServerRpc with RequireOwnership is deprecated. Use [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)] or [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] instead.)]'
+
+Assets\_Scripts\Controller\Voyages\VoyageBeginnerRole.cs(26,22): warning CS0108: 'VoyageBeginnerRole.Press' hides inherited member 'ArkEscortRoleBase.Press(ShipActionSO, bool)'. Use the new keyword if hiding was intended.
+
+Assets\_Scripts\UI\Views\VoyageVotePanel.cs(79,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Views\VoyageVotePanel.cs(81,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Controller\GobyPistolHUDController.cs(167,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Controller\JacksHUDController.cs(151,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Controller\OrcaHUDController.cs(162,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Controller\WrasseHUDController.cs(109,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Views\VoyageRivalPlate.cs(156,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\SquirrelVesselHUDView.cs(324,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\ShrikeHUDView.cs(216,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\StarlingHUDView.cs(500,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\StarlingHUDView.cs(531,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\DolphinVesselHUDView.cs(262,17): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\View\AnglerHUDView.cs(430,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\UI\Modals\ArcadeGameConfigureModal.SwitchbackSeedPicker.cs(153,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\Controller\Arcade\AstroLeague\AstroLeagueBall.cs(1558,56): warning CS0618: 'NetworkObject.IsSceneObject' is obsolete: 'Use InScenePlaced instead'
+
+Assets\_Scripts\Controller\Arcade\Switchback\SwitchbackBlastRun.cs(1372,40): warning CS0219: The variable 'hc' is assigned but its value is never used
+
+Assets\_Scripts\Controller\Managers\PrismBurnSpread.cs(63,18): warning CS8656: Call to non-readonly member 'PrismBurnSpread.Enabled.get' from a 'readonly' member results in an implicit copy of 'this'.
+
+Assets\_Scripts\Controller\Managers\PrismBurnSpread.cs(82,18): warning CS8656: Call to non-readonly member 'PrismBurnSpread.Enabled.get' from a 'readonly' member results in an implicit copy of 'this'.
+
+Assets\_Scripts\Controller\Toys\ArkwayVoyageHud.cs(127,13): warning CS0618: 'TMP_Text.enableWordWrapping' is obsolete: 'The enabledWordWrapping property is now obsolete. Please use the textWrappingMode property instead.'
+
+Assets\_Scripts\Controller\Vessel\RhinoVesselTransformer.cs(56,14): warning CS0414: The field 'RhinoVesselTransformer._barDriven' is assigned but its value is never used
+
+Assets\_Scripts\UI\Elements\Ark\ArkArtifactsPage.cs(176,41): warning CS0414: The field 'ArkArtifactsPage.levelNowTemplate' is assigned but its value is never used
+
+Assets\_Scripts\Controller\ImpactEffects\EffectsSO\Vessel Explosion Effects\VesselElementalDebuffByExplosionEffectSO.cs(63,40): warning CS0414: The field 'VesselElementalDebuffByExplosionEffectSO.debuffDuration' is assigned but its value is never used
+*** Tundra requires additional run (34.75 seconds), 2 items updated, 3165 evaluated
+Starting: C:\Unity\6000.3.17f1\Editor\Data\netcorerun\netcorerun.exe "C:\Unity\6000.3.17f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aEDbg.dag.json" "Library/Bee/1900b0aEDbg-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Users/gradi/source/repos/Cosmic-Shore
+ExitCode: 0 Duration: 3s447ms
+Starting: C:\Unity\6000.3.17f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aEDbg.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/gradi/source/repos/Cosmic-Shore
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Current configuration matches the requested one, skipping
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 1.5907ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll, with 142 defines and 466 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Entities.CodeGen.EntitiesILPostProcessors, Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain, Unity.Netcode.Editor.CodeGen.INetworkMessageILPP, Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP, Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP, Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP, Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Entities.CodeGen.EntitiesILPostProcessors
+  - EILPP : Assembly-CSharp : : 4145ms (~1107ms)
+    - EILPP : Assembly-CSharp : GetAllComponentTypes: 282ms 
+    - EILPP : Assembly-CSharp : ComponentDataPP: 409ms 
+    - EILPP : Assembly-CSharp : StaticTypeRegistryPostProcessor: 286ms 
+    - EILPP : Assembly-CSharp : WriteAssembly: 2061ms 
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll, with 140 defines and 492 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Entities.CodeGen.EntitiesILPostProcessors, Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain, Unity.Netcode.Editor.CodeGen.INetworkMessageILPP, Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP, Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP, Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP, Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Entities.CodeGen.EntitiesILPostProcessors
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain
+  - EILPP : Assembly-CSharp-Editor : : 1511ms (~242ms)
+    - EILPP : Assembly-CSharp-Editor : GetAllComponentTypes: 1ms 
+    - EILPP : Assembly-CSharp-Editor : ComponentDataPP: 241ms 
+    - EILPP : Assembly-CSharp-Editor : StaticTypeRegistryPostProcessor: 74ms 
+    - EILPP : Assembly-CSharp-Editor : WriteAssembly: 953ms 
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.INetworkMessageILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.INetworkMessageILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc - - 200 - application/grpc 11514.4461ms
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc - - 200 - application/grpc 26171.0269ms
+ExitCode: 0 Duration: 27s
+Finished compiling graph: 3178 nodes, 83600 flattened edges (60676 ToBuild, 562 ToUse), maximum node priority 5134
+[1445/3174  0s] WriteText Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.rsp
+[2359/3174  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll (+2 others)
+[3167/3174  7s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll (+2 others)
+[BUSY      12s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp.dll (+pdb)
+[BUSY       9s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+[3168/3174 11s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp-Editor.dll, with 140 defines and 492 references
+
+processors: Unity.Entities.CodeGen.EntitiesILPostProcessors, Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain, Unity.Netcode.Editor.CodeGen.INetworkMessageILPP, Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP, Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP, Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP, Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Entities.CodeGen.EntitiesILPostProcessors
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain
+
+running Unity.Netcode.Editor.CodeGen.INetworkMessageILPP
+
+running Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP
+
+running Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP
+
+running Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP
+
+running Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[3169/3174  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[3170/3174  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[BUSY      25s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp.dll (+pdb)
+[3171/3174 26s] ILPostProcess Library/Bee/artifacts/1900b0aEDbg.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aEDbg.dag/Assembly-CSharp.dll, with 142 defines and 466 references
+
+processors: Unity.Entities.CodeGen.EntitiesILPostProcessors, Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain, Unity.Netcode.Editor.CodeGen.INetworkMessageILPP, Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP, Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP, Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP, Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Entities.CodeGen.EntitiesILPostProcessors
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Multiplayer.Tools.NetStats.CodeGen.AssemblyProcessorMain
+
+running Unity.Netcode.Editor.CodeGen.INetworkMessageILPP
+
+running Unity.Netcode.Editor.CodeGen.INetworkSerializableILPP
+
+running Unity.Netcode.Editor.CodeGen.NetworkBehaviourILPP
+
+running Unity.Netcode.Editor.CodeGen.RuntimeAccessModifiersILPP
+
+running Unity.Pipeline.CodeGen.HotReloadInPlaceILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[3172/3174  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[3173/3174  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+*** Tundra build success (27.71 seconds), 9 items updated, 3174 evaluated
+Total cache size 268344402
+Total cache size after purge 268344402, took 00:00:01.2606660
+Reloading assemblies after forced synchronous recompile.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-3R3R-7XBU-DPUF-F234-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 2475930519505-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Begin MonoManager ReloadAssembly
+[INFO ] [relay] log Domain reload signal received from client editor-32676-1i0arq
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+[Logcat] [WorkThread] 11:52:34.1384 Worker thread exited
+[Logcat] [MainThread]11:52:34.1395 Dispatcher shutting down
+Unloading 1567 unused Assets / (3.8 MB). Loaded Objects now: 40749.
+Memory consumption went from 0.85 GB to 0.85 GB.
+Total: 2834.469700 ms (FindLiveObjects: 1188.968900 ms CreateObjectMapping: 14.504700 ms MarkObjects: 1148.989800 ms  DeleteObjects: 482.004300 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (197.9 KB). Loaded Objects now: 40749.
+Memory consumption went from 0.84 GB to 0.84 GB.
+Total: 67.000000 ms (FindLiveObjects: 2.208400 ms CreateObjectMapping: 1.527000 ms MarkObjects: 63.188800 ms  DeleteObjects: 0.074400 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (356.8 KB). Loaded Objects now: 40749.
+Memory consumption went from 0.84 GB to 0.84 GB.
+Total: 85.350100 ms (FindLiveObjects: 2.481600 ms CreateObjectMapping: 1.728100 ms MarkObjects: 81.086400 ms  DeleteObjects: 0.052500 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 40749.
+Memory consumption went from 0.84 GB to 0.84 GB.
+Total: 48.142800 ms (FindLiveObjects: 2.134200 ms CreateObjectMapping: 1.972800 ms MarkObjects: 43.980000 ms  DeleteObjects: 0.054300 ms)
+
+[INFO ] [relay] log Client disconnected - blocking and caching for recovery
+[WARN ] [relay] connection.lost clientId=null
+[WARN ] [relay] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[INFO ] [relay] log Auto-shutdown timer started due to client disconnection
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+- Loaded All Assemblies, in 44.762 seconds
+Start importing Assets/_Scripts/Editor/ReplayUploads using Guid(b8572aca65534fc6b4ff5c1152a56288) (DefaultImporter) -> (artifact id: 'a2282e3d096a6c0354f51f0df580fdc4') in 0.0813179 seconds
+Refreshing native plugins compatible for Editor in 833.00 ms, found 15 plugins.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Assembly reference Packages/com.unity.cinemachine/Editor/Samples/ExposeHDRPInternals/HDRP-Editor-ref.asmref has no target assembly definition
+Assembly reference Packages/com.unity.entities/Unity.Scenes.Editor/Internals/Properties/Unity.Properties.Internals.asmref has no target assembly definition
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+TypeManager.Initialize took: 469ms
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Refreshing native plugins compatible for Editor in 23.68 ms, found 15 plugins.
+Start HTTP server: port:7801
+Editor is not in automated mode. Modal Pop up might break continuous command workflow. Start the editor with -automated
+0x00007ff983b14e2e (Unity) StackWalker::ShowCallstack
+0x00007ff98534f369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ff98534fbee (Unity) Stacktrace::GetStacktrace
+0x00007ff983ac587f (Unity) DebugStringToFile
+0x00007ff983981b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x000002226ec4eaee (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x000002226ec4e8f3 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x000002226ec4e5ab (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x000002226ec4da2e (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x000002226ec4d6cd (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000002226ec4d4fb (Mono JIT Code) Unity.Pipeline.Editor.EditorPipelineServer:ServerStarted () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineServer.cs:88)
+0x00000225289fd141 (Mono JIT Code) Unity.Pipeline.BasePipelineServer:Start (int) (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Runtime/Common/BasePipelineServer.cs:237)
+0x00000225289fb1e3 (Mono JIT Code) Unity.Pipeline.Editor.PipelineServerStartup:StartServer () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineStartup.cs:164)
+0x00000225289f390b (Mono JIT Code) Unity.Pipeline.Editor.PipelineServerStartup:.cctor () (at ./Library/PackageCache/com.unity.pipeline@24975d51528a/Editor/EditorPipelineStartup.cs:44)
+0x00000225289e11b5 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce3965 (mono-2.0-bdwgc) mono_runtime_class_init_full (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:563)
+0x00007ff9e1c19fb7 (mono-2.0-bdwgc) ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor (at C:/build/output/Unity-Technologies/mono/mono/metadata/icall.c:1292)
+0x00007ff9e1c4cbdc (mono-2.0-bdwgc) ves_icall_System_Runtime_CompilerServices_RuntimeHelpers_RunClassConstructor_raw (at C:/build/output/Unity-Technologies/mono/mono/metadata/icall-def.h:756)
+0x0000022256fcfba2 (Mono JIT Code) (wrapper managed-to-native) System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (intptr)
+0x0000022256fcfa8b (Mono JIT Code) System.Runtime.CompilerServices.RuntimeHelpers:RunClassConstructor (System.RuntimeTypeHandle)
+0x0000022256fea19b (Mono JIT Code) UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+0x00000223d3efbc3b (Mono JIT Code) (wrapper runtime-invoke) <Module>:runtime_invoke_void_object (object,intptr,intptr,intptr)
+0x00007ff9e1da6c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ff9e1ce8984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ff9e1ce8a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ff98434fdd4 (Unity) scripting_method_invoke
+0x00007ff984356c93 (Unity) ScriptingInvocation::Invoke
+0x00007ff984352235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ff984942433 (Unity) Scripting::UnityEditor::EditorAssembliesProxy::ProcessInitializeOnLoadAttributes
+0x00007ff98426d9bf (Unity) MonoManager::SetupLoadedEditorAssemblies
+0x00007ff984264cf3 (Unity) MonoManager::FinalizeReload
+0x00007ff986235cd4 (Unity) ScriptingInitializer::FinalizeReload
+0x00007ff9862c52d6 (Unity) ImportOutOfDateAssets
+0x00007ff9862ce3fa (Unity) RefreshInternalV2
+0x00007ff9862d6f17 (Unity) StopAssetImportingV2Internal
+0x00007ff9862cf51c (Unity) RefreshV2
+0x00007ff986241073 (Unity) AssetDatabase::Refresh
+0x00007ff984b72951 (Unity) Application::AutoRefresh
+0x00007ff9849a4674 (Unity) ContainerPlatform::ContainerWndProc
+0x00007ffa33abef5c (USER32) CallWindowProcW
+0x00007ffa33abe9de (USER32) CallWindowProcW
+0x00007ffa20e1a08a (COMCTL32) DefSubclassProc
+0x00007ffa20e19fc8 (COMCTL32) DefSubclassProc
+0x00007ffa2a7333f3 (AppUINativePlugin) 
+0x00007ffa20e1a08a (COMCTL32) DefSubclassProc
+0x00007ffa20e19e87 (COMCTL32) DSA_Create
+0x00007ffa33abef5c (USER32) CallWindowProcW
+0x00007ffa33abe8cc (USER32) DispatchMessageW
+0x00007ffa33ad10e3 (USER32) SendMessageTimeoutW
+0x00007ffa358d1424 (ntdll) KiUserCallbackDispatcher
+0x00007ffa336c1064 (win32u) NtUserPeekMessage
+0x00007ffa33aba333 (USER32) PeekMessageW
+0x00007ffa33aba293 (USER32) PeekMessageW
+0x00007ff984969b24 (Unity) MainMessageLoop
+0x00007ff984971a12 (Unity) UnityMain
+0x00007ff60a952f2a (Unity) __scrt_common_main_seh
+0x00007ffa33c77374 (KERNEL32) BaseThreadInitThunk
+0x00007ffa3587cc91 (ntdll) RtlUserThreadStart
+
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-3R3R-7XBU-DPUF-F234-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 2475930519505-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Logcat] [WorkThread] 11:53:27.1640 Worker thread started
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-3R3R-7XBU-DPUF-F234-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 2475930519505-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+
