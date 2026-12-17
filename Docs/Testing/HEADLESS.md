@@ -312,6 +312,22 @@ change) ran nowhere; NGO's real serialization and named-message delivery ran now
 the game's own editor code did not run. Those are `Docs/UNITY_VERIFICATION_CHECKLIST.md` work in a real editor with
 two clients.
 
+### 6.1 Rerun on the whole change (2026-12-17)
+
+The integration branch moved after the run above (S5, the recheck's fixes and `bleeding-edge` at `75937fa20f` merged in;
+head `c3a6504f8e`). It was merged into this branch and the full tier run again (2,342 s):
+
+- **EditMode on Amoebius: 7,121 ran, 6,928 passed, 0 regressed, 0 new failing, 0 lost**; 193 fail on the base too.
+  642 of 703 test files compile. The change now adds **81 tests, all passing**: `VirtualBodyWireTests` 15/15,
+  `FaunaStreamWireTests` 15/15, `FaunaStreamAuthorityTests` 10/10, `CellConfigReplicationTests` 17/17,
+  `FloraSlotDataTests` 13/13, `EcologySpeciesCatalogTests` 3/3. `ShapeshifterTests` is 23 of 25, the two failures on
+  the base as well.
+- **Harnesses: 40 green** (the recheck's `ecology_sync_harness` was discovered with no entry by hand), 27 known red,
+  4 with no entry point.
+- **Static gates: 174 ok, 5 failed, 0 introduced by the branch** (the same five as on `bleeding-edge`). Reference
+  compile green.
+- Amoebius engine tests unchanged: 1,994 passed, 9 failed.
+
 ## 7. Still editor-only, and why
 
 - **23 test files use the game's own editor tooling** (`CosmicShore.Editor.*`: the Bug Ledger, the atlas, build
