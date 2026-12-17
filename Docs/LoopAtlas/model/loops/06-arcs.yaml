@@ -50,10 +50,19 @@
       the night crew) arrive by invite and never pass through it, and Mira does not want to fly at all.'
     fill: 'Activation starts where the player arrived: an invite starts in the inviter''s party and the seat it named, and
       the Lesson for that seat (a crew board, a hull) runs there.'
+  - 'on': x
+    q: 'Since 2026-12-15 Froglet Analytics counts every froglet.games visit by where it came from (UTM, ad click id,
+      referrer, in-app browser; scripted visitors set aside) and the atlas shows it as web channels and sources (PR #2929,
+      Tools/Analytics/server/README.md, lens data-website-visits). Activation still starts at first launch, so nothing
+      joins a channel to the door a player then walks through, and the doors cannot be weighed by who each channel brings.'
+    fill: Make the visit the loop's first phase. Carry the visit's channel into the install (a store referrer or a link
+      parameter) and on into first launch, so each door (fly, solve, make, crew) is measured per channel and the first-login
+      guide can open on the door that channel's players pick most.
   src:
   - Docs/ACTIVATION.md
   - Docs/ModePreview/TRAINING_PLAN.md
   - Docs/LoopAtlas/sim/REPORT.md
+  - Tools/Analytics/server/README.md (PR #2929, 2026-12-15)
 - id: arc.unlock
   parent: era
   at: 3

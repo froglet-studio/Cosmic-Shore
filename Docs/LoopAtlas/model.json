@@ -608,7 +608,7 @@
    ],
    "prop": {
     "s": "change",
-    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms with a body of its own (PR #2327, Tools/Build/author_spawn_matrix_roster.py). Let 'play in what you made' include riding one: offer the Jewel Wasp beside a spawned creature, so the matrix becomes the free version of the Wasp's possession kit and the four forms are something a player feels, not only sees."
+    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms (PR #2327). Since 2026-12-13 a Jewel Wasp that stings a dragon or kraken member takes the whole kaiju colony, and a ridden kaiju attacks and boosts for its rider (PR #2906, fauna motion round 2), while Large, Giant and Kaiju colonies now form from shapeshifter swarms by recipe (PR #2908, SHAPESHIFTERS.md section 13). Let 'play in what you made' include riding the biggest thing you made: the matrix offers a shapeshifter cell and the Jewel Wasp together, so a player can watch a swarm converge into a kaiju and then ride it, the free version of the Wasp's possession kit."
    }
   },
   {
@@ -1959,12 +1959,18 @@
      "on": "npx",
      "q": "Activation has one door: first launch, the spotlight, a Lesson that flies a Time verb. Two of the six journeys (Mira, the night crew) arrive by invite and never pass through it, and Mira does not want to fly at all.",
      "fill": "Activation starts where the player arrived: an invite starts in the inviter's party and the seat it named, and the Lesson for that seat (a crew board, a hull) runs there."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-15 Froglet Analytics counts every froglet.games visit by where it came from (UTM, ad click id, referrer, in-app browser; scripted visitors set aside) and the atlas shows it as web channels and sources (PR #2929, Tools/Analytics/server/README.md, lens data-website-visits). Activation still starts at first launch, so nothing joins a channel to the door a player then walks through, and the doors cannot be weighed by who each channel brings.",
+     "fill": "Make the visit the loop's first phase. Carry the visit's channel into the install (a store referrer or a link parameter) and on into first launch, so each door (fly, solve, make, crew) is measured per channel and the first-login guide can open on the door that channel's players pick most."
     }
    ],
    "src": [
     "Docs/ACTIVATION.md",
     "Docs/ModePreview/TRAINING_PLAN.md",
-    "Docs/LoopAtlas/sim/REPORT.md"
+    "Docs/LoopAtlas/sim/REPORT.md",
+    "Tools/Analytics/server/README.md (PR"
    ]
   },
   {
@@ -2883,11 +2889,17 @@
      "on": "x",
      "q": "The labs grew fast on 2026-12-06: the Fauna Lab gained about seventy bodies (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures with four forms each; FAUNA_LAB.md rounds 12 to 14) and the NCA flora labs 43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is still the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by what rule?",
      "fill": "One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick on the lab page. The prey carries the heart and the hunter is after it too, so the step \"Wither or kill it\" becomes a race against the hunter."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?",
+     "fill": "An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before it leaves is the cell's shared hunt."
     }
    ],
    "src": [
     "Docs/ECOSYSTEM.md",
     "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs",
+    "Docs/Studios/SHAPESHIFTERS.md section 13",
     "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
    ]
   },
@@ -2951,12 +2963,18 @@
      "on": "x",
      "q": "The step \"Spawns and fauna shift with the phase\" names no shift a pilot can see. Round 14's twenty predator and prey pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round 14), wired to nothing in the game or the lab.",
      "fill": "Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt, so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel's path and the Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and their reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.",
+     "fill": "Seat the two reacting flocks in Mass-Space cells and let the phase set how hard they react (agility and burst reach rising from Calm to Frenzy), so a pilot reads the cell's mood from how the flocks scatter before any hunter arrives."
     }
    ],
    "src": [
     "Assets/_Scripts/Data/Enums/CellPhase.cs",
     "Assets/_Scripts/Controller/Environment/Cell.cs",
-    "Docs/Studios/FAUNA_LAB.md round 14"
+    "Docs/Studios/FAUNA_LAB.md round 14",
+    "Docs/MURMURATION_FAUNA.md"
    ]
   },
   {
@@ -11524,10 +11542,11 @@
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py."
+    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py. Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies, and the Swift has no Time, Mass or Space anatomy of its own."
    },
    "src": [
-    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14",
+    "Docs/MURMURATION_FAUNA.md (PRs"
    ]
   },
   {
@@ -11684,6 +11703,48 @@
    },
    "src": [
     "atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders"
+   ]
+  },
+  {
+   "id": "restore-a-species",
+   "name": "Restore a species with the fixing artifact",
+   "area": "game",
+   "is": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count."
+   },
+   "src": [
+    "Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)"
+   ]
+  },
+  {
+   "id": "urchin-ghost-ai",
+   "name": "Urchin AI reads the path light's ghost",
+   "area": "ai",
+   "is": "The Urchin AI plans its rail choices from the same ghost ride that lights the player's path.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-14 the Urchin runs its own ride forward as a ghost each frame (rail, half-pipe and volume, up to 100 prisms or the scape's edge) to light the faces it will cross (d164b0703, GunVesselTransformer.PathLight.cs, TrailFollower.StepGhost). The Urchin AI still decides ride, launch or slip from a separate geometric scan of the rail (UrchinRailAssessment.Decide over UrchinRailScan), so the AI and the player see two different futures, and the roll-to-prismscape change (885ab00e3) reaches only the ghost. Feed the ghost's path (prisms crossed, where it leaves the scape, the helix a held stick carves) into UrchinRailAssessment, so the AI flies only with what the vessel shows, as Garrett asked on 2026-12-11, and one tested predictor serves both."
+   },
+   "src": [
+    "d164b0703, 885ab00e3 (2026-12-14); Assets/_Scripts/Controller/AI/Urchin/UrchinRailAssessment.cs"
+   ]
+  },
+  {
+   "id": "ai-look-lens",
+   "name": "AI-look score as an atlas lens",
+   "area": "tooling",
+   "is": "Colour every screen card on the atlas by its AI-look score, and keep the atlas's own score.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-15 the AI-look audit scores a screen out of 100 for how generated and unedited it reads, area by area, with each finding and its fix (PR #2930, Docs/UI/AI_LOOK_AUDIT.md, hub https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi). Its results live only on the hub. Snapshot the audit's per-page scores into the atlas so menu, HUD, Frogma and website cards carry the score and their top finding, a lens colours them by it, and the atlas's own pages are audited too, so a redesign shows its score change and what is left."
+   },
+   "src": [
+    "Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)"
    ]
   }
  ],

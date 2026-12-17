@@ -71,9 +71,15 @@ items:
     note: 'The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40
       predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the
       three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks:
-      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.'
+      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.
+      Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass
+      Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant
+      Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them
+      (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies,
+      and the Swift has no Time, Mass or Space anatomy of its own.'
   src:
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
+  - Docs/MURMURATION_FAUNA.md (PRs
 - id: a-blind-spots-these-should-all-be-instrume-8zs6
   name: 'Blind spots: These should all be instrumented'
   area: app
@@ -251,3 +257,57 @@ items:
       a done decision named after the presser) instead of leaving the steward unable to close it.'
   src:
   - atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders
+- id: restore-a-species
+  name: Restore a species with the fixing artifact
+  area: game
+  is: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing
+    artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter
+    for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6,
+    which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form,
+    fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one lost species,
+    counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6,
+    Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour
+    now guarantees visits every body of a count.'
+  in: x
+  prop:
+    s: add
+    note: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one
+      fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting
+      shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md
+      section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count
+      and form, fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one
+      lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer
+      (section 6, Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift,
+      which the tour now guarantees visits every body of a count.'
+  src:
+  - 'Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)'
+- id: urchin-ghost-ai
+  name: Urchin AI reads the path light's ghost
+  area: ai
+  is: The Urchin AI plans its rail choices from the same ghost ride that lights the player's path.
+  in: x
+  prop:
+    s: add
+    note: Since 2026-12-14 the Urchin runs its own ride forward as a ghost each frame (rail, half-pipe and volume, up to
+      100 prisms or the scape's edge) to light the faces it will cross (d164b0703, GunVesselTransformer.PathLight.cs, TrailFollower.StepGhost).
+      The Urchin AI still decides ride, launch or slip from a separate geometric scan of the rail (UrchinRailAssessment.Decide
+      over UrchinRailScan), so the AI and the player see two different futures, and the roll-to-prismscape change (885ab00e3)
+      reaches only the ghost. Feed the ghost's path (prisms crossed, where it leaves the scape, the helix a held stick carves)
+      into UrchinRailAssessment, so the AI flies only with what the vessel shows, as Garrett asked on 2026-12-11, and one
+      tested predictor serves both.
+  src:
+  - d164b0703, 885ab00e3 (2026-12-14); Assets/_Scripts/Controller/AI/Urchin/UrchinRailAssessment.cs
+- id: ai-look-lens
+  name: AI-look score as an atlas lens
+  area: tooling
+  is: Colour every screen card on the atlas by its AI-look score, and keep the atlas's own score.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-15 the AI-look audit scores a screen out of 100 for how generated and unedited it reads, area by
+      area, with each finding and its fix (PR #2930, Docs/UI/AI_LOOK_AUDIT.md, hub https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi).
+      Its results live only on the hub. Snapshot the audit''s per-page scores into the atlas so menu, HUD, Frogma and website
+      cards carry the score and their top finding, a lens colours them by it, and the atlas''s own pages are audited too,
+      so a redesign shows its score change and what is left.'
+  src:
+  - 'Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)'
