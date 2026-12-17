@@ -172,6 +172,15 @@ namespace CosmicShore.Tests
         {
             Assert.AreEqual(6, FaunaReproductionRules.WaveSpawnCount(999, 6, 0));
         }
+
+        [Test]
+        public void FrenzyCap_HoldsAtTheSeedFloor()
+        {
+            Assert.AreEqual(4, FaunaReproductionRules.FrenzyCap(24, 4));
+            Assert.AreEqual(4, FaunaReproductionRules.FrenzyCap(0, 4), "uncapped species are held at the floor too");
+            Assert.AreEqual(3, FaunaReproductionRules.FrenzyCap(3, 4), "never above the authored cap");
+            Assert.AreEqual(1, FaunaReproductionRules.FrenzyCap(0, 0), "a Frenzy cell always keeps a grazer");
+        }
     }
 }
 #endif
