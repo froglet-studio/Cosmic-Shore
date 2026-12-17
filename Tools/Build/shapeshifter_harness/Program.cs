@@ -242,6 +242,8 @@ public static class Program
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
         Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
+        TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
+                  Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
@@ -296,6 +298,65 @@ public static class Program
         double us = 1e6 * timer.Elapsed.TotalSeconds / (40.0 * sw.Count);
         Bar("B21 the mimic murmuration is the lab's", mErr < 1e-4f && probeWorst < 1e-4f && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f,
             $"scale {sw.M:0.0000} (off {mErr:0.000000}); samples off {probeWorst:0.000000}; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; {us:0.0} us a member-step");
+    }
+
+    // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench
+    // (turn_field/field_ref.py: feats.py zfeat and the networks in numpy): two trajectories fed sample by sample into
+    // the history; z at four frames each; both fields' A, phi at six feature rows and the offsets they make.
+    static void TurnField(string bankPath, string refPath)
+    {
+        var fields = FaunaTurnField.Parse(File.ReadAllBytes(bankPath));
+        using var doc = JsonDocument.Parse(File.ReadAllText(refPath));
+        var r = doc.RootElement;
+        float zWorst = 0f, aWorst = 0f, phiWorst = 0f, offWorst = 0f; int frames = 0;
+        var zs = new System.Collections.Generic.List<float[]>();
+        foreach (var tr in r.GetProperty("trajectories").EnumerateArray())
+        {
+            var h = new FaunaTurnField.History(1024);
+            var X = tr.GetProperty("X"); var R = tr.GetProperty("R"); var want = tr.GetProperty("frames"); var Z = tr.GetProperty("Z");
+            var rot = new float[9]; var z = new float[FaunaTurnField.ZDim]; int next = 0;
+            for (int t = 0; t < X.GetArrayLength() && next < want.GetArrayLength(); t++)
+            {
+                for (int i = 0; i < 9; i++) rot[i] = (float)R[t][i].GetDouble();
+                h.Push((float)X[t][0].GetDouble(), (float)X[t][1].GetDouble(), (float)X[t][2].GetDouble(), rot);
+                if (t != want[next].GetInt32()) continue;
+                h.Compute(1f, z);
+                for (int i = 0; i < z.Length; i++) zWorst = MathF.Max(zWorst, MathF.Abs(z[i] - (float)Z[next][i].GetDouble()));
+                zs.Add((float[])z.Clone());
+                next++; frames++;
+            }
+        }
+        var feats = r.GetProperty("features");
+        var feat = new float[6];
+        foreach (var fr in r.GetProperty("fields").EnumerateArray())
+        {
+            string name = fr.GetProperty("name").GetString();
+            FaunaTurnField.Field f = null;
+            foreach (var c in fields) if (c.Name == name) f = c;
+            if (f == null) { Bar("B24 the learned turn field is the bench's", false, $"no field named {name} in the bank"); return; }
+            var phi = new float[feats.GetArrayLength() * f.M];
+            for (int v = 0; v < feats.GetArrayLength(); v++)
+            {
+                for (int i = 0; i < 6; i++) feat[i] = (float)feats[v][i].GetDouble();
+                f.Phi(feat, phi, v * f.M);
+                for (int k = 0; k < f.M; k++) phiWorst = MathF.Max(phiWorst, MathF.Abs(phi[v * f.M + k] - (float)fr.GetProperty("phi")[v][k].GetDouble()));
+            }
+            var a = new float[6 * f.M]; int row = 0;
+            foreach (var rr in fr.GetProperty("rows").EnumerateArray())
+            {
+                var z = (float[])zs[row++].Clone();
+                f.Weights(z, a);
+                for (int i = 0; i < a.Length; i++) aWorst = MathF.Max(aWorst, MathF.Abs(a[i] - (float)rr.GetProperty("A")[i].GetDouble()));
+                for (int v = 0; v < feats.GetArrayLength(); v++)
+                {
+                    f.Offset(a, phi, v * f.M, (float)feats[v][0].GetDouble(), (float)feats[v][1].GetDouble(), (float)feats[v][2].GetDouble(), out float ox, out float oy, out float oz);
+                    var want = rr.GetProperty("offsets")[v];
+                    offWorst = MathF.Max(offWorst, MathF.Max(MathF.Abs(ox - (float)want[0].GetDouble()), MathF.Max(MathF.Abs(oy - (float)want[1].GetDouble()), MathF.Abs(oz - (float)want[2].GetDouble()))));
+                }
+            }
+        }
+        Bar("B24 the learned turn field is the bench's", frames > 0 && zWorst < 2e-4f && aWorst < 2e-4f && phiWorst < 2e-4f && offWorst < 2e-4f,
+            $"{fields.Length} fields, {frames} frames; worst z {zWorst:0.000000}, A {aWorst:0.000000}, phi {phiWorst:0.000000}, offset {offWorst:0.000000} body lengths");
     }
 
     // B23. The ecology's controller (ShapeshifterEcology, as it ships) against the lab's eco.js (the tuned controller,

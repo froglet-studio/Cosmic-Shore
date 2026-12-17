@@ -20,7 +20,7 @@ OUT="${TMPDIR:-/tmp}/shapeshifter_harness"
 mkdir -p "$OUT"
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 SS="$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter"
-CORES=("$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs" "$SS/ShapeshifterRecipes.cs" "$SS/ShapeshifterRagdoll.cs" "$SS/ShapeshifterMurmuration.cs" "$SS/ShapeshifterEcology.cs")
+CORES=("$ROOT/Assets/_Scripts/Controller/Environment/FloraAndFauna/FaunaTurnField.cs" "$SS/ShapeshifterLibrary.cs" "$SS/ShapeshifterGenome.cs" "$SS/ShapeshifterColonyPose.cs" "$SS/ShapeshifterOrbit.cs" "$SS/ShapeshifterSchool.cs" "$SS/ShapeshifterKin.cs" "$SS/ShapeshifterSerpent.cs" "$SS/ShapeshifterTour.cs" "$SS/ShapeshifterRecipes.cs" "$SS/ShapeshifterRagdoll.cs" "$SS/ShapeshifterMurmuration.cs" "$SS/ShapeshifterEcology.cs")
 # Unity compiles these against netstandard2.1, which is narrower than net8.0: fail the way Unity would, first.
 "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig "-r:$NSREF" -target:library -out:"$OUT/unityprofile.dll" \
   "${CORES[@]}" || { echo "FAIL: the shapeshifter cores do not compile against netstandard2.1 (Unity's API profile)" >&2; exit 1; }
