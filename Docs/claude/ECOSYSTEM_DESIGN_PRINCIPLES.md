@@ -412,6 +412,12 @@ trio, and the traps).
   `Microscene` conveyor, the Spawn Matrix toy) and a cap one producer skips is two ceilings for
   one number. Reproduction is production, so it freezes with planting at Frenzy; a lowered cap stops
   producing and never culls.
+  **The ecology always brings a Frenzy down (Garrett, 2026-12-17).** Fauna production obeys the same
+  freeze: in a Frenzy a species' cap drops to its seed floor (`Cell.ResolveFaunaCap` →
+  `FaunaReproductionRules.FrenzyCap`), so births and waves only replace grazers and what they eat
+  leaves the cell (before this, creatures turned their meals into offspring bodies and a Frenzy cell
+  could hold its mass forever). Squads only speed the fall up or slow it down; in a Frenzy their
+  vessels lay no trail, steals destroy and friendly fire hits prisms (`FrenzyVesselRules`).
   **A CELL MAY ALSO SAY HOW BIG ITS PRISMS ARE** — `SpawnProfileSO.FloraPrismScale`, the third
   flora scalar beside `FloraPopulationScale` (how many plants) and `FloraPlantBudgetScale` (how big
   each plant gets). It exists because a species asset is SHARED (Rampage's five flora configs serve

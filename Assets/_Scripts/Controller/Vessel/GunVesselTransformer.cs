@@ -1318,7 +1318,9 @@ namespace CosmicShore.Gameplay
             }
             else
             {
-                prism.Steal(VesselStatus.PlayerName, VesselStatus.Domain);
+                // In a Frenzy cell the steal destroys the prism instead (FrenzyVesselRules).
+                FrenzyVesselRules.StealOrDestroy(prism, VesselStatus.PlayerName, VesselStatus.Domain,
+                                                 VesselStatus.Course * VesselStatus.Speed);
             }
         }
 

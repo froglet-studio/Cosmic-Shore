@@ -65,6 +65,16 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A Frenzy changes the vessels inside it: no trail, steals destroy, friendly fire on (`claude/project-thread-l245ht`, 2026-12-17, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] Push a cell into Frenzy (Freestyle or a voyage world): every vessel inside stops laying trail (the Brittle Star's pentagon too; TrailDiagnostics shows FRENZY HOLD) and starts again within a quarter second of the Frenzy lifting.
+- [ ] In the Frenzy, a Squirrel's skim steal, a Gun's steal, a Thresher crush, Starling bites and Mass-5 plasma burns DESTROY the prism instead of taking it; outside a Frenzy they steal as before.
+- [ ] In the Frenzy, Sparrow rounds, Sky Bursts (even with Charge 5), skimmer blades with "opposing domain only" (the upgraded Dolphin) and blasts destroy the pilot's OWN domain's prisms; allied hulls are still never hit by allied blasts.
+- [ ] Cell `Frenzy: what it changes for vessels` set to None brings back the old behaviour in that cell.
+- [ ] Multiplayer: host and guest agree on which prisms were destroyed rather than stolen (the phase is the replicated one).
+- [ ] Ecology: leave a Frenzy cell with no ship inside: its fauna stop breeding past their seed floor, keep eating, and the cell leaves Frenzy on its own (edit-mode test `FaunaReproductionRulesTests.FrenzyCap_HoldsAtTheSeedFloor`).
+
+
 ### 🔴 Shapeshifters: 24 Large, Giant and Kaiju forms; swarms converge then merge by subset; colonies grow, split, bud and leave; omni hearts (`claude/multi-element-large-forms`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), SOLVER HELD BY HARNESS BARS B18-B19, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** 17 new colonies (Big nautilus, sailfish, lionfish, mantis shrimp, horseshoe crab, seadragon; Giant

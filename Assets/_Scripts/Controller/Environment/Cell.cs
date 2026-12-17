@@ -1926,9 +1926,19 @@ namespace CosmicShore.Gameplay
         /// This cell's live cap for a species: <see cref="FaunaConfigurationSO.MaxLivePopulation"/>
         /// through <see cref="ResolveFaunaPopulation"/>. 0 stays 0 (uncapped).
         /// </summary>
-        public int ResolveFaunaCap(FaunaConfigurationSO config) =>
-            config ? ScaleTuned(ResolveFaunaPopulation(config.MaxLivePopulation),
-                RuntimeFaunaCapScale * (RuntimeFaunaTuning?.CapScale(SpeciesOf(config)) ?? 1f)) : 0;
+        /// <para>In a <b>Frenzy</b> the cap drops to the species' seed floor (<see cref="FaunaReproductionRules.FrenzyCap"/>):
+        /// births and spawner waves only replace grazers, so what they eat leaves the cell and the Frenzy always comes
+        /// down (Garrett, 2026-12-17). Every producer asks here or through <see cref="IsFaunaAtCap"/>, so one rule holds
+        /// for every cell.</para>
+        public int ResolveFaunaCap(FaunaConfigurationSO config)
+        {
+            if (!config) return 0;
+            int cap = ScaleTuned(ResolveFaunaPopulation(config.MaxLivePopulation),
+                RuntimeFaunaCapScale * (RuntimeFaunaTuning?.CapScale(SpeciesOf(config)) ?? 1f));
+            if (phase != CellPhase.Frenzy) return cap;
+            int floor = ResolveFaunaFloor(config, Mathf.Max(config.InitialSpawnCount, config.PopulationSize));
+            return FaunaReproductionRules.FrenzyCap(cap, floor);
+        }
 
         /// <summary>
         /// This cell's seed FLOOR for a species (<c>PopulationSize</c> / <c>InitialSpawnCount</c>, as the spawner names
