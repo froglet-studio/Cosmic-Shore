@@ -162,6 +162,41 @@ namespace CosmicShore.Tests
             Assert.IsFalse(MultiplayerAutoTarget.Matches(MultiplayerAutoTargetKind.RendezvousFile, "rv.json", "rv.json", "rv.json"),
                 "a file is resolved to a player id before matching");
         }
+
+        [Test]
+        public void Play_NeedsALaunchMode_AndIsOffByDefault()
+        {
+            var plain = MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoHost", "r.json", "-csMpLaunch", "SkimRace" });
+            Assert.IsFalse(plain.PlayToEnd, "a launch without -csMpPlay is the short start-and-return run");
+            Assert.IsEmpty(plain.Errors);
+
+            var play = MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoHost", "r.json", "-csMpLaunch", "SkimRace", "-csMpPlay" });
+            Assert.IsTrue(play.PlayToEnd);
+            Assert.AreEqual("SkimRace", play.LaunchMode);
+            Assert.IsEmpty(play.Errors);
+
+            var noGame = MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoHost", "r.json", "-csMpPlay" });
+            Assert.IsNotEmpty(noGame.Errors, "-csMpPlay with nothing to launch is refused, not ignored");
+        }
+
+        [Test]
+        public void Domain_IsATeamByName_NeverBlueOrANumber()
+        {
+            var ruby = MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoJoin", "r.json", "-csMpDomain", "ruby" });
+            Assert.IsTrue(ruby.HasDomain);
+            Assert.AreEqual(CosmicShore.Data.Domains.Ruby, ruby.Domain);
+            Assert.IsEmpty(ruby.Errors);
+
+            Assert.IsFalse(MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoJoin", "r.json" }).HasDomain,
+                "no argument: the player keeps the team it has");
+
+            foreach (string bad in new[] { "Blue", "3", "Teal" })
+            {
+                var a = MultiplayerAutoArgs.Parse(new[] { "game.exe", "-csMpProfile", "p1", "-csMpAutoJoin", "r.json", "-csMpDomain", bad });
+                Assert.IsFalse(a.HasDomain, bad);
+                Assert.IsNotEmpty(a.Errors, $"'{bad}' is not a team a player may pick");
+            }
+        }
     }
 }
 #endif

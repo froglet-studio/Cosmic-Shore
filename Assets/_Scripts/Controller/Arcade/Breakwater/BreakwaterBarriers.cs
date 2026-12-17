@@ -54,7 +54,7 @@ namespace CosmicShore.Gameplay
 
     /// <summary>
     /// Breakwater's barriers (BREAKWATER.md "The barriers", Yash 2026-11-25: "pass by obstacles, shoot and make passage
-    /// if can't pass"): what stands ACROSS the racing line on the legs the garden ruins leave bare, at I4 only. Three
+    /// if can't pass"): what stands ACROSS the racing line on the legs the garden ruins leave bare: every kind at I4, and since 2026-12-01 curtains at I2 and the kinds that stand still at I3 (<see cref="KindsOnRung"/>). Three
     /// kinds take turns round the circuit:
     /// a <b>curtain</b> (one thin wall of plates right across the lane: shoot a hole, ram it or fly round),
     /// a <b>minefield</b> (danger prisms round the line with the thread down the middle left open, as a station's eye
@@ -156,19 +156,40 @@ namespace CosmicShore.Gameplay
         /// <summary>Has a broken prism waited long enough since the field passed?</summary>
         public static bool Regrows(float secondsSinceTheFieldPassed) => secondsSinceTheFieldPassed >= RegrowSeconds;
 
-        /// <summary>Barriers stand on the hardest rung only, as the ruins do.</summary>
-        public static bool OnRung(int intensity) => intensity >= 4;
+        /// <summary>Barriers stand from I2 up, a few more kinds a rung (2026-12-01; they were I4 only, so I3 to I4
+        /// went from none to seven of six kinds). I1 keeps open water: its stations are the lesson.</summary>
+        public static bool OnRung(int intensity) => intensity >= 2;
 
-        /// <summary>The kind of the <paramref name="ordinal"/>th barrier leg round the circuit.</summary>
+        /// <summary>How many of the kinds a rung uses, counted from <see cref="Curtain"/> in the order the constants
+        /// are numbered: I2 the curtain alone (shoot a hole, ram it or fly round), I3 the three that stand still
+        /// (curtain, minefield, lock), I4 all six (the movers and the flak battery too). 0 below I2.</summary>
+        public static int KindsOnRung(int intensity) => intensity >= 4 ? KindCount : intensity == 3 ? 3 : intensity == 2 ? 1 : 0;
+
+        /// <summary>Does <paramref name="leg"/> of the circuit carry a barrier on this rung? Only ever a leg the ruins
+        /// leave bare (<see cref="BreakwaterRuins.OnBareLeg"/>, the odd ones). I3 and I4 use every one of them; I2
+        /// every second one (legs 1, 5, 9, 13), so three open legs lie between one curtain and the next.</summary>
+        public static bool OnBarrierLeg(int leg, int intensity) =>
+            OnRung(intensity) && BreakwaterRuins.OnBareLeg(leg) && (intensity >= 3 || ((leg >> 1) & 1) == 0);
+
+        /// <summary>The kind of the <paramref name="ordinal"/>th barrier leg round the circuit on the hardest rung.</summary>
         public static int KindOf(int ordinal) => ((ordinal % KindCount) + KindCount) % KindCount;
+
+        /// <summary>The kind of the <paramref name="ordinal"/>th barrier leg round the circuit on
+        /// <paramref name="intensity"/>: the rung's kinds in turn (<see cref="KindsOnRung"/>).</summary>
+        public static int KindOf(int ordinal, int intensity)
+        {
+            int kinds = Mathf.Max(1, KindsOnRung(intensity));
+            return ((ordinal % kinds) + kinds) % kinds;
+        }
 
         /// <summary>
         /// Every barrier prism of <paramref name="course"/> on this rung into <paramref name="parts"/>.
         /// <paramref name="lap"/> receives the circuit (the course without its first <paramref name="leadIn"/> gates);
-        /// a part's <c>Leg</c> indexes it. The lists are cleared first. A barrier stands on each leg the ruins leave
-        /// bare (<see cref="BreakwaterRuins.OnBareLeg"/>) that is long enough; a prism that would come into a
+        /// a part's <c>Leg</c> indexes it. The lists are cleared first. A barrier stands on each of the rung's
+        /// barrier legs (<see cref="OnBarrierLeg"/>) that is long enough; a prism that would come into a
         /// station's reach, another leg's lane or the way in from the pads is left out, and a barrier that loses more
-        /// than half its prisms that way is left out whole.
+        /// than half its prisms that way is left out whole, and so is a curtain or a lock that lost the plates on
+        /// the line itself.
         /// </summary>
         public static void Lay(IReadOnlyList<RaceGate> course, int leadIn, int intensity, IReadOnlyList<Vector3> pads,
                                List<RaceGate> lap, List<BreakwaterBarrierPart> parts,
@@ -188,11 +209,11 @@ namespace CosmicShore.Gameplay
             int ordinal = 0;
             for (int leg = 0; leg < lap.Count; leg++)
             {
-                if (!BreakwaterRuins.OnBareLeg(leg)) continue;
+                if (!OnBarrierLeg(leg, intensity)) continue;
                 var a = lap[leg];
                 var b = lap[(leg + 1) % lap.Count];
                 if ((b.Position - a.Position).magnitude < settings.MinLegLength) continue;
-                int kind = KindOf(ordinal++);
+                int kind = KindOf(ordinal++, intensity);
 
                 if (Moves(kind))
                 {
@@ -217,9 +238,20 @@ namespace CosmicShore.Gameplay
                 int first = parts.Count;
                 for (int i = 0; i < offered.Count; i++)
                     if (Stands(offered[i], course, leadIn, pads, lap, settings)) parts.Add(offered[i]);
-                if (parts.Count - first < offered.Count * MinStandingShare)
+                if (parts.Count - first < offered.Count * MinStandingShare
+                    || ((kind == Curtain || kind == Lock) && !CrossesTheLine(parts, first, a, b)))
                     parts.RemoveRange(first, parts.Count - first);
             }
+        }
+
+        // A wall is a wall only while it is across the flown line. Where the clearances cut its middle away (the
+        // closing leg beside the way in, on the wider dishes of I2 and I3), what is left is a ring round an open
+        // line, so it is not laid.
+        static bool CrossesTheLine(List<BreakwaterBarrierPart> parts, int first, in RaceGate a, in RaceGate b)
+        {
+            for (int i = first; i < parts.Count; i++)
+                if (LegDistance(a, b, parts[i].Position) < 0.5f * PlatePitch) return true;
+            return false;
         }
 
         /// <summary>Every prism of one barrier of <paramref name="kind"/> at the middle of the leg from

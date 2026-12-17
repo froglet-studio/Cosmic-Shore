@@ -38,6 +38,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public string qualityLevel;
         /// <summary>Burst compilation switched on. Off makes every Burst job ~20× slower.</summary>
         public bool burstEnabled;
+        /// <summary>What the tester said the run was for (the Play-time picker; empty when nobody was asked).</summary>
+        public string testPurpose;
         /// <summary>The job system's own Burst switch (<c>JobsUtility.JobCompilerEnabled</c>). Off runs every
         /// job as managed code even with Burst enabled.</summary>
         public bool jobCompilerEnabled;
@@ -47,6 +49,34 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public bool profilerRecording;
         /// <summary>The application had focus. An unfocused Editor throttles its own frame rate.</summary>
         public bool focused;
+        /// <summary>
+        /// The local pilot's vessel class (Squirrel, Meerkat, ...), empty when nobody flies. The same lava lamp is
+        /// 118 fps with the Squirrel and 83 with the Meerkat (Caleb, 2026-12-03), so a record is only comparable
+        /// with one of the same vessel (<c>perf_hunt.py trend</c> keys on it).
+        /// </summary>
+        public string vessel;
+        /// <summary>The commit the run measured: the checkout's short sha in the Editor, the build stamp's in a player.</summary>
+        public string commit;
+
+        static string s_editorCommit;
+
+        // Once per play session: git is asked once, not at the end of every record.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCommit() => s_editorCommit = null;
+
+        static string Commit()
+        {
+            if (!Application.isEditor) return CosmicShore.Core.BuildStamp.ShortCommit(CosmicShore.Core.BuildStamp.Current.commit);
+            return s_editorCommit ??= BenchmarkReport.TryRunGit("rev-parse --short HEAD") ?? "";
+        }
+
+        static string LocalVessel()
+        {
+            var t = CosmicShore.Utility.VesselVisionShading.LocalVessel;
+            if (!t) return "";
+            var status = t.GetComponentInParent<CosmicShore.Gameplay.IVesselStatus>() ?? t.GetComponentInChildren<CosmicShore.Gameplay.IVesselStatus>();
+            return status != null ? status.VesselType.ToString() : t.root.name;
+        }
 
         public static RunEnvironment Capture()
         {
@@ -65,6 +95,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 scriptingBackend = "Mono",
 #endif
                 platform = Application.platform.ToString(),
+                testPurpose = CosmicShore.Utility.TestPurposeRun.Current,
                 unityVersion = Application.unityVersion,
                 appVersion = Application.version,
                 gpu = SystemInfo.graphicsDeviceName,
@@ -80,6 +111,9 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 profilerRecording = UnityEngine.Profiling.Profiler.enabled,
                 focused = Application.isFocused,
             };
+            // A record must never fail on its labels: an unreadable vessel or commit is left empty.
+            try { env.vessel = LocalVessel(); } catch (Exception) { env.vessel = ""; }
+            try { env.commit = Commit(); } catch (Exception) { env.commit = ""; }
 
             int level = QualitySettings.GetQualityLevel();
             var names = QualitySettings.names;
@@ -93,7 +127,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             $"{resolution} {fullScreenMode} · quality {qualityLevel} · Burst {(burstEnabled ? "on" : "OFF")}" +
             $"{(jobCompilerEnabled ? "" : " (job compiler OFF)")}{(debuggerAttached ? " · DEBUGGER ATTACHED" : "")} · " +
             $"Profiler {(profilerRecording ? "RECORDING" : "off")} · {(focused ? "focused" : "NOT FOCUSED")} · " +
-            $"{gpu} ({graphicsApi}) · {cpu} ×{cpuCores} · {systemMemoryMB} MB";
+            $"{gpu} ({graphicsApi}) · {cpu} ×{cpuCores} · {systemMemoryMB} MB" +
+            $"{(string.IsNullOrEmpty(vessel) ? "" : " · vessel " + vessel)}{(string.IsNullOrEmpty(commit) ? "" : " · commit " + commit)}";
     }
 }
 #endif

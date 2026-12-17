@@ -6,7 +6,7 @@ verbs:
     ability: Boost Tank
     does: The helm boosts while the tank lasts, and the tank refills on its own.
     trigger: Helm seat - hold
-    scales: More Time refills the tank faster and makes the boost faster.
+    scales: More Time refills the tank faster, makes the boost faster, and makes the missiles fly faster and turn sharper.
     source: Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md
     arch: seat
     t: [4, 20]
@@ -15,7 +15,7 @@ verbs:
     does: Each gunner launches missiles from its own magazine and steers them by hand; a missile collects crystals it flies
       through. An omni crystal gives every gunner one more missile.
     trigger: Gunner seats - tap to launch, then steer
-    scales: More Charge makes the missiles fly faster and turn sharper.
+    scales: More Charge widens the missile and bomb blasts.
     source: Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md
     arch: seat
     t: [4, 20]
@@ -33,7 +33,7 @@ verbs:
     does: A missile bursts on contact, after five seconds, or when its gunner taps again, wrecking rival prisms nearby and
       taking petals from rival hulls; the bomb gunner's bomb bursts the same way.
     trigger: On contact, on its fuse, or tap again
-    scales: More Space widens the missile and bomb blasts and the hull's skim reach.
+    scales: More Space widens the hull's skim reach.
     source: Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md
     arch: passive
     t: [2, 15]

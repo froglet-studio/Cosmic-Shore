@@ -85,6 +85,10 @@ namespace CosmicShore.UI
         string allUnlockedText = "Every intensity unlocked";
         [SerializeField, Tooltip("The meter caption; {level} and {max} are filled in.")]
         string meterTemplate = "Intensity {level} of {max}";
+        [SerializeField, Tooltip("The quest strip while the quest system is locked (ScreenSwitcher's Quests (locked)). " +
+                                 "Empty shows nothing.")]
+        string questLockedText = "Locked \u00b7 Coming soon";
+        MenuAvailabilityView _questAvailability;
         float _nextRefresh;
         string _lastCountdown;
 
@@ -93,6 +97,7 @@ namespace CosmicShore.UI
             if (!screenSwitcher) screenSwitcher = FindFirstObjectByType<ScreenSwitcher>(FindObjectsInactive.Include);
             if (weeklyButton) weeklyButton.onClick.AddListener(OpenWeekly);
             if (questButton) questButton.onClick.AddListener(OpenQuest);
+            ApplyQuestLock();
             Refresh();
         }
 
@@ -122,7 +127,24 @@ namespace CosmicShore.UI
 
         void OpenQuest()
         {
+            // A locked card refuses through the shell's one locked look (sting, shake, toast) and opens nothing.
+            if (_questAvailability && !_questAvailability.TryPress()) return;
             if (screenSwitcher) screenSwitcher.OnClickQuests();
+        }
+
+        bool QuestsLocked => screenSwitcher && screenSwitcher.QuestsLocked;
+
+        /// <summary>
+        /// While the quest system is shut (Shombith, 2026-11-29) the quest card reads Locked: dimmed, folded to its
+        /// strip, and a press refuses with ScreenSwitcher's message instead of opening the Quests window.
+        /// </summary>
+        void ApplyQuestLock()
+        {
+            if (!questButton || !QuestsLocked) return;
+            _questAvailability = MenuAvailabilityView.Ensure(questButton.gameObject);
+            _questAvailability.SetLockedMessage(screenSwitcher.QuestsLockedMessage);
+            _questAvailability.SetAvailability(MenuAvailability.Locked);
+            if (questButton.TryGetComponent(out HomeDockCard dock)) dock.Locked = true;
         }
 
         // ── The Tide ───────────────────────────────────────────────────────
@@ -185,6 +207,15 @@ namespace CosmicShore.UI
 
         void DrawQuest()
         {
+            if (QuestsLocked)
+            {
+                if (questGroup) KitVisibility.SetShown(questGroup, true);
+                Set(questSummaryText, questLockedText ?? string.Empty);
+                Set(questNextText, string.Empty);
+                Set(questMeterText, string.Empty);
+                return;
+            }
+
             var service = GameModeProgressionService.Instance;
             var list = service ? service.QuestList : null;
             int index = service && service.IsInitialized ? QuestFrontier.FrontierIndex(list, service) : -1;

@@ -752,8 +752,31 @@ namespace CosmicShore.Gameplay
 
         void StampCondense()
         {
-            StampDeathFade(PrismClock.Now, DeathFadeDuration, DeathDirectionCondense, OnCondenseSettled);
+            // One start time for both: the shard it draws in is gone exactly as the limb has grown.
+            float start = PrismClock.Now;
+            StampDeathFade(start, DeathFadeDuration, DeathDirectionCondense, OnCondenseSettled);
+            DrawShardFromField(start);
         }
+
+        /// <summary>
+        /// A growing limb draws its substance from its cell's cytoplasm (Garrett, 2026-12-11; Docs/ECOSYSTEM.md,
+        /// "Spindles grow from shards and decay into them"): the nearest shard a dying limb left travels into this
+        /// limb and shrinks to nothing on the limb's own condense clock. Growth never waits on it: with no limb
+        /// shard in the field (the common case, checked without a cell lookup) the limb grows as it always did.
+        /// </summary>
+        void DrawShardFromField(float startTime)
+        {
+            if (SnowChanger.FreeMorphedShards <= 0 || !gameObject.scene.isLoaded) return;
+            Vector3 at = LimbMiddle();
+            var cell = Cell.FindCellContaining(at);
+            if (cell && cell.Cytoplasm)
+                cell.Cytoplasm.TakeMorphedShard(at, startTime, DeathFadeDuration);
+        }
+
+        /// <summary>The limb's middle, not its root: a limb is posed from its root along its forward.
+        /// Local bounds read the same whether or not the LOD has the renderer switched off.</summary>
+        Vector3 LimbMiddle() =>
+            RenderedObject ? RenderedObject.transform.TransformPoint(RenderedObject.localBounds.center) : transform.position;
 
         void StampEvaporate(float delay)
         {
@@ -769,18 +792,15 @@ namespace CosmicShore.Gameplay
         /// SnowChanger's shard list where the limb stood and condenses on the limb's own fade
         /// clock, so the limb fades as the shard grows and an ordered wither stays ordered. Every
         /// death of a spindle runs through <see cref="StampEvaporate"/> exactly once (both callers
-        /// latch <c>dying</c>), so a limb makes at most one shard. No cell, a satellite (no
+        /// latch <c>dying</c>), so a limb makes at most one shard; since 2026-12-11 every limb makes one, and a
+        /// growing limb draws them back in (<see cref="DrawShardFromField"/>). No cell, a satellite (no
         /// cytoplasm), or a full field: the limb evaporates as it always did.
         /// </summary>
         void MorphIntoShard(float startTime)
         {
             if (!gameObject.scene.isLoaded) return;
 
-            // The limb's middle, not its root: a limb is posed from its root along its forward.
-            // Local bounds read the same whether or not the LOD has the renderer switched off.
-            Vector3 at = transform.position;
-            if (RenderedObject)
-                at = RenderedObject.transform.TransformPoint(RenderedObject.localBounds.center);
+            Vector3 at = LimbMiddle();
 
             var cell = Cell.FindCellContaining(at);
             if (cell && cell.Cytoplasm)
@@ -873,16 +893,30 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// True when this limb is going with its whole world: its scene is unloading, or its plant was retired with
+        /// its world (a scene exit's drain behind the splash, a struck Arkway cell: <see cref="LifeForm.RetireWithWorld"/>).
+        /// Nothing in that world dies and none of it is drawn again, so the limb takes the unload's short way out:
+        /// no renderer restore, no word to its parent or its plant. Before this a limb destroyed by the exit drain ran
+        /// the whole death path while the unload skipped it: 16 us a limb in OnDestroy and 5.6 us in OnDisable, which
+        /// with Bloomrush's 130,000 limbs was 2.9 s of the 4.8 s drain (built player, 2026-12-01). The plant's own
+        /// flag is read first: it is a managed bool, and it stays readable after the plant's object is destroyed.
+        /// </summary>
+        bool GoingWithWorld => ((object)LifeForm != null && LifeForm.IsRetiringWithWorld) || !gameObject.scene.isLoaded;
+
         void OnDisable()
         {
+            bool goingWithWorld = GoingWithWorld;
+
             // Before anything else: whatever happens next to this limb, its renderers are its own
-            // again (a pooled or deactivated limb must come back as the authored braid).
-            UnregisterLod(restore: gameObject.scene.isLoaded);
+            // again (a pooled or deactivated limb must come back as the authored braid). A limb going
+            // with its world is never drawn again, so it only leaves the LOD's books.
+            UnregisterLod(restore: !goingWithWorld);
 
             if (deregistered) return;
 
-            // only deregister if we are truly gone (dying/perma-wither) or being unloaded
-            if (!dying && !isPermanentlyWithered && gameObject.scene.isLoaded) return;
+            // only deregister if we are truly gone (dying/perma-wither) or going with the world
+            if (!dying && !isPermanentlyWithered && !goingWithWorld) return;
 
             deregistered = true;
 
@@ -893,7 +927,8 @@ namespace CosmicShore.Gameplay
             // called at all - it evaporated the parent (re-spawning [PrismTimerManager]) and
             // killed the LifeForm (its structure exploding into a fresh [PrismDebris]), both
             // leaked into the closing scene.
-            bool sceneUnloading = !gameObject.scene.isLoaded;
+            // A world retired as a whole (GoingWithWorld) is the same case with the scene still loaded.
+            bool sceneUnloading = goingWithWorld;
 
             if (parentSpindle)
             {

@@ -14,6 +14,7 @@ GitHub Desktop is still how a person **clones** the project the first time; ever
 | History | The last 100 commits; unpushed ones are marked; click one for its files. |
 | Branches | **New branch** from the latest bleeding-edge (name it `yourname/what-it-does`), and **Switch** to any local branch or one that only exists on GitHub. |
 | Checks | **Run push checks**, **Run /ship gates** (about 2 minutes), and **Ask Claude to ship this** (copies a `/ship` request for the branch and opens Claude Code). |
+| What's New | What landed on bleeding-edge in the last 14 days, one card per merge (time, who, what, where, its **Try it** line), essentials first and fixes folded per day; **Mark** and **Remove** are yours alone. Each card says **In your copy** or **Pull to get this**; the button runs **Pull** on bleeding-edge and **Update from bleeding-edge** on any other branch. Also `FrogletTools > QA > What's New`, and the start-up greeting's **Show me**. See section 8. |
 
 **Open pull request** opens GitHub's own pull request page for the branch into bleeding-edge, filled from the repo's
 template, in your browser (no GitHub sign-in inside Unity in v1). Merging stays on GitHub.
@@ -99,7 +100,24 @@ wears); never type one.
 | Push checks (the rules) | `Tools/Build/push_checks.py` |
 | The /ship gate list | `Tools/Build/ship_gates.py` (`gates.sh` calls it) |
 | Edit-mode tests | `Assets/_Scripts/Tests/Editor/FrogletSourceControlTests.cs` |
+| What's New tab (feed rules, the read, the marks, the greeting, the panel) | `Assets/_Scripts/Editor/QA/TesterWhatsNew*.cs`; tests `Assets/_Scripts/Tests/Editor/TesterWhatsNewFeedTests.cs` |
+| The Try it line (wanted? read from a PR body, the merge message) | `Tools/Build/try_it.py` (`--self-test`) |
 | Theme kit / generated colours / writer | `Assets/_Scripts/Editor/FrogletTools/FrogletSeaTheme.cs`, `FrogletSeaTheme.Themes.cs`; `Tools/Build/author_editor_themes.py` |
+
+## 8. What's New, merged in (Shombith, 2026-12-01)
+
+The tester What's New window (Frogma Rev 148 A, `Docs/MENU_REDESIGN_B.md` section 238, built 2026-11-29) became this
+window's fifth tab, so a tester reads what landed and brings it in from one place. Two pieces of feedback came with it:
+
+- **Whether your copy has it.** The feed fetches bleeding-edge but never pulls it, so a card could describe something the
+  tester's editor does not have yet. Every read runs `git rev-list --parents HEAD..origin/bleeding-edge` once and
+  `TesterWhatsNewFeed.MarkCopy` sets each card: **In your copy** when HEAD has the merge, or has the pull request's own
+  branch (its second parent); otherwise **Pull to get this**. When this window's refresh sees HEAD or bleeding-edge move
+  (a pull, a merge, a switch, a fetch), the tab re-reads locally, so the labels follow.
+- **Try it.** A card shows a `Try it:` line from the merge commit's message. The PR template has a `## Try it` section,
+  `/ship` §5 fills it for gameplay changes (`try_it.py needs`), and `/ship` §5.7 merges with the message
+  `try_it.py merge-message` writes (the title, then the line), because GitHub's merge button writes only the title. A
+  person merging on GitHub adds `Try it: ...` under the title in the merge box.
 
 ## 6. Next (v2, v3 — not built)
 

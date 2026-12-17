@@ -12,26 +12,26 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | BrittleStar | `b b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside |
 | Dolphin | `D b b` | `b b .` | `- - -` | `b b b` | - | Regatta, BroodRush |
 | Goby | `D ~ b` | `b b .` | `b b b` | `b b b` | - | Regatta |
-| Grizzly | `b b .` | `b b .` | `- - -` | `b b R` | - | - |
-| Honeyguide | `R b ~` | `b b .` | `b b .` | `b b .` | - | - |
+| Grizzly | `b b .` | `b b .` | `- - -` | `b b R` | - | BroodRush |
+| Honeyguide | `R b ~` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Jacks | `R b b` | `b b .` | `- - -` | `b b .` | - | Broadside |
 | JewelWasp | `b b .` | `b b .` | `x x x` | `b b .` | - | - |
 | Manta | `R b ~` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
-| Meerkat | `R b b` | `b b .` | `b b .` | `b b .` | - | Broadside |
-| Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | - |
+| Meerkat | `R b b` | `b b b` | `b b b` | `b b b` | - | Broadside, BroodRush |
+| Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Rhino | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
-| Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside |
-| Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta, BroodRush |
-| Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta |
+| Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
+| Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta |
+| Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
 | Sparrow | `b b b` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
-| Squirrel | `b b b` | `b b .` | `x x x` | `- - -` | Mass | Regatta, BroodRush |
+| Squirrel | `b b b` | `b b .` | `b b .` | `- - -` | - | Regatta, BroodRush |
 | Starling | `x x x` | `x x x` | `x x x` | `x x x` | Time, Charge, Mass or Space | - |
-| Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside |
-| Swordfish | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
-| Thresher | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta |
-| TigerMoth | `R b .` | `b b .` | `b b b` | `b b b` | - | Regatta |
-| Urchin | `b b ~` | `b b .` | `b b .` | `- - -` | - | Regatta |
-| Wrasse | `R b b` | `b b .` | `b b .` | `b b .` | - | - |
+| Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside, BroodRush |
+| Swordfish | `b b b` | `b b b` | `b b b` | `b b b` | - | Regatta, BroodRush |
+| Thresher | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
+| TigerMoth | `R b .` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
+| Urchin | `b b ~` | `b b .` | `b b .` | `- - -` | - | Regatta, BroodRush |
+| Wrasse | `R b b` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 
 ## 2. Arena games
 
@@ -39,7 +39,7 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 |---|---|---|---|---|---|
 | Time | Regatta | BrittleStar, Dolphin, Goby, Manta, Rhino, Scarab, Serpent, Shrike, Sparrow, Squirrel, Swordfish, Thresher, TigerMoth, Urchin | no | doing: the course-pool search is the first environment creator: best pool 1.104x against the 1.10x bar in the model (#1825); live in bleeding-edge, waits on Garrett's playtest and on step 3 for every Regatta hull (Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md) | todo |
 | Charge | Broadside | Angler, BrittleStar, Jacks, Meerkat, Scarab, Stoat | no | todo | todo |
-| Mass + Space | BroodRush | Dolphin, Manta, Rhino, Serpent, Sparrow, Squirrel, Swordfish | no | todo | todo |
+| Mass + Space | BroodRush | Dolphin, Grizzly, Honeyguide, Manta, Meerkat, Orca, Rhino, Scarab, Shrike, Sparrow, Squirrel, Stoat, Swordfish, Thresher, TigerMoth, Urchin, Wrasse | no | todo | todo |
 
 ## 3. Each vessel's arcade games (measured from the cards)
 
@@ -56,14 +56,14 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Jacks | Decoy Run | Stingherd | excused | Trawl |
 | JewelWasp | Burrow Run | Marionette | - | Gorge |
 | Manta | Redline | Corona | - | Bloomrush |
-| Meerkat | Warpline | Sentry | Warren | Cave-in |
+| Meerkat | Warpline | Sentry | Undermine, Warren | Cave-in |
 | Orca | Breach | Pod Hunt | Ice Shelf | Depth Charge |
 | Rhino | Headlong | Bullrush | Windrow | Landslide |
 | Scarab | Scarab Rally | Undertow | Tollway | Wrecking Ball |
 | Serpent | Serpentine | Hood | Hedgerow, Longshot | - |
 | Shrike | Thornline | Larder | Thornbush | Lancefall |
 | Sparrow | Breakwater | Dog Fight | - | Salvo, Wildlife Liberation |
-| Squirrel | Skim Race | Joust | - | excused |
+| Squirrel | Skim Race | Joust | Treeline | excused |
 | Starling | - | - | - | - |
 | Stoat | Slingshot | Shockfront | excused | Fulmen |
 | Swordfish | Spearline | Riposte | Palisade | Cleave |
@@ -97,6 +97,11 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Manta Time | 3 AI on I1-I4 | doing | Regatta plan threads | 2026-11-08 |  | Redline AI nose rate (#1844); the Soar steering should be re-searched at the new nose rates (AI_PLAN.md section 5) |
 | Meerkat Time | 1 fun (abilities + game, one intensity) | redo | Garrett | 2026-11-19 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta 4.0x card / 4.0x L5; Time rush at the 37.5% lever cap 3.4x, doubled 3.0x; Docs/ElementalLoop/REDESIGN.md |
 | Meerkat Time | 3 AI on I1-I4 | built | Garrett | 2026-11-19 |  | Burrow Run AI: run1 controller genes (shipped) + wormhole-autopilot search 2026-11-19 (time_ai_search --hull MeerkatDrive, I1-I4 + I1@T5 + W0, 12 candidates): shipped values best; Regatta 294 s card / 257 s L5 (train/Meerkat/) |
+| Meerkat Mass | 2 intensities I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md) |
+| Meerkat Mass | 3 AI on I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md) |
+| Meerkat Space | 2 intensities I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine (GameModes 129), the Meerkat's one Mass-Space game replacing Warren and Cave-in: I1 Burrow (bare cell), I2 Billboards (plates, Space 5), I3 Shelves (Mass 5 + Space 5), I4 Reliquary (grilles, the I4 brood). author_undermine_assets.py --check; not played in Unity (UNDERMINE.md) |
+| Meerkat Space | 3 AI on I1-I4 | built | Yash (session) | 2026-12-03 |  | Undermine's AI: MeerkatArcadeSteer with PickUndermine (raid, mine a plate toward a rival, crystal, build), hand-set Easy-Legendary ladders keyed on the seat's AI level, steering only; nothing trained (Compute paused), not flown (UNDERMINE.md) |
+| Meerkat Charge | 3 AI on I1-I4 | built | Claude | 2026-12-03 |  | Sentry AI wardens trained in the real game (Amoebius headless, sentry_judge.py / sentry_search.py, 4 Meerkat AIs 2v2, ~21 candidates on I1-I4): hold the heart always at Legendary, points within 150 u, aim error 0; aiHeartAimRadius now a ladder 400/250/190/150, aiHoldHeartChance 0.4/0.6/0.8/1. Fresh seeds 3-4, zaps a seat a minute Easy/Medium/Hard/Legendary 0.25/0.78/1.50/4.66 (shipped ladder same seeds 2.71/1.19/0.53/0.76, it ran upside down). Legendary mirrors reach 40 zaps in 102-212 s: target 40 -> ~24 proposed, not applied. Not flown in the Unity editor; plateau not proven. SENTRY.md 'AI (step 3)' |
 | Orca Time | 1 fun (abilities + game, one intensity) | redo | Claude | 2026-11-19 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): first Regatta judge 2026-11-19, shuffle 3 seeds: card 386 s (5.3x the five), L5 359 s (5.5x, 4 of 8 courses DNF); its Time lever (tank refill) at an endless tank is still ~4.2x. Docs/ElementalLoop/REDESIGN.md § Orca |
 | Orca Time | 2 intensities I1-I4 | doing | Claude | 2026-11-17 |  | Claude on Garrett's 'do your best on fun' (2026-11-17), pending his playtest: real-game ladder (time_ladder_judge.py) showed the AI Orca timing out at I3-I4 (1 of 8 finished), missing a walled ring and wandering past it; Breach now uses the gate race's re-attack steering (BREACH.md 5.1): Legendary 120/116/160/141 s, Medium 126/121/167/150, 24 of 24 finished. Open: I4 easier than I3; Medium ~ Legendary. |
 | Rhino Time | 1 fun (abilities + game, one intensity) | built | Garrett | 2026-11-19 |  | Redesigned (ramp fuel from ploughing/slicing, #2233, #2240); back inside the Regatta field at both starts (Docs/ElementalLoop/REDESIGN.md: Rhino 70.0/66.9 s, Swordfish 70.8/65.8 s; trunk re-judge 2026-11-18 Rhino 70.8/66.8, Swordfish 71.7/65.4). Fun sign-off of the new ramp is still a person's (Headlong / Spearline) |
@@ -118,7 +123,8 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Swordfish Time | 1 fun (abilities + game, one intensity) | built | Garrett | 2026-11-19 |  | Redesigned (ramp fuel from ploughing/slicing, #2233, #2240); back inside the Regatta field at both starts (Docs/ElementalLoop/REDESIGN.md: Rhino 70.0/66.9 s, Swordfish 70.8/65.8 s; trunk re-judge 2026-11-18 Rhino 70.8/66.8, Swordfish 71.7/65.4). Fun sign-off of the new ramp is still a person's (Headlong / Spearline) |
 | Swordfish Time | 3 AI on I1-I4 | built | Claude | 2026-11-23 |  | SwordfishAIBoostPolicy_Spearline (time_ai_search.py --hull Swordfish, trained in Spearline 2026-11-18, crystal gene 168.7) re-flown 2026-11-23 on fb540a46df after the sword hand's Mass/Space retrain (f03a47b575): time_ladder_judge.py, Amoebius headless, seeds 101-103, 24 of 24 finished, no stall (worst gate 14.2 s). Legendary I1-I4 148.5 / 142.3 / 135.2 / 143.6 s, Medium 194.7 / 159.5 / 161.0 / 165.4 s (medians of 3). Not flown in the Unity editor; ladder is flat (step 2's question). SPEARLINE.md 3 |
 | Swordfish Mass | 3 AI on I1-I4 | built | Claude | 2026-11-19 |  | AI trained on the Brood Rush volume books (VC+VD) in its own Mass and Space games together, I1-I4 all up (PALISADE.md 3.1 / DEN_BUILDER.md); judged in Brood Rush by the arena thread |
-| Swordfish Space | 3 AI on I1-I4 | built | Claude | 2026-11-19 |  | AI trained on the Brood Rush volume books (VC+VD) in its own Mass and Space games together, I1-I4 all up (PALISADE.md 3.1 / DEN_BUILDER.md); judged in Brood Rush by the arena thread |
+| Swordfish Space | 3 AI on I1-I4 | built | Claude | 2026-11-25 |  | Flown in the Unity editor 2026-11-25 (ModeSmokeLauncher, Legendary on all 4 seats, time x4, one seed): every seat moved and every rung ended with a winner, I1-I4 465/408/323/307 game s, about 4x the ~90 s aim. The 2026-11-19 sword-hand training scored volume books that hold no arena prisms. Holding stations to arrival was tried and failed (>600 s). CLEAVE.md 'Where Cleave stands' |
+| Swordfish Charge | 3 AI on I1-I4 | built | Claude | 2026-11-25 |  | RiposteDuelist + SwordfishAIBoostPolicy_Riposte (hand-set, no search): real-game judge in Amoebius headless 2026-11-25, four Swordfish AIs 2v2, Easy/Medium/Legendary x I1-I4 x seeds 1-2, 24 of 24 matches ended, 26-202 s, median 96 s (Jackstraw's hunter before: median 21 s, a 30 u/s knot). Not run in the Unity editor, Hard not judged. RIPOSTE.md 3-5 |
 | Thresher Time | 3 AI on I1-I4 | built | Regatta plan threads | 2026-11-08 |  | ThresherAIBoostPolicy_ThresherTime from threshertime-thresher-time-lead, model only, editor soak pending: Docs/Reports/TRAINED_DRIVES_PROMOTED.md (#1846) |
 | TigerMoth Time | 1 fun (abilities + game, one intensity) | redo | Claude | 2026-11-18 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta step-5 levers cannot bring it within 1.10x of the five; gap and mechanism in Docs/ElementalLoop/REDESIGN.md |
 | TigerMoth Mass | 3 AI on I1-I4 | built | Claude | 2026-11-21 |  | Tapestry AI trained on the volume books: TapestrySettings aiRaidDeficitFraction 0.1->0.5, aiLateRaidSeconds 25->0, aiCrystalReach 450->900, raiders fly the nearest rival's wake (TapestryController), plus ThrottleScale 1.67 via the Mass-Space AI row; VC+VD I2-I4 91k->231k, 93k->216k, 91k->211k, I1 22k->30k, fresh seeds (TAPESTRY.md). |

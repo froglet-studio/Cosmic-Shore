@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-10-your-stoat-is-back-in-regatta-s-balance-3cf41d",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-10T18:53:33+00:00",
+  "area": "the Stoat in Regatta's balance model",
+  "summary": "Your Stoat is back in Regatta's balance model: after your #2710 it reads 5.86 / 5.39 / 4.96 / 4.90x at I1-I4, inside the 6.1x gate, so the gate watches it again.",
+  "branch": "claude/project-thread-lm5nap",
+  "commit": "b778b42c2",
+  "paths": [
+    "Tools/Build/regatta_balance.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Time"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-05-the-loop-atlas-skill-s-publish-step-now-d66504",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-05T14:58:16+00:00",
+  "area": "Claude skills and CI",
+  "summary": "The /loop-atlas skill's publish step now publishes the Froglet Atlas switcher as index.html and the classic map as loops.html, and a new CI workflow (froglet-atlas-check.yml) validates the atlas views on Docs/Tools changes.",
+  "why": "Garrett asked for one interface over the whole project (2026-12-05); the steward run must not overwrite the switcher with the classic map.",
+  "branch": "claude/froglet-atlas",
+  "commit": "fa034fab3",
+  "paths": [
+    ".claude/skills/loop-atlas/SKILL.md",
+    ".github/workflows/froglet-atlas-check.yml"
+  ]
+}

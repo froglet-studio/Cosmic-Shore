@@ -1,0 +1,29 @@
+id: manta-remake
+title: "The Manta: a Drive doc that became a remake in one day"
+question: How did the Manta go from a 2022 prototype to the 2026 Destroyer, and which tool carried each step?
+summary: >-
+  The Manta is in the repo from its second week (April 2022). Its models sat in the Tail Glider drive (2023), its
+  design and milestones in Notion (2024-2026). On 2026-08-25 and 26 Garrett assembled a single class document,
+  ClassManta.md, in Google Drive from the Notion class page, meeting notes and tickets, marking every gap
+  "[proposed]". The same day, 2026-08-26, the repo got "remake Manta to spec" and the Bloomrush party game. Most of the
+  proposals shipped; two were reversed later.
+sources: [drive, notion, repo]
+events:
+  - {date: 2022-04-29, source: repo, id: "commit:3fc12ca67", title: caged manta, what: "Garrett's first Manta commit, eight days after the repo began."}
+  - {date: 2023-01-12, source: drive, id: "drive:1DPnlt4UXTd_xm6r8Vl6MOiF3d3XxS0A_", title: manta_split.blend, what: The Manta model source, in the Tail Glider drive.}
+  - {date: 2023-03-21, source: drive, id: "drive:1FUyOlqlWVQdSNuHajYLapNucNZm5lhAT", title: Manta folder (Tail Glider drive), what: Renders and model files beside Dolphin's.}
+  - {date: 2024-11-03, source: notion, id: "notion:13340e33b3f5809d93fbc64efa1af069", title: 3 Mantas from 3 phones in one network game, what: An achieved milestone in Notion.}
+  - {date: 2026-07-23, source: notion, id: "notion:adf64cd7c2da4c588635754e45ddad2b", title: Class - Manta (Notion), what: "The class page, after the 07/23 kit pass: \"Identity: Destroyer, not creator or cultivator\"."}
+  - {date: 2026-07-29, source: notion, id: "notion:3ac40e33b3f5806c8636f11439ca619a", title: Implement Manta bomb system (ticket), what: Jog Builds 2026 row.}
+  - {date: 2026-08-26, source: drive, id: "drive:1LqDkTsWUW9ohNsYvBi0uftxzx1VTcMqs_WZBcbxinbw", title: ClassManta.md (Drive), what: "One document from Notion's class page, six meetings and the tickets: kit Soar / Yastri / Sting / Kabloom, Bloomrush as the party game (fuses 30/25/20/20 by intensity), proposed Contagion at Charge 5, bomb debuffs on Mass and Space, 13 open questions."}
+  - {date: 2026-08-26, source: repo, id: "commit:b13d41691", title: remake Manta to spec, what: "Sting bombs, Kabloom, Soar wake rings, Yastri turn trails: the doc's kit, same day."}
+  - {date: 2026-08-26, source: repo, id: "G:Bloomrush", title: Bloomrush, what: "The Manta bomb-tag party game the doc proposed (commit 55ef71b9f; GameModes.Bloomrush)."}
+  - {date: 2026-11-10, source: repo, id: "f:Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md", title: "Charge is the fuse (Garrett)", what: "The doc's open question 6 settled: Charge sets the shared fuse length; Contagion is the Charge upgrade; no friendly fire became the base rule; Shielded Turn Trails dropped."}
+  - {date: 2026-11-10, source: repo, id: "V:Manta", title: Manta today, what: The vessel in the fleet.}
+findings:
+  - "A Drive document was the hand-off between Notion (where decisions were spread over meetings and tickets) and the repo (where Claude built it). The doc reads as assembled from Notion (it says so), and Claude sessions built it the same day; neither the Notion page nor the repo links back to the Drive doc."
+  - "Of the doc's [proposed] items, Contagion, Bloomrush, the fuse ladder and Mass/Space debuffs shipped; the wake rings shipped; Shielded Turn Trails (a stated upgrade, not a proposal) was later dropped, and No Friendly Fire stopped being an upgrade."
+  - "Two copies of ClassManta.md exist (08-25 and 08-26) plus three ClassGrizzly.md: the Drive is where class docs were drafted in August 2026, which the atlas could not see until now."
+gaps:
+  - "The Manta's Figma screens (HUD, ability row) wait on the Figma thread."
+  - "Notion's Archetypes page still says Cultivator: the doc's open question 1 was decided in the repo but not written back."

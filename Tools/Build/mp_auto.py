@@ -8,6 +8,8 @@ prints one verdict line per player. Exit code 0 when every player passed.
     python3 Tools/Build/mp_auto.py run --player "C:/Builds/Dev/CosmicShore.exe"               # host + 1 joiner
     python3 Tools/Build/mp_auto.py run --player <exe> --players 4 --timeout 300
     python3 Tools/Build/mp_auto.py run --player <exe> --out C:/mp-run --extra "-csmloadinsights"
+    python3 Tools/Build/mp_auto.py run --player <exe> --players 4 --teams            # a random 2v2, seed printed
+    python3 Tools/Build/mp_auto.py run --player <exe> --players 4 --teams 12345      # that split again
     python3 Tools/Build/mp_auto.py --self-test
 
 Why built players: two MPPM Editors used ~24 GB with their import workers on the test PC and ran the clone at
@@ -22,6 +24,7 @@ Logs and results land in --out (default: a fresh folder under the system temp di
 import argparse
 import json
 import os
+import random
 import shlex
 import subprocess
 import sys
@@ -36,7 +39,25 @@ def profiles(players):
     return ["mpauto-host"] + [f"mpauto-join{i}" for i in range(1, players)]
 
 
-def build_commands(player, players, out, timeout, extra, windowed=True):
+TEAM_DOMAINS = ("Jade", "Ruby", "Gold")  # the teams a pilot may pick (Domains.Blue is "no team")
+
+
+def deal_teams(players, seed):
+    """Two teams for one run, from one seed: which two domains, and which player is on which.
+
+    Yash, 2026-12-01: "2 players to be from 1 domain, 2 players from other, randomly choose domain for each
+    players". Four players are 2 against 2; three are 2 against 1; two are 1 against 1. Returns one domain per
+    player, the host first. The same seed and player count always deal the same split, so a run can be repeated.
+    """
+    rng = random.Random(seed)
+    first, second = rng.sample(TEAM_DOMAINS, 2)
+    order = list(range(players))
+    rng.shuffle(order)
+    on_first = set(order[:(players + 1) // 2])
+    return [first if i in on_first else second for i in range(players)]
+
+
+def build_commands(player, players, out, timeout, extra, windowed=True, domains=None):
     """The (name, argv, result path) of every player. The host waits for all of them."""
     rendezvous = os.path.join(out, "rendezvous.json")
     common = []
@@ -53,6 +74,8 @@ def build_commands(player, players, out, timeout, extra, windowed=True):
             argv += ["-csMpAutoHost", rendezvous, "-csMpExpect", str(players)]
         else:
             argv += ["-csMpAutoJoin", rendezvous]
+        if domains:
+            argv += ["-csMpDomain", domains[i]]
         argv += ["-csMpResult", result, "-logFile", os.path.join(out, f"{name}.log")] + common
         cmds.append((name, argv, result))
     return cmds
@@ -89,7 +112,16 @@ def run(args):
         except FileNotFoundError:
             pass
 
-    cmds = build_commands(args.player, args.players, out, args.timeout, args.extra, windowed=not args.fullscreen)
+    domains = None
+    if args.teams is not None:
+        seed = random.SystemRandom().randrange(1, 1_000_000) if args.teams == "random" else int(args.teams)
+        domains = deal_teams(args.players, seed)
+        names = ["host"] + [f"join{i}" for i in range(1, args.players)]
+        # First line of the verdict: the seed repeats the run, the split ties a failure to a team.
+        print(f"teams: seed {seed}: " + ", ".join(f"{n}={d}" for n, d in zip(names, domains)))
+
+    cmds = build_commands(args.player, args.players, out, args.timeout, args.extra, windowed=not args.fullscreen,
+                          domains=domains)
     procs = []
     for i, (name, argv, result) in enumerate(cmds):
         try:
@@ -134,6 +166,18 @@ def self_test():
     assert verdict_line("host", {"ok": True, "seconds": 12.0}, 0).startswith("PASS")
     assert verdict_line("join1", {"ok": False, "reason": "x", "seconds": 1}, 1).startswith("FAIL")
     assert verdict_line("join1", None, 1).startswith("FAIL")
+    for seed in range(200):
+        dealt = deal_teams(4, seed)
+        assert len(dealt) == 4 and len(set(dealt)) == 2 and set(dealt) <= set(TEAM_DOMAINS), dealt
+        assert sorted(dealt.count(d) for d in set(dealt)) == [2, 2], f"seed {seed}: 4 players are 2 against 2, got {dealt}"
+        assert dealt == deal_teams(4, seed), "one seed, one split"
+    assert sorted(deal_teams(3, 7).count(d) for d in set(deal_teams(3, 7))) == [1, 2]
+    assert len(set(deal_teams(2, 7))) == 2, "two players are one against one"
+    assert len({tuple(deal_teams(4, s)) for s in range(200)}) > 6, "the split varies with the seed"
+    teamed = build_commands("game.exe", 4, "out", 200, "", domains=deal_teams(4, 1))
+    for (name, argv, _), d in zip(teamed, deal_teams(4, 1)):
+        assert argv[argv.index("-csMpDomain") + 1] == d, name
+    assert "-csMpDomain" not in cmds[0][1], "no --teams: nobody is told a team"
     print("mp_auto self-test: OK")
     return 0
 
@@ -150,6 +194,9 @@ def main():
     r.add_argument("--extra", default="", help="more arguments for every player, as one string")
     r.add_argument("--stagger", type=float, default=3.0, help="seconds between the host and the joiners starting")
     r.add_argument("--fullscreen", action="store_true", help="do not force 960x540 windows")
+    r.add_argument("--teams", nargs="?", const="random", default=None, metavar="SEED",
+                   help="two teams (4 players: 2 against 2), domains and players dealt at random; "
+                        "give a SEED to repeat a split (it is printed). Needs a player with -csMpDomain")
     args = ap.parse_args()
     if args.self_test:
         return self_test()

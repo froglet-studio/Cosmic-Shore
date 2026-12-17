@@ -73,8 +73,15 @@ namespace CosmicShore.Player
         /// <summary>Pod Hunt (the Orca's Charge game): scored like Broadside (CombatPoints, the shared combat-point turn
         /// monitor, the Boneyard), but the first domain to its blast target ends the turn, so "race_s" is the time to win.</summary>
         bool IsPodHunt => _mode == "PodHunt";
-        /// <summary>A combat-point game: Broadside or Pod Hunt.</summary>
-        bool IsCombat => IsBroadside || IsPodHunt;
+        /// <summary>A strike duel in the heap of sticks (Jackstraw, the Thresher's Charge game, and Riposte, the Swordfish's,
+        /// on the same controller): scored like Pod Hunt, the first domain to its strike target ends the turn.</summary>
+        bool IsStrikeDuel => _mode is "Jackstraw" or "Riposte";
+        /// <summary>Sentry (the Meerkat's Charge game, SENTRY.md): scored like Pod Hunt (CombatPoints, one point a sentinel
+        /// zap, a Bullet-class hit), the first domain to the zap target ends the turn. The AI wardens are the mode's own
+        /// (MeerkatArcadeSteer), armed by SentryController.</summary>
+        bool IsSentry => _mode == "Sentry";
+        /// <summary>A combat-point game: Broadside, Pod Hunt, a strike duel or Sentry.</summary>
+        bool IsCombat => IsBroadside || IsPodHunt || IsStrikeDuel || IsSentry;
         /// <summary>Brood Rush (the Mass-Space arena game): no gates and no finish. <c>"teams": [["Rhino", "Manta"], ["Serpent",
         /// "Sparrow"]]</c> seats each team on its own domain (Jade, Ruby, Gold in order); the match runs to the mode's own end
         /// (first team to the brood target) or <c>limit_s</c>, and every seat reports its volume books (VolumeLedger: VC
@@ -127,7 +134,7 @@ namespace CosmicShore.Player
             }
             if (_hulls.Count == 0) throw new InvalidOperationException("the spec has no seats");
             _field = _spec["field"]?.GetValue<bool>() ?? _seatTeam.Count > 0;
-            if ((_spec["mode"]?.GetValue<string>() ?? "Regatta") is "Broadside" or "PodHunt") _field = true;
+            if ((_spec["mode"]?.GetValue<string>() ?? "Regatta") is "Broadside" or "PodHunt" or "Jackstraw" or "Riposte" or "Sentry") _field = true;
             if (!_field && _hulls.Count != 1)
                 throw new InvalidOperationException("an alone race seats one hull per process; set \"field\": true or run one process per hull");
             foreach (var n in _spec["seeds"]?.AsArray() ?? new JsonArray { 1 }) _seeds.Add(n!.GetValue<int>());
@@ -351,6 +358,11 @@ namespace CosmicShore.Player
                 var noseFollow = _spec["ai_nose_follow"] as JsonObject;
                 var hostVessel = IsCombat ? gameData.LocalPlayer?.Vessel : null;
                 var pointsAt = ais.Select(_ => new List<float>()).ToArray();
+                // Sentry: each seat's standing sentinels every 5 s (whether the warden's guards are up at all).
+                var sentinelsAt = ais.Select(_ => new List<float>()).ToArray();
+                var kits = IsSentry
+                    ? ais.Select(p => p.Vessel?.Transform ? p.Vessel.Transform.GetComponentInChildren<MeerkatSolitonKit>(true) : null).ToArray()
+                    : null;
                 float nextPointSample = 0f;
                 while (true)
                 {
@@ -363,6 +375,8 @@ namespace CosmicShore.Player
                         {
                             nextPointSample = Time.time - start + 5f;
                             for (int k = 0; k < ais.Count; k++) pointsAt[k].Add(ais[k].RoundStats?.CombatPoints ?? 0);
+                            if (kits != null)
+                                for (int k = 0; k < ais.Count; k++) sentinelsAt[k].Add(kits[k] ? kits[k].SentinelCount : -1);
                         }
                     }
                     // "ai_nose_follow": {hull: rate/s} - a search's AI nose follow rate for hulls whose mode has no knob
@@ -474,6 +488,9 @@ namespace CosmicShore.Player
                         seat["debuff_hits"] = stats?.DebuffHitsLanded ?? 0;
                         seat["missile_hits"] = stats?.MissileHitsLanded ?? 0;
                         seat["points_every_5s"] = new JsonArray(pointsAt[k].Select(t => (JsonNode)t).ToArray());
+                        // The balancing plan's Charge score (SILENCE.md section 6): petals opposing pilots lost to this seat.
+                        seat["petals_taken"] = stats?.PetalsTaken ?? 0;
+                        if (kits != null) seat["sentinels_every_5s"] = new JsonArray(sentinelsAt[k].Select(t => (JsonNode)t).ToArray());
                     }
                     if (_trace)
                     {
@@ -610,6 +627,10 @@ namespace CosmicShore.Player
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<BroadsideController>()
                 : IsPodHunt
                 ? CosmicShore.Engine.Object.FindAnyObjectByType<PodHuntController>()
+                : IsStrikeDuel
+                ? CosmicShore.Engine.Object.FindAnyObjectByType<JackstrawController>()
+                : IsSentry
+                ? CosmicShore.Engine.Object.FindAnyObjectByType<SentryController>()
                 : CosmicShore.Engine.Object.FindAnyObjectByType<GateRaceController>();
 
         /// <summary>The course is laid: a gate race knows its gates; Skim Race has drawn its track seed.</summary>
@@ -619,6 +640,8 @@ namespace CosmicShore.Player
             SkimRaceController s => s.TrackSeed != 0,
             BroadsideController => true,
             PodHuntController => true,
+            JackstrawController => true,
+            SentryController => true,
             _ => false,
         };
 

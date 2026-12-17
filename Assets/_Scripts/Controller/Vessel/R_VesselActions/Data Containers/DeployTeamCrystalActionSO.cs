@@ -10,8 +10,10 @@ namespace CosmicShore.Gameplay
     /// at a random point in the containing cell's <b>cytoplasm</b> — the shell between the nucleus
     /// and the membrane — and the cooldown immediately restarts.
     ///
-    /// Element → parameter: <b>MASS</b> owns this ability (2026-08-17). Its multiplier divides the
-    /// recharge, and its level-5 upgrade changes WHAT gets planted: an un-upgraded Dolphin seeds an
+    /// Element → parameter: <b>MASS</b> owns this ability (2026-08-17). Since 2026-12-11 (canon
+    /// finding:tempo-leaks) Mass sets HOW MANY crystals each seeding plants (1 at rest, 2 at level
+    /// 10) and <b>TIME</b> divides the recharge (the rate moved verbatim, a rate being Time's verb).
+    /// Mass's level-5 upgrade changes WHAT gets planted: an un-upgraded Dolphin seeds an
     /// ordinary <b>omni</b> crystal that anyone can fly into, and Mass 5 promotes the seed to a
     /// <b>team</b> crystal only the pilot's own domain can collect. That is the ability's whole risk
     /// curve — until the upgrade lands, your ammunition is standing in open space for a rival to
@@ -34,7 +36,7 @@ namespace CosmicShore.Gameplay
     public class DeployTeamCrystalActionSO : ShipActionSO
     {
         [Header("Cooldown")]
-        [Tooltip("Seconds between seedings at the RESTING mass level.")]
+        [Tooltip("Seconds between seedings at the RESTING Time level.")]
         [SerializeField] private float cooldown = 30f;
         [Tooltip("Absolute floor on the recharge in seconds, so the ability can never become free.")]
         [SerializeField, Min(0.1f)] private float minCooldown = 4f;
@@ -58,15 +60,24 @@ namespace CosmicShore.Gameplay
                  "allowed; aging it out is not (CLAUDE.md - Mass is conserved). 0 = uncapped.")]
         [SerializeField, Min(0)] private int maxLiveSeeded = 8;
 
-        [Header("Elemental (Mass)")]
-        [Tooltip("MASS -> cooldown: multiplier on Cooldown at Mass level 10 (1 at the resting " +
-                 "level, extrapolating into the deficit band so debuffed Mass LENGTHENS the " +
-                 "recharge). Authored HERE rather than through the map's generic multiplier, so the " +
-                 "recharge is driven by exactly one number that lives beside the ability it tunes.")]
-        [FormerlySerializedAs("cooldownMultiplierAtFullCharge")]
-        [SerializeField] private float cooldownMultiplierAtFullMass = 0.5f;
-        [Tooltip("Floor for the Mass cooldown multiplier so overcharge can never zero the recharge.")]
+        [Header("Elemental (Time) - the seeding tempo")]
+        [Tooltip("TIME -> cooldown: multiplier on Cooldown at Time level 10 (1 at the resting " +
+                 "level, extrapolating into the deficit band so debuffed Time LENGTHENS the " +
+                 "recharge). Moved from Mass to Time 2026-12-11 (canon finding:tempo-leaks - a " +
+                 "rate is Time's verb), numbers unchanged. Authored HERE rather than through the " +
+                 "map's generic multiplier, so the recharge is driven by exactly one number that " +
+                 "lives beside the ability it tunes.")]
+        [FormerlySerializedAs("cooldownMultiplierAtFullMass")]
+        [SerializeField] private float cooldownMultiplierAtFullTime = 0.5f;
+        [Tooltip("Floor for the Time cooldown multiplier so overcharge can never zero the recharge.")]
         [SerializeField] private float minCooldownMultiplier = 0.35f;
+
+        [Header("Elemental (Mass) - the seeding substance")]
+        [Tooltip("MASS -> crystals per seeding at Mass level 10 (1 at the resting level). The " +
+                 "fraction carries from one cycle to the next, so 1.5 at Mass 5 means three crystals " +
+                 "every two cycles. Never fewer than one per cycle: debuffed Mass does not stop the " +
+                 "seeding (Time owns how often). The live cap below still holds.")]
+        [SerializeField, Min(1f)] private float crystalsPerSeedAtFullMass = 2f;
 
         public float Cooldown => cooldown;
         public float MinCooldown => minCooldown;
@@ -74,7 +85,8 @@ namespace CosmicShore.Gameplay
         public float BandOuterFraction => Mathf.Max(bandInnerFraction, bandOuterFraction);
         public float CellessSeedRadius => cellessSeedRadius;
         public int MaxLiveSeeded => maxLiveSeeded;
-        public float CooldownMultiplierAtFullMass => cooldownMultiplierAtFullMass;
+        public float CooldownMultiplierAtFullTime => cooldownMultiplierAtFullTime;
+        public float CrystalsPerSeedAtFullMass => crystalsPerSeedAtFullMass;
         public float MinCooldownMultiplier => Mathf.Max(0.01f, minCooldownMultiplier);
 
         // Passive: the ability is bound to no input, so neither hook ever fires. They stay

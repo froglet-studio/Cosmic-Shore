@@ -60,7 +60,7 @@ MonoBehaviour:
     Value: 1
     Min: 1
     Max: 1.4
-    element: 1
+    element: 4
     UseFloor: 1
     Floor: 0.5
   missileLife: 5
@@ -70,7 +70,7 @@ MonoBehaviour:
     Value: 30
     Min: 30
     Max: 46
-    element: 3
+    element: 1
     UseFloor: 1
     Floor: 15
   blastSeconds: 0.5
@@ -90,6 +90,10 @@ MonoBehaviour:
   missileIgnitionSeconds: 0.15
   missileBankDeg: 45
   missileBankSmooth: 0.12
+  missileBursts:
+  - {fileID: 1122205077494024624, guid: ae6bb204e6be25a15f013cb1042246eb, type: 3}
+  - {fileID: 798670655675444901, guid: c3dd4b36e584ae1d18c87fcf0ca4843b, type: 3}
+  - {fileID: 176754529706163089, guid: d1df058b4f17614d648d9d7118010045, type: 3}
   startMissiles: 2
   maxMissiles: 4
   omniMissiles: 1
@@ -135,7 +139,7 @@ MonoBehaviour:
     Value: 50
     Min: 50
     Max: 76.666667
-    element: 3
+    element: 1
     UseFloor: 1
     Floor: 25
   bombScale: 3.75
@@ -143,6 +147,8 @@ MonoBehaviour:
   bombLitStrength: 1
   aiSkill: 2
   aiRetargetSeconds: 0.4
+  aiRingShots: 1
+  aiRingShotMinDistance: 150
   aiBurns: 1
   aiBurnAlignDegrees: 8
   aiBurnMinDistance: 250

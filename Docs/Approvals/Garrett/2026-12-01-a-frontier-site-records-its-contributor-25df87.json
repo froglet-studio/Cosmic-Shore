@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-01-a-frontier-site-records-its-contributor-25df87",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:47:09+00:00",
+  "area": "ecology: the Gyroid octagon colony's reproduction",
+  "summary": "a frontier site records its contributor's variant, and a stand-in donor (contributor dead) plants the daughter with that variant instead of its own; a live contributor and every other birth are unchanged",
+  "why": "bug ledger E-0221e91bca and E-faa24ff5b6: with element spread on, a Charge or Time stand-in planted an unscaled daughter into a Mass or Space frame (11.06u and 22.04u are 10.063 x (scale - 1))",
+  "branch": "Ys-bleeding-edge",
+  "commit": "cbc18eb10",
+  "paths": [
+    "Assets/_Scripts/Controller/Assemblers/GyroidColonyFrontier.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/AssembledFlora.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Flora.cs"
+  ]
+}

@@ -3,12 +3,13 @@
 label: Dolphin
 verbs:
   Time:
-    ability: Charge Fill Rate
+    ability: Drift Charge
     does: Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost
       carries you off in a burst that fades back to cruise.
     trigger: Hold, release to boost
-    scales: More Time fills the boost meter faster while you drift; it does not raise boost speed.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_ENERGY_ECONOMY.md
+    scales: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals
+      more often; it does not raise boost speed.
+    source: Assets/Resources/ElementalAbilityMaps/Dolphin.asset
     arch: hold_release
     t: [2, 12]
     hand:
@@ -35,7 +36,7 @@ verbs:
     does: On a repeating timer the Dolphin drops a crystal somewhere in the open space of the cell - ammo for your next
       blast, but any pilot who reaches it first can take it.
     trigger: Passive - on a timer
-    scales: More Mass seeds crystals more often.
+    scales: More Mass plants more crystals with each seeding, two at Mass 10 instead of one.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_CRYSTAL_SEEDING.md
     arch: passive
     t: [2, 15]

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-07-autopilotaction-serverrpc-keeps-its-owne-3b9fe8",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-07T17:56:45+00:00",
+  "area": "Autopilot action RPC (R_VesselActionHandler, #2322)",
+  "summary": "AutopilotAction_ServerRpc keeps its owner-only rule but checks the sender itself (OwnerOnlyRpc) instead of Netcode, so a call landing after the host took a guest's ship back at a scene exit drops without an error (B59). Behaviour unchanged; protocol 43 -> 45.",
+  "branch": "claude/b59-stoat-rpc-d0b33c",
+  "commit": "04cbe6885"
+}

@@ -32,6 +32,23 @@ namespace CosmicShore.Core
         }
     }
 
+    /// <summary>How a cloud save ended. A conflict needs a different reaction from a failure.</summary>
+    public enum CloudSaveOutcome
+    {
+        /// <summary>The cloud stored the value.</summary>
+        Saved = 0,
+        /// <summary>Offline or not signed in. Expected; the caller stays dirty and retries later.</summary>
+        Unavailable = 1,
+        /// <summary>The cloud answered with an error on every attempt.</summary>
+        Failed = 2,
+        /// <summary>
+        /// Another device (or another session on this one) wrote the key after this build last
+        /// read it, so the stored write lock no longer matches. Nothing was written. The caller
+        /// reloads, merges and saves again instead of overwriting the newer record.
+        /// </summary>
+        Conflict = 3
+    }
+
     /// <summary>
     /// Abstraction over the cloud save backend (UGS, or any future provider).
     /// Dependency Inversion: services depend on this interface, not on concrete UGS calls.
@@ -61,6 +78,13 @@ namespace CosmicShore.Core
         /// (offline / not signed in) or all attempts failed.
         /// </summary>
         Task<bool> SaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class;
+
+        /// <summary>
+        /// Saves like <see cref="SaveAsync{T}"/>, but guarded by the write lock the last load or save
+        /// of this key returned, and reports HOW it ended. A key this provider has never read is
+        /// saved without a lock (the cloud then accepts it either way, as before).
+        /// </summary>
+        Task<CloudSaveOutcome> TrySaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class;
 
         /// <summary>
         /// Deletes one key outright. Returns true when the key is gone AFTERWARDS - which includes

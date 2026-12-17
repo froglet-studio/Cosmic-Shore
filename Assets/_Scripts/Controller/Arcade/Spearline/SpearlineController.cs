@@ -139,6 +139,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            gameData.OnMiniGameEnd.OnRaised -= LogRaceRecord;
             ClearSeals();
             base.OnNetworkDespawn();
         }
@@ -149,6 +150,7 @@ namespace CosmicShore.Gameplay
         {
             ClearSeals();
             ResetFeedback();
+            ResetRecord();
             _hintPosted = false;
             if (!sealPrefab)
             {
@@ -196,8 +198,9 @@ namespace CosmicShore.Gameplay
                 }
             }
             LayRuins();
+            LayGarden();
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
-                $"[Spearline] intensity {Intensity}: {_course.Count} rings, {_sealOf.Count} sealed, {_sealPrisms.Count} seal prisms, {_ruinPrisms.Count} ruin prisms.");
+                $"[Spearline] intensity {Intensity}: {_course.Count} rings, {_sealOf.Count} sealed, {_sealPrisms.Count} seal prisms, {_ruinPrisms.Count} ruin prisms, {_gardenPrisms.Count} garden prisms.");
         }
 
         Prism LaySealPrism(int i, bool forReveal)
@@ -249,6 +252,7 @@ namespace CosmicShore.Gameplay
             {
                 if (opens) _closedPasses.Remove((pilot, ringIndex));
                 else _closedPasses[(pilot, ringIndex)] = passes + 1;
+                RecordSeal(pilot, opens, passes == 0);
                 if (pilot == gameData.LocalPlayer) OnLocalSealCrossed(ringIndex, seal, opens, passes == 0);
             }
             return opens;
@@ -294,7 +298,9 @@ namespace CosmicShore.Gameplay
             }
 
             TickFeedback();
+            TickRecord();
             TickRuins();
+            TickGarden();
 
             if (_sealPrisms.Count == 0 || !sealPrefab) return;
             float now = Time.time;
@@ -356,6 +362,7 @@ namespace CosmicShore.Gameplay
             _closedPasses.Clear();
             _regrowCursor = 0;
             ClearRuins();
+            ClearGarden();
             if (_sealRoot) Destroy(_sealRoot.gameObject);
             _sealRoot = null;
         }

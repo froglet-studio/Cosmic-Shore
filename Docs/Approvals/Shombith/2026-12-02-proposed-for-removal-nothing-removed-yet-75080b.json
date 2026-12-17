@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-02-proposed-for-removal-nothing-removed-yet-75080b",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T13:20:10+00:00",
+  "area": "the dialogue system, UI interfaces, FTUE, Tools/Build and skills",
+  "summary": "Proposed for removal, nothing removed yet: 13 scripts no asset uses and no code names (six dialogue leftovers, IShipCatalog, IMiniGameHUDController, IVesselHUDView, NotificationAPI, VesselDisplayData, DeployTeamCrystalAction, FTUE QuestRewardRevealView) and 4 Tools/Build scripts nothing names (author_prism_sway_materials, author_spindle_sway_materials, mandelbulb_flora_look, strip_menu_main_dead_ui). Done in this change: TesterWhatsNewPanel.cs.meta added (it was committed without one); a stale RateLimitCooldown line dropped from the duo-vessel skill's ANCHORS.md.",
+  "why": "Yash's project-management checkup; evidence in Docs/Reports/CLEANUP_2026-12-02.md",
+  "branch": "claude/project-cleanup-c7faae",
+  "commit": "9df939b50",
+  "paths": [
+    ".claude/skills/duo-vessel/references/ANCHORS.md",
+    "Assets/FTUE/Scripts/UI/QuestRewardRevealView.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselActions/DeployTeamCrystalAction.cs",
+    "Assets/_Scripts/Editor/DialogueLineDrawer.cs",
+    "Assets/_Scripts/Editor/QA/TesterWhatsNewPanel.cs.meta",
+    "Assets/_Scripts/System/Runtime/Events/DialogueEventChannel.cs",
+    "Assets/_Scripts/System/Runtime/Helpers/DialogueUIAnimator.cs",
+    "Assets/_Scripts/System/Runtime/Helpers/DialogueViewResolver.cs",
+    "Assets/_Scripts/System/Runtime/Helpers/SplitterGUILayout.cs",
+    "Assets/_Scripts/System/Runtime/Models/IDialogueService.cs",
+    "Assets/_Scripts/UI/IVesselCatalog.cs",
+    "Assets/_Scripts/UI/Interfaces/IMinigameHUDController.cs",
+    "Assets/_Scripts/UI/Interfaces/IVesselHUDView.cs",
+    "Assets/_Scripts/UI/Notification System/Payload/NotificationAPI.cs",
+    "Assets/_Scripts/Utility/DataContainers/VesselDisplayData.cs",
+    "Tools/Build/author_prism_sway_materials.py",
+    "Tools/Build/author_spindle_sway_materials.py",
+    "Tools/Build/mandelbulb_flora_look.py",
+    "Tools/Build/strip_menu_main_dead_ui.py"
+  ]
+}

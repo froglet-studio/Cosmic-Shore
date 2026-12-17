@@ -25,7 +25,7 @@ MonoBehaviour:
     UpgradeDescription: 'A Flit that strikes a vessel or creature is ready again at once.'
   - Element: 2
     AbilityLabel: 'Hive'
-    AbilityDescription: 'Every 45 s (sooner as Mass rises) a hive appears somewhere in the cell. Fly to it to open hive mode.'
+    AbilityDescription: 'Every 45 s (sooner as Time rises) a hive appears somewhere in the cell. Fly to it to open hive mode. Mass makes the hive bigger: its comb is laid in prisms up to 1.5 times the size at level 10, and it opens from further away.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -43,7 +43,7 @@ MonoBehaviour:
     UpgradeDescription: 'Pecks pierce through prisms instead of stopping at the first.'
   - Element: 4
     AbilityLabel: 'Slip'
-    AbilityDescription: 'Touch a trail of a domain the battery holds with your nose along it and ride it to its end, fast: the charge is spent. The Ratel charges the battery by making patterns on the Dynamo.'
+    AbilityDescription: 'Touch a trail of a domain the battery holds with your nose along it and ride it to its end, fast: the charge is spent. The Ratel charges the battery by making patterns on the Dynamo. Time makes the slip faster and the next hive come sooner.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4

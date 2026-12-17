@@ -502,8 +502,8 @@ namespace CosmicShore.Gameplay
                 // arena camera only stands down once the gameplay one has the texture, so the
                 // surface never has a frame with nobody drawing into it - which is the white
                 // rectangle this window is built to never show.
-                if (!HandCameraToWindow())
-                    throw new InvalidOperationException("no gameplay camera to lend");
+                if (!HandCameraToWindow(out var missing))
+                    throw new InvalidOperationException($"no gameplay camera to lend ({missing})");
                 _arena.EndArenaCamera();
                 _arena.StrikeModel();     // the real world is up; the model has nothing left to say
 
@@ -1165,14 +1165,30 @@ namespace CosmicShore.Gameplay
             await SwapVessel(target, remember: false, ct);
         }
 
-        bool HandCameraToWindow()
+        /// <summary>
+        /// Lends the gameplay camera to the preview window. On failure <paramref name="missing"/>
+        /// names the ONE piece that was not there: five different absences used to share the
+        /// message "no gameplay camera to lend" (ledger E-1eea72bc60, four machines), so the
+        /// report could not say which to fix. Diagnostic text only - it reaches the log, never
+        /// the player.
+        /// </summary>
+        bool HandCameraToWindow(out string missing)
         {
             var manager = CameraManager.Instance;
             var vessel = gameData?.LocalPlayer?.Vessel;
             var texture = _window ? _window.LiveTexture : null;
-            if (!manager || !Alive(vessel) || vessel.VesselStatus == null || !texture) return false;
+            missing = !manager ? "no CameraManager"
+                : !Alive(vessel) ? "the local vessel is gone"
+                : vessel.VesselStatus == null ? "the vessel has no status"
+                : !_window ? "the preview window is gone"
+                : !texture ? "the preview window has no live texture"
+                : null;
+            if (missing != null) return false;
 
-            return manager.BeginWindowedPlayerCamera(vessel.VesselStatus.CameraFollowTarget, texture) != null;
+            if (manager.BeginWindowedPlayerCamera(vessel.VesselStatus.CameraFollowTarget, texture) != null)
+                return true;
+            missing = "CameraManager would not start a windowed player camera";
+            return false;
         }
 
         // ── The drill (Lesson + Mentor) ─────────────────────────────────────

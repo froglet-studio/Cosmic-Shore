@@ -288,7 +288,7 @@ helpers** — 24 files, 4,074 lines, references `CosmicShore.Data`, `UniTask`, `
 |---|---|
 | logging | `CSDebug.cs` (with `CSLogChannel`), so every future leaf assembly can log |
 | math / geometry | `MathfNoAlloc`, `IcosahedralSymmetry`, `IcosphereMeshGenerator`, `OctahedronMeshGenerator`, `StellatedOctahedronMeshGenerator`, `HighPolyPrismMesh`, `PrismSierpinskiTiling`, `PrismSilverGnomonTiling`, `PrismSliceGeometry`, `GunSpreadMath`, `ShieldShellMath` |
-| helpers | `DisposableGroup`, `WaitCache`, `RateLimitCooldown`, `ClientPrefs`, `GuidSO`, `GuidContainerSO`, `TagSO`, `DontDestroyOnLoad`, `ITransform`, `ClassExtensions/TransformExtensions`, `BugSignature`, `Email/EmailValidator` |
+| helpers | `DisposableGroup`, `WaitCache`, `ClientPrefs`, `GuidSO`, `DontDestroyOnLoad`, `ITransform`, `ClassExtensions/TransformExtensions`, `BugSignature`, `Email/EmailValidator` |
 
 Every file moved by `git mv` with its `.meta` (guid, type name and namespace kept). The 28 tools,
 tests, skills and docs that named the old paths were updated (`check_console_logging.py`'s allowlist,

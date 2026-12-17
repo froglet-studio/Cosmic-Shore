@@ -53,6 +53,10 @@ namespace CosmicShore.ScriptableObjects
         [TextArea(2, 4)]
         [Tooltip("Line under it. {mode} is the mode's name.")]
         public string BodyRejoin = "You left a match that is still going. An AI pilot has your vessel; rejoin and it is yours again.";
+        [TextArea(2, 4)]
+        [Tooltip("Line under the heading when what this player left is a Maelstrom that is still going (between rounds " +
+                 "there is no vessel for an AI to fly). {mode} is the mode's name.")]
+        public string BodyRejoinTournament = "You left a {mode} that is still going. Rejoin and you are back in the race with your party.";
         [Tooltip("The lime button that rejoins.")]
         public string RejoinLabel = "Rejoin";
         [Tooltip("The button that declines (the match is forgotten).")]

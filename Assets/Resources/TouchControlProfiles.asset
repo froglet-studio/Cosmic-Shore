@@ -101,27 +101,6 @@ MonoBehaviour:
     - element: 4
       glyph: 5
     coreGlyphs: []
-  - vessel: 3
-    scheme: 0
-    liftDeferSeconds: 0
-    gyroRollOnOneThumb: 0
-    tiltSteersWhileIdle: 1
-    flipTiltSteerPitch: 1
-    flipTiltSteerYaw: 0
-    oneThumbResponseCurve: 0
-    idlePullsBothTriggers: 1
-    idleFullThrottle: 0
-    toggleElements: []
-    displayOnlyElements: []
-    extraButtons: []
-    throttleSlider: 0
-    throttleSliderStart: 0.5
-    glyphs:
-    - element: 3
-      glyph: 3
-    - element: 4
-      glyph: 5
-    coreGlyphs: []
   - vessel: 29
     scheme: 0
     liftDeferSeconds: 0
@@ -345,6 +324,30 @@ MonoBehaviour:
     throttleSliderStart: 0.5
     glyphs: []
     coreGlyphs: []
+  - vessel: 3
+    scheme: 1
+    liftDeferSeconds: 0
+    gyroRollOnOneThumb: 0
+    tiltSteersWhileIdle: 0
+    flipTiltSteerPitch: 0
+    flipTiltSteerYaw: 0
+    oneThumbResponseCurve: 0
+    idlePullsBothTriggers: 0
+    idleFullThrottle: 0
+    toggleElements: []
+    displayOnlyElements: []
+    extraButtons:
+    - input: 6
+      behaviour: 0
+      aimsWhileHeld: 0
+      icon: {fileID: 21300000, guid: 173cce5c2e60d5fe47fe15cfb2bfa249, type: 3}
+      tint: 4
+      label: 
+      primary: 1
+    throttleSlider: 1
+    throttleSliderStart: 0.5
+    glyphs: []
+    coreGlyphs: []
   - vessel: 12
     scheme: 1
     liftDeferSeconds: 0
@@ -446,16 +449,9 @@ MonoBehaviour:
     displayOnlyElements:
     - 3
     extraButtons:
-    - input: 2
-      behaviour: 0
-      aimsWhileHeld: 0
-      icon: {fileID: 21300000, guid: 25d5c2bb6133b58ae02adde77bd01744, type: 3}
-      tint: 3
-      label: 
-      primary: 1
     - input: 1
       behaviour: 0
-      aimsWhileHeld: 0
+      aimsWhileHeld: 1
       icon: {fileID: 21300000, guid: 0502a91604f91e537779ecec3619bef8, type: 3}
       tint: 3
       label: 

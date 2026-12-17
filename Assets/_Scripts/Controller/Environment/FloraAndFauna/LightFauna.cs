@@ -712,9 +712,15 @@ namespace CosmicShore.Gameplay
             // re-checked - the same contract collider snapshots had.
             using (s_TickPrismScanMarker.Auto())
             {
+                // A full cell puts hundreds to thousands of prisms inside the detection radius and this loop visits
+                // every one of them for every creature, so each position is read ONCE: this creature's before the
+                // loop (it does not move during its own tick) and each prism's once per visit. Not the spatial
+                // index's copy: for about 9% of the prisms sensed in the menu cell it is more than 1 cm off the
+                // transform (up to 34 m, measured 2026-11-26), which would move the meal and the separation push.
+                Vector3 myPosition = transform.position;
                 var spatialIndex = PrismSpatialIndex.EnsureInstance();
                 int prismCount = spatialIndex != null && spatialIndex.IsAvailable
-                    ? spatialIndex.QuerySphere(transform.position, detectionRadius, PrismScratch)
+                    ? spatialIndex.QuerySphere(myPosition, detectionRadius, PrismScratch)
                     : 0;
 
                 for (int pi = 0; pi < prismCount; pi++)
@@ -722,7 +728,8 @@ namespace CosmicShore.Gameplay
                     var prism = PrismScratch[pi];
                     if (!prism || prism.destroyed) continue;
 
-                    Vector3 diff = transform.position - prism.transform.position;
+                    Vector3 prismPosition = prism.transform.position;
+                    Vector3 diff = myPosition - prismPosition;
                     float sqr = diff.sqrMagnitude;
                     if (sqr <= 0f) continue;
 
@@ -776,7 +783,7 @@ namespace CosmicShore.Gameplay
                         // see IsEdibleForHerbivore. Intentional feeding: don't vacuum;
                         // remember the NEAREST edible prism, UpdateFeeding approaches it,
                         // turns to face it, and only then starts the suction.)
-                        if (diet == FaunaDiet.Herbivore && IsEdibleForHerbivore(prism))
+                        if (diet == FaunaDiet.Herbivore && IsEdibleForHerbivore(prism, prismPosition))
                         {
                             // A painted prism ranks closer (PaintedPrey: an Angler's paint is preferred, never forced).
                             float rank = PaintedPrey.Rank(prism, sqr);
@@ -802,7 +809,7 @@ namespace CosmicShore.Gameplay
                     if (diet == FaunaDiet.Herbivore)
                     {
                         float rank = PaintedPrey.Rank(prism, sqr);
-                        if (rank < bestFeedSqr && IsEdibleForHerbivore(prism))
+                        if (rank < bestFeedSqr && IsEdibleForHerbivore(prism, prismPosition))
                         {
                             bestFeedSqr = rank;
                             feedCandidate = prism;
@@ -890,6 +897,9 @@ namespace CosmicShore.Gameplay
             (_feedTarget && !_feedTarget.destroyed &&
              (_feedTarget.transform.position - transform.position).sqrMagnitude <= _consumeRadiusSqr);
 
+        /// <summary>True while feeding owns movement (a species' own swim holds steady through it).</summary>
+        protected bool FeedingEngaged => IsFeedingEngaged;
+
         /// <summary>
         /// Same edibility rule the old inline consume used: HealthPrisms must belong to a
         /// LifeForm (fauna bodies carry none — herbivores never eat creatures), and the
@@ -900,19 +910,25 @@ namespace CosmicShore.Gameplay
         /// targeting an inedible one is a feed-hold the creature can never finish, which is what
         /// stuck brittlestars on Skim Race's track prisms.
         /// </summary>
-        bool IsEdibleForHerbivore(Prism prism)
+        bool IsEdibleForHerbivore(Prism prism) =>
+            prism && !prism.destroyed && IsEdibleForHerbivore(prism, prism.transform.position);
+
+        /// <summary>The same rule for a caller that already holds the prism's position (the behaviour tick's scan
+        /// reads it once per prism).</summary>
+        bool IsEdibleForHerbivore(Prism prism, Vector3 prismPosition)
         {
             if (!prism || prism.destroyed) return false;
             if (IsInedibleShield(prism)) return false;
             if (prism is HealthPrism hp)
             {
-                if (!hp.LifeForm) return false;
+                var lifeForm = hp.LifeForm;
+                if (!lifeForm) return false;
                 return cell != null
-                    ? IsPreyForMe(prism.transform.position, hp.LifeForm.domain)
-                    : hp.LifeForm.domain != domain;
+                    ? IsPreyForMe(prismPosition, lifeForm.domain)
+                    : lifeForm.domain != domain;
             }
             return cell != null
-                ? IsPreyForMe(prism.transform.position, prism.Domain)
+                ? IsPreyForMe(prismPosition, prism.Domain)
                 : prism.Domain != domain;
         }
 
@@ -1136,7 +1152,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The creature's own feeding reach: the mouthful's cluster, or a predator's attack range.</summary>
         public override float PossessionMouthReach => data
-            ? Mathf.Max(ConsumeRadius, FeedingClusterRadius, AttackRange, 6f)
+            ? Mathf.Max(6f, CosmicShore.Utility.MathfNoAlloc.Max(ConsumeRadius, FeedingClusterRadius, AttackRange))
             : base.PossessionMouthReach;
 
         public override float PossessionTopSpeed => data ? MaxSpeed : base.PossessionTopSpeed;
@@ -1254,7 +1270,27 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            transform.position += currentVelocity * Time.deltaTime;
+            // A species may swim its own way between flock ticks (SwimThisFrame: the shapeshifters' school by size). The
+            // tick's velocity stays its intent; the rider, the leash and the wither keep the motion as it was.
+            Vector3 swim = currentVelocity;
+            // A murmuration species (MurmurationDataSO: Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) flies
+            // its flock's rule instead; feeding, a rider, a leash and the wither keep the motion as it was, and a hungry
+            // member leaves the flock to forage on the tick's steering, then rejoins fed.
+            if (data is MurmurationDataSO flockData && !_withering && !IsPossessed && Leash == null && !IsFeedingEngaged &&
+                FlockStomachShare > flockData.ForageBelow &&
+                MurmurationFlock.TrySwim(this, flockData, cell ? cell.transform.position : Vector3.zero, currentVelocity,
+                                         Time.deltaTime, out swim))
+            {
+                currentVelocity = swim;
+                if (swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var flockHeading, this))
+                    desiredRotation = flockHeading;
+            }
+            else if (!_withering && data && !IsPossessed && Leash == null &&
+                SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
+                desiredRotation = heading;
+
+            transform.position += swim * Time.deltaTime;
             // Movers contract: the body prisms are registered mass - keep their
             // stored index positions tracking the swimming creature.
             NotifyBodyPrismsMoved();
@@ -1282,6 +1318,24 @@ namespace CosmicShore.Gameplay
             var t = Mathf.Clamp(Time.deltaTime * lerpSpeed, 0f, 0.99f);
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
+        }
+
+        /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
+        /// than its flock's <see cref="MurmurationDataSO.ForageBelow"/> leaves the flock to forage.</summary>
+        float FlockStomachShare => starvationSeconds > 0f
+            ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
+            : 1f;
+
+        /// <summary>
+        /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,
+        /// meal and the push of prisms), the velocity it moves at this frame. True when it swims its own way (it then
+        /// faces where it swims); false, the default, keeps the tick's velocity. Not called while possessed, leashed or
+        /// withering. The shapeshifters school by size here (<see cref="ShapeshifterFauna"/>).
+        /// </summary>
+        protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
+        {
+            velocity = intent;
+            return false;
         }
 
         static bool IsFinite(Vector3 v) =>

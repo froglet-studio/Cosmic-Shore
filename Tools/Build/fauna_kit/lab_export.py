@@ -26,7 +26,7 @@ import recreate as R  # noqa: E402
 
 PAGE = os.path.join(D.REPO, "Docs", "Studios", "FaunaLab.html")
 BEGIN, END = "/*FAUNA_DATA_BEGIN*/", "/*FAUNA_DATA_END*/"
-NEW_SPECIES = ("plume", "lantern", "ammon", "ray", "nettle", "manta")
+NEW_SPECIES = ("plume", "lantern", "ammon", "ray", "nettle", "manta", "rootvole", "glasscud", "plowsnout")
 # Round 1's five (Garrett, 2026-11-16: "these seem like variations on what we have"): one body plan (a spine, radial
 # limbs, a tail sting), a bare spoke star from ahead. silhouette.py puts the Teredo 0.19 from the Angler hull and the
 # Nautilus 0.29 from the Manta; the Marlin and Medusa scrape past the bar and the Basker stands apart (0.43), so
@@ -186,6 +186,21 @@ def export():
 
 def block():
     return BEGIN + "\nconst DATA = " + json.dumps(export(), separators=(",", ":")) + ";\n" + END
+
+# The murmuration flyers (2026-12-06, Garrett: "finish, ship, and merge all of these new creatures"): flock-scale
+# bodies, each paired with a flock behaviour in Tools/Build/murmuration_lab/. Kept as their own tuple, appended here,
+# so other branches adding species to NEW_SPECIES above merge without touching this line.
+MURMURATION_FLYERS = ("murmur", "swift", "silkmoth", "mayfly", "dragonfly", "firefly", "duskbat", "swallow", "locust",
+                      "hummingbird", "hobby", "albatross", "butterfly", "lacewing", "owl", "egret", "crane", "gull",
+                      "cicada", "hornet", "flyingfish", "pterosaur", "puffin", "waxwing")
+NEW_SPECIES = NEW_SPECIES + MURMURATION_FLYERS
+# Round 14 (2026-12-06, claude/predprey-fauna): twenty predator / prey pairs, prey then its hunter. Its own tuple,
+# appended, so other branches adding species above still merge.
+PREDATOR_PREY = ("starling", "comet", "mote", "pike", "gazelle", "wolf", "spore", "weaver", "krill", "whale",
+                 "moth", "bat", "minnow", "eel", "dart", "mantis", "midge", "harrier", "quill", "stooper",
+                 "hopper", "lurker", "ember", "cinder", "lark", "kestrel", "tern", "skua", "wisp", "heron",
+                 "beetle", "wasp", "siskin", "osprey", "salp", "siphon", "daphne", "hydra", "copepod", "arrow")
+NEW_SPECIES = NEW_SPECIES + PREDATOR_PREY
 
 
 def main(argv):

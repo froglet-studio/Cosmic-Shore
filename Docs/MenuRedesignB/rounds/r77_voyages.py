@@ -40,7 +40,7 @@ TANDAVA = blob("ea5244253b797934bf2988bdc1260ec7")
 TANDAVA_FORMS = "Great Serpent - Many-Headed Serpent - Lord of the Dance - Antlion"
 
 # The story lines of Rev 46's voyages (the board's own content): who brought it and the water.
-_r46 = (REPO / "Docs/MenuRedesignB/board/R46Cards.dc.html").read_text(encoding="utf-8")
+_r46 = (REPO / "Docs/MenuRedesignB/board-v1/R46Cards.dc.html").read_text(encoding="utf-8")
 _V46 = json.loads(re.search(r"const V = (\[.*?\]);\n", _r46, re.S).group(1))
 STORY = [{"crewLine": v["crewLine"], "light": v["light"], "faction": v["faction"]} for v in _V46]
 

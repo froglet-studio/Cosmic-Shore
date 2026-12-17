@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-slingshot-s-pre-game-tagline-now-reads-y-a09c1d",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T13:48:34+00:00",
+  "area": "Pre-game intros and the generators",
+  "summary": "Slingshot's pre-game tagline now reads 'You cruise slow and turn wide. Let black holes swing you round.' (was 'Your poles do the steering', a deleted mechanic). The Stoat, Slingshot and Shockfront generators carry the corrected text too; no generator logic changed.",
+  "why": "Yash asked for the Stoat's outdated text to be corrected (STOAT_STATUS_2026-12-01.md #1). IntroCameraLibrary.asset still equals author_intro_cameras.py's output.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "132b60e07",
+  "paths": [
+    "Assets/Resources/IntroCameraLibrary.asset",
+    "Tools/Build/author_intro_cameras.py",
+    "Tools/Build/author_shockfront_assets.py",
+    "Tools/Build/author_slingshot_assets.py",
+    "Tools/Build/author_stoat_assets.py"
+  ]
+}

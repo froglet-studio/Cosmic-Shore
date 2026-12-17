@@ -355,7 +355,7 @@ def account_page(page, pk):
         w, h = K.button_size("LINK", small=True)
         holder = r.child(N(f"{rk}/Link", "Link", R((1, 0.5), None, (0, 0), (w, h), (1, 0.5))))
         holder.children.append(P.Inst(f"Account{name}LinkButton", "KitButtonSmall", "LinkButton", STRETCH,
-                                      K.button_mods("KitButtonSmall", "Default", False, "LINK", small=True)))
+                                      K.button_mods("KitButtonSmall", "Cta", False, "LINK", small=True)))
         label(r.child(N(f"{rk}/Linked", "Linked", R((1, 0.5), None, (0, 0), (200, 24), (1, 0.5)), active=False)),
               "Linked", "Label", "Cta", align="right")
     act = rows.child(N(f"{pk}/Rows/Actions", "Actions",

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53c6fbe49a9594a9cc7515c7797effe2, type: 3}
+  m_Name: UndermineSettings
+  m_EditorClassIdentifier:
+  booksSampleSeconds: 0.5
+  leadAnnounceAfterSeconds: 20
+  leadAnnounceMinGapSeconds: 10
+  aiRetargetSeconds:
+  - 3.5
+  - 2.8
+  - 2.1
+  - 1.5
+  aiRaidChance:
+  - 0.15
+  - 0.25
+  - 0.35
+  - 0.45
+  aiRaidRange:
+  - 300
+  - 450
+  - 600
+  - 800
+  aiRaidBehindSeconds:
+  - 0.5
+  - 1
+  - 1.5
+  - 2
+  aiMineChance:
+  - 0.3
+  - 0.45
+  - 0.6
+  - 0.7
+  aiChoicesPerPlate:
+  - 2
+  - 3
+  - 4
+  - 5
+  aiAimAtRivalChance:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  aiAimError:
+  - 100
+  - 65
+  - 35
+  - 15
+  aiCrystalReach: 400
+  aiFaceSpread: 0.8
+  aiPlateRange: 900
+  aiLayClearance: 120
+  aiLayOuterFraction: 0.75

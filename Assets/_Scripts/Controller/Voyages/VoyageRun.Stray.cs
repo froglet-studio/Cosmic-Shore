@@ -45,7 +45,8 @@ namespace CosmicShore.Gameplay
         {
             var ark = Ark;
             if (!ark || _squad == null) return null;
-            int seat = Mathf.Clamp(_squad.MySeat, 0, SavedSquad.SlotCount - 1);
+            // The seat of the hull they fly now: a seat swap moves it (VoyageRun.Seats.cs).
+            int seat = LocalSeat;
             return ArkFormation.SlotPose(ark, seat, ArkBounds(), FormationSettings);
         }
 

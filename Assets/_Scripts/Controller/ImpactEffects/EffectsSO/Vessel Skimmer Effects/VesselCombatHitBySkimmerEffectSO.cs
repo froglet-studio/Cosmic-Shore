@@ -107,7 +107,9 @@ namespace CosmicShore.Gameplay
             if (!ElementalTransfer.IsDecidedHere(shooterStatus)) return;
             if (requireOwningMachine && shooterStatus.Player is { IsNetworkOwner: false }) return;
 
-            if (requireFasterThanVictim && shooterStatus.Speed <= victimStatus.Speed) return;
+            // The OWNER's speed for both hulls: this machine's copy of a remote victim also simulates a speed of
+            // its own, and it is not the one the victim is flying at.
+            if (requireFasterThanVictim && !IsFaster(shooterStatus, victimStatus)) return;
 
             // The hull's own rule for whether this contact counts at all (the Squirrel's minimum joust speed, its
             // Charge): asked before anything is admitted, so a refused contact claims no window, takes nothing and
@@ -150,6 +152,14 @@ namespace CosmicShore.Gameplay
                 SupersededRank = supersededRank,
             });
         }
+
+        /// <summary>
+        /// The overtake rule, on each hull's OWNER speed (<see cref="VesselController.OwnerSpeedOf"/>). Equal speed
+        /// is not faster. The joust's blast and point (<see cref="VesselExplosionBySkimmerEffectSO"/>) ask the same
+        /// question, so a joust point and its petal theft cannot read two different speeds.
+        /// </summary>
+        public static bool IsFaster(IVesselStatus striker, IVesselStatus victim) =>
+            VesselController.OwnerSpeedOf(striker) > VesselController.OwnerSpeedOf(victim);
 
         /// <summary>
         /// The paced form of a contact hit: the take's own window, a silence and a score priced on the

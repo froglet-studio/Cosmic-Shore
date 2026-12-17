@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace CosmicShore.Core
 {
@@ -37,5 +38,18 @@ namespace CosmicShore.Core
         public float SFXLevel = 1.0f;
         public float HapticsLevel = 1.0f;
         public long ModifiedUtcTicks;
+
+        // ── Roaming preferences (RoamingPreferences). Each group has its own stamp, so a settings change on one
+        // device never drags another device's favourites or colour pick with it. ──
+
+        /// <summary>Favourite arcade games, as their pinned <c>GameModes</c> VALUES (a rename cannot orphan one).</summary>
+        public List<int> FavoriteModes = new();
+        /// <summary>UTC ticks of the last favourite change. 0: no device has sent favourites yet.</summary>
+        public long FavoritesModifiedUtcTicks;
+
+        /// <summary>The picked colour set's catalog id. Empty: the authored palette.</summary>
+        public string ColorSetId = "";
+        /// <summary>UTC ticks of the last colour-set pick. 0: no device has sent one yet.</summary>
+        public long ColorSetModifiedUtcTicks;
     }
 }

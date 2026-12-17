@@ -74,6 +74,7 @@ namespace CosmicShore.Data
         int _friendlyPrismsDestroyedLocal, _hostilePrismsDestroyedLocal;
         float _totalVolumeDestroyedLocal, _volumeRestoredLocal, _volumeStolenLocal, _volumeRemainingLocal;
         float _friendlyVolumeDestroyedLocal, _hostileVolumeDestroyedLocal;
+        float _booksTotalLocal;
 
         int _crystalsCollectedLocal, _omniCrystalsCollectedLocal, _elementalCrystalsCollectedLocal;
         float _chargeCrystalValueLocal, _massCrystalValueLocal, _spaceCrystalValueLocal, _timeCrystalValueLocal;
@@ -225,6 +226,11 @@ namespace CosmicShore.Data
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
         readonly NetworkVariable<float> n_Button3AbilityActiveTime =
+            new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
+
+        // The pilot's VC + VD on the Mass-Space volume books (IRoundStats.BooksTotal). Last, so every older
+        // variable keeps its place (protocol 48).
+        readonly NetworkVariable<float> n_BooksTotal =
             new(readPerm: NetworkVariableReadPermission.Everyone, writePerm: NetworkVariableWritePermission.Server);
 
         //–––––––––––––––––––––––––––––––––––––––––
@@ -539,6 +545,20 @@ namespace CosmicShore.Data
 
                 if (!IsSpawned)
                     RaiseSpecific(OnHostileVolumeDestroyedChanged);
+            }
+        }
+
+        /// <summary>VC + VD on the Mass-Space volume books, replicated (<see cref="IRoundStats.BooksTotal"/>).</summary>
+        public float BooksTotal
+        {
+            get => _booksTotalLocal;
+            set
+            {
+                _booksTotalLocal = value;
+                if (IsSpawned && IsServer) n_BooksTotal.Value = value;
+
+                if (!IsSpawned)
+                    OnAnyStatChanged?.Invoke(this);
             }
         }
 
@@ -951,6 +971,7 @@ namespace CosmicShore.Data
             _button1AbilityActiveTimeLocal           = n_Button1AbilityActiveTime.Value;
             _button2AbilityActiveTimeLocal           = n_Button2AbilityActiveTime.Value;
             _button3AbilityActiveTimeLocal           = n_Button3AbilityActiveTime.Value;
+            _booksTotalLocal                         = n_BooksTotal.Value;
 
         }
 
@@ -1229,6 +1250,12 @@ namespace CosmicShore.Data
             {
                 _button3AbilityActiveTimeLocal = v;
                 RaiseSpecific(OnButton3AbilityActiveTimeChanged);
+            };
+
+            n_BooksTotal.OnValueChanged += (_, v) =>
+            {
+                _booksTotalLocal = v;
+                OnAnyStatChanged?.Invoke(this);
             };
 
             SyncVesselStatsFromNetwork();

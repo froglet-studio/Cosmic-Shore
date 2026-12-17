@@ -1,57 +1,94 @@
-# Multiplayer — where it stands (report for Yash)
+# Multiplayer: where it stands (report for Yash)
 
-**From:** the 11 multiplayer test logs sent 19-23 Oct (`bugledger/belac`, `gradi`, `owner`; read with
-`python3 Tools/Build/net_logs.py collect`), the Bug Ledger, `Docs/PartySystem/BUGS.md` and the team board. Written
-2026-10-24. **Branch:** everything below is on `bleeding-edge` (B31-B33 fixes since #1189, 17 Oct).
+**From:** every multiplayer test log sent 2-5 Dec 2026, read with `python3 Tools/Build/net_logs.py collect` and
+`show <n>`, against `Docs/PartySystem/BUGS.md`. Written 2026-12-07. The newest test ran on `bleeding-edge`
+`a167109b56` and its neighbours, which carry B40 again (#2566), the save-flood fix B56 and the roster marks (#2584),
+and the test-purpose picker (#2585). The earlier report (2026-10-24) is in this file's git history.
 
 ## 1. In one minute
 
-- **Multiplayer logs now arrive by themselves.** Caleb, gradi and owner ran 11 multiplayer tests (2-3 players,
-  19-23 Oct, all on code with the B31-B33 fixes) and every one reached a `bugledger/*` branch with no pasting.
-- **B32 is fixed in practice.** Two tests (owner 20 Oct, gradi 23 Oct) lost the presence lobby; both rejoined at once
-  ("Presence lobby is gone - rejoining at once") and went `Reconnecting -> InParty`. Nobody stayed stuck.
-- **B31 is NOT fixed.** Rate limits fell little: about one every 10-15 s in a party (was ~10 s). Almost every hit is
-  the PARTY session refresh, although the game now reads it only once per 6 s. So our poll is not what spends the
-  budget; most likely the UGS SDK's own reads of the party lobby (its fallback polling / event resubscribes).
-- **B33:** one possible recurrence (owner, 19 Oct: one "Relay session not ready"); otherwise clean.
-- **New: joining another player's party fails often.** Direct-join and accept fail with `NetworkManagerStartFailed`,
-  `SessionConflict`, "player is already a member", or "Netcode client never connected - bouncing to solo menu".
-- **New: Relay drops.** "player timed out due to inactivity", "allocation is invalid", "Failed to establish
-  connection with the Relay server" (16, 16 and 11 sightings in the ledger), each ending the host's session.
+- **Four players formed one party and played a full session.** On 5 Dec Lion (Yash), RedshirtBrownpants (Caleb),
+  Soncub and Kyoki (Garrett) joined Caleb's party within four minutes of his hosting it and played nine games in a row (Waystation,
+  Slingshot, Thresher Time, Decoy Run, Skein, Reefbuild, Gorge, Ice Shelf, Den Builder), then re-formed under Kyoki
+  as three and played Dustup, Snap and Slingshot. Nobody fell out of a match.
+- **The UGS flood is gone for these four.** 0-6 refused (429) requests per player over up to 90 minutes, against
+  2,700-6,900 for Dragun's machine on 3-4 Dec. Dragun was not in this test, so B56 is not proven on his machine.
+- **B40 again holds.** Kyoki's three joins hit a stale lobby membership, cleared it (`staleMembership clear 1/2`,
+  `2/2`) and joined on the first press every time. No red join error.
+- **The roster marks answer "the UI is late".** Members already in a party see a joiner within 0-5 s, often before
+  the joiner's own screen says InParty. **The joiner** sees only itself and the host for **17-20 s** (B57). After a
+  host drop, the others keep showing the dead party as "4/4" for about 20 s, and a join in that window is refused
+  "party is full" (B58).
+- **New:** after a guest left a match, the host logged 14 Netcode RPC permission errors on a Stoat (B59).
 
-## 2. Open bugs, by priority
+## 2. The tests read
 
-| # | What | Evidence | Status |
+| Test (`net_logs.py` id) | Who | What happened |
+|---|---|---|
+| `yskha+belac+owner+gradi-20261205_194756` | Lion, Caleb (host), Soncub, Kyoki | Four-player party in four minutes, nine games, host left at 38.8 min; re-formed under Kyoki (three players), three more games; Lion left mid-Snap, his ship flew on under AI, he rejoined |
+| `gradi-20261204_225441`, `gradi-20261204_222854` | Kyoki with Lion | Two-player party; one host drop, re-hosted and re-joined in 27 s; one Thresher Time match |
+| `yskha-20261204_205711` | Lion alone | Solo for 30 minutes, then `party session gone server-side` (B48 shape) and a clean re-host |
+| `yskha+belac+gradi+shombith-20261203_235353` | Lion, Caleb, Kyoki, Dragun | The save flood on Dragun's machine (B56), his five joins dropped after 30 s each |
+
+Per player in the 5 Dec test: Lion 1 refused request, 774 lobby reads, longest freeze 3.6 s; Caleb 2, 263, none over 3 s;
+Soncub 0, 584, 7.8 s; Kyoki 6, 740, 4.2 s. Every freeze was a scene change and under the 9 s that drops a Relay
+connection; no `relayDrop`. Three of the four had picked **multiplayer** in the test-purpose picker; Kyoki picked
+**play**, so his Party and NetworkFlow channels were off.
+
+## 3. What the 5 Dec test proved
+
+| Item | Evidence |
+|---|---|
+| B40 again: a stale membership no longer breaks the first join | Kyoki at 479.5 s, 2355.5 s; on 4 Dec at 103.3 s: cleared, joined, no `JoinPartyDirect error` |
+| B56: no save flood | 429s 0-6 per player; no `UpdateLocalPlayerProperties failed` burst |
+| B21: a leaver's ship flies on under AI | `leaverToAI Lion` at 4955.7 s, his rejoin seated at 5020.7 s |
+| Ready gates across a long session | 11 `readyGate` passes, one per game |
+| Roster marks and the test-purpose picker | `partyAdd`, `onlineRow`, `testPurpose` on every player |
+
+How long a join takes, press to seated: Lion 7.0 s, Soncub 9.7 s, Kyoki 8.8 s (with two clears), Kyoki into Lion's
+party 13.8 s (two clears), Lion into Soncub's 6.0 s.
+
+## 4. Open bugs, by priority
+
+| # | What | Evidence | State |
 |---|---|---|---|
-| 1 | Joining a party fails: `NetworkManagerStartFailed` / `SessionConflict` / "player is already a member" / client never connects | ledger E-d1d183ed78, E-96c9656884, E-5b3fdac4a4, E-f900f1f48d, E-9a3e719250, E-e2d305370d; in 5 of the 7 two-machine tests | **B35, fixed 2026-10-24, awaiting retest:** 11 network prefabs committed a wrong `GlobalObjectIdHash`, so editors on one commit refused each other (`NetworkConfig mismatch`). SessionConflict / "already a member" follow from the failed first try |
-| 2 | Relay connection dies mid-session (timed out / allocation invalid / bind failed -> host shuts down) | E-0a098d80df, E-4d0d17e44b, E-fda866d511, E-e5ff2abb8c, E-e6054bc064 | **B36, root-caused 2026-10-25:** Relay cuts a host that sends nothing for ~10 s; the owner's drops each followed a Bloomrush teardown in a mode running at 3-5 fps there. Freezes and the freeze each drop followed are now in the test log; the freeze itself needs a profile |
-| 3 | B31: the party session refresh is still rate-limited every ~10-15 s | every test; e.g. gradi 23 Oct: 53 in 9 min | **fixed again 2026-10-24, awaiting retest:** the presence and party reads went out in the same second; every read now waits 1.05 s after the last (`LobbyReadPacer`) and a tick reads one lobby |
-| 4 | Presence lobby create throws NullReference (5x); "INVITE-SEND ABORT - presence lobby is null" | E-6b79cd07f1, E-ca3bc5cbe1 | **B37, fixed 2026-10-25, awaiting retest:** the join waits for Unity Services and a sign-in; failures now name their cause; the player is told when an invite cannot go out. Not seen since 11 Sep |
-| 5 | Recovery after a failed join throws (ArgumentNull / InvalidOperation) | E-0de9ec6c70, E-41b7610878 | **B38, fixed 2026-10-25:** the recovery ran on after Play stopped and loaded a scene in edit mode; it now stops when Play stops |
+| B57 | A joiner's party tree shows only itself and the host for 17-20 s | Soncub missed Lion for 19.8 s (439.5 -> 459.3 s), Kyoki missed Lion and Soncub for 17.5 s, Soncub missed Lion 17.0 s, Lion missed Soncub 19.5 s | 🟠 root-caused: `JoinPartyDirectAsync` seeds the roster with the joiner and the host only and leaves the rest to "the next refresh tick", which is the 20 s safety poll |
+| B58 | After a host drop the others advertise the dead party ("4/4 ours") until their new solo party is up; a join then is refused "party is full" | Caleb left at about 2328 s; Kyoki pressed Join on Soncub at 2348.7 s and was refused "Soncub's party is full."; Soncub's row turned 1/4 0.2 s later | 🔴 open: the bounce does not publish the new state before the 6-20 s re-host |
+| B59 | After a guest left a match, the host logged `[Netcode] Rpc message received from a client without permission` on `Stoat(Clone)` 14 times | Kyoki's log, 5397 s and 5509 s, right after `clientLeft 2` | 🔴 open, not root-caused (Kyoki's channels were off) |
+| B45 / B36 | Relay drops after a long freeze | Dragun's machine, 3-4 Dec (15-16 s freezes) | 🔴 / 🟠 as before |
+| B52 | Editor host + built guest: in-scene NetworkObject sync failure | not seen in these tests (all editors) | 🔴 as before |
 
-Closed in practice: **B32** (seen recover twice). Waiting on more evidence: **B33**.
+Not explained yet, from the 5 Dec test (no log channel says why):
+- At 2366.4 s Lion's Join on Soncub was refused "Soncub's party is no longer available" while Soncub's row showed 1/4 and joinable.
+- At 2393.7 s Lion's party with Kyoki ended (`ClearJoinedParty did not complete within 3s`, Kyoki bounced "Host
+  disconnected"), followed by two SDK exceptions on Lion's machine: `An item with the same key has already been
+  added` and `lobby not found`.
+- While Kyoki's join cleared its stale membership (479-489 s), Soncub's and Lion's trees showed Kyoki join, leave and
+  join again within 4 s.
+- Two `HTTP/1.1 403 Forbidden` errors (Kyoki, 4 and 5 Dec) and a Vivox `'server' is null or empty` exception at boot:
+  not party code; worth one look by whoever owns voice and cloud data.
 
-## 3. What changed this week
+## 5. Next TODOs, in order
 
-- Crew stations (two people in one hull, seats then hulls, riders): `Docs/CREW_STATIONS.md`, on `bleeding-edge`.
-- No party/lobby code changed since the B31-B33 fix (17 Oct).
+1. **Fix B57**: right after a join, fill the party tree from the joined session's own player list (no extra GET), on
+   the direct-join, invite-accept and rejoin paths. Expect: the joiner's tree complete in under 2 s.
+2. **Fix B58**: when a guest is bounced "Host disconnected", publish party size 1 and no session at once, before the
+   re-host; the join pre-flight says "that party has ended" for a session it saw drop, not "full".
+3. **Diagnose B59** from the next log with the Party, NetworkFlow and ArcadeMatch channels on (pick **multiplayer** in
+   the test-purpose picker): which RPC on the Stoat, sent by whom, after which leave.
+4. **Lion's party ending at 2393.7 s** and the "no longer available" refusal: the same log will say why.
+5. **Dragun's machine**: a test with him on current `bleeding-edge`, picker on **multiplayer**, to prove B56 there and
+   to see why his ship never readied in 30 s on 3 Dec.
 
-## 4. What is untested by hand
+## 6. Tests for the next session
 
-- Team tasks still open: T-20261015-4354 (QA-NET MPPM hand tests), T-20261015-0426 (Amoebius on Windows),
-  T-20261015-ac73 (log collection check; in practice it works), T-20261017-bb32 (B31-B33 retest; the logs above
-  answer B32 and B31).
-- Decisions waiting: T-20261017-0406 (PR #1045 relay: what is left), T-20261017-d3b8 (PR #1030 branch hygiene).
+Everyone pulls `bleeding-edge`, picks **multiplayer** in the test-purpose picker, plays, and stops Play normally so
+the logs send themselves. Then `net_logs.py show 1` is read for the marks named here.
 
-## 5. Next steps
-
-1. ~~Root-cause the failed joins (bug 1).~~ Done 2026-10-24 (B35); retest on two machines.
-2. ~~B31 again.~~ Done 2026-10-24: it was our own two reads in one second, not the SDK; retest on two machines.
-3. ~~Relay drops (bug 2).~~ Root-caused 2026-10-25 (B36): a ~10 s freeze. Next: profile the Bloomrush-to-menu load.
-4. Close T-20261015-ac73 (log collection works) and mark B32 fixed in BUGS.md.
-5. **Block 5 started 2026-10-26:** all 9 steps are on `Ys-bleeding-edge` (voided reads counted and no longer
-   skipping our publish; a rejoin keeps a live party; both the party session and the presence lobby push their
-   roster changes, a pushed removal rejoins at once, and our party size goes out the frame the party changes; one short read no longer removes a player from the online list or the party; the poll is one 20 s safety poll under the pushes; quitting leaves at once, so a quit player leaves everyone's list in about a second). It was built once, in August, on the old `Ys-bleeding-edge` (`Ys-rescue-2026-08-24`).
-   Port its design in order, and port Garrett's part J fixes (the bounce notice that never shows, dropping out of
-   a match, Add Friend). `Docs/PartySystem/BRANCH_AUDIT_2026-10.md` (2026-10-26) lists what to take, what not to, and
-   27 old multiplayer branches that can be deleted with nothing lost.
+| # | Test | Expect | Marks to read |
+|---|---|---|---|
+| 1 | Three players in A's party; a fourth joins | On the joiner, every member listed within 2 s of seating (after the B57 fix; today 17-20 s) | the joiner's `party JoiningParty->InParty`, then its `partyAdd` lines |
+| 2 | Four in a party; the host stops Play | The other three re-host; a Join on any of them within 30 s seats, never "party is full" | `bounce Host disconnected`, `refused`, `onlineRow <name> 1/4` |
+| 3 | A guest leaves mid-match (Stoat in the match) | Its ship flies on under AI, no RPC permission error on the host | `leaverToAI`, host errors |
+| 4 | Dragun joins a three-player party | Seated on the first press, his ship ready in under 30 s, 429s under 10 | his `testPurpose`, `party`, 429s, `stall` |
+| 5 | Idle 5 min in a party of four in the menu | 429s 0-2 per player, no row changes without a cause | `429s`, `onlineRow` count |

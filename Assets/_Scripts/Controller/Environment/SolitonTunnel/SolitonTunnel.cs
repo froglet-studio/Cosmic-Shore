@@ -41,6 +41,8 @@ namespace CosmicShore.Gameplay
         public byte Kit;
         public float PortalSize;
         public bool Held;
+        /// <summary>How long it has stood open with its maker not yet out and nobody in it (s; <see cref="LeftUnridden"/>).</summary>
+        public float Unridden;
 
         public Vector3 At(float s, out Vector3 tangent) => SolitonTunnelShapeMath.At(A, T0, Side, Path, s, out tangent);
         public void Frame(float s, out Vector3 normal, out Vector3 binormal) =>
@@ -120,6 +122,16 @@ namespace CosmicShore.Gameplay
         /// <summary>Its life by its own config.</summary>
         public bool Step(float dt, out bool collapsed) =>
             Step(Config ? Config.StaySeconds : 10f, Config ? Config.CollapseSeconds : 0.8f, dt, out collapsed);
+
+        /// <summary>
+        /// A formed tube whose maker never came out of it (a peer that missed the word, a ride cut short) would stand
+        /// open for good: nothing else starts its stay. True once it has stood open with <paramref name="occupied"/>
+        /// false for its config's <see cref="SolitonTunnelConfigSO.UnriddenSeconds"/> in a row; the caller then calls
+        /// <see cref="RiderOut"/>, so it stays its <see cref="SolitonTunnelConfigSO.StaySeconds"/> and collapses like any
+        /// other. Never while <see cref="Held"/> (a sentinel's tube stands as long as its sentinel), never with a limit of 0.
+        /// </summary>
+        public bool LeftUnridden(bool occupied, float dt) =>
+            SolitonTunnelShapeMath.LeftUnridden(ref Unridden, W.Phase, Held, occupied, Config ? Config.UnriddenSeconds : 0f, dt);
 
         /// <summary>Its rider came out: an open tube starts its stay.</summary>
         public void RiderOut() => SolitonTunnelShapeMath.RiderOut(ref W);

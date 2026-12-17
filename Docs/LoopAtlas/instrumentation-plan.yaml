@@ -1,0 +1,199 @@
+# The instrumentation plan: an event for every blind spot, ready to build. The Froglet Atlas `data` view reads this.
+#
+# Garrett, 2026-12-09, on the Data view's Blind spots: "These should all be instrumented. Why: then we can measure when
+# people pass through these loops." Each loop on the Current layer that no event counts (a blind spot) gets here:
+#   - `covered`: closed with NO new game code, by an event the game already sends split by one of its parameters (or a
+#     KPI that already reads the loop). The data view relates the event to the loop, so the blind spot goes away.
+#   - `events`: a proposed event (Proposed layer, never Current: nothing here is sent until someone builds it), with the
+#     gameplay moment it fires on, its parameters, the code location (file f:, type t:, member m: ids that open in the
+#     Code view), the loop measure or KPI it unlocks, and how sure we are of the location.
+#
+# Ranked by value (`rank`, 1 first): how much of the game a person passes through that it makes countable, times how
+# little code it needs. Docs/Analytics/ANALYTICS_HANDOFF.md section 10 is the hand-off for whoever wires analytics (Shombith,
+# with the website move): it says how to add one, in this order.
+#
+# Every event here follows the existing naming (snake_case, `<thing>_<past verb>`, like game_completed and
+# freestyle_ended) and the existing hook-up: a static C# event on the game type that the AnalyticsServiceFacade
+# subscribes to (the way FTUEEventManager.OnQuestNodeCompleted and FavoriteSystem.OnFavoriteChanged reach it), so the
+# game code gains one line and no analytics dependency. The build checks every `code` member still exists in its file
+# and says so on the card ("code moment found" or "moved: look again").
+#
+# A code entry's `for` names the loops it is the moment of (default: all the event's loops).
+#
+# confidence: high = the member is exactly the moment and fires once per pass; medium = the right member but it needs
+# a guard or a parameter worked out; low = the moment is spread over several places or the loop is only partly built.
+
+covered:
+  round.time:      {by: game_completed, split: game_mode, note: Every Time-genre card (game_mode whose genre element is Time in Tools/Analytics/server/mode_elements.json). A pass is a match; game_started counts the starts.}
+  round.charge:    {by: game_completed, split: game_mode, note: Every Charge-genre card.}
+  round.ms:        {by: game_completed, split: game_mode, note: Every Mass or Space card.}
+  round.party:     {by: game_completed, split: game_mode, note: The party cards (mode_elements.json `party`, Maelstrom, Scarab Scramble, Scurry), read before the genre element so Scurry is not counted as Mass.}
+  round.regatta:   {by: game_completed, split: game_mode, note: game_mode Regatta.}
+  round.broadside: {by: game_completed, split: game_mode, note: game_mode Broadside.}
+  round.broodrush: {by: game_completed, split: game_mode, note: game_mode BroodRush. A brood scored inside it has no event yet (brood_scored below).}
+  round.astro:     {by: game_completed, split: game_mode, note: game_mode AstroLeague.}
+  era:             {by: session_started, split: install day, note: 'The long game is measured by coming back: the D1 and D7 KPIs (retention cohorts, from session_started) read it.'}
+
+# event -> spec. `loops` are the loops it makes countable; `marks` the phase of each loop it fires on.
+events:
+  voyage_started:
+    rank: 1
+    pair: voyage_ended
+    loops: [voyages, voy.leg]
+    marks: {voyages: Set sail}
+    fires: The squad sets sail from port and the Ark gets under way with a first job.
+    params: {voyage_id: string, job_verb: string (WorkVerb), from: location id, to: location id, squad_vessels: 'string list, the three seats', ai_seats: int, difficulty: int, party_size: int}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.SetSail, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: 'After TakeJob succeeds (the line that returns when it sailed); a failed embark goes to Finish and must not count.'}
+    unlocks: Voyages started per player and per sitting; the start of the voyage funnel (started, arrived, docked).
+    confidence: high
+  voyage_ended:
+    rank: 2
+    loops: [voyages, voy.home]
+    marks: {voyages: Dock, voy.home: Run for the harbour}
+    fires: The voyage is over, docked (what was aboard is banked), fallen (the Ark lost) or given up.
+    params: {voyage_id: string, outcome: docked | fallen | given_up, legs: int, jobs_done: int, artifacts_aboard: int, artifacts_banked: int, minutes: float}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.Finish, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: 'Every exit passes here; _docked and _fallen say which. Skip when _following (a guest in a friend''s voyage counts on its own machine).'}
+    unlocks: The voyage's completion rate and length (VOYAGES.md wants 20 to 40 minutes), and the way home's real question, how often a laden Ark makes it.
+    confidence: high
+  toy_run_started:
+    rank: 3
+    pair: toy_run_ended
+    loops: [toy.paint, toy.wander, toy.arkway]
+    marks: {toy.paint: Pick a painting, toy.wander: Leave the toybox, toy.arkway: The Ark gets under way}
+    fires: A toy's run begins in the Toybox (a painting starts or resumes, the Wanderway conveyor or the Arkway Ark sets off).
+    params: {toy: painting | wanderway | arkway, item: 'painting id, empty for the others', resumed_from: 'int, the stroke a painting resumes at', vessel_class: string}
+    code:
+      - {at: m:CosmicShore.Gameplay.PaintingRunner.Begin, for: [toy.paint], file: f:Assets/_Scripts/Controller/Toys/PaintingRunner.cs}
+      - {at: m:CosmicShore.Gameplay.WanderwayRun.Begin, for: [toy.wander], file: f:Assets/_Scripts/Controller/Toys/WanderwayRun.cs}
+      - {at: m:CosmicShore.Gameplay.ArkwayRun.Begin, for: [toy.arkway], file: f:Assets/_Scripts/Controller/Toys/ArkwayRun.cs, note: ArkwayRun also carries every voyage leg; send toy=arkway only when no VoyageRun owns it (the voyage has its own events).}
+    unlocks: Which toys people actually play, per sitting; with freestyle_entered, what share of Toybox time goes into a toy.
+    confidence: high
+  toy_run_ended:
+    rank: 4
+    loops: [toy.paint, toy.wander, toy.arkway]
+    marks: {toy.paint: 'The picture is done: share it', toy.wander: Return, toy.arkway: On to the next cell}
+    fires: A toy's run ends, finished (a painting's last stroke) or left.
+    params: {toy: painting | wanderway | arkway, item: string, outcome: finished | left, progress: 'int, strokes done or cells passed', of: 'int, strokes in the painting', seconds: float}
+    code:
+      - {at: m:CosmicShore.Gameplay.PaintingRunner.Celebrate, for: [toy.paint], file: f:Assets/_Scripts/Controller/Toys/PaintingRunner.cs, note: outcome finished; a painting left half-done ends in OnDestroy or SetBenched.}
+      - {at: m:CosmicShore.Gameplay.WanderwayRun.End, for: [toy.wander], file: f:Assets/_Scripts/Controller/Toys/WanderwayRun.cs}
+      - {at: m:CosmicShore.Gameplay.ArkwayRun.End, for: [toy.arkway], file: f:Assets/_Scripts/Controller/Toys/ArkwayRun.cs, note: Its reason argument becomes the outcome.}
+    unlocks: Finish rate per painting (the Painter persona's whole loop) and minutes per toy.
+    confidence: medium
+  breath_offered:
+    rank: 5
+    pair: breath_taken
+    loops: [breath]
+    marks: {breath: One offered next step}
+    fires: The scoreboard between rounds shows its one offered next step beside Play again.
+    params: {game_mode: string, intensity: int, won: bool, offer: next_rung | arena_crossing | tide_job, rounds_this_sitting: int}
+    code:
+      - {at: m:CosmicShore.UI.ScoreboardBreath.Show, file: f:Assets/_Scripts/UI/ScoreboardBreath.cs, note: After the offer is chosen (when _go is set); no offer, no event.}
+    unlocks: How often the breath has something to offer, by mode; the denominator of the take rate.
+    confidence: high
+  breath_taken:
+    rank: 6
+    loops: [breath]
+    marks: {breath: Take it or go Home}
+    fires: The pilot takes the offered step (the next rung, the arena crossing or the Tide job).
+    params: {game_mode: string, offer: string, seconds_on_board: float}
+    code:
+      - {at: m:CosmicShore.UI.ScoreboardBreath.Press, file: f:Assets/_Scripts/UI/ScoreboardBreath.cs}
+    unlocks: 'The breath''s take rate against play_again_pressed: does the hand-off move people up, down or across?'
+    confidence: high
+  voyage_job_taken:
+    rank: 8
+    loops: [voy.port]
+    marks: {voy.port: Take a job}
+    fires: A job is taken at port (or between stops) and the leg toward it is laid.
+    params: {voyage_id: string, job_verb: string, faction: string, pay: int, hops: int, intensity: int, chapter: 'saga chapter id, empty when none', from_news: bool}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.TakeJob, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: Where it returns true.}
+    unlocks: Which work people pick (pay against risk), how often news turns into a job.
+    confidence: high
+  voyage_job_resolved:
+    rank: 9
+    loops: [arc.crew, arc.saga]
+    marks: {arc.crew: Standing rises, arc.saga: The next chapter opens}
+    fires: The job under way ends, succeeded or failed, and standing, the pilot's chronicle and any saga chapter move.
+    params: {voyage_id: string, job_verb: string, faction: string, outcome: succeeded | failed, standing_tier: int, pilot_id: 'string (a callsign id, never a person)', chapter: string, relic: 'string, empty when none'}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.Resolve, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: 'Read the VoyageRules.Resolution it gets back (RelicId, PilotId) for the parameters.'}
+      - {at: m:CosmicShore.Data.VoyageRules.Resolve, file: f:Assets/_Scripts/Data/Voyages/VoyageRules.cs, note: Where standing and the chapter move; pure rules, so do not fire here, read its result in VoyageRun.Resolve.}
+    unlocks: Jobs done per faction, standing reached over weeks (the crew arc), saga chapters finished and relics won.
+    confidence: medium
+  toy_used:
+    rank: 7
+    loops: [toy.matrix]
+    marks: {toy.matrix: Pick what to spawn or which cell}
+    fires: A choice is made at a Toybox matrix, the Spawn Matrix releases what was picked (a creature, a plant, a companion vessel) or the Cell Selector moves the pilot to another cell.
+    params: {toy: spawn_matrix | cell_selector, choice: 'the authored asset or cell config name', vessel_class: string}
+    code:
+      - {at: m:CosmicShore.Gameplay.SpawnMatrixToy.RecordRelease, file: f:Assets/_Scripts/Controller/Toys/SpawnMatrixToy.cs, note: 'Every release passes here with the authored ScriptableObject; its name is the choice.'}
+      - {at: m:CosmicShore.Gameplay.CellSelectorToy.SelectCell, file: f:Assets/_Scripts/Controller/Toys/CellSelectorToy.cs}
+    unlocks: Which spawns and cells people pick, and how often the matrix is used per Toybox visit (with freestyle_entered).
+    confidence: high
+  ark_cell_passed:
+    rank: 11
+    loops: [voy.cell, toy.arkway]
+    marks: {voy.cell: On to the next cell, toy.arkway: On to the next cell}
+    fires: The Ark passes a cell of its corridor and the next one streams in.
+    params: {run: voyage | arkway, cell_index: int, cells: int, seconds_in_cell: float, hull_pct: float}
+    code:
+      - {at: m:CosmicShore.Gameplay.ArkwayRun.TickCorridor, file: f:Assets/_Scripts/Controller/Toys/ArkwayRun.cs, note: The AdvancePastTarget branch (beside MarkTrail and LogCensus).}
+    unlocks: The cell's length (target 45 to 180 seconds) and where Arks fall; with voyage_ended, cells per voyage.
+    confidence: medium
+  voyage_arrived:
+    rank: 10
+    loops: [voy.leg, voy.place]
+    marks: {voy.leg: 'Arrive: a hand-off', voy.place: Arrive}
+    fires: A leg's route ends and the Ark arrives at a location (or at home, which extracts).
+    params: {voyage_id: string, location: string, location_kind: 'harbour | vault | lair | wreck | core | fold', job_verb: string, leg_seconds: float, extracts: bool, rivals: int}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.OnRouteEnded, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: After VoyageRules.Arrive returns an arrival.}
+    unlocks: Legs flown, leg length (target 120 to 300 seconds), and which kinds of place people reach.
+    confidence: high
+  artifact_moved:
+    rank: 12
+    loops: [arc.hoard]
+    marks: {arc.hoard: 'Carry it out again: it can be lost'}
+    fires: An artifact changes hands in the hoard loop, stowed aboard the Ark (found, a relic, or a seat's carried out), banked at home, or lost with a fallen Ark.
+    params: {artifact: string, change: found | relic | carried_out | banked | lost, voyage_id: string}
+    code:
+      - {at: m:CosmicShore.Gameplay.ArkHold.Stow, file: f:Assets/_Scripts/Controller/Payload/ArkHold.cs, note: 'found, relic or carried_out (VoyageRun.OnUnderway stows the seats'' artifacts); the caller knows which.'}
+      - {at: m:CosmicShore.Gameplay.VoyageRun.Dock, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: banked, one per extracted artifact.}
+      - {at: m:CosmicShore.Gameplay.VoyageRun.OnArkFallen, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: lost.}
+    unlocks: 'Finds per voyage and how many get home: the risk the hoard is built on.'
+    confidence: medium
+  squad_edited:
+    rank: 13
+    loops: [arc.squad]
+    marks: {arc.squad: 'Play it, then change it'}
+    fires: The squad book changes, a squad made, removed, or a seat's vessel, element, pilot or artifact picked.
+    params: {action: made | removed | seat_changed | switched, squads: int, seat: int, kind: vessel | element | pilot | artifact}
+    code:
+      - {at: m:CosmicShore.UI.ArkSquadsScreen.Saved, file: f:Assets/_Scripts/UI/Elements/Ark/ArkSquadsScreen.cs, note: 'Every change ends here; MakeSquad, RemoveSquad and PickOption know the action.'}
+    unlocks: How many squads people build and how often they change them between games (the deck loop).
+    confidence: medium
+  world_ticked:
+    rank: 14
+    loops: [era.world]
+    marks: {era.world: The news reaches your port}
+    fires: A voyage loads the saved galaxy and ticks the days the pilot was away.
+    params: {days_away: int, days_ticked: int, news: int, chapters_open: int}
+    code:
+      - {at: m:CosmicShore.Gameplay.VoyageRun.LoadOrBegin, file: f:Assets/_Scripts/Controller/Voyages/VoyageRun.cs, note: After VoyageRules.Resume; it is static, so raise a static event.}
+    unlocks: 'How much the living sea changed while a pilot was away: does coming back find news?'
+    confidence: low
+  brood_scored:
+    rank: 15
+    loops: [round.broodrush]
+    marks: {round.broodrush: A brood is born in your colour}
+    fires: A fauna wave is born under a team's nucleus claim in Brood Rush and scores a brood.
+    params: {domain: string, my_team: bool, broods: int, target: int, seconds_in_match: float}
+    code:
+      - {at: m:CosmicShore.Gameplay.BroodRushController.AnnounceWaveScored_ClientRpc, file: f:Assets/_Scripts/Controller/Arcade/BroodRushController.cs, note: Every peer gets it once per brood; HandleFaunaWave is the server's authority.}
+    unlocks: The round's inner pace (broods per minute, comebacks), beyond the match count game_completed already gives.
+    confidence: high

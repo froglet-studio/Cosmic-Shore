@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-10-risky-merge-pr-2715-feat-trails-fleet-tr-fa6ee3",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-10T19:27:12+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2715 (feat(trails): fleet trail fly-test round) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Squirrel.prefab",
+  "branch": "claude/vibrant-noether-9orp2z",
+  "pr": 2715,
+  "commit": "9c2046d60",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Dolphin.prefab",
+    "Assets/_Prefabs/Spacevessels/Squirrel.prefab",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/DriftTrailActionExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherBallTrail.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherBallTrail.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/ThresherExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/TrailDiagnostics.cs",
+    "Assets/_Scripts/Controller/Vessel/TrailDiagnostics.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/TrailSpeedShape.cs",
+    "Assets/_Scripts/Controller/Vessel/TrailStretch.cs",
+    "Assets/_Scripts/Controller/Vessel/TrailStretch.cs.meta",
+    "Assets/_Scripts/Controller/Vessel/VesselPrismController.cs",
+    "Assets/_Scripts/Tests/Editor/TrailFlyTestFixesTests.cs",
+    "Assets/_Scripts/Tests/Editor/TrailFlyTestFixesTests.cs.meta",
+    "Assets/_Scripts/Tests/Editor/TrailSpeedShapeTests.cs",
+    "Assets/_Scripts/Tests/Editor/TrailStretchTests.cs",
+    "Assets/_Scripts/Tests/Editor/TrailStretchTests.cs.meta",
+    "CLAUDE.md",
+    "Docs/Approvals/Garrett/2026-11-17-every-hull-now-lays-its-trail-by-distanc-cf3588.json",
+    "Docs/Approvals/Garrett/2026-11-18-thresher-the-hull-lays-no-twin-trail-in-61eca8.json",
+    "Docs/Approvals/Garrett/2026-12-09-mass-mode-s-ball-trail-lays-one-tile-per-80ba9b.json",
+    "Docs/Approvals/Garrett/2026-12-09-squirrel-prefab-initialwavelength-7-9-a-d68ea8.json",
+    "Docs/Approvals/Yash/2026-11-17-trails-are-now-laid-by-distance-on-every-62c5bf.json",
+    "Docs/Manta/POLISH.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/Voyages/night/vessel_kits_ai.md",
+    "Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md",
+    "Docs/claude/INDEX.md",
+    "Docs/claude/LOCKED_RULES.md"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Dolphin.prefab, Assets/_Prefabs/Spacevessels/Squirrel.prefab"
+    }
+  ]
+}

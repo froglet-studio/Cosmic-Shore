@@ -233,3 +233,17 @@ already there before this round.
 - **The wormhole rule's wording.** `TIGER_MOTH.md` and the Drop SO's tooltip say only a drop paying the FULL recharge
   leaves a pair; the code measures press-to-landed distance, so a pair appears from a fall of about 779 u. Noted in
   `TIGER_MOTH.md` §1 for the vessel's owner; the code is not changed.
+
+## 7. Round 4: crossings, no towers (2026-12-09)
+
+Garrett: "thresher and tiger moth have abilities that are fun for covering large distances at once. their time arcade maps
+at all intensity levels need to be designed to send players across the cell to different clumps of rings, so they are
+encouraged to use these fun abilities."
+
+The Drop Towers turned every gap but the last into a staircase of short hops, so the long Drop (900 u/s, 10 s recharge
+however far it falls since 2026-11-18) was used once a race. Now the clusters stand on opposite sides of the cell (hops of
+1150-1400 u on the 713 u centre sphere; 1,039 to 1,563 u from an exit gate to the next cluster), each new cluster as far as
+possible from every one already laid, and no gap carries a tower. The towers, lanterns, crown gems and hop autopilot are
+kept whole: `WaystationCourseSettings.TowerGaps` brings them back and `WithDropTowers` restores the course they were proven
+on. WAYSTATION.md "Crossings" has the numbers, the checks and what to watch (the I1 recharge against a 4.7 s cluster).
+This replaces the tower course Shombith directed (round 2) and Yash upgraded (round 3); both have a queue entry.

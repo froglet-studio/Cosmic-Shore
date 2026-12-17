@@ -323,7 +323,7 @@ MonoBehaviour:
   previewRingSegments: 40
   massHive: 1
   massHiveSeconds: 45
-  massHiveLevelGain: 0.1
+  hiveTimeLevelGain: 0.1
   hiveMinDistance: 150
   hiveReach: 25
   flitStrikeScale:
@@ -339,6 +339,14 @@ MonoBehaviour:
     Value: 1
     Min: 1
     Max: 2
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  combSizeScale:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.5
     element: 2
     UseFloor: 1
     Floor: 0.5

@@ -1,0 +1,18 @@
+{
+  "id": "H-20261201-backend-09cf9c",
+  "kind": "to",
+  "lane": "backend",
+  "laneName": "Backend (UGS, Cloud Code, cloud data)",
+  "laneKind": "system",
+  "by": "Yash",
+  "to": "Shombith",
+  "on": "2026-12-01T00:09:27+00:00",
+  "branch": "Ys-bleeding-edge",
+  "note": "The bug ledger's open backend and Vivox errors, as of 2026-12-01 (27 issues seen since 11-01; ids are bug ledger ids, `py Tools/Build/bug_ledger.py show <id>`). Nothing here was changed or deployed by Yash's session; these need the live backend or its configuration, so they are yours to look at or hand back. Largest first. 1) HTTP 403 Forbidden, 48 sightings, Garrett, jtgjones and Will, edit and play mode, last 11-30 (E-ae8d2e4fa2, E-33876f4909); HTTP 401 Unauthorized, 7 sightings, Caleb, Garrett and Andrew (E-e5c44d7377, E-8e979cd5be); the stacks name no game code, so which call is refused is not known. 2) launch-flags Cloud Code script not deployed, 404 'NotFound' at every sign-in: now 14 sightings on seven people's machines, last 11-30 (E-930ca435ca; the earlier hand-off H-20261121-backend-d2b886 has the detail; script at Tools/UGS/CloudCode/launch-flags.js). 3) Weekly challenge leaderboard serves a row from another period ('this week is 2026-09-21'), 16 sightings on six machines since 09-21, last 11-30 (E-c8e2f49696): the board is not being reset or versioned per week. 4) Vivox: 'server' is null or empty at sign-in, 21 sightings on four machines, last 11-30 (E-ca127debd0, AuthenticationServiceFacade.cs:184), and 'Vivox initialization failed' NullReferenceException, 13 sightings, Garrett and Will (E-af714de326, E-5c27bd1550, FactionChatService.cs:50): looks like Vivox credentials missing from the project settings on those machines, not confirmed. Three chat-history and channel errors of 11-02 on Andrew's and your machines (E-4463d4fc1c, E-a8cb6be7ff, E-e7bdcce56e). 5) Token refresh failed, 12 sightings, Caleb, Andrew and you (E-742744315c, E-b7e16abd76), and RequestFailedException with no message, 11 sightings (E-fffbda0c5b, E-078446dd03, E-b617cede11). 6) Rate limits: SessionException request_rate_limited 11-16 on four machines (E-1a188c52a2) and a Lobby request_rate_limited 11-23 (E-4559c252c9). Left with Yash as game code, not part of this hand-off: 'Cannot start when Singleton is not set' (E-81100c14a5, PartySessionService.cs:242), the Authentication scene load errors of 11-05, lobby-not-found and party recovery errors. Untested: nothing was reproduced; counts and dates are from the ledger. The full list by cause is on Yash's page 'Open Errors, November' (https://claude.ai/artifact/UWuLzVxvjRSQz5YKowwAsp, private until he shares it).",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": false
+  },
+  "source": "cli"
+}

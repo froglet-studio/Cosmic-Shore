@@ -16,12 +16,14 @@ MonoBehaviour:
   IsMultiplayer: 1
   DisplayName: Windrow
   Description: 'Rhinos only, and an empty cell to fill. Every row of trail you lay that is still
-    standing when the clock runs out is your score. Your plough breaks nothing it hits, but
-    a prism it throws into another destroys both - so fly along a rival''s row and throw it
-    into itself. Mass throws further, and the triggers steer the throw: hold one and
-    everything goes that way. Mass crystals are scarcer at higher intensities; at Mass 5
-    every prism you plough lands shielded, so you can bank your own rows into armour. When
-    the clock runs out, the team with the most standing wins.'
+    standing when the clock runs out is your score. A prism your plough throws into another
+    destroys both - so fly along a rival''s row and throw it into itself. Throttle down to
+    lay bigger prisms: the harder you brake, the bigger they grow, and Mass grows them more.
+    Mass crystals are scarcer at higher intensities; at Mass 5 every prism you lay while
+    slowing arrives shielded, so you can bank your own rows into armour. When the clock runs
+    out, the team with the most standing wins.
+    Only the nucleus counts, and your score is what you build plus what you take from rivals inside it.'
+  ShortDescription: Lay rows of trail. Keep them standing.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: 4d92081a5b0a4ca2ad29b884635335ba, type: 3}

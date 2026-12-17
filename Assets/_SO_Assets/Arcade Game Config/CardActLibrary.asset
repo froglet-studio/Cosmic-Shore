@@ -1,0 +1,491 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98ff8ac8dc4b9778fb3ce7e052b45919, type: 3}
+  m_Name: CardActLibrary
+  m_EditorClassIdentifier: 
+  Period: 2.6
+  ReferenceSize: {x: 341, y: 296}
+  Looks:
+  - Kind: 0
+    HullPath:
+    - {x: 64, y: 150}
+    - {x: 90, y: 142}
+    - {x: 118, y: 134}
+    - {x: 146, y: 128}
+    Target: {x: 146, y: 128}
+    TargetSprite: {fileID: 0}
+    TargetSize: {x: 40, y: 72}
+    TargetIsRival: 0
+    TargetBursts: 0
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath: []
+    ShotSprite: {fileID: 0}
+    ShotSize: {x: 16, y: 16}
+    ShotCount: 0
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 1
+    WordAt: {x: 0, y: 0}
+  - Kind: 1
+    HullPath:
+    - {x: 36, y: 170}
+    - {x: 80, y: 150}
+    - {x: 110, y: 100}
+    - {x: 160, y: 90}
+    - {x: 210, y: 80}
+    - {x: 240, y: 64}
+    - {x: 268, y: 52}
+    Target: {x: 284, y: 42}
+    TargetSprite: {fileID: 21300000, guid: a6f248b7b7143c139855b45f7cc7f6a6, type: 3}
+    TargetSize: {x: 28, y: 36}
+    TargetIsRival: 0
+    TargetBursts: 1
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath: []
+    ShotSprite: {fileID: 0}
+    ShotSize: {x: 16, y: 16}
+    ShotCount: 0
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.62
+    WordAt: {x: 236, y: 22}
+  - Kind: 2
+    HullPath:
+    - {x: 40, y: 170}
+    - {x: 100, y: 150}
+    - {x: 160, y: 110}
+    - {x: 200, y: 92}
+    - {x: 240, y: 76}
+    - {x: 280, y: 60}
+    - {x: 320, y: 40}
+    Target: {x: 200, y: 92}
+    TargetSprite: {fileID: 21300000, guid: c49a56e850b9b52be024bead0bfbf263, type: 3}
+    TargetSize: {x: 30, y: 56}
+    TargetIsRival: 0
+    TargetBursts: 0
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath: []
+    ShotSprite: {fileID: 0}
+    ShotSize: {x: 16, y: 16}
+    ShotCount: 0
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.35
+    WordAt: {x: 200, y: 36}
+  - Kind: 3
+    HullPath:
+    - {x: 44, y: 162}
+    - {x: 80, y: 150}
+    - {x: 110, y: 124}
+    - {x: 140, y: 120}
+    Target: {x: 286, y: 74}
+    TargetSprite: {fileID: 21300000, guid: c49a56e850b9b52be024bead0bfbf263, type: 3}
+    TargetSize: {x: 40, y: 72}
+    TargetIsRival: 0
+    TargetBursts: 0
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath:
+    - {x: 150, y: 118}
+    - {x: 190, y: 108}
+    - {x: 240, y: 90}
+    - {x: 276, y: 76}
+    ShotSprite: {fileID: 21300000, guid: 19b1c663d50cf7411f528e56f9203b79, type: 3}
+    ShotSize: {x: 18, y: 18}
+    ShotCount: 1
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.72
+    WordAt: {x: 276, y: 22}
+  - Kind: 4
+    HullPath:
+    - {x: 44, y: 160}
+    - {x: 80, y: 140}
+    - {x: 100, y: 122}
+    - {x: 120, y: 114}
+    Target: {x: 268, y: 76}
+    TargetSprite: {fileID: 0}
+    TargetSize: {x: 64, y: 64}
+    TargetIsRival: 1
+    TargetBursts: 0
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath:
+    - {x: 148, y: 106}
+    - {x: 178.6667, y: 96}
+    - {x: 209.3333, y: 86}
+    - {x: 240, y: 76}
+    ShotSprite: {fileID: 21300000, guid: 19b1c663d50cf7411f528e56f9203b79, type: 3}
+    ShotSize: {x: 6, y: 6}
+    ShotCount: 3
+    ShotWindow: {x: 0.2, y: 0.52}
+    ShotStagger: 0.04
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.56
+    WordAt: {x: 280, y: 24}
+  - Kind: 5
+    HullPath:
+    - {x: 40, y: 118}
+    - {x: 126.6667, y: 118}
+    - {x: 213.3333, y: 118}
+    - {x: 300, y: 118}
+    Target: {x: 228, y: 118}
+    TargetSprite: {fileID: 0}
+    TargetSize: {x: 40, y: 72}
+    TargetIsRival: 0
+    TargetBursts: 0
+    TargetFly: {x: 0, y: 0}
+    TargetSpin: 0
+    ShotPath: []
+    ShotSprite: {fileID: 0}
+    ShotSize: {x: 16, y: 16}
+    ShotCount: 0
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes:
+    - {x: 221, y: 69}
+    - {x: 237, y: 80}
+    - {x: 221, y: 91}
+    - {x: 237, y: 102}
+    - {x: 221, y: 113}
+    - {x: 237, y: 124}
+    - {x: 221, y: 135}
+    - {x: 237, y: 146}
+    - {x: 221, y: 157}
+    - {x: 237, y: 168}
+    PieceFly:
+    - {x: 40, y: -45}
+    - {x: 47, y: -36}
+    - {x: 54, y: -27}
+    - {x: 61, y: -18}
+    - {x: 68, y: -9}
+    - {x: 45, y: 0}
+    - {x: 52, y: 9}
+    - {x: 59, y: 18}
+    - {x: 66, y: 27}
+    - {x: 43, y: 36}
+    PieceSprite: {fileID: 21300000, guid: 8dec440a3e77a44e23050e849382d49e, type: 3}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.42
+    WordAt: {x: 236, y: 40}
+  - Kind: 6
+    HullPath:
+    - {x: 44, y: 150}
+    - {x: 100, y: 140}
+    - {x: 160, y: 110}
+    - {x: 220, y: 96}
+    Target: {x: 262, y: 86}
+    TargetSprite: {fileID: 0}
+    TargetSize: {x: 64, y: 64}
+    TargetIsRival: 1
+    TargetBursts: 0
+    TargetFly: {x: 60, y: -50}
+    TargetSpin: 200
+    ShotPath: []
+    ShotSprite: {fileID: 0}
+    ShotSize: {x: 16, y: 16}
+    ShotCount: 0
+    ShotWindow: {x: 0.4, y: 0.72}
+    ShotStagger: 0
+    PieceHomes: []
+    PieceFly: []
+    PieceSprite: {fileID: 0}
+    PieceSize: {x: 14, y: 10}
+    Impact: 0.62
+    WordAt: {x: 262, y: 30}
+  Modes:
+  - Mode: 2
+    Kind: 5
+    Word: Through
+  - Mode: 33
+    Kind: 1
+    Word: First
+  - Mode: 34
+    Kind: 6
+    Word: Joust
+  - Mode: 35
+    Kind: 1
+    Word: '+1'
+  - Mode: 36
+    Kind: 0
+    Word: ''
+  - Mode: 39
+    Kind: 5
+    Word: Through
+  - Mode: 40
+    Kind: 5
+    Word: Through
+  - Mode: 41
+    Kind: 4
+    Word: Hit
+  - Mode: 42
+    Kind: 4
+    Word: Hit
+  - Mode: 43
+    Kind: 3
+    Word: '+1'
+  - Mode: 44
+    Kind: 4
+    Word: Hit
+  - Mode: 45
+    Kind: 2
+    Word: Through
+  - Mode: 46
+    Kind: 4
+    Word: Hit
+  - Mode: 48
+    Kind: 3
+    Word: '+1'
+  - Mode: 49
+    Kind: 5
+    Word: Through
+  - Mode: 50
+    Kind: 5
+    Word: Through
+  - Mode: 51
+    Kind: 2
+    Word: Through
+  - Mode: 52
+    Kind: 1
+    Word: First
+  - Mode: 53
+    Kind: 2
+    Word: Through
+  - Mode: 54
+    Kind: 3
+    Word: '+1'
+  - Mode: 55
+    Kind: 6
+    Word: Hit
+  - Mode: 58
+    Kind: 2
+    Word: Through
+  - Mode: 59
+    Kind: 4
+    Word: Hit
+  - Mode: 60
+    Kind: 0
+    Word: ''
+  - Mode: 61
+    Kind: 0
+    Word: ''
+  - Mode: 62
+    Kind: 5
+    Word: Through
+  - Mode: 63
+    Kind: 2
+    Word: Through
+  - Mode: 64
+    Kind: 2
+    Word: Through
+  - Mode: 65
+    Kind: 2
+    Word: Through
+  - Mode: 66
+    Kind: 2
+    Word: Through
+  - Mode: 68
+    Kind: 2
+    Word: Through
+  - Mode: 71
+    Kind: 2
+    Word: Through
+  - Mode: 72
+    Kind: 2
+    Word: Through
+  - Mode: 73
+    Kind: 2
+    Word: Through
+  - Mode: 74
+    Kind: 2
+    Word: Through
+  - Mode: 75
+    Kind: 2
+    Word: Through
+  - Mode: 77
+    Kind: 4
+    Word: Hit
+  - Mode: 79
+    Kind: 2
+    Word: Through
+  - Mode: 80
+    Kind: 2
+    Word: Through
+  - Mode: 81
+    Kind: 2
+    Word: Through
+  - Mode: 82
+    Kind: 2
+    Word: Through
+  - Mode: 83
+    Kind: 2
+    Word: Through
+  - Mode: 84
+    Kind: 6
+    Word: Hit
+  - Mode: 85
+    Kind: 6
+    Word: Hit
+  - Mode: 86
+    Kind: 4
+    Word: Hit
+  - Mode: 87
+    Kind: 5
+    Word: Through
+  - Mode: 88
+    Kind: 3
+    Word: '+1'
+  - Mode: 89
+    Kind: 0
+    Word: ''
+  - Mode: 90
+    Kind: 5
+    Word: Through
+  - Mode: 91
+    Kind: 4
+    Word: Hit
+  - Mode: 92
+    Kind: 0
+    Word: ''
+  - Mode: 93
+    Kind: 5
+    Word: Through
+  - Mode: 94
+    Kind: 0
+    Word: ''
+  - Mode: 95
+    Kind: 4
+    Word: Hit
+  - Mode: 96
+    Kind: 2
+    Word: Through
+  - Mode: 97
+    Kind: 6
+    Word: Hit
+  - Mode: 98
+    Kind: 0
+    Word: ''
+  - Mode: 99
+    Kind: 4
+    Word: Hit
+  - Mode: 100
+    Kind: 0
+    Word: ''
+  - Mode: 101
+    Kind: 5
+    Word: Through
+  - Mode: 102
+    Kind: 4
+    Word: Hit
+  - Mode: 103
+    Kind: 0
+    Word: ''
+  - Mode: 104
+    Kind: 5
+    Word: Through
+  - Mode: 105
+    Kind: 2
+    Word: Through
+  - Mode: 106
+    Kind: 4
+    Word: Hit
+  - Mode: 107
+    Kind: 4
+    Word: Hit
+  - Mode: 108
+    Kind: 6
+    Word: Hit
+  - Mode: 109
+    Kind: 1
+    Word: '+1'
+  - Mode: 110
+    Kind: 5
+    Word: '+1'
+  - Mode: 111
+    Kind: 6
+    Word: Hit
+  - Mode: 112
+    Kind: 0
+    Word: ''
+  - Mode: 113
+    Kind: 5
+    Word: Through
+  - Mode: 114
+    Kind: 4
+    Word: Hit
+  - Mode: 115
+    Kind: 0
+    Word: ''
+  - Mode: 116
+    Kind: 5
+    Word: Through
+  - Mode: 117
+    Kind: 4
+    Word: Hit
+  - Mode: 118
+    Kind: 5
+    Word: Through
+  - Mode: 119
+    Kind: 4
+    Word: Hit
+  - Mode: 120
+    Kind: 4
+    Word: Hit
+  - Mode: 121
+    Kind: 6
+    Word: Hit
+  - Mode: 122
+    Kind: 0
+    Word: ''
+  - Mode: 123
+    Kind: 5
+    Word: Through
+  - Mode: 124
+    Kind: 6
+    Word: Hit
+  - Mode: 125
+    Kind: 4
+    Word: Hit
+  - Mode: 126
+    Kind: 6
+    Word: Hit
+  - Mode: 127
+    Kind: 1
+    Word: '+1'
+  - Mode: 128
+    Kind: 5
+    Word: Through
+  - Mode: 129
+    Kind: 4
+    Word: Hit

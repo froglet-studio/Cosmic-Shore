@@ -1,0 +1,16 @@
+{
+  "id": "2026-11-30-skyburstprojectile-prefab-the-round-end-9eb942",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-11-30T22:07:31+00:00",
+  "area": "projectiles (SkyBurst round, Urchin chain fire)",
+  "summary": "SkyBurstProjectile.prefab: the round-end listener listens only while the round is live (binding Until Disable), so rounds resting in the pool stop returning themselves a second time; LoadedGun.FireGun fires no volley when its factory's pool is destroyed (new ProjectileFactory.CanSupply)",
+  "why": "bug ledger E-fc9c4c779c and E-11a0f573e2, from Andrew's play tests; no change to what a live round does",
+  "branch": "Ys-bleeding-edge",
+  "commit": "33201fc32",
+  "paths": [
+    "Assets/_Prefabs/Projectile/SkyBurstProjectile.prefab",
+    "Assets/_Scripts/Controller/Projectiles/LoadedGun.cs",
+    "Assets/_Scripts/Controller/Projectiles/ProjectileFactory.cs"
+  ]
+}

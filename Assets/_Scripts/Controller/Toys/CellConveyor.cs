@@ -44,6 +44,22 @@ namespace CosmicShore.Gameplay
         /// <summary>Steady-state standing cells (previous / current / next).</summary>
         public const int TargetStanding = 3;
 
+        // Play-mode exit / quit. On leaving Play mode in the editor OnDestroy runs while the scene
+        // can still read as loaded, so the scene check below alone let the strike run and leave
+        // Cell0_RetiringWorld behind (E-c703a8f80b, Shombith's Voyage runs on 2026-11-28).
+        // Application.quitting fires on play-mode exit too; reset per session (domain reload is off).
+        static bool s_quitting;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetQuitting()
+        {
+            s_quitting = false;
+            Application.quitting -= HandleQuitting;
+            Application.quitting += HandleQuitting;
+        }
+
+        static void HandleQuitting() => s_quitting = true;
+
         /// <summary>How far inside a cell's centre the Ark must reach before the corridor
         /// advances (stand the next cell, retire the oldest).</summary>
         public const float ArriveDistance = 140f;
@@ -874,7 +890,7 @@ namespace CosmicShore.Gameplay
             // creatures whose NetworkManager is already gone. The unload destroys every cell and
             // its world in the same sweep, and Cell.OnDestroy retires the cell's own books, so
             // there is nothing for a strike to do.
-            bool sceneClosing = !gameObject.scene.isLoaded;
+            bool sceneClosing = s_quitting || !gameObject.scene.isLoaded;
             for (int i = 0; i < _cells.Count; i++)
             {
                 var record = _cells[i];

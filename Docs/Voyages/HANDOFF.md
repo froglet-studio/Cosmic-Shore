@@ -174,6 +174,21 @@ From VOYAGES §10 and DEPTH §13. Tell these people when you change their area, 
    `/world-look` skills cover the Cell.
 6. **Branches: curate, don't hoard.** See §6.
 
+### Answered 2026-12-01: Missions frenzy and fauna rules
+
+One asset, `Assets/_SO_Assets/Toys/MissionCellRules.asset` (`CellRuleSetSO`, on `Voyage.asset`'s `cellRules`), laid
+over every cell while the harbour stands (`Cell.SetModeRules`); freestyle shares the worlds and keeps the platform rules.
+- A Frenzy starts when ANY one domain's volume (all of it, the squad's own included) reaches the cell's
+  `FrenzyEnterVolume`, which is that domain's wedge reaching the centre of the volume indicator; it ends below
+  `FrenzyExitVolume` (the existing buffer). Restless and the prism-count backstop still read the whole cell.
+- No Ark heals during a Frenzy, its own held nucleus and a run's `RegrowOverride` included (`ArkReactor.MayHeal`; every Ark).
+- The nucleus wears its claimant's domain colour; in a Frenzy it and the indicator's timer ring turn the danger
+  colour (Fire) and pulse.
+- Fauna spawn every 120 s; each tick's amount is scaled by 120 / the profile's old interval (keep the rate), released
+  over 0.75 s. Each species' `MaxLivePopulation` still caps it.
+- Who can destroy is unchanged. The plain payload cracks shields and destroys only its own parcel (Ark hull), so it
+  does not lower a hostile domain's volume.
+
 ### Settled earlier, recorded in the docs
 
 - Voyages have their own scene, kept apart from freestyle (2026-11-01).

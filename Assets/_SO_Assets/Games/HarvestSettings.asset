@@ -22,15 +22,15 @@ MonoBehaviour:
   teamCrystalRegrowSeconds: 12
   crystalCheckSeconds: 0.5
   aiMowSeconds:
-  - 2
   - 3
-  - 4
   - 5
+  - 7
+  - 9
   aiMowStandoff:
   - 0
+  - -5
   - -10
-  - -20
-  - -25
+  - -15
   aiCrystalReach:
   - 250
   - 400
@@ -42,8 +42,8 @@ MonoBehaviour:
   - 16
   - 20
   aiMowLeadDegrees: 40
-  aiStrikeOvershoot: 120
-  aiStrikeSeconds: 2.5
+  aiStrikeOvershoot: 300
+  aiStrikeSeconds: 4.5
   aiClimbSeconds: 3
   aiAxleArrive: 60
   aiAxleReachFactor: 1.4

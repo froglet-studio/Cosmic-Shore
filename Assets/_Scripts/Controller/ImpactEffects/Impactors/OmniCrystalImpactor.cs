@@ -21,7 +21,26 @@ namespace CosmicShore.Gameplay
         /// Omni crystals are collectible by any vessel regardless of domain.
         /// Override in <see cref="TeamCrystalImpactor"/> for strict domain matching.
         /// </summary>
-        protected virtual bool IsDomainMatching(Domains domain) => true;
+        protected virtual bool IsDomainMatching(Domains domain) => !IsTurned || domain == _turnedTo;
+
+        Domains _turnedTo;
+        float _turnedUntil;
+
+        /// <summary>True while a <see cref="TurnCoat"/> holds this crystal for one team.</summary>
+        public bool IsTurned => Time.time < _turnedUntil;
+
+        /// <summary>
+        /// Hold this omni crystal for <paramref name="domain"/>'s team for <paramref name="seconds"/>: only
+        /// that team collects it, and it wears that team's crystal colour (<see cref="Crystal.ChangeDomain"/>,
+        /// which turns it back free when the time is up). The Urchin's Turncoat (Space level 5).
+        /// </summary>
+        public void TurnCoat(Domains domain, float seconds)
+        {
+            if (!Crystal || Crystal.IsExploding || !(seconds > 0f)) return;
+            _turnedTo = domain;
+            _turnedUntil = Time.time + seconds;
+            Crystal.ChangeDomain(domain, seconds);
+        }
 
         /// <summary>
         /// May a vessel of <paramref name="domain"/> collect this crystal? The same predicate the
@@ -78,6 +97,7 @@ namespace CosmicShore.Gameplay
                     // stays the sole authority for collection, respawn and every stat.
                     ReplayOnRemoteOwner(shipImpactee);
 
+                    _turnedUntil = 0f; // a Turncoat hold ends with the crystal it held
                     Crystal.Respawn();
                     break;
                 }

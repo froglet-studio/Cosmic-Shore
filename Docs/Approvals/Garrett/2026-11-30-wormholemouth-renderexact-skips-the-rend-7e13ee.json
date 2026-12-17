@@ -1,0 +1,15 @@
+{
+  "id": "2026-11-30-wormholemouth-renderexact-skips-the-rend-7e13ee",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-11-30T23:51:39+00:00",
+  "area": "the Tiger Moth wormhole's exact view",
+  "summary": "WormholeMouth.RenderExact skips the render on the rare frame whose oblique projection has a far corner at infinity (new WormholeGeometry.FarCornersAreFinite); the picture is unchanged, the 'Screen position out of view frustum' error goes",
+  "why": "bug ledger E-fcf50f15ac, three sightings on Yash's machine",
+  "branch": "Ys-bleeding-edge",
+  "commit": "d656cbf96",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Wormhole/WormholeGeometry.cs",
+    "Assets/_Scripts/Controller/Environment/Wormhole/WormholeMouth.cs"
+  ]
+}

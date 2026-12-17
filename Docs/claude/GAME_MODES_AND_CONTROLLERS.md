@@ -699,8 +699,8 @@ fact `ScoringMetric.SwitchesThreaded(9)` already records — so the metric, `Swi
 comeback (which reads the rule's `DomainValue`), the `BestByDomain` lead-runner fold, the goal-stack row and the launch-panel
 icon are REUSED verbatim, both metric-9 rows already exist in `ObjectiveIconSet`/`ModeControlsLibrary`
 so the objective row costs no asset edit, and `BreakwaterScoringRule` is a SECOND ASSET on the
-existing `SwitchbackScoringRuleSO`. **"THREAD SWITCHES 3/14" is literally correct rather than a
-compromise**, because the goal row is keyed on the METRIC and never on the mode. `SwitchbackGateRing`
+existing `GateRaceScoringRuleSO` (then `SwitchbackScoringRuleSO`). **"THREAD SWITCHES 3/14" is literally correct rather than a
+compromise**, because the goal row is keyed on the METRIC and never on the mode. The old Switchback gate ring
 was **PROMOTED** to `Racing/RaceGateRing` (`git mv` of the `.cs` AND its `.meta`, guid intact) with a
 PRIMITIVE `Build(index, position, axis, radius, theme, bloom)` signature — a shared gate STRUCT was
 the alternative and loses, since a Switchback gate carries one radius for a whole course while a
@@ -880,7 +880,7 @@ Stoat that slung it** (`BlackHole.OwnerVessel`, ELEMENTAL_ECONOMY §9). A sling 
 asks where the pull will have put you. Eight gates on a 600 u circle, **two laps (16)**; intensity
 tightens and lifts the turns and closes the mouth 48 → 26 u, measured over 400 seeds by
 `Tools/Build/slingshot_course_harness` and asserted by `SlingshotCourseTests`. The autopilot slings
-through the replicated press path (`StoatSlingExecutor.AutopilotSling`). Generator
+through the replicated press path (`StoatSlingExecutor.AutopilotSwing`). Generator
 `author_slingshot_assets.py` (donor: Redline's scene); the Stoat's class asset, prefab and hull come
 from `author_stoat_assets.py`. See `_Scripts/Controller/Arcade/SLINGSHOT.md`. Authored headless —
 not yet run in the editor. **Since 2026-10-09 the Stoat's triggers are the round-15 FIELD DIPOLE**
@@ -927,7 +927,7 @@ Stoat that slung it** (`BlackHole.OwnerVessel`, ELEMENTAL_ECONOMY §9). A sling 
 asks where the pull will have put you. Eight gates on a 600 u circle, **two laps (16)**; intensity
 tightens and lifts the turns and closes the mouth 48 → 26 u, measured over 400 seeds by
 `Tools/Build/slingshot_course_harness` and asserted by `SlingshotCourseTests`. The autopilot slings
-through the replicated press path (`StoatSlingExecutor.AutopilotSling`). Generator
+through the replicated press path (`StoatSlingExecutor.AutopilotSwing`). Generator
 `author_slingshot_assets.py` (donor: Redline's scene); the Stoat's class asset, prefab and hull come
 from `author_stoat_assets.py`. See `_Scripts/Controller/Arcade/SLINGSHOT.md`. Authored headless —
 not yet run in the editor. **Since 2026-10-09 the Stoat's triggers are the round-15 FIELD DIPOLE**

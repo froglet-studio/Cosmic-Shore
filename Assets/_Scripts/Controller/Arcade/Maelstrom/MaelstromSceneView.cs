@@ -107,6 +107,26 @@ namespace CosmicShore.Gameplay
         [Tooltip("Shown INSTEAD of Ready on the stats screen: the tournament is over, so there is " +
                  "no round to ready for - only the results to go on to.")]
         [SerializeField] Button nextButton;
+        [Tooltip("The way out of the hub between rounds (Shombith, 2026-12-08: the Maelstrom scene had no leave " +
+                 "button). The host's press ends the tournament for the party; a guest's leaves it, and the menu " +
+                 "offers it back (Rejoin), so a press by accident costs a trip, not the tournament.")]
+        [SerializeField] Button hubLeaveButton;
+        [Tooltip("Opens the settings window (Shombith, 2026-12-08: the Maelstrom scene had no leave or settings " +
+                 "button). X on a pad.")]
+        [SerializeField] Button hubSettingsButton;
+        [Tooltip("The settings window in this scene: the same SettingsModal prefab the in-game pause menu opens.")]
+        [SerializeField] ModalWindowManager settingsModal;
+        [SerializeField] TMP_Text hubLeaveLabel;
+        [Tooltip("The hub's leave button, for the host (everyone goes back to the menu).")]
+        [SerializeField] string hubLeaveHostLine = "End Maelstrom";
+        [Tooltip("The hub's leave button, for a guest (they leave; the menu offers to rejoin).")]
+        [SerializeField] string hubLeaveGuestLine = "Leave";
+        [Tooltip("The host's \"Start without them\" (atlas hole round.party 1): shown once a pilot has been ready for " +
+                 "MaelstromDataSO.StartWithoutThemSeconds while someone is not. Pressing it launches the round and the AI " +
+                 "flies each unready pilot's seat for that game. Empty: a copy of the Ready button is made beside it.")]
+        [SerializeField] Button startWithoutButton;
+        [Tooltip("The label of the host's \"Start without them\" button. Empty = the button shows no words.")]
+        [SerializeField] string hubStartWithout = "Start without them";
 
         [Header("Summary panel")]
         [SerializeField] GameObject summaryRoot;
@@ -151,10 +171,16 @@ namespace CosmicShore.Gameplay
         [SerializeField] MaelstromReadySeat[] readySeats = { };
         [Tooltip("\"Next round\" / \"Last arena\" over the preview's mode name.")]
         [SerializeField] TMP_Text previewEyebrowText;
+        [Tooltip("The briefing under the preview (the Rev 165 D board): the round's short line, the hull it is flown " +
+                 "in and its element's flower. Empty draws no briefing.")]
+        [SerializeField] ArcadeGameBrief roundBrief;
         [Tooltip("The line under READY / NEXT.")]
         [SerializeField] TMP_Text captionText;
         [Tooltip("The pad hints along the bottom.")]
         [SerializeField] TMP_Text keyHintText;
+        [Tooltip("Optional line for \"Waiting on: <names>\". Empty: the waiting line takes the caption's place " +
+                 "while the party is held, and the caption comes back once nobody is being waited on.")]
+        [SerializeField] TMP_Text waitingOnText;
 
         [Header("Words (every line the hub and summary write; empty = the line shows nothing)")]
         [Tooltip("Tokens: {round} {mode} {played} {target} {domain} {drawable} {total} {ceiling}.")]
@@ -168,11 +194,17 @@ namespace CosmicShore.Gameplay
         [SerializeField] string standingsLabel = "Race to {target}";
         [SerializeField] string previewNextLabel = "Next round";
         [SerializeField] string previewLastLabel = "Last arena";
-        [SerializeField] string hubCaption = "When every pilot is ready, the countdown drops to 3.";
+        [SerializeField] string hubCaption = "The round starts as soon as every pilot is ready. No timer.";
+        [Tooltip("Who the party is waiting on, once at least one pilot has readied and someone has not. Takes the " +
+                 "caption's place (or fills waitingOnText when that is wired). Token: {names}. Empty = never shown. " +
+                 "There is no timer between rounds (Shombith, 2026-12-02), so this names who holds the party.")]
+        [SerializeField] string hubWaitingOn = "Waiting on: {names}";
+        [Tooltip("Between the names in {names}.")]
+        [SerializeField] string hubWaitingOnSeparator = ", ";
         [SerializeField] string statsCaptionWinner = "{domain} takes the {mode}. Next shows the trophy.";
         [SerializeField] string statsCaptionNoWinner = "The tournament is decided. Next shows the trophy.";
         [Tooltip("Pad hints. Shown only where controls are named (a phone with no pad shows none).")]
-        [SerializeField] string hubKeyHints = "LB / RB  scroll rounds     A  ready";
+        [SerializeField] string hubKeyHints = "LB / RB  scroll rounds     A  ready     X  settings     Y  leave";
         [SerializeField] string statsKeyHints = "LB / RB  scroll rounds     A  next";
         [SerializeField] string summaryWinner = "{domain} WINS";
         [SerializeField] string summaryNoWinner = "No winner";
@@ -224,6 +256,9 @@ namespace CosmicShore.Gameplay
             if (statsScreenButton) statsScreenButton.onClick.AddListener(OnStatsScreenPressed);
             if (playAgainButton) playAgainButton.onClick.AddListener(OnPlayAgainPressed);
             if (mainMenuButton) mainMenuButton.onClick.AddListener(OnMainMenuPressed);
+            if (hubLeaveButton) hubLeaveButton.onClick.AddListener(OnHubLeavePressed);
+            if (hubSettingsButton) hubSettingsButton.onClick.AddListener(OnHubSettingsPressed);
+            EnsureStartWithoutButton();
 
             EnsureLobby();
             EnsurePreviewHost();
@@ -236,6 +271,43 @@ namespace CosmicShore.Gameplay
             if (statsScreenButton) statsScreenButton.onClick.RemoveListener(OnStatsScreenPressed);
             if (playAgainButton) playAgainButton.onClick.RemoveListener(OnPlayAgainPressed);
             if (mainMenuButton) mainMenuButton.onClick.RemoveListener(OnMainMenuPressed);
+            if (hubLeaveButton) hubLeaveButton.onClick.RemoveListener(OnHubLeavePressed);
+            if (hubSettingsButton) hubSettingsButton.onClick.RemoveListener(OnHubSettingsPressed);
+            if (startWithoutButton) startWithoutButton.onClick.RemoveListener(OnStartWithoutPressed);
+        }
+
+        void OnEnable()
+        {
+            tournamentData.OnStandingsChanged.OnRaised += HandleStandingsChanged;
+            MaelstromCatchUp.Attach(tournamentData, gameData);
+        }
+
+        void OnDisable()
+        {
+            tournamentData.OnStandingsChanged.OnRaised -= HandleStandingsChanged;
+            MaelstromCatchUp.Detach();
+        }
+
+        /// <summary>
+        /// The standings changed under the hub: a pilot who came back mid-tournament has just been handed the host's
+        /// copy (<see cref="MaelstromCatchUp"/>), which its fresh-start hub was not drawn from. Redraw the screen it
+        /// is on (the words and cards only: re-opening the screen would re-arm the hub under a running countdown).
+        /// </summary>
+        void HandleStandingsChanged()
+        {
+            if (_screen is not (MaelstromScreen.Hub or MaelstromScreen.Stats)) return;
+            bool stats = _screen == MaelstromScreen.Stats;
+            int gamesPlayed = tournamentData.GamesPlayed;
+
+            if (titleText) titleText.text = Words(stats ? statsTitle : hubTitle, round: gamesPlayed + 1);
+            if (roundStatusText) roundStatusText.text = Words(stats ? statsRoundChip : hubRoundChip,
+                                                              round: gamesPlayed + 1, played: gamesPlayed);
+            if (infoText) infoText.text = Words(stats ? statsInfo : hubInfo, target: tournamentData.EffectiveWinTarget);
+            RenderLeadingDomain();
+            RenderStandings();
+            _shownRoster = null;
+            PopulateRoundCards(includePreviewWhenEmpty: !stats);
+            AutoScrollToCurrent();
         }
 
         void Start()
@@ -259,6 +331,7 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             if (_screen == MaelstromScreen.Hub) TickHub();
+            if (_screen == MaelstromScreen.Hub) TickHubLeaveKey();
             if (_screen is MaelstromScreen.Hub or MaelstromScreen.Stats) TickRoundScroll();
         }
 
@@ -286,6 +359,22 @@ namespace CosmicShore.Gameplay
                 Mathf.Clamp01(historyScrollRect.horizontalNormalizedPosition + dir * step);
         }
 
+        /// <summary>
+        /// Y leaves the hub, the same face button that leaves a game's scoreboard (B was too easy to hit while
+        /// mashing through the end of a round; Shombith, 2026-12-08). Not while the preview is being flown: the
+        /// face buttons are the vessel's then.
+        /// </summary>
+        void TickHubLeaveKey()
+        {
+            var pad = Gamepad.current;
+            if (pad == null || SettingsOpen) return;   // the window owns the pad while it is up
+            if (previewHost != null && previewHost.IsFlying) return;
+            if (hubLeaveButton && hubLeaveButton.gameObject.activeInHierarchy && pad.buttonNorth.wasPressedThisFrame)
+                OnHubLeavePressed();
+            else if (hubSettingsButton && hubSettingsButton.gameObject.activeInHierarchy && pad.buttonWest.wasPressedThisFrame)
+                OnHubSettingsPressed();
+        }
+
         // ── The hub ──────────────────────────────────────────────────────────────
 
         void TickHub()
@@ -296,6 +385,47 @@ namespace CosmicShore.Gameplay
             RefreshRoster();
             RefreshReadyState();
             RefreshCountdown();
+            RefreshStartWithout();
+        }
+
+        /// <summary>
+        /// The host's "Start without them" (atlas hole round.party 1). A scene that wires none gets a copy of the Ready
+        /// button beside it (its own click event, the authored label), so the action exists without a scene edit.
+        /// </summary>
+        void EnsureStartWithoutButton()
+        {
+            if (!startWithoutButton && readyButton)
+            {
+                var rt = (RectTransform)readyButton.transform;
+                startWithoutButton = Instantiate(readyButton, rt.parent);
+                startWithoutButton.name = "StartWithoutButton";
+                startWithoutButton.onClick = new Button.ButtonClickedEvent();
+                startWithoutButton.transform.SetSiblingIndex(rt.GetSiblingIndex() + 1);
+                // Above Ready when nothing lays the row out: the caption sits under it.
+                if (!rt.parent || !rt.parent.TryGetComponent<LayoutGroup>(out _))
+                    ((RectTransform)startWithoutButton.transform).anchoredPosition =
+                        rt.anchoredPosition + new Vector2(0f, rt.rect.height + 16f);
+            }
+            if (!startWithoutButton) return;
+            var label = startWithoutButton.GetComponentInChildren<TMP_Text>(true);
+            if (label) label.text = hubStartWithout ?? string.Empty;
+            startWithoutButton.onClick.AddListener(OnStartWithoutPressed);
+            startWithoutButton.gameObject.SetActive(false);
+        }
+
+        void RefreshStartWithout()
+        {
+            if (!startWithoutButton) return;
+            bool show = lobby.CanStartWithoutThem;
+            if (startWithoutButton.gameObject.activeSelf != show) startWithoutButton.gameObject.SetActive(show);
+        }
+
+        /// <summary>Host: launch now; the AI flies the seat of every pilot not yet ready, for this game.</summary>
+        public void OnStartWithoutPressed()
+        {
+            if (_screen != MaelstromScreen.Hub || lobby == null || !lobby.StartWithoutThem()) return;
+            startWithoutButton.gameObject.SetActive(false);
+            RefreshReadyState();
         }
 
         string _shownRoster;
@@ -339,6 +469,7 @@ namespace CosmicShore.Gameplay
             if (game == _revealedGame) return;
 
             _revealedGame = game;
+            if (roundBrief) roundBrief.Show(game);
             if (game == null) return;
 
             if (_upcomingCard) _upcomingCard.SetUpcomingRound(game.DisplayName, game.CardBackground);
@@ -384,6 +515,76 @@ namespace CosmicShore.Gameplay
             }
 
             RefreshReadySeats();
+            RefreshWaitingOn();
+        }
+
+        int _waitingSignature = int.MinValue;
+        readonly List<(string name, bool ready)> _waitingScratch = new();
+
+        /// <summary>
+        /// "Waiting on: Ana, Bo" - the pilots who have not readied, once somebody has. With no timer between
+        /// rounds a pilot who never readies (away, a phone asleep) holds the whole party, and the tally alone
+        /// does not say who. Read from the replicated ready flag every peer already holds
+        /// (<see cref="IPlayer.IsMaelstromReady"/> via <see cref="MaelstromLobby.HumanPlayers"/>), so every
+        /// peer shows the same names. Rebuilt only when a name or a ready flag changes.
+        /// </summary>
+        void RefreshWaitingOn()
+        {
+            if (_screen != MaelstromScreen.Hub) return;
+            var target = waitingOnText ? waitingOnText : captionText;
+            if (!target) return;
+
+            var humans = lobby.HumanPlayers;
+            int signature = humans.Count;
+            for (int i = 0; i < humans.Count; i++)
+            {
+                var h = humans[i];
+                signature = signature * 31 + (h.Name != null ? h.Name.GetHashCode() : 0);
+                signature = signature * 31 + (h.IsMaelstromReady ? 1 : 0);
+            }
+            if (signature == _waitingSignature) return;
+            _waitingSignature = signature;
+
+            _waitingScratch.Clear();
+            for (int i = 0; i < humans.Count; i++)
+                _waitingScratch.Add((humans[i].Name, humans[i].IsMaelstromReady));
+
+            string line = WaitingOnLine(hubWaitingOn, hubWaitingOnSeparator, _waitingScratch);
+            if (waitingOnText)
+            {
+                waitingOnText.text = line;
+                waitingOnText.gameObject.SetActive(line.Length > 0);
+            }
+            else
+            {
+                captionText.text = line.Length > 0 ? line : Words(hubCaption);
+            }
+        }
+
+        /// <summary>
+        /// The waiting line for a hub roster, or empty when nobody is being waited on: no pilot has readied
+        /// yet (nobody is held), or every pilot has (the round is launching). A solo hub therefore never shows
+        /// it. Names keep the roster's order; a pilot with no name is skipped.
+        /// </summary>
+        internal static string WaitingOnLine(string template, string separator,
+                                             IReadOnlyList<(string name, bool ready)> pilots)
+        {
+            if (string.IsNullOrEmpty(template) || pilots == null) return string.Empty;
+
+            int ready = 0;
+            for (int i = 0; i < pilots.Count; i++)
+                if (pilots[i].ready) ready++;
+            if (ready == 0 || ready == pilots.Count) return string.Empty;
+
+            var names = new StringBuilder();
+            for (int i = 0; i < pilots.Count; i++)
+            {
+                if (pilots[i].ready || string.IsNullOrEmpty(pilots[i].name)) continue;
+                if (names.Length > 0) names.Append(separator);
+                names.Append(pilots[i].name);
+            }
+            if (names.Length == 0) return string.Empty;
+            return TemplateText.Fill(template, "names", names.ToString());
         }
 
         int _seatSignature = int.MinValue;
@@ -492,6 +693,8 @@ namespace CosmicShore.Gameplay
             RenderStandings();
             RenderHubCopy(stats);
             _seatSignature = int.MinValue;
+            _waitingSignature = int.MinValue;
+            if (waitingOnText) waitingOnText.gameObject.SetActive(false);
             KitVisibility.SetShown(readySeatsGroup, !stats);
 
             _shownRoster = null;          // a re-entry rebuilds; see RefreshRoster
@@ -510,6 +713,9 @@ namespace CosmicShore.Gameplay
             // when the scene actually parents it somewhere visible from here.
             if (mainMenuButton) mainMenuButton.gameObject.SetActive(true);
             if (playAgainButton) playAgainButton.gameObject.SetActive(false);
+            if (hubLeaveButton) hubLeaveButton.gameObject.SetActive(!stats);
+            if (hubSettingsButton) hubSettingsButton.gameObject.SetActive(!stats);
+            if (hubLeaveLabel) hubLeaveLabel.text = IsHost ? hubLeaveHostLine : hubLeaveGuestLine;
 
             if (stats) ShowStatsEnvironment();
 
@@ -571,6 +777,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            if (roundBrief) roundBrief.Show(game);
             previewHost.ShowRound(game, Mathf.Max(1, last.Intensity), allowFlight: false);
         }
 
@@ -716,6 +923,30 @@ namespace CosmicShore.Gameplay
             PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync().Forget();
         }
 
+        /// <summary>
+        /// The hub's way out. The host takes the party back to the menu (the tournament ends with its host, like the
+        /// summary's Main Menu). A guest leaves the party, and the tournament stays on file so the menu offers to
+        /// rejoin it: the hub takes them back with the standings (<see cref="MaelstromController.TakesBackReturningPilot"/>).
+        /// </summary>
+        public void OnHubLeavePressed()
+        {
+            if (_screen != MaelstromScreen.Hub || _summaryActionTaken) return;
+            if (IsHost)
+            {
+                OnMainMenuPressed();
+                return;
+            }
+
+            if (PartyInviteController.Instance == null)
+            {
+                CSDebug.LogError("[MaelstromSceneView] PartyInviteController not available - cannot leave the tournament.");
+                return;
+            }
+            _summaryActionTaken = true;
+            DisableEndButtons();
+            PartyInviteController.Instance.LeavePartyAndReturnToMenuAsync(offerRejoin: true).Forget();
+        }
+
         void DisableEndButtons()
         {
             previewHost?.Hide();
@@ -723,7 +954,20 @@ namespace CosmicShore.Gameplay
             if (mainMenuButton) mainMenuButton.gameObject.SetActive(false);
             if (statsScreenButton) statsScreenButton.gameObject.SetActive(false);
             if (readyButton) readyButton.gameObject.SetActive(false);
+            if (startWithoutButton) startWithoutButton.gameObject.SetActive(false);
             if (nextButton) nextButton.gameObject.SetActive(false);
+            if (hubLeaveButton) hubLeaveButton.gameObject.SetActive(false);
+            if (hubSettingsButton) hubSettingsButton.gameObject.SetActive(false);
+            if (SettingsOpen) settingsModal.ModalWindowOut();
+        }
+
+        bool SettingsOpen => settingsModal && settingsModal.IsOpen;
+
+        /// <summary>The hub's settings window: the same SettingsModal the in-game pause menu opens. B closes it.</summary>
+        public void OnHubSettingsPressed()
+        {
+            if (_screen != MaelstromScreen.Hub || _summaryActionTaken || !settingsModal) return;
+            settingsModal.ModalWindowIn();
         }
 
         // ── Round cards ──────────────────────────────────────────────────────────
@@ -1117,6 +1361,7 @@ namespace CosmicShore.Gameplay
                 if (!leadingDomainText) leadingDomainText = Text(cfg, "LeadingDomainText");
                 if (!gameStartText) gameStartText = Text(cfg, "GameStartText");
                 if (!readyTallyText) readyTallyText = Text(cfg, "ReadyTallyText");
+                if (!waitingOnText) waitingOnText = Text(cfg, "WaitingOnText");
                 if (!configurationContent) configurationContent = FindChild(cfg, "ConfigurationContent") as RectTransform;
 
                 if (!readyButton) readyButton = Find<Button>(cfg, "ReadyButton", "Start Button");
@@ -1208,6 +1453,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void WarnIfHubExitIsUnreachable()
         {
+            if (hubLeaveButton && hubLeaveButton.gameObject.activeInHierarchy) return;   // the hub's own way out
             if (_warnedHubExitUnreachable || !mainMenuButton) return;
             if (mainMenuButton.gameObject.activeInHierarchy) return;
 

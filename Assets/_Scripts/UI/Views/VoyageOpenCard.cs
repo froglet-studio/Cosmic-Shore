@@ -18,7 +18,7 @@ namespace CosmicShore.UI
     /// <item>the voyage: where it goes, who found it, three numbers, the course's two ends lit, the squad with its presets
     /// (the Ark's squads, <see cref="SquadBook"/>), Set sail;</item>
     /// <item>Ark crew: the squad's three seats and four settings each (vessel, pilot, element, artifact), pressed to change
-    /// under the Ark's own rules (<c>SquadsPage</c>: your own seat, and the AI or open seats of a squad you made), and
+    /// under the Ark's own rules (<see cref="CanEdit"/>: your own seat, and the AI or open seats of a squad you made), and
     /// Save squad;</item>
     /// <item>the story: one beat at a time (the news, the place, who brought it, the water).</item>
     /// </list>
@@ -91,7 +91,7 @@ namespace CosmicShore.UI
         Model _model;
         int _level = 1, _beat;
         bool _open;
-        // Ark crew edits a copy of the active squad, as the Ark does (SquadsPage's draft): Save squad writes it back, and
+        // Ark crew edits a copy of the active squad, as the Ark's Squads screen does: Save squad writes it back, and
         // closing the card or picking another squad drops it.
         SavedSquad _draft;
         int _draftIndex = -1;
@@ -562,7 +562,7 @@ namespace CosmicShore.UI
                 var pilot = active != null && _catalog ? _catalog.ResolvePilot(slot, keywords) : null;
                 var artifact = active != null && _catalog ? _catalog.ResolveArtifact(slot, keywords) : null;
                 // The catalog gives the callsign and kind for anyone's ids; only the player's own name a person and an
-                // artifact this inventory holds (SquadsPage.IdsAreMine).
+                // artifact this inventory holds (the Ark's own-inventory rule).
                 PilotRecord person = null;
                 ArtifactRecord held = null;
                 if (editable && pilot && PilotLoadoutStore.TryGetPilot(slot.PilotId, out var p) && p.CallsignOrTemplate() == pilot.Id) person = p;
@@ -596,7 +596,7 @@ namespace CosmicShore.UI
             Draw();
         }
 
-        // The Ark's rules (SquadsPage.IsMySeat / CanEdit): your own card, and the AI or open cards of a squad you made.
+        // The Ark's rules (IsMySeat / CanEdit, shared with ArkSquadsScreen): your own card, and the AI or open cards of a squad you made.
         internal static bool IsMySeat(SavedSquad squad, int seat) => squad.IsJoined() ? seat == squad.MySeat : seat == 0;
 
         internal static bool CanEdit(SavedSquad squad, int seat) =>

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-01-match-replay-recording-is-now-off-by-def-148ead",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T22:50:26+00:00",
+  "area": "Froglet Compute's trainer recordings",
+  "summary": "Match replay recording is now off by default in the game (new ReplayConfigSO Record Matches switch). FrogletComputeTraining.cs switches it on in the trainer's own copy, so training runs keep recording as before.",
+  "why": "Yash turned replay recording off for now, for performance (2026-12-02); without this line Compute runs would stop recording.",
+  "branch": "claude/replay-recording-off",
+  "lane": "compute",
+  "commit": "9df939b50",
+  "paths": [
+    "Tools/Compute/unity/FrogletComputeTraining.cs"
+  ]
+}

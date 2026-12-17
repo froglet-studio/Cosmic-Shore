@@ -20,6 +20,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 using System.Threading;
+using CosmicShore.Utility;
 using Unity.Services.Multiplayer;
 
 namespace CosmicShore.Gameplay
@@ -53,6 +54,7 @@ namespace CosmicShore.Gameplay
             session.PlayerPropertiesChanged += OnPlayerPropertiesChanged;
             session.RemovedFromSession      += OnMembershipLost;
             session.Deleted                 += OnMembershipLost;
+            session.Changed                 += LobbyReadPacer.NoteSdkSessionChanged;   // B54: the SDK may have just read it
         }
 
         /// <summary>
@@ -71,6 +73,7 @@ namespace CosmicShore.Gameplay
                 s.PlayerPropertiesChanged -= OnPlayerPropertiesChanged;
                 s.RemovedFromSession      -= OnMembershipLost;
                 s.Deleted                 -= OnMembershipLost;
+                s.Changed                 -= LobbyReadPacer.NoteSdkSessionChanged;
             }
             Interlocked.Exchange(ref _rosterDirty, 0);
             Interlocked.Exchange(ref _membershipLost, 0);

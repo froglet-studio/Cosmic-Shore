@@ -30,8 +30,9 @@ WHAT IT MAKES
         - the animation: ShrikeAnimation on the same fileID;
         - the executors: the Brittle Star's executor and its turrets object (gun, factory, round pool) removed;
           ShrikeExecutor added (config, hull, turn-end channel);
-        - the bindings (shared; OWNED - re-applied to the shipped prefab): RT the mode's action, LT zoom, X Space mode,
-          Y Charge mode, B Time mode, A Mass (detach and leave a nest);
+        - the bindings (shared; OWNED - re-applied to the shipped prefab): RT the mode's action, LT zoom, X lance mode
+          (the Charge card since 2026-12-11), Y paint mode (the Space card), B sling mode (Time), A Mass (detach and
+          leave a nest);
         - the AI: no blind ability cycle, the no-op HoldBoostAIPolicy (no boost to drive); the executor's autopilot presses
           the replicated controls;
         - the HUD: ShrikeHUDVariant (a copy of BrittleStarHUDVariant: same internal fileIDs, the view swapped to
@@ -626,16 +627,16 @@ def class_asset() -> str:
 
 
 # (element, label, InputEvents shown on its card, description, upgrade label, upgrade description). Garrett, 2026-10-15:
-# the modes (X Space, Y Charge, B Time) pick what RT does; LT is always zoom.
+# the modes (X lance, Y paint, B sling) pick what RT does; LT is always zoom. 2026-12-11 (canon finding
+# finding:shrike-crossed): the Void Lance moved under the Charge mark and the Targeting Array under the Space mark, the
+# marks their scalings already read as (Charge widens the beam: strike; Space widens the lock cone: reach), so the
+# four-icon row names the button that grows. Each ability keeps its own button, label and L5 upgrade.
 MAP_ENTRIES = (
-    (1, "Targeting Array", 14,
-     "Y: Charge mode. RT (held) paints a target - a rival vessel first, then a creature, then a plant, then the centre "
-     "of the mass nearest your aim - and every nest flora with a ready missile launches it, one each per 0.8 s, homing "
-     "while you paint. A missile blows on contact in an 18 u blast (a shield takes the hit first); a rival hull inside "
-     "it is a petal hit (petals only - nothing is moved). The card counts the missiles left across every flora. A "
-     "collected crystal becomes a nest flora that grows large missiles (one per 6 s, up to 4). Space widens the lock "
-     "cone 5 -> 14 degrees at level 10 (ShrikeConfigSO.lockCone).",
-     "Salvo", "Every nest flora launches twice as often while you paint."),
+    (1, "Void Lance", 8,
+     "X: Charge mode. RT (held) fires a hitscan beam 2400 u long that breaks every block it passes, any domain, except "
+     "super-shielded mass and the nest you are docked in; a rival hull on the line is a scored petal hit. 1.2 s "
+     "cooldown, faster docked. Charge widens the beam 1.5 -> 5 u at level 10 (ShrikeConfigSO.lanceRadius).",
+     "Void Pierce", "The Void Lance breaks super-shielded mass too."),
     (2, "Nest", 6,
      "A. Any block you touch docks you (the camera eases back); docked, every cooldown runs x1.6 (x2.5 on "
      "super-shielded mass or in a nest). Docked, A detaches you and leaves a nest behind: a shell of super-shielded "
@@ -643,15 +644,18 @@ MAP_ENTRIES = (
      "missile (8 s cooldown; at most three nests). Mass is volume - one dial: 12 -> 32 blocks per nest at level 10 "
      "(ShrikeConfigSO.nestBlocks), and the cruising trail's wavelength 8 -> 4 u (trailWavelength).",
      "Armed Nests", "A nest you leave behind carries two missiles."),
-    (3, "Void Lance", 8,
-     "X: Space mode. RT (held) fires a hitscan beam 2400 u long that breaks every block it passes, any domain, except "
-     "super-shielded mass and the nest you are docked in; a rival hull on the line is a scored petal hit. 1.2 s "
-     "cooldown, faster docked. Charge widens the beam 1.5 -> 5 u at level 10 (ShrikeConfigSO.lanceRadius).",
-     "Void Pierce", "The Void Lance breaks super-shielded mass too."),
+    (3, "Targeting Array", 14,
+     "Y: Space mode. RT (held) paints a target - a rival vessel first, then a creature, then a plant, then the centre "
+     "of the mass nearest your aim - and every nest flora with a ready missile launches it, one each per 0.8 s, homing "
+     "while you paint. A missile blows on contact in an 18 u blast (a shield takes the hit first); a rival hull inside "
+     "it is a petal hit (petals only - nothing is moved). The card counts the missiles left across every flora. A "
+     "collected crystal becomes a nest flora that grows large missiles (one per 6 s, up to 4). Space widens the lock "
+     "cone 5 -> 14 degrees at level 10 (ShrikeConfigSO.lockCone).",
+     "Salvo", "Every nest flora launches twice as often while you paint."),
     (4, "Void Sling", 7,
      "B: Time mode. RT shoots a tether (1600 u); it anchors on the first block it meets and the hull flies straight "
      "there in exactly 1 s, laying thick trail, docking on the first block it touches. A crystal resets it. Time is "
-     "rate - one dial: the cooldown 6 -> 2.5 s at level 10 (ShrikeConfigSO.slingCooldown).",
+     "rate - one dial: the cooldown 4.4 -> 4.1 s at level 10 (ShrikeConfigSO.slingCooldown).",
      "Whipcrack", "The sling reaches its anchor in 0.6 s."),
 )
 
@@ -679,7 +683,7 @@ def map_asset() -> str:
                 "    UnlockLevel: 5\n"
                 "    RelockBelowLevel: 4\n"
                 "    LatchPolicy: 0\n"
-                # Space's upgrade is Garrett's (2026-10-15: the lance breaks super-shielded mass "when upgraded"); the
+                # The lance's upgrade is Garrett's (2026-10-15: the lance breaks super-shielded mass "when upgraded"); the
                 # other three were filled in the vessel pass (Garrett, 2026-11-12/13: fill every vessel's empty L5 slots).
                 f"    UpgradeLabel: {upgrade}\n"
                 f"    UpgradeDescription: {quote(upgrade_text) if upgrade_text else ''}\n")

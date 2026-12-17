@@ -7,16 +7,19 @@
                           claw's weight, its reach and its bite (2026-11-16, the weakest-abilities pass; the Mass 5
                           card is the same flame with the prism WHOLE, claimed). Before that: the rotary drum of the
                           weapon cycle, which named the button but not what Mass does (and before it ZapIcon)
-  Space   Charged Cannon  the shell leaving its muzzle blast: an angular round, nose up and to the right, its driving
-                          band proud of the body, the blast it was charged with behind it - hold, release, boom
-                          (before: CannonIcon-PLACEHOLDER.png)
+  Space   Trigger Bombs   (2026-12-15) a faceted bomb in hand at the bottom left, the dashes of its throw, and the
+                          blast far up and to the right where it went off: pull to throw, pull to freeze, let go to blow,
+                          and Space is how FAR it flies. Before: the Charged Cannon's shell (retired with the cannon; the
+                          file was Grizzly_ChargedCannon.png, renamed with its guid kept), and before that
+                          CannonIcon-PLACEHOLDER.png
+  Omni    Resupply        (2026-12-15) a bomb and a plus: an omni crystal fills the energy tank and the bomb rack
   Time    Rush            the RAM (2026-11-16): the Grizzly (its REAL mesh, side-on) leaning nose-down into the
                           charge, a motion bar behind it, and a prism ahead of its nose bursting apart - the rush
                           smashes what it ploughs into. Before: the same hull and two bars, a burst with nothing to
                           hit (and before that BoostIcon-PLACEHOLDER.png, three chevrons)
 
-The hull is Grizzly.fbx (2026-10-27, Docs/VesselModels/Grizzly.md). Its HUD is the GrizzlyHUD canvas embedded in
-Grizzly.prefab (no <Hull>HUDVariant yet), whose four AbilityIconBinding entries draw the placeholders: REBIND swaps
+The hull is Grizzly.fbx (2026-10-27, Docs/VesselModels/Grizzly.md). Its HUD is GrizzlyHUD, embedded in Grizzly.prefab under its
+ShipHUDContainer canvas (no <Hull>HUDVariant yet), whose four AbilityIconBinding entries draw the placeholders: REBIND swaps
 each placeholder's guid there for the icon's, once per file. CannonIcon-PLACEHOLDER.png is also a ModeControlsLibrary
 icon (another screen's): left to its owner. Single white sprites, not tinted parts: GrizzlyHUDView is jtgjones's,
 in flight on grizzly-v3, so the view is not touched here.
@@ -24,8 +27,8 @@ in flight on grizzly-v3, so the view is not touched here.
 import numpy as np
 
 import mesh_silhouette
-from canvas import band, disc, fill, ngon, rect, ring, rotate
-from motifs import arrowhead, burst, prism
+from canvas import W_SECONDARY, band, disc, fill, ngon, rect, ring, rotate
+from motifs import arrowhead, burst, prism, trail
 
 HULL = "Grizzly"
 FBX = "Assets/_Models/Vessel Models/Grizzly.fbx"
@@ -84,20 +87,29 @@ def weapon_systems():
     return (_flame() & ~_dilate(broken, 6)) | broken
 
 
-def charged_cannon():
-    """The round: a solid body with a two-step ogive nose and a driving band standing proud near its base (a shell,
-    not a rocket: no fins), turned 45 degrees up and to the right; the muzzle blast it leaves behind its base."""
-    H = 28
-    body = [(0, -H / 2), (6, -H / 2), (6, -H / 2 - 4), (16, -H / 2 - 4), (16, -H / 2), (46, -H / 2), (62, -H / 2 + 7),
-            (76, 0), (62, H / 2 - 7), (46, H / 2), (16, H / 2), (16, H / 2 + 4), (6, H / 2 + 4), (6, H / 2), (0, H / 2)]
+def _bomb(cx, cy, r):
+    """A Grizzly bomb: a faceted round (an octagon, the house's angular hand) with its cap standing proud up and to
+    the right, the way it is thrown, so it reads as a bomb and not as a stop sign or a coin."""
+    body = fill(ngon(8, r, cx, cy, rot=22.5))
+    cap = fill(rotate([(cx - r * 0.34, cy - r * 1.38), (cx + r * 0.34, cy - r * 1.38),
+                       (cx + r * 0.34, cy - r * 0.8), (cx - r * 0.34, cy - r * 0.8)], 45, cx, cy))
+    return body | cap
 
-    def place(pts):
-        moved = [(x + 46, y + 64) for x, y in pts]
-        return [(x + 8, y - 8) for x, y in rotate(moved, -45, 64, 64)]
-    shell = fill(place(body))
-    blast = burst(42, 86, 30, spikes=9, inner=0.5, rot=10)
-    gap = _dilate(shell, 6)
-    return shell | (blast & ~gap)
+
+def trigger_bombs():
+    """Space, the throw: a bomb in hand at the bottom left, the dashes of its throw, and the blast where it went off,
+    far up and to the right - pull to throw, pull to freeze, let go to blow, and Space is how far it flies."""
+    bomb = _bomb(31, 97, 20)
+    blast = burst(93, 35, 31, spikes=9, inner=0.52, rot=12)
+    line = trail([(53, 75), (74, 54)], w=12, seg=11, gap=6)
+    return bomb | blast | (line & ~_dilate(bomb, 6) & ~_dilate(blast, 6))
+
+
+def resupply():
+    """Omni, Resupply (2026-12-15): a bomb and a plus - the crystal fills the tank and the bomb rack back up."""
+    bomb = _bomb(46, 80, 31)
+    plus = rect(90, 10, 105, 58) | rect(73, 26, 122, 41)
+    return bomb | (plus & ~_dilate(bomb, 6))
 
 
 def rush():
@@ -154,8 +166,11 @@ ICONS = [
     dict(name="Grizzly_WeaponSystems", element="Mass", act="Weapon Systems: the claw's flame breaking a prism",
          draw=weapon_systems, exempt={"components": "the flame and the broken prism's two halves",
                                       "gap": "the broken prism's halves and the flame's tongues"}),
-    dict(name="Grizzly_ChargedCannon", element="Space", act="Charged Cannon", draw=charged_cannon,
-         before=PH + "CannonIcon-PLACEHOLDER.png"),
+    dict(name="Grizzly_TriggerBombs", element="Space", act="Trigger Bombs: a bomb in hand, its throw, the blast",
+         draw=trigger_bombs, exempt={"components": "the bomb, the dashes of its throw and the blast",
+                                     "gap": "the throw's dashes"}),
+    dict(name="Grizzly_Resupply", element="Omni", act="Omni Resupply: a bomb and a plus, energy and bombs refilled",
+         draw=resupply, exempt={"components": "the bomb and the plus"}),
     dict(name="Grizzly_Rush", element="Time", act="Rush: the ram, a prism bursting at the nose", draw=rush,
          exempt={"gap": "the hull's real mesh: the pods, ears and claw blades float across even gaps by design "
                         "(vessel-model SKILL 0.5)",
@@ -175,6 +190,6 @@ ICONS = [
 REBIND = [
     dict(file=PREFAB, old="377abf4d2118f4f488b8bff68e4f713c", icon="Grizzly_DigIn", expect=1),
     dict(file=PREFAB, old="a59bb0ac607ec7747838b0af208c6568", icon="Grizzly_WeaponSystems", expect=1),
-    dict(file=PREFAB, old="9414cd56ce4e0404fb8693afb41a9729", icon="Grizzly_ChargedCannon", expect=1),
+    dict(file=PREFAB, old="9414cd56ce4e0404fb8693afb41a9729", icon="Grizzly_TriggerBombs", expect=1),
     dict(file=PREFAB, old="138fe9e88ccdae140ab320fd38ff30fe", icon="Grizzly_Rush", expect=1),
 ]

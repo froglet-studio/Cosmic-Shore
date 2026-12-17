@@ -13,7 +13,7 @@ namespace CosmicShore.Tests
     /// </summary>
     public class SwordfishQuickdrawTests
     {
-        const string Dir = "Assets/_SO_Assets/VesselActions/Rhino/";
+        const string Dir = "Assets/_SO_Assets/VesselActions/Swordfish/";
 
         static ElementalFloat Field(object host, string name) =>
             (ElementalFloat)host.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);

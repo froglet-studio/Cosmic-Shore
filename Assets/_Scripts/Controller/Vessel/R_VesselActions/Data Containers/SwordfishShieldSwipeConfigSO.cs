@@ -59,9 +59,10 @@ namespace CosmicShore.Gameplay
                  "centres the sword in the frame (out to the side: an x pan; straight up: a y pan; at rest: " +
                  "none). 0 never pans.")]
         [SerializeField, Range(0f, 1f)] float billCameraCentring = 1f;
-        [Tooltip("Bill only. Seconds the camera pan takes to catch up with the sword (an exponential ease), so a " +
-                 "snapped trigger glides the frame instead of cutting it.")]
-        [SerializeField, Min(0f)] float billCameraPanSeconds = 0.12f;
+        [Tooltip("Bill only. Seconds the camera pan takes to catch up with the sword (an exponential ease's time " +
+                 "constant: 63% of the way after this long, 95% after three times it). Long on purpose: a quick " +
+                 "swing barely moves the camera, and only a held sword is centred, eventually (Garrett, 2026-12-01).")]
+        [SerializeField, Min(0f)] float billCameraPanSeconds = 1.5f;
 
         [Header("Analog Tracking")]
         [Tooltip("Time constant for the pose tracking the physical triggers - the finger is the animation. Keep tiny; it only filters sensor jitter.")]
@@ -113,6 +114,13 @@ namespace CosmicShore.Gameplay
                  "either way. Authored by Tools/Build/author_swordfish_sword_combos.py.")]
         [SerializeField] SwordfishSwordComboLibrarySO comboLibrary;
 
+        [Header("Audio")]
+        [Tooltip("FMOD event played on the blade when a lateral SWIPE starts: a trigger crosses the engage " +
+                 "threshold in a direction that is not recovering. Not played under a combo flourish (each combo " +
+                 "carries its own sound in the combo library). Leave empty for silence.")]
+        [SerializeField] FMODUnity.EventReference swipeEvent;
+
+        public FMODUnity.EventReference SwipeEvent => swipeEvent;
         public SwordfishSwordComboLibrarySO ComboLibrary => comboLibrary;
         public SwordPoseMapping PoseMapping => poseMapping;
         public float BillSideYawDegrees => billSideYawDegrees;
@@ -130,9 +138,10 @@ namespace CosmicShore.Gameplay
         public float StanceCenterEpsilon => stanceCenterEpsilon;
         public float SwipeCooldownSeconds => Mathf.Max(0f, swipeCooldownSeconds);
 
-        /// <summary>The swipe recovery at this vessel's live Time level (Quickdraw).</summary>
+        /// <summary>The swipe recovery at the owner's Time level (Quickdraw): live for the pilot, published for
+        /// every remote copy, because each machine holds the blade centred for this long.</summary>
         public float SwipeCooldownSecondsFor(IVesselStatus status) =>
-            SwipeCooldownSeconds / Mathf.Max(0.05f, timeSwipeRateMultiplier.EvaluateLive(status));
+            SwipeCooldownSeconds / Mathf.Max(0.05f, timeSwipeRateMultiplier.EvaluateAsOwner(status));
 
         /// <summary>TIME level-5, Flurry: no swipe recovery at all. Through the replicated unlock bit.</summary>
         public bool FlurryActive(IVesselStatus status)

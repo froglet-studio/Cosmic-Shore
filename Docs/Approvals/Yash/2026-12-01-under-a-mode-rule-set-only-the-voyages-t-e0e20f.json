@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-01-under-a-mode-rule-set-only-the-voyages-t-e0e20f",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-01T01:41:18+00:00",
+  "area": "Cell ecology (phase tick, fauna spawners)",
+  "summary": "Under a mode rule set (only the voyages' today) the Frenzy rung reads the largest single domain's volume (Cell.LargestDomainVolume), and both life spawners take the cell's resolved fauna period/amount and can release a wave over a window. With no rule set every cell behaves exactly as before.",
+  "why": "Garrett's Missions frenzy and fauna rules (2026-12-01)",
+  "branch": "cece/charming-darwin-50akla",
+  "lane": "ecology",
+  "commit": "5d215267e",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cell.RuleSet.cs",
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/Controller/Environment/IntensityWiseLifeSpawner.cs",
+    "Assets/_Scripts/Controller/Environment/RandomLifeSpawner.cs",
+    "Assets/_Scripts/Utility/DataContainers/CellPhaseThresholds.cs"
+  ]
+}

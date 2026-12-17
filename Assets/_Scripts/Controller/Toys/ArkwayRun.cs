@@ -135,10 +135,12 @@ namespace CosmicShore.Gameplay
         static readonly Vector3 RetiredScale = new(0.02f, 0.02f, 0.02f);
         const float WitherSeconds = 0.8f;
 
-        /// <summary>Trail prisms recycled per tick. <see cref="Trail.RemoveOldest()"/> re-indexes
-        /// the whole ribbon, so an unbounded drain is quadratic — this spreads a cell's worth
-        /// over a few seconds, far faster than any vessel lays.</summary>
+        /// <summary>Trail prisms recycled per tick. Each tick detaches them in one
+        /// <see cref="Trail.RemoveOldest(int)"/> cut, which re-indexes the survivors once; the budget
+        /// still spreads a cell's worth of withers over a few seconds, far faster than any vessel
+        /// lays.</summary>
         const int TrailRecycleBudget = 64;
+        readonly List<Prism> _rollScratch = new(TrailRecycleBudget);
 
         /// <summary>How far along the departure heading the entrance station stands. The
         /// player's home pose is INSIDE the Arkway toy's own trigger (they flew through it), so
@@ -396,6 +398,17 @@ namespace CosmicShore.Gameplay
         /// the voyage builds behind the load veil: a toast raised as a voyage sets sail is shown when the screen opens.
         /// </summary>
         public System.Func<bool> HoldBanners { get; set; }
+
+        /// <summary>
+        /// A run's own course to the next cell (an Ark Race's hoops; Shombith, 2026-11-30: "the hoops should be there through
+        /// which the voyages go"): asked each tick with the Ark's position and the next cell's centre, it answers the point
+        /// to sail for, the flat speed to make and whether that point is her arrival in the cell, or null to keep the
+        /// corridor's own aim and pace. The Ark arrives (anchor, advance) only once the answer is the cell's centre itself
+        /// or a point the run marks as her arrival (an Ark Race berth on her lane). Unset, nothing changes.
+        /// </summary>
+        public System.Func<Vector3, Vector3, (Vector3 at, float speed, bool arrives)?> SteerVia { get; set; }
+
+        bool _steeringVia;
 
         bool BannersHeld() => _beginning || HoldBanners != null && HoldBanners();
 
@@ -761,7 +774,14 @@ namespace CosmicShore.Gameplay
             _conveyor.QueueDepartedOnceClear(_ark.Position);
 
             if (_holdingAtRouteEnd) return;
-            if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            // Once anchored, the window runs out wherever the Ark lies: an Ark that came in fast coasts on past the
+            // arrival distance while it sheds its way, and the window must still end (the Ark Race's own Ark sat in
+            // Gullfold for good when its anchor was only ticked within the arrival distance; Shombith, 2026-12-03).
+            if (!IsAnchored)
+            {
+                if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
+                if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            }
             if (TickAnchor()) return;
 
             if (_conveyor.AdvancePastTarget())
@@ -853,6 +873,19 @@ namespace CosmicShore.Gameplay
         void AimArk()
         {
             if (!_ark) return;
+            _steeringVia = false;
+            if (SteerVia?.Invoke(_ark.Position, _conveyor.CurrentTargetCentre) is { } via)
+            {
+                // A run's own course to the next cell (an Ark Race's hoops): a flat speed all the way, and no arrival
+                // until the point it gives is the cell itself.
+                float v = Mathf.Max(1f, via.speed);
+                _ark.SetSpeedProfile(v, v, 0f);
+                _ark.SetDestination(via.at);
+                _ark.ClearDeparture();
+                // A point the run says is the arrival (an Ark Race berth off the cell's centre) counts as the cell.
+                _steeringVia = !via.arrives && (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
+                return;
+            }
             if (_cfg.ArkPacing is { } pacing)
             {
                 // Cell-aware: brake onto the destination membrane, crawl its cytoplasm, and crawl on out through the far
@@ -1196,26 +1229,33 @@ namespace CosmicShore.Gameplay
             int stop = trail.GetBlockIndex(mark);
             if (stop <= 0) { mark = null; return; }
 
+            // Decide over the ribbon's front first, then detach everything decided in ONE cut: the
+            // Trail re-indexes its survivors once instead of once per prism (up to 64 full re-indexes
+            // a frame on a corridor-long ribbon). Same prisms, same order, same stop rules; each
+            // withers after it has left the ribbon, as before (perf hunt 2026-12-01).
+            var list = trail.TrailList;
+            int take = 0;
+            bool notOurs = false;
+            _rollScratch.Clear();
             while (stop-- > 0 && budget-- > 0)
             {
-                var oldest = trail.TrailList[0];
-                if (!oldest) { trail.RemoveOldest(); continue; }   // eaten/exploded — drop the slot
-                if (oldest.OnReturnToPool == null) return;         // not ours to recycle
+                var oldest = list[take];
+                if (!oldest) { take++; continue; }                        // eaten/exploded — drop the slot
+                if (oldest.OnReturnToPool == null) { notOurs = true; break; }   // not ours to recycle
 
                 // Already gone home ahead of us — a strike (Cell.StrikeSatelliteWorld's own
                 // clearLooseTrailMass) returns a cell's loose trail prisms to the pool WITHOUT
                 // removing them from the vessel's ribbon, so the slot can outlive the prism and
                 // the prism can already have been re-issued to a fresh lay. Withering one of
                 // those would shrink live mass and double-return it. Drop the slot only.
-                if (!oldest.gameObject.activeInHierarchy || oldest.Trail != trail)
-                {
-                    trail.RemoveOldest();
-                    continue;
-                }
-
-                trail.RemoveOldest();
-                BeginWither(oldest);
+                take++;
+                if (!oldest.gameObject.activeInHierarchy || oldest.Trail != trail) continue;
+                _rollScratch.Add(oldest);
             }
+            if (take > 0) trail.RemoveOldest(take);
+            for (int i = 0; i < _rollScratch.Count; i++) BeginWither(_rollScratch[i]);
+            _rollScratch.Clear();
+            if (notOurs) return;
             if (stop < 0) mark = null;
         }
 

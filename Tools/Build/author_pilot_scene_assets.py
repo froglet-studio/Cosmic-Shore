@@ -69,6 +69,12 @@ WEBGL_STAND_IN = 32      # px: the longest side a browser build keeps (see the m
 BC7 = 25                 # TextureImporterFormat.BC7
 SIDES = {"left": 0, "centre": 1, "center": 1, "right": 2}        # PilotSceneSide
 PLAIN_NAME = re.compile(r"^[A-Za-z][A-Za-z \-]*[A-Za-z]$")       # a name YAML takes without quotes
+QUOTABLE_NAME = re.compile(r"^[A-Za-z][A-Za-z '\-]*[A-Za-z]$")   # one that needs single quotes (O'daddy)
+
+
+def yaml_name(name):
+    """A painted name as a YAML scalar: plain when YAML takes it so, else single-quoted ('' for a quote)."""
+    return name if not name or PLAIN_NAME.match(name) else "'" + name.replace("'", "''") + "'"
 
 
 def read(rel, root=ROOT):
@@ -307,7 +313,7 @@ def catalog_text(entries, script_guid):
         lines += [
             f"  - key: {key}",
             f"    callsign: {value}",
-            f"    painted: {painted}",
+            f"    painted: {yaml_name(painted)}",
             f"    resource: {resource}",
             f"    closeUp: {{fileID: 21300000, guid: {close_up}, type: 3}}",
             "    face:",
@@ -335,7 +341,7 @@ def entry_of(value, word, scene, source):
     assert SIDES[scene["side"]] == 1 or (middle < 0.5) == (SIDES[scene["side"]] == 0), \
         f"{word}'s side is '{scene['side']}' but the close-up's middle is {middle:.2f} of the way across"
     name = scene.get("name", "")
-    assert not name or PLAIN_NAME.match(name), f"{word}'s painted name '{name}' needs quoting; extend catalog_text"
+    assert not name or QUOTABLE_NAME.match(name), f"{word}'s painted name '{name}' needs quoting; extend yaml_name"
     avatar_meta = AVATAR.format(word=word) + ".meta"
     assert os.path.exists(os.path.join(ROOT, avatar_meta)), \
         f"{avatar_meta} is missing (run Tools/Build/author_pilot_avatar_assets.py)"

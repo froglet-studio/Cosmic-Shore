@@ -114,23 +114,13 @@ namespace CosmicShore.Gameplay
     /// The Wrasse is played in PORTRAIT on a phone (Garrett, 2026-10-22: "assume that the wrasse is played in portrait mode
     /// on mobile"): the one-thumb seat turns the screen upright while a human holds it, and the hull's two-thumb seat turns
     /// it back to the landscape the rest of the game runs in. A phone only: a desktop window and a browser page keep their
-    /// shape. The project allows portrait so iOS accepts the request; <see cref="NoPortraitAtBoot"/> keeps every other
-    /// screen in landscape, as before.
+    /// shape. The project allows portrait so iOS accepts the request; <see cref="ScreenOrientationPolicy"/> decides when
+    /// any other screen may turn upright (the boot until the menu takes over, the Ready menu, a seat played upright), and
+    /// keeps every other screen in landscape, as before.
     /// </summary>
     public static class SeatOrientation
     {
         static bool Phone => Application.platform is RuntimePlatform.Android or RuntimePlatform.IPhonePlayer;
-
-        /// <summary>The project allows portrait only so a seat can ask for it: before the first scene loads, the screen's own
-        /// auto-rotation is kept to the two landscapes it always had (<c>DeviceOrientationHandler</c> then locks
-        /// landscape-left when the input starts).</summary>
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void NoPortraitAtBoot()
-        {
-            if (!Phone) return;
-            Screen.autorotateToPortrait = false;
-            Screen.autorotateToPortraitUpsideDown = false;
-        }
 
         /// <summary>Turn a phone's screen upright (<paramref name="portrait"/>) or back to landscape-left.</summary>
         public static void Portrait(bool portrait)

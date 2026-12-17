@@ -83,6 +83,36 @@ namespace CosmicShore.Core
             return pilot;
         }
 
+        /// <summary>A pilot leaves the crew (they left the Ark, or the captain let them go; Docs/Voyages/CREW_MORALE.md):
+        /// out of the crew, the captain's chair and every Hangar seat. False when the crew does not hold them.</summary>
+        public static bool Discharge(string pilotId)
+        {
+            if (string.IsNullOrEmpty(pilotId) || !Inv.RemovePilot(pilotId)) return false;
+            AccountInventoryStore.Save();
+            PilotChanged?.Invoke(VesselClassType.Any, pilotId);
+            return true;
+        }
+
+        /// <summary>The painted pilot <paramref name="paintedKey"/> joins the crew (a join request answered). Null when
+        /// the build has no painted crew, no such pilot, or the crew already holds them.</summary>
+        public static PilotRecord Enlist(string paintedKey, string origin = "joined")
+        {
+            var painted = CosmicShore.ScriptableObjects.PaintedCrewSO.Load();
+            var pilot = painted ? painted.Join(Inv, paintedKey, UniqueId.NowMs(), origin) : null;
+            if (pilot == null) return null;
+            AccountInventoryStore.Save();
+            PilotChanged?.Invoke(VesselClassType.Any, pilot.Id);
+            return pilot;
+        }
+
+        /// <summary>The keys of every painted pilot outside the crew: who can ask for a bunk.</summary>
+        public static void GetOutsiders(List<string> into)
+        {
+            into.Clear();
+            var painted = CosmicShore.ScriptableObjects.PaintedCrewSO.Load();
+            if (painted) painted.Outside(Inv, into);
+        }
+
         // ── The seat (outside a squad) ─────────────────────────────────────
 
         /// <summary>The pilot id seated on <paramref name="vessel"/>, or empty.</summary>

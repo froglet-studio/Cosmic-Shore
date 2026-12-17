@@ -43,6 +43,10 @@ namespace CosmicShore.Gameplay
             public float seconds;
             public int expect;
             public string partyLine;
+            /// <summary>-csMpPlay: frames while the turn ran (count, average rate, worst frame, frames over 100 ms).</summary>
+            public string play;
+            /// <summary>This player's UGS request totals for the whole run (UgsRequestTelemetry), by outcome.</summary>
+            public string ugs;
             public List<string> steps = new();
         }
 
@@ -58,6 +62,34 @@ namespace CosmicShore.Gameplay
         readonly Result _result = new();
         float _startTime;
         bool _joinersWriteNoMarkers;   // host: the joiners came by id or name, so no marker file will ever arrive
+
+        // -csMpPlay: frames are counted in Update while the turn runs (the async loops poll twice a second, so they
+        // cannot). Yash, 2026-12-01: "more thorough testing and data collecting for inspection and diagnosis".
+        bool _countFrames;
+        int _frames, _framesOver100;
+        float _frameSeconds, _worstFrame;
+
+        void Update()
+        {
+            if (!_countFrames) return;
+            float dt = Time.unscaledDeltaTime;
+            _frames++;
+            _frameSeconds += dt;
+            if (dt > _worstFrame) _worstFrame = dt;
+            if (dt > 0.1f) _framesOver100++;
+        }
+
+        string FrameLine() =>
+            $"{_frames} frames at {(_frameSeconds > 0f ? _frames / _frameSeconds : 0f):0} fps, worst {_worstFrame * 1000f:0} ms, {_framesOver100} over 100 ms";
+
+        /// <summary>This player's lifetime UGS request totals, by outcome (what UgsRequestPolicy counted).</summary>
+        static string UgsLine()
+        {
+            static long T(UgsRequestCounter c) => UgsRequestTelemetry.Total(c);
+            return $"requests={T(UgsRequestCounter.Requests)} lobbyReads={T(UgsRequestCounter.LobbyReads)} retries={T(UgsRequestCounter.Retries)} " +
+                   $"rateLimited={T(UgsRequestCounter.RateLimited)} transient={T(UgsRequestCounter.Transient)} conflict={T(UgsRequestCounter.Conflict)} " +
+                   $"full={T(UgsRequestCounter.Full)} gone={T(UgsRequestCounter.Gone)} fatal={T(UgsRequestCounter.Fatal)} budgetOut={T(UgsRequestCounter.BudgetExhausted)}";
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ParseArgs()
@@ -99,6 +131,8 @@ namespace CosmicShore.Gameplay
                 {
                     bool isHost = _args.Role == MultiplayerAutoRole.Host;
                     reason = isHost ? await HostAsync(ct) : await JoinAsync(ct);
+                    // The host picks its team once every joiner has confirmed; a joiner picked before it confirmed.
+                    if (reason == null && isHost) reason = await PickDomainAsync(ct);
                     if (reason == null && !string.IsNullOrEmpty(_args.LaunchMode)) reason = await MatchAsync(ct, isHost);
                 }
                 ok = reason == null;
@@ -272,6 +306,10 @@ namespace CosmicShore.Gameplay
                     if (IsClientInParty())
                     {
                         Step("in the party as a client");
+                        // Before the marker below: the host launches once every joiner has confirmed, so a joiner
+                        // is on its team before the match can start.
+                        string team = await PickDomainAsync(ct);
+                        if (team != null) return team;
                         if (_args.TargetKind == MultiplayerAutoTargetKind.RendezvousFile)
                         {
                             WriteAllTextAtomic(JoinedMarkerPath(_args.Profile), _args.Profile);   // tells the host it may close
@@ -334,6 +372,10 @@ namespace CosmicShore.Gameplay
 
         const float ReturnSettleSeconds = 20f;   // how long after the menu shows the party is checked
         const float MatchRunSeconds = 10f;       // how long the turn runs before the host takes everyone back
+        const float EndScreenSeconds = 10f;      // -csMpPlay: how long everyone stays on the end screen first
+        // -csMpPlay, a game of several turns: how long a turn must have been over before Ready is pressed for the
+        // next one. The final scores reach a guest a moment after its turn stops; a press in that gap is not wanted.
+        const float NextTurnReadySeconds = 8f;
         // Longer than the countdown (four beats, about 4 s). A press during the countdown counts toward a new ready
         // gate, and when every player has pressed again the countdown restarts (CountdownTimer.BeginCountdown kills
         // the running one): at 3 s the turn never started (2026-11-22, both players pressing for 300 s).
@@ -341,6 +383,7 @@ namespace CosmicShore.Gameplay
         const string MenuSceneName = "Menu_Main";
         const string InMatchSuffix = ".inmatch";
         const string BackSuffix = ".back";
+        const string EndedSuffix = ".ended";
 
         static GameDataSO FindGameData()
         {
@@ -411,12 +454,26 @@ namespace CosmicShore.Gameplay
             Step("turn running");
             WriteMarker(InMatchSuffix);
 
+            if (_args.PlayToEnd)
+            {
+                string played = await PlayToEndAsync(ct, gameData);
+                if (played != null) return played;
+            }
+
             if (isHost)
             {
                 if (!_joinersWriteNoMarkers
                     && !await WaitUntil(ct, "every player is in the turn", () => MarkerCount(InMatchSuffix) >= _args.Expect))
                     return $"only {MarkerCount(InMatchSuffix)} of {_args.Expect} players reached a running turn";
-                await UniTask.Delay(TimeSpan.FromSeconds(MatchRunSeconds), DelayType.Realtime, cancellationToken: ct);
+                if (_args.PlayToEnd)
+                {
+                    if (!_joinersWriteNoMarkers
+                        && !await WaitUntil(ct, "every player saw the game end", () => MarkerCount(EndedSuffix) >= _args.Expect))
+                        return $"only {MarkerCount(EndedSuffix)} of {_args.Expect} players saw the game end";
+                    await UniTask.Delay(TimeSpan.FromSeconds(EndScreenSeconds), DelayType.Realtime, cancellationToken: ct);
+                }
+                else
+                    await UniTask.Delay(TimeSpan.FromSeconds(MatchRunSeconds), DelayType.Realtime, cancellationToken: ct);
                 var loader = FindAnyObjectByType<SceneLoader>();
                 if (loader == null) return "no SceneLoader to return to the menu with";
                 Step("returning everyone to the menu");
@@ -438,6 +495,112 @@ namespace CosmicShore.Gameplay
                 && !await WaitUntil(ct, "every player is back", () => MarkerCount(BackSuffix) >= _args.Expect))
                 return $"only {MarkerCount(BackSuffix)} of {_args.Expect} players confirmed the return";
             return null;
+        }
+
+        /// <summary>
+        /// -csMpDomain: asks the server for this player's team with the request the launch screen's team tile
+        /// makes (<c>Player.RequestSetDomain_ServerRpc</c>), and waits until the server's answer is here.
+        /// </summary>
+        async UniTask<string> PickDomainAsync(CancellationToken ct)
+        {
+            if (!_args.HasDomain) return null;
+            Player me = null;
+            bool Spawned()
+            {
+                var data = FindGameData();
+                me = data != null ? data.LocalPlayer as Player : null;
+                return me != null && me.IsSpawned;
+            }
+            if (!await WaitUntil(ct, null, Spawned)) return "no spawned local player to pick a team with";
+            me.RequestSetDomain_ServerRpc(_args.Domain);
+            if (!await WaitUntil(ct, null, () => me != null && me.NetDomain.Value == _args.Domain))
+                return $"the pick of team {_args.Domain} never came back from the server";
+            Step($"on team {_args.Domain}");
+            return null;
+        }
+
+        /// <summary>
+        /// -csMpPlay: this player's own hull goes to the AI (<see cref="PilotControl"/>, the Third Eye's You / AI
+        /// toggle: a hull is flown on the machine that owns it, so every player does this for itself) and the match
+        /// runs until the game ends by its own rules (<c>GameDataSO.OnWinnerCalculated</c>, raised on every peer
+        /// once the final scores are in). Leaves a step with the game's length, how far the hull flew and the
+        /// final scores: the scores of the players of one run are compared by whoever reads the results.
+        /// </summary>
+        async UniTask<string> PlayToEndAsync(CancellationToken ct, GameDataSO gameData)
+        {
+            bool ended = false;
+            void OnEnded() => ended = true;
+            gameData.OnWinnerCalculated.OnRaised += OnEnded;
+            try
+            {
+                float started = Time.realtimeSinceStartup;
+                _frames = 0; _framesOver100 = 0; _frameSeconds = 0f; _worstFrame = 0f;
+                _countFrames = true;
+                float turnStoppedAt = -1f, nextPress = 0f, flown = 0f;
+                bool announced = false, hasLast = false;
+                Vector3 last = default;
+                while (!ended)
+                {
+                    float now = Time.realtimeSinceStartup;
+                    if (TimedOut())
+                        return $"the game never ended on its own ({now - started:0} s after the turn started, turn running: {gameData.IsTurnRunning}; {ScoreLine(gameData)})";
+                    if (ActiveScene() == MenuSceneName) return "back on the menu before the game ended";
+
+                    var me = gameData.LocalPlayer as Player;
+                    if (gameData.IsTurnRunning)
+                    {
+                        turnStoppedAt = -1f;
+                        // Also after a new turn has started: a turn start gives the sticks back to the player.
+                        if (me && !PilotControl.IsHeldByAI(me))
+                        {
+                            if (!PilotControl.TrySetAIFlies(me, true, gameData, out string refusal))
+                                return $"could not hand my hull to the AI: {refusal}";
+                            if (!announced) Step($"the AI flies my {me.Vessel.VesselStatus.VesselType}");
+                            announced = true;
+                        }
+                    }
+                    else
+                    {
+                        if (turnStoppedAt < 0f) turnStoppedAt = now;
+                        if (now - turnStoppedAt >= NextTurnReadySeconds && now >= nextPress)
+                        {
+                            var controller = FindAnyObjectByType<MiniGameControllerBase>();
+                            if (controller != null) controller.OnReadyClicked();
+                            nextPress = now + ReadyPressEverySeconds;
+                        }
+                    }
+
+                    if (me && me.Vessel is Component hull && hull)
+                    {
+                        Vector3 p = hull.transform.position;
+                        if (hasLast) flown += Vector3.Distance(last, p);
+                        last = p;
+                        hasLast = true;
+                    }
+                    await UniTask.Delay(TimeSpan.FromSeconds(PollSeconds), DelayType.Realtime, cancellationToken: ct);
+                }
+
+                _countFrames = false;
+                _result.play = FrameLine();
+                Step($"game ended {Time.realtimeSinceStartup - started:0} s after the turn started; my hull flew {flown:0} u; {_result.play}; {ScoreLine(gameData)}");
+                WriteMarker(EndedSuffix);
+                return null;
+            }
+            finally
+            {
+                _countFrames = false;
+                gameData.OnWinnerCalculated.OnRaised -= OnEnded;
+            }
+        }
+
+        /// <summary>The winner and every pilot's team and score, in name order so two machines' lines compare as text.</summary>
+        static string ScoreLine(GameDataSO gameData)
+        {
+            var parts = new List<string>();
+            foreach (var stats in gameData.RoundStatsList)
+                if (stats != null) parts.Add($"{stats.Name} [{stats.Domain}]={stats.Score:0.##}");
+            parts.Sort(StringComparer.Ordinal);
+            return $"winner '{gameData.WinnerName}' [{gameData.WinnerDomain}]; scores {string.Join(", ", parts)}";
         }
 
         // ── Shared ───────────────────────────────────────────────────────────────
@@ -494,6 +657,7 @@ namespace CosmicShore.Gameplay
             _result.reason = reason;
             _result.seconds = Time.realtimeSinceStartup - _startTime;
             _result.partyLine = StateLine();
+            _result.ugs = UgsLine();
 
             string path = !string.IsNullOrEmpty(_args.ResultPath)
                 ? _args.ResultPath

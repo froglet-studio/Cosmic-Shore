@@ -1,8 +1,17 @@
 # Multiplayer to-do list and roadmap
 
-The one live list. Updated 2026-11-02 from the code on `Ys-bleeding-edge`. Per-system detail lives in the linked TODO files; this list says what state each item is in.
+The one live list. Updated 2026-12-07 (the "Now" block) from the 5 Dec test; the rest 2026-11-02 from the code on `Ys-bleeding-edge`. Per-system detail lives in the linked TODO files; this list says what state each item is in.
 
-## Now: verify what landed
+## Now: from the 5 Dec four-player test (2026-12-07, [`../Reports/MULTIPLAYER.md`](../Reports/MULTIPLAYER.md))
+
+1. **Fix B57**: fill a joiner's party tree from the joined session right after the join (today 17-20 s late).
+2. **Fix B58**: a "Host disconnected" bounce publishes party size 1 at once, so nobody is refused "party is full".
+3. **Diagnose B59** (Stoat RPC permission errors after a guest left) from a log with the multiplayer channels on.
+4. **A four-player test with Dragun** on current `bleeding-edge`, picker on **multiplayer**: B56 on his machine, his
+   30 s ready timeout of 3 Dec.
+5. **Run the report's §6 tests** after each fix; the roster marks give the seconds.
+
+## Earlier: verify what landed
 
 1. **Run [`TEST_CHECKLIST.md`](TEST_CHECKLIST.md) in MPPM with 4 players** (not run yet). It covers the four lobby fixes, RTT, transform tuning, the score guard and rejoin.
 2. **Fix or triage `OfflineSessionTests.Case4`** (the one failing multiplayer EditMode test, [`TESTS.md`](TESTS.md)).

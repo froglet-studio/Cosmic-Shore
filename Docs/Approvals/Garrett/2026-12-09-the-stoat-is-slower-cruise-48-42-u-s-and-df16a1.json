@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-09-the-stoat-is-slower-cruise-48-42-u-s-and-df16a1",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T19:45:08+00:00",
+  "area": "Regatta balance (the Stoat's place in the fleet)",
+  "summary": "The Stoat is slower: cruise 48 -> 42 u/s and catchWarpShare 1.15 -> 0.8 (a swing flies at x2.53 of cruise, was x3.13). regatta_balance.py reads both, so the Stoat's Regatta pace drops by roughly a third.",
+  "why": "Yash's feel pass after flying the aimed hole: it was uncontrollable at the old speed",
+  "branch": "claude/stoat-feel-pass",
+  "commit": "30da28222",
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Time"
+    ]
+  }
+}

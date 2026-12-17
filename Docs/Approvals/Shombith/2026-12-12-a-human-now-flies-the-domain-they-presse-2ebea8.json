@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-12-a-human-now-flies-the-domain-they-presse-2ebea8",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-12T22:32:59+00:00",
+  "area": "Multiplayer spawn / Player domain",
+  "summary": "A human now flies the domain they pressed Start on: the arcade launch holds each human's NetDomain (GameDataSO.LaunchDomains, keyed by client id), ServerPlayerVesselInitializerWithAI seats them back there at spawn and at their own vessel spawn, and Player reports (once, with the stack) any server write that moves a held human. Cleared by the next commit and on menu return. Why: Slingshot showed the pilot on Ruby and they flew Gold with a Gold bot.",
+  "branch": "claude/modest-hawking-7n6ic8",
+  "commit": "c398e8bcb"
+}

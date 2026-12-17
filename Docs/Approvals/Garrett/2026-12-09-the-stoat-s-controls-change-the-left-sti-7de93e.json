@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-09-the-stoat-s-controls-change-the-left-sti-7de93e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T16:42:04+00:00",
+  "area": "the Stoat (your Neck Bite rename, PR 2692, is in the same lane)",
+  "summary": "The Stoat's controls change: the left stick alone flies, the right stick moves a hole reticle, RT places the hole, LT is left free for the neck latch. Your rename touches one line each of Stoat.asset, StoatSlingTests and author_stoat_assets.py; this change edits other lines of the same files, so the two merge without a decision.",
+  "why": "Yash confirmed Docs/Stoat/CONTROLS_PLAN.md on 2026-12-10",
+  "branch": "claude/stoat-controls-build",
+  "lane": "stoat",
+  "commit": "8f245b85e",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/Stoat.asset",
+    "Assets/_Scripts/Tests/Editor/StoatSlingTests.cs",
+    "Tools/Build/author_stoat_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Space"
+    ],
+    "step": "1"
+  }
+}

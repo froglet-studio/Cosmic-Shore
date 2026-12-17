@@ -133,10 +133,12 @@ namespace CosmicShore.UI
             // nested Canvas on the row confines that re-batch to the row; it needs its own raycaster for
             // the touch ability buttons inside it.
             if (!TryGetComponent<Canvas>(out _))
-            {
                 gameObject.AddComponent<Canvas>();
+            // The raycaster is ensured on its own, not only with the nested Canvas: a HUD whose root is
+            // already a Canvas skipped it, and every card and phone button under it went deaf to touch (the
+            // Grizzly's embedded GrizzlyHUD until 2026-12-15: "doesn't work on mobile").
+            if (!TryGetComponent<GraphicRaycaster>(out _))
                 gameObject.AddComponent<GraphicRaycaster>();
-            }
             Build();
         }
 
@@ -1456,6 +1458,19 @@ namespace CosmicShore.UI
             slot.KeyBinding = InputHintBindingMap.BindingFor(input, keyboard: true);
             RefreshChip(slot);
             SetSlotPressInput(slot, input);
+        }
+
+        /// <summary>
+        /// Makes a NON-elemental card a hold button for an ability no input event names
+        /// (<see cref="AbilityCardPress.SetHoldTarget"/>): the Sparrow's barrel roll on a phone. Null undoes it.
+        /// </summary>
+        public void SetCoreAbilityHold(CoreAbility ability, System.Action<bool> hold)
+        {
+            if (!_coreSlots.TryGetValue(ability, out var slot) || !slot.Press) return;
+            slot.Press.SetHoldTarget(hold);
+            if (hold == null) return;
+            if (slot.AbilityPlate) slot.AbilityPlate.raycastTarget = true;
+            if (slot.ElementPlate) slot.ElementPlate.raycastTarget = true;
         }
 
         /// <summary>

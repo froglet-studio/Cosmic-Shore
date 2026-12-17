@@ -61,7 +61,8 @@ edges:
 - from: arcade
   to: arc.fleet
   kind: feed
-  why: The winner is paid crystals.
+  why: 'A new vessel is bought with crystals. Rounds paid the winner until 2026-11-29 and pay nothing now (abca67a8e),
+    so this feed is cut until match pay returns.'
   handoff: spend
 - from: ladder
   to: arc.unlock

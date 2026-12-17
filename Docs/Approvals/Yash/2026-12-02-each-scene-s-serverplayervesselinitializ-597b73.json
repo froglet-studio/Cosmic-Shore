@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-each-scene-s-serverplayervesselinitializ-597b73",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-02T22:48:23+00:00",
+  "area": "Ring-spawn arcade modes (Rampage, Bends, Bloomrush, Sirocco, Fulmen, Woodpecker, Depth Charge, Blastline, Warren)",
+  "summary": "Each scene's ServerPlayerVesselInitializer now has spawnRingRadiusFloor + spawnRingRadiusFloorByIntensity = nucleus + spawnDistanceOutsideNucleus per intensity (Rampage arena 990/892/794/696, Warren 542). Cell.ExpectedNucleusWorldRadius reads 0 for a multi-config cell before AssignConfig, so with floor 0 the server fell back to the authored points ~70u from the centre, inside the nucleus where the crystals spawn. The floors are the same ring the server builds once the cell latches. Generators (butterfly_games_common.spawn_block, blastline, depth_charge, warren, undertow) and the mode previews updated; every author_*_assets.py --check passes. Branch claude/project-thread-2bc2xk, PR #2522.",
+  "branch": "claude/project-thread-2bc2xk",
+  "commit": "6f9b6ffb7"
+}

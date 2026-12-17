@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-30-spindle-ondisable-a-limb-whose-lifeform-1c17c7",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-11-30T21:07:00+00:00",
+  "area": "ecology: flora limbs (Spindle) leaving a retired world",
+  "summary": "Spindle.OnDisable: a limb whose LifeForm ran RetireWithWorld (scene-exit drain, Arkway strike) now takes the scene unload's path: no renderer restore, no RemoveSpindle/CheckForLife/CheckIfDead. Same game, cheaper exit; 2.6 s of a 4.8 s Bloomrush drain was this. After-measurement still owed.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "a00035faf"
+}

@@ -152,7 +152,7 @@ def cmd_extract(args) -> int:
     unity, web, roles = unity_tokens(), web_tokens(), type_roles()
     title = re.search(r"<title>(.*?)</title>", src)
     lines = [f"# Spec {args.id}: {html.unescape(title.group(1)) if title else Path(args.board).stem}", "",
-             f"Board: {Path(args.board).name} on Frogma (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2), "
+             f"Board: {Path(args.board).name} on Frogma (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq), "
              f"version {args.board_version or '<the version the read named>'}",
              "Status: draft (extracted by frogma_to_unity.py; finish every section, then ask for approval)", ""]
     for s in SECTIONS:

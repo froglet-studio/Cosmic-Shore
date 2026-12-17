@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-02-proposed-for-removal-nothing-removed-yet-3f33c3",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-02T13:20:10+00:00",
+  "area": "old input, warp-field and vessel-action scripts, editor attributes, the Proven Win phone bench builder",
+  "summary": "Proposed for removal, nothing removed yet: 7 scripts no asset uses by guid and no code names (ShowIfAttribute, SerializeProperty, WarpFieldData, IInputProvider, KeyboardMouseInputStrategy, ApplyRotationAction, ProvenWinDeviceBenchBuilder). Approve to let the next cleanup delete them; discuss to keep any.",
+  "why": "Yash's project-management checkup; evidence and method in Docs/Reports/CLEANUP_2026-12-02.md",
+  "branch": "claude/project-cleanup-c7faae",
+  "commit": "9df939b50",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/WarpField/WarpFieldData.cs",
+    "Assets/_Scripts/Controller/IO/IInputProvider.cs",
+    "Assets/_Scripts/Controller/IO/KeyboardMouseInputStrategy.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselActions/ApplyRotationAction.cs",
+    "Assets/_Scripts/Editor/Diagnostics/ProvenWin/ProvenWinDeviceBenchBuilder.cs",
+    "Assets/_Scripts/Utility/SerializeProperty.cs",
+    "Assets/_Scripts/Utility/ShowIfAttribute.cs"
+  ]
+}

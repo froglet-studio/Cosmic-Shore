@@ -199,8 +199,8 @@ namespace CosmicShore.UI
                 // game scene uses, and so does the pad's Start, the pause button's own key on every other game scene's
                 // GameCanvas (ControllerButtonPress, Start; Shombith, 2026-11-21: "it should be Start as everywhere
                 // else"). Pressed again it resumes (PauseMenu.OnClickPauseGameButton toggles). Not while the end board
-                // is up (its B / Escape is Finish) or the intro plays.
-                if (VoyageScoreboard.Current == null && !VoyageIntro.IsPlaying &&
+                // is up (its B / Escape is Finish), nor in the frame it closed on that press, nor while the intro plays.
+                if (!VoyageScoreboard.HoldsInput && !VoyageIntro.IsPlaying &&
                     (OverviewGesture.RequestedThisFrame() || StartPressed()))
                     Exit();
                 return;

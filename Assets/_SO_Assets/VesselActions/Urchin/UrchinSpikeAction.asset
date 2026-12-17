@@ -17,7 +17,7 @@ MonoBehaviour:
     Value: 1
     Min: 1
     Max: 2.5
-    element: 1
+    element: 3
     UseFloor: 1
     Floor: 0.5
   firingPattern: 2
@@ -28,6 +28,7 @@ MonoBehaviour:
   coneHalfAngleDegrees: 9
   centerSpike: 1
   chargeEnabled: 1
+  burstOnly: 1
   minChargeSeconds: 0.35
   maxChargeSeconds: 2.5
   chargedSpikesAtMin: 6

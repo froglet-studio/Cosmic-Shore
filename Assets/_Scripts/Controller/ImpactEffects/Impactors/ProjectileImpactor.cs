@@ -100,6 +100,14 @@ namespace CosmicShore.Gameplay
                         Projectile.ReturnToFactory();
                     }
                     break;
+                case OmniCrystalImpactor crystalImpactee:
+                    if (!DoesEffectExist(projectileImpactorDataContainer.ProjectileCrystalEffects)) return;
+                    foreach (var effect in projectileImpactorDataContainer.ProjectileCrystalEffects)
+                    {
+                        var e = effect;
+                        try { e.Execute(this, crystalImpactee); } catch (System.Exception ex) { ReportEffectThrow(ex, e); }
+                    }
+                    break;
                 case MineImpactor mineImpactee:
                     if(!DoesEffectExist(projectileImpactorDataContainer.ProjectileMineEffect)) return;
                     foreach (var effect in projectileImpactorDataContainer.ProjectileMineEffect)

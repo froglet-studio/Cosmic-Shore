@@ -1,0 +1,308 @@
+using System;
+using System.Collections.Generic;
+using CosmicShore.Data;
+using CosmicShore.Utility;
+using UnityEngine;
+
+namespace CosmicShore.Gameplay
+{
+    /// <summary>
+    /// What every shapeshifter in the game shares: the library of forms (<see cref="ShapeshifterLibrary"/>, one binary
+    /// written by <c>Tools/Build/fauna_kit/shapeshifter/unity_export.py</c> from the repository's corpus of mesh
+    /// genomes), the decoder, one skin mesh for each form at rest, the prism a body is made of, and the species a
+    /// shapeshifter held in just the right state can be converted to (Docs/Studios/SHAPESHIFTERS.md).
+    ///
+    /// <para>One asset, authored by <c>Tools/Build/author_shapeshifter_cell.py</c>. A body at rest draws the form's
+    /// shared mesh, so a cell of resting shapeshifters uploads no vertex; only a body that is changing owns a mesh and
+    /// decodes into it (<see cref="ShapeshifterBody"/>).</para>
+    /// </summary>
+    [CreateAssetMenu(fileName = "ShapeshifterLibrary", menuName = "ScriptableObjects/LifeForms/FaunaPrefab/Shapeshifter Library")]
+    public sealed class ShapeshifterLibraryAsset : ScriptableObject
+    {
+        /// <summary>A species a shapeshifter can be converted to: the form it must hold, and the fauna to restore.</summary>
+        [Serializable]
+        public struct Species
+        {
+            [Tooltip("The form's name in the library (a body of the fauna ladder that is also a fauna of the game).")]
+            public string Form;
+            [Tooltip("The species' config for each element, in the order Charge, Mass, Space, Time. A missing one cannot be restored.")]
+            public FaunaConfigurationSO Charge, Mass, Space, Time;
+
+            public FaunaConfigurationSO For(Element element) => element switch
+            {
+                Element.Charge => Charge,
+                Element.Mass => Mass,
+                Element.Space => Space,
+                Element.Time => Time,
+                _ => null,
+            };
+        }
+
+        [Header("The library (generated: unity_export.py)")]
+        [Tooltip("ShapeshifterLibrary.bytes: every form's genome, prisms and lines, and every colony's stations.")]
+        [SerializeField] TextAsset library;
+
+        [Header("What a body is made of")]
+        [Tooltip("The health prism a shapeshifter's body is built from at run time (HealthBlock.prefab). A sting seat's prism is this one made dangerous.")]
+        [SerializeField] HealthPrism prism;
+
+        [Header("Cost")]
+        [Tooltip("The most bodies that may decode a changing skin in one frame (about 0.2 ms each). A body that is not " +
+                 "granted a decode waits: its change takes longer, it never skips.")]
+        [SerializeField, Min(1)] int decodesAFrame = 8;
+
+        [Header("Elements")]
+        [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
+                 "Space forms are thinned in the decoder). Every other element is 1.")]
+        [SerializeField, Range(0.2f, 1f)] float spaceStrandWidth = 0.6f;
+
+        [Header("Conversion (generated: author_shapeshifter_cell.py)")]
+        [Tooltip("The fauna a shapeshifter can become: one row for each form of the library that is a fauna of the game.")]
+        [SerializeField] List<Species> species = new();
+
+        [Header("Colonies (generated: author_shapeshifter_cell.py)")]
+        [Tooltip("ShapeshifterRecipes.bytes: the element and domain of every station of every colony (unity_export.py, " +
+                 "from the lab's ladder/recipes.py). A swarm merges into a colony only when it holds the colony's recipe.")]
+        [SerializeField] TextAsset recipes;
+        [Tooltip("The config a colony a swarm merged into is born under (the Big, Giant and Kaiju colonies are one prefab).")]
+        [SerializeField] FaunaConfigurationSO colonyConfig;
+        [Tooltip("The free shapeshifter's config for each element, in the order Charge, Mass, Space, Time: a colony " +
+                 "member that no form of its colony has room for goes free as one of these.")]
+        [SerializeField] FaunaConfigurationSO[] freeConfigs = new FaunaConfigurationSO[4];
+
+        [Header("The hearts of the largest (Garrett, 2026-12-13)")]
+        [Tooltip("The omni crystal a Giant carries as its heart, and the one at the centre of a Kaiju's little cell.")]
+        [SerializeField] Crystal omniCrystal;
+        [Tooltip("The little cell's membrane (a plain sphere mesh of radius 1 at scale 1).")]
+        [SerializeField] GameObject seedMembrane;
+        [Tooltip("The little cell's nucleus (a plain sphere mesh of radius 1 at scale 1).")]
+        [SerializeField] GameObject seedNucleus;
+        [Tooltip("The radius of a Kaiju's little cell, in units.")]
+        [SerializeField, Min(1f)] float seedCellRadius = 120f;
+
+        ShapeshifterLibrary _library;
+        ShapeshifterRecipes _recipes;
+        bool _recipesFailed;
+        ShapeshifterGenome _genome;
+        Mesh[] _formMeshes, _thinMeshes;
+
+        /// <summary>The strand width a body of <paramref name="element"/> decodes at (1 but for Space).</summary>
+        public float StrandWidth(Element element) => element == Element.Space ? spaceStrandWidth : 1f;
+        int[] _triangles;
+        Vector2[] _uvs;
+        Vector4[] _tangents;
+        int[] _speciesOfForm;
+        float[] _positions, _normals;
+        Vector3[] _v3, _n3;
+
+        public HealthPrism Prism => prism;
+
+        /// <summary>The parsed library. Null (and one error) when the asset names no library or it does not parse.</summary>
+        public ShapeshifterLibrary Library
+        {
+            get
+            {
+                if (_library != null) return _library;
+                if (!library)
+                {
+                    CSDebug.LogError($"{name}: no library is assigned (ShapeshifterLibrary.bytes).");
+                    return null;
+                }
+                try
+                {
+                    _library = ShapeshifterLibrary.Parse(library.bytes);
+                }
+                catch (FormatException e)
+                {
+                    CSDebug.LogError($"{name}: the shapeshifter library does not parse ({e.Message}). Run unity_export.py.");
+                    return null;
+                }
+                _genome = new ShapeshifterGenome(_library);
+                _formMeshes = new Mesh[_library.Forms.Length];
+                _thinMeshes = new Mesh[_library.Forms.Length];
+                int nv = _library.VertexCount;
+                _positions = new float[nv * 3];
+                _normals = new float[nv * 3];
+                _v3 = new Vector3[nv];
+                _n3 = new Vector3[nv];
+                return _library;
+            }
+        }
+
+        int _decodeFrame = -1, _decodesTaken;
+
+        /// <summary>One of this frame's decodes, if any is left (<see cref="decodesAFrame"/>).</summary>
+        public bool TakeDecode()
+        {
+            int frame = Time.frameCount;
+            if (frame != _decodeFrame)
+            {
+                _decodeFrame = frame;
+                _decodesTaken = 0;
+            }
+            if (_decodesTaken >= decodesAFrame) return false;
+            _decodesTaken++;
+            return true;
+        }
+
+        /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
+        /// the table is missing or does not fit the library.</summary>
+        public ShapeshifterRecipes Recipes
+        {
+            get
+            {
+                if (_recipes != null || _recipesFailed) return _recipes;
+                var lib = Library;
+                if (lib == null || !recipes)
+                {
+                    _recipesFailed = true;
+                    CSDebug.LogError($"{name}: no recipe table is assigned (ShapeshifterRecipes.bytes); swarms cannot merge into colonies.");
+                    return null;
+                }
+                try
+                {
+                    _recipes = ShapeshifterRecipes.Parse(recipes.bytes, lib);
+                }
+                catch (FormatException e)
+                {
+                    _recipesFailed = true;
+                    CSDebug.LogError($"{name}: the recipe table does not fit the library ({e.Message}). Run unity_export.py.");
+                }
+                return _recipes;
+            }
+        }
+
+        public Crystal OmniCrystal => omniCrystal;
+        public GameObject SeedMembrane => seedMembrane;
+        public GameObject SeedNucleus => seedNucleus;
+        public float SeedCellRadius => seedCellRadius;
+
+        /// <summary>The config a merged colony is born under.</summary>
+        public FaunaConfigurationSO ColonyConfig => colonyConfig;
+
+        /// <summary>The free shapeshifter's config for an element, or null.</summary>
+        public FaunaConfigurationSO FreeConfig(Element element)
+        {
+            int i = (int)element - 1;
+            return freeConfigs != null && i >= 0 && i < freeConfigs.Length ? freeConfigs[i] : null;
+        }
+
+        /// <summary>The decoder, shared: it holds scratch, so it is for the main thread only.</summary>
+        public ShapeshifterGenome Genome => Library != null ? _genome : null;
+
+        void OnDisable()
+        {
+            // meshes built at run time do not outlive the asset's session (domain reload off keeps statics and SO state)
+            foreach (var meshes in new[] { _formMeshes, _thinMeshes })
+                if (meshes != null)
+                    for (int i = 0; i < meshes.Length; i++)
+                        if (meshes[i]) DestroyMesh(meshes[i]);
+            _library = null;
+            _genome = null;
+            _formMeshes = null;
+            _thinMeshes = null;
+            _speciesOfForm = null;
+            _recipes = null;
+            _recipesFailed = false;
+        }
+
+        static void DestroyMesh(Mesh mesh)
+        {
+            if (Application.isPlaying) Destroy(mesh);
+            else DestroyImmediate(mesh);
+        }
+
+        /// <summary>The skin of <paramref name="form"/> at rest, in the body's own space, at a strand width of 1 or the
+        /// Space width (<see cref="StrandWidth"/>). Shared: never write to it.</summary>
+        public Mesh FormMesh(int form, float strandWidth = 1f)
+        {
+            var lib = Library;
+            if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
+            bool thin = strandWidth < 0.999f;
+            var cache = thin ? _thinMeshes : _formMeshes;
+            if (cache[form]) return cache[form];
+            var f = lib.Forms[form];
+            var mesh = NewSkin(f.Name);
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, thin ? spaceStrandWidth : 1f);
+            Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
+            mesh.UploadMeshData(false);
+            return cache[form] = mesh;
+        }
+
+        /// <summary>A skin mesh of a body's own, for a change (same topology as every form's, marked dynamic).</summary>
+        public Mesh NewChangingSkin()
+        {
+            if (Library == null) return null;
+            var mesh = NewSkin("Shapeshifter (changing)");
+            mesh.MarkDynamic();
+            return mesh;
+        }
+
+        Mesh NewSkin(string meshName)
+        {
+            var lib = _library;
+            _triangles ??= _genome.BuildTriangles();
+            if (_uvs == null)
+            {
+                var flat = _genome.BuildUvs();
+                _uvs = new Vector2[lib.VertexCount];
+                for (int i = 0; i < _uvs.Length; i++) _uvs[i] = new Vector2(flat[i * 2], flat[i * 2 + 1]);
+                _tangents = new Vector4[lib.VertexCount];
+                for (int i = 0; i < _tangents.Length; i++) _tangents[i] = new Vector4(1f, 0f, 0f, 1f);   // as every shipped spindle mesh
+            }
+            var mesh = new Mesh { name = meshName, hideFlags = HideFlags.DontSave };
+            mesh.SetVertices(_v3);
+            mesh.SetNormals(_n3);
+            mesh.SetTangents(_tangents);
+            mesh.SetUVs(0, _uvs);
+            mesh.SetTriangles(_triangles, 0, false);
+            return mesh;
+        }
+
+        /// <summary>
+        /// Decode the state a share <paramref name="t"/> along the turning line between two genomes into
+        /// <paramref name="mesh"/> (a body's own, from <see cref="NewChangingSkin"/>), placed at a centre and scale.
+        /// </summary>
+        public void DecodeInto(Mesh mesh, float[] genome, float cx, float cy, float cz, float scale, float strandWidth = 1f)
+        {
+            _genome.Decode(genome, 0, cx, cy, cz, scale, _positions, _normals, strandWidth);
+            Upload(mesh, cx, cy, cz, scale);
+        }
+
+        /// <summary>The body-space place of a skin vertex in the skin decoded LAST (a prism's seat rides it).</summary>
+        public Vector3 LastVertex(int vertex) => _v3[vertex];
+
+        void Upload(Mesh mesh, float cx, float cy, float cz, float scale)
+        {
+            for (int i = 0, k = 0; i < _v3.Length; i++, k += 3)
+            {
+                _v3[i] = new Vector3(_positions[k], _positions[k + 1], _positions[k + 2]);
+                _n3[i] = new Vector3(_normals[k], _normals[k + 1], _normals[k + 2]);
+            }
+            mesh.SetVertices(_v3);
+            mesh.SetNormals(_n3);
+            // a skin is about one unit long at scale 1, round its centre: a box three scales wide holds it and its sway
+            mesh.bounds = new Bounds(new Vector3(cx, cy, cz), Vector3.one * (3f * scale));
+        }
+
+        /// <summary>The species config a shapeshifter of <paramref name="element"/> holding <paramref name="form"/>
+        /// can be converted to, or null when that form is no fauna of the game (or its config is not authored).</summary>
+        public FaunaConfigurationSO SpeciesFor(int form, Element element)
+        {
+            var lib = Library;
+            if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
+            if (_speciesOfForm == null)
+            {
+                _speciesOfForm = new int[lib.Forms.Length];
+                for (int i = 0; i < _speciesOfForm.Length; i++) _speciesOfForm[i] = -1;
+                for (int s = 0; s < species.Count; s++)
+                {
+                    int at = lib.FindForm(species[s].Form);
+                    if (at >= 0) _speciesOfForm[at] = s;
+                }
+            }
+            int row = _speciesOfForm[form];
+            return row < 0 ? null : species[row].For(element);
+        }
+    }
+}

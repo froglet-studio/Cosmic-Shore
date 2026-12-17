@@ -1,0 +1,67 @@
+{
+  "name": "Salpline Chain",
+  "n": 100,
+  "genome": {
+    "r_sep": 0.521742272761309,
+    "r_ali": 6.623500646193246,
+    "r_coh": 3.2078855574429754,
+    "w_sep": 2.0839213270056685,
+    "w_ali": 3.976095534851371,
+    "w_coh": 1.4287503050662964,
+    "v_min": 0.6431025112779045,
+    "v_max": 2.111650476665835,
+    "turn": 0.257896586853049,
+    "blind": 0.42163057483859034,
+    "level": 2.0,
+    "mill": 0.3299957239768543,
+    "pulse_amp": 0.38902724042265846,
+    "pulse_hz": 0.23605551777810957,
+    "pulse_sync": 0.3817368449910052,
+    "noise": 0.0,
+    "home": 0.07407751304182918,
+    "leader_frac": 0.0,
+    "leader_w": 1.8211715766448566,
+    "pred_w": 0.0,
+    "pred_r": 4.247994963146032,
+    "split": 0.07357477636038957,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "polar": 0.95,
+    "flatness": 0.7,
+    "speed_cv": 0.1,
+    "extent": 9.0
+  },
+  "achieved": {
+    "polar": 0.9555294528274841,
+    "mill": 0.42665172044089095,
+    "nnd": 0.5455252006872597,
+    "extent": 8.379497228108168,
+    "flatness": 0.7600162840033589,
+    "speed_cv": 0.06420345187398362,
+    "groups": 13.875
+  },
+  "score": -0.19865275657240533,
+  "style": {
+    "bg": [
+      2,
+      14,
+      20
+    ],
+    "body": [
+      140,
+      255,
+      230
+    ],
+    "accent": [
+      255,
+      255,
+      255
+    ],
+    "glyph": "orb",
+    "scale": 1.3,
+    "view": 1.2,
+    "orbit": 0.005
+  },
+  "notes": "Leader-towed salp chain stretched into a long glassy column that cruises current lanes between crystal fields; ships can surf its wake like a rail."
+}

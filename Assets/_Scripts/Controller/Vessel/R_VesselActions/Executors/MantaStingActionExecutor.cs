@@ -13,7 +13,7 @@ namespace CosmicShore.Gameplay
     /// The Manta's bomb kit - STING's state (the 2026-11 overhaul, MANTA_STING_KABLOOM.md). Skimming gathers ENERGY
     /// (<see cref="AddSkimCharge"/>; the Space card shows it), a graze spends one bomb of it to plant
     /// (<see cref="TryPlantOnVessel"/> / <see cref="TryPlantOnLifeform"/>), and every planted bomb rides ONE shared fuse
-    /// (the Charge card shows it) that each new bomb resets - so the whole board always goes off together:
+    /// (the Charge card shows it; Time sets its length) that each new bomb resets - so the whole board always goes off together:
     ///  • the fuse runs out - every bomb blooms small (<see cref="MantaDetonation.Fuse"/>);
     ///  • the Manta hits a prism - every bomb blooms small AND all the energy is lost (<see cref="OnPrismImpact"/>);
     ///  • an omni crystal - every bomb blooms big, times a multiplier for how many there are
@@ -328,7 +328,7 @@ namespace CosmicShore.Gameplay
             if (_status.IsLocalUser && !_status.AutoPilotEnabled) HapticController.PlayPlant();
         }
 
-        /// <summary>Per-use snapshot at PLANT time: Contagion (Charge 5) and the shared fuse as it stands.</summary>
+        /// <summary>Per-use snapshot at PLANT time: the bloom size and Contagion (Charge, Charge 5) and the shared fuse as it stands.</summary>
         MantaBombSnapshot BuildSnapshot()
         {
             var handler = _status.ElementalAbilityHandler;
@@ -344,13 +344,14 @@ namespace CosmicShore.Gameplay
                 Owner = this,
                 DiContainer = vesselImpactor ? vesselImpactor.DIContainer : null,
                 Contagion = contagion,
+                BlastMultiplier = config ? config.BlastMultiplierFor(_status) : 1f,
                 FuseDeadline = _fuseDeadline,
                 // Markers and cues are for the pilot flying this ship, not for a host watching its AIs.
                 LocalHumanPlanter = _status.IsLocalUser && !_status.AutoPilotEnabled,
             };
         }
 
-        // CHARGE: the planter's Charge at this plant sets how long the WHOLE board's fuse now runs.
+        // TIME: the planter's Time at this plant sets how long the WHOLE board's fuse now runs.
         void ResetFuse()
         {
             _fuseLength = config ? config.FuseSecondsFor(_status) : 20f;

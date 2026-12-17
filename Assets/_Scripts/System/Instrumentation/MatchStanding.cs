@@ -110,6 +110,29 @@ namespace CosmicShore.Core
             return first?.ToString();
         }
 
+        /// <summary>
+        /// <c>ai_difficulty</c> as a guest reads it: from the levels the server replicated on each opponent
+        /// AI (<c>Player.NetAIDifficulty</c>, <see cref="AIDifficulty"/> as ints). Null when no AI opposed
+        /// the player, or when any opponent carries no real level (0: not stamped, or a value this build
+        /// does not know) - never guessed.
+        /// </summary>
+        public static string StampedAiDifficultyLabel(IEnumerable<int> stampedLevels)
+        {
+            if (stampedLevels == null)
+                return null;
+
+            var levels = new List<AIDifficulty>();
+            foreach (var value in stampedLevels)
+            {
+                var level = (AIDifficulty)value;
+                if (!AIDifficultyRules.IsSet(level))
+                    return null;
+                levels.Add(level);
+            }
+
+            return AiDifficultyLabel(levels);
+        }
+
         /// <summary>What <c>ai_difficulty</c> says when the opponent AI flew more than one level.</summary>
         public const string MixedDifficulty = "Mixed";
     }

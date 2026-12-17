@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-02-mechanical-only-the-lobby-rebuild-remove-c2988c",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-02T20:34:05+00:00",
+  "area": "Colour sets: TracedColors",
+  "summary": "Mechanical only: the lobby rebuild removed one baked UI grey (B2B2B2, the retired team stepper), so colour_trace.json, Photic's TracedColors and the other sets were rewritten by colour_trace.py --build / --write-photic and author_colour_set_assets.py. No palette value changed.",
+  "branch": "claude/project-thread-cmg0g3",
+  "commit": "80bf476b2"
+}

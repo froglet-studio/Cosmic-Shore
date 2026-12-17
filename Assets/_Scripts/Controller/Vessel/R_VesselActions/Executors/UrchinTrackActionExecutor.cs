@@ -88,10 +88,57 @@ namespace CosmicShore.Gameplay
         void OnDisable()
         {
             OnMiniGameTurnEnd.OnRaised -= OnTurnEndOfMiniGame;
+            ClearGhosts();
             Cleanup();
         }
 
         void OnTurnEndOfMiniGame() => Cleanup();
+
+        // ---------------- Mend (Mass level 5) ----------------
+
+        UrchinTrackActionSO _so;
+        IVesselStatus _status;
+        float _nextPreviewTime;
+        readonly List<Prism> _ghosts = new();
+        readonly List<Prism> _gapProbe = new();
+
+        static bool MendAvailable(IVesselStatus status) =>
+            status?.ElementalAbilityHandler != null &&
+            status.ElementalAbilityHandler.IsUpgradeActive(Element.Mass);
+
+        static bool TryGetRider(IVesselStatus status, out GunVesselTransformer rider)
+        {
+            rider = status?.VesselTransformer as GunVesselTransformer;
+            return rider && rider.IsRiding;
+        }
+
+        /// <summary>
+        /// The local pilot's preview: while Mend is unlocked and the track is ready, the gap a
+        /// press would restore shows as ghosts. Render only, never on an AI or a remote hull.
+        /// </summary>
+        void Update()
+        {
+            if (!_so || Time.time < _nextPreviewTime) return;
+            _nextPreviewTime = Time.time + _so.MendPreviewInterval;
+
+            bool show = _status != null && !_status.AutoPilotEnabled && _status.IsLocalUser &&
+                        TrackReady && MendAvailable(_status) && TryGetRider(_status, out var rider) &&
+                        rider.FindGapAhead(_so.MendLookAhead, _gapProbe);
+            if (!show) { ClearGhosts(); return; }
+
+            foreach (var prism in _ghosts)
+                if (prism && !_gapProbe.Contains(prism)) prism.SetGhostPreview(false);
+            foreach (var prism in _gapProbe) prism.SetGhostPreview(true);
+            _ghosts.Clear();
+            _ghosts.AddRange(_gapProbe);
+        }
+
+        void ClearGhosts()
+        {
+            foreach (var prism in _ghosts)
+                if (prism) prism.SetGhostPreview(false);
+            _ghosts.Clear();
+        }
 
         /// <summary>
         /// Initialize re-runs on a LIVE component (a vessel swap, a Cellular Duel ownership
@@ -103,6 +150,8 @@ namespace CosmicShore.Gameplay
         public override void Initialize(IVesselStatus shipStatus)
         {
             CancelSpawn();
+            ClearGhosts();
+            _status = shipStatus;
             _cooldownEndTime = 0f;
             _activeCooldown = 0f;
         }
@@ -114,6 +163,23 @@ namespace CosmicShore.Gameplay
         {
             if (!so || status?.Vessel?.Transform == null) return;
             if (Time.time < _cooldownEndTime) return;   // on cooldown → no-op
+
+            _so = so;
+            _status = status;
+
+            // MASS level 5 "Mend": riding a trail with a gap ahead, the press restores the gap
+            // instead of laying a track. Gated on the replicated unlock bit (it changes the
+            // prismscape), and it spends the same cooldown.
+            if (MendAvailable(status) && TryGetRider(status, out var rider) &&
+                rider.MendGapAhead(so.MendLookAhead) > 0)
+            {
+                ClearGhosts();
+                _activeCooldown = so.Cooldown;
+                _cooldownEndTime = Time.time + so.Cooldown;
+                if (!deployEvent.IsNull)
+                    RuntimeManager.PlayOneShot(deployEvent, status.Vessel.Transform.position);
+                return;
+            }
 
             if (!prismSpawnChannel)
             {

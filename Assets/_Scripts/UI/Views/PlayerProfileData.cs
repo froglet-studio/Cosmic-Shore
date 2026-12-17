@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
 
 namespace CosmicShore.UI
 {
@@ -15,13 +16,15 @@ namespace CosmicShore.UI
     /// Sole writer: <see cref="PlayerDataService"/>.
     /// </summary>
     [Serializable]
-    public class PlayerProfileData
+    public class PlayerProfileData : ISchemaVersionedRecord
     {
         // v2: the Progression group (player XP) was removed. Profiles saved at v1 still carry a
         // "Progression" key; it is ignored on load, which is the intended no-op migration.
         public const int CurrentSchemaVersion = 2;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         public ProfileIdentity Identity = new();
         public ProfileEconomy Economy = new();
@@ -47,8 +50,8 @@ namespace CosmicShore.UI
         public int AvatarId;
 
         /// <summary>
-        /// The pilot the player picked as their favourite (Docs/MENU_REDESIGN_B.md §56): the SO_Captain asset's
-        /// name, which stays fixed while its display name may be re-authored. Empty: none picked.
+        /// The pilot the player picked as their favourite (Docs/MENU_REDESIGN_B.md §56): a person in their crew, by
+        /// <c>PilotRecord.Id</c>. Before 2026-11-29 this held an SO_Captain asset name, which now names nobody. Empty: none picked.
         /// </summary>
         public string FavouritePilot = "";
     }
@@ -105,6 +108,26 @@ namespace CosmicShore.UI
         /// the OmniCrystal balance because they are the same kind of money and ride the same save.
         /// </summary>
         public List<ElementalCrystalBalance> ElementalCrystals = new();
+
+        /// <summary>
+        /// The starting grant (Shombith 2026-11-13: "the first should be 0 but for now lets give everyone 10 of each by
+        /// default"): every element (Charge 1 .. Time 4) with no entry yet gets one holding <paramref name="amount"/>,
+        /// counted as earned. An element that has an entry is left alone, even at 0 held, so spending never refills
+        /// it and the grant is given once per element per account. True when anything was added.
+        /// </summary>
+        public bool GrantStartingElementalCrystals(int amount)
+        {
+            if (amount <= 0) return false;
+            ElementalCrystals ??= new List<ElementalCrystalBalance>();
+            bool added = false;
+            for (int element = 1; element <= 4; element++)
+            {
+                if (ElementalCrystals.Exists(b => b != null && b.Element == element)) continue;
+                ElementalCrystals.Add(new ElementalCrystalBalance { Element = element, Held = amount, Earned = amount });
+                added = true;
+            }
+            return added;
+        }
     }
 
     /// <summary>One element's crystals. Element is the enum's stored value (Charge 1 .. Time 4).</summary>

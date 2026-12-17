@@ -34,9 +34,12 @@ namespace CosmicShore.Core
     /// </code>
     /// </summary>
     [Serializable]
-    public class WeeklyChallengeCloudData
+    public class WeeklyChallengeCloudData : ISchemaVersionedRecord
     {
-        public int SchemaVersion = 4;
+        public const int CurrentSchemaVersion = 4;
+        public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         /// <summary>UTC "yyyy-MM-dd" the rest of this record belongs to.</summary>
         public string ChallengeWeek = "";

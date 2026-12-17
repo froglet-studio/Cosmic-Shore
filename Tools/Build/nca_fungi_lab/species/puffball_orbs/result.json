@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "puffball_orbs",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.472,
+  "grown_iou": 0.372,
+  "stability_iou": 0.361,
+  "stability_drift": 0.004765,
+  "regen_iou": 0.418,
+  "wall_secs": 552
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.02608,
+   "iou": 0.0,
+   "secs": 2
+  },
+  {
+   "it": 50,
+   "loss": 0.02052,
+   "iou": 0.154,
+   "secs": 80
+  },
+  {
+   "it": 100,
+   "loss": 0.07921,
+   "iou": 0.211,
+   "secs": 202
+  },
+  {
+   "it": 150,
+   "loss": 0.01279,
+   "iou": 0.417,
+   "secs": 332
+  },
+  {
+   "it": 200,
+   "loss": 0.00929,
+   "iou": 0.472,
+   "secs": 439
+  },
+  {
+   "it": 250,
+   "loss": 0.00824,
+   "iou": 0.413,
+   "secs": 494
+  },
+  {
+   "it": 299,
+   "loss": 0.00784,
+   "iou": 0.459,
+   "secs": 549
+  }
+ ]
+}

@@ -189,10 +189,25 @@ namespace CosmicShore.Gameplay
         {
             if (members == null || members.Count == 0 || TrailList.Count == 0) return 0;
 
+            // Start at the lowest member's index: every survivor in front of it keeps its slot, so the
+            // pass (a HashSet lookup per prism, a dictionary write per moved survivor) only walks the
+            // tail that actually shifts (perf hunt 2026-12-01: the recycler runs this most frames while
+            // a wake is dying, and its trails run to tens of thousands of prisms). A member that is not
+            // in this trail is skipped exactly as the full scan skipped it.
+            int first = int.MaxValue;
+            foreach (var member in members)
+            {
+                if (!member || !trailBlockIndices.TryGetValue(member, out int at) || at >= first) continue;
+                // The map is the list's mirror; if it ever disagrees, fall back to the full scan.
+                first = (uint)at < (uint)TrailList.Count && ReferenceEquals(TrailList[at], member) ? at : 0;
+                if (first == 0) break;
+            }
+            if (first == int.MaxValue) return 0;
+
             _removedIndices.Clear();
-            int write = 0;
+            int write = first;
             int count = TrailList.Count;
-            for (int read = 0; read < count; read++)
+            for (int read = first; read < count; read++)
             {
                 var block = TrailList[read];
                 if (block && members.Contains(block))

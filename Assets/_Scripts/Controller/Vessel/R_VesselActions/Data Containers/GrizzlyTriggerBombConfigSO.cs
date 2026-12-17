@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using FMODUnity;
 using UnityEngine;
@@ -59,6 +60,18 @@ namespace CosmicShore.Gameplay
         [SerializeField, Tooltip("Degrees each trigger's bomb is yawed off the muzzle (LT left, RT right) so the two bombs read as two.")]
         float sideYawDegrees = 3f;
 
+        [Header("Elements")]
+        [SerializeField, Tooltip("SPACE (the Trigger Bombs card): the throw's reach. Multiplies the muzzle speed, so a bomb gets " +
+                                 "further out in the same pull-release-pull: x1 at rest (180 u/s) to x1.35 at Space 10 (243 u/s, " +
+                                 "still under the 250 u/s the design owner called too fast on 2026-10-16). Moved here from the " +
+                                 "retired charged cannon (2026-12-11, canon finding empty-scalings).")]
+        ElementalFloat throwReach = ElementalFloat.Multiplier(1f, 1.35f, Element.Space, 1f);
+        [SerializeField, Tooltip("CHARGE (the Dig In card): a bomb fired while DUG IN blasts wider - blast scale, and with it the " +
+                                 "rival harm, the prisms caught and the self-launch, x1 at rest to x1.5 at Charge 10. Read at the " +
+                                 "fire, off the replicated stance (IsTranslationRestricted), so every peer sizes the same blast. " +
+                                 "Dig in and bombard (2026-12-11, canon finding tempo-leaks).")]
+        ElementalFloat dugInBlast = ElementalFloat.Multiplier(1f, 1.5f, Element.Charge, 1f);
+
         [Header("Blast")]
         [SerializeField, Tooltip("Explosion prefab(s) spawned at detonation. Spawned with AffectSelfOverride OFF: the pilot's own domain is spared (own trail shields, teammates untouched); enemy mass and pilots are hit and knocked back. The pilot's own launch is applied by the executor (Self Launch below).")]
         AOEExplosion[] aoePrefabs;
@@ -93,6 +106,12 @@ namespace CosmicShore.Gameplay
         float aiDetonateBehindDistance = 14f;
         [SerializeField, Tooltip("Seconds between autopilot bombs, so the two triggers alternate rather than fire together.")]
         float aiFireIntervalSeconds = 0.6f;
+        [SerializeField, Tooltip("An autopilot AIMS its launch: it detonates a frozen bomb once the line from the bomb through the hull points within this many degrees of what it is after (AIPilot.ObjectivePosition, the next ring in a race) - the launch is a straight throw away from the bomb that the hull cannot steer, so an unaimed one throws it off line. If the hull is about to leave the blast first, it detonates anyway. 180 = the old drive (fly Ai Detonate Behind Distance past the bomb, then blow it).")]
+        [Range(0f, 180f)] float aiLaunchAimDegrees = 180f;
+        [SerializeField, Tooltip("An aimed launch waits until the hull is at least this far from its bomb, world units, so 'away from the bomb' is a real direction.")]
+        float aiLaunchMinSeparation = 6f;
+        [SerializeField, Tooltip("An autopilot fires a bomb only while what it is after (AIPilot.ObjectivePosition) is at least this far away, world units, so a throw that cannot be steered does not carry it far past a near ring. 0 = no limit.")]
+        float aiLaunchMinRange = 0f;
 
         [Header("Audio")]
         [SerializeField, Tooltip("FMOD event played when a bomb is fired. Leave empty for silence.")]
@@ -108,6 +127,16 @@ namespace CosmicShore.Gameplay
         public float MinAmmoCost => minAmmoCost;
         public float MaxAmmoCost => maxAmmoCost;
         public float ProjectileSpeed => projectileSpeed;
+        public ElementalFloat ThrowReach => throwReach;
+        public ElementalFloat DugInBlast => dugInBlast;
+
+        /// <summary>Space: the muzzle speed for <paramref name="status"/>'s pilot (the owner's level on every peer).</summary>
+        public float ProjectileSpeedFor(IVesselStatus status) =>
+            projectileSpeed * Mathf.Max(1f, throwReach.EvaluateAsOwner(status));
+
+        /// <summary>Charge: the blast multiplier for a bomb fired by <paramref name="status"/> - the dial while dug in, else 1.</summary>
+        public float DugInBlastFor(IVesselStatus status) =>
+            status != null && status.IsTranslationRestricted ? Mathf.Max(1f, dugInBlast.EvaluateAsOwner(status)) : 1f;
         public float SideYawDegrees => sideYawDegrees;
         public AOEExplosion[] AoePrefabs => aoePrefabs;
         public float MinBlastScale => minBlastScale;
@@ -122,6 +151,9 @@ namespace CosmicShore.Gameplay
         public Color FallbackDangerColor => ColorTrace.Retrace(ColorTrace.World, fallbackDangerColor);
         public float SideHueShift => sideHueShift;
         public float AiFireIntervalSeconds => aiFireIntervalSeconds;
+        public float AiLaunchAimDegrees => aiLaunchAimDegrees;
+        public float AiLaunchMinSeparation => aiLaunchMinSeparation;
+        public float AiLaunchMinRange => aiLaunchMinRange;
         public EventReference FireEvent => fireEvent;
         public EventReference DetonateEvent => detonateEvent;
 

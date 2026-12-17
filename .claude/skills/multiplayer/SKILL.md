@@ -29,11 +29,11 @@ leaves exactly what to test and the result to expect. Unity keeps shipping on NG
 - **Do not change Unity versions or packages.** A new dependency in Amoebius (for example Steamworks.NET) is flagged to
   the owner first.
 - **Never accept consent or a privacy prompt on the owner's or a player's behalf** (harnesses press "No thanks").
-- **`/verify-unity` gates every Unity C# commit.** A cloud session has no editor: say so in the commit and add the
+- **The verify rule gates every Unity C# commit.** A cloud session has no editor: say so in the commit and add the
   change to `Docs/UNITY_VERIFICATION_CHECKLIST.md` with an MPPM repro. Never claim a verification that did not run.
   *Dated note: CLAUDE.md (Shombith, 2026-10-29) spells the rule as `bash Tools/Build/unity_refcompile/run.sh` plus
   `bash .claude/skills/ship/gates.sh`; `bash Tools/Build/verify_unity.sh --project <worktree>` is the headless
-  real-editor compile and EditMode run; `/verify-unity` itself is not required until that skill merges.*
+  real-editor compile and EditMode run.*
 - **Amoebius (`Port/`) never changes the Unity project** (`Port/CLAUDE.md`). A commit is either Port-only or Unity-side,
   never both.
 - **Never copy code from Unity's Netcode, Unity Transport or Multiplayer Services packages.** They are under the Unity

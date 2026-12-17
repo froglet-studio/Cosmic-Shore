@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-07-ugsrequestpolicy-reads-a-lost-or-failed-160e1c",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T19:56:59+00:00",
+  "area": "UGS request layer and party services",
+  "summary": "UgsRequestPolicy reads a lost or failed lobby events subscription as Transient (retried); BenignLobbyLogFilter shows the Lobby SDK's own copies of those errors and its re-read of a gone lobby as one warning each; a party session create that Play stopped under is dropped (PartySessionCreateGuard); an invite with no party session yet warns and toasts (B61-B63)",
+  "why": "Ten open Bug Ledger issues of the party layer, 2-5 Dec",
+  "branch": "claude/angry-lehmann-80850d",
+  "commit": "278eda7ec",
+  "paths": [
+    "Assets/_Scripts/Controller/Party/HostConnectionService.cs",
+    "Assets/_Scripts/Utility/BenignLobbyLogFilter.cs",
+    "Assets/_Scripts/Utility/UgsRequestPolicy.cs"
+  ]
+}

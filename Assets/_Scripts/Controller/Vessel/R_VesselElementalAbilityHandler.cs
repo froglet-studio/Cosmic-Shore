@@ -136,6 +136,17 @@ namespace CosmicShore.Gameplay
             return _resources ? Mathf.Clamp(_resources.GetLevel(element), 0, 15) : 0;
         }
 
+        /// <summary>True on a machine that shows this hull but does not own it: its own copy of the element levels
+        /// drifts, so it must read what the owner published.</summary>
+        public bool IsRemoteCopy => _netActions && _netActions.IsSpawned && !_netActions.IsOwner;
+
+        /// <summary>The owner's published normalized level, for a remote copy (<see cref="IsRemoteCopy"/>): whole
+        /// petals above zero, the published base below it (<see cref="ElementHandover.RemoteLevel"/>).
+        /// Read through <see cref="ElementalFloat.EvaluateAsOwner"/>.</summary>
+        public float RemoteOwnerLevel(Element element) =>
+            ElementHandover.RemoteLevel(ReplicatedLevel(element),
+                _netActions ? ElementHandover.Get(_netActions.NetElementBase.Value, element) : 0f);
+
         // The level events only fire on a CHANGE, and a vessel's first levels are often seeded
         // before its NetworkObject spawns (arena StartingElements land in VesselController
         // .Initialize), when an owner-write is not yet possible. So the owner re-asserts every

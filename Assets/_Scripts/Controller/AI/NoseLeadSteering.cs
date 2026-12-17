@@ -28,7 +28,7 @@ namespace CosmicShore.Gameplay
             if (perp.sqrMagnitude < 1e-8f) return d;
             perp.Normalize();
             float error = Vector3.Angle(n, d);
-            float turn = Mathf.Min(gain * error, error + Mathf.Max(0f, maxExtraDegrees), MaxTurnDegrees) * Mathf.Deg2Rad;
+            float turn = CosmicShore.Utility.MathfNoAlloc.Min(gain * error, error + Mathf.Max(0f, maxExtraDegrees), MaxTurnDegrees) * Mathf.Deg2Rad;
             return n * Mathf.Cos(turn) + perp * Mathf.Sin(turn);
         }
 
