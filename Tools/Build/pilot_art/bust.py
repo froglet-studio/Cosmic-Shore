@@ -83,6 +83,7 @@ FACE = {
     "Tapir": "a Malayan tapir's long face, a short drooping prehensile trunk, a black head with white-rimmed ears",
     "Jellyfish": "a translucent jellyfish bell for a head, softly glowing lilac and pale blue, with fine frilled oral arms hanging at the jaw",
     "Badger": "a European badger's wedge-shaped face, a bold white head with two black stripes running over the eyes, a black nose",
+    "Raccoon": "a raccoon's pointed grey face, a bold black mask across the eyes edged in white, white brows and muzzle, a black nose",
     "Chameleon": "a veiled chameleon's narrow wedge-shaped face, a wide thin-lipped mouth, a tall bony casque rising from the back of the skull, bright green granular skin with turquoise and yellow bands",
     "Owl": "a great horned owl's flat round facial disc of barred brown and cream feathers, a small hooked dark beak, a white throat bib",
     "Seahorse": "a seahorse's face, a long tubular snout, a bony ridged brow, armoured coral-orange plates",
@@ -193,6 +194,7 @@ FACE_EARS = {
     "Tiger": "two rounded tiger ears, black on the backs with a white spot",
     "Cheetah": "two small rounded cheetah ears",
     "Badger": "two small round black badger ears tipped with white",
+    "Raccoon": "two rounded grey raccoon ears rimmed in white",
 }
 # A face with no ears says so, and stops saying so under a crown that brings ears (a fuzz of every pair composed a
 # mole's "no visible ears" beside a fennec's two enormous ones): the words face_of cuts from FACE[a] then.
@@ -399,6 +401,7 @@ LIMB = {
     "Otter": "a sea otter's small dark webbed paw with nimble fingers",
     "Opossum": "an opossum's pink hand with five slender bare fingers",
     "Badger": "a badger's broad dark forepaw, the palm toward the viewer, with five toes and one long pale digging claw on each toe",
+    "Raccoon": "a raccoon's small black hand with five long nimble fingers",
     "Mouse": "a mouse's small forepaw grown to the size of a person's hand, covered in short white fur to the "
              "fingertips and bare pink only at the pads, its four fingers and its thumb each ending in a small pale "
              "claw",

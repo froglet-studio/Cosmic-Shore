@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 158 - notes: what is new against the current UI, and what the build does</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 1920px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div style="position:absolute;left:64px;top:48px;right:64px"><div style="font-size:32px">Rev 158 - Temporary username sign-in, over the current UI</div><div style="margin-top:20px"><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">What this round is</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">The temporary username and password sign-in (built and merged, PR #2462) drawn over the boards the game's sign-in window and Account tab came from (Rev 9 and 9b). Nothing else on those screens changes.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">1 Chooser</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">One new row, Sign in with Username, after the three provider rows and before or. Steam, Google and Apple stay locked with their toast until they are switched on.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">2 Window and 3 Wrong</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">The username window opens over the dimmed chooser: Sign in, Create account, Cancel. Cancel returns to the chooser. A wrong password shows one line in Danger and the field outlined in Danger.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">4 Account</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">A Username row under the providers: Not saved to a username, and SAVE. Once saved it shows the username. Sign out now shows for a guest too, on desktop and in the editor.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">5 Save</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">Save this pilot to a username keeps this pilot's progress and adds a username and password to it. The rules line shows only here.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">6 Sign out</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">A guest is warned that it cannot come back. Signing out closes the game; the next pilot starts from a clean launch.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">Departs from the style guide</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">The username window and the confirm use the plain panel kit (no spinning border), so they read as a step inside the screen under them. Sign out is drawn in the Ruby tone: no way back.</div></div><div style="display:flex;gap:28px;padding:14px 0;border-bottom:1px solid #222645"><div class="lab" style="width:300px;flex:none;color:#99FF80">Waits on</div><div style="font-size:19px;line-height:1.5;color:#E6E9FF">Shombith's approval of the boards. The words are the config asset's (PasswordSignInConfig), so a wording change is an asset edit, not code.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

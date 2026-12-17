@@ -24,10 +24,13 @@ namespace CosmicShore.UI
         [SerializeField] private RectTransform title;
         [Tooltip("The hull. Faded out while the panel is open.")]
         [SerializeField] private CanvasGroup hull;
+        [Tooltip("The Diorama card's planes and act (Frogma Rev 132 M3): they part as the panel opens, and the hull acts " +
+                 "while the card is open. Empty on a card without one.")]
+        [SerializeField] private KitDioramaAct act;
 
         [Header("Motion")]
         [Tooltip("The open panel's height, in canvas units (the board's 112).")]
-        [SerializeField] private float openHeight = 112f;
+        [SerializeField] private float openHeight = 84f;
         [Tooltip("Seconds to open or close (the board's .2 s).")]
         [SerializeField, Min(0.01f)] private float duration = 0.2f;
 
@@ -45,6 +48,7 @@ namespace CosmicShore.UI
             _hover = _focus = false;
             _run = null;
             Apply(0f);
+            if (act) act.Play(false);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -83,6 +87,7 @@ namespace CosmicShore.UI
         {
             if (!isActiveAndEnabled) return;
             CaptureRest();
+            if (act) act.Play(IsOpen);
             _run ??= StartCoroutine(Run());
         }
 
@@ -107,6 +112,7 @@ namespace CosmicShore.UI
             if (panel) panel.sizeDelta = new Vector2(panel.sizeDelta.x, h);
             if (title && _restCaptured) title.anchoredPosition = _titleRest + new Vector2(0f, h);
             if (hull) hull.alpha = 1f - eased;
+            if (act) act.SetReveal(eased);
         }
     }
 }

@@ -203,7 +203,7 @@ throttle change, which is a flight-feel decision that belongs to whoever tuned i
 | Sanctioned suppression | `Assets/_Scripts/Controller/Managers/CameraManager.cs` — `BeginManualReplayCamera` / `RestoreGameplayCamera` |
 | Shared gate predicates | `Assets/_Scripts/Utility/SpeedTunnelLawSource.cs` (editor-only; the two gates live in assemblies that cannot see each other, so the rule is written once here) |
 | Asset gate (menu) | `Assets/_Scripts/Editor/SpeedTunnelLawValidator.cs` |
-| Asset gate (test) | `Assets/_Scripts/Tests/EditMode/SpeedTunnelLawTests.cs` |
+| Asset gate (test) | `Assets/_Scripts/Tests/Editor/SpeedTunnelLawTests.cs` |
 
 ## §5 In-editor verification
 

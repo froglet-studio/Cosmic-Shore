@@ -342,10 +342,12 @@ namespace CosmicShore.UI
             float total = sequence.Duration;
             float lowerFrom = shots.Count > 0 ? total - Mathf.Max(0f, shots[shots.Count - 1].Duration) : total;
             float t = 0f;
+            // Slowed when it is shorter than the library's minimum, so no intro flashes past.
+            float pace = 1f / IntroCameraLibrarySO.Stretch(total, introLibrary ? introLibrary.MinimumSeconds : 0f);
 
             while (t < total && !_skipped)
             {
-                t = Mathf.Min(total, t + ClockStep);
+                t = Mathf.Min(total, t + ClockStep * pace);
                 ApplyPose(PoseAt(shots, t, scene));
                 DrawOverlay(shots, words, t, BarsIn(t), lowerFrom);
                 yield return null;
@@ -390,8 +392,8 @@ namespace CosmicShore.UI
             _overlay.SetLetterbox(letterbox);
 
             float flash = 0f, start = 0f;
-            IntroCue? best0 = null, best1 = null, best2 = null;
-            float at0 = 0f, at1 = 0f, at2 = 0f;
+            IntroCue? best0 = null, best1 = null, best2 = null, best3 = null;
+            float at0 = 0f, at1 = 0f, at2 = 0f, at3 = 0f;
             for (int i = 0; i < shots.Count; i++)
             {
                 var shot = shots[i];
@@ -412,6 +414,7 @@ namespace CosmicShore.UI
                     {
                         case IntroCaptionSlot.Title: best0 = c; at0 = a; break;
                         case IntroCaptionSlot.Tagline: best1 = c; at1 = a; break;
+                        case IntroCaptionSlot.Callout: best3 = c; at3 = a; break;
                         default: best2 = c; at2 = a; break;
                     }
                 }
@@ -421,6 +424,7 @@ namespace CosmicShore.UI
             Caption(IntroCaptionSlot.Title, best0, at0, words, t);
             Caption(IntroCaptionSlot.Tagline, best1, at1, words, t);
             Caption(IntroCaptionSlot.Objective, best2, at2, words, t);
+            Caption(IntroCaptionSlot.Callout, best3, at3, words, t);
 
             float lowerT = t - lowerFrom;
             float lowerAlpha = words != null && lowerT >= 0f ? Mathf.Min(1f, lowerT / 0.22f) : 0f;
@@ -429,14 +433,16 @@ namespace CosmicShore.UI
 
         private void Caption(IntroCaptionSlot slot, IntroCue? cue, float at, IntroModeWords words, float t)
         {
-            if (cue == null || words == null)
+            // A callout carries its own line; the other slots show the mode's words.
+            bool own = slot == IntroCaptionSlot.Callout;
+            if (cue == null || (!own && words == null))
             {
                 _overlay.SetCaption(slot, null, 0f, 1f);
                 return;
             }
             float lt = t - at;
             float alpha = Mathf.Clamp01(Mathf.Min(lt / 0.22f, (cue.Value.Duration - lt) / 0.25f));
-            _overlay.SetCaption(slot, words.For(slot), alpha, lt / 0.4f);
+            _overlay.SetCaption(slot, own ? cue.Value.Text : words.For(slot), alpha, lt / 0.4f);
         }
 
         private void GenerateOrbitPath(Vector3 center, out Vector3[] positions, out Quaternion[] rotations)

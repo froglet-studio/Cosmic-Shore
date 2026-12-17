@@ -72,8 +72,6 @@ namespace CosmicShore.UI
 
         public override Texture mainTexture => _tex ? _tex : s_WhiteTexture;
 
-        /// <summary>Follow <paramref name="map"/>'s view; <paramref name="caption"/> is the authored line under the strip
-        /// (empty shows nothing), <paramref name="labelTemplate"/> the text it copies its look from.</summary>
         /// <summary>No caption line (the Voyages table, Frogma Rev 111 Full: its front face is the side view alone).</summary>
         public bool Uncaptioned
         {
@@ -88,6 +86,8 @@ namespace CosmicShore.UI
 
         bool _uncaptioned;
 
+        /// <summary>Follow <paramref name="map"/>'s view; <paramref name="caption"/> is the authored line under the strip
+        /// (empty shows nothing), <paramref name="labelTemplate"/> the text it copies its look from.</summary>
         public void Follow(VoyageMapGraphic map, string caption, TMP_Text labelTemplate)
         {
             if (_map != map)

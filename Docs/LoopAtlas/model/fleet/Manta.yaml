@@ -7,7 +7,7 @@ verbs:
     does: Hard, flat turns on the turn pair, one side per direction. Your trail is a plain trail; Time makes the Manta faster,
       cruising and soaring.
     trigger: Hold, one side per direction
-    scales: More Time raises your cruise speed and your soaring speed.
+    scales: More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md
     arch: hold
     t: [2, 12]
@@ -16,7 +16,7 @@ verbs:
     does: Graze a rival vessel or creature to plant a bomb without them knowing; each costs the energy your skimming gathers.
       Every bomb shares one fuse and a new plant resets it, so they all go off together, and none can be scraped off.
     trigger: Passive - skim to arm, graze to plant
-    scales: 'More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.'
+    scales: More Charge makes every bomb bloom bigger, so one sting catches more of a pack.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md
     arch: passive
     t: [2, 15]

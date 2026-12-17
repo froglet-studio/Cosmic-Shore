@@ -11,6 +11,31 @@ namespace CosmicShore.ScriptableObjects
         public List<AIProfile> AiProfiles => aiProfiles;
 
         /// <summary>
+        /// The pilot of AI seat <paramref name="ordinal"/>: the same one for the same seat on every machine, so the
+        /// pilot the configure panel shows on an AI's pedestal (ConfigureSeatLineup) is the pilot the match seats
+        /// (ServerPlayerVesselInitializerWithAI). Null when the list is empty.
+        /// </summary>
+        public AIProfile? ForSeat(int ordinal)
+        {
+            if (aiProfiles == null || aiProfiles.Count == 0) return null;
+            int n = aiProfiles.Count;
+            return aiProfiles[((ordinal % n) + n) % n];
+        }
+
+        /// <summary>The pilots of AI seats 0 to <paramref name="count"/> - 1, by <see cref="ForSeat"/>.</summary>
+        public List<AIProfile> ForSeats(int count)
+        {
+            var result = new List<AIProfile>(Math.Max(0, count));
+            for (int i = 0; i < count; i++)
+            {
+                var profile = ForSeat(i);
+                if (profile == null) break;
+                result.Add(profile.Value);
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Pick <paramref name="count"/> unique random profiles.
         /// If the list has fewer entries than requested, profiles may repeat.
         /// </summary>

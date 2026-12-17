@@ -1,0 +1,68 @@
+{
+  "name": "Flashburst Sardine",
+  "n": 200,
+  "genome": {
+    "r_sep": 0.9761080054198028,
+    "r_ali": 4.0158270851160065,
+    "r_coh": 7.279655164346351,
+    "w_sep": 3.446247117831697,
+    "w_ali": 2.952496355456241,
+    "w_coh": 1.8372678893263317,
+    "v_min": 0.25121939635401747,
+    "v_max": 3.3806429478092856,
+    "turn": 1.0,
+    "blind": 0.23815950006961129,
+    "level": 0.7414514482496198,
+    "mill": -0.011465830533893495,
+    "pulse_amp": 0.04404950619871566,
+    "pulse_hz": 0.02579369614327877,
+    "pulse_sync": 0.019081819554535792,
+    "noise": 0.18389209241256313,
+    "home": 0.6,
+    "leader_frac": 0.03090183077598493,
+    "leader_w": 0.0,
+    "pred_w": 5.840792149963521,
+    "pred_r": 9.078791701021196,
+    "split": 0.07006511053911503,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "polar": 0.6,
+    "groups": 1,
+    "speed_cv": 0.35,
+    "nnd": 1.0,
+    "flatness": 0.7
+  },
+  "achieved": {
+    "polar": 0.7763063137509879,
+    "mill": 0.013660608675650117,
+    "nnd": 0.8782673501293223,
+    "extent": 1.9410027924912947,
+    "flatness": 0.4446997870177491,
+    "speed_cv": 0.32402688511780803,
+    "groups": 1.0
+  },
+  "score": -0.570868029325322,
+  "style": {
+    "bg": [
+      4,
+      12,
+      28
+    ],
+    "body": [
+      190,
+      215,
+      255
+    ],
+    "accent": [
+      255,
+      255,
+      255
+    ],
+    "glyph": "fish",
+    "scale": 0.7,
+    "view": 1.4,
+    "orbit": 0.0
+  },
+  "notes": "Tight silver ball that bursts outward in a flash-expansion when a hunter (or the player's ship) dives in, then snaps back together; the burst briefly blinds sensors."
+}

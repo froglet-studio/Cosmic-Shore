@@ -22,9 +22,11 @@ namespace CosmicShore.UI
     /// groups: Yours from the start, Color Blind supported (Free) and Premium, with All / Color Blind supported / Premium
     /// filters. Over the cell on the left: the set's kind, name, line and four rim-over-face pigments, and APPLY (or
     /// UNLOCK with its crystal price for a Premium set not owned yet, or Equipped). Along the foot four tiles show what
-    /// the set repaints - prisms in three shields, vessels and their prism trails, the Codex's own crystal renders, menus -
-    /// painted from the set itself. Behind it all, the board's world - prisms in depth, three vessels laying prism trails,
-    /// the domains' glow on the sea - drawn in the UI and painted from the set shown (§189), over the dimmed real cell.</para>
+    /// the set repaints: the game's own prisms (plain, shielded, super-shielded, danger), its vessels laying prism trails
+    /// and the Ark with its prism hull, rendered in 3D by <see cref="ColorSetPreviewStage"/> in the real domain materials
+    /// the preview repaints (Shombith, 2026-11-29: "not 2D icons"), and menus in the set's UI theme. Behind it all the
+    /// same stage renders the world - the Ark, three vessels laying trails, prisms of every kind in depth - over the
+    /// domains' glow on the sea and the dimmed real cell.</para>
     ///
     /// <para>APPLY raises the cell-change veil and wears the set (<see cref="ThemeManager.ApplyColorSet"/>); UNLOCK
     /// spends the crystals (<see cref="PlayerDataService.TryUnlockColorSet"/>). Leaving the tab or the Profile without
@@ -103,33 +105,15 @@ namespace CosmicShore.UI
         [Tooltip("Shown after UNLOCK when the crystals are short, until another set is picked.")]
         [SerializeField] private GameObject shortMark;
 
-        [Header("The world (the preview behind the page)")]
-        [Tooltip("The board's world, drawn in the UI and painted from the set shown: a prism per entry, its face, rim " +
-                 "and lit facet (Rev 112 D, section 189).")]
-        [SerializeField] private Image[] worldFaces = Array.Empty<Image>();
-        [SerializeField] private Image[] worldRims = Array.Empty<Image>();
-        [SerializeField] private Image[] worldLits = Array.Empty<Image>();
-        [Tooltip("Per world prism: x its domain (Jade 0, Ruby 1, Gold 2, Blue 3), y its tier (0 plain, 1 shielded, " +
-                 "2 super-shielded), z its alpha (far prisms are fainter).")]
-        [SerializeField] private Vector3[] worldPrisms = Array.Empty<Vector3>();
-        [Tooltip("The vessels flying through the world, each tinted with its domain's vessel colour.")]
-        [SerializeField] private Image[] worldVessels = Array.Empty<Image>();
-        [SerializeField] private int[] worldVesselDomains = Array.Empty<int>();
+        [Header("The world (the preview behind the page) and the tiles")]
+        [Tooltip("Renders the world behind the page and the Prisms, Vessels and Ark tiles with the game's own prisms, " +
+                 "hulls and Ark in the domain materials the preview repaints.")]
+        [SerializeField] private ColorSetPreviewStage previewStage;
         [Tooltip("Jade, Ruby, Gold, Blue: the soft glow each domain's rim casts on the sea.")]
         [SerializeField] private Image[] worldWashes = Array.Empty<Image>();
         [Range(0f, 1f)] [SerializeField] private float washAlpha = 0.18f;
 
         [Header("What the set repaints")]
-        [Tooltip("Prisms: Jade, Ruby, Gold, Blue x plain, shielded, super-shielded (domain * 3 + tier).")]
-        [SerializeField] private Image[] prismFaces = Array.Empty<Image>();
-        [SerializeField] private Image[] prismRims = Array.Empty<Image>();
-        [SerializeField] private Image[] prismLits = Array.Empty<Image>();
-        [Tooltip("Vessels and trails: one vessel icon per domain, tinted with the domain's vessel colour.")]
-        [SerializeField] private Image[] vesselIcons = Array.Empty<Image>();
-        [Tooltip("Each vessel's trail of prisms (domain * Trail Length + k).")]
-        [SerializeField] private Image[] trailFaces = Array.Empty<Image>();
-        [SerializeField] private Image[] trailRims = Array.Empty<Image>();
-        [Min(1)] [SerializeField] private int trailLength = 5;
         [Tooltip("Menus: a panel, its line, a picked card, a call to action and a purchase, in the set's UI theme.")]
         [SerializeField] private Image menuPanel;
         [SerializeField] private Image menuLine;
@@ -146,7 +130,6 @@ namespace CosmicShore.UI
         [SerializeField] private string countTemplate = "{count}";
 
         static readonly Domains[] DomainOrder = { Domains.Jade, Domains.Ruby, Domains.Gold, Domains.Blue };
-        static readonly PrismKind[] Tiers = { PrismKind.Plain, PrismKind.Shielded, PrismKind.SuperShielded };
 
         readonly List<ColorSetRowView> _rows = new();
         ColorSetCatalogSO _builtFor;
@@ -361,6 +344,7 @@ namespace CosmicShore.UI
             }
             foreach (var g in hideWhileShowing)
                 if (g) g.enabled = !colourSets;
+            if (previewStage) previewStage.Showing = colourSets;
             if (recordTab) recordTab.IsSelected = !colourSets;
             if (colourSetsTab) colourSetsTab.IsSelected = colourSets;
         }
@@ -478,31 +462,12 @@ namespace CosmicShore.UI
             if (filter < filterCounts.Length && filterCounts[filter]) filterCounts[filter].text = Count(n);
         }
 
-        // The four tiles: everything here is painted from the set shown, so they change as the list is browsed.
+        // What the set repaints. The 3D pictures wear the very materials the preview repaints, so they only need drawing
+        // again (and the Ark's trim, the one colour set through a block); the glow and the menus are painted here.
         void PaintRepaints(SO_ColorSet set)
         {
             if (!set) return;
-            for (int d = 0; d < DomainOrder.Length; d++)
-            {
-                for (int t = 0; t < Tiers.Length; t++)
-                    if (set.TryGetPrismKindColors(DomainOrder[d], Tiers[t], out var rim, out var face))
-                    {
-                        int i = d * Tiers.Length + t;
-                        Paint(prismFaces, i, Display(face));
-                        Paint(prismRims, i, Display(rim));
-                        Paint(prismLits, i, Lit(face, rim));
-                    }
-                if (set.TryGetColorSetByDomain(DomainOrder[d], out var domain))
-                    Paint(vesselIcons, d, Display(domain.ShipColor2));
-                if (set.TryGetPrismKindColors(DomainOrder[d], PrismKind.Plain, out var trailRim, out var trailFace))
-                    for (int k = 0; k < trailLength; k++)
-                    {
-                        // Oldest faintest, as a trail fades behind its vessel.
-                        float a = Mathf.Lerp(0.35f, 1f, trailLength > 1 ? k / (float)(trailLength - 1) : 1f);
-                        Paint(trailFaces, d * trailLength + k, WithAlpha(Display(trailFace), a));
-                        Paint(trailRims, d * trailLength + k, WithAlpha(Display(trailRim), a));
-                    }
-            }
+            if (previewStage) previewStage.Refresh();
             PaintWorld(set);
             var ui = ColorSetUITheme.Build(theme, set);
             if (menuPanel) menuPanel.color = ui[UIColorToken.SurfaceVeryDark];
@@ -512,26 +477,9 @@ namespace CosmicShore.UI
             if (menuPurchase) menuPurchase.color = ui[UIColorToken.Purchase];
         }
 
-        // The world behind the page: every prism, vessel and wash in the set's colours.
+        // The world behind the page: each domain's glow on the sea (its prisms and vessels are the stage's).
         void PaintWorld(SO_ColorSet set)
         {
-            int n = Mathf.Min(worldPrisms.Length, Mathf.Min(worldFaces.Length, Mathf.Min(worldRims.Length, worldLits.Length)));
-            for (int i = 0; i < n; i++)
-            {
-                var p = worldPrisms[i];
-                int d = Mathf.Clamp((int)p.x, 0, DomainOrder.Length - 1);
-                int t = Mathf.Clamp((int)p.y, 0, Tiers.Length - 1);
-                if (!set.TryGetPrismKindColors(DomainOrder[d], Tiers[t], out var rim, out var face)) continue;
-                Paint(worldFaces, i, WithAlpha(Display(face), p.z));
-                Paint(worldRims, i, WithAlpha(Display(rim), p.z));
-                Paint(worldLits, i, WithAlpha(Lit(face, rim), p.z));
-            }
-            for (int i = 0; i < worldVessels.Length && i < worldVesselDomains.Length; i++)
-            {
-                int d = Mathf.Clamp(worldVesselDomains[i], 0, DomainOrder.Length - 1);
-                if (set.TryGetColorSetByDomain(DomainOrder[d], out var domain))
-                    Paint(worldVessels, i, Display(domain.ShipColor2));
-            }
             for (int d = 0; d < DomainOrder.Length; d++)
                 if (set.TryGetPrismKindColors(DomainOrder[d], PrismKind.Plain, out var rim, out _))
                     Paint(worldWashes, d, WithAlpha(Display(rim), washAlpha));

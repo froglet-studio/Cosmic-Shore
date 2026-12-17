@@ -273,7 +273,7 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// Spawns the charged-shot AOE at a shell's death point — the natural-impact
         /// twin of the detonator's manual freeze→release path. Same charge-driven
-        /// scale lerp, same Space scaling, and AffectSelfOverride is true for the
+        /// scale lerp, and AffectSelfOverride is true for the
         /// same reason: the shooter riding its own blast is the class identity.
         /// </summary>
         void SpawnBlast(Vector3 pos, Quaternion rot, float charge01, Reflex.Core.Container di)
@@ -281,10 +281,8 @@ namespace CosmicShore.Gameplay
             var so = _lastSo;
             if (so == null || so.AoePrefabs == null || _status == null) return;
 
-            float spaceMul = ElementalScaling.Multiplier(
-                _status, Element.Space, so.SpaceScaleAtFull, so.SpaceScaleMinMul);
-            float targetScale = Mathf.Lerp(
-                so.MinExplosionScale * spaceMul, so.MaxExplosionScale * spaceMul, charge01);
+            // No element scales the retired cannon's blast: Space moved to the trigger bombs' throw (2026-12-11).
+            float targetScale = Mathf.Lerp(so.MinExplosionScale, so.MaxExplosionScale, charge01);
 
             foreach (var prefab in so.AoePrefabs)
             {
@@ -321,17 +319,14 @@ namespace CosmicShore.Gameplay
 
             if (detonate && so != null && so.Detonator != null)
             {
-                float spaceMul = ElementalScaling.Multiplier(
-                    _status, Element.Space, so.SpaceScaleAtFull, so.SpaceScaleMinMul);
-
                 so.Detonator.Detonate(new ProjectileDetonatorSO.Request
                 {
                     Projectile          = shot,
                     Position            = shot.transform.position,
                     Rotation            = shot.transform.rotation,
                     FaceExitVelocity    = false,
-                    MinScale            = so.MinExplosionScale * spaceMul,
-                    MaxScale            = so.MaxExplosionScale * spaceMul,
+                    MinScale            = so.MinExplosionScale,
+                    MaxScale            = so.MaxExplosionScale,
                     ExplodeDelaySeconds = so.ExplodeDelaySeconds,
                     ReturnDelay         = so.ReturnDelaySeconds,
                     StopAtImpact        = true,

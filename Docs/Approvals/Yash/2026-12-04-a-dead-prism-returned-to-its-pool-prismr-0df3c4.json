@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-04-a-dead-prism-returned-to-its-pool-prismr-0df3c4",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-04T23:25:03+00:00",
+  "area": "Prism pool reuse (PrismRecycler, Prism.Initialize)",
+  "summary": "A dead prism returned to its pool (PrismRecycler) now re-arms its scale animator and resets IsCreationComplete in Prism.OnDisable, so the next spawner's pre-Initialize TargetScale is taken; it used to come back at the size it died at (a Dolphin flying straight laid 55 u drift bars). Prism.Initialize now stamps prismProperties.TimeCreated every life (was Awake only), so the self-trail grace and the per-life ledgers see a reused prism as new; the stale stamp made the Dolphin ram its own fresh prisms.",
+  "branch": "claude/fervent-pascal-o28ftt",
+  "commit": "1580e3657"
+}

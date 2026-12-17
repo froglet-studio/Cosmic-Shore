@@ -34,6 +34,16 @@ namespace CosmicShore.Gameplay
             hasNucleus && insideNucleus && claimed && claimant == arkDomain;
 
         /// <summary>
+        /// The Frenzy rule over every healing path (Garrett, 2026-12-01: "during a frenzy, NO ark can heal from the
+        /// nucleus, even when the cell is under their domain's control"): an Ark in a cell that is in
+        /// <see cref="CellPhase.Frenzy"/> never regrows, whatever a run's own reading (<paramref name="runOverride"/>,
+        /// <c>Ark.RegrowOverride</c>) or the fleet rule (<paramref name="fleetRule"/>, <see cref="MayRegrowIn"/>) says.
+        /// Outside a Frenzy the run's reading wins when it has one, else the fleet rule.
+        /// </summary>
+        public static bool MayHeal(CellPhase cellPhase, bool? runOverride, bool fleetRule) =>
+            cellPhase != CellPhase.Frenzy && (runOverride ?? fleetRule);
+
+        /// <summary>
         /// The empty slot nearest <paramref name="reactor"/> (the regrowth spreads out from the reactor well), or -1 when
         /// none is empty. <paramref name="positions"/> and <paramref name="empty"/> are parallel, in one space.
         /// </summary>

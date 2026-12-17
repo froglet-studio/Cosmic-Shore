@@ -76,7 +76,13 @@ namespace CosmicShore.UI
                 var font = roles.FontFor(spec.face);
                 if (font && t.font != font) t.font = font;
             }
-            t.fontSize = spec.size;
+            // Not while auto-size is on and staying on. TMP keeps the size it shrank to in fontSize, and its layout
+            // starts from the base size clamped to min and max, so a write here changes nothing it draws; but the
+            // setter sees a different number and marks the label changed, and a shrunk label is then laid out again
+            // from the top (about ten passes). Every theme repaint of a canvas calls Apply on all its labels, so the
+            // menu rebuilt some 550 labels twice in its first frames, 0.8-0.9 s each (built player, 2026-12-01).
+            if (!t.enableAutoSizing || !shrinkToFit)
+                t.fontSize = spec.size;
             // Auto-size starts at its maximum and only searches smaller sizes when the text overflows, so a label
             // that fits costs one layout pass and looks the same as a fixed size.
             t.enableAutoSizing = shrinkToFit;

@@ -1,0 +1,18 @@
+{
+  "id": "H-20261202-jewelwasp-4b79fd",
+  "kind": "open",
+  "lane": "jewelwasp",
+  "laneName": "Jewel Wasp",
+  "laneKind": "vessel",
+  "by": "Garrett",
+  "on": "2026-12-02T23:21:15+00:00",
+  "branch": "cece/affectionate-ritchie-sekkmk",
+  "pr": 2538,
+  "note": "Merged in #2538 (bleeding-edge): the Jewel Wasp's wings are dark with a team-coloured leading-edge line and one band; its flares now light its engine and its stripes by material, the nested glow included. Untested in Unity: the checklist section 'Vessel domain colour: racing stripes, not paint jobs' lists the flight steps. Gate: Tools/Build/vessel_model/domain_share.py --check.",
+  "signals": {
+    "laneKind": "vessel",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

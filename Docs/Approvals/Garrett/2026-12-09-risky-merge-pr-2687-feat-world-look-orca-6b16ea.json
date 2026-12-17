@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-09-risky-merge-pr-2687-feat-world-look-orca-6b16ea",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-09T11:12:37+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2687 (feat(world-look): Orca missile and Grizzly bomb R3 - casing shell, braided comet, missile burst) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset",
+  "branch": "claude/project-thread-v6zfuy",
+  "pr": 2687,
+  "commit": "a25cfb4a5",
+  "paths": [
+    ".claude/skills/world-look/SKILL.md",
+    ".claude/skills/world-look/references/LESSONS.md",
+    ".claude/skills/world-look/references/VOCABULARY.md",
+    "Assets/_Models/LookKit/GrizzlyBombShellTriangle.asset",
+    "Assets/_Models/LookKit/GrizzlyBombShellTriangle.asset.meta",
+    "Assets/_Models/LookKit/OrcaMissileBurstPentagon.asset",
+    "Assets/_Models/LookKit/OrcaMissileBurstPentagon.asset.meta",
+    "Assets/_Models/LookKit/OrcaMissileBurstSquare.asset",
+    "Assets/_Models/LookKit/OrcaMissileBurstSquare.asset.meta",
+    "Assets/_Models/LookKit/OrcaMissileBurstTriangle.asset",
+    "Assets/_Models/LookKit/OrcaMissileBurstTriangle.asset.meta",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstCharge.prefab",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstCharge.prefab.meta",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstMass.prefab",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstMass.prefab.meta",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstSpace.prefab",
+    "Assets/_Prefabs/LookKit/OrcaMissileBurstSpace.prefab.meta",
+    "Assets/_Prefabs/Projectile/GrizzlyBomb.prefab",
+    "Assets/_SO_Assets/LookKit/OrcaMissileBurst.asset",
+    "Assets/_SO_Assets/LookKit/OrcaMissileBurst.asset.meta",
+    "Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset",
+    "Assets/_Scripts/Controller/Projectiles/GrizzlyBombVisual.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrewConfigSO.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaCrewView.cs",
+    "Assets/_Scripts/Controller/Vessel/Crew/OrcaMissileVisual.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md",
+    "Assets/_Scripts/Tests/Editor/WorldLookR3Tests.cs",
+    "Assets/_Scripts/Tests/Editor/WorldLookR3Tests.cs.meta",
+    "Assets/_Scripts/Utility/Effects/FacetedWake.cs"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_SO_Assets/VesselActions/OrcaCrew/OrcaCrewConfig.asset"
+    }
+  ]
+}

@@ -54,19 +54,24 @@ public static class Runner
 
     static void MeasureBarriers(Vector3[] pads)
     {
+        for (int rung = 2; rung <= 4; rung++) MeasureBarriers(pads, rung);
+    }
+
+    static void MeasureBarriers(Vector3[] pads, int rung)
+    {
         int courses = 0, minPrisms = int.MaxValue, maxPrisms = 0, fewest = int.MaxValue, most = 0;
         long prisms = 0;
         var kinds = new int[BreakwaterBarriers.KindCount];
         for (int seed = 1; seed <= 100; seed++)
         {
-            var settings = BreakwaterCourseSettings.ForIntensity(4);
+            var settings = BreakwaterCourseSettings.ForIntensity(rung);
             settings.StationCount = 15;
             var stations = BreakwaterCourse.Generate(seed, settings);
             if (stations == null || stations.Count < 15) continue;
             var course = stations.Select(s => new RaceGate(s.Position, s.Axis, s.PortRadius)).ToList();
             var lap = new List<RaceGate>();
             var parts = new List<BreakwaterBarrierPart>();
-            BreakwaterBarriers.Lay(course, 1, 4, pads, lap, parts);
+            BreakwaterBarriers.Lay(course, 1, rung, pads, lap, parts);
             courses++;
             prisms += parts.Count;
             minPrisms = Math.Min(minPrisms, parts.Count); maxPrisms = Math.Max(maxPrisms, parts.Count);
@@ -74,7 +79,7 @@ public static class Runner
             fewest = Math.Min(fewest, legs.Count); most = Math.Max(most, legs.Count);
             foreach (var leg in legs) kinds[leg.First().Kind]++;
         }
-        Console.WriteLine($"barriers {fewest}-{most} a course  prisms mean {prisms / Math.Max(1, courses)} ({minPrisms}-{maxPrisms})" +
+        Console.WriteLine($"I{rung} ({courses} courses): barriers {fewest}-{most} a course  prisms mean {prisms / Math.Max(1, courses)} ({minPrisms}-{maxPrisms})" +
                           $"  by kind (curtain minefield lock turnstile shutter flak): {string.Join(" ", kinds)}");
     }
 

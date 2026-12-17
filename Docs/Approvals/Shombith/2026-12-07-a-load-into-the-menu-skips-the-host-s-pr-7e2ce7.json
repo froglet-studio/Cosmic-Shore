@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-07-a-load-into-the-menu-skips-the-host-s-pr-7e2ce7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-07T17:56:09+00:00",
+  "area": "SceneLoader: the scene-change collects",
+  "summary": "A load into the menu skips the host's pre-load GC.Collect; the after-load collect always runs there. Game launches are unchanged.",
+  "why": "56 menu-return load reports (1-5 Dec): the two collects each froze a frame of 0.9-1.0 s at the median, 2.2 s on the slowest editor; the first ran with the match still alive.",
+  "branch": "claude/beautiful-panini-60dc05",
+  "commit": "494948a81",
+  "paths": [
+    "Assets/_Scripts/System/SceneLoader.cs"
+  ]
+}

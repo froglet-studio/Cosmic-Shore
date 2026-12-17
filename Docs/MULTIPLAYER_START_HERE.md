@@ -90,6 +90,9 @@ online), the Bug Hunt's after-Play send (`BugHuntAutoSend`) pushes whatever is n
 1. `git fetch origin`, check out `Ys-bleeding-edge` and merge it; `python3 Tools/Build/net_logs.py collect`.
 2. For each test newer than the last sweep (`Docs/PartySystem/SWEEP_LOG.md`, newest first): `net_logs.py show <n>`.
    Read the joins, `stall` and `relayDrop` marks, 429 counts, config-hash mismatches and the loads with RELAY RISK.
+   How late a screen was: put one player's `party`, `clientApproved` or `clientLeft` beside the others'
+   `partyAdd` / `partyRemove` (the party tree) and `onlineAdd` / `onlineRow` / `onlineRemove` (the Online list:
+   `<name> <count>/<max>[ ours][ in match][ no join]`), marked by `RosterMarks` a frame after the screen changed.
    Match each to a bug in `Docs/PartySystem/BUGS.md` (B-number) or open a new one (next free number, checked on
    every branch).
 3. Fix what can be fixed from the code, on `Ys-bleeding-edge` only, with the usual proof (§2: tests in Amoebius,

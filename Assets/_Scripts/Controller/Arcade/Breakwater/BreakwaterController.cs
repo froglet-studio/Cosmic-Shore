@@ -93,6 +93,23 @@ namespace CosmicShore.Gameplay
             new BreakwaterCourseSource { LapsFallback = lapsFallback };
 
         /// <summary>
+        /// Breakwater keeps its spawn pads (<see cref="BreakwaterCourse.SpawnPadRing"/>): the course, its barriers and
+        /// its ruins are all generated clear of them, so moving the seats would stand pilots where nothing was kept
+        /// clear. Only the facing changes: each pilot on its equatorial pad is turned to look through the start gate on
+        /// the pole, at its own point inside the mouth (<see cref="RaceStartGrid.AimThrough"/>), instead of at the cell's
+        /// centre with the start gate far above its nose.
+        /// </summary>
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        {
+            poses = null;
+            if (!TryStartCourse(out var course, out _)) return false;
+            var pads = CellSpawnFormation.Build(count, ResolveCellCentre(), BreakwaterCourseSettings.DefaultSpawnRingRadius,
+                                                CellSpawnFormation.Formation.EquatorialRing);
+            poses = RaceStartGrid.AimThrough(pads, course[0], course[0].Radius * RaceStartGrid.MouthAimFraction);
+            return poses != null && poses.Length > 0;
+        }
+
+        /// <summary>
         /// The rings stand; hang the stations they are the mouths of. Called by the platform while
         /// the connecting panel still covers the screen, and BEFORE it releases — which is what
         /// the hand-off depends on: <c>Spawn</c> reaches

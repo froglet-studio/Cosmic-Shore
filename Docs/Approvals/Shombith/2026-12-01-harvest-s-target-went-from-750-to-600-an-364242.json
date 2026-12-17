@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-01-harvest-s-target-went-from-750-to-600-an-364242",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:49:11+00:00",
+  "area": "Harvest's reaper and target",
+  "summary": "Harvest's target went from 750 to 600, and the reaper mows 3-9 s (was 2-5) and holds its dive 4.5 s, 300 u past the core (was 2.5 s, 120 u).",
+  "why": "The lab had the reaper turn away before its ball, a chain behind, reached the core, so the blast never went off; and two Medium reapers needed about two minutes for 750. Unplayed; HARVEST.md, Fun pass.",
+  "branch": "claude/thresher-games-c273fc",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Harvest/HarvestSettingsSO.cs",
+    "Tools/Build/author_harvest_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Thresher"
+    ],
+    "elements": [
+      "Space"
+    ],
+    "step": "3"
+  }
+}

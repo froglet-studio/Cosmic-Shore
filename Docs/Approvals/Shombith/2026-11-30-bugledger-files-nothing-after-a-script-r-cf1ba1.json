@@ -1,0 +1,14 @@
+{
+  "id": "2026-11-30-bugledger-files-nothing-after-a-script-r-cf1ba1",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-30T23:37:34+00:00",
+  "area": "the Bug Ledger's capture (editor tooling)",
+  "summary": "BugLedger files nothing after a script recompile during Play, until edit mode is back, and that run validates no fix",
+  "why": "22 issues in two minutes on 2026-11-24 were one reload's cascade, packages included",
+  "branch": "Ys-bleeding-edge",
+  "commit": "b56b34b2d",
+  "paths": [
+    "Assets/_Scripts/Editor/Diagnostics/BugLedger.cs"
+  ]
+}

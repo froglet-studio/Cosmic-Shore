@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-a-first-in-match-mentor-tip-the-first-ti-9384cf",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T10:32:47+00:00",
+  "area": "FTUE / Mentor tips",
+  "summary": "A first in-match Mentor tip: the first time a hit ejects one of your own petals as a crystal, a once-per-account toast says 'That crystal is your petal - your flower just lost it. Take it back. Even silenced, you can still collect it.' Kept in the Mentor's seen tips (DrillProgressStore id mentor-petal-crystal-yours); words in GameToastConfig_Shared situation 500, yours to rewrite.",
+  "why": "Loop Atlas sys.petals hole 0; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-petal-tip",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Shared.asset",
+    "Assets/_Scripts/Controller/Arcade/Preview/Drill/MentorPetalTip.cs"
+  ]
+}

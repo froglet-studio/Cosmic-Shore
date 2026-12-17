@@ -107,6 +107,14 @@ namespace CosmicShore.Editor.ProvenWin
                     var cam = new GameObject("Camera").AddComponent<Camera>();
                     cam.clearFlags = CameraClearFlags.SolidColor;
                     cam.backgroundColor = Color.black;
+                    // The game's cameras see far (CameraSettingsSO 12000, Menu_Main 8000); a default 1000 would clip what
+                    // the change is about (a 1200-unit membrane).
+                    if (Arg("-cameraFar") is { } far) cam.farClipPlane = float.Parse(far, System.Globalization.CultureInfo.InvariantCulture);
+                    cam.tag = "MainCamera";
+                    // Where the eye is, "x,y,z" and "pitch,yaw,roll": a prefab is often seen from somewhere other than its
+                    // pivot in the game (a membrane from near its wall, not only from its centre).
+                    if (Arg("-cameraPos") is { } cp) cam.transform.position = ParseVector(cp);
+                    if (Arg("-cameraEuler") is { } ce) cam.transform.eulerAngles = ParseVector(ce);
                 }
                 var bench = new GameObject("ProvenWinSceneBench").AddComponent<ProvenWinSceneBench>();
                 var so = new SerializedObject(bench);
@@ -126,6 +134,9 @@ namespace CosmicShore.Editor.ProvenWin
                 if (Arg("-ownerPathContains") is { } ownerPath) so.FindProperty("ownerPathContains").stringValue = ownerPath;
                 if (Arg("-setupMethod") == "none") so.FindProperty("setupMethod").stringValue = "";
                 if (Arg("-diagnoseFrames") is { } diag) so.FindProperty("diagnoseFrames").intValue = int.Parse(diag);
+                if (Arg("-staticToggle") is { } st) so.FindProperty("staticToggle").stringValue = st;
+                if (Arg("-staticSet") is { } ss) so.FindProperty("staticSet").stringValue = ss;
+                if (Arg("-extraCounters") is { } ec) so.FindProperty("extraCounters").stringValue = ec;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 if (prefab) EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), $"{Temp}/ProvenWinSceneBench.unity");
                 // The project's SceneBootstrapper turns every Play into a Bootstrap boot. Its switch is an EditorPrefs
@@ -175,6 +186,12 @@ namespace CosmicShore.Editor.ProvenWin
             var args = Environment.GetCommandLineArgs();
             int i = Array.IndexOf(args, flag);
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        }
+
+        static Vector3 ParseVector(string s)
+        {
+            var p = s.Split(',').Select(v => float.Parse(v.Trim(), System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            return new Vector3(p[0], p[1], p[2]);
         }
     }
 }

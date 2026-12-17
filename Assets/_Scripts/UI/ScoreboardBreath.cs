@@ -1,5 +1,6 @@
 using CosmicShore.Core;
 using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using TMPro;
@@ -28,8 +29,11 @@ namespace CosmicShore.UI
         TMP_Text _label;
         System.Action _go;
 
-        /// <summary>The breath under <paramref name="playAgain"/>, made once and reused.</summary>
-        public static ScoreboardBreath Ensure(GameObject playAgain)
+        /// <summary>The breath under <paramref name="playAgain"/>, made once and reused. <paramref name="playAgainLabel"/>
+        /// is the Play again button's own label: the copy's label is found at the same place in the copy, never as "the
+        /// first text in the button" (that is the keycap's letter, which put the offer inside the A cap and left the copy
+        /// reading "Play again" - two Play again buttons on the scoreboard).</summary>
+        public static ScoreboardBreath Ensure(GameObject playAgain, TMP_Text playAgainLabel)
         {
             if (!playAgain || !playAgain.transform.parent) return null;
             var host = playAgain.transform.parent;
@@ -41,9 +45,18 @@ namespace CosmicShore.UI
             copy.transform.SetSiblingIndex(playAgain.transform.GetSiblingIndex() + 1);
             // The copy is an offer, not a vote: the rematch faces stay under Play again.
             foreach (var roster in copy.GetComponentsInChildren<RematchVoteRoster>(true)) Destroy(roster);
+            // The pad's A press belongs to Play again alone. The copy kept its ControllerButtonPress, so one press fired
+            // both buttons; and it kept the A keycap too, naming a press it no longer answers.
+            foreach (var press in copy.GetComponentsInChildren<ControllerButtonPress>(true)) Destroy(press);
+            var keycap = copy.transform.Find(KeycapSlotName);
+            if (keycap) keycap.gameObject.SetActive(false);
+            // Ruby is Play again's: a commitment. The offer beside it is a standard action, so it never reads as a second
+            // Play again (Docs/UI_STYLE_GUIDE.md section 5).
+            if (copy.TryGetComponent(out KitButton kit)) kit.Variant = KitButtonVariant.Default;
+
             var breath = copy.AddComponent<ScoreboardBreath>();
             breath._button = copy;
-            breath._label = copy.GetComponentInChildren<TMP_Text>(true);
+            breath._label = CounterpartIn(copy.transform, playAgain.transform, playAgainLabel);
             if (copy.TryGetComponent(out Button button))
             {
                 button.onClick.RemoveAllListeners();
@@ -51,6 +64,30 @@ namespace CosmicShore.UI
             }
             copy.SetActive(false);
             return breath;
+        }
+
+        /// <summary>The button prefab's keycap holder (ScoreboardPanel.prefab).</summary>
+        const string KeycapSlotName = "KeycapSlot";
+
+        /// <summary>The text in <paramref name="copy"/> at the place <paramref name="label"/> has in <paramref name="original"/>.
+        /// Null when the label is missing or not inside the original: the offer then shows no words rather than wrong ones.</summary>
+        static TMP_Text CounterpartIn(Transform copy, Transform original, TMP_Text label)
+        {
+            if (!label) return null;
+            if (label.transform == original) return copy.GetComponent<TMP_Text>();
+            var path = new System.Collections.Generic.List<int>();
+            for (var t = label.transform; t != original; t = t.parent)
+            {
+                if (!t) return null;
+                path.Add(t.GetSiblingIndex());
+            }
+            var at = copy;
+            for (int i = path.Count - 1; i >= 0; i--)
+            {
+                if (path[i] >= at.childCount) return null;
+                at = at.GetChild(path[i]);
+            }
+            return at.GetComponent<TMP_Text>();
         }
 
         /// <summary>Choose and show the offer for the result on screen; hide it when there is none.</summary>
@@ -93,7 +130,11 @@ namespace CosmicShore.UI
             }
 
             if (string.IsNullOrEmpty(line) || _go == null) { Hide(); return; }
-            if (_label) _label.text = line;
+            if (_label)
+            {
+                if (_label.TryGetComponent(out KitText kitText)) kitText.SetText(line);
+                else _label.text = line;
+            }
             if (_button) _button.SetActive(true);
         }
 

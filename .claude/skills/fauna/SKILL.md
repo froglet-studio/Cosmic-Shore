@@ -43,6 +43,11 @@ fin / a heart / a prism" has a different answer per species.
 | Clawfish | `_Prefabs/FloraAndFauna/Clawfish.prefab` | `LightFauna` | a **Spindle** over a nested FBX model instance (`ClawfishTest.fbx`) + 4 HealthPrism fluke ribs | GPU sway | 4 |
 | Worm colony | `_Prefabs/FloraAndFauna/WormColony.prefab` | `WormFauna` | **its MEMBERS** — head/body/tail are each their own fauna | follow-the-leader slither | 9 |
 
+**The SHAPESHIFTERS are a seventh kind, and they are every other kind in turn** (`/shapeshifter`,
+`Assets/_Prefabs/FloraAndFauna/Shapeshifter*.prefab`): a `LightFauna` whose body is built at run time from a library
+of every ladder body's mesh genome. A new or reshaped creature reaches them through `/shapeshifter-sync`; run it after
+any body change here.
+
 The authoritative set is *"every distinct `FaunaPrefab` guid across `_SO_Assets/**/*.asset`"*
 — derive it, don't trust this table after a species lands.
 

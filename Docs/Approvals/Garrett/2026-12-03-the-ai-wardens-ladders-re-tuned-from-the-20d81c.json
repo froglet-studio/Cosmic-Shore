@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-03-the-ai-wardens-ladders-re-tuned-from-the-20d81c",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T05:32:41+00:00",
+  "area": "Sentry (the Meerkat's Charge game)",
+  "summary": "The AI wardens' ladders re-tuned from the real-game judge: Legendary always holds the heart within 150 u with no aim error (aiHeartAimRadius is now a per-level ladder, aiHoldHeartChance rises with level). The shipped ladder ran upside down (Easy strongest). Zap target 40 -> ~24 PROPOSED, not applied.",
+  "why": "Elemental loop step 3 for the Meerkat's Charge; numbers in SENTRY.md 'AI (step 3)'.",
+  "branch": "claude/meerkat-sentry-ai",
+  "commit": "b7383b0a3",
+  "paths": [
+    "Assets/_SO_Assets/Games/SentrySettings.asset",
+    "Assets/_Scripts/Controller/Arcade/Sentry"
+  ]
+}

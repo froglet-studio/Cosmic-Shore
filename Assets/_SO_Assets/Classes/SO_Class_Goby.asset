@@ -23,6 +23,13 @@ MonoBehaviour:
   - Goby
   - Pistol
   CrewNameTemplate: '{0} and {1}'
+  CrewSeats:
+  - Name: Goby
+    ElementLabel: 
+    Anchor: {x: 0.7, y: 0.36}
+  - Name: Pistol
+    ElementLabel: 
+    Anchor: {x: 0.36, y: 0.6}
   PrimaryElement: 3
   Element: {fileID: 0}
   InitialResourceLevels:

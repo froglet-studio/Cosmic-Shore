@@ -31,6 +31,18 @@ namespace CosmicShore.Gameplay
             public Vector3 Center;
             public GyroidGrowthInfo Seed;
             public AssembledFlora Contributor;
+
+            /// <summary>
+            /// The contributor's variant when it offered this site. The seed pose was projected at
+            /// THAT variant's lattice scale, so whoever plants the daughter must give her this
+            /// variant - also when the contributor is gone and another plant stands in as donor.
+            /// With element spread on, one book holds plants of several elements and scales
+            /// (Mass 2.099, Space 3.1902, Charge and Time 1): a stand-in of another element
+            /// planted a daughter at its own scale into this frame (ledger E-0221e91bca,
+            /// E-faa24ff5b6: "INCOHERENT SEED HANDOFF" 11.06u and 22.04u, which are
+            /// 10.063 x (2.099 - 1) and 10.063 x (3.1902 - 1)).
+            /// </summary>
+            public LifeformVariantPick<FloraVariantTuning>? Variant;
         }
 
         class Book
@@ -87,7 +99,8 @@ namespace CosmicShore.Gameplay
         /// octagon, so the same centre arrives from several mature contributors).
         /// </summary>
         public static void Contribute(Cell cell, FloraConfigurationSO species, Vector3 center,
-            GyroidGrowthInfo seed, AssembledFlora contributor)
+            GyroidGrowthInfo seed, AssembledFlora contributor,
+            LifeformVariantPick<FloraVariantTuning>? variant = null)
         {
             if (!cell || !species || seed == null || !contributor) return;
             if (GyroidOctagonRegistry.IsClaimed(center)) return;
@@ -98,7 +111,7 @@ namespace CosmicShore.Gameplay
                 if ((book.Entries[i].Center - center).sqrMagnitude < dedupeSqr)
                     return;
 
-            book.Entries.Add(new Entry { Center = center, Seed = seed, Contributor = contributor });
+            book.Entries.Add(new Entry { Center = center, Seed = seed, Contributor = contributor, Variant = variant });
         }
 
         /// <summary>

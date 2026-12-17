@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-04-stoat-s-mass-is-now-the-weight-of-its-sw-be89bc",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-04T01:32:05+00:00",
+  "area": "the fleet element rules and Regatta balance (Stoat's Mass and Time 5)",
+  "summary": "Stoat's Mass is now the weight of its swing hole (holePull x1 at Mass 0 to x3 at Mass 10, prisms only, never vessels; feeds Space 5 Accretion), and Time 5 is now Chain: a swing started while the last one's speed is still fading keeps that speed, never faster than the fastest single swing. Both from the Stoat audit's proposals (STOAT_STATUS_2026-12-01 section 3 item 4), approved by Yash 2026-12-04 after the preview artifact.",
+  "why": "Mass had no visible effect on the swing and Time 5 was unbuilt; a vessel kit change changes what the Stoat brings to Regatta",
+  "branch": "claude/stoat-mass-chain",
+  "lane": "stoat",
+  "commit": "eb8de0c04",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/Stoat.asset",
+    "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset",
+    "Docs/ElementalAbilitySystem/FLEET_MAPS.md"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass",
+      "Time"
+    ],
+    "step": "1"
+  }
+}

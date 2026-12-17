@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-empty-crew-seats-now-carry-an-invite-pil-6c6e4f",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T10:49:42+00:00",
+  "area": "Arcade configure window crew stage",
+  "summary": "Empty crew seats now carry an Invite pill (face) and an Invite verb (row) that close the card and focus the party panel's friends list; Wrasse, Goby and Honeyguide got CrewSeats so their configure card draws the crew stage. You removed the general INVITE A FRIEND button on 2026-10-26; this is a per-empty-seat invite on crew hulls only - say no and it comes out.",
+  "why": "Atlas proposal arc.social (2026-12-09); Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-seat-invites",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Prefabs/UI Elements/Main Menu Screens/Configure/ConfigureView.prefab",
+    "Assets/_Scripts/UI/Elements/Configure/ConfigureCrewStage.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.CrewSeats.cs",
+    "Tools/Build/author_menu_configure.py"
+  ]
+}

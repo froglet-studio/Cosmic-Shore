@@ -108,6 +108,20 @@ namespace CosmicShore.Gameplay
                  "count, so every peer lays the same crystals in the same places without a " +
                  "network message.")]
         [SerializeField] int crystalScatterSeed = 42;
+        /// <summary>
+        /// The standard ladder's I3 rung (<see cref="ElementLadderCrystals"/>): each team's own Space crystals,
+        /// laid INSIDE the wreck field. The platform default scatters them out to 0.8 of the membrane (960 u here),
+        /// and the Boneyard ends at 520: five in six would hang in open water outside the yard, most of them behind
+        /// the spawn shell, and the rung would add nothing a pilot meets. Here they sit among the wreckage a pilot is already shooting.
+        /// Same radius as the mode's own pickups (<see cref="crystalScatterRadius"/>), same seeded stream on every peer.
+        /// </summary>
+        public override void CollectLadderCrystalPoints(Domains team, int count, System.Random rng,
+                                                        System.Collections.Generic.List<Vector3> into)
+        {
+            Vector3 centre = arenaCell ? arenaCell.transform.position : Vector3.zero;
+            ElementLadderCrystals.ScatterInShell(centre, 0.3f * crystalScatterRadius, crystalScatterRadius, count, rng, into);
+        }
+
 
         readonly System.Collections.Generic.List<Crystal> _spawnedCrystals = new();
 

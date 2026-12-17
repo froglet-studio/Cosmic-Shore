@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SerpentSkimmerImpactorDataContainer
   m_EditorClassIdentifier:
   vesselSkimmerEffectsSO: []
-  skimmerPrismEffectsSO: []
+  skimmerPrismEffectsSO:
+  - {fileID: 11400000, guid: 35cf30562b19486d827b85e6308779c0, type: 2}
   skimmerCrystalEffectsSO:
   - {fileID: 11400000, guid: 03818879f9ae7a96eae6e34b5ff81b8c, type: 2}
   skimmerLifeformCrystalEffectsSO: []

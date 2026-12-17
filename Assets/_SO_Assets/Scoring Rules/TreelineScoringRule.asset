@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f591cb87b78d1f3733856a93611185dd, type: 3}
+  m_Name: TreelineScoringRule
+  m_EditorClassIdentifier:
+  metric: 12
+  golfRules: 0
+  pilotScoreText: '{score}'
+  pilotBooksLine: '{total} = {built} built + {taken} taken'
+  teamBooksLine: '{built} built  {taken} taken  {total} total  {left} standing'
+  victoryHeader: VICTORY
+  defeatHeader: DEFEAT
+  revealLabel: BUILT AND TAKEN

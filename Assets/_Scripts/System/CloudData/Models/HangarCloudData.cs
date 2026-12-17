@@ -13,7 +13,8 @@ namespace CosmicShore.Core
     /// vessel-name spelling. See Docs/Analytics/DATA_ARCHITECTURE.md §3.2.
     ///
     /// Writers: <c>VesselUnlockSystem</c> (unlock), the menu vessel-selection controller
-    /// (<see cref="SelectedVessel"/>), and <c>UGSStatsManager.ReportVesselTelemetry</c> (stats).
+    /// (<see cref="SelectedVessel"/>), <c>UGSStatsManager.ReportVesselTelemetry</c> (stats), and
+    /// <c>UGSStatsManager.ReportPetal</c> (the vessel's flower, <see cref="VesselRecord.Petals"/>).
     ///
     /// JSON example:
     /// {
@@ -26,17 +27,20 @@ namespace CosmicShore.Core
     ///       "GamesPlayed": 37, "FlightTimeSeconds": 4820.6,
     ///       "BestDriftTimeSeconds": 19.834, "BestBoostTimeSeconds": 32.292,
     ///       "TotalPrismsDamaged": 726,
-    ///       "Counters": { "JoustsWon": 37, "PrismsStolen": 12193 }
+    ///       "Counters": { "JoustsWon": 37, "PrismsStolen": 12193 },
+    ///       "Petals": [ "Time" ]
     ///     }
     ///   }
     /// }
     /// </summary>
     [Serializable]
-    public class HangarCloudData
+    public class HangarCloudData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         /// <summary>Last vessel the player deliberately selected. PREFERENCE tier.</summary>
         public string SelectedVessel = "";
@@ -177,6 +181,28 @@ namespace CosmicShore.Core
         /// schema change. Do not formalise it.
         /// </summary>
         public Dictionary<string, int> Counters = new();
+
+        // ── The vessel's flower (Loop Atlas P8) ──
+
+        /// <summary>
+        /// The petals of this hull's flower the player has lit: the <c>ArcadeCategory</c> names (<c>"Time"</c>,
+        /// <c>"Charge"</c>, <c>"MassSpace"</c>) of the element games they have WON in this hull at Intensity 3 or above
+        /// (<c>VesselFlowerRules</c>). PROGRESSION tier; a petal once lit stays lit. Additive, so no schema bump: a record
+        /// without the field loads with an empty list (<c>HangarRepository.OnAfterLoad</c>).
+        /// </summary>
+        public List<string> Petals = new();
+
+        public bool HasPetal(string petal) => !string.IsNullOrEmpty(petal) && Petals != null && Petals.Contains(petal);
+
+        /// <summary>Lights <paramref name="petal"/>. Returns true only when it was not lit before.</summary>
+        public bool LightPetal(string petal)
+        {
+            if (string.IsNullOrEmpty(petal)) return false;
+            Petals ??= new List<string>();
+            if (Petals.Contains(petal)) return false;
+            Petals.Add(petal);
+            return true;
+        }
 
         public void IncrementCounter(string key, int amount)
         {

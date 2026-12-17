@@ -60,6 +60,7 @@ namespace CosmicShore.Gameplay
         string _playerName;
         Vector3 _axis, _basisU, _basisV;
         float _ringRadius;
+        float _daisRadius;
         float _growthRate;
 
         ScarabWingDaisSettings _dais;
@@ -79,8 +80,14 @@ namespace CosmicShore.Gameplay
         /// (SCARAB.md §5) the side a threading pays, whoever's ball threaded it.</summary>
         public Domains PlacerDomain => _domain;
 
-        /// <summary>Mouth radius in world units, as placed (MASS-scaled at placement time).</summary>
+        /// <summary>Mouth radius in world units, as placed. FLAT since 2026-12-11: Mass grows the dais the switch
+        /// pays out (<see cref="DaisRadius"/>), not the mouth (canon finding:scarab-swapped - a wider mouth is reach).</summary>
         public float RingRadius => _ringRadius;
+
+        /// <summary>The radius the payout dais is built on, in world units: the authored ring radius x MASS's
+        /// <c>switchScale</c>, snapshotted at placement. Every distance and prism size in the rosette is a multiple of
+        /// it, so more Mass raises more matter.</summary>
+        public float DaisRadius => _daisRadius;
 
         /// <summary>
         /// A ball threaded a switch's mouth. SCARAB.md §5 has always said a switch does two jobs —
@@ -113,7 +120,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Lay the ring. Call immediately after AddComponent.</summary>
         public void Build(PrismEventChannelWithReturnSO spawnChannel, IVesselStatus status,
-                          Vector3 center, Vector3 axis, float ringRadius,
+                          Vector3 center, Vector3 axis, float ringRadius, float daisRadius,
                           float growthRate, in ScarabWingDaisSettings dais, int daisPrismsPerFrame,
                           ThemeManagerDataContainerSO theme = null)
         {
@@ -121,10 +128,11 @@ namespace CosmicShore.Gameplay
             _domain = status.Domain;
             _playerName = status.PlayerName;
             _ringRadius = Mathf.Max(1f, ringRadius);
+            _daisRadius = Mathf.Max(1f, daisRadius);
             _growthRate = growthRate;
             _dais = dais;
             _daisPrismsPerFrame = Mathf.Max(1, daisPrismsPerFrame);
-            // MASS 5 — "Sun Cores". Snapshot at placement, like the ring radius Mass also sets.
+            // MASS 5 — "Sun Cores". Snapshot at placement, like the dais radius Mass also sets.
             _sunCores = status.ElementalAbilityHandler != null
                         && status.ElementalAbilityHandler.IsUpgradeActive(Element.Mass);
 
@@ -373,7 +381,7 @@ namespace CosmicShore.Gameplay
         async UniTaskVoid RaiseDaisAsync(Domains struckBy, CancellationToken ct)
         {
             ScarabWingDais.Generate(_dais, transform.position, _axis, _basisU, _basisV,
-                                    _ringRadius, _daisElements);
+                                    _daisRadius, _daisElements);
 
             int placed = 0;
             for (int i = 0; i < _daisElements.Count; i++)
@@ -392,7 +400,7 @@ namespace CosmicShore.Gameplay
                         $"[ScarabSwitch] Threaded by a {struckBy} ball — dais raised with " +
                         $"{placed}/{_daisElements.Count} prisms " +
                         $"({_dais.PairCount} wing pairs, reach " +
-                        $"{ScarabWingDais.OuterReach(_dais, _ringRadius):F0}u).");
+                        $"{ScarabWingDais.OuterReach(_dais, _daisRadius):F0}u).");
 
             // The switch itself is done. Destroying the GameObject (not just the component) is
             // what keeps a spent switch from leaving an empty transform behind for the match.

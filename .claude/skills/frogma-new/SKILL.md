@@ -1,14 +1,14 @@
 ---
 name: frogma-new
-description: Open a NEW TAB (page) on Frogma, the team's design board - the one claude.ai Design canvas (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2, formerly "Froglet Design Board" and "Menu Redesign B") - for a new UI area or a new redesign pass. Asks the person for the tab's name when none was given, adds the tab, opens the board on it, and records it in the repo copy and Docs/MENU_REDESIGN_B.md; the rounds that follow go on it through /frogma. Use on "/frogma-new", "/frogma-new <name>", "/design-board-new" (the old name), "new page on the design board", "new tab on the design board", "start a fresh board page for <area>", "a new redesign tab". Never creates a second canvas.
+description: Open a NEW TAB (page) on Frogma, the team's design board - the one claude.ai Design canvas Frogma v2 (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq; the first canvas is the read-only archive) - for a new UI area or a new redesign pass. Asks the person for the tab's name when none was given, adds the tab, opens the board on it, and records it in the repo copy and Docs/MENU_REDESIGN_B.md; the rounds that follow go on it through /frogma. Use on "/frogma-new", "/frogma-new <name>", "/design-board-new" (the old name), "new page on the design board", "new tab on the design board", "start a fresh board page for <area>", "a new redesign tab". Never creates a second canvas.
 ---
 
 # /frogma-new - a new tab on Frogma
 
-The board is ONE canvas, **Frogma** (https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2). Its pages are
-**tabs**: **Menu Redesign** (`menu-redesign`) is the master tab and holds every earlier round (Rev 3 to Rev 40, each old
-page a titled section on it), **Compute Console** (`compute-console`) holds Rev 38, 41 and 42, and every new area or
-redesign pass gets a tab of its own, made here (the first was **Menu Redesign C**, 2026-11-02). A round never costs a
+The board is ONE canvas, **Frogma v2** (https://claude.ai/artifact/BBY7FtynauUCWruasaYcCq; since 2026-11-28, when the
+first canvas filled and became the read-only archive, https://claude.ai/artifact/W8DBZaW6pu3L28egCjrKo2: never add a tab
+there). Its pages are **tabs**: **Style Guide** first, **Menu Redesign** (`menu-redesign`, the item 0-14 screens), and one
+tab per area the game uses (Ark, Voyages, Toy Box, ...); every new area or redesign pass gets a tab of its own, made here. A round never costs a
 tab: it is a titled section on one (`/frogma` §3). The canvas allows 40 tabs.
 
 The helper is `/frogma`'s: `python3 .claude/skills/frogma/frogma.py new-tab` (and `tabs` to list them).

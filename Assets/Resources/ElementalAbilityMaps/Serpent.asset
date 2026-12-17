@@ -19,8 +19,10 @@ MonoBehaviour:
     AbilityDescription: 'Hold the left trigger and a magnified view down your own nose opens in
       a round eyepiece beside the flight view - the ship keeps flying exactly as it did - and the
       right trigger becomes the Sniper Shot. The zoom is the trigger''s own depth: an analog dial
-      out to a 12 degree field of view, the same at every level. Charge sets the sniper''s
-      RECOVERY: the wait between shots, 12s at rest down to 5.4s at Charge 10.'
+      out to a 12 degree field of view, the same at every level. Charge sets how hard the
+      sniper STRIKES: the petals each round knocks out of every opposing pilot it crosses, one of
+      every element at rest to two at Charge 10 (SniperShotAction.asset
+      stripMultiplierAtFullCharge).'
     Input: 2
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -60,7 +62,7 @@ MonoBehaviour:
       that grows a Seed Wall and an illusion of your hull where you were, and fly on unseen. Scoped
       (hold the left trigger), it fires the SNIPER SHOT: one hitscan round, a 1.5 degree cone out
       to 3000 units, that destroys every hostile prism inside it - SUPER-SHIELDED mass included -
-      and knocks a petal of every element out of each opposing pilot it crosses. The card shows
+      and knocks a petal of every element (two at Charge 10) out of each opposing pilot it crosses. The card shows
       whichever the trigger will do. Space sets how far your Seed Walls reach to steal (x1 at rest
       to x2 at Space 10).'
     Input: 1
@@ -80,7 +82,9 @@ MonoBehaviour:
       2 s your Seed Wall spends eating your own trail (fly out at cruise in plane with a wall and
       the trail is pulled into it). A pellet burns 6 s at rest. Time sets how long a pellet BURNS
       (ConsumeBoostActionSO.timeDurationMultiplier, x1 at rest to x1.6 at Time 10, floored at
-      x0.25), never how fast.'
+      x0.25), never how fast. Time also shortens the Sniper Shot''s recovery, the wait between
+      shots: 12 s at rest down to 5.4 s at Time 10 (SniperShotAction.asset
+      cooldownMultiplierAtFullTime).'
     Input: 6
     UnlockLevel: 5
     RelockBelowLevel: 4

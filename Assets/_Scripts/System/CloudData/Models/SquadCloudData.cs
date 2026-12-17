@@ -14,11 +14,13 @@ namespace CosmicShore.Core
     /// a separate store and is not read here.</para>
     /// </summary>
     [Serializable]
-    public class SquadCloudData
+    public class SquadCloudData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
         public SquadBook Book = new();
     }
 }

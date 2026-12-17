@@ -20,7 +20,7 @@ namespace CosmicShore.UI
     /// under it as four steppers. There is no editor screen, so nothing covers the table. A step picks and saves at
     /// once. The player's own seat stands open first.</item>
     /// </list>
-    /// The squads are the Ark's (<see cref="SquadBook"/>) under the Ark's rules (<c>SquadsPage</c>: your own seat, and the AI
+    /// The squads are the Ark's (<see cref="SquadBook"/>) under the Ark's rules (<see cref="VoyageOpenCard.CanEdit"/>: your own seat, and the AI
     /// or open seats of a squad you made; a pilot flies one seat, so stepping onto one who flies another seat swaps them,
     /// <see cref="SavedSquad.KeepCardsOwn"/>).
     /// </summary>

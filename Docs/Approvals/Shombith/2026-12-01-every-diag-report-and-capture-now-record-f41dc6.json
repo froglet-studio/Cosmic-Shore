@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-every-diag-report-and-capture-now-record-f41dc6",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T01:01:39+00:00",
+  "area": "diagnostics tooling (the automatic performance capture and the diag report)",
+  "summary": "Every diag report and capture now records the machine's state (CPU load, free RAM and commit, CPU speed, power plan, the busiest other processes, code compiled into the editor) and splits each stuck frame into game, editor and unaccounted time; PerfAutoCapture no longer stands down in Debug, it writes a light diag record labelled <label>-debug that the sweep never compares.",
+  "why": "Garrett's editor stutters in freestyle and has never sent a capture, so nobody could say whether it is his system or the game (Yash asked 2026-12-01). Not compiled in Unity yet; checklist entry added.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "fbd55a4c6",
+  "paths": [
+    "Assets/_Scripts/Editor/Diagnostics/PerfAutoCapture.cs",
+    "Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs",
+    "Assets/_Scripts/Utility/PerformanceBenchmark/MachineState.cs",
+    "Docs/DIAGNOSTICS.md",
+    "Tools/Build/perf_capture_report.py"
+  ]
+}

@@ -23,7 +23,7 @@ namespace CosmicShore.Gameplay
     /// nothing new is replicated. At I4 the legs also carry garden ruins, decoration laid the same way
     /// (PerchRunController.Ruins.cs, <see cref="PerchRunRuins"/>).</para>
     /// </summary>
-    public partial class PerchRunController : GateRaceController, IPlayerSpawnLine, IGobyRaceCoach
+    public partial class PerchRunController : GateRaceController, IGobyRaceCoach
     {
         [Header("Perch Run")]
         [Tooltip("The prism every coral head is laid from: the environment prism (SpawnablePrism). Authored by " +
@@ -59,7 +59,7 @@ namespace CosmicShore.Gameplay
 
         // ── The start line: abreast, the start standoff behind ring 0 ────
 
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The course works about the ORIGIN; the cell places it (the same offset the course broadcast applies).
             poses = PerchRunCourse.StartPoses(count);

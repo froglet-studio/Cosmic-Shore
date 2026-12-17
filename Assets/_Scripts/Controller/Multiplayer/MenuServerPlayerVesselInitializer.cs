@@ -156,7 +156,12 @@ namespace CosmicShore.Gameplay
             // The voyage scene runs this initializer too: there every person flies the Ark's one domain, the host's pick
             // (VoyageLobbyLink.ArkDomain; Shombith, 2026-11-21), so the vessels and the Ark, which wears its pilot's
             // vessel's domain, agree.
-            var domain = InVoyageScene() ? VoyageLobbyLink.ArkDomain : menuVesselDomain;
+            // The Ark Race gives each person their squad's Ark's domain instead (VoyageLobbyLink.SquadOf; Shombith,
+            // 2026-12-08: "3 squads controlling separate arks").
+            var domain = InVoyageScene() ? VoyageLobbyLink.SquadOf(player.OwnerClientId) : menuVesselDomain;
+            // The match is over: the domains its launch held are history (GameDataSO.LaunchDomains), and this
+            // reset must not read as a pilot moved off them.
+            if (gameData) gameData.LaunchDomains.Clear();
             if (!player.NetIsAI.Value && player.NetDomain.Value != domain)
                 player.NetDomain.Value = domain;
 
@@ -529,9 +534,20 @@ namespace CosmicShore.Gameplay
 
         void ActivateAutopilot(Player player)
         {
-            if (player?.Vessel == null)
+            // The pilot left while its vessel was being spawned (the base waits for replication first): Netcode
+            // has already destroyed the Player, and there is nobody to fly. Not a fault.
+            if (!player || !player.IsSpawned)
             {
-                CSDebug.LogError("[MenuServerVesselInit] Player or Vessel not available after initialization.");
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[MenuServerVesselInit] The pilot left during its vessel spawn - no autopilot to start.");
+                return;
+            }
+
+            if (player.Vessel == null)
+            {
+                // The spawn above already said why (no prefab for the vessel type, a prefab without a NetworkObject
+                // or IVessel); this line names the pilot it happened to.
+                CSDebug.LogError($"[MenuServerVesselInit] No vessel after initialization for '{player.NetName.Value}' " +
+                                 $"(client {player.OwnerClientId}, vessel type {player.NetDefaultVesselType.Value}).");
                 return;
             }
 

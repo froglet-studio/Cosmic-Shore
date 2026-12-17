@@ -28,6 +28,10 @@ namespace CosmicShore.UI
     /// crew faces and their sliding drawer.</item>
     /// <item><b>The picked voyage</b>: its kind and pilot, its name, its difficulty pips and pay, and Open voyage.</item>
     /// </list>
+    /// <para><b>In the window the page is the quay</b> (Frogma Rev 134 Board B, kept in Rev 138; <see cref="VoyageQuay"/>):
+    /// the jobs along the top, the map flat in the chart at the top right with Full screen in its corner, the giver's ask,
+    /// your crew's answers and Take the job. The tilted table, the zoom row, Open now and the picked voyage's card above
+    /// now show in the full screen only.</para>
     /// Every number is the board's: the page is laid out in a frame of the board's own units (1840 x 748 in the window,
     /// 1920 x 1080 in full screen) scaled evenly to the room it has (<see cref="Layout"/>).
     /// </summary>
@@ -36,14 +40,14 @@ namespace CosmicShore.UI
         const float FullSeconds = 0.9f;
         // Frogma Rev 111 Full, in its own units: the page in the window (x 40-1880, y 172-920 of the 1920 x 1080 board) and
         // the full screen.
-        static readonly Vector2 WindowSize = new(1840f, 748f), ScreenSize = new(1920f, 1080f);
+        static readonly Vector2 WindowSize = new(1840f, 886f), ScreenSize = new(1920f, 1080f);
         const float RowHeight = 44f, BandHeight = 40f, StepSize = 44f, TierWidth = 178f, DeepTierWidth = 236f;
         // Rev 113 Sea's "Open now" column: x 1400, y 176 of the board (1360, 4 here), 480 wide; cards 140 tall, 14 apart.
-        const float SideX = 1360f, SideY = 4f, SideWidth = 480f, SideLabel = 20f, SideGap = 14f, OpenCardHeight = 140f,
+        const float SideWidth = 480f, SideLabel = 20f, SideGap = 14f, OpenCardHeight = 140f,
             ButtonHeight = 56f, ButtonLift = 10f, LockedLine = 20f;
-        const float TableX = 112f, TableY = 64f, TableWidth = 1216f, TableHeight = 540f, EdgeHeight = 96f;
+        const float EdgeHeight = 96f;
         const float FullButtonWidth = 220f, BackFullWidth = 320f, Margin = 40f;
-        const float CardX = 860f, CardY = 628f, CardWidth = 860f, CardFullWidth = 1180f, CardHeight = 108f;
+        const float CardFullWidth = 1180f, CardHeight = 108f;
         // The tiers the zoom row offers, narrow to wide (HyperSeaSky.Tiers), on the table and in full screen alike.
         static readonly int[] RowTiers = { 5, 4, 3, 2, 1, 0 };
         // Pins: names show from Sector inwards; past Region they stand down (only the picked one stays at Region).
@@ -65,7 +69,11 @@ namespace CosmicShore.UI
         readonly RectTransform _frame;
         RectTransform _table, _column, _mapHost, _edgeHost, _controls, _band, _side, _card, _fullButton, _backFull,
             _crewButton, _lockedRow, _message, _pins;
-        CanvasGroup _edgeGroup, _fullGroup, _backGroup;
+        CanvasGroup _edgeGroup, _fullGroup, _backGroup, _controlsGroup, _sideGroup, _cardGroup;
+        readonly VoyageQuay _quay;
+        readonly VoyageSeaFull _fullLayer;
+        RectTransform _dim;
+        CanvasGroup _tableGroup, _dimGroup;
         VoyageTableTilt _tilt;
         VoyageTableRim _rim;
         VoyageMapGraphic _map;
@@ -126,7 +134,7 @@ namespace CosmicShore.UI
         /// <summary>The window's map, once it is lent to the table.</summary>
         public VoyageMapGraphic Map => _map;
 
-        public VoyageSeaPage(VoyageBoard board, VoyageKit kit, RectTransform pages)
+        public VoyageSeaPage(VoyageBoard board, VoyageKit kit, VoyageSeats rules, RectTransform pages)
         {
             _board = board;
             _kit = kit;
@@ -148,6 +156,20 @@ namespace CosmicShore.UI
             BuildControls();
             BuildCard();
             BuildSide();
+            _controlsGroup = Group(_controls);
+            _sideGroup = Group(_side);
+            _cardGroup = Group(_card);
+            _quay = new VoyageQuay(board, kit, rules, _frame);
+            // The full screen's own marks over the map (Rev 138 Full); Open now and the picked voyage's card stand down.
+            _dim = Node("Dim");
+            VoyageKit.Block(_dim, VoyageKit.Fade(_kit.Popup, 0.45f));
+            _dimGroup = Group(_dim);
+            _dimGroup.blocksRaycasts = false;
+            _fullLayer = new VoyageSeaFull(board, kit, rules, _quay, _frame);
+            _tableGroup = Group(_table);
+            _side.gameObject.SetActive(false);
+            _card.gameObject.SetActive(false);
+            _pins.gameObject.SetActive(false);
         }
 
         RectTransform Node(string name)
@@ -303,8 +325,9 @@ namespace CosmicShore.UI
             cta.pivot = new Vector2(1f, 0.5f);
             cta.sizeDelta = new Vector2(300f, 56f);
             cta.anchoredPosition = new Vector2(-24f, 0f);
-            (_openButton, _) = _kit.Commit(cta, _lines?.BoardSailKey, _lines?.SeaOpenVoyage,
-                () => _board.ShowPage(VoyageBoard.Page.Voyage));
+            // Take the job (A): straight to Your Ark (Rev 138 Flow).
+            var quay = VoyageQuaySO.Load();
+            (_openButton, _) = _kit.Cta(cta, quay ? quay.TakeJobKey : null, quay ? quay.TakeJob : null, _board.TakeJob);
         }
 
         /// <summary>The board's meta line: pips, the difficulty, the element's flower (18) and the pay, 14 apart in Sub.</summary>
@@ -362,6 +385,52 @@ namespace CosmicShore.UI
             _laidFor = new Vector2(-1f, -1f);
         }
 
+        // The map while the voyage page has it (Frogma Rev 152 B), and the view the quay had, to give back.
+        RectTransform _lentTo;
+        int _lentIndex;
+        Vector2 _lentCentre;
+        float _lentLy;
+
+        /// <summary>
+        /// Lend the live map to <paramref name="host"/> (the voyage page's figure, Frogma Rev 152 B: "the actual location
+        /// where we are travelling"): the one map moves there, flat and without the table's rim, until
+        /// <see cref="Reclaim"/> brings it back to the table on the view it had. Null when there is no map yet.
+        /// </summary>
+        public VoyageMapGraphic Lend(RectTransform host)
+        {
+            if (!_map || !_mapHost || !host) return null;
+            if (_lentTo == host) return _map;
+            if (!_lentTo)
+            {
+                _lentIndex = _mapHost.GetSiblingIndex();
+                _lentCentre = _map.ViewCentre;
+                _lentLy = _map.ViewLy;
+            }
+            _lentTo = host;
+            _mapHost.SetParent(host, false);
+            VoyageKit.Stretch(_mapHost);
+            _mapHost.SetAsFirstSibling();
+            VoyageKit.Stretch(_map.rectTransform);
+            if (_tilt) _tilt.Angle = 0f;
+            if (_rim) _rim.enabled = false;
+            _map.Redraw();
+            return _map;
+        }
+
+        /// <summary>Bring the lent map back to the table, on the view it had when it was lent.</summary>
+        public void Reclaim()
+        {
+            if (!_lentTo) return;
+            _lentTo = null;
+            if (!_mapHost) return;
+            var parent = _column ? _column : _table;
+            _mapHost.SetParent(parent, false);
+            _mapHost.SetSiblingIndex(Mathf.Min(_lentIndex, parent.childCount - 1));
+            if (_rim) _rim.enabled = true;
+            _laidFor = new Vector2(-1f, -1f);
+            if (_map && _lentLy > 0f) _map.ViewAt(_lentCentre, _lentLy);
+        }
+
         // The table's front face is the side view alone (Rev 111 Full): no caption line across it.
         void Uncaption()
         {
@@ -377,6 +446,10 @@ namespace CosmicShore.UI
             map.Tilt = _tilt;
             map.Plain = true;
             map.Unnamed = true;
+            map.Quiet = true;
+            // The sea in its own colours, as before Rev 138 and on the web map (Shombith, 2026-11-28: "I need the old
+            // color of the map"): no dimming, and no dim layer over it in full screen.
+            map.SeaLight = 1f;
             map.NarrowestLy = FloorLy;
             // The table's rim, drawn over the map at the same tilt.
             var rim = VoyageKit.Node("Rim", map.transform);
@@ -413,7 +486,10 @@ namespace CosmicShore.UI
         public void Redraw()
         {
             var offer = _open >= 0 && _open < _offers.Count ? _offers[_open] : null;
-            _card.gameObject.SetActive(offer != null);
+            _quay.LiveMap = _map && _map.Chart != null;
+            if (_map && _map.Style) _quay.RouteColor = _map.Style.RouteColor;
+            _quay.Draw(_offers, _open, _board.Difficulty);
+            _fullLayer.Draw(_offers, _open, _board.Difficulty, _map);
             if (offer == null) return;
             int d = _board.Difficulty;
             VoyageKit.Set(_cardKicker, string.IsNullOrEmpty(offer.Pilot) ? offer.Kind
@@ -664,9 +740,31 @@ namespace CosmicShore.UI
                 Root.SetParent(_overlay, true);
                 _overlay.gameObject.SetActive(true);
                 _overlay.SetAsLastSibling();
+                FrameJobs();
             }
             _laidFull = -1f;
             _board.RaiseScreenChanged();
+        }
+
+        // Full screen opens on the neighbourhood the quay's jobs are in: home and every job's end, framed together.
+        void FrameJobs()
+        {
+            if (!_map) return;
+            var points = new List<Vector2>();
+            var here = _map.Content?.Location(_map.Here);
+            if (here != null) points.Add(VoyageMapGraphic.PlacePoint(here));
+            foreach (var offer in _offers)
+                if (offer != null && TryEnd(offer, out var end)) points.Add(end);
+            _fullLayer.EventPoints(_map.Content, points);
+            if (points.Count == 0) return;
+            // The givers' column takes the right fifth and the foot the bottom sixth: frame as if the jobs reached into
+            // them, so every pin stands in the open sea left of the column and above the foot.
+            Vector2 lo = points[0], hi = points[0];
+            foreach (var p in points) { lo = Vector2.Min(lo, p); hi = Vector2.Max(hi, p); }
+            var span = Vector2.Max(hi - lo, Vector2.one);
+            points.Add(new Vector2(hi.x + span.x * 0.45f, hi.y + span.y * 0.15f));
+            points.Add(new Vector2(lo.x, lo.y - span.y * 0.4f));
+            _map.FrameOn(points, 1.25f);
         }
 
         /// <summary>Leave full screen; <paramref name="instant"/> skips the animation (the window closing, another page).</summary>
@@ -722,7 +820,35 @@ namespace CosmicShore.UI
             }
             Layout();
             MarkTier();
-            PlacePins();
+            if (_map) _fullLayer.Follow(_map, Project);
+            // The quay's route rides the live map in the window and fades as the full screen opens.
+            if (_map) _quay.Route.Tick(ProjectChart, 1f - _fullT);
+        }
+
+        /// <summary>Where map point <paramref name="mapPoint"/> is seen in the quay's chart, its units from its top left.</summary>
+        bool ProjectChart(Vector2 mapPoint, out Vector2 at)
+        {
+            at = default;
+            var chart = _quay.ChartTransform;
+            if (!_map || !chart) return false;
+            var seen = _map.SeenAt(_map.RectPointOf(mapPoint), out _);
+            Vector2 local = chart.InverseTransformPoint(_map.rectTransform.TransformPoint(seen));
+            var r = chart.rect;
+            at = new Vector2(local.x - r.xMin, r.yMax - local.y);
+            return true;
+        }
+
+        /// <summary>Where flat map point <paramref name="flat"/> is seen, in the full-screen layer's units from its top left.</summary>
+        bool Project(Vector2 flat, out Vector2 at)
+        {
+            at = default;
+            if (!_map || !_map.InView(flat)) return false;
+            var seen = _map.SeenAt(flat, out _);
+            var root = _fullLayer.Root;
+            Vector2 local = root.InverseTransformPoint(_map.rectTransform.TransformPoint(seen));
+            var r = root.rect;
+            at = new Vector2(local.x - r.xMin, r.yMax - local.y);
+            return true;
         }
 
         void MarkTier()
@@ -781,13 +907,20 @@ namespace CosmicShore.UI
             Rect Full(float x, float y, float w, float h) => new(x, F.y - y - h, w, h);
             Rect At(Rect a, Rect b) => e <= 0f ? a : e >= 1f ? b : Lerp(a, b, e);
 
-            // The zoom row: over the table, then inside the map's top-left corner.
-            Place(_controls, At(Win(0f, 0f, ControlsWidth(), RowHeight), Full(Margin, Margin, ControlsWidth(), RowHeight)));
+            // The quay (Rev 134 Board B) in the window, fading as the full screen opens.
+            _quay.Lay(Win(0f, 0f, WindowSize.x, WindowSize.y), e);
+
+            // The zoom row lives in the full screen only, in the map's top-left corner.
+            Place(_controls, Full(Margin, Margin, ControlsWidth(), RowHeight));
+            _controlsGroup.alpha = e;
+            _controlsGroup.blocksRaycasts = e >= 0.5f;
             LayoutTiers();
 
             // Full screen sits under the table's left corner, beside the picked voyage: the zoom row, now all six tiers,
             // runs past the place it had over the table.
-            Place(_fullButton, Win(TableX, CardY, FullButtonWidth, RowHeight));
+            // Full screen stands in the chart's top-right corner (Rev 135 Board).
+            var chart = VoyageQuay.Chart;
+            Place(_fullButton, Win(chart.xMax - 16f - FullButtonWidth, chart.y + 14f, FullButtonWidth, RowHeight));
             _fullGroup.alpha = 1f - e;
             _fullGroup.blocksRaycasts = e < 0.5f;
             Place(_backFull, Full(F.x - Margin - BackFullWidth, Margin, BackFullWidth, RowHeight));
@@ -795,24 +928,26 @@ namespace CosmicShore.UI
             _backGroup.blocksRaycasts = e >= 0.5f;
             _backFull.gameObject.SetActive(e > 0f);
 
-            // Open now down the right (Rev 113 Sea), then in the full screen's right margin under Back from full screen.
-            float sideH = SideHeight();
-            Place(_side, At(Win(SideX, SideY, SideWidth, sideH), Full(F.x - Margin - SideWidth, 100f, SideWidth, sideH)));
-
-            // The picked voyage: under the table's right half, then at the full screen's foot.
-            Place(_card, At(Win(CardX, CardY, CardWidth, CardHeight),
-                Full(Margin, F.y - Margin - CardHeight, CardFullWidth, CardHeight)));
+            // The full screen's marks, givers and foot (Rev 138 Full), over the whole screen.
+            Place(_fullLayer.Root, Full(0f, 0f, F.x, F.y));
+            _fullLayer.Lay(Full(0f, 0f, F.x, F.y), e);
 
             // The table, then the whole screen.
-            var table = At(Win(TableX, TableY, TableWidth, TableHeight), Full(0f, 0f, F.x, F.y));
+            var table = At(Win(chart.x, chart.y, chart.width, chart.height), Full(0f, 0f, F.x, F.y));
             Place(_table, table);
-            Place(_pins, table);
+            Place(_dim, table);
             Place(_message, table);
             LayoutTable(table.size, e);
+            // The live map shows in the window too, inside the quay's chart (Shombith, 2026-11-26), and grows from there to
+            // the full screen; it takes presses only in full screen, so the chart's Full screen button stays the way in.
+            _tableGroup.alpha = 1f;
+            _tableGroup.blocksRaycasts = e >= 0.5f;
+            _dimGroup.alpha = 0f;
 
-            // Back to front: the table, its pins, then the rest.
+            // Back to front: the table, its dim, the full screen's marks, then the rest.
             _table.SetAsFirstSibling();
-            _pins.SetSiblingIndex(1);
+            _dim.SetSiblingIndex(1);
+            _fullLayer.Root.SetSiblingIndex(2);
         }
 
         float ControlsWidth()
@@ -842,8 +977,10 @@ namespace CosmicShore.UI
         /// which fades as the table opens to full screen.</summary>
         void LayoutTable(Vector2 size, float e)
         {
-            if (!_mapHost) return;
-            float edge = _edgeHost ? EdgeHeight * (1f - e) : 0f;
+            // The voyage page has the map (Lend): it lies in that page's figure until it comes back.
+            if (!_mapHost || _lentTo) return;
+            // The quay's chart lies flat (Rev 134 Board B): no side view under it.
+            float edge = 0f;
             float seen = Mathf.Max(1f, size.y - edge);
             Place(_mapHost, new Rect(0f, edge, size.x, seen));
             if (_edgeHost)
@@ -854,10 +991,10 @@ namespace CosmicShore.UI
                     _edgeGroup.alpha = 1f - e;
                     _edgeGroup.blocksRaycasts = e < 0.5f;
                 }
-                _edgeHost.gameObject.SetActive(e < 1f && _map && _map.Chart != null);
+                _edgeHost.gameObject.SetActive(false);
             }
             if (!_map) return;
-            float angle = VoyageTableTilt.TableAngle * (1f - e);
+            const float angle = 0f;
             if (_tilt) _tilt.Angle = angle;
             if (_rim) _rim.SetVerticesDirty();
             // The flat map is as tall as it must be for its far edge to be seen at the host's top.

@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-01-yash-decided-the-squirrel-gets-one-mass-327060",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:17:10+00:00",
+  "area": "the Squirrel's game kit (elemental loop step 0)",
+  "summary": "Yash decided the Squirrel gets ONE Mass-Space game, not a Mass-only game or an excuse, and it is authored: Treeline (GameModes 128), a timed team race scored on the volume books (VC + VD)",
+  "why": "The Squirrel had no Mass game since Scurry became a Party game. Treeline follows Docs/ArcadeRestructure/PLAN.md in team play and volume-book scoring, but it is a 90 s clock, not Brood Rush's brood rule; say if the Squirrel's Mass-Space game should be scored on broods instead. Authored headless, not compiled or run in Unity. Doc: Assets/_Scripts/Controller/Arcade/TREELINE.md",
+  "branch": "claude/squirrel-games-192f41",
+  "lane": "treeline",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_SO_Assets/Games/ArcadeGameTreeline.asset",
+    "Assets/_Scripts/Controller/Arcade/TREELINE.md",
+    "Tools/Build/author_treeline_assets.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Squirrel"
+    ],
+    "elements": [
+      "Mass",
+      "Space"
+    ],
+    "step": "1"
+  }
+}

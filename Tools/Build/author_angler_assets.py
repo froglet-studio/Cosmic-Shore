@@ -461,6 +461,7 @@ def config_asset() -> str:
             "  biteRate:\n    Enabled: 1\n    Value: 1\n    Min: 1\n    Max: 2.5\n    element: 1\n    UseFloor: 1\n    Floor: 1\n"
             "  swallowUpgradeElement: 1\n"
             "  lureScale:\n    Enabled: 1\n    Value: 1\n    Min: 1\n    Max: 2\n    element: 2\n    UseFloor: 1\n    Floor: 1\n"
+            "  schoolScale:\n    Enabled: 1\n    Value: 1\n    Min: 1\n    Max: 2\n    element: 2\n    UseFloor: 1\n    Floor: 1\n"
             "  brushScale:\n    Enabled: 1\n    Value: 1\n    Min: 1\n    Max: 2\n    element: 3\n    UseFloor: 1\n    Floor: 1\n"
             "  riptideUpgradeElement: 4\n"
             "  lockBiteReach: 6\n"
@@ -496,8 +497,9 @@ def map_asset() -> str:
                   "LT, held: a narrow beam from the nose unpaints prisms (an already-ordered one leaves every order). Each "
                   "time the beam comes onto a rival vessel - another one, or the same one again - it LOCKS, and the lock "
                   "SPENDS one creature: it leaves your school (your count drops by one) and chases that vessel until it "
-                  "dies, each bite a scored contact Strike that takes petals. Charge sets how often a hunter bites: once a "
-                  "second at Charge 0, every 0.4 s at Charge 10 (AnglerConfigSO.biteRate). R_VesselActions/ANGLER.md.", 2,
+                  "dies, each bite a scored contact Strike that takes petals. Charge sets how hard your hunters strike: "
+                  "they bite, and take petals, 2.5 times as often at Charge 10 as at Charge 0 (AnglerConfigSO.biteRate). "
+                  "R_VesselActions/ANGLER.md.", 2,
                   "Swallow",
                   "A hunter's bite no longer knocks the petals loose: they land on you. Gated on "
                   "IsUpgradeActive(Charge).") +
@@ -505,7 +507,8 @@ def map_asset() -> str:
                   "A (Space on a keyboard), held: the esca lights and the hull stops. Wild herbivores in its reach turn to it, and one held in the "
                   "light for the taming time joins your school (the count on this card). Plants in the light grow three "
                   "times as fast. Let go, and any seed an omni crystal left is planted at the esca, in your domain. Mass "
-                  "sets the light's size: its reach and hold grow x1 at Mass 0 to x2 at Mass 10 (AnglerConfigSO.lureScale).", 6,
+                  "grows your school: you can lead 24 creatures at Mass 0 and 48 at Mass 10 "
+                  "(AnglerConfigSO.schoolScale), and the light's reach and hold grow with it, x1 to x2 (AnglerConfigSO.lureScale).", 6,
                   "Steal Fauna",
                   "The lure takes creatures from other holders too: another Angler's tamed fauna can be lured, tamed and "
                   "kept. Gated on IsUpgradeActive(Mass).") +
@@ -781,7 +784,7 @@ def check(files: "dict[str, str]") -> "list[str]":
     need(f"  followOffset: {{x: 0, y: {CHASE_UP}, z: -{CHASE_BACK}}}\n" in files.get(CAMERA, ""),
          f"AnglerCameraSettingsSO.followOffset is not the lab's chase (0, {CHASE_UP}, -{CHASE_BACK})")
     cfg = files.get(CONFIG_PATH, "")
-    for key in ("brushNear", "dashFrac", "dashTime", "cameraLift", "cameraLiftTime", "paintedPreference", "lureGrowth", "faunaSpeed", "lockBiteCooldown", "biteRate", "swallowUpgradeElement", "lureScale", "brushScale", "riptideUpgradeElement", "lockBiteReach",
+    for key in ("brushNear", "dashFrac", "dashTime", "cameraLift", "cameraLiftTime", "paintedPreference", "lureGrowth", "faunaSpeed", "lockBiteCooldown", "biteRate", "swallowUpgradeElement", "lureScale", "schoolScale", "brushScale", "riptideUpgradeElement", "lockBiteReach",
                 "tameHueLean"):
         need(re.search(r"^  %s:" % key, cfg, re.M), f"AnglerConfig has no {key} (rounds 3-4, the school's mark; re-seed it or add the line)")
     need(len(re.findall(r"^  - \{fileID: 11400000, guid: [0-9a-f]{32}, type: 2\}$", cfg.split("  omniFauna:")[-1].split("  companionFauna:")[0], re.M)) > 0,

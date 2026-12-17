@@ -1,5 +1,7 @@
 # Landslide - the Rhino's Space game
 
+> **2026-12-15, the Rhino rework (rw-rhino-ubcxqh, `R_VesselActions/RHINO_REWORK.md`):** Space is the Plow now, a cone on the horn (base radius 7 to 20 u), not the Blade; thrown prisms also burst (Energize). The card copy says so (`author_landslide_assets.py`).
+
 `GameModes.Landslide = 123`, hint toast `LandslideHint = 198` (both reserved for it by
 `Docs/ElementalLoop/GAME_KIT_ROSTER.md` row 33, 2026-11-15, under the working name "Avalanche"; renamed because
 Avalanche is the Rhino's retired Charge L5). Generator: `Tools/Build/author_landslide_assets.py`.

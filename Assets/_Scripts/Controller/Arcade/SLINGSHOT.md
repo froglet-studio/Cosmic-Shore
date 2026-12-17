@@ -169,7 +169,7 @@ An AI Stoat flies the course on the platform's gate approach (commit 160 / lead 
 `StoatSlingExecutor.AutopilotSwing`, the Stoat's only autopilot, presses the trigger on the side of its target whenever
 the target is at least `aiSlingMinTurnDegrees` off the nose and `aiSlingMinDistance` away (judged on the race line's
 bearing at the ring's range), or for the warp alone on a leg longer than `aiWarpMinDistance`, at most every
-`aiSlingIntervalSeconds`, and lets go of the trigger at once — the hole stays up. Steering for its target it passes beside
+`aiSlingIntervalSeconds`, and holds the trigger while its hole is up (a hole lives while its trigger is held, 2026-12-03). Steering for its target it passes beside
 the hole and is swung; it is let go once it faces its target within 8°. Both edges go through the **replicated** press
 path. Slingshot's numbers are Stoat run1's, trained in the real game (2026-11-17): it hardly presses to turn (154°) and
 presses for the warp on almost any leg (11.5 u). The AI draws nothing.

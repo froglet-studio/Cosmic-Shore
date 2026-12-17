@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Murmuration Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8c7038a5cbb034e9a538559942de7db6, type: 2}
+  - {fileID: 11400000, guid: f842e4db1187c74ee254f974b6d2346c, type: 2}
+  - {fileID: 11400000, guid: 228fcf7a12fbbde34efc0dba51c25125, type: 2}
+  - {fileID: 11400000, guid: 984a1164ec3fec9eadb2d907e9457807, type: 2}
+  - {fileID: 11400000, guid: 3bc3d6b4ce4fd7343577e5bf3530d8d5, type: 2}
+  - {fileID: 11400000, guid: d169f3fe5da1eea33f2c5e2703aee68e, type: 2}
+  - {fileID: 11400000, guid: 50a8b983674c55b453446823805c6b88, type: 2}
+  - {fileID: 11400000, guid: c3468c376b17a304d4e1950c8d8914b6, type: 2}
+  - {fileID: 11400000, guid: c8e5ca662fcec0502c95e5db613eeb31, type: 2}
+  - {fileID: 11400000, guid: 817776e73d07263e5b214af3ee6f5350, type: 2}
+  - {fileID: 11400000, guid: d1d09209b09276a3fc1b8c7711c37edb, type: 2}
+  - {fileID: 11400000, guid: 10b2e6e29704b9c354ce1dd008d5f34b, type: 2}
+  - {fileID: 11400000, guid: 26d77e3125041eb2ff36f76364535820, type: 2}
+  - {fileID: 11400000, guid: de66fe9e9ba5eae33ccb308c90576b6a, type: 2}
+  - {fileID: 11400000, guid: e84e30bc8037c9e9a813ebc7ec8244b3, type: 2}
+  - {fileID: 11400000, guid: 9ba742d97d62d9b1707ec212deacd7e8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 5
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 30
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 4
+  HerbivoreSpawnRadius: 800
+  PredatorSpawnPointCount: 2
+  PredatorSpawnRadius: 900
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 64b2429eefde1f8e20b6cd26af03d6c9, type: 2}
+  - {fileID: 11400000, guid: b0d5051e081dd4ec87e62e3a37883298, type: 2}
+  - {fileID: 11400000, guid: bffac236819f90909cac169d776515ce, type: 2}
+  - {fileID: 11400000, guid: 5dbd6897287651a45986421f36b5b64e, type: 2}
+  - {fileID: 11400000, guid: 62cd6c4fa2f03803e09c5e64beffebc9, type: 2}
+  - {fileID: 11400000, guid: e433ef0ceccdb1108744f0da4a8fd653, type: 2}
+  - {fileID: 11400000, guid: 4deb5029247b75e144deed5ec3545cf6, type: 2}
+  - {fileID: 11400000, guid: 07141ab58dd2c87946ccd03a496ef740, type: 2}
+  - {fileID: 11400000, guid: 360c66eeed27cbe2b4ab1f9f2623a3f8, type: 2}
+  - {fileID: 11400000, guid: d5e998103f508ab60835aa2d0135c402, type: 2}
+  - {fileID: 11400000, guid: 1dbb775eebccc6779e725ea16d799fac, type: 2}
+  - {fileID: 11400000, guid: 33352e04bbba3b7df05b9fd37731dfa8, type: 2}
+  - {fileID: 11400000, guid: 4f283c9c8694f4fa2b21d609cc8ab861, type: 2}
+  - {fileID: 11400000, guid: ad024ff350e5d554b1d65f6146f0d19f, type: 2}
+  - {fileID: 11400000, guid: d5d958b408c7b0032a1a7f33ea7b1c81, type: 2}
+  - {fileID: 11400000, guid: 5e3b26ef9aa81c6fe8537fc375ac5a20, type: 2}

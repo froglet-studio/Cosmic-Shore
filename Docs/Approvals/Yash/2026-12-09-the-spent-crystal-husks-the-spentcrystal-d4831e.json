@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-09-the-spent-crystal-husks-the-spentcrystal-d4831e",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T10:15:48+00:00",
+  "area": "crystal pickup performance (perf hunt #2550)",
+  "summary": "The spent-crystal husks the SpentCrystalPoolManager pools are now shard bursts: 8 child MeshRenderers each (shared material, one MaterialPropertyBlock, no material per spawn), animated in Update for 0.36 s instead of a 1.4-12 s drift; a sixth pool was added for the omni burst, and hull fusions Instantiate a 5-shard spark (0.22 s) at the mate.",
+  "why": "World-look round R1, the crystal capture: Garrett approved the side by side on 2026-12-09; the flat husk failed the look language (60 flat triangles, life set by distance).",
+  "branch": "claude/project-thread-oy9di0",
+  "commit": "b79df1d72",
+  "paths": [
+    "Assets/_Prefabs/Environment/PrismManagers.prefab",
+    "Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs",
+    "Assets/_Scripts/Utility/Effects/CrystalShardBurst.cs",
+    "Assets/_Scripts/Utility/Effects/Impact.cs"
+  ]
+}

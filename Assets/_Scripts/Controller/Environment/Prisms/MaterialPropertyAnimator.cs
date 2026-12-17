@@ -295,14 +295,16 @@ namespace CosmicShore.Gameplay
                 // Touchpoint 3: ONE scheduled settle — clear the stamp (invisible: at
                 // t >= end the shader lerp already equals the bound material) and fire
                 // the caller's completion.
-                timers?.ScheduleAction(this, duration, () =>
-                {
-                    _clockColorActive = false;
-                    if (cachedPrism != null)
-                        PrismRenderService.ClearColorTransitionStamp(in cachedPrism.RenderHandle);
-                    PrismMeshRendererStamps.ClearColorTransitionStamp(MeshRenderer);
-                    onComplete?.Invoke();
-                });
+                // The common caller has no completion of its own, and then the settle
+                // captures nothing: schedule the cached static form, which allocates nothing.
+                if (onComplete == null)
+                    timers?.ScheduleAction(this, duration, s_settleClockColor, 0f);
+                else
+                    timers?.ScheduleAction(this, duration, () =>
+                    {
+                        SettleClockColor();
+                        onComplete.Invoke();
+                    });
             }
             else if (onComplete != null)
             {
@@ -310,6 +312,21 @@ namespace CosmicShore.Gameplay
                 // bind above IS the transition. Preserve completion timing.
                 timers?.ScheduleAction(this, duration, () => onComplete());
             }
+        }
+
+        static readonly Action<UnityEngine.Object, float> s_settleClockColor = SettleClockColor;
+
+        static void SettleClockColor(UnityEngine.Object owner, float _)
+        {
+            if (owner is MaterialPropertyAnimator animator) animator.SettleClockColor();
+        }
+
+        void SettleClockColor()
+        {
+            _clockColorActive = false;
+            if (cachedPrism != null)
+                PrismRenderService.ClearColorTransitionStamp(in cachedPrism.RenderHandle);
+            PrismMeshRendererStamps.ClearColorTransitionStamp(MeshRenderer);
         }
 
         public void SetTransparency(bool transparent)

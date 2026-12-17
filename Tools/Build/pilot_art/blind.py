@@ -182,6 +182,7 @@ NAMES = {
     "Puffin": (["puffin", "sea parrot"], ["auk", "sea ?bird", "penguin"]),
     "Ram": (["ram", "sheep", "bighorn", "mouflon"], ["goat", "ibex"]),
     "Ratel": (["ratel", "honey badger"], _kin(MUSTELIDS)),
+    "Raccoon": (["raccoon"], ["coati", "ringtail"]),
     "Raven": (["raven", "crow"], ["corvid", "black ?bird", "magpie", "rook", "jackdaw", "jay"]),
     "Red panda": (["red panda", "lesser panda"], ["racc?oon"]),
     "Scorpion": (["scorpion"], ["lobster", "crayfish", "crawfish"]),

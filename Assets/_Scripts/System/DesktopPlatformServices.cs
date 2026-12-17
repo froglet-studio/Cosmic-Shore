@@ -34,6 +34,14 @@ namespace CosmicShore.Core
         // ──────────────────────────────────────────────
 
         /// <summary>
+        /// True where the game shows its own Quit Game button: the desktop players and the Editor,
+        /// and Android, where players expect to close a full-screen game from its menu (the system
+        /// bars are hidden, so the OS's own way out takes two edge swipes). Not iOS: Apple's review
+        /// treats a self-quit control as a defect, and <c>Application.Quit</c> is not supported there.
+        /// </summary>
+        public static bool CanQuitFromUI => IsDesktop || Application.platform == RuntimePlatform.Android;
+
+        /// <summary>
         /// Closes the game. Raises Unity's normal quit path, so
         /// <c>ApplicationLifecycleManager.OnApplicationQuit</c> still fires and the analytics
         /// facade still gets its final flush. Stops play mode instead when run from the editor.

@@ -468,6 +468,11 @@ namespace CosmicShore.Utility.AITraining.Editor
                                                    "matches would fill the person's replay list");
             cloud.intValue = 0;
             keep.intValue = KeepReplays;
+            // A training run records its own matches whatever the game's Record Matches says (on again since
+            // 2026-12-12; it was off from 2026-12-02), so a later switch-off does not stop training recordings.
+            // A version from before the switch has no such field and always records.
+            var record = replaySo.FindProperty("recordMatches");
+            if (record != null) record.boolValue = true;
             replaySo.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(replay);
             output.stringValue = folder;

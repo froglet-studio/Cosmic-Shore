@@ -57,6 +57,7 @@ namespace CosmicShore.Player
         {
             // The diagnostics overlay (F3) shown from the start: --diag, or the launcher's SETTINGS > GAME switch.
             if (Environment.GetEnvironmentVariable("COSMIC_SHORE_DIAG") == "1") PlayerDiagnostics.StartVisible = true;
+            VideoDecoder.Install();   // video clips decoded by the ffmpeg on the PATH (the phone player installs none)
             string scene = null, screenshot = null;
             int frames = -1, width = 1600, height = 900;
             bool headless = false, quiet = false, reportRender = false;
@@ -84,6 +85,8 @@ namespace CosmicShore.Player
                 {
                     case "--scene" when i + 1 < args.Length: scene = args[++i]; break;
                     case "--arcade" when i + 1 < args.Length: ArcadeAutoStart.Mode = args[++i]; break;
+                    case "--arcade-intensity" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Intensity); break;
+                    case "--arcade-players" when i + 1 < args.Length: int.TryParse(args[++i], out ArcadeAutoStart.Players); break;
                     case "--screenshot" when i + 1 < args.Length: screenshot = args[++i]; break;
                     case "--frames" when i + 1 < args.Length: int.TryParse(args[++i], out frames); break;
                     case "--headless": headless = true; break;
@@ -142,6 +145,7 @@ namespace CosmicShore.Player
                         return UgsRelayCheckMain(region);
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
+                    case "--borderless": PlayerWindow.StartBorderless = true; break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;
                     case "--session-report" when i + 1 < args.Length: sessionReport = args[++i]; break;
                     case "--msaa" when i + 1 < args.Length: int.TryParse(args[++i], out CosmicShore.Render.RenderQuality.Msaa); break;

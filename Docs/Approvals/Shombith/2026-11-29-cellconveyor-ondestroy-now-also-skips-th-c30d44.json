@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-29-cellconveyor-ondestroy-now-also-skips-th-c30d44",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-11-29T04:07:02+00:00",
+  "area": "Voyages corridor (CellConveyor)",
+  "summary": "CellConveyor.OnDestroy now also skips the satellite strike once Application.quitting fired (play-mode exit): the scene-loaded check alone let Cell0_RetiringWorld leak on your Voyage runs on 2026-11-28 (E-c703a8f80b). Daily bug sweep.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "38dbb1983"
+}

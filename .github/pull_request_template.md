@@ -2,6 +2,15 @@
 
 <!-- What the change delivers and why, in a few sentences. -->
 
+## Try it
+
+<!-- For a change a tester can play (anything under Assets/ outside Editor/ and Tests/): one line saying where to go
+     and what to do, for example "Toybox > Sparrow, hold the right stick to barrel roll". Source Control's What's New
+     tab in Unity shows it on the change's card. That tab reads the MERGE COMMIT, not this description: /ship copies
+     the line there (Tools/Build/try_it.py merge-message). Merging by hand on GitHub, add "Try it: <the line>" under
+     the title in the merge box. Delete the section for tools, docs or tests only. -->
+Try it:
+
 ## Verification
 
 <!-- What actually ran (gates.sh, unity_refcompile, the editor) and what a person still has to check by hand. -->

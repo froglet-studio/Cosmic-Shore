@@ -35,12 +35,12 @@ MonoBehaviour:
       up in its own domain colour.
   - Element: 2
     AbilityLabel: Crystal Seeding
-    AbilityDescription: PASSIVE - no input. Every recharge the Dolphin seeds one
-      crystal at a random point in the cell's cytoplasm, ammunition to find and blast
-      through. The recharge is 15 s at rest and
-      half that at level 10. Below level 5 the seed is an ordinary OMNI crystal that
-      any pilot who reaches it first may take; at level 5 it lands TEAM-locked and
-      only your domain can collect it.
+    AbilityDescription: PASSIVE - no input. Every recharge the Dolphin seeds crystals
+      at random points in the cell's cytoplasm, ammunition to find and blast through.
+      Mass sets how many each seeding plants - one at rest, two at level 10. The recharge
+      is 15 s and belongs to Time (half that at Time 10). Below level 5 the seed is an
+      ordinary OMNI crystal that any pilot who reaches it first may take; at level 5
+      it lands TEAM-locked and only your domain can collect it.
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -66,7 +66,8 @@ MonoBehaviour:
     AbilityDescription: 'Drift to bank boost, let go to spend it - the drift IS the
       charge, and the lower card fills with it. Time sets how fast the bank fills,
       x1 at rest and x2.5 at level 10, so a high-Time Dolphin banks a full boost in
-      one short drift. Time does not touch the boost''s speed. At level 5 the drift
+      one short drift. Time does not touch the boost''s speed; it also halves the crystal
+      seeding''s 15 s recharge by level 10. At level 5 the drift
       itself becomes the ward - while drifting a danger prism''s all-element drain
       does not land.'
     Input: 2

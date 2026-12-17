@@ -7,7 +7,7 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// End-game scoreboard row for a single player.
-    /// Displays avatar, username, formatted score, and optional "+N" crystal reward.
+    /// Displays avatar, username and formatted score.
     /// Background tints to the player's domain color.
     ///
     /// Score-number animation is delegated to <see cref="ScoreNumberAnimator"/> and
@@ -38,9 +38,6 @@ namespace CosmicShore.UI
         [SerializeField] private GameObject dataPanelsRoot;
         [Tooltip("Optional secondary data text (e.g. crystals collected, clean streak)")]
         [SerializeField] private TMP_Text secondaryStatText;
-        [Tooltip("Optional '+N' crystal reward text shown only for winners")]
-        [SerializeField] private GameObject crystalRewardRoot;
-        [SerializeField] private TMP_Text crystalRewardText;
 
         [Header("Style-B row (Docs/MENU_REDESIGN_B.md section 22.4) - all optional")]
         [Tooltip("The placing - '1', '2' - drawn from the card's order on the board.")]
@@ -117,7 +114,6 @@ namespace CosmicShore.UI
                 rankText.color = CosmicShore.UI.UITheme.Resolve(null, staggerIndex == 0 ? leaderRankToken : rankToken);
             }
             SetLocal(false);
-            HideCrystalReward();
             HideSecondaryStat();
             PlayEntrance(staggerIndex);
         }
@@ -146,23 +142,6 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// Shows a "+N" crystal reward on this card (e.g. for the winning player).
-        /// </summary>
-        public void ShowCrystalReward(int crystalCount)
-        {
-            if (!crystalRewardRoot || !crystalRewardText) return;
-            crystalRewardText.text = $"+{crystalCount}";
-            crystalRewardRoot.SetActive(true);
-            RefreshDataPanelsRoot();
-        }
-
-        public void HideCrystalReward()
-        {
-            if (crystalRewardRoot) crystalRewardRoot.SetActive(false);
-            RefreshDataPanelsRoot();
-        }
-
-        /// <summary>
         /// Optional secondary stat line (e.g. "Jousts: 3" or "Crystals: 12").
         /// </summary>
         public void ShowSecondaryStat(string statText)
@@ -182,20 +161,14 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
-        /// The shared DataPanels background is the parent of BOTH the secondary stat
-        /// and the crystal-reward line, so it must be visible when either child is
-        /// showing and hidden only when neither is - otherwise an empty panel renders
-        /// behind cards that have no extra stats (the old code never hid it). Driven
-        /// from the child active-states so it stays correct regardless of the order in
-        /// which Show/Hide are called (e.g. a winner with no secondary stat).
+        /// The shared DataPanels background holds the secondary stat, so it shows only
+        /// while that line does - otherwise an empty panel renders behind cards that
+        /// have no extra stats.
         /// </summary>
         void RefreshDataPanelsRoot()
         {
             if (!dataPanelsRoot) return;
-            bool anyChildShown =
-                (secondaryStatText && secondaryStatText.gameObject.activeSelf) ||
-                (crystalRewardRoot && crystalRewardRoot.activeSelf);
-            dataPanelsRoot.SetActive(anyChildShown);
+            dataPanelsRoot.SetActive(secondaryStatText && secondaryStatText.gameObject.activeSelf);
         }
 
         /// <summary>The local pilot's row wears the selection (and "(you)" after the name).</summary>

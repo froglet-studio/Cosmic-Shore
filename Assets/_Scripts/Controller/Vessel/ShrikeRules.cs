@@ -179,17 +179,18 @@ namespace CosmicShore.Gameplay
         public static bool BetterLock(LockClass kind, float angle, LockClass bestKind, float bestAngle)
             => kind < bestKind || kind == bestKind && angle < bestAngle;
 
-        /// <summary>The element each mode is (the eyepiece wears its petal): 0 Space (the lance), 1 Charge (the array),
-        /// 2 Time (the sling) — <c>ShrikeExecutor.Mode</c>'s order.</summary>
+        /// <summary>The element each mode is (the eyepiece wears its petal): 0 the lance (Charge), 1 the array (Space),
+        /// 2 the sling (Time) — <c>ShrikeExecutor.Mode</c>'s order. The element is the ability's mark on the ability map
+        /// (2026-12-11, canon finding <c>finding:shrike-crossed</c>: the lance moved to Charge, the array to Space).</summary>
         public static Element ModeElement(int mode) => mode switch
         {
-            1 => Element.Charge,
+            1 => Element.Space,
             2 => Element.Time,
-            _ => Element.Space,
+            _ => Element.Charge,
         };
 
-        /// <summary>Does the Void Lance break this block? Every block, but super-shielded mass only with the Space
-        /// upgrade (Garrett, 2026-10-15); below it, super-shielded mass lets the beam pass.</summary>
+        /// <summary>Does the Void Lance break this block? Every block, but super-shielded mass only with the lance's
+        /// Charge upgrade, Void Pierce (Garrett, 2026-10-15); below it, super-shielded mass lets the beam pass.</summary>
         public static bool LanceBreaks(bool superShielded, bool upgraded) => !superShielded || upgraded;
         // ------------------------------------------------------------------ the woven nest (Garrett, 2026-11-19)
 

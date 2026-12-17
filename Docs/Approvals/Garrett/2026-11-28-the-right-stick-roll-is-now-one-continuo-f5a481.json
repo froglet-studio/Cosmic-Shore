@@ -1,0 +1,10 @@
+{
+  "id": "2026-11-28-the-right-stick-roll-is-now-one-continuo-f5a481",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-11-28T21:38:39+00:00",
+  "area": "Sparrow barrel roll (BarrelRollController, after #2228)",
+  "summary": "The right-stick roll is now one continuous spin while held (it eased to a stop between turns before), landing upright on release; the slide is a steady stream instead of one pulse per roll. Honeyguide shares the component.",
+  "branch": "claude/project-thread-s9immv",
+  "commit": "a180769f1"
+}

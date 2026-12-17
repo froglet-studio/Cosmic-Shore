@@ -139,6 +139,197 @@ namespace CosmicShore.Tests
                 ?.GetCustomAttribute<RuntimeInitializeOnLoadMethodAttribute>(), "Reset runs when Play starts");
         }
 
+        // B31 again (2026-12-01): the SDK reads a lobby itself inside every session create and join, outside
+        // the pacer. In the four-player run of that day a refresh tick's read went out while the party
+        // create was in flight and was refused ("Rate limited during refresh - backing off", 2 of 16 boots).
+
+        [Test]
+        public void ReadPacer_ASessionCallInFlightIsSeen_AndItsEndClaimsTheReadSlot()
+        {
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight);
+            double create = LobbyReadPacer.BeginSdkSessionCall();
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight, "the refresh tick skips its polls now");
+            Assert.AreEqual(0, LobbyReadPacer.SecondsUntilNextRead(), "a read something waits on is not held by it");
+
+            _clock += 3;
+            double join = LobbyReadPacer.BeginSdkSessionCall();   // the converge's join beside the party create
+            _clock += 1;
+            LobbyReadPacer.EndSdkSessionCall(join);
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight, "the create is still out");
+            Assert.AreEqual(LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS,
+                LobbyReadPacer.SecondsUntilNextRead(), 1e-9,
+                "the join's end counts as a read, and so does the SDK's own read 2 s after it (B54)");
+
+            _clock += 2;
+            LobbyReadPacer.EndSdkSessionCall(create);
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight);
+            Assert.IsFalse(LobbyReadPacer.TryTakeTurn(), "our read right behind the SDK's waits (it was the 429)");
+            _clock += LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS;
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+        }
+
+        // B54 (2026-12-03, B31 family): two reads of the SDK's the 2026-12-01 fix did not see. The host's one
+        // 429 in belac+yskha-20261201_224501 came 10 s after the guest left, while the guest re-hosted and its
+        // presence writes reached the host as pushes.
+
+        /// <summary>SessionManager.RegisterSession reads the session again 2 s after a create or join returns:
+        /// no read of ours may share its second.</summary>
+        [Test]
+        public void ReadPacer_NoReadOfOursSharesTheSdksRefreshTwoSecondsAfterAJoin()
+        {
+            double join = LobbyReadPacer.BeginSdkSessionCall();
+            _clock += 3;
+            LobbyReadPacer.EndSdkSessionCall(join);
+            double sdkRefreshAt = _clock + LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS;
+
+            for (double t = 0; t <= 4; t += 0.05)
+            {
+                _clock = sdkRefreshAt - LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + t;
+                if (!LobbyReadPacer.TryTakeTurn()) continue;
+                Assert.GreaterOrEqual(System.Math.Abs(_clock - sdkRefreshAt), 1.0 - 1e-9,
+                    $"a read of ours {t:0.00} s after the join, in the same second as the SDK's own refresh");
+                return;
+            }
+            Assert.Fail("no read of ours went out within 4 s of the join");
+        }
+
+        /// <summary>A pushed change that skips a version makes the SDK read the lobby before it raises Changed.
+        /// Changed claims the read slot, from whatever thread raised it, once the main thread asks.</summary>
+        [Test]
+        public void ReadPacer_ASessionChangeClaimsTheReadSlot_FromAnyThread()
+        {
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+            _clock += 5;
+            var raised = new System.Threading.Thread(LobbyReadPacer.NoteSdkSessionChanged);
+            raised.Start();
+            raised.Join();
+            Assert.IsFalse(LobbyReadPacer.TryTakeTurn(), "the SDK may have just read: ours waits a second");
+            StringAssert.Contains("0.0s ago", LobbyReadPacer.DescribeLastSdkActivity());
+            _clock += LobbyReadPacer.MIN_SPACING_SECONDS;
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+
+            LobbyReadPacer.NoteSdkSessionChanged();
+            LobbyReadPacer.Reset();
+            Assert.AreEqual(0, LobbyReadPacer.SecondsUntilNextRead(), "a change the last Play saw is not this Play's");
+            StringAssert.Contains("no SDK lobby activity", LobbyReadPacer.DescribeLastSdkActivity());
+        }
+
+        /// <summary>Both sessions we read (the presence lobby, the party session) feed Changed to the pacer.</summary>
+        [TestCase("Assets/_Scripts/Controller/Party/Services/PresencePushChannel.cs")]
+        [TestCase("Assets/_Scripts/Controller/Party/Services/PartySessionService.cs")]
+        public void EverySessionWeRead_TellsThePacerWhenItChanges(string path)
+        {
+            Assert.IsTrue(System.IO.File.Exists(path), $"{path} moved; update this test.");
+            string source = System.IO.File.ReadAllText(path);
+            StringAssert.Contains(".Changed                 += LobbyReadPacer.NoteSdkSessionChanged", source,
+                $"{path} no longer tells the read pacer about its session's changes (B54).");
+            StringAssert.Contains(".Changed                 -= LobbyReadPacer.NoteSdkSessionChanged", source,
+                $"{path} subscribes the pacer but never lets go.");
+        }
+
+        [Test]
+        public void ReadPacer_ASessionCallThatNeverEnds_StopsCountingAtItsLimit_AndANewPlayForgetsIt()
+        {
+            LobbyReadPacer.BeginSdkSessionCall();   // B51: a join the SDK never answers
+            _clock += LobbyReadPacer.MAX_SDK_CALL_SECONDS - 0.1;
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight);
+            _clock += 0.2;
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight, "the tick polls again: a hung call never stops it for good");
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+
+            LobbyReadPacer.BeginSdkSessionCall();
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight);
+            LobbyReadPacer.Reset();
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight, "a call the last Play left pending is not in flight in this one");
+        }
+
+        [Test]
+        public void ReadPacer_DuringSdkSessionCall_MarksTheCallUntilItReturnsOrThrows()
+        {
+            var answer = new Cysharp.Threading.Tasks.UniTaskCompletionSource<int>();
+            var call = LobbyReadPacer.DuringSdkSessionCallAsync(() => answer.Task);
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight, "in flight while the SDK has not answered");
+            _clock += 2;
+            answer.TrySetResult(7);
+            Assert.AreEqual(7, call.GetAwaiter().GetResult());
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight);
+            Assert.AreEqual(LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS,
+                LobbyReadPacer.SecondsUntilNextRead(), 1e-9, "a session it returned is read again by the SDK 2 s on (B54)");
+
+            _clock += 5;
+            var refused = new Cysharp.Threading.Tasks.UniTaskCompletionSource<int>();
+            var failing = LobbyReadPacer.DuringSdkSessionCallAsync(() => refused.Task);
+            Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight);
+            refused.TrySetException(new System.InvalidOperationException("the SDK refused"));
+            Assert.Throws<System.InvalidOperationException>(() => failing.GetAwaiter().GetResult());
+            Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight, "a failed call ends too");
+            Assert.AreEqual(LobbyReadPacer.MIN_SPACING_SECONDS, LobbyReadPacer.SecondsUntilNextRead(), 1e-9,
+                "a refused call registers no session, so the SDK has no refresh to make after it");
+        }
+
+        // The gate for the rule above: a session create or join that is not marked is invisible to the pacer,
+        // and nothing else would say so (it compiles, it works, and it costs a 429 at the next boot).
+
+        static readonly string[] SessionCalls =
+        {
+            ".CreateSessionAsync(", ".JoinSessionByIdAsync(", ".JoinSessionByCodeAsync(", ".CreateOrJoinSessionAsync(",
+        };
+
+        /// <summary>Runtime source lines under <paramref name="scriptsRoot"/> that call a session create / join unmarked.</summary>
+        internal static List<string> UnmarkedSessionCalls(string scriptsRoot)
+        {
+            var unmarked = new List<string>();
+            foreach (string path in System.IO.Directory.GetFiles(scriptsRoot, "*.cs", System.IO.SearchOption.AllDirectories))
+            {
+                string unix = path.Replace('\\', '/');
+                if (unix.Contains("/Tests/") || unix.Contains("/Editor/")) continue;
+                string[] lines = System.IO.File.ReadAllLines(path);
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string line = lines[i].TrimStart();
+                    if (line.StartsWith("//") || line.StartsWith("*")) continue;
+                    bool calls = false;
+                    foreach (string call in SessionCalls) calls |= line.Contains(call);
+                    if (!calls) continue;
+                    // The mark is on the call's own line or the one above (the delegate's opening line).
+                    bool marked = line.Contains("DuringSdkSessionCallAsync") ||
+                                  (i > 0 && lines[i - 1].Contains("DuringSdkSessionCallAsync"));
+                    if (!marked) unmarked.Add($"{unix.Substring(scriptsRoot.Length).TrimStart('/')}:{i + 1}");
+                }
+            }
+            return unmarked;
+        }
+
+        [Test]
+        public void EverySessionCreateAndJoinOfOurs_TellsTheReadPacer()
+        {
+            var unmarked = UnmarkedSessionCalls(Application.dataPath.Replace('\\', '/') + "/_Scripts");
+            Assert.IsEmpty(unmarked, "wrap each in LobbyReadPacer.DuringSdkSessionCallAsync: " + string.Join(", ", unmarked));
+        }
+
+        [Test]
+        public void TheSessionCallGate_FindsAnUnmarkedCall()
+        {
+            // Negative control: the same scan over a folder that holds one marked call and one that is not.
+            string root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "cs_session_call_gate_" + System.Guid.NewGuid().ToString("N"));
+            System.IO.Directory.CreateDirectory(root);
+            try
+            {
+                System.IO.File.WriteAllText(System.IO.Path.Combine(root, "Marked.cs"),
+                    "x = await policy.ExecuteAsync(\"k\",\n" +
+                    "    () => LobbyReadPacer.DuringSdkSessionCallAsync(\n" +
+                    "        async () => await service.CreateSessionAsync(opts).AsMainThread()));\n" +
+                    "// a comment that names service.JoinSessionByIdAsync(id) is not a call\n");
+                System.IO.File.WriteAllText(System.IO.Path.Combine(root, "Unmarked.cs"),
+                    "x = await policy.ExecuteAsync(\"k\",\n" +
+                    "    async () => await service.JoinSessionByIdAsync(id, opts).AsMainThread());\n");
+                var unmarked = UnmarkedSessionCalls(root.Replace('\\', '/'));
+                Assert.AreEqual(1, unmarked.Count, string.Join(", ", unmarked));
+                StringAssert.Contains("Unmarked.cs:2", unmarked[0]);
+            }
+            finally { System.IO.Directory.Delete(root, true); }
+        }
+
         // ── B32: the shared presence lobby survives its host leaving ─────────────────────────
 
         [Test]

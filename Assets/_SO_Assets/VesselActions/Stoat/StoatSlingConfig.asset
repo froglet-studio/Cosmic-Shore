@@ -23,6 +23,7 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   orbitSpeedBonus: 0.15
+  straightPassBonus: 0.72
   launchPower:
     Enabled: 1
     Value: 1
@@ -31,16 +32,44 @@ MonoBehaviour:
     element: 2
     UseFloor: 1
     Floor: 0.5
-  massUpgradeShieldsLaunchTrail: 1
-  swingAhead: 150
-  swingSide: 35
   swingHorizon: 0.8
-  swingReach: 55
-  swingCatchDegrees: 40
+  swingReach: 100
+  swingCatchDegrees: 90
   swingMinDegrees: 15
-  swingMaxDegrees: 90
-  swingDegreesPerSecond: 150
+  swingMaxDegrees: 180
+  swingDegreesPerSecond: 180
   swingSeconds: 4
+  swimRule: 1
+  swimLeanDegrees: 20
+  swimMirrorReachShare: 0.9
+  swingEaseSeconds: 0.2
+  swingHoldGain: 3
+  aimAhead: 85
+  aimSideMax: 35
+  aimMinSide: 20
+  aimScalesWithReach: 1
+  aimEaseSeconds: 0.12
+  aimReturnSeconds: 0.15
+  aimDeadZone: 0.2
+  aimCurve: 1.5
+  aimBendFullTilt: 1
+  tiltTurnShare: 1
+  aimFrame: 1
+  placedSqueeze: 0.3
+  touchPlacesOnLift: 1
+  swingLayCooldown:
+    Enabled: 1
+    Value: 0.3
+    Min: 0.3
+    Max: 0.1
+    element: 1
+    UseFloor: 1
+    Floor: 0.05
+  pairSpeedBonus: 0.25
+  pairFlingShare: 0.3
+  pairStraighten: 0.9
+  pairFullBalance: 0.5
+  pairPresenceReach: 2
   swingKickShare: 0
   aiSwingFaceDegrees: 8
   swingStartEvent:
@@ -61,19 +90,57 @@ MonoBehaviour:
   accretionMax: 0.4
   pressWarpShare: 0.5
   momentumSeconds: 6
+  steerSteadiness: 1
+  steerFloor: 0.3
+  flickTurnMax: 1.5
+  flickTravelRate: 5
+  flickEaseSeconds: 0.15
+  swingSteerGain: 1.25
+  swingCorrectCut: 1
+  swingCorrectTailCut: 0.6
+  swingCorrectReferenceRate: 100
+  swingCorrectRateCut: 0.5
+  swingCorrectAdd: 0.15
+  swingCorrectEaseSeconds: 0.12
+  swingCorrectDeadZone: 0.1
+  swingCorrectCurve: 0.45
   speedCapShare: 1.6
   warpKickCapCruise: 3
   poleGM: 20000
+  holePull:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 3
+    element: 2
+    UseFloor: 1
+    Floor: 0.5
+  prismsPerFeedLevel: 10
+  feedElement: 2
+  feedOwnDomain: 0
+  stoneEnabled: 1
+  stoneMinSwallowed: 3
+  stoneBaseScale: {x: 20, y: 0.75, z: 5.5}
+  stoneScaleAtZero: 1.5
+  stoneScalePerPetal: 0.305
+  stoneScaleMin: 1
+  stoneScaleMax: 5.6
+  superStoneScale: 0.4
+  stoneLifetime: 0
+  massUpgradeSuperStone: 1
+  timeUpgradeChains: 1
   rippleSeparation: 90
   slingBoostMin: 0.25
   slingBoostMax: 0.9
   slingBoostSeconds: 1.5
-  catchWarpShare: 1.15
+  catchWarpShare: 0.8
   catchWarpFromPress: 1
   aiSlingMinTurnDegrees: 20
   aiSlingIntervalSeconds: 0.941
   aiSlingMinDistance: 123.282
   aiWarpMinDistance: 0
+  aiAimSharpDegrees: 0
+  reticle: {fileID: 11400000, guid: b2dc375d981c413b8f3db47f1b00ce3f, type: 2}
   holdStartEvent:
     Guid:
       Data1: -922617308

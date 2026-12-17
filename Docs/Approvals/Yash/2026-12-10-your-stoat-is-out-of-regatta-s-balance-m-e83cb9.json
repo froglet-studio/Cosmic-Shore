@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-10-your-stoat-is-out-of-regatta-s-balance-m-e83cb9",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-10T17:01:07+00:00",
+  "area": "the Stoat (feel pass #2707)",
+  "summary": "Your Stoat is out of Regatta's balance model (regatta_balance.py PULLED_FROM_MODEL) while it is judge-only, until it rejoins the card; no Stoat file was touched and your kit stays as you tuned it.",
+  "why": "#2707's cruise 48->42 and catchWarpShare 1.15->0.8 put the modelled Stoat at 7.9x the Rhino's race at I1 (gate 6.1x), so author_regatta_assets.py --check held bleeding-edge red from 2026-12-09 19:47 UTC (#2709). No Regatta-side lever fits 6.1x at I1 without your kit changing (it is already at Time 10; STOAT_WARP_KEPT at 1.0 fits only I3-I4), so Caleb kept it judge-only (it has been off the card since 2026-11-17). Your kit stays as tuned.",
+  "branch": "claude/project-thread-lm5nap",
+  "commit": "7e3976d35",
+  "paths": [
+    "Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md",
+    "Tools/Build/regatta_balance.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Time"
+    ]
+  }
+}

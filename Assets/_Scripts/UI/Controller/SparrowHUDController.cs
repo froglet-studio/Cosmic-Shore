@@ -50,6 +50,43 @@ namespace CosmicShore.UI
             if (!view) return;
 
             Subscribe();
+            BindBarrelRollCard();
+        }
+
+        BarrelRollController _barrelRoll;
+        System.Action<bool> _barrelRollHold;
+
+        /// <summary>
+        /// The PHONE roll (Shombith, 2026-11-28): a phone has no right stick, so pressing and holding the Barrel
+        /// Roll card rolls the Sparrow (BarrelRollController.SetCardHeld), aimed by the steering thumb, and the
+        /// card lights while held. Local pilot only. The touch layout is re-applied afterwards so the card, now
+        /// pressable, joins the buttons round the right thumb instead of the display strip.
+        /// </summary>
+        void BindBarrelRollCard()
+        {
+            UnbindBarrelRollCard();
+            if (_vesselStatus.IsInitializedAsAI || !_vesselStatus.IsLocalUser) return;
+            if (_vesselStatus is not Component vesselComponent) return;
+            _barrelRoll = vesselComponent.GetComponentInChildren<BarrelRollController>(true);
+            if (!_barrelRoll) return;
+
+            var roll = _barrelRoll;
+            _barrelRollHold = held =>
+            {
+                if (roll) roll.SetCardHeld(held);
+                if (view) view.SetCoreAbilityPressed(CoreAbility.BarrelRoll, held);
+            };
+            view.SetCoreAbilityHold(CoreAbility.BarrelRoll, _barrelRollHold);
+            TouchControlsHud.Attach(view, _vesselStatus);
+        }
+
+        void UnbindBarrelRollCard()
+        {
+            if (_barrelRollHold == null) return;
+            if (view) view.SetCoreAbilityHold(CoreAbility.BarrelRoll, null);
+            if (_barrelRoll) _barrelRoll.SetCardHeld(false);
+            _barrelRollHold = null;
+            _barrelRoll = null;
         }
 
         void Subscribe()

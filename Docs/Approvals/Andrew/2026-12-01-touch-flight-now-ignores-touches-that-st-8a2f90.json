@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-01-touch-flight-now-ignores-touches-that-st-8a2f90",
+  "to": "Andrew",
+  "by": "Shombith",
+  "date": "2026-12-01T12:11:52+00:00",
+  "area": "cameras, input and haptics",
+  "summary": "Touch flight now ignores touches that start in a thin band along the top and bottom edges of a phone's screen, and all touches while the app is out of focus, so Android's swipe to bring back the system bars no longer steers the vessel. Ability cards ignore presses in that band too.",
+  "why": "Players could not swipe down to exit the game on Android without the vessel taking the swipe as input.",
+  "branch": "claude/project-thread-f3t9j5",
+  "lane": "camera-input",
+  "commit": "3d7035853",
+  "paths": [
+    "Assets/_Scripts/Controller/IO/SystemEdgeGuard.cs",
+    "Assets/_Scripts/Controller/IO/TouchInputStrategy.cs",
+    "Assets/_Scripts/UI/Elements/AbilityCardPress.cs"
+  ]
+}

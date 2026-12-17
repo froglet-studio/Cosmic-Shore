@@ -1,0 +1,10 @@
+{
+  "name": "froglet-atlas-server",
+  "private": true,
+  "type": "module",
+  "description": "The Froglet Atlas on our own servers (Docs/LoopAtlas/web/PORT.md). No runtime dependencies.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler d1 migrations apply froglet-atlas --remote && npx wrangler deploy"
+  }
+}

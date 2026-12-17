@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-01-so-arcadegame-gets-a-computed-fewestseat-5ce6a8",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T14:32:05+00:00",
+  "area": "the arcade card seat rules (SO_ArcadeGame)",
+  "summary": "SO_ArcadeGame gets a computed FewestSeats (no new serialized field): the fewest seats a host may reduce a match to by removing AIs, min(MinPlayersAllowed, max(2, MinDomainsAllowed)). MinPlayersAllowed now means the count the launch screen opens with. On Spearline, Riposte, Cleave and Palisade (4 of 4) the host can now remove AIs down to 2 seats; every other card is unchanged.",
+  "why": "You could not make a 3-pilot Swordfish match on 2026-12-01: the fourth seat's AI had no remove button.",
+  "branch": "Ys-bleeding-edge",
+  "commit": "33e67613b",
+  "paths": [
+    "Assets/_Scripts/ScriptableObjects/SO_ArcadeGame.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Swordfish"
+    ]
+  }
+}

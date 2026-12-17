@@ -17,6 +17,8 @@ drafted for us.**
 | **Terms of Sale (virtual items)** | **Only if we sell tokens** | Draft written → counsel reviews | Public URL, linked from store page | Draft written, **on hold pending DLC-vs-tokens** |
 | **Refund policy** | Steam's applies to the app | Us, for the spent-token case | Same page as terms of sale | Covered in the terms draft |
 | **Support contact** | Yes (Steam requires one) | Garrett/Caleb | Steam store page | Checklist F2 |
+| **Fan content policy** | Yes, before inviting fan work at scale (`Docs/Canon/OWNERSHIP.md`) | Draft written → counsel reviews | Public URL on froglet.games once approved | Draft held privately, not in this public repo (2026-12-12) |
+| **Canon contributor agreement** | Yes, before any player or contributor text can become canon (`Docs/Canon/STAGE_GATES.md`) | Outline written → counsel drafts | Shown once before a first canon submission | Outline held privately (2026-12-12) |
 
 **The privacy policy is required whether or not we ever sell anything** — the game already collects
 analytics, crash reports, and Cloud Save data. It is checklist item F1 and it blocks launch.
@@ -103,7 +105,7 @@ fixed by the URL change that added this section. Re-grep before trusting a line 
 
 | # | Gap | Evidence | Who decides |
 |---|---|---|---|
-| 1 | The settings "Delete my data" row deletes nothing; it only opens `deleteDataUrl`. The one controller that calls `RequestDataDeletion` (`AnalyticsPrivacySettingsController`, guid `d891f53eef26405c8822f89d7cc004f1`) is in no scene or prefab. Deletion is a support-handled request until in-app deletion exists (Apple 5.1.1(v), Google Play account deletion). | `GameSettingsPanelController.OpenDeleteDataForm` | Game task |
+| 1 | The settings "Delete my data" row deletes nothing; it only opens `deleteDataUrl`. The one controller that calls `RequestDataDeletion` (`AnalyticsPrivacySettingsController`, guid `d891f53eef26405c8822f89d7cc004f1`) was in no scene or prefab and was deleted as dead code on 2026-10-25. Deletion is a support-handled request until in-app deletion exists (Apple 5.1.1(v), Google Play account deletion). | `GameSettingsPanelController.OpenDeleteDataForm` | Game task |
 | 2 | Under-13 players are kept out of analytics and crash reports only. Sign-in, Cloud Save, the public presence lobby and Friends start BEFORE the age question, and under-13s still get a public display name, friends and leaderboards. Template §8 ("we do not knowingly collect personal information… from them") overstates this. | `AppManager.StartAuthentication` runs before `PrivacyConsentOverlay.CreateIfNeeded` | Counsel (COPPA) |
 | 3 | "Anonymous" is inaccurate: events are keyed to the UGS player ID; Froglet Analytics also receives the display name, an install ID and progress totals as person properties; social events carry OTHER players' IDs. | `FrogletAnalyticsSink`, `AnalyticsServiceFacade` | Copy (done on the web page) |
 | 4 | ~~PostHog (EU) is missing from template §6 processors.~~ **Superseded 2026-11-17:** PostHog left the game on 2026-11-06 (#1761); the template §3b/§6/§9 and the web page (cosmic-shore-landing-page, `privacy.html`) now name Froglet's own analytics server on Oracle, the country it keeps (never the IP) and PostHog's closing date, 23 Nov 2026 (Shombith; closed that day). The Oracle region is still a placeholder to confirm. | `Resources/FrogletAnalyticsConfig.asset` | Copy (done) |

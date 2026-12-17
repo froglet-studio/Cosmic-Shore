@@ -220,7 +220,7 @@ CALL_RES = {
     # kind          regex over comment-blanked source (matches up to and incl. the '(')
     "upgrade":  re.compile(r"IsUpgradeActive\s*\("),
     "map":      re.compile(r"\.Multiplier\s*\(\s*Element\.(\w+)\s*\)"),
-    "scale":    re.compile(r"ElementalScaling\.(Multiplier|MultiplierFromRest|Scale)\s*\("),
+    "scale":    re.compile(r"ElementalScaling\.(Multiplier|ReplicatedMultiplier|MultiplierFromRest|Scale)\s*\("),
     "growth":   re.compile(r"ElementalScaling\.(RoundGrowthFactor|RoundGrowthFactorForLevel)\s*\("),
     "raw":      re.compile(r"ElementalScaling\.(Level01|MeetsQualitativeThreshold)\s*\("),
     # A FOURTH channel: a bespoke lerp fed by a direct level read, with its endpoints
@@ -277,7 +277,7 @@ def scan_symbols(prescanned):
     """Project-wide {property -> backing field} and {field -> code default}.
 
     An endpoint is regularly authored on a DIFFERENT script from the one that reads it
-    (`DeployTeamCrystalActionExecutor` reads `so.CooldownMultiplierAtFullMass`, declared on
+    (`DeployTeamCrystalActionExecutor` reads `so.CooldownMultiplierAtFullTime`, declared on
     `DeployTeamCrystalActionSO`), and that SO carries no elemental site of its own -- so
     resolving the name inside the reading file alone finds nothing and the tool reports a
     scaling site with no numbers. The lookup has to span the project."""

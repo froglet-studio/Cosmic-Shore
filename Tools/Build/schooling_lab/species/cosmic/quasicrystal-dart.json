@@ -1,0 +1,67 @@
+{
+  "name": "Quasicrystal Dart",
+  "n": 180,
+  "genome": {
+    "r_sep": 0.3,
+    "r_ali": 1.0403221439238963,
+    "r_coh": 8.571742746636877,
+    "w_sep": 2.775921402714954,
+    "w_ali": 1.756347872902995,
+    "w_coh": 1.9677247024696538,
+    "v_min": 1.135940972323954,
+    "v_max": 1.3756623660264444,
+    "turn": 0.3322645109100963,
+    "blind": 0.48086115630681836,
+    "level": 1.6113662704009708,
+    "mill": 0.21308740100812162,
+    "pulse_amp": 0.12427661155099012,
+    "pulse_hz": 0.10903022907484816,
+    "pulse_sync": 0.017277121155266167,
+    "noise": 0.06724314973982869,
+    "home": 0.29893311357582675,
+    "leader_frac": 0.10014826938465152,
+    "leader_w": 0.7510140403884022,
+    "pred_w": 0.0,
+    "pred_r": 3.1867787523889106,
+    "split": 1.0,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "groups": 2,
+    "mill": 0.6,
+    "polar": 0.15,
+    "flatness": 0.75
+  },
+  "achieved": {
+    "polar": 0.11056102353303199,
+    "mill": 0.5481409144141268,
+    "nnd": 0.2991459881480381,
+    "extent": 1.5192397242377356,
+    "flatness": 0.7228319655912541,
+    "speed_cv": 0.39412837986603255,
+    "groups": 1.375
+  },
+  "score": -0.21058409570715236,
+  "style": {
+    "bg": [
+      16,
+      6,
+      4
+    ],
+    "body": [
+      255,
+      190,
+      90
+    ],
+    "accent": [
+      255,
+      255,
+      220
+    ],
+    "glyph": "dart",
+    "scale": 0.9,
+    "view": 0.7,
+    "orbit": 0.004
+  },
+  "notes": "Two interleaved dart-rings that refuse to merge, wheeling past each other in a never-repeating quasicrystal pattern; threading the gap between rings charges boost."
+}

@@ -1,6 +1,6 @@
 ---
 name: ship
-description: End-of-branch shipping protocol - review everything on the branch, prove any editor tool's ASSET OUTPUT actually landed (§2.5, never skipped), complete the documentation so the work is ready to build from, feed what any LAB on the branch taught back into the /labmaker skill (§3.55), make an honest go/no-go call (pushing back with a concrete iteration list when the branch needs another pass), and only then open the pull request - and on a GO, merge it into bleeding-edge (§5.7; Garrett 2026-11-10: batch-test on bleeding-edge and fix what does not work). Use when a feature branch feels done ("wrap this up", "open the PR", "ship it"), before ANY pull request is created, or at the end of a long working session. Depth variants: /ship-quick (fast), /ship-deep (thorough), /ship-tools (tool output + retirement only). Pairs with /reorient (run it first when the session has run long or bleeding-edge may have moved). Starts with a 1-second triage (Tools/Build/ship_triage.py) that names the sections and traps this branch needs, runs the gates in parallel in the background, and ends by offering to hand the swim lane off (/handoff-to-<person>, /handoff-open, /handoff-for-test; §6.5).
+description: End-of-branch shipping protocol - review everything on the branch, prove any editor tool's ASSET OUTPUT actually landed (§2.5, never skipped), complete the documentation so the work is ready to build from, feed what any LAB on the branch taught back into the /labmaker skill (§3.55), make an honest go/no-go call (pushing back with a concrete iteration list when the branch needs another pass), and only then open the pull request - and on a GO, merge it into bleeding-edge (§5.7; Garrett 2026-11-10: batch-test on bleeding-edge and fix what does not work). Use when a feature branch feels done ("wrap this up", "open the PR", "ship it"), before ANY pull request is created, or at the end of a long working session. Depth variants: /ship-quick (fast), /ship-deep (thorough), /ship-tools (tool output + retirement only). Pairs with /reorient (run it first when the session has run long or bleeding-edge may have moved). Starts with a 1-second triage (Tools/Build/ship_triage.py) that names the sections and traps this branch needs, runs the gates in parallel in the background, and ends by offering to hand the swim lane off (/handoff-to-<person>, /handoff-open, /handoff-for-test; §6.5) and, once nothing is left for the thread to do, suggesting it be archived (§6.6).
 ---
 
 # Ship Protocol — review, document, decide, PR, merge
@@ -63,7 +63,7 @@ exists to prevent.
 
 ## 0.05 The verify rule — what gates a C# commit (and what not to spend the branch's time on)
 
-**The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. `/verify-unity` is not required until that skill merges.
+**The verify rule (Shombith's decision, 2026-10-29): every C# commit passes `Tools/Build/unity_refcompile` (`bash Tools/Build/unity_refcompile/run.sh`) plus whatever `/ship` already gates on (`bash .claude/skills/ship/gates.sh`). When a Unity editor is open, also run the `unity` CLI. If neither ran, say so in the commit/PR and add an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`.** Never claim a verification that didn't run. The headless real-editor check, `bash Tools/Build/verify_unity.sh --project <worktree>`, counts as the editor run when it can run.
 
 This is the same rule, in the same words, as `CLAUDE.md` § "Unity CLI verification"; if the two
 ever differ, fix both. It holds in every mode (`/ship`, `/ship-quick`, `/ship-deep`, `/ship-tools`).
@@ -422,6 +422,13 @@ scene) is still a NO.
   `Assets/_Scenes/Menu_Main.unity`, `GameCanvas`, `Assets/_SO_Assets/UI/` or `Assets/_Scripts/UI/`, the PR body carries the
   template's `## UI checklist` with every box ticked or `N/A - <why>` (`python3 Tools/Build/check_ui_pr.py --body-file
   <body> --files <changed>` before opening; the `UI checklist` workflow runs the same check on the PR).
+- **Try it, for gameplay changes** (Shombith, 2026-12-01): when `git diff --name-only origin/bleeding-edge...HEAD |
+  python3 Tools/Build/try_it.py needs` exits 0 (anything under `Assets/`, `Packages/` or `ProjectSettings/` outside an
+  `Editor/` or `Tests/` folder), fill the template's `## Try it` with ONE line a tester follows to see the change:
+  where to go and what to do ("Toybox > Sparrow, hold the right stick to barrel roll", "Arcade > Skein, I2: the rings
+  now drift"). Write it from what the branch changed, in the player's words, never a file or class name. Tools, docs
+  and tests only: delete the section. Source Control's What's New tab shows the line on the change's card, and it
+  reads only the merge commit, so §5.7 puts the line there.
 - PR body: what & why, per-system summary, **verification status** (what a human must
   still verify in-editor, with steps), **Tool output** (every tool the branch touched,
   reader vs writer, which commit carries its output, which tools were retired and which
@@ -514,14 +521,22 @@ branches at once on `bleeding-edge` instead of checking out each one. Skip this 
    run `python3 Tools/Build/risky_merge.py flag --pr <N> --by <person> --title "<PR title>" [--bypass]`, commit the
    entry it writes (`Docs/Approvals/Garrett/`) on the branch, push, and merge that head: the entry lands with the
    change and shows in the signer's `/approve` list as RISKY MERGE. A risky merge never waits; it is only flagged.
-3. **Merge with a merge commit**, never squash or rebase:
+3. **Merge with a merge commit**, never squash or rebase, and with the **Try it** line in its message (§5): write
+   the PR body to a file and run `python3 Tools/Build/try_it.py merge-message --title "<PR title>" --body-file <body>`;
+   it prints the PR title, then `Try it: <the line>` when the body has one (only the title when it has none).
+   GitHub's default message is the title alone, and the What's New tab reads only the merge commit:
 
    ```
    mcp__github__merge_pull_request
      owner: froglet-studio   repo: cosmic-shore
      pullNumber: <the PR>
      merge_method: merge
+     commit_message: <what try_it.py merge-message printed>
    ```
+
+   (With `gh api`: `gh api -X PUT repos/froglet-studio/Cosmic-Shore/pulls/<N>/merge -f merge_method=merge
+   -f commit_message="$(python3 Tools/Build/try_it.py merge-message --title "<PR title>" --body-file <body>)"`.)
+   Auto-merge (step 4) takes the same message where the tool has a commit body field.
 
    The team's readers rely on GitHub's `Merge pull request #N from froglet-studio/<branch>` commits: `who_works_where.py`,
    and `swimlanes.py` read who landed what and which lane opened from them, and a squash merge leaves no such commit,
@@ -554,7 +569,8 @@ what was retired), the follow-ups you recorded, the §3.5 skill-capture outcome
 lab-capture outcome (labs touched, verifier verdicts, `/labmaker` CATALOG/LEARNINGS changes, or
 "no lab touched"), and the
 §3.6 refactor-opportunity outcome (the rows opened and where they live, or the explicit
-"nothing found" — and never a fix made in their place)., the §0.0 triage's skips (what was not read and why), and the §6.5 hand-off (what the person chose).
+"nothing found" — and never a fix made in their place)., the §0.0 triage's skips (what was not read and why), the §6.5 hand-off (what the person chose), and, last, the
+§6.6 archive suggestion when everything is done.
 
 ## 6.5 Offer the hand-off (the work looks finished)
 
@@ -583,3 +599,32 @@ says where the work stands. Commit `Docs/Handoffs/` and push it to this branch. 
 commit it on the restarted branch (it lands with the next work), and tell the person the hand-off shows at once on
 `/swimlanes` and, after a sync, on the Swim Lanes page (`/swimlanes` §6). Never hand off a lane without the person's yes.
 
+## 6.6 Suggest archiving the thread (everything is done)
+
+Garrett, 2026-12-11: "the thread will suggest to archive once everything is done." A finished thread left open keeps
+its container, shows on the session list as if it still had work, and wakes on stray events. So the LAST line of the
+report, once nothing is left for this thread to do, suggests archiving it.
+
+**Everything is done** means all of these hold:
+- The ship was a GO and the PR **merged** (§5.7 step 5 confirmed it). Not when it is "PR only", or auto-merge still
+  waits on a review or check: the thread is still needed to answer those events, so say that instead.
+- §6.5 was offered (asked or mentioned); if the person chose a hand-off, its `Docs/Handoffs/` commit is pushed.
+- Nothing is unpushed (`git status -sb` shows no "ahead"), no background task or workflow is still running, and no
+  check-in (`send_later`) is pending that this thread set up for this work.
+- The person did not ask for anything more in this turn that is still open.
+
+Then say it **proactively**, without being asked: the person should not have to notice the thread is finished. End
+with one line, for example: "Everything here is done (merged, hand-off recorded, nothing unpushed). Archive
+this thread?" Do not open an `AskUserQuestion` for it, and never archive without the person's yes: a later message
+from them is the yes; a hook, a PR event or a scheduled prompt is not.
+
+On a yes:
+- **A Claude Code cloud session** (the `archive_session` tool is listed): call `get_session` with no id to read this
+  session's id, say in one line that the thread is being archived and that the branch and PR stay, then call
+  `archive_session` with that id as the turn's last tool call. It turns the thread read-only and releases its
+  container; `unarchive_session` brings it back.
+- **Anywhere else** (the CLI, the desktop app, a local session): this session cannot archive itself. Tell the person
+  where to do it (the session list's Archive in the Claude app, or just close the CLI session).
+
+A NO-GO, a merge that is not confirmed, or anything left open: no suggestion. Name what keeps the thread open instead
+(the iteration list, the review auto-merge waits for, the unpushed commit).

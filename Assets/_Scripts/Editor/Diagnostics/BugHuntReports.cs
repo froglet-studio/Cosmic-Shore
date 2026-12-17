@@ -36,7 +36,7 @@ namespace CosmicShore.Editor
         const long MaxFileBytes = 512 * 1024;
         const long MaxFlightBytes = 8L * 1024 * 1024;
         const int MaxFilesPerSend = 12;
-        const int MaxAgeDays = 14;
+        const int MaxAgeDays = BugHuntReportRetention.MaxAgeDays;
 
         /// <summary>One file to send: where it is on disk, where it goes in the branch.</summary>
         public readonly struct Report
@@ -58,49 +58,55 @@ namespace CosmicShore.Editor
         /// <c>Application.persistentDataPath</c>). Every recent candidate, newest first, uncapped —
         /// the sender drops the ones its branch already has, then applies <see cref="Cap"/>.
         /// Never throws: a missing or unreadable folder contributes nothing.
+        /// <para><paramref name="expired"/>, when given, receives every local report file past the window: never sent
+        /// again, so the sender deletes it from this machine once it is safe (<see cref="BugHuntReportRetention"/>).</para>
         /// </summary>
-        public static List<Report> Candidates(string reportsRepoDir, string user)
+        public static List<Report> Candidates(string reportsRepoDir, string user, List<Report> expired = null)
         {
             var candidates = new List<(FileInfo file, string kind)>();
+            var old = expired != null ? new List<(FileInfo file, string kind)>() : null;
             string projectRoot = Directory.GetParent(Application.dataPath)!.FullName;
             var cutoff = DateTime.UtcNow.AddDays(-MaxAgeDays);
 
-            Collect(candidates, Path.Combine(projectRoot, "Logs", "RedConsole"), "redconsole_*.log", "redlog", cutoff);
-            Collect(candidates, Path.Combine(projectRoot, "Logs", "CrashDetector"), "Crash-*.log", "crash", cutoff);
+            Collect(candidates, Path.Combine(projectRoot, "Logs", "RedConsole"), "redconsole_*.log", "redlog", cutoff, MaxFileBytes, old);
+            Collect(candidates, Path.Combine(projectRoot, "Logs", "CrashDetector"), "Crash-*.log", "crash", cutoff, MaxFileBytes, old);
             string perfDir = null;
             try { perfDir = DiagnosticsHUD.OutputDirectory; } catch { /* no Documents folder */ }
-            if (perfDir != null) Collect(candidates, perfDir, "*.json", "perf", cutoff);
+            if (perfDir != null) Collect(candidates, perfDir, "*.json", "perf", cutoff, MaxFileBytes, old);
             // Human Regatta flights for the Squirrel AI to learn from (HumanFlightRecorder, learn_from_flights.py).
             // A flight is ~130 bytes a sample at 10 Hz plus its rail, so a long race passes the 512 KB report cap; a
             // flight over it was skipped SILENTLY (no file sent, no question asked). Flights get their own cap.
-            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, "Flights"), "flight_*.json", "flights", cutoff, MaxFlightBytes);
+            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, "Flights"), "flight_*.json", "flights", cutoff, MaxFlightBytes, old);
             // Rides on a possessed creature (PossessionRecorder, the Jewel Wasp; Garrett, 2026-11-14): fauna learn from them as
             // the vessels learn from the flights, so they go with the flights. Not flight_*, so no vessel learner reads one.
-            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, "Flights"), "possession_*.json", "flights", cutoff, MaxFlightBytes);
+            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, "Flights"), "possession_*.json", "flights", cutoff, MaxFlightBytes, old);
             // The one-minute fun card's answers (FunCard): the elemental loop's step 1 and 2 sign-offs, read by
             // Tools/Build/fun_cards.py from every bugledger branch.
-            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, FunCard.FolderName), "funcard_*.json", "fun", cutoff);
+            if (perfDir != null) Collect(candidates, Path.Combine(perfDir, FunCard.FolderName), "funcard_*.json", "fun", cutoff, MaxFileBytes, old);
             // Multiplayer test logs (NetTestLogs). Virtual players write into the main project's folder; the
             // Library/VP scan is the fallback for a layout where one could not tell it was a virtual player.
-            Collect(candidates, Path.Combine(projectRoot, "Logs", NetTestLogs.FolderName), "net_*.json", "net", cutoff);
+            Collect(candidates, Path.Combine(projectRoot, "Logs", NetTestLogs.FolderName), "net_*.json", "net", cutoff, MaxFileBytes, old);
             try
             {
                 var vp = Path.Combine(projectRoot, "Library", "VP");
                 if (Directory.Exists(vp))
                     foreach (var dir in Directory.GetDirectories(vp))
-                        Collect(candidates, Path.Combine(dir, "Logs", NetTestLogs.FolderName), "net_*.json", "net", cutoff);
+                        Collect(candidates, Path.Combine(dir, "Logs", NetTestLogs.FolderName), "net_*.json", "net", cutoff, MaxFileBytes, old);
             }
             catch { /* unreadable VP folder contributes nothing */ }
             // Load Time Insights reports (LoadInsights): every load of an online session records by itself (B36), the
             // return to the menu included. Only the JSON; the .txt beside it is the same report for people. A report
             // holds up to 4,096 spans, so it gets the flights' larger cap rather than being skipped silently.
             Collect(candidates, Path.Combine(Application.persistentDataPath, LoadInsights.OutputSubfolder), "load_*.json",
-                    "load", cutoff, MaxFlightBytes);
+                    "load", cutoff, MaxFlightBytes, old);
 
             candidates.Sort((a, b) => b.file.LastWriteTimeUtc.CompareTo(a.file.LastWriteTimeUtc));
             var reports = new List<Report>(candidates.Count);
             foreach (var (file, kind) in candidates)
                 reports.Add(new Report(file.FullName, $"{reportsRepoDir}/{Slug(user)}/{kind}/{file.Name}", kind));
+            if (old != null)
+                foreach (var (file, kind) in old)
+                    expired.Add(new Report(file.FullName, $"{reportsRepoDir}/{Slug(user)}/{kind}/{file.Name}", kind));
             return reports;
         }
 
@@ -118,7 +124,7 @@ namespace CosmicShore.Editor
         }
 
         static void Collect(List<(FileInfo, string)> into, string dir, string pattern, string kind, DateTime cutoff,
-                            long maxBytes = MaxFileBytes)
+                            long maxBytes = MaxFileBytes, List<(FileInfo, string)> expired = null)
         {
             try
             {
@@ -126,8 +132,8 @@ namespace CosmicShore.Editor
                 foreach (var path in Directory.GetFiles(dir, pattern))
                 {
                     var info = new FileInfo(path);
+                    if (info.LastWriteTimeUtc < cutoff) { expired?.Add((info, kind)); continue; }
                     if (info.Length == 0 || info.Length > maxBytes) continue;
-                    if (info.LastWriteTimeUtc < cutoff) continue;
                     into.Add((info, kind));
                 }
             }

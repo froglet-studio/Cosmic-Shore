@@ -149,7 +149,7 @@ A bite goes through the same gate as every contact reporter:
 - It is taken at the Strike's fleet price (`ApplyPriced`).
 - It is raised on `Event_CombatHitStats`.
 
-The per-pair latch makes it at most one bite per `lockBiteCooldown` (1 s) per vessel. Every hunted hull wears a ring on
+The per-pair latch makes it at most one bite per `lockBiteCooldown` (1 s at first; 5.25 s since Yash's Broadside balance, 2026-11-19), divided by Charge's `biteRate`, per vessel. Every hunted hull wears a ring on
 the pilot's screen. The Charge card fills with the number of hunters out (3 or more = full).
 
 Round 3 sent the whole squad and called it back on a new paint. Round 4 spends one creature per lock and never calls it
@@ -326,8 +326,8 @@ level-5 slots are filled. All of it is GAME ONLY: the lab models no elements, so
 
 | Element | Scales (`AnglerConfigSO`) | x1 at 0 -> at 10 | Level 5 |
 |---|---|---|---|
-| Charge | `biteRate`: divides `lockBiteCooldown` (a hunter bites every 1 s -> every 0.4 s) | x2.5 | **Swallow**: a bite's petals land on the Angler (`ElementalTransferForm.Steal`, the Strike's fleet price) instead of coming loose |
-| Mass | `lureScale`: the lure's reach (70 -> 140 u) and hold radius (22 -> 44 u), and the ring round the esca | x2 | Steal Fauna (unchanged) |
+| Charge | `biteRate`: divides `lockBiteCooldown` (5.25 s -> 2.1 s between bites at the shipped cooldown: the hunters take petals 2.5x as fast, the canon's strike) | x2.5 | **Swallow**: a bite's petals land on the Angler (`ElementalTransferForm.Steal`, the Strike's fleet price) instead of coming loose |
+| Mass | `schoolScale` (2026-12-11, canon finding empty-scalings: Mass = substance): `squadCap`, the most creatures you lead (24 -> 48), floored at x1 so a deficit frees nobody; and `lureScale`: the lure's reach (70 -> 140 u) and hold radius (22 -> 44 u), and the ring round the esca | x2 | Steal Fauna (unchanged) |
 | Space | `brushScale`: the paint brush's half-angle and its radius at the nose (the eraser is unchanged) | x2 | Paint Shields (unchanged) |
 | Time | `faunaSpeed` (unchanged) | x2 | **Riptide**: a dash pressed while one is in flight is kept and fires the moment it lands, at the other group |
 
@@ -449,7 +449,7 @@ The creature-side hooks:
   - `paintedPreference` 4 (§1c);
   - `lureGrowth` 3 (§1d);
   - `faunaSpeed` x1 → x2 by Time (§1f);
-  - `lockBiteCooldown` 1 s and `lockBiteReach` 6 u (§1e);
+  - `lockBiteCooldown` 1 s (5.25 s on the shipped asset since 2026-11-19, Broadside balance) and `lockBiteReach` 6 u (§1e);
   - `omniFauna`, 12 configs (§1g);
   - `companionFauna` (the keeper's fallback species, §1b);
   - `brushInterval` 0.
@@ -471,7 +471,7 @@ All of this proof was produced offline. **This session had no Unity CLI, so `/ve
 - `node Tools/Build/angler_command_parity/goldens.cjs --check`: the test's goldens are the page's.
 - `python3 Tools/Build/author_angler_assets.py --check`: the prefab, the assets and the registrations are as generated. `--self-test` fires 19 out of 19 (the element map, the dash binding, the combat-hit channel, the seed sprite and the camera included).
 - `python3 Tools/Build/author_angler_icons.py --check`.
-- `python3 Tools/Build/element_ability_table.py Angler`: 4/4 abilities. The Mass and Space level-5 gates are found at their `IsUpgradeActive` call sites. Time scales `faunaSpeed` (1 → 2); Charge, Mass and Space scale nothing yet (follow-up 3).
+- `python3 Tools/Build/element_ability_table.py Angler`: 4/4 abilities. The Mass and Space level-5 gates are found at their `IsUpgradeActive` call sites. Time scales `faunaSpeed` (1 → 2), Charge `biteRate` (1 → 2.5), Mass `lureScale` and `schoolScale` (1 → 2 each), Space `brushScale` (1 → 2).
 - `node .claude/skills/labmaker/verify_lab.cjs Docs/Studios/AnglerCommandLab.html`: PASS. Round 3, headless: the brush catches a prism 3 u ahead and 4 u off-axis and one 2500 u out; one O press adds one creature; the dash lands on the 75% point.
 - `python3 Tools/Build/studio_to_unity.py --vessel Angler --check`: 25 mapped, 0 drift.
 - `bash Tools/Build/unity_refcompile/run.sh`, player and editor configs: no errors in the Angler or fauna files.
@@ -487,8 +487,8 @@ The Editor test steps are in `Docs/UNITY_VERIFICATION_CHECKLIST.md` under "Angle
   | Element | Ability | Input | Level 5 |
   |---|---|---|---|
   | Charge | Erase / Lock-on (scales: the bite rate) | LT | Swallow (2026-11-12) |
-  | Mass | Lure, Tame & Grow | A | Steal Fauna |
-  | Space | Paint (one group per throw, §1m) | RT | Paint Shields |
+  | Mass | Lure, Tame & Grow (scales: the school's size and the light's size) | A | Steal Fauna |
+  | Space | Paint (one group per throw, §1m; scales: the brush's width) | RT | Paint Shields |
   | Time | Dash to the School (one group per dash; scales: tamed fauna speed) | B | Riptide (2026-11-12) |
 
 - **Filled by the fundamentals pass (Garrett, 2026-11-12, §1n):** the Charge and Time level-5 upgrades, and the numbers

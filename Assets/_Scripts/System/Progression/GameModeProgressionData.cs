@@ -9,7 +9,7 @@ namespace CosmicShore.Core
     /// Deferred to the quest-system pass - see Docs/Analytics/DATA_ARCHITECTURE.md §3.4.
     /// </summary>
     [Serializable]
-    public class GameModeProgressionData
+    public class GameModeProgressionData : ISchemaVersionedRecord
     {
         public const int CurrentSchemaVersion = 1;
 
@@ -18,6 +18,8 @@ namespace CosmicShore.Core
         /// but it carries a version now so that pass is a migration rather than another break.
         /// </summary>
         public int SchemaVersion = CurrentSchemaVersion;
+        int ISchemaVersionedRecord.StoredSchemaVersion => SchemaVersion;
+        int ISchemaVersionedRecord.BuildSchemaVersion => CurrentSchemaVersion;
 
         /// <summary>
         /// Set of game mode names that the player has unlocked.

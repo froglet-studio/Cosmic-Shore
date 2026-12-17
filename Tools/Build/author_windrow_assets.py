@@ -5,8 +5,9 @@ Docs/ElementalLoop/GAME_KIT_ROSTER.md row 32 reserved, never "the next free one"
 
 Windrow is the Rhino's MASS game - a TIMED war scored on the trail volume a domain has STANDING at the whistle
 (ScoringMetric.VolumeRemaining, a live stock; Tapestry's shape). The only force that takes mass away is the plough: a
-prism the Rhino throws that runs into another destroys both. MASS is the Heft (every throw 0 -> 60 u further, the
-triggers steer it) and its level-5 Berm lands ploughed prisms shielded. See Assets/_Scripts/Controller/Arcade/WINDROW.md.
+prism the Rhino throws that runs into another destroys both. MASS is Braker Maker since the 2026-12-14 Rhino rework
+(rw-rhino-ubcxqh, RHINO_REWORK.md): while the Rhino slows, its trail is laid larger (x1.5 at rest to x3 at Mass 10), and
+its level-5 Berm lays those prisms shielded - so slowing down is how a Windrow pilot banks volume. See Assets/_Scripts/Controller/Arcade/WINDROW.md.
 
 REUSED, NOT FORKED: the arena is the bare Barren cell (Tapestry's, referenced), the rule is a TapestryScoringRuleSO
 asset and the settings a TapestrySettingsSO asset. The controller is WindrowController, Tapestry's copy without the
@@ -70,7 +71,7 @@ PLOUGH = "Assets/_SO_Assets/Effects/Vessel Prism Effects/RhinoPloughPrismEffect.
 
 # ── The round ────────────────────────────────────────────────────────────────
 ROUND_SECONDS = 90            # kept in sync with EndConditionOverridesSO.DefaultWindrowRoundSeconds
-CRYSTALS_BY_INTENSITY = [24, 16, 10, 6]   # intensity is SCARCITY of Mass levels (Heft, then Berm)
+CRYSTALS_BY_INTENSITY = [24, 16, 10, 6]   # intensity is SCARCITY of Mass levels (Braker Maker, then Berm)
 SPAWN_OUTSIDE_NUCLEUS = 150   # the donor scene's: Barren HAS a nucleus
 
 # ── The trail model: what one Rhino adds per second, read off the shipped hull ─────────
@@ -134,11 +135,11 @@ g.emit_asset("Assets/_SO_Assets/Games/WindrowSettings.asset", G_ASSET["WindrowSe
 # ── 4. Arcade card ───────────────────────────────────────────────────────────
 # MinPlayers 2 / MinDomains 2: a war over standing mass with one side has nobody to raid.
 DESCRIPTION = ("Rhinos only, and an empty cell to fill. Every row of trail you lay that is still standing when the "
-               "clock runs out is your score. Your plough breaks nothing it hits, but a prism it throws into another "
-               "destroys both - so fly along a rival's row and throw it into itself. Mass throws further, and the "
-               "triggers steer the throw: hold one and everything goes that way. Mass crystals are scarcer at higher "
-               "intensities; at Mass 5 every prism you plough lands shielded, so you can bank your own rows into "
-               "armour. When the clock runs out, the team with the most standing wins.")
+               "clock runs out is your score. A prism your plough throws into another "
+               "destroys both - so fly along a rival's row and throw it into itself. Throttle down to lay bigger "
+               "prisms: the harder you brake, the bigger they grow, and Mass grows them more. Mass crystals are "
+               "scarcer at higher intensities; at Mass 5 every prism you lay while slowing arrives shielded, so you "
+               "can bank your own rows into armour. When the clock runs out, the team with the most standing wins.")
 g.emit_asset(CARD_REL, G_ASSET["ArcadeGameWindrow"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameWindrow") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
@@ -240,13 +241,12 @@ barren = g.read(BARREN)
 if re.search(r"^  EnvironmentPrefab: \{fileID: [1-9]", barren, re.M):
     errors.append("Barren Cell Config grew an EnvironmentPrefab - Windrow's arena is meant to be bare")
 plough_cs = g.read(PLOUGH_CS)
-for needle in ("PrismMotion.Annihilate", "bermUpgradeElement", "furrowDistance"):
-    if needle not in plough_cs:
-        errors.append(f"RhinoPloughPrismEffectSO no longer has '{needle}' - Windrow is built on the plough's strikes, "
-                      f"the Heft and the Berm")
-plough = g.read(PLOUGH)
-if not re.search(r"^  bermUpgradeElement: 2$", plough, re.M):
-    errors.append("RhinoPloughPrismEffect.bermUpgradeElement is no longer Mass (2) - the card promises Berm at Mass 5")
+if "PrismMotion.Annihilate" not in plough_cs:
+    errors.append("RhinoPloughPrismEffectSO no longer has 'PrismMotion.Annihilate' - Windrow is built on the plough's strikes")
+if not re.search(r"^  brakeGrowth:\n    Enabled: 1\n(?:    .*\n)*?    element: 2\n", PREFAB, re.M):
+    errors.append("Rhino.prefab's Braker Maker (brakeGrowth) is no longer on Mass - the card promises bigger prisms when braking")
+if "  brakeUpgradeShieldsTrail: 1\n" not in PREFAB:
+    errors.append("Rhino.prefab's Berm (brakeUpgradeShieldsTrail) is off - the card promises Berm at Mass 5")
 
 if f"Windrow = {MODE_ID}," not in g.read("Assets/_Scripts/Data/Enums/GameModes.cs"):
     errors.append(f"GameModes.Windrow is not {MODE_ID} (the roster's reserved id)")

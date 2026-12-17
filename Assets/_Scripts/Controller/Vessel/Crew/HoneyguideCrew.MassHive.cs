@@ -7,8 +7,9 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// The Mass passive (Honeyguide Lab round 8, Garrett 2026-11-01): every <c>massHiveSeconds</c> a hive is planted
     /// somewhere in the cell, at least <c>hiveMinDistance</c> from the hull; flying within <c>hiveReach</c> of it opens hive
-    /// mode there (the Ratel Raid Lab, <see cref="OnOmniCrystal"/>'s path). The hull's Mass level speeds the timer
-    /// (<c>massHiveLevelGain</c> a level). The hive is marked in the world by a hexagonal frame the pilot flies to, and the
+    /// mode there (the Ratel Raid Lab, <see cref="OnOmniCrystal"/>'s path). The hull's TIME level speeds the timer
+    /// (<c>hiveTimeLevelGain</c> a level; moved off Mass 2026-12-11, canon finding:tempo-leaks), and its Mass level sets how
+    /// big the comb is laid (<see cref="HoneyguideConfigSO.CombSizeFor"/>). The hive is marked in the world by a hexagonal frame the pilot flies to, and the
     /// strip's distance counts it as it counts an omnicrystal. It runs on the hull's machine; an AI crew plants none.
     /// </summary>
     public sealed partial class HoneyguideCrew
@@ -45,8 +46,8 @@ namespace CosmicShore.Gameplay
             var pos = _vessel.Transform.position;
             if (!_massHiveUp)
             {
-                int level = _status?.ResourceSystem != null ? _status.ResourceSystem.GetLevel(Element.Mass) : 0;
-                _massHiveT -= dt * (1f + _cfg.MassHiveLevelGain * level);
+                int level = _status?.ResourceSystem != null ? _status.ResourceSystem.GetLevel(Element.Time) : 0;
+                _massHiveT -= dt * (1f + _cfg.HiveTimeLevelGain * level);
                 if (_massHiveT <= 0f) PlantMassHive(pos);
                 return;
             }

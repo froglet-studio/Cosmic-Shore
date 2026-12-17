@@ -83,7 +83,9 @@ barrier_control() {   # $1 = what it proves, $2 = sed expression, $3 = text that
   echo "negative control fired: $1 ($(grep -c '^FAIL' "$OUT/neg.txt") failing test(s))"
 }
 barrier_control "mines in the thread" "s/float inner = ThreadRadius + reach + 1f/float inner = 4f/" "float inner = 4f"
-barrier_control "barriers below I4" "s/=> intensity >= 4;/=> intensity >= 3;/" "=> intensity >= 3;"
+barrier_control "barriers at I1" "s/OnRung(int intensity) => intensity >= 2;/OnRung(int intensity) => intensity >= 1;/" "OnRung(int intensity) => intensity >= 1;"
+barrier_control "movers at I3" "s/intensity == 3 ? 3 :/intensity == 3 ? KindCount :/" "intensity == 3 ? KindCount :"
+barrier_control "a curtain on every bare leg at I2" "s/(intensity >= 3 || ((leg >> 1) & 1) == 0);/(intensity >= 2 || leg < 0);/" "(intensity >= 2 || leg < 0);"
 barrier_control "a curtain with the line left open" "s/if (u \* u + v \* v > radius \* radius) continue;/if (u * u + v * v > radius * radius || u * u + v * v < 400f) continue;/" "v * v < 400f) continue;"
 barrier_control "a blade in the thread" "s/BladeInner = 20.5f/BladeInner = 8f/" "BladeInner = 8f"
 barrier_control "a flak shell in the thread" "s/FlakInner = 28f/FlakInner = 12f/" "FlakInner = 12f"

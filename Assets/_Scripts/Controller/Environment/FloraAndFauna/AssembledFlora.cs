@@ -288,6 +288,14 @@ namespace CosmicShore.Gameplay
             if (tuning.LatticeScale > 0f) _latticeScaleOverride = tuning.LatticeScale;
             // A quasicrystal element's heart seat (absolute units - crystals do not scale with the lattice).
             if (tuning.HeartSeatInset > 0f) _heartSeatOverride = tuning.HeartSeatInset;
+            // A quasicrystal colony's own opt-in to the star shields and the phason drift. Only ever switched ON
+            // here: the cell-level override block is applied after this one and carries neither.
+            _quasiStars |= tuning.QuasicrystalStarShields;
+            _quasiDrift |= tuning.QuasicrystalPhasonDrift;
+            // A quasicrystal colony's opt-in to breathing by its cages (Docs/ECOSYSTEM.md 37.17), and to budding
+            // its nearest open heart first. Switched on only, like the two above.
+            _quasiCages |= tuning.QuasicrystalCageBreath;
+            _quasiPacked |= tuning.QuasicrystalPackedBirths;
 
             // Pacing overrides - the prefab's throttles are shared by every biome's plants,
             // so a cell that wants a different pace authors it in config instead.
@@ -659,6 +667,13 @@ namespace CosmicShore.Gameplay
 
         float _latticeScaleOverride = -1f;
         float _heartSeatOverride = -1f;
+        bool _quasiStars, _quasiDrift, _quasiCages, _quasiPacked;
+
+        // A colony that breathes by its cages takes its prism states from them alone (Docs/ECOSYSTEM.md 37.17):
+        // the element's own armour laws (Charge arms every leaf, Mass shields its mass) would overwrite them.
+        protected override bool ElementArmsLeaves => !_quasiCages && base.ElementArmsLeaves;
+        protected override float ResolveShieldPeriod(float authored) =>
+            _quasiCages ? 0f : base.ResolveShieldPeriod(authored);
         float? _latticeScaleCached;
 
         /// <summary>
@@ -772,6 +787,8 @@ namespace CosmicShore.Gameplay
             {
                 if (_latticeScaleOverride > 0f) quasi.ApplyLatticeScale(_latticeScaleOverride);
                 if (_heartSeatOverride > 0f) quasi.ConfigureHeartSeat(_heartSeatOverride);
+                quasi.ConfigureAnimation(_quasiStars, _quasiDrift);
+                if (_quasiCages) quasi.ConfigureCageBreath(Element);
                 quasi.ConfigureStrutLength(LeafSize.x);
                 return;
             }
@@ -798,6 +815,12 @@ namespace CosmicShore.Gameplay
         /// sibling can't race it between placement and spawn) - the daughter adopts it here.
         /// Call before <see cref="Flora.Initialize"/>.
         /// </summary>
+        // Set only around a stand-in donor's frontier birth (TrySpawnFrontierDaughter).
+        LifeformVariantPick<FloraVariantTuning>? _pendingOffspringVariant;
+
+        protected override LifeformVariantPick<FloraVariantTuning>? OffspringVariantPick =>
+            _pendingOffspringVariant ?? base.OffspringVariantPick;
+
         public void AdoptOctagonCenter(Vector3 center)
         {
             _octagonCenter = center;
@@ -1232,7 +1255,11 @@ namespace CosmicShore.Gameplay
             // is lost, the hearts are simply still there next cycle.
             if (!cell.FloraPlantingEnabled || cell.IsFloraAtCap(SourceConfig)) return;
 
-            while (QuasicrystalColonyFrontier.TryPopRandom(cell, SourceConfig, out var entry))
+            // A packed colony takes its nearest open heart first, so the crystal fills in from its founder and its
+            // larger cages can close; the shipped order is a draw among every open heart.
+            while (_quasiPacked
+                       ? QuasicrystalColonyFrontier.TryPopNearest(cell, SourceConfig, out var entry)
+                       : QuasicrystalColonyFrontier.TryPopRandom(cell, SourceConfig, out entry))
             {
                 if (QuasicrystalHeartRegistry.IsClaimed(entry.Frame, entry.Heart)) continue;
 
@@ -1678,7 +1705,10 @@ namespace CosmicShore.Gameplay
                 // offered this site, the site is still real lattice - the ticking plant
                 // stands in as donor ("the chosen one can seed off ANY complete plant").
                 var donor = entry.Contributor ? entry.Contributor : this;
-                if (donor.TrySpawnFrontierDaughter(entry.Center, entry.Seed)) break;
+                // A stand-in plants the daughter with the SITE's variant, not its own: the seed
+                // pose is in the contributor's lattice, and its scale is part of the variant.
+                if (donor.TrySpawnFrontierDaughter(entry.Center, entry.Seed,
+                        entry.Contributor ? null : entry.Variant)) break;
             }
         }
 
@@ -1709,7 +1739,7 @@ namespace CosmicShore.Gameplay
                         BlockType = neighbors[n].SeedType,
                         IsDangerous = true,
                         Depth = depth,
-                    }, this);
+                    }, this, VariantPick);
                 }
             }
 
@@ -1726,7 +1756,8 @@ namespace CosmicShore.Gameplay
         /// permanent holes, see the decline path in Grow). Returns false so the cycle may try
         /// another candidate.
         /// </summary>
-        public bool TrySpawnFrontierDaughter(Vector3 center, GyroidGrowthInfo seed)
+        public bool TrySpawnFrontierDaughter(Vector3 center, GyroidGrowthInfo seed,
+            LifeformVariantPick<FloraVariantTuning>? siteVariant = null)
         {
             if (seed == null) return false;
 
@@ -1772,7 +1803,9 @@ namespace CosmicShore.Gameplay
                 Depth = depth,
             };
 
+            _pendingOffspringVariant = siteVariant;
             bool born = TrySpawnOneOffspring();
+            _pendingOffspringVariant = null;
             if (born)
             {
                 GyroidColonyDiagnostics.Births++;
@@ -2015,10 +2048,9 @@ namespace CosmicShore.Gameplay
             }
             else
             {
-                // Shell measured from the CELL CENTRE (Flora.ResolvePlantCenter), not the
-                // crystal - see BranchingFlora.Plant.
-                float radius = ResolvePlantRadius(legacyRadius: 200f);
-                transform.position = ResolvePlantCenter() + radius * Random.onUnitSphere;
+                // Shell measured from the CELL CENTRE (Flora.ResolvePlantCenter), not the crystal - see
+                // BranchingFlora.Plant - or the config's planting pen, when it authors one.
+                transform.position = ResolveDispersalPoint(legacyRadius: 200f);
             }
 
             // The move above dragged the seed prism (a child) with it, but the prism REGISTERED

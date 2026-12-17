@@ -158,8 +158,9 @@ def _errors():
     # A regrown thorn must not hold the arena-ready gate (the /arcadegame Serpent Time rule).
     if "slot.Prism = Lay(slot.Thorn, forReveal: false);" not in ctrl or "CompletesAsLiveRibbon = true" not in ctrl:
         errs.append("ThornlineController no longer regrows a thorn as a live ribbon (forReveal: false + CompletesAsLiveRibbon)")
-    if "IPlayerSpawnLine" not in ctrl:
-        errs.append("ThornlineController is no longer the IPlayerSpawnLine: the equal start is gone")
+    # Every gate race is an IPlayerSpawnLine through GateRaceController (2026-12-08); Thornline answers with its own seats.
+    if "override bool TryBuildSpawnPoses" not in ctrl or "ThornlineCourse.StartPoses" not in ctrl:
+        errs.append("ThornlineController no longer answers the start line with its own seats: the equal start is gone")
     harness = os.path.join(lib.ROOT, "Tools/Build/thornline_course_harness/run.sh")
     if not os.path.exists(harness) or "--ai" not in open(harness, encoding="utf-8").read():
         errs.append("thornline_course_harness/run.sh has no --ai race replica")

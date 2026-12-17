@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-02-risky-merge-pr-2529-merge-analytics-and-bcc2ce",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-02T20:16:18+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2529 (merge(analytics-and-backend): web Toybox analytics and the Sign-ins page) went in without waiting for you.",
+  "why": "UGS or the backend: Assets/_Scripts/System/UGSKeys.cs",
+  "branch": "claude/project-thread-feu5hr",
+  "pr": 2529,
+  "commit": "269830933",
+  "paths": [
+    "Assets/_Scripts/System/AppManager.cs",
+    "Assets/_Scripts/System/Instrumentation/AnalyticsServiceFacade.cs",
+    "Assets/_Scripts/System/Instrumentation/AnalyticsSignIn.cs",
+    "Assets/_Scripts/System/Instrumentation/AnalyticsSignIn.cs.meta",
+    "Assets/_Scripts/System/Instrumentation/FrogletAnalyticsSink.cs",
+    "Assets/_Scripts/System/Instrumentation/UgsAnalyticsSink.cs",
+    "Assets/_Scripts/System/UGSKeys.cs",
+    "Assets/_Scripts/Tests/Editor/AnalyticsSignInTests.cs",
+    "Assets/_Scripts/Tests/Editor/AnalyticsSignInTests.cs.meta",
+    "Docs/Analytics/EVENT_SCHEMA.json",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/WEBGL_TOYBOX.md",
+    "Tools/Analytics/console/console.js",
+    "Tools/Analytics/console/index.html",
+    "Tools/Analytics/console/make_preview.py",
+    "Tools/Analytics/server/README.md",
+    "Tools/Analytics/server/analytics_server.py",
+    "Tools/Analytics/server/analytics_store.py",
+    "Tools/Analytics/server/analytics_views.py",
+    "Tools/Analytics/server/test_analytics_server.py"
+  ],
+  "risky": [
+    {
+      "key": "backend",
+      "name": "UGS or the backend",
+      "detail": "Assets/_Scripts/System/UGSKeys.cs"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-friendslistpanel-requestopen-a-static-re-79444d",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-11T10:49:42+00:00",
+  "area": "Party friends list",
+  "summary": "FriendsListPanel.RequestOpen(): a static request any window can raise to open the friends list (embedded: FocusList, overlay: Show); used by the configure window's empty-seat Invite.",
+  "why": "Atlas proposal arc.social (2026-12-09); Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-seat-invites",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Scripts/UI/Elements/FriendsListPanel.cs"
+  ]
+}

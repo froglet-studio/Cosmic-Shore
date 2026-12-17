@@ -146,6 +146,25 @@ it (`SecondsRemaining <= 3`). The snap is deliberately **one-way**: un-readying 
 been shown a 3-2-1 does not push the deadline back out, because that is a griefing lever on a screen
 whose whole job is to get everyone into the next round.
 
+**Start without them (2026-12-11, atlas hole round.party 1).** Since 2026-12-02 the timers above ship at 0
+(Shombith: "remove the ready timer in maelstrom between matches"): the round launches when every pilot has
+readied, and the hub names who it is waiting on (PR 2808). A pilot who never readies would hold the party
+forever, so once a pilot has been ready for `MaelstromDataSO.StartWithoutThemSeconds` (60) while someone is
+not, the HOST is offered **Start without them** (`MaelstromLobby.CanStartWithoutThem`; the button is the
+view's `startWithoutButton`, or a copy of Ready made beside it, label `hubStartWithout`). Nothing starts by
+itself. Pressing it (`MaelstromLobby.StartWithoutThem`) readies the host, marks every other unready human
+with `Player.NetMaelstromStandIn` (server-write, everyone-read) and sets the deadline to now, so the launch
+is the ordinary one (hub bots down, arena hand-over, load). In the round, **on the stand-in's own machine**
+(a hull is flown where it is owned; the host's AIPilot cannot steer a guest's hull),
+`MaelstromStandInPilot` hands their hull to its AIPilot while the turn runs: the menu hand-back's input
+pause plus `ToggleAIPilot`, configured like a backfill bot (`ConfigureAIPilotForMode`, the Skim Race pilot
+in Skim Race and Regatta), re-asserted each frame because the round's start unpauses the local human after
+the turn starts. Score follows the pilot, so their team keeps a full seat. The flag lives one scene load:
+it survives the round's `PrepareForNewScene` and the next one clears it, so the pilot is back in their own
+seat for the next game, and stays in the party throughout. Mode steering that only the server can arm
+(`IAIPilotArming`) is not armed on a guest's hull: it flies the platform autopilot's seeking for that mode,
+as the editor's idle-guest autopilot does.
+
 **`MaelstromLobbyNetwork` is retired.** It was a `NetworkBehaviour` that had to be placed in the
 Maelstrom scene to exist, and it never was — the scene shipped `lobbyNetwork: {fileID: 0}`, so the
 ready-up had not run once and the hub fell through to a local fallback where the host's button
@@ -302,7 +321,20 @@ What deliberately does NOT persist is the bot's HULL: fifteen of the sixteen poo
 vessel, so the ship has to change with the round. A bot is its name, its face and its colours,
 exactly like a human pilot.
 
-### 1.1 The intensity tiers — four buckets, which games a run deals
+### 1.0 The game set — which games a run deals (2026-11-28)
+
+**Shombith, 2026-11-28** (the Rev 147 A board, `Docs/MENU_REDESIGN_B.md` section 236): the host picks the set a
+Maelstrom deals from in the launch panel's Games row: **All** (every card in the pool, Party included), **Time**,
+**Mass-Space**, **Charge** (the arcade categories, `ModeGenre.CategoryFor`), or the **Curated squad**, a test set: the
+Time, Mass-Space and Charge games of Squirrel, Sparrow, Thresher, Swordfish, Tiger Moth and Dolphin
+(`MaelstromDataSO.CuratedSquad`). Intensity 1, 2 and 3 deal 6, 8 and 9 games of it at random, intensity 4 deals all of it
+(`GameSetSizes`). The deal is `MaelstromDataSO.Deal` (rules in `MaelstromGameSets`), made when the set or intensity is
+picked or **Deal again** is pressed; the rounds are drawn from it by the bag (`DrawNextRound`), each still rolling its own
+intensity in [1..N]. The set and the deal survive Play Again. The draw no longer reads the tiers below; they stay as the
+measured verdict on each game (`GamesInTier`, the pool rows' tier line), and the change is in Garrett's `/approve` queue.
+Only the host deals. Every deal (a set picked, Deal again, a new intensity) goes into the replicated lobby (`ArcadeConfigSyncManager.NotifyMaelstromDeal`; `LobbySnapshot.MaelstromGameSet`, `MaelstromDealIntensity` and `MaelstromDealtLo` / `MaelstromDealtHi`, a 128-bit mask over `GameQueue` positions, protocol 42), and a guest's panel takes the host's games with `MaelstromDataSO.ApplyDeal` instead of rolling, so every peer lists the same set (Shombith, 2026-11-28: "the sets should be synced across all clients"). The games travel rather than a seed, so nothing depends on two peers' random number generators agreeing. A queue past 128 entries would need a third word.
+
+### 1.1 The intensity tiers — four buckets (the draw's pool until 2026-11-28)
 
 **Garrett, 2026-11-16** ("we will have a development mindset guiding the maelstrom"): the four Maelstrom
 intensities are four exclusive buckets of games, and every arcade game is playable in exactly one.

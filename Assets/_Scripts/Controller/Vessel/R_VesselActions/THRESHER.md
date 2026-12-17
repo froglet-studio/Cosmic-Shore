@@ -43,7 +43,7 @@ The digital controls (until 2026-10-13; `analogTriggers` off):
 | Input | Gamepad event | Touch event | What it does |
 |---|---|---|---|
 | Sticks | — | — | Normal flight, exactly a Squirrel's (vector flight model, 120°/s pitch/yaw). Turn one way and snap back to whip; pitch and yaw snaps both work. |
-| **RT hold** (Winch) | `RightStickAction` (1) | `OnlyRightStickAction` (11) | Let chain out (`payOut`) up to `maxLen` × the Space scaling: longer reach, slower whip. |
+| **RT hold** (Winch) | `RightStickAction` (1) | `OnlyRightStickAction` (11) | Let chain out (`payOut`) up to `maxLen` × `chainReachScale` (Space, since 2026-12-11): longer reach, slower whip. |
 | **RT release** | | | Chain reels in fast (`reelIn`) conserving spin — **the crack**. No cue says when a release will reach smash speed: players learn it by feel (the lime READY chain was removed 2026-10-20). |
 | **LT hold** (Plant) | `LeftStickAction` (2) | `OnlyLeftStickAction` (12) | The ball skids to a stop (`skidSeconds`, still destructive) and becomes a pivot; the ship swings round it, faster every lap. RT up winds you in and spins you faster; RT held lets you out. The sticks keep a **low-sensitivity** say: they steer your path round the ball at `pivotSteer` 45 °/s (under half of free flight's 120), never the spin. |
 | **LT release** | | | Fly off along the orbit's tangent — or, while the camera spectates the spin, along the **aim** the sticks have set (§5a): the ship keeps circling and leaves from the launch point whose tangent is the aim (at most a lap later), always at the **launch boost** (`launchBoost` ×4.8 the orbit's speed, whatever the timing); the ball is yanked after you (`yank`). |
@@ -155,9 +155,9 @@ Every prism the chain **destroys** (a cut that only pops a shield banks nothing)
 `energyPerSlice` 1 in the ball, up to `energyMax` 70. The ball's next hit on a **rival** prism
 releases the whole bank as an explosion **even below smash speed** — the same Grizzly blast as a
 smash — and a smash's own explosion spends it too. The bank multiplies the diameter:
-`× min(energyMaxDiameterScale, 1 + energyDiameterPerUnit 0.1 × energy)`, where the cap is **Space**:
-×4 at rest → ×8 at full Space (floor ×2). So 10 slices = ×2 (90 u); 30 = ×4 (180 u, the rest-Space
-cap); 70 = ×8 (360 u) only at full Space. The **Space card** shows the bank as a fraction of that cap. A hit that
+`× min(energyMaxDiameterScale, 1 + energyDiameterPerUnit 0.1 × energy)`, where the cap is **Charge** (Space until
+2026-12-11): ×4 at rest → ×8 at Charge 10 (floor ×2). So 10 slices = ×2 (90 u); 30 = ×4 (180 u, the rest
+cap); 70 = ×8 (360 u) only at Charge 10. The **Space card** shows the bank as a fraction of that cap. A hit that
 lands inside `explosionMinInterval` keeps the bank for the next one. The ball's rim burns toward
 white with the bank (`energyRimTint` 0.6 at full), so a charged ball reads as explosive before it hits. It was
 lime (the CTA colour) until 2026-10-20; Garrett: the exact amount is on the Space icon, so the ball keeps its own
@@ -209,8 +209,14 @@ routed to all of them.
 |---|---|---|---|
 | Charge | **Wrecking Ball** (passive) | `vesselHitPetals` 1 → 3 petals per element the ball or chain steals per enemy-vessel hit (floor 0.5) | **Magnet** — the free ball is drawn to enemy vessels |
 | Mass | **Mass Mode** (A, toggle) | `massTrailScale` ×1 → ×2 on the size of the ball's Mass Mode trail prisms (floor ×0.5) | **Armoured Trail** — those prisms are laid shielded |
-| Space | **Winch** (RT) | `energyMaxDiameterScale` ×4 → ×8, the largest blast the chain's bank can buy (floor ×2) | **Breaker** — a red ball's direct hit destroys super-shielded prisms |
+| Space | **Winch** (RT) | `chainReachScale` ×1 → ×1.4 on `maxLen`, how far the slack chain lets the ball out (never under ×1; since 2026-12-11) | **Breaker** — a red ball's direct hit destroys super-shielded prisms |
 | Time | **Plant** (LT) | `spinMultiplier` ×1 → ×1.75 on spin-up rate and cap — how fast the spin winds up to launch speed | **open (design needed)** — "Perfect Release" (a timed launch ×1.6) retired 2026-10-13 when every aimed launch took the boost |
+
+**2026-12-11 (canon `finding:strike-in-space`, Garrett's overnight build):** the Space row read as strike, so
+`energyMaxDiameterScale` (×4 → ×8, same numbers) moved to **Charge**, beside `smashSpeedScale` (both are the ball's
+harm), and Space took back a reach: `chainReachScale` ×1 → ×1.4 on `maxLen` (the Charge row's petals text above is
+older still: petals per hit is fixed at 1 since 2026-11-18 and Charge sets the smash speed). The ×1.4 keeps a full
+let-out's camera need (~290 u overhead at rest) inside `cameraMaxDistance` 450 u.
 
 Retired by this re-cut (rule 26 — each old gate is deleted, not left beside the new one): Charge
 "Lit", Mass "Wrecker" (and the ball's Mass-scaled weight/radius: the ball is now a fixed size),
@@ -252,7 +258,7 @@ throttle target (`DefaultMinimumSpeed 15 + 0.5 × DefaultThrottleScaler 110`).
 
 | Dial | Sandbox | Game | Meaning |
 |---|---|---|---|
-| `restLen` / `maxLen` | 120 / 760 | 22.1 / 140.0 u | chain reeled in / let out (fixed since 2026-10-13; Space no longer scales it) |
+| `restLen` / `maxLen` | 120 / 760 | 22.1 / 140.0 u | chain reeled in / let out (fixed 2026-10-13 to 2026-12-11; Space scales `maxLen` again, ×1 → ×1.4, `chainReachScale`) |
 | `payOut` / `reelIn` | 1000 / 1800 /s | 184.2 / 331.6 u/s | winch rates (full let-out 0.64 s, full reel 0.36 s) |
 | `reelSpinCap` | 1.6 | 1.6 | spin multiplier cap per change |
 | `ballDrag` / `ballMass` / `tug` | 0.35 / 0.4 / 0.2 | same | drag (1/s), mass, ship's share of the yank |

@@ -143,11 +143,10 @@ g.emit_asset(RULE, G_RULE, header(EXISTING["GateRaceScoringRuleSO"], "SlingshotS
 g.emit_asset(CARD, G_CARD, header(EXISTING["SO_ArcadeGame"], "ArcadeGameSlingshot") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Slingshot
-  Description: Stoats only. You cruise slow and turn wide - your poles do the steering.
-    Squeeze LT and RT to hold a black hole and a white hole open ahead of you - the
-    difference pulls them apart sideways, the sum lengthways - and the field bends your
-    path round the corner. Dive into the black hole and you come out of the white one.
-    Eight rings, two laps.
+  Description: Stoats only. You cruise slow and turn wide - your black holes take the corners.
+    Squeeze a trigger to lay one ahead on that side, then fly past beside it and it swings
+    you round. Steer toward the hole to turn further, away to turn less. Let go mid-swing
+    to leave early. You come out fast, and the speed fades. Eight rings, two laps.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Slingshot')}, type: 3}}

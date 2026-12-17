@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-09-singlestickmouseinputstrategy-gains-mous-0dc07f",
+  "to": "Andrew",
+  "by": "Yash",
+  "date": "2026-12-09T16:42:04+00:00",
+  "area": "cameras, input and haptics",
+  "summary": "SingleStickMouseInputStrategy gains MouseAims: for a hull that sets IVesselStatus.AimsWithRightStick (the Stoat only) the mouse writes the right stick and the keys alone fly. InputController sets it when it hands the strategy its hull. Every other hull reads as before.",
+  "why": "the Stoat's right stick now aims a hole reticle (Docs/Stoat/CONTROLS_PLAN.md)",
+  "branch": "claude/stoat-controls-build",
+  "lane": "camera-input",
+  "commit": "8f245b85e",
+  "paths": [
+    "Assets/_Scripts/Controller/IO/InputController.cs",
+    "Assets/_Scripts/Controller/IO/SingleStickMouseInputStrategy.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ]
+  }
+}

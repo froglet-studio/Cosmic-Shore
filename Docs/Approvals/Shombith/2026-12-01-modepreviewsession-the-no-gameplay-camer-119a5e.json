@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-01-modepreviewsession-the-no-gameplay-camer-119a5e",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T14:44:19+00:00",
+  "area": "arcade mode preview",
+  "summary": "ModePreviewSession: the 'no gameplay camera to lend' failure now names which piece was missing (camera manager, vessel, status, window, texture, or the camera refusing); log text only",
+  "why": "bug ledger E-1eea72bc60 on four machines could not be traced: five absences shared one message",
+  "branch": "Ys-bleeding-edge",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Preview/ModePreviewSession.cs"
+  ]
+}

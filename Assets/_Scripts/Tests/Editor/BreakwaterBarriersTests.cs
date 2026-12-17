@@ -6,7 +6,8 @@ using UnityEngine;
 namespace CosmicShore.Tests
 {
     /// <summary>
-    /// Breakwater's barriers (BREAKWATER.md "The barriers"): only I4 has them, they stand on the legs the ruins leave
+    /// Breakwater's barriers (BREAKWATER.md "The barriers"): I1 has none, I2 curtains on every second bare leg, I3 the
+    /// three kinds that stand still, I4 all six; they stand on the legs the ruins leave
     /// bare, a curtain or a lock really is across its leg's flown line, a minefield leaves the thread open, no prism
     /// comes into a station's reach, another leg's lane or the way in from the pads, the prism count stays in budget
     /// and the lay is a pure function of the course. Runs offline too: Tools/Build/breakwater_ruins_harness/run.sh.
@@ -48,44 +49,96 @@ namespace CosmicShore.Tests
 
         static float Reach(in BreakwaterBarrierPart part) => 0.5f * part.Scale.magnitude;
 
+        static int Legs(Laid laid)
+        {
+            var legs = new HashSet<int>();
+            foreach (var part in laid.Parts) legs.Add(part.Leg);
+            return legs.Count;
+        }
+
         [Test]
-        public void Only_the_hardest_rung_has_barriers_and_every_I4_course_has_some()
+        public void I1_has_no_barriers_and_every_I4_course_has_some()
         {
             for (int seed = 1; seed <= Seeds; seed++)
             {
-                for (int i = 1; i <= 3; i++)
-                {
-                    var laid = Barriers(i, seed);
-                    if (laid == null) continue;
-                    Assert.AreEqual(0, laid.Parts.Count, $"I{i} seed {seed}");
-                }
+                var one = Barriers(1, seed);
+                if (one != null) Assert.AreEqual(0, one.Parts.Count, $"I1 seed {seed}");
                 var four = Barriers(4, seed);
                 if (four == null) continue;
-                var legs = new HashSet<int>();
-                foreach (var part in four.Parts) legs.Add(part.Leg);
-                Assert.GreaterOrEqual(legs.Count, 3, $"I4 seed {seed}: barriers standing");
+                Assert.GreaterOrEqual(Legs(four), 3, $"I4 seed {seed}: barriers standing");
                 Assert.LessOrEqual(four.Parts.Count, PrismBudget, $"I4 seed {seed}: prisms");
             }
+        }
+
+        /// <summary>The ladder (2026-12-01): each rung adds kinds to the rung below, so I3 to I4 is no longer a step
+        /// from none to seven. I2 is curtains alone, on every second bare leg; I3 the three kinds that stand still; I4
+        /// (above) every kind. Nothing moves below I4.</summary>
+        [Test]
+        public void I2_has_curtains_alone_and_I3_the_three_kinds_that_stand_still()
+        {
+            int twoCourses = 0, twoStanding = 0, threeCourses = 0, threeStanding = 0, mines = 0, locks = 0;
+            for (int seed = 1; seed <= Seeds; seed++)
+            {
+                var two = Barriers(2, seed);
+                if (two != null)
+                {
+                    twoCourses++;
+                    twoStanding += Legs(two);
+                    Assert.AreEqual(0, two.Movers.Count, $"I2 seed {seed}: a mover");
+                    Assert.LessOrEqual(Legs(two), 4, $"I2 seed {seed}: more than every second bare leg");
+                    foreach (var part in two.Parts)
+                    {
+                        Assert.AreEqual(BreakwaterBarriers.Curtain, part.Kind, $"I2 seed {seed} leg {part.Leg}");
+                        Assert.IsFalse(part.Danger, $"I2 seed {seed}: a danger prism");
+                        Assert.IsTrue(BreakwaterBarriers.OnBarrierLeg(part.Leg, 2), $"I2 seed {seed} leg {part.Leg}");
+                    }
+                }
+                var three = Barriers(3, seed);
+                if (three == null) continue;
+                threeCourses++;
+                threeStanding += Legs(three);
+                Assert.AreEqual(0, three.Movers.Count, $"I3 seed {seed}: a mover");
+                Assert.LessOrEqual(three.Parts.Count, PrismBudget, $"I3 seed {seed}: prisms");
+                foreach (var part in three.Parts)
+                {
+                    Assert.IsFalse(BreakwaterBarriers.Moves(part.Kind), $"I3 seed {seed} leg {part.Leg}: kind {part.Kind}");
+                    if (part.Kind == BreakwaterBarriers.Minefield) mines++;
+                    if (part.Kind == BreakwaterBarriers.Lock) locks++;
+                }
+            }
+            Assert.Greater(twoCourses, 0);
+            Assert.Greater(threeCourses, 0);
+            // A rung that is on the card but almost never laid would be no rung: at least one a course on average at
+            // I2, and more at I3 than at I2.
+            Assert.GreaterOrEqual(twoStanding, twoCourses, "I2: fewer than one curtain a course");
+            Assert.Greater(threeStanding * twoCourses, twoStanding * threeCourses, "I3 has no more barriers than I2");
+            Assert.Greater(mines, 0, "no minefield stood on any I3 course");
+            Assert.Greater(locks, 0, "no lock stood on any I3 course");
         }
 
         [Test]
         public void Barriers_stand_only_on_the_legs_the_ruins_leave_bare()
         {
             for (int seed = 1; seed <= Seeds; seed++)
-            {
-                var laid = Barriers(4, seed);
-                if (laid == null) continue;
-                foreach (var part in laid.Parts)
-                    Assert.IsTrue(BreakwaterRuins.OnBareLeg(part.Leg), $"seed {seed} leg {part.Leg}");
-            }
+                for (int rung = 2; rung <= 4; rung++)
+                {
+                    var laid = Barriers(rung, seed);
+                    if (laid == null) continue;
+                    foreach (var part in laid.Parts)
+                    {
+                        Assert.IsTrue(BreakwaterRuins.OnBareLeg(part.Leg), $"I{rung} seed {seed} leg {part.Leg}");
+                        Assert.IsTrue(BreakwaterBarriers.OnBarrierLeg(part.Leg, rung), $"I{rung} seed {seed} leg {part.Leg}");
+                    }
+                }
         }
 
         [Test]
         public void A_curtain_and_a_lock_stand_across_their_legs_flown_line()
         {
             for (int seed = 1; seed <= Seeds; seed++)
+            for (int rung = 2; rung <= 4; rung++)
             {
-                var laid = Barriers(4, seed);
+                var laid = Barriers(rung, seed);
                 if (laid == null) continue;
                 var crossed = new Dictionary<int, bool>();
                 foreach (var part in laid.Parts)
@@ -97,7 +150,7 @@ namespace CosmicShore.Tests
                     crossed[part.Leg] = (crossed.TryGetValue(part.Leg, out bool was) && was) || onLine;
                 }
                 foreach (var pair in crossed)
-                    Assert.IsTrue(pair.Value, $"seed {seed} leg {pair.Key}: the line is open through the wall");
+                    Assert.IsTrue(pair.Value, $"I{rung} seed {seed} leg {pair.Key}: the line is open through the wall");
             }
         }
 
@@ -106,8 +159,9 @@ namespace CosmicShore.Tests
         {
             int mines = 0;
             for (int seed = 1; seed <= Seeds; seed++)
+            for (int rung = 3; rung <= 4; rung++)
             {
-                var laid = Barriers(4, seed);
+                var laid = Barriers(rung, seed);
                 if (laid == null) continue;
                 foreach (var part in laid.Parts)
                 {
@@ -125,23 +179,27 @@ namespace CosmicShore.Tests
         [Test]
         public void No_barrier_prism_is_in_a_stations_reach_another_legs_lane_or_the_way_in()
         {
-            float reach = BreakwaterCourse.StationReach(BreakwaterCourseSettings.PortRadiusForIntensity(4));
-            var settings = BreakwaterRuins.Settings(4);
-            for (int seed = 1; seed <= Seeds; seed++)
+            for (int rung = 2; rung <= 4; rung++)
             {
-                var laid = Barriers(4, seed);
-                if (laid == null) continue;
-                foreach (var part in laid.Parts)
+                // The rung's own port: a wider port has a wider dish, so a lower rung keeps barriers further off.
+                float reach = BreakwaterCourse.StationReach(BreakwaterCourseSettings.PortRadiusForIntensity(rung));
+                var settings = BreakwaterRuins.Settings(rung);
+                for (int seed = 1; seed <= Seeds; seed++)
                 {
-                    foreach (var gate in laid.Course)
-                        Assert.GreaterOrEqual((part.Position - gate.Position).magnitude, reach, $"seed {seed}: in a station's reach");
-                    for (int leg = 0; leg < laid.Lap.Count; leg++)
-                        if (leg != part.Leg)
-                            Assert.GreaterOrEqual(SpearlineRuins.LegDistance(laid.Lap, leg, part.Position),
-                                BreakwaterRuins.ClearRadius, $"seed {seed}: leg {part.Leg}'s barrier in leg {leg}'s lane");
-                    var asRuin = new SpearlineRuinPart(part.Position, part.Forward, part.Up, part.Scale, part.Leg);
-                    Assert.IsFalse(BreakwaterRuins.ReachesTheStart(asRuin, laid.Course, LeadIn, Pads, settings, 0f),
-                        $"seed {seed}: in the way in");
+                    var laid = Barriers(rung, seed);
+                    if (laid == null) continue;
+                    foreach (var part in laid.Parts)
+                    {
+                        foreach (var gate in laid.Course)
+                            Assert.GreaterOrEqual((part.Position - gate.Position).magnitude, reach, $"I{rung} seed {seed}: in a station's reach");
+                        for (int leg = 0; leg < laid.Lap.Count; leg++)
+                            if (leg != part.Leg)
+                                Assert.GreaterOrEqual(SpearlineRuins.LegDistance(laid.Lap, leg, part.Position),
+                                    BreakwaterRuins.ClearRadius, $"I{rung} seed {seed}: leg {part.Leg}'s barrier in leg {leg}'s lane");
+                        var asRuin = new SpearlineRuinPart(part.Position, part.Forward, part.Up, part.Scale, part.Leg);
+                        Assert.IsFalse(BreakwaterRuins.ReachesTheStart(asRuin, laid.Course, LeadIn, Pads, settings, 0f),
+                            $"I{rung} seed {seed}: in the way in");
+                    }
                 }
             }
         }

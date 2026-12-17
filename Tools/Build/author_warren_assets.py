@@ -222,7 +222,9 @@ def omni_block(ball, counts):
 
 
 SPAWN_OUTSIDE = 150           # Barren HAS a nucleus: 150 outside it, Tapestry's ring
-RINGS = [0, 0, 0, 0]
+# Barren's nucleus (391.9) + 150. A 0 here meant "no floor", and the nucleus reads 0 at spawn time
+# (a multi-config cell before AssignConfig), so every pilot started inside the core.
+RINGS = [542, 542, 542, 542]
 SPAWN = spawn_block(SPAWN_OUTSIDE, RINGS)
 DONOR_SPAWN = spawn_block(40, [450, 450, 450, 450])          # Glasshouse's ring
 OMNI = omni_block(200, [r["omni"] for r in RUNGS])

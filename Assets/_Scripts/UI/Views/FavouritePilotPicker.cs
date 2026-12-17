@@ -1,18 +1,27 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using CosmicShore.Core;
+using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// Choose your favourite pilot (Docs/MENU_REDESIGN_B.md §56, the R10FavPilot board), over the pilot record. The same
-    /// pilots the Hangar's Pilots tab shows (SO_CaptainList), four per vessel; LB / RB (or the arrows) page through the
-    /// vessels. A tile press marks it; SET AS FAVOURITE saves it to the profile (ProfileIdentity.FavouritePilot, the
-    /// pilot asset's name) and closes.
+    /// Choose your favourite pilot (Docs/MENU_REDESIGN_B.md §56, the R10FavPilot board), over the pilot record. The
+    /// pilots are the player's crew, the same people the Ark's Pilots tab and the Hangar's Pilots tab show
+    /// (<see cref="PilotLoadoutStore.GetCrew"/>), each with their painted close-up (<see cref="PilotSceneCatalogSO.TryGetFor"/>),
+    /// four to a page; LB / RB (or the arrows) page through them. A tile press marks it; SET AS FAVOURITE saves the
+    /// person's <see cref="PilotRecord.Id"/> to the profile (ProfileIdentity.FavouritePilot) and closes.
+    ///
+    /// <para>2026-11-29 (Shombith): the picker listed the old elemental captains (SO_CaptainList: Tender, Damsel,
+    /// Reaper, Astrofoil...); it now lists the crew. A favourite saved as a captain asset name names nobody in the crew,
+    /// so the record shows "None picked" until the player picks again.</para>
     /// </summary>
     public class FavouritePilotPicker : MonoBehaviour
     {
@@ -29,16 +38,23 @@ namespace CosmicShore.UI
         }
 
         [SerializeField] CanvasGroup group;
-        [SerializeField] SO_CaptainList captains;
+        [Tooltip("Each painted pilot's close-up (Tools/Build/author_pilot_scene_assets.py). Empty shows no portrait.")]
+        [SerializeField] PilotSceneCatalogSO scenes;
         [SerializeField] ProfileRecordWindow record;
-        [SerializeField] TMP_Text vesselText;
+        [Tooltip("Above the tiles: which page of the crew this is (pageTemplate). Empty on a single page.")]
+        [FormerlySerializedAs("vesselText")]
+        [SerializeField] TMP_Text pageText;
         [SerializeField] Button previousButton;
         [SerializeField] Button nextButton;
         [SerializeField] PilotTile[] tiles = new PilotTile[4];
         [SerializeField] Button setButton;
         [SerializeField] Button backButton;
 
-        readonly List<List<SO_Captain>> _byVessel = new();
+        [Header("Words (empty shows nothing)")]
+        [Tooltip("Above the tiles when the crew fills more than one page. {page} and {pages}.")]
+        [SerializeField] string pageTemplate = "Crew {page} of {pages}";
+
+        readonly List<PilotRecord> _crew = new();
         int _page;
         int _marked;
         GameObject _returnFocus;
@@ -63,16 +79,12 @@ namespace CosmicShore.UI
 
         public void Open()
         {
-            Build();
-            if (_byVessel.Count == 0) return;
-            string fav = PlayerDataService.Instance?.CurrentProfile?.Identity.FavouritePilot;
-            _page = 0;
-            _marked = 0;
-            for (int p = 0; p < _byVessel.Count; p++)
-            {
-                int i = _byVessel[p].FindIndex(c => c.name == fav);
-                if (i >= 0) { _page = p; _marked = i; break; }
-            }
+            PilotLoadoutStore.GetCrew(_crew);
+            if (_crew.Count == 0) return;
+            int at = FavouriteIndex();
+            int per = PerPage;
+            _page = at >= 0 ? at / per : 0;
+            _marked = at >= 0 ? at % per : 0;
             var events = EventSystem.current;
             _returnFocus = events ? events.currentSelectedGameObject : null;
             Draw();
@@ -87,29 +99,23 @@ namespace CosmicShore.UI
             if (events && _returnFocus) events.SetSelectedGameObject(_returnFocus);
         }
 
-        void Build()
+        int PerPage => Mathf.Max(1, tiles.Length);
+        int Pages => (_crew.Count + PerPage - 1) / PerPage;
+        int CountOnPage => Mathf.Clamp(_crew.Count - _page * PerPage, 0, PerPage);
+
+        /// <summary>Where the profile's favourite sits in the crew; -1 when it names nobody there.</summary>
+        int FavouriteIndex()
         {
-            _byVessel.Clear();
-            if (captains == null || captains.CaptainList == null) return;
-            var groups = new SortedDictionary<int, List<SO_Captain>>();
-            foreach (var c in captains.CaptainList)
-            {
-                if (!c || !c.Vessel) continue;
-                int key = (int)c.Vessel.Class;
-                if (!groups.TryGetValue(key, out var list)) groups[key] = list = new List<SO_Captain>();
-                list.Add(c);
-            }
-            foreach (var list in groups.Values)
-            {
-                list.Sort((a, b) => ((int)a.PrimaryElement).CompareTo((int)b.PrimaryElement));
-                _byVessel.Add(list);
-            }
+            string fav = PlayerDataService.Instance?.CurrentProfile?.Identity.FavouritePilot;
+            if (!PilotLoadoutStore.TryGetPilot(fav, out var person)) return -1;
+            return _crew.FindIndex(p => p.Id == person.Id);
         }
 
         void Page(int step)
         {
-            if (_byVessel.Count == 0) return;
-            _page = (_page + step + _byVessel.Count) % _byVessel.Count;
+            int pages = Pages;
+            if (pages == 0) return;
+            _page = (_page + step + pages) % pages;
             _marked = 0;
             Draw();
             SelectMarked();
@@ -123,28 +129,38 @@ namespace CosmicShore.UI
 
         void SetFavourite()
         {
-            var list = _byVessel.Count > 0 ? _byVessel[_page] : null;
-            if (list == null || _marked >= list.Count) return;
-            PlayerDataService.Instance?.SetFavouritePilot(list[_marked].name);
+            int index = _page * PerPage + _marked;
+            if (_marked >= CountOnPage || index >= _crew.Count) return;
+            PlayerDataService.Instance?.SetFavouritePilot(_crew[index].Id);
             Close();
         }
 
         void Draw()
         {
-            var list = _byVessel[_page];
-            string fav = PlayerDataService.Instance?.CurrentProfile?.Identity.FavouritePilot;
-            if (vesselText) vesselText.text = list.Count > 0 && list[0].Vessel ? list[0].Vessel.Name : string.Empty;
+            int fav = FavouriteIndex();
+            int pages = Pages;
+            bool several = pages > 1;
+            if (previousButton) previousButton.gameObject.SetActive(several);
+            if (nextButton) nextButton.gameObject.SetActive(several);
+            if (pageText)
+                pageText.text = several
+                    ? TemplateText.Fill(pageTemplate, "page", (_page + 1).ToString(CultureInfo.InvariantCulture),
+                        "pages", pages.ToString(CultureInfo.InvariantCulture))
+                    : string.Empty;
+            int first = _page * PerPage;
             for (int i = 0; i < tiles.Length; i++)
             {
                 var t = tiles[i];
-                bool used = i < list.Count;
+                int index = first + i;
+                bool used = index < _crew.Count;
                 KitVisibility.SetShown(t.group, used);
                 if (!used) continue;
-                var p = list[i];
-                if (t.portrait) { t.portrait.sprite = p.Image; t.portrait.enabled = p.Image; }
-                if (t.nameText) t.nameText.text = p.Name;
-                if (t.lineText) t.lineText.text = record ? record.PilotLine(p) : string.Empty;
-                if (t.favouriteMark) t.favouriteMark.SetActive(p.name == fav);
+                var person = _crew[index];
+                var face = scenes && scenes.TryGetFor(person, out var entry) ? entry.closeUp : null;
+                if (t.portrait) { t.portrait.sprite = face; t.portrait.enabled = face; }
+                if (t.nameText) t.nameText.text = person.DisplayName();
+                if (t.lineText) t.lineText.text = record ? record.PilotLine(person) : string.Empty;
+                if (t.favouriteMark) t.favouriteMark.SetActive(index == fav);
                 if (t.tile) t.tile.IsSelected = i == _marked;
             }
         }

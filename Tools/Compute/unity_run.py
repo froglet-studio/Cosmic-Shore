@@ -209,7 +209,10 @@ def unity_argv(unity, project, out, args, deadline, watch=False):
     argv = [unity] + ([] if watch else ["-batchmode"]) + ["-projectPath", project, "-executeMethod", ENTRY,
             "-logFile", os.path.join(out, "unity.log"), "-frogletTrain", out,
             "-trainMode", args.mode, "-trainIntensity", str(args.intensity), "-trainEpisodes", str(args.episodes),
-            "-trainDeadline", str(int(deadline)), "-trainTimeScale", str(1.0 if watch else args.time_scale)]
+            "-trainDeadline", str(int(deadline)), "-trainTimeScale", str(1.0 if watch else args.time_scale),
+            # Every automated run's analytics are tagged session_class=ai-test (AiTestSession.Arg; Yash, 2026-12-02),
+            # so a Compute run never counts as a player on the analytics website. Watched runs too: the AI flies.
+            "-csAiTest"]
     if watch:
         argv.append("-trainWatch")
     if args.vessel:
