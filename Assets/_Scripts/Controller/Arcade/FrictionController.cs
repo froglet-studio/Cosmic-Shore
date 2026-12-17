@@ -48,9 +48,10 @@ namespace CosmicShore.Gameplay
         [SerializeField] int lightningMinIntensity = 4;
 
         [Header("Hunter Catch Penalty")]
-        [Tooltip("Lives a human starts the run with. A catch costs one; at zero they are eliminated and " +
-                 "AllHumansEliminatedTurnMonitor ends the run.")]
-        [SerializeField] int startingLives = 3;
+        [Tooltip("Lives a pilot starts the run with, per intensity: element 0 is I1, element 3 is I4. " +
+                 "A Rhino catch costs one; at zero they are eliminated and AllHumansEliminatedTurnMonitor " +
+                 "ends the run. An intensity past the end of the list uses the last entry.")]
+        [SerializeField] int[] livesByIntensity = { 3, 3, 2, 1 };
 
         [Tooltip("Lives one catch costs. The gore's own same-victim cooldown (1.4s on " +
                  "VesselCombatHitByGore) paces it, so this is per SCORED hit, not per frame of contact.")]
@@ -160,6 +161,7 @@ namespace CosmicShore.Gameplay
                 // server-owned, so their pilots and movement never run on remote clients
                 // (Player.StartPlayer early-returns there) and the frozen transform
                 // replicates through the vessel's NetworkTransform like any other.
+                gameData.OnMiniGameTurnStarted.OnRaised += HandleTurnStartedForLives;
                 gameData.OnMiniGameTurnStarted.OnRaised += HandleTurnStartedForHunters;
                 onCrystalCollected.OnRaised += HandleCrystalCollectedForHunters;
                 onCombatHitLanded.OnRaised += HandleCombatHitForCatchPenalty;
@@ -185,6 +187,7 @@ namespace CosmicShore.Gameplay
         {
             CancelSeedPoll();
             _netTrackSeed.OnValueChanged -= OnTrackSeedChanged;
+            gameData.OnMiniGameTurnStarted.OnRaised -= HandleTurnStartedForLives;
             gameData.OnMiniGameTurnStarted.OnRaised -= HandleTurnStartedForHunters;
             onCrystalCollected.OnRaised -= HandleCrystalCollectedForHunters;
             onCombatHitLanded.OnRaised -= HandleCombatHitForCatchPenalty;
@@ -202,6 +205,39 @@ namespace CosmicShore.Gameplay
             if (!IsServer || _matchEnded || !_hunterPilot.IsArmed) return;
             if (gameData == null || !gameData.IsTurnRunning) return;
             _hunterPilot.Tick();
+        }
+
+        // ── Lives ─────────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Server: deals every pilot this intensity's lives as the turn starts. It must run on
+        /// <c>OnMiniGameTurnStarted</c> and not in <see cref="OnCountdownTimerEnded"/>: the countdown
+        /// ClientRpc zeroes every stat for the game start (<c>ZeroStatsForGameStartOnce</c> ->
+        /// <c>IRoundStats.Cleanup</c>, which sets Lives to 0) AFTER that override ran, so lives dealt
+        /// there were wiped and every run began on 0, the first catch eliminating. StartTurn raises
+        /// this event after the zero, in the same RPC.
+        /// </summary>
+        void HandleTurnStartedForLives()
+        {
+            if (!IsServer) return;
+
+            int lives = LivesForIntensity(livesByIntensity, Intensity);
+            foreach (var stats in gameData.RoundStatsList)
+            {
+                stats.Lives = lives;
+                stats.IsEliminated = false;
+            }
+        }
+
+        /// <summary>
+        /// Lives for an intensity from a per-intensity table (index 0 is I1). An intensity past the
+        /// end uses the last entry; an empty table, or an entry below 1, deals one life.
+        /// </summary>
+        public static int LivesForIntensity(int[] table, int intensity)
+        {
+            if (table is not { Length: > 0 }) return 1;
+            int index = Mathf.Clamp(intensity - 1, 0, table.Length - 1);
+            return Mathf.Max(1, table[index]);
         }
 
         // ── Hunter dormancy ───────────────────────────────────────────────
@@ -444,12 +480,7 @@ namespace CosmicShore.Gameplay
             }
             SpawnTrack_ClientRpc(_netTrackSeed.Value);
 
-            // Reset lives/elimination for every human player at the start of the run.
-            foreach (var stats in gameData.RoundStatsList)
-            {
-                stats.Lives = startingLives;
-                stats.IsEliminated = false;
-            }
+            // Lives are dealt at turn start (HandleTurnStartedForLives), after the game-start zero.
 
             if (lightningController && Intensity >= lightningMinIntensity)
                 lightningController.Activate();

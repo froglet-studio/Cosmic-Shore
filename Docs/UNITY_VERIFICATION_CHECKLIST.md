@@ -31886,13 +31886,16 @@ verdict), so no EditMode tests ran. `unity_refcompile` was not run (no Python on
       down under it, and `Lives 3` under that. No `NullReferenceException` in the Console at turn start.
 - [ ] Get caught by a hunter: the Lives row drops by one. Let the clock reach 0: the run ends with TIME'S UP.
 
-## Friction: no omni crystals for the hunters (2026-12-14, prototype-level)
+## Friction: lives per intensity, and the run no longer starts on 0 lives (2026-12-16, prototype-level)
 
-Crystals are one per roster player, tinted `Players[i].Domain`, and the Rhino hunters are Blue, so each hunter left a
-crystal on the course that no one could use (the "green" ones). `MinigameFriction.unity`'s `CrystalManager` is now
-`crystalCountMode: 2` (IntensityScaled) with `crystalCountByIntensity` = 1 per player minus the pack: ExtraCrystals
--2 / -3 / -4 / -5 for I1-I4, the same numbers as `FrictionHunterVesselInitializer.hunterCountByIntensity` (02/03/04/05).
-The roster is [human, racers..., hunters...], so the crystals left are the human's and each racer's. Edit both lists
-together if the pack size changes. Not compiled, not flown.
-- [ ] Friction I1-I4: no crystal in the hunters' colour; a solo launch shows 1 crystal, and with 3 racers 4 crystals.
-- [ ] Each racer still has its own crystal and the I3/I4 crystals still respawn on the ribbon.
+The 2026-12-15 playtest showed `Lives 0` at the start of an I1 run. `OnCountdownTimerEnded` dealt the lives, then the
+countdown ClientRpc's game-start zero (`ZeroStatsForGameStartOnce` -> `IRoundStats.Cleanup`, `Lives = 0`) wiped them,
+so every run began on 0 and the first Rhino catch eliminated. Lives are now dealt on `OnMiniGameTurnStarted` (after
+the zero) from `FrictionController.livesByIntensity` = { 3, 3, 2, 1 } (I1, I2, I3, I4). `startingLives` is gone (its
+scene line removed). Pure table read covered by `FrictionLivesTests`. Verified so far: `verify_unity.sh` built
+`Assembly-CSharp.dll` and `Assembly-CSharp-Editor.dll` with 0 `error CS`, then timed out on the import after it (exit
+4), so `FrictionLivesTests` has not run yet: run it in the Test Runner.
+- [ ] Test Runner: `CosmicShore.Tests.FrictionLivesTests` passes (3 tests).
+- [ ] I1 and I2: the run starts on `Lives 3`. I3: `Lives 2`. I4: `Lives 1`.
+- [ ] Each Rhino catch drops the row by one; the catch that reaches 0 eliminates you and the run ends.
+- [ ] As a client in a 2-player session, the client's row also starts on the intensity's lives (it replicates).

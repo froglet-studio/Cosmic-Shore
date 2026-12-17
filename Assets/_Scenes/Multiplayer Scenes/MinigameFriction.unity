@@ -831,7 +831,6 @@ MonoBehaviour:
   stormRampFullIntensity: 4
   lightningController: {fileID: 600000004}
   lightningMinIntensity: 4
-  startingLives: 3
   livesPerCatch: 1
   onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152,
     type: 2}
@@ -925,18 +924,10 @@ MonoBehaviour:
     - {x: 436.66, y: 0.8, z: -231.07}
   anchorJitterRadius: 0
   noNucleusSpawnRadius: 0
-  crystalCountMode: 2
+  crystalCountMode: 1
   fixedCrystalCount: 1
   extraCrystalsToSpawnBeyondPlayerCount: 0
-  crystalCountByIntensity:
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: -2
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: -3
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: -4
-  - CrystalsPerPlayer: 1
-    ExtraCrystals: -5
+  crystalCountByIntensity: []
   placementMode: 0
   laneRingRadius: 1120
   laneOffsetFromCenter: 420
