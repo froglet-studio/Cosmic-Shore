@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-16 11:09:53",
+    "timestamp": "2026-12-17 10:47:23",
     "label": "",
-    "secondsSinceSceneLoad": 498.8658752441406,
-    "floraObjectsInScene": 18,
-    "faunaObjectsInScene": 13,
+    "secondsSinceSceneLoad": 78.3724594116211,
+    "floraObjectsInScene": 21,
+    "faunaObjectsInScene": 14,
     "cells": [
         {
             "id": 0,
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 1138292.5,
-            "liveEnvironmentVolume": 1099834.125,
-            "livePrismCount": 11870,
-            "floraPlantingEnabled": false,
+            "phase": "Calm",
+            "liveVolume": 2091507.25,
+            "liveEnvironmentVolume": 2053872.25,
+            "livePrismCount": 8112,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -37,8 +37,8 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 18,
-            "faunaLiveTotal": 13,
+            "floraLiveTotal": 21,
+            "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
@@ -63,11 +63,11 @@
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 4,
+                    "live": 7,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -85,10 +85,10 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 5,
+                    "live": 6,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
@@ -115,7 +115,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
-    ]
+    "notes": []
 }
