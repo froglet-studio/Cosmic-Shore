@@ -237,11 +237,6 @@ namespace CosmicShore.ScriptableObjects
                                           "into them at 1 (Gbox fix01, 2026-12-15).")]
         float squadNucleusGlow = 1.8f;
 
-        [SerializeField, Tooltip("A world the squad has taken never goes into a Frenzy (its phase stops at Restless): the " +
-                                 "squad's own claim mass otherwise tipped it into one within seconds, turning its core back " +
-                                 "to the danger colour and stopping the Ark healing there (Gbox fix01b, 2026-12-16).")]
-        bool calmTakenWorlds = true;
-
         [SerializeField, Min(0f), Tooltip("Seconds the nucleus flares when the world turns to the squad (0 = no flare).")]
         float pacifyFlareSeconds = 3f;
 
@@ -340,7 +335,6 @@ namespace CosmicShore.ScriptableObjects
         public bool ShowNucleusHolder => showNucleusHolder;
         public float NucleusEaseSeconds => nucleusEaseSeconds;
         public float SquadNucleusGlow => squadNucleusGlow;
-        public bool CalmTakenWorlds => calmTakenWorlds;
         public float PacifyFlareSeconds => pacifyFlareSeconds;
         public float PacifyFlareGain => pacifyFlareGain;
         public float PacifyNucleusSeconds { get => pacifyNucleusSeconds; set => pacifyNucleusSeconds = Mathf.Max(0f, value); }

@@ -358,7 +358,6 @@ namespace CosmicShore.Gameplay
                 {
                     cell.ArmourIsFood = false;
                     cell.ShowControl(false);
-                    cell.ModePhaseCeiling = null;
                     // The tuning stays on a cell its creatures still read; only the scales go back for the next run.
                     cell.RuntimeFaunaFloorScale = 1f;
                     cell.RuntimeFaunaCapScale = 1f;
@@ -433,7 +432,6 @@ namespace CosmicShore.Gameplay
                 cell.SetModeControlOverride(squad);
                 int turned = before - HostileCount(cell, squad);   // a creature that refuses a re-colour stays hostile
                 cell.FlareNucleus(_escort.PacifyFlareSeconds, _escort.PacifyFlareGain, squad);   // the turn, on screen
-                if (_escort.CalmTakenWorlds) cell.ModePhaseCeiling = CellPhase.Restless;   // a taken world is at peace
 
                 r.Pacified = true;
                 r.PacifiedAt = Time.time;

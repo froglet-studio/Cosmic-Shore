@@ -1032,14 +1032,6 @@ namespace CosmicShore.Gameplay
         public CellPhase? ModePhaseFloor { get; set; }
 
         /// <summary>
-        /// Highest phase this cell may reach, or null for "no ceiling" (the default). The volume ladder still runs; the
-        /// ceiling only LOWERS the answer, after <see cref="ModePhaseFloor"/>. The Ark escort sets it on a world its squad
-        /// has taken (Gbox fix01b, 2026-12-16): the squad's own claim mass tipped every taken world into a Frenzy within
-        /// seconds, which turned its core back to the danger colour and stopped the Ark healing there.
-        /// </summary>
-        public CellPhase? ModePhaseCeiling { get; set; }
-
-        /// <summary>
         /// Staged fauna release: a species may seed only when its
         /// <see cref="FaunaConfigurationSO.ReleaseTier"/> is at or below this value.
         /// Defaults to <see cref="int.MaxValue"/> ("everything released"), and every
@@ -1623,9 +1615,6 @@ namespace CosmicShore.Gameplay
             if (ContainmentIntruderFrenzy && FaunaContainmentRadius > 0f &&
                 newPhase < CellPhase.Frenzy && HasPreyInsideFaunaContainment)
                 newPhase = CellPhase.Frenzy;
-
-            if (ModePhaseCeiling.HasValue && newPhase > ModePhaseCeiling.Value)
-                newPhase = ModePhaseCeiling.Value;
 
             ApplyAuthoritativePhaseAndDomain(newPhase, DominantDomain);
             EnsureNucleusControlTint();
