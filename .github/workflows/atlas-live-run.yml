@@ -68,7 +68,7 @@ jobs:
             -d "{\"data\":{\"stage\":\"started\",\"steps\":{\"started\":\"$now\"},\"session\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\",\"msg\":\"Claude Code is reading the item.\"}}" \
             "$ATLAS_URL/api/db/runs/$RUN_ID" > /dev/null
       - name: Build it with Claude Code
-        uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452 # v1 — pinned to a commit; re-pin deliberately
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1 — pinned to a commit; re-pin deliberately
         env:
           ATLAS_STEWARD_SECRET: ${{ secrets.ATLAS_STEWARD_SECRET }}
         with:
