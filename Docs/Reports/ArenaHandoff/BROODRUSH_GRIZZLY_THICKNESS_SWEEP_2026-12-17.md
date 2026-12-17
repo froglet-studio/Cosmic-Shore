@@ -4,7 +4,7 @@
 once the Stoat is set aside, by launching across the nucleus over and over. The judge had it at ~2.2x. Its trail volume
 knob (`trailVolume`, 0.4) is already at its floor in `brood_trail_levers.py`, so the lever tried is the thickness of the
 blocks it lays, the way the Sparrow's Sky Burst was fixed on 12-11: `Grizzly.prefab` VesselPrismController
-(fileID 874579555101021522) `BaseScale` 10 x 5 x 5, y and z thinner, length kept.
+(fileID 874579555101021522) `BaseScale` 10 x 5 x 5 (x = width across both rails, y = height, z = length along the flight): y and z cut together, width kept.
 
 **Setup.** `brood_judge.py` with in-memory overrides (no file changed), Medium, 3 teams of 3, the card's 17 hulls,
 60 fps, deal seeds 11-14 x 5 rounds = 40 matches a size (0.5x: seeds 11-12 only, dropped once it read too far).
