@@ -23,6 +23,8 @@ namespace CosmicShore.Content.Shaders
         public string BlendSrc, BlendDst;
         /// <summary>"On"/"Off"/"[_ZWrite]", or null when the pass leaves the default.</summary>
         public string ZWrite;
+        /// <summary>"Less"/"LEqual"/"Always"/..., or null (LEqual).</summary>
+        public string ZTest;
         /// <summary>"Off"/"Front"/"Back"/"[_Cull]", or null (Back).</summary>
         public string Cull;
         /// <summary>The pass's depth Offset (factor, units); 0, 0 when it has none.</summary>
@@ -69,6 +71,8 @@ namespace CosmicShore.Content.Shaders
             }
             var zw = Regex.Match(state, @"^\s*ZWrite\s+(\S+)", RegexOptions.Multiline);
             if (zw.Success) src.ZWrite = zw.Groups[1].Value;
+            var zt = Regex.Match(state, @"^\s*ZTest\s+(\S+)", RegexOptions.Multiline);
+            if (zt.Success) src.ZTest = zt.Groups[1].Value;
             var cull = Regex.Match(state, @"^\s*Cull\s+(\S+)", RegexOptions.Multiline);
             if (cull.Success) src.Cull = cull.Groups[1].Value;
             var offset = Regex.Match(state, @"^\s*Offset\s+(-?[\d.]+)\s*,\s*(-?[\d.]+)", RegexOptions.Multiline);

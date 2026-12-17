@@ -177,3 +177,40 @@ be set back:
 The formulas are in `PrismscapeRideMath` (tests: `PrismscapeRideMathTests`). In the game, touching a prism pays the
 payoff (steal, grow, restore), so a flora prism you touched is yours: guided flight through flora runs at the own speed,
 where the lab (which never stole) showed 47 u/s. Hand tests: "Urchin rides" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Roll alignment (2026-12-14).** Garrett: "one thumb flying does not give control over the roll axis ... on a prism
+scape it has be influenced by the prism-scape such that the up vector is as orthogonal as it can get, by rotating around
+the urchin's forward vector, to the attached prism's forward vector ... for 2-d prismscapes we will want this vector to
+be parallel to the z vector of the prism. for 3d prism-scapes we can go use the same logic as 1D." The stick stays the
+flight stick on every dimension; the scape supplies the roll, always about the hull's own forward, so the aim never moves:
+
+| Dimension | Up is turned toward | Rate (field) |
+|---|---|---|
+| 1D rail | square to the rail's smoothed axis (trail prisms lie with +Z along the trail) | `railRollAlignRate` 6/s, full once the nose is `railRollAlignFullAt` 20 degrees off the rail |
+| 2D surface | the floor normal, the blended prism +Z (`PrismscapeHalfPipe` builds its attitude as `LookRotation(nose, floor normal)`, so this held already) | the half-pipe's `floorSmoothing` |
+| 3D volume | square to the line the network guides along, scaled by guidance | `guidedFlight.rollAlignRate` 4/s, `rollAlignFullAt` 20 |
+
+Looking straight along the line there is no roll to make, so none is made. Pitch the nose straight off a rail and the
+two square rolls tie; the hull rolls the way it last rolled, so holding the pitch walks you on round the rail (the ride
+height follows the up, `RideSurfaceOffset`). Math: `PrismscapeRideMath.RollToClearRadians`.
+
+## 9. The path light (2026-12-14, branch claude/urchin-path-light)
+
+Garrett: "predict a path along the faces of the prisms further ahead in a 1-d prismscape. and light up those prisms ...
+you could do this for all 3 dimensions of prismscape", then "light up to 100 or untill moving off an edge" and "some
+trajectories should calculate as helical on a 1D prismscape and show a fun contours on a 2d prismscape." Tried first
+in the Urchin Controls Lab (round 5), then built in the game:
+
+| Prismscape | The ghost runs | It stops |
+|---|---|---|
+| **1D rail** (same as flying) | `TrailFollower.StepGhost` (the ride's speed chase and projection, no payoff), the stick's flight turn, the facing hysteresis, `RailAssistStep` (curve carry, roll alignment, carve) and `RideSurfaceOffsetFor` | 100 prisms, or off the end of an open ribbon |
+| **2D half-pipe** | `PrismscapeHalfPipe.Step` on a copy (`CopyFrom`) | 100 prisms rolled onto, or over the rim |
+| **3D guided flight** | `PrismscapeCurrent.Step` on a copy, flight's turn and roll, at today's speed | 100 prisms' spacing, or out of the volume's reach |
+
+A held stick carves and rolls the rail ghost round the rail, so the lit faces wind round it as a helix; the half-pipe's
+swing draws a contour. The ghost steps at `pathLightStep` (1/30 s) for at most `pathLightMaxSeconds` (4 s). The real ride
+and the ghost share `RailAssistStep` and `RideSurfaceOffsetFor`, refactored out of `RailAssist` and `RideSurfaceOffset`
+with no change to what they compute. Only the local human pilot's path is lit; the light fades in and out
+(`pathLightEase`). Knobs on `GunVesselTransformer`, Path light header; `pathLight` off turns it off. The shader side is
+its own channel, not a LIT slot (`Docs/LIT.md`, "Path light").
+
