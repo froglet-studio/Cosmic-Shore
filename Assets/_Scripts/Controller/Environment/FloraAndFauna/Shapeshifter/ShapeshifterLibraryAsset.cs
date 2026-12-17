@@ -63,6 +63,20 @@ namespace CosmicShore.Gameplay
         [Tooltip("Bodies farther than this from the camera turn rigidly (their bend is too small to see).")]
         [SerializeField, Min(10f)] float bendReach = 700f;
 
+        [Header("Mimic murmuration (Garrett, 2026-12-17: a swarm swims as a mimic of the larger form, then becomes it)")]
+        [Tooltip("ShapeshifterMurmurationFields.bytes (generated: murmuration/bake_fields.py): each colony's solid shape per " +
+                 "phase and its learned recipe. A converging swarm whose colony has one schools in its shape before it " +
+                 "merges; one without converges on a point as before.")]
+        [SerializeField] TextAsset murmurationFields;
+        [Tooltip("Off: every swarm converges on a point and merges, as before.")]
+        [SerializeField] bool mimicMurmuration = true;
+        [Tooltip("Steps of the murmuration a second (the lab's page runs one a frame). Its speeds and its swim cycle " +
+                 "(240 steps) are in steps, so this sets how fast the mimic moves.")]
+        [SerializeField, Range(5f, 60f)] float mimicStepsPerSecond = 20f;
+        [Tooltip("How long a swarm holds the larger form's shape before it becomes it, from when its field is ready. The " +
+                 "lab's swarms take shape in 120 to 240 steps.")]
+        [SerializeField, Min(2f)] float mimicSeconds = 16f;
+
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
                  "Space forms are thinned in the decoder). Every other element is 1.")]
@@ -158,6 +172,77 @@ namespace CosmicShore.Gameplay
         }
 
         int _bendFrame = -1, _bendsTaken;
+
+        public bool MimicMurmuration => mimicMurmuration && murmurationFields;
+        public float MimicStepsPerSecond => mimicStepsPerSecond;
+        public float MimicSeconds => mimicSeconds;
+
+        ShapeshifterMurmuration.Bank _bank;
+        bool _bankRead;
+        readonly Dictionary<string, System.Threading.Tasks.Task<ShapeshifterMurmuration.Field>> _fields = new();
+        readonly List<string> _fieldOrder = new();
+        /// <summary>The most built fields kept between swarms (a Giant's is up to about 56 MB while it is built).</summary>
+        const int FieldsKept = 2;
+
+        /// <summary>The baked murmuration bank, or null without one.</summary>
+        public ShapeshifterMurmuration.Bank Murmurations
+        {
+            get
+            {
+                if (_bankRead) return _bank;
+                _bankRead = true;
+                if (!murmurationFields) return null;
+                try { _bank = ShapeshifterMurmuration.Bank.Parse(murmurationFields.bytes); }
+                catch (Exception e) { CSDebug.LogError($"{name}: the murmuration bank does not read ({e.Message}); swarms converge on a point."); }
+                return _bank;
+            }
+        }
+
+        /// <summary>True when <paramref name="colonyKey"/> has a baked murmuration field.</summary>
+        public bool HasMimic(string colonyKey) => MimicMurmuration && Murmurations != null && Murmurations.TryGet(colonyKey, out _);
+
+        /// <summary>
+        /// The colony's built murmuration field and recipe. The first ask starts building it on a worker thread (blur
+        /// levels and local maxima, 0.2 to 2.5 s) and answers false; ask again each frame until it is ready. The last
+        /// <see cref="FieldsKept"/> fields stay built for the next swarm.
+        /// </summary>
+        public bool TryMimicField(string colonyKey, out ShapeshifterMurmuration.Field field, out ShapeshifterMurmuration.Settings settings)
+        {
+            field = null; settings = null;
+            if (!HasMimic(colonyKey)) return false;
+            Murmurations.TryGet(colonyKey, out var entry);
+            if (!_fields.TryGetValue(colonyKey, out var task))
+            {
+                while (_fieldOrder.Count >= FieldsKept)
+                {
+                    _fields.Remove(_fieldOrder[0]);
+                    _fieldOrder.RemoveAt(0);
+                }
+                var recipe = entry.NewSettings();
+                task = System.Threading.Tasks.Task.Run(() =>
+                {
+                    var f = entry.NewField();
+                    f.Build();
+                    if (recipe.Rel > 0f) f.BuildLocalMax();
+                    return f;
+                });
+                _fields[colonyKey] = task;
+                _fieldOrder.Add(colonyKey);
+                return false;
+            }
+            if (!task.IsCompleted) return false;
+            if (task.IsFaulted)
+            {
+                CSDebug.LogError($"{name}: the murmuration field of {colonyKey} did not build ({task.Exception?.GetBaseException().Message}).");
+                return false;
+            }
+            field = task.Result;
+            settings = entry.NewSettings();
+            return true;
+        }
+
+        /// <summary>True when the field of <paramref name="colonyKey"/> failed to build (the swarm stops waiting for it).</summary>
+        public bool MimicFailed(string colonyKey) => _fields.TryGetValue(colonyKey, out var t) && t.IsFaulted;
 
         public bool RagdollTurns => ragdollTurns;
         public float RagdollStiffness => ragdollStiffness;
@@ -263,6 +348,10 @@ namespace CosmicShore.Gameplay
             _thinMeshes = null;
             _speciesOfForm = null;
             _recipes = null;
+            _bank = null;
+            _bankRead = false;
+            _fields.Clear();
+            _fieldOrder.Clear();
             _recipesFailed = false;
         }
 

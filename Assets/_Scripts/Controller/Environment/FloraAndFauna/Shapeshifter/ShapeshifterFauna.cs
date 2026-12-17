@@ -141,6 +141,11 @@ namespace CosmicShore.Gameplay
         Vector3 _gatherAt;
         float _gatherUntil;
         List<ShapeshifterFauna> _gathered;
+        // the mimic murmuration (the lead owns it; each member knows its place in it): the swarm schools in the shape of
+        // the colony it converged to, then merges (ShapeshifterMimic)
+        ShapeshifterMimic _mimic;
+        int _mimicIndex = -1;
+        float _mimicWaitUntil;
         static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
         static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
         List<HealthPrism> _adopt;
@@ -261,6 +266,24 @@ namespace CosmicShore.Gameplay
 
         public override float CurrentSpeed => _schooling ? _swim.magnitude : base.CurrentSpeed;
 
+        /// <summary>The velocity it swam last frame (world units a second).</summary>
+        public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
+        /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
+        public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
+        {
+            prisms = _body?.PrismCount ?? 1;
+            float reach = Mathf.Max(0.5f, Reach);
+            halfLength = reach; halfWidth = 0.35f * reach;
+            var mesh = skin ? skin.sharedMesh : null;
+            if (!mesh) return;
+            var e = mesh.bounds.extents; float sc = skin.transform.lossyScale.x;
+            if (e.z * sc < 1e-3f) return;
+            halfLength = e.z * sc;
+            halfWidth = Mathf.Max(1e-3f, Mathf.Sqrt(Mathf.Max(e.x, 1e-3f) * Mathf.Max(e.y, 1e-3f)) * sc);
+        }
+
         void JoinSchool()
         {
             if (_schooling) return;
@@ -335,7 +358,17 @@ namespace CosmicShore.Gameplay
         protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
         {
             velocity = intent;
-            if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
+            if (_leaving || _body == null || !IsSimAuthority) return false;
+            // in a mimic: swim to its place in the larger form's shape (the murmuration keeps each one's room)
+            if (IsConverging && _mimicIndex >= 0 && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count)
+            {
+                var to = mimic.Place(_mimicIndex) - transform.position;
+                velocity = Vector3.ClampMagnitude(to / Mathf.Max(dt, 1e-3f), Mathf.Max(3f * mimic.TopSpeed, 2f * LeashTopSpeed));
+                if (!IsFinite(velocity)) velocity = intent;
+                _swim = velocity;
+                return true;
+            }
+            if (!_schooling) return false;
             Snapshot();
             if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
             // the school's mood sets the pace; feeding keeps the meal's own pace (its brake is a hover already)
@@ -509,7 +542,18 @@ namespace CosmicShore.Gameplay
             if (_gatherLead)
             {
                 if (_gatherLead._leaving) EndConverging();
-                else if (_gatherLead == this && Time.time >= _gatherUntil) MergeIntoColony();
+                else if (_gatherLead == this)
+                {
+                    if (_mimic != null)
+                    {
+                        // the colony's field builds on a worker thread; the swarm swims to its meeting point meanwhile,
+                        // then schools in the colony's shape for the mimic's time before it becomes it
+                        if (_mimic.Running) _mimic.Tick(Time.deltaTime);
+                        else if (_mimic.TryStart(_gathered)) _gatherUntil = Time.time + shapes.MimicSeconds;
+                        else if (_mimic.Failed || Time.time >= _mimicWaitUntil) _mimic = null;
+                    }
+                    if (Time.time >= _gatherUntil && (_mimic == null || _mimic.Running)) MergeIntoColony();
+                }
                 return;
             }
             if (_settle)
@@ -784,6 +828,7 @@ namespace CosmicShore.Gameplay
                 o._gatherAt = meet;
                 o._gatherUntil = until;
             }
+            var leader = this;
             if (_gatherLead != this)
             {
                 // the crowd that asked is not one of those it needs: one of them leads (the nearest)
@@ -791,6 +836,26 @@ namespace CosmicShore.Gameplay
                 lead._gathered = _gathered;
                 _gathered = null;
                 for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
+                leader = lead;
+            }
+            // the colony has a murmuration field: the swarm will school in its shape before it merges (its field starts
+            // building now); the mimic stands where they meet, drawn in from the membrane so the shape fits the cell
+            string key = _lib.Colonies[colony].Key;
+            if (shapes.HasMimic(key) && shapes.Murmurations.TryGet(key, out var entry))
+            {
+                var centre = host.transform.position;
+                float half = 0.5f * entry.W * entry.Voxel, room = Mathf.Max(0f, host.MembraneRadius - half);
+                var off = meet - centre;
+                if (off.magnitude > room) meet = centre + off.normalized * room;
+                leader._mimic = new ShapeshifterMimic(shapes, key, centre, meet);
+                leader._mimicWaitUntil = until + convergeSeconds;
+                shapes.TryMimicField(key, out _, out _);
+                var swarm = leader._gathered;
+                for (int i = 0; i < swarm.Count; i++)
+                {
+                    swarm[i]._mimicIndex = i;
+                    swarm[i]._gatherAt = meet;
+                }
             }
             return true;
         }
@@ -809,6 +874,8 @@ namespace CosmicShore.Gameplay
         {
             _gatherLead = null;
             _gathered = null;
+            _mimic = null;
+            _mimicIndex = -1;
         }
 
         void MergeIntoColony()
