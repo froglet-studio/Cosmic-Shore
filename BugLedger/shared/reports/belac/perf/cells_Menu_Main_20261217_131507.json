@@ -1,8 +1,8 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-17 12:48:26",
+    "timestamp": "2026-12-17 13:15:07",
     "label": "",
-    "secondsSinceSceneLoad": 77.50696563720703,
+    "secondsSinceSceneLoad": 259.2491455078125,
     "floraObjectsInScene": 21,
     "faunaObjectsInScene": 14,
     "cells": [
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 2056973.125,
-            "liveEnvironmentVolume": 2025142.75,
-            "livePrismCount": 8189,
-            "floraPlantingEnabled": true,
+            "phase": "Frenzy",
+            "liveVolume": 1725774.25,
+            "liveEnvironmentVolume": 1685431.125,
+            "livePrismCount": 11840,
+            "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 2278970.0,
@@ -33,7 +33,7 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Jade",
+            "controllingDomain": "Ruby",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
@@ -115,5 +115,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
