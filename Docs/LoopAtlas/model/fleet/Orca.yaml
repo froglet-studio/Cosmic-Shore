@@ -1,6 +1,16 @@
 # Loop Atlas model: vessel Orca. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Orca
+identity:
+  playerPitch: Four seats, one hull - a helm and three gunners. The helm flies with two thumbs, boosts on the right trigger and
+    rings the hull in danger prisms on the left; each gunner looks out of a stabilized turret and flies the missile it releases.
+    Every empty seat is flown by the AI. Keys 1-4 or the D-pad change seat.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Boost Tank

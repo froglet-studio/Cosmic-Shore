@@ -1204,6 +1204,33 @@
         "label": {
           "type": "string"
         },
+        "identity": {
+          "description": "Who the vessel is to players (Tools/Build/vessel_identity.py; the vessel_fields of model/rework.yaml). playerPitch and controls are also read from the game.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "playerPitch": {
+              "type": "string"
+            },
+            "superlative": {
+              "type": "string"
+            },
+            "vibe": {
+              "type": "string"
+            },
+            "identity": {
+              "type": "string"
+            },
+            "controls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
         "verbs": {
           "type": "object",
           "additionalProperties": {

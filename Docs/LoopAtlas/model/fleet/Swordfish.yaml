@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Swordfish. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Swordfish
+identity:
+  playerPitch: All sword. Your triggers swing a blade that cuts every prism it touches; hold both to light it, and a lit blade
+    lays afterimages of itself. Run flat out and the ramp winds you up to the fastest top speed in the fleet.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Quickdraw

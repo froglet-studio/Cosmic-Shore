@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Squirrel. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Squirrel
+identity:
+  playerPitch: Get in your flow and stay there. Hard decisions are for other classes. You’re here to bounce around and ride your
+    speed tubes, leaving a wake of creation and destruction.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Skimming
