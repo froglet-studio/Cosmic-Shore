@@ -36,6 +36,13 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-17: Brood Rush rerun of match 1's teams (Caleb, Unity)
+
+Same teams as 12-14 match 1, Stoat fix not yet made (Yash out). Gold won. Stoat (AI, Jade) 167k (166k VC),
+TigerMoth 80k, Rhino (Caleb) 39k, Sparrow 28k, Grizzly 28k, Orca 28k, Urchin 11k, Honeyguide 10k, Thresher 9.5k.
+The Stoat ran away again with the Urchin on its team, but the Urchin itself scored low, which again points at the
+Stoat's own Mass 10 stones rather than the Urchin.
+
 ## 2026-12-14: Caleb's Brood Rush playtests in Unity (Medium, 3 teams of 3, Pick)
 
 Match 1: Jade won. Stoat (AI, Jade) 427k (423k VC), Grizzly 53k, Urchin (AI, Jade) 53k, Rhino (Caleb) 52k,
