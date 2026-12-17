@@ -133,7 +133,7 @@
   // Prefab = Assets/_Prefabs/Spacevessels/Urchin.prefab. GVT = GunVesselTransformer.
   // Keys with no game field are marked "lab" and are proposals or lab-only conveniences.
   // =====================================================================================
-  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 6, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
+  const LAB = { name: 'Urchin Controls Lab', branch: 'claude/urchin-controls-lab', round: 7, doc: 'Docs/Studios/URCHIN_CONTROLS_LAB.md', built: 'bleeding-edge 958b436' };
   const SHIPPED = {
     scheme: 0,               // lab: which rail scheme (0 = the shipped one-thumb sphere, GVT.RailAim)
     railRollRate: 120,       // prefab GVT.railRollRate (deg/s round the rail at full stick)
@@ -250,6 +250,21 @@
     driveWind: 40,           // look drive 3: your speed ROUND the rail at full sideways look (u/s); ALONG it you keep the full grind
     driveInertia: 4,         // look drive 4: 1/s your velocity over the rail's surface chases the way you look (lower = more momentum)
     driveUpRate: 8,          // look drive: 1/s your up settles onto the rail's surface normal, rolling about your own nose, so stick left/right turns your heading ON the rail
+    // ---- round 7 (Garrett 2026-12-17): look drive was not intuitive; grind + wind was the best. Surfaces "seem to pull me
+    // around". Every prismscape must work at speed AND as a sniper platform: "sight in and use a throttle to close in on the shot".
+    railAimHold: 0.6,        // rails 5-6: cos of the angle off the rail past which your aim holds still in the world (the rail stops carrying your nose round its bends)
+    railAimHoldBand: 0.25,   // rails 5-6: the blend band below railAimHold (cos units) between carried and held
+    faceTrigger: 25,         // rail 6: your aim must be this many degrees off the rail before you roll to the face it points out of
+    faceTime: 0.22,          // rail 6: seconds to roll one face (90 deg) round the rail
+    surfDrive: 0,            // surfaces (half-pipe on): 0 = the half-pipe marble (rounds 3-6); 1 glide; 2 pump; 3 soft marble (SURFS)
+    glideRate: 4,            // surfaces 1-2: 1/s your speed chases the trigger (glide) or how hard RT pushes (pump, x top)
+    pumpG: 45,               // surface 2: gravity along your line (u/s^2): downhill speeds you up, a wall slows you. It never turns you.
+    pumpDrag: 0.15,          // surface 2: rolling drag with no trigger (1/s)
+    surfUpRate: 8,           // surfaces 1-2: 1/s your up rolls about your own nose onto the floor (your aim never moves)
+    softG: 0.35,             // surface 3: the half-pipe's pull x this
+    volAim: 0,               // volumes: 0 = guided flight turns your nose onto the line (round 3); 1 = it bends your path and leaves your aim alone
+    volAimReturn: 3,         // volume 1: 1/s your path comes back to your aim once no line carries you
+    camRoll: 0,              // camera: 1/s the camera's up follows the hull's (0 = hard-attached, the game). A steadier horizon while the scape rolls you.
     ghostStep: 0,            // path light: the ghost ride's time step. 0 = the ride's own (1/60); 1 = the game's pathLightStep (1/30)
   };
   // Round 2 opens on Garrett's pick ("Same as flying", decision log) with the proposed assists switched on.
@@ -267,6 +282,9 @@
   // version 2 (spin limit); the path light looks further ahead so the whole helix shows.
   const ROUND6 = Object.assign({}, ROUND5, { railDrive: 2, litSecs: 2.5, litDist: 400 });
   const R6KEYS = ['railDrive', 'litSecs', 'litDist'];
+  // Round 7 (Garrett 2026-12-17): grind + wind was the best; every scape must be good at speed AND as a sniper platform.
+  const ROUND7 = Object.assign({}, ROUND6, { railDrive: 5, surfDrive: 1, volAim: 1, camRoll: 0, litSecs: 2.5, litDist: 400 });
+  const R7KEYS = ['surfDrive', 'volAim', 'camRoll'];
   const DRIVES = [
     { id: 0, name: 'Along the rail (round 5)', short: 'Along rail',
       what: 'The game today (PR 2907 + 2925): RT runs you along the rail whichever way you look, LT back. Rolling round the rail comes from the carve and the roll alignment.' },
@@ -274,11 +292,16 @@
       what: 'RT drives you the way you look, at the full grind speed, over the rail\'s surface: the part of your look along the rail carries you along it, the part round it carries you round it. Your heading on the rail IS the helix\'s pitch. Honest and extreme: at 225 u/s on a 3 u pipe even 10 degrees across is about 2 turns a second.' },
     { id: 2, name: '2. Look drive, spin limit', short: 'Spin limit',
       what: 'Version 1, but round the rail you turn at most Spin limit (1.5 turns/s). Look further across and the WHOLE speed drops so you still go exactly where you look: steep helixes are slow, shallow ones fast. Looking straight along the rail is the full grind.' },
-    { id: 3, name: '3. Grind + wind', short: 'Grind + wind',
+    { id: 3, name: 'Grind + wind (round 6, version 3)', short: 'Grind + wind',
       what: 'Along the rail you always keep the full grind (rails are fast); the look only adds a slow wind round it (Wind speed at full sideways look, under the spin limit). The look sets the helix monotonically but gently: at 225 u/s the steepest helix is about 10 degrees.' },
     { id: 4, name: '4. Look drive with momentum', short: 'Momentum',
       what: 'Version 2\'s target, with weight: your velocity over the rail\'s surface chases the way you look (Momentum 1/s), so changing heading carves smoothly from one helix into another and a fast wind keeps winding for a moment after you look away.' },
+    { id: 5, name: 'A. Grind + wind, steady aim', short: 'Steady wind', r7: true,
+      what: 'Round 6\'s grind + wind, with your aim left alone. RT runs the full grind along the rail the way you look (LT back). Looking along the rail, the rail carries your nose through its bends as before. Sight off the rail and your aim holds still in the world while the wind rolls you round to the side your aim points out of, and stops there: a clear shot, nothing between you and it. Hold the stick sideways to keep turning and you corkscrew.' },
+    { id: 6, name: 'B. Face to face', short: 'Face to face', r7: true,
+      what: 'The rail is a square prism, so you ride its faces. Along the rail, the full grind the way you look. Sight 25 deg or more off the rail and you roll, edge over edge, to the face your aim points out of, a quarter turn in 0.22 s, and settle in its middle; your aim never moves. Works standing still, so you can sight in first and then close in with the trigger. Hold the stick sideways and you tumble face after face round the rail.' },
   ];
+  const R7DRIVES = [3, 5, 6, 0];
   const CAM_K = 2.4;          // the lab hull is 2.4x the game's ball, so every camera distance is scaled by this
 
   const SCHEMES = [
@@ -386,11 +409,23 @@
     ['Rail 1D', 'rollAlign', 0, 20, 0.5, 'Roll square to the rail (1/s)', 'Round 5, in the game since PR 2925 (GVT.railRollAlignRate 6). One thumb has no roll, so the rail rolls you: about your own nose (your aim never moves) until your up is square to the rail. Looking straight along the rail there is nothing to roll. Pitch straight off it and it rolls the way it last rolled, so holding the pitch walks you on round the rail. 0 = off.'],
     ['Rail 1D', 'rollAlignFull', 1, 90, 1, 'Roll at full rate past (deg)', 'GVT.railRollAlignFullAt 20 (and PrismscapeCurrent.rollAlignFullAt): the roll eases in until the nose is this far off the line.'],
     ['Volume 3D', 'volRollAlign', 0, 20, 0.5, 'Roll square to the strut (1/s)', 'Round 5, in the game since PR 2925 (PrismscapeCurrent.rollAlignRate 4): the rail\'s roll, against the line the network is guiding you along, as strong as the guidance. 0 = off.'],
-    ['Look drive', 'railDrive', 0, 4, 1, 'Version: 0 along rail, 1-4 look drive', 'Garrett, round 6: "the forward and backward triggers are not simply aligned to the z of the prisms but direction the urchin is looking". 0 = round 5 (the game). 1 look drive, 2 with a spin limit, 3 grind + wind, 4 with momentum (the Look drive tab of the Controls panel describes each). Same as flying only.'],
+    ['Look drive', 'railDrive', 0, 6, 1, 'Version: 0 along, 1-4 look drive, 5 A, 6 B', 'Garrett, round 6: "the forward and backward triggers are not simply aligned to the z of the prisms but direction the urchin is looking". 0 = round 5 (the game). 1 look drive, 2 with a spin limit, 3 grind + wind, 4 with momentum (the Look drive tab of the Controls panel describes each). Same as flying only.'],
     ['Look drive', 'driveSpin', 0.25, 4, 0.25, 'Spin limit (turns/s)', 'Versions 2-4: the most turns round the rail per second. Version 2 and 4 slow the whole ride to stay under it (you still go exactly where you look); version 3 caps the wind.'],
     ['Look drive', 'driveWind', 5, 150, 5, 'Wind speed (u/s)', 'Version 3: your speed round the rail at full sideways look. Along it you keep the full grind, so the steepest helix is atan(wind / grind): 10 deg at 40 / 225.'],
     ['Look drive', 'driveInertia', 0.5, 20, 0.5, 'Momentum (1/s)', 'Version 4: how fast your velocity over the rail\'s surface turns to the way you look. Lower = heavier, longer carves between helixes.'],
     ['Look drive', 'driveUpRate', 0, 20, 0.5, 'Up onto the surface (1/s)', 'Look drive: your up settles onto the rail\'s surface normal by rolling about your own nose (the half-pipe\'s rule), so stick left/right turns your heading ON the rail, which is the helix\'s pitch. 0 = never (your up stays where flight left it).'],
+    ['Look drive', 'railAimHold', 0, 1, 0.05, 'A, B: aim holds past (cos)', 'Rails A and B: how far off the rail you must look before your aim stops being carried round the rail\'s bends and holds still in the world. 0.6 = about 53 deg.'],
+    ['Look drive', 'faceTrigger', 5, 60, 1, 'B: roll to a face past (deg)', 'Rail B: your aim must be this far off the rail before you roll to the face it points out of.'],
+    ['Look drive', 'faceTime', 0.05, 1, 0.01, 'B: one face takes (s)', 'Rail B: seconds to roll a quarter turn, edge over edge, to the next face.'],
+    ['Surface 2D', 'surfDrive', 0, 3, 1, 'Round 7: 0 marble, 1 glide, 2 pump, 3 soft', 'With the half-pipe on. 0 = the half-pipe marble (rounds 3-6). 1 = glide: your aim is yours, the floor holds you, RT takes you where you aim over it. 2 = pump: glide, with gravity along your line only. 3 = soft marble: the half-pipe with a third of the pull and no tug on your heading.'],
+    ['Surface 2D', 'glideRate', 0.5, 12, 0.5, 'Glide grip (1/s)', 'Surfaces 1-2: how fast your speed follows the trigger (glide) or how hard RT pushes (pump).'],
+    ['Surface 2D', 'pumpG', 0, 120, 5, 'Pump: gravity on your line (u/s2)', 'Surface 2: downhill speeds you up and a wall slows you, only along the way you are going. It never turns you.'],
+    ['Surface 2D', 'pumpDrag', 0, 1, 0.01, 'Pump: rolling drag (1/s)', 'Surface 2, with no trigger held.'],
+    ['Surface 2D', 'surfUpRate', 0, 20, 0.5, 'Glide: up onto the floor (1/s)', 'Surfaces 1-2: your up rolls about your own nose onto the floor\'s normal, so the floor is level on screen; your aim never moves.'],
+    ['Surface 2D', 'softG', 0, 1, 0.05, 'Soft marble: pull (x)', 'Surface 3: the half-pipe\'s pull times this.'],
+    ['Volume 3D', 'volAim', 0, 1, 1, 'Round 7: 0 turns your nose, 1 steady aim', '0 = guided flight turns your nose onto the network\'s line (round 3). 1 = it bends your path onto the line and leaves your aim where you put it, so you can sight a shot while the network carries you.'],
+    ['Volume 3D', 'volAimReturn', 0.5, 10, 0.5, 'Steady aim: path back to aim (1/s)', 'Volume 1: once no line carries you, how fast your path comes back to where you aim.'],
+    ['Flight', 'camRoll', 0, 20, 0.5, 'Steady horizon (1/s, 0 = game)', 'Proposal: the camera\'s up follows the hull\'s up at this rate instead of being hard-attached (0, the game). Lower = the view rolls less while a rail or surface rolls you.'],
     ['Path light', 'ghostStep', 0, 1, 1, 'Ghost step: 0 ride, 1 game', 'The path\'s ghost ride steps at the ride\'s own 1/60 s (0, the lab before round 6) or at the game\'s pathLightStep 1/30 s (1). The Prediction tab measures what the coarser step costs.'],
     ['Path light', 'litOn', 0, 1, 1, 'Path light: 0 off, 1 on', 'Garrett, round 5: "predict a path along the faces of the prisms further ahead ... and light up those prisms. then as players control the urchin they will see different faces go lit and unlit based on the current trajectory". The lab runs your ride ahead with your stick and triggers held as they are, and every prism face the path runs over lights. Not in the game.'],
     ['Path light', 'litSecs', 0.2, 3, 0.1, 'Look ahead (s)', 'How far ahead the path is run, in seconds of your ride.'],
@@ -406,10 +441,10 @@
   const GROUP_ORDER = ['Flight', 'Rail 1D', 'Surface 2D', 'Volume 3D', 'Path light', 'Rules', 'Proposals', 'Abilities'];
   SPEC.sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]));
 
-  const LS_KEY = 'lab:' + LAB.name + ':P6';     // round 5 stores every number under a new key, so it opens on the round 5 proposal
+  const LS_KEY = 'lab:' + LAB.name + ':P7';     // round 5 stores every number under a new key, so it opens on the round 5 proposal
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } };
-  const P = Object.assign({}, SHIPPED, ROUND6, lsGet(LS_KEY, {}));
+  const P = Object.assign({}, SHIPPED, ROUND7, lsGet(LS_KEY, {}));
   for (const k of Object.keys(P)) if (!(k in SHIPPED)) delete P[k];
   P.plantIndexRoll = 0;
 
@@ -547,6 +582,8 @@
     { id: 'free', name: 'Free ride', el: '', blurb: 'Every rail, no clock. Latch on by flying into a trail.' },
     { id: 'race', name: 'Time: rail race', el: 'Time', blurb: 'Through the rings in order. Ride rails to go fast, aim your exits.' },
     { id: 'snipe', name: 'Space: snipe from the rail', el: 'Space', blurb: 'Ride the ring rail and Snipe (X) the crystals. 60 s.' },
+    { id: 'snipe2', name: 'Space: snipe from a surface', el: 'Space', blurb: 'Round 7. Roll onto the gyroid, sight a crystal, close in with the trigger and Snipe (X). 90 s.' },
+    { id: 'snipe3', name: 'Space: snipe from a volume', el: 'Space', blurb: 'Round 7. Ride the quasicrystal\'s network, sight a crystal, close in with the trigger and Snipe (X). 90 s.' },
     { id: 'wake', name: 'Mass: ride your own wake', el: 'Mass', blurb: 'Lay wake, turn round and ride it; Make Trail (B) ahead. Metres ridden on your own trail in 60 s.' },
     { id: 'garden', name: 'Rules: prismscape garden', el: '', blurb: 'Every 2D and 3D prismscape, no clock. Fly into one: it is refused, slid along or rolled on, by its dimension.' },
   ];
@@ -580,6 +617,15 @@
     }
     return out;
   }
+  // Round 7: crystals round a prismscape, 40 to 160 u beyond its edge (Snipe reaches 360 u).
+  function targetsAround(seed, c, rad) {
+    const rnd = mulberry32(seed * 6151 + 11), out = [];
+    for (let i = 0; i < 10; i++) {
+      const a = rnd() * Math.PI * 2, el = (rnd() - 0.5) * 1.6, r = rad + 40 + rnd() * 120;
+      out.push({ p: [c[0] + Math.cos(a) * Math.cos(el) * r, c[1] + Math.sin(el) * r, c[2] + Math.sin(a) * Math.cos(el) * r], alive: true, lit: false });
+    }
+    return out;
+  }
   function newHull(p, F) {
     return { p, q: qLook(F, [0, 1, 0]), speed: 0, carry: 0, ride: null, phaseUntil: -1, reattach: null, cdB: -99, cdX: -99, xDown: -1, yDown: -1, lastLay: null, layRail: null, layFrom: 0 };
   }
@@ -591,6 +637,10 @@
     w.rails = staticRails();
     if (drill === 'race') { w.gates = gatesFor(w.rails); }
     if (drill === 'snipe') { w.targets = targetsFor(seed); const sm = sampleRail(w.rails[4], 0); w.h = newHull(add(sm.p, [0, 9, 0]), add(sm.t, [0, -0.25, 0])); w.clock = 60; }
+    else if (drill === 'snipe2' || drill === 'snipe3') {
+      w.SC = buildScapes(); const sc = w.SC.scapes.find((x) => x.id === (drill === 'snipe2' ? 'gyroid' : 'quasicrystal'));
+      w.targets = targetsAround(seed, sc.centre, sc.radius); w.h = newHull(add(sc.centre, [0, 10, sc.radius + 45]), [0, -0.1, -1]); w.clock = 90;
+    }
     else if (drill === 'wake') { w.rails = []; w.h = newHull([0, 20, 0], [0, 0, -1]); w.clock = 60; }
     else if (drill === 'garden') { w.SC = buildScapes(); const c = w.SC.scapes[0]; w.h = newHull(add(c.centre, [0, 10, c.radius + 45]), [0, -0.1, -1]); }
     else w.h = newHull([0, 14, 60], [0, -0.12, -1]);
@@ -623,7 +673,7 @@
       const g = w.gates[w.gi];
       if (len(sub(h.p, g.c)) < g.r) { if (w.gi === 0) w.raceT0 = w.t; w.gi++; if (w.gi === w.gates.length) { w.score = +(w.t - w.raceT0).toFixed(2); w.done = true; } }
     }
-    if (w.drill === 'snipe' && h.ride) {   // the scope: first live crystal along the aim (URCHIN_REWORK.md Snipe)
+    if (w.drill.startsWith('snipe') && (h.ride || h.surf || h.vol)) {   // the scope: first live crystal along the aim (URCHIN_REWORK.md Snipe)
       const F = fwdOf(h.q); let best = null, bd = 361;
       for (const tg of w.targets) { tg.lit = false; if (!tg.alive) continue; const v = sub(tg.p, h.p), a = dot(v, F); if (a < 0 || a > 360) continue; if (len(sub(v, mul(F, a))) < 8 && a < bd) { bd = a; best = tg; } }
       if (best) best.lit = true;
@@ -720,14 +770,21 @@
     r = perpTo([0, 1, 0], axis); if (len(r) < 1e-3) r = perpTo([1, 0, 0], axis); return norm(r);
   }
   function driveStep(w, dt, inp) {
-    const h = w.h, R = h.ride, rail = R.rail, mode = clamp(P.railDrive | 0, 1, 4);
+    const h = w.h, R = h.ride, rail = R.rail, mode = clamp(P.railDrive | 0, 1, 6), steady = mode >= 5;
     const axis = sampleRail(rail, R.s).t;
     const thr = throttleOf(inp);
     R.grind += (thr - R.grind) * (1 - Math.exp(-P.trailInertiaRate * dt));
 
-    // the nose: flight's pitch and yaw; the rail carries your nose, up and place round it through its bends
+    // the nose: flight's pitch and yaw; the rail carries your nose, up and place round it through its bends.
+    // Round 7 (A, B): only while you look along the rail. Sight off it and your aim holds still in the world.
     let q = R.acc || h.q, r = R.r || upOf(q);
-    if (R.lastAxis) { const bend = qFromTo(R.lastAxis, axis); if (P.curveCarry > 0) q = qNorm(qMul(qSlerp([0, 0, 0, 1], bend, clamp(P.curveCarry, 0, 1)), q)); r = qRot(bend, r); }
+    if (R.lastAxis) {
+      const bend = qFromTo(R.lastAxis, axis);
+      let carry = clamp(P.curveCarry, 0, 1);
+      if (steady) carry *= smooth01(P.railAimHold - P.railAimHoldBand, P.railAimHold, Math.abs(dot(fwdOf(q), axis)));
+      if (carry > 0) q = qNorm(qMul(qSlerp([0, 0, 0, 1], bend, carry), q));
+      r = qRot(bend, r);
+    }
     R.lastAxis = axis;
     r = radialOf(r, axis);
     let F = fwdOf(q), U = upOf(q);
@@ -747,8 +804,28 @@
     let a = 0, c = 0;
     if (dl > 0.05) { d = mul(d, 1 / dl); a = dot(d, axis); c = dot(d, circ); }
     const cap = P.driveSpin * 2 * Math.PI * radius;
-    let vA, vC;
-    if (mode === 3) {                                                            // grind + wind
+    let vA, vC, faceTurn = null;
+    if (steady) {                                                                // round 7: the full grind along, the way you look
+      if (Math.abs(a) > 0.15) R.axSign = a > 0 ? 1 : -1;
+      vA = sg * V * (R.axSign || (R.dir || 1));
+      if (mode === 5) {                                                          // A: wind toward your aim; it stops once you face it
+        vC = P.driveWind * c * (top > 1 ? Math.min(1, V / top) : 0);
+        if (Math.abs(vC) > cap) vC = Math.sign(vC) * cap;
+      } else {                                                                   // B: face to face, edge over edge, at any speed
+        const fr = railFrame(axis), N4 = [fr.x, fr.y, mul(fr.x, -1), mul(fr.y, -1)], phi = Math.atan2(dot(r, fr.y), dot(r, fr.x));
+        if (R.face == null) R.face = ((Math.round(phi / (Math.PI / 2)) % 4) + 4) % 4;
+        const Fp = perpTo(F, axis), fl = len(Fp);
+        if (fl > Math.sin(P.faceTrigger * D2R)) {
+          const u = mul(Fp, 1 / fl); let best = R.face, bd = dot(N4[R.face], u);
+          for (let k = 0; k < 4; k++) { const dk = dot(N4[k], u); if (dk > bd + 0.15) { bd = dk; best = k; } }
+          R.face = best;
+        }
+        let err = R.face * Math.PI / 2 - phi; err = Math.atan2(Math.sin(err), Math.cos(err));
+        const maxStep = (Math.PI / 2) / Math.max(0.02, P.faceTime) * dt;
+        faceTurn = clamp(err * (1 - Math.exp(-30 * dt)), -maxStep, maxStep);
+        vC = faceTurn * radius / dt;
+      }
+    } else if (mode === 3) {                                                     // grind + wind
       if (Math.abs(a) > 0.15) R.axSign = a > 0 ? 1 : -1;
       vA = sg * V * (R.axSign || (R.dir || 1));
       vC = sg * P.driveWind * c * (top > 1 ? Math.min(1, V / top) : 0);
@@ -768,7 +845,7 @@
     let launched = false;
     if (!rail.loop && (R.s < 0 || R.s > rail.L)) { R.s = clamp(R.s, 0, rail.L); launched = true; }
     if (rail.loop) R.s = ((R.s % rail.L) + rail.L) % rail.L;
-    if (dphi) { r = rollAbout(r, axis, dphi); q = qNorm(qMul(qAxis(axis, dphi), q)); }
+    if (dphi) { r = rollAbout(r, axis, dphi); if (!steady) q = qNorm(qMul(qAxis(axis, dphi), q)); }   // A, B: your aim does not wind with you
     R.acc = q;
     const gap = qAngle(h.q, q), maxStep = P.noseCatchUp * dt;
     h.q = gap <= maxStep || gap < 1e-4 ? q : qSlerp(h.q, q, maxStep / gap);
@@ -960,7 +1037,7 @@
   }
   function drillScore(w) {
     if (w.drill === 'race') return w.done ? w.score : null;
-    if (w.drill === 'snipe') return w.score;
+    if (w.drill.startsWith('snipe')) return w.score;
     if (w.drill === 'wake') return Math.round(w.ownMetres);
     return null;
   }
@@ -1405,17 +1482,63 @@
     return owned ? P.surfFriendly * P.hpOwnShare : P.surfHostile;                // BlockscapeFollower terrain speeds
   }
   function volTerrain(owned) { return owned ? P.friendlySpeed * P.rideSpeedMul * P.volOwnShare : P.hostileSpeed; }
+  // ---- Round 7: GLIDE and PUMP (Garrett 2026-12-17: "the 2d surfaces seem to pull me around"; every scape must work
+  // at speed and as a sniper platform, "sight in and use a throttle to close in on the shot"). Your aim is flight's and
+  // stays in the world: the stick pitches and yaws it, the floor never turns it. The floor only rolls you about your own
+  // nose so it sits level on screen, and holds you at ride height. RT carries you the way you aim, over the floor (LT
+  // back): aim at the shot and the trigger closes on it. Glide: your speed follows the trigger, let go and you stop
+  // (a steady platform). Pump: gravity acts along your line only (downhill faster, a wall slower), never across it.
+  function glideStep(w, dt, inp) {
+    const h = w.h, S = h.surf, SC = w.SC, sc = SC.scapes[S.sc], pump = (P.surfDrive | 0) === 2;
+    let F = fwdOf(h.q), U = upOf(h.q);
+    h.q = qNorm(qMul(qAxis(cross(F, U), inp.ly * P.pitchScaler * dt * D2R), h.q));
+    h.q = qNorm(qMul(qAxis(upOf(h.q), -inp.lx * P.yawScaler * dt * D2R), h.q));
+    let thr = throttleOf(inp); if (Math.abs(thr) <= P.throttleDeadband) thr = 0;
+    const owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5), top = hpTop(owned);
+    const gs = P.terrainSpeed >= 0.5 ? Math.max(1, top / P.hpRef) ** 2 : 1;
+    const f = hpField(SC, S.sc, h.p, S.n);
+    if (!f) { h.q = qNorm(h.q); leaveSurface(w, false, 'flew off'); return; }     // off the rim: you fly on, aim unchanged
+    const nT = norm(qRot(qSlerp(QI, qFromTo(S.n, f.n), 1 - Math.exp(-P.hpSmooth * dt)), S.n));
+    S.turnRate = angle(S.n, nT) / dt; S.n = nT;
+    if (f.g !== S.g) { S.g = f.g; S.crossed++; }
+    F = fwdOf(h.q);
+    let dir = perpTo(F, S.n); const dl = len(dir), reach = smooth01(0.08, 0.3, dl);
+    if (dl > 1e-3) dir = mul(dir, 1 / dl); else dir = S.dir || norm(perpTo(upOf(h.q), S.n));
+    if (S.u == null) S.u = dot(S.v, dir);
+    if (!pump) S.u += (thr * top * reach - S.u) * (1 - Math.exp(-P.glideRate * dt));
+    else {
+      const lv = clamp(dot(S.n, mul(S.grav, -1)), 0, 1);
+      S.grav = norm(lerp3(S.grav, mul(S.n, -1), 1 - Math.exp(-P.hpBowlForget * lv * lv * dt)));
+      let a = P.pumpG * gs * dot(S.grav, dir);
+      if (thr) a += thr * P.glideRate * top * reach * clamp(1 - S.u * Math.sign(thr) / top, 0, 1);
+      else a -= P.pumpDrag * S.u;
+      S.u += a * dt;
+    }
+    S.dir = dir; S.head = dir;
+    S.v = mul(dir, S.u);
+    h.p = add(h.p, mul(S.v, dt));
+    const f2 = hpField(SC, S.sc, h.p, S.n);
+    if (f2) { S.height = f2.h; h.p = add(h.p, mul(S.n, (P.hpHover - f2.h) * (1 - Math.exp(-P.hpHoverRate * Math.sqrt(gs) * dt)))); }
+    F = fwdOf(h.q);
+    if (P.surfUpRate > 0 && Math.abs(dot(F, S.n)) < 0.97) h.q = qNorm(qSlerp(h.q, qLook(F, S.n), 1 - Math.exp(-P.surfUpRate * dt)));
+    h.speed = S.u;
+    const sp = Math.abs(S.u); if (sp > 0.5) S.spin = qNorm(qMul(qAxis(cross(S.n, S.v), S.u * dt / HULL_R * Math.sign(S.u || 1)), S.spin || QI));
+    h.spin = S.spin;
+  }
   function hpStep(w, dt, inp) {
-    const h = w.h, S = h.surf, SC = w.SC, sc = SC.scapes[S.sc];
+    if ((P.surfDrive | 0) === 1 || (P.surfDrive | 0) === 2) return glideStep(w, dt, inp);
+    const h = w.h, S = h.surf, SC = w.SC, sc = SC.scapes[S.sc], soft = (P.surfDrive | 0) === 3;
     let thr = throttleOf(inp); if (Math.abs(thr) <= P.throttleDeadband) thr = 0;
     const owned = sc.dom === 'mine' || (sc.dom === 'flora' && P.scapeOwned >= 0.5), top = hpTop(owned);
     // Speed is the reward (round 4): a faster top scales pull, push and grip by (top / hpRef)^2, the same arcs swung faster.
-    const gs = P.terrainSpeed >= 0.5 ? Math.max(1, top / P.hpRef) ** 2 : 1, G = P.hpGravity * gs;
+    // Round 7 soft marble: a third of the pull, the roll turns fully with you, and nothing tugs your heading.
+    const gs = P.terrainSpeed >= 0.5 ? Math.max(1, top / P.hpRef) ** 2 : 1, G = P.hpGravity * gs * (soft ? P.softG : 1);
+    const carve = soft ? 1 : P.hpCarve, faceRate = soft ? 0 : P.hpFace;
     // Steer like flying: stick sideways turns your heading about the floor (and carves the roll with it); stick up/down
     // pitches the nose (your aim), never the roll.
     const yaw = -inp.lx * P.yawScaler * dt * D2R;
     S.head = norm(qRot(qAxis(S.n, yaw), S.head));
-    S.v = qRot(qAxis(S.n, yaw * P.hpCarve), S.v);
+    S.v = qRot(qAxis(S.n, yaw * carve), S.v);
     S.look = clamp(S.look + inp.ly * P.pitchScaler * dt, -60, 60);
     if (S.air) {
       S.airT += dt;
@@ -1450,7 +1573,7 @@
         S.v = add(S.v, mul(perpTo(a, S.n), dt));
         S.v = perpTo(mul(S.v, Math.exp(-P.hpRoll * dt)), S.n);
         const sp = len(S.v);
-        if (sp > 4 && P.hpFace > 0) { const vd = mul(S.v, 1 / sp), tg = dot(vd, S.head) >= 0 ? vd : mul(vd, -1); S.head = norm(qRot(qSlerp(QI, qFromTo(S.head, tg), 1 - Math.exp(-P.hpFace * dt)), S.head)); }
+        if (sp > 4 && faceRate > 0) { const vd = mul(S.v, 1 / sp), tg = dot(vd, S.head) >= 0 ? vd : mul(vd, -1); S.head = norm(qRot(qSlerp(QI, qFromTo(S.head, tg), 1 - Math.exp(-faceRate * dt)), S.head)); }
         S.head = norm(perpTo(S.head, S.n));
         h.p = add(h.p, mul(S.v, dt));
         const f2 = hpField(SC, S.sc, h.p, S.n);
@@ -1523,14 +1646,28 @@
     V.near = f.near; V.s += (f.s - V.s) * k;
     if (f.T) V.T = V.T && dot(V.T, f.T) > 0 ? norm(lerp3(V.T, f.T, k)) : f.T;
     V.turn = 0;
+    // Round 7 steady aim: the network bends your PATH onto its line and leaves your aim where you put it.
+    const steadyAim = P.volAim >= 0.5, stick = Math.max(Math.abs(inp.lx), Math.abs(inp.ly)), give = 1 - P.volYield * stick;
+    if (steadyAim && (!V.dir || dot(V.dir, m) < -0.2)) V.dir = m;
+    let guided = false;
     if (Math.abs(h.speed) > 1 && V.T && V.s > 1e-3) {
-      const stick = Math.max(Math.abs(inp.lx), Math.abs(inp.ly)), give = 1 - P.volYield * stick, ang = angle(m, V.T);
+      guided = true;
+      const base = steadyAim ? V.dir : m, ang = angle(base, V.T);
       const step = Math.min(ang, P.volGuideRate * ks * V.s * give * dt);
-      if (ang > 1e-3 && step > 0) { h.q = qNorm(qMul(qSlerp(QI, qFromTo(m, V.T), step / ang), h.q)); V.turn = step / dt; }
+      if (ang > 1e-3 && step > 0) {
+        const rot = qSlerp(QI, qFromTo(base, V.T), step / ang);
+        if (steadyAim) V.dir = norm(qRot(rot, V.dir)); else h.q = qNorm(qMul(rot, h.q));
+        V.turn = step / dt;
+      }
       const L = len(f.lane), lc = L > 6 ? mul(f.lane, 6 / L) : f.lane;
       h.p = add(h.p, mul(lc, 1 - Math.exp(-P.volLaneRate * ks * V.s * dt)));
       // Roll alignment (round 5, game PR 2925): the rail's roll, against the guided line, as strong as the guidance.
-      if (P.volRollAlign > 0) { const Fq = fwdOf(h.q), ra = rollToClear(Fq, upOf(h.q), V.T, P.volRollAlign * V.s, P.rollAlignFull, dt, V); if (ra) h.q = qNorm(qMul(qAxis(Fq, ra), h.q)); }
+      if (P.volRollAlign > 0 && !steadyAim) { const Fq = fwdOf(h.q), ra = rollToClear(Fq, upOf(h.q), V.T, P.volRollAlign * V.s, P.rollAlignFull, dt, V); if (ra) h.q = qNorm(qMul(qAxis(Fq, ra), h.q)); }
+    }
+    if (steadyAim) {                                                             // the path comes back to your aim once no line holds it, or you steer
+      const back = 1 - Math.exp(-P.volAimReturn * (1 - (guided ? V.s * give : 0)) * dt);
+      V.dir = norm(lerp3(V.dir, m, back));
+      h.p = add(h.p, mul(sub(V.dir, m), Math.abs(h.speed) * dt));
     }
     layWake(w, h);
     if (f.near <= 0) { V.out += dt; if (V.out > 0.35) leaveVolume(w); } else V.out = 0;
@@ -1712,7 +1849,7 @@
   }
   function predictionTest() {
     const rows = [];
-    for (const D of DRIVES) for (const [rname, ri] of PRED_RAILS) for (const [iname, raw, across] of PRED_INPUTS) {
+    for (const D of DRIVES.filter((x) => R7DRIVES.includes(x.id))) for (const [rname, ri] of PRED_RAILS) for (const [iname, raw, across] of PRED_INPUTS) {
       const steady = predictionRun(D.id, ri, raw, across, 'steady');
       if (!steady) { rows.push({ ver: D.id, rail: rname, input: iname, fail: 'no latch' }); continue; }
       const uneven = predictionRun(D.id, ri, raw, across, 'uneven'), game = predictionRun(D.id, ri, raw, across, 'game');
@@ -1722,13 +1859,142 @@
     return rows;
   }
   function predictionSummary(rows) {
-    return DRIVES.map((D) => {
+    return DRIVES.filter((x) => R7DRIVES.includes(x.id)).map((D) => {
       const r = rows.filter((x) => x.ver === D.id && !x.fail), worst = (k) => Math.max(...r.map((x) => x[k]));
       const flat = r.filter((x) => x.rail === 'Straight');
       return { ver: D.id, name: D.short, steady: worst('steady'), uneven: worst('uneven'), game: worst('game'),
         agree: Math.min(...r.map((x) => x.agree)), agreeGame: Math.min(...r.map((x) => x.agreeGame)),
         helix: flat.map((x) => x.input + ': ' + (x.pitch == null ? 'n/a' : x.pitch.toFixed(0) + ' deg, ' + x.revs.toFixed(2) + ' turns/s, ' + x.speed.toFixed(0) + ' u/s')) };
     });
+  }
+
+  // =====================================================================================
+  // Round 7: every prismscape is a way to get around AND a sniper platform (Garrett 2026-12-17: "accessible, intuitive,
+  // inviting, both at speed as you use them to get around and as a sniper platform where you sight in and use a throttle
+  // to close in on the shot"). Each ride option is flown twice with the stick held still:
+  //   AT SPEED: full trigger. Speed, how far the ride turns your aim on its own (aim drift), how far it drags your path
+  //   off your aim (slip, surfaces), how fast the view rolls (view spin), and, for surfaces, how far you slide parked.
+  //   SNIPER: aim at a crystal 250 u off, a third of the trigger for 3 s. Aim drift (the platform must not move your
+  //   sight), metres closed on the crystal, and whether the shot is clear of the prism you sit on (and how soon).
+  // =====================================================================================
+  const SURFS = [
+    { id: 0, name: 'Half-pipe marble (rounds 3-6)', short: 'Marble', what: 'The floor you land on is down; RT pushes along the floor, walls trade speed for height. Your heading eases onto the way you roll and slopes pull you sideways: the pull Garrett felt.' },
+    { id: 1, name: 'A. Glide', short: 'Glide', r7: true, what: 'Flying, held to the floor. Your aim is yours and stays put; the floor only rolls you about your nose so it sits level, and holds you at ride height. RT takes you the way you aim, over the floor, LT back; let go and you stop. Sight a crystal, feather the trigger, you close straight on it.' },
+    { id: 2, name: 'B. Pump', short: 'Pump', r7: true, what: 'Glide with the half-pipe\'s fun along your line only: downhill speeds you up, a wall slows you, let go and you coast. Gravity never turns you or tugs your aim. Brake with LT.' },
+    { id: 3, name: 'C. Soft marble', short: 'Soft', r7: true, what: 'The half-pipe marble with a third of the pull, a turn that fully turns your roll, and nothing tugging your heading. Still a marble: parked on a wall, you roll down.' },
+  ];
+  function camSpinTrack() { let up = null, last = null, sum = 0, n = 0; return { step(h, dt) { const u = camUpStep(up, h, dt); if (up) { sum += angle(up, u) / dt; n++; } up = u; }, get() { return n ? sum / n : 0; } }; }
+  function aimTrack() { let F0 = null, sum = 0, n = 0; return { step(h, dt) { const F = fwdOf(h.q); if (F0) { sum += angle(F0, F) / dt; n++; } F0 = F; }, get() { return n ? sum / n : 0; } }; }
+  function railPlatform(ver) {
+    return withP({ scheme: 4, railDrive: ver, litOn: 0 }, () => {
+      const stage = (ri, across) => {
+        const w = emptyWorld(7); w.rails = predRails();
+        const rail = w.rails[ri], sm = sampleRail(rail, rail.L / 2), up0 = railFrame(sm.t).y;
+        w.h = newHull(add(sm.p, mul(up0, 3.2)), sm.t); w.h.speed = 60; tryLatch(w, readInput(w, { rt: 1 }));
+        const R = w.h.ride; if (!R) return null;
+        const r = radialOf(R.r || up0, sm.t), q0 = qNorm(qMul(qAxis(r, -across * D2R), qLook(sm.t, r)));
+        w.h.q = q0; R.acc = q0; R.r = r; R.lastAxis = sm.t; R.off = [0, 0, 0]; R.vA = null;
+        return { w, R, sm, r };
+      };
+      const out = {};
+      { // at speed, looking along the long straight, then the arc
+        const st = stage(0, 0), w = st.w, R = st.R; R.grind = 1; R.rideSpeed = P.friendlySpeed * P.rideSpeedMul; R.sg = 1;
+        const cs = camSpinTrack(), at = aimTrack(); let sp = 0, n = 0;
+        run(w, 3, (ww) => { cs.step(ww.h, DT); at.step(ww.h, DT); if (ww.h.ride) { sp += ww.h.ride.rideSpeed; n++; } return { rt: 1 }; });
+        out.speed = n ? sp / n : 0; out.spin = cs.get(); out.drift = at.get();
+        const sa = stage(1, 0); let off = 0, m = 0; sa.R.grind = 1; sa.R.rideSpeed = out.speed; sa.R.sg = 1;
+        run(sa.w, 2, (ww) => { if (ww.h.ride) { off += angle(fwdOf(ww.h.q), sampleRail(ww.h.ride.rail, ww.h.ride.s).t); m++; } return { rt: 1 }; });
+        out.bendOff = m ? off / m : 99;                                            // nose off the rail through the arc: low = carried round the bend
+        const sc = stage(0, 0); sc.R.grind = 1; sc.R.rideSpeed = out.speed; sc.R.sg = 1;
+        const cs2 = camSpinTrack(); let phi = 0, pr = sc.R.r;
+        run(sc.w, 2, (ww) => { cs2.step(ww.h, DT); const R2 = ww.h.ride; if (R2) { phi += angle(pr, R2.r) ; pr = R2.r; } return { rt: 1, lx: 0.4 }; });
+        out.corkTurns = phi / 360 / 2; out.corkSpin = cs2.get();
+      }
+      { // sniper: a crystal 250 u off, 60 deg off the rail, past the side face and a little below it (the shot starts through the rail)
+        const st = stage(0, 0), w = st.w, R = st.R, t = st.sm.t, r = st.r, side = cross(t, r);
+        const d = norm(add(mul(t, Math.cos(60 * D2R)), mul(norm(add(mul(side, 0.9), mul(r, -0.3))), Math.sin(60 * D2R))));
+        const tgt = add(w.h.p, mul(d, 250)), q0 = qLook(d, r); w.h.q = q0; R.acc = q0; R.grind = 0; R.rideSpeed = 0;
+        const d0 = len(sub(tgt, w.h.p)), at = aimTrack(); let clearT = null, clearN = 0, n = 0;
+        run(w, 3, (ww) => {
+          at.step(ww.h, DT); const R2 = ww.h.ride, F = fwdOf(ww.h.q);
+          if (R2) { n++; const clear = dot(F, R2.r) > 0.05; if (clear) { clearN++; if (clearT == null) clearT = ww.t; } }
+          return { rt: 0.33 };
+        });
+        out.sDrift = at.get(); out.closed = d0 - len(sub(tgt, w.h.p)); out.clearPct = n ? 100 * clearN / n : 0; out.clearT = clearT;
+      }
+      return out;
+    });
+  }
+  function surfPlatform(sd) {
+    return withP({ surfModel: 1, surfDrive: sd, litOn: 0, scapeOwned: 1 }, () => {
+      const SC = buildScapes(0), pipe = SC.scapes.find((x) => x.id === 'halfpipe'), gy = SC.scapes.find((x) => x.id === 'gyroid'), out = {};
+      const stagePipe = (theta, heading, speed) => {
+        const w = emptyWorld(5); w.SC = SC; w.drill = 'test';
+        const radial = [0, -Math.cos(theta * D2R), -Math.sin(theta * D2R)], inward = mul(radial, -1), R0 = -pipe.land[1];
+        w.h = newHull(add(add(pipe.centre, mul(radial, R0)), mul(inward, P.hpHover + 0.2)), heading); w.h.speed = Math.max(speed, 8);
+        simStep(w, DT, {}); if (!w.h.surf) return null;
+        const S = w.h.surf; w.h.q = qLook(heading, S.n); S.v = mul(norm(perpTo(heading, S.n)), speed); S.u = null; S.head = norm(perpTo(heading, S.n));
+        return w;
+      };
+      { // at speed: full trigger down the pipe (it runs along x, 320 u), 20 deg across it, from its far end
+        const w = stagePipe(0, norm([Math.cos(20 * D2R), 0, -Math.sin(20 * D2R)]), 60);
+        if (w) { w.h.p = add(w.h.p, [-140, 0, 0]); }
+        if (w) {
+          const cs = camSpinTrack(), at = aimTrack(); let sp = 0, slip = 0, n = 0, on = 0, fr = 0;
+          run(w, 1.8, (ww) => { fr++; cs.step(ww.h, DT); at.step(ww.h, DT); const S = ww.h.surf; if (S) { on++; const v = len(S.v); sp += v; if (v > 5) { const a = perpTo(fwdOf(ww.h.q), S.n); if (len(a) > 0.1) { slip += Math.min(angle(S.v, a), angle(mul(S.v, -1), a)); n++; } } } return { rt: 1 }; });
+          out.speed = on ? sp / on : 0; out.spin = cs.get(); out.drift = at.get(); out.slip = n ? slip / n : 0; out.stay = 100 * on / Math.max(1, fr);
+        }
+      }
+      { // parked on the wall, 50 deg up, looking down the pipe, no trigger: how far does it carry you?
+        const w = stagePipe(50, [1, 0, 0], 0);
+        if (w) { w.h.surf.grav = [0, -1, 0]; const p0 = w.h.p; let mx = 0; run(w, 3, (ww) => { mx = Math.max(mx, len(sub(ww.h.p, p0))); return {}; }); out.parked = mx; }   // down is the pipe's bottom, as if you had rolled up here
+      }
+      { // sniper on the gyroid: a crystal 250 u off, 35 deg above the floor, a third of the trigger
+        let c = gy.list[0], bd = 1e9; for (const i of gy.list) { const dd = len(sub(SC.prisms[i].p, gy.centre)); if (dd < bd) { bd = dd; c = i; } }
+        const pr = SC.prisms[c], n0 = pr.trueN || pr.z, tt = norm(perpTo(pr.y, n0));
+        const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
+        w.h = newHull(add(pr.p, mul(n0, P.hpHover + 0.3)), add(tt, mul(n0, -0.2))); w.h.speed = 8; simStep(w, DT, {});
+        if (w.h.surf) {
+          const S = w.h.surf, d = norm(add(mul(norm(perpTo(tt, S.n)), Math.cos(35 * D2R)), mul(S.n, Math.sin(35 * D2R))));
+          w.h.q = qLook(d, S.n); S.v = [0, 0, 0]; S.u = 0; S.head = norm(perpTo(d, S.n)); S.look = 35;
+          const tgt = add(w.h.p, mul(d, 250)), d0 = 250, at = aimTrack(); let clearN = 0, n = 0; out.sTime = 2;
+          run(w, 2, (ww) => { at.step(ww.h, DT); const S2 = ww.h.surf; if (S2) { n++; if (dot(fwdOf(ww.h.q), S2.n) > 0.02) clearN++; } return { rt: 0.33 }; });
+          out.sDrift = at.get(); out.closed = d0 - len(sub(tgt, w.h.p)); out.clearPct = n ? 100 * clearN / n : 0; out.stillOn = !!w.h.surf;
+        }
+      }
+      return out;
+    });
+  }
+  function volPlatform(va) {
+    return withP({ volModel: 1, volAim: va, litOn: 0, scapeOwned: 1 }, () => {
+      const SC = buildScapes(0), sc = SC.scapes.find((x) => x.id === 'quasicrystal'), out = {};
+      { // at speed: hands-off runs through it
+        let drift = 0, spin = 0, guided = 0, fr = 0, sp = 0; const N = 8;
+        for (let k = 0; k < N; k++) {
+          const y = 1 - 2 * (k + 0.5) / N, rr = Math.sqrt(1 - y * y), a = k * 2.39996, d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
+          const w = emptyWorld(3); w.SC = SC; w.drill = 'test'; w.h = newHull(sub(sc.centre, mul(d, sc.radius * 0.5)), d); w.h.speed = P.throttleScaler; enterVolume(w, sc.idx);
+          const cs = camSpinTrack(), at = aimTrack();
+          run(w, 2, (ww) => { cs.step(ww.h, DT); at.step(ww.h, DT); if (ww.h.vol) { fr++; sp += Math.abs(ww.h.speed); if (ww.h.vol.s > 0.2) guided++; } return { rt: 1 }; });
+          drift += at.get() / N; spin += cs.get() / N;
+        }
+        out.drift = drift; out.spin = spin; out.guidedPct = fr ? 100 * guided / fr : 0; out.speed = fr ? sp / fr : 0;
+      }
+      { // sniper: inside it, aim at a crystal 250 u off, a third of the trigger
+        const d = norm([0.35, 0.5, -0.8]), w = emptyWorld(3); w.SC = SC; w.drill = 'test';
+        w.h = newHull(add(sc.centre, [2, 1, 3]), d); w.h.speed = 10; enterVolume(w, sc.idx);
+        const tgt = add(w.h.p, mul(d, 250)), at = aimTrack();
+        run(w, 3, (ww) => { at.step(ww.h, DT); return { rt: 0.33 }; });
+        out.sDrift = at.get(); out.closed = 250 - len(sub(tgt, w.h.p)); out.clearPct = 100;
+      }
+      return out;
+    });
+  }
+  function platformTest() {
+    const t0 = performance.now();
+    const rails = R7DRIVES.map((id) => Object.assign({ id, name: DRIVES.find((D) => D.id === id).short }, railPlatform(id)));
+    const surfs = SURFS.map((S) => Object.assign({ id: S.id, name: S.short }, surfPlatform(S.id)));
+    const vols = [0, 1].map((va) => Object.assign({ id: va, name: va ? 'Steady aim' : 'Turns your nose' }, volPlatform(va)));
+    return { rails, surfs, vols, ms: Math.round(performance.now() - t0) };
   }
 
   // =====================================================================================
@@ -1860,8 +2126,9 @@
       const y = 1 - 2 * (k + 0.5) / N, rr = Math.sqrt(1 - y * y), a = k * 2.39996, d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
       const w = emptyWorld(3); w.SC = SC; w.drill = 'test';
       w.h = newHull(sub(sc.centre, mul(d, sc.radius * 0.5)), d); w.h.speed = sp; enterVolume(w, sc.idx);
-      run(w, clamp(sc.radius / sp, 1, 4), (ww) => { const V = ww.h.vol; if (V) { res.frames++; if (V.s > 0.2) res.guided++; res.turnMax = Math.max(res.turnMax, V.turn); res.spd += Math.abs(ww.h.speed); res.spdMax = Math.max(res.spdMax, Math.abs(ww.h.speed)); } return { rt: 1 }; });
-      const b = angle(fwdOf(w.h.q), d); res.bend += b / N; res.bendMax = Math.max(res.bendMax, b);
+      let pp = w.h.p, mv = d;
+      run(w, clamp(sc.radius / sp, 1, 4), (ww) => { const st = sub(ww.h.p, pp); if (len(st) > 1e-6) mv = norm(st); pp = ww.h.p; const V = ww.h.vol; if (V) { res.frames++; if (V.s > 0.2) res.guided++; res.turnMax = Math.max(res.turnMax, V.turn); res.spd += Math.abs(ww.h.speed); res.spdMax = Math.max(res.spdMax, Math.abs(ww.h.speed)); } return { rt: 1 }; });
+      const b = angle(mv, d); res.bend += b / N;   // round 7: the PATH's bend (with steady aim the nose never bends) res.bendMax = Math.max(res.bendMax, b);
     }
     { // out and back on the line through the prism nearest the centre
       let c = sc.list[0], bd = 1e9; for (const i of sc.list) { const dd = len(sub(SC.prisms[i].p, sc.centre)); if (dd < bd) { bd = dd; c = i; } }
@@ -2117,12 +2384,12 @@
     withP({ scapeOwned: 0 }, () => { out.rival = rideTest(SC, SC.scapes.find((x) => x.id === 'quasicrystal')); });
     return out;
   }
-  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS, R5KEYS, R6KEYS)) o[k] = SHIPPED[k]; return o; }
+  function gameToday() { const o = { scheme: 4 }; for (const k of ASSISTS.concat(R3KEYS, R5KEYS, R6KEYS, R7KEYS)) o[k] = SHIPPED[k]; return o; }
   // ---- Round 4: the game's camera (CustomCameraController with UrchinCameraSettingsSO, mode 0 = fixed camera) ----
   // Hard-attached: position = hull + rotation * followOffset, looking at the hull, up = the hull's up, no smoothing.
   // Riding keeps the same offset: GVT asks CameraManager.SetNormalizedCloseCameraDistance(1), whose body is commented out.
-  function camPose(h) {
-    const F = fwdOf(h.q), U = upOf(h.q);
+  function camPose(h, Uo) {
+    const F = fwdOf(h.q), U = Uo || upOf(h.q);
     const pos = add(h.p, add(mul(F, -P.camBack * CAM_K), mul(U, P.camUp * CAM_K)));
     const look = norm(sub(h.p, pos)), right = norm(cross(look, U)), up = cross(right, look);
     return { pos, look, right, up };
@@ -2155,6 +2422,13 @@
         return out;
       },
     };
+  }
+  // Round 7 proposal: a steadier horizon. The camera's up follows the hull's at camRoll per second (0 = hard-attached, the game).
+  function camUpStep(prev, h, dt) {
+    const U = upOf(h.q), F = fwdOf(h.q);
+    if (!(P.camRoll > 0) || !prev || !(dt > 0)) return U;
+    const u = perpTo(lerp3(prev, U, 1 - Math.exp(-P.camRoll * dt)), F);
+    return len(u) > 1e-3 && dot(u, U) > -0.2 ? norm(u) : U;
   }
   // Is a point (with a radius) inside the game camera's view? Used to prove you never see the wake you are laying.
   function inView(pose, q, r, aspect) {
@@ -2373,7 +2647,7 @@
     const gateG = new THREE.TorusGeometry(1, 0.06, 8, 40), gates = [];
     const tgG = new THREE.OctahedronGeometry(4), tgM = new THREE.MeshStandardMaterial({ color: 0xc8f7ff, emissive: 0x1a4a55 }), tgLit = new THREE.MeshStandardMaterial({ color: 0xc6ff5a, emissive: 0x4a7a00 }), targets = [];
     const spikeMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 4, 4), new THREE.MeshBasicMaterial({ color: 0xfff1a8 }), 400); spikeMesh.count = 0; scene.add(spikeMesh);
-    const camFeel = makeCamFeel(); let lastDrawT = null;
+    const camFeel = makeCamFeel(); let lastDrawT = null, camUpS = null;
     // Prismscapes: one instanced mesh per scape, coloured by measured dimension or by owner.
     const unitBox = new THREE.BoxGeometry(1, 1, 1), scapeMeshes = []; let scapeKey = '', builtFor = null;
     const DIM_COL = [0x8a969c, 0x2fa9c9, 0x6fe0a0, 0xb48cff], m4 = new THREE.Matrix4(), col = new THREE.Color();
@@ -2447,7 +2721,8 @@
       // Camera (round 4): the game's, in every mode. UrchinCameraSettingsSO mode 0 is a fixed camera: hull + rotation x
       // followOffset (0, 0.83, -6.67) x 2.4 for the lab hull, looking at the hull, up = the hull's up, no smoothing; then
       // CameraFeel's G lag and neck tilt on top. Riding keeps the same distance (the game's close-in call is a no-op).
-      const pose = camPose(h), dtv = lastDrawT == null ? 0 : clamp(W.t - lastDrawT, 0, 0.05); lastDrawT = W.t;
+      const dtv = lastDrawT == null ? 0 : clamp(W.t - lastDrawT, 0, 0.05); lastDrawT = W.t;
+      camUpS = camUpStep(camUpS, h, dtv); const pose = camPose(h, camUpS);
       const fe = camFeel.step(dtv, h.p, pose);
       if (cam.fov !== P.camFov) { cam.fov = P.camFov; cam.updateProjectionMatrix(); }
       cam.position.set(pose.pos[0] + fe.off[0], pose.pos[1] + fe.off[1], pose.pos[2] + fe.off[2]);
@@ -2465,8 +2740,8 @@
       renderer.render(scene, cam);
       placeLabels();
     }
-    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camFeel.reset(); lastDrawT = null; }
-    return { draw, clearRails, snapCam: () => { camFeel.reset(); lastDrawT = null; } };
+    function clearRails() { for (const [, m] of railMeshes) scene.remove(m.mesh); railMeshes.clear(); for (const g of gates) scene.remove(g); gates.length = 0; for (const t of targets) scene.remove(t); targets.length = 0; camFeel.reset(); lastDrawT = null; camUpS = null; }
+    return { draw, clearRails, snapCam: () => { camFeel.reset(); lastDrawT = null; camUpS = null; } };
   }
   let colourBy = lsGet('lab:' + LAB.name + ':colourBy', 'dim');
   R3 = initThree();
@@ -2505,9 +2780,9 @@
     }
     const ref = W.events.length && W.events[W.events.length - 1].e === 'refused' && W.t - W.events[W.events.length - 1].t < 1.5 ? '   (' + W.events[W.events.length - 1].scape + ': 0D, refused)' : '';
     lines.push((R ? 'RIDING ' + (R.rail.name || R.rail.kind) + (R.rail.dom === 'rival' ? ' (rival)' : '') : W.t < h.phaseUntil ? 'PHASED (Roll)' : 'FLYING') + '   ' + (R ? R.rideSpeed : Math.abs(h.speed)).toFixed(0) + ' u/s' + (h.speed < -1 && !R ? ' reverse' : '') + ref);
-    if (R && R.helix && P.railDrive >= 1 && S.aim === 'free') lines.push('LOOK DRIVE ' + DRIVES[clamp(P.railDrive | 0, 1, 4)].short + '   helix ' + R.helix.pitch.toFixed(0) + ' deg   ' + R.helix.revs.toFixed(2) + ' turns/s   ' + R.helix.speed.toFixed(0) + ' u/s');
+    if (R && R.helix && P.railDrive >= 1 && S.aim === 'free') lines.push('LOOK DRIVE ' + (DRIVES.find((D) => D.id === (P.railDrive | 0)) || DRIVES[0]).short + '   helix ' + R.helix.pitch.toFixed(0) + ' deg   ' + R.helix.revs.toFixed(2) + ' turns/s   ' + R.helix.speed.toFixed(0) + ' u/s');
     else if (R) lines.push('nose vs travel ' + angle(F, tr).toFixed(0) + ' deg   ' + (R.rideSpeed < 1 ? 'parked' : R.dir === R.facing ? 'going forward' : 'backing up') + (S.aim === 'abs' ? '   arc side ' + (R.chir > 0 ? 'right' : 'left') : ''));
-    lines.push('Make Trail ' + (W.t - h.cdB >= P.makeTrailCooldown ? 'ready' : (P.makeTrailCooldown - (W.t - h.cdB)).toFixed(0) + ' s') + '   Snipe ' + (R ? 'live' : 'only on a rail'));
+    lines.push('Make Trail ' + (W.t - h.cdB >= P.makeTrailCooldown ? 'ready' : (P.makeTrailCooldown - (W.t - h.cdB)).toFixed(0) + ' s') + '   Snipe ' + (R || h.surf || h.vol ? 'live' : 'when on a prismscape'));
     if (padName) lines.push('pad: ' + padName.slice(0, 40));
     return lines.join('\n');
   }
@@ -2524,7 +2799,7 @@
     const d = DRILLS.find((x) => x.id === W.drill); if (!d || d.id === 'free') return '';
     let main = '';
     if (d.id === 'race') main = W.done ? 'Finished in ' + W.score.toFixed(2) + ' s' : 'Ring ' + Math.min(W.gi + 1, W.gates.length) + ' of ' + W.gates.length + (W.raceT0 != null ? '   ' + (W.t - W.raceT0).toFixed(1) + ' s' : '');
-    if (d.id === 'snipe') main = 'Crystals ' + W.score + ' / ' + W.targets.length + '   ' + W.clock.toFixed(0) + ' s' + (W.done ? '  done' : '');
+    if (d.id.startsWith('snipe')) main = 'Crystals ' + W.score + ' / ' + W.targets.length + '   ' + W.clock.toFixed(0) + ' s' + (W.done ? '  done' : '');
     if (d.id === 'wake') main = 'Own trail ridden ' + Math.round(W.ownMetres) + ' u   ' + W.clock.toFixed(0) + ' s' + (W.done ? '  done' : '');
     const b = best[d.id + ':' + P.scheme];
     return main + '<small>' + d.name + ' · ' + SCHEMES[P.scheme | 0].short + (b != null ? ' · best ' + b : '') + ' · Enter restarts</small>';
@@ -2536,8 +2811,8 @@
       rate: 'Rail: stick &#8596; roll round · stick &#8597; moves the aim, it stays',
       scope: 'Rail: nose ahead · stick &#8596; roll · hold X + stick &#8597; aim · flick down = turn round',
       twin: 'Rail: left &#8596; roll · flick down = turn round · right stick looks',
-      free: 'Rail: stick pitches and yaws like flying; the rail carries you' + (P.curveCarry > 0 ? ' and turns you round its bends' : '') + ((P.edgeMode | 0) === 1 ? ' · steer across it to roll over the edge' : (P.edgeMode | 0) === 2 ? ' · looking along it, stick sideways rolls you over the edge' : ''),
-    }[S.aim] + '<br>' + (P.surfModel >= 0.5 ? 'Surfaces: a half-pipe, push with RT, turn with the stick, ride the walls' : 'Surfaces: the game marble') + '<br>' + (P.volModel >= 0.5 ? 'Volumes: fly as always; point near a line and it carries you' : 'Volumes: the game marble on the skin') + '<br>RT forward · LT reverse · A let go · B Make Trail · X Snipe · Y Burst';
+      free: (P.railDrive | 0) === 5 ? 'Rail: stick aims like flying; RT grinds the way you look; sight off the rail and it rolls you round to face your aim' : (P.railDrive | 0) === 6 ? 'Rail: stick aims like flying; RT grinds the way you look; sight off the rail and you roll face to face to the side you aim out of' : 'Rail: stick pitches and yaws like flying; the rail carries you' + (P.curveCarry > 0 ? ' and turns you round its bends' : '') + ((P.edgeMode | 0) === 1 ? ' · steer across it to roll over the edge' : (P.edgeMode | 0) === 2 ? ' · looking along it, stick sideways rolls you over the edge' : ''),
+    }[S.aim] + '<br>' + (P.surfModel < 0.5 ? 'Surfaces: the game marble' : (P.surfDrive | 0) === 1 ? 'Surfaces: glide, RT takes you where you aim over the floor, let go to stop' : (P.surfDrive | 0) === 2 ? 'Surfaces: pump, RT takes you where you aim, downhill is faster, let go to coast' : 'Surfaces: a half-pipe, push with RT, turn with the stick, ride the walls') + '<br>' + (P.volModel >= 0.5 ? (P.volAim >= 0.5 ? 'Volumes: fly as always; near a line it carries you, your aim stays yours' : 'Volumes: fly as always; point near a line and it carries you') : 'Volumes: the game marble on the skin') + '<br>RT forward · LT reverse · A let go · B Make Trail · X Snipe · Y Burst';
   }
   function render() {
     if (R3) R3.draw();
@@ -2607,7 +2882,7 @@
     live.appendChild(bArm); box.appendChild(live);
 
     const p = el('p'); const b = el('button', 'btn primary', 'Run the fixed-input test');
-    p.append(b, el('span', 'hint', '  every version x 3 rails (straight, arc, helix) x 5 inputs, each ridden 3 ways; a few seconds'));
+    p.append(b, el('span', 'hint', '  the round 7 rail options x 3 rails (straight, arc, helix) x 5 inputs, each ridden 3 ways; a few seconds'));
     box.appendChild(p);
     const out = el('div', 'scroll'); box.appendChild(out);
     const draw = (rows) => {
@@ -2624,14 +2899,36 @@
       out.appendChild(t);
       const det = el('details'); det.appendChild(el('summary', null, 'Every run'));
       const t2 = el('table'), h2 = el('tr'); for (const c of ['Version', 'Rail', 'Input', 'Lab', 'Uneven', 'Game ghost', 'Game ghost at 1.5 s', 'Faces', 'Helix deg', 'turns/s', 'u/s']) h2.appendChild(el('th', null, c)); t2.appendChild(h2);
-      for (const r of rows) { const tr = el('tr'); const f = (v, d) => v == null ? '-' : v.toFixed(d); for (const v of [DRIVES[r.ver].short, r.rail, r.input, f(r.steady, 3), f(r.uneven, 3), f(r.game, 3), f(r.gameLast, 3), r.agree == null ? '-' : Math.round(r.agree * 100) + '%', f(r.pitch, 0), f(r.revs, 2), f(r.speed, 0)]) tr.appendChild(el('td', null, v)); t2.appendChild(tr); }
+      for (const r of rows) { const tr = el('tr'); const f = (v, d) => v == null ? '-' : v.toFixed(d); for (const v of [(DRIVES.find((D) => D.id === r.ver) || DRIVES[0]).short, r.rail, r.input, f(r.steady, 3), f(r.uneven, 3), f(r.game, 3), f(r.gameLast, 3), r.agree == null ? '-' : Math.round(r.agree * 100) + '%', f(r.pitch, 0), f(r.revs, 2), f(r.speed, 0)]) tr.appendChild(el('td', null, v)); t2.appendChild(tr); }
       det.appendChild(t2); out.appendChild(det);
     };
     if (lastPred) draw(lastPred);
     b.onclick = () => { b.disabled = true; b.textContent = 'Running...'; setTimeout(() => { lastPred = predictionTest(); draw(lastPred); b.disabled = false; b.textContent = 'Run the fixed-input test'; }, 30); };
     return box;
   }
-  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Prediction', build: predictionPanel }, { name: 'Feel', build: feelPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
+  let lastPlat = null;
+  function platformPanel() {
+    const box = el('div');
+    box.appendChild(el('p', 'hint', 'Round 7: every prismscape is a way to get around AND a sniper platform. Each option flown with the stick held still. AT SPEED: full trigger. SNIPER: aim at a crystal 250 u off and hold a third of the trigger. Aim drift = how far the ride turns your aim by itself (0 = your sight stays where you put it). View spin = how fast the camera rolls. Slip = how far a surface drags your path off your aim. Parked = how far a surface carries you with no trigger, 50 deg up the half-pipe wall looking down the pipe. Clear = share of the time the shot leaves the prism you sit on instead of going through it.'));
+    const p = el('p'); const b = el('button', 'btn primary', 'Run the platform test'); p.append(b, el('span', 'hint', '  rails on a long straight and an arc, surfaces on the test half-pipe and the gyroid, volumes in the quasicrystal; well under a second'));
+    box.appendChild(p);
+    const out = el('div', 'scroll'); box.appendChild(out);
+    const f = (v, d) => v == null || Number.isNaN(v) ? '-' : (+v).toFixed(d);
+    const table = (title, cols, rows) => { out.appendChild(el('h3', null, title)); const t = el('table'), hd = el('tr'); for (const c of cols) hd.appendChild(el('th', null, c[0])); t.appendChild(hd); for (const r of rows) { const tr = el('tr'); for (const c of cols) tr.appendChild(el('td', null, c[1](r))); t.appendChild(tr); } out.appendChild(t); };
+    const draw = (R) => {
+      out.replaceChildren();
+      table('Rails (1D)', [['Option', (r) => r.name], ['Speed (u/s)', (r) => f(r.speed, 0)], ['Nose off the rail in a bend (deg)', (r) => f(r.bendOff, 1)], ['Stick held sideways: turns/s', (r) => f(r.corkTurns, 2)], ['... view spin (deg/s)', (r) => f(r.corkSpin, 0)],
+        ['Sniper: aim drift (deg/s)', (r) => f(r.sDrift, 1)], ['Sniper: shot clear', (r) => f(r.clearPct, 0) + '%'], ['... clear after (s)', (r) => r.clearT == null ? 'never' : f(r.clearT, 2)], ['Closed in 3 s (u)', (r) => f(r.closed, 0)]], R.rails);
+      table('Surfaces (2D)', [['Option', (r) => r.name], ['Speed (u/s)', (r) => f(r.speed, 0)], ['Aim drift (deg/s)', (r) => f(r.drift, 1)], ['Slip (deg)', (r) => f(r.slip, 1)], ['View spin (deg/s)', (r) => f(r.spin, 0)], ['Parked: carried (u)', (r) => f(r.parked, 1)],
+        ['Sniper: aim drift (deg/s)', (r) => f(r.sDrift, 1)], ['Sniper: shot clear', (r) => f(r.clearPct, 0) + '%'], ['Closed in 2 s (u)', (r) => f(r.closed, 0)]], R.surfs);
+      table('Volumes (3D)', [['Option', (r) => r.name], ['Speed (u/s)', (r) => f(r.speed, 0)], ['Guided', (r) => f(r.guidedPct, 0) + '%'], ['Aim drift (deg/s)', (r) => f(r.drift, 1)], ['View spin (deg/s)', (r) => f(r.spin, 0)], ['Sniper: aim drift (deg/s)', (r) => f(r.sDrift, 1)], ['Closed in 3 s (u)', (r) => f(r.closed, 0)]], R.vols);
+      out.appendChild(el('p', 'hint', 'Ran in ' + R.ms + ' ms with Steady horizon ' + (P.camRoll > 0 ? P.camRoll + '/s' : 'off (the game)') + '.'));
+    };
+    if (lastPlat) draw(lastPlat);
+    b.onclick = () => { b.disabled = true; b.textContent = 'Running...'; setTimeout(() => { lastPlat = platformTest(); draw(lastPlat); b.disabled = false; b.textContent = 'Run the platform test'; }, 30); };
+    return box;
+  }
+  const bottomTabs = [{ name: 'Findings', build: findingsPanel }, { name: 'Platforms', build: platformPanel }, { name: 'Prediction', build: predictionPanel }, { name: 'Feel', build: feelPanel }, { name: 'Prismscapes', build: scapesPanel }, { name: 'Scorecard', build: scorecardPanel }, { name: 'Runs', build: runsPanel }, { name: 'Decisions', build: logPanel }, { name: 'About', build: aboutPanel }];
   function tabs(barId, bodyId, list, key, onShow) {
     const bar = $(barId), body = $(bodyId);
     function show(name) { for (const b of bar.children) b.setAttribute('aria-selected', String(b.dataset.name === name)); body.replaceChildren(list.find((t) => t.name === name).build()); lsSet(key, name); onShow(name); }
@@ -2641,8 +2938,43 @@
   }
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function cardList(box, items, isOn, pick) {
+    for (const D of items) {
+      const c = el('div', 'scheme'); c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', String(isOn(D))); c.tabIndex = 0;
+      c.appendChild(el('h3', null, D.name)); c.appendChild(el('p', null, D.what));
+      const go = () => { pick(D); showDock('Controls'); };
+      c.onclick = go; c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+      box.appendChild(c);
+    }
+  }
+  const VOLS = [
+    { id: 0, name: 'Guided flight (round 3)', what: 'Point within 30 deg of one of the network\'s lines and it turns your nose onto the line and carries you along it. Your aim goes where the network goes.' },
+    { id: 1, name: 'A. Guided path, steady aim', what: 'The same network, but it bends your PATH onto its line and leaves your aim where you put it. Ride a strut at speed looking where you like; sight a crystal and the trigger closes on it (off the network\'s lines you fly straight at your aim).' },
+  ];
   function controlsPanel() {
     const box = el('div');
+    box.appendChild(el('p', 'hint', 'Round 7: every prismscape should be accessible, intuitive and inviting, both at speed to get around and as a sniper platform: sight in, then feather the trigger to close in on the shot. So in each new option the prismscape never moves your aim: it carries you, rolls you so it sits level, and holds you on it; the stick pitches and yaws your aim exactly as in flight. Grind + wind (round 6\'s favourite) is the rail reference; the marble that pulled you around is the surface reference. The Platforms tab measures each option at speed and sniping.'));
+    const pr7 = el('p'); const bR7 = el('button', 'btn', 'Round 7 proposal'), bR6b = el('button', 'btn', 'Round 6'), bGame7 = el('button', 'btn', 'Game today');
+    const sync7 = () => { for (const k in outputs) if (outputs[k].inp.isConnected) outputs[k].inp.value = P[k]; };
+    bR7.onclick = () => { for (const k of Object.keys(ROUND7)) setParam(k, ROUND7[k]); sync7(); showDock('Controls'); };
+    bR6b.onclick = () => { for (const k of Object.keys(ROUND6)) setParam(k, ROUND6[k]); setParam('surfDrive', 0); setParam('volAim', 0); setParam('camRoll', 0); sync7(); showDock('Controls'); };
+    bGame7.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); sync7(); showDock('Controls'); };
+    pr7.append(bR7, document.createTextNode(' '), bR6b, document.createTextNode(' '), bGame7); box.appendChild(pr7);
+    box.appendChild(el('h3', null, 'Rails (1D): fast, and a place to shoot from'));
+    cardList(box, R7DRIVES.map((id) => DRIVES.find((D) => D.id === id)), (D) => (P.railDrive | 0) === D.id, (D) => { setParam('railDrive', D.id); if ((P.scheme | 0) !== 4) setParam('scheme', 4); });
+    box.appendChild(el('h3', null, 'Surfaces (2D): fun to move on, steady to shoot from'));
+    cardList(box, SURFS, (D) => P.surfModel >= 0.5 && (P.surfDrive | 0) === D.id, (D) => { setParam('surfModel', 1); setParam('surfDrive', D.id); });
+    box.appendChild(el('h3', null, 'Volumes (3D): flight, gently guided'));
+    cardList(box, VOLS, (D) => P.volModel >= 0.5 && (P.volAim >= 0.5 ? 1 : 0) === D.id, (D) => { setParam('volModel', 1); setParam('volAim', D.id); });
+    box.appendChild(el('h3', null, 'Camera'));
+    const camP = el('p'); const bCam = el('button', 'btn', P.camRoll > 0 ? 'Steady horizon: on (' + P.camRoll + '/s)' : 'Steady horizon: off (the game)');
+    bCam.onclick = () => { setParam('camRoll', P.camRoll > 0 ? 0 : 3); showDock('Controls'); };
+    camP.append(bCam, el('span', 'hint', '  Proposal, not in the game: the camera\'s up eases after the hull\'s instead of being bolted to it, so the view rolls less while a rail or surface rolls you.'));
+    box.appendChild(camP);
+    const q7 = el('p'); const b7 = el('button', 'btn primary', 'I prefer these');
+    b7.onclick = async () => { const pick = (DRIVES.find((D) => D.id === (P.railDrive | 0)) || DRIVES[0]).name + ' / ' + (P.surfModel >= 0.5 ? SURFS[P.surfDrive | 0].name : 'game marble') + ' / ' + (P.volModel >= 0.5 ? VOLS[P.volAim >= 0.5 ? 1 : 0].name : 'game marble') + (P.camRoll > 0 ? ' / steady horizon' : ''); const where = await record('Round 7 rides', pick, ''); b7.textContent = where === 'shared' ? 'Recorded in the shared log' : 'Recorded in this browser'; };
+    q7.appendChild(b7); box.appendChild(q7);
+    box.appendChild(el('h3', null, 'Earlier rounds'));
     box.appendChild(el('p', 'hint', 'Round 6: LOOK DRIVE. On a rail, RT drives you the way you LOOK, over the rail\'s surface (LT the opposite way), so where you look sets the pitch of the helix you wind round it, and the lit faces show that helix. The stick only turns your nose, as in flight: it never moves you round the rail on its own. Pick a version below; the Prediction tab measures that the light shows the ride.'));
     box.appendChild(el('p', 'hint', 'Round 5: the prismscape rolls you, about your own nose, square to a rail or to the strut a volume guides you along (in the game since PR 2925), and the PATH LIGHT: the ride runs ahead with your stick and triggers held as they are, and every prism face it will carry you over lights up, so steering changes which faces are lit (Path light tab). Game today below means the game before PR 2907.'));
     box.appendChild(el('p', 'hint', 'Round 4: the game\'s camera in every mode (6.67 back, 0.83 up, hard-attached, with its G feel), your trail stays hidden until you are clear of it and then grows in behind the camera (the game\'s rule), so you never see the wake you are producing, and speed is the reward for riding: your own rail 225, your own surface up to 180, your own volume up to 112, flight 65; anything not yours slows you to 20. The three experiences from round 3 stand: RAIL 1D is fast (it turns you round its bends, steer across it to roll over the edge). SURFACE 2D is a half-pipe marble: the floor you land on becomes down, walls trade speed for height and give it back. VOLUME 3D is flying: point near one of the network\'s lines and it carries you along it, LT rides it back.'));
@@ -2651,16 +2983,16 @@
     bR6.onclick = () => { for (const k of Object.keys(ROUND6)) setParam(k, ROUND6[k]); syncSliders(); showDock('Controls'); };
     bR2.onclick = () => { for (const k of Object.keys(ROUND5)) setParam(k, ROUND5[k]); setParam('railDrive', 0); syncSliders(); showDock('Controls'); };
     bGame.onclick = () => { const g = gameToday(); for (const k of Object.keys(g)) setParam(k, g[k]); syncSliders(); showDock('Controls'); };
-    pr2.append(bR6, document.createTextNode(' '), bR2, document.createTextNode(' '), bGame); box.appendChild(pr2);
+    pr2.append(bR6, document.createTextNode(' '), bR2); box.appendChild(pr2);
     box.appendChild(el('h3', null, 'Round 6: on a rail, the triggers drive you'));
-    for (const D of DRIVES) {
+    for (const D of DRIVES.filter((x) => !x.r7)) {
       const c = el('div', 'scheme'); c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', String((P.railDrive | 0) === D.id)); c.tabIndex = 0;
       c.appendChild(el('h3', null, D.name)); c.appendChild(el('p', null, D.what));
       const pick = () => { setParam('railDrive', D.id); if ((P.scheme | 0) !== 4) setParam('scheme', 4); showDock('Controls'); };
       c.onclick = pick; c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
       box.appendChild(c);
     }
-    const q6 = el('p'); const b6 = el('button', 'btn primary', 'I prefer this version'); b6.onclick = async () => { const where = await record('Rail drive (round 6)', DRIVES[clamp(P.railDrive | 0, 0, 4)].name, ''); b6.textContent = where === 'shared' ? 'Recorded in the shared log' : 'Recorded in this browser'; };
+    const q6 = el('p'); const b6 = el('button', 'btn primary', 'I prefer this version'); b6.onclick = async () => { const where = await record('Rail drive (round 6)', (DRIVES.find((D) => D.id === (P.railDrive | 0)) || DRIVES[0]).name, ''); b6.textContent = where === 'shared' ? 'Recorded in the shared log' : 'Recorded in this browser'; };
     q6.appendChild(b6); box.appendChild(q6);
     box.appendChild(el('h3', null, 'Rail scheme (rounds 1-5)'));
     for (const S of [...SCHEMES].sort((a, b) => (b.chosen ? 1 : 0) - (a.chosen ? 1 : 0))) {
@@ -2692,6 +3024,16 @@
   }
 
   // Round 3: three experiences, each measured on its own terms (Feel tab; Prismscapes for every scape and element).
+  const FINDINGS7 = [
+    ['The pull was the marble moving your aim.', 'On the half-pipe marble, with the stick held still at full trigger, the ride turns your aim 16.6 deg/s on its own and your path slips 8.8 deg off where you aim; parked on a wall with no trigger it carries you 62 u. Sniping from the gyroid, it turned your sight 71 deg/s and carried you 46 u AWAY from the crystal. The round 7 options leave your aim alone.', 'platformTest (Platforms tab), Marble row'],
+    ['Glide and Pump: your aim is yours, the floor only holds and levels you.', 'Both: aim drift 0, slip 0, parked on a wall looking down the pipe 0.4 u. At speed they are faster (163 and 159 u/s against the marble\'s 131), because your push goes where you aim. Sniping from the gyroid with a third of the trigger, Glide closed 85 u on the crystal in 2 s and Pump 137 u (it coasts downhill too). Pump only feels gravity along your line, so pointing down a slope rolls you forward, never sideways.', 'platformTest, Glide and Pump rows'],
+    ['Soft marble halves the pull but is still a marble.', 'A third of the pull and nothing tugging your heading: aim drift 10.7 deg/s, slip 8.7 deg, and parked on a wall it still rolls 57 u. Sniping, it turned your sight 40 deg/s and closed only 28 u.', 'platformTest, Soft row'],
+    ['Grind + wind moves your sight; A and B keep it.', 'All four rail options keep the full 225 u/s grind and carry your nose through a bend (1.1 deg off the rail on the arc). Sniping a crystal 60 deg off the rail and just past its side face: grind + wind (round 6) winds your aim with you at 109 deg/s; A and B hold it still. A rolls you round until the shot is clear in 0.37 s, B snaps face to face in 0.07 s; the round 5 ride never clears it (you shoot through the rail).', 'platformTest, rail rows'],
+    ['B is the calmest to corkscrew; grind + wind the dizziest.', 'Holding the stick 40% sideways at full grind: grind + wind turns 0.61 turns/s with the view rolling 115 deg/s; A 0.21 turns/s at 71 deg/s; B 0.12 turns/s at 34 deg/s (it tumbles a face at a time).', 'platformTest, corkscrew columns'],
+    ['Volumes: the network can carry you without moving your aim.', 'Guided path, steady aim: guided 72% of the time, the same as round 3, with aim drift 0 and no view roll (round 3: 5.9 deg/s and 5.8 deg/s). Sniping inside the quasicrystal, both close about 82 to 84 u in 3 s.', 'platformTest, volume rows'],
+    ['The light still shows the ride.', 'Fixed-input test on the round 7 rail options: predicted and ridden paths end 0.000 u apart at the ride\'s step in every option. At the game\'s 1/30 ghost step: A 0.14 u (97% of faces the same), B 0.40 u (100%). The path check holds for every surface option and both volume options (0 u after 1 s).', 'predictionTest and pathCheck'],
+    ['A steadier horizon helps, a little.', 'Proposal: ease the camera\'s up after the hull\'s (3/s) instead of bolting it on. The view roll at speed on the half-pipe drops from 43 to 37 deg/s on Glide and 30 to 20 on the marble; corkscrewing on rail B from 34 to 16 deg/s. It is a camera change the game does not have.', 'platformTest with Steady horizon on'],
+  ];
   const FINDINGS6 = [
     ['The triggers can drive you the way you look, and the helix comes from where you look.', 'With a look drive on, RT carries you along your nose projected onto the rail\'s surface (LT the opposite way). Look straight along the rail and you run straight; look across it and the same push winds you round it, so where you point sets the pitch of the helix. The stick only turns your nose, as in flight: with no trigger nothing moves you round the rail.', 'predictionSummary, straight rail rows (window.__lab.predictionSummary)'],
     ['Version 1, the pure look drive, spins hard.', 'At full rail speed (225 u/s) a 20 deg look winds 4.1 turns a second and a 60 deg look 10.3; holding the stick right turns you to a 14 deg helix at 2.8 turns a second. It is the most literal reading of the idea and the dizziest.', 'predictionSummary, version 1'],
@@ -2748,6 +3090,8 @@
   ];
   function findingsPanel() {
     const box = el('div');
+    box.appendChild(el('h3', null, 'Round 7: every prismscape at speed and as a sniper platform; nothing moves your aim'));
+    for (const [t, why, col] of FINDINGS7) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 6: the triggers drive you the way you look, and the lit faces show the helix'));
     for (const [t, why, col] of FINDINGS6) { const f = el('div', 'find'); f.appendChild(el('b', null, t)); f.appendChild(el('p', null, why)); f.appendChild(el('p', null, 'Measured by: ' + col)); box.appendChild(f); }
     box.appendChild(el('h3', null, 'Round 5: the prismscape rolls you, and the path ahead lights the faces you will ride'));
@@ -3021,7 +3365,7 @@
     if (W.t < L.t0 + PRED_SECS + 2 * PATH_DT) return;
     const e = pathError(L.pred, L.rec, L.t0);
     const real = []; for (let k = 0; k < L.pred.length; k++) { const tk = L.t0 + k * PATH_DT; let j = 0; while (j + 1 < L.rec.length && L.rec[j + 1][0] < tk) j++; real.push(L.rec[j][1]); }
-    L.result = { e, agree: L.rail ? litAgreement(L.rail, L.pred, real) : null, input: L.raw, ver: DRIVES[clamp(P.railDrive | 0, 0, 4)].short };
+    L.result = { e, agree: L.rail ? litAgreement(L.rail, L.pred, real) : null, input: L.raw, ver: (DRIVES.find((D) => D.id === (P.railDrive | 0)) || DRIVES[0]).short };
     L.real = real; L.state = 'done'; L.shownUntil = performance.now() + 6000;
     if (bottomShown === 'Prediction') showBottom('Prediction');
   }
@@ -3042,7 +3386,7 @@
     tick(dt, n, raw) { dt = dt || DT; n = n || 1; for (let i = 0; i < n; i++) simStep(W, dt, raw || {}); render(); },
     reset, runBatch, setParam, record, testsFor, goTo, ROUND3, ROUND4, camera: () => feelCamera(),
     feel: () => feelBatch(),
-    pathCheck: () => pathCheck(), ROUND5, ROUND6, DRIVES, predictionTest: () => predictionTest(), predictionSummary: (rows) => predictionSummary(rows || predictionTest()),
+    pathCheck: () => pathCheck(), ROUND5, ROUND6, ROUND7, DRIVES, SURFS, platformTest: () => platformTest(), predictionTest: () => predictionTest(), predictionSummary: (rows) => predictionSummary(rows || predictionTest()),
     predictionRun: (ver, rail, raw, across, how) => predictionRun(ver, rail, raw, across, how),
     // for recorders: put the live hull on rail `ri` of the current world, mid-rail, heading `across` deg off it, at the grind's speed
     stageRail(ri, across) {

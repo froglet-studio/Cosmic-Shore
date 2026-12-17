@@ -8,6 +8,65 @@
 it reached bleeding-edge) should aim and orbit on a rail. Garrett flew bleeding-edge on 2026-12-11/12 and reported the
 controls "did not work well". The lab ports the shipped rail model line for line and sets four alternatives beside it.
 
+## Round 7 (2026-12-17, branch `claude/urchin-controls-lab`)
+
+Garrett on round 6: "the 2d surfaces seem to pull me around. even with the spin limit or momentum the look drive was
+not accessible or intuitive. grind plus wind was the best among these." And: "we want each surface to be accessible,
+intuitive inviting, both at speed as you use them to get around and as a sniper platform where you sight in and use a
+throttle to close in on the shot."
+
+**The rule for every new option:** the prismscape never moves your aim. It carries you, rolls you about your own nose so
+it sits level, and holds you on it; the stick pitches and yaws your aim exactly as in flight; the trigger takes you the
+way you aim, so feathering it closes on the shot.
+
+**Options** (Controls tab cards; opens on Rail A, Surface A, Volume A):
+
+| Scape | Option | What it does |
+|---|---|---|
+| Rail | Grind + wind (round 6, reference) | full grind along; the look winds you round, and your aim winds with you |
+| Rail | A. Grind + wind, steady aim (`railDrive` 5) | full grind along; sight off the rail and the wind rolls you round to face your aim, then stops; hold the stick sideways to corkscrew |
+| Rail | B. Face to face (`railDrive` 6) | full grind along; sight 25 deg off the rail and you roll edge over edge to the face your aim points out of (0.22 s a face), even standing still |
+| Surface | Half-pipe marble (rounds 3-6, reference) | gravity toward the floor you landed on; your heading eases onto your roll |
+| Surface | A. Glide (`surfDrive` 1) | aim held; the floor rolls you level and holds ride height; RT takes you where you aim; let go and you stop |
+| Surface | B. Pump (`surfDrive` 2) | Glide with gravity along your line only; let go and you coast |
+| Surface | C. Soft marble (`surfDrive` 3) | the marble with a third of the pull and no tug on your heading |
+| Volume | Guided flight (round 3, reference) | the network turns your nose onto its line |
+| Volume | A. Guided path, steady aim (`volAim` 1) | the network bends your path onto its line; your aim stays yours |
+
+Plus a camera proposal, **Steady horizon** (`camRoll`): the camera's up eases after the hull's instead of being bolted on.
+Two new drills: **Space: snipe from a surface** (the gyroid) and **Space: snipe from a volume** (the quasicrystal).
+
+**Platform test** (Platforms tab; `__lab.platformTest()`): each option with the stick held still, at full trigger and
+sniping (a crystal 250 u off, a third of the trigger).
+
+| Rail | Speed | Sniper aim drift | Shot clear after | Corkscrew (stick 40%) |
+|---|---|---|---|---|
+| Grind + wind | 225 | 109 deg/s | 0.87 s (67% of the time) | 0.61 turns/s, view 115 deg/s |
+| A | 225 | 0 | 0.37 s (88%) | 0.21 turns/s, view 71 deg/s |
+| B | 225 | 0 | 0.07 s (98%) | 0.12 turns/s, view 34 deg/s |
+| Along the rail (game) | 225 | 0 | never | 0.24 turns/s, view 87 deg/s |
+
+| Surface | Speed | Aim drift | Slip | View spin | Parked on a wall | Sniper aim drift | Closed in 2 s |
+|---|---|---|---|---|---|---|---|
+| Marble | 131 | 16.6 deg/s | 8.8 deg | 30 deg/s | 62 u | 71 deg/s | -46 u (away) |
+| A Glide | 163 | 0 | 0 | 43 deg/s | 0.4 u | 0 | 85 u |
+| B Pump | 159 | 0 | 0 | 43 deg/s | 0.4 u | 0 | 137 u |
+| C Soft | 128 | 10.7 deg/s | 8.7 deg | 31 deg/s | 57 u | 40 deg/s | 28 u |
+
+Volumes: steady aim keeps guidance at 72% (the same as round 3) with aim drift 0 and no view roll (round 3: 5.9 and 5.8
+deg/s). Steady horizon at 3/s: Glide's view roll 43 -> 37 deg/s, the marble's 30 -> 20, rail B's corkscrew 34 -> 16.
+
+**Prediction:** the predicted and ridden paths are 0.000 u apart at the ride's step for every round 7 option. At the
+game's 1/30 ghost: rail A 0.14 u (97% same faces), B 0.40 u (100%). The path check gives 0 u for every surface and
+volume option.
+
+**Known limits:** Glide and Pump's view rolls more than the marble's at speed, because holding your aim across the
+pipe carries you up the wall (the floor turns under you); Steady horizon trims it. Sniping on a curved surface, your
+fixed aim can dip below the floor as it curves away (Glide's shot was clear 58% of the run). Not flown on a gamepad.
+
+**Decisions for Garrett:** which rail (A or B), surface (Glide or Pump) and volume option; whether Steady horizon is
+wanted (it would be a change to the game's camera).
+
 ## Round 6 (2026-12-15, branch `claude/urchin-controls-lab`)
 
 Garrett: keep "same as flying", but try versions where RT/LT drive you the way the Urchin LOOKS, not along the
