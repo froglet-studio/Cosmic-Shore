@@ -495,6 +495,9 @@ namespace CosmicShore.Gameplay
         {
             if (_body == null || _leaving) return;
             ApplyElementScale();
+            // the skin answers the body's own turning (the ragdoll chain); a change shows its own decode instead
+            var eye = Camera.main;
+            if (skin && eye) _body.Turn(skin.transform, Time.deltaTime, eye.transform.position);
             if (_body.Changing)
             {
                 if (_body.Tick(Time.deltaTime))

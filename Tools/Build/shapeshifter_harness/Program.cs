@@ -1,4 +1,4 @@
-// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent: pure C#, compiled
+// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent, ShapeshifterRagdoll: pure C#, compiled
 // here exactly as they ship) to the lab's Python. reference.json is written by
 // Tools/Build/fauna_kit/shapeshifter/unity_export.py from the same corpus as the library, so a decoder that drifts from
 // the lab fails here and not in a cell.
@@ -239,8 +239,55 @@ public static class Program
         Recipes(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
                 args.Length > 3 ? args[3] : Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "recipe_reference.json"));
 
+        Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
+
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
+    }
+
+    // B20. The ragdoll chain (ShapeshifterRagdoll, as it ships) against the lab's (turns_lab/sim.py drag_chain, stiffness
+    // 0.5 at 30 Hz, ragdoll_reference.json from turns_lab/ragdoll_ref.py): two bodies over a jostled turn, body-space
+    // vertices at two frames, as a share of the body's length. Also its cost a body-frame.
+    static void Ragdoll(ShapeshifterLibrary lib, ShapeshifterGenome genome, string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        var X = r.GetProperty("X"); var R = r.GetProperty("R");
+        int T = X.GetArrayLength(), nv = genome.VertexCount;
+        var frames = new System.Collections.Generic.List<int>();
+        foreach (var f in r.GetProperty("frames").EnumerateArray()) frames.Add(f.GetInt32());
+        var skin = new float[nv * 3]; var centres = new float[lib.Strands * lib.Rings * 3]; var local = new float[nv * 3];
+        var x = new float[3]; var rot = new float[9];
+        float worst = 0f, peak = 0f; int bodies = 0; double ms = 0; int steps = 0;
+        foreach (var b in r.GetProperty("bodies").EnumerateArray())
+        {
+            string name = b.GetProperty("name").GetString();
+            int form = Array.FindIndex(lib.Forms, f => f.Name == name);
+            if (form < 0) { Bar("B20 the ragdoll chain is the lab's", false, $"no form named {name}"); return; }
+            float L = (float)b.GetProperty("L").GetDouble();
+            genome.Decode(lib.Genomes, form * lib.Dim, 0f, 0f, 0f, 1f, skin, null, 1f, centres);
+            var chain = new ShapeshifterRagdoll(lib);
+            chain.SetRest(skin, centres, lib.Genomes, form * lib.Dim, lib);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            for (int t = 0; t < T; t++)
+            {
+                for (int k = 0; k < 3; k++) x[k] = (float)X[t][k].GetDouble();
+                for (int k = 0; k < 9; k++) rot[k] = (float)R[t][k].GetDouble();
+                chain.Step(1f / ShapeshifterRagdoll.LabHz, x, rot, local);
+                steps++;
+                peak = MathF.Max(peak, chain.LastPeak / L);
+                if (!frames.Contains(t)) continue;
+                var want = b.GetProperty("local").GetProperty(t.ToString());
+                int k2 = 0;
+                for (int v = 0; v < nv; v += 4)
+                    for (int c = 0; c < 3; c++)
+                        worst = MathF.Max(worst, MathF.Abs(local[v * 3 + c] - (float)want[k2++].GetDouble()) / L);
+            }
+            ms += sw.Elapsed.TotalMilliseconds;
+            bodies++;
+        }
+        Bar("B20 the ragdoll chain is the lab's", bodies > 0 && worst < 0.005f && peak > 0.01f,
+            $"{bodies} bodies; worst vertex {100f * worst:0.000}% of the body (bar 0.5%), largest bend {100f * peak:0.0}% of the body; {1000.0 * ms / steps:0} us a body-frame");
     }
 
     // B12. The school (ShapeshifterSchool, as it ships): the Shapeshifters cell's 24 free shapeshifters (six of each

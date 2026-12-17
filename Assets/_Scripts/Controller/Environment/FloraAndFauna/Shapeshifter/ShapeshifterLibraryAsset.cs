@@ -51,6 +51,18 @@ namespace CosmicShore.Gameplay
                  "granted a decode waits: its change takes longer, it never skips.")]
         [SerializeField, Min(1)] int decodesAFrame = 8;
 
+        [Header("Turns (Garrett, 2026-12-17: \"the ragdoll chain is perfect for the shapeshifters\")")]
+        [Tooltip("A body at rest answers its own turning with the ragdoll chain (ShapeshifterRagdoll): the head leads, " +
+                 "every strand follows through and springs back. Off: the skin turns rigidly, as before.")]
+        [SerializeField] bool ragdollTurns = true;
+        [Tooltip("How stiff the chain is: 0 a rope, 1 rigid. The lab's page, which Garrett picked, is 0.5.")]
+        [SerializeField, Range(0f, 1f)] float ragdollStiffness = ShapeshifterRagdoll.LabStiffness;
+        [Tooltip("The most bodies whose chain steps in one frame (about 0.2 ms each). A body not granted a step keeps the " +
+                 "skin it showed and steps the time it missed when it next is.")]
+        [SerializeField, Min(1)] int bendsAFrame = 10;
+        [Tooltip("Bodies farther than this from the camera turn rigidly (their bend is too small to see).")]
+        [SerializeField, Min(10f)] float bendReach = 700f;
+
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
                  "Space forms are thinned in the decoder). Every other element is 1.")]
@@ -143,6 +155,54 @@ namespace CosmicShore.Gameplay
             if (_decodesTaken >= decodesAFrame) return false;
             _decodesTaken++;
             return true;
+        }
+
+        int _bendFrame = -1, _bendsTaken;
+
+        public bool RagdollTurns => ragdollTurns;
+        public float RagdollStiffness => ragdollStiffness;
+        public float BendReach => bendReach;
+
+        /// <summary>One of this frame's chain steps, if any is left (<see cref="bendsAFrame"/>).</summary>
+        public bool TakeBend()
+        {
+            int frame = Time.frameCount;
+            if (frame != _bendFrame)
+            {
+                _bendFrame = frame;
+                _bendsTaken = 0;
+            }
+            if (_bendsTaken >= bendsAFrame) return false;
+            _bendsTaken++;
+            return true;
+        }
+
+        /// <summary>The rest skin of <paramref name="form"/> at a strand width into the caller's arrays: its vertices
+        /// (VertexCount x 3) and every strand's centre line (strands x rings x 3), in the body's space (the ragdoll
+        /// chain's rest).</summary>
+        public void RestSkin(int form, float strandWidth, float[] positions, float[] centres)
+        {
+            var lib = Library;
+            var f = lib.Forms[form];
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, positions, _normals, strandWidth, centres);
+        }
+
+        /// <summary>A body's own mesh shows the rest skin of <paramref name="form"/> (vertices and normals), ready to be
+        /// bent with <see cref="UploadVertices"/>.</summary>
+        public void ShowRest(Mesh mesh, int form, float strandWidth)
+        {
+            var lib = Library;
+            var f = lib.Forms[form];
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, strandWidth);
+            Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
+        }
+
+        /// <summary>New vertices for a body's own mesh (a bend: the normals stay the rest skin's).</summary>
+        public void UploadVertices(Mesh mesh, float[] positions)
+        {
+            for (int i = 0, k = 0; i < _v3.Length; i++, k += 3)
+                _v3[i] = new Vector3(positions[k], positions[k + 1], positions[k + 2]);
+            mesh.SetVertices(_v3);
         }
 
         /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
