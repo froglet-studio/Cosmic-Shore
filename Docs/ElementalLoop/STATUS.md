@@ -20,13 +20,13 @@ Marks: `D` done (signed off), `b` built (exists, not yet signed off against the 
 | Meerkat | `R b b` | `b b b` | `b b b` | `b b b` | - | Broadside, BroodRush |
 | Orca | `R ~ .` | `b b .` | `b b .` | `b b .` | - | BroodRush |
 | Rhino | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
-| Scarab | `~ b .` | `b b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
-| Serpent | `R b b` | `b b .` | `b b .` | `x x x` | - | Regatta |
+| Scarab | `~ b .` | `D b .` | `b b .` | `b b .` | - | Regatta, Broadside, BroodRush |
+| Serpent | `R b b` | `D b .` | `b b .` | `x x x` | - | Regatta |
 | Shrike | `b b b` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
 | Sparrow | `b b b` | `b b .` | `x x x` | `b b .` | - | Regatta, BroodRush |
 | Squirrel | `b b b` | `b b .` | `b b .` | `- - -` | - | Regatta, BroodRush |
 | Starling | `x x x` | `x x x` | `x x x` | `x x x` | Time, Charge, Mass or Space | - |
-| Stoat | `b b b` | `b b .` | `- - -` | `b b .` | - | Broadside, BroodRush |
+| Stoat | `b b b` | `b b .` | `- - -` | `x x x` | Space | Broadside, BroodRush |
 | Swordfish | `b b b` | `b b b` | `b b b` | `b b b` | - | Regatta, BroodRush |
 | Thresher | `b b b` | `b b .` | `b b .` | `b b .` | - | Regatta, BroodRush |
 | TigerMoth | `R b .` | `b b .` | `b b b` | `b b b` | - | Regatta, BroodRush |
@@ -65,7 +65,7 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Sparrow | Breakwater | Dog Fight | - | Salvo, Wildlife Liberation |
 | Squirrel | Skim Race | Joust | Treeline | excused |
 | Starling | - | - | - | - |
-| Stoat | Slingshot | Shockfront | excused | Fulmen |
+| Stoat | Slingshot | Shockfront | excused | - |
 | Swordfish | Spearline | Riposte | Palisade | Cleave |
 | Thresher | Thresher Time | Jackstraw | Haul | Harvest |
 | TigerMoth | Waystation | Dustup | Tapestry | Sirocco |
@@ -108,9 +108,11 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 | Rhino Time | 3 AI on I1-I4 | built | Regatta plan threads | 2026-11-08 |  | RhinoAIBoostPolicy_Headlong from drive-rhino-headlong-on-lead, model only, editor check pending: Docs/Reports/TRAINED_DRIVES_PROMOTED.md (#1846) |
 | Scarab Time | 1 fun (abilities + game, one intensity) | doing | Claude for Garrett | 2026-11-13 |  | Rally I1-I3 off Blast Run, AI no crystal detours (SCARABRALLY.md 2026-11-13); awaiting Garrett's fun card at I2 |
 | Scarab Time | 2 intensities I1-I4 | built | Claude, on Garrett's 'do your best on fun' (2026-11-17), pending his playtest | 2026-11-17 |  | ladder call: rivals by difficulty (Easy 3.5/Medium 5/Hard 8 nose; Medium I4 161 s, was DNF; SCARABRALLY.md AI pace by difficulty); bare I3 = I2 (57 s), lighter I3 field held on Yash's Switchback lane (patch in project files) |
+| Scarab Charge | 1 fun (abilities + game, one intensity) | done | Caleb | 2026-12-14 | human | fun card: Caleb flew Undertow at I2 and said fun (2026-12-08 12:37:03) |
 | Serpent Time | 1 fun (abilities + game, one intensity) | redo | Claude | 2026-11-18 |  | REDESIGN (Garrett 2026-11-18 'flag the vessel for a redesign'): Regatta step-5 levers cannot bring it within 1.10x of the five; gap and mechanism in Docs/ElementalLoop/REDESIGN.md |
 | Serpent Time | 2 intensities I1-I4 | built | Claude | 2026-11-17 |  | Claude on Garrett's 'do your best on fun' (2026-11-17), pending his playtest: real-game ladder (time_ladder_judge.py, seeds 1-3) Legendary 102/67/76/87 s, Medium 97/78/100/98: no cliff, I2 faster from the L5 start as ruled, I3/I4 +14-15%; left as it is. Note: Medium as fast as Legendary at I1 |
 | Serpent Time | 3 AI on I1-I4 | built | Regatta plan threads | 2026-11-08 |  | SerpentAIBoostPolicy_SerpentTime from serpenttime-serpent-time, model only, editor check pending: Docs/Reports/TRAINED_DRIVES_PROMOTED.md (#1846) |
+| Serpent Charge | 1 fun (abilities + game, one intensity) | done | Caleb | 2026-12-14 | human | fun card: Caleb flew SerpentHood at I1 and said fun (2026-12-01 16:20:00) |
 | Shrike Time | 2 intensities I1-I4 | built | Garrett's night thread (Claude) | 2026-11-19 |  | Re-checked 2026-11-19 after #2253's sling cooldown 4.75->3.75: real game, seeds 101-104, all 16 races finish; I1 49.1->42.3 s, I2 55.7->39.9, I3 39.3->40.9, I4 41.5->43.3 (THORNLINE.md 4.1). Difficulty is the aim, unchanged. |
 | Shrike Time | 3 AI on I1-I4 | built | Garrett's night thread (Claude) | 2026-11-19 |  | Regatta seat 2026-11-19: RegattaShrikeSling coach + Thornline run1 line; sling cooldown 4.75->3.75 (step 5 knee) = 1.04x card / 0.98x L5 on 15 seeds, no DNF (regatta-flywheel/seat-sw/shrike/f475s15_*). Thornline AI trained on the old 6->2.5 cooldown: re-check. |
 | Shrike Space | 3 AI on I1-I4 | built | Claude | 2026-11-21 |  | Lancefall edger trained on the volume books (VC+VD, Amoebius, Shrike mirror): aiCrystalDetourRange 150/220/300/400 -> 300/200/100/0; nests 3-4x, VC+VD I1-I4 13.9k->66.2k, 21.4k->53.1k, 19.7k->51.8k, 27.1k->63.1k on fresh seeds (LANCEFALL.md 4.1). Mode AI only: Brood Rush and Time unchanged. |
@@ -140,7 +142,7 @@ A shared card (several hulls) counts for every hull it seats; `*` marks a card w
 
 | Loop | Human sign-offs | Automatic | Automatic share |
 |---|---:|---:|---:|
-| 1 | 2 | 0 | 0% |
+| 1 | 4 | 0 | 0% |
 
 ## 6. Next, for anyone with cycles (top 15)
 
