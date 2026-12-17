@@ -11,27 +11,36 @@
 # Changing someone's role is a PR to this file. After it merges, republish the atlas (the pages read views/access.json)
 # and redeploy the website Worker, or set ATLAS_ROLES there for a change that cannot wait (ACCESS.md, "Website").
 schema: 1
+# Named on the website by Shombith, 2026-12-12: "Guest (read only onboarding), tadpole (read everything excluding
+# credentials and API keys or passwords, edit anywhere but only suggest maybe in the form of sticky notes), froglets
+# (everything of tadpole + planning which is some feature that is finalized and will be done) and last frogs they have
+# all the permissions including enacting them." The ids stay, so every page, rule and the steward read them as before.
+# On the website a Frog gives these roles on the People page (web/server/src/accounts.js); this roster still counts.
 roles:
 - id: view
-  name: View
-  is: Reads every view, card and layer, copies prompts, and takes concept tests for their own profile.
+  name: Guest
+  is: Reads the onboarding atlas and copies prompts. Writes nothing for others to read.
 - id: propose
-  name: Propose
-  is: Also adds to the Proposed layer (new ideas, Spark, notes and suggestions on cards, pinned comments, vessel
-    rework proposals), asks for a step, queues a test and signs off a test scene.
+  name: Tadpole
+  is: Reads everything (never a credential, key or password) and suggests anywhere, as sticky notes on cards, new
+    ideas, Spark, pinned comments and vessel rework proposals; asks for a step, queues a test and signs off a test
+    scene.
 - id: plan
-  name: Plan
-  is: Also graduates proposals to Planned, accepts or declines suggestions, and drops proposals.
+  name: Froglet
+  is: Also plans, graduating a proposal to Planned (a feature that is decided and will be done), accepts or declines
+    suggestions, and drops proposals.
 - id: initiate
-  name: Initiate
-  is: Also enacts (graduates to Current, which opens a build order), starts and closes build orders, drops build
-    orders, and runs Build from a card. The core team.
+  name: Frog
+  is: 'Also enacts: plans it as an artifact, builds it in Amoebius, then builds it in Unity for batch tests (automated
+    or by hand). Starts, closes and drops build orders, runs Build from a card, and gives everyone their role. The
+    core four.'
 
 # A signed-in person who is not on the roster, and a guest (no account, or not signed in): a role, or `none` (no
-# access: the website serves them nothing, and the steward applies nothing they write). On claude.ai, who can open the
+# access: the website serves them nothing, and the steward applies nothing they write). Both are Guests (View) since
+# 2026-12-12 (Shombith): they read the onboarding atlas (the guest-safe build) and write nothing anyone else reads. On claude.ai, who can open the
 # map at all is the artifact's sharing; there the page still shows the views to everyone it is shared with.
-default: none
-guest: none
+default: view
+guest: view
 
 # The least role each step needs. A step is the `step` a page writes (requests, decisions, moves) or the name of the
 # collection it writes (notes, pins, verdicts). Area owners still decide graduation in their area on top of this
@@ -41,6 +50,7 @@ steps:
   copy-prompt: view
   pass: view          # concept tests on the Onboarding view: your own passes only
   prefs: view         # saved views: your own only
+  teach: propose      # Dynamic's votes (web/FORMS.md): how you use and teach the four views, your own only
   idea: propose
   note: propose
   pin: propose

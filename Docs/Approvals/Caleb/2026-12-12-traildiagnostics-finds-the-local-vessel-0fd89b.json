@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-12-traildiagnostics-finds-the-local-vessel-0fd89b",
+  "to": "Caleb",
+  "by": "Yash",
+  "date": "2026-12-12T22:00:45+00:00",
+  "area": "the trail diagnostics (F7 HUD Trail section)",
+  "summary": "TrailDiagnostics finds the local vessel through GameDataSO.LocalPlayer instead of a scene search, rescans once a second even when none is found, and builds its rows only while the HUD shows them, at the HUD's 4 Hz refresh; the lay and own-hit records still count every prism.",
+  "why": "Its FindObjectsByType search cost 48-68 ms each run (the worst frame of every S2 capture) and ran every frame in autopilot/menu scenes: 24-53 ms a frame on three machines (perf hunt 2026-12-12).",
+  "branch": "claude/ecstatic-mccarthy-niktjs",
+  "lane": "performance",
+  "commit": "f162fedae",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/TrailDiagnostics.cs",
+    "Assets/_Scripts/Utility/PerformanceBenchmark/DiagnosticsHUD.cs"
+  ]
+}

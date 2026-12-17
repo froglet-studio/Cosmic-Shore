@@ -27,7 +27,8 @@ namespace CosmicShore.Player
     ///   state                        scene, frame, time, size, fps
     ///   do VERB ARGS                 any --do action (click X,Y / type / key / pad / inspect / eval / score ...)
     ///   wait N                       return after N more frames
-    ///   screenshot [PATH]            PNG of the next presented frame (default: a temp file)
+    ///   screenshot [PATH]            PNG of the next presented frame (default: a temp file); a PATH ending in .rgba
+    ///                                gets the raw RGBA read-back instead (bottom row first, width x height x 4 bytes)
     ///   find TEXT                    objects whose name contains TEXT: path, active, components
     ///   hierarchy [ROOT[:DEPTH]]     the scene tree (roots, or the subtree under ROOT)
     ///   get OBJ COMP MEMBER          a field/property of a live component ("quote" names with spaces)

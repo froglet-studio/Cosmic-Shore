@@ -511,3 +511,280 @@ findings:
       note: >-
         The relationship-capabilities flow is marked history, superseded by Docs/TEAM.json.
       prs: [2764]
+
+  # --- From the HyperSea sources brought in 2026-12-11 (Docs/Lore/HyperSea/README.md)
+  - id: finding:hypersea-k-stale
+    title: The lore skill draft and a project note still say the sea is compressed 7.9e13 times; the Fact Sheet says 8.4e7
+    kind: stale
+    law: law:one-sea
+    severity: low
+    says: >-
+      The first draft of the scale anchors put compression at k = 7.9e13. The Fact Sheet replaced it with 8.4e7, the
+      factor at which interstellar hydrogen feels exactly like water, and every perceived number (a cell as 2.25
+      million km, light as 3.6 m/s) follows from it. The shared lore skill draft still quotes the old number, so a
+      session that loads it derives a different sea.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/LORE_SKILL_DRAFT.md, at: '2026-11-01', says: 'Scale anchors table: compression k ~ 7.9e13.'}
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-06', says: 'k = 8.4e7 in open HyperSea; perceived g/cm3 equal real atoms per cm3.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 6: correct the skill to 8.4e7.'}
+    targets: [lore:compression, f:Docs/Lore/HyperSea/LORE_SKILL_DRAFT.md]
+    suggest: >-
+      Correct the skill's table to k = 8.4e7 before it is installed, and point it at lore:compression.
+    check: null
+
+  - id: finding:cell-lattice-answered
+    title: BCC or FCC cells, still open on Garrett's card, was answered by the voyages owner a week later
+    kind: question
+    law: law:one-sea
+    severity: low
+    says: >-
+      Garrett asked for FCC cells on 2026-11-06; the board was built BCC because the truncated octahedron it draws is
+      BCC's cell (FCC's is the rhombic dodecahedron), and the choice was put to him as VOYAGE_BOARD.md decision 10 and
+      the Lore Bible's decision 2. On 2026-11-13 Shombith, who had taken over Voyages, asked for "a Kelvin foam BCC
+      structure", and the board and HyperSeaCells.cs now build a loosened BCC foam. The newer owner's word answers the
+      question; the two decision lists still show it as open.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-07', says: 'Decision 10: truncated octahedra are BCC''s cells, not FCC''s; confirm or switch.'}
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-13', says: 'Section 4d: Shombith asked for the cells to pack in a Kelvin foam BCC structure; built in cells.js and HyperSeaCells.cs.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 2: cells on a BCC lattice, not FCC (recommended).'}
+    targets: [lore:cell-foam, f:Docs/Voyages/VOYAGE_BOARD.md]
+    suggest: >-
+      Garrett confirms BCC; mark decision 10 and Lore Bible decision 2 answered.
+    check: null
+
+  - id: finding:courses-on-hexagons
+    title: Cells are drawn as a 3D foam, but courses are still routed and timed on the old flat hexagons
+    kind: drift
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The board and the Unity Voyage window draw the sea as 3D cells, yet a course's cells, minutes and crossings are
+      still counted on the 20 ly hexagon grid the board started with. A player can count cells on the chart that the
+      voyage's time does not match.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-08', says: 'Decision 11: route and time courses on the 3D cells instead of the hexagons.'}
+      - {id: f:Docs/Voyages/VoyageBoard/deepzoom/cells.js, at: '2026-11-27', says: 'The foam is built; routing does not read it.'}
+    targets: [lore:voyage-chart, lore:cell-foam]
+    suggest: >-
+      Route and time courses over cell lookups (cellAt) on the board and in HyperSeaCells.cs, once decision 11 is yes.
+    check: null
+
+  - id: finding:voyage-legs-short
+    title: A voyage leg sails 1-2 cells in play while its real places are 27-62 cells apart
+    kind: inconsistency
+    law: law:continuity
+    severity: medium
+    says: >-
+      Canon puts the Ark at one cell a minute, and the chart shows the real distance between a voyage's places. The
+      Arkway still sails each leg in 1-2 cells, so the time a crew spends is not the distance the chart says it
+      covered.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-01', says: 'Decision 8: the slice''s lanes sail 1-2 cells while the real sea puts the same places 27-62 cells apart.'}
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-01', says: 'The Ark sails 20 ly a minute, one cell a minute.'}
+    targets: [lore:ark, lore:voyage-chart]
+    suggest: >-
+      Garrett picks one: keep short legs and say on the card that the Ark is under way between them, or make a leg's
+      length its real cells.
+    check: null
+
+  - id: finding:hypersea-dimension-stale
+    title: The HyperSea Design Document still calls the sea a parallel dimension
+    kind: stale
+    law: law:one-sea
+    severity: low
+    says: >-
+      The Project Brief and the Initial Onboarding say the HyperSea is our own galaxy seen at cosmic scale, not another
+      dimension, and lore:hypersea now says so. The older Design Document's heading still reads "a quasi-parallel
+      dimension".
+    evidence:
+      - {id: notion:2af40e33b3f580329d5cc26a19c82fd2, at: '2026-07-03', says: 'The Hypersea Design Document: a quasi-parallel dimension.'}
+      - {id: notion:31140e33b3f58147a6f6ee7aafe3f3b9, at: '2026-05-01', says: 'Project Brief: the HyperSea is not a dimension.'}
+      - {id: notion:31140e33b3f5819ebee6ee3a48b754d0, at: '2026-10-06', says: 'Initial Onboarding: the galaxy compressed to the density of a liquid.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 4: update the Design Document heading.'}
+    targets: [lore:hypersea, lore:milky-way, notion:2af40e33b3f580329d5cc26a19c82fd2]
+    suggest: >-
+      Edit the Notion heading, or mark the page superseded on that point.
+    check: null
+
+  - id: finding:voyage-board-artifact-behind
+    title: The published Voyage Board is two weeks behind the board in the repo
+    kind: drift
+    law: law:one-sea
+    severity: low
+    says: >-
+      The repo board has the wet foam (Shombith's cells, 2026-11-13, merged 2026-11-27); the artifact everyone opens is
+      still version 11 of 2026-11-07, with even octahedra. Anyone judging the cells from the link sees the old look.
+    evidence:
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-13', says: 'The committed board is no longer byte for byte the artifact''s version 11; that artifact was not republished.'}
+      - {id: artifact:25CvRSxBrjcxEUngEiCzEn, at: '2026-11-07', says: 'Last published version.'}
+    targets: [lore:voyage-chart, artifact:25CvRSxBrjcxEUngEiCzEn]
+    suggest: >-
+      Republish the artifact from Docs/Voyages/VoyageBoard/voyage-board.html (Garrett's OK).
+    check: null
+
+  - id: finding:etherion-names
+    title: Etherion, petal and crystal mean different things in lore and in the etherion-laws proposal
+    kind: question
+    law: law:one-sea
+    severity: medium
+    says: >-
+      In lore an Etherion is the player's word for a crystal and a petal is a vessel's life. The Etherion Laws propose
+      muton for one quantum, etherion for the particle family and petal for one game crystal, and the Lore Bible
+      (from Notion Onboarding) makes etherions a third particle class that crystallises. Until one set of words is
+      chosen, a writer can use "petal" for two different things.
+    evidence:
+      - {id: lore:etherion, at: '2026-12-09', says: 'The player''s word for a crystal; a heart is worth one petal.'}
+      - {id: lore:petals, at: '2026-12-09', says: 'A vessel''s life.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Names (proposed): muton = one quantum, etherion = the family, petal = one game crystal.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decision 7: names muton, etherion, petal.'}
+    targets: [lore:etherion, lore:petals, lore:etherion-laws]
+    suggest: >-
+      Keep lore's meanings (a crystal is an Etherion, a petal is life) and let the laws use "muton" for the quantum;
+      Garrett decides.
+    check: null
+
+  - id: finding:hypersea-decisions-open
+    title: About fifty HyperSea lore and map decisions have waited on Garrett since early November
+    kind: question
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The Voyage Board (11), the Fact Sheet (4 assumptions and the k-with-depth law), the Etherion Laws (3), the Tumult
+      World Model (5) and the Lore Bible (24, overlapping the others) each end with decisions for Garrett. None has an
+      answer recorded. Their proposals are in lore as `proposed` (dashed), so nobody builds on them as canon, but
+      regional design (pirates, kaiju) and path work wait on the biggest: Tumult's lens and Keel, every star has a
+      shore, Saga Year 1, and short legs against real cells.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'Decisions for Garrett, 24 calls, biggest first.'}
+      - {id: f:Docs/Voyages/VOYAGE_BOARD.md, at: '2026-11-08', says: 'Section 5, open decisions 1-11.'}
+      - {id: f:Docs/Lore/HyperSea/TUMULT_WORLD_MODEL.md, at: '2026-11-01', says: 'Decisions for Garrett 1-5.'}
+    targets: [lore:keel, lore:shore, lore:saga-calendar, lore:kaiju, lore:height-lanes, lore:the-heart, lore:etherion-laws]
+    suggest: >-
+      Answer the Lore Bible's list by number (it covers most of the others); move each yes to canon in world.yaml.
+    check: null
+
+  - id: finding:lore-under-code-license
+    title: Lore sits in public repositories whose only license is MIT
+    kind: question
+    law: law:canon-is-froglets
+    severity: high
+    says: >-
+      The MIT license covers "the Software and associated documentation files". Until 2026-12-12 the READMEs said only
+      that the code is MIT, and the repositories also hold lore (the Lore Bible, the Etherion Laws, world.yaml, pilot
+      and callsign pages; Tumult's public canon file). A reader could take MIT to cover that lore too. The READMEs now
+      say the story, world, characters, names and marks are Froglet's, all rights reserved, but what the earlier
+      wording granted, and whether the LICENSE file itself should name its scope, is a question for counsel.
+    evidence:
+      - {id: f:LICENSE, at: '2023', says: 'MIT, "Froglet Games, Inc.", covering the Software and associated documentation files.'}
+      - {id: f:Docs/Lore/HyperSea/README.md, at: '2026-12-11', says: 'The Lore Bible, Fact Sheet, Etherion Laws and Tumult World Model are kept as repo copies.'}
+      - {id: f:Docs/Canon/OWNERSHIP.md, at: '2026-12-12', says: 'Canon is never under an open license; READMEs state the split.'}
+    targets: [f:LICENSE, f:README.md, f:Docs/Lore/HyperSea/README.md]
+    suggest: >-
+      Ask counsel: (1) does a scope line in LICENSE (code only) or a separate NOTICE do more than the README notice;
+      (2) whether lore already published needs any further step; (3) which legal name to use (LICENSE says
+      "Froglet Games, Inc.", README and Docs/Legal say "Froglet Inc."). Keep unreleased story out of public repos.
+    check: null
+
+  - id: finding:canon-contributions-without-terms
+    title: Players and contributors can send canon before any contributor terms exist
+    kind: gap
+    law: law:canon-is-froglets
+    severity: high
+    says: >-
+      Tumult's web game turns player notes into proposed canon records, and its CONTRIBUTING invites event text,
+      briefings and flavour by pull request into an MIT repository. Neither asks the contributor to agree that what
+      they send may become Froglet's canon. Without such terms a canon line built from a contribution has more than
+      one owner, which is exactly what the stage gates exist to prevent.
+    evidence:
+      - {id: f:Docs/Canon/STAGE_GATES.md, at: '2026-12-12', says: 'Gate 0 needs the contributor terms; Tumult runs gates 0 and 4 without them.'}
+      - {id: lore:tumult-world, at: '2026-11-13', says: 'Tumult canon from play (TumultTTG docs/reference/CANON.md): every answer becomes a canon record for the lore lead to approve.'}
+    targets: [f:Docs/Canon/STAGE_GATES.md, lore:tumult-world]
+    suggest: >-
+      Have counsel finish the canon contributor agreement; show its plain-words summary once before a player's first
+      note is sent, and in CONTRIBUTING for story text. Until then, approved notes inspire Froglet's own canon text
+      but are not copied in word for word.
+    check: null
+
+  # ---- Before the Sky (Garrett's direction, 2026-12-13; Docs/BeforeTheSky/README.md)
+  - id: finding:bts-alone-vs-shared
+    title: Before the Sky was to stand alone; a day later it shares Cosmic Shore's structure
+    kind: stale
+    law: law:one-sea
+    severity: medium
+    says: >-
+      The Before the Sky handoff (2026-12-12) said not to lean on the HyperSea games for names or identity. On
+      2026-12-13 Garrett gave it Cosmic Shore's places to play, elements, domains and similar factions, and Cosmic
+      Shore's visual cues for vessels. The older line is superseded for structure; the game still keeps its own name,
+      feel and heroes.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Same places, elements, domains and factions; vessels with Cosmic Shore cues.'}
+    targets: [lore:before-the-sky, law:three-domains, law:sovereign-kit]
+    suggest: >-
+      Read the old rule as "no borrowed identity" and the new one as "shared structure"; the game's HANDOFF.md now says
+      so. Garrett confirms.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Own identity, shared structure; before-the-sky HANDOFF.md and VISION.md sections 2 and 9 say so.', prs: []}
+
+  - id: finding:space-subtracts-on-land
+    title: On land Space takes material away; everywhere else Space is reach
+    kind: question
+    law: law:element-grammar
+    severity: medium
+    says: >-
+      Before the Sky's vessel kit gives each element one job on land: Mass adds material, Time manoeuvres, Charge
+      attacks, Space subtracts material. Mass (substance), Time (tempo) and Charge (the strike) read as they do on every
+      Cosmic Shore hull. Space is reach (further, wider, longer range) in the element grammar, and removal is a new
+      meaning. Garrett says the elements will do very different things in the two games, so this may be intended; the
+      grammar should say how.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Space will subtract material from the environment.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Space is how much room; compression shows less of the property.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass.'}
+    targets: [law:element-grammar, lore:before-the-sky, E:Space]
+    suggest: >-
+      Widen the grammar's Space from "reach" to "room": in the sea it reaches further, on land it makes room by taking
+      matter away. Garrett decides.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett: in Cosmic Shore Space is also tied to the player''s ability to reduce enemy mass, so subtracting material on land is the same meaning. No departure; before-the-sky docs/VISION.md section 9.2 updated.', prs: []}
+
+  - id: finding:etherion-two-models
+    title: Two etherion physics are on file, and a contraption game has to build on one
+    kind: question
+    law: law:continuity
+    severity: high
+    says: >-
+      Notion's Etherion Codex v4 (2026-04-30) has heat lock an energized state and cold unlock it, and keeps inertial
+      memory, charge echo, temporal drilling and microstate shift. The Etherion Laws (proposal, 2026-11-01) remove those
+      cells and say heat shakes infusions loose and cold holds them. Neither is ruled on. Before the Sky makes etherion
+      physics a system players learn by building contraptions, so the two cannot both stand.
+    evidence:
+      - {id: 'notion:34540e33b3f5812d8458c950b9ef5ab5', at: '2026-04-30', says: 'Row 7: heating is lock, cooling is unlock; the save/load mechanic.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Removed: heat locks, inertial memory, charge echo, temporal drilling, microstate shift. Heat is noise.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Contraptions on etherion physics are the core system.'}
+    targets: [lore:etherion-laws, lore:before-the-sky]
+    suggest: >-
+      Build Before the Sky's contraption layer on the five laws (smaller and checkable) and keep the Codex's wilder
+      cells as Terminal-gadget effects, where breaking the physics is the point. Garrett decides; the laws' three open
+      calls go with it.
+    check: null
+    resolution: {state: partly, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Provisional: Before the Sky builds on the five laws and keeps the Codex v4 wilder cells as Terminal-gadget effects (before-the-sky VISION.md 9.3); the laws stay a proposal and are refined in use.', prs: []}
+
+  - id: finding:gadgets-outside-the-laws
+    title: Terminal gadgets break the contraption physics; the laws say hard limits bind the Terminal too
+    kind: question
+    law: law:continuity
+    severity: medium
+    says: >-
+      Garrett: Terminal technology and gadgets are like magic items and do not follow the contraption physics; they
+      take in etherion crystals. The Etherion Laws say hard limits bind every tier from hedge-witch to Terminal (no
+      making etherions, every infusion leaks). Both can hold if gadgets break the contraption rules but never the
+      Ledger.
+    evidence:
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Terminal gadgets are magic items fuelled by etherion crystals.'}
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'Hard limits bind every tier: hedge-witch, kaiju, Terminal.'}
+    targets: [lore:terminal, lore:etherion-laws, lore:before-the-sky]
+    suggest: >-
+      Gadgets ignore the contraption rules but always pay in crystals: nothing is free stays true everywhere. Garrett
+      decides.
+    check: null
+    resolution: {state: met, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Gadgets ignore the contraption rules but always pay in crystals (before-the-sky VISION.md 9.4).', prs: []}

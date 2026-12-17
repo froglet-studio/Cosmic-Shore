@@ -104,6 +104,7 @@ namespace CosmicShore.Gameplay
         float _flashAt = -10f, _lastAttack01;
         bool _lastBursting, _glowing;
         WaspMode _lastDressedMode;
+        Fauna _shownHost;   // a mirror's own copy of the creature its wasp rides, which it animates (ShowHostTriggers)
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // a client's own ride, recorded on its own machine (the server records only its own pilot's)
@@ -160,6 +161,7 @@ namespace CosmicShore.Gameplay
             RestoreDress();
             _tailsFound = false;   // a re-init may bring a new tail: found again, its own width the rest
             _lastDressedMode = WaspMode.Free;
+            _shownHost = null;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _mirrorHost = null;
             _mirrorRide = false;
@@ -670,7 +672,12 @@ namespace CosmicShore.Gameplay
             if (Time.time < _burstReadyAt && !TimeUpgraded) return;
             _burstUntil = Time.time + config.BurstSeconds;
             _burstReadyAt = Time.time + config.BurstSeconds + config.BurstCooldown;
-            if (_host) PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+            if (_host)
+            {
+                PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+                // the host streamlines for the burst (FaunaAttackDriver.PlayBoost): presentation, the speed is SpeedScale's
+                _host.PlayPossessionBoost(config.BurstSeconds);
+            }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _record.Burst();
 #endif
@@ -1214,6 +1221,7 @@ namespace CosmicShore.Gameplay
             bool riding = _mode == WaspMode.InFauna || _mode == WaspMode.InFlora;
             bool wasRiding = _lastDressedMode == WaspMode.InFauna || _lastDressedMode == WaspMode.InFlora;
             if (riding && !wasRiding && Mirrors) Flash();
+            if (Mirrors) ShowHostTriggers(attack01 > _lastAttack01 + 0.5f, bursting && !_lastBursting);
             _lastAttack01 = attack01;
             _lastBursting = bursting;
             _lastDressedMode = _mode;
@@ -1425,6 +1433,30 @@ namespace CosmicShore.Gameplay
                           new Vector4(AttackCooldown01, BurstCooldown01, StingCooldown01, CameraBack()));
         }
 
+        /// <summary>
+        /// A mirror's copy of the host plays the attack and the boost the server's copy played (Garrett, 2026-12-13: every
+        /// player sees a possessed creature strike and streamline). Nothing new is sent: the host is the creature whose nest
+        /// the hull sits at (<see cref="JewelWaspNetworkRelay.NestPosition"/>), the attack is the recharge jumping full, the
+        /// boost is the burst bit's rising edge - the same reads that flash the wasp. Presentation only.
+        /// </summary>
+        void ShowHostTriggers(bool attacked, bool burst)
+        {
+            if (_mode != WaspMode.InFauna) { _shownHost = null; return; }
+            if (!_shownHost) _shownHost = NearestHost(Relay.NestPosition);
+            var host = _shownHost;
+            if (!host || !config) return;
+            if (attacked)
+            {
+                var nest = host.PossessionNestPoint;
+                var forward = Relay.NestRotation * Vector3.forward;
+                float reach = config.AttackReach + host.PossessionBodyRadius;
+                var victim = NearestRival(nest, forward, reach * config.AttackAimReaches, host.PossessionAimConeDegrees);
+                host.PlayPossessionAttack(victim != null ? victim.Transform.position : nest + forward * reach,
+                                          config.AttackSeconds);
+            }
+            if (burst) host.PlayPossessionBoost(config.BurstSeconds);
+        }
+
         /// <summary>A peer that is not the server follows its decision: the model dressed for the mode, the nested hull
         /// held still, laying nothing and solid to nothing, and on the owner the aim its held trigger would sting.</summary>
         void StepMirror(float dt)
@@ -1492,6 +1524,8 @@ namespace CosmicShore.Gameplay
                          NearestRival(_mirrorHost.PossessionNestPoint, frame * Vector3.forward, 2000f, 180f));
         }
 
+#endif
+
         /// <summary>The possession host whose nest is nearest <paramref name="at"/> (a mirror's own copy of the creature).</summary>
         static Fauna NearestHost(Vector3 at)
         {
@@ -1509,7 +1543,6 @@ namespace CosmicShore.Gameplay
             }
             return best;
         }
-#endif
 
         void HoldTriggerShown(JewelWaspControl control, bool down)
         {

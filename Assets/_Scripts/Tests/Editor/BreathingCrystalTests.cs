@@ -14,11 +14,13 @@ namespace CosmicShore.Tests
     /// <summary>
     /// The breathing crystal (Docs/ECOSYSTEM.md 37.15): a quasicrystal flora whose struts glide
     /// between lattice places in symmetric sets while the cages they close decide each strut's
-    /// state. Everything it does at play time is a cursor walking one baked table, so the tests
-    /// hold the table, the cursor and the shipped assets to what the bake promised: the table
-    /// loads and speaks the lattice's own axes, the crystal reaches its resting shape and comes
-    /// back to it every lap, a frame budget never tears a symmetric set, and the Breathing
-    /// Crystals cell holds three crystals of each element and nothing else.
+    /// state. Each element watches one kind of cage and wears one state on it (37.16). Everything
+    /// it does at play time is a cursor walking its element's baked table, so the tests hold the
+    /// tables, the cursor and the shipped assets to what the bake promised: every table loads and
+    /// speaks the lattice's own axes, the four agree on where the struts go and differ only in
+    /// which cage they watch, the crystal reaches its resting shape and comes back to it every
+    /// lap, a frame budget never tears a symmetric set, and the Breathing Crystals cell holds
+    /// three crystals of each element and nothing else.
     /// </summary>
     public class BreathingCrystalTests
     {
@@ -29,11 +31,12 @@ namespace CosmicShore.Tests
 
         static readonly Element[] Elements = { Element.Charge, Element.Mass, Element.Space, Element.Time };
 
-        static BreathingCrystalTable Table()
+        static BreathingCrystalTable Table(Element element = Element.Time)
         {
             BreathingCrystalTable.ResetStatics();
-            var table = BreathingCrystalTable.Shared;
-            Assert.IsNotNull(table, $"Resources/{BreathingCrystalTable.ResourcePath}.bytes is missing or damaged - run {Author}.");
+            var table = BreathingCrystalTable.For(element);
+            Assert.IsNotNull(table,
+                $"Resources/{BreathingCrystalTable.ResourcePathFor(element)}.bytes is missing or damaged - run {Author}.");
             return table;
         }
 
@@ -98,6 +101,70 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void EveryElement_HasItsOwnTable_AndTheyDifferOnlyInTheCageTheyWatch()
+        {
+            // Garrett, 2026-12-12: Mass shields thin rhombohedra, Charge makes icosahedra dangerous,
+            // Space shields rhombic dodecahedra, Time makes triacontahedra dangerous.
+            var family = new Dictionary<Element, int>
+            {
+                { Element.Mass, BreathingCrystalTable.ThinRhombohedron },
+                { Element.Charge, BreathingCrystalTable.RhombicIcosahedron },
+                { Element.Space, BreathingCrystalTable.RhombicDodecahedron },
+                { Element.Time, BreathingCrystalTable.RhombicTriacontahedron },
+            };
+            BreathingCrystalTable.ResetStatics();
+            var time = BreathingCrystalTable.For(Element.Time);
+            Assert.IsNotNull(time);
+            foreach (var element in Elements)
+            {
+                var table = BreathingCrystalTable.For(element);
+                Assert.IsNotNull(table,
+                    $"Resources/{BreathingCrystalTable.ResourcePathFor(element)}.bytes is missing or damaged - run {Author}.");
+                Assert.AreEqual(family[element], (int)table.Family, $"{element} watches the wrong cage.");
+                Assert.AreSame(table, BreathingCrystalTable.For(element), $"{element}: the table was parsed twice.");
+
+                // The struts move the same way whatever the element; only the states differ.
+                Assert.AreEqual(time.PlaceCount, table.PlaceCount, $"{element}: a different lattice.");
+                Assert.AreEqual(time.StrutCount, table.StrutCount, $"{element}: a different resting shape.");
+                Assert.AreEqual(time.HeartCount, table.HeartCount);
+                Assert.AreEqual(time.Period, table.Period, 1e-4f, $"{element}: a different breath.");
+                Assert.AreEqual(time.Reach, table.Reach, 1e-4f);
+                for (int i = 0; i < table.PlaceCount; i += 97)
+                    Assert.Less((time.PlaceMid[i] - table.PlaceMid[i]).magnitude, 1e-4f, $"{element}: place {i} moved.");
+            }
+            Assert.AreSame(time, BreathingCrystalTable.For(Element.None), "an element with no rule breathes as Time does.");
+        }
+
+        [Test]
+        public void EveryElement_PlaysItsLoopHome_AndBothStateChangesHappen()
+        {
+            foreach (var element in Elements)
+            {
+                var table = Table(element);
+                var player = new BreathingCrystalPlayer(table);
+                var book = new Book(table.PlaceCount);
+                player.Advance(table.GrownAt - 0.5, book);
+                Assert.AreEqual(0, book.Faults, $"{element}: growth contradicted itself.");
+                Assert.AreEqual(table.StrutCount, book.Struts, $"{element}: growth did not lay every resting strut.");
+                uint resting = book.Hash();
+                int caged = 0;
+                for (int i = 0; i < table.PlaceCount; i++)
+                    if (book.Standing[i] && book.Wears[i] == BreathingCrystalTable.Caged) caged++;
+                Assert.Greater(caged, 0, $"{element}: no cage is closed at rest, so the crystal shows no state.");
+                Assert.Less(caged, table.StrutCount, $"{element}: every strut is caged at rest, so the crystal shows one state.");
+
+                int orders = book.Orders;
+                player.Advance(table.GrownAt - player.Clock + 1e-4, book);
+                Assert.IsTrue(player.Grown);
+                // A hair short of the lap's end: its last order has played, the next lap's first has not.
+                player.Advance(table.Period - player.Clock - 1e-5, book);
+                Assert.AreEqual(0, book.Faults, $"{element}: an order contradicted the crystal's own state.");
+                Assert.Greater(book.Orders, orders, $"{element}: the loop is empty.");
+                Assert.AreEqual(resting, book.Hash(), $"{element}: the loop does not close.");
+            }
+        }
+
+        [Test]
         public void TheTable_Loads_AndIsWhole()
         {
             var table = Table();
@@ -134,7 +201,7 @@ namespace CosmicShore.Tests
         [Test]
         public void TheTable_RefusesADamagedFile()
         {
-            var asset = Resources.Load<TextAsset>(BreathingCrystalTable.ResourcePath);
+            var asset = Resources.Load<TextAsset>(BreathingCrystalTable.ResourcePathFor(Element.Time));
             Assert.IsNotNull(asset);
             var bytes = asset.bytes;
             Assert.IsTrue(BreathingCrystalTable.TryParse(bytes, out _, out _));
@@ -202,17 +269,21 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheConfig_Loads_AndNamesAStateForEachCage()
+        public void TheConfig_Loads_AndNamesEachElementsState()
         {
             BreathingCrystals.InvalidateConfig();
             var config = BreathingCrystals.Config;
             Assert.IsNotNull(config, $"Resources/{BreathingCrystals.ConfigResourcePath}.asset is missing - run {Author}.");
-            Assert.AreEqual(BreathingCrystalStrutState.Bare, config.StateFor(BreathingCrystalTable.NoCage));
-            Assert.AreNotEqual(BreathingCrystalStrutState.Bare, config.StateFor(BreathingCrystalTable.Icosahedron));
-            Assert.AreNotEqual(BreathingCrystalStrutState.Bare, config.StateFor(BreathingCrystalTable.Triacontahedron));
-            Assert.AreNotEqual(config.StateFor(BreathingCrystalTable.Icosahedron),
-                config.StateFor(BreathingCrystalTable.Triacontahedron),
-                "two cages wearing one state leaves three of the six transitions unplayed.");
+            foreach (var element in Elements)
+                Assert.AreEqual(BreathingCrystalStrutState.Bare, config.StateFor(element, BreathingCrystalTable.NoCage),
+                    $"{element}: a strut on no complete cage is bare.");
+            Assert.AreEqual(BreathingCrystalStrutState.Shield, config.StateFor(Element.Mass, BreathingCrystalTable.Caged));
+            Assert.AreEqual(BreathingCrystalStrutState.Danger, config.StateFor(Element.Charge, BreathingCrystalTable.Caged));
+            Assert.AreEqual(BreathingCrystalStrutState.Shield, config.StateFor(Element.Space, BreathingCrystalTable.Caged));
+            Assert.AreEqual(BreathingCrystalStrutState.Danger, config.StateFor(Element.Time, BreathingCrystalTable.Caged));
+            Assert.GreaterOrEqual(config.LapsPerBud, 1, "a crystal that buds more than once a breath is a flood.");
+            Assert.GreaterOrEqual(config.BudGapEdges, 0f);
+            Assert.Greater(config.BudTries, 0);
             Assert.Greater(config.FrameBudgetMs, 0f);
             Assert.Greater(config.MaxEventsPerFrame, 5, "the budget must fit one five-fold set.");
         }

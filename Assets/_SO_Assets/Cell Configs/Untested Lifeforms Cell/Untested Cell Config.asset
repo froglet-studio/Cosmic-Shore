@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Untested Cell Config
   m_EditorClassIdentifier:
   CellName: Untested Lifeforms
-  Description: Every new lifeform nobody has played yet - twelve alpine flora and twelve
+  Description: Every new lifeform nobody has played yet - fourteen flora and twelve
     grown creatures, one of each in each element - to meet and judge
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 2
@@ -25,11 +25,11 @@ MonoBehaviour:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
   SpawnProfile: {fileID: 11400000, guid: 87de72ec6796b6d29f0658f7495cd8e3, type: 2}
   PhaseThresholds:
-    RestlessEnter: 2100
+    RestlessEnter: 2200
     RestlessExit: 1600
-    FrenzyEnter: 8900
-    FrenzyExit: 7600
+    FrenzyEnter: 9100
+    FrenzyExit: 7900
     RestlessEnterVolume: 11000
     RestlessExitVolume: 8000
-    FrenzyEnterVolume: 45000
-    FrenzyExitVolume: 39000
+    FrenzyEnterVolume: 46000
+    FrenzyExitVolume: 40000

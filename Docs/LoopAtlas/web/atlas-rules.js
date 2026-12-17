@@ -5,7 +5,9 @@
    reads, who writes, what is kept. Nothing here trusts the page: `by` and `at` are stamped from the signed-in
    account and the server's clock, and every step is checked against the author's role.
 
-   Roles are cumulative, View < Propose < Plan < Initiate (Docs/LoopAtlas/model/access.yaml). The atlas build writes
+   Roles are cumulative, View < Propose < Plan < Initiate (Docs/LoopAtlas/model/access.yaml), named on the website
+   (Shombith, 2026-12-12) Guest < Tadpole < Froglet < Frog. A website account's role is the one a Frog gave it
+   (user.role, server/src/accounts.js); else ATLAS_ROLES, the roster, then `default`. The atlas build writes
    them to views/access.json; bundle that file with the Worker, and use ATLAS_ROLES ("<account id>:<role>,...") for a
    change that cannot wait for a redeploy, as Tumult does with CANON_LEADS.
 
@@ -20,19 +22,23 @@
      atlas/applied/<id>     what the steward applied         read: view   write: the steward only
      atlas/passes/<user>    concept tests passed             read: view   write: only that person (view)
      atlas/prefs/<user>     saved views                      read: that person only
-     atlas/tasks/<id>       a task (the Tasks page; TASKS.md) read: view   write: propose (task); changing its jog or
+     atlas/viewvotes/<user> how a person's use and teaching   read: view   write: only that person (teach: propose)
+                            vote for each form (Dynamic learns; FORMS.md)
+     atlas/tasks/<id>       a task (the Tasks page; TASKS.md) read: MEMB    write: propose (task); changing its jog or
                                                                           setting Critical needs plan (jog); delete
                                                                           needs plan (task-delete)
-     atlas/taskcomments/<id> a comment on a task             read: view   write: propose (own; plan+ may delete)
-     atlas/calls/<id>       a team call's notes, triaged      read: view   write: propose (triage)
-     atlas/triage/<id>      a call line made into a task or   read: view   write: propose (triage)
+     atlas/taskcomments/<id> a comment on a task             read: MEMB    write: propose (own; plan+ may delete)
+     atlas/calls/<id>       a team call's notes, triaged      read: MEMB    write: propose (triage)
+     atlas/triage/<id>      a call line made into a task or   read: MEMB    write: propose (triage)
                             marked handled
      atlas/runs/<id>        a live run's progress            read: view   write: the steward and the Worker's own
                                                                           /api/run (web/server, PORT.md)
-     atlas/taskmeta/<id>    the Tasks page's own settings     read: view   write: propose (own; plan+ may change)
+     atlas/taskmeta/<id>    the Tasks page's own settings     read: MEMB    write: propose (own; plan+ may change)
+   MEMB is a member, Tadpole (propose) or above (Shombith, 2026-12-12; web/PORT.md "Sensitive content").
    Area owners (an item's area owner decides graduation there) are checked by the steward, which reads the model;
    this file checks roles only. A stranger (not on the roster) and a guest get `default` and `guest` (`none`: no
-   access, so not even read).
+   access, so not even read). A visitor through the website's guest door (`user.visitor`, server/src/auth.js) reads
+   as View and writes nothing: `own()` is false for every guest, and no other step is View's.
    ========================================================================== */
 
 export const ROLES = ['view', 'propose', 'plan', 'initiate'];
@@ -50,6 +56,8 @@ export function atlasRules({ access, refuse }) {
 
   /** A person's role: ATLAS_ROLES, else the roster (their website id), else default; a guest gets `guest`. */
   function roleOf(env, user) {
+    if (user && user.visitor) return 'view'; // the website's guest door (server/src/auth.js): reads, never writes
+    if (user && !user.guest && ROLES.includes(user.role)) return user.role; // given by a Frog on the website (accounts.js)
     const id = user && user.userId;
     if (!id) return access.guest || 'none';
     for (const pair of String((env && env.ATLAS_ROLES) || '').split(',')) {
@@ -62,6 +70,12 @@ export function atlasRules({ access, refuse }) {
   }
   const may = (env, user, step) => rank(roleOf(env, user)) >= rank(needs(step));
   const mayRead = (env, user) => may(env, user, 'read');
+  /** A member: Tadpole (propose) or above. Shombith, 2026-12-12: a Guest reads the onboarding-safe atlas only; a
+   *  Tadpole "reads everything excluding credentials". So the team's working material, the Tasks page's
+   *  collections and the call notes with their triage (SENSITIVE), and the views the Worker serves from the
+   *  guest-safe build below it (server/src/index.js), open at Tadpole. (Garrett, 2026-12-11, had put them at the top
+   *  role; Docs/Approvals has the entry.) */
+  const isMember = (env, user) => rank(roleOf(env, user)) >= rank('propose');
 
   const DECISION_STEPS = ['plan', 'develop', 'drop', 'decline', 'start', 'done'];
   const REQUEST_STEPS = { idea: 'idea', rework: 'rework', test: 'test', signoff: 'signoff', plan: 'ask', develop: 'ask', drop: 'ask' };
@@ -158,6 +172,7 @@ export function atlasRules({ access, refuse }) {
 
   /** Kept as given within the size cap: the Tasks page's settings, and a live run's report (steward only). */
   const OPEN = ['taskmeta'];
+  const SENSITIVE = ['tasks', 'taskcomments', 'calls', 'triage', 'taskmeta']; // read by members only (isMember)
   const plain = (d, max) => {
     const out = d && typeof d === 'object' && !Array.isArray(d) ? JSON.parse(JSON.stringify(d)) : {};
     if (JSON.stringify(out).length > max) refuse(413, 'too-large', `at most ${max} bytes here`);
@@ -173,11 +188,11 @@ export function atlasRules({ access, refuse }) {
   function ruleFor(path, kind, user, env) {
     const p = String(path || '').split('/');
     if (p[0] !== 'atlas' || !p.slice(1).every((s) => ID.test(s))) refuse(400, 'invalid-argument', 'not an atlas path');
-    const read = mayRead(env, user);
     const top = p[1];
+    const read = mayRead(env, user) && (!SENSITIVE.includes(top) || isMember(env, user));
     if (kind === 'list') {
       if (p.length === 2 && top === 'prefs') refuse(404, 'not-found', 'no such collection');
-      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
+      if (p.length === 2 && ['notes', 'pins', 'requests', 'decisions', 'moves', 'verdicts', 'applied', 'passes', 'viewvotes', 'tasks', 'taskcomments', 'calls', 'triage', 'runs', ...OPEN].includes(top)) return { read };
       refuse(404, 'not-found', 'no such collection');
     }
     if (p.length !== 3) return { read: false, write: false };
@@ -200,6 +215,8 @@ export function atlasRules({ access, refuse }) {
         return { read, write: steward, owner: null, max: 2048, validate: (d) => ({ ok: !(d && d.ok === false), msg: str(d && d.msg, 300), pr: str(d && d.pr, 200), at: new Date().toISOString() }) };
       case 'passes':
         return { read, write: own(user, p[2]) && may(env, user, 'pass'), owner: p[2], max: 32 * 1024, validate: validPasses };
+      case 'viewvotes': // Dynamic's votes (web/FORMS.md section 4): your own only; guests learn in their browser
+        return { read, write: own(user, p[2]) && may(env, user, 'teach'), owner: p[2], max: 48 * 1024, validate: validVotes };
       case 'prefs':
         return { read: own(user, p[2]), write: own(user, p[2]) && may(env, user, 'prefs'), owner: p[2], max: 32 * 1024, validate: (d) => ({ views: Array.isArray(d && d.views) ? d.views.slice(0, 50) : [] }) };
       case 'runs':
@@ -219,11 +236,25 @@ export function atlasRules({ access, refuse }) {
     }
   }
 
+  /** Dynamic's votes: { v: { <situation>: { <form>: [weight, day] } } }, at most 400 situations, known forms only. */
+  const FORMS = ['circles', 'grid', 'branch', 'timeline', 'spiral', 'orbit', 'ladder', 'rows'];
+  function validVotes(d) {
+    const v = {}, src = (d && typeof d.v === 'object' && d.v) || {};
+    for (const [sit, forms] of Object.entries(src).slice(0, 400)) {
+      if (typeof sit !== 'string' || sit.length > 160 || !forms || typeof forms !== 'object') continue;
+      const o = {};
+      for (const [f, wd] of Object.entries(forms)) if (FORMS.includes(f) && Array.isArray(wd) && isFinite(wd[0]) && isFinite(wd[1])) o[f] = [Math.max(0, Math.min(1000, +wd[0])), Math.floor(+wd[1])];
+      if (Object.keys(o).length) v[sit] = o;
+    }
+    return { v, at: new Date().toISOString() };
+  }
+
   /** What /api/me adds for the atlas page: the role and the steps it allows, so the page shows the right buttons. */
   function me(env, user) {
     const role = roleOf(env, user);
-    return { atlasRole: role, atlasSteps: Object.keys(steps).filter((s) => rank(role) >= rank(needs(s))) };
+    const open = Object.keys(steps).filter((s) => rank(role) >= rank(needs(s)));
+    return { atlasRole: role, atlasSteps: user && user.visitor ? open.filter((s) => s === 'read' || s === 'copy-prompt') : open };
   }
 
-  return { roleOf, may, mayRead, needs, ruleFor, me };
+  return { roleOf, may, mayRead, isMember, needs, ruleFor, me };
 }

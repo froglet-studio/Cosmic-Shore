@@ -1,0 +1,18 @@
+{
+  "id": "H-20261212-arcade-screen-b020f3",
+  "kind": "open",
+  "lane": "arcade-screen",
+  "laneName": "Arcade screen and launch panel",
+  "laneKind": "shell",
+  "by": "Yash",
+  "on": "2026-12-12T16:51:23+00:00",
+  "branch": "claude/modest-hawking-7n6ic8",
+  "pr": 2877,
+  "note": "Merged in #2877 (2026-12-12): default AI seats on the configure panel now follow the humans' domains, seats placed by hand stay put (ArcadeSeatTerms.ResolveDefaultSeats); the Bug Ledger sender retires old diagnostics. Not yet tried in Unity: hand tests in Docs/UNITY_VERIFICATION_CHECKLIST.md under 'Arcade configure: default AI seats follow the humans' and 'Bug Ledger: old play-test reports are retired'. Start from bleeding-edge.",
+  "signals": {
+    "laneKind": "shell",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

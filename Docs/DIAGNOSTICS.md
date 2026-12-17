@@ -296,7 +296,15 @@ branch, **`bugledger/<user>`**, containing only `BugLedger/shared/`:
 - `issues/<id>.bug.json` — every live issue (a closed one simply drops out);
 - `reports/<user>/<redlog|crash|perf>/<file>` — new redlog sessions (`Logs/RedConsole/`), crash
   reports (`Logs/CrashDetector/`) and DiagnosticsHUD JSONs (`Documents/CosmicShore Diagnostics/`),
-  ≤ 14 days old, ≤ 512 KB, ≤ 12 per send, append-only (`BugHuntReports`).
+  ≤ 14 days old, ≤ 512 KB, ≤ 12 per send (`BugHuntReports`).
+
+**Old reports are retired** (Yash, 2026-12-12: "keep deleting old test reports, once we secure improved results").
+Every send drops DIAGNOSTICS (perf, load, net, crash, redlog) from the branch when they are older than 14 days or past
+the newest two of their series (the same report of the same scene, the name without its stamp and load hash). Their
+result already lives elsewhere: capture numbers as `perf_hunt.py` baselines, errors as ledger issues. After the send,
+this machine's report files older than 14 days are deleted. Flights and fun cards are never retired from the branch:
+the AI learns from every flight (`learn_from_flights.py`) and fun cards are loop sign-offs. Locally they go only once
+the branch holds them. The rule is `BugHuntReportRetention` (tests: `BugHuntReportRetentionTests`).
 - `reports/<user>/net/<file>` — multiplayer test logs (`Logs/NetSessions/`, one per player; see
   "Multiplayer test logs" below).
 - `reports/<user>/ledger/validation.log` — the **validation trail** (`BugLedger/local/validation.log`,

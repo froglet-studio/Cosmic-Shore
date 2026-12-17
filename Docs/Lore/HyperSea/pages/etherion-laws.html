@@ -1,0 +1,532 @@
+<title>The Etherion Laws</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an engineer's codex. Narrow reading column, a sticky contents rail on wide screens,
+   element glyphs drawn from the game's shape signatures (elements carry no colour). */
+:root{
+  --paper:#EDF0F1; --sheet:#F8FAFA; --ink:#101B23; --muted:#56646E; --line:#C8D1D6;
+  --accent:#2C6A9E; --accent-soft:#DCE8F1; --mark:#7FA82E;
+  --display:"Gloock", "Georgia", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0B1117; --sheet:#111A21; --ink:#E2E9ED; --muted:#8C9AA4; --line:#24323C;
+  --accent:#78AEDD; --accent-soft:#16283A; --mark:#A9D25A; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0B1117; --sheet:#111A21; --ink:#E2E9ED; --muted:#8C9AA4; --line:#24323C;
+  --accent:#78AEDD; --accent-soft:#16283A; --mark:#A9D25A; color-scheme:dark }
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 80px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 24px);align-self:start;font-size:13px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.01em}
+h2{font-size:32px;margin-top:72px;margin-bottom:16px}
+h3{font-size:22px;margin-top:32px;margin-bottom:8px}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:19px;max-width:62ch;margin-top:18px}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.9em}
+.rule{border:0;border-top:1px solid var(--line);margin:28px 0}
+/* element cards */
+.elements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.el{border-top:2px solid var(--ink);padding-top:10px;min-width:0}
+.el svg{width:34px;height:34px;display:block;margin-bottom:6px}
+.el b{font-family:var(--display);font-weight:400;font-size:22px;display:block}
+.el .q{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.el p{font-size:14px;margin-top:6px}
+.glyph{fill:none;stroke:var(--ink);stroke-width:1.6}
+/* laws */
+.law{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.law .n{font-family:var(--display);font-size:40px;line-height:1;color:var(--accent)}
+.law h3{margin-top:0}
+.law .stmt{font-size:18px;font-weight:500;margin-bottom:10px}
+.eq{font-family:var(--mono);font-size:13.5px;background:var(--sheet);border:1px solid var(--line);padding:10px 12px;margin:10px 0;overflow-x:auto;white-space:pre}
+.canon{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mark);border:1px solid currentColor;padding:1px 6px;border-radius:3px;white-space:nowrap}
+/* timeline */
+.tl{display:grid;gap:0;margin-top:12px}
+.tl .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.tl .kept{color:var(--ink)} .tl .lost{color:var(--muted)}
+.tl b{font-weight:600}
+/* tables */
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child{font-weight:500}
+/* calculator */
+.calc{background:var(--sheet);border:1px solid var(--line);padding:20px;margin-top:16px}
+.calc fieldset{border:0;padding:0;margin:0 0 14px}
+.calc legend{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:5px 11px;font-size:14px;cursor:pointer;background:var(--paper);border-radius:2px}
+.chips span svg{width:15px;height:15px}
+.chips input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.out{border-top:2px solid var(--ink);padding-top:14px;margin-top:6px}
+.out .res{font-family:var(--display);font-size:24px;line-height:1.25;margin-bottom:10px}
+.out dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}
+.out dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.out dd{margin:0}
+/* devices */
+.devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dev{background:var(--sheet);border:1px solid var(--line);padding:16px;min-width:0}
+.dev h4{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px}
+.dev .tags{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.dev p{font-size:14.5px;margin-bottom:8px}
+.dev .budget{font-size:13.5px;border-top:1px dashed var(--line);padding-top:8px;color:var(--muted)}
+.dev .budget b{color:var(--ink);font-weight:600}
+.tier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.tier div{border-top:2px solid var(--ink);padding-top:8px;font-size:14px;min-width:0}
+.tier b{font-family:var(--display);font-weight:400;font-size:19px;display:block}
+ul.tight{margin:6px 0 14px;padding-left:20px} ul.tight li{margin-bottom:6px}
+.no{counter-reset:no;list-style:none;padding:0;margin:10px 0}
+.no li{padding:10px 0 10px 40px;border-top:1px solid var(--line);position:relative}
+.no li::before{content:"✕";position:absolute;left:8px;top:10px;font-family:var(--mono);color:var(--accent)}
+.ask{background:var(--accent-soft);padding:16px 18px;margin-top:14px}
+.ask ol{margin:6px 0 0;padding-left:20px}
+footer{margin-top:72px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.toc{display:none}
+}
+@media (max-width:640px){
+  .elements{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .devices,.tier{grid-template-columns:minmax(0,1fr)}
+  .law{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tl .row{grid-template-columns:minmax(0,1fr);gap:2px}
+  .out dl{grid-template-columns:minmax(0,1fr)}
+  h2{font-size:27px}
+}
+@media (prefers-reduced-motion:no-preference){ .out{transition:opacity .15s} }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-mass" viewBox="0 0 34 34"><polygon points="17,4 31,29 3,29"/></symbol>
+    <symbol id="g-charge" viewBox="0 0 34 34"><polygon points="17,3 31,13 26,30 8,30 3,13"/></symbol>
+    <symbol id="g-space" viewBox="0 0 34 34"><polygon points="17,3 28,14 17,31 6,14"/></symbol>
+    <symbol id="g-time" viewBox="0 0 34 34"><polygon points="17,3 29,17 17,31 5,17"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#elements">The four etherions</a></li>
+    <li><a href="#laws">The five laws</a></li>
+    <li><a href="#calculator">Interaction calculator</a></li>
+    <li><a href="#canon">Canon check</a></li>
+    <li><a href="#primitive">Primitive engineering</a></li>
+    <li><a href="#biology">Biology</a></li>
+    <li><a href="#terminal">Terminal technology</a></li>
+    <li><a href="#limits">What nothing can do</a></li>
+    <li><a href="#hypersea">The HyperSea</a></li>
+    <li><a href="#game">In the game</a></li>
+    <li><a href="#evolution">How we got here</a></li>
+    <li><a href="#changes">What changed</a></li>
+    <li><a href="#open">Open questions</a></li>
+  </ol>
+</nav>
+
+<main>
+<p class="eyebrow">Cosmic Shore lore · physics of the etherions · proposal, 1 November 2026</p>
+<h1>The Etherion Laws</h1>
+<p class="lede">Four things an etherion can carry. Six ways to handle them. Five laws that say what every handle does to every etherion, so the interaction table is worked out, not memorised. Primitive engineers use the laws by hand. Living things and the Terminal use them past our understanding, but never outside them.</p>
+
+<section id="elements">
+<div class="elements">
+  <div class="el"><svg aria-hidden="true"><use href="#g-mass" class="glyph"/></svg><b>Mass</b><span class="q">how much substance</span><p>Weight, inertia, the stuff prisms are made of.</p></div>
+  <div class="el"><svg aria-hidden="true"><use href="#g-charge" class="glyph"/></svg><b>Charge</b><span class="q">how strongly it grips</span><p>Coupling to other things: voltage, current, the bite of a hit.</p></div>
+  <div class="el"><svg aria-hidden="true"><use href="#g-space" class="glyph"/></svg><b>Space</b><span class="q">how much room</span><p>Size, distance, reach. A body can hold more room than it shows.</p></div>
+  <div class="el"><svg aria-hidden="true"><use href="#g-time" class="glyph"/></svg><b>Time</b><span class="q">how fast it runs</span><p>Clock rate: ageing, reaction, the pace of every process inside.</p></div>
+</div>
+<p style="margin-top:22px">These four plain meanings are already the game's stats: <b>Mass</b> raises volume production, <b>Charge</b> raises how hard a vessel debuffs others, <b>Space</b> raises range, <b>Time</b> raises maneuverability. The physics below is the same idea made exact.</p>
+
+<h3>The particle</h3>
+<p>Etherions are a third particle family, beside fermions and bosons (Onboarding). Like fermions they condense into crystals. Like bosons they are absorbed by ordinary matter, which then <b>carries</b> their property: an infused body. This proposal calls one quantum a <b>muton</b> (the 2022 Slipstream name) and the family <b>etherions</b>; in the game one crystal is one <b>petal</b>.</p>
+<ul class="tight">
+  <li><b>Pure crystals</b> hold one flavour. A crystal is a store: stretch it and it sheds mutons into what it touches (infusing it); squeeze it and it draws them back.</li>
+  <li><b>Omnicrystals</b> hold all four in balance. They are the ground state, the only form that sits still, which is why cell nuclei regrow them and why they are the Terminal's currency.</li>
+  <li><b>Infused matter</b> keeps its own nature: glass stays optical, steel bears load, wood bends, flesh lives. The etherion adds a property; the material decides how it shows (Codex v3, kept).</li>
+</ul>
+</section>
+
+<section id="laws">
+<h2>The five laws</h2>
+<p>Everything in this document, from a cooper's barrel to the Terminal's Arks, is these five laws combined. Strain, gradient, field and openness are ordinary physics. What is new is only that infused matter <b>carries</b> one of the four properties and that these ordinary handles set how much of it shows, where it goes and how long it stays.</p>
+
+<div class="law"><div class="n">I</div><div>
+  <h3>The Ledger</h3>
+  <p class="stmt">Etherions are never made or destroyed, only moved. And every strain has an equal and opposite strain in whatever holds it.</p>
+  <p>The first half is the petal economy: a hit steals, ejects or burns, and burning only returns mutons to the cell's sea. The second half is Newton's third law. A press that squeezes a jar is itself stretched; a hand that bends a rod is bent back. If the holder is infused too, it takes the mirror effect. That is where every <b>sink</b> comes from, and why "a caster who names no sink becomes one" (Codex v1, the Cohesive Picture). It is not a curse; the caster's own body is the press frame.</p>
+  <div class="eq">Σ mutons (closed system) = constant
+strain(body) = − strain(holder)        → mirror effect lands on the holder</div>
+</div></div>
+
+<div class="law"><div class="n">II</div><div>
+  <h3>Stretch and squeeze</h3>
+  <p class="stmt">Tension makes an infused body show more of its property. Compression makes it show less.</p>
+  <p>Stretched mass-infused iron is heavier. Stretched charge-infused copper goes positive. Stretched space-infused glass is roomier inside. Stretched time-infused clay runs fast. Squeeze any of them and all of it reverses. This is the 2023 table's two primary rows, unchanged, and it is the master dial of the whole system.</p>
+  <p><b>No free lunch.</b> Raising the property costs the energy that property would hold where it is: adding mass high up costs that mass's lift, adding charge at voltage costs its potential. Holding a state costs nothing (a jar in a press stays slow for free); changing the world (lifting, pushing, heating) drains the strain that pays for it.</p>
+  <div class="eq">shown(P) = P₀ + n·u·κ·ε        n = mutons held, ε = strain (+ tension, − compression)
+             clamped at saturation n·u·κ·ε_max
+cost to raise P by ΔP = energy ΔP would hold in place</div>
+</div></div>
+
+<div class="law"><div class="n">III</div><div>
+  <h3>Downhill</h3>
+  <p class="stmt">Wherever a property is uneven, things slide toward one side of it.</p>
+  <ul class="tight">
+    <li><b>Mass</b>: toward the heavier side. That is gravity.</li>
+    <li><b>Charge</b>: positive toward negative. That is voltage and current.</li>
+    <li><b>Space</b>: toward the squeezed side. Space shrunk ahead and swollen behind carries a thing forward without pushing it.</li>
+    <li><b>Time</b>: paths bend toward the slower side, as light bends into glass.</li>
+  </ul>
+  <p>Bending is the simplest way to make a gradient: one face in tension, the other in compression. So <b>every etherion machine starts as a bow</b>.</p>
+  <div class="eq">push on a target = −(gradient of P) × how much of P the target carries
+Space and Time push everything; Mass pushes matter; Charge pushes charge</div>
+</div></div>
+
+<div class="law"><div class="n">IV</div><div>
+  <h3>Lines</h3>
+  <p class="stmt">A body's state stays inside it unless a field line carries it out. An electric field aims it; a magnetic field confines it.</p>
+  <p>"The field projects the effect of the crystal" (2023 table) is the whole of aiming. Run a voltage across an infused body and its current state (heavier, roomier, faster) appears along the field lines at the far end, falling off with distance like light from a lamp. Wrap the path in a magnetic field and the effect stays in a channel and holds its strength over distance, as a wire carries current. No line, no effect at a distance.</p>
+  <div class="eq">effect at target ≈ shown(P) × field fraction reaching it
+open field: falls ~ 1/r²     magnetic channel: ~ constant, minus door losses</div>
+</div></div>
+
+<div class="law"><div class="n">V</div><div>
+  <h3>Doors</h3>
+  <p class="stmt">Acid opens, base shuts. Heat rattles, cold stills.</p>
+  <p>Each property has a door: how freely it flows between neighbours. Mass's door is diffusivity, Charge's is electrical conductivity, Space's is thermal conductivity, Time's is the inverse of viscosity (the 2023 table's acid and base rows, columns as written). Acid opens all four; base shuts all four.</p>
+  <p>Heat is noise: random strain at every frequency. A hot infusion flickers and leaks its mutons; a cold one holds them for years. So infused things are stored cold and sealed with base, and erased by annealing hot. A thermal gradient drives mutons from the hot side toward the cold side, where they stay (the 2023 thermal-gradient stub, filled in).</p>
+  <div class="eq">door(P) ∝ openness (acid ↑, base ↓)
+infusion half-life ∝ (shut doors) / (temperature noise)</div>
+</div></div>
+
+<h3>Rhythm is not a sixth law</h3>
+<p>Sound is strain that oscillates; light is a field that oscillates. Laws II and IV, run back and forth, give every sound and light effect in the canon, below. Heat is the same thing with no single frequency, which is why Law V calls it noise.</p>
+</section>
+
+<section id="calculator">
+<h2>Interaction calculator</h2>
+<p>Pick an etherion and a handle. The result is built from the laws above, the same way for every pair, so any row of the old table can be regenerated and every new row is predictable.</p>
+<div class="calc" id="calc">
+  <fieldset>
+    <legend>Etherion carried</legend>
+    <div class="chips" id="elChips"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Handle</legend>
+    <div class="chips" id="hChips"></div>
+  </fieldset>
+  <div class="out" aria-live="polite">
+    <div class="res" id="res"></div>
+    <dl>
+      <dt>Why</dt><dd id="why"></dd>
+      <dt>Mirror</dt><dd id="mirror"></dd>
+      <dt>Used for</dt><dd id="use"></dd>
+      <dt>Source</dt><dd id="src"></dd>
+    </dl>
+  </div>
+</div>
+</section>
+
+<section id="canon">
+<h2>Canon check</h2>
+<p>Every row of the original Etherion Physical Interactions table (Notion, 2023), derived from the laws. Rows that were stubs are filled in.</p>
+<div class="tbl"><table>
+<thead><tr><th>2023 row</th><th>Derived</th><th>Law</th></tr></thead>
+<tbody>
+<tr><td>Under tension</td><td>Mass up, charge positive, space bigger and scatters more, time ages faster with a lower refractive index. A faster clock seen from outside also glows bluer, so Codex v4's "frequencies rise" and the table's "ages faster" are the same fact.</td><td>II</td></tr>
+<tr><td>Under compression</td><td>The exact mirror.</td><td>II</td></tr>
+<tr><td>Sound</td><td>Oscillating strain. Mass swings with the frequency. Charge swings plus and minus and discharges as surface arcs and sonoluminescence. Space swells and shrinks, which is exactly what an acoustic monopole is, so the body re-radiates the sound. Time speeds and slows, so phosphorescence leaves in bursts: a strobe in phase.</td><td>II, rhythm</td></tr>
+<tr><td>Acid / bases</td><td>All four doors open / shut: diffusivity, conductivity, thermal conductivity, viscosity (inverse).</td><td>V</td></tr>
+<tr><td>Electric field</td><td>Projects the body's current state along its lines.</td><td>IV</td></tr>
+<tr><td>Light passes through under tension</td><td>The roomier interior enlarges the image the light carries into a volume: the projected object. Absorbed light is extra strain, so mass climbs faster than tension alone gives.</td><td>II, IV, rhythm</td></tr>
+<tr><td>Light (stub)</td><td>Oscillating field. In slowed, time-infused glass, absorbed light leaves late: phosphorescence stretched to hours or days. Etherion remembers light.</td><td>II, IV</td></tr>
+<tr><td>Positively / negatively charged (stubs)</td><td>A charge-infused body under tension or compression. Its voltage then drives current (III) and is the field that aims it (IV).</td><td>II, III</td></tr>
+<tr><td>Magnetic field (stub)</td><td>Confines any effect into a channel along the field: rails, conduits, slipstreams.</td><td>IV</td></tr>
+<tr><td>Thermal gradient (stub)</td><td>Mutons drift to the cold side and stay there; hot-side infusions flicker.</td><td>V</td></tr>
+<tr><td>Gravitational field / temporal gradient (stubs)</td><td>Ordinary gravity is a mass gradient that carries a slow-time gradient with it, as in relativity. Infused mass pools on the low side. Etherion craft can make either gradient alone, which settles the Cohesive Picture's question of whether the two rows were one.</td><td>III</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="primitive">
+<h2>Primitive engineering</h2>
+<p>Primitive technology is fully explained. Every device here is ordinary mechanics (springs, presses, hoops, levers, bowstrings, glazes) with infused parts in the right places. A master engineer designs the <b>load path</b> first, because the Ledger puts a mirror effect on every part that holds strain.</p>
+<div class="devices">
+  <div class="dev"><h4>The strain hammer</h4><div class="tags">Mass · stretch · Ledger</div>
+    <p>A forge hammer whose head is mass-infused iron in a spring-steel yoke. As the hammer falls the smith's treadle stretches the yoke; the head lands at eight times its weight, then relaxes for the light lift back.</p>
+    <p class="budget"><b>Budget:</b> the extra blow is exactly the treadle's work plus the drop; making the head heavy at the top costs that weight's lift. The hammer moves effort in time; it creates none. The yoke is plain steel so it takes no mirror.</p></div>
+  <div class="dev"><h4>Press-cellar and quick-cask</h4><div class="tags">Time · stretch · Ledger · doors</div>
+    <p>A screw press squeezes jars of time-infused terracotta: the food inside ages at a tenth of the pace. The press's frame is a ring of time-infused oak staves, and since the frame is stretched by the squeeze, the wine stored in it ages ten times faster. One crank, two products.</p>
+    <p class="budget"><b>Budget:</b> holding the press is free. Glaze with base and keep the cellar cold, or the infusion leaks and must be topped up from a time crystal each season.</p></div>
+  <div class="dev"><h4>The roomy chest</h4><div class="tags">Space · stretch · doors · heat</div>
+    <p>Space-infused cedar staves held in tension by iron hoops. The inside is three times the outside. Contents keep their weight; only room is added. Hoops go on before infusing, because hot-shrinking a hoop onto infused wood shakes the infusion loose.</p>
+    <p class="budget"><b>Budget:</b> a cracked hoop drops the tension and the interior shrinks to its outside size, crushing what is inside. Good coopers fit three hoops where one would do.</p></div>
+  <div class="dev"><h4>The skip bow</h4><div class="tags">Space · bend · downhill</div>
+    <p>A recurve of space-infused ash. Drawing it stretches the back (room swells behind the archer) and squeezes the belly (room shrinks ahead), and the archer slides forward without pushing the ground. Loosed, it stops. Couriers skip ravines with it.</p>
+    <p class="budget"><b>Budget:</b> distance comes out of the draw: the slide drains the bow's strain and ends when it is spent. This is the ancestor of every vessel drive.</p></div>
+  <div class="dev"><h4>Tensegrity airship</h4><div class="tags">Mass · squeeze · Ledger</div>
+    <p>A keel of mass-infused spruce struts, all held in compression by plain steel cables. Squeezed, the struts lose most of their weight and the hull floats; trimming one cable bends a section and tilts the ship.</p>
+    <p class="budget"><b>Budget:</b> lift is the air displaced minus what the squeezed struts still weigh. The cables must stay uninfused or they would gain the weight the struts lose.</p></div>
+  <div class="dev"><h4>Weight lamp</h4><div class="tags">Mass · lines</div>
+    <p>A mass-infused lead bob in a stretching cage, with a crank-charged pile across it. Its extra weight projects along the field as a beam: whatever stands in it grows heavy and is pinned. A lodestone collar narrows the beam and carries it farther.</p>
+    <p class="budget"><b>Budget:</b> the pull at the target is the bob's extra mass times the field fraction that reaches it, and the lamp is pulled back just as hard. Bolt it down.</p></div>
+  <div class="dev"><h4>Tension pile</h4><div class="tags">Charge · stretch · Ledger</div>
+    <p>Forty bowstrings of charge-infused copper on one windlass. Cranking stretches them positive. The windlass frame squeezes a second bank of strings negative, so one crank charges both terminals of a battery.</p>
+    <p class="budget"><b>Budget:</b> the charge stored is the crank's work; release the windlass and it comes back as current.</p></div>
+  <div class="dev"><h4>Hum pump</h4><div class="tags">Space · rhythm</div>
+    <p>A space-infused bladder in a pipe, driven by a reed tuned to its resonance. Each swell pushes water, each shrink draws it in, with check valves either side. A pump with no moving parts, worked by a singer or the wind.</p>
+    <p class="budget"><b>Budget:</b> the water moved is the sound energy put in, best at resonance. Cantors are hydraulic engineers.</p></div>
+  <div class="dev"><h4>Memory lantern</h4><div class="tags">Time · rhythm · squeeze</div>
+    <p>A pane of time-infused glass in a compression clamp. Light that falls on it comes out days later. Loosen the clamp to replay a room as it was. Every lantern is also a recorder.</p>
+    <p class="budget"><b>Budget:</b> playback is the light stored, minus leakage. Heat blurs the recording; cold keeps it sharp.</p></div>
+  <div class="dev"><h4>Heat rod</h4><div class="tags">Space · doors · lines</div>
+    <p>A space-infused copper rod, washed in acid and threaded through lodestones. Space's door is thermal conductivity, so the open rod pipes a forge's heat across a workshop with nothing lost to the sides. Base-sealed, the same rod is an insulator.</p>
+    <p class="budget"><b>Budget:</b> moves heat, makes none. The acid wash wears off and is renewed.</p></div>
+</div>
+
+<h3>Magicians</h3>
+<p>What looks like a magician is a primitive engineer whose tools are in their body: infused tissue, muscle for strain, nerves for fields, body chemistry for doors. They are named by element and craft: a <b>Space Cantor</b> pumps with her voice, a <b>Mass Tensioner</b> strikes like a strain hammer, a <b>Charge Linesmith</b> aims fields, a <b>Time Alchemist</b> keeps and spoils. Their famous debts (bruising, drift, tremor, ageing out of step) are the Ledger: an untrained body is the press frame. Training is learning to put the mirror into a carried sink stone instead.</p>
+</section>
+
+<section id="biology">
+<h2>Biology</h2>
+<p>Living things use the same five laws with a precision and parallelism no engineer can trace. We do not explain how a kaiju does what it does. We do say what it cannot do, so that a creature's powers are surprising but never arbitrary.</p>
+<div class="tier">
+  <div><b>Load</b>An organism shows no more of an element than its heart crystal and tissue can hold at saturation. Bigger effects need a bigger heart.</div>
+  <div><b>Power</b>Every strain is paid for by metabolism: muscle, growth pressure, osmosis. A creature's output is bounded by what it eats, matter and etherions both.</div>
+  <div><b>Reach</b>Effects at a distance need a field: an electric organ, a laid channel. Range falls with distance unless the creature builds conduits.</div>
+</div>
+<div class="tier">
+  <div><b>Hold</b>Membranes and body chemistry set the doors; body heat is noise. Warm-blooded life cycles infusions fast; cold, slow life holds them for centuries.</div>
+  <div><b>Return</b>At death the tissue relaxes and the mutons fall back into the heart, which hardens into the crystal a vessel collects (game canon).</div>
+  <div><b>Sum of laws</b>Any power can be written, in principle, as a sum of the five laws. If it cannot, it is not allowed.</div>
+</div>
+<h3>The galactic superorganism</h3>
+<p>The HyperSea is the largest living thing under these laws, and its metabolism is the Ledger at galactic scale. A cell's nucleus recombines loose mutons into omnicrystal, the balanced ground state. Its flora split that store into single elements and spend them; flora are mass pumps that condense substance into new prisms. Its fauna carry elemental hearts and move the elements around. Death, and a danger prism's burn, return mutons to the cell's sea, and the nucleus gathers them again. Nothing leaves the cycle; it only changes hands, which is exactly what a match feels like.</p>
+</section>
+
+<section id="terminal">
+<h2>Terminal technology</h2>
+<p>The Terminal's machines are engineering perfected: lossless channels, infusions held at saturation near absolute zero, strain controlled atom by atom. We do not explain their insides. They are bound by the same laws as a cooper's barrel.</p>
+<ul class="tight">
+  <li><b>It cannot make etherions.</b> Its power is bounded by supply, so it farms. Seedships concentrate elemental crystals into omnicrystals, doing industrially what a cell nucleus does, and omni is its currency (Environmental Features).</li>
+  <li><b>Every Terminal device hangs on a line.</b> It is fed through a field path from a Terminal source. Cut the line and it stops. That is the canon rule that Terminal tech works only "on mission" (Environmental Features): a mission is where the Terminal's lines reach. Ancient artifacts carry their own source crystal, so they work anywhere. Hacked tech is tech re-pathed to another source.</li>
+  <li><b>Physics limits and policy limits are different.</b> Extreme anti-ageing (squeezing living tissue's time) is physically easy; the Terminal forbids it. Write forbidden tech as forbidden, not impossible.</li>
+  <li><b>It does not cause expansion; it rides it.</b> Expansion is natural (see The HyperSea). The Terminal's part is keeping a crew's expanded body connected: vessels stay coherent and invulnerable only while their lines run back to their Ark, which is why they must stay in range (Onboarding).</li>
+</ul>
+</section>
+
+<section id="limits">
+<h2>What nothing can do</h2>
+<p>These hold for a hedge-witch, a kaiju and the Terminal alike.</p>
+<ol class="no">
+  <li>Make or destroy a muton.</li>
+  <li>Act at a distance with no field line to carry the effect.</li>
+  <li>Strain one thing without straining whatever holds it.</li>
+  <li>Change the world (move, lift, heat) without paying the energy from somewhere.</li>
+  <li>Run time backward. Time-infused matter can run fast, slow or nearly stop; its direction never changes. The past can be watched in stored or delayed light, never revisited.</li>
+  <li>Hold an infusion past its doors and temperature. Everything leaks; only cold and base slow it.</li>
+</ol>
+</section>
+
+<section id="hypersea">
+<h2>The HyperSea</h2>
+<p>Consistent with the <a href="https://claude.ai/artifact/8bvB2BA3AoUWmkt89wwGB2">HyperSea Fact Sheet</a>:</p>
+<ul class="tight">
+  <li><b>Expansion is natural, and it follows the well</b> (Garrett, 1 November 2026). Life on Tumult infuses itself and its vessels with etherions as a matter of course. A gravity well squeezes everything in it, so an infused body is held small the way a press holds a spring (Law II). Climbing out of the well releases the squeeze and the body expands, crew and ship together, until it is a gaseous crystal spread over light years. Approaching the next well squeezes it back down. Nothing about the hydrogen changes.</li>
+  <li><b>The crystal holds together along its lines.</b> Its particles stay connected across vast distances by etherion field lines (Law IV), so the body keeps its shape and function at any size. Every length in the traveller scales together, so they never feel themselves grow: they read it as the universe shrinking, a squeezed sponge that springs back open at the destination. That shared scaling of all lengths is what the game's warping effect depicts.</li>
+  <li><b>The scale this gives.</b> A cell is 20 ly and 2,400 units across, so an expanded pilot's metre is 527 AU and the linear factor is about 7.9 × 10¹³ (Fact Sheet). Time is not expanded: a minute is still a minute.</li>
+  <li><b>The liquid is a perception.</b> At an expanded traveller's speeds they sweep through so much hydrogen per second that it reads as moving through a liquid. The hydrogen itself is untouched; the "liquid" is how much of it they cross, not a change in what it is. This settles the Fact Sheet's open choice.</li>
+  <li><b>Light crawls, so pilots perceive by etherion.</b> Light moves 3.8 micrometres a second in the expanded frame. Pilots sense by Charge lines instead, which is why star systems are invisible without etherion technology (Hypersea Design Document).</li>
+  <li><b>Slipstreams are natural channels.</b> Etherion rivers are magnetically confined, acid-open lanes of one element (Law IV and V); a vessel slips fastest along a lane of its own element. This keeps the 2022 Slipstream idea: burn your battery to slip a colour.</li>
+</ul>
+</section>
+
+<section id="game">
+<h2>In the game</h2>
+<div class="tbl"><table>
+<thead><tr><th>Game rule</th><th>Lore reading</th></tr></thead>
+<tbody>
+<tr><td>Mass raises volume production</td><td>Prisms are condensed substance; more mass, more prism laid per second.</td></tr>
+<tr><td>Charge raises debuff strength</td><td>Charge is grip. Your hits move a rival's mutons in proportion to it.</td></tr>
+<tr><td>Space raises range</td><td>More room, longer reach.</td></tr>
+<tr><td>Time raises maneuverability</td><td>A faster clock gives more turning per outside second.</td></tr>
+<tr><td>Omni unleashes the ultimate</td><td>A balanced reserve that can be spent in all four at once.</td></tr>
+<tr><td>Steal, eject, burn; one petal per crystal</td><td>The Ledger. Contact moves mutons along the touch; ranged hits knock them loose as crystals; a danger prism returns them to the cell's sea.</td></tr>
+<tr><td>Silence after a scored hit</td><td>The hit spends the victim's grip: with no charge coupling, their abilities cannot move anyone else's elements for a while.</td></tr>
+<tr><td>Crystal shape signatures</td><td>Mass pulls inward (downhill to mass), Charge bursts outward (discharge), Space breathes (swell and shrink), Time streaks (rate along a direction). The art direction already follows the laws.</td></tr>
+<tr><td>A mode never changes the vessel</td><td>The laws are the same everywhere; a mode changes the terrain (gradients, channels, doors), never the vessel.</td></tr>
+</tbody></table></div>
+<p>Tumult's tabletop basis (Notion, June 2026) already treats the four as surfaces: Mass acts on bodies, Charge on energy and connections, Space on position, Time on the track. That is these meanings, applied to cards.</p>
+</section>
+
+<section id="evolution">
+<h2>How we got here</h2>
+<p>Read in order, the Notion record keeps asking for the same thing: a small core that combines into a huge space, rigorous enough to predict.</p>
+<div class="tl">
+  <div class="row"><div class="when">2022 · Slipstream</div><div><b>Mutons in a battery.</b> Coloured mutons are burned to propel, act, power matching upgrades, or slip along a lane of one colour. <span class="kept">Kept: etherions as a spendable, conserved, colour-matched fuel; slipping along a lane.</span></div></div>
+  <div class="row"><div class="when">2023 · the table</div><div><b>Etherion Physical Interactions.</b> Four columns (Mass, Charge, Space, Time), fourteen stimulus rows, primary to tertiary. Tension and compression, sound, acid and base, light under tension and the electric field's projection were written; the rest were stubs. <span class="kept">Kept verbatim: every written cell is canon here.</span></div></div>
+  <div class="row"><div class="when">Apr 2026 · Codex v1</div><div><b>Six dipoles and an engineering ladder.</b> Added conservation, sinks, debts, schools and orders of devices. <span class="lost">Dropped: two abstract axes (entropic, molar) that pulled away from the four elements.</span></div></div>
+  <div class="row"><div class="when">Apr 2026 · Codex v2–v4</div><div><b>Crystals amplify; a 7 × 4 matrix.</b> Energised ordinary matter, a worked "bigger on the inside" lens. <span class="lost">Dropped: 28 cells each invented on its own (inertial memory, temporal drilling, microstate shift), a missing second mode for Time, heat that locks, and three different explanations of acid.</span></div></div>
+  <div class="row"><div class="when">Jun 2026 · Tumult basis</div><div><b>Surfaces, not power levels; no keys.</b> Ten verbs and eight states that combine; nothing exists only to counter one thing. <span class="kept">Kept as the design test for this page: a handle works on every element.</span></div></div>
+  <div class="row"><div class="when">Jul 2026 · Cohesive Picture</div><div><b>Verbs, adverbs and compound sentences.</b> Primary as verbs, secondary as modifiers, the electric field as universal aim. <span class="kept">Kept: aim as the field's only job; open questions answered below.</span></div></div>
+</div>
+</section>
+
+<section id="changes">
+<h2>What changed</h2>
+<div class="tbl"><table>
+<thead><tr><th>Earlier draft said</th><th>Now</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Six dipoles (v1)</td><td>Four etherions, six handles</td><td>The entropic axis is Doors; the molar axis is just how many mutons a body holds.</td></tr>
+<tr><td>A 7 × 4 matrix of written cells (v3, v4)</td><td>Five laws; the matrix is computed</td><td>Same canon, nothing to memorise, every new pair predictable.</td></tr>
+<tr><td>Each crystal amplifies its own two modes; Time has one (v3, v4)</td><td>Every handle works on every etherion</td><td>No 2-2-2-1 hole to fill.</td></tr>
+<tr><td>Heat locks, cold unlocks (v4)</td><td>Heat rattles, cold stills</td><td>Matches the forge and the freezer, and the canon thermal-gradient drift.</td></tr>
+<tr><td>Acid is E+M+ (v1), chemical heat (v3), charge-mediated (v4)</td><td>Acid opens all four doors</td><td>One reason, the 2023 columns as written (v4 had swapped Space and Time).</td></tr>
+<tr><td>Inertial memory, charge echo, temporal drilling, microstate shift, sympathetic pull at any range (v4)</td><td>Removed</td><td>Each acted with no field line or ran time backward. They can return only as named exceptions.</td></tr>
+<tr><td>"If you name no sink, you become one" (v1, Cohesive)</td><td>Kept, now derived</td><td>Newton's third law: the holder of a strain takes the mirror.</td></tr>
+<tr><td>Gravity and temporal gradient may be one row (Cohesive)</td><td>Ordinary gravity carries both; etherion craft can split them</td><td>Agrees with relativity and leaves a tool to engineers.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="open">
+<h2>Open questions</h2>
+<div class="ask">
+<p><b>Three calls for Garrett.</b></p>
+<ol>
+  <li><b>Probability and luck.</b> Codex v4's "microstate shift" was its most magical cell and is cut here. Leave it out, or allow it as the one named exception for kaiju and the Terminal?</li>
+  <li><b>Names.</b> Muton for one quantum, etherion for the family, petal for one game crystal. Keep, or fold muton back into etherion?</li>
+  <li><b>Numbers.</b> To make the calculator quantitative, pick one exchange rate per element, for example "a saturated infusion doubles its property at 10% strain". The laws do not change with the number.</li>
+</ol>
+</div>
+<footer>Sources: Notion Lore (Etherion Physical Interactions, Etherion Codex v1 to v4, The Etherion Magic System, Environmental Features, Timelines, Main Story Track, Notable proper nouns), Initial Onboarding, Elemental Shape Signatures, Tumult Mechanic Basis, the 2022 SlipStream Spec; repo <code>Docs/ELEMENTAL_ECONOMY.md</code>, <code>Docs/CODEX.md</code>; the HyperSea Fact Sheet. Plain spec for other threads: <code>/mnt/project-files/lore/etherion-interactions.md</code>.</footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  const E = {
+    mass:{name:"Mass",glyph:"g-mass",more:"heavier",less:"lighter",prop:"weight",
+      grad:"things are pulled toward the heavier side, a gravity you can build",
+      proj:"whatever stands in the field line grows heavier and is pinned",
+      chan:"a gravity rail that holds its pull over distance",
+      door:"diffusivity (how easily substance spreads)",
+      hot:"its weight flickers and the infusion leaks away",
+      cold:"its weight holds steady for years",
+      sound:"its weight swings with the frequency",
+      light:"its weight depends on the colour: high frequencies weigh more",
+      uses:{stretch:"the strain hammer; heavy anchors", squeeze:"the tensegrity airship", bend:"tilting airship sections; ground anchors", efield:"the weight lamp", bfield:"gravity rails for freight", acid:"mixing and casting infused metals", base:"sealing anchor weights", hot:"erasing a weight infusion by annealing", cold:"long storage of weighted parts", sound:"weighing by resonance; tuned counterweights", light:"colour-sorted weighing"}},
+    charge:{name:"Charge",glyph:"g-charge",more:"more positive",less:"more negative",prop:"charge",
+      grad:"current flows from the positive side to the negative",
+      proj:"a voltage appears at the target, and with it a grip on what is there",
+      chan:"a wire with no wire: current confined to a channel",
+      door:"electrical conductivity",
+      hot:"its charge leaks and sparks",
+      cold:"it holds its charge for years",
+      sound:"its charge swings plus and minus, arcing across the surface with sonoluminescence",
+      light:"it polarises with the light",
+      uses:{stretch:"the tension pile battery", squeeze:"the pile's negative bank", bend:"a bent-rod cell for small lamps", efield:"signal beacons; aiming every other effect", bfield:"power lines without metal", acid:"opening a cell to discharge it fast", base:"sealing a battery for storage", hot:"discharging in a burst", cold:"long-life cells", sound:"sonic sparkers", light:"polarised signalling"}},
+    space:{name:"Space",glyph:"g-space",more:"roomier: bigger inside, scattering light more",less:"tighter: smaller inside, clearer",prop:"room",
+      grad:"things slide toward the squeezed side without being pushed",
+      proj:"the target volume grows (or shrinks) by the room the body holds",
+      chan:"a corridor where the room effect keeps its strength",
+      door:"thermal conductivity (how easily heat crosses)",
+      hot:"its edges shimmer and the extra room drains away",
+      cold:"its extra room holds",
+      sound:"it swells and shrinks, pumping its surroundings and re-radiating the sound as a new source",
+      light:"the light's image is enlarged into a volume: a hologram with room",
+      uses:{stretch:"the roomy chest", squeeze:"dense packing; clear lenses", bend:"the skip bow, the first drive", efield:"bigger-on-the-inside rooms through a lens", bfield:"slipstreams and room corridors", acid:"the heat rod", base:"insulation", hot:"collapsing a room safely", cold:"keeping a room open", sound:"the hum pump", light:"holograms"}},
+    time:{name:"Time",glyph:"g-time",more:"faster: it ages faster, its refractive index drops and it glows bluer",less:"slower: it ages slowly, bends light more and glows redder",prop:"pace",
+      grad:"paths bend toward the slower side, the way light bends into glass",
+      proj:"a fast or slow zone opens at the target",
+      chan:"a lane where the time zone keeps its strength",
+      door:"fluidity (the inverse of viscosity)",
+      hot:"its pace flickers and the infusion leaks",
+      cold:"its pace holds",
+      sound:"it speeds and slows, so its glow leaves in bursts: a strobe in phase",
+      light:"absorbed light leaves late: etherion remembers light",
+      uses:{stretch:"the quick-cask", squeeze:"the press-cellar", bend:"time lenses that steer light", efield:"haste and slow zones", bfield:"timed conduits", acid:"thinning a fluid's drag", base:"thickening a fluid; brakes", hot:"spoiling a time infusion", cold:"preservation", sound:"strobes and clocks", light:"the memory lantern"}}
+  };
+  const H = [
+    {id:"stretch",label:"Tension",law:"II",src:"2023 table, canon",canon:true,
+      res:e=>`Stretched, it turns ${E[e].more}.`,
+      why:e=>`Law II: tension makes an infused body show more of its ${E[e].prop}. It costs the energy that extra ${E[e].prop} would hold where it is; holding it costs nothing.`,
+      mir:e=>`Whatever holds it is squeezed. If that holder is ${E[e].name.toLowerCase()}-infused too, it turns ${E[e].less.split(':')[0]} by the same amount.`},
+    {id:"squeeze",label:"Compression",law:"II",src:"2023 table, canon",canon:true,
+      res:e=>`Squeezed, it turns ${E[e].less}.`,
+      why:e=>`Law II, the mirror of tension. The squeeze stores work like a spring and gives it back on release.`,
+      mir:e=>`Whatever squeezes it is stretched. An infused press frame turns ${E[e].more.split(':')[0]}.`},
+    {id:"bend",label:"Bending",law:"III",src:"derived",canon:false,
+      res:e=>`Bent, one face is stretched and one squeezed, so ${E[e].grad}.`,
+      why:e=>`Law III: an uneven ${E[e].prop} pushes things toward one side. Bending is the simplest way to make it uneven. Pushing anything drains the bend's strain.`,
+      mir:e=>`The hands or frame that bend it are bent back the other way.`},
+    {id:"efield",label:"Electric field",law:"IV",src:"2023 table, canon (projection)",canon:true,
+      res:e=>`Its state leaves along the field lines: ${E[e].proj}.`,
+      why:e=>`Law IV: an electric field carries a body's current state out to where its lines end, falling off with distance. Reverse the field and the beam reverses.`,
+      mir:e=>`The source is pushed back as hard as the target is pushed. Anchor it.`},
+    {id:"bfield",label:"Magnetic field",law:"IV",src:"derived (fills the 2023 stub)",canon:false,
+      res:e=>`The effect is confined to the field's direction: ${E[e].chan}.`,
+      why:e=>`Law IV: a magnetic field confines where an electric field aims, so strength holds along the channel instead of spreading.`,
+      mir:e=>`The magnet's frame carries the channel's pull; nothing is gained, only kept from spreading.`},
+    {id:"acid",label:"Acid",law:"V",src:"2023 table, canon",canon:true,
+      res:e=>`Its door opens: ${E[e].door} rises.`,
+      why:e=>`Law V: acid opens all four doors at once. The property itself is unchanged; it moves more freely, and the infusion leaks faster.`,
+      mir:e=>`None. Doors change flow, not amount.`},
+    {id:"base",label:"Base",law:"V",src:"2023 table, canon",canon:true,
+      res:e=>`Its door shuts: ${E[e].door} falls.`,
+      why:e=>`Law V: base shuts all four doors. The infusion holds longer.`,
+      mir:e=>`None. Doors change flow, not amount.`},
+    {id:"hot",label:"Heat",law:"V",src:"derived (fills the 2023 thermal stub)",canon:false,
+      res:e=>`Hot, ${E[e].hot}.`,
+      why:e=>`Law V: heat is noise, random strain at every frequency. It shakes mutons loose. Across a thermal gradient they drift to the cold side.`,
+      mir:e=>`The mutons shaken loose land in the coldest thing nearby.`},
+    {id:"cold",label:"Cold",law:"V",src:"derived",canon:false,
+      res:e=>`Cold, ${E[e].cold}.`,
+      why:e=>`Law V: cold stills the noise, so the infusion stays put. Store cold, seal with base.`,
+      mir:e=>`None.`},
+    {id:"sound",label:"Sound",law:"II",src:"2023 table, canon",canon:true,
+      res:e=>`In sound, ${E[e].sound}.`,
+      why:e=>`Sound is strain that oscillates, so Law II runs back and forth at the sound's frequency.`,
+      mir:e=>`The source shakes in the opposite phase.`},
+    {id:"light",label:"Light",law:"IV",src:"2023 table (light rows)",canon:true,
+      res:e=>`In light, ${E[e].light}.`,
+      why:e=>`Light is a field that oscillates, so Law IV runs back and forth; absorbed light is also a little extra strain (Law II).`,
+      mir:e=>`The light is used up in proportion.`}
+  ];
+  const elBox=document.getElementById('elChips'), hBox=document.getElementById('hChips');
+  Object.keys(E).forEach((k,i)=>{
+    elBox.insertAdjacentHTML('beforeend',`<label><input type="radio" name="el" id="el-${k}" value="${k}" ${i===2?'checked':''}><span><svg aria-hidden="true"><use href="#${E[k].glyph}" class="glyph"/></svg>${E[k].name}</span></label>`);
+  });
+  H.forEach((h,i)=>{
+    hBox.insertAdjacentHTML('beforeend',`<label><input type="radio" name="h" id="h-${h.id}" value="${h.id}" ${i===2?'checked':''}><span>${h.label}</span></label>`);
+  });
+  function render(){
+    const e=document.querySelector('input[name=el]:checked').value;
+    const h=H.find(x=>x.id===document.querySelector('input[name=h]:checked').value);
+    document.getElementById('res').textContent=h.res(e);
+    document.getElementById('why').textContent=h.why(e);
+    document.getElementById('mirror').textContent=h.mir(e);
+    document.getElementById('use').textContent=E[e].uses[h.id];
+    const src=document.getElementById('src');
+    src.innerHTML=`Law ${h.law} · ${h.src} ${h.canon?'<span class="canon">canon</span>':''}`;
+  }
+  document.getElementById('calc').addEventListener('change',render);
+  render();
+})();
+</script>

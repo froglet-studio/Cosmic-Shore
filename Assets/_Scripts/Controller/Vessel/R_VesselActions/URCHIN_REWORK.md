@@ -43,6 +43,9 @@ instead of behind. Prism size and spacing are the track's (no new numbers).
 
 ## 3. Riding a trail: stick and camera (confirmed by Garrett 2026-12-11)
 
+> **Superseded as the default 2026-12-13** (section 8): after four rounds of the Urchin Controls Lab, Garrett chose rails
+> flown the same as flying. The arc below is still built and is `GunVesselTransformer.railControl = Arc`.
+
 - **Stick left/right rolls you around the rail** (around the trail's z axis). The hull orbits the ribbon; the rail
   stays under you.
 - **Stick up/down points you along a 180-degree arc**: full up looks along the trail one way, full down the other way,
@@ -154,3 +157,60 @@ of `Docs/UNITY_VERIFICATION_CHECKLIST.md`). Where the build chose something the 
 - **Turncoat** needed a new impact row, `ProjectileCrystalEffectSO` (a round touching an omni crystal). Collection
   stays a vessel's; a hold ends when the crystal is collected.
 - Reinforced Wake (Mass 5 shields) and Long Haul (Space 5) are retired; `FLEET_MAPS.md` has the new table.
+
+## 8. Three rides, tuned separately (2026-12-13, branch claude/urchin-ride-feel)
+
+Garrett, after round 3 and 4 of the Urchin Controls Lab (`Docs/Studios/UrchinControlsLab.html`, write-up
+`Docs/Studios/URCHIN_CONTROLS_LAB.md`, both on `claude/urchin-controls-lab`): "1d, 2d and 3d prismscapes should each
+control separately ... rails are fast, surfaces are fun, and volumes are closer to flying but with a feeling like the
+quasicrystal or other network is helping guide you subtly." Then: "take this into the game and feel it there."
+`GunVesselTransformer`'s **Prismscape rides** header holds every switch; each defaults to the lab's pick and each can
+be set back:
+
+| Dimension | Switch (default) | The ride | Back to the shipped ride |
+|---|---|---|---|
+| 1D rail | `railControl` SameAsFlying | Stick pitches and yaws as in flight. `railCurveCarry` 1 turns the hull with the rail's bends; `railCarveRate` 120 deg/s rolls you round the rail when you steer 0-45 degrees across it (peak 22.5); `railCornerRound` 1 rounds the ride height so the edge has no bump. | `Arc`, `railCornerRound` 0 |
+| 2D surface | `surfaceRide` HalfPipe | `PrismscapeHalfPipe`: a blended floor over the scape's prisms, down = the floor you landed on, pump on level ground, air over crests, 180 u/s own / 20 rival. | `Marble` |
+| 3D volume | `volumeRide` GuidedFlight | `PrismscapeCurrent`: keep flying; struts, plates and blob bonds within 30 degrees of the course turn you onto them (70 deg/s at full guidance, less while you steer) and lift your speed toward 112 u/s own / 20 rival. Not an attach: `IsRiding` stays false. | `Marble` |
+| Flora routing | `routeByPlant` on | `PrismscapeScape.RideDimensionOf`: a plant rides as the majority of its prisms near the contact. | off |
+
+The formulas are in `PrismscapeRideMath` (tests: `PrismscapeRideMathTests`). In the game, touching a prism pays the
+payoff (steal, grow, restore), so a flora prism you touched is yours: guided flight through flora runs at the own speed,
+where the lab (which never stole) showed 47 u/s. Hand tests: "Urchin rides" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+**Roll alignment (2026-12-14).** Garrett: "one thumb flying does not give control over the roll axis ... on a prism
+scape it has be influenced by the prism-scape such that the up vector is as orthogonal as it can get, by rotating around
+the urchin's forward vector, to the attached prism's forward vector ... for 2-d prismscapes we will want this vector to
+be parallel to the z vector of the prism. for 3d prism-scapes we can go use the same logic as 1D." The stick stays the
+flight stick on every dimension; the scape supplies the roll, always about the hull's own forward, so the aim never moves:
+
+| Dimension | Up is turned toward | Rate (field) |
+|---|---|---|
+| 1D rail | square to the rail's smoothed axis (trail prisms lie with +Z along the trail) | `railRollAlignRate` 6/s, full once the nose is `railRollAlignFullAt` 20 degrees off the rail |
+| 2D surface | the floor normal, the blended prism +Z (`PrismscapeHalfPipe` builds its attitude as `LookRotation(nose, floor normal)`, so this held already) | the half-pipe's `floorSmoothing` |
+| 3D volume | square to the line the network guides along, scaled by guidance | `guidedFlight.rollAlignRate` 4/s, `rollAlignFullAt` 20 |
+
+Looking straight along the line there is no roll to make, so none is made. Pitch the nose straight off a rail and the
+two square rolls tie; the hull rolls the way it last rolled, so holding the pitch walks you on round the rail (the ride
+height follows the up, `RideSurfaceOffset`). Math: `PrismscapeRideMath.RollToClearRadians`.
+
+## 9. The path light (2026-12-14, branch claude/urchin-path-light)
+
+Garrett: "predict a path along the faces of the prisms further ahead in a 1-d prismscape. and light up those prisms ...
+you could do this for all 3 dimensions of prismscape", then "light up to 100 or untill moving off an edge" and "some
+trajectories should calculate as helical on a 1D prismscape and show a fun contours on a 2d prismscape." Tried first
+in the Urchin Controls Lab (round 5), then built in the game:
+
+| Prismscape | The ghost runs | It stops |
+|---|---|---|
+| **1D rail** (same as flying) | `TrailFollower.StepGhost` (the ride's speed chase and projection, no payoff), the stick's flight turn, the facing hysteresis, `RailAssistStep` (curve carry, roll alignment, carve) and `RideSurfaceOffsetFor` | 100 prisms, or off the end of an open ribbon |
+| **2D half-pipe** | `PrismscapeHalfPipe.Step` on a copy (`CopyFrom`) | 100 prisms rolled onto, or over the rim |
+| **3D guided flight** | `PrismscapeCurrent.Step` on a copy, flight's turn and roll, at today's speed | 100 prisms' spacing, or out of the volume's reach |
+
+A held stick carves and rolls the rail ghost round the rail, so the lit faces wind round it as a helix; the half-pipe's
+swing draws a contour. The ghost steps at `pathLightStep` (1/30 s) for at most `pathLightMaxSeconds` (4 s). The real ride
+and the ghost share `RailAssistStep` and `RideSurfaceOffsetFor`, refactored out of `RailAssist` and `RideSurfaceOffset`
+with no change to what they compute. Only the local human pilot's path is lit; the light fades in and out
+(`pathLightEase`). Knobs on `GunVesselTransformer`, Path light header; `pathLight` off turns it off. The shader side is
+its own channel, not a LIT slot (`Docs/LIT.md`, "Path light").
+

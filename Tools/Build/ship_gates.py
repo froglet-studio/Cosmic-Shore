@@ -99,7 +99,10 @@ STATIC = [
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'
 GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/author_lifeform_heart_sizes.py',
                    'Tools/Build/pilot_art/author.py',   # the pilot portraits: re-finish every source, compare to disk
-                   'Tools/Build/author_untested_lifeforms_cell.py']   # the Cell Selector's untested-lifeforms world
+                   'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
+                   # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
+                   # a fauna species gains configs and the table was not regenerated: run the script (no --check).
+                   'Tools/Build/author_shapeshifter_cell.py']
 
 
 def generators(root=ROOT):

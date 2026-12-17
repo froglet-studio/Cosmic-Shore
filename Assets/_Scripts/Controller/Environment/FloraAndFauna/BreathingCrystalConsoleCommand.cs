@@ -8,6 +8,7 @@
 //   breathe              how many crystals, how far along, and whether the frame budget is holding
 //   breathe on | off     breathe, or hold every grown crystal still, for this session
 //   breathe auto         back to the config asset's switch and pace
+//   breathe bud          every grown crystal tries to bud once, now (it otherwise buds every few loops)
 //   breathe pace 2       timeline seconds per second (0.05 to 8); 1 is the baked pace
 //   breathe weight 0.5   gameplay's dial (BreathingCrystals.RuntimeWeight), 0 to 1, on the pace
 //
@@ -22,7 +23,7 @@ namespace CosmicShore.Gameplay
     {
         public const string CommandName = "breathe";
 
-        const string Usage = "breathe | breathe on | off | auto | pace <0.05..8> | weight <0..1>";
+        const string Usage = "breathe | breathe on | off | auto | pace <0.05..8> | weight <0..1> | bud";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register() => DiagnosticsHUD.RegisterCommand(CommandName, Handle);
@@ -49,6 +50,13 @@ namespace CosmicShore.Gameplay
                     if (!TryNumber(args, out float pace)) return $"breathe: pace needs a number - try: {Usage}";
                     BreathingCrystals.PaceOverride = Mathf.Clamp(pace, 0.05f, 8f);
                     break;
+                case "bud":
+                {
+                    int born = BreathingCrystals.BudAll();
+                    return born > 0
+                        ? $"breathe: {born} crystal(s) budded."
+                        : "breathe: nothing budded - a crystal buds only once grown, under its species' cap, with room beside it.";
+                }
                 case "weight":
                     if (!TryNumber(args, out float weight)) return $"breathe: weight needs a number 0..1 - try: {Usage}";
                     BreathingCrystals.RuntimeWeight = Mathf.Clamp01(weight);

@@ -1,0 +1,90 @@
+# Amoebius's download: every change to the launcher on bleeding-edge rebuilds Amoebius.exe (one self-contained file,
+# as Port/build-launcher.bat makes it) and replaces the "amoebius-latest" pre-release, so its link never changes:
+# https://github.com/froglet-studio/Cosmic-Shore/releases/download/amoebius-latest/Amoebius.exe
+#
+# The Froglet Hub's Setup tab installs Amoebius from here (froglet-tools hub/src-tauri/src/setup.rs; it checks the
+# SHA-256 GitHub lists for the file). Until the first release exists it falls back to Port/dist/Amoebius-Windows.zip.
+# Amoebius updates itself from source once it runs (LauncherUpdater), so this is only ever the first copy.
+# A pull request builds it too (the artifact, no release), so a broken launcher build shows before it merges.
+name: Amoebius release
+
+on:
+  push:
+    branches: [bleeding-edge]
+    paths:
+      - Port/src/CosmicShore.Launcher/**
+      - Port/src/Shared/**
+      - Port/Directory.Build.props
+      - .github/workflows/amoebius-release.yml
+  pull_request:
+    paths:
+      - Port/src/CosmicShore.Launcher/**
+      - Port/src/Shared/**
+      - Port/Directory.Build.props
+      - .github/workflows/amoebius-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amoebius-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      # Only Port/, with its whole history but no old file contents: the launcher stamps the commit and tree ids of its
+      # own source (LauncherCommit, LauncherTree), which its updater compares.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: Port
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish Amoebius.exe (as build-launcher.bat does)
+        shell: pwsh
+        working-directory: Port
+        run: |
+          dotnet publish src/CosmicShore.Launcher -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o dist/launcher
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
+          if (-not (Test-Path dist/launcher/Amoebius.exe)) { Get-ChildItem dist/launcher; throw 'no Amoebius.exe in the publish output' }
+          $mb = [math]::Round((Get-Item dist/launcher/Amoebius.exe).Length / 1MB, 1)
+          "Amoebius.exe: $mb MB, launcher commit $(git log -1 --format=%h -- src/CosmicShore.Launcher src/Shared)" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Amoebius-Windows
+          path: Port/dist/launcher/Amoebius.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  # Only from bleeding-edge (a push, or Run workflow on it): replaces the release, so the link always gives the newest.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/bleeding-edge' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Amoebius-Windows
+          path: dist
+      - name: Publish Amoebius.exe as amoebius-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete amoebius-latest --cleanup-tag --yes || true
+          gh release create amoebius-latest dist/Amoebius.exe --prerelease --target "$GITHUB_SHA" \
+            --title "Amoebius (latest, build ${{ github.run_number }})" \
+            --notes "Amoebius.exe, the Cosmic Shore engine's app, built from bleeding-edge at $GITHUB_SHA. One file: run it, pick a branch, press START (Port/docs/LAUNCHER.md). It updates itself from source after that. Not code-signed yet: Windows SmartScreen asks once (More info, then Run anyway). The Froglet Hub's Setup tab installs it from here."

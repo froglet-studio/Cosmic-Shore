@@ -9,7 +9,9 @@ systems so you can succinctly spot when we are deviating from the cohesion, the 
 
 | File | What it holds |
 |---|---|
-| `laws.yaml` | 15 laws by theme. Each abstracts the ledger rules it generalises (`rule:P-...`), cites dated sources in any medium, and lists what it governs |
+| `OWNERSHIP.md` | Froglet's first rule: the canon of the HyperSea is Froglet's, everything else is open (LOCKED) |
+| `STAGE_GATES.md` | How canon is made: five gates, only the last creates canon (proposed) |
+| `laws.yaml` | 16 laws by theme. Each abstracts the ledger rules it generalises (`rule:P-...`), cites dated sources in any medium, and lists what it governs |
 | `findings.yaml` | Where the game departs from a law today: kind, severity, dated evidence, the cards it is about, the smallest fix. All on the Proposed layer |
 | `grammar.yaml` | What each element means on every hull (Time tempo, Charge strike, Mass substance, Space reach) and a verdict for each of the 92 ability slots |
 | `faction-work.yaml` | Each faction type's work, decisions, trades, key events and words, from the 2025 FigJam board, beside today's lore |
@@ -17,10 +19,18 @@ systems so you can succinctly spot when we are deviating from the cohesion, the 
 The atlas draws all of it as the **Canon** view (`Tools/Build/froglet_atlas/views/canon.py`). A card a law applies to
 shows that law under "Canon"; a card a finding is about carries it as a red triangle (a "?" for a question).
 
+## The first law
+
+**`law:canon-is-froglets` outranks every other law here** (LOCKED, Garrett, 2026-12-12): Froglet owns the canon of
+the HyperSea, everything else is open, and only the final gate makes canon. The other laws are about the game's
+cohesion; this one is about who decides what is true. Full text: [`OWNERSHIP.md`](OWNERSHIP.md); how canon is made:
+[`STAGE_GATES.md`](STAGE_GATES.md).
+
 ## The laws
 
 | Law | Theme | Standing | Checked by |
 |---|---|---|---|
+| The canon is Froglet's; everything else is open (`law:canon-is-froglets`) | Ownership | canon (locked) | `canon-ownership` |
 | Nothing pops, nothing is free (`law:continuity`) | World and matter | canon | reading |
 | One sea, one rule set, one word (`law:one-sea`) | World and matter | canon | `ledger-duplicates` |
 | Dominance limits itself (`law:dominance-self-limits`) | World and matter | proposed | reading |
@@ -76,6 +86,7 @@ it on every PR that touches the canon, the ability maps, the Codex, lore or the 
 | `element-grammar` | Every ability slot has a verdict; a verdict whose Codex text changed is flagged to be judged again; the Codex names the ability the map binds; every hull with a map has a Codex entry |
 | `faction-work` | Every founding faction's work uses its type's words; every lore type has designed work; designed trades appear in lore |
 | `ledger-duplicates` | No two live ledger entries share 40% or more of their words |
+| `canon-ownership` | The README links `OWNERSHIP.md`; no file under `Docs/Lore`, `Docs/Canon` or `Docs/Pilots` is a license file or grants an open license |
 
 When a check reports something new: judge it, then either fix the source, record a verdict, or write a finding.
 

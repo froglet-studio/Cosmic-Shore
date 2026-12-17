@@ -84,6 +84,13 @@
   const COSMIC_SHORE_ONLY = ["playtypes", "matches", "balance", "quits", "ftue", "economy", "social", "pairladder"];
   const OTHER_GAME_BUILDS = ["all", "release", "development"];
   const otherGame = () => state.game !== PRIMARY_GAME;
+  // The website (Shombith, 2026-12-15) is kept like a game so its visits have a store of their own: it shows its Traffic
+  // page and the pages that read any store (Data health, Query Studio, Dashboards, Erasure); Traffic is its alone.
+  const WEBSITE = "website";
+  const WEBSITE_PAGES = ["traffic", "health", "query", "dashboards", "erasure"];
+  const pageHidden = (page) => state.game === WEBSITE ? !WEBSITE_PAGES.includes(page)
+    : page === "traffic" || (otherGame() && COSMIC_SHORE_ONLY.includes(page));
+  const homePage = () => (state.game === WEBSITE ? "traffic" : "overview");
   const gameName = (id) => ((state.games || []).find((g) => g.id === id) || { name: id }).name;
 
   const state = { game: PRIMARY_GAME, games: [], page: "overview", build: "release", days: 90, healthDays: 30, play: "all", era: "", device: "all", ask: null, asking: false,
@@ -3199,7 +3206,7 @@
     getCache.clear();
     state.era = ""; state.eras = null; state.milestones = []; state.person = null; state.play = "all";
     if (otherGame() && !OTHER_GAME_BUILDS.includes(state.build)) state.build = "release";
-    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) { location.hash = "#overview"; return; }
+    if (pageHidden(state.page)) { location.hash = "#" + homePage(); return; }
     await loadEras();
     await loadPresets();
     render();
@@ -3213,7 +3220,7 @@
   let renderTicket = 0, shownView = null;
   async function render() {
     const ticket = ++renderTicket;
-    if (otherGame() && COSMIC_SHORE_ONLY.includes(state.page)) state.page = "overview";
+    if (pageHidden(state.page)) state.page = homePage();
     const meta = PAGES[state.page];
     document.title = `${meta.title} · ${state.games.length > 1 ? gameName(state.game) + " · " : ""}Froglet Analytics`;
     $("page-title").textContent = state.page === "players" && state.person ? "Player profile" : meta.title;
@@ -3224,7 +3231,7 @@
       meta.device && state.device !== "all" ? deviceFilterLabel(state.device) : null].filter(Boolean);
     $("eyebrow").textContent = eyebrow.length ? eyebrow.join(" · ") : "Froglet Analytics";
     gameSwitch();
-    for (const a of document.querySelectorAll(".nav")) a.hidden = otherGame() && COSMIC_SHORE_ONLY.includes(a.dataset.page);
+    for (const a of document.querySelectorAll(".nav")) a.hidden = pageHidden(a.dataset.page);
     for (const g of document.querySelectorAll(".nav-group")) if (g.id !== "admin-nav") g.hidden = ![...g.querySelectorAll(".nav")].some((a) => !a.hidden);
     for (const a of document.querySelectorAll(".nav")) {
       if (a.dataset.page === state.page) a.setAttribute("aria-current", "page");
@@ -3426,6 +3433,7 @@
   // Pages that live in their own file (notebook.js) register here and draw with the console's own pieces.
   window.FA_CONSOLE = {
     register(name, meta, page) { PAGES[name] = meta; EXTRA_PAGES[name] = page; },
+    tileRow, catFrame, howCounted, notesBlock, country, NOTHING_YET, rangeLabel,
     h, api, card, empty, table, chartPanel, seriesPanel, staticLoad, resultFrame, barList, statRow, fmt, when, store, state,
     render, setUpdated, pageFilters, filtersText, eraById, MEASURES, MATCH_MEASURES, MATCH_SPLITS, DAYS, SNAPSHOT,
     DEVICES, deviceFilterLabel, buildLabel, makeFrame, SEP, filterQuery, shortDay, segment, deviceLabel,

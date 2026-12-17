@@ -172,13 +172,20 @@ namespace CosmicShore.ScriptableObjects
         public int CloudIndexSize => cloudIndexSize;
 
         /// <summary>
+        /// Set only by the Editor-only Replay Uploader (Tools/ReplayUploads/README.md) while its "record in the editor"
+        /// setting is on, so a developer's editor records matches with Record Matches off. Nothing in the game sets it,
+        /// so a player build always reads false.
+        /// </summary>
+        public static bool ForceRecordForUploader { get; set; }
+
+        /// <summary>
         /// Whether a match of <paramref name="mode"/> in <paramref name="sceneName"/> records itself. Never in
         /// <paramref name="menuSceneName"/>: the menu's freestyle (the lava lamp) is not a match. Never at all
         /// while the master switch (Record Matches) is off.
         /// </summary>
         public bool ShouldAutoRecord(GameModes mode, string sceneName, string menuSceneName)
         {
-            if (!recordMatches) return false;
+            if (!recordMatches && !ForceRecordForUploader) return false;
             if (!string.IsNullOrEmpty(menuSceneName) && sceneName == menuSceneName) return false;
             if (neverRecordModes != null && neverRecordModes.Contains(mode)) return false;
             return recordEveryMode || (autoRecordModes != null && autoRecordModes.Contains(mode));

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
@@ -94,6 +96,7 @@ namespace CosmicShore.Gameplay
             // It can only ever WIDEN on a real pick: NetDomain's sole writer is that RPC, which
             // rejects Blue, and its initializer is Jade - already slice[0].
             var humans = GatherHumanPlayers();
+            SeatHumansWhereLaunched(humans, gameData.LaunchDomains);
             foreach (var h in humans)
             {
                 if (h == null || h.NetIsAI.Value) continue;
@@ -161,6 +164,18 @@ namespace CosmicShore.Gameplay
 
             // Now subscribe (via base) and handle human players going forward
             base.OnNetworkSpawn();
+        }
+
+        /// <summary>
+        /// Each human is seated where they launched once more as their own vessel spawns, so a write that lands
+        /// between this initializer's spawn and theirs cannot paint them on a domain the panel never showed
+        /// (<see cref="SeatHumansWhereLaunched"/>; a no-op when they already stand there).
+        /// </summary>
+        protected override UniTask OnPlayerReadyToSpawnAsync(Player player, CancellationToken ct)
+        {
+            if (player && !player.NetIsAI.Value)
+                SeatHumansWhereLaunched(new List<Player> { player }, gameData.LaunchDomains);
+            return base.OnPlayerReadyToSpawnAsync(player, ct);
         }
 
         void SpawnAIs(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts)
@@ -408,6 +423,26 @@ namespace CosmicShore.Gameplay
             var active = new List<Domains>(dc);
             for (int i = 0; i < dc; i++) active.Add(GameDataSO.ActiveDomains[i]);
             return active;
+        }
+
+        /// <summary>
+        /// Seat every human on the domain they stood on when Start was pressed (<see cref="LaunchDomainLock"/>), before
+        /// anything is derived from where the humans stand. A human found anywhere else was moved after the panel showed
+        /// them - the panel is what the player chose, so it wins, and the move is reported with both domains (the write
+        /// itself was reported where it happened, by <c>Player.OnNetDomainChanged</c>). A launch that held nothing (a
+        /// replay, a smoke drive, a mode launched outside the arcade panel) changes nothing.
+        /// </summary>
+        static void SeatHumansWhereLaunched(List<Player> humans, LaunchDomainLock launch)
+        {
+            if (launch == null || !launch.IsArmed) return;
+            foreach (var h in humans)
+            {
+                if (h == null || h.NetIsAI.Value) continue;
+                if (!launch.Disagrees(h.OwnerClientId, h.NetDomain.Value, out var held)) continue;
+                CSDebug.LogError($"[ArcadeLaunch] {h.NetName.Value} pressed Start on {held} but reached the match on " +
+                                 $"{h.NetDomain.Value}; seated on {held}, as the panel showed.");
+                h.NetDomain.Value = held;
+            }
         }
 
         /// <summary>
