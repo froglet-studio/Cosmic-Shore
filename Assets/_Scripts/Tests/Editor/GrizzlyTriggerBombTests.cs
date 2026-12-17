@@ -107,6 +107,19 @@ namespace CosmicShore.Tests
                 "an autopilot that waits until its bomb is outside the blast is never launched by it");
         }
 
+        [Test]
+        public void AutopilotAimsItsLaunchAtTheRing()
+        {
+            // Regatta judge, 2026-12-15: the unaimed drive threw the hull off line (250 s alone, 4 seeds); aiming the
+            // throw within 25 degrees of the next ring and holding fire inside 100 u made it 180 s. Longer or harder
+            // throws were slower still (they overshoot rings about 250 u apart and cannot be steered).
+            Assert.Less(_cfg.AiLaunchAimDegrees, 180f, "180 is the old unaimed drive");
+            Assert.Greater(_cfg.AiLaunchAimDegrees, 0f, "a 0 degree cone never lines up, so every launch waits for the blast's edge");
+            Assert.Less(_cfg.AiLaunchMinSeparation, _cfg.MaxBlastScale * 0.5f * 0.85f,
+                "an aimed launch must be able to line up before the hull leaves its own blast");
+            Assert.GreaterOrEqual(_cfg.AiLaunchMinRange, 0f);
+        }
+
         // ── Small before, big after (design ask, 2026-10-08) ──
 
         [Test]

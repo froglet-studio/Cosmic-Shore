@@ -79,6 +79,9 @@ namespace CosmicShore.Editor
 
         public bool IsVideoOnly => string.IsNullOrEmpty(RecordingPath);
         public bool HasVideo => !string.IsNullOrEmpty(VideoPath) && File.Exists(VideoPath);
+        /// <summary>In the bucket with its video (or a video added by hand): nothing left to do, so the window hides it.</summary>
+        public bool IsComplete =>
+            (State is ReplayUploadState.Uploaded or ReplayUploadState.AlreadyUploaded) && (IsVideoOnly || !string.IsNullOrEmpty(VideoPath));
     }
 
     /// <summary>
@@ -231,6 +234,27 @@ namespace CosmicShore.Editor
                     if (_items[i].State == ReplayUploadState.WaitingForVideo && (_items[i].Selected || !tickedOnly))
                         list.Add(_items[i]);
             return list;
+        }
+
+        /// <summary>
+        /// Puts every ticked replay that has no video back in line for the renderer, uploaded ones included: when its
+        /// video is made, only the video, the thumbnail and the rewritten metadata are sent. Returns how many.
+        /// </summary>
+        public int QueueMissingVideos()
+        {
+            int count = 0;
+            lock (_gate)
+                foreach (var item in _items)
+                {
+                    if (!item.Selected || item.IsVideoOnly || item.HasVideo) continue;
+                    if (item.State is ReplayUploadState.WaitingForVideo or ReplayUploadState.Uploading) continue;
+                    if (!File.Exists(item.RecordingPath)) continue;
+                    item.State = ReplayUploadState.WaitingForVideo;
+                    item.VideoNote = string.Empty;
+                    count++;
+                }
+            if (count > 0) MarkDirty();
+            return count;
         }
 
         /// <summary>Ticks or unticks one item, or every item with null.</summary>

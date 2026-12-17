@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using CosmicShore.Data;
 using CosmicShore.Gameplay;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 using UnityEditor;
@@ -32,16 +34,31 @@ namespace CosmicShore.Editor
         const string KeyFile = "ReplayUploader.Render.File";
         const string KeySince = "ReplayUploader.Render.Since";
         const string KeyTotal = "ReplayUploader.Render.Total";
-        const string MainCameraTag = "MainCamera";
-        const float BootTimeout = 120f;
+        const string KeyRestart = "ReplayUploader.Render.Restart";
+        const string KeyReadyNudged = "ReplayUploader.Render.ReadyNudged";
+        /// <summary>No Go this long after the replay loads: the renderer presses the controller's Ready itself.</summary>
+        const float ReadyNudgeSeconds = 45f;
+        const float BootTimeout = 180f;
         const float GoTimeout = 180f;
-        const float SettleSeconds = 3f;
+        const float SettleSeconds = 5f;
 
         static RecorderController _recorder;
         static double _thumbnailAt;
         static bool _thumbnailTaken;
-        static readonly Dictionary<Camera, string> _retagged = new();
         static ReplayMatchDirector _director;
+        static double _menuSince = -1;
+        static ApplicationStateDataVariable _appState;
+
+        /// <summary>The app's phase (the one ApplicationStateData asset the state machine writes).</summary>
+        static ApplicationState AppState()
+        {
+            if (!_appState)
+            {
+                var found = Resources.FindObjectsOfTypeAll<ApplicationStateDataVariable>();
+                _appState = found.Length > 0 ? found[0] : null;
+            }
+            return _appState && _appState.Value != null ? _appState.Value.State : ApplicationState.None;
+        }
 
         /// <summary>True while a render session holds the editor (uploads wait for it).</summary>
         public static bool IsBusy => SessionState.GetBool(KeyBusy, false);
@@ -136,6 +153,19 @@ namespace CosmicShore.Editor
 
         static void OnPlayModeChanged(PlayModeStateChange change)
         {
+            // Between two replays: each replay gets a fresh Play session, so one that hangs cannot hold the next.
+            if (SessionState.GetBool(KeyRestart, false))
+            {
+                if (change == PlayModeStateChange.EnteredEditMode)
+                {
+                    SessionState.SetBool(KeyRestart, false);
+                    EditorApplication.delayCall += () =>
+                    {
+                        if (IsBusy && !EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.EnterPlaymode();
+                    };
+                }
+                return;
+            }
             // Play mode stopped by hand in the middle of a render: the session ends with it.
             if (change == PlayModeStateChange.ExitingPlayMode && IsBusy && State != Phase.Idle)
             {
@@ -161,16 +191,24 @@ namespace CosmicShore.Editor
         {
             if (Elapsed > BootTimeout)
             {
-                ReplayUploadPump.Report("rendering stopped: the game never reached the menu (start Play from the boot scene)", error: true);
-                FailAllWaiting("Render failed: the game did not boot");
+                ReplayUploadPump.Report($"rendering stopped: the game never reached the main menu (app state {AppState()}; start Play from the boot scene)", error: true);
+                FailAllWaiting($"Render failed: the game did not reach the menu (app state {AppState()})");
                 EndSession();
                 return;
             }
-            // The replay command exists once the app has booted (ReplayService registers it).
+            // Wait for the main menu itself, not only the replay command: the command is registered while the app is
+            // still bootstrapping, and a replay launched then is torn down when boot loads Authentication over it.
+            if (AppState() != ApplicationState.MainMenu || ReplayMatch.IsActive)
+            {
+                _menuSince = -1;
+                return;
+            }
+            if (_menuSince < 0) _menuSince = EditorApplication.timeSinceStartup;
+            if (EditorApplication.timeSinceStartup - _menuSince < SettleSeconds) return;
             bool ready = false;
             foreach (string name in DiagnosticsHUD.CommandNames)
                 if (name == "replay") { ready = true; break; }
-            if (!ready || Elapsed < SettleSeconds || ReplayMatch.IsActive) return;
+            if (!ready) return;
 
             var next = ReplayUploadQueue.Instance.WaitingForVideo();
             if (next.Count == 0)
@@ -185,10 +223,11 @@ namespace CosmicShore.Editor
             if (answer == null || !answer.StartsWith("watching"))
             {
                 FinishCurrent(success: false, note: $"Render failed: {answer}");
-                State = Phase.Booting;
+                NextReplay();
                 return;
             }
             item.Activity = "Rendering";
+            SessionState.SetBool(KeyReadyNudged, false);
             State = Phase.WaitingForGo;
         }
 
@@ -200,10 +239,21 @@ namespace CosmicShore.Editor
                 State = Phase.Recording;
                 return;
             }
+            var director = UnityEngine.Object.FindAnyObjectByType<ReplayMatchDirector>();
+            if (Elapsed > ReadyNudgeSeconds && !SessionState.GetBool(KeyReadyNudged, false))
+            {
+                // The replay's own Ready press did not start it: press the controller's Ready once, as a player would.
+                SessionState.SetBool(KeyReadyNudged, true);
+                var controller = UnityEngine.Object.FindAnyObjectByType<MiniGameControllerBase>();
+                string why = director ? director.StartState : "no replay director";
+                ReplayUploadPump.Report($"{Current}: no Go after {ReadyNudgeSeconds:0} s ({why}); pressing Ready", error: true);
+                if (controller) controller.OnReadyClicked();
+            }
             if (Elapsed > GoTimeout || !ReplayMatch.IsActive)
             {
-                FinishCurrent(success: false, note: "Render failed: the replay never started");
-                State = Phase.Leaving;
+                string why = director ? director.StartState : "the replay match was gone";
+                FinishCurrent(success: false, note: $"Render failed: the replay never started ({why})");
+                NextReplay();
             }
         }
 
@@ -216,7 +266,7 @@ namespace CosmicShore.Editor
                 // and returns to the menu by itself; the next replay starts from there.
                 StopRecorder();
                 FinishCurrent(success: false, note: "Render failed: the recorder stopped (see the Console)");
-                State = Phase.Leaving;
+                NextReplay();
                 return;
             }
             if (!_thumbnailTaken && EditorApplication.timeSinceStartup >= _thumbnailAt) TakeThumbnail();
@@ -224,7 +274,21 @@ namespace CosmicShore.Editor
             if (ReplayMatch.IsPlaying && Elapsed < limit) return;
             StopRecorder();
             FinishCurrent(success: File.Exists(VideoPathForCurrent()), note: null);
-            State = Phase.Leaving;
+            NextReplay();
+        }
+
+        /// <summary>Leaves Play mode after each replay, and comes back in for the next one if any is waiting.</summary>
+        static void NextReplay()
+        {
+            if (ReplayUploadQueue.Instance.WaitingForVideo().Count == 0)
+            {
+                EndSession();
+                return;
+            }
+            SessionState.SetBool(KeyRestart, true);
+            State = Phase.Booting;
+            ReplayUploadQueue.Instance.SaveIfDirty();
+            EditorApplication.ExitPlaymode();
         }
 
         static void TickLeaving()
@@ -249,108 +313,21 @@ namespace CosmicShore.Editor
 
         static void StartRecorder()
         {
-            var settings = ReplayUploaderSettings.instance;
-            string video = VideoPathForCurrent();
-            Directory.CreateDirectory(Path.GetDirectoryName(video) ?? ".");
-
-            var controllerSettings = ScriptableObject.CreateInstance<RecorderControllerSettings>();
-            var movie = ScriptableObject.CreateInstance<MovieRecorderSettings>();
-            movie.name = "Replay Uploader";
-            movie.Enabled = true;
-            movie.EncoderSettings = new CoreEncoderSettings
-            {
-                Codec = CoreEncoderSettings.OutputCodec.MP4,
-                EncodingQuality = CoreEncoderSettings.VideoEncodingQuality.High,
-            };
-            movie.CaptureAudio = false;
-            movie.ImageInputSettings = new CameraInputSettings
-            {
-                // MainCamera, resolved every frame, with the camera the player looks through tagged as it
-                // (TagViewCamera): in a match the gameplay rig carries no tag and Camera.main is null.
-                Source = ImageSource.MainCamera,
-                OutputWidth = settings.VideoWidth,
-                OutputHeight = settings.VideoHeight,
-                CaptureUI = !settings.HideHud,
-            };
-            movie.OutputFile = Path.ChangeExtension(video, null);
-            controllerSettings.AddRecorderSettings(movie);
-            controllerSettings.SetRecordModeToManual();
-            controllerSettings.FrameRatePlayback = FrameRatePlayback.Constant;
-            controllerSettings.FrameRate = settings.FrameRate;
-            controllerSettings.CapFrameRate = true;
-
-            TagViewCamera();
             _director = null;
-            _recorder = new RecorderController(controllerSettings);
-            _recorder.PrepareRecording();
-            _recorder.StartRecording();
+            _recorder = ReplayMp4Capture.Start(VideoPathForCurrent(), constantRate: true);
             float duration = ReplayMatch.Recording?.Duration ?? 30f;
             _thumbnailAt = EditorApplication.timeSinceStartup + Mathf.Min(duration / 3f, 20f);
             _thumbnailTaken = false;
         }
 
-        static void StopRecorder()
-        {
-            if (_recorder == null) return;
-            if (_recorder.IsRecording()) _recorder.StopRecording();
-            _recorder = null;
-            RestoreCameraTags();
-        }
+        static void StopRecorder() => ReplayMp4Capture.Stop(ref _recorder);
 
-        /// <summary>
-        /// Makes the camera the player looks through (<see cref="CameraManager.ViewCamera"/>: the chase rig the replay
-        /// drives) the one <c>Camera.main</c> answers, for the recorder. Every other enabled MainCamera-tagged camera is
-        /// untagged meanwhile. Only while a render records; <see cref="RestoreCameraTags"/> puts every tag back.
-        /// </summary>
-        static void TagViewCamera()
-        {
-            var view = CameraManager.ViewCamera;
-            if (!view) return;
-            if (!view.CompareTag(MainCameraTag)) Retag(view, MainCameraTag);
-            foreach (var camera in Camera.allCameras)
-                if (camera != view && camera.CompareTag(MainCameraTag)) Retag(camera, "Untagged");
-        }
-
-        static void Retag(Camera camera, string tag)
-        {
-            if (!_retagged.ContainsKey(camera)) _retagged[camera] = camera.tag;
-            camera.tag = tag;
-        }
-
-        static void RestoreCameraTags()
-        {
-            foreach (var pair in _retagged)
-                if (pair.Key) pair.Key.tag = pair.Value;
-            _retagged.Clear();
-        }
+        static void TagViewCamera() => ReplayMp4Capture.TagViewCamera();
 
         static void TakeThumbnail()
         {
             _thumbnailTaken = true;
-            var camera = CameraManager.ViewCamera;
-            string path = ThumbnailPathFor(RecordingPathForCurrent());
-            if (!camera || string.IsNullOrEmpty(path)) return;
-            const int width = 1280, height = 720;
-            var rt = RenderTexture.GetTemporary(width, height, 24);
-            var previous = camera.targetTexture;
-            var active = RenderTexture.active;
-            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
-            try
-            {
-                camera.targetTexture = rt;
-                camera.Render();
-                RenderTexture.active = rt;
-                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                image.Apply();
-                File.WriteAllBytes(path, image.EncodeToJPG(90));
-            }
-            finally
-            {
-                camera.targetTexture = previous;
-                RenderTexture.active = active;
-                RenderTexture.ReleaseTemporary(rt);
-                UnityEngine.Object.DestroyImmediate(image);
-            }
+            ReplayMp4Capture.TakeThumbnail(ThumbnailPathFor(RecordingPathForCurrent()));
         }
 
         /// <summary>Hands the replay being rendered back to the upload queue, with its video or without one.</summary>
@@ -381,7 +358,9 @@ namespace CosmicShore.Editor
                     item.VideoNote = note ?? "Render failed";
                 }
                 item.Activity = string.Empty;
-                item.State = ReplayUploadState.Queued;
+                // A video sends the item again (only the new files and the metadata go; the rest is marked done).
+                // A failed render leaves an item that was already in the bucket as it was.
+                item.State = success || item.UploadedUtcTicks == 0 ? ReplayUploadState.Queued : ReplayUploadState.Uploaded;
             }
             queue.MarkDirty();
             queue.SaveIfDirty();
@@ -404,6 +383,7 @@ namespace CosmicShore.Editor
             SessionState.SetBool(KeyBusy, false);
             SessionState.SetInt(KeyPhase, (int)Phase.Idle);
             SessionState.SetInt(KeyTotal, 0);
+            SessionState.SetBool(KeyRestart, false);
             SessionState.SetString(KeyFile, string.Empty);
             ReplayUploadQueue.Instance.SaveIfDirty();
             if (exitPlayMode && EditorApplication.isPlaying) EditorApplication.ExitPlaymode();

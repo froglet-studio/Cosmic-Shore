@@ -66,6 +66,7 @@ namespace CosmicShore.Editor
                 var pill = GUILayoutUtility.GetRect(210, 22, GUILayout.Width(210), GUILayout.Height(22));
                 if (!settings.IsConfigured) FrogletEditorPalette.StatusPill(pill, "NOT SET UP: add server and key", FrogletEditorPalette.Warn);
                 else if (ReplayVideoRenderer.IsBusy) FrogletEditorPalette.StatusPill(pill, "RENDERING VIDEOS", FrogletEditorPalette.Info);
+                else if (ReplayLiveRecorder.IsRecording) FrogletEditorPalette.StatusPill(pill, "RECORDING THIS MATCH", FrogletEditorPalette.Info);
                 else FrogletEditorPalette.StatusPill(pill, $"READY · {ReplayUploadPump.ActiveUploads} UPLOADING", FrogletEditorPalette.Ok);
 
                 GUILayout.FlexibleSpace();
@@ -85,9 +86,13 @@ namespace CosmicShore.Editor
                         EditorApplication.delayCall += ReplayVideoRenderer.Cancel;
                 }
                 else if (FrogletEditorPalette.ColorButton("Render videos", FrogletEditorPalette.Slate, 110,
-                             tooltip: "Render the replays waiting for a video now (enters Play mode by itself).",
+                             tooltip: "Render every ticked replay that has no video yet, uploaded ones included (enters and leaves Play mode by itself, once per replay).",
                              enabled: !EditorApplication.isPlaying))
-                    EditorApplication.delayCall += ReplayVideoRenderer.StartIfWaiting;
+                    EditorApplication.delayCall += () =>
+                    {
+                        ReplayUploadQueue.Instance.QueueMissingVideos();
+                        ReplayVideoRenderer.StartIfWaiting();
+                    };
                 if (FrogletEditorPalette.ColorButton("Upload all", FrogletEditorPalette.Ok, 100,
                         tooltip: "Queue every local replay, retry failed ones, and upload now.", enabled: settings.IsConfigured))
                     EditorApplication.delayCall += ReplayUploadPump.UploadAll;
@@ -100,8 +105,11 @@ namespace CosmicShore.Editor
                     "When a Play session ends, queue its new replays (and render their videos) and upload them."), settings.UploadAllAfterEachPlay, GUILayout.Width(190));
                 bool background = EditorGUILayout.ToggleLeft(new GUIContent("Upload in background",
                     "Upload on background threads while you work. Off: only when you press Upload all."), settings.UploadInBackground, GUILayout.Width(170));
+                bool live = EditorGUILayout.ToggleLeft(new GUIContent("Record video while I play",
+                    "Record a real MP4 of each match as you play it, so it needs no render afterwards."), settings.RecordVideoWhilePlaying, GUILayout.Width(190));
                 if (EditorGUI.EndChangeCheck())
                 {
+                    settings.RecordVideoWhilePlaying = live;
                     settings.UploadAllAfterEachPlay = after;
                     settings.UploadInBackground = background;
                     settings.SaveNow();
@@ -186,6 +194,18 @@ namespace CosmicShore.Editor
                         tooltip: "Skip every replay until you tick it again. Nothing is deleted."))
                     EditorApplication.delayCall += () => ReplayUploadQueue.Instance.SetSelected(null, false);
             }
+            var settings = ReplayUploaderSettings.instance;
+            int complete = 0;
+            foreach (var item in items) if (item.IsComplete) complete++;
+            if (complete > 0)
+            {
+                bool show = EditorGUILayout.ToggleLeft($"Show uploaded ({complete})", settings.ShowUploaded);
+                if (show != settings.ShowUploaded)
+                {
+                    settings.ShowUploaded = show;
+                    settings.SaveNow();
+                }
+            }
             if (items.Count == 0)
             {
                 EditorGUILayout.LabelField("Nothing yet. Play a match, or press Sync local footage.", FrogletEditorPalette.CardBodyWrapped);
@@ -193,6 +213,7 @@ namespace CosmicShore.Editor
             }
             foreach (var item in items)
             {
+                if (item.IsComplete && !settings.ShowUploaded) continue;
                 var row = EditorGUILayout.BeginVertical(GUILayout.MinHeight(44));
                 FrogletEditorPalette.DrawCard(row, FrogletEditorPalette.SurfaceRaised, FrogletEditorPalette.Surface);
                 FrogletEditorPalette.DrawAccentStripe(row, StateColor(item.State));
@@ -211,7 +232,7 @@ namespace CosmicShore.Editor
                         EditorGUILayout.LabelField(item.Name, FrogletEditorPalette.CardTitle);
                         EditorGUILayout.LabelField(item.Subtitle, FrogletEditorPalette.CardBody);
                     }
-                    EditorGUILayout.LabelField(item.VideoNote, FrogletEditorPalette.CardBody, GUILayout.Width(200));
+                    EditorGUILayout.LabelField(new GUIContent(item.VideoNote, item.VideoNote), FrogletEditorPalette.CardBodyWrapped, GUILayout.Width(200));
                     using (new EditorGUILayout.VerticalScope())
                     {
                         EditorGUILayout.LabelField(StateText(item), FrogletEditorPalette.CardBody);
