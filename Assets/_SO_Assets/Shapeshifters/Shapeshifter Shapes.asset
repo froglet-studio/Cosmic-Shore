@@ -15,6 +15,10 @@ MonoBehaviour:
   library: {fileID: 4900000, guid: b4b759f16bd25ffb3c521fd8403b069e, type: 3}
   prism: {fileID: 6313579230210663873, guid: 1488a2ac58b2b4c43b14f84206bd9195, type: 3}
   decodesAFrame: 8
+  ragdollTurns: 1
+  ragdollStiffness: 0.5
+  bendsAFrame: 10
+  bendReach: 700
   spaceStrandWidth: 0.6
   recipes: {fileID: 4900000, guid: f7e9e2622a3b07747e5cb5636b5e4ce7, type: 3}
   colonyConfig: {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}

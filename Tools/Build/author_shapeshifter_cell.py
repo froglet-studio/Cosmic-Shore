@@ -446,6 +446,11 @@ def species_rows(forms):
     return rows
 
 
+RAGDOLL_STIFFNESS = 0.5    # the vertex-turns lab page's chain, the one Garrett picked
+BENDS_A_FRAME = 10         # chain steps a frame, all shapeshifters together (about 0.2 ms each)
+BEND_REACH = 700           # farther from the camera than this a body turns rigidly
+
+
 def shapes_asset(forms):
     ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
     rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
@@ -454,6 +459,8 @@ def shapes_asset(forms):
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
+        # Garrett, 2026-12-17: "the ragdoll chain is perfect for the shapeshifters" (ShapeshifterRagdoll)
+        f"  ragdollTurns: 1\n  ragdollStiffness: {RAGDOLL_STIFFNESS}\n  bendsAFrame: {BENDS_A_FRAME}\n  bendReach: {BEND_REACH}\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
         f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
