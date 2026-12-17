@@ -3,6 +3,14 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-17: Grizzly trail thickness sweep (judge only, nothing written)
+
+Caleb's Unity runs: a human Grizzly takes ~2.6x a fair share once the Stoat is set aside. Its trail volume knob is at
+its floor, so the judge tried thinner blocks (BaseScale y = z 5 to 4.2 / 3.54 / 3.0 / 2.5, length kept), 40 matches
+each: 3.54 (half the volume a block) reads 1.00 ± 0.09, from 2.22. Report:
+[`BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md`](BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md).
+Where it stopped: Caleb to fly 3.54 before anything is written; Broadside (Grizzly already weak there) not re-judged.
+
 ## 2026-12-15: does the element remap explain Brood Rush? No (measure only)
 
 Caleb's ask after talking to Garrett: keep the remap, put element settings back toward the prior mapping where an
