@@ -1,0 +1,490 @@
+{
+    "schemaVersion": 1,
+    "reportId": "afd5bb3350f1",
+    "timestamp": "2026-12-08T19:59:35.5548562Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "X570S AORUS MASTER (Gigabyte Technology Co., Ltd.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "7bf311c346",
+    "trigger": "Netcode scene load (client) — Voyage",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Barren)",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "Voyage",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 2714.051513671875,
+    "visualReadyMs": 1793.5819091796875,
+    "waitMs": 166.314208984375,
+    "humanWaitMs": 0.0,
+    "workMs": 2547.7373046875,
+    "unattributedMs": 737.336669921875,
+    "framesDuringLoad": 8,
+    "avgFpsDuringLoad": 2.947622776031494,
+    "worstFrameMs": 1758.4805908203125,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (Voyage)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 0.6865000128746033,
+            "endMs": 1755.885498046875,
+            "durationMs": 1755.198974609375,
+            "exclusiveMs": 1754.807861328125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 1755.494384765625,
+            "endMs": 1977.4013671875,
+            "durationMs": 221.906982421875,
+            "exclusiveMs": 166.314208984375,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 1770.6004638671875,
+            "endMs": 1771.3441162109375,
+            "durationMs": 0.74365234375,
+            "exclusiveMs": 0.74365234375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 3,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 1776.2052001953125,
+            "endMs": 1776.583251953125,
+            "durationMs": 0.3780517578125,
+            "exclusiveMs": 0.3780517578125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 4,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "startMs": 1781.120849609375,
+            "endMs": 1781.50732421875,
+            "durationMs": 0.386474609375,
+            "exclusiveMs": 0.386474609375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 5,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 1782.3988037109375,
+            "endMs": 1783.001220703125,
+            "durationMs": 0.6024169921875,
+            "exclusiveMs": 0.6024169921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 6,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1783.736083984375,
+            "endMs": 1784.031982421875,
+            "durationMs": 0.2958984375,
+            "exclusiveMs": 0.2958984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 7,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1784.0335693359375,
+            "endMs": 1784.16455078125,
+            "durationMs": 0.1309814453125,
+            "exclusiveMs": 0.1309814453125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 8,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1784.1728515625,
+            "endMs": 1785.7899169921875,
+            "durationMs": 1.6170654296875,
+            "exclusiveMs": 1.6170654296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 9,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1786.702880859375,
+            "endMs": 1793.37451171875,
+            "durationMs": 6.671630859375,
+            "exclusiveMs": 6.671630859375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 10,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1793.812744140625,
+            "endMs": 1800.382080078125,
+            "durationMs": 6.5693359375,
+            "exclusiveMs": 6.5693359375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 11,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1800.5833740234375,
+            "endMs": 1806.93701171875,
+            "durationMs": 6.3536376953125,
+            "exclusiveMs": 6.3536376953125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 12,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 1807.13525390625,
+            "endMs": 1838.9788818359375,
+            "durationMs": 31.8436279296875,
+            "exclusiveMs": 31.8436279296875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 1754.807861328125,
+            "percent": 64.6563949584961,
+            "spanCount": 1,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 737.336669921875,
+            "percent": 27.16737937927246,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 1,
+            "name": "Netcode & Sync",
+            "attributedMs": 166.314208984375,
+            "percent": 6.127894401550293,
+            "spanCount": 1,
+            "waitMs": 166.314208984375
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 51.438232421875,
+            "percent": 1.8952562808990479,
+            "spanCount": 4,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 2.0439453125,
+            "percent": 0.07530974596738816,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": 10,
+            "name": "Pooling & Prewarm",
+            "attributedMs": 1.5081787109375,
+            "percent": 0.05556927248835564,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": 9,
+            "name": "Crystals",
+            "attributedMs": 0.6024169921875,
+            "percent": 0.022196225821971895,
+            "spanCount": 1,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (Voyage)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 1755.198974609375,
+            "exclusiveMs": 1754.807861328125,
+            "maxSingleMs": 1755.198974609375,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 221.906982421875,
+            "exclusiveMs": 166.314208984375,
+            "maxSingleMs": 221.906982421875,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 31.8436279296875,
+            "exclusiveMs": 31.8436279296875,
+            "maxSingleMs": 31.8436279296875,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (RedshirtBrownpants)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 6.671630859375,
+            "exclusiveMs": 6.671630859375,
+            "maxSingleMs": 6.671630859375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Dragun)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 6.5693359375,
+            "exclusiveMs": 6.5693359375,
+            "maxSingleMs": 6.5693359375,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 6.3536376953125,
+            "exclusiveMs": 6.3536376953125,
+            "maxSingleMs": 6.3536376953125,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 1.6170654296875,
+            "exclusiveMs": 1.6170654296875,
+            "maxSingleMs": 1.6170654296875,
+            "isWait": false
+        },
+        {
+            "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
+            "category": 10,
+            "categoryName": "Pooling & Prewarm",
+            "count": 3,
+            "totalMs": 1.5081787109375,
+            "exclusiveMs": 1.5081787109375,
+            "maxSingleMs": 0.74365234375,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 1,
+            "totalMs": 0.6024169921875,
+            "exclusiveMs": 0.6024169921875,
+            "maxSingleMs": 0.6024169921875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.2958984375,
+            "exclusiveMs": 0.2958984375,
+            "maxSingleMs": 0.2958984375,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.1309814453125,
+            "exclusiveMs": 0.1309814453125,
+            "maxSingleMs": 0.1309814453125,
+            "isWait": false
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 2354.56298828125,
+            "durationMs": 1758.4805908203125,
+            "during": "Client scene load (Voyage)"
+        },
+        {
+            "atMs": 2600.1328125,
+            "durationMs": 513.3970947265625,
+            "during": "—"
+        },
+        {
+            "atMs": 189.72940063476563,
+            "durationMs": 202.47769165039063,
+            "during": "Client scene load (Voyage)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Netcode scene load (client) — Voyage"
+        },
+        {
+            "atMs": 0.5873000025749207,
+            "label": "Netcode scene load begins: Voyage"
+        },
+        {
+            "atMs": 1722.1368408203125,
+            "label": "Unity scene loaded: Voyage (Single)"
+        },
+        {
+            "atMs": 1755.876708984375,
+            "label": "Netcode scene load complete: Voyage (client 5)"
+        },
+        {
+            "atMs": 1785.802490234375,
+            "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
+        },
+        {
+            "atMs": 1793.5831298828125,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 1838.981201171875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 2327.451904296875,
+            "label": "Client ready — splash cleared, vessel visible"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Pool objects prewarmed during load",
+            "value": 30
+        },
+        {
+            "name": "Crystals spawned during load",
+            "value": 1
+        }
+    ],
+    "accumulators": [],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 1.8s during \"Client scene load (Voyage)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+{
+    "scene": "MinigameGorge",
+    "timestamp": "2026-12-05 12:19:04",
+    "label": "",
+    "secondsSinceSceneLoad": 107.57308197021485,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 55,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Chum Cell Config 2",
+            "spawnProfile": "Chum Spawn Profile 2",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Restless",
+            "liveVolume": 277037.78125,
+            "liveEnvironmentVolume": 187793.0,
+            "livePrismCount": 1165,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 37900.0,
+            "frenzyEnterVolume": 541423.0,
+            "frenzyExitVolume": 460210.0,
+            "frenzyEnterCount": 3531,
+            "frenzyExitCount": 3001,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9114685058594,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Ruby",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 13,
+            "flora": [],
+            "fauna": [
+                {
+                    "config": "Chum I2 Tadpole Fauna Config Data",
+                    "prefab": "TadPoleFauna",
+                    "live": 13,
+                    "initialBatch": 9,
+                    "cap": 13,
+                    "atCap": true,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
