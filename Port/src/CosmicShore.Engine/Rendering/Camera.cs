@@ -96,7 +96,67 @@ namespace CosmicShore.Engine
 
         /// <summary>The sensor gate's fit; it shapes the projection only when <see cref="usePhysicalProperties"/> is on.</summary>
         public GateFitMode gateFit = GateFitMode.Horizontal;
-        public bool stereoEnabled => false;
+
+        /// <summary>
+        /// True while the player's 3D output is on and this camera draws to the screen with both eyes (original:
+        /// Camera.stereoEnabled, which XR sets). A camera aimed at a RenderTexture, or one that
+        /// <see cref="stereoTargetEye"/> leaves out, stays mono.
+        /// </summary>
+        public bool stereoEnabled => StereoOutput && targetTexture == null && stereoTargetEye == StereoTargetEyeMask.Both;
+
+        /// <summary>Set by the player while it hands the compositor two eyes (full side by side). Cameras read it through <see cref="stereoEnabled"/>.</summary>
+        public static bool StereoOutput;
+
+        /// <summary>Distance between the eyes in world units (original: Camera.stereoSeparation; Unity's default 0.022).</summary>
+        public float stereoSeparation = 0.022f;
+
+        /// <summary>
+        /// Distance from the camera to the zero-parallax plane, in world units (original: Camera.stereoConvergence):
+        /// what lies there sits at the screen, nearer comes out of it, farther goes in.
+        /// </summary>
+        public float stereoConvergence = 10f;
+
+        /// <summary>Which eyes draw this camera (original: Camera.stereoTargetEye).</summary>
+        public StereoTargetEyeMask stereoTargetEye = StereoTargetEyeMask.Both;
+
+        public enum StereoscopicEye { Left = 0, Right = 1 }
+
+        /// <summary>The eye a draw is for. The renderer sets it around each eye's pass (<see cref="RenderEye"/>); while it is set the matrices below are that eye's.</summary>
+        public MonoOrStereoscopicEye RenderingEye { get; private set; } = MonoOrStereoscopicEye.Mono;
+
+        /// <summary>Runs <paramref name="draw"/> with every matrix of this camera answering for <paramref name="eye"/>.</summary>
+        public void RenderEye(StereoscopicEye eye, Action draw)
+        {
+            var before = RenderingEye;
+            RenderingEye = (MonoOrStereoscopicEye)(int)eye;
+            try { draw(); }
+            finally { RenderingEye = before; }
+        }
+
+        /// <summary>The eye's offset from the camera along its right axis, in world units: minus half the separation for the left eye.</summary>
+        float EyeOffset(StereoscopicEye eye) => (eye == StereoscopicEye.Left ? -0.5f : 0.5f) * stereoSeparation;
+
+        /// <summary>The eye's position: the camera moved sideways; the axes stay parallel (original contract: no toe-in).</summary>
+        public Vector3 GetStereoEyePosition(StereoscopicEye eye) => transform.position + transform.right * EyeOffset(eye);
+
+        /// <summary>The eye's world to camera matrix: the camera's, moved along its own right axis (original: Camera.GetStereoViewMatrix).</summary>
+        public Matrix4x4 GetStereoViewMatrix(StereoscopicEye eye)
+            => Matrix4x4.Translate(new Vector3(-EyeOffset(eye), 0f, 0f)) * BaseWorldToCamera;
+
+        /// <summary>
+        /// The eye's projection (original: Camera.GetStereoProjectionMatrix): the camera's own, its window slid sideways by
+        /// <c>-offset / convergence</c> in tangent units, so the zero-parallax plane shows the same rectangle in both eyes
+        /// (an off-axis frustum). An orthographic camera has no plane to meet at and keeps its projection.
+        /// </summary>
+        public Matrix4x4 GetStereoProjectionMatrix(StereoscopicEye eye)
+        {
+            var p = BaseProjection;
+            if (orthographic || stereoConvergence <= 0f) return p;
+            p.m02 -= EyeOffset(eye) * p.m00 / stereoConvergence;
+            return p;
+        }
+
+        public Matrix4x4 GetStereoNonJitteredProjectionMatrix(StereoscopicEye eye) => GetStereoProjectionMatrix(eye);
         public Matrix4x4 cullingMatrix => projectionMatrix * worldToCameraMatrix;
 
         float? _aspect;
@@ -144,11 +204,13 @@ namespace CosmicShore.Engine
 
         public Matrix4x4 projectionMatrix
         {
-            get => _projection ?? (orthographic
-                ? Matrix4x4.Ortho(-orthographicSize * aspect, orthographicSize * aspect, -orthographicSize, orthographicSize, nearClipPlane, farClipPlane)
-                : PerspectiveForGate());
+            get => RenderingEye == MonoOrStereoscopicEye.Mono ? BaseProjection : GetStereoProjectionMatrix((StereoscopicEye)(int)RenderingEye);
             set => _projection = value;
         }
+
+        Matrix4x4 BaseProjection => _projection ?? (orthographic
+            ? Matrix4x4.Ortho(-orthographicSize * aspect, orthographicSize * aspect, -orthographicSize, orthographicSize, nearClipPlane, farClipPlane)
+            : PerspectiveForGate());
 
         /// <summary>
         /// The perspective projection. A physical camera fits its sensor (sensorSize, vertical field of
@@ -182,13 +244,18 @@ namespace CosmicShore.Engine
         /// <summary>World → camera space (OpenGL convention: camera looks down −Z).</summary>
         public Matrix4x4 worldToCameraMatrix
         {
+            get => RenderingEye == MonoOrStereoscopicEye.Mono ? BaseWorldToCamera : GetStereoViewMatrix((StereoscopicEye)(int)RenderingEye);
+            set => _worldToCamera = value;
+        }
+
+        Matrix4x4 BaseWorldToCamera
+        {
             get
             {
                 if (_worldToCamera.HasValue) return _worldToCamera.Value;
                 var flipZ = Matrix4x4.Scale(new Vector3(1f, 1f, -1f));
                 return flipZ * Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one).inverse;
             }
-            set => _worldToCamera = value;
         }
 
         public Matrix4x4 cameraToWorldMatrix => worldToCameraMatrix.inverse;
@@ -311,5 +378,8 @@ namespace CosmicShore.Engine
         }
 
         public enum MonoOrStereoscopicEye { Left = 0, Right = 1, Mono = 2 }
+
+        [Flags]
+        public enum StereoTargetEyeMask { None = 0, Left = 1, Right = 2, Both = 3 }
     }
 }

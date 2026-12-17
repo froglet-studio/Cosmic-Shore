@@ -27,6 +27,11 @@ namespace CosmicShore.Render
         /// alpha 1 only in its post pass, so a camera with post off clears a target transparent and the UI shows what
         /// is behind it - the Hangar's vessel stage, the Ark's squad vessels).</summary>
         public bool KeepAlpha;
+        /// <summary>
+        /// Where the frame's centre sits on the image plane, in tangent units, when the frustum is off axis (one eye of a
+        /// stereo pair): the Panini projection is about the optical axis, which is not the middle of that eye's frame.
+        /// </summary>
+        public float TanCenterX;
 
         /// <summary>
         /// The post state one camera renders with: nothing unless the camera's URP data turns
@@ -218,16 +223,19 @@ void main(){
 in vec2 vUv;
 uniform sampler2D uSrc;
 uniform vec4 uParams;    // view extents (tan of the half angles), distance d, crop scale
+uniform float uCenterX;  // the frame's centre on the image plane (tan), 0 for an on-axis frustum
 out vec4 frag;
 void main(){
   // An output point on the image plane, seen from P (d behind the unit cylinder's axis O, 1 + d
   // from the plane): where that ray meets the cylinder is the scene point; re-projecting it from
   // O onto the rectilinear plane gives the source coordinate.
   vec2 v = (vUv * 2.0 - 1.0) * uParams.xy * uParams.w;
+  v.x += uCenterX;
   float d = uParams.z, L = 1.0 + d;
   float h2 = v.x * v.x + L * L;
   float t = (d * L + sqrt(max(h2 - v.x * v.x * d * d, 0.0))) / h2;
   vec2 src = v * t / (t * L - d);
+  src.x -= uCenterX;
   frag = vec4(texture(uSrc, src / uParams.xy * 0.5 + 0.5).rgb, 1.0);
 }";
 
@@ -300,6 +308,7 @@ void main(){
                 _panini.Use();
                 _panini.Set("uSrc", 0);
                 _panini.Set("uParams", s.TanHalfFovX, s.TanHalfFovY, s.PaniniDistance, PaniniCropScale(s));
+                _panini.Set("uCenterX", s.TanCenterX);
                 Tex(0, sceneTex);
                 Fullscreen();
                 source = _paniniRt.Tex;
@@ -391,6 +400,34 @@ void main(){
             float cropX = px * cylMinusD * (L / cyl), cropY = py * cylMinusD * (L / cyl);
             float scale = MathF.Min(cropX / px, cropY / py);
             return 1f + (Math.Clamp(scale, 0f, 1f) - 1f) * Math.Clamp(s.PaniniCropToFit, 0f, 1f);
+        }
+
+        /// <summary>
+        /// How much the Panini projection magnifies a horizontal shift of the image at its widest, against the plain projection
+        /// (1 when it is off): a point at infinity is <c>e m00 / C</c> apart in the two eyes' rectilinear frames, and the projection
+        /// moves each of them on the screen by its own local scale (about <c>1 / crop</c> at the middle, more towards the sides), so a
+        /// depth limit in screen pixels is met at the widest scale or exceeded at the sides. It is the shader's own mapping, differentiated.
+        /// </summary>
+        public static float PaniniParallaxScale(in PostSettings s)
+        {
+            if (!s.Panini || s.PaniniDistance <= 0f || s.TanHalfFovX <= 0f || s.TanHalfFovY <= 0f) return 1f;
+            float d = s.PaniniDistance, l = 1f + d, crop = PaniniCropScale(s), reach = s.TanHalfFovX * crop;
+            static float Source(float v, float d, float l)
+            {
+                float h2 = v * v + l * l;
+                float t = (d * l + MathF.Sqrt(MathF.Max(h2 - v * v * d * d, 0f))) / h2;
+                return v * t / (t * l - d);
+            }
+            const int Steps = 64;
+            const float H = 1e-3f;
+            float widest = 1f;
+            for (int i = 0; i <= Steps; i++)
+            {
+                float v = -reach + 2f * reach * i / Steps;
+                float slope = (Source(v + H, d, l) - Source(v - H, d, l)) / (2f * H);   // d source / d output, in tangent units
+                if (slope > 1e-6f) widest = MathF.Max(widest, 1f / (slope * crop));
+            }
+            return widest;
         }
 
         void Fullscreen() => _gl.DrawArrays(Silk.NET.OpenGL.PrimitiveType.Triangles, 0, 3);

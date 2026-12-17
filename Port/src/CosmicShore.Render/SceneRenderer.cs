@@ -1157,7 +1157,10 @@ void main(){
             var view = camera.worldToCameraMatrix;
             var proj = camera.projectionMatrix;
             var viewProj = proj * view;
-            var camPos = camera.transform.position;
+            // An eye of a stereo pair stands beside the camera: lighting, fog and the sort order see that position.
+            var camPos = camera.RenderingEye == Camera.MonoOrStereoscopicEye.Mono
+                ? camera.transform.position
+                : camera.GetStereoEyePosition((Camera.StereoscopicEye)(int)camera.RenderingEye);
             _camPos = camPos;
             _drawCamera = camera;
             int mask = camera.cullingMask;
