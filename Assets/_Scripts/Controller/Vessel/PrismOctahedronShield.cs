@@ -190,7 +190,8 @@ namespace CosmicShore.Gameplay
             if (boxCollider != null)
             {
                 _halfExtents = boxCollider.size * 0.5f;
-                _center = boxCollider.center;
+                // The authored centre, not the live one: a contact glide (Prism.ContactGlide.cs) moves the live one.
+                _center = _prism ? _prism.AuthoredColliderCenter : boxCollider.center;
             }
             else
             {

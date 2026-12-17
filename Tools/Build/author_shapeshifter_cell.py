@@ -55,6 +55,12 @@ SS_DIR = SCRIPTS + "Shapeshifter"
 TESTS = "Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs"
 SO_DIR = "Assets/_SO_Assets/Shapeshifters"
 LIBRARY = SO_DIR + "/ShapeshifterLibrary.bytes"
+RECIPES = SO_DIR + "/ShapeshifterRecipes.bytes"
+# the hearts of the largest (Garrett, 2026-12-13): a Giant's is an omni crystal, a Kaiju's a little cell round one
+OMNI_CRYSTAL = "{fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}"     # Crystal.prefab's Crystal
+SEED_MEMBRANE = "{fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}"    # MembraneBase.prefab
+SEED_NUCLEUS = "{fileID: 7555898194514117247, guid: a5417c1d3b5798f2864e48d67a393d44, type: 3}"     # Nucleus300.prefab
+SEED_CELL_RADIUS = 120     # unity_export.py's too: every colony station's element and domain
 SHAPES = SO_DIR + "/Shapeshifter Shapes.asset"
 PREFABS = "Assets/_Prefabs/FloraAndFauna/"
 LIFEFORMS = "Assets/_SO_Assets/Lifeforms/"
@@ -73,6 +79,7 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour", "ShapeshifterRecipes",
            "ShapeshifterWire", "ShapeshifterNetClock")   # S4: the form and topology on the fauna stream
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
@@ -81,12 +88,24 @@ CELL_NAME = "Shapeshifters"
 PREFIX = "Shapeshifter"
 
 # ── The population (the cell's own numbers) ─────────────────────────────────
-FREE_EACH = 6                 # free shapeshifters of each element: floor = cap = initial (no reproduction, no cull)
+FREE_EACH = 6                 # free shapeshifters of each element at the cell's start
+# They do not breed: they grow, starve, merge and split (Garrett, 2026-12-13). A split adds one and a merge takes one away,
+# so the seeder only brings a species back from nothing (floor 1: it never mints crystals the shapeshifters did not) and
+# the cap bounds what splits can reach.
+SEED_FLOOR = 1
+CAP_EACH = 12
 STANDING_DRAWS = 20000        # draws of the cell's standing volume (the ladder's baseline is their 99th percentile)
 KAIJU = 1                     # one colony; the seeder brings another when the last member of this one has died
 NETWORK_SYNCED = 1            # the form rides channel 16 and the kaiju's topology channel 17 (S4); StreamFlies admits both
 KAIJU_CRYSTALS = (50, 100)    # the Kaiju bracket of the size ladder
 HEARTBEAT = 30.0
+SPACE_STRAND_WIDTH = 0.6      # a Space body's strands, a share of the genome's own (Garrett, 2026-12-13, decision 4B)
+# the FIX (ShapeshifterFixer): the conversion trigger on a free shapeshifter (Docs/Studios/SHAPESHIFTERS.md section 6,
+# step 4, with the vessel standing in for the artifact): a player's vessel this near, for this long, while it holds a
+# real species' form, converts it
+FIX_FIELDS = (("fixReach", "60"), ("fixSeconds", "2.5"), ("playersOnly", "0"), ("artifactId", "shapeshifter-fix"),
+              ("senseInterval", "0.2"))
+FIXER_ID = 5810342876402137711    # the fixer component's fileID in Shapeshifter.prefab
 ORBIT_CLEARANCE = 1.15        # the kaiju's nearest edge, as a multiple of the membrane's radius
 LOD_RADIUS = 200.0            # PrismColliderLodManager.lodRadiusMeters: prism colliders are live only this near a vessel or a shot
 COLLIDER_BUDGET = 1200        # Docs/ECOSYSTEM_MASTERPLAN.md section 4
@@ -208,7 +227,12 @@ def library():
             n = take("B")
             layouts[c] = list(struct.unpack_from(f"<{n}H", b, at[0]))
             at[0] += 2 * n
-        colonies.append(dict(key=key, name=name, tier=tier, lo=lo, hi=hi, hurt_to=hurt_to, records=records, layouts=layouts))
+        weave = {}
+        if take("B"):                       # a serpent: its swell, then its S at every count (it swims along its own S)
+            take("3f")
+            for c in range(hurt_to, hi + 1):
+                weave[c] = take("5f")[1]       # the S's sway toward the cell: the orbit leaves room for it
+        colonies.append(dict(key=key, name=name, tier=tier, lo=lo, hi=hi, hurt_to=hurt_to, records=records, layouts=layouts, weave=weave))
     if at[0] != len(b):
         raise SystemExit(f"{LIBRARY}: {len(b) - at[0]} bytes left over; this reader and unity_export.py disagree")
     return forms, colonies
@@ -286,10 +310,39 @@ def body_fields():
 
 def free_prefab():
     # spindleAuthoredEroded: the skin is made at run time, so the game's Space erosion (which rewrites prefab meshes)
-    # has nothing to read; a Space shapeshifter is the Space SIZE, not thinned (Docs/Studios/SHAPESHIFTERS.md)
-    return from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
-        ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 6, y: 14}"), ("leastChangeSeconds", "0.8"),
-        ("growthVolume", "16"), ("spindleAuthoredEroded", "1")], keep_data=True)
+    # has nothing to read; a Space shapeshifter is thinned in the decoder instead (SPACE_STRAND_WIDTH, decision 4B)
+    t = from_donor("Shapeshifter", "ShapeshifterFauna", body_fields() + [
+        ("bornWithPrisms", "{x: 1, y: 20}"), ("restSeconds", "{x: 20, y: 47}"), ("leastChangeSeconds", "0.8"),
+        ("growthVolume", "16"), ("starveSeconds", "45"), ("mintVolume", "64"), ("kinSeconds", "4"),
+        ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
+        # Garrett, 2026-12-13, items 5 and 12: a swarm merges into a colony whose recipe it holds, so the cell's free
+        # shapeshifters are born in all four domains (the colonies are many-domain); see SHAPESHIFTERS.md
+        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"),
+        ("spindleAuthoredEroded", "1")], keep_data=True)
+    return with_fixer(t)
+
+
+def with_fixer(t):
+    """The free shapeshifter carries its conversion trigger (ShapeshifterFixer) on its root, beside ShapeshifterFauna.
+    Its own function so another trigger can replace it in one place."""
+    line = "  - component: {fileID: %d}\n" % FAUNA_MB
+    if t.count(line) != 1:
+        raise SystemExit(f"{DONOR}: the root's ShapeshifterFauna component line not found; the donor moved")
+    t = t.replace(line, line + "  - component: {fileID: %d}\n" % FIXER_ID)
+    fields = "".join(f"  {k}: {v}\n" for k, v in FIX_FIELDS)
+    return t + f"""--- !u!114 &{FIXER_ID}
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: {ROOT_GO}}}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {{fileID: 11500000, guid: {guid('script:ShapeshifterFixer')}, type: 3}}
+  m_Name: 
+  m_EditorClassIdentifier: 
+{fields}"""
 
 
 def member_prefab():
@@ -368,6 +421,15 @@ MonoBehaviour:
   fallbackMembraneRadius: {num(MEMBRANE_RADIUS)}
   closeRanksSeconds: 6
   orbitRadiusRate: 40
+  triggerRippleShare: 0.35
+  attackStrikers: 6
+  insideShare: 0.8
+  kaijuLingerSeconds: 20
+  leaveRadiusRate: 150
+  leftAtMembranes: 5
+  absorbSeconds: 4
+  absorbReach: 300
+  ripenSeconds: 90
   orbitResyncSeconds: 10
 """
 
@@ -395,6 +457,12 @@ def shapes_asset(forms):
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
+        f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
+        f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
+        f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
+        "  freeConfigs:\n" + "".join(f"  - {{fileID: 11400000, guid: {guid('config:' + e)}, type: 2}}\n" for e in ELEMENTS) +
+        f"  omniCrystal: {OMNI_CRYSTAL}\n  seedMembrane: {SEED_MEMBRANE}\n  seedNucleus: {SEED_NUCLEUS}\n"
+        f"  seedCellRadius: {SEED_CELL_RADIUS}\n" +
         "  species:" + ("\n" + rows if rows else " []\n"))
 
 
@@ -420,8 +488,10 @@ def network_synced(t, name, synced=True):
     """The stream opt-in (Docs/ECOSYSTEM_NETWORK_SYNC.md §5) is OURS to state, never the donor's: QuadFish is opted in
     since the fauna stream (ECOLOGY_SYNC_PLAN S2), and a shapeshifter may fly on the stream only once its form rides
     channel 16 and FaunaNetworkSync.StreamFlies admits its class (S4). Set, or inserted after SpawnProbability.
-    synced=False is for the canonical Lifeforms configs: no spawn profile lists them (the cell spawns its own copies), so
-    they carry no opt-in line at all, as they did before the stream (the generated-asset audit's never-spawns rule)."""
+    The canonical Lifeforms configs are opted in too: Shapeshifter Shapes.asset names them (colonyConfig, freeConfigs),
+    and a colony a swarm merges into, a budded daughter and a member that goes free are born under them
+    (ShapeshifterFauna.MergeIntoColony, ShapeshifterColony.Bud and GoFree), so without the opt-in a guest would see the
+    swarm die and no colony. synced=False writes a config with no opt-in line at all (kept for a config nothing spawns)."""
     if not synced:
         return re.sub(r"(?m)^  NetworkSynced: .*\n", "", t)
     if re.search(r"(?m)^  NetworkSynced: ", t):
@@ -433,8 +503,8 @@ def free_config(e, name, population, synced=True):
     t = read(DONOR_CFG.format(e=e))
     t = re.sub(r"m_Name: .*", f"m_Name: {name}", t, count=1)
     t = sub1(t, r"(FaunaPrefab: \{fileID: )\d+(, guid: )\w+", rf"\g<1>{FAUNA_MB}\g<2>{guid('prefab:Shapeshifter')}", name)
-    for key, val in (("InitialSpawnCount", population), ("PopulationSize", population), ("MaxLivePopulation", population),
-                     ("FeedsPerOffspring", 0)):      # a shapeshifter does not breed: it grows
+    for key, val in (("InitialSpawnCount", population), ("PopulationSize", SEED_FLOOR), ("MaxLivePopulation", CAP_EACH),
+                     ("FeedsPerOffspring", 0)):      # a shapeshifter does not breed: it grows, merges and splits
         t = sub1(t, rf"^  {key}: .*$", f"  {key}: {val}", name)
     t = sub1(t, r"^  Element: .*$", f"  Element: {ELEMENT_ID[e]}", name)
     # No body scale here: a shapeshifter's size is its FORM's, in its element (the library's element scales, applied
@@ -500,7 +570,7 @@ def kaiju_table(forms, colonies):
         for n in (max(c["lo"], KAIJU_CRYSTALS[0]), min(c["hi"], KAIJU_CRYSTALS[1])):
             recs = [c["records"][i] for i in c["layouts"][n]]
             prisms = sum(len(forms[r["form"]]["prisms"]) for r in recs)
-            half = max(abs(r["p"][0]) for r in recs)
+            half = max(abs(r["p"][0]) for r in recs) + c["weave"].get(n, 0.0)   # a serpent's S is in its path, not its stations
             length = max(-r["p"][2] for r in recs)
             # the most prisms of this body inside one LOD bubble: members whose station is within the radius of a point
             # on the body (a vessel beside it), at the densest such point
@@ -589,13 +659,13 @@ def emit(forms, st):
         out[f"{PREFABS}{name}.prefab.meta"] = PREFAB_META % guid("prefab:" + name)
     for e in ELEMENTS:
         n = f"Shapeshifter Fauna {e}"
-        out[f"{LIFEFORMS}{n}.asset"] = free_config(e, n, FREE_EACH, synced=False)
+        out[f"{LIFEFORMS}{n}.asset"] = free_config(e, n, FREE_EACH)
         out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:" + e)
         n = cell_name(e)
         out[f"{CELL_DIR}/{n}.asset"] = free_config(e, n, FREE_EACH)
         out[f"{CELL_DIR}/{n}.asset.meta"] = arboretum.META % guid("cell:" + n)
     n = "Shapeshifter Kaiju Fauna"
-    out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n, synced=False)
+    out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n)
     out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:kaiju")
     n = cell_name()
     out[f"{CELL_DIR}/{n}.asset"] = kaiju_config(n)
@@ -628,6 +698,7 @@ def verify(out, forms, colonies, st):
         if len(ps) > 1:
             problems.append(f"guid {g} is given to {len(ps)} files: {', '.join(ps)}")
     owners.setdefault(meta_guid(LIBRARY), [LIBRARY + ".meta"])   # the library is unity_export.py's, written beside these
+    owners.setdefault(meta_guid(RECIPES), [RECIPES + ".meta"])   # and so is the recipe table
     known = set(owners)
     # every .meta the repository tracks (the index, so a sparse checkout sees them all), read once
     tracked = {}
@@ -661,7 +732,9 @@ def verify(out, forms, colonies, st):
         own = serialized_fields(cls)
         for k in ("shapes", "body", "skin", "memberPrefab", "tier", "bornWithCrystals", "bornWithPrisms", "restSeconds",
                   "growthVolume", "heartElement", "orbitClearance", "swimSpeed", "closeRanksSeconds", "membersBornAFrame",
-                  "orbitTiltDegrees", "fallbackMembraneRadius", "orbitRadiusRate", "leastChangeSeconds"):
+                  "orbitTiltDegrees", "fallbackMembraneRadius", "orbitRadiusRate", "leastChangeSeconds",
+                  "starveSeconds", "mintVolume", "kinSeconds", "crowdedAt", "sparseAt", "mergeReach", "moods",
+                  "largeMoodDamping", "triggerRippleShare", "attackStrikers"):
             if k in keys and k not in own:
                 problems.append(f"{name}.prefab: '{k}' is authored and {cls} has no such serialized field")
         for k in own:
@@ -674,6 +747,16 @@ def verify(out, forms, colonies, st):
                 problems.append(f"{name}.prefab: a donor fin is still in it")
             if "starvationSeconds: 0" not in t:
                 problems.append(f"{name}.prefab: it starves (there is no flora in its cell)")
+    # the fixer: on the free shapeshifter's root, every field of its class authored, nothing else
+    doc = next((d for d in re.split(r"(?m)^(?=--- !u!)", out[f"{PREFABS}Shapeshifter.prefab"])
+                if f"guid: {guid('script:ShapeshifterFixer')}" in d), None)
+    if doc is None or f"m_GameObject: {{fileID: {ROOT_GO}}}" not in doc:
+        problems.append("Shapeshifter.prefab: no ShapeshifterFixer on its root (nothing would convert a shapeshifter)")
+    else:
+        keys = set(re.findall(r"(?m)^  (\w+):", doc.split("m_EditorClassIdentifier:", 1)[1]))
+        own = serialized_fields("ShapeshifterFixer")
+        if keys != own:
+            problems.append(f"Shapeshifter.prefab: ShapeshifterFixer authors {sorted(keys)}, its class has {sorted(own)}")
     if "  data:" in out[f"{PREFABS}ShapeshifterMember.prefab"]:
         problems.append("ShapeshifterMember.prefab: LightFauna's data key is still on a component that is not a LightFauna")
     own = serialized_fields("ShapeshifterLibraryAsset")
@@ -697,7 +780,7 @@ def verify(out, forms, colonies, st):
     if L["RestlessEnterVolume"] <= st["p99"]:
         problems.append("the shapeshifters' own bodies reach Restless with no trail laid more than 1 time in 100")
     # 5. colliders (the hard gate): hearts are always on; prism colliders are live only inside a vessel's LOD bubble
-    hearts = 2 * (st["creatures"] + KAIJU * KAIJU_CRYSTALS[1])
+    hearts = 2 * (CAP_EACH * len(ELEMENTS) + KAIJU * KAIJU_CRYSTALS[1])
     bubble = max(r["bubble"] for r in kaiju_table(forms, colonies))
     free_near = 4 * 20          # four of the largest free bodies beside one vessel
     if hearts + bubble + free_near > COLLIDER_BUDGET:
@@ -731,7 +814,7 @@ def report(forms, colonies, st):
     for r in kaiju_table(forms, colonies):
         radius = max(MEMBRANE_RADIUS * ORBIT_CLEARANCE + r["half"], r["length"] / (2 * 3.14159265 * 0.85))
         print(f"    {r['name']:<20} {r['crystals']:>8}  {r['prisms']:>6}  {r['length']:>6.0f}  {r['half']:>10.0f}  {radius:>12.0f}  {r['bubble']:>6}")
-    hearts = 2 * (st["creatures"] + KAIJU * KAIJU_CRYSTALS[1])
+    hearts = 2 * (CAP_EACH * len(ELEMENTS) + KAIJU * KAIJU_CRYSTALS[1])
     print(f"  colliders: {hearts} always on (hearts, two each, at {KAIJU_CRYSTALS[1]} crystals); prisms are live only within "
           f"{LOD_RADIUS:.0f} u of a vessel or a shot (PrismColliderLodManager). Budget {COLLIDER_BUDGET}.")
     print(f"    with the LOD switched off the cell would hold {st['worst_prisms'] + max(r['prisms'] for r in kaiju_table(forms, colonies)) + hearts:,} colliders at worst")

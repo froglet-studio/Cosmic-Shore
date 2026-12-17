@@ -45,7 +45,8 @@ namespace CosmicShore.Utility
         {
             if (!config) return None;
             _faunaIndex ??= BuildIndex(faunas);
-            return _faunaIndex.TryGetValue(config, out var i) ? i : None;
+            if (_faunaIndex.TryGetValue(config, out var i)) return i;
+            return s_lineageSource.TryGetValue(config, out var src) && src is FaunaConfigurationSO f && f != config ? IndexOf(f) : None;
         }
 
         /// <inheritdoc cref="IndexOf(FaunaConfigurationSO)"/>
@@ -53,7 +54,26 @@ namespace CosmicShore.Utility
         {
             if (!config) return None;
             _floraIndex ??= BuildIndex(floras);
-            return _floraIndex.TryGetValue(config, out var i) ? i : None;
+            if (_floraIndex.TryGetValue(config, out var i)) return i;
+            return s_lineageSource.TryGetValue(config, out var src) && src is FloraConfigurationSO f && f != config ? IndexOf(f) : None;
+        }
+
+        // A runtime CLONE of a listed config (the Spawn Matrix's lineage: one clone per released population, so the
+        // cell counts and caps it as its own species) names the config it was cloned from: on the wire it IS that
+        // species. Runtime only, never serialized; cleared on a domain reload.
+        static readonly Dictionary<ScriptableObject, ScriptableObject> s_lineageSource = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => s_lineageSource.Clear();
+
+        /// <summary>
+        /// <paramref name="clone"/> (an <c>Instantiate</c>d copy of a config) is named on the wire by
+        /// <paramref name="authored"/>, the asset it was cloned from (S5, Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md).
+        /// </summary>
+        public static void RegisterLineageClone(ScriptableObject clone, ScriptableObject authored)
+        {
+            if (!clone || !authored || clone == authored) return;
+            s_lineageSource[clone] = authored;
         }
 
         static Dictionary<T, ushort> BuildIndex<T>(List<T> list) where T : Object

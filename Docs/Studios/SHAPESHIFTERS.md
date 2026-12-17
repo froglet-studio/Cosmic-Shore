@@ -329,7 +329,8 @@ cell selector that is 100% shapeshifters including a random kaiju the swims arou
 
 | lab | game |
 |---|---|
-| drift | after 6 to 14 s at rest, a change to a random same-count neighbour (the form's `Side` lines) |
+| drift | after 20 to 47 s at rest (Garrett, 2026-12-13: "about 30% as often"; was 6 to 14 s), a change to a random same-count neighbour (the form's `Side` lines) |
+| school | every frame, free shapeshifters swim together by their size: small ones school tight and quick, large ones pod loose and slow, each pair keeps the larger body's room (`ShapeshifterSchool`, harness bar B12) |
 | step down (kill a prism) | `OnBodyPrismExploded` removes the prism; when the body next rests it changes to `BodyOfCount` |
 | step up (feed) | trail eaten is banked (`OnFed`); 16 volume grows a prism at the heart and the body goes one rung up |
 | steer and convert (artifact) | `TryConvert()`: at rest on a form that is a real species, match at least 0.9; no trigger yet |
@@ -363,14 +364,50 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
 1. **"Swims around the cell" = circles it outside the membrane**, at 1.15 times its radius. Inside, a kaiju (3 cells
    long) cannot fit without crossing the nucleus, and it would add millions of volume to the cell's ladder.
    `orbitClearance` is exposed; under 1 it swims inside and the ladder must be authored again.
-2. **Conversion is code with no trigger.** Artifacts and missions are yours to design (section 6).
-3. **A conversion leaves a loose heart** (the shapeshifter is devoured into the species, as a predation).
-4. **A Space shapeshifter is the Space size but not thinned.** The game's Space erosion rewrites prefab meshes; this
-   skin is made at run time. Thinning would be done in the decoder and changes the look.
+2. **Conversion is the fixing artifact** (2026-12-13, below). Missions, hold and steer are yours to design (section 6).
+3. **A conversion passes its heart into the species** (Garrett, 2026-12-13, decision 3B; it used to leave a loose heart).
+4. **A Space shapeshifter is thinned in the decoder** (Garrett, 2026-12-13, decision 4B): its strands are 0.6 as wide
+   (`Shapeshifter Shapes.asset` `spaceStrandWidth`; harness bar B14). The game's prefab-mesh Space erosion still has
+   nothing to read, so the prefabs keep `spindleAuthoredEroded`.
 5. **A kaiju is not sized by element** (its members are the size their stations give them); its element shows in its
    hearts and its armour. A Mass kaiju's shields may crowd its hearts: for the editor to show.
 6. **Free shapeshifters neither breed nor starve.** They grow on trail and shrink when shot. Six of each element.
 7. **The skills are in the repository** (`.claude/skills/`), so every collaborator's session has them.
+
+### The fix and the lifecycle (2026-12-13)
+
+Garrett: "make a conversion in game artifact now so that conversion is not a stub. when shapeshifters starve they should
+only loos one prism at a time while starving, and grow prisms while consuming. both of these triggering a shift to a new
+form. shape shifter grow instead of breeding. they can split and merge as well. when their count is too high they merge,
+too low and they split. this is why the big and giant fauna are useful. new crystals are only minted after consuming
+prisms. otherwise mergers and splits should result in the same or fewer crystals on the new form which results in excess
+crystals becoming active lime crystals."
+
+- **The fixing artifact** (`ShapeshifterFixer`): one loose `ArtifactPickup` with id `shapeshifter-fix` per cell, spilled
+  where the shapeshifters swim when none stands. Any vessel can use it on any shapeshifter (Garrett, 2026-12-13, item 17; it only converts, hold and steer will be vessel abilities, item 16C). A player takes it with RB (the payload system's own rules: RB
+  again lets it go, a dying vessel drops it). Carried within 60 u of a shapeshifter at rest on a real species' form for
+  2.5 s, it converts it. Section 6's "hold" and "steer" verbs are not built; its look is the payload's placeholder.
+- **The tour** (`ShapeshifterTour`, item 21: "trim down the fauna into just the right number of prisms and know that it
+  will morph and spend some time with each of the different fauna with the same prism count"): a drift goes toward the
+  body of its count it has been longest away from, by the fewest changes along same-count lines walked either way (a
+  turning line is the same body read backwards). Held at a count, it visits every body of it, every round (bar B15:
+  99 starts, none missed a body; at most 55 drifts between two visits to one body, the largest count has 27 bodies).
+- **Starve**: 45 s without a meal sheds one prism as a skeleton (its mass stays in the cell) and the body steps down; it
+  never sheds its last. **Grow**: unchanged, 16 volume eaten is a prism and a step up.
+- **Mint**: every 64 volume EATEN mints a crystal (at most 4 held). Mass gained by a merge mints nothing.
+- **Merge and split** (`ShapeshifterKin`): "count" is read as the school's: like-sized companions within sight, against
+  the company its size keeps (ten small, two large). Over 1.5 x: it devours the nearest like-sized companion at rest
+  (prisms together at most 20); the companion's heart drops as an active lime crystal, its prisms are banked and regrow
+  here one rung at a time, its unspent minted crystals come along. Under 0.5 x, holding a minted crystal and 2+ prisms:
+  half its prisms leave and are the body of a new shapeshifter beside it, whose heart is the minted crystal. A split
+  never makes a crystal; a merge always frees one. Only free shapeshifters; kaiju colonies neither merge nor split yet.
+- **Population**: the seeder only restores a species from nothing (floor 1); the cap is 12 of each element.
+
+- **The dragon swims along its own S** (Garrett, 2026-12-13: "a 3d hierarchical sinusoidal pattern ... the dragon
+  traces through its own path"). A serpent colony's S is its path's, not its stations': circle, a slow 3D swell, the
+  body's own S, and the limbs' and whiskers' small waves on top (`ShapeshifterSerpent`,
+  `fauna_kit/shapeshifter/serpent.py`). Every member is where the head was. Other colonies still bend their stations
+  round the circle.
 
 ### Limits of the port
 
@@ -379,4 +416,61 @@ then removed; see the PR). `ShapeshifterTests` (12 edit-mode tests) compile and 
 - Decodes are budgeted (8 a frame across all shapeshifters): with many changing at once each updates less often.
 - A body with no viable line at its new count changes by the nearest body, which the lab's bar did not pass.
 - The swarm that fuses into a giant and the galaxy rule are still lab only.
+
+## 13. Large, Giant and Kaiju: one form each, made of many crystals (2026-12-13)
+
+Garrett, decision sheet item 5: "only one form for large, giant, and Kaiju fauna. Lets have them be multidomain and
+multielement. Lets try to balance the domains and elements across all of them, but each one is an expression of its
+domains and elements. lets have merger require the larger form as a subset of the swarm. and splits only form into
+what they can as well. if flora are consumed then they can grow toward large, giant, or kaiju. kaiju leaving a cell is
+how a cell can deal with too many shifters. we will need many more forms." Item 12: "we can have swarms converge
+before merging ... so the form they converge to has a connection to the form they merge to." Later the same day:
+"Giant fauna should have an omni crystal as their heart, where a small fauna would have a crystal. the ark is
+mimicking giant fauna. kaiju should have a little cell with its own omnicrystal in place of their heartcrystal", and
+"the real volvox should reproduce like a real volvox".
+
+### The model
+
+- **A crystal is a token**: one element (Charge, Mass, Space, Time) and one domain (Jade, Ruby, Blue, Gold), 16 in
+  all. Every colony member is one crystal, so every station of every colony carries one token: its RECIPE (in the
+  colony file, `ladder/recipes.py` checks it). A colony's lead element and domain (`EXPRESSES`) are the ones it shows.
+- **The roster** is 24 colonies, 8 per tier; in each tier every element and every domain leads exactly two
+  (`recipes.py check`, `table --md`; renders `recipes.py sheet`).
+- **Converge**: a swarm holding tokens `have` becomes the colony and count whose recipe is a subset of `have`, the
+  largest count first, then the recipe whose element and domain shares are nearest the swarm's. Recipes nest
+  (`layout(c - 1)` is `layout(c)` less one station), so the largest count that fits is found from the top.
+- **Split**: converge repeatedly on what is left; what fits nothing goes free. No crystal is ever made.
+
+### In the game
+
+| rule | how | where |
+|---|---|---|
+| a crystal minted by eating | the shapeshifter's element, the domain of the prism it ate | `ShapeshifterFauna.OnFed`, `Fauna.LastBiteDomain` |
+| converge, then merge | a crowded shapeshifter counts the crystals within 600 u; if they converge to a colony, the nearest who hold its recipe swim together 6 s, then merge; used hearts pass in (3B), spare hearts drop | `TryConverge`, `MergeIntoColony` |
+| where a merged colony lives | Big and Giant: a circle round the cell's centre through where the swarm met, inside the membrane; Kaiju: the same, then it spirals out and leaves with every crystal | `ShapeshifterColony.Prepare`, `ShapeshifterOrbit.Through`, `Depart` |
+| grow | a colony takes in the free shapeshifter whose crystal its next count asks for | `ShapeshifterColony.TryAbsorb` |
+| hurt, split | a member's death: the largest count of its own colony its members hold, else the largest colony they make; members with no station go free as shapeshifters | `CloseRanks`, `GoFree` |
+| bud (the Volvox) | at its full count it ripens 90 s, then becomes two of its kind | `Bud`, the table's `@buds` line |
+| hearts of the largest | a Giant carries a sealed omni crystal, a Kaiju a little cell round one; freed when it dies | `KeepHeart`, `FreeColonyHeart` |
+
+The solver (`ShapeshifterRecipes`, pure C#) is held to `recipes.py` case by case by harness bar B18 (every colony's
+floor and top, seeded random swarms, a one-domain swarm), and the merged colony's circle by B19.
+
+### Readings taken (Garrett's to change)
+
+- Free shapeshifters are born in any of the four domains (`bornInAnyDomain`, set by the generator). Without it a
+  one-domain cell can never hold a many-domain recipe; it departs from "fauna spawn in one colour" for this cell only.
+- A minted crystal takes the shapeshifter's own element and the domain of what it ate.
+- A minted crystal the merge has no room for is lost (it was never an object); a spare heart drops as a lime crystal.
+- A Giant's omni heart costs no crystals. Garrett (2026-12-13): "it should be inactive (blue) and activate upon death
+  consistent with other fauna": it is a living heart (blue, sealed) and activates when the colony dies.
+- The shipped random kaiju also uses its recipe: hurt, it sheds free shapeshifters outside the membrane, which swim
+  home.
+
+### Not built
+
+- A real fauna for each new form (item 17): the colonies have no species configs, so none converts.
+- Two colonies merging with each other, and a colony absorbing a minted crystal (only hearts are taken in).
+- A split's second-largest form as a colony of its own (only budding makes two colonies; other splits keep the
+  largest and free the rest).
 

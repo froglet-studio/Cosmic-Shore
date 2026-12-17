@@ -10,8 +10,9 @@ namespace CosmicShore.Gameplay
     /// ladder or on its way to another (Garrett, 2026-12-12; Docs/Studios/SHAPESHIFTERS.md). It swims, senses and
     /// eats as every <see cref="LightFauna"/> does; what is its own is that its BODY is a state:
     /// <list type="bullet">
-    /// <item><b>Drift.</b> Left alone it rests at a form for a while, then changes to a neighbour with the same
-    /// number of prisms.</item>
+    /// <item><b>Drift.</b> Left alone it rests at a form for a while (20 to 47 s: Garrett, 2026-12-13, "shift about 30%
+    /// as often"), then changes toward the body of its prism count it has been longest away from, so a shapeshifter held
+    /// at a count visits every fauna of that count in turn (<see cref="ShapeshifterTour"/>, item 21).</item>
     /// <item><b>Step down.</b> When a prism of its body is destroyed it becomes the body that has that many prisms
     /// (the size ladder: "as prisms are killed, a fauna morphs into the fauna that matches its prism count"). It dies
     /// when its last prism does, as every fauna does: nothing here survives the loss of its whole body.</item>
@@ -19,6 +20,10 @@ namespace CosmicShore.Gameplay
     /// the body one rung up.</item>
     /// <item><b>Convert.</b> Held at a form that is a fauna of the game, it can be made that fauna
     /// (<see cref="TryConvert"/>): the species is born where it is and the shapeshifter is devoured into it.</item>
+    /// <item><b>School.</b> Free shapeshifters swim together by their size, read every frame (Garrett, 2026-12-13: "know
+    /// their size and follow appropriate swarm dynamics"): small bodies school tight and quick, large ones pod loose and
+    /// slow, each keeps company with bodies near its size, and every pair keeps the larger one's room, so big bodies no
+    /// longer shove into each other (<see cref="ShapeshifterSchool"/>).</item>
     /// </list>
     ///
     /// <para>The body is built at run time from the library (<see cref="ShapeshifterLibraryAsset"/>): the prefab holds
@@ -49,7 +54,7 @@ namespace CosmicShore.Gameplay
         [SerializeField] Vector2Int bornWithPrisms = new(1, 20);
 
         [Tooltip("Seconds it rests at a form before drifting to a neighbour of the same prism count (a range, rolled each rest).")]
-        [SerializeField] Vector2 restSeconds = new(6f, 14f);
+        [SerializeField] Vector2 restSeconds = new(20f, 47f);
 
         [Tooltip("The least seconds any change takes. The library gives each change its own least time (no vertex " +
                  "crosses more than 6% of the body in a thirtieth of a second); this is the floor under it.")]
@@ -58,13 +63,150 @@ namespace CosmicShore.Gameplay
         [Tooltip("The prism volume it must eat to grow one prism and step up a rung (16 is one nominal prism).")]
         [SerializeField, Min(1f)] float growthVolume = 16f;
 
+        [Header("Lifecycle (Garrett, 2026-12-13: grow, starve, merge and split instead of breeding)")]
+        [Tooltip("Seconds without a meal before it sheds one prism, and again after each such span while it goes " +
+                 "hungry; each shed is a step down. It never sheds its last prism: a one-prism shapeshifter waits to " +
+                 "eat. 0: it never starves.")]
+        [SerializeField, Min(0f)] float starveSeconds = 45f;
+
+        [Tooltip("Prism volume it must EAT to mint one new crystal (16 is one nominal prism). Mass it gains by a merge " +
+                 "mints nothing. A split spends one minted crystal: the child's heart.")]
+        [SerializeField, Min(1f)] float mintVolume = 64f;
+
+        [Tooltip("Seconds between looks at its school for a merge or a split (ShapeshifterKin).")]
+        [SerializeField, Min(0.5f)] float kinSeconds = 4f;
+
+        [Tooltip("It merges with a like-sized companion when its like-sized company is more than this times the " +
+                 "company its size keeps (ten small ones, two large).")]
+        [SerializeField, Min(1f)] float crowdedAt = 1.5f;
+
+        [Tooltip("It splits in two (spending a minted crystal; two prisms or more) when its like-sized company is less " +
+                 "than this times the company its size keeps.")]
+        [SerializeField, Range(0f, 1f)] float sparseAt = 0.5f;
+
+        [Tooltip("How near a merge partner must be, a multiple of the two bodies' reaches added.")]
+        [SerializeField, Min(1f)] float mergeReach = 2f;
+
+        [Header("Moods (FaunaMood, one a school)")]
+        [Tooltip("Swim in the school's moods (cruise, glide, dart, hover; FaunaMood): the school changes pace together, and the long-run mean speed is kept.")]
+        [SerializeField] bool moods = true;
+        [Tooltip("How much less a body of the largest size changes pace with its school's mood than the smallest (0 = as much, 1 = not at all).")]
+        [SerializeField, Range(0f, 1f)] float largeMoodDamping = 0.5f;
+
+        [Header("Colonies (Garrett, 2026-12-13, items 5 and 12: merge by subset, converge first)")]
+        [Tooltip("Born in any of the four domains rather than the cell's, so a swarm can hold the many-domain recipes " +
+                 "of the Big, Giant and Kaiju colonies. Off: the cell's domain, as every other fauna.")]
+        [SerializeField] bool bornInAnyDomain;
+
+        [Tooltip("How far round it a crowded shapeshifter counts its school's crystals when it looks for a colony they " +
+                 "can make together, in units.")]
+        [SerializeField, Min(1f)] float gatherReach = 600f;
+
+        [Tooltip("Seconds a swarm converges (swims together to where it will merge) before it becomes the colony.")]
+        [SerializeField, Min(0.5f)] float convergeSeconds = 6f;
+
+        [Tooltip("The colony tiers a swarm may merge into: 1 Big, 2 Giant, 4 Kaiju, added (7: all three).")]
+        [SerializeField, Range(0, 7)] int colonyTiers = 7;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
+
+        // The school: every free shapeshifter alive, the swimmers' snapshot one frame shares, and the school's size range
+        // (from the library: every free body in every element).
+        static readonly List<ShapeshifterFauna> s_school = new();
+        static ShapeshifterSchool.Swimmer[] s_swimmers = new ShapeshifterSchool.Swimmer[32];
+        static int s_snapshotFrame = -1, s_count;
+        static ShapeshifterLibrary s_sizedFor;
+        static float s_small, s_large;
+
+        // A school's MOOD (FaunaMood: cruise, glide, dart, hover): one a school, ticked once a frame, so a school darts and
+        // glides together and stays a school; each body keeps a small pace of its own and a large one changes pace less.
+        static readonly Dictionary<int, FaunaMood> s_moods = new();
+        static readonly List<int> s_moodsTicked = new();
+        float _pace = 1f;
+        int _seat = -1;
+        Vector3 _swim;
+        bool _schooling;
         readonly List<HealthPrism> _freed = new();
         readonly ShapeshifterFormReplica _replica = new();
         readonly byte[] _formBytes = new byte[ShapeshifterFormState.Size];
         float _restUntil, _bank;
         bool _leaving, _built, _published;
+
+        // the lifecycle: when it last ate, what it has eaten toward its next crystal, the crystals it has minted and not
+        // spent, its next look at its school, and (a split's child only) the parent's prisms it is born with
+        const int MostMinted = 4;
+        float _lastFed, _towardMint, _nextKin;
+        // each minted crystal is a token (ShapeshifterRecipes.Token): its element and the domain of what it ate
+        readonly List<int> _minted = new(MostMinted);
+        bool _settle, _domainGiven;
+
+        // converging: the swarm it is swimming with toward a merge, where they meet and when they merge (the lead
+        // holds the list and the colony they converged to)
+        ShapeshifterFauna _gatherLead;
+        Vector3 _gatherAt;
+        float _gatherUntil;
+        List<ShapeshifterFauna> _gathered;
+        static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
+        static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
+        List<HealthPrism> _adopt;
+
+        // the tour: when it last rested at each form (never: -infinity), and the search's scratch (shared, main thread)
+        float[] _seen;
+        static int[] s_tourQueue, s_tourFrom;
+
+        float[] NewSeen()
+        {
+            var seen = new float[_lib.Forms.Length];
+            for (int i = 0; i < seen.Length; i++) seen[i] = float.NegativeInfinity;
+            return seen;
+        }
+
+        /// <summary>Crystals it has minted by eating and not yet spent on a split.</summary>
+        public int Minted => _minted.Count;
+
+        /// <summary>Its heart's token: its element and its domain (<see cref="ShapeshifterRecipes.Token"/>).</summary>
+        public int Token => ShapeshifterRecipes.Token((int)Element, (int)domain);
+
+        /// <summary>True while it swims with a swarm toward a merge.</summary>
+        public bool IsConverging => _gatherLead && !_gatherLead._leaving;
+
+        /// <summary>The nearest free shapeshifter in <paramref name="cell"/> whose heart is <paramref name="token"/> and
+        /// that is free to be taken in (not converging, leaving or immune), and its squared distance; null when none.</summary>
+        public static ShapeshifterFauna NearestFree(Vector3 at, int token, Cell cell, out float sq)
+        {
+            ShapeshifterFauna best = null;
+            sq = float.MaxValue;
+            for (int i = 0; i < s_school.Count; i++)
+            {
+                var o = s_school[i];
+                if (!o || o._leaving || o._body == null || o._gatherLead || o.IsPredationImmune || o.HostCell != cell || o.Token != token) continue;
+                float d = (o.transform.position - at).sqrMagnitude;
+                if (d < sq) { sq = d; best = o; }
+            }
+            return best;
+        }
+
+        /// <summary>It is taken into a colony: its heart passes in (none drops, decision 3B) and its body implodes into
+        /// <paramref name="into"/>. False when it cannot be taken (dying, immune).</summary>
+        public bool PassInto(string byName, Transform into)
+        {
+            if (_leaving || IsPredationImmune) return false;
+            PassHeartOn();
+            _minted.Clear();
+            return Predated(byName, into);
+        }
+
+        /// <summary>Add its crystals (its heart and every minted one) to token counts.</summary>
+        public void CountTokens(int[] counts)
+        {
+            int t = Token;
+            if (t >= 0) counts[t]++;
+            for (int i = 0; i < _minted.Count; i++) counts[_minted[i]]++;
+        }
+
+        /// <summary>Its live body prisms.</summary>
+        public int PrismCount => _body?.PrismCount ?? 0;
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -91,12 +233,133 @@ namespace CosmicShore.Gameplay
         {
             // The body exists before the base class looks for it: LightFauna.Initialize colours, initialises and
             // armours whatever HealthPrisms it finds under the root.
+            // a shapeshifter of any domain (the many-domain colonies need them); a split's or a colony's child is given its own
+            if (bornInAnyDomain && !_domainGiven) domain = (Domains)Random.Range(1, 5);
             if (!_built && !Build()) return;
             base.Initialize(cell);
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
             _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
+            _lastFed = Time.time;
+            _nextKin = Time.time + kinSeconds * (1f + Random.value);
+            JoinSchool();
+            // a split's child seats the prisms it was given once its element is rolled (after Initialize)
+            _settle = _body.PrismCount > 0 && _body.SeatSize(0) == Vector3.zero;
         }
+
+        /// <summary>How far its body reaches from its heart right now, in world units: the form's reach at its
+        /// element's size, eased with the skin during a change (<see cref="ShapeshifterLibrary.Form.Reach"/>).</summary>
+        public float Reach
+        {
+            get
+            {
+                if (_body == null) return 0f;
+                float r = _lib.Forms[_body.Form].Reach * _lib.Forms[_body.Form].ElementScale((int)Element);
+                if (_body.Changing)
+                {
+                    float p = _body.Progress, e = p * p * (3f - 2f * p);
+                    float to = _lib.Forms[_body.Target].Reach * _lib.Forms[_body.Target].ElementScale((int)Element);
+                    if (r > 0f && to > 0f) r *= Mathf.Pow(to / r, e);
+                }
+                return r;
+            }
+        }
+
+        public override float CurrentSpeed => _schooling ? _swim.magnitude : base.CurrentSpeed;
+
+        void JoinSchool()
+        {
+            if (_schooling) return;
+            s_school.Add(this);
+            _schooling = true;
+            _pace = FaunaGait.HashRange((uint)GetInstanceID() * 2654435761u, 7u, 0.94f, 1.06f);
+            _swim = transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+            if (s_sizedFor != _lib)
+            {
+                ShapeshifterSchool.SizeRange(_lib, out s_small, out s_large);
+                s_sizedFor = _lib;
+            }
+        }
+
+        void LeaveSchool()
+        {
+            if (!_schooling) return;
+            s_school.Remove(this);
+            _schooling = false;
+            s_snapshotFrame = -1;
+            if (s_school.Count == 0) s_moods.Clear();   // a school's mood ends with its last swimmer
+        }
+
+        /// <summary>Every schooling shapeshifter's place, velocity and reach, read once a frame (the first to swim reads
+        /// it), so each one steers against the same picture.</summary>
+        static void Snapshot()
+        {
+            if (s_snapshotFrame == Time.frameCount) return;
+            s_snapshotFrame = Time.frameCount;
+            s_count = s_school.Count;
+            if (s_swimmers.Length < s_count) s_swimmers = new ShapeshifterSchool.Swimmer[Mathf.NextPowerOfTwo(s_count)];
+            for (int i = 0; i < s_count; i++)
+            {
+                var f = s_school[i];
+                var p = f.transform.position;
+                var v = f._swim;
+                var host = f.HostCell;
+                s_swimmers[i] = new ShapeshifterSchool.Swimmer
+                {
+                    X = p.x, Y = p.y, Z = p.z, Vx = v.x, Vy = v.y, Vz = v.z, Reach = f.Reach,
+                    School = host ? host.GetInstanceID() : 0,
+                };
+                f._seat = i;
+            }
+            TickMoods(Time.deltaTime);
+        }
+
+        /// <summary>Every school's mood steps once a frame (the frame's first swimmer steps them). A school's mood starts
+        /// from its school's id, so the same cell's school always starts the same way.</summary>
+        static void TickMoods(float dt)
+        {
+            s_moodsTicked.Clear();
+            for (int i = 0; i < s_count; i++)
+            {
+                int school = s_swimmers[i].School;
+                if (s_moodsTicked.Contains(school)) continue;
+                s_moodsTicked.Add(school);
+                if (!s_moods.TryGetValue(school, out var mood)) mood.Start((uint)school * 2654435761u + 0x5bd1e995u);
+                mood.Tick(dt, false);
+                s_moods[school] = mood;
+            }
+        }
+
+        /// <summary>This body's share of its school's mood: the school's pace, damped for a large body, times its own.</summary>
+        float MoodSpeed(int school)
+        {
+            if (!moods || !s_moods.TryGetValue(school, out var mood)) return 1f;
+            float share = ShapeshifterSchool.SizeShare(Reach, s_small, s_large);
+            return (1f + (mood.Speed - 1f) * (1f - largeMoodDamping * share)) * _pace;
+        }
+
+        protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
+        {
+            velocity = intent;
+            if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
+            Snapshot();
+            if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
+            // the school's mood sets the pace; feeding keeps the meal's own pace (its brake is a hover already)
+            if (!FeedingEngaged) intent *= MoodSpeed(s_swimmers[_seat].School);
+            // the flock's speeds; an intent slower than the least is a brake (it hovers to eat), and a hover is not stalling
+            float top = Mathf.Max(LeashTopSpeed, intent.magnitude), least = LeashMinSpeed;
+            // converging: it swims for where its swarm meets (and the school still keeps each one's room)
+            if (IsConverging) intent = Vector3.ClampMagnitude((_gatherAt - transform.position) / 1.5f, top);
+            if (intent.magnitude < 0.99f * least) least = 0f;
+            ShapeshifterSchool.Steer(s_swimmers, s_count, _seat, s_small, s_large, intent.x, intent.y, intent.z,
+                top, least, dt, out float vx, out float vy, out float vz);
+            _swim = new Vector3(vx, vy, vz);
+            if (!IsFinite(_swim)) _swim = intent;
+            velocity = _swim;
+            return true;
+        }
+
+        static bool IsFinite(Vector3 v) => float.IsFinite(v.x) && float.IsFinite(v.y) && float.IsFinite(v.z);
 
         bool Build()
         {
@@ -109,7 +372,8 @@ namespace CosmicShore.Gameplay
 
             int lo = Mathf.Clamp(Mathf.Min(bornWithPrisms.x, bornWithPrisms.y), 1, 20);
             int hi = Mathf.Clamp(Mathf.Max(bornWithPrisms.x, bornWithPrisms.y), lo, 20);
-            int form = RandomBody(Random.Range(lo, hi + 1));
+            bool adopting = _adopt is { Count: > 0 };
+            int form = RandomBody(adopting ? Mathf.Clamp(_adopt.Count, 1, 20) : Random.Range(lo, hi + 1));
             if (form < 0)
             {
                 CSDebug.LogError($"{nameof(ShapeshifterFauna)} on {name}: the library has no body of {lo} to {hi} prisms.");
@@ -118,10 +382,20 @@ namespace CosmicShore.Gameplay
 
             _body = new ShapeshifterBody(shapes, skin, body);
             _body.Rest(form);
-            var seats = _lib.Forms[form].Prisms;
-            for (int i = 0; i < seats.Length; i++)
-                _body.AddPrism(_body.SeatAt(form, i));
-            _body.SeatAtRest();
+            if (adopting)
+            {
+                // a split's child: the parent's prisms, where they are; SettleAdopted rides them to their seats
+                for (int i = 0; i < _adopt.Count; i++)
+                    if (_adopt[i] && !_adopt[i].destroyed) _body.Adopt(_adopt[i]);
+            }
+            else
+            {
+                var seats = _lib.Forms[form].Prisms;
+                for (int i = 0; i < seats.Length; i++)
+                    _body.AddPrism(_body.SeatAt(form, i));
+                _body.SeatAtRest();
+            }
+            _adopt = null;
             _built = true;
             return true;
         }
@@ -228,6 +502,13 @@ namespace CosmicShore.Gameplay
         }
 
         float _changeSeconds;
+
+        /// <summary>Taken onto a stream (again): its form is published again on the next tick (<see cref="PublishCurrent"/>).</summary>
+        protected internal override void OnStreamBound()
+        {
+            _published = false;
+            base.OnStreamBound();
+        }
 
         protected override void OnEnteredPuppetMode()
         {
@@ -343,6 +624,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void ApplyElementScale()
         {
+            _body.StrandWidth = shapes.StrandWidth(Element);     // a Space body is thinned (decision 4B)
             int element = (int)Element;
             float s = _lib.Forms[_body.Form].ElementScale(element);
             if (_body.Changing)
@@ -376,6 +658,19 @@ namespace CosmicShore.Gameplay
             }
             // A puppet decides nothing: no rest timer, no meal and no prism count moves its form. The host's events do.
             if (!IsSimAuthority || !_replica.MayDecide) return;
+            // a swarm converging to a colony does nothing else until it merges (the lead merges it when the time is up)
+            if (_gatherLead)
+            {
+                if (_gatherLead._leaving) EndConverging();
+                else if (_gatherLead == this && Time.time >= _gatherUntil) MergeIntoColony();
+                return;
+            }
+            if (_settle)
+            {
+                _settle = false;
+                SettleAdopted();
+                return;
+            }
 
             // At rest. What happened during the last change comes first: the body must match its prism count.
             int live = _body.PrismCount;
@@ -399,16 +694,25 @@ namespace CosmicShore.Gameplay
                 }
             }
 
-            // Drift to a neighbour of the same count.
+            // Starve: a long hunger sheds one prism, and the body steps down when it next rests.
+            if (Starve(live)) return;
+
+            // Merge or split, by how crowded its school is.
+            if (Time.time >= _nextKin)
+            {
+                _nextKin = Time.time + kinSeconds;
+                if (Kin(live)) return;
+            }
+
+            // Drift: the tour of every body of its count, longest-unseen first (Garrett, 2026-12-13, item 21).
             if (Time.time >= _restUntil)
             {
-                var f = _lib.Forms[form];
-                if (f.Side.Length > 0)
-                {
-                    int k = Random.Range(0, f.Side.Length);
-                    Change(f.Side[k], f.SideSeconds[k]);
-                }
-                else
+                _seen ??= NewSeen();
+                _seen[form] = Time.time;
+                s_tourQueue ??= new int[_lib.Forms.Length];
+                s_tourFrom ??= new int[_lib.Forms.Length];
+                int to = ShapeshifterTour.Next(_lib, form, _seen, s_tourQueue, s_tourFrom, out float seconds);
+                if (to < 0 || !Change(to, seconds))
                     _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
             }
         }
@@ -434,8 +738,300 @@ namespace CosmicShore.Gameplay
         {
             // a puppet still grazes its own peer's mass (the movers contract), but its meals decide nothing: the host's do
             if (_leaving || !_replica.MayDecide) return;
+            volume = Mathf.Max(0f, volume);
+            _lastFed = Time.time;
             // no more than a full ladder's worth is ever banked
-            _bank = Mathf.Min(_bank + Mathf.Max(0f, volume), growthVolume * 20f);
+            _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
+            // a crystal is minted only from what it eats (Garrett, 2026-12-13): its element, the domain of what it ate
+            var ate = LastBiteFrame == Time.frameCount && LastBiteDomain >= Domains.Jade && LastBiteDomain <= Domains.Gold ? LastBiteDomain : domain;
+            _towardMint += volume;
+            while (_towardMint >= mintVolume && _minted.Count < MostMinted)
+            {
+                _towardMint -= mintVolume;
+                int t = ShapeshifterRecipes.Token((int)Element, (int)ate);
+                if (t >= 0) _minted.Add(t);
+            }
+            if (_minted.Count >= MostMinted) _towardMint = Mathf.Min(_towardMint, mintVolume);
+        }
+
+        // ── The lifecycle (Garrett, 2026-12-13) ──────────────────────────────────────────────────────────────────
+        // "when shapeshifters starve they should only loose one prism at a time while starving, and grow prisms while
+        // consuming. both of these triggering a shift to a new form. shape shifter grow instead of breeding. they can
+        // split and merge as well. when their count is too high they merge, too low and they split ... new crystals are
+        // only minted after consuming prisms. otherwise mergers and splits should result in the same or fewer crystals
+        // on the new form which results in excess crystals becoming active lime crystals."
+
+        /// <summary>A hunger of <see cref="starveSeconds"/> sheds one prism (left where it is, as a skeleton: its mass
+        /// stays in the cell). True when it shed one.</summary>
+        bool Starve(int live)
+        {
+            if (starveSeconds <= 0f || Time.time - _lastFed < starveSeconds) return false;
+            _lastFed = Time.time;           // the next prism goes one more hunger from now
+            if (live <= 1) return false;    // never the last: a one-prism shapeshifter waits to eat
+            var hp = _body.PrismAt(live - 1);
+            _body.Remove(hp);
+            if (hp && !hp.destroyed) hp.LeaveAsSkeleton(cell ? cell.transform : null, recycleWhenDestroyed: true);
+            CacheBodyPrisms();
+            return true;
+        }
+
+        /// <summary>Merge or split, by how many like-sized companions its school holds (<see cref="ShapeshifterKin"/>).</summary>
+        bool Kin(int live)
+        {
+            if (!_schooling) return false;
+            Snapshot();
+            if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
+            float reach = s_swimmers[_seat].Reach;
+            int company = ShapeshifterKin.Company(s_swimmers, s_count, _seat, s_small, s_large);
+            int wanted = ShapeshifterKin.Wanted(reach, s_small, s_large);
+            return ShapeshifterKin.Judge(company, wanted, crowdedAt, sparseAt) switch
+            {
+                // a crowd first looks for a colony its swarm can make together, and only then fuses pairwise
+                ShapeshifterKin.Verdict.Merge => TryConverge() || TryMerge(live),
+                ShapeshifterKin.Verdict.Split => TrySplit(live),
+                _ => false,
+            };
+        }
+
+        /// <summary>
+        /// Fuse with the nearest like-sized companion at rest whose prisms and this one's are twenty or fewer: the
+        /// companion is devoured into this body (its prisms implode into this heart and are banked, so this body grows
+        /// them back one rung at a time) and its heart, the crystal the new body has no use for, is freed as an active
+        /// lime crystal. Its unspent minted crystals come with it. Mass gained this way mints nothing.
+        /// </summary>
+        bool TryMerge(int live)
+        {
+            if (live >= 20 || IsPredationImmune) return false;
+            var me = s_swimmers[_seat];
+            ShapeshifterFauna best = null;
+            float bestSq = float.MaxValue;
+            for (int j = 0; j < s_count; j++)
+            {
+                if (j == _seat) continue;
+                var o = s_swimmers[j];
+                var other = s_school[j];
+                if (o.School != me.School || !other || other._leaving || other._body == null || other._body.Changing) continue;
+                // only into a form the library holds (Garrett, 2026-12-13: "merger require the larger form")
+                if (other.IsPredationImmune || live + other.PrismCount > 20 || _lib.BodyOfCount(_body.Form, live + other.PrismCount) < 0) continue;
+                if (ShapeshifterSchool.Likeness(me.Reach, o.Reach) < ShapeshifterKin.LikeEnough) continue;
+                float dx = o.X - me.X, dy = o.Y - me.Y, dz = o.Z - me.Z, sq = dx * dx + dy * dy + dz * dz;
+                float r = mergeReach * (me.Reach + o.Reach);
+                if (sq <= r * r && sq < bestSq) { bestSq = sq; best = other; }
+            }
+            if (!best) return false;
+
+            int got = best.PrismCount;
+            var minted = new List<int>(best._minted);
+            // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
+            if (!best.Predated(name, transform)) return false;
+            _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
+            for (int i = 0; i < minted.Count && _minted.Count < MostMinted; i++) _minted.Add(minted[i]);
+            return true;
+        }
+
+        /// <summary>
+        /// Split in two: half its prisms (rounded down) leave this body and are the body of a new shapeshifter born
+        /// beside it, whose heart is one crystal this one minted by eating. Without a minted crystal it cannot split
+        /// (a split never makes a crystal), and not past its species' cap in this cell.
+        /// </summary>
+        bool TrySplit(int live)
+        {
+            if (_minted.Count <= 0 || live < 2 || !IsSimAuthority) return false;
+            var config = SourceConfig;
+            var host = HostCell;
+            if (!config || !host || host.IsFaunaAtCap(config) || config.FaunaPrefab is not ShapeshifterFauna prefab) return false;
+
+            int k = live / 2;
+            // "splits only form into what they can": both halves must be bodies the library holds
+            if (_lib.BodyOfCount(_body.Form, live - k) < 0 || _lib.BodyOfCount(_body.Form, k) < 0) return false;
+            var given = new List<HealthPrism>(k);
+            for (int i = 0; i < k; i++)
+            {
+                var hp = _body.PrismAt(_body.PrismCount - 1);
+                _body.Remove(hp);
+                if (!hp || hp.destroyed) continue;
+                // it stops being this body's tissue (spindle, lifeform and owner links dropped) before the child takes it
+                hp.LeaveAsSkeleton(host.transform);
+                given.Add(hp);
+            }
+            CacheBodyPrisms();
+            if (given.Count == 0) return false;
+
+            // the child's heart is the last crystal it minted: the domain of what it ate then
+            int token = _minted[^1];
+            _minted.RemoveAt(_minted.Count - 1);
+            BornFrom(prefab, config, host, transform.position, transform.rotation, (Domains)ShapeshifterRecipes.DomainOf(token), given, Goal);
+            return true;
+        }
+
+        /// <summary>
+        /// A free shapeshifter born of another body (a split's child, or a colony member that went free): in
+        /// <paramref name="bornDomain"/>, under <paramref name="config"/> (whose element it takes), with the prisms it is
+        /// given ridden to its seats. Through the calls every birth makes.
+        /// </summary>
+        public static ShapeshifterFauna BornFrom(ShapeshifterFauna prefab, FaunaConfigurationSO config, Cell host, Vector3 at,
+            Quaternion facing, Domains bornDomain, List<HealthPrism> given, Vector3 goal)
+        {
+            var born = Instantiate(prefab, at, facing);
+            born._adopt = given;
+            born.domain = bornDomain;
+            born._domainGiven = true;
+            born.Goal = goal;
+            if (born is ISpeciesDataOverride worldData) worldData.BindSpeciesData(config);
+            born.Initialize(host);
+            born.AssignLineage(host, config);
+            host.RegisterSpawnedObject(born.gameObject);
+            FaunaNetworkSync.ServerSpawn(born);
+            return born;
+        }
+
+        // ── Converge, then merge into a colony (Garrett, 2026-12-13, decision sheet items 5 and 12) ─────────────────
+        // "lets have merger require the larger form as a subset of the swarm. and splits only form into what they can as
+        // well"; "we can have swarms converge before merging ... so the form they converge to has a connection to the
+        // form they merge to". A crowded shapeshifter counts the crystals (element x domain) its school holds round it.
+        // When they hold the recipe of a Big, Giant or Kaiju colony, the largest such colony, nearest their mix, is the
+        // form they converge to: the nearest of them who between them hold that recipe swim together for
+        // convergeSeconds, then merge into it. A used heart passes into the colony (decision 3B); a heart the recipe had
+        // no room for is freed as an active crystal (Fauna.Die); every prism implodes into the new body.
+
+        bool TryConverge()
+        {
+            var recipes = shapes.Recipes;
+            var host = HostCell;
+            if (recipes == null || colonyTiers == 0 || !host || !shapes.ColonyConfig || shapes.ColonyConfig.FaunaPrefab is not ShapeshifterColony) return false;
+
+            s_candidates.Clear();
+            var here = transform.position;
+            float reachSq = gatherReach * gatherReach;
+            for (int j = 0; j < s_count; j++)
+            {
+                var o = s_school[j];
+                if (!o || o._leaving || o._body == null || o._gatherLead || o.IsPredationImmune || o.HostCell != host) continue;
+                float sq = (o.transform.position - here).sqrMagnitude;
+                if (sq <= reachSq) s_candidates.Add((o, sq));
+            }
+            System.Array.Clear(s_have, 0, s_have.Length);
+            for (int i = 0; i < s_candidates.Count; i++) s_candidates[i].who.CountTokens(s_have);
+            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return false;
+
+            // the nearest who between them hold the recipe: each one taken holds a crystal it still needs
+            s_candidates.Sort((a, b) => a.sq.CompareTo(b.sq));
+            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
+            int owed = 0;
+            for (int t = 0; t < s_need.Length; t++) owed += s_need[t];
+            _gathered = new List<ShapeshifterFauna>();
+            var meet = Vector3.zero;
+            for (int i = 0; i < s_candidates.Count && owed > 0; i++)
+            {
+                var o = s_candidates[i].who;
+                int took = o.Spend(s_need);
+                if (took == 0) continue;
+                owed -= took;
+                _gathered.Add(o);
+                meet += o.transform.position;
+            }
+            if (owed > 0 || _gathered.Count == 0)
+            {
+                _gathered = null;           // cannot happen when the counts converged; kept honest
+                return false;
+            }
+            meet /= _gathered.Count;
+            float until = Time.time + convergeSeconds;
+            for (int i = 0; i < _gathered.Count; i++)
+            {
+                var o = _gathered[i];
+                o._gatherLead = this;
+                o._gatherAt = meet;
+                o._gatherUntil = until;
+            }
+            if (_gatherLead != this)
+            {
+                // the crowd that asked is not one of those it needs: one of them leads (the nearest)
+                var lead = _gathered[0];
+                lead._gathered = _gathered;
+                _gathered = null;
+                for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
+            }
+            return true;
+        }
+
+        /// <summary>Take from <paramref name="need"/> every crystal of this one's it still holds a place for; how many.</summary>
+        int Spend(int[] need)
+        {
+            int took = 0, t = Token;
+            if (t >= 0 && need[t] > 0) { need[t]--; took++; }
+            for (int i = 0; i < _minted.Count; i++)
+                if (need[_minted[i]] > 0) { need[_minted[i]]--; took++; }
+            return took;
+        }
+
+        void EndConverging()
+        {
+            _gatherLead = null;
+            _gathered = null;
+        }
+
+        void MergeIntoColony()
+        {
+            var swarm = _gathered;
+            _gathered = null;
+            if (swarm == null) { EndConverging(); return; }
+            // who is still here and still with it
+            swarm.RemoveAll(o => !o || o._leaving || o._gatherLead != this || o._body == null || o.IsPredationImmune);
+            for (int i = 0; i < swarm.Count; i++) swarm[i].EndConverging();
+            EndConverging();
+
+            var recipes = shapes.Recipes;
+            var host = HostCell;
+            var config = shapes.ColonyConfig;
+            if (recipes == null || !host || !config || config.FaunaPrefab is not ShapeshifterColony prefab || swarm.Count == 0) return;
+            // the colony is what they hold NOW (one may have been eaten on the way): still the largest their crystals make
+            System.Array.Clear(s_have, 0, s_have.Length);
+            var meet = Vector3.zero;
+            for (int i = 0; i < swarm.Count; i++)
+            {
+                swarm[i].CountTokens(s_have);
+                meet += swarm[i].transform.position;
+            }
+            meet /= swarm.Count;
+            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return;
+
+            var born = Instantiate(prefab, meet, transform.rotation);
+            born.domain = domain;
+            born.Prepare(colony, crystals, meet);
+            born.Initialize(host);
+            born.AssignLineage(host, config);
+            host.RegisterSpawnedObject(born.gameObject);
+            FaunaNetworkSync.ServerSpawn(born);
+
+            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
+            for (int i = 0; i < swarm.Count; i++)
+            {
+                var o = swarm[i];
+                int t = o.Token;
+                bool heartUsed = t >= 0 && s_need[t] > 0;
+                if (heartUsed) s_need[t]--;
+                for (int k = 0; k < o._minted.Count; k++)
+                    if (s_need[o._minted[k]] > 0) s_need[o._minted[k]]--;
+                o._minted.Clear();
+                // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
+                if (heartUsed) o.PassHeartOn();
+                o.Predated(born.name, born.transform);
+            }
+        }
+
+        /// <summary>A split's child rides the prisms it was given to the seats of its form: a change to a neighbour of
+        /// the same count (nothing pops), or, with none, straight onto the seats.</summary>
+        void SettleAdopted()
+        {
+            if (_body == null || _body.Changing) return;
+            bool seated = true;
+            for (int i = 0; i < _body.PrismCount && seated; i++) seated = _body.SeatSize(i) != Vector3.zero;
+            if (seated) return;
+            var f = _lib.Forms[_body.Form];
+            if (f.Side.Length > 0) Change(f.Side[0], f.SideSeconds[0]);
+            else _body.SeatAtRest();
+            for (int i = 0; i < _body.PrismCount; i++) Size(i);
         }
 
         public override void OnBodyPrismExploded(HealthPrism prism, string killerName)
@@ -465,18 +1061,23 @@ namespace CosmicShore.Gameplay
             born.AssignLineage(host, species);
             host.RegisterSpawnedObject(born.gameObject);
             FaunaNetworkSync.ServerSpawn(born);
-            // the shapeshifter's mass goes into the species it became; its heart is left for whoever restored it
+            // the shapeshifter's mass goes into the species it became, and so does its heart (Garrett, 2026-12-13,
+            // decision 3B): the species' heart IS it, so this one is put out before the devour and no loose heart drops
+            // (Fauna.ReleaseHeart frees only a heart that is still active)
+            PassHeartOn();
             return Predated(born.name, born.transform);
         }
 
         protected override void OnDeath(string killerName = "")
         {
             _leaving = true;
+            LeaveSchool();
             base.OnDeath(killerName);
         }
 
         protected override void OnDestroy()
         {
+            LeaveSchool();
             _body?.Dispose();
             base.OnDestroy();
         }

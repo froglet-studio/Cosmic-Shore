@@ -2385,7 +2385,9 @@ namespace CosmicShore.Gameplay
             _shell[index] = new PrismShellData
             {
                 Rotation = t.rotation,
-                Center = t.TransformPoint(centerLocal),
+                // A gliding prism's shell rides with its picture, for the vessels this view serves; its
+                // position in the index stays at the destination (Prism.ContactGlide.cs).
+                Center = t.TransformPoint(centerLocal) + prism.ContactGlideOffset,
                 SemiAxes = semi,
                 BoundRadius = bound,
                 Kind = kind,

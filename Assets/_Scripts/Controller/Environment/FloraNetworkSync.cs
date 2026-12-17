@@ -355,6 +355,7 @@ namespace CosmicShore.Gameplay
         {
             if (!IsSpawned || !IsServer || _slots == null || !cell) return;
             if (!TryNameSpecies(config, out var source, out int species)) return;
+            ServerReleaseDestroyed();
 
             Vector3 relative = instance.transform.position - cell.transform.position;
             if (!FloraSlotData.InRange(relative))
@@ -386,6 +387,29 @@ namespace CosmicShore.Gameplay
 
             _serverFlora[_slots.Count] = instance;
             _slots.Add(slot);
+        }
+
+        // A plant can be destroyed WITHOUT dying: a replay's Cell.ResetCell destroys every lifeform outright, and so
+        // does anything else that tears a world down without the plants' own death path. Its slot would stay Alive
+        // for good: the list grows by a forest a round, and a late joiner plants every round's forest. Swept on the
+        // next planting (at most once a frame), before the new plant looks for a spent slot to reuse.
+        readonly List<int> _destroyedSlots = new();
+        int _sweptFrame = -1;
+
+        void ServerReleaseDestroyed()
+        {
+            if (_sweptFrame == Time.frameCount || _serverFlora.Count == 0) return;
+            _sweptFrame = Time.frameCount;
+            _destroyedSlots.Clear();
+            foreach (var pair in _serverFlora)
+                if (!pair.Value) _destroyedSlots.Add(pair.Key);
+            for (int k = 0; k < _destroyedSlots.Count; k++)
+            {
+                int i = _destroyedSlots[k];
+                _serverFlora.Remove(i);
+                if (i >= 0 && i < _slots.Count && _slots[i].State == SlotState.Alive)
+                    _slots[i] = _slots[i].WithState(SlotState.Withered);
+            }
         }
 
         /// <summary>
@@ -427,7 +451,45 @@ namespace CosmicShore.Gameplay
             // subscribed, so read the standing population out of the list by hand. This is what
             // lets a joiner see the host's forest without the host's world being reset.
             if (!IsServer) SyncExistingSlots();
+            else ServerAdoptStanding();
         }
+
+        /// <summary>
+        /// Server, when the list spawns: rebuild it from the forest that already STANDS. A planting is only registered
+        /// while this list is spawned (<see cref="ServerRegister"/>), and a host's cell plants before its session
+        /// exists: the boot loads Menu_Main and grows the lava lamp BEFORE the Relay host starts (B36), as do the
+        /// leave-party and bounce paths. Without this a guest who joins a lava lamp that has run for minutes receives
+        /// only the plants planted after the host's session started, and plants none of the rest itself (the client
+        /// gate): the host's standing forest would be missing on the guest for good. The list is emptied first, so a
+        /// slot left by an earlier session of this same cell (a host that restarted in place) can never name a plant
+        /// that died while nothing was listening.
+        /// </summary>
+        void ServerAdoptStanding()
+        {
+            if (_slots == null || !cell || cell.IsSatellite) return;
+            _serverFlora.Clear();
+            if (_slots.Count > 0) _slots.Clear();
+
+            var standing = cell.SpawnedLifeForms;
+            int adopted = 0;
+            for (int i = 0; i < standing.Count; i++)
+            {
+                var lifeForm = standing[i];
+                if (!lifeForm || !lifeForm.TryGetComponent(out Flora flora)) continue;
+                if (!ShouldAdopt(flora.SourceConfig, flora.IsDying)) continue;
+                int before = _slots.Count;
+                ServerRegister(flora.SourceConfig, flora);
+                if (_slots.Count > before) adopted++;
+            }
+            if (adopted > 0)
+                CSDebug.LogVerbose(CSLogChannel.Ecology,
+                    $"[FloraNetworkSync] {name}: took {adopted} standing plant(s) onto the slot list (planted before it spawned).");
+        }
+
+        /// <summary>The pure adoption rule (held by the ecology sync harness): a standing plant is listed exactly when
+        /// a planting of it would have been.</summary>
+        public static bool ShouldAdopt(FloraConfigurationSO config, bool dying) =>
+            config && config.NetworkSynced && !dying;
 
         public override void OnNetworkDespawn()
         {
@@ -439,6 +501,11 @@ namespace CosmicShore.Gameplay
         {
             if (_slots == null) return;
             for (int i = 0; i < _slots.Count; i++) ApplySlot(i, _slots[i]);
+            // One line a replay (a join, a swap's end): the number a two-player test reads against the host's forest.
+            if (_slots.Count > 0)
+                CSDebug.LogVerbose(CSLogChannel.Ecology,
+                    $"[FloraNetworkSync] {name}: replayed {_slots.Count} slot(s); {_clientFlora.Count} plant(s) stand from the host's list" +
+                    (cell && cell.CanPlaceReplicatedLife ? "." : " (the cell cannot hold replicated life yet)."));
         }
 
         void OnSlotsChanged(NetworkListEvent<FloraSlotData> e)
@@ -526,7 +593,12 @@ namespace CosmicShore.Gameplay
         /// </summary>
         bool TryNameSpecies(FloraConfigurationSO config, out SpeciesSource source, out int index)
         {
-            var profile = Profile;
+            // Mid-swap the cell still holds the config that is LEAVING (Cell.SwapCellConfigRoutine writes the new one
+            // only after the old world is released), and a plant of the retiring world can still bud during the
+            // suction. A profile index taken now names a species of the old profile, and every peer resolves the slot
+            // against the NEW one when it replays the list on Cell.PopulationReady: a different species, in a world
+            // the host never planted it in. The catalog index means the same species under every config.
+            var profile = UseProfileIndex(cell && cell.IsSwappingConfig) ? Profile : null;
             index = profile && profile.SupportedFloras != null ? profile.SupportedFloras.IndexOf(config) : -1;
             source = SpeciesSource.Profile;
             if (index >= 0 && index <= ushort.MaxValue) return true;
@@ -534,6 +606,10 @@ namespace CosmicShore.Gameplay
             source = SpeciesSource.Catalog;
             return TryCatalogIndex(config, out index) && index >= 0 && index <= ushort.MaxValue;
         }
+
+        /// <summary>The pure naming rule (held by the ecology sync harness): a profile index is only a name while the
+        /// profile it points into is the one every peer will resolve it against, so never during a swap.</summary>
+        public static bool UseProfileIndex(bool cellIsSwapping) => !cellIsSwapping;
 
         FloraConfigurationSO ResolveConfig(SpeciesSource source, int index)
         {

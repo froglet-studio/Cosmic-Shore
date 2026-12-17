@@ -40,6 +40,10 @@ namespace CosmicShore.Gameplay
         Subscribe = 1,
         /// <summary>The client shot a body prism (<see cref="FaunaPrismLoss"/>); the server decides what it did.</summary>
         PrismLoss = 2,
+        /// <summary>S5: the client killed or bit a member of a virtual body (<see cref="FaunaVirtualLoss"/>).</summary>
+        VirtualLoss = 3,
+        /// <summary>S5: a guest's toy released life (<see cref="EcologyToyRelease"/>); the host releases it.</summary>
+        ToyRelease = 4,
     }
 
     /// <summary>
@@ -55,11 +59,15 @@ namespace CosmicShore.Gameplay
         StolenDomain = 2,
         /// <summary>The body was shielded (<see cref="Fauna.ShieldBody"/>): 0 bytes; its presence is the state.</summary>
         ShieldBody = 3,
+        /// <summary>Its heart passed on (<see cref="Fauna.PassHeartOn"/>: into the colony it merged into, the member that
+        /// took it in, the species it became): 0 bytes. The death that follows frees no crystal on any peer.</summary>
+        HeartPassedOn = 4,
         /// <summary>A shapeshifter's form (<see cref="ShapeshifterFormState"/>, S4).</summary>
         ShapeshifterForm = 16,
         /// <summary>A colony's topology (<see cref="KaijuTopologyState"/>, <see cref="WormTopologyState"/>; S4).</summary>
         ColonyTopology = 17,
-        /// <summary>RESERVED for S5: a virtual-body fauna's state.</summary>
+        /// <summary>A virtual-body fauna's state (S5): a swarm's census (<see cref="VirtualBodyCensus"/>), an NCA
+        /// creature's open wounds (<see cref="NcaScarSet"/>). The payload's first byte names which.</summary>
         VirtualBody = 18,
     }
 

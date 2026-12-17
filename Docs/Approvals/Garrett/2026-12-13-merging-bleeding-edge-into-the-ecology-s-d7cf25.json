@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-merging-bleeding-edge-into-the-ecology-s-d7cf25",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T12:48:19+00:00",
+  "area": "the shapeshifters (free shapeshifters, colonies, the serpent, the cell generator)",
+  "summary": "Merging bleeding-edge into the ecology-sync branch, your new shapeshifter life (merge, absorb, go free, bud, depart, the serpent path) is now host-decided and shown on guests: the decision tick and OnFed sit behind the authority gate, the three places a heart passes into another body call Fauna.PassHeartOn(), a merged colony's circle is also kept as a lean and heading (ShapeshifterOrbit.AsAround), member ids are handed out by the host, members that leave alive are named on the wire, and the generator opts the five canonical shapeshifter configs into the network stream. Solo play should behave as you built it; none of it has run in Unity yet.",
+  "why": "Every flora and fauna is to be networked (Yash, 2026-12-12); without this a guest would show merged shapeshifters twice and a member that swims free as a death.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "1e332db81",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.Replication.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterColony.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterOrbit.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterWire.cs",
+    "Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs",
+    "Tools/Build/author_shapeshifter_cell.py"
+  ]
+}

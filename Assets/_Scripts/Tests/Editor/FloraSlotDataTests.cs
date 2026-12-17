@@ -166,6 +166,25 @@ namespace CosmicShore.Tests
             _ => throw new System.NotSupportedException($"FloraSlotDataTests cannot bump a {v?.GetType()}: add it here"),
         };
 
+        /// <summary>The slot list spawns after the cell has planted (the boot grows the lava lamp before the Relay host
+        /// starts, B36), so it lists the standing forest when it spawns; and a plant that buds while a swap is in flight
+        /// is named by the catalog, because a profile index taken then points into the config that is leaving.</summary>
+        [Test]
+        public void TheListAdoptsTheStandingForestAndNeverNamesAPlantByAProfileMidSwap()
+        {
+            var synced = ScriptableObject.CreateInstance<CosmicShore.Utility.FloraConfigurationSO>();
+            try
+            {
+                Assert.IsTrue(FloraNetworkSync.ShouldAdopt(synced, dying: false), "a standing plant of a replicated species was not listed");
+                Assert.IsFalse(FloraNetworkSync.ShouldAdopt(synced, dying: true), "a dying plant was listed: its wither can no longer be sent");
+                Assert.IsFalse(FloraNetworkSync.ShouldAdopt(null, dying: false));
+            }
+            finally { Object.DestroyImmediate(synced); }
+            Assert.IsTrue(FloraNetworkSync.UseProfileIndex(cellIsSwapping: false));
+            Assert.IsFalse(FloraNetworkSync.UseProfileIndex(cellIsSwapping: true),
+                "a profile index taken mid-swap names a species of the OLD profile; every peer resolves it against the NEW one");
+        }
+
         // ── the per-class seam: the planting facts the spawn arguments cannot carry ──
 
         /// <summary>The Borromean turns itself to a random face on Plant(); a replicated copy must stand in its

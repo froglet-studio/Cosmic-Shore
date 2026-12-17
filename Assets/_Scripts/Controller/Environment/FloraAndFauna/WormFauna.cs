@@ -453,16 +453,17 @@ namespace CosmicShore.Gameplay
         WormSegmentFauna AddSegmentToChain(WormSegmentFauna prefab, Vector3 pos, Quaternion rot,
                                            int index, Vector3 scale)
         {
-            var seg = MakeSegment(prefab, pos, rot, scale, NextSegmentId());
+            var seg = MakeSegment(prefab, pos, rot, scale, NextSegmentId());   // its key is free in THIS chain
             segments.Insert(index, seg);
             PublishTopology();   // a growth: every guest grows the same member (a no-op until the root is streamed)
             return seg;
         }
 
-        static ushort NextSegmentId()
+        ushort NextSegmentId()
         {
-            s_nextSegmentId = (ushort)(s_nextSegmentId == ushort.MaxValue ? 1 : s_nextSegmentId + 1);
-            return s_nextSegmentId;
+            System.Span<ushort> chain = stackalloc ushort[Mathf.Min(segments.Count, ColonyMemberPrism.MostMember + 1)];
+            for (int i = 0; i < chain.Length; i++) chain[i] = segments[i] ? segments[i].NetSegmentId : (ushort)0;
+            return ColonyMemberPrism.NextSegmentId(ref s_nextSegmentId, chain);
         }
 
         /// <summary>Instantiate and bring up one member: the host's growth, and a guest's copy of a member the host

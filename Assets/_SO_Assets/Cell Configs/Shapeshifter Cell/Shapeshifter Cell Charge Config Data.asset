@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   FaunaPrefab: {fileID: 4652232322436628206, guid: b81d6a3444f6397bd034d969b3998b0d, type: 3}
   InitialSpawnCount: 6
-  PopulationSize: 6
+  PopulationSize: 1
   SpawnProbability: 1
   NetworkSynced: 1
   FeedsPerOffspring: 0
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 10
-  MaxLivePopulation: 6
+  MaxLivePopulation: 12
   Element: 1
   Variant:
     Enabled: 1

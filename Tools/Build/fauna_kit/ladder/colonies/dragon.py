@@ -132,7 +132,15 @@ MOTION = {"kind": "wave", "frequency_hz": 0.25, "squeeze_share": 0.5,
                    "formula": "every ring (and the skull, mane and tuft) rises and falls straight up by A sin(2 pi (f t - d / W)), A = 0.04 of the body's length, d its distance along the body from the skull, W = WAVE rings; it tilts about the colony's x by atan(2 pi A / W) cos(...) to lie along the wave"},
           "limbs": {"chains": "limb*", "amplitude_of_reach": 0.12, "gait": "diagonal: front left and rear right together", "formula": "each reach rides its ring's rise and fall and swings fore and aft in the same beat, more toward the claw; the other diagonal swings the other way"},
           "whiskers": {"chains": "whisker*", "amplitude_tip": 0.08, "formula": "a reach at share u is moved across by 0.08 * whisker length * u^1.5, one wave a whisker"},
-          "source": "chosen numbers: the dragon dance (a lead pole's rise and fall copied a beat later down the poles); no animal, on purpose"}
+          "source": "chosen numbers: the dragon dance (a lead pole's rise and fall copied a beat later down the poles); no animal, on purpose",
+          # In the game it swims ALONG ITS OWN S (Garrett, 2026-12-13: a wingless eastern dragon travels "in a 3d
+          # hierarchical sinusoidal pattern", the motion locked to the geometry so it "traces through its own path"):
+          # the S is taken out of the station places and becomes the path the head swims, fixed in space, so every ring
+          # passes where the head passed (shapeshifter/serpent.py). Over the S rides a SWELL, a slower 3D wave: its
+          # wavelength a multiple of the S's (not a whole one, so no two laps trace the same line), its rise a share of
+          # the S's rise, and an outward sway (never inward, toward the membrane). The numbers are CHOSEN. The dance's
+          # rise and fall of the rings is the path's now; the limbs still paddle and the whiskers still stream.
+          "path": {"kind": "serpent", "swell_wave_of_s": 2.7, "swell_rise_of_s": 1.0, "swell_out_of_s": 0.5}}
 
 COLONY = {"name": "Dragon", "tier": "Kaiju", "crystals": (50, 100), "hurt_to": 30, "symmetry": 4, "becomes": "kraken",
           "premise": "An eastern dragon that swims through open space as a dragon dance moves: a great S of ridged rings, antlers, whiskers, a mane, four clawed limbs and a flame of a tail.",
@@ -266,3 +274,19 @@ def motion(c, sts):
                 out[st["id"]] = {"a": tuple(head["a"][c] + x[c] * w for c in range(3)), "lag": head["lag"] + 0.04 * i,
                                  "tilt": math.atan(w / (90.0 * st["s"])), "hinge": tuple(y)}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Time", "Jade")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "dragon_head"}, "Mass", "Gold"),
+    ({"part": "dragon_antler"}, "Mass", "Gold"),
+    ({"part": "dragon_mane"}, "Space", "Gold"),
+    ({"part": "dragon_whisker"}, "Space", "Gold"),
+    ({"part": "dragon_tuft"}, "Space", "Gold"),
+    ({"part": "dragon_claw"}, "Charge", "Gold"),     # gold claws on jade limbs
+    ({"part": "dragon_limb"}, "Charge", "Jade"),
+    ({"id": "b[0-9]*[05]"}, "Time", "Gold"),         # every fifth ring is a gold dorsal band down the S
+    ({"part": "dragon_seg"}, "Time", "Jade"),        # the endless S: Time
+]

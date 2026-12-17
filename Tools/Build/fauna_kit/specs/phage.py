@@ -12,13 +12,13 @@ sheath of stacked rings round a rigid tube, a hexagonal baseplate, and six long 
    nothing. N = 6: six faceted capsid ribs with a facet between each pair, six whiskers, six fibres.
 THE HYPERSEA'S: the genome is the Etherion, so the capsid is a cage woven round the crystal and leads it; the tail
 tube runs on past the baseplate as the needle, and the sting rides it (the injection made a weapon).
-LARVA: two prisms (one health on the sheath, one sting), the second rung of the prism ladder; law L4 wants three
-health prisms, and the owner decides that law for larvae.
+LARVA: two prisms (one on the sheath, one sting), the second rung of the prism ladder. Both are health prisms under law
+L4 (Garrett, 2026-12-13: every prism on a lifeform is a health prism, whatever its state).
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "specs"))   # a larva lives outside specs/ (law L4 is the owner's to decide)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N = 6

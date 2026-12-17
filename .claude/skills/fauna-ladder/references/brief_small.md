@@ -68,8 +68,8 @@ scribbles; yours must read as THE animal at a glance.
   silhouette's nouns bold: two or three big shapes.
 - Your body will MORPH into its neighbours on the ladder, limb by limb. PAIR every limb with its mirror, let the big
   limbs leave the crystal region cleanly, and name them for what they are.
-- A 2- or 3-prism body is a LARVA: put `"larva": N` in SPEC, write it in `ladder/larvae/`, and expect `fauna.py check`
-  to print law L4 and nothing else. Report that line; the owner decides the law.
+- A 2- or 3-prism body is a LARVA: put `"larva": N` in SPEC and write it in `specs/` like any species. Every prism
+  counts as a health prism under law L4 (Garrett, 2026-12-13), so it must pass `fauna.py check` in full.
 
 ## Your files
 - `Tools/Build/fauna_kit/specs/<name>.py` (the creature)

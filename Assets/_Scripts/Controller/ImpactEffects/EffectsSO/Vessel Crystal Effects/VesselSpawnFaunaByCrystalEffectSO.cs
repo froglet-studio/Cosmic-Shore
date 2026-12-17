@@ -30,16 +30,18 @@ namespace CosmicShore.Gameplay
         {
             var status = vesselImpactor ? vesselImpactor.Vessel?.VesselStatus : null;
             if (status == null || !status.Transform || !fauna || !fauna.FaunaPrefab) return;
-            if (fauna.NetworkSynced && !FaunaNetworkSync.IsSimAuthority)
-            {
-                CrystalFaunaBirth.Decline(status, $"'{fauna.name}' is replicated and born on the ecology's peer");
-                return;
-            }
-
             var t = status.Transform;
             Vector3 at = t.position - t.forward * spawnBehind;
             var cell = Cell.FindNearestActiveCell(at);
             if (!cell) return;
+            // Declined only where the cell's stream would bring the host's: a cell with no stream (a tool scene) or a
+            // peer-local satellite is every peer's own, so the guest's crystal still hatches there.
+            if (FaunaNetworkSync.ComputeClientSkipsSeeding(fauna.NetworkSynced, FaunaNetworkSync.IsSimAuthority,
+                    cell.IsSatellite, FaunaPopulationSync.Streams(cell)))
+            {
+                CrystalFaunaBirth.Decline(status, $"'{fauna.name}' is replicated and born on the ecology's peer");
+                return;
+            }
             if (cell.HasFaunaPen) at = cell.ClampToFaunaContainment(at, at);
             var born = CellLifeSpawnerBase.SpawnFaunaWithDomain(cell, fauna.FaunaPrefab, at, status.Domain, at, fauna);
             // The omni crystal folds into the newborn's heart when the vessel wears that retirement

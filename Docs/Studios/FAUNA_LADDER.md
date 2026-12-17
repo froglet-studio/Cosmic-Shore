@@ -6,8 +6,8 @@ Built on this, 2026-12-12: shapeshifters, the ladder and the mesh genome as one 
 
 **Decisions for the owner** (each is spelled out in section 6; nothing below was decided for you):
 
-1. **Larvae and law L4.** The 2- and 3-prism bodies (Phage, Tripos) cannot hold three health prisms. Give L4 a larva
-   allowance and move them into `specs/`, or keep the two smallest rungs outside the game's laws.
+1. **Larvae and law L4. DECIDED (Garrett, 2026-12-13):** "all prisms on a lifeform should be healthprisms, regardless
+   of shield or danger state", with no count required. The Phage and the Tripos now pass every law and live in `specs/`.
 2. **Outline.** 12 of the 19 new bodies are under the game's outline bar (0.406), nearest first: Tardigrade 0.277,
    Narwhal 0.330, Hammerhead 0.330, Eurypterid 0.337, Axolotl 0.337 ... For each: accept it, let the rung's other body lead, or ask for
    a new plan. Look first at the Rhamphorhynchus and the game's Ray (0.350 apart) and at the Eurypterid and the
@@ -19,9 +19,10 @@ Built on this, 2026-12-12: shapeshifters, the ladder and the mesh genome as one 
    9-minute verify, and the lab page grows by about 0.7 MB a species.
 5. **Unity.** Nothing is in Unity. The port's dry run passes for the 17 new bodies in `specs/`; say which to bring
    in first. A colony has no Unity path yet.
-6. **Kit findings, left alone:** `elements.form` raises on the Bee's and the Manta's Space forms; every element
-   form forces a membrane's `across` to at least 4, which doubles the cost of a body woven from narrow skins; a
-   colony station gets one sine wave, so a limb cannot paddle out of step with its ring; law L1 keeps the Narwhal's
+6. **Kit findings:** FIXED 2026-12-13 (Garrett's pick 28 A): `elements.form` made the Bee's and the Manta's Space
+   forms, a colony station's tilt may run on its own phase (`tilt_lag`), and the silhouette bar warns and refuses
+   `--check` when vessel hulls are missing. Left alone: every element
+   form forces a membrane's `across` to at least 4, which doubles the cost of a body woven from narrow skins; law L1 keeps the Narwhal's
    tusk to a third of its body where the animal's is half. Fix, or leave. One tracked kit file WAS changed:
    `dossier.py` (2 lines: `sheet` draws a grown limb's edges).
 
@@ -78,8 +79,8 @@ Measured 14:32 UTC, 2026-12-11, after round 6: 127 bodies compared, 28 vessel hu
 | prisms | body | leads the rung | check | vertices | outline vs every body (nearest) | vs kept bodies | result |
 |---|---|---|---|---|---|---|---|
 | 1 | Tadpole | yes | the game's own body |  | 0.390 (Angler (vessel)) | 0.390 (Angler (vessel)) | UNDER |
-| 2 | Phage | yes | FAILS law L4 only (a larva) | 3,610 | 0.502 (Ark (vessel)) | 0.502 (Ark (vessel)) | PASS |
-| 3 | Tripos | yes | FAILS law L4 only (a larva) | 3,632 | 0.384 (Axolotl) | 0.384 (Axolotl) | UNDER |
+| 2 | Phage | yes | PASS (FAILED L4 only before 2026-12-13) | 3,610 | 0.502 (Ark (vessel)) | 0.502 (Ark (vessel)) | PASS |
+| 3 | Tripos | yes | PASS (FAILED L4 only before 2026-12-13) | 3,632 | 0.384 (Axolotl) | 0.384 (Axolotl) | UNDER |
 | 4 | Clawfish | yes | the game's own body |  | 0.364 (Pistol (vessel)) | 0.364 (Pistol (vessel)) | UNDER |
 | 4 | Puffin |  | PASS | 1,476 | 0.404 (Wolf) | 0.430 (Skua) | under (PASS vs kept) |
 | 4 | QuadFish |  | the game's own body |  | 0.417 (Eurypterid) | 0.417 (Eurypterid) | PASS |
@@ -177,10 +178,10 @@ size, colour and motion in the game. That is why the call is a person's.
 ### The bodies made on 2026-12-11 (each has its own four element forms; premise, motion and source are in its spec)
 
 Round 1 (the seven counts that had no body):
-- **2 Phage** (T4 bacteriophage; `ladder/larvae/`): an icosahedral cage round the crystal, a sheath, six kinked tail
-  fibres. Fails law L4 only (section 6).
-- **3 Tripos** (dinoflagellate; `ladder/larvae/`): an anchor: one apical horn, two horns curved back, a girdle
-  flagellum. Fails law L4 only.
+- **2 Phage** (T4 bacteriophage; `specs/`): an icosahedral cage round the crystal, a sheath, six kinked tail
+  fibres. Passes every law since L4 was decided (section 6).
+- **3 Tripos** (dinoflagellate; `specs/`): an anchor: one apical horn, two horns curved back, a girdle
+  flagellum. Passes every law since L4 was decided.
 - **12 Samara** (maple key): two veined wings on a seed pair, autorotating (bonkers on purpose). Weak outline.
 - **14 Mola** (ocean sunfish): a disc with two tall fins that scull. Weak outline; its nearest body is the lab's
   5-prism Pterosaur.
@@ -313,6 +314,36 @@ Anglerfish was "moth / butterfly / bat" to both and the Hammerhead "flying fish"
   Mola (named by both in test 3) was "sea turtle" to one judge and the Narwhal was "whale with a drill-like snout"
   first to one. Every new rung leader was named by both judges in test 3 except the Vorticella ("trumpet flower on a
   twisted stalk", NEAR from both).
+
+### Round 7 (2026-12-13): exaggerate the signature parts (Garrett, item 20 B)
+
+Garrett's answer to section 6, item 2: "B, but take the opportunity to exaggerate some forms. These are celestial
+beings. We are not looking for accurate. We are looking for alien and fun. So the inaccuracy should not look sloppy.
+It should look exaggerated in just the right places like a hammerhead's hammer head or an axolotl's gills. Make the
+awesome parts that distinguish a silhouette more awesome." The weaker body of each close pair was reworked that way:
+- **16 Axolotl**: gills, limbs and tail fin now share ONE plane (the round-3 fin stood at right angles, so no view
+  showed the animal). A broader head (26 u), three fat gill fronds a side fanning out and back to about 24 u from the
+  head, limbs splayed at 50 degrees so they show in both views, a broad leaf fin from the hips to the tip.
+- **20 Hammerhead**: the hammer is about 75 u across on an 88 u body (was 49), its tips swelling into deep eye bulbs,
+  the eye knobs standing 5 u out of the plane.
+- **13 Rhamphorhynchus**: longer, narrower scythe wings (the trailing edge joined at the hip), a longer stiff tail, a
+  diamond vane 42 u across lying in the WING plane (the kite every child draws), a longer beak (lead 25, the most law
+  L1 allows) with teeth raking forward and outward so the top view is a toothy spear, and a tall swept crest.
+- **Blind test 6** (13 pictures: the three reworks among ten unchanged bodies, two fresh judges): "axolotl" (sure 3)
+  and "hammerhead shark" (sure 3) first from both; the Rhamphorhynchus "pterosaur" from one and "swift" from the
+  other. Every unchanged body in the set was named by both. After the beak change, **blind test 7** (ten winged and
+  finned bodies, two fresh judges): "pterosaur (Rhamphorhynchus)" first from both. The Axolotl is named for the
+  first time in five tests.
+- **Outline, with the hulls** (`outline.py`, bar 0.406): Hammerhead 0.330 to 0.394 (nearest the Dragonfly; the
+  Narwhal twin is gone, the Narwhal's nearest is now the Marlin hull at 0.334); Eurypterid 0.337 to 0.365 (the Axolotl
+  twin is gone); Ray to Rhamphorhynchus 0.350 to 0.364, the Ray's nearest still. NEW: the Axolotl and the Anglerfish
+  are 0.334 apart (each a big disc in the side plane); both are named by every judge of tests 4 to 6.
+- **Accepted** in `silhouette.ACCEPTED` on Garrett's item 20 B ("accept the ones blind judges named"): Tripos,
+  Narwhal, Eurypterid, Seahorse, Rhamphorhynchus, Mola, Anglerfish, Axolotl, Turtle, Crab and Hammerhead. The
+  Tardigrade ("woodlouse" to every judge) is not.
+- Not reworked: the Flyingfish (8's leader; "swallow" to both judges of test 7, "dragonfly" and "swallow" in test 2)
+  is a Fauna Lab body, and changing it changes the lab page; it is the next body to exaggerate (huge fin-wings, a
+  long lower tail lobe). The Tardigrade needs a new idea, not more of the same.
 
 ### The blind naming test (the independent check on "a stranger names it")
 
@@ -612,7 +643,9 @@ same); `sheet` draws a third view from ahead; a member's stated `lead` is rounde
 fails law L1 by 0.00001.
 
 What the makers could not express, for whoever extends the kit: a station gets ONE sine wave, with tilt a quarter
-cycle from heave, so a limb cannot paddle out of step with the ring it hangs from, a wing panel cannot rotate about
+cycle from heave, so a limb cannot paddle out of step with the ring it hangs from (FIXED 2026-12-13: a station may name
+its own `tilt_lag`; the page and `colony.posed` play it, `test/colony_motion.js` holds them together, and
+`unity_export.py` refuses it until the game's `ShapeshifterColonyPose` reads a second phase), a wing panel cannot rotate about
 its root as it heaves (panels step a little mid-beat), and an antler cannot turn about the head's crystal.
 
 **Round 3 reworks** (each maker judged its rework clearly better and kept it; the earlier files are not in the repo):
@@ -729,16 +762,17 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
 
 ## 6. The owner's to decide
 
-1. **Larvae and law L4.** A 2- or 3-prism body cannot hold three health prisms, so the Phage and the Tripos fail
-   `fauna.py check` on L4 and on nothing else. They live in `ladder/larvae/`, outside `specs/`, so the kit's gates
-   stay green. Either L4 gets a larva allowance (a body of fewer than four prisms needs one health prism per prism
-   that is not a sting) and the two files move into `specs/`, or the 2 and 3 rungs stay outside the game's laws.
+1. **Larvae and law L4. DECIDED (Garrett, 2026-12-13).** L4 now reads: every prism on a lifeform is a health prism,
+   whatever its shield or danger state (a sting is a health prism in its danger state), and no count is required.
+   Trail prisms are not a lifeform's prisms. The Phage and the Tripos pass `fauna.py check` in full and moved from
+   `ladder/larvae/` into `specs/`.
 2. **Bodies under the outline bar (0.406; the list is under section 2's table):** twelve of the nineteen new bodies
    (14:32 UTC, after round 6) and three older rung leaders that are not already accepted (Ray, Clawfish, Tadpole).
-   For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan. The two that
-   most need a look: the new Rhamphorhynchus has pulled the game's own Ray under the bar (0.350 apart), and the
-   Eurypterid and the Axolotl are 0.337 from each other; after round 6 the Hammerhead and the Narwhal are 0.330
-   from each other. Several lab bodies made before this work are under too.
+   For each: accept it (`silhouette.ACCEPTED`), let the rung's other body lead, or ask for a new plan.
+   **Decided 2026-12-13 (B, with exaggeration):** the eleven bodies blind judges named are accepted, and the weaker of
+   each close pair (Rhamphorhynchus, Axolotl, Hammerhead) was reworked in round 7 (section 2). Still open: the
+   Tardigrade (0.277 from the Scarab hull, named by no judge) and the Ray, which stays under the bar (0.364 from the
+   Rhamphorhynchus).
 3. **Who leads each rung** where there are alternates (`FLAGSHIP` in `ladder/ladder.py`). Changed on our own
    judgment, from the blind tests: the Vorticella leads 6, the Eurypterid 11, the Seahorse 12, the Rhamphorhynchus
    13. **Not changed, and yours to decide: 7, 10 and 17.** The Bee, the Shark and the Manta are the game's own or the
@@ -775,17 +809,19 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
    says nothing about how a body looks or moves in the editor. Nothing was written. A larva waits on item 1. A colony
    has no Unity path yet; the nearest runtime is the worm colony's members.
 
-9. **Kit findings, none acted on** (laws and the element kit are yours):
-   - `elements.form` raises `ValueError('max() iterable argument is empty')` on the Space form of the Bee and of the
-     Manta, so the page has no Space form for those two.
+9. **Kit findings** (laws and the element kit are yours; three FIXED 2026-12-13 on Garrett's pick 28 A, no law changed):
+   - FIXED: `elements.form` raised `ValueError('max() iterable argument is empty')` on the Space form of the Bee and of the
+     Manta (bodies of braids only, which the game erodes at run time). Their Space forms are now made, not marked
+     authored-eroded; `elements.py --self-test` holds it.
    - Every element form raises a membrane's `across` to at least 4 (`elements.py`, lines 170 and 204), so a body
      woven from many narrow `across = 2` skins (hoop bands) costs double in every form. The Eurypterid's maker
      dropped skins to fit under 5,072 vertices.
-   - A colony station gets one sine wave (section 4), so a limb cannot paddle out of step with the ring it hangs on.
+   - FIXED: a colony station got one sine wave (section 4), so a limb could not paddle out of step with the ring it
+     hangs on. A station may now name `tilt_lag` (in the page and the kit; the game's export refuses it for now).
    - Law L1 (the lead is at most a quarter of the wire length) keeps the Narwhal's tusk to a third of its body; a
      real tusk is about half. Both judges missed the Narwhal.
-   - In the sparse checkout `elements.py --silhouette` and `silhouette.py` print a bar of 0.522, because the vessel
-     hulls are missing; they do not say so. `ladder/outline.py` reads the hulls from git and prints 0.406.
+   - FIXED: in the sparse checkout `elements.py --silhouette` and `silhouette.py` printed a bar of 0.522, because the
+     vessel hulls are missing, and did not say so. They now warn on stderr, and `silhouette.py --check` refuses (exit 2). `ladder/outline.py` reads the hulls from git and prints 0.406.
    - `fauna.py sheet` drew a grown limb's triangle edges only; `dossier.py` was changed by two lines to draw them.
 
 ## 7. Not done, said plainly
@@ -799,7 +835,7 @@ stood when the 20-rung runs began (6 Tern, 11 Hornet, 12 Samara, 13 Osprey), not
   fades in where a wire limb draws itself in, and the Tadpole is smaller than its crystal.
 - With every alternate picked (134 steps) two transition bars fail by four limb-frames each (section 3, round 4).
 - Round 5's three reworks (Anglerfish, Narwhal, Hammerhead) were not shown to a blind judge.
-- The Axolotl was missed in both blind tests and was not reworked after the second.
+- The Axolotl was missed in blind tests 1 to 3; round 7 reworked it and both judges of test 6 named it.
 - The learned ladder cannot count: no rung grows the right number of separate prism blocks (section 5).
 - The blind naming test's scoring rule and word lists are ours; test 1 had one judge a picture and test 2 two.
 - The outline bar every maker was held to (0.522) was the sparse checkout's, not the game's (0.406, section 2).
@@ -829,7 +865,7 @@ NOT run from the repo copy).
 
 | gate | exit | note |
 |---|---|---|
-| `celestial.py --all` | 0 | every spec in `specs/` passes the laws (the two larvae are outside `specs/` on purpose) |
+| `celestial.py --all` | 0 | every spec in `specs/` passes the laws (the two larvae included, since 2026-12-13) |
 | `spindle.py --budget --check` | 0 | |
 | `elements.py --check` | 0 | every new body has its four forms at or under 5,072 vertices (most with rings spaced out to fit) |
 | `silhouette.py` | 0 | exit code only: in the sparse checkout it has no vessel hulls, so its table is not the game's (section 2) |

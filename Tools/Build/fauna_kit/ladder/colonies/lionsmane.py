@@ -161,3 +161,14 @@ def motion(c, sts):
                 a, lag = amp, lag + delta / (2 * math.pi)
             out[st["id"]] = {"a": tuple(v * a for v in across), "lag": round(lag, 4), "tilt": tent["tilts"][idx - 1], "hinge": hinge}
     return out
+
+
+# What each crystal is made of (Garrett, 2026-12-13, item 5: one multi-element, multi-domain form; ladder/recipes.py).
+# First match wins; a selector names a part, a role, a chain prefix or an id (regular expression).
+EXPRESSES = ("Charge", "Ruby")      # its largest element share and its largest domain share
+RECIPE = [
+    ({"part": "lionsmane_crown"}, "Mass", "Gold"),   # the bell's thick crown
+    ({"part": "lionsmane_mane"}, "Space", "Ruby"),   # the oral-arm mane: a curtain, Space
+    ({"part": "lionsmane_lobe"}, "Space", "Gold"),   # the bell's lobes: a dome, Space
+    ({"part": "lionsmane_tent"}, "Charge", "Ruby"),  # the tentacle curtain: the sting
+]
