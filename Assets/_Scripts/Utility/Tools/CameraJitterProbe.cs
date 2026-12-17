@@ -49,6 +49,9 @@ namespace CosmicShore.Utility
         [Tooltip("Also draw the last line top-left on screen.")]
         [SerializeField] bool onScreenReadout = true;
 
+        [Tooltip("Write each line to the Console. Off: the on-screen readout only, and no console write can cost a frame.")]
+        [SerializeField] bool logToConsole = true;
+
         CustomCameraController _camera;
         bool _primed;
         Quaternion _lastCam, _lastClean, _lastHull;
@@ -56,6 +59,8 @@ namespace CosmicShore.Utility
         Vector3 _lastCamRate, _lastCleanRate, _lastHullRate;
         Transform _lastHullTransform;
         float _meanDt;
+        bool _afterOwnLog;   // the frame after this probe's own console write: its cost is the probe's, not the game's
+        float _ownLogMs;
 
         // This window.
         int _frames, _hitches;
@@ -104,12 +109,17 @@ namespace CosmicShore.Utility
             Vector3 hullRate = AngularStep(_lastHull, hullRot) / dt;
             float camSq = (camRate - _lastCamRate).sqrMagnitude;
 
-            bool hitch = dt > _meanDt * hitchFactor;
-            _meanDt = Mathf.Lerp(_meanDt, dt, 0.05f);
+            // The frame after this probe's own console write carries that write's cost (in the Editor a
+            // stack-traced Debug.Log measured ~70 ms, 2026-12-17): report it apart, never as the game's hitch.
+            bool ownLog = _afterOwnLog;
+            _afterOwnLog = false;
+            if (ownLog) _ownLogMs = dt * 1000f;
+            bool hitch = !ownLog && dt > _meanDt * hitchFactor;
+            if (!ownLog) _meanDt = Mathf.Lerp(_meanDt, dt, 0.05f);
 
             _frames++;
             _elapsed += dt;
-            _maxDt = Mathf.Max(_maxDt, dt);
+            if (!ownLog) _maxDt = Mathf.Max(_maxDt, dt);
             _camSq += camSq;
             _cleanSq += (cleanRate - _lastCleanRate).sqrMagnitude;
             _hullSq += (hullRate - _lastHullRate).sqrMagnitude;
@@ -145,9 +155,13 @@ namespace CosmicShore.Utility
                 $"[CameraJitter] t={Time.timeSinceLevelLoad:F0}s fps={_frames / Mathf.Max(1e-4f, _elapsed):F0} " +
                 $"dt mean/max={_elapsed / n * 1000f:F1}/{_maxDt * 1000f:F1}ms hitches={_hitches} (share {hitchShare * 100f:F0}%) " +
                 $"wobble cam/clean/hull={cam:F1}/{clean:F1}/{hull:F1}deg/s ({vsBaseline}) " +
-                $"feelTilt={_feelDegSum / n:F2}deg dist={dist:F0} ulp={ulp:F4} speed={_speedSum / n:F0} " +
+                $"feelTilt={_feelDegSum / n:F2}deg dist={dist:F0} ulp={ulp:F4} speed={_speedSum / n:F0} probeLog={_ownLogMs:F0}ms " +
                 $"-> {Verdict(cam, clean, hull, hitchShare, dist)}";
-            Debug.Log(_lastLine, this);
+            if (logToConsole)
+            {
+                Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, this, "{0}", _lastLine);
+                _afterOwnLog = true;
+            }
             ResetWindow();
         }
 
