@@ -47,7 +47,16 @@
     fill: 'Run the automatic players (-csMpLaunch with -csMpPlay, mp_auto.py run --teams) on each arena card in each dev
       build, and read match length, a winner and 429s per match against this loop''s target. Source: commits c1bc611a1,
       cbc18eb10, 1b1d54702 (Tools/Build/mp_auto.py).'
+  - 'on': np
+    q: 'In Garrett''s progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16) an arena game pays achievements only,
+      and Steam achievements are planned, not built (Docs/ECONOMY_MAP.yaml), so today an arena match leaves nothing behind
+      but its result. The arena''s own daily and tournament modes are designed to reward discovery and teamwork against AI,
+      but what they pay is not set.'
+    fill: 'Mirror the arcade where the design already points: an arena daily pays omnicrystals like the daily challenge, and
+      an arena match won as a squad of two or more people against AI pays every seat like a team Maelstrom, scaled by the
+      AI''s difficulty; the competitive match keeps achievements only.'
   src:
+  - Docs/PROGRESSION_REWARDS.md
   - Docs/ElementalLoop/STATUS.md section 2
   - Docs/ArcadeRestructure/PLAN.md rulings 3 and 11
 - id: round.regatta

@@ -1218,9 +1218,15 @@
      "on": "n",
      "q": "Nothing measures a whole networked match without four people. Since 2026-12-01 the automatic players can play one to its own end on two teams and record its length, scores, frame rate and UGS totals, but no arena card is run that way yet.",
      "fill": "Run the automatic players (-csMpLaunch with -csMpPlay, mp_auto.py run --teams) on each arena card in each dev build, and read match length, a winner and 429s per match against this loop's target. Source: commits c1bc611a1, cbc18eb10, 1b1d54702 (Tools/Build/mp_auto.py)."
+    },
+    {
+     "on": "np",
+     "q": "In Garrett's progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16) an arena game pays achievements only, and Steam achievements are planned, not built (Docs/ECONOMY_MAP.yaml), so today an arena match leaves nothing behind but its result. The arena's own daily and tournament modes are designed to reward discovery and teamwork against AI, but what they pay is not set.",
+     "fill": "Mirror the arcade where the design already points: an arena daily pays omnicrystals like the daily challenge, and an arena match won as a squad of two or more people against AI pays every seat like a team Maelstrom, scaled by the AI's difficulty; the competitive match keeps achievements only."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/ElementalLoop/STATUS.md section 2",
     "Docs/ArcadeRestructure/PLAN.md rulings 3 and 11"
    ]
@@ -1520,9 +1526,15 @@
      "on": "npx",
      "q": "Crew morale moves only at the dock, and whether quitting a voyage counts as failing it (-1, on top of a Reluctant send's -2) is still open (Docs/Voyages/CREW_MORALE.md, open decisions). Leaving ends a voyage today, so a player whose sittings end mid-voyage would lose pilots for leaving, not for how they flew.",
      "fill": "Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a harbour, or a lost Ark, moves it."
+    },
+    {
+     "on": "np",
+     "q": "Garrett's progression design (Docs/PROGRESSION_REWARDS.md section 3, 2026-12-16) makes each domain a loop of its own: a Jade voyage pays credibility, which raises rank in Jade and opens better Jade work, and is lost on tempting voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage pays the most crystals, whose holding is the crew's wealth, spent and risked on richer Gold missions and on faction shares. The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.",
+     "fill": "Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml's flows; notoriety is live today (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/Voyages/VOYAGES.md",
     "Docs/Voyages/DEPTH.md",
     "Docs/Voyages/HANDOFF.md",
@@ -2109,9 +2121,15 @@
      "on": "npx",
      "q": "Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that is gone. Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?",
      "fill": "Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a winning team, a little for finishing), or the loop's first phase becomes Dock a voyage and the arcade feeds the fleet through what it trains, not through crystals."
+    },
+    {
+     "on": "np",
+     "q": "Garrett's progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16, PR #2946) answers the hole above: an arcade intensity objective pays omnicrystals, a Maelstrom won as a team of two or more against AI pays every member, the daily challenge pays omnicrystals, and Gold voyages pay the most crystals; arena and competitive play pay achievements only. None of these payouts is built, so the loop's first phase, Win rounds, still feeds nothing.",
+     "fill": "Redraw the first phase as Clear an intensity, win together against AI, or dock a voyage, and wire the intensity objective's omnicrystals first: every arcade card already has an objective and an intensity ladder, so one payout reaches every player who plays Arcade."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/ECONOMY_AND_PRICING.md",
     "Docs/MENU_PROGRESSION_AND_IAP.md section 2c",
     "Docs/LoopAtlas/sim/REPORT.md"
@@ -2487,7 +2505,7 @@
    ],
    "now": {
     "s": "built",
-    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade. Recording is switched off for players since 2026-12-02 for performance (Yash; ReplayConfigSO Record Matches), so no new match records itself until it is on again."
+    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade. Recording is on again (ReplayConfigSO Record Matches defaults to true; Yash, 2026-12-12, landed in PR #2951): it was off from 2026-12-02 for performance, so no match played in that window was recorded. What recording costs per frame is still not measured."
    },
    "prop": {
     "s": "change",
@@ -11774,6 +11792,20 @@
    },
    "src": [
     "Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15"
+   ]
+  },
+  {
+   "id": "economy-loop-links",
+   "name": "Economy map links to the loops",
+   "area": "tooling",
+   "is": "Each earn, hold and spend item in Docs/ECONOMY_MAP.yaml names the loop it belongs to, so the Economy map and the loop cards open each other.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-16 the economy is data the Atlas reads (Docs/ECONOMY_MAP.yaml, PR #2950; froglet-tools atlas/froglet_atlas/views/economy.py), but no item names a loop: Jade voyage, the intensity objective, a team Maelstrom and the Hangar's vessel are cards in the loop model (voyages, ladder, round.party, arc.fleet) and the Economy map cannot reach them, nor can a loop card show what it pays. Add an optional loop: field to each item (arcade-play -> arcade, intensity-objective -> ladder, maelstrom-team and competitive -> round.party, arena and arena-daily -> arena, jade/ruby/gold-voyage -> voyages, vessel -> arc.fleet, lifeforms/pickup/steal-eject/danger-prism -> sys.petals), check the ids against model.json in froglet_atlas check, and draw the link both ways, so the Economy map becomes part of the canon instead of a picture beside it."
+   },
+   "src": [
+    "Docs/ECONOMY_MAP.yaml (PR #2950, 2026-12-16)"
    ]
   }
  ],

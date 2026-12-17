@@ -153,7 +153,16 @@
     fill: 'Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a
       winning team, a little for finishing), or the loop''s first phase becomes Dock a voyage and the arcade feeds the fleet
       through what it trains, not through crystals.'
+  - 'on': np
+    q: 'Garrett''s progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16, PR #2946) answers the hole above: an arcade
+      intensity objective pays omnicrystals, a Maelstrom won as a team of two or more against AI pays every member, the
+      daily challenge pays omnicrystals, and Gold voyages pay the most crystals; arena and competitive play pay achievements
+      only. None of these payouts is built, so the loop''s first phase, Win rounds, still feeds nothing.'
+    fill: 'Redraw the first phase as Clear an intensity, win together against AI, or dock a voyage, and wire the intensity
+      objective''s omnicrystals first: every arcade card already has an objective and an intensity ladder, so one payout
+      reaches every player who plays Arcade.'
   src:
+  - Docs/PROGRESSION_REWARDS.md
   - Docs/ECONOMY_AND_PRICING.md
   - Docs/MENU_PROGRESSION_AND_IAP.md section 2c
   - Docs/LoopAtlas/sim/REPORT.md
@@ -387,8 +396,9 @@
   drivers: [mastery, crew]
   now:
     s: built
-    note: 'On Will Bogen''s Theater. Reached from Profile and the Arcade. Recording is switched off for players since
-      2026-12-02 for performance (Yash; ReplayConfigSO Record Matches), so no new match records itself until it is on again.'
+    note: 'On Will Bogen''s Theater. Reached from Profile and the Arcade. Recording is on again (ReplayConfigSO Record
+      Matches defaults to true; Yash, 2026-12-12, landed in PR #2951): it was off from 2026-12-02 for performance, so no
+      match played in that window was recorded. What recording costs per frame is still not measured.'
   prop:
     s: change
     note: 'The breath offers ''watch the pass that beat you'': a ten-second cut, not the whole match.'

@@ -327,3 +327,20 @@ items:
       comes back to the run.'
   src:
   - 'Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15'
+- id: economy-loop-links
+  name: Economy map links to the loops
+  area: tooling
+  is: Each earn, hold and spend item in Docs/ECONOMY_MAP.yaml names the loop it belongs to, so the Economy map and the loop
+    cards open each other.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-16 the economy is data the Atlas reads (Docs/ECONOMY_MAP.yaml, PR #2950; froglet-tools atlas/froglet_atlas/views/economy.py),
+      but no item names a loop: Jade voyage, the intensity objective, a team Maelstrom and the Hangar''s vessel are cards
+      in the loop model (voyages, ladder, round.party, arc.fleet) and the Economy map cannot reach them, nor can a loop
+      card show what it pays. Add an optional loop: field to each item (arcade-play -> arcade, intensity-objective -> ladder,
+      maelstrom-team and competitive -> round.party, arena and arena-daily -> arena, jade/ruby/gold-voyage -> voyages, vessel
+      -> arc.fleet, lifeforms/pickup/steal-eject/danger-prism -> sys.petals), check the ids against model.json in froglet_atlas
+      check, and draw the link both ways, so the Economy map becomes part of the canon instead of a picture beside it.'
+  src:
+  - 'Docs/ECONOMY_MAP.yaml (PR #2950, 2026-12-16)'
