@@ -19,6 +19,13 @@ MonoBehaviour:
   ragdollStiffness: 0.5
   bendsAFrame: 10
   bendReach: 700
+  murmurationFields: {fileID: 4900000, guid: 627760f7f5cd43c74422f390d5469fb2, type: 3}
+  mimicMurmuration: 1
+  mimicStepsPerSecond: 20
+  mimicSeconds: 16
+  ecology: 1
+  ecologyTarget: 0.5
+  ecologyStepsPerSecond: 20
   spaceStrandWidth: 0.6
   recipes: {fileID: 4900000, guid: f7e9e2622a3b07747e5cb5636b5e4ce7, type: 3}
   colonyConfig: {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}

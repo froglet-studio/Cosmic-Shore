@@ -241,6 +241,7 @@ public static class Program
 
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
+        Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
@@ -295,6 +296,43 @@ public static class Program
         double us = 1e6 * timer.Elapsed.TotalSeconds / (40.0 * sw.Count);
         Bar("B21 the mimic murmuration is the lab's", mErr < 1e-4f && probeWorst < 1e-4f && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f,
             $"scale {sw.M:0.0000} (off {mErr:0.000000}); samples off {probeWorst:0.000000}; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; {us:0.0} us a member-step");
+    }
+
+    // B23. The ecology's controller (ShapeshifterEcology, as it ships) against the lab's eco.js (the tuned controller,
+    // ecology_reference.json from murmuration/ecology_ref.js): two scenes step by step. Given what the lab's fauna ate,
+    // its flora's regrowth, stock and capacity, the C# must make the same consumption/demand ratio, hold the same counts
+    // toward a merge and a break, and ask the same split size every step.
+    static void Ecology(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        int steps = 0, countBad = 0, splitBad = 0, merges = 0, breaks = 0; float rhoWorst = 0f;
+        foreach (var sc in doc.RootElement.GetProperty("scenes").EnumerateArray())
+        {
+            var st = sc.GetProperty("settings");
+            float G(string k) => (float)st.GetProperty(k).GetDouble();
+            var set = new ShapeshifterEcology.Settings
+            {
+                Target = G("target"), TauD = G("tauD"), Ema = G("ema"), Band = G("band"), HoldMerge = G("holdMerge"), HoldBreak = G("holdBreak"),
+                SplitLow = (int)G("sLo"), SplitMid = (int)G("sMid"), SplitHigh = (int)G("sHi"), GateAt = G("gateAt"),
+            };
+            var eco = new ShapeshifterEcology(set);
+            foreach (var row in sc.GetProperty("rows").EnumerateArray())
+            {
+                float R(int i) => (float)row[i].GetDouble();
+                eco.Step(R(0), R(1), R(2), R(3), R(4));
+                float hi = R(6), lo = R(7);
+                // what the lab's cell did with the controller's asks (a swarm could or could not start; a colony broke)
+                if (eco.WantsMerge && hi == 0f) { eco.MergeTried(true); merges++; }
+                else if (eco.WantsMerge && hi == set.HoldMerge * 0.5f) eco.MergeTried(false);
+                if (eco.WantsBreak && lo == 0f) { eco.BreakDone(); breaks++; }
+                rhoWorst = MathF.Max(rhoWorst, MathF.Abs(eco.Rho - R(5)) / MathF.Max(1e-3f, MathF.Abs(R(5))));
+                if (eco.Hi != hi || eco.Lo != lo) countBad++;
+                if (eco.SplitSize != (int)R(8)) splitBad++;
+                steps++;
+            }
+        }
+        Bar("B23 the ecology's controller is the lab's", steps > 0 && rhoWorst < 1e-3f && countBad == 0 && splitBad == 0 && merges > 0,
+            $"{steps} steps, {merges} merges and {breaks} breaks asked; worst ratio off {100f * rhoWorst:0.0000}%; {countBad} steps with other counts, {splitBad} with another split size");
     }
 
     // B22. The baked bank (ShapeshifterMurmurationFields.bytes, from murmuration/bake_fields.py) as the game reads it:

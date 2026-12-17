@@ -146,6 +146,60 @@ namespace CosmicShore.Gameplay
         ShapeshifterMimic _mimic;
         int _mimicIndex = -1;
         float _mimicWaitUntil;
+
+        // the ecology (ShapeshifterEcology): one controller for each cell that grows flora, ticked once a frame by the
+        // first of its shapeshifters to rest; dropped with its cell (a destroyed cell's entry goes on the next look)
+        sealed class CellEcology { public ShapeshifterEcology Eco; public int Frame = -1; public float At = -1f; }
+        static readonly Dictionary<Cell, CellEcology> s_ecology = new();
+        static readonly List<Cell> s_ecologyGone = new();
+        float _nextEcoSplit;
+
+        ShapeshifterEcology Ecology
+        {
+            get
+            {
+                var host = HostCell;
+                if (!host || !shapes) return null;
+                if (s_ecology.TryGetValue(host, out var e)) return e.Eco;
+                // only a cell that grows flora has a demand to meet
+                var floras = host.Config ? host.Config.SpawnProfile ? host.Config.SpawnProfile.SupportedFloras : null : null;
+                e = new CellEcology { Eco = floras is { Count: > 0 } ? shapes.NewEcology() : null };
+                s_ecologyGone.Clear();
+                foreach (var c in s_ecology.Keys) if (!c) s_ecologyGone.Add(c);
+                foreach (var c in s_ecologyGone) s_ecology.Remove(c);
+                s_ecology[host] = e;
+                return e.Eco;
+            }
+        }
+
+        /// <summary>
+        /// Once a frame for its cell: the controller measures what the cell's shapeshifters ate against the demand, and
+        /// the levers only the cell can pull are pulled here: a swarm sent to converge into a colony, a colony broken apart.
+        /// The grow gate and the split size are read by every body as it rests.
+        /// </summary>
+        void TickEcology(ShapeshifterEcology eco)
+        {
+            var host = HostCell;
+            if (!s_ecology.TryGetValue(host, out var e) || e.Frame == Time.frameCount) return;
+            e.Frame = Time.frameCount;
+            // the time since its last tick (a frame in which none of its shapeshifters rested is not lost)
+            float dt = e.At < 0f ? Time.deltaTime : Time.time - e.At;
+            e.At = Time.time;
+            eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
+            if (eco.WantsMerge)
+            {
+                int forming = 0;
+                for (int j = 0; j < s_count; j++)
+                    if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;
+                if (forming < eco.P.MaxForming && ShapeshifterColony.MergedIn(host) < eco.P.MaxColonies)
+                    eco.MergeTried(TryConverge());
+            }
+            if (eco.WantsBreak)
+            {
+                var colony = ShapeshifterColony.OldestMergedIn(host, eco.Seconds(eco.P.MinGiant));
+                if (colony && colony.BreakApart()) eco.BreakDone();
+            }
+        }
         static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
         static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
         List<HealthPrism> _adopt;
@@ -573,8 +627,13 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Grow: a banked meal is a new prism, and the body steps up a rung.
-            if (_bank >= growthVolume && live < 20)
+            // The ecology, in a cell that grows flora: measured once a frame; its levers below.
+            var eco = Ecology;
+            if (eco != null) TickEcology(eco);
+
+            // Grow: a banked meal is a new prism, and the body steps up a rung (not while the cell's shapeshifters eat
+            // faster than its demand: the ecology's grow gate).
+            if (_bank >= growthVolume && live < 20 && !(eco is { GrowBlocked: true }))
             {
                 int up = _lib.BodyOfCount(form, live + 1);
                 if (up >= 0)
@@ -588,8 +647,15 @@ namespace CosmicShore.Gameplay
             // Starve: a long hunger sheds one prism, and the body steps down when it next rests.
             if (Starve(live)) return;
 
-            // Merge or split, by how crowded its school is.
-            if (Time.time >= _nextKin)
+            // The ecology's split: at the size the demand asks for (smaller when the cell needs more mouths), it splits.
+            if (eco != null && live > 1 && live >= eco.SplitSize && Time.time >= _nextEcoSplit)
+            {
+                _nextEcoSplit = Time.time + kinSeconds;
+                if (TrySplit(live)) return;
+            }
+
+            // Merge or split, by how crowded its school is (with the ecology, its demand moves those levers instead).
+            if (eco == null && Time.time >= _nextKin)
             {
                 _nextKin = Time.time + kinSeconds;
                 if (Kin(live)) return;
@@ -624,6 +690,7 @@ namespace CosmicShore.Gameplay
             if (_leaving) return;
             volume = Mathf.Max(0f, volume);
             _lastFed = Time.time;
+            Ecology?.Eat(volume);
             // no more than a full ladder's worth is ever banked
             _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
             // a crystal is minted only from what it eats (Garrett, 2026-12-13): its element, the domain of what it ate

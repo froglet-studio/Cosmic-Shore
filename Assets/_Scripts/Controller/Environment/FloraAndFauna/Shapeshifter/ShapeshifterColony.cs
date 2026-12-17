@@ -150,6 +150,9 @@ namespace CosmicShore.Gameplay
         // cell, and (a Kaiju) when it starts to leave and whether it is leaving
         int _givenColony = -1, _givenCrystals;
         Vector3 _metAt;
+        float _bornAt;
+        // every colony a swarm made, for the ecology's break (a colony that is not one of them never breaks this way)
+        static readonly List<ShapeshifterColony> s_merged = new();
         bool _inside, _departing;
         float _leaveAt = float.PositiveInfinity;
         ShapeshifterRecipes _recipes;
@@ -250,6 +253,8 @@ namespace CosmicShore.Gameplay
                 _theta = 0f;
                 if (kaiju) _leaveAt = Time.time + kaijuLingerSeconds;
                 transform.position = _metAt;        // the swarm implodes into it here
+                _bornAt = Time.time;
+                if (!kaiju) s_merged.Add(this);
             }
             else
             {
@@ -762,6 +767,52 @@ namespace CosmicShore.Gameplay
             FreeColonyHeart();
             StopAllCoroutines();
             Destroy(gameObject);
+        }
+
+        /// <summary>How many colonies a swarm made are alive in <paramref name="cell"/>, inside its membrane.</summary>
+        public static int MergedIn(Cell cell)
+        {
+            int n = 0;
+            for (int i = s_merged.Count - 1; i >= 0; i--)
+            {
+                var c = s_merged[i];
+                if (!c) { s_merged.RemoveAt(i); continue; }
+                if (c.HostCell == cell && !c._departing) n++;
+            }
+            return n;
+        }
+
+        /// <summary>The oldest colony a swarm made in <paramref name="cell"/> that has lived <paramref name="seconds"/>, or null.</summary>
+        public static ShapeshifterColony OldestMergedIn(Cell cell, float seconds)
+        {
+            ShapeshifterColony best = null;
+            for (int i = s_merged.Count - 1; i >= 0; i--)
+            {
+                var c = s_merged[i];
+                if (!c) { s_merged.RemoveAt(i); continue; }
+                if (c.HostCell != cell || c._departing || !c._born || Time.time - c._bornAt < seconds) continue;
+                if (!best || c._bornAt < best._bornAt) best = c;
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// The cell's ecology asks for more mouths (ShapeshifterEcology): the colony breaks apart. Every member goes free
+        /// as a shapeshifter of its crystal, from its own prisms, its heart passing into it (or, with no room in the cell,
+        /// dies its own way and frees its heart); a Giant's omni heart is freed into the cell. Nothing pops: the members
+        /// keep their bodies and swim off from where they are. False when it is not a colony a swarm made, or is busy
+        /// being born or leaving.
+        /// </summary>
+        public bool BreakApart()
+        {
+            if (!_born || _departing || !s_merged.Contains(this)) return false;
+            for (int i = _slots.Count - 1; i >= 0; i--) GoFree(_slots[i]);
+            _slots.Clear();
+            s_merged.Remove(this);
+            FreeColonyHeart();
+            StopAllCoroutines();
+            Destroy(gameObject);
+            return true;
         }
 
         // ── The heart of a Giant and a Kaiju (Garrett, 2026-12-13) ──────────────────────────────────────────────────

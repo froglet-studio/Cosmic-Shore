@@ -77,6 +77,17 @@ namespace CosmicShore.Gameplay
                  "lab's swarms take shape in 120 to 240 steps.")]
         [SerializeField, Min(2f)] float mimicSeconds = 16f;
 
+        [Header("Ecology (Garrett, 2026-12-17: \"the ecology test was great\")")]
+        [Tooltip("In a cell that grows flora, its shapeshifters meet the cell's demand (ShapeshifterEcology): eating too " +
+                 "fast closes the grow gate, splits later and sends a swarm to become a colony; too slowly splits sooner " +
+                 "and breaks a colony apart. A cell with no flora is untouched. Off: the lifecycle as before.")]
+        [SerializeField] bool ecology = true;
+        [Tooltip("The flora stock the cell's shapeshifters hold, a share of the cell's planting budget (its Frenzy volume).")]
+        [SerializeField, Range(0.1f, 0.9f)] float ecologyTarget = 0.5f;
+        [Tooltip("Steps of the lab's ecology a game second: its time constants (how fast it measures, how long it waits " +
+                 "before a merge or a break) are in steps, learned on the lab's page at about 20 a second.")]
+        [SerializeField, Range(1f, 60f)] float ecologyStepsPerSecond = 20f;
+
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
                  "Space forms are thinned in the decoder). Every other element is 1.")]
@@ -243,6 +254,11 @@ namespace CosmicShore.Gameplay
 
         /// <summary>True when the field of <paramref name="colonyKey"/> failed to build (the swarm stops waiting for it).</summary>
         public bool MimicFailed(string colonyKey) => _fields.TryGetValue(colonyKey, out var t) && t.IsFaulted;
+
+        /// <summary>A new ecology controller for a cell that grows flora, or null with the ecology off.</summary>
+        public ShapeshifterEcology NewEcology() => ecology
+            ? new ShapeshifterEcology(new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
+            : null;
 
         public bool RagdollTurns => ragdollTurns;
         public float RagdollStiffness => ragdollStiffness;
