@@ -77,6 +77,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 - [ ] In the Frenzy, a Squirrel's skim steal, a Gun's steal, a Thresher crush, Starling bites and Mass-5 plasma burns DESTROY the prism instead of taking it; outside a Frenzy they steal as before.
 - [ ] In the Frenzy, Sparrow rounds, Sky Bursts (even with Charge 5), skimmer blades with "opposing domain only" (the upgraded Dolphin) and blasts destroy the pilot's OWN domain's prisms; allied hulls are still never hit by allied blasts.
 - [ ] Cell `Frenzy: what it changes for vessels` set to None brings back the old behaviour in that cell.
+- [ ] One Frenzy rule (2026-12-18): in a voyage world, the squad flies out after a Frenzy and the cell comes back down within a couple of minutes (exit at 85% of the entry volume; the count backstop now sits at twice the count the volume line implies). The Ark's own hull does not push its cell toward Frenzy: the volume HUD reads the same with the Ark parked in or out of the cell. The voyage's Frenzy reads the whole cell, not one domain.
 - [ ] Multiplayer: host and guest agree on which prisms were destroyed rather than stolen (the phase is the replicated one).
 
 ### 🔴 Ark escort: a squad with no Squirrel takes worlds; the nucleus shows who holds it and flares on the turn (`claude/project-thread-l245ht`, 2026-12-15, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
