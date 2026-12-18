@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-17 16:32:11",
+    "timestamp": "2026-12-17 17:34:09",
     "label": "",
-    "secondsSinceSceneLoad": 78.09955596923828,
+    "secondsSinceSceneLoad": 78.74180603027344,
     "floraObjectsInScene": 20,
-    "faunaObjectsInScene": 11,
+    "faunaObjectsInScene": 14,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 2017791.875,
-            "liveEnvironmentVolume": 1996458.375,
-            "livePrismCount": 7394,
+            "liveVolume": 2001666.75,
+            "liveEnvironmentVolume": 1983471.75,
+            "livePrismCount": 7330,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -38,16 +38,16 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 20,
-            "faunaLiveTotal": 11,
+            "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 4,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -73,11 +73,11 @@
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 2,
+                    "live": 3,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 }
             ],
@@ -85,10 +85,10 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 3,
+                    "live": 6,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
