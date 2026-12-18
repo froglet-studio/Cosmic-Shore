@@ -32,10 +32,10 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class FaunaTurnField
     {
-        /// <summary>The bench's sample time: the history is kept at 30 samples a second.</summary>
         /// <summary>The bank's fields, in its order (export_fields.py; a grown mesh's basis is baked for one of them).</summary>
         public enum Choice { Balanced = 0, Smooth = 1 }
 
+        /// <summary>The bench's sample time: the history is kept at 30 samples a second.</summary>
         public const float Dt = 1f / 30f;
         public static readonly float[] Arcs = { 0.15f, 0.3f, 0.5f, 0.75f, 1.0f, 1.4f };
         public static readonly int[] Lags = { 3, 6, 12, 24 };
