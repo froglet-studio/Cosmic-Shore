@@ -26,3 +26,14 @@ spread (Urchin, Dolphin high; Thresher, Manta, Stoat, Squirrel low) is untouched
 fly it before writing. It is a vessel change: it reaches every mode the Grizzly flies, and in Broadside the Grizzly
 already read weak (0.60 on 12-14); not re-judged there. Needs a person's yes and `Design-approved-by:` (performance
 rule does not apply: same prism count) and an approvals entry for the Grizzly's owner.
+
+## Follow-up: one trail block (Caleb's shape, 2026-12-17)
+
+Caleb: the Grizzly is a one-thumb flyer and lays ONE trail. Its Gap 17 was wider than its 10-wide slab, so today's two
+rails are squeezed to 0.5-wide slivers (the 2026-08-24 ClampHalfGap fix missed it; nothing says it was intended).
+Shaped in the Grizzly trail shaper artifact (https://claude.ai/artifact/URa4fEUT326WyweE1g8Y1a): BaseScale 0.5 x 5 x 3,
+initialWavelength 8 (minWavelength 6.8 so a drift still tightens it), Gap 0, MinimumGap 0, trailVolume 0.4. Laid block
+0.5 x 3.68 x 2.21 = 4.07, measured 4.07 a block in the judge; about 49% of today's volume per distance.
+Same setup, 40 matches: **Grizzly 1.24 ± 0.13**, 6 of 17 in the bar (as today). At the same volume the two slivers
+read 1.00, so one solid block holds the nucleus better. On the test commit 9775b3de (this thread's branch), not on
+caleb-arena.
