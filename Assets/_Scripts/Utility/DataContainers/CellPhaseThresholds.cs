@@ -99,6 +99,40 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
+        /// Every cell leaves Frenzy at this share of the volume that put it there: one exit buffer for every world, so
+        /// a Frenzy ends the same way wherever it happens (Garrett, 2026-12-17: "the cell should have consistent rules
+        /// and expectations around entering and exiting frenzy"). The authored FrenzyExitVolume is no longer read.
+        /// </summary>
+        public const float FrenzyExitShare = 0.85f;
+
+        /// <summary>
+        /// The prism-count backstop sits this many times above the count the Frenzy volume line implies at
+        /// <see cref="NominalPrismVolume"/>: a ceiling for a runaway of tiny prisms, never the thing that decides an
+        /// ordinary Frenzy. Before 2026-12-18 an escort world's count line sat far below its volume line, so trail and
+        /// hull counts alone held worlds in Frenzy for minutes.
+        /// </summary>
+        public const float CountCeilingFactor = 2f;
+
+        /// <summary>
+        /// The one Frenzy rule every cell plays by, applied after any baseline raise: volume decides, the exit sits at
+        /// <see cref="FrenzyExitShare"/> of the entry, and the count backstop is lifted to at least
+        /// <see cref="CountCeilingFactor"/> times the count the volume line implies (it is never lowered), with the
+        /// same exit share. Only the volume lines differ between worlds: that is each world's ecology.
+        /// </summary>
+        public CellPhaseThresholds WithUniformFrenzyRules()
+        {
+            var t = WithDerivedVolumeScale();
+            t.FrenzyExitVolume = t.FrenzyEnterVolume * FrenzyExitShare;
+            if (t.FrenzyEnter > 0)
+            {
+                int ceiling = Mathf.CeilToInt(CountCeilingFactor * t.FrenzyEnterVolume / NominalPrismVolume);
+                t.FrenzyEnter = Mathf.Max(t.FrenzyEnter, ceiling);
+                t.FrenzyExit = Mathf.FloorToInt(t.FrenzyEnter * FrenzyExitShare);
+            }
+            return t;
+        }
+
+        /// <summary>
         /// Returns this table with every boundary raised by <paramref name="volume"/> (the volume fields) and
         /// <paramref name="prisms"/> (the count backstop): the ladder of a cell whose environment laid that much more
         /// than its config was measured on (<c>ICellPhaseBaseline</c>). Volume fields are derived first, so a legacy

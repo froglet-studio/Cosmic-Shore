@@ -108,14 +108,20 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheModeRules_SwitchThePerDomainMeasure()
+        public void TheModeRules_DefaultToTheWholeCell()
         {
             Assert.IsFalse(Cell.FrenzyIsPerDomain, "no rule set: the platform rule");
             var rules = ScriptableObject.CreateInstance<CellRuleSetSO>();
             try
             {
                 Cell.SetModeRules(rules);
-                Assert.IsTrue(Cell.FrenzyIsPerDomain, "the rule set defaults to the largest single domain");
+                Assert.IsFalse(Cell.FrenzyIsPerDomain, "a rule set defaults to the whole cell: one Frenzy rule (2026-12-18)");
+                using (var so = new SerializedObject(rules))
+                {
+                    so.FindProperty("frenzyMeasure").enumValueIndex = (int)CellFrenzyMeasure.LargestDomain;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                Assert.IsTrue(Cell.FrenzyIsPerDomain, "the per-domain measure still works when a rule set asks for it");
                 Cell.SetModeRules(null);
                 Assert.IsFalse(Cell.FrenzyIsPerDomain);
             }
@@ -198,7 +204,7 @@ namespace CosmicShore.Tests
             Assert.IsNotNull(voyage, "the voyage settings asset");
             var rules = voyage.CellRules;
             Assert.IsNotNull(rules, "Voyage.asset's cellRules is MissionCellRules");
-            Assert.AreEqual(CellFrenzyMeasure.LargestDomain, rules.FrenzyMeasure);
+            Assert.AreEqual(CellFrenzyMeasure.WholeCell, rules.FrenzyMeasure, "one Frenzy rule for every cell (2026-12-18)");
             Assert.AreEqual(120f, rules.FaunaSpawnIntervalSeconds, 1e-5f);
             Assert.AreEqual(0f, rules.FaunaAmountScale, 1e-5f, "0 = keep each world's spawn rate");
             Assert.IsTrue(rules.ShowControlAndFrenzy);

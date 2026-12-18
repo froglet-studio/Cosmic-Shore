@@ -237,6 +237,14 @@ namespace CosmicShore.Gameplay
         /// <summary>Live hull prisms as of the last integrity scan.</summary>
         public int AliveCount => _aliveCount;
 
+        /// <summary>
+        /// Summed volume of the live hull prisms as of the last integrity scan. The cell the Ark sails in takes this
+        /// (and <see cref="AliveCount"/>) back out of the measures its phase reads: the Ark is the squads' ship, not
+        /// the world's growth, so it never holds a world in Frenzy (Garrett, 2026-12-18).
+        /// </summary>
+        public float AliveVolume => _aliveVolume;
+        float _aliveVolume;
+
         /// <summary>Hull integrity in [0, 1]. 1 until the hull has finished laying.</summary>
         public float HealthFraction =>
             !_layComplete || TotalCount <= 0 ? 1f : Mathf.Clamp01((float)_aliveCount / TotalCount);
@@ -701,8 +709,9 @@ namespace CosmicShore.Gameplay
             }
             if (!any) return false;
 
-            int pick = ArkReactor.NearestEmpty(_slotPositions, _slotEmpty,
-                transform.InverseTransformPoint(ReactorTransform.position));
+            int pick = ArkReactor.WoundEmpty(_slotPositions, _slotEmpty,
+                transform.InverseTransformPoint(ReactorTransform.position),
+                _reactorDefinition ? _reactorDefinition.WoundRadius : 0f);
             if (pick < 0) return false;
             var target = _slots[pick];
 
@@ -1236,13 +1245,18 @@ namespace CosmicShore.Gameplay
             }
 
             int alive = 0;
+            float aliveVolume = 0f;
             for (int i = 0; i < _prisms.Count; i++)
             {
                 var prism = _prisms[i];
                 if (prism && !prism.destroyed && prism.gameObject.activeInHierarchy)
+                {
                     alive++;
+                    aliveVolume += prism.CachedVolume;
+                }
             }
             _aliveCount = alive;
+            _aliveVolume = aliveVolume;
 
             if (alive == 0 && TotalCount > 0)
             {
