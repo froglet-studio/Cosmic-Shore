@@ -756,10 +756,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _onPrismSpawnedEventChannel: {fileID: 11400000, guid: 765004a68c88ffb439febbdf47d892db, type: 2}
   skimmer: {fileID: 777000000000000006}
-  BaseScale: {x: 10, y: 3.54, z: 3.54}
+  BaseScale: {x: 0.5, y: 5, z: 3}
   prismType: 0
-  initialWavelength: 13
-  minWavelength: 11
+  initialWavelength: 8
+  minWavelength: 6.8
   defaultWaitTime: 1
   minBlockScale: 1
   maxBlockScale: 1
@@ -774,8 +774,8 @@ MonoBehaviour:
     UseFloor: 1
     Floor: 0.5
   offset: 20
-  Gap: 17
-  MinimumGap: 1
+  Gap: 0
+  MinimumGap: 0
   TargetScale: {x: 0, y: 0, z: 0}
   spawnerEnabled: 1
   startDelay: 2
