@@ -1,10 +1,10 @@
 {
     "scene": "MinigameBroodRush",
-    "timestamp": "2026-12-17 12:56:03",
+    "timestamp": "2026-12-18 10:25:02",
     "label": "",
-    "secondsSinceSceneLoad": 107.79759216308594,
-    "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 17,
+    "secondsSinceSceneLoad": 108.77283477783203,
+    "floraObjectsInScene": 1,
+    "faunaObjectsInScene": 12,
     "cells": [
         {
             "id": 0,
@@ -17,12 +17,12 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 41.60928726196289,
-            "liveEnvironmentVolume": 0.0,
-            "livePrismCount": 0,
-            "floraPlantingEnabled": true,
-            "faunaSpawningEnabled": false,
+            "phase": "Frenzy",
+            "liveVolume": 124103.96875,
+            "liveEnvironmentVolume": 124074.609375,
+            "livePrismCount": 6209,
+            "floraPlantingEnabled": false,
+            "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 400.0,
             "frenzyEnterVolume": 1500.0,
@@ -33,18 +33,18 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Ruby",
+            "controllingDomain": "Jade",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 0,
-            "faunaLiveTotal": 17,
+            "faunaLiveTotal": 12,
             "flora": [],
             "fauna": [
                 {
                     "config": "Nucleus Rush Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 17,
+                    "live": 12,
                     "initialBatch": 6,
                     "cap": 24,
                     "atCap": false,
@@ -54,5 +54,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
