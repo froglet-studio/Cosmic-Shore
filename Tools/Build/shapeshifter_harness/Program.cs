@@ -239,6 +239,8 @@ public static class Program
         Recipes(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
                 args.Length > 3 ? args[3] : Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "recipe_reference.json"));
 
+        Choose(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+               Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
         Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
@@ -884,5 +886,59 @@ public static class Program
         }
         Bar("B19 a merged colony circles through where its swarm met", throughWorst < 0.05f && frameWorst < 1e-4f,
             $"200 meeting points; the circle passes within {throughWorst:0.000} u of each, frames off by {frameWorst:0.000000}");
+    }
+
+    // B25. The crowd's choice (ShapeshifterRecipes.Choose, as it ships; Garrett, 2026-12-18, "yes" to the transitions
+    // study's recommendation 4: the form whose prisms fit best). Every crowd choose_reference.json holds (written by
+    // fauna_kit/shapeshifter/transitions/choose_reference.py, the transition model's merge line for line) must come out
+    // the same: the route, the colony, its count and the bodies taken, in order.
+    static void Choose(ShapeshifterLibrary lib, string tablePath, string referencePath)
+    {
+        var table = ShapeshifterRecipes.Parse(File.ReadAllBytes(tablePath), lib);
+        using var doc = JsonDocument.Parse(File.ReadAllText(referencePath));
+        int keyBad = 0;
+        var keys = doc.RootElement.GetProperty("colonies");
+        for (int i = 0; i < keys.GetArrayLength(); i++)
+            if (i >= lib.Colonies.Length || lib.Colonies[i].Key != keys[i].GetString()) keyBad++;
+        int cases = 0, bad = 0, crystalRoute = 0, prismRoute = 0, smallBig = 0, bigWithFloor = 0;
+        string first = "";
+        var taken = new System.Collections.Generic.List<int>();
+        var floored = new System.Collections.Generic.List<int>();
+        var watch = new System.Diagnostics.Stopwatch();
+        foreach (var c in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            cases++;
+            var bodies = c.GetProperty("bodies");
+            int n = bodies.GetArrayLength();
+            var token = new int[n]; var prisms = new int[n]; var minted = new int[n][];
+            for (int i = 0; i < n; i++)
+            {
+                var b = bodies[i];
+                token[i] = b[0].GetInt32(); prisms[i] = b[1].GetInt32();
+                minted[i] = new int[b[2].GetArrayLength()];
+                for (int j = 0; j < minted[i].Length; j++) minted[i][j] = b[2][j].GetInt32();
+            }
+            watch.Start();
+            var route = table.Choose(n, token, prisms, minted, taken, out int ci, out int k);
+            watch.Stop();
+            string want = c.GetProperty("route").GetString() ?? "";
+            string got = route == ShapeshifterRecipes.Route.Crystals ? "crystals" : route == ShapeshifterRecipes.Route.Prisms ? "prisms" : "";
+            bool ok = got == want && ci == c.GetProperty("colony").GetInt32() && (ci < 0 || k == c.GetProperty("crystals").GetInt32());
+            var wt = c.GetProperty("taken");
+            ok &= taken.Count == wt.GetArrayLength();
+            for (int i = 0; ok && i < taken.Count; i++) ok &= taken[i] == wt[i].GetInt32();
+            // with the game's floor (a Big only from 6 bodies or more), no Big comes from fewer
+            if (table.Choose(n, token, prisms, minted, floored, out int fc, out _, 7, 6) != ShapeshifterRecipes.Route.None && lib.Colonies[fc].Tier == 1)
+            {
+                bigWithFloor++;
+                if (floored.Count < 6) smallBig++;
+            }
+            if (route == ShapeshifterRecipes.Route.Crystals) crystalRoute++;
+            if (route == ShapeshifterRecipes.Route.Prisms) prismRoute++;
+            if (!ok) { bad++; if (first.Length == 0) first = $"; first miss: crowd {cases} of {n}, game {got} {(ci < 0 ? "-" : lib.Colonies[ci].Key)} {k}, lab {want}"; }
+        }
+        Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0,
+            $"{cases} crowds ({crystalRoute} by crystals, {prismRoute} by prisms), {bad} answered unlike the model{first}; " +
+            $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
     }
 }
