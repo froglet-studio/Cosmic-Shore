@@ -29,8 +29,9 @@ namespace CosmicShore.Utility
         [SerializeField, Tooltip("What trips a Frenzy. LargestDomain: any ONE domain's live volume (all of it, the " +
                                  "controlling squad's own included) reaching the cell's FrenzyEnterVolume; the cell " +
                                  "leaves Frenzy when every domain is back below FrenzyExitVolume (the same buffer). " +
-                                 "WholeCell: the platform rule, every domain summed.")]
-        CellFrenzyMeasure frenzyMeasure = CellFrenzyMeasure.LargestDomain;
+                                 "WholeCell: the platform rule, every domain summed. Every cell plays WholeCell since " +
+                                 "Garrett's 2026-12-18 one-rule decision (MissionCellRules included).")]
+        CellFrenzyMeasure frenzyMeasure = CellFrenzyMeasure.WholeCell;
 
         [Header("Fauna spawning")]
         [SerializeField, Min(0f), Tooltip("Seconds between fauna spawn ticks in every cell. 0 = each spawn profile's " +
