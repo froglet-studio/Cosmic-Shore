@@ -44,7 +44,8 @@ Sparrow. Jade won all three. Share of the match mean per seat:
 - Grizzly (Caleb) 1.12 / 1.18 / 1.22: 3rd-4th each run. Caleb's call: good, not crushing; leave it for now.
 - Orca about 1.0-1.3, Honeyguide 0.6-1.3, Sparrow 0.2-2.0, TigerMoth 0.1-1.2, Squirrel 0.04-0.76 (swingy).
 - Rhino (AI) 0.13 / 0.14 / 0.66 and Thresher (AI) 0.03 / 0.38 / 0.22: lowest.
-Next: the Urchin is the outlier to raise (Garrett's Urchin rework lane); Thresher waits on the omni crystal change.
+Caleb, 2026-12-18: the Urchin is mid-rework (Garrett, navigation remake) and Garrett knows its state; leave it out of
+Brood Rush and Broadside measurements and playtests until the rework lands. Thresher waits on the omni crystal change.
 
 ## 2026-12-17: Brood Rush rerun of match 1's teams (Caleb, Unity)
 
