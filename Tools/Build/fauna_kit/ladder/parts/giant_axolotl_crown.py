@@ -36,7 +36,7 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
         r0, z0 = K.rz(p0)
         P = lambda r, z, aa=aa: K.polar(r, aa, z)
         plume = K.grown(f"Plume{k}_{g}", cheek["name"], [p0, P(r0 + 6.0, z0 - 2.0), P(*mid), P(*tip)], girth=(0.7, 0.2), design="spar", step=2.2,
-                        barbs={"count": 8, "length": [10.0, 4.0], "angle": 62.0, "sides": 2, "dir": K.polar(1.0, aa + 90 * deg, 0.0), "flutter": 0.14, "from": 0.3, "to": 0.97},
+                        barbs={"count": 8, "length": [10.0, 4.0], "angle": 62.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.14, "from": 0.3, "to": 0.97},
                         sway=dict(flick, phase=0.15 * g))
         extra.append(plume)
         at, axis = K.along(plume, 0.62)
