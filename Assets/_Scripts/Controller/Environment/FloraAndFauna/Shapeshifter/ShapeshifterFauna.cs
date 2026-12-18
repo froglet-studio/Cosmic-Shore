@@ -906,15 +906,12 @@ namespace CosmicShore.Gameplay
                 leader = lead;
             }
             // the colony has a murmuration field: the swarm will school in its shape before it merges (its field starts
-            // building now); the mimic stands where they meet, drawn in from the membrane so the shape fits the cell
+            // building now); the mimic stands where they meet, drawn in from the membrane once its size is known
             string key = _lib.Colonies[colony].Key;
-            if (shapes.HasMimic(key) && shapes.Murmurations.TryGet(key, out var entry))
+            if (shapes.HasMimic(key) && shapes.Murmurations.TryGet(key, out _))
             {
                 var centre = host.transform.position;
-                float half = 0.5f * entry.W * entry.Voxel, room = Mathf.Max(0f, host.MembraneRadius - half);
-                var off = meet - centre;
-                if (off.magnitude > room) meet = centre + off.normalized * room;
-                leader._mimic = new ShapeshifterMimic(shapes, key, centre, meet);
+                leader._mimic = new ShapeshifterMimic(shapes, key, centre, meet, host.MembraneRadius);
                 leader._mimicWaitUntil = until + convergeSeconds;
                 shapes.TryMimicField(key, out _, out _);
                 var swarm = leader._gathered;
@@ -949,6 +946,8 @@ namespace CosmicShore.Gameplay
         {
             var swarm = _gathered;
             _gathered = null;
+            // the size the swarm was as a share of the colony's own: the colony grows from there (its mimic's scale)
+            float fromScale = _mimic is { Running: true } ran ? ran.Scale : 0f;
             if (swarm == null) { EndConverging(); return; }
             // who is still here and still with it
             swarm.RemoveAll(o => !o || o._leaving || o._gatherLead != this || o._body == null || o.IsPredationImmune);
@@ -970,9 +969,18 @@ namespace CosmicShore.Gameplay
             meet /= swarm.Count;
             if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return;
 
+            if (fromScale <= 0f)
+            {
+                // no mimic: the crowd's own spread against the colony's length
+                float spread = 0f;
+                for (int i = 0; i < swarm.Count; i++) spread = Mathf.Max(spread, (swarm[i].transform.position - meet).magnitude);
+                ShapeshifterColonyPose.Extent(_lib, _lib.Colonies[colony], crystals, out float length, out _, out _);
+                fromScale = length > 0f ? Mathf.Min(1f, 2f * spread / length) : 1f;
+            }
+
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
-            born.Prepare(colony, crystals, meet);
+            born.Prepare(colony, crystals, meet, fromScale);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);

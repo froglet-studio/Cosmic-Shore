@@ -20,7 +20,10 @@ namespace CosmicShore.Gameplay
     {
         public readonly string ColonyKey;
         readonly ShapeshifterLibraryAsset _shapes;
-        readonly Vector3 _meet, _ax, _ay, _az;      // world: the field's x (long), y (side), z (up)
+        readonly Vector3 _ax, _ay, _az;             // world: the field's x (long), y (side), z (up)
+        readonly Vector3 _centre;
+        readonly float _membrane;
+        Vector3 _meet;
         ShapeshifterMurmuration _sim;
         float[] _lx, _ly, _lz;                      // the step before the last, for drawing between steps
         float _clock;
@@ -31,11 +34,16 @@ namespace CosmicShore.Gameplay
         /// <summary>Members, in the order the swarm gave them at <see cref="TryStart"/>.</summary>
         public int Count => _sim?.Count ?? 0;
 
-        public ShapeshifterMimic(ShapeshifterLibraryAsset shapes, string colonyKey, Vector3 cellCentre, Vector3 meet)
+        /// <param name="membraneRadius">The cell's: once the mimic's size is known (<see cref="TryStart"/>) it stands far
+        /// enough in from the membrane to fit inside it, on the line from the cell's centre through
+        /// <paramref name="meet"/>.</param>
+        public ShapeshifterMimic(ShapeshifterLibraryAsset shapes, string colonyKey, Vector3 cellCentre, Vector3 meet, float membraneRadius)
         {
             _shapes = shapes;
             ColonyKey = colonyKey;
             _meet = meet;
+            _centre = cellCentre;
+            _membrane = membraneRadius;
             var o = ShapeshifterOrbit.Through(cellCentre.x, cellCentre.y, cellCentre.z, meet.x, meet.y, meet.z);
             _ax = new Vector3(o.Vx, o.Vy, o.Vz);        // travel
             _ay = -new Vector3(o.Ux, o.Uy, o.Uz);       // inward (the station x of ShapeshifterOrbit.Place)
@@ -63,6 +71,11 @@ namespace CosmicShore.Gameplay
             }
             var sim = new ShapeshifterMurmuration(field, settings, hl, hw, pr);
             float u = sim.UnitsPerVoxel, perStep = 1f / (_shapes.MimicStepsPerSecond * u);
+            // drawn in from the membrane so the shape AT ITS SIZE fits the cell (a Kaiju's mimic is a seventh of the
+            // Kaiju, so it need not stand at the centre the way the Kaiju itself would)
+            float room = Mathf.Max(0f, _membrane - 0.5f * field.W * u);
+            var off = _meet - _centre;
+            if (off.magnitude > room) _meet = _centre + off.normalized * room;
             for (int i = 0; i < n; i++)
             {
                 var m = swarm[i];
@@ -105,6 +118,9 @@ namespace CosmicShore.Gameplay
             var fld = _sim.F;
             return _meet + _sim.UnitsPerVoxel * ((x - fld.Cx) * _ax + (y - fld.Cy) * _ay + (z - fld.Cz) * _az);
         }
+
+        /// <summary>The mimic's size as a share of the colony's own (the murmuration's M); 0 before it runs.</summary>
+        public float Scale => _sim?.M ?? 0f;
 
         /// <summary>The largest speed a member of the mimic swims, world units a second (its own cap in the field).</summary>
         public float TopSpeed => _sim == null ? 0f : _sim.P.V0 * 1.2f * _sim.UnitsPerVoxel * _shapes.MimicStepsPerSecond;

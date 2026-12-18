@@ -424,6 +424,7 @@ MonoBehaviour:
   attackStrikers: 6
   insideShare: 0.8
   kaijuLingerSeconds: 20
+  growSeconds: 10
   leaveRadiusRate: 150
   leftAtMembranes: 5
   absorbSeconds: 4
