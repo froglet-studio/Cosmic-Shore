@@ -316,7 +316,7 @@ def free_prefab():
         ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
         # Garrett, 2026-12-13, items 5 and 12: a swarm merges into a colony whose recipe it holds, so the cell's free
         # shapeshifters are born in all four domains (the colonies are many-domain); see SHAPESHIFTERS.md
-        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"),
+        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"), ("leastBigSwarm", "6"),
         ("spindleAuthoredEroded", "1")], keep_data=True)
     return with_fixer(t)
 

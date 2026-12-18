@@ -104,6 +104,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("The colony tiers a swarm may merge into: 1 Big, 2 Giant, 4 Kaiju, added (7: all three).")]
         [SerializeField, Range(0, 7)] int colonyTiers = 7;
 
+        [Tooltip("The fewest bodies a swarm may be to become a Big colony (Garrett, 2026-12-18: \"Wait for about 6 bodies\"): " +
+                 "fewer cannot draw the animal they mimic, so a smaller crowd waits until more have gathered. 0 = no floor.")]
+        [SerializeField, Min(0)] int leastBigSwarm = 6;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -201,7 +205,13 @@ namespace CosmicShore.Gameplay
             }
         }
         static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
-        static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
+        static readonly int[] s_need = new int[ShapeshifterRecipes.Tokens];
+        static readonly List<ShapeshifterFauna> s_crowd = new();
+        static readonly List<int> s_taken = new();
+        static int[] s_tok = new int[64], s_pr = new int[64];
+        static int[][] s_mint = new int[64][];
+        // the colony the swarm it leads chose when it converged (kept unless one of the swarm is lost on the way)
+        int _mergeColony = -1, _mergeCrystals;
         List<HealthPrism> _adopt;
 
         // the tour: when it last rested at each form (never: -infinity), and the search's scratch (shared, main thread)
@@ -861,30 +871,19 @@ namespace CosmicShore.Gameplay
                 float sq = (o.transform.position - here).sqrMagnitude;
                 if (sq <= reachSq) s_candidates.Add((o, sq));
             }
-            System.Array.Clear(s_have, 0, s_have.Length);
-            for (int i = 0; i < s_candidates.Count; i++) s_candidates[i].who.CountTokens(s_have);
-            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return false;
-
-            // the nearest who between them hold the recipe: each one taken holds a crystal it still needs
+            // the crowd, nearest first, picks the colony whose prisms its bodies fit best (by its crystals, or by its
+            // prisms) and who of it goes (ShapeshifterRecipes.Choose)
             s_candidates.Sort((a, b) => a.sq.CompareTo(b.sq));
-            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
-            int owed = 0;
-            for (int t = 0; t < s_need.Length; t++) owed += s_need[t];
-            _gathered = new List<ShapeshifterFauna>();
+            s_crowd.Clear();
+            for (int i = 0; i < s_candidates.Count; i++) s_crowd.Add(s_candidates[i].who);
+            if (!ChooseFrom(recipes, s_crowd, out int colony, out int crystals)) return false;
+            _gathered = new List<ShapeshifterFauna>(s_taken.Count);
             var meet = Vector3.zero;
-            for (int i = 0; i < s_candidates.Count && owed > 0; i++)
+            for (int i = 0; i < s_taken.Count; i++)
             {
-                var o = s_candidates[i].who;
-                int took = o.Spend(s_need);
-                if (took == 0) continue;
-                owed -= took;
+                var o = s_crowd[s_taken[i]];
                 _gathered.Add(o);
                 meet += o.transform.position;
-            }
-            if (owed > 0 || _gathered.Count == 0)
-            {
-                _gathered = null;           // cannot happen when the counts converged; kept honest
-                return false;
             }
             meet /= _gathered.Count;
             float until = Time.time + convergeSeconds;
@@ -905,6 +904,8 @@ namespace CosmicShore.Gameplay
                 for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
                 leader = lead;
             }
+            leader._mergeColony = colony;
+            leader._mergeCrystals = crystals;
             // the colony has a murmuration field: the swarm will school in its shape before it merges (its field starts
             // building now); the mimic stands where they meet, drawn in from the membrane once its size is known
             string key = _lib.Colonies[colony].Key;
@@ -924,14 +925,21 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        /// <summary>Take from <paramref name="need"/> every crystal of this one's it still holds a place for; how many.</summary>
-        int Spend(int[] need)
+        /// <summary>The colony <paramref name="crowd"/> (nearest first) becomes and who of it goes (into s_taken, indices
+        /// into the crowd); false when it makes none.</summary>
+        bool ChooseFrom(ShapeshifterRecipes recipes, List<ShapeshifterFauna> crowd, out int colony, out int crystals)
         {
-            int took = 0, t = Token;
-            if (t >= 0 && need[t] > 0) { need[t]--; took++; }
-            for (int i = 0; i < _minted.Count; i++)
-                if (need[_minted[i]] > 0) { need[_minted[i]]--; took++; }
-            return took;
+            int n = crowd.Count;
+            if (s_tok.Length < n) { s_tok = new int[n]; s_pr = new int[n]; s_mint = new int[n][]; }
+            for (int i = 0; i < n; i++)
+            {
+                var o = crowd[i];
+                s_tok[i] = o.Token;
+                s_pr[i] = o.PrismCount;
+                s_mint[i] = o._minted.ToArray();
+            }
+            var route = recipes.Choose(n, s_tok, s_pr, s_mint, s_taken, out colony, out crystals, colonyTiers, leastBigSwarm);
+            return route != ShapeshifterRecipes.Route.None && s_taken.Count > 0;
         }
 
         void EndConverging()
@@ -948,8 +956,11 @@ namespace CosmicShore.Gameplay
             _gathered = null;
             // the size the swarm was as a share of the colony's own: the colony grows from there (its mimic's scale)
             float fromScale = _mimic is { Running: true } ran ? ran.Scale : 0f;
+            int chosenColony = _mergeColony, chosenCrystals = _mergeCrystals;
+            _mergeColony = -1;
             if (swarm == null) { EndConverging(); return; }
             // who is still here and still with it
+            int gathered = swarm.Count;
             swarm.RemoveAll(o => !o || o._leaving || o._gatherLead != this || o._body == null || o.IsPredationImmune);
             for (int i = 0; i < swarm.Count; i++) swarm[i].EndConverging();
             EndConverging();
@@ -958,16 +969,24 @@ namespace CosmicShore.Gameplay
             var host = HostCell;
             var config = shapes.ColonyConfig;
             if (recipes == null || !host || !config || config.FaunaPrefab is not ShapeshifterColony prefab || swarm.Count == 0) return;
-            // the colony is what they hold NOW (one may have been eaten on the way): still the largest their crystals make
-            System.Array.Clear(s_have, 0, s_have.Length);
             var meet = Vector3.zero;
-            for (int i = 0; i < swarm.Count; i++)
-            {
-                swarm[i].CountTokens(s_have);
-                meet += swarm[i].transform.position;
-            }
+            for (int i = 0; i < swarm.Count; i++) meet += swarm[i].transform.position;
             meet /= swarm.Count;
-            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return;
+            int colony = chosenColony, crystals = chosenCrystals;
+            if (swarm.Count != gathered || colony < 0)
+            {
+                // one was lost on the way: the colony is what those left choose NOW (nearest the meeting point first),
+                // and only the ones it takes go; the rest swim on free
+                swarm.Sort((a, b) => (a.transform.position - meet).sqrMagnitude.CompareTo((b.transform.position - meet).sqrMagnitude));
+                if (!ChooseFrom(recipes, swarm, out colony, out crystals)) return;
+                s_crowd.Clear();
+                for (int i = 0; i < s_taken.Count; i++) s_crowd.Add(swarm[s_taken[i]]);
+                swarm.Clear();
+                swarm.AddRange(s_crowd);
+                meet = Vector3.zero;
+                for (int i = 0; i < swarm.Count; i++) meet += swarm[i].transform.position;
+                meet /= swarm.Count;
+            }
 
             if (fromScale <= 0f)
             {
