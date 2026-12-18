@@ -98,3 +98,13 @@ while the three AI seats took 13, 9 and 8: the handed-over Squirrel flies, but w
   (`Port/CLAUDE.md`).
 - Software rendering under xvfb: the clip plays at true game speed (one frame per 4 game frames), but it is not a
   frame-rate measurement.
+
+## 6. Clips the Froglet Atlas plays (Garrett, 2026-12-17)
+
+A zoomed-in circle on the Atlas (Froglet Hub and the website) plays a clip of its part of the game in the space its
+card leaves empty, beside the ability's icons and art. The clips are made by a tool, never by hand:
+`python3 Port/tools/amoebius_scenes.py render --atlas --missing --max 6` films each scene the Atlas plays that has no
+clip yet, with the player's own vessel on autopilot (`do arcade autopilot`, the game's `ToggleAIPilot`) so the
+vessel is seen using its abilities, and writes it to `Docs/LoopAtlas/previews-out/amoebius/` (ignored by git, rule
+4). `python3 atlas/froglet_atlas visuals` in froglet-tools ends with how many are filmed. froglet-tools
+`atlas/VIEWS.md` 5.13 has the rest.
