@@ -64,22 +64,6 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
-        /// A species' live cap while its cell is in a FRENZY (Garrett, 2026-12-17: "the ecology should always cause the
-        /// frenzy to come down"): the population may be topped back up to its seed floor, never past it. A creature
-        /// turns what it eats into offspring, and every body is prisms on the cell's ladder, so a food web that keeps
-        /// breeding in a Frenzy only moves the mass from plants into bodies and the Frenzy never ends. Held at the floor,
-        /// what the grazers eat leaves the cell, and the cell always comes back down. Never 0, so a Frenzy cell always
-        /// has grazers; never above the authored cap.
-        /// </summary>
-        /// <param name="cap">The cell's live cap for the species; &lt;= 0 = uncapped.</param>
-        /// <param name="seedFloor">The cell's seed floor for the species.</param>
-        public static int FrenzyCap(int cap, int seedFloor)
-        {
-            int floor = Mathf.Max(1, seedFloor);
-            return cap > 0 ? Mathf.Min(cap, floor) : floor;
-        }
-
-        /// <summary>
         /// The prey-linked production gate - no fauna is seeded into famine. A predator needs enough
         /// live herbivores to hunt; a herbivore needs enough opposing ENVIRONMENT volume to graze.
         /// One copy shared by every producer (the cell spawners and the freestyle microscene
