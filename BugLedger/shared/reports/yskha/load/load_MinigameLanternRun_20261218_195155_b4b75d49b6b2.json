@@ -1,0 +1,133 @@
+{
+    "schemaVersion": 1,
+    "reportId": "b4b75d49b6b2",
+    "timestamp": "2026-12-18T19:51:55.3859377Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "To Be Filled By O.E.M. (To Be Filled By O.E.M.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "608d4c83f4",
+    "trigger": "Return to menu — MinigameLanternRun → Menu_Main",
+    "loadKind": "menuReturn",
+    "completionReason": "Aborted: play session ended",
+    "interrupted": false,
+    "sceneFrom": "MinigameLanternRun",
+    "sceneTo": "MinigameLanternRun",
+    "gameMode": "",
+    "intensity": 0,
+    "totalPlayers": 0,
+    "humanPlayers": 0,
+    "aiBackfill": 0,
+    "isMultiplayer": false,
+    "networkRole": "Local",
+    "connectedClients": 0,
+    "totalMs": 282.11529541015627,
+    "visualReadyMs": -1.0,
+    "waitMs": 270.2832946777344,
+    "humanWaitMs": 0.0,
+    "workMs": 11.832000732421875,
+    "unattributedMs": 11.831998825073243,
+    "framesDuringLoad": 1,
+    "avgFpsDuringLoad": 3.544650077819824,
+    "worstFrameMs": 269.9754943847656,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 11.829999923706055,
+            "endMs": 229.04119873046876,
+            "durationMs": 217.21119689941407,
+            "exclusiveMs": 217.21119689941407,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false
+        },
+        {
+            "id": 1,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 229.04319763183595,
+            "endMs": 282.11529541015627,
+            "durationMs": 53.07209777832031,
+            "exclusiveMs": 53.07209777832031,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 270.2832946777344,
+            "percent": 95.80596923828125,
+            "spanCount": 2,
+            "waitMs": 270.2832946777344
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 11.831998825073243,
+            "percent": 4.194029331207275,
+            "spanCount": 0,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 217.21119689941407,
+            "exclusiveMs": 217.21119689941407,
+            "maxSingleMs": 217.21119689941407,
+            "isWait": true
+        },
+        {
+            "label": "Scene exit drain behind the splash",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 53.07209777832031,
+            "exclusiveMs": 53.07209777832031,
+            "maxSingleMs": 53.07209777832031,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 235.1230010986328,
+            "durationMs": 269.9754943847656,
+            "during": "SceneLoader splash cover before load (0.1s)"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Return to menu — MinigameLanternRun → Menu_Main"
+        }
+    ],
+    "counters": [
+        {
+            "name": "Active prisms when load ended",
+            "value": 4
+        }
+    ],
+    "accumulators": [],
+    "errors": [],
+    "hints": []
+}
