@@ -474,3 +474,22 @@ floor and top, seeded random swarms, a one-domain swarm), and the merged colony'
 - A split's second-largest form as a colony of its own (only budding makes two colonies; other splits keep the
   largest and free the rest).
 
+
+## 14. Shifting Sea: the showcase cell (2026-12-18)
+
+Garrett, 2026-12-17: "the learned field balanced is perfect for the fauna and the ragdoll chain is perfect for the
+shapeshifters. the ecology test was great. now get everything into the game and make me a new cell in the cell selector
+that lets me feel the full potential of everything we have done." What came in, each held to its lab by a harness bar:
+
+| piece | code | lab | bar |
+|---|---|---|---|
+| ragdoll chain turns (shapeshifter skins) | `ShapeshifterRagdoll`, `ShapeshifterBody.Turn` | vertex-turns bench drag chain | B20 |
+| mimic murmuration (a converging swarm schools as its colony, then merges) | `ShapeshifterMurmuration`, `ShapeshifterMimic`, baked bank `ShapeshifterMurmurationFields.bytes` (`fauna_kit/shapeshifter/murmuration/bake_fields.py`) | field-boids mimic page, school.js | B21, B22 |
+| ecology (graze, grow gate, split, merge, break to meet the cell's demand) | `ShapeshifterEcology`, `ShapeshifterFauna.TickEcology`, `ShapeshifterColony.BreakApart` | shapeshifter-eco eco.js | B23 |
+| learned turn field (grown fauna) | `FaunaTurnField`, `GrownLimbDriver`, `SpindleGrownSway.hlsl`, basis baked by `fauna_kit/unity_port.py` (`turn_field/basis.py`) | vertex-turns balanced field r1m8 | B24 |
+
+The ecology runs only in a cell whose spawn profile has flora, so the Shapeshifters cell is unchanged. In Shifting Sea
+(`Tools/Build/author_showcase_cell.py`) shapeshifters eat flora; they still do not breed by feeds and do not starve: the
+split is their birth and the ecology's merge and break keep their number at the food (rule 9, decided again for this
+cell). Jitter (Garrett, same day): the learned field reads its turn history through a 0.1 s low-pass
+(`GrownLimbDriver.turnSmoothing`); a retrained smoother field ships in the bank too (`turnField`, spec `unity.turn_field`).

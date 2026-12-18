@@ -31770,3 +31770,19 @@ canvas like every hull (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, phone sectio
 - [ ] Phone with a notch: the cards and buttons stay inside the safe area.
 - [ ] Fly into an omni crystal with the energy and ammo bars low: both fill to the top and the phone buzzes.
 - [ ] Sniper mode: hold LT, the scope picture-in-picture still opens and the reticle colours rivals red.
+
+## 🔴 Shifting Sea showcase cell: ragdoll turns, mimic murmuration, shapeshifter ecology, learned fauna turns (2026-12-18, claude/showcase-cell, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-17: "get everything into the game and make me a new cell in the cell selector that lets me feel the full
+potential of everything we have done". Verified outside Unity only: `Tools/Build/shapeshifter_harness/run.sh` (B20 ragdoll
+chain vs the bench 0.048%, B21 murmuration vs school.js exact, B22 the baked bank 96% of members on the body, B23 ecology
+vs eco.js exact over 5,000 steps, B24 the learned turn field vs the bench 1e-6); `unity_refcompile` 0 errors in changed
+files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, `author_shapeshifter_cell.py --check`,
+`unity_port.py <species> --check` for the 19 grown species, `wire_spindle_grown_sway.py --self-test`,
+`wire_spindle_lod.py --check`.
+- [ ] Toy Box > Cell Selector > Shifting Sea loads; two gyroid meadows start growing, 32 shapeshifters and five grown species appear, a kaiju circles outside.
+- [ ] Shapeshifters graze the meadow, grow, and split when the meadow is lush; their bodies bend through turns (head first, tail following), with no popping.
+- [ ] When the meadow is being stripped, a crowd gathers, swims as a moving outline of a Big or Giant colony for about 16 s (members streaming along the body, none fading into the background), then becomes that colony. When food runs short a merged colony breaks back into free shapeshifters.
+- [ ] Ray, Whale, Dragonfly, Nettle and Salp: in a hard turn the head leads and the body follows its path and springs back; swimming straight they are their rest pose. Watch for jitter while they cruise.
+- [ ] Every grown fauna elsewhere (Ray in its own cells) draws as before when swimming straight (the turn field is off at rest), and no flora or other spindle material changed look.
+- [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
