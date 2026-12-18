@@ -99,7 +99,8 @@ Unity type**, or the proof is lost.
 8. **A colony root is heartless; every member carries its own heart** and drops it when it dies.
 9. **Free shapeshifters do not breed and do not starve** (`FeedsPerOffspring 0`, `starvationSeconds 0`): their cell
    grows no food. They grow by eating trail. If you put shapeshifters in a cell WITH flora, decide both again with
-   `/ecology`, and say so.
+   `/ecology`, and say so. Shifting Sea (`author_showcase_cell.py`, SHAPESHIFTERS.md s14) is that cell: there the
+   ecology (`ShapeshifterEcology`) splits, merges and breaks them to the food, and both stay off.
 10. **Not replicated.** No peer owns a shapeshifter's state; they are for worlds one simulation owns (the Cell
     Selector's freestyle cells). Putting them in a networked mode needs `/multiplayer` and a design.
 11. **The kaiju is not the cell's mass.** It swims outside the membrane, so `Cell.LiveVolume` does not count it. If

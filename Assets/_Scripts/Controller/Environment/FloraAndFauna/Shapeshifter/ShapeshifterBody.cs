@@ -197,6 +197,7 @@ namespace CosmicShore.Gameplay
         public bool Begin(int to, float seconds, List<HealthPrism> freed = null)
         {
             if (_to >= 0 || to < 0 || to == _form) return false;
+            if (_bentShown) Unbend();
             var from = _lib.Forms[_form];
             var next = _lib.Forms[to];
 
@@ -325,6 +326,105 @@ namespace CosmicShore.Gameplay
                 tr.localRotation = Facing(next.Prisms[_seat[i]]);
                 // the sway a prism rides is a constant of where it sits on its limb: it sits somewhere new
                 if (hp.IsCreationComplete) PrismSway.TryStamp(hp, _limb);
+            }
+        }
+
+        // ---------------------------------------------------------------- turns: the ragdoll chain
+        ShapeshifterRagdoll _chain;
+        float[] _rest, _centres, _bent;
+        int _restForm = -1;
+        float _restWidth = -1f, _bendOwed;
+        bool _bentShown;
+
+        /// <summary>
+        /// Answer the body's own turning with the ragdoll chain (<see cref="ShapeshifterRagdoll"/>), at rest only: a
+        /// change shows its own decode and the chain starts straight after it. <paramref name="skin"/> is the transform
+        /// the skin is drawn in (scaled uniformly). Within the frame's budget and the camera's reach; otherwise the body
+        /// keeps what it showed. Prisms ride their seat vertex's bend.
+        /// </summary>
+        public void Turn(Transform skin, float dt, Vector3 camera)
+        {
+            if (!_asset.RagdollTurns || _form < 0) return;
+            if (_to >= 0)
+            {
+                _chain?.Straighten();
+                _bentShown = false;
+                return;
+            }
+            _bendOwed += dt;
+            float scale = skin.lossyScale.x;
+            if (scale <= 1e-6f) return;
+            if ((skin.position - camera).sqrMagnitude > _asset.BendReach * _asset.BendReach)
+            {
+                if (_bentShown) Unbend();
+                _chain?.Straighten();
+                return;
+            }
+            if (!_asset.TakeBend()) return;
+
+            if (_chain == null)
+            {
+                _chain = new ShapeshifterRagdoll(_lib);
+                _rest = new float[_lib.VertexCount * 3];
+                _bent = new float[_lib.VertexCount * 3];
+                _centres = new float[_lib.Strands * _lib.Rings * 3];
+            }
+            _chain.Stiffness = _asset.RagdollStiffness;
+            if (_restForm != _form || Mathf.Abs(_restWidth - _width) > 1e-4f)
+            {
+                _asset.RestSkin(_form, _width, _rest, _centres);
+                _chain.SetRest(_rest, _centres, _lib.Genomes, _form * _lib.Dim, _lib);
+                _restForm = _form;
+                _restWidth = _width;
+                _bentShown = false;
+            }
+
+            var p = skin.position / scale;
+            var q = skin.rotation;
+            _x[0] = p.x; _x[1] = p.y; _x[2] = p.z;
+            var c0 = q * Vector3.right; var c1 = q * Vector3.up; var c2 = q * Vector3.forward;
+            _rot[0] = c0.x; _rot[1] = c1.x; _rot[2] = c2.x;
+            _rot[3] = c0.y; _rot[4] = c1.y; _rot[5] = c2.y;
+            _rot[6] = c0.z; _rot[7] = c1.z; _rot[8] = c2.z;
+            _chain.Step(Mathf.Min(_bendOwed, MostStep), _x, _rot, _bent);
+            _bendOwed = 0f;
+
+            // a body swimming straight shows its form's shared skin again
+            float body = _lib.Forms[_form].Scale;
+            if (_chain.LastPeak < 0.004f * body)
+            {
+                if (_bentShown) Unbend();
+                return;
+            }
+            _own ??= _asset.NewChangingSkin();
+            if (!_bentShown) _asset.ShowRest(_own, _form, _width);
+            _asset.UploadVertices(_own, _bent);
+            _filter.sharedMesh = _own;
+            _bentShown = true;
+            var seats = _lib.Forms[_form].Prisms;
+            for (int i = 0; i < _prisms.Count; i++)
+            {
+                var hp = _prisms[i];
+                int s = _seat[i];
+                if (!hp || s < 0) continue;
+                int v = seats[s].Vertex * 3;
+                hp.transform.localPosition = At(seats[s]) + new Vector3(_bent[v] - _rest[v], _bent[v + 1] - _rest[v + 1], _bent[v + 2] - _rest[v + 2]);
+            }
+        }
+
+        readonly float[] _x = new float[3], _rot = new float[9];
+
+        void Unbend()
+        {
+            _bentShown = false;
+            if (_form < 0) return;
+            _filter.sharedMesh = _asset.FormMesh(_form, _width);
+            var seats = _lib.Forms[_form].Prisms;
+            for (int i = 0; i < _prisms.Count; i++)
+            {
+                var hp = _prisms[i];
+                int s = _seat[i];
+                if (hp && s >= 0) hp.transform.localPosition = At(seats[s]);
             }
         }
 

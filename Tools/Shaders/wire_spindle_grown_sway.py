@@ -82,14 +82,44 @@ SLOTS = [
     (10, "StrokeX",   "v1", False),
     (11, "StrokeY",   "v1", False),
     (12, "Twist",     "v1", False),
-    (13, "Out",       "v3", True),
+    # the learned turn field (2026-12-17): the vertex's eight basis numbers, the body's length and centre, and this
+    # frame's 6 x 8 weights as twelve vectors (GrownLimbDriver, per creature)
+    (13, "TurnPhiA",  "v4", False),
+    (14, "TurnPhiB",  "v4", False),
+    (15, "TurnLength", "v1", False),
+    (16, "TurnCentre", "v4", False),
+] + [(17 + i, f"TurnA{i}", "v4", False) for i in range(12)] + [
+    (29, "Out",       "v3", True),
 ]
-OUT = 13
+OUT = 29
 # The turn inputs (2026-11-18) are plain floats like the rest: GrownLimbDriver sets them per creature with a
 # MaterialPropertyBlock, and a renderer nobody drives keeps the material's 0, which is the wave alone.
 TURN_PROPS = ["GrownBendX", "GrownBendY", "GrownBendZ", "GrownStrokeX", "GrownStrokeY", "GrownTwist"]
-NEW_PROPS = [("GrownSway", "_GrownSway", 0.0), ("GrownFrequency", "_GrownFrequency", 0.0)] + [(n, "_" + n, 0.0) for n in TURN_PROPS]
-PROP_SLOTS = [(3, "PrismClock"), (4, "Phase"), (5, "GrownSway"), (6, "GrownFrequency")] + [(7 + i, n) for i, n in enumerate(TURN_PROPS)]
+# The learned turn field's inputs: a length (0 = off, an exact no-op, the default) and thirteen vectors.
+FIELD_VECTORS = ["GrownTurnCentre"] + [f"GrownTurnA{i}" for i in range(12)]
+NEW_PROPS = [("GrownSway", "_GrownSway", 0.0), ("GrownFrequency", "_GrownFrequency", 0.0)] + [(n, "_" + n, 0.0) for n in TURN_PROPS] \
+    + [("GrownTurnLength", "_GrownTurnLength", 0.0)] + [(n, "_" + n, "v4") for n in FIELD_VECTORS]
+PROP_SLOTS = [(3, "PrismClock"), (4, "Phase"), (5, "GrownSway"), (6, "GrownFrequency")] + [(7 + i, n) for i, n in enumerate(TURN_PROPS)] \
+    + [(15, "GrownTurnLength"), (16, "GrownTurnCentre")] + [(17 + i, f"GrownTurnA{i}") for i in range(12)]
+UV_SLOTS = ((1, 1), (2, 2), (13, 3), (14, 4))      # (slot, TEXCOORD channel)
+ZERO4 = {"x": 0.0, "y": 0.0, "z": 0.0, "w": 0.0}
+
+
+def make_exposed_vector4(name, reference):
+    """A plain exposed Vector4 material constant, default zero (the shape of a shipped Vector4ShaderProperty)."""
+    return {"m_SGVersion": 1, "m_Type": "UnityEditor.ShaderGraph.Internal.Vector4ShaderProperty",
+            "m_ObjectId": _oid(f"prop/{name}"), "m_Guid": {"m_GuidSerialized": _guid(name)}, "m_Name": name,
+            "m_DefaultRefNameVersion": 1, "m_RefNameGeneratedByDisplayName": name, "m_DefaultReferenceName": reference,
+            "m_OverrideReferenceName": "", "m_GeneratePropertyBlock": True, "m_UseCustomSlotLabel": False,
+            "m_CustomSlotLabel": "", "m_DismissedVersion": 0, "m_Precision": 0, "overrideHLSLDeclaration": False,
+            "hlslDeclarationOverride": 0, "m_Hidden": False, "m_Value": dict(ZERO4)}
+
+
+def make_slot_v4(slot_id, display_name, is_output):
+    return {"m_SGVersion": 0, "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot", "m_ObjectId": "", "m_Id": slot_id,
+            "m_DisplayName": display_name, "m_SlotType": 1 if is_output else 0, "m_Hidden": False,
+            "m_ShaderOutputName": display_name, "m_StageCapability": 3, "m_Value": dict(ZERO4),
+            "m_DefaultValue": dict(ZERO4), "m_Labels": []}
 
 
 def _oid(seed):
@@ -128,7 +158,7 @@ def validate(docs, expect_wired):
     else:
         for slot_id, name, kind, is_output in SLOTS:
             s = slots[slot_id]
-            want = "Vector3MaterialSlot" if kind == "v3" else "Vector1MaterialSlot"
+            want = {"v3": "Vector3MaterialSlot", "v4": "Vector4MaterialSlot"}.get(kind, "Vector1MaterialSlot")
             if s["m_DisplayName"] != name or s["m_SlotType"] != (1 if is_output else 0) or want not in s["m_Type"]:
                 errs.append(f"{FUNCTION} slot {slot_id} ({name}) drifted from the HLSL signature")
     feeder = {}
@@ -141,7 +171,7 @@ def validate(docs, expect_wired):
     sway = find_cf(docs, SWAY)
     if sway is None or feeder.get(0, {}).get("m_Node", {}).get("m_Id") != sway["m_ObjectId"] or feeder[0]["m_SlotId"] != SWAY_OUT:
         errs.append(f"{FUNCTION}.PositionOS is not fed by {SWAY}.Out")
-    for slot_id, channel in ((1, 1), (2, 2)):
+    for slot_id, channel in UV_SLOTS:
         src = idx.get(feeder.get(slot_id, {}).get("m_Node", {}).get("m_Id"))
         if not src or "UVNode" not in src.get("m_Type", "") or src.get("m_OutputChannel") != channel:
             errs.append(f"{FUNCTION} slot {slot_id} must read TEXCOORD{channel}")
@@ -157,7 +187,7 @@ def validate(docs, expect_wired):
             continue
         if p["m_DefaultReferenceName"] != reference or p["m_GeneratePropertyBlock"] is not True or p["overrideHLSLDeclaration"] is not False:
             errs.append(f"{name} must be an exposed, plain per-material constant named {reference}")
-        if p["m_Value"] != 0.0:
+        if p["m_Value"] not in (0.0, ZERO4):
             errs.append(f"{name} default must be 0: that is what keeps every other material unchanged")
         if not any(r["m_Id"] == p["m_ObjectId"] for r in graph["m_Properties"]):
             errs.append(f"{name} is not in m_Properties")
@@ -187,9 +217,12 @@ def splice(docs):
 
     new_docs, prop_oid = [], {}
     for name, reference, default in NEW_PROPS:
-        p = make_exposed_float(phase, name, reference, default)
-        p["m_ObjectId"] = _oid(f"prop/{name}")
-        p["m_Guid"] = {"m_GuidSerialized": _guid(name)}
+        if default == "v4":
+            p = make_exposed_vector4(name, reference)
+        else:
+            p = make_exposed_float(phase, name, reference, default)
+            p["m_ObjectId"] = _oid(f"prop/{name}")
+            p["m_Guid"] = {"m_GuidSerialized": _guid(name)}
         prop_oid[name] = p["m_ObjectId"]
         new_docs.append(p)
         graph["m_Properties"].append({"m_Id": p["m_ObjectId"]})
@@ -223,15 +256,16 @@ def splice(docs):
         node["m_Group"] = {"m_Id": ""}
         node["m_Property"] = {"m_Id": oid}
         node["m_DrawState"]["m_Position"].update({"x": bx, "y": y, "width": 200.0, "height": 36.0})
-        slot = make_slot(donor_v1, 0, label, True)
+        slot = make_slot_v4(0, label, True) if label in FIELD_VECTORS else make_slot(donor_v1, 0, label, True)
         slot["m_ObjectId"] = _oid(seed + "/slot")
         slot["m_ShaderOutputName"] = "Out"
         node["m_Slots"] = [{"m_Id": slot["m_ObjectId"]}]
         return add(node, [slot])
 
-    uv1, uv1_out = uv_node(1, by)
-    uv2, uv2_out = uv_node(2, by + 140.0)
-    feeds = [(uv1, uv1_out, 1), (uv2, uv2_out, 2)]
+    feeds = []
+    for k, (slot_id, channel) in enumerate(UV_SLOTS):
+        uv, uv_out = uv_node(channel, by - 280.0 + k * 140.0)
+        feeds.append((uv, uv_out, slot_id))
     own = {"PrismClock": clock["m_ObjectId"], "Phase": phase["m_ObjectId"], **prop_oid}
     for i, (slot_id, label) in enumerate(PROP_SLOTS):
         feeds.append((prop_node(own[label], label, f"v/{label}", by + 300.0 + i * 80.0), 0, slot_id))
@@ -247,7 +281,8 @@ def splice(docs):
     cf["m_DrawState"]["m_Position"].update({"x": bx + 420.0, "y": by + 60.0, "width": 260.0, "height": 60.0 + 40.0 * len(SLOTS)})
     slots = []
     for slot_id, name, kind, is_output in SLOTS:
-        s = make_slot_v3(donor_v3, slot_id, name, is_output) if kind == "v3" else make_slot(donor_v1, slot_id, name, is_output)
+        s = (make_slot_v3(donor_v3, slot_id, name, is_output) if kind == "v3" else
+             make_slot_v4(slot_id, name, is_output) if kind == "v4" else make_slot(donor_v1, slot_id, name, is_output))
         s["m_ObjectId"] = _oid(f"cf/slot{slot_id}")
         slots.append(s)
     cf["m_Slots"] = [{"m_Id": s["m_ObjectId"]} for s in slots]

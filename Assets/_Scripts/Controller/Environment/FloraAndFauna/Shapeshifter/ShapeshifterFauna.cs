@@ -141,6 +141,65 @@ namespace CosmicShore.Gameplay
         Vector3 _gatherAt;
         float _gatherUntil;
         List<ShapeshifterFauna> _gathered;
+        // the mimic murmuration (the lead owns it; each member knows its place in it): the swarm schools in the shape of
+        // the colony it converged to, then merges (ShapeshifterMimic)
+        ShapeshifterMimic _mimic;
+        int _mimicIndex = -1;
+        float _mimicWaitUntil;
+
+        // the ecology (ShapeshifterEcology): one controller for each cell that grows flora, ticked once a frame by the
+        // first of its shapeshifters to rest; dropped with its cell (a destroyed cell's entry goes on the next look)
+        sealed class CellEcology { public ShapeshifterEcology Eco; public int Frame = -1; public float At = -1f; }
+        static readonly Dictionary<Cell, CellEcology> s_ecology = new();
+        static readonly List<Cell> s_ecologyGone = new();
+        float _nextEcoSplit;
+
+        ShapeshifterEcology Ecology
+        {
+            get
+            {
+                var host = HostCell;
+                if (!host || !shapes) return null;
+                if (s_ecology.TryGetValue(host, out var e)) return e.Eco;
+                // only a cell that grows flora has a demand to meet
+                var floras = host.Config ? host.Config.SpawnProfile ? host.Config.SpawnProfile.SupportedFloras : null : null;
+                e = new CellEcology { Eco = floras is { Count: > 0 } ? shapes.NewEcology() : null };
+                s_ecologyGone.Clear();
+                foreach (var c in s_ecology.Keys) if (!c) s_ecologyGone.Add(c);
+                foreach (var c in s_ecologyGone) s_ecology.Remove(c);
+                s_ecology[host] = e;
+                return e.Eco;
+            }
+        }
+
+        /// <summary>
+        /// Once a frame for its cell: the controller measures what the cell's shapeshifters ate against the demand, and
+        /// the levers only the cell can pull are pulled here: a swarm sent to converge into a colony, a colony broken apart.
+        /// The grow gate and the split size are read by every body as it rests.
+        /// </summary>
+        void TickEcology(ShapeshifterEcology eco)
+        {
+            var host = HostCell;
+            if (!s_ecology.TryGetValue(host, out var e) || e.Frame == Time.frameCount) return;
+            e.Frame = Time.frameCount;
+            // the time since its last tick (a frame in which none of its shapeshifters rested is not lost)
+            float dt = e.At < 0f ? Time.deltaTime : Time.time - e.At;
+            e.At = Time.time;
+            eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
+            if (eco.WantsMerge)
+            {
+                int forming = 0;
+                for (int j = 0; j < s_count; j++)
+                    if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;
+                if (forming < eco.P.MaxForming && ShapeshifterColony.MergedIn(host) < eco.P.MaxColonies)
+                    eco.MergeTried(TryConverge());
+            }
+            if (eco.WantsBreak)
+            {
+                var colony = ShapeshifterColony.OldestMergedIn(host, eco.Seconds(eco.P.MinGiant));
+                if (colony && colony.BreakApart()) eco.BreakDone();
+            }
+        }
         static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
         static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
         List<HealthPrism> _adopt;
@@ -261,6 +320,24 @@ namespace CosmicShore.Gameplay
 
         public override float CurrentSpeed => _schooling ? _swim.magnitude : base.CurrentSpeed;
 
+        /// <summary>The velocity it swam last frame (world units a second).</summary>
+        public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
+        /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
+        public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
+        {
+            prisms = _body?.PrismCount ?? 1;
+            float reach = Mathf.Max(0.5f, Reach);
+            halfLength = reach; halfWidth = 0.35f * reach;
+            var mesh = skin ? skin.sharedMesh : null;
+            if (!mesh) return;
+            var e = mesh.bounds.extents; float sc = skin.transform.lossyScale.x;
+            if (e.z * sc < 1e-3f) return;
+            halfLength = e.z * sc;
+            halfWidth = Mathf.Max(1e-3f, Mathf.Sqrt(Mathf.Max(e.x, 1e-3f) * Mathf.Max(e.y, 1e-3f)) * sc);
+        }
+
         void JoinSchool()
         {
             if (_schooling) return;
@@ -335,7 +412,17 @@ namespace CosmicShore.Gameplay
         protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
         {
             velocity = intent;
-            if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
+            if (_leaving || _body == null || !IsSimAuthority) return false;
+            // in a mimic: swim to its place in the larger form's shape (the murmuration keeps each one's room)
+            if (IsConverging && _mimicIndex >= 0 && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count)
+            {
+                var to = mimic.Place(_mimicIndex) - transform.position;
+                velocity = Vector3.ClampMagnitude(to / Mathf.Max(dt, 1e-3f), Mathf.Max(3f * mimic.TopSpeed, 2f * LeashTopSpeed));
+                if (!IsFinite(velocity)) velocity = intent;
+                _swim = velocity;
+                return true;
+            }
+            if (!_schooling) return false;
             Snapshot();
             if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
             // the school's mood sets the pace; feeding keeps the meal's own pace (its brake is a hover already)
@@ -495,6 +582,9 @@ namespace CosmicShore.Gameplay
         {
             if (_body == null || _leaving) return;
             ApplyElementScale();
+            // the skin answers the body's own turning (the ragdoll chain); a change shows its own decode instead
+            var eye = Camera.main;
+            if (skin && eye) _body.Turn(skin.transform, Time.deltaTime, eye.transform.position);
             if (_body.Changing)
             {
                 if (_body.Tick(Time.deltaTime))
@@ -506,7 +596,18 @@ namespace CosmicShore.Gameplay
             if (_gatherLead)
             {
                 if (_gatherLead._leaving) EndConverging();
-                else if (_gatherLead == this && Time.time >= _gatherUntil) MergeIntoColony();
+                else if (_gatherLead == this)
+                {
+                    if (_mimic != null)
+                    {
+                        // the colony's field builds on a worker thread; the swarm swims to its meeting point meanwhile,
+                        // then schools in the colony's shape for the mimic's time before it becomes it
+                        if (_mimic.Running) _mimic.Tick(Time.deltaTime);
+                        else if (_mimic.TryStart(_gathered)) _gatherUntil = Time.time + shapes.MimicSeconds;
+                        else if (_mimic.Failed || Time.time >= _mimicWaitUntil) _mimic = null;
+                    }
+                    if (Time.time >= _gatherUntil && (_mimic == null || _mimic.Running)) MergeIntoColony();
+                }
                 return;
             }
             if (_settle)
@@ -526,8 +627,13 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Grow: a banked meal is a new prism, and the body steps up a rung.
-            if (_bank >= growthVolume && live < 20)
+            // The ecology, in a cell that grows flora: measured once a frame; its levers below.
+            var eco = Ecology;
+            if (eco != null) TickEcology(eco);
+
+            // Grow: a banked meal is a new prism, and the body steps up a rung (not while the cell's shapeshifters eat
+            // faster than its demand: the ecology's grow gate).
+            if (_bank >= growthVolume && live < 20 && !(eco is { GrowBlocked: true }))
             {
                 int up = _lib.BodyOfCount(form, live + 1);
                 if (up >= 0)
@@ -541,8 +647,15 @@ namespace CosmicShore.Gameplay
             // Starve: a long hunger sheds one prism, and the body steps down when it next rests.
             if (Starve(live)) return;
 
-            // Merge or split, by how crowded its school is.
-            if (Time.time >= _nextKin)
+            // The ecology's split: at the size the demand asks for (smaller when the cell needs more mouths), it splits.
+            if (eco != null && live > 1 && live >= eco.SplitSize && Time.time >= _nextEcoSplit)
+            {
+                _nextEcoSplit = Time.time + kinSeconds;
+                if (TrySplit(live)) return;
+            }
+
+            // Merge or split, by how crowded its school is (with the ecology, its demand moves those levers instead).
+            if (eco == null && Time.time >= _nextKin)
             {
                 _nextKin = Time.time + kinSeconds;
                 if (Kin(live)) return;
@@ -577,6 +690,7 @@ namespace CosmicShore.Gameplay
             if (_leaving) return;
             volume = Mathf.Max(0f, volume);
             _lastFed = Time.time;
+            Ecology?.Eat(volume);
             // no more than a full ladder's worth is ever banked
             _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
             // a crystal is minted only from what it eats (Garrett, 2026-12-13): its element, the domain of what it ate
@@ -781,6 +895,7 @@ namespace CosmicShore.Gameplay
                 o._gatherAt = meet;
                 o._gatherUntil = until;
             }
+            var leader = this;
             if (_gatherLead != this)
             {
                 // the crowd that asked is not one of those it needs: one of them leads (the nearest)
@@ -788,6 +903,26 @@ namespace CosmicShore.Gameplay
                 lead._gathered = _gathered;
                 _gathered = null;
                 for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
+                leader = lead;
+            }
+            // the colony has a murmuration field: the swarm will school in its shape before it merges (its field starts
+            // building now); the mimic stands where they meet, drawn in from the membrane so the shape fits the cell
+            string key = _lib.Colonies[colony].Key;
+            if (shapes.HasMimic(key) && shapes.Murmurations.TryGet(key, out var entry))
+            {
+                var centre = host.transform.position;
+                float half = 0.5f * entry.W * entry.Voxel, room = Mathf.Max(0f, host.MembraneRadius - half);
+                var off = meet - centre;
+                if (off.magnitude > room) meet = centre + off.normalized * room;
+                leader._mimic = new ShapeshifterMimic(shapes, key, centre, meet);
+                leader._mimicWaitUntil = until + convergeSeconds;
+                shapes.TryMimicField(key, out _, out _);
+                var swarm = leader._gathered;
+                for (int i = 0; i < swarm.Count; i++)
+                {
+                    swarm[i]._mimicIndex = i;
+                    swarm[i]._gatherAt = meet;
+                }
             }
             return true;
         }
@@ -806,6 +941,8 @@ namespace CosmicShore.Gameplay
         {
             _gatherLead = null;
             _gathered = null;
+            _mimic = null;
+            _mimicIndex = -1;
         }
 
         void MergeIntoColony()
