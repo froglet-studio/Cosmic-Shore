@@ -37,3 +37,5 @@ initialWavelength 8 (minWavelength 6.8 so a drift still tightens it), Gap 0, Min
 Same setup, 40 matches: **Grizzly 1.24 ± 0.13**, 6 of 17 in the bar (as today). At the same volume the two slivers
 read 1.00, so one solid block holds the nucleus better. On the test commit 9775b3de (this thread's branch), not on
 caleb-arena.
+Spacing 8 -> 9 (Caleb's pick after a Toybox flight; minWavelength 7.6), same 40 matches: **Grizzly 1.30 ± 0.12**, no
+change from 1.24 within the noise. Laying less often did not lower its share here. Test commit c09f86a3.

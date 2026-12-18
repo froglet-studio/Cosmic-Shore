@@ -10,6 +10,10 @@ its floor, so the judge tried shorter, flatter blocks (BaseScale y = z 5 to 4.2 
 each: 3.54 (half the volume a block) reads 1.00 ± 0.09, from 2.22. Report:
 [`BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md`](BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md).
 Where it stopped: Caleb to fly 3.54 before anything is written; Broadside (Grizzly already weak there) not re-judged.
+Later the same day: Gap 17 found wider than the 10-wide slab (two 0.5-wide slivers, an oversight); Caleb decided the
+Grizzly lays ONE trail. His shape (0.5 x 5 x 3, Gap 0) laid every 8 reads 1.24 ± 0.13, every 9 reads 1.30 ± 0.12 (no
+change within noise). On this thread's branch as a test (c09f86a3), not on caleb-arena. Grizzly trail shaper:
+https://claude.ai/artifact/URa4fEUT326WyweE1g8Y1a.
 
 ## 2026-12-15: does the element remap explain Brood Rush? No (measure only)
 
