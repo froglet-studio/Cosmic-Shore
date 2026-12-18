@@ -36,6 +36,16 @@ Same roster, one process: Garrett's tree 1.50 then 0.36 / 0.44 / 0.35; today 1.4
 the Sparrow's VC is the rays' shield shells, which its trail lever does not reach. Next: Caleb decides between a
 Sparrow lever (Sky Burst rays) and a REDESIGN flag. Report: `BROODRUSH_SPARROW_TRACE_2026-12-09.md`.
 
+## 2026-12-18: three Brood Rush runs, no Stoat, Caleb on Grizzly (Unity)
+
+Teams each run: Jade Urchin, Orca, Squirrel; Ruby Grizzly (Caleb), Rhino, Thresher; Gold Honeyguide, TigerMoth,
+Sparrow. Jade won all three. Share of the match mean per seat:
+- Urchin (AI) 3.2 / 4.0 / 2.9: by far the strongest; carried Jade every time.
+- Grizzly (Caleb) 1.12 / 1.18 / 1.22: 3rd-4th each run. Caleb's call: good, not crushing; leave it for now.
+- Orca about 1.0-1.3, Honeyguide 0.6-1.3, Sparrow 0.2-2.0, TigerMoth 0.1-1.2, Squirrel 0.04-0.76 (swingy).
+- Rhino (AI) 0.13 / 0.14 / 0.66 and Thresher (AI) 0.03 / 0.38 / 0.22: lowest.
+Next: the Urchin is the outlier to raise (Garrett's Urchin rework lane); Thresher waits on the omni crystal change.
+
 ## 2026-12-17: Brood Rush rerun of match 1's teams (Caleb, Unity)
 
 Same teams as 12-14 match 1, Stoat fix not yet made (Yash out). Gold won. Stoat (AI, Jade) 167k (166k VC),
