@@ -31731,3 +31731,13 @@ rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py 
 - [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
 - [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
 - [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.
+
+## 🟢 Grizzly lays one trail block (2026-12-18, claude/project-thread-nntgin -> claude/caleb-arena) — EDITOR-VERIFIED (Caleb flew it, 2026-12-17/18)
+
+`Grizzly.prefab` VesselPrismController (874579555101021522): BaseScale 10x5x5 -> 0.5x5x3, initialWavelength 13 -> 9,
+minWavelength 11 -> 7.6, Gap 17 -> 0, MinimumGap 1 -> 0 (one trail, no rails). Caleb flew it in the Toybox and in three
+Brood Rush runs (good, not crushing). Brood Rush judge: 2.2x -> 1.3x fair share. Report:
+`Docs/Reports/ArenaHandoff/BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md`.
+- [x] Toybox: the Grizzly lays a single block trail behind it, no squeezed side slivers.
+- [x] Brood Rush: the Grizzly places near the top but does not run away with the match.
+- [ ] Broadside and Regatta: the Grizzly's trail reads as one ribbon (not re-checked in those modes).

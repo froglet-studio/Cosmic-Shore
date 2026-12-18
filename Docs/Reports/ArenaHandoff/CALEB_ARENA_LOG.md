@@ -234,3 +234,6 @@ Does the project need them?
 Garrett's open calls 1 and 3, not more measuring. 2026-11-30: Mass-Space AI hand test item 1 passed; items 2, 4, 5 and 6 still to test (item 4 partly seen 2026-12-08: client sees Sparrow guns in the Toybox, not yet an AI Sparrow in Brood Rush); item 3 moved to Yash's Arcade
 lane. Earlier: branch pushed and ready for Caleb's Unity playtest. Regatta and Broadside can start now. Brood Rush can start now too: #2332 is on bleeding-edge and
 this branch.
+
+- 2026-12-18: Caleb's three Brood Rush runs with the one-block Grizzly (every 9): good, not crushing. Caleb's GO: the
+  one-block trail (0.5 x 5 x 3, every 9, Gap 0) is the Grizzly's real trail on caleb-arena. Approvals entry for Garrett.
