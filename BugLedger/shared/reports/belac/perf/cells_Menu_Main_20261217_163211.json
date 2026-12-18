@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-17 16:29:41",
+    "timestamp": "2026-12-17 16:32:11",
     "label": "",
-    "secondsSinceSceneLoad": 258.11700439453127,
-    "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 14,
+    "secondsSinceSceneLoad": 78.09955596923828,
+    "floraObjectsInScene": 20,
+    "faunaObjectsInScene": 11,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1722655.125,
-            "liveEnvironmentVolume": 1699136.375,
-            "livePrismCount": 9304,
+            "liveVolume": 2017791.875,
+            "liveEnvironmentVolume": 1996458.375,
+            "livePrismCount": 7394,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,8 +37,8 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
-            "faunaLiveTotal": 14,
+            "floraLiveTotal": 20,
+            "faunaLiveTotal": 11,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
@@ -73,11 +73,11 @@
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 3,
+                    "live": 2,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 }
             ],
@@ -85,10 +85,10 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 6,
+                    "live": 3,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
