@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-19-risky-merge-pr-2973-feat-arcade-fidelity-93b0fb",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T16:46:53+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2973 (feat(arcade-fidelity): every card flies what its launch panel shows (headless check + 14 fixes)) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; an area another person owns (Docs/TEAM.json owners): UGS and the backend (Cloud Code, Cloud Save, Access Control, Moderation, authentication, deploys) (Shombith)",
+  "branch": "claude/gifted-lovelace-i8i86f",
+  "pr": 2973,
+  "commit": "b042afe65",
+  "paths": [
+    ".claude/skills/arcadegame/SKILL.md",
+    "Assets/_SO_Assets/Games/ArcadeGameJoust.asset",
+    "Assets/_SO_Assets/Launch/ModeSmokeConfig.asset",
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/Controller/Multiplayer/ArcadeLaunchTerms.cs",
+    "Assets/_Scripts/Controller/Multiplayer/ArcadeLaunchTerms.cs.meta",
+    "Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializerWithAI.cs",
+    "Assets/_Scripts/Editor/Launch/ModeSmokeDriver.cs",
+    "Assets/_Scripts/Editor/Launch/ModeSmokeLauncher.cs",
+    "Assets/_Scripts/Editor/Launch/ModeSmokeReport.cs",
+    "Assets/_Scripts/ScriptableObjects/ModeSmokeConfigSO.cs",
+    "Assets/_Scripts/System/AuthenticationSceneController.cs",
+    "Assets/_Scripts/System/Preferences/LaunchPreference.cs",
+    "Assets/_Scripts/System/RealPlayFidelity.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayConsoleCommand.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayConsoleCommand.cs.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayHost.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayHost.cs.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayPanelDriver.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayPanelDriver.cs.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayProbe.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayProbe.cs.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayRecord.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayRecord.cs.meta",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayRun.cs",
+    "Assets/_Scripts/System/RealPlayFidelity/RealPlayRun.cs.meta",
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs",
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs.meta",
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
+    "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs.meta"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "owned-area",
+      "name": "an area another person owns (Docs/TEAM.json owners)",
+      "detail": "UGS and the backend (Cloud Code, Cloud Save, Access Control, Moderation, authentication, deploys) (Shombith)"
+    }
+  ]
+}

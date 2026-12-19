@@ -247,6 +247,7 @@ public static class Program
         TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
+        Growth();
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -300,6 +301,39 @@ public static class Program
         double us = 1e6 * timer.Elapsed.TotalSeconds / (40.0 * sw.Count);
         Bar("B21 the mimic murmuration is the lab's", mErr < 1e-4f && probeWorst < 1e-4f && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f,
             $"scale {sw.M:0.0000} (off {mErr:0.000000}); samples off {probeWorst:0.000000}; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; {us:0.0} us a member-step");
+
+        // B27. ROLL TO SHEET (thin-spined recipes, 2026-12-19) against school.js with roll on: the same swarm, every
+        // member's roll after 1, 10 and 40 steps (radians, modulo half a turn), and places unchanged by it (drawing only)
+        var rollPath = Path.Combine(Path.GetDirectoryName(path)!, "murmuration_roll_reference.json");
+        using var rdoc = JsonDocument.Parse(File.ReadAllText(rollPath));
+        var rr = rdoc.RootElement;
+        var rset = new ShapeshifterMurmuration.Settings();
+        foreach (var kv in r.GetProperty("settings").EnumerateObject()) rset.Set(kv.Name, (float)kv.Value.GetDouble());
+        rset.Set("roll", 1f);
+        var rs = new ShapeshifterMurmuration(field, rset, hl, hw, pr);
+        for (int i = 0; i < rs.Count; i++) rs.ThinUp[i] = rr.GetProperty("thinUp")[i].GetInt32() == 1;
+        Load(init, "px", rs.Px); Load(init, "py", rs.Py); Load(init, "pz", rs.Pz); Load(init, "vx", rs.Vx); Load(init, "vy", rs.Vy); Load(init, "vz", rs.Vz);
+        Load(init, "hx", rs.Hx); Load(init, "hy", rs.Hy); Load(init, "hz", rs.Hz);
+        float rollWorst = 0, placeWorst = 0; int rolled = 0, samples = 0, agree = 0;
+        foreach (var st in rr.GetProperty("steps").EnumerateArray())
+        {
+            int t = st.GetProperty("t").GetInt32();
+            while (rs.Time < t) rs.Step();
+            var ro = new float[rs.Count]; var x = new float[rs.Count]; var y = new float[rs.Count]; var z = new float[rs.Count];
+            Load(st, "roll", ro); Load(st, "px", x); Load(st, "py", y); Load(st, "pz", z);
+            for (int i = 0; i < rs.Count; i++)
+            {
+                float d = rs.Roll[i] - ro[i]; d -= MathF.PI * MathF.Round(d / MathF.PI);
+                rollWorst = MathF.Max(rollWorst, MathF.Abs(d));
+                samples++; if (MathF.Abs(d) < 0.01f) agree++;
+                if (MathF.Abs(rs.Roll[i]) > 1e-3f) rolled++;
+                placeWorst = MathF.Max(placeWorst, MathF.Sqrt((rs.Px[i] - x[i]) * (rs.Px[i] - x[i]) + (rs.Py[i] - y[i]) * (rs.Py[i] - y[i]) + (rs.Pz[i] - z[i]) * (rs.Pz[i] - z[i])) / len);
+            }
+        }
+        // a member whose surface normal sits on a knife edge (the gradient at the 2e-3 floor, or a target exactly a
+        // quarter turn away) may go the other way in single precision than in the lab's double: 95% must agree to 0.01 rad
+        Bar("B27 a thin-spined mimic rolls its members as the lab's does", agree >= 0.95f * samples && placeWorst < 0.01f && rolled > 0,
+            $"{agree} of {samples} member rolls within 0.01 rad of the lab's after 1 / 10 / 40 steps (worst {rollWorst:0.000} rad, a knife-edge member); {rolled} rolled; worst place {100f * placeWorst:0.00}% of the body (drawing only)");
     }
 
     // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench
@@ -940,5 +974,35 @@ public static class Program
         Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0,
             $"{cases} crowds ({crystalRoute} by crystals, {prismRoute} by prisms), {bad} answered unlike the model{first}; " +
             $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
+    }
+
+    // B26. A merged colony grows into its size by eating (ShapeshifterGrowth, as ShapeshifterColony.Growth.cs ships it;
+    // Garrett, 2026-12-19): full mass is size 1, half mass the cube root of a half, a colony eating from a quarter of
+    // its mass to all of it reaches size 1 without the shown size ever moving more than rate*dt in a frame, and a colony
+    // not yet weighed counts as paid.
+    static void Growth()
+    {
+        const float full = 100f, growSeconds = 4f, dt = 1f / 30f;
+        float atFull = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full, 0f, full));
+        float atHalf = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full * 0.5f, 0f, full));
+        float unweighed = ShapeshifterGrowth.PaidShare(10f, 0f, 0f);
+        float brought = full * 0.25f, eaten = 0f;
+        float growFrom = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+        float shown = growFrom, maxStep = ShapeshifterGrowth.Rate(growFrom, growSeconds) * dt, worst = 0f;
+        int frames = 0;
+        for (; frames < 100000 && shown != 1f; frames++)
+        {
+            if (eaten < full - brought) eaten = Math.Min(full - brought, eaten + 0.05f);
+            float to = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+            if (to >= 0.9999f) to = 1f;
+            float next = ShapeshifterGrowth.Step(shown, to, growFrom, growSeconds, dt);
+            worst = Math.Max(worst, Math.Abs(next - shown));
+            shown = next;
+        }
+        bool ok = Math.Abs(atFull - 1f) < 1e-6f && Math.Abs(atHalf - 0.7937f) < 1e-4f && unweighed == 1f &&
+                  shown == 1f && worst <= maxStep * (1f + 1e-5f);
+        Bar("B26 a merged colony grows into its size by eating", ok,
+            $"full {atFull:0.0000}, half {atHalf:0.0000}, unweighed paid {unweighed}; from 0.25 mass ({growFrom:0.0000}) to size {shown} in {frames} frames, " +
+            $"largest step {worst:0.000000} <= {maxStep:0.000000}");
     }
 }

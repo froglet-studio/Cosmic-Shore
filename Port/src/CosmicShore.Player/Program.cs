@@ -322,6 +322,9 @@ namespace CosmicShore.Player
             {
                 frameNow = f;
                 script.BeforeTick(f);
+                // A headless --arcade run has nobody to answer the first-run prompts either (UnattendedBoot).
+                if (ArcadeAutoStart.Wanted && train == null && judge == null &&
+                    !SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
                 ArcadeAutoStart.Tick(f);
                 control?.BeforeTick(f);
                 long tickStart = System.Diagnostics.Stopwatch.GetTimestamp();

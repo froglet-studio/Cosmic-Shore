@@ -496,7 +496,7 @@ Start a game with it shown: `--diag`, `COSMIC_SHORE_DIAG=1`, or the launcher's S
 | `--size WxH` | Window size |
 | `--frames N` | Quit after N frames |
 | `--screenshot out.png` / `--shot F:path` | Capture frame F |
-| `--do "F:click X,Y"` · `type TEXT` · `key NAME` · `hold NAME N` · `pad BUTTON` · `padhold BUTTON N [V]` · `stick left|right X,Y N` · `scroll X,Y N` (wheel notches) · `drag X,Y X,Y F` (press, move over F frames, release) | Scripted input (how these screenshots were made) |
+| `--do "F:click X,Y"` · `type TEXT` · `key NAME` · `hold NAME N` · `pad BUTTON` · `padhold BUTTON N [V]` · `stick left|right X,Y N` · `autopilot on|off` (the game's AI flies your vessel) · `scroll X,Y N` (wheel notches) · `drag X,Y X,Y F` (press, move over F frames, release) | Scripted input (how these screenshots were made) |
 | `--do "F:inspect OBJECT Component"` · `eval Type.Member` | Print live state at frame F |
 | `--record DIR:FROM-TO` | Record frames (`tools/record_session.sh` makes a video) |
 | `--headless` · `--verbose` · `--seed S` | No window · every log channel · reproducible runs |

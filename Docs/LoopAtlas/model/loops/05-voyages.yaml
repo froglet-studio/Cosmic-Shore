@@ -70,7 +70,17 @@
       sittings end mid-voyage would lose pilots for leaving, not for how they flew.
     fill: Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a harbour,
       or a lost Ark, moves it.
+  - 'on': np
+    q: 'Garrett''s progression design (Docs/PROGRESSION_REWARDS.md section 3, 2026-12-16) makes each domain a loop of its
+      own: a Jade voyage pays credibility, which raises rank in Jade and opens better Jade work, and is lost on tempting
+      voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage pays
+      the most crystals, whose holding is the crew''s wealth, spent and risked on richer Gold missions and on faction shares.
+      The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.'
+    fill: 'Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend
+      or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml''s flows; notoriety is live today
+      (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned.'
   src:
+  - Docs/PROGRESSION_REWARDS.md
   - Docs/Voyages/VOYAGES.md
   - Docs/Voyages/DEPTH.md
   - Docs/Voyages/HANDOFF.md
@@ -214,13 +224,15 @@
   - 'on': n
     q: Whether 'take the cell, the Ark regrows, move on' is the built loop or the intended one needs one editor run to confirm.
   - 'on': nx
-    q: Since 2026-12-01 a Frenzy in a voyage cell starts when any one domain reaches the cell's Frenzy volume, the squad's
-      own included, and no Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy
-      and fauna rules', PR 2489). So cultivators who grow their own volume too far stop their own Ark regrowing. Is that
-      tension meant to be part of 'the Ark regrows', and how does a player learn it?
-    fill: It is meant. The cultivator's job in a voyage becomes holding the domain's wedge just short of the centre of the
-      volume indicator; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens
-      names the cause.
+    q: No Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy and fauna rules',
+      PR 2489). Since 2026-12-18 one Frenzy rule serves every cell (d7a648aac, Garrett's design yes) - the voyage's Frenzy
+      reads the whole cell instead of the largest domain, the Ark's own hull no longer counts, and it ends at 85% of the
+      entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator
+      who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant
+      to be part of 'the Ark regrows', and how does a player learn it?
+    fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the
+      volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the
+      nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause.
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md

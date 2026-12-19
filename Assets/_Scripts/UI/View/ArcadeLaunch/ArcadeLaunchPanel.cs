@@ -462,6 +462,12 @@ namespace CosmicShore.UI
         /// <summary>Whether this panel shows an AI difficulty row at all.</summary>
         public bool HasAIDifficultyRow => aiDifficultyPicker;
 
+        /// <summary>The AI difficulty row, or null (read and pressed by the arcade fidelity run).</summary>
+        public AIDifficultyPicker AIDifficultyRow => aiDifficultyPicker;
+
+        /// <summary>The line the panel draws while Start is held ("Every pilot is on one team"), or empty.</summary>
+        public string ShownStartRefusal => startUnavailableLabel ? startUnavailableLabel.text : string.Empty;
+
         /// <summary>
         /// Show or hide the AI difficulty row. Passed either way, never only switched ON - the
         /// panel is a shared scene object, so a row shown for Skim Race has to be taken back when

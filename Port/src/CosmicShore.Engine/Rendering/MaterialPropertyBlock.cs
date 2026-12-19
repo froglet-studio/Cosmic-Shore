@@ -79,6 +79,7 @@ namespace CosmicShore.Engine
         public Vector4[] GetVectorArray(int nameID) => _vectorArrays.TryGetValue(nameID, out var a) ? a : null;
 
         public bool HasFloat(int nameID) => _floats.ContainsKey(nameID);
+        public bool HasMatrix(int nameID) => _matrices.ContainsKey(nameID);
         public bool HasColor(int nameID) => _colors.ContainsKey(nameID);
         public bool HasVector(int nameID) => _vectors.ContainsKey(nameID);
         public bool HasTexture(int nameID) => _textures.ContainsKey(nameID);
