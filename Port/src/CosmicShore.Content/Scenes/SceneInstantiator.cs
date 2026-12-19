@@ -5,6 +5,7 @@ using System.Reflection;
 using CosmicShore.Content.Serialization;
 using CosmicShore.Content.Yaml;
 using CosmicShore.Engine;
+using CosmicShore.Engine.Events;
 using EngineObject = CosmicShore.Engine.Object;
 
 namespace CosmicShore.Content.Scenes
@@ -542,14 +543,15 @@ namespace CosmicShore.Content.Scenes
         {
             var list = calls?["m_Calls"]?.Items;
             if (list == null || list.Count == 0) return;
+            // Inspector calls go on the PERSISTENT tier (they survive RemoveAllListeners and run
+            // before runtime listeners, like the original).
+            if (evt is not UnityEventBase unityEvent) return;
             var addListener = evt.GetType().GetMethods(BindingFlags.Instance | BindingFlags.Public)
                 .FirstOrDefault(m => m.Name == "AddListener" && m.GetParameters().Length == 1);
-            // Inspector calls go on the PERSISTENT tier when the event type has one (they
-            // survive RemoveAllListeners and run before runtime listeners, like the original).
-            var addPersistent = evt.GetType().GetMethod("AddPersistentListener", BindingFlags.Instance | BindingFlags.Public);
             if (addListener == null) return;
             var actionType = addListener.GetParameters()[0].ParameterType;
             var eventArgs = actionType.IsGenericType ? actionType.GetGenericArguments() : Type.EmptyTypes;
+            var makeListener = ListenerFactory(actionType, eventArgs);
 
             foreach (var call in list)
             {
@@ -560,22 +562,26 @@ namespace CosmicShore.Content.Scenes
                     Console.Error.WriteLine($"[trace-call] wire {methodName} on {evt.GetType().Name}#{evt.GetHashCode()} target={(targetObj == null ? "NULL fileID " + ObjRef.From(call["m_Target"]).FileId : targetObj.name + "/" + targetObj.GetType().Name)} origin={origin?.Path}");
                 if (targetObj == null || string.IsNullOrEmpty(methodName)) continue;
                 int mode = call.Int("m_Mode", 1);
-                var args = call["m_Arguments"];
-                var invoker = BuildInvoker(targetObj, methodName, mode, args, eventArgs, origin);
-                if (invoker == null)
+                var method = FindCallMethod(targetObj.GetType(), methodName, mode, eventArgs);
+                if (method == null)
                 {
                     _result.Warnings.Add($"persistent call {targetObj.GetType().Name}.{methodName} (mode {mode}) not found");
                     continue;
                 }
-                var del = MakeListener(actionType, eventArgs, invoker);
-                if (del != null && del.GetType() != actionType)
-                    del = Delegate.CreateDelegate(actionType, del.Target, del.Method);
-                try { (addPersistent ?? addListener).Invoke(evt, new object[] { del }); }
+                object argument = FixedArgument(method, mode, call["m_Arguments"], origin);
+                // The call goes in as DATA plus this recipe, never as a finished closure: when the
+                // event's owner is cloned, the event runs the recipe again for the clone's own
+                // target (and Object argument), as Instantiate re-aims m_Target in the original.
+                // The recipe therefore holds the method and the mode, and no object of this scene.
+                Delegate Bind(EngineObject target, object fixedArg)
+                    => makeListener?.Invoke(new BoundCall(target, method, mode, fixedArg));
+                try { unityEvent.AddPersistentListener(targetObj, methodName, argument, Bind); }
                 catch (Exception e) { _result.Warnings.Add($"AddListener {methodName}: {e.Message}"); }
             }
         }
 
-        Func<object[], object> BuildInvoker(EngineObject target, string methodName, int mode, YNode args, Type[] eventArgs, AssetFile origin)
+        /// <summary>The method an authored call names on its target's type (null: none fits the call's mode).</summary>
+        static MethodInfo FindCallMethod(Type targetType, string methodName, int mode, Type[] eventArgs)
         {
             // Unity modes: 0 EventDefined, 1 Void, 2 Object, 3 Int, 4 Float, 5 String, 6 Bool.
             Type argType = mode switch
@@ -583,8 +589,8 @@ namespace CosmicShore.Content.Scenes
                 2 => typeof(EngineObject), 3 => typeof(int), 4 => typeof(float), 5 => typeof(string), 6 => typeof(bool), _ => null,
             };
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-            var candidates = target.GetType().GetMethods(flags).Where(m => m.Name == methodName).ToList();
-            MethodInfo method = mode switch
+            var candidates = targetType.GetMethods(flags).Where(m => m.Name == methodName).ToList();
+            return mode switch
             {
                 1 => candidates.FirstOrDefault(m => m.GetParameters().Length == 0),
                 0 => candidates.FirstOrDefault(m => m.GetParameters().Length == eventArgs.Length
@@ -594,53 +600,80 @@ namespace CosmicShore.Content.Scenes
                             || m.GetParameters()[0].ParameterType.IsAssignableFrom(argType)
                             || (mode == 3 && m.GetParameters()[0].ParameterType.IsEnum))),
             };
-            if (method == null) return null;
+        }
 
-            object fixedArg = null;
-            if (mode >= 2)
+        /// <summary>The argument an authored call passes (modes 2-6; null for a call that takes the event's own or none).</summary>
+        object FixedArgument(MethodInfo method, int mode, YNode args, AssetFile origin)
+        {
+            if (mode < 2) return null;
+            var ptype = method.GetParameters()[0].ParameterType;
+            return mode switch
             {
-                var ptype = method.GetParameters()[0].ParameterType;
-                fixedArg = mode switch
-                {
-                    2 => Resolve(ObjRef.From(args?["m_ObjectArgument"]), ptype, origin),
-                    3 => ptype.IsEnum ? Enum.ToObject(ptype, args?.Int("m_IntArgument") ?? 0) : args?.Int("m_IntArgument") ?? 0,
-                    4 => args?.Float("m_FloatArgument") ?? 0f,
-                    5 => args?.Str("m_StringArgument") ?? "",
-                    6 => args?.Bool("m_BoolArgument") ?? false,
-                    _ => null,
-                };
-            }
-            return eventValues =>
-            {
-                if (target is EngineObject eo && !eo) return null; // destroyed target
-                object[] callArgs = mode switch { 1 => Array.Empty<object>(), 0 => eventValues, _ => new[] { fixedArg } };
-                if (TraceCall != null && methodName == TraceCall)
-                    Console.Error.WriteLine($"[trace-call] invoke {methodName} on {target.name} args=[{string.Join(",", callArgs)}] frame {Time.frameCount}");
-                try { return method.Invoke(target, callArgs); }
-                catch (TargetInvocationException e) { Debug.LogException(e.InnerException ?? e); return null; }
+                2 => Resolve(ObjRef.From(args?["m_ObjectArgument"]), ptype, origin),
+                3 => ptype.IsEnum ? Enum.ToObject(ptype, args?.Int("m_IntArgument") ?? 0) : args?.Int("m_IntArgument") ?? 0,
+                4 => args?.Float("m_FloatArgument") ?? 0f,
+                5 => args?.Str("m_StringArgument") ?? "",
+                6 => args?.Bool("m_BoolArgument") ?? false,
+                _ => null,
             };
         }
 
-        static Delegate MakeListener(Type actionType, Type[] eventArgs, Func<object[], object> invoker)
+        /// <summary>One authored call bound to the object it calls: the template's, or a clone's own.</summary>
+        sealed class BoundCall
         {
-            switch (eventArgs.Length)
+            readonly EngineObject _target;
+            readonly MethodInfo _method;
+            readonly int _mode;
+            readonly object _fixedArg;
+
+            public BoundCall(EngineObject target, MethodInfo method, int mode, object fixedArg)
             {
-                case 0: return new Action(() => invoker(Array.Empty<object>()));
-                case 1:
-                {
-                    var m = typeof(SceneInstantiator).GetMethod(nameof(Listener1), BindingFlags.Static | BindingFlags.NonPublic)!.MakeGenericMethod(eventArgs);
-                    return (Delegate)m.Invoke(null, new object[] { invoker });
-                }
-                case 2:
-                {
-                    var m = typeof(SceneInstantiator).GetMethod(nameof(Listener2), BindingFlags.Static | BindingFlags.NonPublic)!.MakeGenericMethod(eventArgs);
-                    return (Delegate)m.Invoke(null, new object[] { invoker });
-                }
-                default: return null;
+                _target = target;
+                _method = method;
+                _mode = mode;
+                _fixedArg = fixedArg;
+            }
+
+            public object Invoke(object[] eventValues)
+            {
+                if (!_target) return null; // destroyed target
+                object[] callArgs = _mode switch { 1 => Array.Empty<object>(), 0 => eventValues, _ => new[] { _fixedArg } };
+                if (TraceCall != null && _method.Name == TraceCall)
+                    Console.Error.WriteLine($"[trace-call] invoke {_method.Name} on {Describe(_target)} args=[{string.Join(",", callArgs)}] frame {Time.frameCount}");
+                try { return _method.Invoke(_target, callArgs); }
+                catch (TargetInvocationException e) { Debug.LogException(e.InnerException ?? e); return null; }
+            }
+
+            /// <summary>Name, instance id and root: enough to tell a clone from the prefab template it came from.</summary>
+            static string Describe(EngineObject target)
+            {
+                var transform = target switch { Component c => c.transform, GameObject go => go.transform, _ => null };
+                return transform == null
+                    ? $"'{target.name}' id={target.GetInstanceID()}"
+                    : $"'{target.name}' id={target.GetInstanceID()} root='{transform.root.name}'";
             }
         }
 
-        static Action<T0> Listener1<T0>(Func<object[], object> invoker) => a => invoker(new object[] { a });
-        static Action<T0, T1> Listener2<T0, T1>(Func<object[], object> invoker) => (a, b) => invoker(new object[] { a, b });
+        /// <summary>
+        /// What turns a bound call into a listener of one event's shape, found once per event (null:
+        /// an event of three or four arguments, whose authored calls the loader has never wired).
+        /// </summary>
+        static Func<BoundCall, Delegate> ListenerFactory(Type actionType, Type[] eventArgs)
+        {
+            string shape = eventArgs.Length switch { 0 => nameof(Listener0), 1 => nameof(Listener1), 2 => nameof(Listener2), _ => null };
+            if (shape == null) return null;
+            var factory = typeof(SceneInstantiator).GetMethod(shape, BindingFlags.Static | BindingFlags.NonPublic)!;
+            if (eventArgs.Length > 0) factory = factory.MakeGenericMethod(eventArgs);
+            var make = (Func<BoundCall, Delegate>)Delegate.CreateDelegate(typeof(Func<BoundCall, Delegate>), factory);
+            return call =>
+            {
+                var listener = make(call);
+                return listener.GetType() == actionType ? listener : Delegate.CreateDelegate(actionType, listener.Target, listener.Method);
+            };
+        }
+
+        static UnityAction Listener0(BoundCall call) => () => call.Invoke(Array.Empty<object>());
+        static UnityAction<T0> Listener1<T0>(BoundCall call) => a => call.Invoke(new object[] { a });
+        static UnityAction<T0, T1> Listener2<T0, T1>(BoundCall call) => (a, b) => call.Invoke(new object[] { a, b });
     }
 }

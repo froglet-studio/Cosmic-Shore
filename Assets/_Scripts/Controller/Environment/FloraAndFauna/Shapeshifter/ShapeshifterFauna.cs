@@ -203,6 +203,7 @@ namespace CosmicShore.Gameplay
             eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
             if (eco.WantsMerge)
             {
+                Snapshot(); // s_count must match s_school: a death since the last snapshot shrinks it (else s_school[j] throws)
                 int forming = 0;
                 for (int j = 0; j < s_count; j++)
                     if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;
@@ -377,6 +378,25 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The velocity it swam last frame (world units a second).</summary>
         public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
+        /// along the shape's surface is then its up).</summary>
+        public bool MimicThinUp
+        {
+            get
+            {
+                var mesh = skin ? skin.sharedMesh : null;
+                if (!mesh) return true;
+                var e = mesh.bounds.extents;
+                return e.y <= e.x;
+            }
+        }
+
+        /// <summary>In a mimic it faces its swim with the mimic's rolled up (lying along a fin or spine); else the world's.</summary>
+        protected override Vector3 SwimUp(Vector3 swim) =>
+            IsConverging && _mimicIndex >= 0 && _gatherLead && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count
+                ? mimic.Up(_mimicIndex)
+                : Vector3.up;
 
         /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
         /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>

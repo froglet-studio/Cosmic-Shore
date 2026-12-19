@@ -7,7 +7,7 @@ from _env import K, member
 
 N = 2
 L = 100.0
-R = 16.4            # AspidPaddle's half-width at its end (20 x 0.82)
+R = 24.6            # AspidPaddle's half-width at its end (30 x 0.82)
 NEST = 4.0
 prisms, membranes, limbs = [], [], []
 beat = {"dir": [0, 1, 0], "amp": 1.6, "waves": 0.5, "pow": 1.6}
@@ -24,10 +24,10 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     membranes.append({"name": f"Web{k}1", "a": f"Ray{k}", "b": f"Rim{k}", "across": 3})
     for i, t in enumerate((0.3, 0.45, 0.6, 0.75)):
         at, axis = K.along(ray, t)
-        prisms.append({"name": f"Scale{k}{i}", "spindle": ray["name"], "kind": "health", "at": at, "size": [0.6, 3.6, 8.0], "axis": axis})
+        prisms.append({"name": f"Scale{k}{i}", "spindle": ray["name"], "kind": "health", "at": at, "size": [0.8, 5.2, 10.0], "axis": axis})
     for i, t in enumerate((0.42, 0.62)):
         at, axis = K.along(rim, t)
-        prisms.append({"name": f"Edge{k}{i}", "spindle": rim["name"], "kind": "health", "at": at, "size": [0.5, 2.4, 7.0], "axis": axis})
+        prisms.append({"name": f"Edge{k}{i}", "spindle": rim["name"], "kind": "health", "at": at, "size": [0.7, 3.6, 10.0], "axis": axis})
 
 PART = member("AspidFliptip", N, limbs, prisms, membranes,
               premise="The end of the world turtle's flipper: the blade sweeping in to a point.",

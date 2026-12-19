@@ -357,7 +357,7 @@ namespace CosmicShore.Player
 
             foreach (var s in gd.RoundStatsList)
                 if (s != null)
-                    Console.WriteLine($"[score] stats '{s.Name}' domain={s.Domain} Score={s.Score} crystals={s.CrystalsCollected}");
+                    Console.WriteLine($"[score] stats '{s.Name}' domain={s.Domain} Score={s.Score} crystals={s.CrystalsCollected} rings={s.SwitchesThreaded}");
             foreach (var d in CosmicShore.Utility.GameDataSO.ActiveDomains)
                 Console.WriteLine($"[score] gameData sum {d} = {gd.GetDomainMetricSum(d)}");
             foreach (var p in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.UI.DomainScorePanel>(FindObjectsSortMode.None))

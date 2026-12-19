@@ -76,6 +76,8 @@ namespace CosmicShore.Launcher
                 }
             }
             if (installTo != null) return LauncherUpdater.FinishInstall(installTo, waitPid, updatedFrom); // no window: swap and relaunch
+            // A host app's warm engine starts with no window or not at all (3: the build is not fresh, or the link was refused).
+            if (link != null && TestSceneLink.IsWarm(link)) return StartDirect(link) ? 0 : 3;
             if (link != null && shot == null && StartDirect(link)) return 0; // a link whose game is already built: no launcher window
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();

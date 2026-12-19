@@ -136,6 +136,7 @@ Send); the step number says where to look.
 | 12a | **A swarm becomes a colony (new with the `bleeding-edge` merge).** Shapeshifters world, both in. Watch free shapeshifters of one kind gather and merge | On both screens the same swarm gathers, a colony appears in the same place and circles through where they met, and no heart is left floating where a merged shapeshifter was | By eye. P2 must show ONE colony, never a colony plus the shapeshifters it was made of (that is `PassHeartOn` / the stream's Remove failing) |
 | 12b | **A colony grows, sheds and buds.** Keep watching a colony 2-3 minutes; shoot one of its members from P2; wait for a Volvox to ripen and break | A free shapeshifter that swims into the colony on P1 becomes a member on P2 too (it may pop in at its station, known). The shot member withers on both. A member that swims away free on P1 swims away on P2 and does NOT wither there. A Volvox's daughters appear on both | By eye. A member that withers on P2 but swims free on P1 is `KaijuTopologyState.Left` not arriving |
 | 12c | **The serpent, and a kaiju that leaves.** Watch a serpent colony swim its S path; watch a kaiju grow its circle and leave the cell | The serpent is the same shape in the same place on both (small differences while it changes length are known). The leaving kaiju widens and goes on both, and is gone on both | By eye. Never ran headless: `ShapeshifterColony.ApplyTopology` (flags, `WantRadius`, `RetargetPath`) |
+| 12d | **New since 2026-12-19 (protocol 56): a merged colony grows, and the new cells' creatures.** Pick the Shifting Sea world; wait for a crowd of shapeshifters to school in a colony's shape and merge. Then pick the Murmurations world | The new colony starts small and grows on BOTH screens, the same size at the same moment, including while a Big or Giant grazes to pay for the rest of its size. In Murmurations both screens show the same flocks in the same places (the Spindle Swifts, Kite Tail, Hourglass Swarm and Flashburst), and P2 never shows a flock or a shapeshifter P1 does not | By eye. A colony full size on P2 while P1's is small is `ShapeshifterColony.TakeGrowth`; extra creatures on P2 are a config off the stream (`python3 Tools/Build/ecology_opt_in.py`) |
 | 13 | **A minigame.** Launch Wildlife Liberation as a party. After a minute P2 kills a worm's middle segment | The same sharks, brittlestars and quadfish on both screens. The worm splits into the same two worms on both. Launching from the menu mid-spawn leaves no leak and no `[Invalid Destroy]` | P1 in the minigame: `client 1 subscribed`. No error on either console |
 | 14 | Return to the menu from the scoreboard, as a party | Both are back in P1's lava lamp, as in step 5 | The step 5 marks again |
 | 15 | **Offline.** NIC off (or Offline in the menu). Repeat step 4 | As step 4. No wait at boot | No `Config choice held for the host's config` |
@@ -32093,6 +32094,7 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-18, claude/showcase-cell-4) A crowd becomes the colony whose prisms its bodies fit best: Big, Giant and Kaiju form less often than before (about a third fewer merges), and no Big swarm has fewer than 6 bodies. Fillers that join a swarm drop their hearts as lime crystals when it merges.
 - [ ] (2026-12-19, claude/showcase-cell-6) Spare crystals drop as lime: when a swarm merges, each crystal a body minted that the colony has no room for fades in beside that body as a collectable lime crystal, a few spaced round it, none inside another. Also when a colony takes in a free shapeshifter, when two merge past four carried crystals, and when a shapeshifter dies. Skim one: it collects like any heart.
 - [ ] (2026-12-19) A merged Big or Giant is born the size its swarm's mass pays for (often smaller than its own) and grows as it eats: watch its members take mouthfuls of the meadow as it circles, the body swelling in steps, then stop eating at its own size. A Kaiju still grows to its full size over about 10 s and leaves. A colony that breaks before it is full gives its free shapeshifters fewer prisms. Judge `biteSeconds` (1) and `biteReach` (60) on `ShapeshifterColony.prefab` (via `author_shapeshifter_cell.py`).
+- [ ] (2026-12-19, claude/showcase-cell-8) A lionfish, mantis shrimp or seadragon mimic: flat members roll about their heading to lie along the fins and spines instead of across them, turning smoothly (no flips). Other mimics face as before.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
 
 ## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
@@ -32257,7 +32259,47 @@ player and editor, the matrix on the no-Unity runner.
 ## 🔴 Shapeshifter merge sheds spare prisms as a skeleton, DRAFT (2026-12-19, `claude/shapeshifter-skeleton-shed`, NOT RUN IN EDITOR)
 
 `ShapeshifterFauna.shedSkeletonOnMerge` (off by default) and `ShapeshifterRecipes.ShedPlan`. Verified outside Unity
-only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B27 (prisms conserved on 175 merges).
+only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B28 (prisms conserved on 175 merges).
 - [ ] Tick `shedSkeletonOnMerge` on `Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab`, play Shifting Sea (Toy Box > Cell Selector) until a swarm merges into a Big or Giant (or a Kaiju). **Pass:** where the swarm met, a few loose prisms stay standing (no sway, no swimming) after the colony forms; nothing pops; no console errors.
 - [ ] Shoot one of those prisms, and watch a grazer near one. **Pass:** each is destroyed or eaten like any other cell prism.
 - [ ] Untick it. **Pass:** merges look exactly as before (the extras implode into the colony).
+## 🔴 Breath button: no crossing a one-team human roster cannot field (2026-12-19, `claude/loving-clarke-cl4rr7`, NOT RUN IN EDITOR)
+
+`ScoreboardBreath.CanField` (`Assets/_Scripts/UI/ScoreboardBreath.cs`): the end screen's breath button no longer offers
+a crossing to a card that cannot end with one team (Broadside) when every human played on one team and no AI is there
+to change sides. Closes `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md` section 6 item 2. Verified outside Unity only: the
+launch matrix's breath test on the no-Unity runner (it now holds whether the crossing is offered), both reference
+compiles.
+- [ ] Party of two (MPPM), both humans on Jade, no AI, play a Charge arcade card whose crossing is Broadside and win
+      enough rounds for the crossing to come up. **Pass:** the breath button shows the next rung (or the daily job),
+      never "Broadside"; nothing is logged.
+- [ ] Same party with one AI added on Jade. **Pass:** the button offers Broadside and the match seats that AI on
+      another team (unchanged behaviour).
+
+## Web Toybox: development builds share generic code by default (2026-12-20, claude/web-toybox-optimize-size-default, NOT RUN IN EDITOR)
+
+Yash: make `-il2cppOptimizeSize` the default for development Toybox builds (`Docs/WEBGL_TOYBOX.md` §7). Checked outside
+the editor only: `Assembly-CSharp-Editor` compiled with Unity 6000.3.17f1's Roslyn and the project's own `.rsp`
+(0 errors). No build ran with the new default.
+- [ ] FrogletTools > Build > WebGL Toybox (Development, Brotli): the build log shows IL2CPP Code Generation set to
+      OptimizeSize for the build and put back after it; `build_manifest.txt` says `il2cppCodeGeneration=OptimizeSize`.
+- [ ] The same from the command line with `-development -il2cppFasterRuntime`: the manifest says the project's setting.
+- [ ] A release build (no `-development`) logs no OptimizeSize line and keeps the project's setting.
+
+## 🔴 Projectiles: a detonating round goes back to its pool once (2026-12-19, claude/zealous-mayer-3ob2ym, NOT RUN IN EDITOR)
+
+Yash, 2026-12-19: find the caller behind "Projectile already released! Should not call twice!" in the Amoebius real-play
+runs, fix that caller and keep the guard. The caller is `ProjectileDetonatorSO.DetonateAsync`. A SkyBurst missile inside
+two or three prisms in one physics step commits one detonation per prism; each waits its delays and then returns the
+round, and the pool's guard refused every return after the first. The detonator now returns a round only while it is
+still out of its pool. The guard in `ProjectilePoolManager.Release` is unchanged. Verified outside Unity only: headless
+real play on Amoebius (Breakwater and Salvo, the full set of 8 setups) logged the error 9 times before the fix and 0
+times after it, in both of two full runs; `ProjectileDetonatorReturnTests` (3) passes on the no-Unity edit-mode runner
+and two of its tests fail without the fix; `unity_refcompile` 0 errors in project code. `gates.sh` fails on four checks
+that fail the same way on bleeding-edge without this change (card lines, colour trace, colour grade, pilot portraits), none of them in these files. The caller was captured on
+Amoebius, never in Unity: if the message still shows in the editor it has another caller, and it needs a stack.
+- [ ] EditMode: `ProjectileDetonatorReturnTests` (3) green in the Test Runner.
+- [ ] Sparrow in Breakwater or Salvo (AI Sparrows count): fire SkyBursts into dense mass for a whole match. No "Projectile already released!" in the Console.
+- [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
+- [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
+- [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.

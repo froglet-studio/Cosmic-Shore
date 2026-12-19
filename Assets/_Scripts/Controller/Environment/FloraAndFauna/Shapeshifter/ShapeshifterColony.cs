@@ -185,6 +185,9 @@ namespace CosmicShore.Gameplay
         // a merged colony grows from its swarm's size (a share of its own) toward the size its mass pays for, at most
         // (1 - _growFrom) / growSeconds a second; a Big or Giant pays for the rest by eating (Garrett, 2026-12-19)
         float _growFrom = 1f, _growTo = 1f, _shown = 1f;
+        // the paid-for size the last topology carried; a rise of GrowToResend or more is sent at once (S4 sync)
+        float _growToSent = 1f;
+        const float GrowToResend = 0.02f;
         // what its swarm brought (world volume; negative: it owes nothing, as a Kaiju), what it has eaten since, and what
         // its body weighs at its own size (measured once every member is born)
         float _brought = -1f, _eaten, _fullVolume, _nextBite;
@@ -560,9 +563,12 @@ namespace CosmicShore.Gameplay
             if (Growing)
             {
                 GrowIntoSize(dt);
+                // the size its mass pays for rose (it ate): every guest's copy eases to the new size too
+                if (IsSimAuthority && _born && Mathf.Abs(_growTo - _growToSent) >= GrowToResend) PublishTopology();
                 // a merged colony growing from its swarm's size: its circle stays wide enough for the body it is now
                 var grown = _lib.Colonies[_colony];
-                Widen(Mathf.Min(_wantRadius, InsideLeast(grown, Mathf.Clamp(_givenCrystals, grown.Lo, grown.Hi)) * Grown));
+                int count = _givenCrystals > 0 ? _givenCrystals : _layoutCount;     // a puppet is given none: its layout's
+                Widen(Mathf.Min(_wantRadius, InsideLeast(grown, Mathf.Clamp(count, grown.Lo, grown.Hi)) * Grown));
             }
             if (_path != null) SwimThePath(dt, radiusRate);
             else
@@ -965,7 +971,13 @@ namespace CosmicShore.Gameplay
                 WantRadius = _wantRadius,
                 Members = members,
                 Left = left,
+                // a merged colony growing into its size: the size it shows now, the size its mass has paid for, and the
+                // share it was born at (its easing rate); all 1 once it is its own size
+                GrowShown = _shown,
+                GrowTo = _growTo,
+                GrowFrom = _growFrom,
             };
+            _growToSent = _growTo;
             var bytes = new byte[state.SizeOf];
             if (!state.TryWrite(bytes, out _)) return;
             if (PublishExtraState(FaunaExtraChannel.ColonyTopology, bytes))
@@ -1014,6 +1026,7 @@ namespace CosmicShore.Gameplay
                 _theta = state.Theta + swimSpeed / Mathf.Max(1f, state.Radius) * elapsed;
                 _clock = state.Clock + elapsed;
                 _wantRadius = state.WantRadius;
+                TakeGrowth(state);
                 // a colony born a serpent swims its path from the host's place on it (BeginPath reads _theta as the head's
                 // carrier angle); one that has since become a colony that is not a serpent swims the plain circle, as
                 // the host's path does by then
@@ -1084,6 +1097,7 @@ namespace CosmicShore.Gameplay
             _inside = state.Inside;
             _departing = state.Departing;
             _wantRadius = state.WantRadius;
+            TakeGrowth(state);
             if (reshaped) RetargetPath(colony, _layoutCount);
 
             // the swim: where the host is on the circle now, eased into; the wave clock and the radius are taken as sent
@@ -1110,6 +1124,27 @@ namespace CosmicShore.Gameplay
                 _thetaCorrection = Mathf.DeltaAngle(_theta * Mathf.Rad2Deg, predicted * Mathf.Rad2Deg) * Mathf.Deg2Rad;
             }
             _clock = state.Clock + elapsed;
+        }
+
+        /// <summary>
+        /// A puppet takes the host's growth into its size (ShapeshifterColony.Growth): the size the host shows, moved on
+        /// by the time since it was sent at the host's own rate, and the size its mass has paid for. GrowIntoSize then
+        /// eases it there as the host's does; a puppet never weighs or grazes (it holds no <c>_brought</c>), so its target
+        /// is the host's alone. Without it a guest drew the colony full size at once while the host's was a fraction of
+        /// it, with every member, and every prism a vessel can hit, elsewhere.
+        /// </summary>
+        void TakeGrowth(in KaijuTopologyState state)
+        {
+            if (state.Grown)
+            {
+                _shown = _growTo = _growFrom = 1f;
+                return;
+            }
+            _growFrom = Mathf.Clamp(state.GrowFrom > 0f ? state.GrowFrom : state.GrowShown, ShapeshifterGrowth.MinSize, 4f);
+            _growTo = Mathf.Clamp(state.GrowTo > 0f ? state.GrowTo : 1f, ShapeshifterGrowth.MinSize, 4f);
+            // moved on by the time since it was sent, by the host's own step (ShapeshifterGrowth, the same arithmetic)
+            _shown = ShapeshifterGrowth.Step(Mathf.Clamp(state.GrowShown, ShapeshifterGrowth.MinSize, 4f), _growTo, _growFrom,
+                                             growSeconds, ShapeshifterNetClock.Since(state.Time));
         }
 
         // ── A member's prism, on the colony's stream id (ColonyMemberPrism) ─────────────────────────────────────
