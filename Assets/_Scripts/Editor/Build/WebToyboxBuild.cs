@@ -36,7 +36,7 @@ namespace CosmicShore.Editor
     /// Unity -quit -batchmode -nographics -buildTarget WebGL -projectPath &lt;proj&gt; \
     ///       -executeMethod CosmicShore.Editor.WebToyboxBuild.Build \
     ///       [-buildOutput Builds/WebGLToybox] [-buildVersion 0.2.1] [-buildCommit &lt;sha&gt;] \
-    ///       [-development [-developmentCompression brotli|gzip]] -logFile -
+    ///       [-development [-developmentCompression brotli|gzip] [-il2cppDebug]] -logFile -
     /// </code>
     /// The output folder holds <c>index.html</c> (the <c>FrogletToybox</c> template), <c>Build/</c>,
     /// <c>StreamingAssets/</c> (the FMOD banks) and <c>build_manifest.txt</c>.
@@ -48,6 +48,11 @@ namespace CosmicShore.Editor
     /// off), and points <c>index.html</c> at the new names. It is still a development build: logging, the
     /// profiler hook and the dev overlay stay in. Like a release build, it must be served with
     /// <c>Content-Encoding</c> set (<c>publish_toybox.py serve</c> and R2 both do).</para>
+    ///
+    /// <para><b>A faster C# rebuild (experiment).</b> <c>-il2cppDebug</c> builds a development build's C++ with
+    /// IL2CPP Compiler Configuration Debug instead of the project's (Release, <c>-O3</c>), and puts the setting
+    /// back after the build. Measured in <c>Docs/WEBGL_TOYBOX.md</c> §6.2. The game runs slower in such a
+    /// build, so its frame rate does not count.</para>
     ///
     /// <para><b>Unity Build Automation</b> builds with its own pipeline, so it does not call
     /// <see cref="Build"/>: its WebGL target names <see cref="PreExport"/> as the Pre-Export Method,
@@ -101,7 +106,8 @@ namespace CosmicShore.Editor
         [FrogletTool(FrogletToolCategory.Build, Importance = 3,
             Description = "Browser Toybox WebGL build: four scenes, FROGLET_WEB_TOYBOX, Builds/WebGLToybox.",
             DocPath = "Docs/WEBGL_TOYBOX.md")]
-        public static void Build() => Run(development: HasFlag("-development"), ParseCompression(GetArg("-developmentCompression")));
+        public static void Build() => Run(development: HasFlag("-development"),
+            ParseCompression(GetArg("-developmentCompression")), il2cppDebug: HasFlag("-il2cppDebug"));
 
         [MenuItem("FrogletTools/Build/WebGL Toybox (Development)", false, 124)]
         [FrogletTool(FrogletToolCategory.Build, Importance = 2,
@@ -156,11 +162,14 @@ namespace CosmicShore.Editor
         //  Build
         // ──────────────────────────────────────────────
 
-        static void Run(bool development, DevelopmentCompression compression = DevelopmentCompression.None)
+        static void Run(bool development, DevelopmentCompression compression = DevelopmentCompression.None,
+            bool il2cppDebug = false)
         {
             bool batch = Application.isBatchMode;
             bool ok = false;
             string savedVersion = PlayerSettings.bundleVersion;
+            Il2CppCompilerConfiguration savedIl2Cpp = PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL);
+            bool il2CppChanged = false;
 
             try
             {
@@ -202,6 +211,14 @@ namespace CosmicShore.Editor
                           $"{PlayerSettings.bundleVersion} -> {Path.GetFullPath(outputFolder)}  " +
                           $"({scenes.Length} scenes, define {WebToybox.Define})");
 
+                if (il2cppDebug && development && savedIl2Cpp != Il2CppCompilerConfiguration.Debug)
+                {
+                    PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, Il2CppCompilerConfiguration.Debug);
+                    il2CppChanged = true;
+                }
+                else if (il2cppDebug)
+                    Debug.LogWarning("[Build] -il2cppDebug is ignored on a release build.");
+
                 BuildReport build;
                 using (UnityPipelineReleaseGuard.DeclareBuildScenes(scenes))
                     build = BuildPipeline.BuildPlayer(options);
@@ -221,6 +238,8 @@ namespace CosmicShore.Editor
 
                 WriteBuildManifest(outputFolder, development, scenes,
                     development ? compression : DevelopmentCompression.None);
+                AppendManifestLine(outputFolder,
+                    $"il2cppCompilerConfiguration={PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL)}");
                 ok = true;
             }
             catch (Exception ex)
@@ -231,6 +250,9 @@ namespace CosmicShore.Editor
             finally
             {
                 PlayerSettings.bundleVersion = savedVersion;
+                // Put back only what this build changed, so a plain build leaves ProjectSettings.asset untouched.
+                if (il2CppChanged)
+                    PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, savedIl2Cpp);
             }
 
             if (batch) EditorApplication.Exit(ok ? 0 : 1);
@@ -413,6 +435,12 @@ namespace CosmicShore.Editor
                 // A missing manifest is not worth failing a good build over.
                 Debug.LogWarning($"[Build] Could not write build manifest: {ex.Message}");
             }
+        }
+
+        static void AppendManifestLine(string outputFolder, string line)
+        {
+            string path = Path.Combine(outputFolder, "build_manifest.txt");
+            if (File.Exists(path)) File.AppendAllText(path, line + "\n");
         }
 
         // UnityEditor.WebGL.UserBuildSettings lives in the Web module's editor extension, which exists only
