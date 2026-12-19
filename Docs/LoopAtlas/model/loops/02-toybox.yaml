@@ -117,9 +117,11 @@
   prop:
     s: change
     note: 'Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element
-      forms with a body of its own (PR #2327, Tools/Build/author_spawn_matrix_roster.py). Let ''play in what you made''
-      include riding one: offer the Jewel Wasp beside a spawned creature, so the matrix becomes the free version of the
-      Wasp''s possession kit and the four forms are something a player feels, not only sees.'
+      forms (PR #2327). Since 2026-12-13 a Jewel Wasp that stings a dragon or kraken member takes the whole kaiju colony,
+      and a ridden kaiju attacks and boosts for its rider (PR #2906, fauna motion round 2), while Large, Giant and Kaiju
+      colonies now form from shapeshifter swarms by recipe (PR #2908, SHAPESHIFTERS.md section 13). Let ''play in what you
+      made'' include riding the biggest thing you made: the matrix offers a shapeshifter cell and the Jewel Wasp together,
+      so a player can watch a swarm converge into a kaiju and then ride it, the free version of the Wasp''s possession kit.'
 - id: toy.paint
   parent: toybox
   at: 2

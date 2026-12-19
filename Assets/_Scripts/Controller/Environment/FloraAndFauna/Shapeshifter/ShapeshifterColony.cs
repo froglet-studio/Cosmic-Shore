@@ -1140,10 +1140,11 @@ namespace CosmicShore.Gameplay
                 _shown = _growTo = _growFrom = 1f;
                 return;
             }
-            _growFrom = Mathf.Clamp(state.GrowFrom > 0f ? state.GrowFrom : state.GrowShown, 0.05f, 4f);
-            _growTo = Mathf.Clamp(state.GrowTo > 0f ? state.GrowTo : 1f, 0.05f, 4f);
-            float rate = Mathf.Max(0.02f, Mathf.Abs(1f - _growFrom)) / growSeconds;
-            _shown = Mathf.MoveTowards(Mathf.Clamp(state.GrowShown, 0.05f, 4f), _growTo, rate * ShapeshifterNetClock.Since(state.Time));
+            _growFrom = Mathf.Clamp(state.GrowFrom > 0f ? state.GrowFrom : state.GrowShown, ShapeshifterGrowth.MinSize, 4f);
+            _growTo = Mathf.Clamp(state.GrowTo > 0f ? state.GrowTo : 1f, ShapeshifterGrowth.MinSize, 4f);
+            // moved on by the time since it was sent, by the host's own step (ShapeshifterGrowth, the same arithmetic)
+            _shown = ShapeshifterGrowth.Step(Mathf.Clamp(state.GrowShown, ShapeshifterGrowth.MinSize, 4f), _growTo, _growFrom,
+                                             growSeconds, ShapeshifterNetClock.Since(state.Time));
         }
 
         // ── A member's prism, on the colony's stream id (ColonyMemberPrism) ─────────────────────────────────────
