@@ -11,14 +11,20 @@ THE HYPERSEA'S: one member a crystal, 100 at its top: the head (phoenix_head), s
 deepest at the breast (phoenix_body), a crest of five plumes rising off the crown and streaming back (a streamer
 reach and a flame eye each), two wings of six spokes fanned from the shoulder (two flight feathers a spoke,
 phoenix_feather, the leading spokes longest), and five tail streamers (9, 11, 14, 11 and 9 reaches of
-phoenix_streamer, each ending in a phoenix_eye) fanned out behind the body, each a lazy S of its own phase.
+phoenix_streamer, each ending in a phoenix_eye) fanned out behind the body.
+LAID OUT SO NOTHING CROSSES (2026-12-19 look pass): the crest is a crown fanned ROUND the travel axis (its five plumes
+on rays 0, 32 and 60 degrees each side of the crown's middle, each eye leaning back by its own amount), so from ahead
+the five flame-eyes stand apart as a crown and from the side they step back one behind another. The tail is a flat
+fan of straight rays (the outer pair a little above the wing plane, the inner pair a little below, the middle one
+straight behind), each streamer's lazy S swinging IN THE PLANE OF ITS OWN RAY and all five in one phase: from ahead
+every streamer is a straight spoke (none droops into an arm) and from the side and above no two ever cross.
 
 THREE SHAPES A CHILD DRAWS, AND WHO CARRIES THEM: spread wings of flame-tipped feathers (phoenix_feather); a bird's
 head with a crest of plumes (phoenix_head, crest chains of phoenix_streamer + phoenix_eye); a tail of long streamers
 ending in flame eyes (phoenix_streamer, phoenix_eye).
 EXAGGERATED: the tail streamers (the middle one is 9,270 u, 3.5 times the bird from bill to tail root, 2,625 u; a
-quetzal's are about twice its body, from memory), the crest (five plumes of 1,760 u each, two thirds of the bird,
-standing up off the crown), the wings (3,700 u semispan, 1.4 times the bird) and the flames at every feather's end.
+quetzal's are about twice its body, from memory), the crest (five plumes of about 2,200 u each, standing up off the
+crown), the wings (3,700 u semispan, 1.4 times the bird) and the flames at every feather's end.
 
 WHAT WITHERS (ORDER): from 100 to 50 the streamers shorten (each loses the reach next to its eye, so the eye stays at
 its end), in step with the trailing spokes 5, 4 and 3 losing their outer feathers (long primaries, short
@@ -49,18 +55,21 @@ ARM = 30.0                                           # the arm the flight feathe
 SWEEP_BACK = 3.0                                     # each spoke behind roots this much further back along the arm
 STAGGER_Y = 9.0                                      # feathers lie in alternate layers, this many feather units apart
 CREST = 5
-CREST_YAW = [-26.0, -12.0, 0.0, 12.0, 26.0]
-CREST_SCALE = (2.8, 2.5)                             # (streamer, eye) over K
+CREST_ROLL = [-60.0, -32.0, 0.0, 32.0, 60.0]           # degrees round the travel axis from the crown's middle: a fanned crown
+CREST_LEAN = [0.92, 0.72, 0.5]                        # how far back each eye streams, middle plume to outer: staggered from the side
+CREST_FLARE = 1.25                                   # the eye-end of each plume leans out this much further than its root
+CREST_SCALE = (3.1, 3.0)                             # (streamer, eye) over K
 TAILS = 5
 TAIL_N = [9, 11, 14, 11, 9]                          # reaches per streamer, outer to outer: the middle longest
-TAIL_YAW = [-28.0, -14.0, 0.0, 14.0, 28.0]             # degrees each streamer fans out from straight behind
-TAIL_CURL = 0.9                                      # the fan opens this much more by each streamer's end (a peacock's train)
-TAIL_PHASE = [0.5, 0.0, 0.25, 0.75, 0.25]            # each streamer's S starts at its own phase: they braid from the side
+TAIL_ROLL = [-80.0, -100.0, 90.0, 100.0, 80.0]       # degrees round the travel axis each streamer's ray lies on: a flat fan, the
+                                                     # outer pair a little above the wing plane's level and the inner pair a little below
+TAIL_SPREAD = [44.0, 22.0, 0.0, 22.0, 44.0]         # degrees each streamer opens away from straight behind
+TAIL_ROOT_R = [18.0, 9.0, 0.0, 9.0, 18.0]               # how far out from the tail root each streamer leaves, in the ring's units
+TAIL_CURL = 0.7                                      # the fan opens this much more by each streamer's end (a peacock's train)
 TAIL_WAVE = 12.0                                     # reaches in one wave of a streamer's rest S (chosen)
-TAIL_WEAVE = 14.0                                    # degrees a streamer weaves side to side, growing to its end (chosen)
-TAIL_RISE = 18.0                                     # degrees a streamer's S swings up and down (chosen)
+TAIL_RISE = 10.0                                     # degrees a streamer's S swings in and out of its own ray (chosen)
 TAIL_ROOT, TAIL_TAPER = 2.2, 0.975                   # a streamer reach's scale over K at its root, and per reach
-EYE = 3.0                                            # a streamer's eye over K
+EYE = 3.4                                            # a streamer's eye over K
 
 
 def _u(v):
@@ -68,20 +77,21 @@ def _u(v):
     return tuple(c / n for c in v)
 
 
-def _rot_y(v, deg):
-    a = math.radians(deg)
-    return (v[0] * math.cos(a) + v[2] * math.sin(a), v[1], -v[0] * math.sin(a) + v[2] * math.cos(a))
+def _ray(roll, spread):
+    """A way spread degrees off straight behind, leaning out along the ray roll degrees round the travel axis (0 = the
+    colony's +y, positive toward +x)."""
+    r, sp = math.radians(roll), math.radians(spread)
+    return (math.sin(sp) * math.sin(r), math.sin(sp) * math.cos(r), -math.cos(sp))
 
 
 def tail_way(i, j):
-    """The way reach j (1-based; the eye is reach TAIL_N[i] + 1) of streamer i trails: back, fanned out by TAIL_YAW and
-    opening further toward the end, rising and falling in a lazy S of the streamer's own phase. By PLACE (i, j), so a
-    survivor keeps its way when a reach withers."""
+    """The way reach j (1-based; the eye is reach TAIL_N[i] + 1) of streamer i trails: back and out along its own ray of
+    the star (TAIL_ROLL), opening further toward the end, its lazy S swinging IN THE PLANE OF THAT RAY, every streamer in
+    one phase: from ahead each streamer is a straight spoke and no two ever cross. By PLACE (i, j), so a survivor keeps
+    its way when a reach withers."""
     u = (j - 1) / max(TAIL_N)
-    yaw = TAIL_YAW[i] * (1.0 + TAIL_CURL * u) + TAIL_WEAVE * u * math.sin(2 * math.pi * ((j - 1) / TAIL_WAVE + TAIL_PHASE[i] + 0.25))
-    pitch = TAIL_RISE * math.sin(2 * math.pi * ((j - 1) / TAIL_WAVE + TAIL_PHASE[i]))
-    p = math.radians(pitch)
-    return _rot_y((0.0, math.sin(p), -math.cos(p)), -yaw)
+    wave = TAIL_RISE * math.sin(2 * math.pi * (j - 1) / TAIL_WAVE) * (1.0 if TAIL_SPREAD[i] else 0.0)
+    return _ray(TAIL_ROLL[i], TAIL_SPREAD[i] * (1.0 + TAIL_CURL * u) + wave)
 
 
 ALL_IDS = (["head"] + [f"b{j}" for j in range(1, NB + 1)]
@@ -113,9 +123,12 @@ def _build(have):
             its.append((f"c{i}e", "phoenix_eye", "crest", round(K * CREST_SCALE[1], 4)))
         if not its:
             continue
-        ways = [_rot_y(_u((0.0, 0.95, -0.3)), -CREST_YAW[i]), _rot_y(_u((0.0, 0.5, -0.87)), -1.3 * CREST_YAW[i])]
-        start = ((i - 2) * 10.0 * hs, 17.0 * hs - abs(i - 2) * 2.0 * hs, -8.0 * hs - abs(i - 2) * 5.0 * hs)
-        out += CO.chain(its, start=start, back=lambda n, ways=ways: ways[n], side=(1.0, 0.0, 0.0), name=f"crest{i}", first_at_start=False)
+        r = math.radians(CREST_ROLL[i])
+        up = math.sqrt(1.0 - CREST_LEAN[abs(i - 2)] ** 2)
+        ways = [_u((0.95 * math.sin(r), 0.95 * math.cos(r), -0.3)),
+                _u((up * math.sin(CREST_FLARE * r), up * math.cos(CREST_FLARE * r), -CREST_LEAN[abs(i - 2)]))]
+        start = (15.0 * hs * math.sin(r), 15.0 * hs * math.cos(r), -8.0 * hs - abs(i - 2) * 8.0 * hs)
+        out += CO.chain(its, start=start, back=lambda n, ways=ways: ways[n], side=(math.cos(r), -math.sin(r), 0.0), name=f"crest{i}", first_at_start=False)
     # the wings: six spokes a side off the shoulder ring, two feathers each
     sh = by.get(f"b{SHOULDER}") or by.get("b1") or head
     ss = sh["s"]
@@ -145,8 +158,10 @@ def _build(have):
             ways.append(tail_way(i, TAIL_N[i] + 1))
         if not its:
             continue
-        start = (root[0] + (i - 2) * 9.0 * last["s"], root[1] + (4.0 if i % 2 else -4.0) * last["s"], root[2] + abs(i - 2) * 6.0 * last["s"])
-        out += CO.chain(its, start=start, back=lambda n, ways=ways: ways[n], side=(1.0, 0.0, 0.0), name=f"tail{i}", first_at_start=False)
+        r = math.radians(TAIL_ROLL[i])
+        rr = TAIL_ROOT_R[i] * last["s"]
+        start = (root[0] + rr * math.sin(r), root[1] + rr * math.cos(r), root[2] + abs(i - 2) * 4.0 * last["s"])
+        out += CO.chain(its, start=start, back=lambda n, ways=ways: ways[n], side=(math.cos(r), -math.sin(r), 0.0), name=f"tail{i}", first_at_start=False)
     return out
 
 
