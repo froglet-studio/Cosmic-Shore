@@ -1,0 +1,113 @@
+// Hand translation of Assets/_Graphics/Materials/Graphs/BlackHoleLensLite.shader ("CosmicShore/BlackHoleLensLite"):
+// the Stoat's black hole as the player sees it (Docs/BLACK_HOLE.md 5.5). One quad per hole, placed in the vertex
+// stage: sized to the lens's reach on screen at the hole's depth, or full screen while the camera is inside the reach.
+// Drawn here: the shadow (pure black at kShadow x r_s, one-pixel soft edge, the owner's tint), the photon ring at the
+// config's glow (0 in the shipped look), a white hole's core, and the near fade as the camera flies in.
+// NOT drawn: the bend of the scene behind the hole. It samples URP's opaque copy (_CameraOpaqueTexture), which
+// Amoebius does not take, so a pixel the shader would only bend is left as the camera drew it.
+// The bank is global (BlackHoleLensLite.DrawHoles); the Properties block declares only _BHLiteIndex.
+uniform vec4 _BHLiteHole[4];   // xyz world centre, w eased horizon r_s
+uniform vec4 _BHLiteKind[4];   // x kind (1 black, 2 white), y lens strength
+uniform vec4 _BHLiteTint[4];   // rgb the owner's domain colour, a how far
+uniform vec4 _BHLiteLook;      // x kShadow, y kCore, z photon ring glow, w ring width (x shadow)
+uniform vec4 _BHLiteLook2;     // x lens fade start, y white core brightness, z white core sky mix, w reach (x r_s)
+uniform vec4 _BHLiteLook3;     // x near fade start, y near fade end, z Einstein cap, w hole count
+uniform vec4 _BHLiteRingColour;
+uniform vec4 _BHLiteCoreColour;
+#ifdef SG_FRAGMENT
+in vec3 vBHRay;
+#else
+out vec3 vBHRay;
+#endif
+float bhLensCosReach(float reachWorld, float D) {
+  float x = 0.5 * reachWorld / max(D, 1e-4);
+  return (1.0 - x * x) / (1.0 + x * x);
+}
+// @vertex
+void sg_vertex(out vec3 p, out vec3 n, out vec3 t) {
+  int k = int(_BHLiteIndex);
+  vec4 hole = _BHLiteHole[k];
+  vec3 toHole = hole.xyz - sg_CamPos;
+  float D = max(length(toHole), 1e-4);
+  vec3 forward = normalize(sg_CamDir);
+  float depth = dot(toHole, forward);
+  float reachWorld = _BHLiteLook2.w * hole.w;
+  float nearClip = sg_ProjectionParams.y;
+  float invPx = 1.0 / sg_Proj[0][0];
+  float invPy = 1.0 / sg_Proj[1][1];
+  vec4 holeCS = sg_ViewProj * vec4(hole.xyz, 1.0);
+  vec2 corner = sg_PosOS.xy;
+  vec2 ndc;
+  vec4 positionCS;
+  bool inFront = depth > 2.0 * nearClip;
+  float cosR = bhLensCosReach(reachWorld, D);
+  if (D < reachWorld || !inFront) {
+    float diag = sqrt(invPx * invPx + invPy * invPy);
+    float cosEdge = inversesqrt(1.0 + diag * diag);
+    float offAngle = acos(clamp(depth / D, -1.0, 1.0));
+    float visible = D < reachWorld ? 1.0 : step(offAngle, acos(clamp(cosR, -1.0, 1.0)) + acos(cosEdge));
+    ndc = corner;
+    float z = inFront ? holeCS.z / holeCS.w : -0.999;
+    positionCS = vec4(ndc * visible, z, 1.0);
+  } else {
+    float tanR = sqrt(max(0.0, 1.0 - cosR * cosR)) / max(cosR, 0.2);
+    float stretch = (D * D) / max(depth * depth, 1e-4);
+    vec2 half_ = tanR * min(stretch, 4.0) * 1.25 / abs(vec2(invPx, invPy));
+    vec2 centre = holeCS.xy / holeCS.w;
+    ndc = centre + corner * half_;
+    positionCS = vec4(ndc * holeCS.w, holeCS.z, holeCS.w);
+  }
+  // the pipeline wants an object-space position: carry the clip corner back (EchoSightHalo's round trip)
+  vec4 ws = inverse(sg_ViewProj) * positionCS;
+  p = (sg_WorldToObject * vec4(ws.xyz / ws.w, 1.0)).xyz;
+  n = sg_NrmOS; t = sg_TanOS.xyz;
+  vec3 rayVS = vec3(ndc.x * invPx, ndc.y * invPy, -1.0);
+  vBHRay = mat3(sg_InvView) * rayVS;
+}
+// @fragment
+SgSurface sg_surface() {
+  SgSurface s = sg_defaultSurface();
+  vec3 v = normalize(vBHRay);
+  float pxPerRad = sg_ScreenParams.y * 0.5 * abs(sg_Proj[1][1]);
+  float shadow = 0.0, coreGlow = 0.0;
+  vec3 glow = vec3(0.0), shadowColour = vec3(0.0), coreColour = _BHLiteCoreColour.rgb;
+  int count = int(_BHLiteLook3.w);
+  for (int k = 0; k < 4; k++) {
+    if (k >= count) break;
+    vec4 hole = _BHLiteHole[k];
+    vec3 toHole = hole.xyz - sg_CamPos;
+    float D = max(length(toHole), 1e-4);
+    vec3 u = toHole / D;
+    float rs = hole.w;
+    float cosT = clamp(dot(v, u), -1.0, 1.0);
+    if (cosT <= bhLensCosReach(_BHLiteLook2.w * rs, D)) continue;
+    float th = acos(cosT);
+    bool black = _BHLiteKind[k].x < 1.5;
+    float size = black ? _BHLiteLook.x : _BHLiteLook.y;
+    float sh = asin(min(0.999, size * rs / D));
+    float vis = smoothstep(_BHLiteLook3.x, _BHLiteLook3.y, D / max(size * rs, 1e-4));
+    if (black) {
+      float edge = clamp((sh - th) * pxPerRad + 0.5, 0.0, 1.0) * vis;
+      if (edge > shadow) {
+        shadow = edge;
+        shadowColour = _BHLiteTint[k].rgb * clamp(_BHLiteTint[k].a, 0.0, 1.0);
+      }
+      float x = (th - sh * 1.03) / (max(_BHLiteLook.w, 0.005) * sh);
+      glow += _BHLiteRingColour.rgb * _BHLiteLook.z * exp(-x * x) * vis;
+    } else if (th < sh) {
+      float c = th / sh;
+      float g = _BHLiteLook2.y * (1.0 - c) * (1.0 - c) * vis;
+      if (g > coreGlow) {
+        coreGlow = g;
+        coreColour = mix(_BHLiteCoreColour.rgb, _BHLiteTint[k].rgb, clamp(_BHLiteTint[k].a, 0.0, 1.0));
+      }
+    }
+  }
+  float a = max(shadow, clamp(coreGlow, 0.0, 1.0));
+  a = max(a, clamp(dot(glow, vec3(0.3, 0.5, 0.2)) * 6.0, 0.0, 1.0));
+  if (a - 0.004 < 0.0) discard;
+  vec3 col = coreColour * min(coreGlow, 1.0) + glow;
+  s.BaseColor = mix(col, shadowColour, shadow);
+  s.Alpha = a;
+  return s;
+}

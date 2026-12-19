@@ -42,12 +42,14 @@ namespace CosmicShore.Content.Shaders
             ["6c2b9d4a1e7f43b58a03c6e5d2f7b891"] = ("EchoSightHalo", "Assets/_Graphics/Materials/Graphs/EchoSightHalo.shader"),
             ["93028aac81a047388d157b961c06d0f2"] = ("BallTrail", "Assets/_Graphics/Materials/Graphs/BallTrail.shader"),
             ["3121a1594e0345e98955ada658ac739a"] = ("PilotSightMark", "Assets/_Graphics/Materials/Graphs/PilotSightMark.shader"),
+            ["9f901d0966764ba6a644c2776e1e13ac"] = ("BlackHoleLensLite", "Assets/_Graphics/Materials/Graphs/BlackHoleLensLite.shader"),
         };
 
         /// <summary>What a translation knowingly leaves out, by translation name (shown as the program's approximations).</summary>
         static readonly Dictionary<string, string> s_approximations = new(StringComparer.Ordinal)
         {
             ["OmniDepthPrismShader"] = "LeavingPrism pass not drawn: while CrystalDepthPrisms drives a plate, the prism fading out (the arriving prism's complementary dither) is missing; at rest the shader is exact",
+            ["BlackHoleLensLite"] = "The bend of the scene behind the hole is not drawn (no opaque-texture copy): the shadow, the photon ring and a white hole's core are",
             ["Wormhole"] = "Panorama: the partner's six-face capture is a texture array Amoebius does not have (copyTextureSupport None, so the game never readies one); the void colour stands in",
         };
 
