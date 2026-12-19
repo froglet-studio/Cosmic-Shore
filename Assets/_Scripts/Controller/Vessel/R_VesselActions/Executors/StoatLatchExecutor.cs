@@ -11,8 +11,8 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// The Stoat's NECK LATCH, its Charge ability (Yash, 2026-12-09/10; tuning: <see cref="StoatLatchConfigSO"/>; record:
-    /// <c>R_VesselActions/STOAT_LATCH.md</c>). Left trigger: the Stoat lunges at the prey nearest the middle of the
-    /// screen, bites and lets go. A creature dies into the Stoat's mouth and leaves its heart
+    /// <c>R_VesselActions/STOAT_LATCH.md</c>). Left trigger: the Stoat lunges at the prey nearest the line of the black
+    /// hole reticle (the middle of the screen with the right stick at rest; Garrett via Yash, 2026-12-19), bites and lets go. A creature dies into the Stoat's mouth and leaves its heart
     /// (<see cref="Fauna.Predated(string, Transform)"/>). A rival loses one petal of every element, a scored
     /// <see cref="CombatHitClass.Debuff"/> hit under <see cref="ElementalDebuffSources.VesselContact"/>: it is never
     /// killed, moved, held or slowed (PvP is petals only, LOCKED). <b>Charge 5, Big Game</b>: small creatures are passed
@@ -135,13 +135,17 @@ namespace CosmicShore.Gameplay
         /// </summary>
         void LetGoOfSwing()
         {
-            if (!_resolvedSiblings)
-            {
-                _resolvedSiblings = true;
-                if (TryGetComponent<ActionExecutorRegistry>(out var registry)) _sling = registry.Get<StoatSlingExecutor>();
-            }
+            ResolveSling();
             if (!_sling || !_sling.IsSwingUp) return;
             _sling.ReleaseAll();
+        }
+
+        /// <summary>The sibling swing, found once on the registry (the swing's own reticle and its let-go).</summary>
+        void ResolveSling()
+        {
+            if (_resolvedSiblings) return;
+            _resolvedSiblings = true;
+            if (TryGetComponent<ActionExecutorRegistry>(out var registry)) _sling = registry.Get<StoatSlingExecutor>();
         }
 
         // ------------------------------------------------------------------ the frame
@@ -181,7 +185,12 @@ namespace CosmicShore.Gameplay
 
         // ------------------------------------------------------------------ the aim
 
-        /// <summary>The aim ray: the middle of the pilot's screen (the camera that follows this hull); an autopilot's nose.</summary>
+        /// <summary>
+        /// The aim ray: from the pilot's camera, along the middle of the screen turned toward the black hole reticle
+        /// (Garrett via Yash, 2026-12-19: one reticle aims the hole and the bite; <see cref="StoatLatchMath.ReticleAxis"/>,
+        /// <see cref="StoatLatchConfigSO.ReticleShare"/>). With the right stick at rest the reticle is on the nose and the
+        /// ray is the middle of the screen, as before. An autopilot has no reticle: its nose.
+        /// </summary>
         void AimRay(out Vector3 origin, out Vector3 forward, out Vector3 up)
         {
             var hull = _status.Transform;
@@ -194,6 +203,9 @@ namespace CosmicShore.Gameplay
                     origin = t.position;
                     forward = t.forward;
                     up = t.up;
+                    ResolveSling();
+                    if (_sling && _sling.TryGetPilotAim(out var aimLocal))
+                        forward = StoatLatchMath.ReticleAxis(forward, hull.rotation, aimLocal, config.ReticleShare);
                     return;
                 }
             }

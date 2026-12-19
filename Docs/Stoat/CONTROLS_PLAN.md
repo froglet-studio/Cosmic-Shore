@@ -727,6 +727,24 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       full pitch loops, either side of vertical, rolls of 90 and 180, a mixed pose) and
       `TheCamerasFrame_IsWhatFlipped_AndTheShippedSettingIsTheHulls`. Not flown.
 
+21. **The bite aims where the reticle aims** (Garrett, via Yash, 2026-12-19: one reticle for fauna and holes alike).
+    - **Before.** LT locked the prey nearest the middle of the screen (a 12 degree cone round the chase camera's
+      forward), whatever the right stick did. The reticle aimed only the hole.
+    - **Now.** The cone's axis is the middle of the screen turned by the rotation that carries the hull's nose onto the
+      line from the hull through the reticle (`StoatLatchMath.ReticleAxis`), read from the same hull-frame offset the
+      placed hole and the drawn reticle use (`StoatSlingExecutor.TryGetPilotAim`). Full tilt swings it 22 degrees (85
+      ahead, 35 out), past the 12 degree cone, so a pushed stick bites what is beside the reticle and no longer what is
+      straight ahead. The existing lock ring shows the pick; no new UI.
+    - **At rest it is exactly the old aim**: the reticle rests on the nose line, the turn is zero.
+    - **One dial:** `latchReticleShare` in `StoatLatchConfig.asset` (1 = the whole angle, 0 = the old middle of the
+      screen). The cone, range and score are unchanged.
+    - **Unchanged:** the AI's latch (no reticle: its nose, as before), a remote peer (only the hull's simulating
+      machine aims), a mode that does not fly the swing (no reticle drawn: the middle of the screen), and the Lookout's
+      omni hunt reticle (its own code, picks on the screen in its own camera; the latch stands down while it is up).
+    - Tests: `StoatLatchReticleAimTests` (stick left, right, up, down picks the fauna along the reticle; at rest the
+      fauna ahead and the exact old axis; the same after a half turn, a roll and a pitched pose; the axis is the
+      hull-to-reticle line). Not flown.
+
 ---
 
 Affects: Yash's Stoat swing and reticle (#2565, #2596, settled 2026-12-04, changed here at Yash's request); the sibling

@@ -72,6 +72,33 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// The aim axis turned toward the black hole reticle (Garrett via Yash, 2026-12-19: the bite aims where the reticle
+        /// aims). <paramref name="viewForward"/> is the axis with the stick at rest, the middle of the screen.
+        /// <paramref name="aimLocal"/> is the reticle's offset in the hull's own frame (<c>StoatSlingMath.AimOffset</c>, the
+        /// one the placed hole and the drawn reticle use); at rest it lies on the nose line. The axis is turned by the
+        /// rotation that carries the nose onto the line from the hull through the reticle, by <paramref name="share"/> of
+        /// it (0 none, 1 all). The reticle at rest (or a zero share) returns <paramref name="viewForward"/> unchanged. The
+        /// offset is in the hull's frame, so the same stick gives the same turn at any heading or roll.
+        /// </summary>
+        public static Vector3 ReticleAxis(Vector3 viewForward, Quaternion hullRotation, Vector3 aimLocal, float share)
+        {
+            share = Mathf.Clamp01(share);
+            bool onNose = aimLocal.x == 0f && aimLocal.y == 0f;
+            if (share <= 0f || onNose || aimLocal.sqrMagnitude < 1e-8f) return viewForward;
+            // The turn from the nose onto the hull-to-reticle line, in the world (Rodrigues; no engine call, so the tests
+            // run anywhere). The reticle is always ahead of the hull, so the two are never opposite.
+            Vector3 nose = hullRotation * Vector3.forward, line = (hullRotation * aimLocal).normalized;
+            Vector3 axis = Vector3.Cross(nose, line);
+            float sin = axis.magnitude;
+            if (sin < 1e-6f) return viewForward;
+            axis /= sin;
+            float angle = Mathf.Atan2(sin, Vector3.Dot(nose, line)) * share;
+            float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
+            var v = viewForward;
+            return (v * c + Vector3.Cross(axis, v) * s + axis * (Vector3.Dot(axis, v) * (1f - c))).normalized;
+        }
+
         /// <summary>How near the middle of the screen the candidate is, 0 at the cone's edge to 1 dead centre (the ring
         /// tightens with it).</summary>
         public static float Centred01(float cos, float cosCone) =>

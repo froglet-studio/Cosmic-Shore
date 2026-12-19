@@ -19,8 +19,9 @@ namespace CosmicShore.ScriptableObjects
     [CreateAssetMenu(fileName = "StoatLatchConfig", menuName = "ScriptableObjects/Vessel Actions/Stoat Latch Config")]
     public sealed class StoatLatchConfigSO : ScriptableObject
     {
-        [Header("The aim: nearest the middle of the screen")]
-        [Tooltip("Half-angle of the cone round the middle of the screen a prey must be inside to be locked, degrees.")]
+        [Header("The aim: nearest the reticle's line (the middle of the screen with the right stick at rest)")]
+        [Tooltip("Half-angle of the aim cone a prey must be inside to be locked, degrees. The cone is round the middle of " +
+                 "the screen, turned toward the black hole reticle (latchReticleShare).")]
         [SerializeField, Range(1f, 45f)] float latchConeDegrees = 12f;
 
         [Tooltip("How much the angle off the aim outweighs the distance when two prey are in the cone: the score is " +
@@ -29,6 +30,12 @@ namespace CosmicShore.ScriptableObjects
 
         [Tooltip("How far the Stoat can latch at rest, world units, measured from the hull.")]
         [SerializeField, Min(1f)] float latchRange = 300f;
+
+        [Tooltip("How far the aim cone follows the black hole reticle (Garrett via Yash, 2026-12-19: one reticle aims " +
+                 "the hole and the bite). 1 = the cone turns off the middle of the screen by the whole angle the reticle " +
+                 "sits off the nose; 0 = the middle of the screen only. With the right stick at rest the reticle is on the " +
+                 "nose and the cone is the middle of the screen at any value. The person flying only; an AI aims with its nose.")]
+        [SerializeField, Range(0f, 1f)] float latchReticleShare = 1f;
 
         [Tooltip("CHARGE's one dial: a multiplier on the latch's range - x1 at rest, x2 at level 10, never below x1. Read at " +
                  "the REPLICATED level.")]
@@ -145,6 +152,7 @@ namespace CosmicShore.ScriptableObjects
         public float CosCone => Mathf.Cos(latchConeDegrees * Mathf.Deg2Rad);
         public float AngleWeight => Mathf.Max(0f, latchAngleWeight);
         public float BaseRange => Mathf.Max(1f, latchRange);
+        public float ReticleShare => Mathf.Clamp01(latchReticleShare);
         public ElementalFloat Reach => reach;
         public float JumpSpeed => Mathf.Max(1f, jumpSpeed);
         public float JumpMaxSeconds => Mathf.Max(0.05f, jumpMaxSeconds);
