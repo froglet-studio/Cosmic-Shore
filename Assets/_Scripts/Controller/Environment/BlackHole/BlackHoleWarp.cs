@@ -40,6 +40,7 @@ namespace CosmicShore.Gameplay
         static readonly int CentreId = Shader.PropertyToID("_PrismGravityWarpCentre");
         static readonly int WeightId = Shader.PropertyToID("_PrismGravityWarpWeight");
         static readonly int ParamsId = Shader.PropertyToID("_PrismGravityWarpParams");
+        static readonly int AccretionShapeId = Shader.PropertyToID("_PrismAccretionShape");
         static readonly int WaveCentreId = Shader.PropertyToID("_PrismGravityWaveCentre");
         static readonly int WaveAxisId = Shader.PropertyToID("_PrismGravityWaveAxis");
         static readonly int WaveParamsId = Shader.PropertyToID("_PrismGravityWaveParams");
@@ -96,6 +97,27 @@ namespace CosmicShore.Gameplay
             float ceiling = Mathf.Log(config.MaxTidalStretch);
             float x = Mathf.Min(best * config.VesselTideScale / ceiling, 1e4f);
             return ceiling * x / Mathf.Sqrt(Mathf.Sqrt(1f + x * x * x * x));
+        }
+
+        /// <summary>
+        /// THE SOLITON DISK (Docs/BLACK_HOLE.md §5.6): whether a prism consumed into <paramref name="sink"/> is drawn
+        /// as an accretion disk, and that disk. True only for a BLACK hole (a smooth well has no horizon, a white hole
+        /// emits) in the LensLite look with a rim set. Asked once per swallowed prism, never per frame: one component
+        /// lookup, no allocation. The axis is the one the field winds infalling mass about (the frame dragging's).
+        /// </summary>
+        public static bool TryGetDisk(Transform sink, out CosmicShore.Utility.PrismCollisionBurst.AccretionDisk disk)
+        {
+            disk = default;
+            if (sink == null || !sink.TryGetComponent(out BlackHole hole) || hole.IsSmooth || hole.IsSource) return false;
+            var config = BlackHoleRegistry.Config;
+            float rim = config.DiskRimHorizons;
+            if (rim <= 0f || !config.PrismTides || !config.WarpEnabled || !config.IsSane) return false;
+            float rs = hole.HorizonRadius;
+            disk = new CosmicShore.Utility.PrismCollisionBurst.AccretionDisk
+            {
+                Axis = hole.SpinAxis, Rim = rim * rs, Inner = config.DiskInnerHorizons * rs,
+            };
+            return true;
         }
 
         /// <summary>
@@ -164,6 +186,8 @@ namespace CosmicShore.Gameplay
             Shader.SetGlobalVectorArray(WeightId, _weight);
             Shader.SetGlobalVectorArray(WaveCentreId, _waveCentre);
             Shader.SetGlobalVectorArray(WaveAxisId, _waveAxis);
+            // The soliton disk's shape, read by a swallowed prism's fragments (PrismCollisionBurst.shader, §5.6).
+            Shader.SetGlobalVector(AccretionShapeId, config.DiskShape);
             Shader.SetGlobalVector(WaveParamsId, new Vector4(config.GwSpeed, config.GwPeriod, config.GwRingdown, config.GwPrism));
             // x: the stretch ceiling as a log; y: the holes (the shader's sentinel is y + z: 0 = the map does not run);
             // z: how many waves the prisms feel; w: whole radius / gone radius of the thinning-away (0 = none).

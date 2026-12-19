@@ -160,6 +160,35 @@ namespace CosmicShore.ScriptableObjects
                  "only: the prism is still there for the field until the horizon swallows it.")]
         [SerializeField] Vector2 liteTidalFade = new(1.05f, 1.6f);
 
+        [Header("The soliton disk (LensLite): the prisms a black hole swallows are its accretion disk")]
+        [Tooltip("LensLite look: the disk's rim, in distance from the hole / the shadow's radius. A prism the hole " +
+                 "swallows is drawn coming apart at the rim, its pieces winding round the hole and draining into it, so " +
+                 "the swallowed prisms are the disk; with nothing swallowed there is no disk. 0 = no disk: a swallowed " +
+                 "prism is drawn sucked straight in, as a creature's meal is. Drawn only: the capture, the Mass feed " +
+                 "and every collision are untouched.")]
+        [Range(0f, 12f)]
+        [SerializeField] float liteDiskRim = 3.5f;
+
+        [Tooltip("LensLite look: how many times a piece goes round the hole between the rim and the disk's inner edge " +
+                 "(liteTidalFade.x). It turns faster the deeper it is.")]
+        [Range(0.25f, 4f)]
+        [SerializeField] float liteDiskTurns = 1.5f;
+
+        [Tooltip("LensLite look: the most a piece is drawn out along its orbit (x); it thins across by the square root, " +
+                 "so it keeps its volume. 1 = no spaghettification in the disk.")]
+        [Range(1f, 12f)]
+        [SerializeField] float liteDiskStretch = 4f;
+
+        [Tooltip("LensLite look: how far the pieces are pressed into the disk plane (the plane across the hole's spin " +
+                 "axis). 0 = a shell of pieces winding in, 1 = a flat sheet.")]
+        [Range(0f, 1f)]
+        [SerializeField] float liteDiskFlatten = 0.9f;
+
+        [Tooltip("LensLite look: the disk's depth where the pieces enter, as a share of the rim: a swallowed prism " +
+                 "enters between (1 - this) x the rim and the rim, so the disk is a band and not one thin ring.")]
+        [Range(0f, 0.8f)]
+        [SerializeField] float liteDiskBand = 0.4f;
+
         [Tooltip("Mobile look: a faint glow just outside a black hole's shadow, × the ring colour (0 = none).")]
         [Range(0f, 0.5f)]
         [SerializeField] float mobileHaloGlow = 0.06f;
@@ -510,6 +539,24 @@ namespace CosmicShore.ScriptableObjects
                 return new Vector2(gone, Mathf.Max(gone * 1.02f, liteTidalFade.y * ShadowSize));
             }
         }
+        /// <summary>The soliton disk's inner edge in horizons: where a stretched prism is gone
+        /// (<see cref="TidalFadeHorizons"/>.x), or just outside the shadow when nothing thins.</summary>
+        public float DiskInnerHorizons => Mathf.Max(TidalFadeHorizons.x, 1.05f * ShadowSize);
+        /// <summary>The soliton disk's rim in horizons, always outside its inner edge; 0 = no disk. LensLite only.</summary>
+        public float DiskRimHorizons
+        {
+            get
+            {
+                if (look != HoleLook.LensLite || liteDiskRim <= 0f) return 0f;
+                float rim = Mathf.Clamp(liteDiskRim, 0f, 12f) * ShadowSize;
+                return rim > DiskInnerHorizons * 1.1f ? rim : 0f;
+            }
+        }
+        /// <summary>The soliton disk's shader row (<c>_PrismAccretionShape</c>): x turns, y the most a piece is drawn
+        /// out, z the flatten, w the band.</summary>
+        public Vector4 DiskShape => new(
+            Mathf.Clamp(liteDiskTurns, 0.25f, 4f), Mathf.Clamp(liteDiskStretch, 1f, 12f),
+            Mathf.Clamp01(liteDiskFlatten), Mathf.Clamp(liteDiskBand, 0f, 0.8f));
         /// <summary>The LensLite near fade (camera distance ÷ shadow radius): x gone, y whole; y always above x.</summary>
         public Vector2 LiteNearFade => new(Mathf.Clamp(liteNearFade.x, 0f, 20f), Mathf.Max(Mathf.Clamp(liteNearFade.x, 0f, 20f) + 0.05f, liteNearFade.y));
         public float MobileHaloGlow => Mathf.Clamp(mobileHaloGlow, 0f, 0.5f);
