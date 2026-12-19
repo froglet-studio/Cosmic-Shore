@@ -150,6 +150,11 @@ namespace CosmicShore.Render
                 _depthFbo = _gl.GenFramebuffer();
                 _gl.BindFramebuffer(FramebufferTarget.Framebuffer, _depthFbo);
                 _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, TextureTarget.Texture2D, _depthTex, 0);
+                // Depth only: no colour buffer to draw or read. OpenGL 3.3 calls a framebuffer incomplete when its draw
+                // buffer names an attachment with no image, and a blit into an incomplete framebuffer copies nothing.
+                var none = GLEnum.None;
+                _gl.DrawBuffers(1, in none);
+                _gl.ReadBuffer(GLEnum.None);
             }
             _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, scene.DrawFbo);
             _gl.BindFramebuffer(FramebufferTarget.DrawFramebuffer, _depthFbo);
