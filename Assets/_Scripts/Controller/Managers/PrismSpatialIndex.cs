@@ -1625,6 +1625,10 @@ namespace CosmicShore.Gameplay
         /// Cell.AddBlock no-ops on already-tracked prisms and RemoveBlock
         /// tolerates double removal, so the two contributors stay consistent.
         /// </summary>
+        /// <summary>The cell a registered slot is bound to (its volume membership), or null. Quiet on a bad slot.</summary>
+        public Cell BoundCell(int index) =>
+            _cells != null && index >= 0 && index < _cells.Length ? _cells[index] : null;
+
         private void BindCell(int index, Prism prism, Vector3 position)
         {
             bool environmentMass = ComputeEnvironmentMass(prism);
