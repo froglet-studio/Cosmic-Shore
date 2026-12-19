@@ -914,6 +914,10 @@ namespace CosmicShore.Engine
         ///     original engine inlines plain classes BY VALUE, so aliasing within the
         ///     template's plain-object graph intentionally does not survive cloning; graphs
         ///     truncate to null past <see cref="MaxPlainObjectDepth"/>;
+        ///   • UnityEvent → the clone's own event, counted as one plain-object level. Its
+        ///     inspector-authored calls are references like any other: a target (or Object
+        ///     argument) inside the source tree → its clone counterpart, one outside → kept
+        ///     (see <see cref="CloneUnityEvent"/>);
         ///   • everything else (delegate fields on components, framework types,
         ///     multidimensional arrays) → reference copy — the port's existing
         ///     semantics for shapes the original engine never serialized.
@@ -936,6 +940,12 @@ namespace CosmicShore.Engine
 
                 case string:
                     return value;
+
+                // Before the plain-class rule: an event's wired calls are not fields to copy.
+                case Events.UnityEventBase unityEvent:
+                    if (depth >= MaxPlainObjectDepth)
+                        return null; // the same depth-10 truncation as any inlined class
+                    return CloneUnityEvent(unityEvent, map, depth + 1);
 
                 case Array array when array.Rank == 1:
                     return CloneArrayValue(array, map, depth);
@@ -1105,26 +1115,52 @@ namespace CosmicShore.Engine
         {
             object clone = CloneViaMemberwise(source);
             for (Type t = source.GetType(); t != null && t != typeof(object); t = t.BaseType)
+                RemapPlainFields(clone, t, map, depth);
+            return clone;
+        }
+
+        /// <summary>
+        /// The plain-object field rules of <see cref="ClonePlainObject"/> for the fields
+        /// <paramref name="declaringType"/> itself declares, on a memberwise copy.
+        /// </summary>
+        static void RemapPlainFields(object clone, Type declaringType, Dictionary<object, object> map, int depth)
+        {
+            foreach (var field in declaringType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
             {
-                foreach (var field in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                // The memberwise copy already value-copied it, unless it is a struct holding references.
+                if (field.FieldType.IsValueType && !StructMayHoldReferences(field.FieldType)) continue;
+
+                if (typeof(Delegate).IsAssignableFrom(field.FieldType))
                 {
-                    // The memberwise copy already value-copied it, unless it is a struct holding references.
-                    if (field.FieldType.IsValueType && !StructMayHoldReferences(field.FieldType)) continue;
-
-                    if (typeof(Delegate).IsAssignableFrom(field.FieldType))
-                    {
-                        field.SetValue(clone, null);
-                        continue;
-                    }
-
-                    object value = field.GetValue(clone);
-                    if (value is null) continue;
-
-                    object replacement = RemapValue(value, map, depth);
-                    if (field.FieldType.IsValueType || !ReferenceEquals(replacement, value))
-                        field.SetValue(clone, replacement);
+                    field.SetValue(clone, null);
+                    continue;
                 }
+
+                object value = field.GetValue(clone);
+                if (value is null) continue;
+
+                object replacement = RemapValue(value, map, depth);
+                if (field.FieldType.IsValueType || !ReferenceEquals(replacement, value))
+                    field.SetValue(clone, replacement);
             }
+        }
+
+        /// <summary>
+        /// The event a clone carries. The original engine serializes a UnityEvent inline, with each
+        /// inspector-authored call as DATA (m_Target, m_MethodName, m_Arguments), so Instantiate gives
+        /// every clone its own event and points the calls that target the cloned tree at the clone.
+        /// The event keeps its calls the same way and re-aims them through <paramref name="map"/>
+        /// (<see cref="Events.UnityEventBase.CloneForInstance"/>). Copying its wired listeners like
+        /// any other list of delegates left every clone calling the TEMPLATE: a pooled missile's
+        /// round-end call returned the prefab template to a pool it was never in, the game destroyed
+        /// it, and the next scene's pool cloned a destroyed object. Fields a subclass of the event
+        /// declares follow the plain-object rules.
+        /// </summary>
+        static object CloneUnityEvent(Events.UnityEventBase source, Dictionary<object, object> map, int depth)
+        {
+            var clone = source.CloneForInstance(map);
+            for (Type t = source.GetType(); t != null && t != typeof(Events.UnityEventBase); t = t.BaseType)
+                RemapPlainFields(clone, t, map, depth);
             return clone;
         }
     }
