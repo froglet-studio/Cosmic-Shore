@@ -90,6 +90,9 @@ SgSurface sg_surface() {
   float bend = 0.0, shadow = 0.0, core = 0.0, coreGlow = 0.0;
   vec3 glow = vec3(0.0), shadowColour = vec3(0.0), coreColour = _BHLiteCoreColour.rgb;
   int count = int(_BHLiteLook3.w);
+  // One quad owns each pixel where lenses overlap: the nearest quad whose hole reaches it (the others discard).
+  int owner = -1;
+  float ownerDepth = 1e9;
   for (int k = 0; k < 4; k++) {
     if (k >= count) break;
     vec4 hole = _BHLiteHole[k];
@@ -109,6 +112,8 @@ SgSurface sg_surface() {
     float sh = asin(min(0.999, size * rs / D));
     float vis = smoothstep(_BHLiteLook3.x, _BHLiteLook3.y, D / max(size * rs, 1e-4));
     float holeDepth = dot(toHole, forward);
+    float quadDepth = (D >= reachWorld && holeDepth > 2.0 * sg_ProjectionParams.y) ? holeDepth : 0.0;
+    if (quadDepth < ownerDepth) { ownerDepth = quadDepth; owner = k; }
     float behind = 1.0;
     if (holeDepth > 0.0) {
       behind = smoothstep(0.0, reachWorld / 3.0, eye - holeDepth);
@@ -143,6 +148,7 @@ SgSurface sg_surface() {
   a = max(a, max(shadow, core));
   a = max(a, clamp(dot(glow, vec3(0.3, 0.5, 0.2)) * 6.0, 0.0, 1.0));
   if (a - 0.004 < 0.0) discard;
+  if (_BHLiteSolo < 0.5 && owner != int(_BHLiteIndex)) discard;
   vec2 uv = bhMirroredScreen(bent);
   if (bend > 0.0 && bhEyeDepthAt(uv) < frontLimit) {
     uv = bhMirroredScreen(normalize(v + bent));
