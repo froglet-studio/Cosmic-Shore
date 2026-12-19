@@ -472,7 +472,7 @@ for field, value in LAP.items():
 
 # The load-bearing assumptions about the Thresher. A retune that breaks any of these breaks the mode.
 executor = g.read(EXECUTOR)
-for needle in ("prism.Steal(_status.PlayerName, _status.Domain);", "else prism.ActivateShield();",
+for needle in ("FrenzyVesselRules.StealOrDestroy(prism, _status.PlayerName, _status.Domain,", "else prism.ActivateShield();",
                "void MassModeTouch(Prism prism, bool ownDomain, Vector3 at)",
                # The two facts the hoops are cut to: the ball is swept before the chain cuts, and the chain cuts
                # every prism that is not its pilot's, with no Mass Mode exception.

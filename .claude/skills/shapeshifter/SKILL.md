@@ -99,7 +99,8 @@ Unity type**, or the proof is lost.
 8. **A colony root is heartless; every member carries its own heart** and drops it when it dies.
 9. **Free shapeshifters do not breed and do not starve** (`FeedsPerOffspring 0`, `starvationSeconds 0`): their cell
    grows no food. They grow by eating trail. If you put shapeshifters in a cell WITH flora, decide both again with
-   `/ecology`, and say so.
+   `/ecology`, and say so. Shifting Sea (`author_showcase_cell.py`, SHAPESHIFTERS.md s14) is that cell: there the
+   ecology (`ShapeshifterEcology`) splits, merges and breaks them to the food, and both stay off.
 10. **Networked on the fauna stream** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4, protocol 53). The host decides
     every drift, step down, step up and convert, and every closing of ranks, as alone; each decision is published
     (`ShapeshifterFormState` on channel 16, `KaijuTopologyState` on 17, which since protocol 55 also names the members that left alive, so a new colony behaviour that removes a member must add its id to `_left` or a guest shows a death) and a puppet applies it through the SAME

@@ -77,6 +77,9 @@ namespace CosmicShore.Player
         /// <summary>--position X,Y: the window's top-left on the desktop (null = the platform's choice).</summary>
         public static (int x, int y)? StartPosition;
 
+        /// <summary>--borderless: a window with no frame or title bar (a scene laid over a Froglet Atlas circle).</summary>
+        public static bool StartBorderless;
+
         public void Run()
         {
             var options = WindowOptions.Default with
@@ -91,6 +94,7 @@ namespace CosmicShore.Player
             if (StartFullscreen) options = options with { WindowState = WindowState.Fullscreen };
             if (StartHidden) options = options with { IsVisible = false };
             if (StartPosition is { } pos) options = options with { Position = new Vector2D<int>(pos.x, pos.y) };
+            if (StartBorderless) options = options with { WindowBorder = WindowBorder.Hidden };
             // COSMIC_SHORE_GLES=1 runs the desktop player on an OpenGL ES 3.0 context — the exact
             // render path a phone takes, so the mobile build can be checked without one.
             if (Environment.GetEnvironmentVariable("COSMIC_SHORE_GLES") == "1")
@@ -152,11 +156,12 @@ namespace CosmicShore.Player
             _sceneRenderer = new SceneRenderer(_gl, _textures);
             if (CheckShaders)
             {
-                Environment.ExitCode = ShaderCheck.Run((g, es) => GraphProgramCache.TryLink(_gl, g, es), (d, es) => UguiRenderer.TryLinkCustom(_gl, d, es));
+                Environment.ExitCode = ShaderCheck.Run((g, es) => GraphProgramCache.TryLink(_gl, g, es), (d, es) => UguiRenderer.TryLinkCustom(_gl, d, es),
+                    new (string, Func<bool, string>)[] { ("ugui default", es => UguiRenderer.TryLinkDefault(_gl, es)), ("static sky panorama", es => SkyboxPass.TryLinkPanorama(_gl, es)) });
                 _window.Close();
                 return;
             }
-            _skybox = new SkyboxPass(_gl);
+            _skybox = new SkyboxPass(_gl, _textures);
             _environment = new EnvironmentLighting(_gl);
             _sceneRenderer.EnvironmentLight = _environment;
             _post = new PostPass(_gl);
@@ -481,6 +486,9 @@ namespace CosmicShore.Player
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
             fixed (byte* p = pixels)
                 _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, p);
+            // A .rgba path is a live-view frame (Amoebius's FOCUS page): the raw read-back, bottom row first,
+            // with no PNG encode, so the game can be watched several times a second at little cost.
+            if (path.EndsWith(".rgba", StringComparison.OrdinalIgnoreCase)) { System.IO.File.WriteAllBytes(path, pixels); return; }
             CosmicShore.Client.MiniPng.Write(path, pixels, w, h, flipY: true);
         }
     }

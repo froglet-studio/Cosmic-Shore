@@ -37,7 +37,19 @@ for a in "$@"; do
   esac
 done
 
-csc_ok() { python3 "$HERE/unity_refcompile/dotnet_from_nuget.py" --check --root "$1" >/dev/null 2>&1; }
+# A root is a compiler root when unity_refcompile can compile with it: the layout dotnet_from_nuget.py builds, or a
+# real .NET SDK (8.0 or newer) found the way unity_refcompile/build.py finds one (sdk/*/Roslyn/bincore/csc.dll, a
+# runtime, a reference pack) whose csc runs. Without the second form a machine with an installed SDK was called
+# rootless, the rebuild over a non-empty root was refused, and the compile and every harness read COULD NOT RUN.
+csc_ok() {
+  python3 "$HERE/unity_refcompile/dotnet_from_nuget.py" --check --root "$1" >/dev/null 2>&1 && return 0
+  [ -x "$1/dotnet" ] || return 1
+  local csc; csc="$(ls "$1"/sdk/*/Roslyn/bincore/csc.dll 2>/dev/null | sort -V | tail -1)"
+  [ -n "$csc" ] || return 1
+  ls -d "$1"/shared/Microsoft.NETCore.App/*/ >/dev/null 2>&1 || return 1
+  ls -d "$1"/packs/Microsoft.NETCore.App.Ref/*/ref/net*.0 >/dev/null 2>&1 || return 1
+  "$1/dotnet" "$csc" -help 2>/dev/null | head -1 | grep -q "C# Compiler"
+}
 sdk_ok() { [ -x "$1/dotnet" ] && "$1/dotnet" --list-sdks 2>/dev/null | grep -q "^${2:-10}\\."; }
 install_sdk() {   # $1 = channel, $2 = root
   local S; S="$(mktemp)"
@@ -52,6 +64,9 @@ if [ "${SELF:-0}" = 1 ]; then
   mkdir -p "$T/empty" "$T/hostonly"
   printf '#!/bin/sh\nexit 0\n' > "$T/hostonly/dotnet"; chmod +x "$T/hostonly/dotnet"
   csc_ok "$T/empty" && { echo "ensure_dotnet self-test: FAIL, an empty folder passed as a compiler root"; exit 1; }
+  mkdir -p "$T/hostonly/sdk/8.0.0/Roslyn/bincore" "$T/hostonly/shared/Microsoft.NETCore.App/8.0.0" "$T/hostonly/packs/Microsoft.NETCore.App.Ref/8.0.0/ref/net8.0"
+  : > "$T/hostonly/sdk/8.0.0/Roslyn/bincore/csc.dll"
+  csc_ok "$T/hostonly" && { echo "ensure_dotnet self-test: FAIL, an SDK-shaped root whose csc does not run passed as a compiler root"; exit 1; }
   sdk_ok "$T/empty" && { echo "ensure_dotnet self-test: FAIL, an empty folder passed as an SDK"; exit 1; }
   sdk_ok "$T/hostonly" && { echo "ensure_dotnet self-test: FAIL, a host that lists no 10.x SDK passed as an SDK"; exit 1; }
   DOTNET_ROOT="$T/empty" DOTNET10_ROOT="$T/empty" bash "$0" --check >/dev/null 2>&1 \

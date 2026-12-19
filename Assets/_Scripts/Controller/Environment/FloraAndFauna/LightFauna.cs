@@ -1265,7 +1265,19 @@ namespace CosmicShore.Gameplay
             // A species may swim its own way between flock ticks (SwimThisFrame: the shapeshifters' school by size). The
             // tick's velocity stays its intent; the rider, the leash and the wither keep the motion as it was.
             Vector3 swim = currentVelocity;
-            if (!_withering && data && !IsPossessed && Leash == null &&
+            // A murmuration species (MurmurationDataSO: Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) flies
+            // its flock's rule instead; feeding, a rider, a leash and the wither keep the motion as it was, and a hungry
+            // member leaves the flock to forage on the tick's steering, then rejoins fed.
+            if (data is MurmurationDataSO flockData && !_withering && !IsPossessed && Leash == null && !IsFeedingEngaged &&
+                FlockStomachShare > flockData.ForageBelow &&
+                MurmurationFlock.TrySwim(this, flockData, cell ? cell.transform.position : Vector3.zero, currentVelocity,
+                                         Time.deltaTime, out swim))
+            {
+                currentVelocity = swim;
+                if (swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var flockHeading, this))
+                    desiredRotation = flockHeading;
+            }
+            else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
                 !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
                 desiredRotation = heading;
@@ -1299,6 +1311,12 @@ namespace CosmicShore.Gameplay
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
         }
+
+        /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
+        /// than its flock's <see cref="MurmurationDataSO.ForageBelow"/> leaves the flock to forage.</summary>
+        float FlockStomachShare => starvationSeconds > 0f
+            ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
+            : 1f;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,

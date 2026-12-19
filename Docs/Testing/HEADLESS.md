@@ -9,6 +9,19 @@ on branch `claude/headless-bug-hunt`, which is `claude/gracious-johnson-apjdmy` 
 `Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` §0.1) plus the tools described here. Its merge base with `bleeding-edge` is
 `8e1c680a9a`. A number without a date is from that day.
 
+> **On the integration branch `claude/gracious-johnson-apjdmy` (2026-12-19, Yash: "merge tools only").** The tools and
+> this file were brought over from `claude/headless-bug-hunt`; two parts were left on that branch until Shombith says
+> yes, because they are his: the Amoebius repair under `Port/` (§4.4) and `.github/workflows/headless-check.yml`
+> (§4.5, which would run on every pull request to `bleeding-edge` the moment it is in one). **Without the `Port/`
+> repair the game does not compile on Amoebius, so the `editmode` and `engine` layers report `COULD NOT RUN` here**;
+> the gates, the reference compile, the self-tests and the harnesses run. Every number in this file was measured on
+> `claude/headless-bug-hunt`, which has both parts.
+> Two changes made here and not yet on that branch: `ensure_dotnet.sh` accepts an installed .NET SDK (8.0 or newer) as
+> the compiler root, the way `unity_refcompile/build.py` finds one (before, a machine with a real SDK was called
+> rootless and the compile and every harness read `COULD NOT RUN`); and `ecology_sync_harness` is recorded (10.6 s),
+> so the fast tier runs it. Fast tier measured here on 2026-12-19 at `b8d3346bf4` plus these files: 446 s; gates 176
+> ok, 4 failed, 0 introduced by the branch; reference compile green; 35 harnesses green before that record.
+
 ## 1. The one command
 
 ```bash

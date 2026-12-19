@@ -1,5 +1,8 @@
 # Rhino Ramp Boost + Speed-Tunnel Quasi Dolly Zoom
 
+> **2026-12-14: a rework is enacted (rw-rhino-ubcxqh, design pass in `RHINO_REWORK.md`, NOT BUILT).** Until it lands
+> this doc still describes the shipped Rhino.
+
 > **2026-11-19: the Rhino is a freight train, and it oversteers** (Garrett: "change the time ability so it builds up
 > velocity and looses it with a lot more inertia. this will introduce a new type of drift: over steering as the rhino
 > turns a little sharper than it changes direction. set the top speed very high, but the acceleration low"). The Time

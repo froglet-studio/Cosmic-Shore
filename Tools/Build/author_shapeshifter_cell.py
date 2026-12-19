@@ -56,6 +56,7 @@ TESTS = "Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs"
 SO_DIR = "Assets/_SO_Assets/Shapeshifters"
 LIBRARY = SO_DIR + "/ShapeshifterLibrary.bytes"
 RECIPES = SO_DIR + "/ShapeshifterRecipes.bytes"
+MURMURATION_FIELDS = SO_DIR + "/ShapeshifterMurmurationFields.bytes"   # fauna_kit/shapeshifter/murmuration/bake_fields.py
 # the hearts of the largest (Garrett, 2026-12-13): a Giant's is an omni crystal, a Kaiju's a little cell round one
 OMNI_CRYSTAL = "{fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}"     # Crystal.prefab's Crystal
 SEED_MEMBRANE = "{fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}"    # MembraneBase.prefab
@@ -317,7 +318,7 @@ def free_prefab():
         ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
         # Garrett, 2026-12-13, items 5 and 12: a swarm merges into a colony whose recipe it holds, so the cell's free
         # shapeshifters are born in all four domains (the colonies are many-domain); see SHAPESHIFTERS.md
-        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"),
+        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"), ("leastBigSwarm", "6"),
         ("spindleAuthoredEroded", "1")], keep_data=True)
     return with_fixer(t)
 
@@ -425,6 +426,7 @@ MonoBehaviour:
   attackStrikers: 6
   insideShare: 0.8
   kaijuLingerSeconds: 20
+  growSeconds: 10
   leaveRadiusRate: 150
   leftAtMembranes: 5
   absorbSeconds: 4
@@ -449,6 +451,17 @@ def species_rows(forms):
     return rows
 
 
+RAGDOLL_STIFFNESS = 0.5    # the vertex-turns lab page's chain, the one Garrett picked
+BENDS_A_FRAME = 10         # chain steps a frame, all shapeshifters together (about 0.2 ms each)
+BEND_REACH = 700           # farther from the camera than this a body turns rigidly
+# Garrett, 2026-12-17: a swarm "swims as a mimic of a bigger form ... then combines into it" (ShapeshifterMimic)
+MIMIC_STEPS_A_SECOND = 20  # murmuration steps a second (its speeds and its 240-step swim cycle are in steps)
+MIMIC_SECONDS = 16         # how long a swarm holds the colony's shape before it becomes it (the lab: shape in 120-240 steps)
+# Garrett, 2026-12-17: "the ecology test was great" (ShapeshifterEcology; only in a cell that grows flora)
+ECOLOGY_TARGET = 0.5       # flora stock held, a share of the cell's Frenzy volume (the lab's target)
+ECOLOGY_STEPS_A_SECOND = 20  # the lab's controller steps a game second (its time constants were learned in steps)
+
+
 def shapes_asset(forms):
     ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
     rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
@@ -457,6 +470,11 @@ def shapes_asset(forms):
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
+        # Garrett, 2026-12-17: "the ragdoll chain is perfect for the shapeshifters" (ShapeshifterRagdoll)
+        f"  ragdollTurns: 1\n  ragdollStiffness: {RAGDOLL_STIFFNESS}\n  bendsAFrame: {BENDS_A_FRAME}\n  bendReach: {BEND_REACH}\n"
+        f"  murmurationFields: {{fileID: 4900000, guid: {meta_guid(MURMURATION_FIELDS)}, type: 3}}\n"
+        f"  mimicMurmuration: 1\n  mimicStepsPerSecond: {MIMIC_STEPS_A_SECOND}\n  mimicSeconds: {MIMIC_SECONDS}\n"
+        f"  ecology: 1\n  ecologyTarget: {ECOLOGY_TARGET}\n  ecologyStepsPerSecond: {ECOLOGY_STEPS_A_SECOND}\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
         f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
@@ -699,6 +717,7 @@ def verify(out, forms, colonies, st):
             problems.append(f"guid {g} is given to {len(ps)} files: {', '.join(ps)}")
     owners.setdefault(meta_guid(LIBRARY), [LIBRARY + ".meta"])   # the library is unity_export.py's, written beside these
     owners.setdefault(meta_guid(RECIPES), [RECIPES + ".meta"])   # and so is the recipe table
+    owners.setdefault(meta_guid(MURMURATION_FIELDS), [MURMURATION_FIELDS + ".meta"])   # and the murmuration bank
     known = set(owners)
     # every .meta the repository tracks (the index, so a sparse checkout sees them all), read once
     tracked = {}

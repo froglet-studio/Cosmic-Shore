@@ -211,9 +211,6 @@ namespace CosmicShore.Gameplay
         /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
         /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
         public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
-        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
-        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
-        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         /// <summary>The turn the swing plans now, degrees (the chase camera pulls back by it, <see cref="StoatChaseCamera"/>): the
         /// pulling hole's angle for this pass, the left stick's correction included. 0 with no swing, and while two holes pull
         /// against each other (the pair flies straight).</summary>
@@ -228,6 +225,9 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
+        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
+        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         public float StraightPassBonus
         {
             get
@@ -797,7 +797,7 @@ namespace CosmicShore.Gameplay
             float scale = StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,
                 config.StoneScaleMin, config.StoneScaleMax);
             if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;
-            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));
+            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));
             if (!stone) return;
             if (config.StoneLifetime > 0f) _timedStones.Add(new TimedStone { Prism = stone, DieAt = Time.time + config.StoneLifetime });
             CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] stone laid x{scale:F1} after {fading.Swallowed} prisms");

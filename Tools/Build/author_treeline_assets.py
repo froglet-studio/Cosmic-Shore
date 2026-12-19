@@ -524,7 +524,7 @@ for field in ("pilotScoreText", "pilotBooksLine", "teamBooksLine", "victoryHeade
         errors.append(f"TreelineScoringRuleSO has no authored field '{field}'")
 
 # The load-bearing assumptions about the Squirrel and the books. A change that breaks one breaks the mode.
-if "PrismEffectHelper.Steal(prismImpactee, status, superSteal);" not in g.read(STEAL_CS):
+if "PrismEffectHelper.Steal(prismImpactee, status, superSteal)" not in g.read(STEAL_CS):   # (destroys instead in a Frenzy cell)
     errors.append("SkimmerStealPrismEffectSO no longer steals on a skim - Treeline's Space verb is that steal")
 stats_cs = g.read("Assets/_Scripts/Controller/Managers/StatsManager.cs")
 for needle in ("ledger.AddCreated(thief.Name, volume);",

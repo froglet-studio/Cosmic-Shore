@@ -52,6 +52,62 @@ namespace CosmicShore.Tests
             Assert.AreEqual(0f, parked, Tol, "a parked rider carves nothing");
         }
 
+        // ---- roll toward square to the line (1D rail, 3D guide) ----
+
+        /// <summary>The hull's up after a roll of <paramref name="radians"/> about its forward.</summary>
+        static Vector3 Rolled(Vector3 forward, Vector3 up, float radians) =>
+            Quaternion.AngleAxis(radians * Mathf.Rad2Deg, forward) * up;
+
+        [Test]
+        public void RollToClear_LookingAlongTheLine_OrAlreadySquare_DoesNotRoll()
+        {
+            int side = 1;
+            Assert.AreEqual(0f, PrismscapeRideMath.RollToClearRadians(Vector3.forward, Vector3.up, Vector3.forward, 6f, 20f, 0.1f, ref side), Tol,
+                            "along the rail every roll is square");
+            Assert.AreEqual(0f, PrismscapeRideMath.RollToClearRadians(Heading(30f), Vector3.up, Vector3.forward, 6f, 20f, 0.1f, ref side), Tol,
+                            "yawed across the rail, up is still square to it");
+        }
+
+        [Test]
+        public void RollToClear_TakesTheNearerSquareRoll_AndEndsSquare()
+        {
+            Vector3 f = Heading(40f);
+            Vector3 up = Rolled(f, Vector3.up, 10f * Mathf.Deg2Rad);   // 10 degrees off square
+            int side = 1;
+            float roll = PrismscapeRideMath.RollToClearRadians(f, up, Vector3.forward, 1e4f, 20f, 1f, ref side);
+            Assert.AreEqual(-10f, roll * Mathf.Rad2Deg, 0.05f, "the near way back, not the far way round");
+            Assert.AreEqual(0f, Vector3.Dot(Rolled(f, up, roll), Vector3.forward), 1e-3f);
+
+            int otherSide = -1;
+            float same = PrismscapeRideMath.RollToClearRadians(f, up, Vector3.forward, 1e4f, 20f, 1f, ref otherSide);
+            Assert.AreEqual(roll, same, 1e-4f, "the remembered side only breaks a tie");
+        }
+
+        [Test]
+        public void RollToClear_PitchedStraightOff_RollsTheWayItLastWent_SoHoldingThePitchWalksRoundTheRail()
+        {
+            Vector3 f = Quaternion.AngleAxis(-25f, Vector3.right) * Vector3.forward;   // nose up off the rail
+            Vector3 up = Quaternion.AngleAxis(-25f, Vector3.right) * Vector3.up;
+            int right = 1, left = -1;
+            float a = PrismscapeRideMath.RollToClearRadians(f, up, Vector3.forward, 1e4f, 20f, 1f, ref right);
+            float b = PrismscapeRideMath.RollToClearRadians(f, up, Vector3.forward, 1e4f, 20f, 1f, ref left);
+            Assert.Greater(a, 0f);
+            Assert.Less(b, 0f);
+            Assert.AreEqual(90f, Mathf.Abs(a) * Mathf.Rad2Deg, 0.5f, "a quarter turn: up ends square to the rail");
+            Assert.AreEqual(0f, Vector3.Dot(Rolled(f, up, a), Vector3.forward), 1e-3f);
+            Assert.AreEqual(1, right, "the side is kept");
+        }
+
+        [Test]
+        public void RollToClear_ScalesWithHowFarTheNoseIsOffTheLine()
+        {
+            Vector3 near = Heading(5f), far = Heading(30f);
+            int s1 = 1, s2 = 1;
+            float small = PrismscapeRideMath.RollToClearRadians(near, Rolled(near, Vector3.up, 0.3f), Vector3.forward, 6f, 20f, 0.02f, ref s1);
+            float big = PrismscapeRideMath.RollToClearRadians(far, Rolled(far, Vector3.up, 0.3f), Vector3.forward, 6f, 20f, 0.02f, ref s2);
+            Assert.Less(Mathf.Abs(small), Mathf.Abs(big), "a nose barely off the rail is rolled gently");
+        }
+
         // ---- rail corners ----
 
         [Test]

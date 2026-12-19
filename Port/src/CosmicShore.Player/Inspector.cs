@@ -418,6 +418,22 @@ namespace CosmicShore.Player
                 }
                 return;
             }
+            if (arg == "autopilot")
+            {
+                // The local pilot's own vessel flies itself, through the game's own ToggleAIPilot (an AI seat's
+                // pilot), so a scripted run films that vessel using its abilities with nobody at the controls
+                // (Port/tools/amoebius_scenes.py render --clip: the clips the Froglet Atlas plays in each circle).
+                int n = 0;
+                foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+                {
+                    var player = v.VesselStatus?.Player;
+                    if (player == null || !player.IsLocalPilot) continue;
+                    v.ToggleAIPilot(true);
+                    n++;
+                }
+                Console.WriteLine($"[arcade] autopilot on {n} local vessel(s)");
+                return;
+            }
             if (arg == "ready")
             {
                 // The in-game HUD's Ready button (MiniGameHUD wires it to OnReadyClicked).

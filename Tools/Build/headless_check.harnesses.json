@@ -1,5 +1,8 @@
 {
  "_": "Written by `headless_check.py --full --record`. seconds: the last measured run. known_red: failing on bleeding-edge for a reason that is not the branch under test; add it by hand WITH reason and since, and remove it when the harness is repaired (a known-red harness that passes fails the run).",
+ "ecology_sync_harness": {
+  "seconds": 10.6
+ },
  "harnesses": {
   "breach_harness": {
    "seconds": 2.1,
