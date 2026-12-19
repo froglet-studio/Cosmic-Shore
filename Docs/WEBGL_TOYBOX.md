@@ -356,7 +356,7 @@ batch build `-development -developmentCompression brotli` into one output folder
 | Update | `2807d463a7` to `bleeding-edge` `c4ff652794` plus this branch: 84 changed asset files and new C# | 50.3 min | 46 min 50 s | 41 min 40 s | 92 s |
 | No change | nothing (one editor script, which is not in the player) | 6.4 min | 2 min 40 s | 11 s | 92 s |
 | One asset | `BlackHoleConfig.asset` `spin` 0.9 to 0.91 | 3.1 min | 2 min 08 s | 10 s | 85 s |
-| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | 8.9 min | 7 min 03 s | 4 min 09 s | 89 s |
+| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | 8.9 min (10.3 on a second run) | 7 min 03 s (7 min 26 s) | 4 min 09 s (4 min 06 s) | 89 s |
 
 The whole run also holds editor start-up and the asset refresh (30 s to 2 min; a C# change adds a 1 min script
 compile), and the compression (8 s at quality 5; the no-change run used quality 9, 76 s; the update run stopped at
@@ -380,6 +380,22 @@ recorded `Debug`) ran Bee's same build graph (`Player141caf0a`): the table still
 6000.3's Web pipeline takes its C++ optimisation from somewhere else, so that setting is no lever here, and the
 experimental flag was taken back out.
 
+**IL2CPP Code Generation "Faster (smaller) builds" does work (`-il2cppOptimizeSize`, tried 2026-12-20).** It sets
+`Il2CppCodeGeneration.OptimizeSize` for a development build and puts the project's value back after it. Shared
+generic code shrinks the generic method table from 92 MB to **2.4 MB**:
+
+| Run (same checkout, `-il2cppOptimizeSize`) | Whole run | Build | Code step | C++ files compiled | Uncompressed | `Build/` compressed |
+|---|---|---|---|---|---|---|
+| Switch (every C++ file recompiled) | 13.2 min | 11 min 11 s | 6 min 32 s (all files done at 5.6 min, link 0.9 min) | 728, all of them (the update run compiled 1,464) | 432 MB (597) | 247 MB (267): `.wasm.br` 30.3 MB (49.7) |
+| One C# line (as above) | 6.3 min (8.9 without) | 4 min 26 s (7 min 03 s) | 100 s (4 min 09 s) | | 432 MB | 247 MB |
+
+So with it, even a change that recompiles every C++ file costs about 13 minutes, against about 50. Checked: the
+one-line build, served on localhost, loads to the main menu with no exception beyond the FMOD music event already
+listed in §6.1. Not checked: how much slower the game runs with shared generics (a development build's frame rate is
+no valid number anyway), and every screen past the main menu. After such a build the
+checkout's `ProjectSettings.asset` shows `il2cppCodeGeneration: WebGL: 0` where it had `{}`: the same value (Faster
+runtime) written out explicitly when it is put back. Discard that line; do not commit it.
+
 **Brotli quality** (both files compressed at once, measured on the update run's output: `.wasm` 287 MB, `.data`
 274 MB):
 
@@ -387,10 +403,10 @@ experimental flag was taken back out.
 |---|---|---|---|
 | 5 (the default) | 8 s | 49.1 MB | 217.7 MB |
 | 9 | 90 s | 47.4 MB | 211.9 MB |
-| 11 (what release builds use) | 15.5 min | 38.5 MB | 204.2 MB |
+| 11 | 15.5 min | 38.5 MB | 204.2 MB |
 
 So a compressed development build is about **300 MB to download** (`Build/` 267 MB plus the 36 MB `SFX.bank`, which
-no build compresses), against 596 MB before. That is still more than twice the ~114 MiB release load recorded in
+no build compresses; about 280 MB with `-il2cppOptimizeSize`), against 596 MB before. That is still more than twice the ~114 MiB release load recorded in
 `Docs/LAUNCH/READINESS.md`. The `.wasm` gap is the development build (symbol names, `BuildTimes` optimisation). The
 `.data` gap is content. Textures are 348 MB of the build's 597 MB, already GPU-compressed, so brotli barely touches
 them. Shrinking that means Web texture size overrides, which changes how the game looks and needs a person's yes.
@@ -413,12 +429,10 @@ Nothing was uploaded. To let someone test from their own laptop through the webs
 
 ## 7. Follow-ups
 
-- **A C# change that touches generics costs about 40 minutes (§6.2).** All of it is one file: IL2CPP's 92 MB
-  generic method table, compiled at `-O3` on one core. IL2CPP Compiler Configuration Debug was tried and does
-  nothing on Web. Next to try, development builds only, measured before it is kept: IL2CPP Code Generation "Faster
-  (smaller) builds" (`Il2CppCodeGeneration.OptimizeSize`, set for the build and put back after it), which shares
-  generic code and so shrinks that table. It also changes the code the game runs, so a build made with it is for
-  testing mechanics, not for frame-rate numbers.
+- **Make `-il2cppOptimizeSize` the default for development Toybox builds?** It cut a full C++ recompile from about
+  41 minutes to 6.5 (§6.2), and the compressed load by 20 MB. It changes the code the game runs (shared generics), so
+  a build made with it is for testing mechanics, not for frame-rate numbers. Whether release builds should use it is
+  a separate question for the pipeline's owners: it would need a frame-rate comparison on a release build.
 - **`promote` should refuse a development build.** Read `configuration=` from the staged build's
   `build_manifest.txt`. That gate is Shombith's, since it guards `/play`.
 - ~~Release guards trust the Development checkbox~~ — fixed: all three guards ask `ReleaseBuildKind`, which reads only

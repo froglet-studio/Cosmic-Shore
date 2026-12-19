@@ -53,7 +53,9 @@ namespace CosmicShore.Editor
     /// IL2CPP Code Generation "Faster (smaller) builds" instead of the project's (Faster runtime), and puts the
     /// setting back after the build only when it changed it. It shares generic code, which shrinks the generic
     /// method table that costs a generics-touching C# rebuild about 38 minutes (<c>Docs/WEBGL_TOYBOX.md</c>
-    /// §6.2). The game runs different code in such a build, so its frame rate does not count.</para>
+    /// §6.2): a full C++ recompile went from about 41 minutes to 6.5. The game runs different code in such a build,
+    /// so its frame rate does not count. Putting the setting back writes it out explicitly, so the checkout's
+    /// <c>ProjectSettings.asset</c> then shows <c>il2cppCodeGeneration: WebGL: 0</c> (the same value): discard it.</para>
     ///
     /// <para><b>Unity Build Automation</b> builds with its own pipeline, so it does not call
     /// <see cref="Build"/>: its WebGL target names <see cref="PreExport"/> as the Pre-Export Method,
