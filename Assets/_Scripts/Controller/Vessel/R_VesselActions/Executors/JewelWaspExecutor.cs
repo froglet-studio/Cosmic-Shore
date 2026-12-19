@@ -1037,7 +1037,7 @@ namespace CosmicShore.Gameplay
             FaunaConfigurationSO cfg = null;
             for (int i = 0; i < pool.Count && !cfg; i++)
                 if (pool[i] && pool[i].FaunaPrefab && pick-- == 0) cfg = pool[i];
-            if (!cfg || (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority)) return false;
+            if (!cfg || FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority, cell.IsSatellite, FaunaPopulationSync.Streams(cell))) return false;
             if (cell.HasFaunaPen) at = cell.ClampToFaunaContainment(at, at);
             var creature = CellLifeSpawnerBase.SpawnFaunaWithDomain(cell, cfg.FaunaPrefab, at, cell.ControllingDomain, at, cfg);
             if (!creature) return false;

@@ -194,8 +194,9 @@ namespace CosmicShore.Gameplay
 
             // A random attitude per plant. The surface is one fixed shape, so without this
             // a stand of them reads as a row of stamped copies; with it every plant shows a
-            // different face of the same object and the species still has ONE form.
-            transform.rotation = Random.rotationUniform;
+            // different face of the same object and the species still has ONE form. A replicated copy
+            // stands in the face its server drew (Docs/ECOSYSTEM_NETWORK_SYNC.md §4).
+            transform.rotation = TryGetPlantRotationOverride(out var face) ? face : Random.rotationUniform;
         }
 
         public override void Grow()

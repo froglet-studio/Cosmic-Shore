@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-13-a-guest-s-client-gate-now-asks-whether-t-ae2a8e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T00:33:41+00:00",
+  "area": "vessel executors that hatch fauna (Angler, Jewel Wasp, Jacks, the crystal fauna effect)",
+  "summary": "A guest's client gate now asks whether the cell streams the species (FaunaNetworkSync.ComputeClientSkipsSeeding with FaunaPopulationSync.Streams), so a guest in a cell with no stream (a tool scene, a satellite) still hatches; the Angler's flora seeds ask FloraNetworkSync.CanReplicate. Named by S2's hand-off.",
+  "why": "Every LightFauna/Boid species is networked since S2; the old gate refused them on a guest even where nothing would replicate them",
+  "branch": "claude/ecosync-s5-virtual-fauna",
+  "commit": "7f7d2f793",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Crystal Effects/VesselSpawnFaunaByCrystalEffectSO.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/AnglerCommandExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/JacksExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/JewelWaspExecutor.cs"
+  ]
+}

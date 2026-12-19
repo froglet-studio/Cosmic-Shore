@@ -37,9 +37,10 @@ namespace CosmicShore.Gameplay
     ///             outside-in around its heart and the heart is released last (Docs/ECOSYSTEM.md §26).
     ///   HEART   - one elemental crystal, seated behind the head's front, sized by the config (§40).
     ///
-    /// Not networked (no FaunaNetworkSync) and not under ecology LOD - see the doc's limitations.
+    /// Networked on the cell's fauna stream (S5, NcaCreatureFauna.Replication.cs): the pose, and the host's open wounds on
+    /// extra-state channel 18. Not under ecology LOD - see the doc's limitations.
     /// </summary>
-    public class NcaCreatureFauna : Fauna, IVirtualPrismOwner, IVirtualPrismBudget
+    public partial class NcaCreatureFauna : Fauna, IVirtualPrismOwner, IVirtualPrismBudget
     {
         /// <summary>A rider cannot steer this body (the Jewel Wasp, <see cref="IFaunaPossession"/>): no possession yet.</summary>
         protected override bool CanBePossessed => false;
@@ -240,6 +241,7 @@ namespace CosmicShore.Gameplay
             if (_ticker.Busy) return;
             if (_ticker.Collect()) OnStepPublished();
             ApplyPending();
+            ReplicationTick();   // the host publishes its wounds; a puppet takes them (NcaCreatureFauna.Replication.cs)
 
             if (Time.time < _nextStepAt) return;
             bool bolting = Time.time < _boltUntil;
@@ -262,6 +264,7 @@ namespace CosmicShore.Gameplay
 
         void ApplyPending()
         {
+            ApplyHostScars();   // a puppet: the host's wounds (and, joining late, its age) - only between steps
             if (_bites.Count > 0)
             {
                 float vv = VoxelVolume;
@@ -606,6 +609,7 @@ namespace CosmicShore.Gameplay
             _hitSlot = -1;
             ResumeEntry(slot);
             Bite(SegmentBody(slot), config.BiteRadiusVoxels, killerName);
+            ReportBite(slot, killerName);   // a puppet: the host takes the same bite (the wound reads here at once)
         }
 
         void UpkeepHitPrism()
