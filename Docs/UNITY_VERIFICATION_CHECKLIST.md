@@ -31924,6 +31924,51 @@ the faces under it. Verified outside Unity only: `unity_refcompile` clean for ev
 - [ ] `pathLight` off on the Urchin: nothing lights and the rides are unchanged.
 - [ ] Profiler: `GunVesselTransformer.PathLight` on a rail, on a full gyroid half-pipe and in a grown quasicrystal (ms a frame); GPU frame time with the light on and off on a phone.
 
+## 🔴 Stoat black hole: the lens lite look and the camera warp (2026-12-13, branch `claude/stoat-hole-lensing`, Docs/BLACK_HOLE.md §5.5) — COMPILED WITH UNITY'S ROSLYN OUTSIDE THE EDITOR, SHADER COMPILED WITH DXC (D3D11) AGAINST THE REAL URP LIBRARY, NOT OPENED IN UNITY
+
+What changed: `BlackHoleConfig.look` is now `LensLite` (2). Horizon holes draw with `BlackHoleLensLite.shader` (a black
+shadow, a thin photon ring, the scene behind bent into an Einstein ring); flying through a hole's reach bends the whole
+view. The fixed golden ring and halo of the Mobile glow no longer draw for horizon holes (smooth wells keep them).
+
+Run the EditMode tests first: `BlackHoleLensLiteTests` (6) and `BlackHoleGlowTests` (the config test now accepts
+LensLite). The shader test compiles the real shader; the others ran outside Unity on dotnet 8 (the maths ones) or need
+the AssetDatabase (the config, material and shader ones: not run).
+
+Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place holes with the right trigger:
+1. **The look at the swing's reach (~100 u):** a pure black disc with a thin warm ring hugging it, and the prisms and sky
+   around the hole visibly pulled toward it (a prism straight behind the hole smears into an arc / ring). No golden halo.
+   No magenta, no grey or black square round the hole (a black square = the camera's opaque copy is missing: report it).
+2. **Right way up:** a prism ABOVE the hole must be bent DOWN toward it, one to the LEFT bent RIGHT. If the image inside the
+   lens is upside down or bends away from the hole, `DirectionToScreen`'s y convention is wrong on this API (it uses URP's
+   ComputeScreenPos convention, `_ProjectionParams.x`).
+3. **No seam:** the lens's outer edge must be invisible (the bend fades out to the reach; a bend under a pixel blends back
+   to the crisp scene). A visible circle or square edge is a fault.
+4. **Foreground stays sharp:** your own vessel and prisms between the camera and the hole are drawn over the lens, unbent.
+   Stated limit: a ray bent onto your vessel shows a smear of the vessel near the ring (the copy cannot see behind it).
+5. **The camera warp:** fly straight through a hole (the straight slingshot) and close past one. The view should swirl
+   and stretch toward the hole as you pass, strongest at closest approach, and the black shadow must fade out before it
+   fills the screen (never a black frame). Pass between twin holes: both bend, no flicker where their lenses overlap.
+6. **Frame time, before and after** (the reason this is red): with the editor NOT in another session's Play, measure
+   the Slingshot game at I4 with two holes on screen, `look` 0 (Mobile) vs 2 (LensLite), with the FrameTimingManager
+   recipe (`windows-verify-tools` memory: toggle, read `GetLatestTimings` ~2 s after, repeat the pairs) or the Profiler's
+   GPU module, and once while flying through a hole (the full-screen moment). Record both numbers here. Expected: one
+   half-resolution opaque copy per camera while a hole is on screen, plus the lens's own pixels (~200 ALU per lensed
+   pixel for one hole). If LensLite is measurably slower, the owner decides (performance never changes the design).
+
+7. **Black, a faint ring (2026-12-19):** the hole paints only a faint thin ring (`liteRingGlow` 0.2), enough to find it
+   in empty space, never a disk or halo. With the game's
+   distant galaxy behind the hole, the galaxy must smear into arcs or a ring round the shadow. If the galaxy does not
+   bend, it is not in the camera's opaque copy (a transparent sky layer): report it.
+8. **Prisms stretch, then thin away:** a prism near a hole is drawn stretched toward it and shrinks to nothing just
+   outside the shadow. No needle or spike may sit on the shadow. `PrismGravityWarp.hlsl` compiled with DXC in a stub
+   only; `verify_prism_gravity_warp.py` did not run here (no C++ compiler on this machine): run it.
+9. **In front is never bent (the depth texture):** a prism or your own vessel in front of the hole is drawn as it
+   is, with no warped copy of it anywhere in the lens, and no straight line across prisms near the hole. Thin dark or
+   unbent patches in the bent picture shaped like a front prism are the stated limit: say how visible they are.
+   Check the Frame Debugger shows the depth texture only while a hole is in view.
+10. **Frame time of the prism stretch:** item 6's measurement again with a crowded cell, `look` 0 vs 2: the prisms'
+   vertex stage now runs the stretch while a hole is live.
+
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
 Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by
