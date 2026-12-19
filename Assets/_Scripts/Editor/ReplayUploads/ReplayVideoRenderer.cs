@@ -21,6 +21,13 @@ namespace CosmicShore.Editor
     /// frame rate (game time follows the capture, so a slow frame never drops from the video). One thumbnail is grabbed
     /// a third of the way in. Then the next replay, then back to Edit mode, and the uploads go.
     ///
+    /// <para><b>A person's stop is final</b> (2026-12-19: with the Play-time picker's "Ask every Play" off nothing held
+    /// the renderer back, and two editors kept entering Play by themselves; stopping Play only started the next
+    /// replay). Stopping Play by hand, or the window's Stop rendering, ends the session AND takes every replay still
+    /// waiting out of the render line (they upload without a video; the window's Render videos brings them back).
+    /// The Play session a render ends in never starts another render (<see cref="ConsumeRenderPlayEnded"/>), and a
+    /// session whose Play never started (compile errors, a cancelled save prompt) ends by itself.</para>
+    ///
     /// <para>Its state survives the domain reload entering Play mode does, through SessionState. Writes only into the
     /// Theater's Recordings folder (git-ignored): a reader in Docs/TOOLING.md's terms.</para>
     /// </summary>
@@ -36,6 +43,10 @@ namespace CosmicShore.Editor
         const string KeyTotal = "ReplayUploader.Render.Total";
         const string KeyRestart = "ReplayUploader.Render.Restart";
         const string KeyReadyNudged = "ReplayUploader.Render.ReadyNudged";
+        const string KeyRenderPlayEnded = "ReplayUploader.Render.PlayEnded";
+        const string StoppedNote = "Render stopped (Render videos renders it)";
+        /// <summary>A busy session this long in Edit mode with no Play on its way: its Play never started.</summary>
+        const double PlayNeverStartedSeconds = 20.0;
         /// <summary>No Go this long after the replay loads: the renderer presses the controller's Ready itself.</summary>
         const float ReadyNudgeSeconds = 45f;
         const float BootTimeout = 180f;
@@ -47,6 +58,7 @@ namespace CosmicShore.Editor
         static bool _thumbnailTaken;
         static ReplayMatchDirector _director;
         static double _menuSince = -1;
+        static double _editModeSince = -1;
         static ApplicationStateDataVariable _appState;
 
         /// <summary>The app's phase (the one ApplicationStateData asset the state machine writes).</summary>
@@ -142,13 +154,34 @@ namespace CosmicShore.Editor
             EditorApplication.EnterPlaymode();
         }
 
-        /// <summary>Stops the session; the replay being rendered gets no video and uploads without one.</summary>
+        /// <summary>Stops the session (the window's Stop rendering): the replay being rendered and every replay still
+        /// waiting upload without a video, so nothing enters Play again until a person asks for a render.</summary>
         public static void Cancel()
         {
             if (!IsBusy) return;
+            StopByPerson("Render cancelled", exitPlayMode: true);
+        }
+
+        /// <summary>
+        /// True once after a Play session that a render owned has ended (finished, stopped by hand or cancelled).
+        /// The after-Play step asks before it queues and renders: a render's own Play is not a play test, and
+        /// starting a render from its end is how a stopped session came straight back.
+        /// </summary>
+        public static bool ConsumeRenderPlayEnded()
+        {
+            if (!SessionState.GetBool(KeyRenderPlayEnded, false)) return false;
+            SessionState.SetBool(KeyRenderPlayEnded, false);
+            return true;
+        }
+
+        static void StopByPerson(string note, bool exitPlayMode)
+        {
             StopRecorder();
-            FinishCurrent(success: false, note: "Render cancelled");
-            EndSession();
+            if (!string.IsNullOrEmpty(Current)) FinishCurrent(success: false, note: note);
+            FailAllWaiting(StoppedNote);
+            // exitPlayMode false: Play is already on its way out by the person's own stop.
+            if (!exitPlayMode) SessionState.SetBool(KeyRenderPlayEnded, true);
+            EndSession(exitPlayMode);
         }
 
         static void OnPlayModeChanged(PlayModeStateChange change)
@@ -168,16 +201,18 @@ namespace CosmicShore.Editor
             }
             // Play mode stopped by hand in the middle of a render: the session ends with it.
             if (change == PlayModeStateChange.ExitingPlayMode && IsBusy && State != Phase.Idle)
-            {
-                StopRecorder();
-                if (!string.IsNullOrEmpty(Current)) FinishCurrent(success: false, note: "Render stopped");
-                EndSession(exitPlayMode: false);
-            }
+                StopByPerson("Render stopped", exitPlayMode: false);
         }
 
         static void Tick()
         {
-            if (!IsBusy || !EditorApplication.isPlaying) return;
+            if (!IsBusy) return;
+            if (!EditorApplication.isPlaying)
+            {
+                TickEditMode();
+                return;
+            }
+            _editModeSince = -1;
             switch (State)
             {
                 case Phase.Booting: TickBooting(); break;
@@ -185,6 +220,24 @@ namespace CosmicShore.Editor
                 case Phase.Recording: TickRecording(); break;
                 case Phase.Leaving: TickLeaving(); break;
             }
+        }
+
+        /// <summary>A busy session in Edit mode: between two replays for a moment, otherwise its Play never started
+        /// (compile errors, a cancelled save prompt). It ends there, so the editor is not held and uploads go on.</summary>
+        static void TickEditMode()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+            {
+                _editModeSince = -1;
+                return;
+            }
+            double now = EditorApplication.timeSinceStartup;
+            if (_editModeSince < 0) _editModeSince = now;
+            if (now - _editModeSince < PlayNeverStartedSeconds) return;
+            _editModeSince = -1;
+            ReplayUploadPump.Report("rendering stopped: Play mode did not start", error: true);
+            FailAllWaiting("Render failed: Play mode did not start (Render videos renders it)");
+            EndSession(exitPlayMode: false);
         }
 
         static void TickBooting()
@@ -373,13 +426,16 @@ namespace CosmicShore.Editor
                 foreach (var item in queue.WaitingForVideo())
                 {
                     item.VideoNote = note;
-                    item.State = ReplayUploadState.Queued;
+                    // As FinishCurrent: a replay already in the bucket (Render videos put it back in line) stays as it was.
+                    item.State = item.UploadedUtcTicks == 0 ? ReplayUploadState.Queued : ReplayUploadState.Uploaded;
                 }
             queue.MarkDirty();
         }
 
         static void EndSession(bool exitPlayMode = true)
         {
+            // Still in Play (a finished render, or a person's stop on its way out): this Play was the render's own.
+            if (EditorApplication.isPlaying) SessionState.SetBool(KeyRenderPlayEnded, true);
             SessionState.SetBool(KeyBusy, false);
             SessionState.SetInt(KeyPhase, (int)Phase.Idle);
             SessionState.SetInt(KeyTotal, 0);

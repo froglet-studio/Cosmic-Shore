@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoat black hole: lens look mock</title>
+<style>
+  body { margin: 0; background: #05060a; color: #cfd6e6; font: 13px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 16px; margin: 12px 16px 4px; }
+  p.note { margin: 0 16px 10px; color: #8d97ad; max-width: 1100px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 16px 16px; }
+  figure { margin: 0; }
+  canvas { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 4px; background: #000; }
+  figcaption { padding: 4px 2px; color: #9aa4ba; }
+  .row-title { grid-column: 1 / -1; margin-top: 6px; color: #e6c98f; font-weight: 600; }
+  #fly { grid-column: 1 / -1; }
+  #fly canvas { aspect-ratio: 21 / 9; }
+  label { margin-left: 16px; }
+</style>
+</head>
+<body>
+<h1>Stoat black hole: the lens look (mock of BlackHoleLensLite.shader's maths)</h1>
+<p class="note">Top row: what ships today (Mobile look: a black disc and a warm ring, nothing behind it bent). Second row: the new look:
+the event horizon's shadow (2.6 r<sub>s</sub>), a thin photon ring, and the scene behind the hole bent toward it (Einstein ring),
+from the Stoat Flight Studio's lens. Bottom: flying straight through a hole: the view itself bends as you pass.
+The scene here is a stand-in sky (stars, a nebula, prisms); in the game the lens bends URP's opaque copy of the real scene.
+Swing horizon 0.8 u (StoatSlingConfig.swingHorizon), lens reach 30 r<sub>s</sub>, 60° vertical field of view.</p>
+<div class="grid" id="grid"></div>
+<script>
+const VS = `attribute vec2 a; varying vec2 vUv; void main(){ vUv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }`;
+const FS = `
+precision highp float;
+varying vec2 vUv;
+uniform float aspect, tanHalf, mode;   // mode 0 = today's Mobile look, 1 = the lens
+uniform vec3 hole;                     // hole position, camera space (camera at origin looking down -z)
+uniform float rs;                      // horizon radius
+const float kShadow = 2.6, reachMul = 30.0, fadeStart = 0.55, ringGlow = 0.55, ringWidth = 0.06, einCap = 1.2;
+const vec3 ringCol = vec3(1.0, 0.8, 0.55);
+
+float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+vec3 prism(vec3 d, vec3 c, vec3 col, float s){ float a = acos(clamp(dot(d, normalize(c)), -1.0, 1.0)); return col * smoothstep(s, s * 0.6, a); }
+vec3 sky(vec3 d){
+  vec3 col = mix(vec3(0.02, 0.03, 0.06), vec3(0.07, 0.04, 0.10), 0.5 + 0.5 * d.y);
+  col += vec3(0.10, 0.05, 0.14) * pow(max(0.0, dot(d, normalize(vec3(0.6, 0.3, -1.0)))), 6.0);
+  col += vec3(0.03, 0.09, 0.10) * pow(max(0.0, dot(d, normalize(vec3(-0.7, -0.2, -0.8)))), 4.0);
+  vec3 g = d * 160.0; vec3 i = floor(g); float h = hash(i);
+  float star = step(0.985, h) * smoothstep(0.5, 0.1, length(fract(g) - 0.5));
+  col += vec3(0.9, 0.92, 1.0) * star * (0.4 + 0.6 * hash(i + 3.1));
+  // a lattice of glowing prisms, as the lava lamp lays them
+  for (int k = 0; k < 9; k++) {
+    float fk = float(k);
+    vec3 c = vec3(sin(fk * 2.3) * 0.9, cos(fk * 1.7) * 0.45, -1.0 - 0.3 * sin(fk));
+    vec3 pc = fk < 3.0 ? vec3(0.25, 0.85, 0.65) : fk < 6.0 ? vec3(0.95, 0.35, 0.45) : vec3(0.95, 0.75, 0.3);
+    col += prism(d, c, pc, 0.035 + 0.01 * sin(fk * 3.0));
+  }
+  // a grid of faint lines so the bending reads
+  vec2 ll = vec2(atan(d.x, -d.z), asin(clamp(d.y, -1.0, 1.0))) * 12.0;
+  vec2 gl = abs(fract(ll) - 0.5);
+  col += vec3(0.05, 0.07, 0.11) * smoothstep(0.03, 0.0, min(gl.x, gl.y));
+  return col;
+}
+void main(){
+  vec2 p = (vUv - 0.5) * 2.0;
+  vec3 v = normalize(vec3(p.x * tanHalf * aspect, p.y * tanHalf, -1.0));
+  float D = length(hole);
+  vec3 u = hole / D;
+  float th = acos(clamp(dot(v, u), -1.0, 1.0));
+  float shadowAng = asin(min(0.999, kShadow * rs / D));
+  // near fade: the shadow and ring give way as the camera flies into the hole, so the screen never goes black
+  float vis = smoothstep(1.2, 3.0, D / (kShadow * rs));
+  vec3 col;
+  if (mode < 0.5) {
+    col = sky(v);
+    float x = (th - shadowAng * 1.03) / (ringWidth * shadowAng);
+    float halo = 0.06 * exp(-3.0 * max(th / shadowAng - 1.0, 0.0));
+    col += ringCol * (ringGlow * exp(-x * x) + halo) * vis;
+    col *= th < shadowAng ? 1.0 - vis : 1.0;
+  } else {
+    float E = pow(min(einCap, sqrt(2.0 * rs / D)), 2.0);
+    float reach = 2.0 * atan(0.5 * reachMul * rs / D);
+    float fade = 1.0 - smoothstep(fadeStart * reach, reach, th);
+    float alpha = E / max(th, shadowAng) * fade;
+    vec3 t = u - v * dot(u, v); float tl = length(t);
+    vec3 v2 = tl > 1e-5 ? v * cos(alpha) + (t / tl) * sin(alpha) : v;
+    col = sky(v2);
+    float x = (th - shadowAng * 1.03) / (ringWidth * shadowAng);
+    col += ringCol * ringGlow * exp(-x * x) * vis;
+    float edge = smoothstep(shadowAng, shadowAng * 0.985, th);
+    col = mix(col, vec3(0.0), edge * vis);
+  }
+  col = col / (1.0 + col * 0.25);
+  gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+}`;
+
+function program(gl) {
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  return pr;
+}
+function panel(parent, caption, w, h) {
+  const f = document.createElement('figure'); const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const cap = document.createElement('figcaption'); cap.textContent = caption; f.append(c, cap); parent.append(f);
+  const gl = c.getContext('webgl', { preserveDrawingBuffer: true }); const pr = program(gl);
+  return (mode, hole, rs) => {
+    gl.viewport(0, 0, w, h);
+    gl.uniform1f(gl.getUniformLocation(pr, 'aspect'), w / h);
+    gl.uniform1f(gl.getUniformLocation(pr, 'tanHalf'), Math.tan(30 * Math.PI / 180));
+    gl.uniform1f(gl.getUniformLocation(pr, 'mode'), mode);
+    gl.uniform3fv(gl.getUniformLocation(pr, 'hole'), hole);
+    gl.uniform1f(gl.getUniformLocation(pr, 'rs'), rs);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
+const grid = document.getElementById('grid');
+const shots = [[100, 'at 100 u (swing reach)'], [40, 'at 40 u'], [15, 'at 15 u'], [6, 'at 6 u, about to pass']];
+const rs = 0.8;
+for (const mode of [0, 1]) {
+  const t = document.createElement('div'); t.className = 'row-title';
+  t.textContent = mode ? 'NEW: horizon + photon ring + lensing (BlackHoleLensLite)' : 'TODAY: Mobile look (black disc + golden ring)';
+  grid.append(t);
+  for (const [d, cap] of shots) panel(grid, cap, 480, 270)(mode, [d * 0.12, d * 0.04, -d], rs);
+}
+const t = document.createElement('div'); t.className = 'row-title'; t.textContent = 'NEW: flying through a hole (the camera warp); 1.2 s loop'; grid.append(t);
+const fly = document.createElement('div'); fly.id = 'fly'; grid.append(fly);
+const draw = panel(fly, 'the hole passes 1.5 u to the side of the camera', 1260, 540);
+const start = performance.now();
+function frame(now) {
+  const s = ((now - start) / 1200) % 1; const z = 30 - 60 * s;   // from 30 u ahead to 30 u behind
+  draw(1, [1.5, 0.4, -z], rs);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

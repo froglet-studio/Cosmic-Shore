@@ -176,8 +176,11 @@ namespace CosmicShore.Editor
         /// <summary>
         /// Adds every replay in the Theater's folder that the queue has not seen (the "Sync local footage" button,
         /// and the after-Play step). Returns how many were added. Main thread only.
+        /// With <paramref name="waitOnlySinceUtc"/>, only a replay written since then waits for a render; an older
+        /// one is queued without a video (the after-Play step passes the time its Play began, so a backlog never
+        /// takes Play mode by itself).
         /// </summary>
-        public int AddNewReplays(bool waitForVideo)
+        public int AddNewReplays(bool waitForVideo, DateTime? waitOnlySinceUtc = null)
         {
             var store = new ReplayStore(TheaterConfigSO.Resolve().ResolveOutputFolder());
             var settings = ReplayUploaderSettings.instance;
@@ -199,7 +202,8 @@ namespace CosmicShore.Editor
                     if (File.Exists(thumb)) item.ThumbnailPath = thumb;
                     item.VideoNote = "Rendered earlier";
                 }
-                item.State = waitForVideo && !item.HasVideo ? ReplayUploadState.WaitingForVideo : ReplayUploadState.Queued;
+                bool waits = WaitsForRender(waitForVideo, item.HasVideo, File.GetLastWriteTimeUtc(recording), waitOnlySinceUtc);
+                item.State = waits ? ReplayUploadState.WaitingForVideo : ReplayUploadState.Queued;
                 if (item.State == ReplayUploadState.WaitingForVideo) item.VideoNote = "Queued to render";
                 else if (!item.HasVideo) item.VideoNote = settings.RenderVideoAfterPlay ? "No video (render it from the list)" : "No video (rendering is off)";
                 lock (_gate) _items.Insert(0, item);
@@ -208,6 +212,10 @@ namespace CosmicShore.Editor
             if (added > 0) MarkDirty();
             return added;
         }
+
+        /// <summary>Whether a newly found replay goes to the renderer. Pure, so the tests drive it.</summary>
+        public static bool WaitsForRender(bool waitForVideo, bool hasVideo, DateTime writtenUtc, DateTime? waitOnlySinceUtc) =>
+            waitForVideo && !hasVideo && (waitOnlySinceUtc == null || writtenUtc >= waitOnlySinceUtc.Value);
 
         /// <summary>Adds a video file chosen by hand (any MP4 of Cosmic Shore footage, with no replay data).</summary>
         public bool AddVideo(string path)

@@ -55,7 +55,10 @@
 //                                          relaxes instead of snapping). The inner half is drawn at
 //                                          exactly the physical tide; where the fade starts the tide
 //                                          is already ≤ 1/43 of the horizon's (reach 5 r_s).
-//   float4 _PrismGravityWarpParams    — (ln of the maximum stretch, liveSlotCount, 0, 0).
+//                                       w: THE THINNING-AWAY (the LensLite look): the radius, world units,
+//                                          inside which the prism is drawn gone. 0 = it never thins.
+//   float4 _PrismGravityWarpParams    — (ln of the maximum stretch, liveSlotCount, liveWaveCount,
+//                                        whole radius ÷ gone radius of the thinning-away, 0 = none).
 //                                       liveSlotCount is the MASTER SENTINEL: an unpublished global
 //                                       reads as zero, and zero means "the loop does not execute".
 //
@@ -70,6 +73,12 @@
 // first choice, was 8% low there), monotone, and never past C — so a prism at the horizon of a tiny
 // hole is a long needle, not a line to infinity. The transverse squeeze keeps ε'/2, so volume stays
 // conserved.
+//
+// THE THINNING-AWAY. A prism the tide has drawn into a needle would otherwise sit on the shadow as a
+// spike until the horizon swallows it. Between the whole radius and the gone radius the stretched
+// prism is scaled about its own centre by smoothstep(gone, whole, d): whole outside, nothing at the
+// gone radius, which sits just outside the shadow. Uniform, so the normals are untouched. Drawn only:
+// the field still carries the prism to the horizon.
 //
 // SLOT SELECTION. With more than one hole live, the hole whose tide at the prism's centre is
 // largest wins outright. Tides from two holes do add (the tensors sum), but two stretch axes do not
@@ -213,6 +222,8 @@ void PrismGravityWarpDeform_float(float3 Position, float3 Normal,
     // negated — compression along the line to it, spreading across: antisymmetric.
     float bestTide = 0.0;
     float3 bestDir = float3(0.0, 0.0, 1.0);
+    float bestThin = 1.0;
+    float thinRatio = _PrismGravityWarpParams.w;
     for (int i = 0; i < PRISM_GRAVITY_WARP_SLOTS; i++)
     {
         if (i >= count) break;
@@ -232,6 +243,9 @@ void PrismGravityWarpDeform_float(float3 Position, float3 Normal,
         if (abs(tide) <= abs(bestTide)) continue;
         bestTide = tide;
         bestDir = rad / d;
+        // the thinning-away: gone inside weight.w, whole beyond weight.w × the ratio
+        float thinU = saturate((d - weight.w) / max(weight.w * (thinRatio - 1.0), 1e-5));
+        bestThin = (weight.w > 0.0 && thinRatio > 1.0) ? thinU * thinU * (3.0 - 2.0 * thinU) : 1.0;
     }
 
     // The wave's stretch at the prism's centre: the studio's sum over waves, dropped below 0.002, clamped to ±0.8.
@@ -279,6 +293,9 @@ void PrismGravityWarpDeform_float(float3 Position, float3 Normal,
         nNew = nNew + xA * (dot(nNew, xA) * (1.0 / (1.0 + gh) - 1.0)) + yA * (dot(nNew, yA) * (1.0 / (1.0 - gh) - 1.0));
 #endif
     }
+
+    // The thinning-away: about the prism's centre, after the stretch and the wave.
+    pNew = c + (pNew - c) * bestThin;
 
     // Back to object space: the point through the inverse model, the normal through the model's
     // transpose (the inverse of the inverse-transpose above), renormalised.

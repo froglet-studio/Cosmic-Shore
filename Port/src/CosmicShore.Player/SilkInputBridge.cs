@@ -238,13 +238,15 @@ namespace CosmicShore.Player
         {
             foreach (var (g, pad) in _pads)
             {
+                // A control a script is holding (InputScript's stick / padhold) keeps the script's value.
+                var held = InputScript.ScriptHeld;
                 var sticks = g.Thumbsticks;
-                if (sticks.Count > 0) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
-                if (sticks.Count > 1) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
+                if (sticks.Count > 0 && !held.Contains(pad.leftStick)) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
+                if (sticks.Count > 1 && !held.Contains(pad.rightStick)) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
                 var triggers = g.Triggers;
                 // GLFW reports triggers in [-1, 1] with -1 at rest; Unity's are [0, 1].
-                if (triggers.Count > 0) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
-                if (triggers.Count > 1) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 0 && !held.Contains(pad.leftTrigger)) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 1 && !held.Contains(pad.rightTrigger)) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
             }
             _mouse.delta.SetRaw(new EVector2(_delta.X, _delta.Y));
             _mouse.scroll.SetRaw(new EVector2(_scroll.X, _scroll.Y));
