@@ -107,7 +107,7 @@ So today a result in Amoebius is a strong hint and not a proof. Proposal, for Sh
 | Phase | What | Owner to ask |
 |---|---|---|
 | 0 | Agree this plan. Yash installs the Hub and gets a role. Record that the Hub supersedes the 2026-10-19 "no one tool" row. Retire the Vessel Studio artifact (section 8) | Yash, Shombith |
-| 1 | Cosmic Shore end to end for one vessel (Swordfish, the first of the Beta six): card, Amoebius scene, sign-off, Open in Unity. Add the Open in Unity command | Shombith (Hub) |
+| 1 | Cosmic Shore end to end for one real change, the Stoat's black hole (section 10): card, Open in Amoebius on its branch, sign-off, Open in Unity. Then the same for the Beta six | Shombith (Hub, launcher), Yash |
 | 2 | The mechanics-exact tier and the Proven badge (section 5), for the six vessels' games | Shombith (engine), Yash (Unity recordings) |
 | 3 | Join a teammate's Amoebius game from the people list; two-machine multiplayer tests started from a card | Yash (multiplayer), Shombith (Hub, UGS) |
 | 4 | Groups, and lanes on the people list | Shombith, Garrett |
@@ -166,7 +166,54 @@ Proposed scope, least first:
 1. Delete the Vessel Studio artifact, at the scope in section 8 step 1?
 2. Which phases are yours? Recommended: 2 and 3, the proof of exact mechanics and multiplayer from the Hub.
 
-## 10. Sources
+## 10. Worked example: the Stoat's black hole (the first real case; Yash, 2026-12-19)
+
+The change: the Stoat's hole as a real black hole (froglet-studio/Cosmic-Shore#2911, branch
+`claude/stoat-hole-lensing`). Its look was agreed in a lab page, `Docs/Studios/BlackHoleLookLab.html`, on that branch.
+A separate session is making the Stoat flyable in Amoebius there and will leave `Docs/Stoat/AMOEBIUS_STOAT.md` (not
+on the branch yet when this was written).
+
+### What works from the Atlas today
+
+1. **Read.** Open the Stoat's card (Fleet view; the model is `Docs/LoopAtlas/model/fleet/Stoat.yaml`): its abilities,
+   its games (Time: Slingshot, Charge: Shockfront, Space: Fulmen) and its reworks.
+2. **Change.** Three ways start a Claude session on it: Enact and start on the card (a live run), the vessel
+   workbench for an ability rework, or the Hub's change flow. Each starts from `bleeding-edge` on a new branch of its
+   own.
+3. **Fly in Amoebius.** The card lists the Stoat's test scenes, for example
+   `amoebius://play/Slingshot?i=2&p=2&seed=7&scene=Slingshot/I2` (Slingshot and Shockfront, I1 to I4). One click
+   opens the scene in Amoebius.
+4. **Sign off.** Feels right, Something is off or Broken, under the scene on the card.
+
+### Where it stops today
+
+- **A link cannot name a branch.** A scene plays on whatever branch Amoebius's workspace holds (`LAUNCHER.md`, "Test
+  scene links"). For the black hole, open Amoebius first, pick `claude/stoat-hole-lensing` on its PLAY page and press
+  START; the links then play that branch.
+- **A link cannot name a vessel.** Its keys are the mode, `i`, `p`, `seed` and `scene` (`TestSceneLink.cs`). Nothing
+  puts you in the Stoat, and there is no link for the Toybox with a vessel picked. Fulmen has no test scene.
+- **A session started from the Atlas cannot continue an open pull request.** It always starts a new branch.
+- **Nothing opens Unity.** Open the editor on the branch by hand and fly the Stoat from the Toybox's Vessel Changer.
+  The other direction exists: FrogletTools > Amoebius > Launch Amoebius opens Amoebius on Unity's branch.
+- **The look is Unity's to judge.** The black hole is mostly shader work (horizon, photon ring, lensing, camera warp).
+  Amoebius translates only part of the game's shaders (`Port/docs/ROADMAP.md`), so Amoebius answers "does the hole
+  pull, capture and warp as designed" and Unity answers "does it look right".
+
+### What has to be built
+
+| # | What | Where | Size | Who to ask |
+|---|---|---|---|---|
+| 1 | A link names a branch: `...&branch=<name>`, checked against a strict pattern, refused when the workspace has unsaved changes | Amoebius launcher (`TestSceneLink.cs`, `LauncherJobs.cs`) | Small | Shombith |
+| 2 | A link names a vessel: `...&vessel=Stoat` seats you in it, and a Toybox link for a vessel with no game for the feature | Amoebius launcher and player | Small | Shombith |
+| 3 | **Open in Amoebius** on a vessel card and on a pull request or run: builds the link from 1 and 2 | The Atlas's pages | Small | Garrett, Shombith |
+| 4 | **Open in Unity**: finds the editor for the project's version, opens the checkout on that branch (never a second editor on one project), lands in the Toybox with the vessel picked | The Hub, plus one editor script under `FrogletTools/` here | Medium | Shombith; the editor script can be Yash's |
+| 5 | Start from the Atlas on an open pull request's branch | The Atlas's live run | Medium | Garrett |
+| 6 | The Proven or Unproven mark on each scene (section 5) | Engine and Atlas | Large | Shombith, Yash |
+
+With 1 to 4 built, the black hole's path is: Stoat card, Open in Amoebius on `claude/stoat-hole-lensing` (fly the
+hole, sign off the mechanics), Open in Unity (judge the look, sign off), merge.
+
+## 11. Sources
 
 - Garrett, 2026-12-11: "the atlas should be a new paradigm for rapid development, testing, design, definition, in a
   loop" (`Docs/LoopAtlas/LIVE_RUNS.md`); 2026-12-12: the Atlas moves to a shared repo that reads all four games
