@@ -355,17 +355,30 @@ batch build `-development -developmentCompression brotli` into one output folder
 | Cold (§6.1) | empty `Library` | 71 min | 52 min | 41 min 10 s | 419 s |
 | Update | `2807d463a7` to `bleeding-edge` `c4ff652794` plus this branch: 84 changed asset files and new C# | 50.3 min | 46 min 50 s | 41 min 40 s | 92 s |
 | No change | nothing (one editor script, which is not in the player) | 6.4 min | 2 min 40 s | 11 s | 92 s |
-| One asset | `BlackHoleConfig.asset` `spin` 0.9 to 0.91 | ASSET_WALL | ASSET_BUILD | ASSET_CODE | ASSET_CONTENT |
-| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | CS_WALL | CS_BUILD | CS_CODE | CS_CONTENT |
+| One asset | `BlackHoleConfig.asset` `spin` 0.9 to 0.91 | 3.1 min | 2 min 08 s | 10 s | 85 s |
+| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | 8.9 min | 7 min 03 s | 4 min 09 s | 89 s |
 
-The whole run also holds about 2 minutes of editor start-up and asset refresh, and the compression.
+The whole run also holds editor start-up and the asset refresh (30 s to 2 min; a C# change adds a 1 min script
+compile), and the compression (8 s at quality 5; the no-change run used quality 9, 76 s; the update run stopped at
+a compression bug since fixed, after its build had succeeded). Every run spends about 50 s on "Creating compressed player
+package", which rewrites the whole `.data` even when one asset changed.
 
-**Why any C# change costs about 40 minutes.** Bee's trace of the update run (`Library/Bee/backend4.traceevents`)
-shows the code step recompiled 1,464 C++ files on the machine's 12 threads; all but one were done 16 minutes in. The
-one left is IL2CPP's generated `Il2CppGenericMethodPointerTable.c`, 92 MB of C, which took **2,282 s (38 min) on one
-core**, from minute 1 to minute 39; the wasm link then took 3 minutes. It is regenerated whenever the C# changes, and it is compiled with `-O3` even in a development build, because
-the project leaves IL2CPP Compiler Configuration at its default (Release). Content is no longer the slow part once
-`Library` is warm. So caching alone will not bring a C# change under about 40 minutes. The levers are in §7.
+**A C# change costs 9 or 40 minutes, depending on one file.** Bee's trace of the update run
+(`Library/Bee/backend4.traceevents`) shows the code step recompiled 1,464 C++ files on the machine's 12 threads;
+all but one were done 16 minutes in. The one left is IL2CPP's generated `Il2CppGenericMethodPointerTable.c`, 92 MB
+of C, which took **2,282 s (38 min) on one core**, from minute 1 to minute 39; the wasm link then took 3 minutes. It
+is compiled with `-O3` even in a development build (IL2CPP Compiler Configuration does not change that on Web; see
+below). The one-line run shows the other case: IL2CPP rewrote that file with the same contents, so Bee
+kept its object file and the code step took 4 minutes. That table lists the game's generic method instantiations,
+so a change that adds or changes one (a new generic type argument, a new generic call) pays the 38 minutes; an edit
+inside existing code does not. Content is no longer the slow part once `Library` is warm. The levers are in §7.
+
+**IL2CPP Compiler Configuration Debug does nothing on Web (tried 2026-12-20).** A build with
+`PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, Debug)` set for the build (its manifest
+recorded `Debug`) ran Bee's same build graph (`Player141caf0a`): the table still compiles with `-O3` into
+`release_WebGL_wasm`, nothing was recompiled, and the output was the same size to the byte, in 8.3 minutes. Unity
+6000.3's Web pipeline takes its C++ optimisation from somewhere else, so that setting is no lever here, and the
+experimental flag was taken back out.
 
 **Brotli quality** (both files compressed at once, measured on the update run's output: `.wasm` 287 MB, `.data`
 274 MB):
@@ -400,12 +413,12 @@ Nothing was uploaded. To let someone test from their own laptop through the webs
 
 ## 7. Follow-ups
 
-- **A C# change costs about 40 minutes (§6.2).** All of it is one file: IL2CPP's 92 MB generic method table,
-  compiled at `-O3` on one core. Two settings to try, development builds only, each measured before it is kept:
-  IL2CPP Compiler Configuration Debug (`PlayerSettings.SetIl2CppCompilerConfiguration`, set for the build and put
-  back after it, the way `-buildVersion` is), and IL2CPP Code Generation "Faster (smaller) builds"
-  (`Il2CppCodeGeneration.OptimizeSize`), which shrinks that table. The first slows the game itself, so frame-rate
-  numbers from such a build would not count.
+- **A C# change that touches generics costs about 40 minutes (§6.2).** All of it is one file: IL2CPP's 92 MB
+  generic method table, compiled at `-O3` on one core. IL2CPP Compiler Configuration Debug was tried and does
+  nothing on Web. Next to try, development builds only, measured before it is kept: IL2CPP Code Generation "Faster
+  (smaller) builds" (`Il2CppCodeGeneration.OptimizeSize`, set for the build and put back after it), which shares
+  generic code and so shrinks that table. It also changes the code the game runs, so a build made with it is for
+  testing mechanics, not for frame-rate numbers.
 - **`promote` should refuse a development build.** Read `configuration=` from the staged build's
   `build_manifest.txt`. That gate is Shombith's, since it guards `/play`.
 - ~~Release guards trust the Development checkbox~~ — fixed: all three guards ask `ReleaseBuildKind`, which reads only

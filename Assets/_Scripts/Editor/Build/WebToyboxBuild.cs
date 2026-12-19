@@ -36,7 +36,7 @@ namespace CosmicShore.Editor
     /// Unity -quit -batchmode -nographics -buildTarget WebGL -projectPath &lt;proj&gt; \
     ///       -executeMethod CosmicShore.Editor.WebToyboxBuild.Build \
     ///       [-buildOutput Builds/WebGLToybox] [-buildVersion 0.2.1] [-buildCommit &lt;sha&gt;] \
-    ///       [-development [-developmentCompression brotli|gzip] [-il2cppDebug]] -logFile -
+    ///       [-development [-developmentCompression brotli|gzip] [-il2cppOptimizeSize]] -logFile -
     /// </code>
     /// The output folder holds <c>index.html</c> (the <c>FrogletToybox</c> template), <c>Build/</c>,
     /// <c>StreamingAssets/</c> (the FMOD banks) and <c>build_manifest.txt</c>.
@@ -49,10 +49,11 @@ namespace CosmicShore.Editor
     /// profiler hook and the dev overlay stay in. Like a release build, it must be served with
     /// <c>Content-Encoding</c> set (<c>publish_toybox.py serve</c> and R2 both do).</para>
     ///
-    /// <para><b>A faster C# rebuild (experiment).</b> <c>-il2cppDebug</c> builds a development build's C++ with
-    /// IL2CPP Compiler Configuration Debug instead of the project's (Release, <c>-O3</c>), and puts the setting
-    /// back after the build. Measured in <c>Docs/WEBGL_TOYBOX.md</c> §6.2. The game runs slower in such a
-    /// build, so its frame rate does not count.</para>
+    /// <para><b>A faster C# rebuild (experiment).</b> <c>-il2cppOptimizeSize</c> builds a development build with
+    /// IL2CPP Code Generation "Faster (smaller) builds" instead of the project's (Faster runtime), and puts the
+    /// setting back after the build only when it changed it. It shares generic code, which shrinks the generic
+    /// method table that costs a generics-touching C# rebuild about 38 minutes (<c>Docs/WEBGL_TOYBOX.md</c>
+    /// §6.2). The game runs different code in such a build, so its frame rate does not count.</para>
     ///
     /// <para><b>Unity Build Automation</b> builds with its own pipeline, so it does not call
     /// <see cref="Build"/>: its WebGL target names <see cref="PreExport"/> as the Pre-Export Method,
@@ -107,7 +108,7 @@ namespace CosmicShore.Editor
             Description = "Browser Toybox WebGL build: four scenes, FROGLET_WEB_TOYBOX, Builds/WebGLToybox.",
             DocPath = "Docs/WEBGL_TOYBOX.md")]
         public static void Build() => Run(development: HasFlag("-development"),
-            ParseCompression(GetArg("-developmentCompression")), il2cppDebug: HasFlag("-il2cppDebug"));
+            ParseCompression(GetArg("-developmentCompression")), optimizeSize: HasFlag("-il2cppOptimizeSize"));
 
         [MenuItem("FrogletTools/Build/WebGL Toybox (Development)", false, 124)]
         [FrogletTool(FrogletToolCategory.Build, Importance = 2,
@@ -163,13 +164,13 @@ namespace CosmicShore.Editor
         // ──────────────────────────────────────────────
 
         static void Run(bool development, DevelopmentCompression compression = DevelopmentCompression.None,
-            bool il2cppDebug = false)
+            bool optimizeSize = false)
         {
             bool batch = Application.isBatchMode;
             bool ok = false;
             string savedVersion = PlayerSettings.bundleVersion;
-            Il2CppCompilerConfiguration savedIl2Cpp = PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL);
-            bool il2CppChanged = false;
+            Il2CppCodeGeneration savedCodeGeneration = PlayerSettings.GetIl2CppCodeGeneration(NamedBuildTarget.WebGL);
+            bool codeGenerationChanged = false;
 
             try
             {
@@ -211,13 +212,13 @@ namespace CosmicShore.Editor
                           $"{PlayerSettings.bundleVersion} -> {Path.GetFullPath(outputFolder)}  " +
                           $"({scenes.Length} scenes, define {WebToybox.Define})");
 
-                if (il2cppDebug && development && savedIl2Cpp != Il2CppCompilerConfiguration.Debug)
+                if (optimizeSize && development && savedCodeGeneration != Il2CppCodeGeneration.OptimizeSize)
                 {
-                    PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, Il2CppCompilerConfiguration.Debug);
-                    il2CppChanged = true;
+                    PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL, Il2CppCodeGeneration.OptimizeSize);
+                    codeGenerationChanged = true;
                 }
-                else if (il2cppDebug)
-                    Debug.LogWarning("[Build] -il2cppDebug is ignored on a release build.");
+                else if (optimizeSize && !development)
+                    Debug.LogWarning("[Build] -il2cppOptimizeSize is ignored on a release build.");
 
                 BuildReport build;
                 using (UnityPipelineReleaseGuard.DeclareBuildScenes(scenes))
@@ -239,7 +240,7 @@ namespace CosmicShore.Editor
                 WriteBuildManifest(outputFolder, development, scenes,
                     development ? compression : DevelopmentCompression.None);
                 AppendManifestLine(outputFolder,
-                    $"il2cppCompilerConfiguration={PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL)}");
+                    $"il2cppCodeGeneration={PlayerSettings.GetIl2CppCodeGeneration(NamedBuildTarget.WebGL)}");
                 ok = true;
             }
             catch (Exception ex)
@@ -251,8 +252,8 @@ namespace CosmicShore.Editor
             {
                 PlayerSettings.bundleVersion = savedVersion;
                 // Put back only what this build changed, so a plain build leaves ProjectSettings.asset untouched.
-                if (il2CppChanged)
-                    PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, savedIl2Cpp);
+                if (codeGenerationChanged)
+                    PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL, savedCodeGeneration);
             }
 
             if (batch) EditorApplication.Exit(ok ? 0 : 1);
