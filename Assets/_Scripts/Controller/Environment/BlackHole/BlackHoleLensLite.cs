@@ -203,7 +203,10 @@ namespace CosmicShore.Gameplay
             Shader.SetGlobalVectorArray(HoleId, s_hole);
             Shader.SetGlobalVectorArray(KindId, s_kind);
             Shader.SetGlobalVectorArray(TintId, s_tint);
-            Shader.SetGlobalVector(LookId, BlackHoleLens.Look(config));
+            // the Studio lens's shape numbers, with this look's own ring glow (faint: the hole is black, but findable in empty space)
+            var look = BlackHoleLens.Look(config);
+            look.z = config.LiteRingGlow;
+            Shader.SetGlobalVector(LookId, look);
             Shader.SetGlobalVector(Look2Id, new Vector4(Mathf.Min(0.99f, config.LensFadeStart), config.WhiteCoreBrightness,
                 config.WhiteCoreSkyMix, config.LensRadiusMultiplier));
             var nearFade = config.LiteNearFade;

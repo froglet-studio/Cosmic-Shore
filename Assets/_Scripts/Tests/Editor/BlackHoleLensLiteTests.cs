@@ -40,6 +40,19 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Config_TheHoleIsBlackAndPrismsThinAwayBeforeTheShadow()
+        {
+            var config = LoadConfig();
+            Assert.Greater(config.LiteRingGlow, 0f, "with nothing behind it and no prism near it, a hole with no ring cannot be found (Yash, 2026-12-19).");
+            Assert.LessOrEqual(config.LiteRingGlow, 0.3f, "the ring stays faint: no light source is near the hole, so no bright disk or halo.");
+            Assert.IsTrue(config.PrismTides, "LensLite draws prisms stretched by the tide.");
+            Vector2 thin = config.TidalFadeHorizons;
+            Assert.Greater(thin.x, config.ShadowSize, "a prism must be gone OUTSIDE the shadow, or a needle sits on it.");
+            Assert.Greater(thin.y, thin.x, "the thinning-away must have a width, or prisms pop.");
+            Assert.Less(thin.y, config.WarpReachMultiplier, "the thinning-away must sit inside the stretch's reach.");
+        }
+
+        [Test]
         public void Lens_MaterialShaderShipTogetherAndCompile()
         {
             Assert.IsTrue(File.Exists(ShaderPath), $"{ShaderPath} is missing.");

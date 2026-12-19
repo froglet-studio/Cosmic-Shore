@@ -130,19 +130,21 @@ const lensMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
   float Rang=2.*atan(.5*${REACH.toFixed(1)}*uRS/D);
   float th=acos(clamp(dot(d,h),-1.,1.));
   if(uWarp<=0.||th>=Rang){gl_FragColor=vec4(base,1.);return;}
-  // what stands in front of the hole is drawn over the lens, unbent
+  // What stands in front of the hole is not bent, and the bend grows smoothly with how far behind the hole
+  // a thing is (as real lensing does). A hard cut here drew a straight line across the ring of prisms.
   float z=texture2D(tDepth,uv).x,zn=z*2.-1.;
   float viewZ=2.*uNear*uFar/((uFar+uNear)-zn*(uFar-uNear)),holeZ=dot(toH,uFwd);
-  if(z<1.&&holeZ>0.&&viewZ<holeZ-uRS*${KSH.toFixed(1)}){gl_FragColor=vec4(base,1.);return;}
+  float behind=(z>=1.||holeZ<=0.)?1.:smoothstep(0.,1.,(viewZ-holeZ)/(10.*uRS));
+  float hidden=(z>=1.||holeZ<=0.)?1.:smoothstep(-.5*uRS,.5*uRS,viewZ-holeZ);
   float sh=atan(${KSH.toFixed(1)}*uRS/D);
   float tE=min(1.2,sqrt(2.*uRS/D));
-  float a=tE*tE*uWarp/max(th,sh)*(1.-smoothstep(.55*Rang,Rang,th));
+  float a=tE*tE*uWarp/max(th,sh)*(1.-smoothstep(.55*Rang,Rang,th))*behind;
   vec3 ax=cross(d,h);float al=length(ax);
   vec3 bent=al<1e-5?d:normalize(d*cos(a)+cross(ax/al,d)*sin(a));
   vec4 c=uVP*vec4(uCam+bent,1.);vec3 col;
   vec2 u2=c.xy/max(c.w,1e-4)*.5+.5;
   if(c.w>0.&&u2.x>0.&&u2.x<1.&&u2.y>0.&&u2.y<1.)col=texture2D(tCol,u2).rgb;else col=sky(bent);
-  col*=1.-uVis*min(uWarp,1.)*(1.-smoothstep(sh*.96,sh*1.03,th));
+  col*=1.-hidden*uVis*min(uWarp,1.)*(1.-smoothstep(sh*.96,sh*1.03,th));
   gl_FragColor=vec4(col,1.);
  }`});
 const lensMesh=new THREE.Mesh(quadGeo,lensMat);lensMesh.frustumCulled=false;post.add(lensMesh);
