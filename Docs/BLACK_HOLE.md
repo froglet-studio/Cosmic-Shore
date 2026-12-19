@@ -685,10 +685,10 @@ galaxy, the stars, the prisms behind it) and by the prisms it catches.
 - **Cost.** The prisms' vertex stage runs the stretch while a hole is live (it took the first branch on Mobile): per
   vertex, a loop of at most four holes, two square roots and two exps. The thinning-away adds one saturate and three
   multiplies. Not measured in Unity yet (checklist).
-- **Not built yet: the wide orbit.** In the lab a caught prism starts on a wide orbit and sinks slowly. In the game a
-  prism starts at rest and falls almost straight in (§2: the invented swirl was removed 2026-10-08), so there is no
-  ring of orbiting prisms yet. Giving caught prisms that orbit changes how fast a hole eats (the Stoat's Mass feed) and
-  is a prism-movement change: it waits for the Amoebius flight test.
+- **The wide orbit: answered by the soliton disk, §5.5.2.** In the lab of that day a caught prism started on a wide
+  orbit and sank slowly. In the game a prism starts at rest and falls almost straight in (§2: the invented swirl was
+  removed 2026-10-08), and giving it an orbit would change how fast a hole eats. The disk is drawn from the swallowed
+  prism's pieces instead, so nothing about the fall or the feed changes.
 - **In front is never bent (Yash, 2026-12-19): the look now reads the depth texture.** This reverses the "no depth
   texture" trick of §5.5. `ColorSupport` switches the camera's depth texture on with the opaque copy, only while a
   hole is in that camera's view, and restores both. In the fragment: the bend grows from zero at the hole's depth plane
@@ -701,6 +701,63 @@ galaxy, the stars, the prisms behind it) and by the prisms it catches.
 - **Stated limit.** Where a bent ray lands on the foreground the pixel falls back to a smaller bend or none, so a
   patch of the background shaped like the front prism is bent less than its surroundings. The lab avoids even that by
   drawing the front prisms as their own layer after the lens, which URP's single opaque copy cannot do.
+
+### 5.5.2 The soliton disk: the prisms a hole swallows are its accretion disk (Yash, 2026-12-19)
+
+Yash: no disk that is always there. A swallowed prism goes round the hole, builds the disk, and then goes in; it must
+be plain that the prisms made the disk; every prism is drawn out (spaghettified) on the way; reuse the prism shaders,
+no particle system; keep the frame time.
+
+**Why it is not drawn from the falling prism.** The Stoat's swing hole has a 1 u horizon (shadow 2.6 u) and a prism is
+3 x 1 x 6 u, bigger than the shadow. From rest a prism crosses the last ten units at 60 to 90 u/s: a few frames. A disk
+made from where the falling prism is would not be seen. And an orbit given to the prism itself would change how fast
+the hole eats (prism movement and the Mass feed, both out of bounds).
+
+**What draws it.** A captured prism was already drawn after its capture: `BlackHoleGravityField` (Captured) ->
+`Prism.Consume` -> `PrismFactory.SpawnImplosion` -> `PrismInteractionLod.TrySuction` ->
+`PrismCollisionBurst.TryRequestSuction`, the SUCTION kind (`Docs/PRISM_ANIMATION.md`): the prism's triangles and
+gnomons, GPU instanced, drawn into the eater over the implosion's 2 s. When the eater is a hole with a disk
+(`BlackHoleWarp.TryGetDisk`), the same fragments take the disk's path instead of the straight one
+(`PrismBurstAccretionPose` in `PrismCollisionBurst.hlsl`, called from the `_BURST_SUCTION` program):
+
+- each fragment starts where it is on the prism (so the first frame IS the prism), or, when the prism was caught
+  already inside the rim, it grows in at a place in the outer `liteDiskBand` of the disk;
+- it winds `liteDiskTurns` (1.5) turns round the hole's spin axis, slow at first and faster as it sinks, and is pressed
+  toward the disk's plane (`liteDiskFlatten`, 0.9);
+- it is drawn out along its orbit up to `liteDiskStretch` (4x) and thinned across it by the same volume, bent along the
+  orbit's arc so a long fragment follows the circle;
+- it sinks from where it started to the inner edge (where §5.5.1's thinning-away ends, 1.05 shadow radii) and is gone
+  there by 97% of the life. The end of the prism nearest the hole lets go first.
+
+The rim is `liteDiskRim` (3.5) shadow radii: 9.1 u for the swing hole. 0 switches the disk off and the suction is the
+ordinary one. The hole's spin axis is the one it was spawned with (the Stoat's: the hull's up).
+
+**No disk without a meal.** Nothing is drawn for the hole itself. The disk is only the fragments of prisms swallowed in
+the last 2 s; when the hole stops eating it is black again.
+
+**Cost: the suction's, unchanged.** No new object, draw, buffer or per-frame CPU work: the same instances, the same
+caps (`maxLiveSuctions` 1024, `maxLiveBursts`, `maxLiveTriangles`), the same life, the same one-float3 live sink per
+suction per frame. The stamp uses two channels a suction left empty (`_SlicePlane.yzw` = spin axis x rim, zero = no
+disk; `_SliceAxis.w` = inner radius) and one global set once per frame in `BlackHoleWarp.Flush`
+(`_PrismAccretionShape` = turns, stretch, flatten, band). The vertex program takes one branch; the disk's side has two
+more sin/cos pairs, one exp pair and a log than the straight suction, per vertex of a swallowed prism only. Reach for
+culling: `PrismBurstAccretionReach` (max(sink distance, rim) + 5.5 radii), the same sum in C# (`AccretionReach`). Not
+measured in Unity yet (checklist).
+
+**Drawn only.** Capture, the fall, the Mass feed, collisions and scoring are untouched: the prism is consumed at the
+horizon exactly as before, and the LOCKED prism-movement rule is not involved (these are the dead prism's pictures).
+
+**Stated limits.** (1) A prism is in the disk for the suction's 2 s, so a hole that swallows one prism shows a wisp, not
+a full ring; a full disk needs a steady meal. (2) A suction refused by the caps falls back to the SuctionGraph
+implosion, which goes straight in: under a very heavy meal some prisms skip the disk. (3) If the hole is despawned
+while fragments are live they finish their orbit where it was. (4) LensLite only (`DiskRimHorizons` is 0 in the other
+looks); the Mobile look still has its golden ring for comparison. (5) Smooth wells and white holes have no disk.
+
+**Proof.** `Tools/Shaders/verify_prism_collision_burst.py` section D runs the shipped HLSL on the CPU over 24192
+fragments: first frame is the prism, unit normals, inside the reach, never inside the inner edge, gone by the end,
+enters in the rim band, sweeps the hole's way at least 0.97 of the turns, in the plane at full flatten.
+`BlackHoleSolitonDiskTests` pins the wiring. The look lab (`Docs/Studios/BlackHoleLookLab.html`) draws the disk with
+the same map at the game's proportions.
 
 ## 6. Tools, keys, console and the test scene — retired (2026-10-10)
 

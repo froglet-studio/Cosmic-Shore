@@ -17,6 +17,9 @@
 //                                                 w 0: the domain's own bright (a shed: the OLD domain's)
 //     _SliceAxis   = (camera world position at the steal, shed subdivision) — the ROLL peels away from it;
 //                    a SUCTION's sink at the stamp (xyz), which fixes its order and its vortex's axis
+//     _SlicePlane.yzw (a SUCTION only) = a black hole's spin axis × its disk's rim radius: not zero means the
+//                    suction is drawn as that hole's accretion disk (Docs/BLACK_HOLE.md §5.6); _SliceAxis.w is then
+//                    the disk's inner radius
 //     _SliceCentre = a SUCTION's LIVE sink (world xyz), refreshed while the eater lives — the one stamp a burst
 //                    is ever written after its spawn (the §1 moving-target exception, the SuctionGraph's _Location)
 // Their Properties-block defaults are the UNSTAMPED state — age 0, zero flight — which renders the
@@ -134,6 +137,9 @@ Shader "CosmicShore/PrismCollisionBurst"
 
         // The platform clock every prism stamp is written against (PrismClock.cs). NEVER _Time.
         float _PrismClock;
+        // The soliton disk's shape (turns, stretch, flatten, band): a per-frame global from BlackHoleWarp, read only
+        // by a suction whose stamp carries a disk.
+        float4 _PrismAccretionShape;
 
         // The occlusion corridor's globals — the platform law every prism and every debris chunk
         // obeys (Docs/PRISM_ANIMATION.md §4.7). A burst is born where a prism was rammed or thrown,
@@ -213,6 +219,22 @@ Shader "CosmicShore/PrismCollisionBurst"
             shape.spinCap = _FragmentSize.z;
             shape.levelRef = _FragmentSize.w;
             shape.variety = _FragmentVariety;
+            // A black hole's meal is its accretion disk: the stamp carries the hole's spin axis × the rim radius.
+            float3 disk = PRISM_BURST_PROP(float4, _SlicePlane).yzw;
+            float rim = length(disk);
+            if (rim > 1e-4)
+            {
+                PrismBurstAccretionShape ring;
+                ring.turns = _PrismAccretionShape.x;
+                ring.stretch = _PrismAccretionShape.y;
+                ring.flatten = _PrismAccretionShape.z;
+                ring.band = _PrismAccretionShape.w;
+                float4 stamped = PRISM_BURST_PROP(float4, _SliceAxis);
+                PrismBurstAccretionPose(f.rest, f.normal, TransformObjectToWorld(centroidOS), f.centre, f.radius, age,
+                    timing.y, PRISM_BURST_PROP(float4, _SliceCentre).xyz, stamped.xyz, disk / rim, rim, stamped.w,
+                    timing.z, ring, posWS, nrmWS);
+                return;
+            }
             PrismBurstSuctionPose(f.rest, f.normal, TransformObjectToWorld(centroidOS), f.centre, f.faceCentre, f.faceU, f.faceV,
                 centroidOS, input.tri.z, f.radius, age, timing.y, PRISM_BURST_PROP(float4, _SliceCentre).xyz, PRISM_BURST_PROP(float4, _SliceAxis).xyz,
                 float4(_FragmentNoise.x, _FragmentNoise.y, timing.z, _SuctionShape.w), shape, posWS, nrmWS);
