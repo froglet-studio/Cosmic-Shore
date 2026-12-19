@@ -247,6 +247,7 @@ public static class Program
         TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
+        Growth();
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -940,5 +941,35 @@ public static class Program
         Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0,
             $"{cases} crowds ({crystalRoute} by crystals, {prismRoute} by prisms), {bad} answered unlike the model{first}; " +
             $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
+    }
+
+    // B26. A merged colony grows into its size by eating (ShapeshifterGrowth, as ShapeshifterColony.Growth.cs ships it;
+    // Garrett, 2026-12-19): full mass is size 1, half mass the cube root of a half, a colony eating from a quarter of
+    // its mass to all of it reaches size 1 without the shown size ever moving more than rate*dt in a frame, and a colony
+    // not yet weighed counts as paid.
+    static void Growth()
+    {
+        const float full = 100f, growSeconds = 4f, dt = 1f / 30f;
+        float atFull = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full, 0f, full));
+        float atHalf = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full * 0.5f, 0f, full));
+        float unweighed = ShapeshifterGrowth.PaidShare(10f, 0f, 0f);
+        float brought = full * 0.25f, eaten = 0f;
+        float growFrom = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+        float shown = growFrom, maxStep = ShapeshifterGrowth.Rate(growFrom, growSeconds) * dt, worst = 0f;
+        int frames = 0;
+        for (; frames < 100000 && shown != 1f; frames++)
+        {
+            if (eaten < full - brought) eaten = Math.Min(full - brought, eaten + 0.05f);
+            float to = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+            if (to >= 0.9999f) to = 1f;
+            float next = ShapeshifterGrowth.Step(shown, to, growFrom, growSeconds, dt);
+            worst = Math.Max(worst, Math.Abs(next - shown));
+            shown = next;
+        }
+        bool ok = Math.Abs(atFull - 1f) < 1e-6f && Math.Abs(atHalf - 0.7937f) < 1e-4f && unweighed == 1f &&
+                  shown == 1f && worst <= maxStep * (1f + 1e-5f);
+        Bar("B26 a merged colony grows into its size by eating", ok,
+            $"full {atFull:0.0000}, half {atHalf:0.0000}, unweighed paid {unweighed}; from 0.25 mass ({growFrom:0.0000}) to size {shown} in {frames} frames, " +
+            $"largest step {worst:0.000000} <= {maxStep:0.000000}");
     }
 }

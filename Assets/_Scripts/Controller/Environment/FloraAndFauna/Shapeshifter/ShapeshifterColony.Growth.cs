@@ -14,7 +14,7 @@ namespace CosmicShore.Gameplay
         bool Growing => _shown != 1f || _growTo != 1f;
 
         /// <summary>The share of its own size its mass has paid for (1 once it has).</summary>
-        public float PaidShare => _brought < 0f || _fullVolume <= 0f ? 1f : Mathf.Clamp01((_brought + _eaten) / _fullVolume);
+        public float PaidShare => ShapeshifterGrowth.PaidShare(_brought, _eaten, _fullVolume);
 
         /// <summary>
         /// A merged colony's growth, every frame while it is growing: once its members are born, weigh the body at its
@@ -30,12 +30,11 @@ namespace CosmicShore.Gameplay
                 {
                     float paid = PaidShare;
                     if (paid < 1f && _inside && !_departing && IsSimAuthority) Graze();
-                    _growTo = Mathf.Max(0.05f, Mathf.Pow(PaidShare, 1f / 3f));
+                    _growTo = ShapeshifterGrowth.SizeFor(PaidShare);
                     if (_growTo >= 0.9999f) { _growTo = 1f; _brought = -1f; }
                 }
             }
-            float rate = Mathf.Max(0.02f, Mathf.Abs(1f - _growFrom)) / growSeconds;
-            _shown = Mathf.MoveTowards(_shown, _growTo, rate * dt);
+            _shown = ShapeshifterGrowth.Step(_shown, _growTo, _growFrom, growSeconds, dt);
             if (_shown == 1f && _growTo == 1f) _growFrom = 1f;
         }
 
