@@ -31798,3 +31798,13 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-18, claude/showcase-cell-2) A merged colony is born at its swarm's size and grows to its own over about 10 s, with no jump in place or size; its members never pass through each other while its circle widens. A mimic stands inside the membrane at its own size (a Kaiju's mimic need not sit on the nucleus).
 - [ ] (2026-12-18, claude/showcase-cell-4) A crowd becomes the colony whose prisms its bodies fit best: Big, Giant and Kaiju form less often than before (about a third fewer merges), and no Big swarm has fewer than 6 bodies. Fillers that join a swarm drop their hearts as lime crystals when it merges.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
+
+## Stoat Mass rebalance: small stones, no feed (2026-12-19, claude/stoat-mass-rebalance)
+
+`Docs/Stoat/MASS_PLAN.md`, last section. Not run in Unity: `unity_refcompile` and `gates.sh` cannot run on this Windows machine. Run instead: Unity's Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor outside the editor (0 errors); a dotnet reflection runner on `StoatSlingTests` (61 passed, the 17 that need engine calls not run); `author_stoat_assets.py --check` OK; Brood Rush before and after in the headless judge (`brood_judge.py`, 12 matches a set). In the editor, flying the Stoat:
+- [ ] EditMode: `StoatSlingTests` green (all 78).
+- [ ] Brood Rush, Mass 0: place a hole (right stick, RT) in a dense rival patch. It swallows prisms, the Mass flower does NOT gain a petal, and the Mass card's gauge stays empty.
+- [ ] Collect a Mass crystal: the Mass flower gains as on any other hull, and the next hole pulls harder.
+- [ ] The stone a fed hole leaves is small (12 x 0.45 x 3.3 units at Mass 0, the 20 x 0.75 x 5.5 slab at Mass 10), still shielded, still readable against the trail. Judge whether it is too small to notice.
+- [ ] At Mass 5 or more the stone is super-shielded and smaller still (about 7 to 11 units wide). Judge whether it still reads as a stone. The omni crystal's super prism follows the same numbers.
+- [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge now puts its AI near the bottom of the builders (index 0.07 to 0.19); say whether a player's Stoat feels too weak, and the stone numbers go up from there.

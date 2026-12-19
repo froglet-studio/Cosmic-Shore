@@ -205,3 +205,82 @@ a Mass 0 stone at 1.05, barely larger than a trail prism.) The omni crystal's su
 (`StoatOmniHuntConfig.prismUsesStoneScale`) reads the same numbers, so it shrinks the same. The size is one
 transform scale on the prism (`StoatStone.Lay`: `AdmitTargetScale`, `TargetScale`), so the collider and the look
 shrink together. Not seen in the editor.
+
+## 2026-12-19: the rebalance. Stones about 1/100 of their volume, and the feed off
+
+Yash and Caleb, Brood Rush playtests: the stones "are far too big; make them about 100x smaller", the Stoat
+"easily just wins by far", and dropping a hole where prisms are dense to level Mass up is "very no brainer".
+Both are vessel numbers in `StoatSlingConfig.asset`, so they hold in every game (a mode never changes the vessel).
+No code path changed.
+
+| Number (`StoatSlingConfig.asset`) | Was | Now |
+|---|---|---|
+| `prismsPerFeedLevel` | 10 | **0 (the feed is off)** |
+| `stoneScaleAtZero` | 1.5 | 0.6 |
+| `stoneScalePerPetal` | 0.305 | 0.04 |
+| `stoneScaleMin` / `stoneScaleMax` | 1 / 5.6 | 0.5 / 1.2 |
+| `superStoneScale` | 0.4 | 0.45 |
+
+**"100x smaller" is read as volume.** The stone's scale is one number on all three axes of its base slab
+(`stoneBaseScale` 20 x 0.75 x 5.5, volume 82.5), so its volume, which is what the volume books score, goes with the
+cube. 1/100 on each axis would be a slab 0.9 units long, which cannot be seen; 1/100 of the volume is 1/4.6 on each
+axis. Mass levels run 0 to 15 (the rule's "petals").
+
+| Stone | Scale was | Scale now | Volume was | Volume now | Ratio |
+|---|---|---|---|---|---|
+| Mass 0, shielded | 1.5 | 0.6 | 278 | 17.8 | 1/16 |
+| Mass 4, the largest shielded | 2.72 | 0.76 | 1,660 | 36 | 1/46 |
+| Mass 10, shielded rule | 4.55 | 1.0 | 7,771 | 82.5 | 1/94 |
+| the most (Mass 15), shielded rule | 5.6 | 1.2 | 14,488 | 143 | 1/102 |
+| Mass 5, super-shielded | 1.21 | 0.36 | 146 | 3.8 | 1/38 |
+| Mass 10, super-shielded | 1.82 | 0.45 | 497 | 7.5 | 1/66 |
+| the most, super-shielded | 2.24 | 0.54 | 927 | 13 | 1/71 |
+
+The low end is not cut by a full 100: one Stoat trail prism holds about 12 (1.5 x 0.75 x 5.5 x `trailVolume` 1.94),
+and a Mass 0 stone at 1/100 would hold 2.8, a quarter of a trail prism. The numbers keep the smallest shielded stone
+above one trail prism and put the largest super-shielded stone at about one. Super-shielded stones under Mass 15 are
+below one trail prism of volume (0.3 to 0.6), but they are flat slabs 7 to 9 units wide, so they can still be seen.
+`superStoneScale` went UP from 0.4 to 0.45 only to hold that floor; a super stone is still under half a shielded one.
+The omni crystal's super prism reads the same numbers.
+
+**The feed is off, not capped.** `prismsPerFeedLevel` 0 is the switch the rule already had. On the feed's own preview a
+hole in a crowd swallowed about 34 rival prisms at Mass 0, three levels from one press. The Stoat's Mass now comes only
+from Mass crystals, the source every hull has. The hole still counts what it swallows (the stone's `stoneMinSwallowed`
+gate and Space 5 Accretion read it), and `FeedLevels`, `StepFeed` and `feedElement` stay for whoever turns it back on.
+The Mass card's gauge (`FeedProgress01`) reads empty while it is off. No AI code reads the feed.
+
+### Measured: Brood Rush, the headless judge
+
+`Tools/Compute/evaluators/brood_judge.py`, the real game's C# headless (Amoebius player built from da78f933b9), 3v3,
+Legendary AI, intensity 2, hulls Stoat + the card's seven, 6 rounds = 12 matches a set, the same deal and seeds in every
+set, the new numbers passed as in-memory overrides. Index = the hull's VC + VD over the match's mean; 1.00 is the field,
+the bar is 0.90 to 1.10. The Stoat sat in 8 matches of each set.
+
+| Set | Stoat mean VC | Stoat index | Stoat rank of 8 | Field mean VC+VD (others) |
+|---|---|---|---|---|
+| Before, card start (Mass 0) | 2,904 | 0.62 | 4 | 5,511 |
+| After, card start | 248 | 0.07 | 8 | 5,823 |
+| Before, Stoat starts at Mass 10 | 46,886 | **3.88** | **1** | 4,904 |
+| After, Stoat starts at Mass 10 | 711 | 0.19 | 6 | 5,178 |
+
+Before, a Stoat at Mass 10 made 9.6x the field's mean and twice the next hull (Swordfish 1.78); one seat made 80,638.
+At the card's start the AI's Stoat was mid-field because the AI takes few crystals; the feed was lifting it during the
+match (its stones grew as it ate). After, the Stoat no longer leads at any Mass. Its win share did not move (3 of 8 in
+three sets, 4 of 8 in the Mass 10 before set): a Brood Rush win is the team's broods, not one pilot's volume.
+
+**It overshoots on this measure.** After, the Stoat's AI is the weakest builder in the set (0.07 to 0.19; the Dolphin,
+Manta and Rhino sit at 0.08 to 0.30 too, so the AI measure is rough). One middle point was measured the same way, the
+feed off and the stones at `1.0 + 0.1 x Mass`, most 2.5, super 0.45 (Mass 10 volume 660, 1/12 of before):
+
+| Set | Stoat mean VC | Stoat index |
+|---|---|---|
+| Middle, card start | 999 | 0.28 |
+| Middle, Stoat starts at Mass 10 | 5,408 | 1.11 |
+
+So if hand play finds the 1/100 Stoat too weak a builder, the stone numbers have room up to about that middle point
+before the Stoat passes the field at Mass 10. Shipped is what the playtest asked for; the middle point is on record
+for the next pass. Not measured: a human Stoat (a player places holes in denser spots than the AI), Fulmen, and any
+other hull's Mass game.
+
+Verified outside the editor only (Roslyn compile of both assemblies, `StoatSlingTests` 61 pure tests through a
+reflection runner, `author_stoat_assets.py --check`); the hand checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
