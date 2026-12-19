@@ -36,8 +36,9 @@ namespace CosmicShore.Engine.Events
         /// </summary>
         sealed class PersistentCall
         {
-            readonly Func<Object, object, Delegate> m_Bind; // null: a finished listener with nothing to re-aim
+            readonly Func<Object, object, Delegate> m_Bind; // null: a finished listener with nothing to re-aim, or no listener at all
             Delegate m_Listener;
+            bool m_Bound;
 
             public readonly Object Target;
             public readonly string MethodName;
@@ -50,10 +51,22 @@ namespace CosmicShore.Engine.Events
                 Argument = argument;
                 m_Bind = bind;
                 m_Listener = listener;
+                m_Bound = listener != null || bind == null;
             }
 
-            /// <summary>The listener for this target and argument, bound on first use (a clone that never fires binds nothing).</summary>
-            public Delegate Listener => m_Listener ??= m_Bind(Target, Argument);
+            /// <summary>
+            /// The listener for this target and argument, bound on first use (a clone that never fires binds
+            /// nothing). Null for a call that names no method the loader could bind: it is counted and named,
+            /// as the original keeps it in its list, and never fires.
+            /// </summary>
+            public Delegate Listener
+            {
+                get
+                {
+                    if (!m_Bound) { m_Listener = m_Bind(Target, Argument); m_Bound = true; }
+                    return m_Listener;
+                }
+            }
 
             /// <summary>
             /// This call as a clone of its owner carries it: a target or an Object argument that has a
@@ -73,6 +86,10 @@ namespace CosmicShore.Engine.Events
         // Never part of the event's serialized shape: the content loader fills the calls in
         // (SceneInstantiator), and a clone takes them through CloneForInstance.
         [NonSerialized] List<PersistentCall> m_Persistent = new();
+        // Each call's on/off state, index for index with m_Persistent. It belongs to THIS event, not to
+        // the call: a clone shares the calls whose target lies outside the cloned tree, and switching
+        // one off on the clone (a copied button, silenced) must leave the original's call firing.
+        [NonSerialized] List<UnityEventCallState> m_States = new();
         [NonSerialized] List<Delegate> m_Runtime = new();
 
         /// <summary>
@@ -81,11 +98,26 @@ namespace CosmicShore.Engine.Events
         /// each clone whose own <paramref name="target"/> or Object <paramref name="argument"/> the
         /// call is re-aimed at (see <see cref="CloneForInstance"/>). It must not capture either.
         /// </summary>
-        public void AddPersistentListener(Object target, string methodName, object argument, Func<Object, object, Delegate> bind)
+        public void AddPersistentListener(Object target, string methodName, object argument, Func<Object, object, Delegate> bind,
+            UnityEventCallState state = UnityEventCallState.RuntimeOnly)
         {
             if (bind is null) throw new ArgumentNullException(nameof(bind));
-            var listener = bind(target, argument);
-            if (listener != null) m_Persistent.Add(new PersistentCall(target, methodName, argument, bind, listener));
+            AddCall(new PersistentCall(target, methodName, argument, bind, bind(target, argument)), state);
+        }
+
+        /// <summary>
+        /// Content-loader entry point for an authored call it cannot bind (no target, no method name, or
+        /// no method of that name and mode). The original keeps such a call in its list: it is counted,
+        /// <see cref="GetPersistentTarget"/> and <see cref="GetPersistentMethodName"/> report it, and it
+        /// never fires. Keeping it keeps every later call at the index the game's loops expect.
+        /// </summary>
+        public void AddUnboundPersistentCall(Object target, string methodName, UnityEventCallState state = UnityEventCallState.RuntimeOnly)
+            => AddCall(new PersistentCall(target, methodName, null, bind: null, listener: null), state);
+
+        void AddCall(PersistentCall call, UnityEventCallState state)
+        {
+            m_Persistent.Add(call);
+            m_States.Add(state);
         }
 
         /// <summary>
@@ -101,15 +133,33 @@ namespace CosmicShore.Engine.Events
                 // The recipe holds the delegate's type and method only, never this target.
                 var type = call.GetType();
                 var method = call.Method;
-                m_Persistent.Add(new PersistentCall(target, method.Name, null, (t, _) => Delegate.CreateDelegate(type, t, method), call));
+                AddCall(new PersistentCall(target, method.Name, null, (t, _) => Delegate.CreateDelegate(type, t, method), call), UnityEventCallState.RuntimeOnly);
             }
-            else m_Persistent.Add(new PersistentCall(null, call.Method.Name, null, bind: null, call));
+            else AddCall(new PersistentCall(null, call.Method.Name, null, bind: null, call), UnityEventCallState.RuntimeOnly);
         }
 
         public int GetPersistentEventCount() => m_Persistent.Count;
         public string GetPersistentMethodName(int index) => index >= 0 && index < m_Persistent.Count ? m_Persistent[index].MethodName : string.Empty;
         public Object GetPersistentTarget(int index) => index >= 0 && index < m_Persistent.Count ? m_Persistent[index].Target : null;
-        public void SetPersistentListenerState(int index, UnityEventCallState state) { }
+
+        /// <summary>
+        /// Switches one inspector-authored call on or off, for this event only (a clone or the original
+        /// keeps its own). <see cref="UnityEventCallState.Off"/> stops it firing; both other states fire
+        /// it, since a player is always at runtime. Takes effect from the next Invoke. An index outside
+        /// the persistent calls throws, as the original's list does.
+        /// </summary>
+        public void SetPersistentListenerState(int index, UnityEventCallState state)
+        {
+            if (index < 0 || index >= m_States.Count) throw new ArgumentOutOfRangeException(nameof(index));
+            m_States[index] = state;
+        }
+
+        /// <summary>The state of one inspector-authored call (an index outside them throws, as the original's list does).</summary>
+        public UnityEventCallState GetPersistentListenerState(int index)
+        {
+            if (index < 0 || index >= m_States.Count) throw new ArgumentOutOfRangeException(nameof(index));
+            return m_States[index];
+        }
 
         public void RemoveAllListeners() => m_Runtime.Clear();
 
@@ -128,6 +178,7 @@ namespace CosmicShore.Engine.Events
             var clone = (UnityEventBase)MemberwiseClone();
             clone.m_Persistent = new List<PersistentCall>(m_Persistent.Count);
             foreach (var call in m_Persistent) clone.m_Persistent.Add(call.ForClone(counterparts));
+            clone.m_States = new List<UnityEventCallState>(m_States); // the original serializes m_CallState: a clone starts as its source is now
             clone.m_Runtime = new List<Delegate>(m_Runtime);
             return clone;
         }
@@ -144,11 +195,20 @@ namespace CosmicShore.Engine.Events
                 if (m_Runtime[i].Equals(call)) { m_Runtime.RemoveAt(i); return; }
         }
 
+        /// <summary>The listeners one Invoke calls, in order: the persistent calls that are on and bound, then the runtime ones.</summary>
         protected Delegate[] Snapshot()
         {
             var all = new Delegate[m_Persistent.Count + m_Runtime.Count];
-            for (int i = 0; i < m_Persistent.Count; i++) all[i] = m_Persistent[i].Listener;
-            m_Runtime.CopyTo(all, m_Persistent.Count);
+            int n = 0;
+            for (int i = 0; i < m_Persistent.Count; i++)
+            {
+                if (m_States[i] == UnityEventCallState.Off) continue;
+                var listener = m_Persistent[i].Listener;
+                if (listener != null) all[n++] = listener;
+            }
+            m_Runtime.CopyTo(all, n);
+            n += m_Runtime.Count;
+            if (n < all.Length) Array.Resize(ref all, n); // only when a call is off or unbound
             return all;
         }
 

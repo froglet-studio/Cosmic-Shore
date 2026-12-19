@@ -220,16 +220,16 @@ public class ClonePersistentCallTests : IDisposable
     // (the SkyBurstProjectile shape). Child "Flame": a probe whose call targets the ROOT.
     // ══════════════════════════════════════════════════════════════════════
 
-    const string ProbeGuid = "c10e0000000000000000000000000001";
+    internal const string ProbeGuid = "c10e0000000000000000000000000001";
     const string ListenerGuid = "c10e0000000000000000000000000002";
     const string ChannelScriptGuid = "c10e0000000000000000000000000003";
     const string ChannelGuid = "c10e0000000000000000000000000004";
     const string PrefabGuid = "c10e0000000000000000000000000005";
 
-    const string Header =
+    internal const string Header =
         "  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n";
 
-    static string Call(string indent, long target, string method, int mode, long objectArgument = 0, int boolArgument = 0) =>
+    internal static string Call(string indent, long target, string method, int mode, long objectArgument = 0, int boolArgument = 0, int callState = 2) =>
         $"{indent}- m_Target: {{fileID: {target}}}\n" +
         $"{indent}  m_TargetAssemblyTypeName: \n" +
         $"{indent}  m_MethodName: {method}\n" +
@@ -241,9 +241,9 @@ public class ClonePersistentCallTests : IDisposable
         $"{indent}    m_FloatArgument: 0\n" +
         $"{indent}    m_StringArgument: \n" +
         $"{indent}    m_BoolArgument: {boolArgument}\n" +
-        $"{indent}  m_CallState: 2\n";
+        $"{indent}  m_CallState: {callState}\n";
 
-    static string GameObjectDoc(long id, string name, params long[] components)
+    internal static string GameObjectDoc(long id, string name, params long[] components)
     {
         string list = "";
         foreach (long c in components) list += $"  - component: {{fileID: {c}}}\n";
@@ -252,7 +252,7 @@ public class ClonePersistentCallTests : IDisposable
                "  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n";
     }
 
-    static string TransformDoc(long id, long gameObject, long father, params long[] children)
+    internal static string TransformDoc(long id, long gameObject, long father, params long[] children)
     {
         string list = children.Length == 0 ? "  m_Children: []\n" : "  m_Children:\n";
         foreach (long c in children) list += $"  - {{fileID: {c}}}\n";
@@ -261,7 +261,7 @@ public class ClonePersistentCallTests : IDisposable
                $"  m_ConstrainProportionsScale: 0\n{list}  m_Father: {{fileID: {father}}}\n  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: 0}}\n";
     }
 
-    static string ScriptDoc(long id, long gameObject, string scriptGuid, string body) =>
+    internal static string ScriptDoc(long id, long gameObject, string scriptGuid, string body) =>
         $"--- !u!114 &{id}\nMonoBehaviour:\n{Header}  m_GameObject: {{fileID: {gameObject}}}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n" +
         $"  m_Script: {{fileID: 11500000, guid: {scriptGuid}, type: 3}}\n  m_Name: \n  m_EditorClassIdentifier: \n{body}";
 
