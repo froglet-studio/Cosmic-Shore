@@ -1141,6 +1141,8 @@ void main(){
         readonly List<TGroup> _tGroupPool = new(), _tOrder = new();
         readonly float[] _boneData = new float[MaxBones * 16];
         float[] _sortKeys = new float[1024];
+        int[] _sortIndex = new int[1024];
+        readonly List<Item> _sorted = new();
 
         /// <summary>
         /// Draw one camera. The whole draw is a read-only transform pass (nothing here writes a
@@ -1287,19 +1289,35 @@ void main(){
             _tGroupTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tgs;
             foreach (var g in _tOrder)
             {
+                var drawn = g.Items;
                 if (g.Items.Count > 1)
                 {
                     long ts = System.Diagnostics.Stopwatch.GetTimestamp();
-                    // Back to front: sorted on a plain array of keys (the negated distances) that carries the items
-                    // with it, instead of a comparison callback per pair.
+                    // Back to front. The sort moves a key (the negated distance) and an index, not the items;
+                    // the items are then copied once, in order. A group already in order is drawn as it is.
                     var span = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(g.Items);
-                    if (_sortKeys.Length < span.Length) _sortKeys = new float[Math.Max(span.Length, _sortKeys.Length * 2)];
-                    var keys = _sortKeys.AsSpan(0, span.Length);
-                    for (int i = 0; i < span.Length; i++) keys[i] = -span[i].Distance;
-                    keys.Sort(span);
+                    bool ordered = true;
+                    for (int i = 1; i < span.Length; i++)
+                        if (span[i].Distance > span[i - 1].Distance) { ordered = false; break; }
+                    if (!ordered)
+                    {
+                        if (_sortKeys.Length < span.Length)
+                        {
+                            _sortKeys = new float[Math.Max(span.Length, _sortKeys.Length * 2)];
+                            _sortIndex = new int[_sortKeys.Length];
+                        }
+                        var keys = _sortKeys.AsSpan(0, span.Length);
+                        var index = _sortIndex.AsSpan(0, span.Length);
+                        for (int i = 0; i < span.Length; i++) { keys[i] = -span[i].Distance; index[i] = i; }
+                        keys.Sort(index);
+                        _sorted.Clear();
+                        _sorted.EnsureCapacity(span.Length);
+                        for (int i = 0; i < index.Length; i++) _sorted.Add(span[index[i]]);
+                        drawn = _sorted;
+                    }
                     _tSortTicks += System.Diagnostics.Stopwatch.GetTimestamp() - ts;
                 }
-                DrawBatch(g.Items);
+                DrawBatch(drawn);
             }
 
             _gl.DepthMask(true);

@@ -24,13 +24,14 @@ namespace CosmicShore.Render
 
         /// <summary>Parts measured inside a section (they are already in that section's time).</summary>
         public const int InstanceWrites = 0, Ribbons = 1, Particles = 2, Lines = 3, EntityHandOver = 4, EntityCull = 5,
-            MeshUploads = 6, GraphBinds = 7, RendererWalk = 8, TransparentGroup = 9, TransparentSort = 10, Morphs = 11, DirtySlots = 12, UiText = 13, UiGraphics = 14, SubCount = 15;
+            MeshUploads = 6, GraphBinds = 7, RendererWalk = 8, TransparentGroup = 9, TransparentSort = 10, Morphs = 11, DirtySlots = 12, UiText = 13, UiGraphics = 14, UiPopulate = 15, UiPush = 16, UiFlush = 17, UiCustom = 18, SubCount = 19;
 
         static readonly string[] s_subNames =
         {
             "instanceWrites", "collect.ribbons", "collect.particles", "collect.lines", "collect.entityHandOver",
             "collect.entityCull", "meshUploads", "graphBinds", "collect.rendererWalk", "transparent.group", "transparent.sort",
             "collect.morphs", "collect.dirtySlots", "ui.text", "ui.graphics",
+            "ui.populate", "ui.push", "ui.flush", "ui.customSetup",
         };
 
         /// <summary>Per-frame counts.</summary>

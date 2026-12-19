@@ -169,7 +169,7 @@ void main(){
             DrawCalls = 0;
             GraphicsDrawn = 0;
             Tmp?.BeginFrame();
-            _textTicks = _graphicTicks = 0; _nodes = 0;
+            _textTicks = _graphicTicks = _popTicks = _pushTicks = _flushTicks = _customTicks = 0; _nodes = 0;
 
             LiveComponents<Canvas>.CollectActive(_canvases);
             var canvases = _canvases;
@@ -213,12 +213,16 @@ void main(){
             _gl.Disable(EnableCap.StencilTest);
             RenderCpuSplit.AddSub(RenderCpuSplit.UiText, _textTicks);
             RenderCpuSplit.AddSub(RenderCpuSplit.UiGraphics, _graphicTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiPopulate, _popTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiPush, _pushTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiFlush, _flushTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiCustom, _customTicks);
             RenderCpuSplit.AddCount(RenderCpuSplit.UiNodes, _nodes);
             RenderCpuSplit.AddCount(RenderCpuSplit.UiGraphicsDrawn, GraphicsDrawn);
             RenderCpuSplit.AddCount(RenderCpuSplit.UiDraws, DrawCalls);
         }
 
-        long _textTicks, _graphicTicks;
+        long _textTicks, _graphicTicks, _popTicks, _pushTicks, _flushTicks, _customTicks;
         int _nodes;
 
         // Stable key for "hierarchy order" between canvases in different roots.
@@ -367,6 +371,7 @@ void main(){
             if (a <= 0.0005f && !forceVisible) return;
             var rt = g.rectTransform;
 
+            long tp0 = System.Diagnostics.Stopwatch.GetTimestamp();
             _mesh.Clear();
             uint tex;
             if (Graphic.BuildsOwnMesh(g.GetType()))
@@ -410,8 +415,11 @@ void main(){
                     if ((object)g is TMP_Text) { DrawText(g, alpha, clip); return; }
                     return; // unknown graphic types draw nothing (like a Graphic with no OnPopulateMesh)
             }
+            _popTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tp0;
             if (_mesh.vertices.Count == 0) return;
             GraphicsDrawn++;
+            long tq0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            long fl0 = _flushTicks;
 
             // A material whose shader is a translated UI shader draws on its own (UiCustomShaders).
             var custom = g.materialForRendering is { shader: { } sh } m && UiCustomShaders.ByName.TryGetValue(sh.name, out var def) ? def : null;
@@ -427,18 +435,44 @@ void main(){
             bool uv1 = custom is { UsesUv1: true };
             // The game's ColorGrade makes CosmicShore/UI/GradedDefault every material-less Graphic's default.
             float mode = custom == null && g.materialForRendering is { shader: { } gs } && gs.name == GradedDefaultShader ? 2f : 0f;
-            foreach (var v in _mesh.vertices)
+            // The vertices go into the batch through a span over space reserved once, and a vertex whose colour
+            // is the one before it (nearly all of a graphic's) reuses that colour's linear value: the same numbers
+            // as a conversion and 21 appends per vertex.
+            var meshVerts = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_mesh.vertices);
+            int at = _verts.Count;
+            System.Runtime.InteropServices.CollectionsMarshal.SetCount(_verts, at + meshVerts.Length * Floats);
+            var dst = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_verts).Slice(at);
+            EngineColor lastColor = default; Vector4 lastLinear = default; bool haveLast = false;
+            for (int vi = 0, o = 0; vi < meshVerts.Length; vi++, o += Floats)
             {
+                ref readonly var v = ref meshVerts[vi];
                 var p = toWorld.Apply(v.position);
                 EngineColor vc = v.color;
                 vc = new EngineColor(vc.r * crColor.r, vc.g * crColor.g, vc.b * crColor.b, vc.a);
-                var lc = ColorSpace.Linear(vc);
+                if (!haveLast || vc.r != lastColor.r || vc.g != lastColor.g || vc.b != lastColor.b || vc.a != lastColor.a)
+                {
+                    lastLinear = ColorSpace.Linear(vc);
+                    lastColor = vc; haveLast = true;
+                }
+                var lc = lastLinear;
                 lc.W *= alpha;
-                var sdf = uv1 ? new Vector4(v.uv1.x, v.uv1.y, v.uv1.z, v.uv1.w) : default;
-                Push(p.x + offset.X, p.y + offset.Y, v.uv0.x, v.uv0.y, lc, clip, sdf, default, mode);
+                dst[o] = p.x + offset.X; dst[o + 1] = p.y + offset.Y; dst[o + 2] = v.uv0.x; dst[o + 3] = v.uv0.y;
+                dst[o + 4] = lc.X; dst[o + 5] = lc.Y; dst[o + 6] = lc.Z; dst[o + 7] = lc.W;
+                dst[o + 8] = clip.X; dst[o + 9] = clip.Y; dst[o + 10] = clip.Z; dst[o + 11] = clip.W;
+                if (uv1) { dst[o + 12] = v.uv1.x; dst[o + 13] = v.uv1.y; dst[o + 14] = v.uv1.z; dst[o + 15] = v.uv1.w; }
+                else { dst[o + 12] = 0f; dst[o + 13] = 0f; dst[o + 14] = 0f; dst[o + 15] = 0f; }
+                dst[o + 16] = 0f; dst[o + 17] = 0f; dst[o + 18] = 0f; dst[o + 19] = 0f;
+                dst[o + 20] = mode;
             }
             foreach (var i in _mesh.indices) _idx.Add(baseIndex + (uint)i);
-            if (custom != null) FlushCustom(custom, g, tex, root);
+            _pushTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tq0 - (_flushTicks - fl0);
+            if (custom != null)
+            {
+                long tc0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long fl1 = _flushTicks;
+                FlushCustom(custom, g, tex, root);
+                _customTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tc0 - (_flushTicks - fl1);
+            }
         }
 
         const string GradedDefaultShader = "CosmicShore/UI/GradedDefault";
@@ -576,6 +610,7 @@ void main(){
         unsafe void Flush()
         {
             if (_idx.Count == 0) { _verts.Clear(); return; }
+            long tf0 = System.Diagnostics.Stopwatch.GetTimestamp();
             _gl.BindVertexArray(_vao);
             _gl.BindBuffer(BufferTargetARB.ArrayBuffer, _vbo);
             var va = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_verts);
@@ -590,6 +625,7 @@ void main(){
             DrawCalls++;
             _verts.Clear();
             _idx.Clear();
+            _flushTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tf0;
         }
 
         public void Dispose()
