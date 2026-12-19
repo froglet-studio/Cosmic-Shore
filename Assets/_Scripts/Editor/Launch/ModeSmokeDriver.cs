@@ -4,6 +4,7 @@ using System.Reflection;
 using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
+using CosmicShore.RealPlay;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.UI;
 using CosmicShore.Utility;
@@ -31,6 +32,11 @@ namespace CosmicShore.Editor
     /// </list>
     /// It never writes a vessel, prism, score, course, timer or end condition. It runs from
     /// <see cref="EditorApplication.update"/>, so nothing of it is in the game's assemblies or in a build.
+    ///
+    /// <para><b>The fidelity run</b> (a result with a <see cref="ModeSmokeResult.setup"/>) does not write the launch
+    /// data here at all: it hands the whole play to <see cref="RealPlayRun"/>, which opens the card's REAL launch panel,
+    /// presses its buttons, presses Start and records what the panel showed, what was launched, what the match seated
+    /// and what the end screen reported. The same seven smoke facts come back from it, measured the same way.</para>
     /// </summary>
     public sealed class ModeSmokeDriver
     {
@@ -63,8 +69,11 @@ namespace CosmicShore.Editor
         readonly HashSet<IPlayer> _flownByAI = new();
         readonly List<string> _notes = new();
 
+        // The fidelity run's play, or null for the plain smoke.
+        readonly RealPlayRun _realPlay;
+
         public Phase Current => _phase;
-        public bool IsMatchPhase => _phase == Phase.Match || _phase == Phase.StartTurn;
+        public bool IsMatchPhase => _realPlay != null ? _realPlay.IsMatchPhase : _phase == Phase.Match || _phase == Phase.StartTurn;
 
         public ModeSmokeDriver(ModeSmokeConfigSO config, SO_ArcadeGame card, ModeSmokeResult result, double now)
         {
@@ -74,12 +83,60 @@ namespace CosmicShore.Editor
             _startedAt = now;
             _phaseStarted = now;
             _result.phaseReached = Phase.Boot.ToString();
+            if (string.IsNullOrEmpty(result.setup)) return;
+            _realPlay = new RealPlayRun(card.Mode, new RealPlayOptions
+            {
+                setup = result.setup == "random" ? "random" : "default",   // "remembered" presses nothing either
+                seed = result.seed,
+                steps = config.FidelityPresses,
+                rematch = result.rematch,
+                timeScale = config.TimeScale,
+                bootTimeoutSeconds = config.BootTimeoutSeconds,
+                sceneTimeoutSeconds = config.SceneTimeoutSeconds,
+                startTimeoutSeconds = config.StartTimeoutSeconds,
+                matchBudgetSeconds = result.matchBudgetSeconds,
+                endMatchAtBudget = config.FidelityEndsMatchAtBudget,
+                endScreenTimeoutSeconds = config.EndScreenTimeoutSeconds,
+                movingDistance = config.MovingDistance,
+            }, now);
+        }
+
+        /// <summary>The fidelity run's tick: the real-play run plays, and its facts are this mode's smoke facts.</summary>
+        bool TickRealPlay(double now)
+        {
+            bool done = _realPlay.Tick(now);
+            CopyRealPlayFacts();
+            if (done) _phase = Phase.Done;
+            return done;
+        }
+
+        void CopyRealPlayFacts()
+        {
+            var play = _realPlay.Result;
+            play.setup = _result.setup;   // "remembered" is played as an untouched open; keep its own name
+            _result.fidelity = play;
+            _result.phaseReached = play.phaseReached;
+            _result.reachedMenu = play.reachedMenu;
+            _result.sceneLoaded = play.sceneLoaded;
+            _result.turnStarted = play.turnStarted;
+            _result.seats = play.seats;
+            _result.aiSeats = play.aiSeats;
+            _result.movingSeats = play.movingSeats;
+            _result.gameEnded = play.gameEnded;
+            _result.turnEndsRaised = play.turnEndsRaised;
+            _result.gameSeconds = play.gameSeconds;
+            _result.wallSeconds = play.wallSeconds;
+            _result.notes = string.Join("; ", play.notes);
+            // A run that reached the match and timed out is judged by the smoke facts; one that never launched is a stop.
+            if (!string.IsNullOrEmpty(play.fault) && !play.turnStarted) _result.harnessFault = play.fault;
+            else if (!string.IsNullOrEmpty(play.fault)) _result.notes = (_result.notes.Length > 0 ? _result.notes + "; " : "") + play.fault;
         }
 
         /// <summary>Advances the run. Returns true once the mode is finished (passed or not) and Play can be left.</summary>
         public bool Tick(double now)
         {
             if (_phase == Phase.Done) return true;
+            if (_realPlay != null) return TickRealPlay(now);
             if (_gameData == null) _gameData = FindGameData();
             if (_gameData == null) return Fail(now, "GameDataSO not found");
 
@@ -98,6 +155,14 @@ namespace CosmicShore.Editor
         public void Abort(double now, string why)
         {
             if (_phase == Phase.Done) return;
+            if (_realPlay != null)
+            {
+                _realPlay.Abort(now, why);
+                CopyRealPlayFacts();
+                _result.harnessFault = why;
+                _phase = Phase.Done;
+                return;
+            }
             Fail(now, why);
         }
 
@@ -314,6 +379,7 @@ namespace CosmicShore.Editor
 
         public void Unsubscribe()
         {
+            _realPlay?.Unsubscribe();
             if (!_subscribed || _gameData == null) return;
             if (_gameData.OnMiniGameEnd != null) _gameData.OnMiniGameEnd.OnRaised -= OnGameEnd;
             if (_gameData.OnMiniGameTurnEnd != null) _gameData.OnMiniGameTurnEnd.OnRaised -= OnTurnEnd;

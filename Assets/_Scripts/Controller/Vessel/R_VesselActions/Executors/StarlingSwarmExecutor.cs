@@ -289,7 +289,8 @@ namespace CosmicShore.Gameplay
             foreach (var c in carrierColliders) if (c) c.enabled = false;
             if (!_swarmRoot)
             {
-                _swarmRoot = new GameObject("StarlingSwarm").transform;
+                // NotVesselHull: the members fly free in world space, so nothing that measures the hull may count them.
+                _swarmRoot = new GameObject("StarlingSwarm", typeof(NotVesselHull)).transform;
                 _swarmRoot.SetParent(transform, false);
             }
             if (memberModel) _modelRenderer = memberModel.GetComponentInChildren<SkinnedMeshRenderer>(true);
@@ -442,9 +443,10 @@ namespace CosmicShore.Gameplay
 
         void ScanVessels()
         {
-            // Registries, not scene walks: FindObjectsByType costs in proportion to every loaded
-            // object (each prism is one) and this ran once a second per Starling (perf hunt
-            // 2026-12-01). Live holds exactly the enabled instances the old filters kept.
+            // A registry, not a scene walk: FindObjectsByType costs in proportion to every loaded
+            // object (each prism is one) and this runs once a second per Starling (perf hunt
+            // 2026-12-01). Not identical to that walk: Live can list the vessels in a different
+            // order, and it leaves out a disabled VesselStatus, which the walk kept.
             _rivals.Clear();
             var live = VesselStatus.Live;
             for (int i = 0; i < live.Count; i++)
@@ -460,12 +462,8 @@ namespace CosmicShore.Gameplay
         void ScanFauna()
         {
             _fauna.Clear();
-            var live = Fauna.Live;
-            for (int i = 0; i < live.Count; i++)
-            {
-                var f = live[i];
+            foreach (var f in FindObjectsByType<Fauna>(FindObjectsSortMode.None))
                 if (f && f.isActiveAndEnabled) _fauna.Add(f);
-            }
         }
 
         void RefreshCell(Vector3 near, bool force)
@@ -770,7 +768,7 @@ namespace CosmicShore.Gameplay
                         }
                         if (stealRate > 0f && Rnd() < stealRate * dt)
                         {
-                            q.Steal(_status.PlayerName, _status.Domain);
+                            FrenzyVesselRules.StealOrDestroy(q, _status.PlayerName, _status.Domain, _status.Course * _status.Speed);
                             _rules.OnPrismRemoved();
                             continue;
                         }

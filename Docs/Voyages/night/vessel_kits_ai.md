@@ -306,7 +306,7 @@ Per vessel, as `gene [range] -> where it plugs in`:
   trail opens gaps above about **140 u/s** (7 / 0.05). Live at 1x, the same happens above about 420 u/s.
   Escort-sim trail density for a boosted Squirrel is therefore lower than in play.
 - Squirrel values (Assets/_Prefabs/Spacevessels/Squirrel.prefab 950-963):
-  - `initialWavelength 7`, `minWavelength 5`, `Gap 18.5`: two rails, each laid at plus or minus 9.25 u (`Gap x 0.5`).
+  - `initialWavelength 9` (7 until 2026-12-09, Caleb), `minWavelength 5`, `Gap 18.5`: two rails, each laid at plus or minus 9.25 u (`Gap x 0.5`).
   - `BaseScale (20, 0.75, 5.5)`, `maxBlockScale 5`, trail volume a fixed 1.35, `driftShieldsTrail 1`.
 - Drift (`DriftTrailActionExecutor` 65 and 79, every 0.05 s) calls `SetDotProduct(dot(course, forward))` (286-289):
   - `wavelength = max(5, 7 x |dot|)`, so a hard drift packs prisms at 5 u.

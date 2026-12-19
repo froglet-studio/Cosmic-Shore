@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-01-a-performance-change-replaces-the-code-f-a022b3",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T22:11:19+00:00",
+  "area": "Ark/Arkway/Wanderway trails, prism timers and jiggle, creatures, Starling, sprite sheets and shared AI steering",
+  "summary": "A performance change replaces the code for trail roll-off, prism timers, shield jiggle, the Boid mound search, the Starling's rival scan and sprite-sheet updates. It also replaces maths calls in creature reach and shared AI steering.",
+  "why": "Meant to cut per-frame work without changing limits. Timers due together keep their old order within each owner, and shields keep theirs, but the order between owners can differ. That might change which limbs are reused when a plant dies; no score or content change was found, but reading can't rule one out. Entries whose owner is destroyed can stay longer, and NaN ones can stay until the timer manager is destroyed. Starling rivals can come in a different order, and disabled components are left out; its fauna scan is unchanged. Ark, Arkway and Wanderway now remove each batch and raise its events before withering, so a throw partway can leave a different result. Yash approved including that trail cleanup on 2026-12-02; this covers nothing else. The Boid difference was fixed, and no shipped trigger was found. Two test harness lists add a missing source file. Unity tests had not been run when this was queued. Not played.",
+  "branch": "claude/ys-to-be-1202",
+  "commit": "618e47bda",
+  "paths": [
+    "Assets/_Scripts/Controller/AI/NoseLeadSteering.cs",
+    "Assets/_Scripts/Controller/Environment/Ark.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Boid.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.Possession.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LightFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/WormFauna.cs",
+    "Assets/_Scripts/Controller/Managers/PrismTimerManager.cs",
+    "Assets/_Scripts/Controller/Toys/ArkwayRun.cs",
+    "Assets/_Scripts/Controller/Toys/WanderwayRun.cs",
+    "Assets/_Scripts/Controller/Vessel/PrismSuperShieldJiggle.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StarlingSwarmExecutor.cs",
+    "Assets/_Scripts/Utility/SpriteSheetSSU.cs",
+    "Tools/Build/nose_lead_harness/run.sh",
+    "Tools/Build/thornline_course_harness/run.sh"
+  ]
+}

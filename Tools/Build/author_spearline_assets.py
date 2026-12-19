@@ -117,6 +117,7 @@ htr.author(dict(
         "SpearlineCourseSource": f"{MODE_DIR}/SpearlineCourseSource.cs",
         "SpearlineSealsTests":   "Assets/_Scripts/Tests/Editor/SpearlineSealsTests.cs",
         "SpearlineController.Garden": f"{MODE_DIR}/SpearlineController.Garden.cs",
+        "SpearlineController.Record": f"{MODE_DIR}/SpearlineController.Record.cs",
         "SpearlineGarden":       f"{MODE_DIR}/SpearlineGarden.cs",
         "SpearlineGardenTests":  "Assets/_Scripts/Tests/Editor/SpearlineGardenTests.cs",
     },

@@ -362,7 +362,7 @@ namespace CosmicShore.UI
                             Id = pilot.Id, Name = pilot.DisplayName(), Callsign = pilot.CallsignWord(), Pilot = pilot, Morale = m,
                             House = !string.IsNullOrEmpty(pilot.FactionId) ? FactionCatalog.NameOf(pilot.FactionId) : pilot.FactionName,
                             Seed = string.IsNullOrEmpty(pilot.PaintedKey) ? pilot.Id : pilot.PaintedKey,
-                            Scene = SceneOf(pilot.PaintedKey, pilot.Vision()),
+                            Scene = scenes && scenes.TryGetFor(pilot, out var worn) ? worn : null,
                         });
                     }
                     // Lowest morale first; the crew's order inside a morale (List.Sort is not stable, so the index decides).

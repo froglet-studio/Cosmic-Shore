@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-the-fauna-tools-now-shelve-36-look-alike-ad96cc",
+  "to": "Andrew",
+  "by": "Garrett",
+  "date": "2026-12-11T05:25:25+00:00",
+  "area": "the fauna roster",
+  "summary": "The fauna tools now shelve 36 look-alike fauna (curation.py, by silhouette cluster) and put the shipped fauna, the Manta and the Ray at the top; nothing in Unity changes.",
+  "why": "Garrett, 2026-12-11: more diverse fauna, less repetition of low-effort fauna; the Manta work should be top level.",
+  "branch": "claude/shard-spindles-1796953646",
+  "pr": 2738,
+  "lane": "Ecology",
+  "commit": "333a75974",
+  "paths": [
+    "Tools/Build/fauna_kit/curation.py",
+    "Tools/Build/fauna_kit/eigen"
+  ]
+}

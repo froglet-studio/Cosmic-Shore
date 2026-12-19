@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-01-kitfocuskeeper-reuses-its-list-the-voyag-327f8b",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T22:11:20+00:00",
+  "area": "UI focus, voyage map, prism jiggle and stamp comments, and test harnesses",
+  "summary": "KitFocusKeeper reuses its list, the voyage map uses an allocation-free Max, the jiggle uses a new timer callback, and one stamp comment changes. Two harness lists add a missing source file.",
+  "why": "No look or layout change is intended. To check: gamepad and touch focus after a panel rebuilds, the map's width on a device, and the jiggle on WebGL. Both harness lists add only the missing source file MathfNoAlloc.cs. The harnesses have not been run. Unity tests had not been run when this was queued. Not played.",
+  "branch": "claude/ys-to-be-1202",
+  "commit": "618e47bda",
+  "paths": [
+    "Assets/_Scripts/Controller/ECS/Rendering/PrismMeshRendererStamps.cs",
+    "Assets/_Scripts/Controller/Vessel/PrismSuperShieldJiggle.cs",
+    "Assets/_Scripts/UI/Kit/KitFocusKeeper.cs",
+    "Assets/_Scripts/UI/Views/VoyageMapGraphic.cs",
+    "Tools/Build/nose_lead_harness/run.sh",
+    "Tools/Build/thornline_course_harness/run.sh"
+  ]
+}

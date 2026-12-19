@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-04-new-testpurposepicker-a-modal-on-the-pla-475ded",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-04T01:19:37+00:00",
+  "area": "Editor tooling: Play-time hooks and the Bug Hunt badge",
+  "summary": "New TestPurposePicker: a modal on the Play press asks what the test is for and sets that run's verbose log channels (restored at Play stop), opens the multiplayer overlay or AI Diagnose panel, can switch to Release before Play, and marks testPurpose on the records. Skips batch mode and launcher AI-test plays. Adds a Test line and Change test button to the Bug Hunt badge.",
+  "branch": "claude/test-purpose-picker",
+  "commit": "eb8de0c04"
+}

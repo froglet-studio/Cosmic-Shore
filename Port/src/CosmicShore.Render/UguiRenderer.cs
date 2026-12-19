@@ -77,11 +77,17 @@ void main(){
 in vec2 vUv; in vec4 vColor; in vec4 vClip; in vec2 vPos; in vec4 vSdf; in vec4 vOutline; flat in float vMode;
 uniform sampler2D uTex;
 out vec4 frag;
+" + ColorGradeGlsl.Source + @"
 void main(){
   // RectMask2D: hard clip against the (screen-pixel) clip rect.
   if (vPos.x < vClip.x || vPos.y < vClip.y || vPos.x > vClip.z || vPos.y > vClip.w) discard;
   if (vMode < 0.5) {
     frag = texture(uTex, vUv) * vColor;
+  } else if (vMode > 1.5) {
+    // CosmicShore/UI/GradedDefault: UI/Default with the texel through the worn set's colour grade.
+    vec4 t = texture(uTex, vUv);
+    t.rgb = COSMIC_GRADE_UI(t.rgb);
+    frag = t * vColor;
   } else {
     // TextMeshPro SDF: distance d in [0,1], 0.5 = glyph edge; vSdf.x converts SDF units to screen pixels.
     float d = texture(uTex, vUv).r;
@@ -163,6 +169,7 @@ void main(){
             DrawCalls = 0;
             GraphicsDrawn = 0;
             Tmp?.BeginFrame();
+            _textTicks = _graphicTicks = _popTicks = _pushTicks = _flushTicks = _customTicks = 0; _nodes = 0;
 
             LiveComponents<Canvas>.CollectActive(_canvases);
             var canvases = _canvases;
@@ -192,6 +199,7 @@ void main(){
             _program.Use();
             _program.Set("uScreen", _screenW, _screenH);
             _program.Set("uTex", 0);
+            ColorGradeGlsl.Bind(_gl, _program, _textures);
             _gl.ActiveTexture(TextureUnit.Texture0);
 
             foreach (var (canvas, _, _) in layers)
@@ -203,7 +211,19 @@ void main(){
             }
 
             _gl.Disable(EnableCap.StencilTest);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiText, _textTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiGraphics, _graphicTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiPopulate, _popTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiPush, _pushTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiFlush, _flushTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiCustom, _customTicks);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiNodes, _nodes);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiGraphicsDrawn, GraphicsDrawn);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiDraws, DrawCalls);
         }
+
+        long _textTicks, _graphicTicks, _popTicks, _pushTicks, _flushTicks, _customTicks;
+        int _nodes;
 
         // Stable key for "hierarchy order" between canvases in different roots.
         static long HierarchyOrder(Transform t)
@@ -240,6 +260,7 @@ void main(){
         {
             var go = node.gameObject;
             if (!go.activeInHierarchy) return;
+            _nodes++;
             if (!isLayerRoot)
             {
                 var c = go.GetComponent<Canvas>();
@@ -333,6 +354,14 @@ void main(){
 
         void DrawGraphic(Graphic g, float alpha, Vector4 clip, bool forceVisible)
         {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            long text0 = _textTicks;
+            DrawGraphicTimed(g, alpha, clip, forceVisible);
+            _graphicTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0 - (_textTicks - text0);
+        }
+
+        void DrawGraphicTimed(Graphic g, float alpha, Vector4 clip, bool forceVisible)
+        {
             var color = g.color;
             // The CanvasRenderer colour (Selectable tints, CrossFadeColor/CrossFadeAlpha) is a
             // multiplier over the graphic's vertices. Read it without adding a component.
@@ -342,6 +371,7 @@ void main(){
             if (a <= 0.0005f && !forceVisible) return;
             var rt = g.rectTransform;
 
+            long tp0 = System.Diagnostics.Stopwatch.GetTimestamp();
             _mesh.Clear();
             uint tex;
             if (Graphic.BuildsOwnMesh(g.GetType()))
@@ -385,8 +415,11 @@ void main(){
                     if ((object)g is TMP_Text) { DrawText(g, alpha, clip); return; }
                     return; // unknown graphic types draw nothing (like a Graphic with no OnPopulateMesh)
             }
+            _popTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tp0;
             if (_mesh.vertices.Count == 0) return;
             GraphicsDrawn++;
+            long tq0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            long fl0 = _flushTicks;
 
             // A material whose shader is a translated UI shader draws on its own (UiCustomShaders).
             var custom = g.materialForRendering is { shader: { } sh } m && UiCustomShaders.ByName.TryGetValue(sh.name, out var def) ? def : null;
@@ -394,20 +427,66 @@ void main(){
             else if (tex != _batchTexture) { Flush(); _batchTexture = tex; }
             uint baseIndex = (uint)(_verts.Count / Floats);
             var toWorld = rt.PointToWorld;
-            foreach (var v in _mesh.vertices)
+            // A translated UI shader's vertex stage: an offset in canvas units (CardDrift), moved before
+            // the clip so the mask stays still, and uv1 carried in the (unused) SDF slot.
+            var root = custom != null ? g.canvas?.rootCanvas : null;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            var offset = custom?.VertexOffset != null ? custom.VertexOffset(g.materialForRendering, Time.timeSinceLevelLoad) * rootScale : default;
+            bool uv1 = custom is { UsesUv1: true };
+            // The game's ColorGrade makes CosmicShore/UI/GradedDefault every material-less Graphic's default.
+            float mode = custom == null && g.materialForRendering is { shader: { } gs } && gs.name == GradedDefaultShader ? 2f : 0f;
+            // The vertices go into the batch through a span over space reserved once, and a vertex whose colour
+            // is the one before it (nearly all of a graphic's) reuses that colour's linear value: the same numbers
+            // as a conversion and 21 appends per vertex.
+            var meshVerts = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_mesh.vertices);
+            int at = _verts.Count;
+            System.Runtime.InteropServices.CollectionsMarshal.SetCount(_verts, at + meshVerts.Length * Floats);
+            var dst = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_verts).Slice(at);
+            EngineColor lastColor = default; Vector4 lastLinear = default; bool haveLast = false;
+            for (int vi = 0, o = 0; vi < meshVerts.Length; vi++, o += Floats)
             {
+                ref readonly var v = ref meshVerts[vi];
                 var p = toWorld.Apply(v.position);
                 EngineColor vc = v.color;
                 vc = new EngineColor(vc.r * crColor.r, vc.g * crColor.g, vc.b * crColor.b, vc.a);
-                var lc = ColorSpace.Linear(vc);
+                if (!haveLast || vc.r != lastColor.r || vc.g != lastColor.g || vc.b != lastColor.b || vc.a != lastColor.a)
+                {
+                    lastLinear = ColorSpace.Linear(vc);
+                    lastColor = vc; haveLast = true;
+                }
+                var lc = lastLinear;
                 lc.W *= alpha;
-                Push(p.x, p.y, v.uv0.x, v.uv0.y, lc, clip, default, default, 0f);
+                dst[o] = p.x + offset.X; dst[o + 1] = p.y + offset.Y; dst[o + 2] = v.uv0.x; dst[o + 3] = v.uv0.y;
+                dst[o + 4] = lc.X; dst[o + 5] = lc.Y; dst[o + 6] = lc.Z; dst[o + 7] = lc.W;
+                dst[o + 8] = clip.X; dst[o + 9] = clip.Y; dst[o + 10] = clip.Z; dst[o + 11] = clip.W;
+                if (uv1) { dst[o + 12] = v.uv1.x; dst[o + 13] = v.uv1.y; dst[o + 14] = v.uv1.z; dst[o + 15] = v.uv1.w; }
+                else { dst[o + 12] = 0f; dst[o + 13] = 0f; dst[o + 14] = 0f; dst[o + 15] = 0f; }
+                dst[o + 16] = 0f; dst[o + 17] = 0f; dst[o + 18] = 0f; dst[o + 19] = 0f;
+                dst[o + 20] = mode;
             }
             foreach (var i in _mesh.indices) _idx.Add(baseIndex + (uint)i);
-            if (custom != null) FlushCustom(custom, g.materialForRendering);
+            _pushTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tq0 - (_flushTicks - fl0);
+            if (custom != null)
+            {
+                long tc0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long fl1 = _flushTicks;
+                FlushCustom(custom, g, tex, root);
+                _customTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tc0 - (_flushTicks - fl1);
+            }
         }
 
+        const string GradedDefaultShader = "CosmicShore/UI/GradedDefault";
         readonly Dictionary<string, GlProgram> _customPrograms = new();
+
+        /// <summary>Links the default uGUI program (UI/Default, GradedDefault, TMP's SDF) as desktop GLSL or ES: null when it links.</summary>
+        public static string TryLinkDefault(GL gl, bool es)
+        {
+            bool previous = GlCaps.ForceEsTranslation;
+            GlCaps.ForceEsTranslation = es;
+            try { using var p = new GlProgram(gl, Vert, Frag, "ugui" + (es ? ".es" : "")); return null; }
+            catch (Exception e) { return e.Message.Trim(); }
+            finally { GlCaps.ForceEsTranslation = previous; }
+        }
 
         /// <summary>Links a translated UI shader on <paramref name="gl"/> (as GLSL ES 3.00 when <paramref name="es"/>): null when it links, else the driver's message.</summary>
         public static string TryLinkCustom(GL gl, UiCustomShaders.Def def, bool es)
@@ -424,25 +503,62 @@ void main(){
         }
 
         /// <summary>Draws the pending vertices with a translated UI shader, the material's values bound, then restores the uGUI program.</summary>
-        void FlushCustom(UiCustomShaders.Def def, Material material)
+        void FlushCustom(UiCustomShaders.Def def, Graphic graphic, uint texture, Canvas root)
         {
+            var material = graphic.materialForRendering;
             if (!_customPrograms.TryGetValue(def.Name, out var program))
                 _customPrograms[def.Name] = program = new GlProgram(_gl, Vert, UiCustomShaders.Fragment(def), "ugui-" + def.Name.Replace('/', '-'));
             program.Use();
             program.Set("uScreen", _screenW, _screenH);
+            // Unity's _Time (t/20, t, 2t, 3t), t the time since the scene loaded.
+            float t = Time.timeSinceLevelLoad;
+            program.Set("_Time", t / 20f, t, 2f * t, 3f * t);
+            // Canvas space (the shader's worldPosition): the root canvas's local units, origin at its pivot.
+            var rootPos = root != null ? root.transform.position : default;
+            float rootScale = root != null ? root.transform.lossyScale.x : 1f;
+            float inv = rootScale != 0f ? 1f / rootScale : 1f;
+            program.Set("uCanvas", rootPos.x, rootPos.y, inv, inv);
+            var tint = material.GetShaderColor(Shader.PropertyToID("_Color"));
+            program.Set("_Color", tint.r, tint.g, tint.b, tint.a);
+            var mainTex = graphic.mainTexture;
+            int tw = mainTex != null ? Math.Max(mainTex.width, 1) : 1, th = mainTex != null ? Math.Max(mainTex.height, 1) : 1;
+            program.Set("_MainTex_TexelSize", 1f / tw, 1f / th, tw, th);
+            program.Set("_MainTex", 0);
+            ColorGradeGlsl.Bind(_gl, program, _textures);
+            _batchTexture = texture;   // Flush binds it
             foreach (var n in def.Floats) program.Set(n, material.GetFloat(n));
+            foreach (var n in def.Vectors)
+            {
+                var v = material.GetVector(n);
+                program.Set(n, v.x, v.y, v.z, v.w);
+            }
             foreach (var n in def.Colors)
             {
                 // The GPU's value: a plain colour property linearised (ColorSpaceRules).
                 var c = material.GetShaderColor(Shader.PropertyToID(n));
                 program.Set(n, c.r, c.g, c.b, c.a);
             }
+            for (int i = 0; i < def.Textures.Length; i++)
+            {
+                var extra = material.GetTexture(def.Textures[i]);
+                _gl.ActiveTexture(TextureUnit.Texture1 + i);
+                _gl.BindTexture(TextureTarget.Texture2D, extra != null ? _textures.Get(extra) : _textures.Solid(0, 0, 0, 255));
+                program.Set(def.Textures[i], 1 + i);
+            }
+            _gl.ActiveTexture(TextureUnit.Texture0);
             Flush();
             _program.Use();
             _batchTexture = 0;
         }
 
         void DrawText(Component text, float alpha, Vector4 clip)
+        {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            DrawTextTimed(text, alpha, clip);
+            _textTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
+        }
+
+        void DrawTextTimed(Component text, float alpha, Vector4 clip)
         {
             if (Tmp != null && (text is TMP_Text || text is Text))
             {
@@ -494,6 +610,7 @@ void main(){
         unsafe void Flush()
         {
             if (_idx.Count == 0) { _verts.Clear(); return; }
+            long tf0 = System.Diagnostics.Stopwatch.GetTimestamp();
             _gl.BindVertexArray(_vao);
             _gl.BindBuffer(BufferTargetARB.ArrayBuffer, _vbo);
             var va = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_verts);
@@ -508,6 +625,7 @@ void main(){
             DrawCalls++;
             _verts.Clear();
             _idx.Clear();
+            _flushTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tf0;
         }
 
         public void Dispose()

@@ -16,7 +16,7 @@ MonoBehaviour:
   entries:
   - Element: 1
     AbilityLabel: Shove
-    AbilityDescription: 'The punch that rides the dash: push the RIGHT THUMBSTICK to the perimeter and the dash throws a swept PLATE - a broad disc lying flat across your course, starting on the hull and sweeping along the dash - shredding prisms, killing fauna and elementally debuffing any opposing pilot it engulfs. Everything it claims is thrown the way the punch travelled. Charge sets how often the plate fires: its cooldown is 4.25 s at rest down to 2.125 s at level 10 (ScarabCavitationBlast.cooldownSeconds x cooldownScale, read off the shover''s replicated Charge level when the plate fires), and the debuff it bites with is the flat priced one. The dash itself is free and never paced. No input-event binding: the juke polls the right thumbstick directly (ScarabJukeController).'
+    AbilityDescription: 'The punch that rides the dash: push the RIGHT THUMBSTICK to the perimeter and the dash throws a swept PLATE - a broad disc lying flat across your course, starting on the hull and sweeping along the dash - shredding prisms, killing fauna and elementally debuffing any opposing pilot it engulfs. Everything it claims is thrown the way the punch travelled. Charge widens the plate: x1 at rest, x1.5 at level 10 (ScarabCavitationBlast.plateRadiusScale on the measured radius, read off the shover''s replicated Charge level when the plate fires), so a charged punch claims a bigger slab. How often it fires is Time''s: 4.25 s at rest down to 2.125 s at Time 10 (cooldownSeconds x cooldownScale). The debuff it bites with is the flat priced one. The dash itself is free and never paced. No input-event binding: the juke polls the right thumbstick directly (ScarabJukeController).'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -25,7 +25,7 @@ MonoBehaviour:
     UpgradeDescription: 'The shove pushes AND pulls: the plate also claims its mirror image behind the hull, doubling the swept cylinder, and everything in the back half is dragged FORWARD through the ship. At rest the shove only pushes (ScarabCavitationBlast.PlateMirrors, per-use snapshot at fire time).'
   - Element: 2
     AbilityLabel: Switch
-    AbilityDescription: 'Mass grows the switch''s RING RADIUS - the mouth a ball has to thread (PlaceSwitchActionExecutor multiplies RingRadius by the PlaceSwitchActionSO.switchScale ElementalFloat, x1 -> x2.5 at level 10, read live at placement).'
+    AbilityDescription: 'Mass grows the DAIS a threaded switch raises - every wing and sun of the rosette, x1 -> x2.5 at level 10, so more Mass pays out more matter (PlaceSwitchActionExecutor builds the dais on RingRadius x the PlaceSwitchActionSO.switchScale ElementalFloat, read live at placement). The ring''s mouth stays its authored size at every level.'
     Input: 6
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -43,7 +43,7 @@ MonoBehaviour:
     UpgradeDescription: 'Your balls DESTROY super-shielded prisms and fly on, where a ball is otherwise spent on one (AstroLeagueBall''s replicated breaks-super-shielded stamp, read off your Space upgrade when the ball is minted, seeded or forged).'
   - Element: 4
     AbilityLabel: Throttle
-    AbilityDescription: 'Time raises the top speed of the throttle ramp (authored on the transformer''s ThrottleScalerMultiplier ElementalFloat, x0.95 -> x1 at level 10) and how hard it pushes there (ScarabVesselTransformer.accelerationScale, x2 at level 10). The throttle is analog on the right trigger, thrust always along the nose, and releasing it is the only brake.'
+    AbilityDescription: 'Time raises the top speed of the throttle ramp (authored on the transformer''s ThrottleScalerMultiplier ElementalFloat, x0.95 -> x1 at level 10) and how hard it pushes there (ScarabVesselTransformer.accelerationScale, x2 at level 10), and recharges the shove plate faster: 4.25 s at rest, 2.125 s at Time 10 (ScarabCavitationBlast.cooldownScale). The throttle is analog on the right trigger, thrust always along the nose, and releasing it is the only brake.'
     Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4

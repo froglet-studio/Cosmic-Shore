@@ -345,31 +345,29 @@ def squads_page(root, veiled=VEILED):
     return page
 
 
-# The PILOTS tab, Round 2 design A (Shombith picked it 2026-11-29; section 248): "the scene is the screen". The PDA is
-# gone ("For pilots I do not want this PDA thing anymore"); ArkCrewScreen builds the screen at runtime over the page with
-# the Voyage window's kit: the pilot's own scene full screen, their facts (heritage, faction and class, sight, squad, a
-# morale stub), the crew as cards along the foot, their lore, and Give to a seat through the seat rules (VoyageSeats).
+# The PILOTS tab, Frogma Rev 161 C, the line-up (Shombith picked it 2026-12-02; section 256), over section 248's "the
+# scene is the screen": ArkCrewScreen builds the screen at runtime over the page with the Voyage window's kit: the shown
+# pilot's scene full screen and dimmed, the crew in a row of portraits with the shown one big in the middle, under them
+# name / faction / class, sight, squad and morale, then Give to a seat (VoyageSeats) and Full profile, which holds the
+# lore (no lore button or panel: "profile already shows that").
 SCENE_CATALOG = K.meta_guid("Assets/_SO_Assets/Pilots/PilotSceneCatalog.asset")     # author_pilot_scene_assets.py
 PILOT_LINES = (
-    ("nameTemplate", "{name}"), ("heritageCaption", "Heritage"), ("heritageTemplate", "{species}"),
-    ("factionCaption", "Faction"), ("factionTemplate", "{faction}"), ("classCaption", "Class"),
-    ("classTemplate", "{class}"), ("sightCaption", "Sight"), ("sightTemplate", "Sees {brief}"),
-    ("squadCaption", "Squad"), ("squadTemplate", "{squad} / {seat} / {vessel}"), ("noSquadLine", "Not in a squad"),
-    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"),
-    ("moraleTemplate", "{band}  /  {morale} of 10"), ("leavingMark", "Thinking of leaving"), ("crewMoraleWord", "Crew morale"), ("readLoreWord", "Read lore"),
-    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("giveCaption", "Give to a seat in {squad}"),
-    ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"), ("cannotFlyNote", "Cannot fly the {vessel}"),
-    ("notYoursNote", "Only {owner} changes this seat"), ("noSquadToGive", "Make a squad on the Squads tab first."),
-    ("cancelWord", "Cancel"), ("backWord", "< Crew"), ("loreCaption", "Lore"),
-    ("noLoreLine", "Their story is not written yet."), ("pageTemplate", "{page} / {pages}"),
+    ("identityTemplate", "{name}  ·  {faction}  ·  {class}"), ("sightTemplate", "Sees {brief}."),
+    ("squadCaption", "Squad"), ("squadTemplate", "{squad}  ·  {seat}  ·  {vessel}"), ("noSquadLine", "Not in a squad"),
+    ("moraleCaption", "Morale"), ("moraleStubMark", "Not tracked yet"), ("moraleTemplate", "{band}"),
+    ("leavingMark", "Thinking of leaving"), ("leavingCountTemplate", "{count} thinking of leaving"),
+    ("requestsCountTemplate", "{count} asking for a bunk"), ("crewMoraleWord", "Crew morale"),
+    ("giveWord", "Give to a seat"), ("profileWord", "Full profile"), ("previousWord", "<"), ("nextWord", ">"),
+    ("giveCaption", "Give to a seat in {squad}"), ("giveSeatTemplate", "{seat} / {vessel} / {pilot}"),
+    ("cannotFlyNote", "Cannot fly the {vessel}"), ("notYoursNote", "Only {owner} changes this seat"),
+    ("noSquadToGive", "Make a squad on the Squads tab first."), ("cancelWord", "Cancel"),
     ("emptyLine", "No pilots yet."), ("ownerFallback", "the squad's owner"))
 # The tokens each line may name: what ArkCrewScreen fills there (its Fill helper, or the line's own TemplateText.Fill).
 PERSON_TOKENS = ("name", "given", "family", "species", "faction", "homeworld", "class", "brief", "sight")
-PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("nameTemplate", "heritageTemplate", "factionTemplate", "classTemplate",
-                                                 "sightTemplate")},
+PILOT_TOKENS = dict({f: PERSON_TOKENS for f in ("identityTemplate", "sightTemplate")},
                     squadTemplate=("squad", "seat", "vessel"), giveCaption=("squad",),
                     giveSeatTemplate=("seat", "vessel", "pilot"), cannotFlyNote=("vessel",), notYoursNote=("owner",),
-                    pageTemplate=("page", "pages"), moraleTemplate=("band", "morale"))
+                    moraleTemplate=("band", "morale"), leavingCountTemplate=("count",), requestsCountTemplate=("count",))
 PILOT_WORDS = "".join(yfield(field, words) for field, words in PILOT_LINES)
 
 
@@ -430,7 +428,7 @@ def pilots_page(root, veiled=VEILED):
                     f"  scenes: {K.ref(11400000, SCENE_CATALOG, 2)}\n"
                     f"  vessels: {K.ref(11400000, VESSEL_LIST, 2)}\n"
                     f"  font: {ref(ctx.c('Tabs/Pilots/Label', 'tmp'))}\n"
-                    "  screenSwitcher: {fileID: 0}\n  stubMorale: 0.6\n"
+                    "  screenSwitcher: {fileID: 0}\n  sceneDim: 0.78\n  stubMorale: 0.6\n"
                     f"  morale: {ref(ctx.c('Pilots/CrewMorale', 'screen'))}\n" + PILOT_WORDS)
     # The Crew morale page's room: empty until the button opens the page.
     room = page.child(N("Pilots/CrewMorale", "CrewMorale", TL(*MORALE_ROOM)))
@@ -1409,12 +1407,12 @@ def self_test(files):
         ("the Pilots tab reading no scene catalog", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {SCENE_CATALOG}", f"guid: {PILOT_CATALOG}")))),
         ("a pilot line naming a token the screen does not fill", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad} / {seat} / {vessel}"),
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("squadTemplate", "{squad}  ·  {seat}  ·  {vessel}"),
                                                              yfield("squadTemplate", "{squad} / {relic}")))),
          "which the screen does not fill there"),
         ("a pilot line changed from its authored words", lambda f: f.__setitem__(view, in_doc(
-            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("readLoreWord", "Read lore"),
-                                                             yfield("readLoreWord", "Story")))),
+            f[view], V("Pilots#logic"), lambda d: d.replace(yfield("giveWord", "Give to a seat"),
+                                                             yfield("giveWord", "Seat them")))),
          "is not the authored line"),
         ("the Pilots screen with no vessel list", lambda f: f.__setitem__(view, in_doc(
             f[view], V("Pilots#logic"), lambda d: d.replace(f"guid: {VESSEL_LIST}", f"guid: {PILOT_CATALOG}"))),

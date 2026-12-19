@@ -599,6 +599,173 @@ recipe, the waves' reach and bloom bound, and the studio parameters still in the
 (as a sphere would be). Nothing bends behind a hole in the Mobile look — that is the point. Switch `look` to
 `StudioLens` to see the old look.
 
+## 5.5 The LensLite look — the studio's lens at close to the Mobile price (`BlackHoleLensLite` + `BlackHoleLensLite.shader`, 2026-12-13)
+
+Yash, 2026-12-13: the hole read as *"just a black billboard with a golden disk around it"*. He asked for a real black
+hole (a dark event horizon, a photon ring, the background bent round it the way light bends), the view itself bending
+when the camera flies through or near a hole, a look close to the Stoat's ORIGINAL hole, and the same performance,
+reached with tricks. `BlackHoleConfig.look` ships **`LensLite` (2)**; `Mobile` and `StudioLens` are still there for A/B.
+
+**The reference.** The Stoat's first hole (`a19fcfb7dad`, 2026-10-07) was a camera-facing billboard per hole at the
+hole's centre depth that bent URP's opaque copy: a shadow at 2.6 r_s and the scene behind lensed round it. The Vessel
+Studio's lens (§5.1, `Docs/Studios/StoatFlightStudio.html` `lensMat`) is the same look in closed form. LensLite draws
+the studio's look (the shadow at `shadowSize`, the bend θ_E² / max(θ, shadow) fading from `lensFadeStart` × the reach
+to the reach, the photon ring `photonRingGlow` · exp(−((θ − 1.03 shadow) / (`photonRingWidth` · shadow))²), a white
+hole's core) on the original's plumbing. Every number is the config's existing studio row; nothing was retuned. A mock
+of the look, with today's look beside it and a fly-through loop: `Docs/Stoat/hole_lens_mock.html`.
+
+**The tricks.**
+
+| Trick | What it saves |
+|---|---|
+| One quad per hole, sized in the vertex stage to the lens's angular reach on screen; Unity culls it with the reach sphere's bounds | the studio's full-screen pass on every pixel |
+| URP's own opaque copy (half resolution, bilinear), switched on per camera only while a hole's reach is in that camera's view (`BlackHoleLensLite.ColorSupport`, owner-restores) | the studio's extra full-resolution copy after transparents |
+| The quad at the hole's centre depth with `ZTest LEqual`: the foreground is kept unbent by the depth buffer | the depth texture (a depth copy or prepass, expensive on tile GPUs) |
+| Closed forms (shadow, bend, ring), Core's `FastACos` / `FastASin` | any ray march (the first hole ray-traced Schwarzschild geodesics) |
+| A bend under a pixel blends back to what the camera drew | a seam from the half-resolution copy |
+| Inside a hole's reach (camera distance < `lensRadiusMultiplier` × r_s) ONE full-screen quad, which sums every hole | two full-screen quads while passing between twin holes |
+| The bank is world space (nearest 4 to the view camera), set once a frame | per-camera uniforms; every camera works its own angles out |
+
+**The camera warp.** The bend is computed in view-ray space: each pixel's ray is turned toward the hole by the bend
+angle, exactly on the sphere, so it stays right with the hole beside or behind the camera. The angular reach is
+2·atan(½·reach / D): the studio's reach / D far away, π at the centre, so flying through a hole bends the whole view,
+strongest at closest approach. The bend peaks at the shadow's edge, about 2 / `shadowSize` rad far away and under a
+radian with the camera inside the hole, so the view swirls but never folds. The shadow, ring and white core fade out
+as the camera nears (`liteNearFade`, camera distance ÷ shadow radius: gone at 1.2, whole at 3), so a pass never draws a
+black frame. Physics is untouched; `SpaceWarp` stays false (no prism or hull stretch, no Studio passes).
+
+**What else draws.** Smooth wells (the Thresher's, the Angler's) and the waves keep the Mobile glow (§5.4). The registry
+calls `BlackHoleLensLite.DrawHoles` first; if the lens cannot draw (material missing, shader unsupported) every hole
+falls back to the glow. The Stoat's prism-fed accretion disk is a separate change (another session): the fixed golden
+ring of the glow no longer draws for horizon holes in this look.
+
+**Cost** (DXC D3D11 DXIL static instructions, `Tools/Shaders`-style count; a size, not a timing):
+
+| | Per pixel | Texture reads | Pixels it runs on | Extra per frame |
+|---|---|---|---|---|
+| Studio `BlackHoleLensFrag` | 451 (≤ 8 wells, ≤ 4 waves) | 2 | every pixel of the screen while a hole lives | a full-resolution copy, the depth texture |
+| **LensLite `BlackHoleLensLiteFrag`** | **382 for one hole (≈ 200 ALU, the rest constant loads), 432 for the bank of 4** | **1** | the lens's reach disc (30 horizons; ≈ 7% of a 1080p screen per hole at the swing's 100 u), full screen only while the camera is inside a reach | URP's half-resolution opaque copy, only while a hole is in view |
+| Mobile `BlackHoleGlowFrag` | 184 | 0 | the shadow's disc and halo (≈ 1.8 shadow radii) | none |
+
+LensLite is cheaper than the Studio lens on every count, and dearer than the Mobile glow: the bending reaches 30
+horizons, so it covers far more pixels than the glow's disc, and it needs the opaque copy. The real frame time has not
+been measured in Unity yet (no editor was free for this checkout); the measurement is the open item in
+`Docs/UNITY_VERIFICATION_CHECKLIST.md` ("Stoat black hole: the lens lite look and the camera warp"). If it is
+measurably slower, the owner decides; the reach and every other number are design (performance never changes the design).
+
+**Stated limits.** A ray bent onto something in front of the hole shows that thing (the copy cannot see behind it):
+near the ring your own vessel can smear in. Transparents are not bent (the copy is taken before them) and draw over the
+lens. A ray bent off the screen shows the screen mirrored at its edge, as in the studio. The Scene view draws no lens.
+At most 4 holes per frame, the nearest to the view camera. Vulkan and Metal compiles were not run here (the Windows
+SDK's DXC has no SPIR-V back end); D3D11 was.
+
+**Proof.** `BlackHoleLensLiteTests` (EditMode): the shipped look, the material and shader together and compiling, one
+forward pass on the opaque copy with no depth read and the bank size agreed with the C#, the bend (the weak-field
+Einstein bend far away, never a fold at any distance, nothing past the reach), the reach (π at the centre) and the
+near fade.
+
+### 5.5.1 The hole is black, and prisms thin away before the shadow (Yash, 2026-12-19)
+
+Yash's review of the look lab (`Docs/Studios/BlackHoleLookLab.html`, https://claude.ai/artifact/9YcPYBJppMMgdkcT4HYz1K):
+there is no light source near the hole, so it paints nothing of its own. It is seen by what it bends (the distant
+galaxy, the stars, the prisms behind it) and by the prisms it catches.
+
+- **A faint ring only.** LensLite has its own ring glow, `liteRingGlow`, shipped 0.2 (`photonRingGlow`, 0.55, stays
+  the Studio lens's and the Mobile glow's). It was 0 for an hour: Yash then flew the Stoat in Amoebius and could not
+  find a hole that had no prism near it and nothing bright behind it. No disk and no halo.
+- **Prisms stretch in this look.** `BlackHoleConfigSO.PrismTides` (LensLite and the Studio lens) switches on the prism
+  stretch of §5 (`BlackHoleWarp.Flush`, `PrismGravityWarp.hlsl`). The hull stretch, the view stretch and the waves stay
+  with `SpaceWarp` (the Studio lens only). This reverses, for prisms only, the 2026-10-29 "Mobile never stretches" line
+  of §5.4: the Mobile look itself is unchanged.
+- **The thinning-away.** A needle sitting on the shadow reads as a spike. Between `liteTidalFade.y` and
+  `liteTidalFade.x` shadow radii (1.6 and 1.05: 4.16 and 2.73 horizons at `shadowSize` 2.6) the stretched prism is
+  scaled about its own centre down to nothing, so it is gone just outside the shadow. Published per hole in
+  `_PrismGravityWarpWeight.w` (the gone radius, world units; 0 for a smooth well) and `_PrismGravityWarpParams.w` (whole
+  radius / gone radius). Drawn only: the field still carries the prism to the horizon and the Mass feed is unchanged.
+- **Cost.** The prisms' vertex stage runs the stretch while a hole is live (it took the first branch on Mobile): per
+  vertex, a loop of at most four holes, two square roots and two exps. The thinning-away adds one saturate and three
+  multiplies. Not measured in Unity yet (checklist).
+- **The wide orbit: answered by the soliton disk, §5.5.2.** In the lab of that day a caught prism started on a wide
+  orbit and sank slowly. In the game a prism starts at rest and falls almost straight in (§2: the invented swirl was
+  removed 2026-10-08), and giving it an orbit would change how fast a hole eats. The disk is drawn from the swallowed
+  prism's pieces instead, so nothing about the fall or the feed changes.
+- **In front is never bent (Yash, 2026-12-19): the look now reads the depth texture.** This reverses the "no depth
+  texture" trick of §5.5. `ColorSupport` switches the camera's depth texture on with the opaque copy, only while a
+  hole is in that camera's view, and restores both. In the fragment: the bend grows from zero at the hole's depth plane
+  to whole a third of the reach behind it (no cut line where a prism crosses the quad's plane); the shadow, ring and
+  core of a hole are not drawn over what is in front of that hole; and a bent ray that lands on something in front of
+  the hole is drawn back (half the bend, then none), so no warped ghost of a front prism appears.
+- **Its cost.** One depth read per lensed pixel, up to two more where a bent ray lands on the foreground. Static DXIL
+  size 665 instructions and 4 texture reads with every branch counted (432 and 1 before); a typical lensed pixel takes
+  2 reads. Plus URP's depth copy for that camera while a hole is on screen. Not measured in Unity yet (checklist).
+- **Stated limit.** Where a bent ray lands on the foreground the pixel falls back to a smaller bend or none, so a
+  patch of the background shaped like the front prism is bent less than its surroundings. The lab avoids even that by
+  drawing the front prisms as their own layer after the lens, which URP's single opaque copy cannot do.
+
+**One quad draws each pixel (2026-12-19, review of #2972).** Every quad's fragment sums the whole bank, so where two
+holes' quads overlapped the same result was blended twice: too strong wherever the lens is partly see-through (its
+faded edge, a bend under a pixel). Each pixel now has one owner, the nearest quad whose hole reaches it (the vertex
+stage's own depth: the hole's centre, or the near plane for a full-screen quad); the other quads discard it. The
+nearest is chosen because it passes the depth test wherever a farther one does. Inside a reach only one quad is drawn,
+marked `_BHLiteSolo`, and it draws everything.
+
+### 5.5.2 The soliton disk: the prisms a hole swallows are its accretion disk (Yash, 2026-12-19)
+
+Yash: no disk that is always there. A swallowed prism goes round the hole, builds the disk, and then goes in; it must
+be plain that the prisms made the disk; every prism is drawn out (spaghettified) on the way; reuse the prism shaders,
+no particle system; keep the frame time.
+
+**Why it is not drawn from the falling prism.** The Stoat's swing hole has a 1 u horizon (shadow 2.6 u) and a prism is
+3 x 1 x 6 u, bigger than the shadow. From rest a prism crosses the last ten units at 60 to 90 u/s: a few frames. A disk
+made from where the falling prism is would not be seen. And an orbit given to the prism itself would change how fast
+the hole eats (prism movement and the Mass feed, both out of bounds).
+
+**What draws it.** A captured prism was already drawn after its capture: `BlackHoleGravityField` (Captured) ->
+`Prism.Consume` -> `PrismFactory.SpawnImplosion` -> `PrismInteractionLod.TrySuction` ->
+`PrismCollisionBurst.TryRequestSuction`, the SUCTION kind (`Docs/PRISM_ANIMATION.md`): the prism's triangles and
+gnomons, GPU instanced, drawn into the eater over the implosion's 2 s. When the eater is a hole with a disk
+(`BlackHoleWarp.TryGetDisk`), the same fragments take the disk's path instead of the straight one
+(`PrismBurstAccretionPose` in `PrismCollisionBurst.hlsl`, called from the `_BURST_SUCTION` program):
+
+- each fragment starts where it is on the prism (so the first frame IS the prism), or, when the prism was caught
+  already inside the rim, it grows in at a place in the outer `liteDiskBand` of the disk;
+- it winds `liteDiskTurns` (1.5) turns round the hole's spin axis, slow at first and faster as it sinks, and is pressed
+  toward the disk's plane (`liteDiskFlatten`, 0.9);
+- it is drawn out along its orbit up to `liteDiskStretch` (4x) and thinned across it by the same volume, bent along the
+  orbit's arc so a long fragment follows the circle;
+- it sinks from where it started to the inner edge (where §5.5.1's thinning-away ends, 1.05 shadow radii) and is gone
+  there by 97% of the life. The end of the prism nearest the hole lets go first.
+
+The rim is `liteDiskRim` (3.5) shadow radii: 9.1 u for the swing hole. 0 switches the disk off and the suction is the
+ordinary one. The hole's spin axis is the one it was spawned with (the Stoat's: the hull's up).
+
+**No disk without a meal.** Nothing is drawn for the hole itself. The disk is only the fragments of prisms swallowed in
+the last 2 s; when the hole stops eating it is black again.
+
+**Cost: the suction's, unchanged.** No new object, draw, buffer or per-frame CPU work: the same instances, the same
+caps (`maxLiveSuctions` 1024, `maxLiveBursts`, `maxLiveTriangles`), the same life, the same one-float3 live sink per
+suction per frame. The stamp uses two channels a suction left empty (`_SlicePlane.yzw` = spin axis x rim, zero = no
+disk; `_SliceAxis.w` = inner radius) and one global set once per frame in `BlackHoleWarp.Flush`
+(`_PrismAccretionShape` = turns, stretch, flatten, band). The vertex program takes one branch; the disk's side has two
+more sin/cos pairs, one exp pair and a log than the straight suction, per vertex of a swallowed prism only. Reach for
+culling: `PrismBurstAccretionReach` (max(sink distance, rim) + 5.5 radii), the same sum in C# (`AccretionReach`). Not
+measured in Unity yet (checklist).
+
+**Drawn only.** Capture, the fall, the Mass feed, collisions and scoring are untouched: the prism is consumed at the
+horizon exactly as before, and the LOCKED prism-movement rule is not involved (these are the dead prism's pictures).
+
+**Stated limits.** (1) A prism is in the disk for the suction's 2 s, so a hole that swallows one prism shows a wisp, not
+a full ring; a full disk needs a steady meal. (2) A suction refused by the caps falls back to the SuctionGraph
+implosion, which goes straight in: under a very heavy meal some prisms skip the disk. (3) If the hole is despawned
+while fragments are live they finish their orbit where it was. (4) LensLite only (`DiskRimHorizons` is 0 in the other
+looks); the Mobile look still has its golden ring for comparison. (5) Smooth wells and white holes have no disk.
+
+**Proof.** `Tools/Shaders/verify_prism_collision_burst.py` section D runs the shipped HLSL on the CPU over 24192
+fragments: first frame is the prism, unit normals, inside the reach, never inside the inner edge, gone by the end,
+enters in the rim band, sweeps the hole's way at least 0.97 of the turns, in the plane at full flatten.
+`BlackHoleSolitonDiskTests` pins the wiring. The look lab (`Docs/Studios/BlackHoleLookLab.html`) draws the disk with
+the same map at the game's proportions.
+
 ## 6. Tools, keys, console and the test scene — retired (2026-10-10)
 
 The DiagnosticsHUD console verbs (`blackhole …`, `bh`, `wormhole …`), the **Black Hole tool** panel

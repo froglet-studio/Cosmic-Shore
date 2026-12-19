@@ -171,6 +171,9 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Range(0f, 1f)] float reticleSmoothSeconds = 0.15f;
         [Tooltip("Your reticle, right stick centred (brightness)")]
         [SerializeField, Range(0f, 1f)] float reticleIdleAlpha = 0.4f;
+        [Tooltip("Your reticle's alpha overall: x its brightness at rest AND while you shape it, and as it fades when a " +
+                 "tunnel forms (1 = full; Yash, 2026-12-03: halved to 0.5 so it does not block the view)")]
+        [SerializeField, Range(0f, 1f)] float reticleAlpha = 0.5f;
         [Tooltip("Your reticle's colour: your domain colour toward white")]
         [SerializeField, Range(0f, 1f)] float reticleWhite = 0.45f;
         [Tooltip("...its brightness at the way in, against its far end (1 = even)")]
@@ -239,6 +242,7 @@ namespace CosmicShore.ScriptableObjects
         public int SwallowPrismCap => swallowPrismCap;
         public float ReticleSmoothSeconds => reticleSmoothSeconds;
         public float ReticleIdleAlpha => reticleIdleAlpha;
+        public float ReticleAlpha => reticleAlpha;
         public float ReticleWhite => reticleWhite;
         public float ReticleNearLight => reticleNearLight;
         public bool AiWormhole => aiWormhole;

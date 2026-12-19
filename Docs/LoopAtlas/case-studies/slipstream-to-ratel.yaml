@@ -1,0 +1,29 @@
+id: slipstream-to-ratel
+title: "Slipstream: from a board game to the Ratel's engine"
+question: Where did Slipstream start, where did its files live, and how much of it reached the game?
+summary: >-
+  Slipstream is the oldest thing Froglet still has: the "Everything Slipstream" sheet was started in May 2019, three
+  years before the repo's first commit. It was a tabletop space race (ships orbit planets, an engine rotates, mutons
+  are spent to "slip" along same-coloured paths). Its words moved into the game twice: in 2022 as "mutons" in the
+  first intensity system, and in October 2026 as the Honeyguide and Ratel crew vessel, whose Dynamo is the board's
+  engine almost rule for rule. The Drive holds the design, Notion holds one early page, the repo holds the result.
+sources: [drive, notion, repo]
+events:
+  - {date: 2019-05-15, source: drive, id: "drive:1dSKK6W9kUceRsRr1jhazlg2gAxU-sIbn80QPlOGsv4M", title: Everything Slipstream (sheet), what: "The master sheet: started 2019 in Garrett's personal Drive, still edited 2026-10-20. The oldest Froglet file in the index."}
+  - {date: 2021-07-05, source: drive, id: "drive:1NbkxuK2MiS2RUXVrTicOgnDXOC1PwfZB_DVKyRbYOjw", title: Slipstream Character Exploration, what: Character ideas for the board game (Mutaverse drive).}
+  - {date: 2021-08-25, source: drive, id: "drive:12avL2rF8KhnhKwl_vvyQxL3AhitNDksK6YF75tU7p_s", title: Slipstream rules, what: "The rules: be first to orbit every planet and return; an engine phase (rotate the engine, refuel and tinker with mutons) then a movement phase (propel, orbit, slip, activate an upgrade card whose pattern the engine matches)."}
+  - {date: 2022-02-07, source: drive, id: "drive:0AEvwU3_tIb70Uk9PVA", title: Slipstream shared drive, what: "Made by Isaiah. Empty today (one untitled folder): the files stayed in the Mutaverse drive and in My Drive."}
+  - {date: 2022-03-01, source: notion, id: "notion:32a0b9ab96564c0284cc19ad902b592a", title: Slipstream (Notion page), what: "One page under Mutaverse; the only Notion trace."}
+  - {date: 2022-04-11, source: drive, id: "drive:14iKpd_oUp9AGh-feAWsSdEzCJ-AI6Q0d", title: Slipstream Pilot Concept Art, what: "Art folders filed beside it the same day: Graphic Design, Mood Board."}
+  - {date: 2022-04-21, source: repo, id: "commit:5bc28d910", title: The repo's first commit, what: "Cosmic Shore's repo starts (John Zak, Iggy). Slipstream itself never gets a code folder."}
+  - {date: 2022-05-03, source: repo, id: "commit:26918ed81", title: "Mutons enter the code", what: "\"Added Event driven Scoreboard, Mutons, Trails and Player for Intensity System\" (John Zak). The board game's fuel becomes the game's first collectible; later renamed (\"Mutons are now prisms\", and Notion's \"Muton Name Change Exploration\")."}
+  - {date: 2022-09-30, source: drive, id: "drive:1ejc7djcJuFaxWxoTHyDmm4myTW_Wt5d3EhBBD-2gb4M", title: Copy of Everything Slipstream, what: A Froglet copy of the master sheet, in My Drive's Slipstream folder.}
+  - {date: 2026-10-20, source: repo, id: "f:Docs/Studios/HONEYGUIDE_LAB.md", title: Honeyguide Lab round 1, what: "The Honeyguide and Ratel crew vessel \"carries Slipstream\": a 37-cell Dynamo grid with the 2020-22 board's injection ports, rotation each tick, Tinker/Refuel/Activate/Research, card-pattern matching and a 3-muton battery (\"LIMIT 3 MUTONS\"), scored in \"Slipstream points\"."}
+  - {date: 2026-10-20, source: repo, id: "V:Honeyguide", title: Honeyguide (vessel), what: The crew vessel in the fleet today.}
+findings:
+  - "The design lived in Drive for seven years and reached the game through a lab, not through a design doc in the repo: HONEYGUIDE_LAB.md cites the board, its appendices and the 2021 co-op engine directly."
+  - "The Slipstream shared drive is empty. Anyone looking for Slipstream there finds nothing; the files are in the Mutaverse drive and Garrett's My Drive."
+  - "\"Slipstream\" now also names the Time level-5 upgrade (TrailFollower.cs) and a faction (Slipstream Racing Club): the word outlived the game."
+gaps:
+  - "Figma and FigJam boards for Slipstream are not in yet (the Figma thread brings them)."
+  - "The Everything Slipstream sheet was indexed, not read: the digital board game thread reads it."

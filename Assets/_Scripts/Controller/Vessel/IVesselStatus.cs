@@ -107,6 +107,9 @@ namespace CosmicShore.Gameplay
         float Speed { get; set; }
 
         bool IsSingleStickControls { get; set; }
+        /// <summary>A one-thumb hull whose RIGHT stick aims (the Stoat's hole reticle): on desktop the mouse drives the
+        /// right stick and WASD alone flies. Set by the hull's ability, read live by <c>InputController</c>.</summary>
+        bool AimsWithRightStick { get => false; set { } }
         bool IsSlowed { get; set; }
         bool IsStationary { get; set; }
         bool IsTranslationRestricted { get; set; }

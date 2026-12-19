@@ -18,6 +18,51 @@ namespace CosmicShore.Tests
     {
         const Domains Jade = Domains.Jade, Ruby = Domains.Ruby;
 
+        // Garrett, 2026-12-09: in Brood Rush the books count only what a pilot does inside the nucleus.
+        static bool InsideUnitSphere(Vector3 p) => p.sqrMagnitude <= 1f;
+
+        [Test]
+        public void NoZone_CountsEverywhere()
+        {
+            var l = new VolumeLedger();
+            Assert.IsTrue(l.Counts(true, new Vector3(50f, 0f, 0f)));
+            Assert.IsTrue(l.Counts(false, default), "with no zone an unplaced event counts, as before");
+        }
+
+        [Test]
+        public void AZone_CountsOnlyInside_AndNeverAnUnplacedEvent()
+        {
+            var l = new VolumeLedger();
+            l.SetZone(InsideUnitSphere);
+            Assert.IsTrue(l.Counts(true, new Vector3(0.5f, 0f, 0f)));
+            Assert.IsFalse(l.Counts(true, new Vector3(2f, 0f, 0f)), "outside the nucleus counts nothing");
+            Assert.IsFalse(l.Counts(false, Vector3.zero), "an event with no place cannot be shown to be inside");
+            l.SetZone(null);
+            Assert.IsTrue(l.Counts(true, new Vector3(2f, 0f, 0f)));
+        }
+
+        [Test]
+        public void ASteal_FromAnOpponent_IsVcAndVdForTheThief_AndALossForTheVictim()
+        {
+            var l = new VolumeLedger();
+            var thief = new FakeStats { Name = "ann", Domain = Jade };
+            var victim = new FakeStats { Name = "bo", Domain = Ruby };
+            StatsManager.BookSteal(l, thief, victim, 10f);
+            Assert.AreEqual(10f, l.Get("ann").Created);
+            Assert.AreEqual(10f, l.Get("ann").Reduced);
+            Assert.AreEqual(10f, l.Get("bo").Lost);
+            Assert.AreEqual(0f, l.Get("bo").Total);
+        }
+
+        [Test]
+        public void ASteal_OfUnownedMass_IsVcOnly()
+        {
+            var l = new VolumeLedger();
+            StatsManager.BookSteal(l, new FakeStats { Name = "ann", Domain = Jade }, null, 10f);
+            Assert.AreEqual(10f, l.Get("ann").Created);
+            Assert.AreEqual(0f, l.Get("ann").Reduced, "taking flora is growth of your domain, not a reduction of another's");
+        }
+
         [Test]
         public void ASteal_CountsAsBoth_ForTheThief_AndAsALossForTheVictim()
         {

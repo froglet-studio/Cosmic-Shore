@@ -346,6 +346,7 @@ namespace CosmicShore.Gameplay
 
             _finalResultsSent = true;
             StopProgressSampler();
+            LogMatchSummary(winningDomain, finishTime);
             DisarmHunters();
             SyncFinalScoresSnapshot(winnerRep.Name, winningDomain);
         }

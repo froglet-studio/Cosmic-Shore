@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-an-amoebius-play-link-now-starts-the-gam-3c50cc",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-15T08:45:42+00:00",
+  "area": "Amoebius test scene links",
+  "summary": "An amoebius://play link now starts the game straight away, with no launcher window, when the player is already built from the workspace's commit and that build is under a day old; otherwise the launcher opens, pulls and builds as before. ui=1 on a link keeps the launcher.",
+  "why": "Shombith, 2026-12-15: playing from the Froglet Hub should start a game instance directly, not the Amoebius launcher with its Start button.",
+  "branch": "claude/project-thread-4yhssm",
+  "commit": "fd216fe6d",
+  "paths": [
+    "Port/src/CosmicShore.Launcher/LauncherJobs.cs",
+    "Port/src/CosmicShore.Launcher/Program.cs"
+  ]
+}

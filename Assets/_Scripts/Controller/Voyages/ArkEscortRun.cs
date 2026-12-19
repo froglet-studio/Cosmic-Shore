@@ -194,6 +194,7 @@ namespace CosmicShore.Gameplay
             _legOf.Clear();
             _cells.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _friendlyFireBy.Clear();
 
             EnsureSea();
@@ -325,6 +326,8 @@ namespace CosmicShore.Gameplay
                     if (!_active) { swapper.DespawnAiCompanion(vessel); return; }
                     _wingmates.Add(vessel);
                     SquadDeployment.Seat(vessel.VesselStatus, seated);
+                    // The seat stays with the hull through a seat swap (ArkEscortRun.Seats.cs).
+                    _seatSwaps.Note(vessel.VesselStatus, seated);
                     Escort(vessel, seated);
                     // Released after the voyage opened: beside the Ark with the squad (or in the hangar, mid-intro).
                     FormUpLate(vessel.VesselStatus, seated);
@@ -407,6 +410,7 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             if (!_active || !_sea) return;
+            TickSeatSwaps();
             SeedSeats();
             TickParty();
             if (!_active || !_sea.IsRunning) return;
@@ -656,6 +660,7 @@ namespace CosmicShore.Gameplay
                 if (swapper && Alive(w) != null) swapper.DespawnAiCompanion(w);
             _wingmates.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _cells.Clear();
             _legOf.Clear();
             if (_aiLocal) LocalVessel()?.Vessel?.ToggleAIPilot(false);

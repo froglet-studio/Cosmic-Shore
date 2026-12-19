@@ -79,7 +79,7 @@ EXTRA_PILOT_SHARE = 0.75
 # one-pilot team's 60, 1.8 on a two-pilot team's 105 and 2.6 on a three-pilot team's 150; on this mode an element
 # level is the dust itself: Space is how deep a run bites, Charge the shred.
 COMEBACK_RATE = 0.07
-SPAWN = common.spawn_block(500, 0, 0)   # Rampage's own ring - 500 outside its nucleus
+SPAWN = common.spawn_block(500, 0, 0, common.RAMPAGE_RING_FLOORS)   # Rampage's own ring - 500 outside its nucleus
 
 CARD_REL = "Assets/_SO_Assets/Games/ArcadeGameSirocco.asset"
 
@@ -167,7 +167,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Sirocco.asset", G_ASSE
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)

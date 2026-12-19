@@ -267,9 +267,10 @@ namespace CosmicShore.Tests
         [Test]
         public void Petals_EachModeWearsItsElement()
         {
-            Assert.AreEqual(Element.Space, ShrikeRules.ModeElement(0));
-            Assert.AreEqual(Element.Charge, ShrikeRules.ModeElement(1));
-            Assert.AreEqual(Element.Time, ShrikeRules.ModeElement(2));
+            // 2026-12-11 (finding:shrike-crossed): each mode wears the mark its ability sits under on the map.
+            Assert.AreEqual(Element.Charge, ShrikeRules.ModeElement((int)ShrikeExecutor.Mode.Lance));
+            Assert.AreEqual(Element.Space, ShrikeRules.ModeElement((int)ShrikeExecutor.Mode.Paint));
+            Assert.AreEqual(Element.Time, ShrikeRules.ModeElement((int)ShrikeExecutor.Mode.Sling));
         }
 
         // ------------------------------------------------------------------ the hull form

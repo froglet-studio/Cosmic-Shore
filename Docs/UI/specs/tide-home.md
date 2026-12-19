@@ -9,7 +9,7 @@ Generators: Tools/Build/author_menu_home.py
 ## Target
 
 Home's two docked cards under the pilot chip in Menu_Main (`HomeUpNext`, one `HomeDockCard` per card), replacing the
-weekly challenge and current quest cards. Loop Atlas build order `era.tide` (Docs/LoopAtlas/07-era.yaml).
+weekly challenge and current quest cards. Loop Atlas build order `era.tide` (Docs/LoopAtlas/model/loops/07-era.yaml).
 
 ## Regions
 

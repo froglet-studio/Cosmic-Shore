@@ -206,4 +206,10 @@ Assets/
 
 Copyright 2022 - 2026 Froglet Inc. Code released under the [MIT](./LICENSE) license.
 
+**The story is Froglet's.** The MIT license covers the code. The HyperSea's story, history, world, places, creatures,
+characters, names and logos are © Froglet Inc., all rights reserved, and are not licensed by this repository. Fan art,
+fiction, videos and mods are welcome: make them, share them, and don't worry. They are yours, and they are not canon;
+only Froglet decides what is canon. Third-party assets keep their own licenses. Details:
+[`Docs/Canon/OWNERSHIP.md`](./Docs/Canon/OWNERSHIP.md).
+
 ![Froglet Games](./README-images/image-6.png)

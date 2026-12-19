@@ -161,7 +161,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Blastline.asset", G_AS
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: {RAMPAGE_RING}
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)
@@ -171,8 +176,12 @@ g.register_preview(G_ASSET["ModePreviewBlastline"])
 errors = []
 CELLS_BLOCK = "  CellConfigs:\n" + cell_list(CELLS) + "  cellTypeChoiceOptions: 1\n"
 DONOR_CELLS_BLOCK = "  CellConfigs:\n" + cell_list(DONOR_CELLS) + "  cellTypeChoiceOptions: 1\n"
+# Rampage's ring floors (nucleus + 500 per intensity, butterfly_games_common.RAMPAGE_RING_FLOORS): the
+# nucleus reads 0 at spawn time, so without them every pilot started at the scene's points inside the core.
+RAMPAGE_FLOORS = [990, 892, 794, 696]
 SPAWN = (f"  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: {RAMPAGE_RING}\n"
-         "  spawnRingRadiusFloor: 0\n  spawnFormation: 0\n")
+         f"  spawnRingRadiusFloor: {RAMPAGE_FLOORS[0]}\n  spawnRingRadiusFloorByIntensity:\n"
+         + "".join(f"  - {v}\n" for v in RAMPAGE_FLOORS) + "  spawnFormation: 0\n")
 DONOR_SPAWN = ("  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 40\n"
                "  spawnRingRadiusFloor: 900\n  spawnRingRadiusFloorByIntensity:\n"
                "  - 900\n  - 960\n  - 1020\n  - 1080\n  spawnFormation: 0\n")

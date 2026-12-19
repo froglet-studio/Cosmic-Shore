@@ -196,6 +196,21 @@ namespace CosmicShore.Tests
             "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
             "  at Unity.Services.Lobbies.Internal.LobbyChannel.ProcessEvent (Unity.Services.Lobbies.ILobbyChanges nextToProcess, LobbyEventCallbacks callbacks) [0x00135] in LobbyChannel.cs:202 ";
 
+        // A read of ours answered 404: no LobbyChannel frame, so it stays the caller's to handle and log.
+        private const string OurReadLobbyGone =
+            "Unity.Services.Lobbies.LobbyServiceException: lobby not found ---> " +
+            "Unity.Services.Lobbies.Http.HttpException`1[Unity.Services.Lobbies.Models.ErrorStatus]: (404) HTTP/1.1 404 Not Found\n" +
+            "  at Unity.Services.Lobbies.Internal.WrappedLobbyService.GetLobbyAsync (System.String lobbyId) [0x000c8] in WrappedLobbyService.cs:171 \n" +
+            "  at CosmicShore.Gameplay.PresenceLobbyService.RefreshAsync () [0x00090] in PresenceLobbyService.cs:66 ";
+
+        // B62: the two lines the SDK logs itself when a lobby's events subscription fails, then throws.
+        private const string SdkSubscriptionLostLine =
+            "Subscription to lobby events was lost while it was busy trying to subscribe. " +
+            "Exception Message: The connection was lost or dropped while attempting to subscribe.";
+        private const string SdkEventsConnectFailedLine =
+            "Failed to connect to lobby events. Exception Message: There was an error when trying to connect to the " +
+            "lobby service for events. Ensure a valid Lobby ID was sent. Error Code[23006].";
+
         private const string OurReadRefused =
             "Unity.Services.Multiplayer.SessionException: request_rate_limited\n" +
             "  at Unity.Services.Multiplayer.LobbyHandler.RefreshLobbyAsync () [0x000d1] in LobbyHandler.cs:432 \n" +
@@ -253,6 +268,39 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void LobbyLogFilter_TurnsTheSdkRereadOfAGoneLobbyIntoOneWarning()
+        {
+            // B62 (Bug Ledger E-0a427c50aa): a change event queued before we left a lobby, re-read by the SDK
+            // after the lobby was deleted. No caller of ours awaits that task.
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadLobbyGone);
+
+            Assert.AreEqual(1, shown.Lines.Count, "one line, not the exception's stack");
+            Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type);
+            Assert.AreEqual(BenignLobbyLogFilter.SdkRereadLobbyGoneLine, shown.Lines[0].text);
+            Assert.AreEqual(0, shown.Exceptions.Count);
+        }
+
+        [TestCase(SdkSubscriptionLostLine)]
+        [TestCase(SdkEventsConnectFailedLine)]
+        public void LobbyLogFilter_TurnsTheSdkEventsSubscribeErrorIntoOneWarning(string sdkLine)
+        {
+            // B62 (E-cd8ad9dbfe, E-dc45515190): the SDK logs this and then throws the same failure to the create
+            // or join, which the policy retries. The words stay in the line so a rise in them still shows.
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            filter.LogFormat(UnityEngine.LogType.Error, null, "{0}: {1}", "[Multiplayer]", sdkLine);
+
+            Assert.AreEqual(1, shown.Lines.Count);
+            Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type);
+            StringAssert.StartsWith(BenignLobbyLogFilter.SdkEventsSubscribeFailedPrefix, shown.Lines[0].text);
+            StringAssert.Contains(sdkLine, shown.Lines[0].text);
+        }
+
+        [Test]
         public void LobbyLogFilter_LeavesEveryOtherErrorAsItWas()
         {
             UgsRequestTelemetry.Reset();
@@ -261,8 +309,8 @@ namespace CosmicShore.Tests
                 var shown  = new RecordingLogHandler();
                 var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
 
-                // Negative controls: the same SDK frame failing for another reason, a 429 of ours, any error.
-                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", SdkRereadLobbyGone);
+                // Negative controls: a lobby of OURS not found (no SDK event frame), a 429 of ours, any error.
+                filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Multiplayer]", OurReadLobbyGone);
                 filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", OurReadRefused);
                 filter.LogFormat(UnityEngine.LogType.Error, null, "{0}", "[VesselController] something of ours broke");
                 // The rule reads errors only: the same words in a plain log line pass through.
@@ -281,6 +329,41 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(0, UgsRequestTelemetry.Total(UgsRequestCounter.RateLimited), "nothing here is the SDK's refused re-read");
             }
             finally { UgsRequestTelemetry.Reset(); }
+        }
+
+        [Test]
+        public void LobbyLogFilter_TurnsVivoxNotSetUpIntoOneWarning()
+        {
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            // The shape VivoxLogger.LogException produces: Debug.unityLogger.Log(LogType.Exception, "[Vivox]", e).
+            filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Vivox]",
+                "System.ArgumentException: 'server' is null or empty\r\nParameter name: server");
+
+            Assert.AreEqual(1, shown.Lines.Count);
+            Assert.AreEqual(UnityEngine.LogType.Warning, shown.Lines[0].type);
+            Assert.AreEqual(BenignLobbyLogFilter.VivoxNotConfiguredLine, shown.Lines[0].text);
+            Assert.AreEqual(0, shown.Exceptions.Count);
+        }
+
+        [Test]
+        public void LobbyLogFilter_LeavesOtherVivoxErrorsAsTheyWere()
+        {
+            var shown  = new RecordingLogHandler();
+            var filter = new BenignLobbyLogFilter.FilteringLogHandler(shown);
+
+            // Negative controls: a set server with an empty domain, another Vivox error, the same words from our code.
+            filter.LogFormat(UnityEngine.LogType.Exception, null, "{0}: {1}", "[Vivox]",
+                "System.ArgumentException: 'domain' is null or empty\r\nParameter name: domain");
+            filter.LogFormat(UnityEngine.LogType.Error, null, "{0}: {1}", "[Vivox]", "LoginAsync: request failed");
+            filter.LogFormat(UnityEngine.LogType.Error, null, "{0}",
+                "[Ours] System.ArgumentException: 'server' is null or empty");
+
+            Assert.AreEqual(3, shown.Lines.Count);
+            Assert.AreEqual(UnityEngine.LogType.Exception, shown.Lines[0].type);
+            Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[1].type);
+            Assert.AreEqual(UnityEngine.LogType.Error, shown.Lines[2].type);
         }
 #endif
 
@@ -381,6 +464,33 @@ namespace CosmicShore.Tests
         [TestCase("provide a valid Lobby ID")]
         public void Classify_RetiredTransientProbes_AreTransient(string message) =>
             Assert.AreEqual(UgsFailureClass.Transient, UgsRequestPolicy.Classify(new Exception(message)));
+
+        // B62: the events subscription of a create or join dropped. It was Fatal (never retried) when it
+        // reached us unconverted, because neither its reason nor its words were known.
+        [TestCase(Unity.Services.Lobbies.LobbyExceptionReason.SubscriptionToLobbyLostWhileBusy,
+                  "The connection was lost or dropped while attempting to subscribe.")]
+        [TestCase(Unity.Services.Lobbies.LobbyExceptionReason.LobbyEventServiceConnectionError,
+                  "There was an error when trying to connect to the lobby service for events.")]
+        public void Classify_LobbyEventsSubscriptionFailure_IsTransient(Unity.Services.Lobbies.LobbyExceptionReason reason, string message)
+        {
+            Assert.AreEqual(UgsFailureClass.Transient,
+                UgsRequestPolicy.Classify(new Unity.Services.Lobbies.LobbyServiceException(reason, message)));
+            // The same words with the type lost (wrapped by a layer in between) are read the same way.
+            Assert.AreEqual(UgsFailureClass.Transient, UgsRequestPolicy.Classify(new Exception(message)));
+        }
+
+        [Test]
+        public void SdkLobbyRereadLobbyGone_MatchesOnlyTheSdkEventReadOfAGoneLobby()
+        {
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(SdkRereadLobbyGone));
+            Assert.IsTrue(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone("[Multiplayer]: " + SdkRereadLobbyGone));
+
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(OurReadLobbyGone), "a 404 on a read of ours is the caller's to handle");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone(SdkRereadRefusedInAPlayer), "a 429 is counted, by its own rule");
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone((string)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyRereadLobbyGone((Exception)null));
+            Assert.IsFalse(UgsRequestPolicy.IsSdkLobbyEventsSubscribeFailedLine("[HostConnectionService] something of ours broke"));
+        }
 
         [Test]
         public void Classify_NetworkManagerMessage_IsConflict() =>
@@ -604,6 +714,26 @@ namespace CosmicShore.Tests
                 Run(policy.ExecuteAsync<int>("t:conflict", () => { calls++; throw Session(SessionError.NetworkManagerStartFailed); })));
             Assert.AreEqual(2, calls, "one retry regardless of maxRetries");
             CollectionAssert.AreEqual(new[] { 250 }, _delays);
+        }
+
+        [Test]
+        public void Execute_AlreadyAMember_IsNotRetried()
+        {
+            // B40: the lobby lists us until someone removes us, so the Conflict retry was a second refused join
+            // request. StaleLobbyMembership retries it after the removal; the policy throws it at once.
+            var policy = NewPolicy();
+            int calls = 0;
+            Assert.Throws<SessionException>(() =>
+                Run(policy.ExecuteAsync<int>("t:member", () =>
+                {
+                    calls++;
+                    throw Session(SessionError.SessionConflict, "[Error: SessionConflict] [Message: player is already a member of the lobby]");
+                })));
+            Assert.AreEqual(1, calls);
+            Assert.IsEmpty(_delays);
+            Assert.AreEqual(UgsFailureClass.Conflict,
+                UgsRequestPolicy.Classify(Session(SessionError.SessionConflict, "player is already a member of the lobby")),
+                "still a Conflict for every reader of the class; only the retry is withheld");
         }
 
         [Test]

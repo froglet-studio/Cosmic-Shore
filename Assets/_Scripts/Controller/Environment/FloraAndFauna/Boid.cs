@@ -684,12 +684,8 @@ namespace CosmicShore.Gameplay
                 yield return null;
             }
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // covering clients whose fade started ~RTT later, and a client does nothing (a
-            // client destroying a replicated NetworkObject is an NGO error). Unnetworked boids
-            // fall through to the legacy Destroy exactly as before.
-            if (DespawnOrDestroy()) yield break;
-
+            // Every peer removes its own husk after its own fade, a streamed boid included: it carries
+            // no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             Destroy(gameObject);
         }
 
@@ -707,18 +703,17 @@ namespace CosmicShore.Gameplay
             // spatial index - their colliders on the dedicated Mound layer are the
             // only way to find them (tiny population, narrow layer; physics is fine).
             // Per frame per boid until it bonds, so no allocation (perf hunt 2026-12-01): the layer
-            // mask is resolved once, the query fills a shared growable buffer (never truncated - the
-            // same colliders, in the same order, as OverlapSphere), and the exit test is the old one:
-            // a non-empty result whose LAST visited assembler is non-null ends the hunt (that is what
-            // "colliders kept unless !nakedEdge" did), otherwise retry next frame.
+            // mask is resolved once and the query fills a shared growable buffer, so no hit is cut off.
+            // A non-empty result whose LAST visited assembler is non-null ends the hunt; otherwise retry
+            // next frame. That is decided BEFORE the yield, as the old loop did: an assembler destroyed
+            // during the yielded frame must not restart the hunt.
             if (s_moundMask == 0) s_moundMask = 1 << LayerMask.NameToLayer("Mound");
-            int found;
-            GyroidAssembler nakedEdge;
+            bool done;
             do
             {
-                found = OverlapMound(transform.position, scanRadius);
+                int found = OverlapMound(transform.position, scanRadius);
 
-                nakedEdge = null;
+                GyroidAssembler nakedEdge = null;
                 for (int i = 0; i < found; i++)
                 {
                     nakedEdge = s_moundHits[i].GetComponent<GyroidAssembler>();
@@ -734,9 +729,10 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
+                done = found > 0 && nakedEdge;
                 yield return null;
             }
-            while (found == 0 || !nakedEdge);
+            while (!done);
 
             isTraveling = false;
 
@@ -1124,11 +1120,11 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform; integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer — the body prism is registered, moving mass, so its
-            // index entry must follow the replicated transform or this peer's AOE and fauna
-            // senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame); integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer — the body prism is registered, moving mass, so
+            // its index entry must follow the replicated pose or this peer's AOE and fauna senses
+            // would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();

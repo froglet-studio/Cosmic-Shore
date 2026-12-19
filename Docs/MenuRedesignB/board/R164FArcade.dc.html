@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 164 F Arcade - Split bar: the domain is one bar split by team size, press a part to move the seat - interactive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#747BAD}
+.cap{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.oct{clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 6px;box-sizing:border-box;border:1px solid #434C89;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px;color:#E6E9FF}
+.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 26px;white-space:nowrap;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.commit{background:#A600FF;color:#FFFFFF}
+.def{background:rgba(0,4,31,.78);color:#E6E9FF;box-shadow:inset 0 0 0 1px #747BAD}
+.btn .kc{border-color:currentColor;color:inherit;height:20px;min-width:22px;font-size:12px}
+.pick{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.btn:focus-visible,.pick:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.panel{background:rgba(0,4,31,.95)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{box-sizing:border-box;height:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.face{object-fit:cover;object-position:50% 28%}
+.rise{animation:rise .32s cubic-bezier(.22,1,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mv{transition:left .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1)}
+
+.grp{display:flex;flex-wrap:wrap}
+.ch{position:relative;box-sizing:border-box;height:34px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx);background:none;border:0;margin:0;cursor:pointer;transition:color .2s}
+.ch::before,.dt::before,.pc::before{content:"";position:absolute;inset:0;opacity:var(--on);pointer-events:none;transition:opacity .2s}
+.ch>*,.dt>*,.pc>*{position:relative}
+.ch:focus-visible,.dt:focus-visible,.pc:focus-visible,.rm:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+.vb{width:40px;padding:0}
+.st-tab .vg,.st-pill .vg,.st-soft .vg{gap:6px;flex-wrap:nowrap}
+.st-seg .vg{flex-wrap:nowrap}
+.dt{position:relative;box-sizing:border-box;height:46px;padding:0 14px;display:flex;align-items:center;gap:10px;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);color:var(--tx);font:inherit;text-align:left}
+.dt::before{background:var(--tint);box-shadow:inset 0 0 0 2px var(--c)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.rm{position:absolute;width:22px;height:22px;border-radius:7px;background:#00041F;box-shadow:inset 0 0 0 1px #747BAD;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer}
+.pc{position:relative;box-sizing:border-box;flex:1;height:64px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;border:0;margin:0;cursor:pointer;background:rgba(0,1,10,.45);box-shadow:inset 0 0 0 1px #434C89;border-radius:9px;color:var(--tx);font:inherit;text-align:left}
+.pc::before{border-radius:9px;background:rgba(0,212,255,.16);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .grp{gap:0;padding:3px;border:1px solid #434C89;border-radius:10px;background:rgba(0,1,10,.5);width:max-content;max-width:100%;box-sizing:border-box}
+.st-seg .ch{border-radius:7px}.st-seg .ch::before{border-radius:7px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-seg .dt{border-radius:9px;box-shadow:inset 0 0 0 1px #434C89}.st-seg .dt::before{border-radius:9px}
+.st-tab .grp{gap:22px}.st-tab .ch{padding:0 2px}.st-tab .ch::before{inset:auto 0 0 0;height:2px;background:#00D4FF}
+.st-tab .vb{padding:0}
+.st-tab .dt{background:none;padding:0 6px}.st-tab .dt::before{inset:auto 0 0 0;height:3px;background:var(--c);box-shadow:none}
+.st-pill .grp{gap:8px}.st-pill .ch{border-radius:17px;box-shadow:inset 0 0 0 1px #434C89}
+.st-pill .ch::before{border-radius:17px;background:rgba(0,212,255,.2);box-shadow:inset 0 0 0 1px #00D4FF}
+.st-pill .dt{border-radius:23px;box-shadow:inset 0 0 0 1px #434C89;padding:0 18px}.st-pill .dt::before{border-radius:23px}
+.st-pill .dot{border-radius:50%}
+.st-soft .grp{gap:6px}
+.st-soft .ch,.st-soft .dt{background:rgba(34,38,69,.7);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.st-soft .ch::before{background:rgba(0,212,255,.26)}
+.st-soft .dt::before{box-shadow:none;background:linear-gradient(var(--c),var(--c)) left/4px 100% no-repeat,var(--tint)}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+<div class="abs st-tab" style="inset:0"><img src="/_blob/145c7a945d8bf11923546f179c70f11b" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="abs" style="left:0;top:84px;width:1920px;height:996px;background:radial-gradient(ellipse 70% 55% at 50% 28%,rgba(117,143,251,.14),rgba(117,143,251,0) 70%),linear-gradient(180deg,rgba(34,38,69,.9) 0%,rgba(0,4,31,.92) 48%,rgba(0,1,10,.95) 100%)"></div><svg aria-hidden="true" width="1920" height="996" style="position:absolute;left:0;top:84px"><polyline points="0,338.0 32,342.5 64,346.7 96,350.3 128,353.2 160,355.1 192,356.0 224,355.7 256,354.3 288,351.9 320,348.6 352,344.6 384,340.3 416,335.7 448,331.4 480,327.4 512,324.1 544,321.7 576,320.3 608,320.0 640,320.9 672,322.8 704,325.7 736,329.3 768,333.5 800,338.0 832,342.5 864,346.7 896,350.3 928,353.2 960,355.1 992,356.0 1024,355.7 1056,354.3 1088,351.9 1120,348.6 1152,344.6 1184,340.3 1216,335.7 1248,331.4 1280,327.4 1312,324.1 1344,321.7 1376,320.3 1408,320.0 1440,320.9 1472,322.8 1504,325.7 1536,329.3 1568,333.5 1600,338.0 1632,342.5 1664,346.7 1696,350.3 1728,353.2 1760,355.1 1792,356.0 1824,355.7 1856,354.3 1888,351.9 1920,348.6" fill="none" stroke="#758FFB" stroke-opacity="0.22" stroke-width="1.5"></polyline><polyline points="0,595.8 32,594.7 64,592.5 96,589.4 128,585.6 160,581.3 192,576.8 224,572.4 256,568.3 288,564.8 320,562.2 352,560.6 384,560.0 416,560.6 448,562.3 480,564.9 512,568.4 544,572.5 576,576.9 608,581.4 640,585.7 672,589.5 704,592.6 736,594.8 768,595.9 800,595.9 832,594.7 864,592.5 896,589.4 928,585.6 960,581.3 992,576.8 1024,572.4 1056,568.3 1088,564.8 1120,562.2 1152,560.6 1184,560.0 1216,560.6 1248,562.3 1280,564.9 1312,568.4 1344,572.5 1376,576.9 1408,581.4 1440,585.7 1472,589.5 1504,592.6 1536,594.8 1568,595.9 1600,595.9 1632,594.7 1664,592.5 1696,589.4 1728,585.6 1760,581.3 1792,576.8 1824,572.4 1856,568.3 1888,564.8 1920,562.2" fill="none" stroke="#96ACFC" stroke-opacity="0.22" stroke-width="1.5"></polyline><polyline points="0,796.7 32,792.3 64,788.0 96,784.2 128,781.2 160,779.1 192,778.1 224,778.2 256,779.4 288,781.7 320,784.8 352,788.7 384,793.0 416,797.5 448,801.9 480,806.0 512,809.4 544,812.0 576,813.5 608,814.0 640,813.3 672,811.6 704,808.9 736,805.3 768,801.2 800,796.8 832,792.3 864,788.0 896,784.2 928,781.2 960,779.1 992,778.1 1024,778.2 1056,779.4 1088,781.7 1120,784.8 1152,788.7 1184,793.0 1216,797.5 1248,801.9 1280,806.0 1312,809.4 1344,812.0 1376,813.5 1408,814.0 1440,813.3 1472,811.6 1504,808.9 1536,805.3 1568,801.2 1600,796.8 1632,792.3 1664,788.0 1696,784.2 1728,781.2 1760,779.1 1792,778.1 1824,778.2 1856,779.4 1888,781.7 1920,784.8" fill="none" stroke="#B9C9FA" stroke-opacity="0.22" stroke-width="1.5"></polyline></svg><nav aria-label="Menu screens" class="abs" style="left:0;right:0;top:0;height:84px;background:rgba(0,1,10,.82);display:flex;align-items:center;justify-content:center;gap:48px;z-index:5"><span class="kc">LT</span><span style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:18px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/42544878af24fdf4d9316eb524e1a564" alt="" style="width:26px;height:26px;object-fit:contain;opacity:0.7">CODEX</span><span style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:18px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/9097a60863f2d5cb724ff3bc7a168100" alt="" style="width:26px;height:26px;object-fit:contain;opacity:0.7">HANGAR</span><span style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:18px;letter-spacing:.12em;color:#E6E9FF"><img src="/_blob/1399d156604867a223a179d6f40357cf" alt="" style="width:26px;height:26px;object-fit:contain;opacity:1">HOME<span class="abs" style="left:0;right:0;bottom:-12px;height:2px;background:#E6E9FF"></span></span><span style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:18px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/23bd3e41e5f80adc34a16c1f39b8231f" alt="" style="width:26px;height:26px;object-fit:contain;opacity:0.7">ARK</span><span style="position:relative;display:flex;align-items:center;gap:10px;font-family:'Chakra Petch';font-weight:600;font-size:18px;letter-spacing:.12em;color:#747BAD"><img src="/_blob/946fc8e4820a2207db68e701772f111b" alt="" style="width:26px;height:26px;object-fit:contain;opacity:0.7">PORT</span><span class="kc">RT</span></nav><div class="lab abs" style="left:70px;top:112px">Arcade</div><div class="abs" style="left:70px;top:134px;font-size:46px">Skim Race</div><button class="btn sm def abs" type="button" style="right:70px;top:128px;height:40px"><span class="kc">B</span>Back</button><div class="abs sl" style="left:70px;top:200px;width:1100px;height:620px;background:#434C89;padding:1px;box-sizing:border-box"><div class="sl" style="position:relative;width:100%;height:100%;overflow:hidden;background:#00010A"><img src="/_blob/928c728906e8d6e52f4b6f334c58c749" alt="Skim Race" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div class="abs" style="left:20px;bottom:18px;display:flex;align-items:center;gap:12px"><span class="btn sm def" style="pointer-events:none"><span class="kc">Y</span>Fly</span><span style="font-size:15px;color:#C9CDEA">or double-tap the picture</span></div></div></div><div class="abs" style="left:70px;top:850px;width:1100px"><div style="font-size:24px">Find the fastest path to the crystal by skimming trails.</div><div style="font-size:16px;color:#747BAD;margin-top:8px">Squirrel · lowest time wins · up to 12 pilots · up to three teams</div></div><div class="abs sl" style="left:1230px;top:200px;width:620px;height:690px;background:#434C89;padding:1px;box-sizing:border-box"><div class="sl panel" style="width:100%;height:100%"></div></div><div class="abs" style="left:1262px;top:224px;width:556px;display:flex;align-items:center;gap:12px"><span class="lab" style="width:110px">Intensity</span><span class="kc">LB</span><sc-for list="{{pips}}" as="p" hint-placeholder-count="4"><button class="pick" type="button" onClick="{{p.press}}" aria-label="Intensity {{p.n}}" style="width:40px;height:34px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:{{p.op}}"><span class="num" style="font-size:16px;color:{{p.text}}">{{p.n}}</span><span style="width:32px;height:4px;background:{{p.lit}}"></span></button></sc-for><span class="kc">RB</span></div><div class="abs" style="left:1262px;top:274px;width:556px;height:1px;background:#222645"></div><div class="lab abs" style="left:1262px;top:292px">Pilots</div><div class="abs num" style="left:1558px;top:292px;width:260px;text-align:right;font-size:14px;color:#747BAD">{{count.filled}} · {{count.vs}}</div><div class="abs" style="left:1262px;top:322px;width:556px"><div class="grp"><sc-for list="{{presets}}" as="q" hint-placeholder-count="4"><button class="ch" type="button" onClick="{{q.press}}" style="--on:{{q.on}};--tx:{{q.text}}"><span>{{q.name}}</span></button></sc-for></div></div><div class="abs" style="left:1262px;top:370px;width:556px;height:200px"><sc-for list="{{seats}}" as="s" hint-placeholder-count="4"><div class="abs" style="left:{{s.x}};top:0;width:139px;height:200px;transform:translateY({{s.lift}});transition:transform .2s"><button class="pick abs" type="button" onClick="{{s.press}}" aria-label="{{s.seatNo}}" style="inset:0"></button><span class="abs" style="left:15px;top:96px;width:108px;height:29px;border-radius:50%;background:radial-gradient(ellipse,{{s.pool}},rgba(0,0,0,0) 70%);box-shadow:inset 0 0 0 2px {{s.col}};opacity:{{s.dim}};pointer-events:none"></span><sc-if value="{{s.filled}}" hint-placeholder-val="{{ true }}"><span class="oct abs" style="left:25px;top:4px;width:88px;height:88px;padding:2px;background:{{s.ring}};pointer-events:none"><img class="oct face" src="{{s.src}}" alt="" style="width:88px;height:88px;display:block"></span></sc-if><sc-if value="{{s.open}}" hint-placeholder-val="{{ true }}"><span class="oct abs" style="left:25px;top:4px;width:88px;height:88px;background:{{s.edge}};pointer-events:none"><span class="oct abs" style="left:2px;top:2px;width:84px;height:84px;background:#00041F;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v20M3 13h20" stroke="#E6E9FF" stroke-width="2"/></svg></span></span></sc-if><sc-if value="{{s.showV}}" hint-placeholder-val="{{ true }}"><img class="abs" src="{{s.vSrc}}" alt="{{s.vName}}" style="left:91px;top:70px;width:28px;height:28px;object-fit:contain;pointer-events:none"></sc-if><div class="abs ell" style="left:0;top:134px;width:139px;text-align:center;font-size:17px;pointer-events:none">{{s.short}}</div><div class="cap abs ell" style="left:0;top:158px;width:139px;text-align:center;font-size:11px;color:#747BAD;pointer-events:none">{{s.role}}</div><sc-if value="{{s.removable}}" hint-placeholder-val="{{ true }}"><button class="rm" type="button" onClick="{{s.remove}}" aria-label="Take this AI out" style="left:99px;top:0"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="#E6E9FF" stroke-width="1.6"/></svg></button></sc-if></div></sc-for></div><div class="abs" style="left:1262px;top:576px;width:556px;height:1px;background:#222645"></div><div class="abs" style="left:1262px;top:590px;width:556px;display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;border-radius:3px;background:{{card.col}}"></span><span class="lab" style="color:#E6E9FF">{{card.seatNo}}</span><span class="ell" style="font-size:15px;color:#C9CDEA">{{card.name}}</span><span class="cap" style="font-size:11px;color:#747BAD">{{card.role}}</span></div><sc-if value="{{card.isAi}}" hint-placeholder-val="{{ true }}"><div class="abs rise" style="left:1262px;top:620px;width:556px"><sc-if value="{{card.pickVessel}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:0;margin-top:12px"><span class="lab" style="width:104px;flex:none;font-size:12px">Vessel</span><div style="flex:1;min-width:0"><div class="grp vg" style="align-items:center"><sc-for list="{{vessels}}" as="v" hint-placeholder-count="7"><button class="ch vb" type="button" onClick="{{v.press}}" aria-label="{{v.name}}" style="--on:{{v.on}};--tx:{{v.text}}"><img src="{{v.src}}" alt="" style="width:28px;height:28px;object-fit:contain"></button></sc-for><span class="ell" style="margin-left:10px;font-size:14px;width:80px">{{card.vName}}</span></div></div></div></sc-if><div style="display:flex;align-items:center;gap:0;margin-top:12px"><span class="lab" style="width:104px;flex:none;font-size:12px">Difficulty</span><div style="flex:1;min-width:0"><div class="grp"><sc-for list="{{diffs}}" as="d" hint-placeholder-count="4"><button class="ch" type="button" onClick="{{d.press}}" style="--on:{{d.on}};--tx:{{d.text}}"><span>{{d.name}}</span></button></sc-for></div></div></div><div style="display:flex;align-items:center;gap:0;margin-top:12px"><span class="lab" style="width:104px;flex:none;font-size:12px">Domain</span><div style="flex:1;min-width:0"><div style="display:flex;gap:4px;flex:1"><sc-for list="{{domains}}" as="t" hint-placeholder-count="3"><button class="dt" type="button" onClick="{{t.press}}" style="flex:{{t.grow}} 1 0;min-width:96px;border-radius:8px;background:{{t.soft}};--c:{{t.col}};--tint:{{t.soft}};--on:{{t.onv}};--tx:{{t.text}}"><span class="cap" style="font-size:14px">{{t.name}}</span><span class="num" style="margin-left:auto;font-size:13px">{{t.count}}</span></button></sc-for></div></div></div></div></sc-if><sc-if value="{{card.isYou}}" hint-placeholder-val="{{ true }}"><div class="abs rise" style="left:1262px;top:620px;width:556px"><sc-if value="{{card.pickVessel}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:0;margin-top:12px"><span class="lab" style="width:104px;flex:none;font-size:12px">Vessel</span><div style="flex:1;min-width:0"><div class="grp vg" style="align-items:center"><sc-for list="{{vessels}}" as="v" hint-placeholder-count="7"><button class="ch vb" type="button" onClick="{{v.press}}" aria-label="{{v.name}}" style="--on:{{v.on}};--tx:{{v.text}}"><img src="{{v.src}}" alt="" style="width:28px;height:28px;object-fit:contain"></button></sc-for><span class="ell" style="margin-left:10px;font-size:14px;width:80px">{{card.vName}}</span></div></div></div></sc-if><div style="display:flex;align-items:center;gap:0;margin-top:12px"><span class="lab" style="width:104px;flex:none;font-size:12px">Domain</span><div style="flex:1;min-width:0"><div style="display:flex;gap:4px;flex:1"><sc-for list="{{domains}}" as="t" hint-placeholder-count="3"><button class="dt" type="button" onClick="{{t.press}}" style="flex:{{t.grow}} 1 0;min-width:96px;border-radius:8px;background:{{t.soft}};--c:{{t.col}};--tint:{{t.soft}};--on:{{t.onv}};--tx:{{t.text}}"><span class="cap" style="font-size:14px">{{t.name}}</span><span class="num" style="margin-left:auto;font-size:13px">{{t.count}}</span></button></sc-for></div></div></div></div></sc-if><sc-if value="{{card.isFriend}}" hint-placeholder-val="{{ true }}"><div class="abs rise" style="left:1262px;top:634px;width:556px;font-size:16px;color:#C9CDEA">{{card.name}} picks their own vessel and team.</div></sc-if><div class="abs" style="left:1230px;top:904px;width:620px;font-size:15px;color:#747BAD;text-align:center">{{line}}</div><button class="btn commit abs" type="button" onClick="{{start}}" style="left:1230px;top:932px;width:620px;height:64px;font-size:22px;letter-spacing:.3em"><span class="kc">A</span>{{startLabel}}</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+const D = {"PILOTS": [{"name": "Zeko Mirethorn", "short": "Zeko", "src": "/_blob/fe1892ef44f9673f76673254239bfdbc"}, {"name": "Haradek Anchorkeel", "short": "Haradek", "src": "/_blob/c6318b978c38aa46362f4e2fb76f81e1"}, {"name": "Rosh Rusthook", "short": "Rosh", "src": "/_blob/5bdd6be749a0289b2377c8f42df4aaec"}, {"name": "Jorin Gullwing", "short": "Jorin", "src": "/_blob/74e77ae905dbccda70d65c9099a435c1"}, {"name": "Ekora Hollowbrook", "short": "Ekora", "src": "/_blob/a28bb54c507ad51ccc21465ecfc62100"}, {"name": "Obelo Stormstone", "short": "Obelo", "src": "/_blob/dc0cc6561a522a6d1462a8b30aadcd32"}], "HUMANS": [{"name": "Kestrel", "src": "/_blob/6234ddf544446ce2d9819ab2c4b3fe2f"}, {"name": "Marlo", "src": "/_blob/33c92039cd60a8bdc4631a11cb3ddaa0"}], "VESSELS": [{"name": "Squirrel", "src": "/_blob/d761675724a87ab7c002c5248cd0c403"}, {"name": "Sparrow", "src": "/_blob/32d03160f5c9f1eb982f28c158874e4e"}, {"name": "Dolphin", "src": "/_blob/d05ad89614c51dfeefe0624b9a431df2"}, {"name": "Manta", "src": "/_blob/f70b38ac8eda05fd84a2ff8380b6d31e"}, {"name": "Rhino", "src": "/_blob/05015b0300fbdf0cd63ca5a8067c9009"}, {"name": "Serpent", "src": "/_blob/a5b0f21d2c0357ec7466eb9c7ce381d9"}, {"name": "Urchin", "src": "/_blob/f7b5feac4d6e22dec64ac6d09ba81918"}], "DOM": {"Jade": "#00D4FF", "Ruby": "#A600FF", "Gold": "#FFAE00"}, "DIFF": ["Easy", "Medium", "Hard", "Legendary"], "PRESETS": ["Even teams", "Friends vs AI", "Me and the AI vs friends"], "W": {"ready": "Marlo is ready. Every seat is set.", "launching": "Launching...", "open": " open: it stays empty unless you add an AI", "next": "3 and 4 open when you win at 2", "launchingBtn": "Launching", "startBtn": "Start"}, "L": {"pos": [[0, 0], [139, 0], [278, 0], [417, 0]]}, "M": {"domains": ["Jade", "Ruby", "Gold"], "pickVessel": false, "max": 12, "seats": [{"k": "you", "h": 0, "dom": "Jade", "v": 0}, {"k": "friend", "h": 1, "dom": "Ruby", "v": 0, "ready": 1}, {"k": "ai", "p": 0, "d": 1, "dom": "Jade", "v": 0}, {"k": "open", "dom": "Gold", "v": 0}]}};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { seats: JSON.parse(JSON.stringify(D.M.seats)), sel: 2, inten: 1, started: 0, fan: 0 };
+  }
+  freePilot() {
+    const used = this.state.seats.filter(s => s.k === 'ai').map(s => s.p);
+    for (let p = 0; p < D.PILOTS.length; p++) if (used.indexOf(p) < 0) return p;
+    return 0;
+  }
+  put(seats, extra) { this.setState(Object.assign({ seats: seats, started: 0 }, extra || {})); }
+  patch(i, ch, extra) { this.put(this.state.seats.map((s, j) => (j === i ? Object.assign({}, s, ch) : s)), extra); }
+  press(i) {
+    const s = this.state.seats[i];
+    if (s.k === 'open') this.patch(i, { k: 'ai', p: this.freePilot(), d: 1 }, { sel: i, fan: 0 });
+    else this.setState({ sel: i, started: 0, fan: i === this.state.sel ? 1 - this.state.fan : 0 });
+  }
+  addTo(dom) {
+    const i = this.state.seats.findIndex(s => s.k === 'open');
+    if (i < 0) return;
+    this.patch(i, { k: 'ai', p: this.freePilot(), d: 1, dom: dom }, { sel: i });
+  }
+  remove(i) { this.patch(i, { k: 'open' }, { sel: 0, fan: 0 }); }
+  diff(d) { const i = this.state.sel; if (this.state.seats[i].k === 'ai') this.patch(i, { d: d }); }
+  pilot(p) { const i = this.state.sel; if (this.state.seats[i].k === 'ai') this.patch(i, { p: p }); }
+  vessel(v) { const i = this.state.sel; if (this.state.seats[i].k !== 'friend') this.patch(i, { v: v }); }
+  dom(t) { const i = this.state.sel; if (this.state.seats[i].k !== 'friend') this.patch(i, { dom: t }, { fan: 0 }); }
+  dealt(k, seats) {
+    const ds = D.M.domains;
+    let n = 0;
+    return seats.map(s => {
+      if (s.k === 'friend' && k !== 1) return s;
+      let dom = s.dom;
+      if (k === 0) dom = ds[(n++) % ds.length];
+      if (k === 1) dom = s.k === 'ai' || s.k === 'open' ? ds[1] : ds[0];
+      if (k === 2) dom = s.k === 'you' ? ds[0] : ds[(n++) % ds.length];
+      return Object.assign({}, s, { dom: dom });
+    });
+  }
+  preset(k) { this.put(this.dealt(k, this.state.seats), { preset: k }); }
+  inten(n) { this.setState({ inten: n, started: 0 }); }
+  start() { this.setState({ started: 1 }); }
+  renderVals() {
+    const st = this.state, L = D.L, M = D.M;
+    const seats = st.seats.map((s, i) => {
+      const on = i === st.sel, col = D.DOM[s.dom];
+      const ai = s.k === 'ai', open = s.k === 'open', human = !ai && !open;
+      let name = '', role = '', src = '';
+      if (human) { name = D.HUMANS[s.h].name; src = D.HUMANS[s.h].src; role = s.k === 'you' ? 'You · Host' : (s.ready ? 'Ready' : 'Choosing'); }
+      if (ai) { name = D.PILOTS[s.p].name; src = D.PILOTS[s.p].src; role = 'AI · ' + D.DIFF[s.d]; }
+      if (open) { name = 'Open'; role = 'Add an AI'; }
+      const v = D.VESSELS[s.v];
+      const pos = (L.pos && L.pos[i]) || [0, 0];
+      const chips = M.domains.map(t => ({ name: t, col: D.DOM[t], fill: t === s.dom ? D.DOM[t] : 'rgba(0,0,0,0)',
+        press: () => { this.setState({ sel: i }); if (s.k !== 'friend') this.patch(i, { dom: t }, { sel: i }); } }));
+      return { i: i, name: name, short: name.split(' ')[0], role: role, src: src, dom: s.dom, col: col,
+        glow: col + '55', pool: col + '40', ai: ai, open: open, human: human, filled: !open, removable: ai,
+        on: on, ring: on ? '#00D4FF' : 'rgba(0,0,0,0)', edge: on ? '#00D4FF' : (open ? '#434C89' : '#222645'),
+        lift: on ? '-6px' : '0px', dim: open ? '0.5' : '1', vName: v.name, vSrc: v.src,
+        showV: M.pickVessel && !open, x: pos[0] + 'px', y: pos[1] + 'px', chips: chips,
+        seatNo: 'Seat ' + (i + 1), press: () => this.press(i), remove: () => this.remove(i) };
+    });
+    const cur = st.seats[st.sel], cv = seats[st.sel];
+    const isAi = cur.k === 'ai';
+    const plate = on => ({ bg: on ? 'rgba(0,212,255,.16)' : 'rgba(0,4,31,.78)', edge: on ? '#00D4FF' : '#434C89', text: on ? '#E6E9FF' : '#747BAD', on: on ? '1' : '0' });
+    const pilots = D.PILOTS.map((p, j) => {
+      const on = isAi && cur.p === j;
+      const taken = st.seats.some((s, k) => k !== st.sel && s.k === 'ai' && s.p === j);
+      return { name: p.name, short: p.short, src: p.src, edge: on ? '#00D4FF' : '#222645', op: taken ? '0.35' : '1',
+        text: on ? '#E6E9FF' : '#747BAD', press: () => this.pilot(j) };
+    });
+    const vessels = D.VESSELS.map((v, j) => Object.assign({ name: v.name, src: v.src, press: () => this.vessel(j) }, plate(cur.v === j)));
+    const diffs = D.DIFF.map((n, j) => Object.assign({ name: n, press: () => this.diff(j) }, plate(isAi && cur.d === j)));
+    const domains = M.domains.map((t, j) => {
+      const on = cur.dom === t;
+      const members = seats.filter(s => s.dom === t);
+      const filled = members.filter(s => !s.open).length;
+      const b = (L.bases && L.bases[j]) || [0, 0];
+      return { name: t, col: D.DOM[t], glow: D.DOM[t] + '55', tint: D.DOM[t] + (on ? '33' : '14'),
+        edge: on ? D.DOM[t] : '#434C89', text: on ? '#E6E9FF' : '#C9CDEA', fill: on ? D.DOM[t] : 'rgba(0,0,0,0)',
+        count: filled, countLabel: filled + (filled === 1 ? ' pilot' : ' pilots'), members: members,
+        grow: Math.max(filled, 1), onv: on ? '1' : '0', soft: D.DOM[t] + '2E', bx: b[0] + 'px', by: b[1] + 'px', on: on,
+        press: () => this.dom(t), add: () => this.addTo(t) };
+    });
+    const presets = D.PRESETS.map((n, j) => {
+      const dots = [];
+      M.domains.forEach(t => this.dealt(j, st.seats).filter(s => s.dom === t && s.k !== 'open').forEach((s, q) => dots.push({ col: D.DOM[t], ml: q === 0 && dots.length ? '8px' : '0px' })));
+      return Object.assign({ name: n, dots: dots, press: () => this.preset(j) }, plate(st.preset === j));
+    });
+    const pips = [0, 1, 2, 3].map(n => ({ n: String(n + 1), lit: n <= st.inten ? '#E6E9FF' : '#222645',
+      text: n === st.inten ? '#E6E9FF' : '#747BAD', op: n > 2 ? '0.4' : '1', press: () => (n > 2 ? null : this.inten(n)) }));
+    const open = st.seats.filter(s => s.k === 'open').length;
+    const filled = st.seats.length - open;
+    const vs = M.domains.map(t => st.seats.filter(s => s.dom === t && s.k !== 'open').length).join(' v ');
+    let line = D.W.ready;
+    if (st.started) line = D.W.launching;
+    else if (open) line = open + D.W.open;
+    // the domain fan sits under the pressed seat (A3)
+    const fan = M.domains.map((t, j) => Object.assign({ name: t, col: D.DOM[t], press: () => this.dom(t) }, plate(cur.dom === t)));
+    return {
+      seats: seats, pilots: pilots, vessels: vessels, diffs: diffs, domains: domains, presets: presets, pips: pips, fan: fan,
+      card: { isAi: isAi, isYou: cur.k === 'you', isFriend: cur.k === 'friend', canDom: cur.k !== 'friend',
+        name: cv.name, role: cv.role, src: cv.src, col: cv.col, dom: cur.dom, seatNo: cv.seatNo, vName: cv.vName,
+        pickVessel: M.pickVessel, remove: () => this.remove(st.sel), x: cv.x, fanOpen: st.fan === 1 && cur.k !== 'friend' },
+      count: { filled: filled + ' of ' + M.max, vs: vs },
+      inten: { next: D.W.next }, line: line, start: () => this.start(),
+      startLabel: st.started ? D.W.launchingBtn : D.W.startBtn
+    };
+  }
+}
+</script>
+</body>
+</html>

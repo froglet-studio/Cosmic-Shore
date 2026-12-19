@@ -1,5 +1,10 @@
 # Fulmen (`GameModes.Fulmen = 120`)
 
+> **PARKED (Yash, 2026-12-10).** The Stoat's omni crystal is now the Lookout hunt (`Docs/Stoat/OMNI_HUNT_PLAN.md`), so no
+> bolt fires and this game has nothing to score. Its card is off `ArcadeGames`, `OrganicRematchGames` and
+> `MaelstromData` until the Stoat's Mass-Space game is settled. The scene, controller, scoring rule, toasts and
+> generator are kept (`author_fulmen_assets.py`, `PARKED = True`). The text below describes the game as it was.
+
 The Stoat's **SPACE** game: a burn race through Rampage's cactus forest. Every omni crystal you take throws a **Fulmen**
 bolt from the heart of the cell: its branching streams set the forest burning, and every omni crystal a branch reaches
 throws a smaller bolt of its own. The crystals are contested in the nucleus, so the race is for the crystals and the

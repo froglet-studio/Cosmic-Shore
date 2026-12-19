@@ -95,6 +95,7 @@ namespace CosmicShore.Gameplay
         enum Intent { Rest = 0, Stroke = 1, Recover = 2, Stance = 3, Combo = 4 }
 
         readonly List<Prism> _nearby = new(64);
+        System.Predicate<Prism> _ownAfterimage;
         Intent _intent;
         float _intentUntil;
         float _nextThink;
@@ -203,37 +204,17 @@ namespace CosmicShore.Gameplay
 
             Transform ship = Status.ShipTransform;
             float reach = Mathf.Max(5f, 2f * swing.HalfLength) * reachMultiple;
+            _ownAfterimage ??= sword.IsOwnAfterimage;
+            var look = Look(index, _nearby, ship.position, reach, hardenedSearchMultiple, Status.Domain,
+                CanEnergize(), sword.SuperShieldUpgradeActive, energizeCrowd, _ownAfterimage);
 
-            index.QuerySphere(ship.position, reach * hardenedSearchMultiple, _nearby);
-
-            Prism nearest = null;
-            float nearestSq = reach * reach;
-            bool hardenedNear = false;
-            bool canPop = sword.SuperShieldUpgradeActive;
-            int inReach = 0;
-            var domain = Status.Domain;
-            for (int i = 0; i < _nearby.Count; i++)
-            {
-                var p = _nearby[i];
-                if (!p || p.destroyed || p.Domain == domain || sword.IsOwnAfterimage(p)) continue;
-                // Hardened mass is only worth an energize once the blade can pop it (Space L5).
-                if (canPop && p.prismProperties is { IsSuperShielded: true }) hardenedNear = true;
-                float sq = (p.transform.position - ship.position).sqrMagnitude;
-                if (sq < reach * reach) inReach++;
-                if (sq < nearestSq)
-                {
-                    nearestSq = sq;
-                    nearest = p;
-                }
-            }
-            _nearby.Clear();
-
-            if (CanEnergize() && (hardenedNear || inReach >= energizeCrowd))
+            if (look.Energize)
             {
                 Begin(Intent.Stance, now, stanceTimeoutSeconds);
                 return;
             }
 
+            var nearest = look.Nearest;
             if (!nearest) return;
             float side = ship.InverseTransformPoint(nearest.transform.position).x;
             _strokeSign = side >= 0f ? 1f : -1f;
@@ -244,6 +225,74 @@ namespace CosmicShore.Gameplay
                 return;
             }
             Begin(Intent.Stroke, now, strokeSeconds);
+        }
+
+        /// <summary>What one look around decides: <see cref="Energize"/> now, or else swing at
+        /// <see cref="Nearest"/> (null when no hostile prism is in reach).</summary>
+        internal readonly struct SwordLook
+        {
+            public readonly bool Energize;
+            public readonly Prism Nearest;
+
+            public SwordLook(bool energize, Prism nearest)
+            {
+                Energize = energize;
+                Nearest = nearest;
+            }
+        }
+
+        /// <summary>
+        /// The hand's search (2026-12-02). Energize when the blade can charge and either hardened mass
+        /// (only once it can pop it) is within <paramref name="hardenedSearchMultiple"/> x reach or
+        /// <paramref name="energizeCrowd"/> hostile prisms are in reach; otherwise the nearest hostile prism
+        /// in reach. Own-domain prisms and the hand's own afterimages never count.
+        ///
+        /// <para>It decides what the search before it decided, for less. In Cleave I4 the wide sphere
+        /// held most of the arena and the loop read every prism's transform: 12-19 ms a look on an offline
+        /// host, 47-66 ms in a frame where three of the four AIs looked. Now it searches the wide sphere
+        /// only when hardened mass there can change the answer (the blade can charge and pop), and the
+        /// reach otherwise; it reads a prism's transform only after the domain test; and it stops at the
+        /// first prism that settles an energize, since the target is not used then. Both searches pick
+        /// prisms by the index's stored position, so they agree wherever that position is the prism's
+        /// (the movers contract, <see cref="Prism.NotifyPositionChanged"/>). Pinned against the old search
+        /// on seeded fields by <c>SwordfishSwordSearchTests</c>.</para>
+        /// </summary>
+        internal static SwordLook Look(PrismSpatialIndex index, List<Prism> nearby, Vector3 shipPosition,
+            float reach, float hardenedSearchMultiple, CosmicShore.Data.Domains domain, bool canEnergize,
+            bool canPop, int energizeCrowd, System.Predicate<Prism> isOwnAfterimage)
+        {
+            // Hardened mass beyond the reach decides only an energize the blade can pop with; the crowd
+            // count decides only an energize. With neither, only the reach can change the answer.
+            bool wantHardened = canEnergize && canPop;
+            float reachSq = reach * reach;
+            index.QuerySphere(shipPosition, wantHardened ? reach * hardenedSearchMultiple : reach, nearby);
+
+            Prism nearest = null;
+            float nearestSq = reachSq;
+            int inReach = 0;
+            bool energize = false;
+            for (int i = 0; i < nearby.Count; i++)
+            {
+                // QuerySphere returns only live objects and nothing runs between it and this loop.
+                var p = nearby[i];
+                if (p.destroyed || p.Domain == domain) continue;
+                float sq = (p.transform.position - shipPosition).sqrMagnitude;
+                bool hardened = wantHardened && p.prismProperties is { IsSuperShielded: true };
+                if (sq >= reachSq && !hardened) continue;
+                if (isOwnAfterimage(p)) continue;
+                if (hardened || (canEnergize && sq < reachSq && ++inReach >= energizeCrowd))
+                {
+                    energize = true;
+                    break;
+                }
+                if (sq < nearestSq)
+                {
+                    nearestSq = sq;
+                    nearest = p;
+                }
+            }
+            nearby.Clear();
+            return new SwordLook(energize, energize ? null : nearest);
         }
 
         // The blade can charge: not already charging, lit or cooling down.

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-19-the-check-now-lets-a-line-stay-for-an-ar-5bc9fa",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T15:11:25+00:00",
+  "area": "the card short lines check (author_card_short_lines.py, Frogma Rev 130)",
+  "summary": "The check now lets a line stay for an arcade card that is kept at the top of Games/ but off the Arcade roster (the parked ArcadeGameFulmen), and holds that card's ShortDescription to the table like a listed card's. A line whose card is gone, archived or not an arcade card still fails, and so does a roster card with no line (both in --self-test).",
+  "why": "Parking Fulmen (#2702, 2026-12-10) left its line in the table and this gate red on bleeding-edge. Taking the line out is not the fix: author_fulmen_assets.py still writes the card and arcade_mode_lib.card_short_line fills its line from this table, so without the line that generator's --check fails and a re-run wipes the card's line.",
+  "branch": "claude/intelligent-gates-9ysn6z",
+  "commit": "541d23d7a",
+  "paths": [
+    "Tools/Build/author_card_short_lines.py"
+  ]
+}

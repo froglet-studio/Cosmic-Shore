@@ -67,7 +67,7 @@ EXISTING["FulmenByCrystalEffect"] = lib.existing_guid(FULMEN_EFFECT)
 PRISM_TARGET = 1200   # kept in sync with EndConditionOverridesSO.DefaultFulmenPrismTarget (a first cut: nobody has flown it)
 # Comeback - a FUNCTION OF THE TARGET. A quarter behind (300 prisms) buys 1.5 element levels.
 COMEBACK_RATE = 0.005
-SPAWN = common.spawn_block(500, 0, 0)   # Rampage's own ring - 500 outside its nucleus (Sirocco's, read off The Bends)
+SPAWN = common.spawn_block(500, 0, 0, common.RAMPAGE_RING_FLOORS)   # Rampage's own ring - 500 outside its nucleus (Sirocco's, read off The Bends)
 RAMPAGE_I4_FOREST = 9830                # RAMPAGE.md / CLAUDE.md: the smallest rung's forest
 CELL_RADIUS = lib.MEMBRANE_RADIUS       # Rampage's CapsuleMembrane
 
@@ -150,7 +150,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Fulmen.asset", G_ASSET
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)
@@ -176,7 +181,12 @@ errors = []
 scene = common.clone_or_stand_down(g, "MinigameFulmen", G_ASSET["MinigameFulmen.unity"], errors, build_scene)
 
 # ── 7. Registries ────────────────────────────────────────────────────────────
-g.register_arcade_card(G_ASSET["ArcadeGameFulmen"])
+# PARKED (Yash, 2026-12-10, Docs/Stoat/OMNI_HUNT_PLAN.md section 9): the Stoat's omni crystal no longer fires Fulmen, so this
+# game has nothing to score. Its card is off the arcade lists (ArcadeGames, OrganicRematchGames, MaelstromData) until the
+# Stoat's Mass-Space game is settled. Everything else of the mode is kept. Set PARKED to False to list it again.
+PARKED = True
+if not PARKED:
+    g.register_arcade_card(G_ASSET["ArcadeGameFulmen"])
 g.register_always_unlocked()
 g.register_build_scene("MinigameSirocco", "MinigameFulmen", G_ASSET["MinigameFulmen.unity"])
 end = g.read_current(lib.END_CONDITIONS)
@@ -195,7 +205,8 @@ if f"DefaultFulmenPrismTarget = {PRISM_TARGET};" not in eoc:
 
 # The load-bearing assumptions: the Stoat still carries Fulmen, a bolt still burns (and DESTROYS, not converts), and a
 # bolt rooted at the centre still reaches the forest.
-if EXISTING["FulmenByCrystalEffect"] not in g.read(STOAT_CONTAINER):
+# While the game is PARKED the Stoat does not carry Fulmen (that is why it is parked), so this one is not asked.
+if not PARKED and EXISTING["FulmenByCrystalEffect"] not in g.read(STOAT_CONTAINER):
     errors.append("the Stoat's container no longer carries FulmenByCrystalEffect - no crystal would throw a bolt")
 cfg = g.read(FULMEN_CONFIG)
 

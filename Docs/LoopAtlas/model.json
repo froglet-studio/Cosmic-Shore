@@ -5,7 +5,7 @@
   {
    "id": "now",
    "letter": "n",
-   "name": "Now",
+   "name": "Current",
    "is": "What is in the game today, with how far each loop has been played and signed off. A loop the plan has and the game lacks shows as a ghost."
   },
   {
@@ -414,8 +414,8 @@
     "proposal"
    ],
    "now": {
-    "s": "built",
-    "note": "Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off."
+    "s": "part",
+    "note": "Proposal P5. The scoreboard already knows the placing and the volume books; this adds the hand-off. Since 2026-12-11 the beat shows real progress when there is some: a newly lit petal of the vessel's flower (PR 2837) and the coop pair's rung (PR 2838)."
    }
   },
   {
@@ -480,6 +480,11 @@
      "on": "npx",
      "q": "Every arc in the atlas is fed by winning. A player who only makes things (the painter in Docs/LoopAtlas/personas/journeys.yaml) moves no arc, and has seen every painting and microscene by week 3.",
      "fill": "Each week of the Tide adds one painting and one microscene, and a shared painting opens the same canvas for whoever taps it."
+    },
+    {
+     "on": "np",
+     "q": "Today's activity is not on the map. Since 2026-09 the Toy Box draws one toy activity a day from the live toys (a painting, a wander, a voyage) and pays crystals once a day for starting it (DailyToyActivity.cs); since 2026-11-25 it is the banner across the top of the redesigned Toy Box with a countdown (Rev 145 H, 94caa2566). The loop shows no daily phase and its hole above says the Toybox pays no progress, so the toy-only player's one daily reason to come back, and its one payout, is missing from the model and the simulation.",
+     "fill": "Add 'Open today's activity' as the Toybox's first phase with reward among its drivers, count its daily crystals in the economy simulation, and let the breath (P5) offer it when no daily job is waiting."
     }
    ],
    "src": [
@@ -558,12 +563,8 @@
     "joy"
    ],
    "now": {
-    "s": "built",
-    "note": "Every new vessel is done when it can be flown from the Vessel Changer."
-   },
-   "prop": {
-    "s": "change",
-    "note": "After a few minutes in a hull you do not own, offer its Time game at I1."
+    "s": "part",
+    "note": "Every new vessel is done when it can be flown from the Vessel Changer. Since 2026-12-11 (PR 2821): after 120 s in a hull picked in the Vessel Changer, leaving flight offers that hull's Time game at I1, once per hull per run; the not-owned condition is not built. Not flown."
    },
    "src": [
     "Docs/ToySystem/ARCHITECTURE.md (Vessel Changer, Domain Changer, Element Charger)"
@@ -607,7 +608,7 @@
    ],
    "prop": {
     "s": "change",
-    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms with a body of its own (PR #2327, Tools/Build/author_spawn_matrix_roster.py). Let 'play in what you made' include riding one: offer the Jewel Wasp beside a spawned creature, so the matrix becomes the free version of the Wasp's possession kit and the four forms are something a player feels, not only sees."
+    "note": "Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element forms (PR #2327). Since 2026-12-13 a Jewel Wasp that stings a dragon or kraken member takes the whole kaiju colony, and a ridden kaiju attacks and boosts for its rider (PR #2906, fauna motion round 2), while Large, Giant and Kaiju colonies now form from shapeshifter swarms by recipe (PR #2908, SHAPESHIFTERS.md section 13). Let 'play in what you made' include riding the biggest thing you made: the matrix offers a shapeshifter cell and the Jewel Wasp together, so a player can watch a swarm converge into a kaiju and then ride it, the free version of the Wasp's possession kit."
    }
   },
   {
@@ -786,7 +787,7 @@
    "repsOf": "rounds per arcade run",
    "now": {
     "s": "part",
-    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun."
+    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals, so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53)."
    },
    "plan": {
     "note": "Every vessel has at least a Time game, a Charge game and a Mass-Space game. Time trains for Regatta, Charge for Broadside, Mass-Space for Brood Rush. Party games train for nothing."
@@ -868,7 +869,7 @@
    "repsOf": "rungs per card; I4 after a set number of plays at I3",
    "now": {
     "s": "built",
-    "note": "The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait for a person to fly all four."
+    "note": "The standard element ladder is in (2026-11-16). Rung bars are checked from recorded flights; most ladders wait for a person to fly all four. Since 2026-12-04 the rung the configure row shows is the rung that plays (ccf3209d3); before, a card reopened on its remembered I4 and launched without touching LB or RB played I1, so a play tester's word on a high rung from before then may describe I1."
    },
    "plan": {
     "note": "One human plays the four rungs and signs them off as fun; only then is that vessel and element sent to AI training."
@@ -876,14 +877,33 @@
    "holes": [
     {
      "on": "n",
-     "q": "Nothing checks that the rungs are four steps for the fixed AI. Grizzly Time's AI (fb750ac38, GRIZZLYTIME.md, 24 courses) finishes I1 70 s, I2 72, I3 82, I4 83: the rungs come out as two pairs, so I2's level-5 start and I4's fauna add almost nothing for it. 2026-11-24: two more cards show it. Spearline's Legendary Swordfish AI (eda5d81aa, SPEARLINE.md) runs I1 148.5 s, I2 142.3, I3 135.2, I4 143.6, so I3 is the quickest rung, and Perch Run's reader runs 36.0, 37.8, 36.8, 30.5 s, so I4 is the quickest. Step 3 was recorded built on Spearline with that ladder.",
-     "fill": "Judge each card's ladder by the fixed AI's time per rung (regatta_judge) and flag two neighbouring rungs closer than about 5% as a ladder to retune before step 3 signs off."
+     "q": "Nothing checks that the rungs are four steps for the fixed AI. Grizzly Time's AI (fb750ac38, GRIZZLYTIME.md, 24 courses) finishes I1 70 s, I2 72, I3 82, I4 83: the rungs come out as two pairs, so I2's level-5 start and I4's fauna add almost nothing for it. 2026-11-24: two more cards show it. Spearline's Legendary Swordfish AI (eda5d81aa, SPEARLINE.md) runs I1 148.5 s, I2 142.3, I3 135.2, I4 143.6, so I3 is the quickest rung, and Perch Run's reader runs 36.0, 37.8, 36.8, 30.5 s, so I4 is the quickest. Step 3 was recorded built on Spearline with that ladder. 2026-11-25: the new I4 ruins do not widen the gap for the AI either. Thornline's Legendary AI wins I4 in 44.5, 42.7 and 48.3 s with the ruins standing against 42.0 and 52.3 s with them cleared (f118062a8, THORNLINE.md), and five Headlong races show no cost in time (40074b262, HEADLONG.md). 2026-11-27: Spearline says why for a hull that cuts. Three garden changes (a longer I1 hedge, more pillars, danger pillars) moved no rung by more than the spread inside it, because the Swordfish's sword cuts any prism near the line before the hull meets it and every cut is ramp fuel: an obstacle is fuel, not a cost. The race time is set by the first lap and by Headlong's corners (c05031289, SPEARLINE.md).",
+     "fill": "Judge each card's ladder by the fixed AI's time per rung (regatta_judge) and flag two neighbouring rungs closer than about 5% as a ladder to retune before step 3 signs off. A ladder steepens through the track (a corner profile per rung, which a mode may change), never by adding prisms a vessel's kit turns into fuel."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-05 a person's Stoat steers its swing twice as fast to lift it out of its plane and aim the exit, and a fast flick turns up to twice as far; the AI's turn is unchanged (cb8a1c7ac, STOAT.md). The rungs a person signs off as fun are flown with a lever the AI on the same rungs does not have, so step 3's I1-I4 times can drift from what a person feels.",
+     "fill": "Leave the AI's turn as it is (the AI complexity rule) unless the gene search finds an out-of-plane exit that is roughly as effective as the flat throw; only then give The slingshot gene a swingSteer dial. Until then, note on the Stoat's ladder sign-off that the person flew with swing steer and the AI without."
+    },
+    {
+     "on": "np",
+     "q": "Since 2026-12-09 every Charge game (22) and every Mass and Space game (37) seeds the same wildlife at every rung, and I4 only pins that roster to the game's element (abeea7eba, 6e364f2c6). Fauna of the game's element was I4's own demand; now a pilot meets the same eleven seeded and twenty live from I1, so the step from I3 to I4 can shrink to a change of colour.",
+     "fill": "Give I4 a wildlife step of its own in the shared tables (charge_wildlife.json, mass_space_wildlife.json): more live at once and the heavier species (Shark, Clawfish) only at I4, then read the I3-to-I4 gap with the fixed AI as the hole above asks."
+    },
+    {
+     "on": "n",
+     "q": "Three of the Stoat's combos, its AI genes (The slingshot, the stroke through a crowd, the pair laid across a rival's path), end in a collapsing hole's ripple, which was retired on 2026-12-10 for the Neck Bite (9e459a522). The gene search and step 3's AI now chase a payoff the hull no longer has, and the new verbs (the bite, the stone, the Lookout) are in no combo.",
+     "fill": "Rewrite the three as latch combos, keeping the swing that leads into each: leave a swing fast and bite on the exit, lay a hole a rival must fly round and bite as they come out. Keep the old ripple genes only as the gentler, fun-but-suboptimal behaviours the AI complexity rule asks for, if the search still finds them roughly as effective."
     }
    ],
    "src": [
     "Docs/ElementalLoop/PLAYBOOK.md step 2",
     "Docs/MENU_PROGRESSION_AND_IAP.md section 2b"
-   ]
+   ],
+   "prop": {
+    "s": "change",
+    "note": "Make ruins across the line the standard I4 demand on Time cards, beside the fauna. Since 2026-11-24 ten Time cards lay ruins at I4 only (Spearline, Headlong, Thornline, Scarab Rally, Switchback, Waystation, Slingshot, Grizzly Time, Breakwater's barriers, Brittle Star Time's breakers), each built on its own: write the shared rule into the I4 phase (which kinds, how far off the line, grows back once the field passes) so the next Time card starts from it. Sources: SPEARLINE.md, THORNLINE.md, HEADLONG.md, BREAKWATER.md, commits 78801c514, ebc817f9b, f6334e839."
+   }
   },
   {
    "id": "round.time",
@@ -925,11 +945,18 @@
    "repsOf": "races per arcade run",
    "now": {
     "s": "built",
-    "note": "Every vessel but the Jewel Wasp and the Starling has one. AI drives trained for ten hulls, model only, editor check pending."
+    "note": "Every vessel but the Jewel Wasp and the Starling has one. AI drives trained for ten hulls, model only, editor check pending. Since 2026-12-08 every switch-gate Time game seats its pilots on a ring behind the first switch, each aimed through its mouth (43b078d5a): the worst seat was 28 to 91 degrees off the first switch and is now 2 to 33, and no seat misses it; Thornline, Skein and Regatta keep their own starts."
    },
    "plan": {
     "note": "Trains for Regatta. The arena balances mobility."
    },
+   "holes": [
+    {
+     "on": "n",
+     "q": "Since 2026-12-05 the Stoat cruises at 48, 20% slower (cb8a1c7ac), but its Time game's Slingshot course stays cut for 60 (SlingshotCourse.StoatThrottleScaler). Every corner stays flyable, yet a ~460 u leg now takes about 9.6 s at cruise instead of 7.7, so the race runs about a quarter longer and its rungs were judged at the old speed.",
+     "fill": "Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a cruise change re-times that hull's Time course in the same PR."
+    }
+   ],
    "src": [
     "Docs/ElementalLoop/STATUS.md section 3",
     "Docs/ARCADE_MATCH_LENGTH.md"
@@ -975,7 +1002,7 @@
    "repsOf": "matches per arcade run",
    "now": {
     "s": "built",
-    "note": "Every vessel but the Starling has one. None has an AI trained on it and none is signed off."
+    "note": "Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's Sentry, 2026-12-03) and none is signed off. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett: two defensive opponents still finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth creature kill pays one signature hit, so a hit on a pilot stays worth clearly more (abeea7eba)."
    },
    "plan": {
     "note": "Trains for Broadside. The arena balances pvp: petals taken."
@@ -983,7 +1010,26 @@
    "src": [
     "Docs/ELEMENTAL_ECONOMY.md",
     "Docs/ElementalAbilitySystem/SILENCE.md",
-    "Docs/ElementalLoop/GAME_KIT_ROSTER.md"
+    "Docs/ElementalLoop/GAME_KIT_ROSTER.md",
+    "Assets/_Scripts/Controller/Arcade/SENTRY.md",
+    "Tools/Build/charge_wildlife.json"
+   ],
+   "holes": [
+    {
+     "on": "n",
+     "q": "A Charge round is meant to run 60 to 180 s, but Sentry's zap target of 40 took the trained Legendary wardens 102 to 212 s in mirror matches (median about 154 s, 3 of 8 still short at 240 s), and Easy and Medium never reached it in 240 s, so a match against a lower AI runs long whatever the person does (SENTRY.md, AI step 3, 2026-12-03).",
+     "fill": "Set the target from the trained wardens, about 24 zaps, after one match with a person in the lobby, and read every Charge card's end count the same way once its AI is trained."
+    },
+    {
+     "on": "np",
+     "q": "Joust and Broadside are outside the 2026-12-09 wildlife standard (charge_wildlife.json 'not_covered'), so they are the two Charge cards where two defensive pilots can still stall a match with nothing to score.",
+     "fill": "Joust first: move its joust count from the client report to the server, then give it the standard; Broadside takes it once the arena's balance pass decides whether creatures may pay there."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-10 the Stoat's Charge is the Neck Bite, a pressed lunge, and the passive Ripple is retired, but its Charge card Shockfront still plays by the ripple's numbers: the target (10), the comeback rate and the AI's retarget are the ripple's, the autopilot does not steer toward creatures, and Boneyard has no giant to meet at Charge 5 (Big Game). Its card and toast already describe the latch (STOAT_LATCH.md section 10, commit 9e459a522).",
+     "fill": "Re-time Shockfront's rungs with the latch once the AI plan's charge-arcade step gives the autopilot a hunting steer, read the target from that AI the way round.charge's first hole asks, and give I4 a forked cell with food for one giant so Big Game can be met on the card it trains for."
+    }
    ]
   },
   {
@@ -1027,7 +1073,7 @@
    "repsOf": "broods to win with three teams",
    "now": {
     "s": "part",
-    "note": "The category exists, and the volume books (made, removed, lost per pilot) are on Brood Rush's scoreboard. Most vessels still have separate Mass and Space cards with their old rules."
+    "note": "The category exists, and the volume books (made, removed, lost per pilot) are on Brood Rush's scoreboard. Most vessels still have separate Mass and Space cards with their old rules. Since 2026-12-09 seven build games (Tapestry, Windrow, Starweave, Palisade, Honeycomb, Warren, Reefbuild) rank on the books, counted inside the nucleus only, and 37 Mass and Space games share a wildlife standard led by the Ray (6e364f2c6; Garrett: nucleus only everywhere, only team mass counts)."
    },
    "plan": {
     "note": "Each vessel's Mass and Space games become one Mass-Space game: Brood Rush's rule in an environment built for that vessel. Up to 9 vessels, 3 a team. Dolphin first, then Scarab."
@@ -1035,12 +1081,28 @@
    "holes": [
     {
      "on": "n",
-     "q": "Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two games each."
+     "q": "Only the category has landed. The per-vessel merge has not started: the board still shows Mass and Space as two games each. 2026-12-09: the scoring half has started (seven build games on the nucleus books), the card merge has not."
+    },
+    {
+     "on": "np",
+     "q": "Making and removing count as one pair, but nothing makes sure a raid is worth flying. In Tapestry a raid took under 1% of what painting made, so the two teams never met, and Sirocco's 400-prism target was never reached in a 200 s 1v1.",
+     "fill": "Give every Mass-Space environment a raid target worth seconds of painting (Tapestry's Loom spools, Sirocco's flues), scale the score target with the largest team (Sirocco: 60, then 75% more per pilot), and flag a card whose volume books show removed under a tenth of made. Source: commit 9c76d7744, TAPESTRY.md, SIROCCO.md."
+    },
+    {
+     "on": "np",
+     "q": "The Stoat's Mass game is excused because its Mass verb touched no mass. Since 2026-12-10 its holes eat prisms, every 10 swallowed is a Mass petal, and a hole that ate 3 or more leaves a shielded stone of the Stoat's colour (super-shielded at Mass 5; MASS_PLAN.md, ef5d71d16). The same day its omni crystal became the Lookout hunt, so its Space game Fulmen, built on the Fulmen bolt, is parked (9501b9d6d). The Stoat now both removes and makes volume and has no Mass-Space game at all.",
+     "fill": "Lift the excuse and give the Stoat a Mass-Space game on the nucleus books: holes eat the rival team's mass and every stone they leave is claimed volume, so a raid builds as it steals. The board (STATUS.md) still lists Fulmen until it is regenerated; take Fulmen off the Stoat's games then."
+    },
+    {
+     "on": "np",
+     "q": "Twenty Mass games (Rampage, Cleave, Salvo, Wrecking Ball, Sirocco, Fulmen, Riptide, Longshot and twelve more) still score neutral mass broken, which Garrett ruled out on 2026-12-09: neutral mass broken in the nucleus does not score, because the elemental games train for the arena and only Party games break its rules. Until they move, a pilot learns in them the one habit Brood Rush does not pay for.",
+     "fill": "Make each a nucleus steal-or-build game on team mass, keep its neutral field as cover and stealable stock, give each race a volume target, and take them off the pending list one card at a time (Tools/Build/mass_space_books.json 'pending', 6e364f2c6)."
     }
    ],
    "src": [
     "Docs/ArcadeRestructure/PLAN.md",
-    "Docs/MassAndSpaceGames/PLAN.md"
+    "Docs/MassAndSpaceGames/PLAN.md",
+    "Tools/Build/mass_space_books.json"
    ]
   },
   {
@@ -1077,12 +1139,16 @@
     "find"
    ],
    "now": {
-    "s": "built",
-    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target."
+    "s": "part",
+    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds, 0 = off) only the host sees 'Start without them'; it starts the game and an AI flies each unready pilot's ship on their own machine for that one game; they stay in the party. Not flown."
    },
-   "plan": {
-    "note": "Trains for nothing downstream, by decision."
-   },
+   "holes": [
+    {
+     "on": "npx",
+     "q": "A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so it trains for that element's arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains for nothing, and its rounds count toward no vessel's ladder or flower.",
+     "fill": "Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would (the result names what it trained), and only the All and curated sets stay Party."
+    }
+   ],
    "src": [
     "Docs/ArcadeRestructure/PLAN.md rulings 4 and 5"
    ]
@@ -1142,9 +1208,25 @@
      "on": "np",
      "q": "Matches per set, and what makes a squad stay for another, are not written.",
      "fill": "Best of three against the same opponents, hulls re-drafted between matches, so the set is a loop of its own."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-05 every peer decides on its own whether a Stoat press is a lone turn, a pair or a stroke, from the replicated presses and a 0.1 s window, so a press that lands on the window's edge can lay different holes on different machines. STOAT.md calls it untested in multiplayer, and the ripple a hole throws strips petals.",
+     "fill": "Let the owner decide lone, pair or stroke and replicate that outcome with the press, so every machine lays the same holes; add the case to the automatic players' networked match."
+    },
+    {
+     "on": "n",
+     "q": "Nothing measures a whole networked match without four people. Since 2026-12-01 the automatic players can play one to its own end on two teams and record its length, scores, frame rate and UGS totals, but no arena card is run that way yet.",
+     "fill": "Run the automatic players (-csMpLaunch with -csMpPlay, mp_auto.py run --teams) on each arena card in each dev build, and read match length, a winner and 429s per match against this loop's target. Source: commits c1bc611a1, cbc18eb10, 1b1d54702 (Tools/Build/mp_auto.py)."
+    },
+    {
+     "on": "np",
+     "q": "In Garrett's progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16) an arena game pays achievements only, and Steam achievements are planned, not built (Docs/ECONOMY_MAP.yaml), so today an arena match leaves nothing behind but its result. The arena's own daily and tournament modes are designed to reward discovery and teamwork against AI, but what they pay is not set.",
+     "fill": "Mirror the arcade where the design already points: an arena daily pays omnicrystals like the daily challenge, and an arena match won as a squad of two or more people against AI pays every seat like a team Maelstrom, scaled by the AI's difficulty; the competitive match keeps achievements only."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/ElementalLoop/STATUS.md section 2",
     "Docs/ArcadeRestructure/PLAN.md rulings 3 and 11"
    ]
@@ -1192,8 +1274,17 @@
    "plan": {
     "note": "Balances mobility. What the plateau leaves over is vessel imbalance, tuned on the vessel and sent back through steps 2 to 4."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The Grizzly is not on the Regatta card (REGATTA_AI_ROADMAP.md). Since 2026-12-16 its AI aims each bomb launch at the next ring, and alone on the calibration course it fell from 250 to 180 s (PR #2936), still three times the Squirrel (60 s) and eleven times the Rhino (16 s). Longer or stronger launches were slower: the rings are about 250 u apart, so a further throw carries it past the ring and it turns back at its 60 u/s cruise.",
+     "fill": "Seat the Grizzly only once the regatta judge puts it inside the 1.10x bar. The limit the PR measured is the turn back after a launch, not the launch, so tune that on the vessel (its cruise or turn between rings, or a launch that can be steered) and send it back through steps 2 to 4; until then the Grizzly's Time stays its own Grizzly Time card."
+    }
+   ],
    "src": [
     "Docs/AI_SYSTEM/REGATTA_BALANCE_PLAN.md",
+    "Docs/AI_SYSTEM/REGATTA_AI_ROADMAP.md",
+    "GrizzlyTriggerBombExecutor AutopilotDrive (PR #2936, 2026-12-16)",
     "Docs/ElementalLoop/STATUS.md section 2"
    ]
   },
@@ -1291,6 +1382,23 @@
    "plan": {
     "note": "Balances net control of space. Each vessel's place between cultivator and destroyer is measured from play, never set."
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Since 2026-11-26 every vessel has a role set by hand: Cultivator, Destroyer or a third, Guardian (protects allied prisms), with nine archetypes and counters, shown in the Hangar (Shombith's board, Docs/Vessels/ARCHETYPES.md, 125231223). The plan above says a vessel's place is measured, never set, and the phases have no step for guarding. Nothing says which wins when a hull's role and its measured place disagree.",
+     "fill": "Treat the board's role as the design intent and the volume judge (standing volume by trail type, e90ea20a9) as the measure. A hull whose measured place contradicts its role goes back to its redesign, and 'Guard your claim' joins the phases once a Guardian is seated."
+    },
+    {
+     "on": "p",
+     "q": "The brood judge that measures a hull's place is not repeatable run to run: on the same seeds and the same numbers the Stoat read index 0.28, 0.29 and 0.24 at the card start and 1.11, 1.22 and 1.37 from Mass 10 (12 matches a set, Tools/Compute/evaluators/brood_judge.py, PR #2966 and Docs/Stoat/MASS_PLAN.md, 2026-12-19). Step 5 tunes a hull until its place is in range, so a change smaller than that spread cannot be told from noise.",
+     "fill": "The judge reports each index with its spread over at least three sets (or finds and seeds what is not deterministic), and a hull counts as in range, or a tuning as a win, only when the move is larger than the spread."
+    },
+    {
+     "on": "np",
+     "q": "The roster proposal below seats the Stoat as balanced (within 10% of the mean on net control of space), measured when its stones were their old size and swallowed prisms fed Mass. The Mass rebalance of 2026-12-19 (PR #2966) turned the feed off and shrank the largest stone to about 1/11 of its volume; the brood judge now ranks the Stoat 6 of 8 at the card start (index 0.29) and 3 of 8 from Mass 10 (1.37, rank 1 at 3.88 before).",
+     "fill": "Re-run the trail-volume lever's 124-match measure for the Stoat on bleeding-edge before it is seated, and hold it with the flagged hulls if it now falls outside 10%."
+    }
+   ],
    "src": [
     "Docs/ArcadeRestructure/PLAN.md rulings 10 to 12",
     "Docs/ElementalLoop/PLAYBOOK.md section 1"
@@ -1394,7 +1502,7 @@
    "repsOf": "voyage per sitting",
    "now": {
     "s": "part",
-    "note": "V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work verbs, sagas, standing. Run once in Unity by Garrett. The networked Ark, rival Arks in the world and meeting other squads are not built."
+    "note": "V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail starts fresh from home (Shombith, 2026-11-25, commit db10caf70). Since 2026-12-11 (PR #2857, in the 0.4.0 test round) three squads can race the Ark Race, each for its own Ark, on one host's session (Docs/Voyages/ARK_RACE.md, \"Three squads\", step 1 of 4; not run in Unity). Strikes on another squad's Ark, rival people in the world and meetings outside the race are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves only at the dock, where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md)."
    },
    "plan": {
     "note": "V2 to V4: squads meet on arrival, placed by galactic traffic control so the meeting makes sense to both sides' missions. 3 to 6 legs, 20 to 40 minutes."
@@ -1411,19 +1519,36 @@
     },
     {
      "on": "npx",
-     "q": "A voyage is 20 to 40 minutes and leaving abandons it, so a player whose sittings are six minutes (the commuter in Docs/LoopAtlas/personas/journeys.yaml) never finishes one.",
-     "fill": "The Ark docks at the location it reached when the player leaves; the next sitting sails from there, one leg at a time."
+     "q": "A voyage is 20 to 40 minutes and leaving abandons it, so a player whose sittings are six minutes (the commuter in Docs/LoopAtlas/personas/journeys.yaml) never finishes one. Docking where the player left is off for now: Shombith, 2026-11-25, \"for now there is no saving, if they leave they leave. Set sail restarts the level\" (commit db10caf70).",
+     "fill": "Until saving returns, the port board always offers one job that fits a six-minute sitting (one cell out and the way home at 2x), so a short sitting still ends at a dock with its find; the Crystal Run stays the longer job."
     },
     {
      "on": "np",
      "q": "The plan says a voyage is 3 to 6 legs and 20 to 40 minutes, but the one job the board offers since 2026-11-21 is the Crystal Run (commit 00373d12f), and its 4-cell run takes about 8 minutes to its stop and 3 more home (commit 9addc48ee, the way home at 2x). Is the Crystal Run the short job by design, or the first leg of the longer voyage?",
      "fill": "The Crystal Run stays the short job (about 11 minutes, one sitting on a phone) and is the first leg the longer voyages chain, so a 20 to 40 minute voyage is 2 to 4 runs with a port between them."
+    },
+    {
+     "on": "npx",
+     "q": "Since 2026-12-11 (PR #2857, Update 0.4) the Lamplighter at Lastlight is the first job that forks on what the crew believes: mend her for 8 or strip her Lamp for 20, and a won strip moves a Merchant pilot -4 and a Pirate +2 (Docs/Voyages/LAMPLIGHTER.md section 4). The port phase says pilots drum up jobs for their factions, but nothing says whether the player sees who will be hurt before choosing, or whether a fork like this is the shape every job family should take.",
+     "fill": "Make the fork a phase of Port, \"Choose what the job costs your crew\": every job family offers a lawful and a lawless path, and the briefing shows each pilot's mood on the open path (CrewMoraleStore.PreviewConscience already does) before Set sail, so morale is a stake the player picks, not only an outcome at the dock."
+    },
+    {
+     "on": "npx",
+     "q": "Crew morale moves only at the dock, and whether quitting a voyage counts as failing it (-1, on top of a Reluctant send's -2) is still open (Docs/Voyages/CREW_MORALE.md, open decisions). Leaving ends a voyage today, so a player whose sittings end mid-voyage would lose pilots for leaving, not for how they flew.",
+     "fill": "Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a harbour, or a lost Ark, moves it."
+    },
+    {
+     "on": "np",
+     "q": "Garrett's progression design (Docs/PROGRESSION_REWARDS.md section 3, 2026-12-16) makes each domain a loop of its own: a Jade voyage pays credibility, which raises rank in Jade and opens better Jade work, and is lost on tempting voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage pays the most crystals, whose holding is the crew's wealth, spent and risked on richer Gold missions and on faction shares. The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.",
+     "fill": "Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml's flows; notoriety is live today (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/Voyages/VOYAGES.md",
     "Docs/Voyages/DEPTH.md",
-    "Docs/Voyages/HANDOFF.md"
+    "Docs/Voyages/HANDOFF.md",
+    "Docs/Voyages/CREW_MORALE.md"
    ]
   },
   {
@@ -1463,10 +1588,24 @@
    ],
    "now": {
     "s": "built",
-    "note": "Jobs for all 16 faction types in nine work verbs; pay follows the course and the standing."
+    "note": "Jobs for all 16 faction types in nine work verbs; pay follows the course and the standing. Every voyage sails at the difficulty its pilot recommends and nobody changes it (Shombith, 2026-11-29, PR #2476). Fly with squad sails at once with the Ark's active squad, skipping the seat picker (PR #2469). Any owned hull can now sit in an AI seat, flying its own arcade or Mass-Space mind to suit the job (Docs/Voyages/BEGINNER_AI.md)."
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Crew morale promises a warning and a seat forecast before a pilot is sent on a job they would leave over, but Fly with squad skips the seat picker, where that forecast was to live, so one press can cost a pilot at the dock with nothing said first.",
+     "fill": "The Fly with button carries the forecast itself (a Restless pilot who is Reluctant about this job is named on it) and asks once before it sails."
+    },
+    {
+     "on": "np",
+     "q": "The difficulty is fixed at the job pilot's recommendation, and nothing on the board ties that recommendation to the squad's own level, so a new player's only way to an easier voyage is to find an easier job.",
+     "fill": "The port board always offers at least one job recommended at or below the squad's last finished difficulty."
+    }
+   ],
    "src": [
     "Docs/Voyages/VOYAGES.md section 6.2",
+    "Docs/Voyages/MILESTONE_2.md",
+    "Docs/Voyages/CREW_MORALE.md",
     "Docs/Voyages/DEPTH.md sections 4 and 7"
    ]
   },
@@ -1514,9 +1653,68 @@
    "plan": {
     "note": "2 to 5 minutes a lane. Leaving and arriving are where a squad's instance may change."
    },
+   "holes": [
+    {
+     "on": "n",
+     "q": "The leg's Now says wingmates fly escort roles and cites ARK_ESCORT.md, but since 2026-11-30 the Ark Race replaced The Tollmoor Crossing's escort (commit 9c7664dda, Docs/Voyages/ARK_RACE.md), and its legs are hoops on a route that swaps each leg. Is the escort still a leg the board offers, or is the race's leg now the one a player flies?",
+     "fill": "Both are legs. A leg is the lane between two cells; the job chooses what it asks (escort the Ark, race it through hoops, run crystals), so the leg's Now lists each job's version and cites both docs."
+    }
+   ],
    "src": [
     "Docs/Voyages/VOYAGES.md section 4",
-    "Docs/Voyages/ARK_ESCORT.md"
+    "Docs/Voyages/ARK_ESCORT.md",
+    "Docs/Voyages/ARK_RACE.md"
+   ]
+  },
+  {
+   "id": "voy.race",
+   "in": "x",
+   "parent": "voyages",
+   "at": 2,
+   "name": "The Ark Race",
+   "tier": 5,
+   "kind": "loop",
+   "t": [
+    600,
+    900
+   ],
+   "is": "Three Arks, Jade, Ruby and Gold, race four cells in three legs. Each Ark keeps its lane and sails every route once: the thicket, the predator badlands, kaiju water. Most crystals banked wins.",
+   "phases": [
+    {
+     "n": "Ready, then 3, 2, 1, GO",
+     "d": "The arcade games' Ready and count, so the start is one a player already knows."
+    },
+    {
+     "n": "Sail a route through its three hoops",
+     "d": "The route swaps every leg, so no two Arks share one on a leg."
+    },
+    {
+     "n": "Haul crystals and keep the hull above the out line",
+     "d": "Below 25 % hull an Ark stops dead and scores nothing."
+    },
+    {
+     "n": "Gullfold's safe minute, then stop at Hookwater or sail on"
+    },
+    {
+     "n": "Bank at Gullbone before the window closes",
+     "d": "The window opens at the first arrival and closes for everyone."
+    }
+   ],
+   "drivers": [
+    "rival",
+    "stake",
+    "goal",
+    "crew"
+   ],
+   "reps": "1",
+   "repsOf": "race per voyage",
+   "prop": {
+    "s": "add",
+    "note": "In the game since 2026-11-30 (Shombith: \"Build it. Final.\"; play-test round 2 the same evening): the Gullbone Cup is the quay's first card and asks for no archetypes, so anyone can race. Proposed as a loop because it is the first voyage with rivals on screen (the race plate, the other Arks on the pause map) and a fixed length, which makes it the voyage a newcomer and a short sitting can finish. The other Arks' squads are simulated (crystals a minute), so this is also the shape voy.meet can grow from when another squad is real."
+   },
+   "src": [
+    "Docs/Voyages/ARK_RACE.md",
+    "Assets/_Scripts/Data/Voyages/VoyageArkRace.cs"
    ]
   },
   {
@@ -1577,6 +1775,11 @@
     {
      "on": "n",
      "q": "Whether 'take the cell, the Ark regrows, move on' is the built loop or the intended one needs one editor run to confirm."
+    },
+    {
+     "on": "nx",
+     "q": "No Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy and fauna rules', PR 2489). Since 2026-12-18 one Frenzy rule serves every cell (d7a648aac, Garrett's design yes) - the voyage's Frenzy reads the whole cell instead of the largest domain, the Ark's own hull no longer counts, and it ends at 85% of the entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant to be part of 'the Ark regrows', and how does a player learn it?",
+     "fill": "It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause."
     }
    ],
    "src": [
@@ -1672,7 +1875,11 @@
    },
    "src": [
     "Docs/Voyages/VOYAGES.md sections 6 and 7"
-   ]
+   ],
+   "prop": {
+    "s": "change",
+    "note": "Grow the meeting from the Ark Race. Since 2026-12-11 (PR #2857, Update 0.4) three real squads race one host's session, each for its own Ark, with a Rivals feed and a podium (Docs/Voyages/ARK_RACE.md, Three squads, step 1). That is the first meeting the game has, and its open steps 2 to 4 (strikes shared between machines, crystals by seeded id, crew-vessel seats in the lobby, the next race with the same squads) are the plan's 'one squad hosts, one joins' already in motion. Make the race V2's first meeting, then add a raid and a truce on the same session."
+   }
   },
   {
    "id": "voy.home",
@@ -1783,12 +1990,18 @@
      "on": "npx",
      "q": "Activation has one door: first launch, the spotlight, a Lesson that flies a Time verb. Two of the six journeys (Mira, the night crew) arrive by invite and never pass through it, and Mira does not want to fly at all.",
      "fill": "Activation starts where the player arrived: an invite starts in the inviter's party and the seat it named, and the Lesson for that seat (a crew board, a hull) runs there."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-15 Froglet Analytics counts every froglet.games visit by where it came from (UTM, ad click id, referrer, in-app browser; scripted visitors set aside) and the atlas shows it as web channels and sources (PR #2929, Tools/Analytics/server/README.md, lens data-website-visits). Activation still starts at first launch, so nothing joins a channel to the door a player then walks through, and the doors cannot be weighed by who each channel brings.",
+     "fill": "Make the visit the loop's first phase. Carry the visit's channel into the install (a store referrer or a link parameter) and on into first launch, so each door (fly, solve, make, crew) is measured per channel and the first-login guide can open on the door that channel's players pick most."
     }
    ],
    "src": [
     "Docs/ACTIVATION.md",
     "Docs/ModePreview/TRAINING_PLAN.md",
-    "Docs/LoopAtlas/sim/REPORT.md"
+    "Docs/LoopAtlas/sim/REPORT.md",
+    "Tools/Analytics/server/README.md (PR"
    ]
   },
   {
@@ -1882,7 +2095,7 @@
    "repsOf": "wins per vessel (200 a win, 4000 a vessel)",
    "now": {
     "s": "part",
-    "note": "The economy is live: the winner is paid 200, everyone else nothing; five vessels cost 4000 each. Twenty-three hulls exist; most are not priced or in the shipping list."
+    "note": "Five vessels cost 4000 each. Since 2026-11-29 arcade and arena rounds pay no crystals (2d0e07964), and since 2026-12-02 the scoreboard's crystal pay is deleted, not switched off (abca67a8e). Crystals now come from voyage docks (VoyageRun, capped per dock), paintings (PaintingPay) and the daily Toy Box activity. Twenty-three hulls exist; most are not priced or in the shipping list. Since 2026-12-11 (PR 2817): a voyage seat's dimmed vessel shows its crystal price and your crystals, and its button opens it in the Hangar. Not flown."
    },
    "prop": {
     "s": "change",
@@ -1913,9 +2126,20 @@
      "on": "npx",
      "q": "Only the winner is paid. In a group of friends who beat each other, the one who wins least owns nothing new after two weeks; in the night crew journey that friend leaves on day 17 and the crew shrinks.",
      "fill": "Pay a team win to every seat on the team, crew seats included, and pay a little for finishing, so a friend's fleet grows at the group's pace."
+    },
+    {
+     "on": "npx",
+     "q": "Since 2026-12-02 winning a round pays nothing (the scoreboard's crystal pay is deleted; RetentionPay.PayDomain is kept). The loop's first phase, Win rounds, no longer feeds Crystals add up, so a player who only plays Arcade or arena games never earns toward a vessel; the earlier holes about paying only the winner now describe a pay that is gone. Is match pay coming back, or does the fleet now grow from voyages and the Toy Box only?",
+     "fill": "Decide one of two shapes and redraw the loop to it: match pay returns in the party-pay form (every seat on a winning team, a little for finishing), or the loop's first phase becomes Dock a voyage and the arcade feeds the fleet through what it trains, not through crystals."
+    },
+    {
+     "on": "np",
+     "q": "Garrett's progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16, PR #2946) answers the hole above: an arcade intensity objective pays omnicrystals, a Maelstrom won as a team of two or more against AI pays every member, the daily challenge pays omnicrystals, and Gold voyages pay the most crystals; arena and competitive play pay achievements only. None of these payouts is built, so the loop's first phase, Win rounds, still feeds nothing.",
+     "fill": "Redraw the first phase as Clear an intensity, win together against AI, or dock a voyage, and wire the intensity objective's omnicrystals first: every arcade card already has an objective and an intensity ladder, so one payout reaches every player who plays Arcade."
     }
    ],
    "src": [
+    "Docs/PROGRESSION_REWARDS.md",
     "Docs/ECONOMY_AND_PRICING.md",
     "Docs/MENU_PROGRESSION_AND_IAP.md section 2c",
     "Docs/LoopAtlas/sim/REPORT.md"
@@ -1950,7 +2174,6 @@
    "id": "arc.flower",
    "parent": "era",
    "at": 4,
-   "in": "x",
    "name": "The vessel's flower",
    "tier": 6,
    "kind": "loop",
@@ -1984,13 +2207,13 @@
    ],
    "reps": "3",
    "repsOf": "petals per vessel",
-   "prop": {
-    "s": "add",
-    "note": "Proposal P8. It gives every card an order, makes 'arcade trains for arena' visible to the player, and reuses the petal shape the HUD already teaches."
-   },
    "src": [
     "proposal"
-   ]
+   ],
+   "now": {
+    "s": "part",
+    "note": "Since 2026-12-11 (PR 2837): three petals per hull, lit by a win at I3 or above in its Time, Charge or Mass-Space game, saved per account, shown once on the scoreboard and on the Hangar tile. Not flown."
+   }
   },
   {
    "id": "arc.squad",
@@ -2228,12 +2451,8 @@
    "reps": null,
    "repsOf": "sittings with a friend",
    "now": {
-    "s": "built",
-    "note": "A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided."
-   },
-   "prop": {
-    "s": "change",
-    "note": "A crew vessel's empty seat is the invite: 'fly the kite on my Wrasse'."
+    "s": "part",
+    "note": "A party match pays every member by the party's best placing. Losing still pays nothing in solo play, as decided. Since 2026-12-11 (PR 2814): the Orca, Wrasse, Goby and Honeyguide list their seats (Grouper+Wrasse, Goby+Pistol, Honeyguide+Ratel) and their rider seats are networked (Docs/CREW_STATIONS.md); every empty seat a friend could take shows Invite, which opens the party panel's friends list. Counting a friend's seat pick as party-up is not built. Not flown. Since 2026-12-11 (PR 2838): after two people on one team beat a card's AI together, both scoreboards name the pair's rung and the next ('You two beat Easy. Next: Medium.'), stored per pair and card on the device. The rematch at the next level is not built."
    },
    "holes": [
     {
@@ -2247,17 +2466,19 @@
      "fill": "The protocol mismatch toast carries the live flags' per-platform update link for whichever side is older, so a split party ends in an update instead of a lost evening."
     },
     {
-     "on": "n",
-     "q": "The now note says crew vessels are local only, but Docs/CREW_STATIONS.md has the rider seat networked on the Orca, Honeyguide, Wrasse and Goby. One of them is stale."
-    },
-    {
      "on": "np",
      "q": "A group of four meets three seats everywhere: a squad, a voyage party, a team in Brood Rush. Simulated, one of the Night Crew sits out 47% of their team matches. No crew vessel has an arena card, so a crew vessel cannot take the fourth.",
      "fill": "P15: every crew vessel seats at least one arena card and a voyage squad, so two people share one seat and four friends fit three seats."
+    },
+    {
+     "on": "n",
+     "q": "Party up has no measure. In the 2-5 Dec tests a joiner saw the rest of the party only 17 to 20 s after being seated (B57), and a guest bounced when the host left was told the re-hosted party was full (B58); both fixes merged on 2026-12-07 (Docs/Reports/MULTIPLAYER.md).",
+     "fill": "Count party up from the join press to every member shown, with a target under 2 s (the report's test 1), and a re-host that seats a returning friend on the first Join within 30 s (test 2)."
     }
    ],
    "src": [
     "Docs/claude/MULTIPLAYER_AND_SOCIAL.md",
+    "Docs/Reports/MULTIPLAYER.md",
     "Docs/Voyages/PARTY.md",
     "Docs/LoopAtlas/sim/REPORT.md"
    ]
@@ -2294,7 +2515,7 @@
    ],
    "now": {
     "s": "built",
-    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade."
+    "note": "On Will Bogen's Theater. Reached from Profile and the Arcade. Recording is on again (ReplayConfigSO Record Matches defaults to true; Yash, 2026-12-12, landed in PR #2951): it was off from 2026-12-02 for performance, so no match played in that window was recorded. What recording costs per frame is still not measured."
    },
    "prop": {
     "s": "change",
@@ -2305,11 +2526,17 @@
      "on": "np",
      "q": "A replay cannot leave the device, so it drives mastery and nothing else.",
      "fill": "Share a ten-second cut as a link that opens the same card at the same rung for whoever taps it."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-15 a match played in a developer's Unity editor renders itself to video and uploads, with its raw replay, to a private bucket the replay app makes trailers from (Tools/ReplayUploads, PRs #2938, #2940, #2942). It is editor only, so the only footage that leaves a device is the team's, and the players' own replays still cannot.",
+     "fill": "Let the share cut ride the same door: the Worker already dedupes by the replay's hash, never deletes and gives each key a role, so a player key that may write one short cut and its metadata would turn the np hole's share link into a stored clip, and the replay app could pick player passes for trailers too."
     }
    ],
    "src": [
     "Docs/REPLAYS.md",
-    "Docs/THEATER.md"
+    "Docs/THEATER.md",
+    "Tools/ReplayUploads/README.md"
    ]
   },
   {
@@ -2434,7 +2661,6 @@
     "find",
     "rival"
    ],
-   "in": "px",
    "plan": {
     "s": "decided",
     "note": "Garrett, 2026-11-12: it will disrupt the meta on an optimized schedule before it gets stale. Each loop needs fewer people."
@@ -2452,7 +2678,11 @@
    ],
    "src": [
     "Docs/ElementalLoop/PLAYBOOK.md sections 0 and 1"
-   ]
+   ],
+   "now": {
+    "s": "part",
+    "note": "Since 2026-12-11 (PR 2847): WhatsNew.asset's newest entry 'Update 0.4 - Vessels retuned' names the eleven vessels whose elements were re-gridded that night and opens once by itself after the update (WhatsNewRules.ShouldOpenByItself). The turn's schedule (one per Tide) is not set, and no arena environment was new. Not opened in Unity."
+   }
   },
   {
    "id": "era.tide",
@@ -2509,7 +2739,6 @@
   },
   {
    "id": "sys.petals",
-   "in": "x",
    "parent": "round.charge",
    "at": 3,
    "name": "Petals and silence",
@@ -2566,17 +2795,14 @@
     "first": 4,
     "expect": "A new pilot loses a petal and wins one back in their first Charge game."
    },
-   "holes": [
-    {
-     "on": "px",
-     "q": "Nothing tells a new pilot that the crystal leaving them is their own petal, or that a silenced pilot can still take it back.",
-     "fill": "The Mentor's first Charge tip: \"That crystal is your petal. Take it back.\" The flower's step and the crystal are the same event, so the tip points at the flower."
-    }
-   ],
    "src": [
     "Docs/ElementalAbilitySystem/SILENCE.md section 1",
     "Docs/ELEMENTAL_ECONOMY.md section 2"
-   ]
+   ],
+   "now": {
+    "s": "built",
+    "note": "Since 2026-12-11 (PR 2811): the first time a hit knocks one of your own petals loose as a crystal, a one-time message says it is your petal and you can take it back, even silenced (MentorPetalTip, once per account). Not flown. Since 2026-12-11 (PR 2831): author_charge_wildlife.py --check fails a petal-taking Charge card with no petal source at I1; Dustup (its bank) is the only such card, since every other Charge hit scores whether or not the victim holds petals."
+   }
   },
   {
    "id": "sys.element",
@@ -2635,6 +2861,13 @@
     "first": 2,
     "expect": "In the Lesson a new pilot takes one crystal and sees the flower step and the verb grow."
    },
+   "holes": [
+    {
+     "on": "np",
+     "q": "Since 2026-12-05 Charge on the Stoat sets two things: the ripple's reach and how fast holes can be laid (0.3 s between holes at rest, 0.1 s at level 10; 768418174). The Stoat's own design call says Charge is always anti-vessel and anti-fauna (STOAT_DIPOLE.md 1c), and the spawn rate is a movement lever, so one petal now buys a fight verb and a flight verb.",
+     "fill": "Either name the spawn rate as part of the Ripple (more holes, more ripples, so it stays anti-vessel and the element map says so), or move it to Space, which already owns where the swing starts."
+    }
+   ],
    "src": [
     "Docs/ELEMENTAL_ECONOMY.md sections 1 and 3",
     "Docs/claude/VESSEL_HUD_AND_ELEMENTS.md"
@@ -2694,9 +2927,23 @@
     "first": 4,
     "expect": "A new pilot frees and takes one heart in their first Mass-Space game."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The labs grew fast on 2026-12-06: the Fauna Lab gained about seventy bodies (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures with four forms each; FAUNA_LAB.md rounds 12 to 14) and the NCA flora labs 43 species (desert succulents, glowing fungi, reef). None is in a cell, so what a pilot can hunt for a heart is still the shipped creatures; the five grown ones sit on the Spawn Matrix in no cell. Which reach a cell, and by what rule?",
+     "fill": "One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick on the lab page. The prey carries the heart and the hunter is after it too, so the step \"Wither or kill it\" becomes a race against the hunter."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?",
+     "fill": "An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before it leaves is the cell's shared hunt."
+    }
+   ],
    "src": [
     "Docs/ECOSYSTEM.md",
-    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs"
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs",
+    "Docs/Studios/SHAPESHIFTERS.md section 13",
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14"
    ]
   },
   {
@@ -2754,9 +3001,23 @@
     "first": 4,
     "expect": "A new pilot's first Mass-Space match reaches Restless."
    },
+   "holes": [
+    {
+     "on": "x",
+     "q": "The step \"Spawns and fauna shift with the phase\" names no shift a pilot can see. Round 14's twenty predator and prey pairs each have a learned chase and evade controller (predprey.py, kept outside the repo, FAUNA_LAB.md round 14), wired to nothing in the game or the lab.",
+     "fill": "Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt, so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen."
+    },
+    {
+     "on": "x",
+     "q": "Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel's path and the Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and their reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.",
+     "fill": "Seat the two reacting flocks in Mass-Space cells and let the phase set how hard they react (agility and burst reach rising from Calm to Frenzy), so a pilot reads the cell's mood from how the flocks scatter before any hunter arrives."
+    }
+   ],
    "src": [
     "Assets/_Scripts/Data/Enums/CellPhase.cs",
-    "Assets/_Scripts/Controller/Environment/Cell.cs"
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Docs/Studios/FAUNA_LAB.md round 14",
+    "Docs/MURMURATION_FAUNA.md"
    ]
   },
   {
@@ -3077,7 +3338,7 @@
    "from": "arcade",
    "to": "arc.fleet",
    "kind": "feed",
-   "why": "The winner is paid crystals.",
+   "why": "A new vessel is bought with crystals. Rounds paid the winner until 2026-11-29 and pay nothing now (abca67a8e), so this feed is cut until match pay returns.",
    "handoff": "spend"
   },
   {
@@ -3634,7 +3895,9 @@
    "touches": [
     "arc.flower",
     "arc.unlock"
-   ]
+   ],
+   "stage": "current",
+   "branch": "claude/atlas-vessel-flower"
   },
   {
    "id": "P9",
@@ -3746,7 +4009,7 @@
      "ability": "Erase / Lock-on",
      "does": "A narrow beam unpaints prisms. Sweep it onto a rival vessel to lock on: one creature leaves your school and chases that vessel until it dies, every bite taking petals.",
      "trigger": "Hold",
-     "scales": "Charge does not change this ability yet.",
+     "scales": "More Charge makes your hunters bite a locked rival, and take its petals, more often.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md",
      "arch": "hold",
      "t": [
@@ -3758,7 +4021,7 @@
      "ability": "Lure, Tame & Grow",
      "does": "Light the lure and stop: wild herbivores in reach turn to you, and one held in the light long enough joins your school. Plants in the light grow faster; let go to plant any seed an omni crystal left.",
      "trigger": "Hold",
-     "scales": "Mass does not change this ability yet.",
+     "scales": "More Mass lets you lead a bigger school and widens the lure's light.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md",
      "arch": "hold",
      "t": [
@@ -3770,7 +4033,7 @@
      "ability": "Paint",
      "does": "A long beam paints prisms, which light up while half your school balls up ahead. Let go to throw that half at the newest painted prisms to eat them; the next throw sends the other half.",
      "trigger": "Hold, release to throw",
-     "scales": "Space does not change this ability yet.",
+     "scales": "More Space widens your paint brush.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md",
      "arch": "hold_release",
      "t": [
@@ -4364,11 +4627,11 @@
    "label": "Dolphin",
    "verbs": {
     "Time": {
-     "ability": "Charge Fill Rate",
+     "ability": "Drift Charge",
      "does": "Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost carries you off in a burst that fades back to cruise.",
      "trigger": "Hold, release to boost",
-     "scales": "More Time fills the boost meter faster while you drift; it does not raise boost speed.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_ENERGY_ECONOMY.md",
+     "scales": "More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals more often; it does not raise boost speed.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Dolphin.asset",
      "arch": "hold_release",
      "t": [
       2,
@@ -4403,7 +4666,7 @@
      "ability": "Crystal Seeding",
      "does": "On a repeating timer the Dolphin drops a crystal somewhere in the open space of the cell - ammo for your next blast, but any pilot who reaches it first can take it.",
      "trigger": "Passive - on a timer",
-     "scales": "More Mass seeds crystals more often.",
+     "scales": "More Mass plants more crystals with each seeding, two at Mass 10 instead of one.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/DOLPHIN_CRYSTAL_SEEDING.md",
      "arch": "passive",
      "t": [
@@ -4730,11 +4993,11 @@
    "label": "Goby",
    "verbs": {
     "Time": {
-     "ability": "Quick Jump",
-     "does": "Switched off: the Pistol's aimed jump is disabled in the Goby and Pistol config, so nothing fires it right now, neither a player nor the AI. Its level-5 upgrade is wired for when it returns.",
-     "trigger": "Switched off",
-     "scales": "Time has nothing to act on while the jump is off.",
-     "source": "Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset",
+     "ability": "Dart",
+     "does": "The Goby darts: a quick lunge that lays the Pistol's ground, so a quick Goby keeps the Pistol fed. A full dart takes 1 s at rest.",
+     "trigger": "Passive - the Goby darts as it flies",
+     "scales": "More Time makes each dart faster and the next one ready sooner (under half a second at level 10).",
+     "source": "Assets/Resources/ElementalAbilityMaps/Goby.asset (the map's own prose); Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset dartPace",
      "arch": "off",
      "t": [
       1,
@@ -5033,7 +5296,7 @@
      "ability": "Rush",
      "does": "Spend energy to lunge forward in a burst of speed that fades out over a second. You hold up to three rushes, refilled over time, and using one pulls you out of Dig In.",
      "trigger": "Tap",
-     "scales": "More Time makes each rush cost less energy.",
+     "scales": "More Time refills a spent rush faster and refills your energy faster while dug in.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md",
      "arch": "tap",
      "t": [
@@ -5045,7 +5308,7 @@
      "ability": "Dig In",
      "does": "Toggle to plant the Grizzly in place. You cannot move but can still aim, your trail stops, and energy refills faster. Rushing breaks you out.",
      "trigger": "Tap to toggle",
-     "scales": "More Charge refills energy faster while dug in.",
+     "scales": "More Charge makes a bomb you fire while dug in blast wider.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_DIG_IN.md",
      "arch": "mode",
      "t": [
@@ -5055,10 +5318,10 @@
     },
     "Mass": {
      "ability": "Weapon Systems",
-     "does": "Cycles your fire between three weapons: explosive shells, a sniper shot, and a plasma claw that sets enemy prisms on fire with a burn that spreads and destroys them.",
-     "trigger": "Tap to cycle",
-     "scales": "Mass does not change this ability right now.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_PLASMA_CLAW.md",
+     "does": "Cycles three weapons, and the triggers follow: bombs on each trigger, the plasma claw (one claw per trigger, sized by pressure, slashing down and across on release) or the sniper (LT scope with pressure zoom, RT fire). Every enemy prism the claw lights refills your energy.",
+     "trigger": "Tap to cycle (Y or LB)",
+     "scales": "More Mass gives back more energy for every enemy prism the claw lights.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md",
      "arch": "mode",
      "t": [
       5,
@@ -5066,15 +5329,27 @@
      ]
     },
     "Space": {
-     "ability": "Charged Cannon",
-     "does": "Hold to charge a shell from your energy and release to fire it. Press again to freeze it where it is, then let go to set it off. Bigger charge, bigger blast, and the blast can launch you.",
+     "ability": "Trigger Bombs",
+     "does": "In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind you and blow it to be thrown forward.",
      "trigger": "Hold, release to fire",
-     "scales": "More Space makes the cannon's explosions bigger.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_CHARGED_CANNON.md",
+     "scales": "More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md",
      "arch": "hold_release",
      "t": [
       2,
       12
+     ]
+    },
+    "Omni": {
+     "ability": "Resupply",
+     "does": "Flying into an omni crystal fills your energy tank and your bomb rack to the top, so a rush and a full pair of bombs are ready at once.",
+     "trigger": "Pick up an omni crystal",
+     "scales": "",
+     "source": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset",
+     "arch": "omni",
+     "t": [
+      10,
+      60
      ]
     }
    },
@@ -5085,7 +5360,9 @@
     "Space": "b b ."
    },
    "missing": "",
-   "arenas": [],
+   "arenas": [
+    "Brood Rush"
+   ],
    "games": {
     "Time": [
      "Grizzly Time"
@@ -5335,7 +5612,23 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_RUSH.md",
+   "reworks": [
+    {
+     "id": "rw-grizzly-063223",
+     "title": "Space 5: Cluster Bomb replaces the retired cannon's Safe Detonation",
+     "stage": "proposed",
+     "why": "The Space level-5 upgrade (Safe Detonation, friendly fire off) is still gated on the retired charged cannon (GrizzlyChargedShotActionExecutor), and the trigger bombs already spare your own domain, so reaching Space 5 does nothing today. Space is the bombs' reach, so its upgrade should carry the blast further. Found 2026-12-15 while completing the Grizzly's matrix.",
+     "by": "Claude",
+     "at": "2026-12-15",
+     "changes": {
+      "Space": {
+       "upgrade": "Cluster Bomb",
+       "upgradeDoes": "When a bomb blows, three bomblets fly on along its path and blow a beat later, carrying the blast further down the line."
+      }
+     }
+    }
+   ]
   },
   "Honeyguide": {
    "label": "Honeyguide",
@@ -5344,7 +5637,7 @@
      "ability": "Slip",
      "does": "Touch a trail of a colour your battery holds with your nose along it and zip along it to its end. It spends that colour's charge, which the Ratel earns by making patterns.",
      "trigger": "Passive - nose along a trail",
-     "scales": "The map names no Time scaling for the slip itself.",
+     "scales": "More Time makes the slip faster and the next hive come sooner.",
      "source": "Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md",
      "arch": "passive",
      "t": [
@@ -5368,7 +5661,7 @@
      "ability": "Hive",
      "does": "Every so often a hive appears somewhere in the cell, marked by a turning hex frame. Fly into it and the Ratel's board becomes a hive puzzle that pays out prisms and charges.",
      "trigger": "Passive - fly into a hive",
-     "scales": "More Mass makes new hives appear sooner.",
+     "scales": "More Mass lays a bigger hive, its prisms up to 1.5 times the size at Mass 10, that opens from further away.",
      "source": "Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md",
      "arch": "passive",
      "t": [
@@ -5903,7 +6196,9 @@
    "missing": "Time",
    "arenas": [],
    "games": {
-    "Time": [],
+    "Time": [
+     "Burrow Run"
+    ],
     "Charge": [
      "Marionette"
     ],
@@ -5925,7 +6220,7 @@
      "ability": "Yawstery",
      "does": "Hard, flat turns on the turn pair, one side per direction. Your trail is a plain trail; Time makes the Manta faster, cruising and soaring.",
      "trigger": "Hold, one side per direction",
-     "scales": "More Time raises your cruise speed and your soaring speed.",
+     "scales": "More Time raises your cruise and soaring speed and makes the shared bomb fuse run longer.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md",
      "arch": "hold",
      "t": [
@@ -5937,7 +6232,7 @@
      "ability": "Sting",
      "does": "Graze a rival vessel or creature to plant a bomb without them knowing; each costs the energy your skimming gathers. Every bomb shares one fuse and a new plant resets it, so they all go off together, and none can be scraped off.",
      "trigger": "Passive - skim to arm, graze to plant",
-     "scales": "More Charge makes the shared fuse run longer when a plant resets it: 20 s at rest, 30 s at Charge 10.",
+     "scales": "More Charge makes every bomb bloom bigger, so one sting catches more of a pack.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MANTA_STING_KABLOOM.md",
      "arch": "passive",
      "t": [
@@ -6258,11 +6553,11 @@
    "label": "Meerkat",
    "verbs": {
     "Time": {
-     "ability": "Faster Ride",
-     "does": "You rush through every tunnel faster, your own or another Meerkat's.",
-     "trigger": "Passive - ride a tunnel",
-     "scales": "More Time makes the rush through every tunnel stronger.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
+     "ability": "Ride",
+     "does": "Fly into any soliton, your own or anyone's, and it carries you through; the Rift's void run is as fast.",
+     "trigger": "Passive - fly into a soliton",
+     "scales": "More Time makes the rush stronger (x1 at rest, x2 at level 10): a high-Time Meerkat crosses the cell through its tunnels in a blink.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Meerkat.asset (the map's own prose); Assets/_Scripts/Controller/Vessel/R_VesselActions/MEERKAT.md",
      "arch": "passive",
      "t": [
       2,
@@ -6328,13 +6623,13 @@
    "arenas": [],
    "games": {
     "Time": [
-     "Burrow Run",
      "Warpline"
     ],
     "Charge": [
      "Sentry"
     ],
     "Mass": [
+     "Undermine",
      "Warren"
     ],
     "Space": [
@@ -6455,8 +6750,8 @@
       10,
       30
      ],
-     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)",
-     "is": "Sentinel Mode on, tunnels across a rival's path, every entrance zaps them.",
+     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Re-aimed 2026-12-08 from the Sentry AI search (Assets/_Scripts/Controller/Arcade/SENTRY.md, AI step 3, 2026-12-03): a sentinel stands where the hull formed the soliton, so hunting a rival scored 0-0.02 zaps a minute and orbiting the heart at about 150 u scored 4.6-5.8.",
+     "is": "Sentinel Mode on, orbit the heart about 150 u out; every tunnel you form on the way leaves its entrance on the line every rival takes to the heart.",
      "chain": [
       [
        "Charge",
@@ -6464,31 +6759,30 @@
       ],
       [
        "Space",
-       "Tunnels across a rival's path"
+       "Tunnels formed while circling the heart"
       ],
       [
        "",
-       "Each entrance zaps them"
+       "Each entrance zaps whoever comes for it"
       ]
      ],
      "drivers": [
       "rival",
       "make"
      ],
-     "feel": "A minefield with your name on it.",
+     "feel": "A minefield with your name on it, laid round the thing they want.",
      "gene": {
       "genome": "Charge",
       "cue": [
-       "rival_on_line",
        "verb_ready"
       ],
       "dials": [
        [
-        "sentryLead",
-        "seconds ahead of the rival the tunnel is formed",
-        0.5,
-        4,
-        "s"
+        "heartOrbit",
+        "distance from the heart the hull circles while it forms tunnels",
+        80,
+        400,
+        "u"
        ]
       ],
       "done": "A sentinel knocks a petal out of a rival.",
@@ -6558,7 +6852,7 @@
      "ability": "Boost Tank",
      "does": "The helm boosts while the tank lasts, and the tank refills on its own.",
      "trigger": "Helm seat - hold",
-     "scales": "More Time refills the tank faster and makes the boost faster.",
+     "scales": "More Time refills the tank faster, makes the boost faster, and makes the missiles fly faster and turn sharper.",
      "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md",
      "arch": "seat",
      "t": [
@@ -6570,7 +6864,7 @@
      "ability": "Flown Missiles",
      "does": "Each gunner launches missiles from its own magazine and steers them by hand; a missile collects crystals it flies through. An omni crystal gives every gunner one more missile.",
      "trigger": "Gunner seats - tap to launch, then steer",
-     "scales": "More Charge makes the missiles fly faster and turn sharper.",
+     "scales": "More Charge widens the missile and bomb blasts.",
      "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md",
      "arch": "seat",
      "t": [
@@ -6594,7 +6888,7 @@
      "ability": "Burst",
      "does": "A missile bursts on contact, after five seconds, or when its gunner taps again, wrecking rival prisms nearby and taking petals from rival hulls; the bomb gunner's bomb bursts the same way.",
      "trigger": "On contact, on its fuse, or tap again",
-     "scales": "More Space widens the missile and bomb blasts and the hull's skim reach.",
+     "scales": "More Space widens the hull's skim reach.",
      "source": "Assets/_Scripts/Controller/Vessel/Crew/ORCA_CREW.md",
      "arch": "passive",
      "t": [
@@ -6917,11 +7211,11 @@
    "label": "Rhino",
    "verbs": {
     "Time": {
-     "ability": "Ramp Spool",
-     "does": "Fly at full throttle in a straight line and the Rhino winds up steadily toward a very high top speed. Turning bleeds it off. Prisms you ram are shoved aside and cost you no speed.",
-     "trigger": "Passive - fly flat out and straight",
-     "scales": "More Time winds you up to top speed faster; the top speed itself stays the same.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md",
+     "ability": "Momentum",
+     "does": "The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Above half its top speed danger prisms cannot drain its elements, and ploughing costs it no speed.",
+     "trigger": "Passive - fly flat out",
+     "scales": "More Time builds speed faster (x1 at rest to x2.5 at level 10); the top speed itself stays the same.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
      "arch": "passive",
      "t": [
       2,
@@ -6929,11 +7223,11 @@
      ]
     },
     "Charge": {
-     "ability": "Carry",
-     "does": "A prism your plough throws keeps flying past where it would land and smashes the next prism in its way - both break.",
-     "trigger": "Passive - plough",
-     "scales": "More Charge lets a thrown prism fly further on to hit another.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
+     "ability": "Gore",
+     "does": "Ram a rival vessel while moving faster than it and its petals come loose: a gore is a scored strike, once per 1.4 s per rival. A prism your plough throws flies on and smashes the next prism in its line - both break.",
+     "trigger": "Passive - ram a slower rival",
+     "scales": "More Charge lowers the ram speed a gore needs (150 u/s at rest, 50 u/s at level 10, so a cruising Rhino gores) and lets a thrown prism fly further on to hit another.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
      "arch": "passive",
      "t": [
       2,
@@ -6941,11 +7235,11 @@
      ]
     },
     "Mass": {
-     "ability": "Blade",
-     "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade.",
-     "trigger": "Passive - plough",
-     "scales": "More Mass makes the plough blade wider.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
+     "ability": "Heft",
+     "does": "Every prism your hull hits is ploughed aside, never destroyed. Pull a trigger for a shove that way; hold it and everything you plough is thrown to that side, across the centreline. Let go and each prism goes to the side it already sat on.",
+     "trigger": "Hold LT or RT to steer the plough",
+     "scales": "More Mass throws every ploughed prism further, at any speed.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
      "arch": "passive",
      "t": [
       2,
@@ -6953,11 +7247,11 @@
      ]
     },
     "Space": {
-     "ability": "Furrow",
-     "does": "Every prism your hull hits is shoved aside, never destroyed. Pull a trigger for a little shove that way; hold it and everything you plough is thrown to that side.",
-     "trigger": "Hold LT or RT to steer",
-     "scales": "More Space throws ploughed prisms further aside.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
+     "ability": "Blade",
+     "does": "A plough blade across your nose catches the prisms you fly into and throws them clear of the whole blade. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line.",
+     "trigger": "Passive - plough",
+     "scales": "More Space makes the plough blade wider (14 u at rest, 40 u at level 10), so it reaches more mass.",
+     "source": "Assets/Resources/ElementalAbilityMaps/Rhino.asset (the map's own prose, 2026-11-19); Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_PLOUGH.md",
      "arch": "hold",
      "t": [
       2,
@@ -7150,9 +7444,102 @@
       "done": "Carried prisms break rival prisms.",
       "sight": "MANGER"
      }
+    },
+    {
+     "in": "x",
+     "name": "The cruising gore",
+     "t": [
+      4,
+      15
+     ],
+     "src": "Proposed 2026-12-11 by the steward run: the 2026-12-11 kit sync (54932d24d) made Gore a real Charge verb with a Charge game (Bullrush), and the drift report says no combo carries a Charge gene yet",
+     "is": "Hold speed above the gore threshold and line up a slower rival, so the ram takes its petals.",
+     "chain": [
+      [
+       "Time",
+       "Keep the spool up through the turn's oversteer"
+      ],
+      [
+       "Charge",
+       "Ram a slower rival above the gore speed; its petals come loose"
+      ],
+      [
+       "Mass",
+       "Hold a trigger: the plough throws the wreck toward your side"
+      ]
+     ],
+     "drivers": [
+      "rival",
+      "break"
+     ],
+     "feel": "A freight train that picks its target.",
+     "gene": {
+      "genome": "Charge",
+      "cue": [
+       "rival_on_line",
+       "rival_near"
+      ],
+      "dials": [
+       [
+        "goreMargin",
+        "share of the gore speed held above the rival's speed before committing to the ram",
+        1.0,
+        1.6,
+        "ratio"
+       ]
+      ],
+      "done": "A gore lands on a rival (a scored strike)."
+     }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_RAMP_BOOST.md",
+   "reworks": [
+    {
+     "id": "rw-rhino-ubcxqh",
+     "title": "Time, Charge, Mass, Space rework",
+     "stage": "building",
+     "why": "preserved from the time text: \"The Rhino is a freight train: its ramp builds speed slowly toward a very high top speed and keeps it. It flies with inertia, so a hard turn is a short oversteer slide. Ploughing costs it no speed. Coming out of an oversteer slide flings the Rhino forward: once the nose has swung 12 degrees or more off the travel and settles back under 4, the hull gains speed by the slide's depth - up to 30% of its speed (at most 350 u/s) for a 35 degree slide, never past top speed - and the slow-bleeding ramp holds it for seconds.\" that is all still true but we are doing a big rhino rework that will absorb this into the vessel not tie it to time. On gamepad the right trigger should increase the value of a fixed throttle. players should see a visible throttle on the right hand side under the toast container. on mobile or when using a cursor the throttle display can be an input to set the throttle to a new value that the throttle moves to. this character will be a one mouse character like the sparrow. the mouse wheel should control the throttle.  with this the rhino can upgrade charge and space for two chain reactive effects that we should tune to combo nicely and consume a lot.",
+     "by": "Garrett",
+     "at": "2026-12-14",
+     "changes": {
+      "Charge": {
+       "ability": "Energize Prisms",
+       "does": "Your plough energizes prisms causing them to be destroyed once stopped, and send out a spherical debuff wave, removing petals from vessels.\n\nHit a rival vessel with your horn tip and its petals come loose.",
+       "scales": "More charge increases the size of the debuff wave.",
+       "trigger": "Passive - horntip weapon and explosive prisms",
+       "upgrade": "Recharge",
+       "upgradeDoes": "the debuff wave chain reacts causing other prisms hit to be destroyed in their own debuff wave with a limit of five generations."
+      },
+      "Mass": {
+       "ability": "Braker Maker",
+       "does": "your trail grows larger as the throttle is decreasing. This is a consolation for loosing speed and only becomes a viable method of cultivation at L5.",
+       "scales": "More Mass increases the size of prisms while reducing throttle.",
+       "trigger": "Hold LT to decrease throttle, move mouse wheel down with one mouse flying. select a lower position on the throttle to decrease throttle on mobile",
+       "upgradeDoes": "A prism produced while reducing speed arrives shielded."
+      },
+      "Space": {
+       "ability": "Plow",
+       "does": "A conical plow with the cone tip on the the horn tip. the camera has no y-offset. if the vessel could roll it would roll around a fixed point in the camera's view, but with a cone shape we are giving the rhino no reason to roll. any prism that touches the horn tip is destroyed unless it is a supershielded prism which gets plowed. If the rhino is Rushing then it will destroy supershielded prisms too.\n\n the plow catches the prisms you fly into and throws them clear of the whole cone. Nothing is immovable to it: it moves super-shielded mass too, so arena linings and race tracks can be ploughed out of line."
+      },
+      "Time": {
+       "ability": "Rush",
+       "arch": "tap",
+       "does": "Shoot forward in a quick burst with a medium short cooldown. This will destroy supershielded prisms.",
+       "scales": "the cooldown of the rush decreases",
+       "trigger": "A button, left mouse, one big button on mobile.",
+       "upgrade": "Invulnerable",
+       "upgradeDoes": "The rhino can not loose petals or recieve any debuff e.g. silence. this includes all sources e.g. danger prisms, vessels, fauna, etc."
+      }
+     },
+     "ref": "oiv4goptv1e1lgubcxqh",
+     "build": {
+      "s": "building",
+      "by": "Garrett",
+      "at": "2026-12-14",
+      "branch": "claude/rework-rhino-ubcxqh"
+     }
+    }
+   ]
   },
   "Scarab": {
    "label": "Scarab",
@@ -7161,7 +7548,7 @@
      "ability": "Throttle",
      "does": "Thrust along your nose: the deeper you press, the harder you keep accelerating. Letting go is your only brake.",
      "trigger": "Hold, deeper pushes harder",
-     "scales": "More Time raises the throttle's top speed.",
+     "scales": "More Time raises the throttle's top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time 10.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md",
      "arch": "hold",
      "t": [
@@ -7173,7 +7560,7 @@
      "ability": "Shove",
      "does": "Every hard dash throws a broad flat plate along your path that shreds prisms, kills creatures and debuffs any rival pilot it engulfs, flinging everything the way you dashed. It recovers in a few seconds.",
      "trigger": "Passive - rides your dash",
-     "scales": "More Charge recharges the shove faster: 2.5 s at rest, 1.25 s at Charge 10.",
+     "scales": "More Charge widens the shove's plate, half again as wide at Charge 10.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md",
      "arch": "passive",
      "t": [
@@ -7185,7 +7572,7 @@
      "ability": "Switch",
      "does": "Place a curved ring around an elemental crystal on your path. Its panel deflects balls; any ball, friend or foe, that threads it pays you energy toward your next ball and breaks the switch into a dais of prisms.",
      "trigger": "Tap near a crystal",
-     "scales": "More Mass widens the switch's ring, an easier mouth for a ball to thread.",
+     "scales": "More Mass raises a bigger dais when a ball threads your switch; the ring's mouth keeps its size.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md",
      "arch": "tap",
      "t": [
@@ -7458,7 +7845,7 @@
      "ability": "Solid Fuel Pellets",
      "does": "Each press burns one of four fuel pellets for a burst of speed; press again while one burns and the boosts stack. The tank never refills on a clock - your Seed Wall eating your own trail earns pellets back.",
      "trigger": "Tap, tap again to stack",
-     "scales": "More Time makes each pellet burn longer, not faster.",
+     "scales": "More Time makes each pellet burn longer and shortens the sniper's recovery between shots.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_FUEL_PELLETS.md",
      "arch": "tap",
      "t": [
@@ -7470,7 +7857,7 @@
      "ability": "Scope",
      "does": "Raise a magnified eyepiece beside your flight view - the ship keeps flying as normal - with the zoom following how far you pull. While it is up, your cloak trigger fires the Sniper Shot instead.",
      "trigger": "Hold, pull deeper to zoom",
-     "scales": "More Charge shortens the sniper's recovery between shots.",
+     "scales": "More Charge makes each sniper round knock more petals out of every rival it crosses.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SERPENT_SNIPER_SCOPE.md",
      "arch": "hold",
      "t": [
@@ -7760,10 +8147,10 @@
      ]
     },
     "Charge": {
-     "ability": "Targeting Array",
-     "does": "Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.",
-     "trigger": "Select mode, then hold fire to paint",
-     "scales": "More Charge does not change the missiles; it widens your Void Lance's beam.",
+     "ability": "Void Lance",
+     "does": "Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest you sit in. A rival hull on the line takes a scored petal hit.",
+     "trigger": "Select mode, then hold fire",
+     "scales": "More Charge widens your Void Lance's beam.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md",
      "arch": "mode",
      "t": [
@@ -7784,10 +8171,10 @@
      ]
     },
     "Space": {
-     "ability": "Void Lance",
-     "does": "Fire a long hitscan beam that breaks every block it passes, any domain, except super-shielded mass and the nest you sit in. A rival hull on the line takes a scored petal hit.",
-     "trigger": "Select mode, then hold fire",
-     "scales": "More Space does not change the lance; it widens the Targeting Array's lock cone.",
+     "ability": "Targeting Array",
+     "does": "Paint a target - a rival first, then a creature, a plant or nearby mass - and every nest plant with a ready missile launches it. Missiles home while you paint and burst on contact, a petal hit on any rival caught.",
+     "trigger": "Select mode, then hold fire to paint",
+     "scales": "More Space widens your Targeting Array's lock cone.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SHRIKE.md",
      "arch": "mode",
      "t": [
@@ -8110,7 +8497,7 @@
    "verbs": {
     "Time": {
      "ability": "Afterburner",
-     "does": "Boost for as long as you hold - no heat, no meter. Push the stick fully to one side as you start boosting and the Sparrow does a quick strafing roll, even while stopped.",
+     "does": "Boost for as long as you hold - no heat, no meter. The strafing roll is no longer on boost: since 2026-11-24 it is a vessel move on the right stick (push any way to roll that way, hold to keep rolling) that no element scales.",
      "trigger": "Hold",
      "scales": "More Time raises your boost speed.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SPARROW_AFTERBURNER.md",
@@ -8271,8 +8658,8 @@
        "Shape it while you fire"
       ],
       [
-       "Time",
-       "Strafing roll out under boost"
+       "",
+       "Roll out on the right stick"
       ]
      ],
      "drivers": [
@@ -8320,8 +8707,8 @@
        "Afterburn on the line"
       ],
       [
-       "Time",
-       "A strafing roll past the mass at the mouth"
+       "",
+       "A right-stick roll past the mass at the mouth"
       ],
       [
        "Space",
@@ -8416,7 +8803,7 @@
      "ability": "Skimming",
      "does": "Every prism you skim past gives you boost energy, and that energy is your speed. Keep threading close to mass to stay fast.",
      "trigger": "Passive - skim prisms",
-     "scales": "More Time gives more boost energy for each prism you skim.",
+     "scales": "More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.",
      "source": "Docs/ElementalAbilitySystem/FLEET_MAPS.md",
      "arch": "passive",
      "t": [
@@ -8440,7 +8827,7 @@
      "ability": "Boost Ring",
      "does": "Drops a ring of danger prisms ahead of you to fly through the middle of. Grazing it boosts you, but it slams any vessel that hits it, yours included. Twenty-second cooldown.",
      "trigger": "Tap",
-     "scales": "More Mass shortens the cooldown between rings.",
+     "scales": "More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SQUIRREL_TUBE.md",
      "arch": "tap",
      "t": [
@@ -8492,7 +8879,9 @@
     "Charge": [
      "Joust"
     ],
-    "Mass": [],
+    "Mass": [
+     "Treeline"
+    ],
     "Space": []
    },
    "excused": [
@@ -9026,9 +9415,9 @@
    "verbs": {
     "Time": {
      "ability": "Timed Slingshot",
-     "does": "While you orbit, your clock warps and you fly faster. Let go about a quarter-turn after the catch, when the dotted circle turns lime, for the full slingshot kick; any other moment gives only a fraction.",
-     "trigger": "Passive - release timing while orbiting",
-     "scales": "More Time speeds up the orbit's warp and strengthens the slingshot kick.",
+     "does": "While your black hole is up your clock warps and you fly faster: a little from the press, fully while it swings you, and the swing's speed stays with you for a few seconds afterwards. Level 5, Chain (2026-12-04): a swing caught while the last one's speed is still fading keeps that speed, never more than one swing gives.",
+     "trigger": "Passive - while a swing hole is up",
+     "scales": "More Time makes the warp stronger.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
      "arch": "hold_release",
      "t": [
@@ -9037,23 +9426,23 @@
      ]
     },
     "Charge": {
-     "ability": "Ripple",
-     "does": "Whenever one of your hole pairs collapses, it throws a space-time ripple that strips a petal of every element from each rival it sweeps over and kills creatures. It never touches prisms, you or teammates.",
-     "trigger": "Passive - when your pair collapses",
-     "scales": "More Charge makes the ripple reach further.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
-     "arch": "passive",
+     "ability": "Neck Bite",
+     "does": "A ring marks the creature or rival nearest where the black hole reticle aims (since 2026-12-19 one reticle aims both, StoatLatchMath.ReticleAxis; at rest it is the middle of the screen); the left trigger lunges at it at 1,400 u/s and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces the Ripple (Yash, 2026-12-10; the name is Garrett's rework rw-stoat-xjdn21).",
+     "trigger": "Left trigger - lunge at the ringed prey",
+     "scales": "More Charge reaches further: 300 u at rest to 600 u at level 10.",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md",
+     "arch": "tap",
      "t": [
-      2,
-      15
+      1,
+      5
      ]
     },
     "Mass": {
-     "ability": "Heavy Launch",
-     "does": "Your launch out of an orbit hits harder. Let go or flick your steering thumb to fly out of the orbit, aimed where you flick or steer, and the kick carries more momentum.",
-     "trigger": "Passive - on every launch",
-     "scales": "More Mass makes the launch kick harder.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+     "ability": "Heavy Hole",
+     "does": "Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them. Mass comes from Mass crystals, as on every other hull: since 2026-12-19 swallowed prisms grant no Mass petals (the feed is off, prismsPerFeedLevel 0, PR #2966). A hole that swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).",
+     "trigger": "Passive - while your hole is up, and when it dies",
+     "scales": "More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger: x1.0 plus 0.1 a Mass level, at most x2.5, at least x0.5, of the old two-rail slab (20 x 0.75 x 5.5, StoatSlingConfigSO.stoneBaseScale, PR #2933); from level 5 the super-shielded stone is x0.45 of that. Since the Mass rebalance (2026-12-19, Yash's middle point on PR #2966 after Brood Rush playtests found the stones far too big) the largest stone holds about 1/11 of the volume it did.",
+     "source": "Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md",
      "arch": "passive",
      "t": [
       2,
@@ -9062,10 +9451,10 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "Lay a black hole and its white hole ahead, the black hole on the side you pressed. Fly past it on that side and it catches you into an orbit: squeeze for a tighter circle, let go or flick to launch where you aim.",
-     "trigger": "Press, hold to orbit, release or flick to launch",
-     "scales": "More Space widens the orbit your hole pair catches you into.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+     "does": "The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).",
+     "trigger": "Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once",
+     "scales": "More Space starts the swing from further out and lets the reticle reach further.",
+     "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
      "arch": "hold_release",
      "t": [
       2,
@@ -9073,14 +9462,14 @@
      ]
     },
     "Omni": {
-     "ability": "Fulmen",
-     "does": "Fires a branching thunderbolt from your cell's centre that sets prisms along it burning; any omni crystal a branch reaches sends off a smaller bolt of its own.",
-     "trigger": "Pick up an omni crystal",
+     "ability": "Lookout",
+     "does": "Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for up to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left trigger: the view ends and the Neck Bite lunges at it however far it is. Replaces Fulmen (Yash, 2026-12-10).",
+     "trigger": "Pick up an omni crystal, then aim and press the left trigger within 5 s",
      "scales": "",
-     "source": "Assets/_Scripts/Controller/Environment/Fulmen/README.md",
+     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_OMNI_HUNT.md",
      "arch": "omni",
      "t": [
-      10,
+      5,
       60
      ]
     }
@@ -9109,7 +9498,7 @@
     "Mass"
    ],
    "lean": "destroyer",
-   "leanWhy": "Its Mass verb touches no mass; its Mass game is excused.",
+   "leanWhy": "Its Neck Bite strips rivals and kills creatures; since 2026-12-10 its holes also eat prisms and leave shielded stones, but its Mass game is still excused.",
    "combos": [
     {
      "name": "The slingshot",
@@ -9117,23 +9506,23 @@
       5,
       15
      ],
-     "is": "Lay it, catch it, time it, and the collapse hits everyone near.",
+     "is": "Lay the pair, warp between it, leave fast, and the collapse hits everyone near.",
      "chain": [
       [
        "Space",
-       "Lay a hole pair ahead"
+       "Press both triggers and warp between the pair"
       ],
       [
        "Time",
-       "Orbit, and let go when the circle turns lime"
+       "The swing warps your clock and its speed stays with you"
       ],
       [
        "Mass",
-       "The launch kicks harder"
+       "The heavy hole swallows prisms on the way"
       ],
       [
        "Charge",
-       "The pair collapses: a ripple strips rivals"
+       "The hole collapses: a ripple strips rivals"
       ]
      ],
      "drivers": [
@@ -9171,8 +9560,63 @@
         "fraction"
        ]
       ],
-      "done": "A full-kick launch (the lime release) threads the next gate.",
+      "done": "A swing's throw threads the next gate.",
       "sight": "NEEDLE"
+     }
+    },
+    {
+     "in": "x",
+     "name": "The swim",
+     "t": [
+      4,
+      20
+     ],
+     "src": "Proposed 2026-12-05 from the swimming strokes (56c474a4b) and Both pull shipping by default (768418174), STOAT.md section 1",
+     "is": "Stroke left, right, left, right through a crowd of rivals, so every hole you leave behind collapses on someone.",
+     "chain": [
+      [
+       "Space",
+       "Turn round one hole, then press the other trigger mid-swing"
+      ],
+      [
+       "Time",
+       "Each stroke keeps the warp going (Chain carries the speed)"
+      ],
+      [
+       "Charge",
+       "Every old hole collapses behind you: a ripple per stroke"
+      ]
+     ],
+     "drivers": [
+      "joy",
+      "mastery",
+      "rival"
+     ],
+     "feel": "Swimming through space-time with both hands.",
+     "gene": {
+      "genome": "Space",
+      "cue": [
+       "rival_near",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "strokeAngle",
+        "turn into a swing at which the AI strokes",
+        30,
+        150,
+        "deg"
+       ],
+       [
+        "weave",
+        "how far the strokes lean toward rivals rather than the line",
+        0,
+        1,
+        "fraction"
+       ]
+      ],
+      "done": "Three strokes in a row, and at least one ripple strips a rival.",
+      "sight": "BANDIT"
      }
     },
     {
@@ -9277,17 +9721,38 @@
      }
     }
    ],
-   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md"
+   "doc": "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_DIPOLE.md",
+   "reworks": [
+    {
+     "id": "rw-stoat-xjdn21",
+     "title": "Change the name to reflect the new ability direction",
+     "stage": "building",
+     "why": "This ability should reflect the real life stoat's attack",
+     "by": "Garrett",
+     "at": "2026-12-09",
+     "changes": {
+      "Charge": {
+       "ability": "Neck Bite"
+      }
+     },
+     "ref": "bd11agte1tl00mxjdn21",
+     "build": {
+      "s": "queued",
+      "by": "Garrett",
+      "at": "2026-12-09"
+     }
+    }
+   ]
   },
   "Swordfish": {
    "label": "Swordfish",
    "verbs": {
     "Time": {
-     "ability": "Ramp Spool",
-     "does": "Fly at full throttle in a straight line and the Swordfish winds up steadily toward a very high top speed. Turning bleeds it off. Its hull breaks the prisms it rams, and ramming costs it no speed.",
-     "trigger": "Passive - fly flat out and straight",
-     "scales": "More Time winds you up to top speed faster; the top speed itself stays the same.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SWORDFISH.md",
+     "ability": "Quickdraw",
+     "does": "Time is how fast the sword works: how long you hold to light it, how long it cools before you can light it again, and how soon you can swing again after a swipe.",
+     "trigger": "Passive - always on",
+     "scales": "More Time shortens the hold to light the sword (1 s at rest, 0.4 s at Time 10), its cooldown (5 s to 2 s) and each swipe's recovery (0.35 s to 0.14 s).",
+     "source": "Assets/Resources/ElementalAbilityMaps/Swordfish.asset",
      "arch": "passive",
      "t": [
       2,
@@ -9477,7 +9942,7 @@
       10,
       30
      ],
-     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)",
+     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). 2026-11-27: Palisade re-judged with its arena (07ada7c6b, PALISADE.md): afterimages are 88-91% of what stands for four Legendary Swordfish AIs on every rung, so this combo is already how the Mass game is won.",
      "is": "Light the sword by the nucleus and swing as it goes out: the afterimages are walls.",
      "chain": [
       [
@@ -9593,8 +10058,8 @@
      "ability": "Wrecking Ball",
      "does": "Your chained ball smashes rival prisms and bounces off your own. Swung to smash speed it turns red and blows up every prism it hits, yours too. Ball or chain striking a rival steals their petals.",
      "trigger": "Always on",
-     "scales": "More Charge steals more petals with every strike on a rival.",
-     "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md",
+     "scales": "More Charge lowers the speed at which the ball turns red (0.6 of the resting smash speed at Charge 10) and raises the biggest explosion your banked energy can buy.",
+     "source": "Assets/_SO_Assets/VesselActions/Thresher/ThresherConfig.asset",
      "arch": "passive",
      "t": [
       2,
@@ -9617,7 +10082,7 @@
      "ability": "Winch",
      "does": "Stiffen the chain: let go and it is a slack bungee, pull and it goes rigid, reeling the ball in and cracking it up to speed. The chain slices rival prisms and shields yours, banking energy for the ball's next explosion.",
      "trigger": "Hold, pull deeper to tighten",
-     "scales": "More Space raises the biggest explosion your banked energy can buy.",
+     "scales": "More Space lets the slack chain carry the ball further out.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/THRESHER.md",
      "arch": "hold",
      "t": [
@@ -10486,9 +10951,240 @@
       "done": "A projected rail is ridden and rival trail is stolen along it.",
       "sight": "ENSIGN"
      }
+    },
+    {
+     "in": "x",
+     "name": "Mend and run",
+     "t": [
+      8,
+      25
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Ride your own trail, press Make Trail to mend the gap ahead, and keep the run going.",
+     "chain": [
+      [
+       "Time",
+       "Latch onto your own trail"
+      ],
+      [
+       "Mass",
+       "Make Trail at level 5: the ghosted gap ahead comes back"
+      ],
+      [
+       "Charge",
+       "Burst at the far end"
+      ]
+     ],
+     "drivers": [
+      "make",
+      "mastery"
+     ],
+     "feel": "A road that heals under you.",
+     "gene": {
+      "genome": "Mass",
+      "cue": [
+       "own_mass_gap",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "mendLead",
+        "distance to the gap when Make Trail is pressed",
+        20,
+        300,
+        "u"
+       ]
+      ],
+      "done": "A gap ahead is mended and ridden through without a stop.",
+      "sight": "ENSIGN"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Roll the arc",
+     "t": [
+      3,
+      12
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Latch, roll round the rail to face the gate, and launch off the end at grind speed.",
+     "chain": [
+      [
+       "Time",
+       "Latch, roll round the rail, point along it"
+      ],
+      [
+       "Mass",
+       "Make Trail toward the gate if the rail runs out"
+      ]
+     ],
+     "drivers": [
+      "joy",
+      "mastery"
+     ],
+     "feel": "Swinging round a rail like a gymnast.",
+     "gene": {
+      "genome": "Time",
+      "cue": [
+       "gate_next",
+       "straight_ahead"
+      ],
+      "dials": [
+       [
+        "rollLead",
+        "degrees rolled before the launch",
+        0,
+        180,
+        "deg"
+       ]
+      ],
+      "done": "A gate is threaded within a second of leaving a rail.",
+      "sight": "NEEDLE"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Snipe from the rail",
+     "t": [
+      4,
+      15
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Ride, aim with the arc, and snipe the rival mass or vessel the scope lights.",
+     "chain": [
+      [
+       "Time",
+       "Ride a trail"
+      ],
+      [
+       "Space",
+       "Snipe the lit prism, charged so it chains"
+      ],
+      [
+       "Charge",
+       "Burst when they close in"
+      ]
+     ],
+     "drivers": [
+      "rival",
+      "mastery"
+     ],
+     "feel": "A rail is a firing line.",
+     "gene": {
+      "genome": "Space",
+      "cue": [
+       "rival_mass_ahead",
+       "verb_ready"
+      ],
+      "dials": [
+       [
+        "snipeCharge",
+        "seconds the shot is held before release",
+        0,
+        2.5,
+        "s"
+       ]
+      ],
+      "done": "A charged Snipe steals rival prisms where it lands.",
+      "sight": "BANDIT"
+     }
+    },
+    {
+     "in": "x",
+     "name": "Burst then volley",
+     "t": [
+      10,
+      30
+     ],
+     "src": "Proposed 2026-12-11 for rework rw-urchin-1xe8jv: the four genes re-cued on the new kit",
+     "is": "Burst into rival mass to fill energy, then take an omni crystal for the long volley.",
+     "chain": [
+      [
+       "Charge",
+       "Burst into rival mass and vessels"
+      ],
+      [
+       "Time",
+       "Ride to the omni crystal"
+      ],
+      [
+       "Omni",
+       "Impact it: the energy volley fires"
+      ]
+     ],
+     "drivers": [
+      "rival",
+      "break"
+     ],
+     "feel": "Saving it all for one big release.",
+     "gene": {
+      "genome": "Charge",
+      "cue": [
+       "omni_near",
+       "rival_near"
+      ],
+      "dials": [
+       [
+        "volleyEnergy",
+        "energy held before taking the crystal",
+        0,
+        100,
+        "energy"
+       ]
+      ],
+      "done": "The volley fires with at least half energy.",
+      "sight": "OPAL"
+     }
     }
    ],
-   "doc": "Assets/Resources/ElementalAbilityMaps/Urchin.asset"
+   "doc": "Assets/Resources/ElementalAbilityMaps/Urchin.asset",
+   "reworks": [
+    {
+     "id": "rw-urchin-1xe8jv",
+     "title": "Urchin complete rework",
+     "stage": "building",
+     "why": "We want the urchins elemental abilities to use the four face buttons and the same consistent mapping of the brittlestar. We want it to now be a 1 thumb flyer because it is a sphere which is the quintessential profile of a vessel that doesn't care about the roll axis when flying in space. so we want it to now have a single trail that is similar to the trail segment it makes with its mass ability. The right and left triggers can control forward and reverse respectively while flying and on a trail. When on a trail the left thumbstick points up and down with up and down (180 degrees) . it rolls around the z axis of the trail with left and right. While not moving the vertical path moves around the camera z axis so the camera up axis points away from the trail in both directions. the chirality is based the last roll direction around the trail (left and right on the the thumbstick). if moving, the camera z axis and forward backward directions are locked, one the player lets go of either trigger the forward and backward directions are redetermined based on direction and camera z axis smoothly adjusts.",
+     "by": "Garrett",
+     "at": "2026-12-11",
+     "changes": {
+      "Charge": {
+       "ability": "Burst",
+       "does": "that releases for a burst in every direction. Each spike steals the prism it hits and sprays new spikes from it, chaining through enemy territory.",
+       "scales": "More Charge makes more spikes per initial burst. The number of spikes decays by 1 each chain reactive generation. Charge effects the charge, space, and omni abilities.",
+       "upgradeDoes": "When opposing vessels or fauna enter spike range (determined by space) then gain a lime vignette."
+      },
+      "Mass": {
+       "ability": "Make Trail",
+       "arch": "tap",
+       "does": "Lays a straight stretch of your own trail out ahead of you - a rail to ride where the map has none. Your own trail grows as you pass, an enemy's is stolen. Twenty-second cooldown.",
+       "scales": "More Mass makes your own prisms grow more each time you ride over them. Prisms grow to continue increasing their profile (x and y) aspect ratio.",
+       "upgradeDoes": "This ability can be used on a trail to repair the next upcoming gap in the trail.  Whenever a gap is repairable it will show up as a preview of ghostly prisms until used or passed."
+      },
+      "Omni": {
+       "does": "Players hit and prisms stolen with spikes convert to more energy.\nenergy is used like a charge attack (more spikes in all directions) but it fires space shots long range in all of those directions that use the current space and charge petals for amount and distance of chain reactive spikes."
+      },
+      "Space": {
+       "ability": "Snipe",
+       "arch": "hold_release",
+       "does": "Once on a trail your scope comes out to let players know they can Tap to shoot a long range spike, or hold to charge energy causing more (amount determined by charge) chain reactive spikes to spawn on impact. This ability only works while attached to a trail. The scope should always light up prisms in range that will hit if used.",
+       "scales": "More Space makes each of the chain reactive spikes travel further. Space effects the charge, space, and omni abilities.",
+       "trigger": "Tap, or hold and release",
+       "upgradeDoes": "Omnicrystals hit with spikes temporarily turn them into team omnicrystals."
+      },
+      "Time": {
+       "ability": "Roll",
+       "does": "Fly into a trail to latch on and ride it. Ride off the end to launch at grind speed.\n\nUse to let go of the trail you are riding and phase out for a moment, so you can fly clear of the mass you were in without latching back on."
+      }
+     },
+     "ref": "8qe1zoinm0ui8q1xe8jv",
+     "build": {
+      "s": "building",
+      "by": "Garrett",
+      "at": "2026-12-11",
+      "branch": "claude/rework-urchin-1xe8jv"
+     }
+    }
+   ]
   },
   "Wrasse": {
    "label": "Wrasse",
@@ -10822,7 +11518,8 @@
   {
    "id": "ai",
    "name": "AI",
-   "is": "Vessel AIs, their training and the learning sweeps."
+   "is": "Vessel AIs, their training and the learning sweeps.",
+   "owner": "Yash"
   },
   {
    "id": "art",
@@ -10837,7 +11534,18 @@
   {
    "id": "tooling",
    "name": "Tooling",
-   "is": "The team's tools, such as studios, skills, Amoebius, CI and this atlas."
+   "is": "The team's tools, such as studios, skills, Amoebius, CI and this atlas.",
+   "owner": "Shombith"
+  },
+  {
+   "id": "qa",
+   "name": "Testing and QA",
+   "is": "Tests asked for from the atlas (a card's Test button), playtests and verification passes (the atlas Tests view)."
+  },
+  {
+   "id": "lore",
+   "name": "Lore",
+   "is": "Canon and speculation about the world, its factions, places and pilots (Docs/Lore, the atlas Lore view)."
   }
  ],
  "items": [
@@ -10863,10 +11571,265 @@
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "Garrett's design: every move the Goby makes is a charged launch from one perch to the next. A tap is a short hop (140 u) and a full 0.8 s charge goes 600 u; the landing is always a perch, so short hops count too. While perched, the person's two thumbs turn the hull, and the turn sets the Pistol's plane. Today the Goby cruises between perches on two-thumb flight (its AI at aiCruiseSpeed 100), only darts that end 900 u or more from the last perch make a perch, and shorter ones are dashes."
+    "note": "Built in the game on Garrett's word (1a5ece719, 2026-11-24): the Goby is pinned at every landing, the two thumbs only turn it and set the Pistol's plane, and a 140-600 u dart by charge is its only movement; the seat AI and the Perch Run and Regatta coaches turn in place and hop aside when coral blocks the line. Perch Run's reader clocks stay 36.0 / 37.8 / 36.8 / 30.5 s. The atlas still shows this as an idea: it needs the owner's develop and done to reach Now, and the Goby's Proposed combo 'Length and line' describes what now ships. Not yet flown in the Unity editor (checklist entry)."
    },
    "src": [
     "Garrett, project chat, 2026-11-24"
+   ]
+  },
+  {
+   "id": "fauna-lab-pick",
+   "name": "Pick the new lab creatures for the game",
+   "area": "art",
+   "is": "Choose which of the new lab creatures go into the game, then port them.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40 predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks: choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py. Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies, and the Swift has no Time, Mass or Space anatomy of its own."
+   },
+   "src": [
+    "Docs/Studios/FAUNA_LAB.md rounds 12 to 14",
+    "Docs/MURMURATION_FAUNA.md (PRs"
+   ]
+  },
+  {
+   "id": "a-blind-spots-these-should-all-be-instrume-8zs6",
+   "name": "Blind spots: These should all be instrumented",
+   "area": "app",
+   "is": "On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through these loops",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through these loops"
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
+   ]
+  },
+  {
+   "id": "a-docs-5-2-h-this-should-allow-people-to-i-hguf",
+   "name": "Docs · 5.2 h: This should allow people to interrogate the audio docs",
+   "area": "game",
+   "is": "On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so people con continue zooming into the relevant informantion of interest for every location that we zoom into"
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
+   ]
+  },
+  {
+   "id": "a-dbrutus-for-each-user-i-should-be-able-t-gha7",
+   "name": "dbrutus: for each user I should be able to see and inspect what game, vessel or ",
+   "area": "game",
+   "is": "On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade.. Why: then we can see what people did instead of just what areas they touched."
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-10"
+   ]
+  },
+  {
+   "id": "canon-grammar-pass",
+   "name": "Every element reads as itself on every hull",
+   "area": "game",
+   "is": "Canon findings tempo-leaks, strike-in-space, scarab-swapped, shrike-crossed, empty-scalings: move each misplaced scaling to the element it reads as and give each slot its own reading, so the four-icon row tells the truth.",
+   "src": [
+    "Claude, 2026-12-11"
+   ],
+   "now": {
+    "s": "built",
+    "note": "Built and merged 2026-12-11 on Garrett 2026-12-11 08:35 UTC ('do it all. ship it all. merge it all.'). PRs 2773, 2774, 2779, 2780, 2781, 2782, 2783, 2788, 2789, 2790, 2795. Shrike's Void Lance is under Charge and the Targeting Array under Space; eight tempo scalings moved to Time with numbers kept, each slot given its own reading; Thresher and Orca blasts on Charge; Angler leads a bigger school; Grizzly's Space throws the bombs. Open: Scarab Space, Urchin (rework), Grizzly Space 5. Not flown: playtest 2026-12-12."
+   }
+  },
+  {
+   "id": "a-understand-cosmic-shore-don-t-use-the-ct-zbjy",
+   "name": "Understand Cosmic Shore: don't use the CTA color for learned content.",
+   "area": "game",
+   "is": "On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action"
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-11"
+   ],
+   "on": "onboarding",
+   "build": {
+    "s": "building",
+    "what": "On Understand Cosmic Shore (onboarding): don't use the CTA color for learned content.. Why: the next thing to learn should be the call to action. Something learned doesn't make sense as a call to action",
+    "by": "Garrett",
+    "at": "2026-12-11",
+    "branch": "claude/live-onboarding-cta-zbjy"
+   }
+  },
+  {
+   "id": "a-skills-there-should-be-other-views-into--31mt",
+   "name": "Skills: there should be other views into skills like their usage",
+   "area": "tooling",
+   "is": "On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time but it is buried. the skills in frequent usage should have a view that shows that."
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-11"
+   ],
+   "on": "tools/skills"
+  },
+  {
+   "id": "jewel-wasp-kit",
+   "name": "Put the Jewel Wasp's kit in the atlas and the Fleet Codex",
+   "area": "game",
+   "is": "The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack, Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks it the fleet's one high 'uneven' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill the kit from the ability map's own prose, then one combo per genome so its AI has genes."
+   },
+   "src": [
+    "Claude, 2026-12-11"
+   ]
+  },
+  {
+   "id": "stale-proposal-review",
+   "name": "Steward asks keep, park or drop for proposals that wait 30 days",
+   "area": "tooling",
+   "is": "froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "froglet_atlas insights (2026-12-11) finds 24 'ideas everyone forgot': proposals and ideas with no task and no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them; this closes the loop to a person."
+   },
+   "src": [
+    "Claude, 2026-12-11"
+   ]
+  },
+  {
+   "id": "a-understand-cosmic-shore-we-should-be-abl-47qh",
+   "name": "Understand Cosmic Shore: We should be able to rearrange different graphs into di",
+   "area": "game",
+   "is": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate."
+   },
+   "src": [
+    "map idea, Garrett, 2026-12-11"
+   ],
+   "on": "onboarding",
+   "build": {
+    "s": "building",
+    "what": "On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side bar information and relevant content surrounding a location could still populate.",
+    "by": "Garrett",
+    "at": "2026-12-11",
+    "branch": "claude/live-graph-views-47qh"
+   }
+  },
+  {
+   "id": "signoff-offers-done",
+   "name": "A right sign-off offers Done",
+   "area": "tooling",
+   "is": "When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md's build orders as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done decision named after the presser) instead of leaving the steward unable to close it.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md's build orders as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done decision named after the presser) instead of leaving the steward unable to close it."
+   },
+   "src": [
+    "atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders"
+   ]
+  },
+  {
+   "id": "restore-a-species",
+   "name": "Restore a species with the fixing artifact",
+   "area": "game",
+   "is": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form, fix it, bring it home. Give the fix a reason and an end: a port job 'Restore a species' that names one lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6, Garrett's item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour now guarantees visits every body of a count."
+   },
+   "src": [
+    "Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)"
+   ]
+  },
+  {
+   "id": "urchin-ghost-ai",
+   "name": "Urchin AI reads the path light's ghost",
+   "area": "ai",
+   "is": "The Urchin AI plans its rail choices from the same ghost ride that lights the player's path.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-14 the Urchin runs its own ride forward as a ghost each frame (rail, half-pipe and volume, up to 100 prisms or the scape's edge) to light the faces it will cross (d164b0703, GunVesselTransformer.PathLight.cs, TrailFollower.StepGhost). The Urchin AI still decides ride, launch or slip from a separate geometric scan of the rail (UrchinRailAssessment.Decide over UrchinRailScan), so the AI and the player see two different futures, and the roll-to-prismscape change (885ab00e3) reaches only the ghost. Feed the ghost's path (prisms crossed, where it leaves the scape, the helix a held stick carves) into UrchinRailAssessment, so the AI flies only with what the vessel shows, as Garrett asked on 2026-12-11, and one tested predictor serves both."
+   },
+   "src": [
+    "d164b0703, 885ab00e3 (2026-12-14); Assets/_Scripts/Controller/AI/Urchin/UrchinRailAssessment.cs"
+   ]
+  },
+  {
+   "id": "ai-look-lens",
+   "name": "AI-look score as an atlas lens",
+   "area": "tooling",
+   "is": "Colour every screen card on the atlas by its AI-look score, and keep the atlas's own score.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-15 the AI-look audit scores a screen out of 100 for how generated and unedited it reads, area by area, with each finding and its fix (PR #2930, Docs/UI/AI_LOOK_AUDIT.md, hub https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi). Its results live only on the hub. Snapshot the audit's per-page scores into the atlas so menu, HUD, Frogma and website cards carry the score and their top finding, a lens colours them by it, and the atlas's own pages are audited too, so a redesign shows its score change and what is left."
+   },
+   "src": [
+    "Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)"
+   ]
+  },
+  {
+   "id": "atlas-focus-fly",
+   "name": "Fly links open Amoebius FOCUS",
+   "area": "tooling",
+   "is": "A card's Fly link and a live run's human check open Amoebius FOCUS on that scene, with Claude beside the game.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-15 Amoebius has a FOCUS page: the whole window is one Claude prompt beside the live game, and after a turn that changed files it rebuilds and restarts the game by itself (PR #2931); a play link now starts the game at once with no launcher window (PR #2928). The atlas's amoebius:// fly links and a live run's 'ready' checks still open the plain game, so a person who flies a build and finds what is wrong goes back to the atlas or a thread to ask for the fix. Open those links on FOCUS (Amoebius --page focus) with the card's test scene loaded and the card's id and run in the prompt's context, so the check, the fix and the sign-off happen in one window and the sign-off comes back to the run."
+   },
+   "src": [
+    "Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15"
+   ]
+  },
+  {
+   "id": "economy-loop-links",
+   "name": "Economy map links to the loops",
+   "area": "tooling",
+   "is": "Each earn, hold and spend item in Docs/ECONOMY_MAP.yaml names the loop it belongs to, so the Economy map and the loop cards open each other.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-16 the economy is data the Atlas reads (Docs/ECONOMY_MAP.yaml, PR #2950; froglet-tools atlas/froglet_atlas/views/economy.py), but no item names a loop: Jade voyage, the intensity objective, a team Maelstrom and the Hangar's vessel are cards in the loop model (voyages, ladder, round.party, arc.fleet) and the Economy map cannot reach them, nor can a loop card show what it pays. Add an optional loop: field to each item (arcade-play -> arcade, intensity-objective -> ladder, maelstrom-team and competitive -> round.party, arena and arena-daily -> arena, jade/ruby/gold-voyage -> voyages, vessel -> arc.fleet, lifeforms/pickup/steal-eject/danger-prism -> sys.petals), check the ids against model.json in froglet_atlas check, and draw the link both ways, so the Economy map becomes part of the canon instead of a picture beside it."
+   },
+   "src": [
+    "Docs/ECONOMY_MAP.yaml (PR #2950, 2026-12-16)"
+   ]
+  },
+  {
+   "id": "stoat-disk-stone-cue",
+   "name": "The disk shows when a stone is earned",
+   "area": "art",
+   "is": "The Stoat's accretion disk tells the pilot when the hole has swallowed enough to leave a stone.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-19 the prisms a hole swallows wind round it as its accretion disk before they drain at the shadow (the soliton disk, Docs/BLACK_HOLE.md 5.5.2, PR #2972), so a pilot can see that the hole is eating. The Stoat's Heavy Hole leaves a stone only when the hole swallowed 3 or more (Docs/Stoat/MASS_PLAN.md), and nothing shows that count: a pilot cannot tell a hole that will leave a stone from one that will not. Let the disk carry it: from the third swallowed prism the disk's fragments take the Stoat's rim colour (or the rim brightens once), so the stone is promised where the hole is, from the same drawn fragments and at no new cost. The look is Yash's call (the disk's owner)."
+   },
+   "src": [
+    "Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19"
    ]
   }
  ],

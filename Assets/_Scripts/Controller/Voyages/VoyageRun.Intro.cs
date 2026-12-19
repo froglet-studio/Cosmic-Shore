@@ -34,7 +34,8 @@ namespace CosmicShore.Gameplay
             // One of the shipped intros at random (Rev 153 A, B and C; Shombith 2026-11-29: "they will played at random. I will
             // let you know later which one I really like").
             var script = VoyageIntroSO.LoadCrystalRun();
-            if (script) script = script.Pick(Random.Range(0, int.MaxValue));
+            // The Ark Race always opens with a cutscene: the squad is held from the first frame to GO.
+            if (script) script = IsArkRace(job) ? script.PickCutscene(Random.Range(0, int.MaxValue)) : script.Pick(Random.Range(0, int.MaxValue));
             var local = LocalVessel();
             if (!script)
             {

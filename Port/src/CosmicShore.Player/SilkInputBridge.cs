@@ -33,6 +33,17 @@ namespace CosmicShore.Player
         readonly List<ButtonControl> _pendingRelease = new();
         readonly HashSet<ButtonControl> _pressedSinceTick = new();
         System.Numerics.Vector2 _delta, _scroll;
+        readonly HashSet<ButtonControl> _down = new();
+        bool _touched;
+
+        /// <summary>
+        /// True when a person (or a script holding a control) gave input since the last tick: a key or button
+        /// pressed or still held, the mouse moved or scrolled, a stick or trigger off its rest. Set in
+        /// <see cref="BeforeTick"/>; <see cref="IdleAutopilot"/> reads it.
+        /// </summary>
+        public bool InputActive { get; private set; }
+
+        const float StickRest = 0.25f, TriggerRest = 0.15f, MouseRest = 2f;
 
         public SilkInputBridge(IView window)
         {
@@ -238,14 +249,21 @@ namespace CosmicShore.Player
         {
             foreach (var (g, pad) in _pads)
             {
+                // A control a script is holding (InputScript's stick / padhold) keeps the script's value.
+                var held = InputScript.ScriptHeld;
                 var sticks = g.Thumbsticks;
-                if (sticks.Count > 0) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
-                if (sticks.Count > 1) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
+                if (sticks.Count > 0 && !held.Contains(pad.leftStick)) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
+                if (sticks.Count > 1 && !held.Contains(pad.rightStick)) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
                 var triggers = g.Triggers;
+                foreach (var st in sticks) if (Math.Abs(st.X) > StickRest || Math.Abs(st.Y) > StickRest) _touched = true;
+                foreach (var tr in triggers) if ((tr.Position + 1f) * 0.5f > TriggerRest) _touched = true;
                 // GLFW reports triggers in [-1, 1] with -1 at rest; Unity's are [0, 1].
-                if (triggers.Count > 0) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
-                if (triggers.Count > 1) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 0 && !held.Contains(pad.leftTrigger)) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 1 && !held.Contains(pad.rightTrigger)) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
             }
+            InputActive = _touched || _down.Count > 0 || InputScript.ScriptHeld.Count > 0
+                || _delta.Length() > MouseRest || _scroll != default;
+            _touched = false;
             _mouse.delta.SetRaw(new EVector2(_delta.X, _delta.Y));
             _mouse.scroll.SetRaw(new EVector2(_scroll.X, _scroll.Y));
             _delta = default;
@@ -264,11 +282,14 @@ namespace CosmicShore.Player
         {
             _pendingRelease.Remove(c);
             _pressedSinceTick.Add(c);
+            _down.Add(c);
+            _touched = true;
             c.SetRaw(true);
         }
 
         void Release(ButtonControl c)
         {
+            _down.Remove(c);
             if (_pressedSinceTick.Contains(c)) { if (!_pendingRelease.Contains(c)) _pendingRelease.Add(c); }
             else c.SetRaw(false);
         }

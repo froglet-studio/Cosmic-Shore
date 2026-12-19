@@ -8,8 +8,10 @@ namespace CosmicShore.UI
     /// Which sign-in providers each platform offers, in what order, and which one signs the player in on its own
     /// (Docs/MENU_REDESIGN_B.md §54, the approved Rev 9 boards; §57 R9b). Read by the sign-in scene's
     /// <see cref="SignInChooser"/> and the settings window's <see cref="AccountSettingsView"/>. A provider shows only
-    /// when the build can use it (<see cref="IPlatformSignIn.IsAvailable"/>), except in the editor and development
-    /// builds when <see cref="showUnavailableInDevBuilds"/> is on, so the screens can be tried before the providers work.
+    /// when the build can use it (<see cref="IPlatformSignIn.IsAvailable"/>), or, while <see cref="showUnavailableAsLocked"/>
+    /// is on, as a LOCKED button in every build (Shombith, 2026-11-29: the sign-in UI stays while the providers are not
+    /// switched on; pressing one says it is not available yet). <see cref="showUnavailableInDevBuilds"/> still shows them
+    /// in the editor and development builds when the locked buttons are off.
     /// </summary>
     [CreateAssetMenu(fileName = "SignInProviders", menuName = "ScriptableObjects/UI/Sign-In Providers")]
     public class SignInProvidersSO : ScriptableObject
@@ -61,6 +63,9 @@ namespace CosmicShore.UI
         [Tooltip("In the editor and development builds, show providers this build cannot use yet; pressing one answers " +
                  "\"not ready in this build\". Release builds never show them.")]
         [SerializeField] bool showUnavailableInDevBuilds = true;
+        [Tooltip("In EVERY build, show the providers this build cannot use yet as locked buttons: dimmed, and pressing one " +
+                 "shows a \"not available yet\" toast instead of starting a sign-in. Off hides them in release builds.")]
+        [SerializeField] bool showUnavailableAsLocked = true;
         [Tooltip("Editor only: lay the sign-in screen out as this platform would.")]
         [SerializeField] EditorPreview editorPreview = EditorPreview.Auto;
 
@@ -112,7 +117,7 @@ namespace CosmicShore.UI
         {
             if (!Offers(provider)) return false;
             if (service != null && service.IsAvailable(provider)) return true;
-            return showUnavailableInDevBuilds && Debug.isDebugBuild;
+            return showUnavailableAsLocked || (showUnavailableInDevBuilds && Debug.isDebugBuild);
         }
 
         /// <summary>This platform's order names the provider.</summary>

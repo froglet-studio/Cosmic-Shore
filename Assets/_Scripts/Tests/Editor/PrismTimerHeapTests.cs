@@ -10,7 +10,10 @@ namespace CosmicShore.Tests
     /// The PrismTimerManager contract the 2026-12-01 heap rewrite must keep: what fires, that a
     /// cancel (or a destroyed owner) suppresses it, that a callback scheduling with delay 0 fires
     /// on the NEXT update (callbacks run after the scan), that a shield re-schedule supersedes the
-    /// old timer, and that equal-time entries fire in schedule order.
+    /// old timer, and the order the flat lists defined among entries due together: shields newest
+    /// schedule first, and one owner's actions together, newest schedule first, whatever their end
+    /// times. A NaN delay never fires and never blocks another timer. The order BETWEEN owners is
+    /// not part of the contract and is not tested.
     /// </summary>
     public class PrismTimerHeapTests
     {
@@ -109,14 +112,71 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void EqualTimes_FireInScheduleOrder_AndArgOverloadPassesOwnerAndArg()
+        public void EqualTimes_OneOwnerFiresNewestFirst_AndArgOverloadPassesOwnerAndArg()
         {
             var a = Owner();
             var order = new List<float>();
             System.Action<Object, float> cb = (o, f) => { Assert.AreSame(a, o); order.Add(f); };
             for (int i = 0; i < 10; i++) _mgr.ScheduleAction(a, 0f, cb, i);
             Tick();
-            CollectionAssert.AreEqual(new float[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }, order);
+            CollectionAssert.AreEqual(new float[] { 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 }, order);
+        }
+
+        [Test]
+        public void OneOwnersDueActions_StayTogetherNewestFirst_WhateverTheirEndTimes()
+        {
+            var a = Owner("a"); var b = Owner("b");
+            var order = new List<string>();
+            // By end time the heap gives a0, a2, b0, a1: b0 is between a's actions, and so is its schedule.
+            _mgr.ScheduleAction(a, -3f, () => order.Add("a0"));
+            _mgr.ScheduleAction(b, -1.5f, () => order.Add("b0"));
+            _mgr.ScheduleAction(a, -1f, () => order.Add("a1"));
+            _mgr.ScheduleAction(a, -2f, () => order.Add("a2"));
+            Tick();
+
+            Assert.AreEqual(4, order.Count);
+            CollectionAssert.Contains(order, "b0");
+            int first = order.IndexOf("a2");
+            Assert.That(first, Is.InRange(0, 1), "a's three actions must run together");
+            CollectionAssert.AreEqual(new[] { "a2", "a1", "a0" }, order.GetRange(first, 3));
+        }
+
+        // Schedule order: N = a NaN delay, F = finite and due. Unguarded, "NF" starts with NaN at the
+        // heap's root and in "FFN" the first pop moves it there; both block the finite timer left.
+        // "FNF" never puts it there: it checks the result, not that the guard exists.
+        [TestCase("NF")]
+        [TestCase("FFN")]
+        [TestCase("FNF")]
+        public void NaNAction_NeverFires_AndBlocksNothing(string schedule)
+        {
+            int finite = 0, nan = 0, expected = 0;
+            foreach (char c in schedule)
+            {
+                if (c == 'N') { _mgr.ScheduleAction(Owner("nan"), float.NaN, () => nan++); continue; }
+                _mgr.ScheduleAction(Owner("finite"), 0f, () => finite++);
+                expected++;
+            }
+            Tick(); Tick();
+            Assert.AreEqual(expected, finite);
+            Assert.AreEqual(0, nan);
+            Assert.AreEqual(1, _mgr.ScheduledActionCount, "the NaN action stays scheduled");
+        }
+
+        [TestCase("NF")]
+        [TestCase("FFN")]
+        [TestCase("FNF")]
+        public void NaNShield_NeverFires_AndBlocksNothing(string schedule)
+        {
+            var finite = new List<PrismStateManager>();
+            foreach (char c in schedule)
+            {
+                var t = Shield(c == 'N' ? "nan" : "finite");
+                _mgr.ScheduleShieldDeactivation(t, c == 'N' ? float.NaN : 0f);
+                if (c == 'F') finite.Add(t);
+            }
+            CollectionAssert.AreEquivalent(finite, _mgr.CollectDueShields(Time.time + 1e6f));
+            CollectionAssert.IsEmpty(_mgr.CollectDueShields(Time.time + 1e6f));
+            Assert.AreEqual(1, _mgr.ShieldTimerCount, "the NaN timer stays scheduled");
         }
 
         [Test]
@@ -145,10 +205,35 @@ namespace CosmicShore.Tests
             Assert.AreEqual(0, _mgr.ScheduledActionCount);
         }
 
+        PrismStateManager Shield(string n) => Owner(n).AddComponent<PrismStateManager>();
+
+        [Test]
+        public void DueShields_ComeNewestScheduleFirst_WhateverTheirEndTimes()
+        {
+            var a = Shield("a"); var b = Shield("b"); var c = Shield("c");
+            _mgr.ScheduleShieldDeactivation(a, 3f);
+            _mgr.ScheduleShieldDeactivation(b, 1f);
+            _mgr.ScheduleShieldDeactivation(c, 2f);
+            CollectionAssert.AreEqual(new[] { c, b, a }, _mgr.CollectDueShields(Time.time + 10f));
+            Assert.AreEqual(0, _mgr.ShieldTimerCount);
+        }
+
+        [Test]
+        public void DueShields_AReplacedTimerCountsAsTheNewestAndComesOnce()
+        {
+            var a = Shield("a"); var b = Shield("b"); var c = Shield("c");
+            _mgr.ScheduleShieldDeactivation(a, 3f);
+            _mgr.ScheduleShieldDeactivation(b, 1f);
+            _mgr.ScheduleShieldDeactivation(c, 2f);
+            _mgr.ScheduleShieldDeactivation(a, 1.5f);
+            CollectionAssert.AreEqual(new[] { a, c, b }, _mgr.CollectDueShields(Time.time + 10f));
+            CollectionAssert.IsEmpty(_mgr.CollectDueShields(Time.time + 10f));
+        }
+
         [Test]
         public void ShieldReschedule_SupersedesAndCancelClears()
         {
-            var t = Owner("shield").AddComponent<PrismStateManager>();
+            var t = Shield("shield");
             _mgr.ScheduleShieldDeactivation(t, 1e6f);
             _mgr.ScheduleShieldDeactivation(t, 1e6f);
             Assert.AreEqual(1, _mgr.ShieldTimerCount);

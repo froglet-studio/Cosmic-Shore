@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Salvo Cell Config 1
+  m_EditorClassIdentifier:
+  CellName: Salvo Yard
+  Description: 'Salvo''s yard at intensity 1, the Stockpile - 16698 prisms of wreckage inside r=520: 12
+    hulks, 8 spires, 3 girder cages and 2 broken overpasses. The wreckage is the score here,
+    and the hulks (the easy points) thin out as the rungs climb. The Boneyard''s recipe with
+    Salvo''s counts; the Boneyard''s own four configs are shared by other modes and are not
+    Salvo''s to change. Regenerate with Tools/Build/author_salvo_assets.py rather than
+    hand-editing.'
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 0}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CellModifiers: []
+  SpawnProfile: {fileID: 11400000, guid: cba67a348177877d5550fcdd101e4f85, type: 2}
+  EnvironmentPrefab: {fileID: 5260000000000503, guid: 4ba0ecc074ecf37bd288bc993330501e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 1200
+  PhaseThresholds:
+    RestlessEnter: 17398
+    RestlessExit: 17198
+    FrenzyEnter: 20298
+    FrenzyExit: 19698
+    RestlessEnterVolume: 1146777
+    RestlessExitVolume: 1143577
+    FrenzyEnterVolume: 1193177
+    FrenzyExitVolume: 1183577

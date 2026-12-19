@@ -15,6 +15,13 @@
 // Never the editor Profiler window (ProfilerDriver): switching it on during a destroy-heavy frame crashed the editor
 // on 2026-11-20.
 //
+// SCRIPTS (2026-12-02, Cleave): Caleb's editor host froze 9.4 s in Cleave and the mark said only
+// "Update.ScriptRunBehaviourUpdate 9340 ms"; a one-PC AI-only rerun did not freeze, so the record was all there was.
+// In the editor every online session now also records each script's Update, FixedUpdate, LateUpdate, Start and trigger
+// callbacks (IncludeScriptMarkers), and the set is topped up a few seconds after each scene opens (Rescan), so a
+// marker a new scene's scripts register later is recorded too. A built player keeps only the engine markers unless the
+// automatic multiplayer run switches scripts on.
+//
 // A build without the profiler compiled in (a release player) gets no valid recorder, and the mark says so.
 // THREAD SAFETY: main-thread only.
 // ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -71,30 +78,62 @@ namespace CosmicShore.Utility
         static bool s_started;
 
         /// <summary>
-        /// Also record each script's own LateUpdate and Start marker ("PrismRenderService.LateUpdate()"), so a frozen
-        /// frame names the script and not only the player-loop phase. Off by default (hundreds more recorders);
-        /// the automatic multiplayer run switches it on before the recorders start.
+        /// Also record each script's own markers ("PrismRenderService.LateUpdate()", "AIPilot.Update()", see
+        /// <see cref="ScriptSuffixes"/>), so a frozen frame names the script and not only the player-loop phase. On in
+        /// the editor, where the team's multiplayer tests run (hundreds more recorders, read only on a stall); off in a
+        /// built player unless the automatic multiplayer run switches it on before the recorders start.
         /// </summary>
+#if UNITY_EDITOR
+        public static bool IncludeScriptMarkers = true;
+#else
         public static bool IncludeScriptMarkers;
-        const int MaxRecordersWithScripts = 900;
+#endif
+        const int MaxRecordersWithScripts = 2000;
+
+        /// <summary>The script callbacks whose markers <see cref="IncludeScriptMarkers"/> records: every per-frame
+        /// phase a script runs in, and the physics trigger callbacks (a 3.8 s FixedUpdate.PhysicsFixedUpdate frame in
+        /// the same Cleave session named no script either).</summary>
+        static readonly string[] ScriptSuffixes =
+        {
+            ".Update()", ".FixedUpdate()", ".LateUpdate()", ".Start()",
+            ".OnTriggerEnter()", ".OnTriggerStay()", ".OnTriggerExit()",
+        };
+
+        static readonly HashSet<string> s_seen = new();
 
         /// <summary>Start the recorders, once. Cheap to call every frame after the first.</summary>
         public static void EnsureStarted()
         {
             if (s_started) return;
             s_started = true;
+            AddAvailable();
+        }
+
+        /// <summary>
+        /// Start recorders for any wanted marker registered since the last scan (a scene's scripts can register theirs
+        /// after the recorders started). Only with <see cref="IncludeScriptMarkers"/>: the engine markers exist from
+        /// the first frame. FrameStallWatch calls it a few seconds after each scene opens, never per frame.
+        /// </summary>
+        public static void Rescan()
+        {
+            if (!s_started || !IncludeScriptMarkers) return;
+            AddAvailable();
+        }
+
+        static void AddAvailable()
+        {
             try
             {
                 var handles = new List<ProfilerRecorderHandle>();
                 ProfilerRecorderHandle.GetAvailable(handles);
-                var seen = new HashSet<string>();
+                int cap = IncludeScriptMarkers ? MaxRecordersWithScripts : MaxRecorders;
                 foreach (var handle in handles)
                 {
-                    if (s_recorders.Count >= (IncludeScriptMarkers ? MaxRecordersWithScripts : MaxRecorders)) break;
+                    if (s_recorders.Count >= cap) break;
                     var description = ProfilerRecorderHandle.GetDescription(handle);
                     if (description.UnitType != ProfilerMarkerDataUnit.TimeNanoseconds) continue;
                     string name = description.Name;
-                    if (!Wanted(name) || !seen.Add(name)) continue;
+                    if (!Wanted(name, IncludeScriptMarkers) || !s_seen.Add(name)) continue;
 
                     var recorder = ProfilerRecorder.StartNew(description.Category, name, 1);
                     if (recorder.Valid) s_recorders.Add(new KeyValuePair<string, ProfilerRecorder>(name, recorder));
@@ -109,15 +148,17 @@ namespace CosmicShore.Utility
             }
         }
 
-        static bool Wanted(string name)
+        /// <summary>Whether a marker of this name is recorded. Pure, so the tests read it.</summary>
+        internal static bool Wanted(string name, bool includeScripts)
         {
+            if (string.IsNullOrEmpty(name)) return false;
             foreach (var exact in ExactNames)
                 if (name == exact) return true;
             foreach (var prefix in PhasePrefixes)
                 if (name.StartsWith(prefix, StringComparison.Ordinal)) return true;
-            if (IncludeScriptMarkers
-                && (name.EndsWith(".LateUpdate()", StringComparison.Ordinal) || name.EndsWith(".Start()", StringComparison.Ordinal)))
-                return true;
+            if (!includeScripts) return false;
+            foreach (var suffix in ScriptSuffixes)
+                if (name.EndsWith(suffix, StringComparison.Ordinal)) return true;
             return false;
         }
 
@@ -179,6 +220,7 @@ namespace CosmicShore.Utility
         {
             foreach (var entry in s_recorders) entry.Value.Dispose();
             s_recorders.Clear();
+            s_seen.Clear();
             s_peak.Clear();
             s_started = false;
         }

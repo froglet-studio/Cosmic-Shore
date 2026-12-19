@@ -414,6 +414,19 @@ namespace CosmicShore.Gameplay
             w.Grow = 1f;
         }
 
+        /// <summary>
+        /// The clock of a tunnel nobody is using: <paramref name="idle"/> counts the seconds an OPEN tunnel (formed, its
+        /// maker not yet out) has stood with nobody inside, and starts again whenever somebody is. True once it reaches
+        /// <paramref name="limit"/>: the tunnel is then treated as if its rider had come out (<see cref="RiderOut"/>), so
+        /// it stays and collapses. Never for a <paramref name="held"/> tunnel, a tunnel in any other phase, or a limit of 0.
+        /// </summary>
+        public static bool LeftUnridden(ref float idle, Phase phase, bool held, bool occupied, float limit, float dt)
+        {
+            if (phase != Phase.Open || held || occupied || limit <= 0f) { idle = 0f; return false; }
+            idle += Mathf.Max(0f, dt);
+            return idle >= limit;
+        }
+
         /// <summary>Its rider came out (<c>gateOut</c>): an open tunnel starts its stay.</summary>
         public static void RiderOut(ref Window w)
         {

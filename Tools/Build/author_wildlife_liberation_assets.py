@@ -42,6 +42,7 @@ POPULATION_ONLY = "--population" in sys.argv
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wildlife_cage_budget as budget  # noqa: E402
+import arcade_mode_lib as aml  # noqa: E402  - card_short_line (the card's short line)
 
 
 def guid(name: str) -> str:
@@ -238,7 +239,7 @@ files: "dict[str, str]" = {}
 
 
 def emit(rel: str, content: str):
-    files[rel] = content
+    files[rel] = aml.card_short_line(rel, content)  # the card's short line, card_short_lines.json
 
 
 # ── 1. .cs.meta for the four new scripts ─────────────────────────────────────
@@ -448,9 +449,11 @@ TADPOLE_VARIANT = f"""  Variant:
     AudioMaxDistance: -1
 """
 # Species replicated server-authoritatively (FaunaConfigurationSO.NetworkSynced, the per-species
-# rollout gate - Docs/ECOSYSTEM_NETWORK_SYNC.md). The Shark is the one this mode switched on;
-# the key is only emitted where it is set, so the other species keep their shipped bytes.
-NETWORK_SYNCED_SPECIES = {"Shark"}
+# rollout gate - Docs/ECOSYSTEM_NETWORK_SYNC.md). The Shark was the one this mode switched on first;
+# since the fauna stream (2026-12-12, ECOLOGY_SYNC_PLAN S2) every LightFauna and Boid species is on
+# (FaunaNetworkSync.StreamFlies), and since S4 (2026-12-13) the worm colony too: its topology rides channel 17.
+# The key is only emitted where it is set, so the other species keep their shipped bytes.
+NETWORK_SYNCED_SPECIES = {"Shark", "QuadFish", "Brittlestar", "Clawfish", "WormColony"}
 
 PLAIN_VARIANT = """  Variant:
     Enabled: 0

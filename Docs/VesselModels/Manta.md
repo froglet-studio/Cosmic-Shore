@@ -6,6 +6,11 @@
 > body, the canopy is glass and the boost stripes are the Fire ember, not Lime. The same on `Termite.prefab` and
 > `Falcon.prefab` (whose `_shipGeometries` was empty), and the inactive copy's meta remaps `N` to Engine. The
 > statements below about the array and the unpainted hull describe the file before this change.
+>
+> **CORRECTED 2026-12-02 (`COLOR.md` §3.1).** That pass read the array against the FBX's material LIST; Unity
+> orders submeshes by first use in the polygons (`BASE, windsheild, accent, N`), so it put the domain on 86 % of the
+> hull. The array is now `[BlueBase, Screen, GreenAccent, Engine]` on all three prefabs: the eye-spots and trim
+> (7 %) carry the team, the body is the body. `python3 Tools/Build/vessel_model/domain_share.py` measures it.
 
 > **Record of the ARTIST file as shipped before 2026-10-17.** On 2026-10-17 the file this dossier measures was
 > rebuilt in place by `python3 Tools/Build/vessel_model/build.py manta` (spec `Tools/Build/vessel_model/specs/manta.py`,
@@ -82,7 +87,7 @@ Armature.002 [Null]  R(−90,0,0) S(100)                                        
 - **3,156 polygons** = 2,891 quads + 44 triangles + **221 n-gons** (113×5, 44×6, 12×7, 48×8, 3×16, 1×17) = **6,746 triangles** after fan triangulation; **3,351 source vertices**; Unity imports **7,119** (split by normals/UVs: `Assets/_SO_Assets/CrystalHullFusion/Manta_*_HullFusionBake.asset` `hullVertexCount: 7119`). (`geom_audit.txt` POLYGONS line; probe line 25.)
 - One mesh, **7 closed shells** (sizes 544, 530, 456 ×4, 453 = one per part, NOT welded to each other), **0 boundary edges, 0 non-manifold edges, 0 zero-area polygons** — the cleanest topology in the measured fleet (the Dolphin has 36 open boundaries).
 - **UVs**: one layer `UVMap`, range u `[0.000, 0.969]`, v `[0.000, 0.943]` — packed inside 0..1 (texturable, unlike the Dolphin). No vertex colours.
-- **Material slots** — FBX connection order (`fbx_mats_curves.py`: `accent → BASE → windsheild → N` in both files) = Unity submesh order; polygon counts `ByPolygon {0: 174, 1: 2057, 2: 38, 3: 887}`; areas in vessel u² (total 10.29 u²):
+- **Material slots** — FBX connection order (`fbx_mats_curves.py`: `accent → BASE → windsheild → N` in both files). **Correction, 2026-12-02: that is NOT Unity's submesh order.** Unity orders submeshes by first use in the polygons: `BASE, windsheild, accent, N`, so the renderer array is `[BlueBase, Screen, GreenAccent, Engine]` (`Docs/VesselModels/COLOR.md` §3.1; `domain_share.py`). The table below is in list order; polygon counts `ByPolygon {0: 174, 1: 2057, 2: 38, 3: 887}`; areas in vessel u² (total 10.29 u²):
 
 | slot | FBX material | FBX authoring | polys | area | where on the hull | **material the prefab puts on it** | role as consumed |
 |---|---|---|---|---|---|---|---|

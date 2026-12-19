@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Every runtime Instantiate of a FAUNA PREFAB must reach FaunaNetworkSync.ServerSpawn.
 
+DATED NOTE (2026-12-12, the fauna stream): creatures no longer carry a NetworkObject; a networked
+species rides its cell's ONE batched stream (FaunaPopulationSync, Docs/ECOSYSTEM_NETWORK_SYNC.md §3)
+and ServerSpawn is what puts a newborn on it. The gate still holds the same seam for a second reason:
+a producer that skips it now leaves a creature the host simulates and no guest ever sees. The history
+below is why the seam exists; ServerSpawn still strips a stray NetworkObject if a prefab regains one.
+
 WHY THIS GATE EXISTS
 --------------------
 `QuadFish.prefab` and `TadPoleFauna.prefab` carry a `NetworkObject`, and an
@@ -110,6 +116,12 @@ ALLOWED_SITES = {
         # subclass and the field ends in "Prefab". Recorded as a heuristic false positive in
         # Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md §10, finding F6.
         "NCA hit prism - a HealthPrism without a NetworkObject (review §10 F6)",
+    ("Assets/_Scripts/Controller/Environment/FloraAndFauna/FaunaPopulationSync.cs",
+     "cfg.FaunaPrefab"):
+        # A CLIENT's puppet of a creature the server already put on the stream (ClientBirth). It is
+        # the replica, not a birth: ServerSpawn would no-op on a client, and since the stream
+        # (Docs/ECOSYSTEM_NETWORK_SYNC.md §3, 2026-12-12) no creature prefab carries a NetworkObject.
+        "fauna stream puppet - the client-side replica of a streamed birth (ECOSYSTEM_NETWORK_SYNC §3)",
 }
 
 

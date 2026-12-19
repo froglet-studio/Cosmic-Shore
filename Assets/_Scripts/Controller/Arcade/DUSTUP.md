@@ -119,6 +119,14 @@ Elemental crystals scattered through the Boneyard (a 420 u shell, a fixed seed, 
 back 10 s after they are taken. Laid and regrown by the mode on every peer (`DustupController.Bank.cs`, Tapestry's
 recipe); the Boneyard's cell configs are not edited, because Dog Fight and Salvo share them.
 
+**Held as a standard (2026-12-11, Loop Atlas hole sys.petals 1).** `Tools/Build/charge_wildlife.json`'s
+`petal_sources` names this bank, and `author_charge_wildlife.py --check` (a ship gate) finds every Charge card that
+scores on petals a rival holds by itself - an asset whose script implements `IPacedContactPetalTake`, or a rule on
+`ScoringMetric.PetalsTaken` - and fails one with no bank row, or a bank that is empty at I1, never grows back or no
+longer matches `DustupSettings.asset`. On 2026-12-11 Dustup is the only such card: every other Charge card scores a
+hit whether or not the victim holds petals (`CombatHitDrain.TryAdmit`). Creatures are petals too (every one drops
+its elemental crystal), but only after a kill, so they are not counted as the source.
+
 A crystal is a petal you carry, and a petal you carry is what a rival's dust is after. So banking is a decision:
 it makes your own dust stronger (a Charge crystal is shred rate, a Space crystal is reach) and makes you worth
 dusting. A stolen petal goes to the thief, so the pilot who has been winning carries the most and is the best target.
@@ -137,6 +145,27 @@ and the bank adds 6 at a time.
 **The AI** (`DustupController.ArmHunters`, inputs only): a hunter weighs a rival who holds no petals as four times
 farther away (`aiEmptyRivalPenalty`), and when its chosen rival holds none it flies for the nearest bank crystal
 within 600 u (`aiCrystalReach`) instead. That is also what puts petals on the bots for a person to take.
+
+## The numbers: measured, modelled, guessed (2026-12-01)
+
+| Number | Value | Standing |
+|---|---|---|
+| The 10-point target was not reached | 211 s without a winner | **Measured** (2026-10-26, `Docs/ARCADE_MATCH_LENGTH.md`); the only measurement this game has |
+| Hulls hold no petal at I1, 5 Charge petals from I2 | 0 / 5 | **Read from code** (`ElementLadder`: I1 at rest, level 5 in the game's element from I2) |
+| Shred rate | 1 petal a second at Charge 0, about 1.8 at Charge 5, 10 at Charge 10 | **Read from the asset** (`shredInterval` 1 s to 0.1 s) |
+| Target | 4 dustings = 12.8 petals | **Guess**, never reached or timed |
+| Bank size and regrow | 18 / 12 / 8 / 6, 10 s | **Guess**, sized so a 1v1 at I1 can supply 13 banked crystals in a match |
+| Match length | about 90 s wanted | **Unknown**: no model. It depends on how often a hull gets above a rival, which nothing here predicts |
+| AI hover, human focus, empty-rival penalty | 30 u, 3x, 4x | **Guess**, hand-set |
+
+**What to measure in the flight.** Switch the `[Arcade]` channel on (FrogletTools > Toolbox > Logging) before the flight: when a match ends the host prints one line (`[Dustup] I<n> ended at <s> s ...`) with: the match length, the
+target, dustings by team, how many bank crystals were taken and regrown, and the petals each pilot ended with.
+One match a rung gives:
+
+- match length against 90 s, per rung (the target's first real number);
+- crystals taken a minute (is the bank used, or ignored?);
+- petals held at the end (a winner on 0 petals and losers on many means the dust is not connecting);
+- by eye: seconds of dust contact it takes to get above an AI and stay there, and whether the AIs bank at all.
 
 ## Verification status
 

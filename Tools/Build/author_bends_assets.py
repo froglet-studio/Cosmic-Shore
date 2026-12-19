@@ -278,8 +278,8 @@ emit("Assets/_SO_Assets/Games/ArcadeGameBends.asset",
   DisplayName: The Bends
   Description: Dolphins only, in the cactus forest, with no guns anywhere. Graze the
     thicket to charge your jaws, race a rival to the crystal, and put the cone on a
-    PILOT instead of the trees - a hit strips every element they have and leaves them
-    four seconds of being worse at all of it. Three bends and your domain takes it.
+    PILOT instead of the trees - a hit strips their elements, and for about five
+    seconds their own blast harms nothing. Three bends and your domain takes it.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {aml.card_background('Bends')}, type: 3}}

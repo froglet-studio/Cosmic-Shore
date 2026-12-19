@@ -39,6 +39,8 @@ remembered:
 | SchwarzP | `AssembledFlora` (+`SchwarzPAssembler`) | `AssemblyBranch` |
 | Quasicrystal | `AssembledFlora` (+`QuasicrystalAssembler`) | `QuasicrystalBranch` |
 | Borromean | `BorromeanFlora` | `Branch` |
+| Breathing Crystal | `BreathingCrystalFlora` (a cursor on its element's baked table; one cage kind and one state per element; buds whole crystals, `Docs/ECOSYSTEM.md` 37.15-37.16) | none: struts and one heart |
+| Quasicrystal, breathing colony | the shipped `AssembledFlora` quasicrystal with `Variant.QuasicrystalCageBreath` (cage states by element, plants hop four struts across a dodecahedron and back; `QuasicrystalCageBreath`, `QuasicrystalCages`, `Docs/ECOSYSTEM.md` 37.17). `Variant.QuasicrystalPackedBirths` fills the colony in from its founder | as the quasicrystal; only the prism hops, the limb stays home |
 | NestedGyroid | `NestedGyroidFlora` — a 3D STACK of gyroid sheets + fibers whose every sheet is the GYROID flora's own tiling (`NestedGyroidTemplate`, measured) carried along ∇G. A plant is ONE octagon tile through the stack, every prism on a limb off its crystal; the species is a COLONY of tiles in one periodic frame (`NestedGyroidColony`, the gyroid's §32.7 model). The only flora that is a `Volume` prismscape and an `ILayeredPrismscape` (`Docs/ECOSYSTEM.md` §58) | `Branch` |
 | MandelbulbFlora, CoralBloomFlora, WatershedFlora, ApolloniaFlora | `MandelbulbFlora` — **all four**, measured; there is no `CoralBloomFlora` class, the species differ only in their authored `GrowthRules` (`Docs/ECOSYSTEM.md` §50, §52, §53, §54, §55, §56) | `Branch` |
 | **Seaweed** | **`SegmentSpawner` — NOT a `Flora` at all** | (n/a) |

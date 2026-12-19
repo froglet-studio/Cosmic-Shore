@@ -1,0 +1,709 @@
+# The Labs manifest: every lab the Froglet Atlas shows, what it decides, what it belongs to, and where its page lives.
+#
+# A lab is a prototype rig that lets a designer decide a mechanic by looking and playing before it is built in Unity
+# (/labmaker, .claude/skills/labmaker/CATALOG.md). The atlas's Labs view (Tools/Build/froglet_atlas/views/labs.py)
+# is built from this file; `froglet_atlas build --html` and `--web` put every lab page that has a home in the repo
+# beside the atlas as labs/<id>.html, so the published atlas runs them without the artifact's old copies.
+#
+# Fields
+#   id        the lab's id; its atlas record is `lab:<id>` and its page `labs/<id>.html`
+#   title     the name the atlas shows
+#   decides   what the lab decides, in one plain sentence (the card's first line)
+#   group     which Labs group it sits in (see `groups` below)
+#   for       canonical atlas ids it decides something about (VIEWS.md section 2: V:, E:, G:, sys:, lore:, skill:);
+#             each of those cards then lists the lab under "Labs"
+#   uses      the rigs in Tools/Build it runs on (`exp:` ids of the Ideas view): their cards list the lab under "Used by"
+#   docs      its write-ups (repo paths)
+#   source    where the page is kept in the repo. The build copies it to labs/<id>.html (adding a doctype line when the
+#             file has none, which is the only change the artifact's copies had)
+#   page      true when the lab has a page beside the atlas (labs/<id>.html). Labs without one link to their own
+#             artifact or editor window instead
+#   home      repo        its page is a file kept elsewhere in the repo (`source`)
+#             committed   its page is kept here, Docs/LoopAtlas/labs/<id>.html: its generator is on a branch that no
+#                         longer exists, so this copy (taken from the live atlas map on 2026-12-11) is the only one
+#             artifact    its page exists ONLY on the live atlas artifact (labs/<id>.html there): too large to keep in
+#                         git without LFS, and its generator is gone. Needs a home before the atlas leaves the artifact
+#                         (web/PORT.md step 3): put it in R2 or regenerate it from `generator`
+#             elsewhere   no page beside the atlas: it lives at `url`, in the editor, or as a headless rig
+#   generator how the page was made, when it was generated
+#   mb        page size in MB (the live artifact's copy)
+#   url       the lab's own artifact, when it has one
+#   status    decided (graduated or settled), open (still deciding), behind (the game moved on, or paused)
+
+groups:
+  - id: vessels
+    name: Shipped vessels' feel and controls
+    d: Labs that decided how a vessel in the fleet flies, aims, fights or is controlled, often ported line for line.
+  - id: concepts
+    name: New vessel concepts
+    d: Labs for vessels and crews the game does not have yet, flown to find out whether they are fun.
+  - id: crystals
+    name: Crystals, prisms and screen effects
+    d: How crystals move and combine, how prisms burst, and what the screen shows the pilot.
+  - id: colour
+    name: Colour domains, sets and shades
+    d: Which colour belongs to which domain, the two-pigment colour sets, and the element shades of lime.
+  - id: creatures
+    name: Creatures and ecology research
+    d: Neural cellular automata creatures, swarms and the living-ecology research, as viewers you can fly through.
+  - id: kit
+    name: Headless models, editor labs and the lab template
+    d: Labs without a browser page - calibrated models, in-editor windows - and the template every new lab starts from.
+
+labs:
+  # ---------------------------------------------------------------- shipped vessels
+  - id: angler-command-lab
+    title: Angler command lab
+    decides: How the Angler sends particular tamed fauna at particular prisms.
+    group: vessels
+    for: [V:Angler]
+    docs: [Docs/Studios/ANGLER_COMMAND_LAB.md, Docs/Studios/ANGLER.md]
+    source: Docs/Studios/AnglerCommandLab.html
+    page: true
+    home: repo
+    mb: 0.13
+    url: https://claude.ai/artifact/CwuwJcgaGkJqBYC5UHfdE6
+    status: decided
+  - id: brittle-star-ring-spin
+    title: Brittle Star ring spin lab
+    decides: Why the Brittle Star's ring stutters and freezes on a fast spin, and which fix to port.
+    group: vessels
+    for: [V:BrittleStar, sys:the-brittle-star]
+    docs: [Docs/Studios/BRITTLE_STAR.md]
+    source: Docs/Studios/BrittleStarRingLab.html
+    page: true
+    home: repo
+    mb: 0.57
+    url: https://claude.ai/artifact/C2AB3CPY6ykxFy5o7QR5sh
+    status: open
+  - id: brittle-star-studio
+    title: Brittle Star studio
+    decides: The Brittle Star's four modes (guns with heat, whip cords and sabers, the turret, the spare ring) flown against the game.
+    group: vessels
+    for: [V:BrittleStar, sys:the-brittle-star]
+    docs: [Docs/Studios/BRITTLE_STAR.md]
+    source: Docs/Studios/VesselStudio/brittlestar.html
+    home: elsewhere
+    status: open
+  - id: crew-vessel-lab
+    title: Crew vessel lab (the Wrasse)
+    decides: The first multiplayer vessel - a kite flown with one thumb whose tail lassos motes - signed off as the Wrasse.
+    group: vessels
+    for: [V:Wrasse]
+    uses: [exp:kite_navigator_lab]
+    docs: [Docs/Studios/CREW_VESSEL_LAB.md]
+    source: Docs/Studios/CrewVesselLab.html
+    page: true
+    home: repo
+    mb: 0.10
+    url: https://claude.ai/artifact/JtQptDHQhNdC2CxPmspfct
+    status: decided
+  - id: wrasse-lasso-lab
+    title: Wrasse lasso lab
+    decides: Phone controls for the Wrasse's lasso that take less finger swirling and more finesse.
+    group: vessels
+    for: [V:Wrasse]
+    docs: [Docs/Studios/WRASSE_LASSO_LAB.md]
+    source: Docs/Studios/WrasseLassoLab.html
+    page: true
+    home: repo
+    mb: 0.09
+    url: https://claude.ai/artifact/T5EBvmTvFw4KNRMQtwXDQb
+    status: decided
+  - id: wrasse-haul-lab
+    title: Wrasse haul lab
+    decides: What breaks up the Wrasse's constant looping - hunting shoals, hauling, slinging or cleaning - side by side with the shipped kite.
+    group: vessels
+    for: [V:Wrasse, G:Haul]
+    docs: [Docs/Studios/WRASSE_HAUL_LAB.md, Docs/Studios/ONE_THUMB_SEAT_ARCS.md]
+    source: Docs/Studios/WrasseHaulLab.html
+    page: true
+    home: repo
+    mb: 0.11
+    url: https://claude.ai/artifact/R3ZqCPMSM2sJdwsHy5f5nu
+    status: open
+  - id: honeyguide-lab
+    title: Honeyguide lab
+    decides: Slipstream as a two-seat crew vessel - the Ratel builds patterns on a hex Dynamo that power the Honeyguide pilot.
+    group: vessels
+    for: [V:Honeyguide]
+    uses: [exp:dynamo_lab]
+    docs: [Docs/Studios/HONEYGUIDE_LAB.md, Docs/Studios/HONEYGUIDE_PATTERNS.md]
+    source: Docs/Studios/HoneyguideLab.html
+    page: true
+    home: repo
+    mb: 0.23
+    url: https://claude.ai/artifact/4B7oZwb5aYxFJR7XKyWx7v
+    status: behind
+  - id: ratel-raid-lab
+    title: Ratel raid lab
+    decides: What breaks up the Ratel's pattern building - an omnicrystal that becomes a hive to raid.
+    group: vessels
+    for: [V:Honeyguide]
+    docs: [Docs/Studios/HONEYGUIDE_RAID_LAB.md]
+    source: Docs/Studios/HoneyguideRaidLab.html
+    page: true
+    home: repo
+    mb: 0.16
+    url: https://claude.ai/artifact/5ZGDVoET4mreTbvQ1YHrMo
+    status: decided
+  - id: manta-trail-lab
+    title: Manta trail lab
+    decides: The shape of the Manta's trail prisms from speed and turning alone, against today's environment sizing.
+    group: vessels
+    for: [V:Manta]
+    source: Docs/Studios/MantaTrailLab.html
+    page: true
+    home: repo
+    mb: 0.05
+    url: https://claude.ai/artifact/UcrAbovUrX7NPCx1mLoB9k
+    status: decided
+  - id: omnicrystal-network-lab
+    title: Omnicrystal network lab
+    decides: The tunnel network the Meerkat's omnicrystal grows - three forks to eight exits, every path comfortable to ride.
+    group: vessels
+    for: [V:Meerkat, E:Omni]
+    docs: [Docs/Studios/MEERKAT.md]
+    source: Docs/Studios/OmnicrystalNetworkLab.html
+    page: true
+    home: repo
+    mb: 0.08
+    url: https://claude.ai/artifact/2Z6E7QSWuWuyCxVaHEW4rC
+    status: open
+  - id: starlings-lab
+    title: Starlings lab
+    decides: The Starlings, a mobile swarm-of-vessels vessel that plays itself while you turn a viewing plane through the cell.
+    group: vessels
+    for: [V:Starling]
+    docs: [Docs/Studios/STARLINGS_LAB.md]
+    source: Docs/Studios/StarlingsLab.html
+    page: true
+    home: repo
+    mb: 0.14
+    url: https://claude.ai/artifact/QsSVVTcxL4PxXsrK2MBeVY
+    status: open
+  - id: swarm-card-deck
+    title: Starlings card deck
+    decides: The Starlings' 80 cards (20 per element, levels 1 to 15), each marked keep, tweak or cut for the next revision.
+    group: vessels
+    for: [V:Starling]
+    docs: [Docs/Studios/SWARM_CARD_VESSEL.md]
+    source: Docs/Studios/SwarmDeck.html
+    page: true
+    home: repo
+    mb: 0.07
+    url: https://claude.ai/artifact/QB2oYkL8P8Cv7KPGyhdHp2
+    status: open
+  - id: termite-lab
+    title: Termite lab
+    decides: The Termite queen who flies her deck - card slots played on her trail, pheromone, an expert and a rival AI at four intensities.
+    group: vessels
+    source: Docs/LoopAtlas/labs/termite-lab.html
+    page: true
+    home: committed
+    generator: Written by /labmaker on a branch that no longer exists; this is the published copy.
+    mb: 0.10
+    url: https://claude.ai/artifact/XLWZx92jWsQt2Hk6yxnSeB
+    status: open
+  - id: thresher-plant-lab
+    title: Thresher plant lab
+    decides: A less jerky Thresher Plant - analog triggers, a brake and the chain's rigidity - graduated into the game.
+    group: vessels
+    for: [V:Thresher]
+    uses: [exp:thresher_plant_lab]
+    docs: [Docs/Studios/THRESHER_PLANT_LAB.md]
+    source: Docs/Studios/ThresherPlantLab.html
+    page: true
+    home: repo
+    mb: 0.12
+    url: https://claude.ai/artifact/WxkxN942a6hbfos5xALPwp
+    status: decided
+  - id: harvest-stalk-lab
+    title: Harvest stalk lab
+    decides: Whether a Thresher can keep its ball off a Harvest sheaf's stalks while its chain mows them, on the shipped chain solver.
+    group: vessels
+    for: [V:Thresher, G:Harvest]
+    uses: [exp:harvest_stalk_lab]
+    source: Tools/Build/harvest_stalk_lab
+    home: elsewhere
+    status: open
+  - id: stoat-flight-studio
+    title: Stoat flight studio
+    decides: The Stoat's attract and repel sling - hold radius, grip, release kick, momentum and the field trajectory.
+    group: vessels
+    for: [V:Stoat, sys:the-stoat]
+    docs: [Docs/Studios/README.md, Docs/Studios/STOAT_SIM_LAB_PLAN.md, Docs/Studios/STOAT_PLAY_STYLES.md]
+    source: Docs/Studios/StoatFlightStudio.html
+    home: elsewhere
+    url: https://claude.ai/artifact/8Wvnsx3gxJXXMNUCoyyuEt
+    status: open
+  - id: tube-lens-lab
+    title: Stoat tube lens lab
+    decides: The lensing look inside the Stoat's Gate tunnel - a contour field on the tube wall.
+    group: vessels
+    for: [V:Stoat, sys:the-stoat]
+    source: Docs/Studios/StoatTubeLensLab.html
+    page: true
+    home: repo
+    mb: 0.05
+    url: https://claude.ai/artifact/PEScFn528pACfFq2KVNJRF
+    status: decided
+  - id: shrike-studio
+    title: Shrike studio
+    decides: The Shrike's kit from its class document - docking and nests, Void Lance, Void Sling - at four intensities.
+    group: vessels
+    for: [V:Shrike, sys:the-shrike]
+    docs: [Docs/Studios/SHRIKE.md]
+    source: Docs/Studios/VesselStudio/shrike.html
+    home: elsewhere
+    url: https://claude.ai/artifact/JD17sQMeuEUETp6AUPqMmy
+    status: open
+  - id: goby-pistol-studio
+    title: Goby and Pistol studio
+    decides: The first duo vessel - the Goby and its Pistol in one slot. Behind the game since the Goby was redesigned in Unity.
+    group: vessels
+    for: [V:Goby]
+    docs: [Docs/Studios/VesselStudio/README.md]
+    source: Docs/Studios/VesselStudio/goby.html
+    home: elsewhere
+    url: https://claude.ai/artifact/6hGNJz2AKFYY5gHvYJa9Up
+    status: behind
+  - id: serpent-studio
+    title: Serpent studio (the dirty race)
+    decides: Whether a Time race can be dirty, with walls, and still be a race.
+    group: vessels
+    for: [V:Serpent, G:SerpentTime]
+    docs: [Docs/Studios/SERPENT_TIME.md]
+    source: Docs/Studios/VesselStudio/serpent.html
+    home: elsewhere
+    url: https://claude.ai/artifact/5TbEm7vjqTDWVhXBiNPAZK
+    status: decided
+  - id: swarm-vessel-lab
+    title: Swarm vessel lab (the Jacks)
+    decides: The marlin on the Rhino's rig while two thumb-run jacks herd real fauna.
+    group: vessels
+    for: [V:Jacks]
+    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/JACKS.md
+    home: elsewhere
+    url: https://claude.ai/artifact/Q7BgQYrT9xq5kmNtqCudmw
+    status: open
+  - id: vessel-studio
+    title: Vessel Studio
+    decides: One bay per vessel where each vessel and its AI are flown, tested and decided on.
+    group: vessels
+    for: [skill:vessel-studio]
+    docs: [Docs/Studios/VESSEL_STUDIO_PLAN.md, Docs/Studios/VESSEL_STUDIO_VISION.md]
+    source: Docs/Studios/VesselStudio
+    home: elsewhere
+    url: https://claude.ai/artifact/3igBJJbNvJjsfJoBJnAMPa
+    status: open
+  - id: a-b-tests
+    title: A/B tests
+    decides: One design decision at a time - the option the team landed on beside a runner-up - as a tiny page to fly A and B.
+    group: vessels
+    for: [skill:ab-test]
+    docs: [Docs/Studios/ABTests/README.md]
+    source: Docs/Studios/ABTests
+    home: elsewhere
+    status: decided
+
+  # ---------------------------------------------------------------- new vessel concepts
+  - id: crew-of-four-lab
+    title: Crew of four lab
+    decides: A four-seat multiplayer vessel - crews of four on one ship, boarding and the shield-drop gamble - under PvP-is-petals-only.
+    group: concepts
+    docs: [Docs/Studios/CREW_OF_FOUR_LAB.md]
+    source: Docs/Studios/CrewOfFourLab.html
+    page: true
+    home: repo
+    mb: 0.24
+    url: https://claude.ai/artifact/UaJcpaXzgkza2eHSQCZwmb
+    status: decided
+  - id: pump-rider-lab
+    title: Pump rider lab
+    decides: A new vessel that latches onto prismscapes and makes speed like a longboarder on a pump track.
+    group: concepts
+    docs: [Docs/Studios/PUMP_RIDER_LAB.md]
+    source: Docs/Studios/PumpRiderLab.html
+    page: true
+    home: repo
+    mb: 0.12
+    url: https://claude.ai/artifact/Vg9Y3u5hHRZiCX1TtnMxL8
+    status: open
+  - id: concept-fleet
+    title: Concept fleet and the calm three
+    decides: Which of ten movement concepts (swing, ricochet, soar, slipstream, hover, burrow, momentum, body, pulse, surface) are fun.
+    group: concepts
+    docs: [Docs/Studios/CONCEPT_FLEET.md]
+    source: Docs/Studios/CONCEPT_FLEET.md
+    home: elsewhere
+    url: https://claude.ai/artifact/3igBJJbNvJjsfJoBJnAMPa
+    status: behind
+  - id: siphonophore-studio
+    title: Siphonophore studio
+    decides: A vessel built from three zooids and one colony that take turns by what each can do.
+    group: concepts
+    source: Docs/Studios/VesselStudio/siphonophore.html
+    home: elsewhere
+    status: behind
+  - id: omega-crews-studio
+    title: Omega crews studio
+    decides: Combiner crews - three shipped vessels as mega forms that join into one omega form with Helm, Arms and Core seats.
+    group: concepts
+    docs: [Docs/Studios/CONCEPT_FLEET.md]
+    source: Docs/Studios/VesselStudio/omega.html
+    home: elsewhere
+    url: https://claude.ai/artifact/3igBJJbNvJjsfJoBJnAMPa
+    status: behind
+  - id: tandava-form-lab
+    title: Tandava form lab
+    decides: How each Tandava form and pose reads and how a hunt plays.
+    group: concepts
+    docs: [Docs/Studios/TandavaFormLab/README.md]
+    source: Docs/Studios/TandavaFormLab
+    home: elsewhere
+    url: https://claude.ai/artifact/7VC39yjjCMShsA7DasDRjf
+    status: open
+  - id: fauna-possession-lab
+    title: Fauna possession lab
+    decides: Which creatures are fun to ride as a Jewel Wasp, and what the fauna kit must learn next.
+    group: concepts
+    for: [V:JewelWasp, skill:fauna-maker]
+    docs: [Docs/Studios/FAUNA_LAB.md]
+    source: Docs/Studios/FaunaLab.html
+    home: elsewhere
+    mb: 29.5
+    url: https://claude.ai/artifact/PMh24N63DgLuEJphkrbcV4
+    status: open
+
+  # ---------------------------------------------------------------- crystals, prisms, screen
+  - id: omni-shepard-lab
+    title: Omni Shepard lab
+    decides: The omni crystal's tone look - Breathe - and the depth ratchet that keeps its far side open, shipped to the omni and Mass crystals.
+    group: crystals
+    for: [E:Omni, E:Mass]
+    uses: [exp:omni_shepard_lab_assets, exp:omni_shepard_lab_parity, exp:omni_shepard_shader_parity]
+    docs: [Docs/Studios/OMNI_SHEPARD_LAB.md]
+    source: Docs/Studios/OmniShepardLab.html
+    page: true
+    home: repo
+    mb: 0.48
+    url: https://claude.ai/artifact/NqWi3Ej4vxU3poSjp2HqG9
+    status: open
+  - id: omni-combine-lab
+    title: Omni combine lab
+    decides: How the four elemental crystals fly together and become the omni, graduated as the Elemental Converter.
+    group: crystals
+    for: [E:Omni, E:Time, E:Charge, E:Mass, E:Space]
+    uses: [exp:omni_combine_lab_assets, exp:omni_combine_parity]
+    docs: [Docs/Studios/OMNI_COMBINE_LAB.md]
+    source: Docs/Studios/OmniCombineLab.html
+    page: true
+    home: repo
+    mb: 0.39
+    url: https://claude.ai/artifact/PRaTKYuNSLhAmBanzatbjo
+    status: decided
+  - id: omni-motion-lab
+    title: Omni motion lab
+    decides: How the omni's squares turn without clipping and how the Charge arcs light the crystals, graduated to the game.
+    group: crystals
+    for: [E:Omni, E:Charge, sys:charge-crystal]
+    uses: [exp:omni_turns_harness]
+    docs: [Docs/Studios/OMNI_MOTION_LAB.md]
+    source: Docs/Studios/OmniMotionLab.html
+    page: true
+    home: repo
+    mb: 0.48
+    url: https://claude.ai/artifact/7Q7uzP6Xc3dUWQ2QHky3uh
+    status: open
+  - id: collision-burst-lab
+    title: Collision burst lab
+    decides: The prism's detail levels when it is struck - the destruction burst, its fragments and the steal - picked by size on screen.
+    group: crystals
+    for: [sys:prism-lifecycle, sys:impact-effects]
+    uses: [exp:prism_collision_burst_lab]
+    docs: [Docs/Studios/COLLISION_BURST_LAB.md, Docs/PRISM_ANIMATION.md]
+    source: Docs/Studios/PrismCollisionBurstLab.html
+    page: true
+    home: repo
+    mb: 0.17
+    url: https://claude.ai/artifact/F47yG1UjBkK662rEnhk7m9
+    status: open
+  - id: silence-vignette-lab
+    title: Silence vignette lab
+    decides: How the silenced pilot's screen shows it - a thin pull and danger frame that deepens with the seconds left.
+    group: crystals
+    for: [sys:vessel-hud]
+    uses: [exp:silence_vignette_parity]
+    docs: [Docs/Studios/SILENCE_VIGNETTE_LAB.md]
+    source: Docs/Studios/SilenceVignetteLab.html
+    page: true
+    home: repo
+    mb: 0.08
+    url: https://claude.ai/artifact/Hequw1VLdwXi2ztrDeuXQC
+    status: open
+  - id: occlusion-dither-lab
+    title: Occlusion dither lab
+    decides: The occlusion corridor's dither kernel and dials, in an editor window.
+    group: crystals
+    for: [sys:prism-occlusion-corridor]
+    docs: [Docs/PRISM_ANIMATION.md]
+    source: Assets/_Scripts/Editor/PrismOcclusionDitherLab.cs
+    home: elsewhere
+    status: open
+
+  # ---------------------------------------------------------------- colour
+  - id: colour-domains-lab
+    title: Colour domains lab
+    decides: Which of six colour families (Fire, Gold, Lime, Jade, Blue, Ruby) a colour belongs to, with bands between them nobody may use.
+    group: colour
+    for: [lore:domains, lore:domain/Ruby, lore:domain/Gold, lore:domain/Jade, skill:colour-set]
+    docs: [Docs/VesselModels/COLOR_DOMAINS.md, Docs/PALETTE.md]
+    source: Docs/Studios/ColourDomainsLab.html
+    page: true
+    home: repo
+    mb: 0.13
+    url: https://claude.ai/artifact/QT7nMWURMQgznfAnAg2FXh
+    status: decided
+  - id: colour-sets-lab
+    title: Colour sets lab
+    decides: Two-pigment colour sets - each domain a rim and a face of different hues - and found the face decides how a prism reads.
+    group: colour
+    for: [lore:domains, skill:colour-set]
+    docs: [Docs/VesselModels/COLOR_DOMAINS.md, Docs/PALETTE.md]
+    source: Docs/Studios/ColourSetsLab.html
+    page: true
+    home: repo
+    mb: 0.41
+    url: https://claude.ai/artifact/7bzYVFEyn4NKJUcT9yyJuf
+    status: decided
+  - id: lime-element-shades
+    title: Lime element shades
+    decides: The four element shades as one lime at four lightnesses, Charge the darkest.
+    group: colour
+    for: [E:Time, E:Charge, E:Mass, E:Space]
+    docs: [Docs/PALETTE.md]
+    source: Docs/Studios/LimeElementShades.html
+    page: true
+    home: repo
+    mb: 0.02
+    url: https://claude.ai/artifact/9EiMAiant8FR6wXbtesyTP
+    status: decided
+  - id: crystal-bloom-preview
+    title: Crystal bloom preview
+    decides: Whether the free crystals read as distinct limes after the gameplay bloom.
+    group: colour
+    for: [E:Time, E:Charge, E:Mass, E:Space, E:Omni]
+    docs: [Docs/PALETTE.md]
+    source: Tools/Build/crystal_bloom_preview.py
+    home: elsewhere
+    status: open
+
+  # ---------------------------------------------------------------- creatures and ecology research
+  - id: eco-flight
+    title: Flyable ecology
+    decides: Fly a vessel through the whole ecology - creatures, swarms, threats and flora in one simulation.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles, lore:cell]
+    source: Docs/LoopAtlas/labs/eco-flight.html
+    page: true
+    home: committed
+    generator: Tools/Ecology/flight/build.py on the cece/lab-* branches (deleted); this is the published copy.
+    mb: 0.74
+    status: open
+  - id: eco-flora
+    title: Threat flora sandbox
+    decides: Plants that hunt - snap traps, spore bursters, a physarum network, coral and a walking mimic - that grow toward your trail.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles]
+    uses: [exp:threat_flora_harness]
+    docs: [Docs/THREAT_FLORA.md]
+    source: Docs/LoopAtlas/labs/eco-flora.html
+    page: true
+    home: committed
+    generator: Tools/Ecology/flora/sandbox.html on the cece/lab-* branches (deleted); this is the published copy.
+    mb: 0.05
+    status: open
+  - id: eco-bestiary
+    title: Hypersea bestiary
+    decides: Eight threat fauna on local rules only, each scored on telegraph, counterplay and variety against pilots that use only inputs.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles, lore:hypersea]
+    source: Docs/LoopAtlas/labs/eco-bestiary.html
+    page: true
+    home: committed
+    generator: Tools/Ecology/bestiary/build_viewer.py on the cece/lab-* branches (deleted); this is the published copy.
+    mb: 2.34
+    status: open
+  - id: eco-substrate
+    title: Substrate - one simulation, many species
+    decides: One shared field that many species read and write.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles]
+    source: Docs/LoopAtlas/labs/eco-substrate.html
+    page: true
+    home: committed
+    generator: Tools/Ecology/substrate/viewer_sample.html on the cece/lab-* branches (deleted); this is the published copy.
+    mb: 2.95
+    status: open
+  - id: eco-emotion
+    title: Emotion read from motion
+    decides: Whether a player reads a creature's feeling from how it moves alone.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles]
+    home: artifact
+    page: true
+    generator: Tools/Ecology/emotion/results/emotion_viewer.html on the cece/lab-* branches (deleted).
+    mb: 4.34
+    status: open
+  - id: eco-living-cell
+    title: Living cell
+    decides: The whole cell as one ecosystem - physarum, builders, thieves, lurkers and grazers - with quiet time and extinctions measured.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles, lore:cell]
+    home: artifact
+    page: true
+    generator: Tools/Ecology/living_cell/viewer.html on the cece/lab-* branches (deleted).
+    mb: 7.75
+    status: open
+  - id: eco-builders
+    title: Builders and thieves
+    decides: Creatures that build structures and creatures that raid them; thieves were the first pick to port.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles]
+    docs: [Docs/BUILDERS_AND_THIEVES.md]
+    home: artifact
+    page: true
+    generator: Tools/Ecology/builders/viewer.html on the cece/lab-* branches (deleted).
+    mb: 13.48
+    status: open
+  - id: eco-hierarchy
+    title: Hierarchy - from population to individual
+    decides: Level of detail from a population field down to individual creatures and back.
+    group: creatures
+    for: [sys:doc/ecosystem_design_principles]
+    home: artifact
+    page: true
+    generator: Tools/Ecology/hierarchy/results/hierarchy_viewer.html on the cece/lab-* branches (deleted).
+    mb: 10.87
+    status: open
+  - id: nca-gallery
+    title: NCA bestiary
+    decides: Neural cellular automata creatures that grow from one cell, swim with no animation and heal when bitten.
+    group: creatures
+    uses: [exp:nca_creature_harness]
+    docs: [Docs/NCA_CREATURES.md]
+    source: Docs/LoopAtlas/labs/nca-gallery.html
+    page: true
+    home: committed
+    generator: Tools/Ecology/flight/creatures/nca_gallery.html on the cece/lab-* branches (deleted); this is the published copy.
+    mb: 0.25
+    status: decided
+  - id: nca-species
+    title: Four swarm species
+    decides: How much of a swarm should be designed and how much should emerge from local rules, in four species side by side.
+    group: creatures
+    uses: [exp:swarm_core_harness]
+    docs: [Docs/SWARM_FAUNA.md]
+    source: Docs/LoopAtlas/labs/nca-species.html
+    page: true
+    home: committed
+    generator: Tools/NCA/results/four_species.html on the cece/swarm-x-* branches (deleted); this is the published copy.
+    mb: 1.72
+    status: decided
+  - id: nca-play
+    title: Swarm creature playground
+    decides: Fly through a live swarm creature, ram it, or feed on its element until it turns into another animal.
+    group: creatures
+    docs: [Docs/SWARM_FAUNA.md]
+    source: Docs/LoopAtlas/labs/nca-play.html
+    page: true
+    home: committed
+    generator: Tools/NCA/results/creature/play.html on the cece/swarm-x-* branches (deleted); this is the published copy.
+    mb: 0.26
+    status: decided
+  - id: nca-swarm-designer
+    title: Elemental swarm body plans
+    decides: Four body plans for one rule set - a swarm seeded with one element grows that element's creature.
+    group: creatures
+    uses: [exp:swarm_core_harness]
+    docs: [Docs/SWARM_FAUNA.md]
+    source: Docs/LoopAtlas/labs/nca-swarm-designer.html
+    page: true
+    home: committed
+    generator: Tools/NCA/swarm_designer.html on the cece/swarm-x-* branches (deleted); this is the published copy.
+    mb: 0.09
+    status: open
+  - id: nca-tadpole-designer
+    title: Tadpole swarm designer
+    decides: One swarm of the game's tadpoles that assembles into a swimming whale and, after losing units, a jellyfish.
+    group: creatures
+    docs: [Docs/SWARM_FAUNA.md]
+    source: Docs/LoopAtlas/labs/nca-tadpole-designer.html
+    page: true
+    home: committed
+    generator: Tools/NCA/tadpole_designer.html on the cece/swarm-x-* branches (deleted); this is the published copy.
+    mb: 0.07
+    status: open
+  - id: nca-whale-designer
+    title: Prism whale designer
+    decides: The target for the learned prism automaton - a humpback built only from what the game can draw.
+    group: creatures
+    docs: [Docs/NCA_CREATURES.md]
+    source: Docs/LoopAtlas/labs/nca-whale-designer.html
+    page: true
+    home: committed
+    generator: Tools/NCA/whale_designer.html on the cece/swarm-x-* branches (deleted); this is the published copy.
+    mb: 0.05
+    status: open
+  - id: nca-arms
+    title: Substrate arms
+    decides: The substrate arms results, ported to the game as SubstrateArms.
+    group: creatures
+    docs: [Docs/NCA_CREATURES.md]
+    home: artifact
+    page: true
+    generator: Tools/NCA/results/arms/arms_viewer.html on the cece/swarm-x-* branches (deleted).
+    mb: 13.09
+    status: decided
+  - id: nca-viewer
+    title: NCA swarm lab viewer
+    decides: Every swarm and NCA approach the fleet of sessions tried, side by side; the winners became the game's swarm cores.
+    group: creatures
+    uses: [exp:swarm_core_harness]
+    docs: [Docs/SWARM_FAUNA.md, Docs/NCA_CREATURES.md]
+    home: artifact
+    page: true
+    generator: Tools/NCA/build_viewer.py on the cece/swarm-x-* branches (deleted).
+    mb: 11.95
+    status: decided
+  - id: schooling-lab
+    title: Schooling lab
+    decides: Which schooling behaviours read distinctly enough to be HyperSea swimmer species.
+    group: creatures
+    for: [lore:hypersea]
+    uses: [exp:schooling_lab]
+    source: Tools/Build/schooling_lab
+    home: elsewhere
+    status: open
+  - id: ecosim
+    title: Menu ecology model (ecosim)
+    decides: Which lever - prism ceiling, fauna caps, query radius - gets the menu ecology to 60 fps.
+    group: creatures
+    for: [sys:menu-scene-controller]
+    source: Tools/ecosim
+    home: elsewhere
+    status: open
+
+  # ---------------------------------------------------------------- kit
+  - id: lab-template
+    title: Lab template
+    decides: Not a result - the page every new browser lab is copied from; it passes verify_lab.cjs.
+    group: kit
+    for: [skill:labmaker]
+    docs: [.claude/skills/labmaker/SKILL.md, .claude/skills/labmaker/CATALOG.md]
+    source: .claude/skills/labmaker/template/lab.html
+    page: true
+    home: repo
+    mb: 0.02
+    status: decided

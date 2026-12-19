@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
@@ -27,6 +28,12 @@ namespace CosmicShore.Gameplay
     ///    side. Attitude is the PILOT'S here too: the surface constrains POSITION, never
     ///    aim. The rider must never feel a prism's edges or the gaps between prisms.
     ///
+    /// Round 4 of the Urchin Controls Lab (Garrett 2026-12-13: "rails are fast, surfaces are fun, and volumes are
+    /// closer to flying") makes the three dimensions three separately tuned experiences, each switchable back:
+    /// a rail flown the SAME AS FLYING with curve carry, carve and rounded corners (<see cref="RailControl"/>), a 2D
+    /// HALF-PIPE (<see cref="PrismscapeHalfPipe"/>) and 3D GUIDED FLIGHT (<see cref="PrismscapeCurrent"/>), with a
+    /// flora plant ridden as the dimension most of its prisms read as (<see cref="PrismscapeScape"/>).
+    ///
     /// Attaching is two flags and no reparenting - <c>VesselAttachPrismEffectSO</c> sets
     /// <see cref="IVesselStatus.IsAttached"/> and <c>.AttachedPrism</c> on contact, this
     /// transformer edge-detects them and routes to the follower the prism's topology calls
@@ -34,7 +41,7 @@ namespace CosmicShore.Gameplay
     /// is RESTORED, your own is GROWN (Mass-scaled, shielded at Mass 5), an enemy's is
     /// STOLEN. That is the whole of the original "Trail Rider" ability, now dimension-blind.
     /// </summary>
-    public class GunVesselTransformer : VesselTransformer
+    public partial class GunVesselTransformer : VesselTransformer
     {
         /// <summary>
         /// The 1D ride kernel - projects ALONG a trail from a block index and supports
@@ -111,6 +118,30 @@ namespace CosmicShore.Gameplay
                  "and disagree at the same time.")]
         [SerializeField, Range(0f, 1f)] float reverseThrottleScale = 1f;
 
+        [Header("One-thumb sphere (rework rw-urchin-1xe8jv, URCHIN_REWORK.md)")]
+        [Tooltip("ON: a human pilot drives forward on RT and reverse on LT (analog, RT - LT), on " +
+                 "a trail and off it, and steers off the LEFT STICK ALONE: off a trail it pitches " +
+                 "and yaws with no roll input (a sphere does not care about roll); on a trail " +
+                 "left/right rolls round the rail and up/down points along it. OFF: the dual-stick " +
+                 "XDiff throttle and two-stick steering the Urchin shipped with. The AI flies " +
+                 "the same controls (AIPilot writes the triggers and the left stick).")]
+        [SerializeField] bool triggerThrottle;
+
+        [Tooltip("One-thumb sphere on a trail: degrees per second the hull rolls round the rail " +
+                 "at full left stick, before the speed term. Matches the fleet's roll feel at " +
+                 "cruise; raise it if orbiting the rail feels sluggish.")]
+        [SerializeField] float railRollRate = 120f;
+
+        [Tooltip("One-thumb sphere on a trail: seconds the camera eases to a new rail pose - when the " +
+                 "hull latches on, and when releasing both triggers works out forward and back again " +
+                 "from where you face. The hull's camera blend length.")]
+        [SerializeField] float railRelatchBlend = 0.35f;
+
+        [Tooltip("ON (the reworked Urchin): a prism you ride grows in PROFILE - wider and taller " +
+                 "across the rail - and never longer, so the line you ride stays one clean track. " +
+                 "OFF: the authored growth vector, as before the rework.")]
+        [SerializeField] bool growProfile;
+
         [Tooltip("How quickly the grind speed chases the throttle (1/s, exponential) - the " +
                  "rail's WEIGHT. This is what makes letting go coast to a stop, a reversal " +
                  "swing through zero, and a friendly->hostile prism transition read as a " +
@@ -143,6 +174,98 @@ namespace CosmicShore.Gameplay
                  "and the new one takes you immediately.")]
         [SerializeField] float endLaunchReattachGrace = 0.35f;
 
+        /// <summary>How the one-thumb stick works on a rail.</summary>
+        public enum RailControl
+        {
+            /// <summary>The rework's 180-degree arc: stick up/down points the nose along the rail or out from it,
+            /// sideways orbits the rail (URCHIN_REWORK.md section 3).</summary>
+            Arc = 0,
+            /// <summary>The stick pitches and yaws exactly as in flight; the rail carries you, turns you round its
+            /// bends and rolls you over its edge when you steer across it (Urchin Controls Lab, Garrett's pick).</summary>
+            SameAsFlying = 1,
+        }
+
+        /// <summary>How a 2D prismscape is ridden.</summary>
+        public enum SurfaceRide
+        {
+            /// <summary>The marble on the ground prism's plane (<see cref="BlockscapeFollower"/>).</summary>
+            Marble = 0,
+            /// <summary>The half-pipe marble on the blended floor (<see cref="PrismscapeHalfPipe"/>).</summary>
+            HalfPipe = 1,
+        }
+
+        /// <summary>How a 3D prismscape is ridden.</summary>
+        public enum VolumeRide
+        {
+            /// <summary>Rolled on its boundary like a surface (the shipped ride).</summary>
+            Marble = 0,
+            /// <summary>Flown through, the network guiding you subtly (<see cref="PrismscapeCurrent"/>).</summary>
+            GuidedFlight = 1,
+        }
+
+        [Header("Prismscape rides: rail fast, surface fun, volume guided (Urchin Controls Lab, rounds 2-4)")]
+        [Tooltip("How the one-thumb stick works on a rail. Same as flying is the lab's pick.")]
+        [SerializeField] RailControl railControl = RailControl.SameAsFlying;
+
+        [Tooltip("Same as flying: how much of the rail's own turn each frame is carried into your nose and up. " +
+                 "1 = the rail swings you round its bends and twists and your stick only adds to that; 0 = you steer every bend.")]
+        [Range(0f, 1f)] [SerializeField] float railCurveCarry = 1f;
+
+        [Tooltip("Same as flying: degrees per second you roll round the rail when you steer across it while moving " +
+                 "(strongest 22.5 degrees off the rail, none along it, none past 45, so aiming wide never carves). 0 = off.")]
+        [SerializeField] float railCarveRate = 120f;
+
+        [Tooltip("Same as flying: how fast (1/s) the hull rolls about its own forward to keep its up square to the rail " +
+                 "(a one-thumb sphere has no roll input; this is its roll on a rail). Full strength once the nose is " +
+                 "railRollAlignFullAt degrees off the rail, nothing looking straight along it. 0 = off.")]
+        [SerializeField] float railRollAlignRate = 6f;
+
+        [Tooltip("Degrees the nose must be off the rail for the roll alignment to work at full rate. Below it the " +
+                 "roll eases in, so a nose barely off the rail is rolled gently.")]
+        [Range(1f, 90f)] [SerializeField] float railRollAlignFullAt = 20f;
+
+        [Tooltip("Rounds the rail prism's cross-section toward a pipe for the ride height, so rolling over an edge " +
+                 "never bumps over the corner. 0 = the exact box, 1 = fully round.")]
+        [Range(0f, 1f)] [SerializeField] float railCornerRound = 1f;
+
+        [Tooltip("How a 2D prismscape (gyroid, Borromean, Schwarz) is ridden.")]
+        [SerializeField] SurfaceRide surfaceRide = SurfaceRide.HalfPipe;
+
+        [Tooltip("The half-pipe's numbers.")]
+        [SerializeField] PrismscapeHalfPipe halfPipe = new();
+
+        [Tooltip("How a 3D prismscape (quasicrystal, nested gyroid) is ridden.")]
+        [SerializeField] VolumeRide volumeRide = VolumeRide.GuidedFlight;
+
+        [Tooltip("Guided flight's numbers.")]
+        [SerializeField] PrismscapeCurrent guidedFlight = new();
+
+        [Tooltip("A flora plant rides as the dimension MOST of its prisms read as, so one plant is one ride. " +
+                 "Off: each prism's own reading decides, and a crowded 2D plant can start a 3D ride on some prisms.")]
+        [SerializeField] bool routeByPlant = true;
+
+        [Tooltip("Seconds after a surface or volume ride ends before the same scape can start another, so flying off " +
+                 "its rim (or out of a volume) is not caught again on the way out.")]
+        [SerializeField] float scapeReattachGrace = 0.6f;
+
+        /// <summary>True while the 2D ride is the half-pipe (else the marble).</summary>
+        bool _halfPipeOn;
+
+        /// <summary>The scape a surface or volume ride just left, refused until <see cref="_scapeBlockedUntil"/>.</summary>
+        object _leftScape;
+        float _scapeBlockedUntil;
+
+        /// <summary>Guided flight: whether the volume being flown is the pilot's own.</summary>
+        bool _volumeOwned;
+
+        /// <summary>Rail roll alignment: the way it last rolled, which breaks a tie (see
+        /// <see cref="PrismscapeRideMath.RollToClearRadians"/>).</summary>
+        int _railRollSide = 1;
+
+        /// <summary>Curve carry: the rail's axis last frame.</summary>
+        Vector3 _lastRailAxis;
+        bool _hasLastRailAxis;
+
         /// <summary>The speed a ride handed to free flight, decaying toward the ordinary
         /// throttle target. 0 = nothing carried, and the vessel flies exactly as before.</summary>
         float _carriedSpeed;
@@ -172,6 +295,14 @@ namespace CosmicShore.Gameplay
         /// Flips only past <see cref="facingFlipThreshold"/> the other way - hysteresis, so aiming near
         /// broadside cannot flap the throttle mapping.</summary>
         int _facingSign = 1;
+
+        // One-thumb rail aim (URCHIN_REWORK.md section 3): the direction "away from the rail" the
+        // hull's up holds, the side the stick's centre looks to (the last roll direction), whether
+        // a trigger was held last frame, and when the current ease to a new rail pose ends.
+        Vector3 _railRadial = Vector3.up;
+        int _railChirality = 1;
+        bool _railTriggersHeld;
+        float _railBlendEnd;
 
         /// <summary>The grind's smoothed signed throttle - the rail's momentum.</summary>
         float _grindThrottle;
@@ -213,6 +344,8 @@ namespace CosmicShore.Gameplay
         public override void Initialize(IVessel vessel)
         {
             base.Initialize(vessel);
+            // One-thumb hull: the touch strategy, the puppetry and the AI all steer it off the left stick.
+            if (triggerThrottle) Vessel.VesselStatus.IsSingleStickControls = true;
             cameraManager = CameraManager.Instance;
             trailFollower = GetComponent<TrailFollower>();
             surfaceFollower = GetComponent<BlockscapeFollower>();
@@ -245,6 +378,7 @@ namespace CosmicShore.Gameplay
         void OnDisable()
         {
             if (surfaceFollower) surfaceFollower.OnPrismCrossed -= ApplyPrismscapePayoff;
+            PathLightOff();
         }
 
         // The prismscape payoff RESTORES destroyed prisms it rides over (ApplyPrismscapePayoff), so while an Urchin
@@ -272,6 +406,67 @@ namespace CosmicShore.Gameplay
             _launchedFromTrail = null;
             _reattachBlockedUntil = 0f;
             _pendingLaunchKick = false;
+            _leftScape = null;
+            _scapeBlockedUntil = 0f;
+            guidedFlight?.Leave();
+        }
+
+        /// <summary>
+        /// The hull flies the one-thumb sphere (<see cref="triggerThrottle"/>): RT/LT throttle and the
+        /// left stick, and nothing else, for a human and the AI alike (Garrett 2026-12-11: "it should
+        /// definitely only fly with the controls the vessel has"). AIPilot reads
+        /// <see cref="FliesOnTriggers"/> and writes the triggers instead of XDiff.
+        /// </summary>
+        bool OneThumb => triggerThrottle && InputStatus != null;
+
+        /// <summary>This hull's throttle is RT - LT, not the dual-stick XDiff. AIPilot drives it that way.</summary>
+        public bool FliesOnTriggers => triggerThrottle;
+
+        protected override void Pitch()
+        {
+            if (!OneThumb) { base.Pitch(); return; }
+            // Off a trail: the one-thumb pitch (SingleStickVesselTransformer). On a trail: the
+            // same stick points the hull along the rail, up one way and down the other; the
+            // facing hysteresis below decides which way the throttle runs.
+            accumulatedRotation = Quaternion.AngleAxis(
+                -InputStatus.EasedLeftJoystickPosition.y * (speed * RotationThrottleScaler + PitchScaler) * TurnScalar * FlightDeltaTime,
+                transform.right) * accumulatedRotation;
+        }
+
+        protected override void Yaw()
+        {
+            if (!OneThumb) { base.Yaw(); return; }
+            if (StickRollsRoundRide) return; // left/right is the roll round the ride (Roll)
+            accumulatedRotation = Quaternion.AngleAxis(
+                InputStatus.EasedLeftJoystickPosition.x * (speed * RotationThrottleScaler + YawScaler) * TurnScalar * FlightDeltaTime,
+                transform.up) * accumulatedRotation;
+        }
+
+        protected override void Roll()
+        {
+            if (!OneThumb) { base.Roll(); return; }
+            // A sphere takes no roll input in open space, nor on a rail flown the same as flying.
+            if (!StickRollsRoundRide || BankIntoTurnSuppressed) return;
+            // While riding the hull's forward IS the rail, so a roll about it orbits the rail.
+            accumulatedRotation = Quaternion.AngleAxis(
+                -InputStatus.EasedLeftJoystickPosition.x * railRollRate * RollScalar * FlightDeltaTime,
+                transform.forward) * accumulatedRotation;
+        }
+
+        /// <summary>
+        /// True when the one-thumb stick's sideways axis orbits the ride instead of yawing: the rework's arc on a rail,
+        /// and the marble on a surface. Same-as-flying rails and the half-pipe keep the stick's yaw.
+        /// </summary>
+        bool StickRollsRoundRide => IsRiding &&
+            ((_rideMode == RideMode.Trail && railControl == RailControl.Arc) ||
+             (_rideMode == RideMode.Surface && !_halfPipeOn));
+
+        /// <summary>The half-pipe owns attitude: it reads the stick itself (turn about the floor, look up and down)
+        /// and <see cref="Slide"/> applies it, so free flight's rotation passes stand down while it rides.</summary>
+        protected override void RotateShip()
+        {
+            if (attached && _halfPipeOn) return;
+            base.RotateShip();
         }
 
         protected override void MoveShip()
@@ -332,8 +527,11 @@ namespace CosmicShore.Gameplay
                 // Free flight owns the bleed-off. Ticked BEFORE base.MoveShip so the frame the
                 // carry expires is the frame the ordinary throttle target takes over.
                 TickCarriedSpeed();
+                TickGuidedFlight();
                 base.MoveShip();
             }
+
+            TickPathLight();
         }
 
         /// <summary>Routes the attach to the follower the prism's topology calls for.</summary>
@@ -346,7 +544,7 @@ namespace CosmicShore.Gameplay
             // Schwarz shells are laid INTO one, so a Trail reference is membership evidence,
             // never shape evidence. The topology read resolves the layer's declared dimension
             // (Trail.Dimension) or, container-less, a spatial census.
-            var dimension = PrismscapeTopology.DimensionOf(prism);
+            var dimension = routeByPlant ? PrismscapeScape.RideDimensionOf(prism) : PrismscapeTopology.DimensionOf(prism);
 
             // 0D is NOT rideable. A lone prism has no extent to travel along, and letting one
             // be attachable is how a mis-stamped ribbon (a ring whose prisms lost their
@@ -360,18 +558,49 @@ namespace CosmicShore.Gameplay
             {
                 if (!trailFollower || !trailFollower.Attach(prism)) return false;
                 _rideMode = RideMode.Trail;
+                guidedFlight.Leave();
                 SeedTrailRide();
                 return true;
             }
 
-            // Singleton / Surface / Volume: ride the boundary. A Surface is ridden ON, a
-            // Volume on its boundary, a Singleton is one box crawled around - locally the
-            // same act, so all three route to the face kernel. (A SINGLETON must never reach
+            // 3D, guided: not an attach at all. The hull keeps flying and the network guides it; the contact only
+            // starts (or keeps) the guidance and pays the prism it touched. Returning false clears the attach flags.
+            if (dimension == PrismscapeDimension.Volume && volumeRide == VolumeRide.GuidedFlight)
+            {
+                bool fresh = !guidedFlight.Active;
+                guidedFlight.Enter(prism);
+                // Paid first: the payoff steals what is not yours, so the speed reads what the prism is NOW, the
+                // same rule a surface reads after rolling onto a prism.
+                ApplyPrismscapePayoff(prism);
+                _volumeOwned = prism.Domain == VesselStatus.Domain;
+                if (fresh)
+                    CSDebug.LogVerbose(CSLogChannel.PrismscapeRide,
+                        "[GunVesselTransformer] Guided flight through a Volume prismscape.");
+                return false;
+            }
+
+            // 2D, the half-pipe (and a 3D volume when volumes ride as surfaces).
+            if (surfaceRide == SurfaceRide.HalfPipe)
+            {
+                Vector3 arrival = VesselStatus.Course * VesselStatus.Speed;
+                halfPipe.Begin(prism, transform.position, transform.rotation, arrival);
+                _halfPipeOn = true;
+                _rideMode = RideMode.Surface;
+                guidedFlight.Leave();
+                CSDebug.LogVerbose(CSLogChannel.PrismscapeRide,
+                    $"[GunVesselTransformer] Half-pipe on a {dimension} prismscape.");
+                return true;
+            }
+
+            // surfaceRide = Marble: a Surface (and, with volumeRide = Marble, a Volume) rides the
+            // shipped face kernel - a Surface ridden ON, a Volume on its boundary, locally the
+            // same act. (Singletons were refused above; a SINGLETON must never reach
             // TrailFollower even when it carries a one-block Trail: Trail.Project on a single
             // block has zero inter-block distance and never terminates.)
             if (!surfaceFollower) return false;
             surfaceFollower.Attach(prism);
             _rideMode = RideMode.Surface;
+            guidedFlight.Leave();
             CSDebug.LogVerbose(CSLogChannel.PrismscapeRide,
                 $"[GunVesselTransformer] Riding a {dimension} prismscape.");
             return true;
@@ -411,6 +640,11 @@ namespace CosmicShore.Gameplay
             _facingSign = (int)trailFollower.Direction * noseVsTravel;
             _grindThrottle = ReadThrottle();
             _railOffset = transform.position - (trailFollower.CenterlinePoint + RideSurfaceOffset());
+            _railRadial = transform.up;
+            _railChirality = 1;
+            _railTriggersHeld = Mathf.Abs(_grindThrottle) > throttleDeadband;
+            _railBlendEnd = Time.time + railRelatchBlend;
+            _hasLastRailAxis = false;
         }
 
         /// <summary>
@@ -433,17 +667,20 @@ namespace CosmicShore.Gameplay
         /// Reads TargetScale (authored), never the live scale, so a block still blooming in -
         /// or one the payoff is GROWING under the rider - cannot drag the ship around.
         /// </summary>
-        Vector3 RideSurfaceOffset()
+        Vector3 RideSurfaceOffset() => RideSurfaceOffsetFor(trailFollower.AttachedPrism, transform.up, RibbonAxis());
+
+        /// <summary><see cref="RideSurfaceOffset"/> for any prism, hull up and ribbon axis: the path light's ghost
+        /// rides the same surface the hull does.</summary>
+        Vector3 RideSurfaceOffsetFor(Prism prism, Vector3 up, Vector3 axis)
         {
-            var prism = trailFollower.AttachedPrism;
             if (!prism) return Vector3.zero;
 
             var t = prism.transform;
-            Vector3 axis = RibbonAxis();                    // the TRAIL's direction, not the prism's
+            // axis: the TRAIL's direction, not the prism's
 
             // The hull's own up, flattened across the trail. Degenerate only when the pilot is
             // aiming straight along the rail, where any perpendicular will do.
-            Vector3 radial = transform.up - axis * Vector3.Dot(transform.up, axis);
+            Vector3 radial = up - axis * Vector3.Dot(up, axis);
             radial = radial.sqrMagnitude > 1e-6f ? radial.normalized : t.up;
 
             Vector3 scale = prism.TargetScale;
@@ -470,11 +707,67 @@ namespace CosmicShore.Gameplay
             // trail - and the answer would change with that choice. The support needs no such
             // choice, and reduces to exactly the box half-extent for a prism square to the
             // ribbon (the Sparrow case is unchanged).
-            float surface = half.x * Mathf.Abs(Vector3.Dot(radial, t.right))
-                          + half.y * Mathf.Abs(Vector3.Dot(radial, t.up))
-                          + half.z * Mathf.Abs(Vector3.Dot(radial, t.forward));
+            //
+            // railCornerRound rounds that box's cross-section toward a pipe (0 = the exact box above), so rolling
+            // round the rail glides over its edges instead of stepping out over each corner.
+            var onAxes = new Vector3(Vector3.Dot(radial, t.right), Vector3.Dot(radial, t.up), Vector3.Dot(radial, t.forward));
+            float surface = PrismscapeRideMath.RoundedBoxSupport(half, onAxes, railCornerRound);
 
             return radial * (surface + rideSurfaceClearance);
+        }
+
+        /// <summary>
+        /// One-thumb rail facing: while a trigger is held, which way is forward along the rail is
+        /// LOCKED, so rolling and pointing never flip the run. On letting go of both triggers it is
+        /// worked out again from where the nose points (the stick's sign says which half of the arc
+        /// it is on), and the camera eases to the new pose over <see cref="railRelatchBlend"/>.
+        /// </summary>
+        void UpdateRailFacing(Vector3 axis, bool triggersHeld)
+        {
+            bool released = _railTriggersHeld && !triggersHeld;
+            _railTriggersHeld = triggersHeld;
+            if (!released) return;
+
+            float y = InputStatus.EasedLeftJoystickPosition.y;
+            if (Mathf.Abs(y) < 0.15f) return; // looking out from the rail: either way is as near
+            int faceSign = Vector3.Dot(transform.forward, axis) < 0f ? -1 : 1;
+            int sign = y < 0f ? -faceSign : faceSign;
+            if (sign == _facingSign) return;
+            _facingSign = sign;
+            _railBlendEnd = Time.time + railRelatchBlend;
+        }
+
+        /// <summary>
+        /// One-thumb rail attitude (URCHIN_REWORK.md section 3, confirmed by Garrett 2026-12-11). The
+        /// hull's up always points away from the rail. Stick left/right turns that "away" round the
+        /// rail (the hull orbits the ribbon; <see cref="RideSurfaceOffset"/> follows the up). Stick
+        /// up/down points the nose along a 180-degree arc: full up along the rail the forward way,
+        /// full down the other, centre straight out to the side - the side of the last roll
+        /// direction (the arc's chirality), chosen only while no trigger is held.
+        /// </summary>
+        void RailAim(Vector3 axis, float dt)
+        {
+            Vector2 stick = InputStatus.EasedLeftJoystickPosition;
+
+            Vector3 r = _railRadial - axis * Vector3.Dot(_railRadial, axis);
+            if (r.sqrMagnitude < 1e-6f) r = transform.up - axis * Vector3.Dot(transform.up, axis);
+            if (r.sqrMagnitude < 1e-6f) r = Vector3.Cross(axis, Mathf.Abs(axis.y) < 0.9f ? Vector3.up : Vector3.right);
+            r.Normalize();
+            if (!BankIntoTurnSuppressed && stick.x != 0f)
+                r = Quaternion.AngleAxis(-stick.x * railRollRate * RollScalar * dt, axis) * r;
+            if (!_railTriggersHeld && Mathf.Abs(stick.x) > 0.3f) _railChirality = stick.x > 0f ? 1 : -1;
+            _railRadial = r;
+
+            Vector3 along = axis * _facingSign;
+            Vector3 side = Vector3.Cross(r, along) * _railChirality;
+            float theta = Mathf.Clamp(stick.y, -1f, 1f) * 90f * Mathf.Deg2Rad;
+            Vector3 forward = along * Mathf.Sin(theta) + side * Mathf.Cos(theta);
+            var target = Quaternion.LookRotation(forward, r);
+
+            float remain = _railBlendEnd - Time.time;
+            accumulatedRotation = remain > 0f
+                ? Quaternion.Slerp(transform.rotation, target, Mathf.Clamp01(dt / remain))
+                : target;
         }
 
         /// <summary>
@@ -523,8 +816,18 @@ namespace CosmicShore.Gameplay
         /// </summary>
         bool IsReattachBlocked(Prism prism)
         {
+            if (_leftScape != null && Time.time < _scapeBlockedUntil && PrismscapeScape.InScape(prism, _leftScape))
+                return true;
             if (_launchedFromTrail == null || Time.time >= _reattachBlockedUntil) return false;
             return prism && prism.Trail == _launchedFromTrail;
+        }
+
+        /// <summary>Refuse <paramref name="scape"/> for <see cref="scapeReattachGrace"/>.</summary>
+        void BlockScape(object scape)
+        {
+            if (scape == null) return;
+            _leftScape = scape;
+            _scapeBlockedUntil = Time.time + Mathf.Max(0f, scapeReattachGrace);
         }
 
         /// <summary>
@@ -589,6 +892,11 @@ namespace CosmicShore.Gameplay
         {
             float natural = base.ComputeThrottleTarget();
 
+            // Guided flight: the more the network carries you, the nearer your speed comes to the terrain's.
+            if (guidedFlight != null && guidedFlight.Active)
+                natural *= PrismscapeRideMath.GuidedSpeedFactor(guidedFlight.TerrainSpeed(_volumeOwned),
+                                                                 DefaultThrottleScaler, guidedFlight.Guidance);
+
             // A reverse command is never floored by a carry. The carry exists so that letting go of
             // a rail hands the pilot their momentum instead of a stale cruise; a pilot who is
             // actively asking to go the other way is not being cheated of momentum, they are
@@ -640,6 +948,12 @@ namespace CosmicShore.Gameplay
 
             if (trailFollower) trailFollower.Detach();
             if (surfaceFollower) surfaceFollower.Detach();
+            if (_halfPipeOn)
+            {
+                BlockScape(halfPipe.Scape);
+                halfPipe.End();
+                _halfPipeOn = false;
+            }
             _rideMode = RideMode.None;
             _grindThrottle = 0f;
 
@@ -673,7 +987,7 @@ namespace CosmicShore.Gameplay
                 // attachment state, and it goes (fake-)null when the ground prism is
                 // destroyed, which is exactly the case this guard exists to catch.
                 case RideMode.Trail:   return trailFollower && trailFollower.IsAttached;
-                case RideMode.Surface: return surfaceFollower && surfaceFollower.AttachedPrism;
+                case RideMode.Surface: return _halfPipeOn || (surfaceFollower && surfaceFollower.AttachedPrism);
                 default:               return false;
             }
         }
@@ -716,16 +1030,27 @@ namespace CosmicShore.Gameplay
                 // way; anywhere inside the buffer the latched direction holds, so a bend
                 // sweeping the axis under a steady nose cannot flap the ride.
                 Vector3 axis = RibbonAxis();
-                float facingDot = Vector3.Dot(transform.forward, axis);
-                if (_facingSign > 0 ? facingDot < -facingFlipThreshold
-                                    : facingDot > facingFlipThreshold)
-                    _facingSign = -_facingSign;
+                bool triggersHeld = OneThumb && Mathf.Abs(ReadThrottle()) > throttleDeadband;
+                bool railArc = OneThumb && railControl == RailControl.Arc;
+                if (railArc)
+                {
+                    UpdateRailFacing(axis, triggersHeld);
+                }
+                else
+                {
+                    float facingDot = Vector3.Dot(transform.forward, axis);
+                    if (_facingSign > 0 ? facingDot < -facingFlipThreshold
+                                        : facingDot > facingFlipThreshold)
+                        _facingSign = -_facingSign;
+                }
 
                 // Direction only re-latches while the smoothed throttle is meaningfully off
                 // zero, which is what makes a reversal SWING THROUGH ZERO: the stick flips,
                 // the grind coasts down, and the direction changes as it passes through the
                 // deadband - not as an instant about-face at whatever speed you were doing.
-                if (moving)
+                // One-thumb: only while a trigger is HELD, so a coast after letting go never
+                // reverses when releasing works out forward again (UpdateRailFacing).
+                if (moving && (!railArc || triggersHeld))
                 {
                     int travelSign = throttle > 0f ? _facingSign : -_facingSign;
                     trailFollower.SetDirection(travelSign > 0
@@ -749,9 +1074,16 @@ namespace CosmicShore.Gameplay
 
                 // Attitude: EXACTLY free flight's. Roll, yaw and pitch all run untouched, so
                 // the pilot aims and rolls while the rail carries them.
-                Roll();
-                Yaw();
-                Pitch();
+                // One-thumb: the stick rolls round the rail and points along the arc instead
+                // (RailAim, URCHIN_REWORK.md section 3).
+                if (railArc) RailAim(axis, dt);
+                else if (OneThumb) RailAssist(axis, dt); // pitch and yaw already ran in RotateShip, as in flight
+                else
+                {
+                    Roll();
+                    Yaw();
+                    Pitch();
+                }
 
                 // Position: on the prism's SURFACE, not buried in its middle. The only thing
                 // between the hull and that surface point is the offset it had at the instant
@@ -759,6 +1091,10 @@ namespace CosmicShore.Gameplay
                 // snapping onto it.
                 _railOffset = Vector3.Lerp(_railOffset, Vector3.zero, 1f - Mathf.Exp(-railSettleRate * dt));
                 transform.position = trailFollower.CenterlinePoint + RideSurfaceOffset() + _railOffset;
+            }
+            else if (_halfPipeOn)
+            {
+                if (!HalfPipeStep(dt, moving ? throttle : 0f)) return;
             }
             else
             {
@@ -793,8 +1129,11 @@ namespace CosmicShore.Gameplay
             // the ride, and detaching slams the whole backlog at once.
             // Through the fleet's one follow rule (no lag for a human pilot, the catch-up cap for a
             // rail that turns the command abruptly; VesselTransformer.NoseFollowFraction).
-            transform.rotation = Quaternion.Slerp(transform.rotation, accumulatedRotation,
-                                                  NoseFollowFraction(accumulatedRotation, dt));
+            // A same-as-flying rail is the exception: RotateShip already turned the hull this frame, and the rail's
+            // own turn added since (RailAssist) is applied by the next one, so the nose follows at flight's rate.
+            if (!(_rideMode == RideMode.Trail && OneThumb && railControl == RailControl.SameAsFlying))
+                transform.rotation = Quaternion.Slerp(transform.rotation, accumulatedRotation,
+                                                      NoseFollowFraction(accumulatedRotation, dt));
 
             // Keep the fleet's smoothed cruise field tracking the ride, so DETACHING hands
             // back a speed that matches what the pilot was doing rather than snapping to a
@@ -806,12 +1145,131 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Same-as-flying rail assists (Urchin Controls Lab round 2, Garrett: "make it a little easier to roll over the
+        /// edge and around a curve"). CURVE CARRY turns the whole commanded attitude with the rail's own turn since last
+        /// frame, so a bend or a helix's twist carries the nose and up with it and the stick only adds to that. CARVE
+        /// rolls you round the rail when you steer across it while moving; the ride position follows the hull's up
+        /// (<see cref="RideSurfaceOffset"/>), so a held turn walks you over the prism's edge onto the next face. ROLL
+        /// ALIGNMENT, between the two, rolls the hull about its own forward so its up stays square to the rail.
+        /// </summary>
+        void RailAssist(Vector3 axis, float dt) =>
+            RailAssistStep(ref accumulatedRotation, ref _lastRailAxis, ref _hasLastRailAxis, ref _railRollSide,
+                           axis, _grindThrottle, dt);
+
+        /// <summary>
+        /// <see cref="RailAssist"/> on any attitude and assist state: the path light's ghost runs the same assists
+        /// on its own copy of them.
+        /// </summary>
+        void RailAssistStep(ref Quaternion attitude, ref Vector3 lastAxis, ref bool hasLastAxis, ref int rollSide,
+                            Vector3 axis, float grindThrottle, float dt)
+        {
+            if (hasLastAxis && railCurveCarry > 0f)
+            {
+                var bend = Quaternion.FromToRotation(lastAxis, axis);
+                attitude = Quaternion.Slerp(Quaternion.identity, bend, railCurveCarry) * attitude;
+            }
+            lastAxis = axis;
+            hasLastAxis = true;
+
+            if (BankIntoTurnSuppressed) return;
+
+            // ROLL ALIGNMENT (Garrett 2026-12-14): a one-thumb sphere has no roll input, so on a rail the rail rolls it -
+            // about the hull's own forward, keeping its up as square to the rail as it can be. The aim never moves. Pitch
+            // the nose off the rail and the hull rolls a quarter turn the way it last went; the ride position follows
+            // the up (RideSurfaceOffset), so holding the pitch walks you on round the rail, and the carve below carries
+            // a nose held across the rail on round it. The ribbon's smoothed axis stands in for the attached prism's
+            // forward: trail prisms are laid with +Z along the trail, and the axis has no step at each block.
+            if (railRollAlignRate > 0f)
+            {
+                Vector3 f = attitude * Vector3.forward;
+                Vector3 u = attitude * Vector3.up;
+                float roll = PrismscapeRideMath.RollToClearRadians(f, u, axis, railRollAlignRate, railRollAlignFullAt,
+                                                                   dt, ref rollSide);
+                if (roll != 0f)
+                    attitude = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, f) * attitude;
+            }
+
+            if (railCarveRate <= 0f) return;
+            Vector3 forward = attitude * Vector3.forward;
+            Vector3 radial = Vector3.ProjectOnPlane(attitude * Vector3.up, axis);
+            if (radial.sqrMagnitude < 1e-6f) return;
+            float phi = PrismscapeRideMath.CarveRollRadians(forward, axis, radial.normalized, grindThrottle,
+                                                            railCarveRate * RollScalar, dt);
+            if (phi != 0f)
+                attitude = Quaternion.AngleAxis(phi * Mathf.Rad2Deg, axis) * attitude;
+        }
+
+        /// <summary>
+        /// One frame of the half-pipe. Writes the hull's position, speed, course and commanded attitude; pays the
+        /// payoff on each prism it rolls onto; on flying off the scape, clears the attach flags so the next
+        /// <see cref="MoveShip"/> ends the ride and hands free flight the speed. False when the ride ended.
+        /// </summary>
+        bool HalfPipeStep(float dt, float throttle)
+        {
+            Vector2 stick = InputStatus != null ? InputStatus.EasedLeftJoystickPosition : Vector2.zero;
+            var ground = halfPipe.Ground ? halfPipe.Ground : VesselStatus.AttachedPrism;
+            bool owned = ground && ground.Domain == VesselStatus.Domain;
+            Vector3 position = transform.position;
+            var outcome = halfPipe.Step(dt, stick, throttle, owned,
+                                        YawScaler * TurnScalar, PitchScaler * TurnScalar,
+                                        ref position, out Quaternion attitude);
+            transform.position = position;
+            accumulatedRotation = attitude;
+
+            Vector3 v = halfPipe.Velocity;
+            VesselStatus.Speed = v.magnitude;
+            if (v.sqrMagnitude > 0.01f) VesselStatus.Course = v.normalized;
+
+            if (outcome == PrismscapeHalfPipe.Outcome.Crossed) ApplyPrismscapePayoff(halfPipe.Ground);
+            if (outcome != PrismscapeHalfPipe.Outcome.FlewOff) return true;
+
+            // Flown off: leave along the way you were travelling, at the speed you had.
+            transform.rotation = attitude;
+            VesselStatus.IsAttached = false;
+            VesselStatus.AttachedPrism = null;
+            return false;
+        }
+
+        /// <summary>
+        /// One frame of guided flight, BEFORE free flight moves the hull: the network's turn goes onto the commanded
+        /// attitude and its lane nudge onto the position. Ends on its own when no prism of the volume is in reach.
+        /// </summary>
+        void TickGuidedFlight()
+        {
+            if (!guidedFlight.Active) return;
+            object scape = guidedFlight.Scape;
+            Vector3 course = transform.forward * (speed < 0f ? -1f : 1f);
+            Vector2 st = InputStatus != null ? InputStatus.EasedLeftJoystickPosition : Vector2.zero;
+            float stick = Mathf.Max(Mathf.Abs(st.x), Mathf.Abs(st.y));
+            float ratio = Mathf.Abs(speed) / Mathf.Max(1f, DefaultThrottleScaler);
+            if (!guidedFlight.Step(Time.deltaTime, transform.position, course, speed, ratio, stick,
+                                   out Quaternion turn, out Vector3 nudge))
+            {
+                BlockScape(scape);
+                return;
+            }
+            accumulatedRotation = turn * accumulatedRotation;
+            transform.position += nudge;
+
+            // The same roll as a rail's (RailAssist): about the hull's own forward, up square to the line the
+            // network is guiding along, as strong as the guidance.
+            if (BankIntoTurnSuppressed) return;
+            Vector3 f = accumulatedRotation * Vector3.forward;
+            float roll = guidedFlight.RollToClear(f, accumulatedRotation * Vector3.up, Time.deltaTime);
+            if (roll != 0f)
+                accumulatedRotation = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, f) * accumulatedRotation;
+        }
+
+        /// <summary>
         /// Signed throttle in [-1, 1], zero at the stick's rest. XDiff is the dual-stick
         /// speed axis and lives in [0, 1] with rest at <see cref="throttleRestPosition"/>.
         /// </summary>
         float ReadThrottle()
         {
             if (InputStatus == null) return 0f;
+
+            if (OneThumb)
+                return Mathf.Clamp(InputStatus.RightTriggerAnalog - InputStatus.LeftTriggerAnalog, -1f, 1f);
 
             float span = Mathf.Max(0.01f, Mathf.Max(throttleRestPosition, 1f - throttleRestPosition));
             return Mathf.Clamp((InputStatus.XDiff - throttleRestPosition) / span, -1f, 1f);
@@ -836,7 +1294,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The ride's payoff, per prism visited, identical in every dimension: restore it if
-        /// destroyed, GROW it if it is yours (Mass-scaled; shielded at Mass 5), STEAL it if it
+        /// destroyed, GROW it if it is yours (Mass-scaled; in profile when growProfile), STEAL it if it
         /// is not. Called by <see cref="TrailFollower"/> on block crossings (via
         /// <see cref="FinalBlockSlideEffects"/>) and by <see cref="BlockscapeFollower"/> on
         /// prism hops.
@@ -852,21 +1310,72 @@ namespace CosmicShore.Gameplay
             if (prism.Domain == VesselStatus.Domain)
             {
                 // EvaluateLive, not .Value: element scaling is read at USE time so a MASS
-                // level that moved mid-ride is reflected on the very next prism.
-                prism.Grow(growthAmount.EvaluateLive(VesselStatus));
-
-                // MASS level-5 "Reinforced Wake": prisms you grow while riding come up
-                // SHIELDED. Gated on IsUpgradeActive (the replicated unlock bit), never a raw
-                // local level read - this changes the prismscape, and a local read desyncs it.
-                var abilities = VesselStatus.ElementalAbilityHandler;
-                if (abilities != null && abilities.IsUpgradeActive(Element.Mass))
-                    prism.ActivateShield();
+                // level that moved mid-ride is reflected on the very next prism. Profile growth
+                // takes the prism's local X and Y (across the rail) and leaves Z (along it).
+                float g = growthAmount.EvaluateLive(VesselStatus);
+                if (growProfile) prism.GrowAlong(new Vector3(g, g, 0f));
+                else prism.Grow(g);
             }
             else
             {
-                prism.Steal(VesselStatus.PlayerName, VesselStatus.Domain);
+                // In a Frenzy cell the steal destroys the prism instead (FrenzyVesselRules).
+                FrenzyVesselRules.StealOrDestroy(prism, VesselStatus.PlayerName, VesselStatus.Domain,
+                                                 VesselStatus.Course * VesselStatus.Speed);
             }
         }
+
+        /// <summary>
+        /// MASS level-5 "Mend": the next GAP on the trail being ridden - the first contiguous run
+        /// of destroyed prisms ahead in the direction of travel, within
+        /// <paramref name="lookAhead"/> world units of the hull. Fills <paramref name="into"/>
+        /// (cleared first) and returns true when there is one. Live prisms before the gap are
+        /// skipped; the run ends at the first live prism after it.
+        /// </summary>
+        public bool FindGapAhead(float lookAhead, List<Prism> into)
+        {
+            into.Clear();
+            if (!IsRiding || _rideMode != RideMode.Trail || !trailFollower) return false;
+            var trail = trailFollower.AttachedTrail;
+            if (trail == null) return false;
+
+            var list = trail.TrailList;
+            int step = (int)trailFollower.Direction;
+            if (step == 0) step = 1;
+            float maxSqr = lookAhead * lookAhead;
+            Vector3 from = transform.position;
+
+            for (int i = trailFollower.AttachedIndex + step; i >= 0 && i < list.Count; i += step)
+            {
+                var prism = list[i];
+                if (!prism) break;
+                if ((prism.transform.position - from).sqrMagnitude > maxSqr) break;
+                if (prism.destroyed) into.Add(prism);
+                else if (into.Count > 0) break;
+            }
+            return into.Count > 0;
+        }
+
+        /// <summary>
+        /// Restore every prism of the gap ahead (<see cref="FindGapAhead"/>). Restoring is the
+        /// ride's own payoff (the books treat it like riding over them), done in one press.
+        /// Returns how many prisms came back.
+        /// </summary>
+        public int MendGapAhead(float lookAhead)
+        {
+            if (!FindGapAhead(lookAhead, _gapScratch)) return 0;
+            int mended = 0;
+            foreach (var prism in _gapScratch)
+            {
+                if (!prism || !prism.destroyed) continue;
+                prism.SetGhostPreview(false);
+                prism.Restore();
+                mended++;
+            }
+            _gapScratch.Clear();
+            return mended;
+        }
+
+        readonly List<Prism> _gapScratch = new();
 
         /// <summary>Kept as <see cref="TrailFollower"/>'s callback surface.</summary>
         public void FinalBlockSlideEffects()

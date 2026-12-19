@@ -63,6 +63,45 @@ namespace CosmicShore.Gameplay
         /// hop.</summary>
         public float WanderDegrees;
 
+        /// <summary>
+        /// Hops drawn for each gap; the one whose cluster lands FARTHEST from every cluster already laid is taken
+        /// (Garrett, 2026-12-09: "send players across the cell to different clumps of rings"). A long hop on the
+        /// centre sphere is a near-crossing of the cell, and two crossings in a row come back toward where the
+        /// chain started, so the pick is what keeps each new cluster somewhere the race has not been. A fixed
+        /// number of draws per gap, so a seed still reproduces the same course on every runtime. 1 = the old walk.
+        /// </summary>
+        public int CrossCandidates;
+
+        /// <summary>
+        /// How many gaps, from the first, carry a Drop Tower (<see cref="WaystationTower"/>). 0 since 2026-12-09: every
+        /// gap is a crossing of the cell flown with ONE long Drop, which is the Tiger Moth's fun (Garrett: "thresher
+        /// and tiger moth have abilities that are fun for covering large distances at once"). The towers are kept
+        /// whole and come back with this number; the last gap never carries one.
+        /// </summary>
+        public int TowerGaps;
+
+        /// <summary>A <see cref="TowerGaps"/> that puts a tower in every gap but the last.</summary>
+        public const int EveryGap = int.MaxValue;
+
+        /// <summary>
+        /// This rung as the Lantern Towers course of 2026-11-11 to 2026-12-09, exactly: the hops the towers were fitted
+        /// and measured on (700..1150 u, one draw a gap, an 80 degree wander) and a tower in every gap but the last. A
+        /// tower is laid to its gap, and a crossing of the whole cell is a longer tower than any the Lantern Towers were
+        /// proven on, so bringing the towers back brings back the gaps they were cut for. The towers' own tests, models
+        /// and harnesses build this.
+        /// </summary>
+        public WaystationCourseSettings WithDropTowers(int intensity)
+        {
+            int i = Mathf.Clamp(intensity, 1, 4) - 1;
+            var s = this;
+            s.MinHop = new[] { 700f, 760f, 820f, 880f }[i];
+            s.MaxHop = new[] { 950f, 1000f, 1080f, 1150f }[i];
+            s.WanderDegrees = 80f;
+            s.CrossCandidates = 1;
+            s.TowerGaps = EveryGap;
+            return s;
+        }
+
         /// <summary>Shell the course is laid inside, from the controller.</summary>
         public float InnerRadius, OuterRadius;
 
@@ -117,13 +156,18 @@ namespace CosmicShore.Gameplay
                 CoilRadius = new[] { 160f, 150f, 135f, 120f }[i],
                 CoilStepDegrees = new[] { 70f, 75f, 80f, 85f }[i],
                 CoilPitch = new[] { 70f, 70f, 60f, 55f }[i],
-                MinHop = new[] { 700f, 760f, 820f, 880f }[i],
-                MaxHop = new[] { 950f, 1000f, 1080f, 1150f }[i],
+                // Across the cell (2026-12-09): the centre sphere is 713 u, so its widest chord is 1426 u and these
+                // are 107 to 158 degrees of it - the next cluster is on the far side, one long Drop away. Was
+                // 700..1150, which the Drop Towers then filled with short hops.
+                MinHop = new[] { 1150f, 1180f, 1220f, 1250f }[i],
+                MaxHop = new[] { 1300f, 1340f, 1380f, 1400f }[i],
                 ExitTwistDegrees = new[] { 10f, 20f, 30f, 40f }[i],
 
                 ExitLead = 120f,
                 ExitApproachDegrees = 45f,
-                WanderDegrees = 80f,
+                WanderDegrees = 120f,
+                CrossCandidates = 10,
+                TowerGaps = 0,
                 CentreSphereOuterFraction = 0.66f,
                 FirstClusterDirection = Vector3.up,
             };
@@ -211,6 +255,9 @@ namespace CosmicShore.Gameplay
             // the axis its coil is threaded along.
             Vector3 coilAxis = -pole;
 
+            var laidCentres = new List<Vector3>(clusters);
+            int candidates = Mathf.Max(1, s.CrossCandidates);
+
             for (int c = 0; c < clusters; c++)
             {
                 bool hasNext = c + 1 < clusters;
@@ -219,20 +266,35 @@ namespace CosmicShore.Gameplay
                 if (hasNext)
                 {
                     Vector3 radial = RaceCourseGeometry.SafeNormalize(centre, pole);
-                    tangent = RaceCourseGeometry.Deflect(ref rng, tangent, s.WanderDegrees);
-                    // Re-project: a deflection tilts out of the tangent plane, and a hop that is
-                    // not a rotation IN that plane is a hop that leaves the sphere.
-                    tangent = RaceCourseGeometry.SafeNormalize(
-                        tangent - radial * Vector3.Dot(tangent, radial),
-                        RaceCourseGeometry.Perpendicular(radial));
+                    Vector3 heading = tangent;
+                    float bestScore = float.NegativeInfinity;
+                    next = centre;
+                    for (int j = 0; j < candidates; j++)
+                    {
+                        Vector3 t = RaceCourseGeometry.Deflect(ref rng, heading, s.WanderDegrees);
+                        // Re-project: a deflection tilts out of the tangent plane, and a hop that is
+                        // not a rotation IN that plane is a hop that leaves the sphere.
+                        t = RaceCourseGeometry.SafeNormalize(t - radial * Vector3.Dot(t, radial),
+                                                             RaceCourseGeometry.Perpendicular(radial));
 
-                    float hop = rng.Range(s.MinHop, s.MaxHop);
-                    float sweep = 2f * Mathf.Asin(Mathf.Min(1f, hop / (2f * centreRadius)));
-                    Vector3 axis = RaceCourseGeometry.SafeNormalize(Vector3.Cross(radial, tangent),
-                                                                   RaceCourseGeometry.Perpendicular(radial));
-                    next = RaceCourseGeometry.RotateAbout(centre, axis, sweep);
-                    tangent = RaceCourseGeometry.SafeNormalize(
-                        RaceCourseGeometry.RotateAbout(tangent, axis, sweep), tangent);
+                        float hop = rng.Range(s.MinHop, s.MaxHop);
+                        float sweep = 2f * Mathf.Asin(Mathf.Min(1f, hop / (2f * centreRadius)));
+                        Vector3 axis = RaceCourseGeometry.SafeNormalize(Vector3.Cross(radial, t),
+                                                                       RaceCourseGeometry.Perpendicular(radial));
+                        Vector3 candidate = RaceCourseGeometry.RotateAbout(centre, axis, sweep);
+
+                        // Farthest from every cluster already laid (not the one being left: the hop's length
+                        // already sets that); the first draw wins a tie, so one candidate is the old walk.
+                        float score = float.PositiveInfinity;
+                        for (int k = 0; k < laidCentres.Count; k++)
+                            score = Mathf.Min(score, (candidate - laidCentres[k]).magnitude);
+                        if (score > bestScore)
+                        {
+                            bestScore = score;
+                            next = candidate;
+                            tangent = RaceCourseGeometry.SafeNormalize(RaceCourseGeometry.RotateAbout(t, axis, sweep), t);
+                        }
+                    }
                 }
                 else
                 {
@@ -242,6 +304,8 @@ namespace CosmicShore.Gameplay
                 }
 
                 LayCluster(ref rng, gates, centre, next, hasNext, coilAxis, coilRings, coilStep, s);
+
+                laidCentres.Add(centre);
 
                 if (hasNext)
                 {

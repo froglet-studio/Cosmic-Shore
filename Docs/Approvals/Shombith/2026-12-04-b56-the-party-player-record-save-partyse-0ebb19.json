@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-04-b56-the-party-player-record-save-partyse-0ebb19",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-04T00:45:09+00:00",
+  "area": "UGS request layer: party player-record and presence saves",
+  "summary": "B56: the party player-record save (PartySessionService.UpdateLocalPlayerPropertiesAsync) now skips repeats, merges saves made while one runs and waits 15 s after a refused save (IdentitySaveCoalescer); HandleProfileChanged republishes presence identity only when it differs. Every crystal used to send two UGS saves; one machine sent 300-450 refused saves a burst.",
+  "branch": "claude/party-save-flood",
+  "commit": "8411a2ee6"
+}

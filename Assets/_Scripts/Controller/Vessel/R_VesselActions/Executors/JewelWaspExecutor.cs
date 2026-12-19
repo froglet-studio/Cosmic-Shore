@@ -29,7 +29,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     [DefaultExecutionOrder(-50)]   // the hull is placed on its host in LateUpdate before the chase camera reads it
     [DisallowMultipleComponent]
-    public sealed class JewelWaspExecutor : ShipActionExecutorBase, IFaunaPossession, IFaunaLeashFrame
+    public sealed partial class JewelWaspExecutor : ShipActionExecutorBase, IFaunaPossession, IFaunaLeashFrame
     {
         [Header("Wiring (serialized on the prefab so a missing wire shows in the inspector)")]
         [Tooltip("Every number (Assets/_SO_Assets/VesselActions/JewelWasp/JewelWaspConfig.asset).")]
@@ -104,6 +104,7 @@ namespace CosmicShore.Gameplay
         float _flashAt = -10f, _lastAttack01;
         bool _lastBursting, _glowing;
         WaspMode _lastDressedMode;
+        Fauna _shownHost;   // a mirror's own copy of the creature its wasp rides, which it animates (ShowHostTriggers)
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // a client's own ride, recorded on its own machine (the server records only its own pilot's)
@@ -155,10 +156,12 @@ namespace CosmicShore.Gameplay
             _stingReadyAt = _burstUntil = _burstReadyAt = _attackReadyAt = _suctionAt = 0f;
             _strikeFrom = _strikeUntil = -1f;
             _graceUntil = 0f;
+            ResetHop();
             _aiLookAt = Time.time + (config ? config.AILookSeconds : 1.5f);
             RestoreDress();
             _tailsFound = false;   // a re-init may bring a new tail: found again, its own width the rest
             _lastDressedMode = WaspMode.Free;
+            _shownHost = null;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _mirrorHost = null;
             _mirrorRide = false;
@@ -171,6 +174,7 @@ namespace CosmicShore.Gameplay
 
         void OnDisable()
         {
+            ResetHop();
             LetGo(launch: false);
             ReleaseCamera();
             RestoreDress();
@@ -232,13 +236,15 @@ namespace CosmicShore.Gameplay
             {
                 case JewelWaspControl.Right:
                     _rightHeld = down;
-                    if (_mode == WaspMode.InFauna) { if (down) HostRight(); }
+                    if (Hopping) { if (!down) QueueChainIfLate(); }   // mid-hop: only the chain's early grace
+                    else if (_mode == WaspMode.InFauna) { if (down) HostRight(); }
                     else if (down) BeginAim(fauna: true);
                     else ReleaseAim(fauna: true);
                     break;
                 case JewelWaspControl.Left:
                     _leftHeld = down;
-                    if (_mode == WaspMode.InFauna) { if (down) Burst(); }
+                    if (Hopping) { }
+                    else if (_mode == WaspMode.InFauna) { if (down) Burst(); }
                     else if (down) BeginAim(fauna: false);
                     else ReleaseAim(fauna: false);
                     break;
@@ -270,7 +276,8 @@ namespace CosmicShore.Gameplay
                     if (IsAI) StepAIFree();
                     break;
                 case WaspMode.Stinging:
-                    StepSting(dt);
+                    if (Hopping) StepHop(dt);
+                    else StepSting(dt);
                     break;
                 case WaspMode.InFauna:
                     StepHost(dt);
@@ -282,6 +289,7 @@ namespace CosmicShore.Gameplay
             if (_mode != WaspMode.InFauna && (_rightHeld || _leftHeld)) UpdateAim(_aimFauna);
             else if (_mode == WaspMode.InFauna) SetAim(null, true);
             TickChoice();
+            TickHopCue();
             EaseModel(dt);
         }
 
@@ -311,6 +319,12 @@ namespace CosmicShore.Gameplay
 
         void ReleaseAim(bool fauna)
         {
+            // In a gate race RT hops the next ring when it is in reach (section 1a), ahead of any creature.
+            if (fauna && TryHopOnRelease())
+            {
+                if (_aimFauna) SetAim(null, true);
+                return;
+            }
             if (_aimFauna != fauna) return;   // the other trigger's aim stands
             var target = _aim;
             SetAim(null, fauna);
@@ -320,6 +334,11 @@ namespace CosmicShore.Gameplay
 
         void UpdateAim(bool fauna)
         {
+            if (fauna && _mode == WaspMode.Free && HopReadyRing(out _))
+            {
+                SetAim(null, true);   // the ring is what RT takes: it breathes (TickHopCue), no creature lights
+                return;
+            }
             AimRay(out var origin, out var forward);
             Component best = fauna ? (Component)FindFaunaAhead(origin, forward, config.AimConeDegrees, out _)
                                    : FindFloraAhead(origin, forward, config.AimConeDegrees);
@@ -498,6 +517,7 @@ namespace CosmicShore.Gameplay
 
         void AbortSting()
         {
+            _hopRing = null;
             _stingTarget = null;
             _mode = WaspMode.Free;
             LetGo(launch: true);
@@ -652,7 +672,12 @@ namespace CosmicShore.Gameplay
             if (Time.time < _burstReadyAt && !TimeUpgraded) return;
             _burstUntil = Time.time + config.BurstSeconds;
             _burstReadyAt = Time.time + config.BurstSeconds + config.BurstCooldown;
-            if (_host) PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+            if (_host)
+            {
+                PlayCue(config.BurstEvent, _host.PossessionNestPoint);
+                // the host streamlines for the burst (FaunaAttackDriver.PlayBoost): presentation, the speed is SpeedScale's
+                _host.PlayPossessionBoost(config.BurstSeconds);
+            }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             _record.Burst();
 #endif
@@ -1012,7 +1037,7 @@ namespace CosmicShore.Gameplay
             FaunaConfigurationSO cfg = null;
             for (int i = 0; i < pool.Count && !cfg; i++)
                 if (pool[i] && pool[i].FaunaPrefab && pick-- == 0) cfg = pool[i];
-            if (!cfg || (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority)) return false;
+            if (!cfg || FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority, cell.IsSatellite, FaunaPopulationSync.Streams(cell))) return false;
             if (cell.HasFaunaPen) at = cell.ClampToFaunaContainment(at, at);
             var creature = CellLifeSpawnerBase.SpawnFaunaWithDomain(cell, cfg.FaunaPrefab, at, cell.ControllingDomain, at, cfg);
             if (!creature) return false;
@@ -1037,6 +1062,12 @@ namespace CosmicShore.Gameplay
 
         void StepAIFree()
         {
+            // Racing (a gate race's next ring is this hull's): the rings, never a creature (section 1a).
+            if (TryNextRing(out var ring))
+            {
+                StepAIHop(ring);
+                return;
+            }
             if (Time.time < _aiLookAt) return;
             _aiLookAt = Time.time + config.AILookSeconds;
             var hull = _status.Transform;
@@ -1190,6 +1221,7 @@ namespace CosmicShore.Gameplay
             bool riding = _mode == WaspMode.InFauna || _mode == WaspMode.InFlora;
             bool wasRiding = _lastDressedMode == WaspMode.InFauna || _lastDressedMode == WaspMode.InFlora;
             if (riding && !wasRiding && Mirrors) Flash();
+            if (Mirrors) ShowHostTriggers(attack01 > _lastAttack01 + 0.5f, bursting && !_lastBursting);
             _lastAttack01 = attack01;
             _lastBursting = bursting;
             _lastDressedMode = _mode;
@@ -1401,6 +1433,30 @@ namespace CosmicShore.Gameplay
                           new Vector4(AttackCooldown01, BurstCooldown01, StingCooldown01, CameraBack()));
         }
 
+        /// <summary>
+        /// A mirror's copy of the host plays the attack and the boost the server's copy played (Garrett, 2026-12-13: every
+        /// player sees a possessed creature strike and streamline). Nothing new is sent: the host is the creature whose nest
+        /// the hull sits at (<see cref="JewelWaspNetworkRelay.NestPosition"/>), the attack is the recharge jumping full, the
+        /// boost is the burst bit's rising edge - the same reads that flash the wasp. Presentation only.
+        /// </summary>
+        void ShowHostTriggers(bool attacked, bool burst)
+        {
+            if (_mode != WaspMode.InFauna) { _shownHost = null; return; }
+            if (!_shownHost) _shownHost = NearestHost(Relay.NestPosition);
+            var host = _shownHost;
+            if (!host || !config) return;
+            if (attacked)
+            {
+                var nest = host.PossessionNestPoint;
+                var forward = Relay.NestRotation * Vector3.forward;
+                float reach = config.AttackReach + host.PossessionBodyRadius;
+                var victim = NearestRival(nest, forward, reach * config.AttackAimReaches, host.PossessionAimConeDegrees);
+                host.PlayPossessionAttack(victim != null ? victim.Transform.position : nest + forward * reach,
+                                          config.AttackSeconds);
+            }
+            if (burst) host.PlayPossessionBoost(config.BurstSeconds);
+        }
+
         /// <summary>A peer that is not the server follows its decision: the model dressed for the mode, the nested hull
         /// held still, laying nothing and solid to nothing, and on the owner the aim its held trigger would sting.</summary>
         void StepMirror(float dt)
@@ -1421,6 +1477,7 @@ namespace CosmicShore.Gameplay
                 UpdateAim(_aimFauna);
             else SetAim(null, true);
             TickChoice();
+            TickHopCue();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             RecordMirrorRide();
 #endif
@@ -1467,6 +1524,8 @@ namespace CosmicShore.Gameplay
                          NearestRival(_mirrorHost.PossessionNestPoint, frame * Vector3.forward, 2000f, 180f));
         }
 
+#endif
+
         /// <summary>The possession host whose nest is nearest <paramref name="at"/> (a mirror's own copy of the creature).</summary>
         static Fauna NearestHost(Vector3 at)
         {
@@ -1484,7 +1543,6 @@ namespace CosmicShore.Gameplay
             }
             return best;
         }
-#endif
 
         void HoldTriggerShown(JewelWaspControl control, bool down)
         {

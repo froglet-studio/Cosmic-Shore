@@ -156,15 +156,75 @@ namespace CosmicShore.Tests
             _clock += 1;
             LobbyReadPacer.EndSdkSessionCall(join);
             Assert.IsTrue(LobbyReadPacer.IsSdkSessionCallInFlight, "the create is still out");
-            Assert.AreEqual(LobbyReadPacer.MIN_SPACING_SECONDS, LobbyReadPacer.SecondsUntilNextRead(), 1e-9,
-                "the join's end counts as a read: the SDK just made one");
+            Assert.AreEqual(LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS,
+                LobbyReadPacer.SecondsUntilNextRead(), 1e-9,
+                "the join's end counts as a read, and so does the SDK's own read 2 s after it (B54)");
 
             _clock += 2;
             LobbyReadPacer.EndSdkSessionCall(create);
             Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight);
             Assert.IsFalse(LobbyReadPacer.TryTakeTurn(), "our read right behind the SDK's waits (it was the 429)");
+            _clock += LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS;
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+        }
+
+        // B54 (2026-12-03, B31 family): two reads of the SDK's the 2026-12-01 fix did not see. The host's one
+        // 429 in belac+yskha-20261201_224501 came 10 s after the guest left, while the guest re-hosted and its
+        // presence writes reached the host as pushes.
+
+        /// <summary>SessionManager.RegisterSession reads the session again 2 s after a create or join returns:
+        /// no read of ours may share its second.</summary>
+        [Test]
+        public void ReadPacer_NoReadOfOursSharesTheSdksRefreshTwoSecondsAfterAJoin()
+        {
+            double join = LobbyReadPacer.BeginSdkSessionCall();
+            _clock += 3;
+            LobbyReadPacer.EndSdkSessionCall(join);
+            double sdkRefreshAt = _clock + LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS;
+
+            for (double t = 0; t <= 4; t += 0.05)
+            {
+                _clock = sdkRefreshAt - LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + t;
+                if (!LobbyReadPacer.TryTakeTurn()) continue;
+                Assert.GreaterOrEqual(System.Math.Abs(_clock - sdkRefreshAt), 1.0 - 1e-9,
+                    $"a read of ours {t:0.00} s after the join, in the same second as the SDK's own refresh");
+                return;
+            }
+            Assert.Fail("no read of ours went out within 4 s of the join");
+        }
+
+        /// <summary>A pushed change that skips a version makes the SDK read the lobby before it raises Changed.
+        /// Changed claims the read slot, from whatever thread raised it, once the main thread asks.</summary>
+        [Test]
+        public void ReadPacer_ASessionChangeClaimsTheReadSlot_FromAnyThread()
+        {
+            Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+            _clock += 5;
+            var raised = new System.Threading.Thread(LobbyReadPacer.NoteSdkSessionChanged);
+            raised.Start();
+            raised.Join();
+            Assert.IsFalse(LobbyReadPacer.TryTakeTurn(), "the SDK may have just read: ours waits a second");
+            StringAssert.Contains("0.0s ago", LobbyReadPacer.DescribeLastSdkActivity());
             _clock += LobbyReadPacer.MIN_SPACING_SECONDS;
             Assert.IsTrue(LobbyReadPacer.TryTakeTurn());
+
+            LobbyReadPacer.NoteSdkSessionChanged();
+            LobbyReadPacer.Reset();
+            Assert.AreEqual(0, LobbyReadPacer.SecondsUntilNextRead(), "a change the last Play saw is not this Play's");
+            StringAssert.Contains("no SDK lobby activity", LobbyReadPacer.DescribeLastSdkActivity());
+        }
+
+        /// <summary>Both sessions we read (the presence lobby, the party session) feed Changed to the pacer.</summary>
+        [TestCase("Assets/_Scripts/Controller/Party/Services/PresencePushChannel.cs")]
+        [TestCase("Assets/_Scripts/Controller/Party/Services/PartySessionService.cs")]
+        public void EverySessionWeRead_TellsThePacerWhenItChanges(string path)
+        {
+            Assert.IsTrue(System.IO.File.Exists(path), $"{path} moved; update this test.");
+            string source = System.IO.File.ReadAllText(path);
+            StringAssert.Contains(".Changed                 += LobbyReadPacer.NoteSdkSessionChanged", source,
+                $"{path} no longer tells the read pacer about its session's changes (B54).");
+            StringAssert.Contains(".Changed                 -= LobbyReadPacer.NoteSdkSessionChanged", source,
+                $"{path} subscribes the pacer but never lets go.");
         }
 
         [Test]
@@ -193,7 +253,8 @@ namespace CosmicShore.Tests
             answer.TrySetResult(7);
             Assert.AreEqual(7, call.GetAwaiter().GetResult());
             Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight);
-            Assert.AreEqual(LobbyReadPacer.MIN_SPACING_SECONDS, LobbyReadPacer.SecondsUntilNextRead(), 1e-9);
+            Assert.AreEqual(LobbyReadPacer.SDK_REFRESH_AFTER_CALL_SECONDS + LobbyReadPacer.MIN_SPACING_SECONDS,
+                LobbyReadPacer.SecondsUntilNextRead(), 1e-9, "a session it returned is read again by the SDK 2 s on (B54)");
 
             _clock += 5;
             var refused = new Cysharp.Threading.Tasks.UniTaskCompletionSource<int>();
@@ -202,7 +263,8 @@ namespace CosmicShore.Tests
             refused.TrySetException(new System.InvalidOperationException("the SDK refused"));
             Assert.Throws<System.InvalidOperationException>(() => failing.GetAwaiter().GetResult());
             Assert.IsFalse(LobbyReadPacer.IsSdkSessionCallInFlight, "a failed call ends too");
-            Assert.AreEqual(LobbyReadPacer.MIN_SPACING_SECONDS, LobbyReadPacer.SecondsUntilNextRead(), 1e-9);
+            Assert.AreEqual(LobbyReadPacer.MIN_SPACING_SECONDS, LobbyReadPacer.SecondsUntilNextRead(), 1e-9,
+                "a refused call registers no session, so the SDK has no refresh to make after it");
         }
 
         // The gate for the rule above: a session create or join that is not marked is invisible to the pacer,

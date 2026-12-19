@@ -86,6 +86,22 @@ namespace CosmicShore.Gameplay
         CellConfigDataSO cellConfigData => runtime ? runtime.Config : null;
         public CellConfigDataSO Config => cellConfigData;
 
+        /// <summary>
+        /// The intensity this cell was BUILT for: the place of the config it holds in an IntensityWise list (1-based),
+        /// or 0 when the cell cannot say (no config yet, another choice rule, or a list that names the config twice).
+        /// Read by the arcade fidelity run, which compares it with the intensity the launch panel showed.
+        /// </summary>
+        public int BuiltIntensity
+        {
+            get
+            {
+                var held = cellConfigData;
+                if (!held || CellConfigs == null || cellTypeChoiceOptions != CellTypeChoiceOptions.IntensityWise) return 0;
+                int first = CellConfigs.IndexOf(held);
+                return first >= 0 && CellConfigs.LastIndexOf(held) == first ? first + 1 : 0;
+            }
+        }
+
         // ── The fauna roster (authored species + the element ladder's I4 rung) ──
 
         readonly List<FaunaConfigurationSO> _ladderFauna = new();
@@ -94,7 +110,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The fauna species this cell spawns and the fauna sync indexes: its spawn profile's
-        /// <c>SupportedFaunas</c>, except at I4+ of an arcade match (the standard element ladder, Garrett 2026-11-16),
+        /// <c>SupportedFaunas</c> (in a Charge arcade game, the Charge standard's wildlife instead:
+        /// <see cref="ChargeWildlifeRoster"/>), except at I4+ of an arcade match (the standard element ladder, Garrett 2026-11-16),
         /// where every species is a clone pinned to the game's element - the profile's own species when it authors
         /// any, else <see cref="ElementLadderFaunaSO"/>'s. Every reader that used to walk <c>SpawnProfile.SupportedFaunas</c> for SPAWNING or SYNC
         /// walks this, so both spawners, reproduction and the sync agree. Built once per config and identical on every
@@ -117,7 +134,9 @@ namespace CosmicShore.Gameplay
             _faunaRoster.Clear();
             DestroyLadderFauna();
 
-            var authored = config && config.SpawnProfile ? config.SpawnProfile.SupportedFaunas : null;
+            IReadOnlyList<FaunaConfigurationSO> authored =
+                config && config.SpawnProfile ? config.SpawnProfile.SupportedFaunas : null;
+            authored = ChargeWildlifeRoster(authored);
             Element element = default;
             bool ladder = config && LadderFaunaApplies(out element);
             if (!ladder)
@@ -149,6 +168,24 @@ namespace CosmicShore.Gameplay
                 _ladderFauna.Add(pinned);
                 _faunaRoster.Add(pinned);
             }
+        }
+
+        /// <summary>
+        /// The Charge standard's wildlife (Garrett, 2026-12-09; <see cref="ChargeWildlifeSO"/>), and the Mass-Space
+        /// standard's (<see cref="MassSpaceWildlifeSO"/>): in an arcade game either lists, the arena's species give way to the standard mix (or are followed by it, in a game whose
+        /// arena creatures are a mechanic). Same gate as the ladder's (an arcade match with a mode controller, not an
+        /// arena card) and the same synced input (the game mode), so every peer builds one roster.
+        /// </summary>
+        IReadOnlyList<FaunaConfigurationSO> ChargeWildlifeRoster(IReadOnlyList<FaunaConfigurationSO> arena)
+        {
+            if (gameData == null || gameData.IsArenaMatch) return arena;
+            var mode = gameData.GameMode;
+            // The Mass-Space standard (MassSpaceWildlifeSO, Garrett 2026-12-09) works the same way; a game is in one.
+            WildlifeStandardSO wildlife = ChargeWildlifeSO.Load();
+            if (!wildlife || !wildlife.AppliesTo(mode)) wildlife = MassSpaceWildlifeSO.Load();
+            if (!wildlife || !wildlife.AppliesTo(mode)) return arena;
+            if (!FindAnyObjectByType<MultiplayerMiniGameControllerBase>()) return arena;
+            return wildlife.RosterFor(mode, arena);
         }
 
         /// <summary>The I4 rung's gate: an arcade match (a mode controller in the scene), not an arena card, at I4 or
@@ -256,6 +293,14 @@ namespace CosmicShore.Gameplay
                 if (latched) return latched;
 
                 if (CellConfigs == null || CellConfigs.Count == 0) return null;
+
+                // A guest of a host-decided cell (the networked lava lamp) will be the HOST's config: the
+                // pinned one if it has arrived, and no answer while it has not (Cell.ConfigReplication.cs).
+                // This also keeps CoverBootWorld from covering a boot world this guest may never build.
+                if (ConfigIndexOf(_hostConfigPin) >= 0) return _hostConfigPin;
+                if (ComputeWaitsForHostConfig(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig,
+                        hasPin: false, _hostConfigWaitExpired))
+                    return null;
                 if (!IntensityChoiceReady) return null;
 
                 switch (cellTypeChoiceOptions)
@@ -1577,10 +1622,12 @@ namespace CosmicShore.Gameplay
             var thresholds = ResolveThresholds();
             // Volume is the spine: the ladder climbs on live volume; prism count is
             // only the Frenzy perf backstop inside Compute.
-            // A mode's rule set may move the Frenzy rung onto the largest single domain's volume (Cell.RuleSet.cs);
-            // Restless and the count backstop keep reading the whole cell.
-            float volume = LiveVolume;
-            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), LiveBlockCount, phase, in thresholds);
+            // ResolveThresholds applies the one Frenzy rule (CellPhaseThresholds.WithUniformFrenzyRules).
+            // The Ark sailing here is the squads' ship, not this world's growth: its live hull leaves both measures.
+            PhaseExemptHull(out int hullPrisms, out float hullVolume);
+            float volume = Mathf.Max(0f, LiveVolume - hullVolume);
+            int count = Mathf.Max(0, LiveBlockCount - hullPrisms);
+            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), count, phase, in thresholds);
 
             // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
             // ladder is unchanged - the floor can only raise the answer, never lower it,
@@ -1616,7 +1663,22 @@ namespace CosmicShore.Gameplay
             if (cfg.EnvironmentPrefab is ICellPhaseBaseline baseline
                 && (baseline.PhaseBaselineVolume > 0f || baseline.PhaseBaselinePrisms > 0))
                 t = t.Raised(baseline.PhaseBaselineVolume, baseline.PhaseBaselinePrisms);
-            return t;
+            return t.WithUniformFrenzyRules();
+        }
+
+        /// <summary>The live hull of every Ark whose centre is in this cell, as of each Ark's last integrity scan.</summary>
+        void PhaseExemptHull(out int prisms, out float volume)
+        {
+            prisms = 0;
+            volume = 0f;
+            var arks = Ark.Live;
+            for (int i = 0; i < arks.Count; i++)
+            {
+                var ark = arks[i];
+                if (!ark || FindCellContaining(ark.Position) != this) continue;
+                prisms += ark.AliveCount;
+                volume += ark.AliveVolume;
+            }
         }
 
         readonly ICellLifeSpawner intensitySpawner = new IntensityWiseLifeSpawner();
@@ -2209,6 +2271,7 @@ namespace CosmicShore.Gameplay
             SpawnCytoplasm();
             ApplyModifiers();
             StartSpawnerForMode();
+            RaisePopulationReady();
         }
 
         // Set when the first-crystal bootstrap ran before this peer could choose a config.
@@ -2238,6 +2301,11 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A guest of a host-decided cell (the networked lava lamp) takes the HOST's config, so it
+            // must not choose before it arrives (Cell.ConfigReplication.cs). Bail without latching,
+            // like the IntensityWise deferral below; PinHostConfig resumes the boot.
+            if (HoldBootForHostConfig()) return;
+
             // A connected CLIENT derives its IntensityWise index from a value only the server can
             // send it, and the choice above is STICKY - so choosing early is choosing wrong,
             // permanently. Bail without latching; the caller retries (see postInitDeferred).
@@ -2255,7 +2323,8 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            var index = cellTypeChoiceOptions switch
+            int hostIndex = TakeHostConfigIndex();
+            var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
                 CellTypeChoiceOptions.Random => Random.Range(0, CellConfigs.Count),
                 CellTypeChoiceOptions.IntensityWise => IntensityIndex(),
@@ -2275,6 +2344,8 @@ namespace CosmicShore.Gameplay
             var assigned = CellConfigs[index];
             if (assigned && assigned.SpawnProfile)
                 FaunaReleaseTier = assigned.SpawnProfile.InitialFaunaReleaseTier;
+
+            RaiseConfigChosen(assigned, isSwap: false, clearLooseTrailMass: false);
         }
 
         /// <summary>
@@ -3058,6 +3129,10 @@ namespace CosmicShore.Gameplay
                 return null;
             }
 
+            // The scene is closing: its unload takes this world, and a retiring root made now is left behind
+            // (WorldIsClosing, E-c703a8f80b). Every caller already handles "no root".
+            if (WorldIsClosing) return null;
+
             if (_deferredEnvironmentBuild != null)
             {
                 StopCoroutine(_deferredEnvironmentBuild);
@@ -3181,13 +3256,36 @@ namespace CosmicShore.Gameplay
                 return false;
             }
             if (!Application.isPlaying) return false;
+
+            // A guest of a host-decided cell never swaps locally: it asks the host, and the swap reaches
+            // every peer (this one included) as the host's replicated config (Cell.ConfigReplication.cs).
+            switch (CurrentSwapRoute)
+            {
+                case SwapRoute.AskHost:
+                    return TryGetComponent(out CellNetworkSync sync) && sync.AskHostToSwap(config, clearLooseTrailMass);
+                case SwapRoute.Refuse:
+                    CSDebug.LogVerbose(CSLogChannel.Ecology,
+                        $"[Cell {ID}] Swap refused: the host decides this cell's config and is not reachable yet.");
+                    return false;
+            }
+            return BeginLocalSwap(config, clearLooseTrailMass);
+        }
+
+        /// <summary>The swap itself, on THIS peer: the host's own swap, or the host's decision arriving on a
+        /// guest (<see cref="ApplyHostConfigSwap"/>). Never routed.</summary>
+        bool BeginLocalSwap(CellConfigDataSO config, bool clearLooseTrailMass)
+        {
+            if (!config || !Application.isPlaying) return false;
             if (_swapping || _retiringForSceneExit) return false;
+            if (WorldIsClosing) return false;   // a swap's first step is the retiring root (E-c703a8f80b)
             if (!runtime)
             {
                 CSDebug.LogWarning($"[Cell {ID}] RequestCellSwap needs a CellRuntimeDataSO - ignored.");
                 return false;
             }
 
+            _configFromHost = false;
+            RaiseConfigChosen(config, isSwap: true, clearLooseTrailMass);
             StartCoroutine(SwapCellConfigRoutine(config, clearLooseTrailMass));
             return true;
         }
@@ -3284,6 +3382,7 @@ namespace CosmicShore.Gameplay
 
             _swapping = false;
             CSDebug.LogVerbose(CSLogChannel.Ecology, $"[Cell {ID}] Cell swap complete -> {config.CellName}.");
+            RaisePopulationReady();
         }
 
         /// <summary>The swap's Load Time Insights recording ends when the player can see the new

@@ -164,12 +164,14 @@
    "gain": "20-30 % of body pixel ALU",
    "confidence": "medium",
    "lens": "multiplied-by-zero",
-   "status": "queued",
+   "status": "inconclusive",
    "added": "2026-11-12",
    "baseCommit": "3479a8e3ba",
    "fileHashes": {
     "Assets/_Graphics/Materials/Graphs/IncorporealDepth.hlsl": "70fc17291febd8dd517b2b81b35f4a1fbb108efe"
-   }
+   },
+   "outcomeReason": "Vulkan 1.37x bit-identical (100% of pairs, probes and negative control caught); DX12/D3D11 1.00x: on D3D openness at rest is a tiny positive, not 0, so the guard never fires; open-state null not repeatable across compiles",
+   "finished": "2026-11-12"
   },
   {
    "id": "switch-ring-lace-skip",
@@ -218,12 +220,15 @@
    "gain": "~30 % of the burn fragment while burning; ~0 of most frames",
    "confidence": "high",
    "lens": "multiplied-by-zero",
-   "status": "queued",
+   "status": "rejected",
    "added": "2026-11-12",
    "baseCommit": "3479a8e3ba",
    "fileHashes": {
     "Assets/_Graphics/Materials/PrismBurn/PrismPaperBurn.shader": "20b583633230225697a8bbb46b5fd929548c0d30"
-   }
+   },
+   "taken": "2026-11-12",
+   "outcomeReason": "Vulkan: block guard 1.04x and 11 px one level at half burn (1.38-1.43x early/igniting); noise-only guard 333k px one level, 0.98x",
+   "finished": "2026-11-12"
   },
   {
    "id": "membrane-frustum-cull",
@@ -245,12 +250,13 @@
    "gain": "1.5-1.85 M fewer triangles per frame at the menu; 0.1-0.3 ms on an RTX 3080, more on a phone",
    "confidence": "medium",
    "lens": "unseen-work",
-   "status": "queued",
+   "status": "measuring",
    "added": "2026-11-12",
    "baseCommit": "3479a8e3ba",
    "fileHashes": {
     "Assets/_Scripts/Game/Environment/CapsuleMembrane.cs": "db7d4d2b19629d6f75f1892573bb76a997890b22"
-   }
+   },
+   "taken": "2026-11-12"
   },
   {
    "id": "jet-root-emission-off",
@@ -308,6 +314,64 @@
    "taken": "2026-11-12",
    "outcomeReason": "the Authentication scene loads Menu_Main by itself within seconds of Play, so the scene bench cannot measure it standalone (HOLD)",
    "finished": "2026-11-12"
+  },
+  {
+   "id": "vessel-hull-offscreen-skinning",
+   "title": "Vessel hulls stop skinning while off screen: conservative local bounds instead of updateWhenOffscreen = true",
+   "where": [
+    "Assets/_Scripts/Controller/Animation/AnglerAnimation.cs:73-82",
+    "Assets/_Scripts/Controller/Animation/StoatAnimation.cs:129-143"
+   ],
+   "runtimeWriters": "15 vessel animation scripts set SkinnedMeshRenderer.updateWhenOffscreen = true in Initialize (grep 'updateWhenOffscreen = true' under Assets/_Scripts: Angler:82, BrittleStar:94, Bufo:70, Butterfly:137, Rhino:71, Scarab:258, Shrike:84, Stoat:143, Thresher:151, Urchin:93 and five more) because the element morphs and the procedural swim/lope reach past the bind-pose bounds. Nothing sets localBounds.",
+   "inUse": "Every rigged vessel hull in every match and the menu's AI flyers; 8-seat arcade and arena matches keep about half the fleet off screen at any moment. All platform tiers.",
+   "waste": "MeshSkinning (bones + blend shapes) for every off-screen hull every frame. W5 measured ~0.5 us per small off-screen heart; a hull mesh is larger, so an estimated 5-30 us each, x4 off-screen hulls.",
+   "change": "per vessel: replace `updateWhenOffscreen = true` with a localBounds proven to hold every pose (bind bounds + the largest blend-shape delta + the script's largest bone travel, e.g. the Stoat's 1.6 u lope lift), one inserted assignment; behind a static toggle the scene bench flips. Start with ONE vessel whose motion is bounded in closed form.",
+   "exactness": "bit-identical",
+   "bench": "scene",
+   "probes": "scene bench screenshots with copies straddling the frustum edges (spawnInView) in every element morph at its extreme; B must equal A there",
+   "negativeControl": "bounds 1e-5 (the hull vanishes at the edges: must differ)",
+   "otherStates": "each element morph at full weight, boost/lope extremes, the hangar and Vessel Changer cameras",
+   "owner": "Garrett",
+   "lane": "vessels",
+   "gain": "tens to low hundreds of microseconds of CPU per match frame; unmeasured. The bound proof per vessel is the work.",
+   "confidence": "medium",
+   "lens": "unseen-work",
+   "status": "rejected",
+   "added": "2026-11-12",
+   "baseCommit": "1811b470d4",
+   "fileHashes": {
+    "Assets/_Scripts/Controller/Animation/AnglerAnimation.cs": "722d48d37a09b21f5ac02fbb503dc17414ed1dcd",
+    "Assets/_Scripts/Controller/Animation/StoatAnimation.cs": "e147fa98f7f7682fa4436cd1993782f1f31f5199"
+   },
+   "outcomeReason": "viability probe (Angler.fbx, 8 hulls behind the camera, 4 in view): MeshSkinning.Update 0.075 -> 0.050 ms, about 3 us per off-screen hull, GPU unchanged (2.09 vs 2.11 ms); not worth a per-vessel bound proof for 15 vessels",
+   "finished": "2026-11-18"
+  },
+  {
+   "id": "soliton-lens-unseen-skip",
+   "title": "Soliton Tunnel lens skips its scene copy and full-screen pass when no tube or mouth can reach the view",
+   "where": [
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs:209-216"
+   ],
+   "runtimeWriters": "RecordRenderGraph (SolitonTunnelLensPass.cs:209-292) records the full-screen copy and lens pass whenever ContourTubesFor finds any drawable tube; the shader discards a pixel (SolitonTunnel.shader:515) whose ray misses every _MWTubeBound sphere, with no well within 3 Einstein angles, _MWThroat.w 0 and _MWThroat2.z 0; all written by ContourTubesFor/ScreenWells/Throat before the skip test",
+   "inUse": "every base camera while a SolitonTunnel or SolitonNetwork is live (Meerkat tunnels in the lava lamp and Meerkat games, SolitonTunnelPlacer); all tiers",
+   "waste": "a full-screen scene copy plus a full-screen fragment pass (depth read, 4 ray-sphere tests, wells loop, discard) every frame a tunnel exists but is out of view",
+   "change": "one inserted early return after `if (tubes == 0) return;` calling CanBendAnyPixel (frustum side planes + eye plane vs the bank's bounding spheres, wells' 3-Einstein-angle disks vs the screen rect, ride and exit ripple)",
+   "exactness": "bit-identical",
+   "bench": "scene",
+   "probes": "change state: tunnel behind the camera (the pass is skipped); inview state: tunnel ahead (the pass runs, must cost nothing)",
+   "negativeControl": "UnseenReachScale=0: a centre-point test that ignores wells, with the tube's near end in view and its centre outside",
+   "otherStates": "tunnel in view (inview)",
+   "owner": "Yash",
+   "lane": "ecology",
+   "gain": "the copy + lens pass cost when no tube is in view; desktop likely 0.1-0.3 ms at 1440p, more on phones (bandwidth)",
+   "confidence": "high",
+   "lens": "unseen-work",
+   "status": "queued",
+   "added": "2026-12-03",
+   "baseCommit": "09ed8f78af",
+   "fileHashes": {
+    "Assets/_Scripts/Controller/Environment/SolitonTunnel/SolitonTunnelLensPass.cs": "19a8b3576ee667ca00be104a6cf4adfba8fb4183"
+   }
   }
  ]
 }

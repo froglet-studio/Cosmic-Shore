@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-02-its-target-search-costs-less-on-the-host-0746c5",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-02T16:24:02+00:00",
+  "area": "the Swordfish's AI sword hand (SwordfishSwordAutopilot)",
+  "summary": "Its target search costs less on the host: it searches the 1.6x hardened ring only when the blade can charge and pop, reads a prism's transform after the domain test, and stops at the first prism that settles an energize. Same energize and same target; an EditMode test pins it against the old search.",
+  "why": "Cleave I4 host: 12-19 ms a look, 47-66 ms in frames where three AIs looked (perf, Yash's go 2026-12-02).",
+  "branch": "claude/sword-ai-search",
+  "commit": "9df939b50",
+  "paths": [
+    "Assets/_Scripts/Controller/AI/Rhino/SwordfishSwordAutopilot.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Swordfish"
+    ]
+  }
+}

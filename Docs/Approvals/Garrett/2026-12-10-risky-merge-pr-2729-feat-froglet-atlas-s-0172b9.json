@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-10-risky-merge-pr-2729-feat-froglet-atlas-s-0172b9",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-10T21:23:41+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2729 (feat(froglet-atlas): Start in Claude - start a session from the atlas in one click) went in without waiting for you.",
+  "why": "a swim lane someone else occupies (approvals.py check exit 2): Loop Atlas: the gameplay loop model and map",
+  "branch": "cece/beautiful-mccarthy-r31wu5",
+  "pr": 2729,
+  "commit": "b14f1b680",
+  "paths": [
+    ".claude/skills/loop-atlas/SKILL.md",
+    "Docs/LoopAtlas/GLOSSARY.md",
+    "Docs/LoopAtlas/glossary.yaml",
+    "Docs/LoopAtlas/page/froglet.template.html",
+    "Docs/LoopAtlas/page/start.js",
+    "Docs/LoopAtlas/page/vessels.template.html",
+    "Tools/Build/froglet_atlas/__main__.py",
+    "Tools/Build/vessel_rework.py"
+  ],
+  "risky": [
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Loop Atlas: the gameplay loop model and map"
+    }
+  ]
+}

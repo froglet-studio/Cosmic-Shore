@@ -120,9 +120,13 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_DepthCharge.asset", 
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigDepthCharge"])
 
-# ── 6. The scene's spawn ring: Rampage's (500 u outside the nucleus, no floor) ──
+# ── 6. The scene's spawn ring: Rampage's (500 u outside the nucleus), stated as per-intensity floors ──
+# The nucleus reads 0 at spawn time (a multi-config cell before AssignConfig), so without floors every
+# pilot started at the scene's points inside the core. Floor = nucleus + 500 at I1-I4.
+RAMPAGE_FLOORS = [990, 892, 794, 696]
 SPAWN = ("  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 500\n"
-         "  spawnRingRadiusFloor: 0\n  spawnRingRadiusFloorByIntensity: []\n  spawnFormation: 0\n")
+         f"  spawnRingRadiusFloor: {RAMPAGE_FLOORS[0]}\n  spawnRingRadiusFloorByIntensity:\n"
+         + "".join(f"  - {v}\n" for v in RAMPAGE_FLOORS) + "  spawnFormation: 0\n")
 DONOR_RINGS = [900, 960, 1020, 1080]
 DONOR_SPAWN = ("  arrangeSpawnPointsAroundCell: 1\n  spawnDistanceOutsideNucleus: 40\n"
                f"  spawnRingRadiusFloor: {DONOR_RINGS[0]}\n  spawnRingRadiusFloorByIntensity:\n"
@@ -147,7 +151,12 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_DepthCharge.asset", G_
   DurationSeconds: 60
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []
 """)

@@ -595,6 +595,19 @@ namespace CosmicShore.Data
         // creature). Most prisms taken off the board when the clock runs out wins. 127, the roster's (rows 36-37).
         Gorge = 127,
 
+        // The Squirrel's MASS-SPACE game (TREELINE.md): a timed team race on the volume books. Avenues of neutral prisms
+        // stand in the cell; fly an avenue's bore and the skimmer steals every rail, lay Boost Rings for mass of your
+        // own. A pilot scores the volume they added to their domain plus the volume they took from the others. 128 was
+        // the highest id + 1 on every branch on 2026-12-01 (244 refs scanned).
+        Treeline = 128,
+
+        // The Meerkat's MASS-SPACE game (UNDERMINE.md): a timed team race on the volume books that replaces Warren (106)
+        // and Cave-in (107). Build with the trail and exit portals; raid by tunnelling - a soliton swallows the mass by
+        // its way in and fires it out to break whatever stands past its way out. A pilot scores the volume they added to
+        // their domain plus the volume they took from the others. 129 was the highest id + 1 on every branch on
+        // 2026-12-03 (216 refs scanned).
+        Undermine = 129,
+
         // The Grizzly's CHARGE game (STANDOFF.md): square posts of prism tiles stand on a sphere round an open centre.
         // A trigger bomb that touches a rival hull freezes on it; pull and release again to blow it. Every rival a blast
         // of yours catches is a point; Dig In behind a post to aim and recharge. First domain to the target wins.

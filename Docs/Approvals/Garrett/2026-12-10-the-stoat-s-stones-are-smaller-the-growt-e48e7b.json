@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-10-the-stoat-s-stones-are-smaller-the-growt-e48e7b",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-10T17:59:15+00:00",
+  "area": "Brood Rush balance (the Stoat's stones)",
+  "summary": "The Stoat's stones are smaller: the growth per Mass petal is 0.305 (was 0.5) and the most is 5.6 x a trail prism (was 8), so a Mass 10 stone is 4.55 x (was 6.5). The Mass 0 stone is unchanged at 1.5 x. The omni crystal's super prism uses the same rule.",
+  "why": "Yash after flying: the shielded and super shielded prisms are growing way too big, reduce their max size to 70%",
+  "branch": "claude/stoat-smaller-stones",
+  "commit": "7454ee78e",
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ]
+  }
+}

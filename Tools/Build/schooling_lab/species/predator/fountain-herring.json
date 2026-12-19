@@ -1,0 +1,67 @@
+{
+  "name": "Fountain Herring",
+  "n": 180,
+  "genome": {
+    "r_sep": 1.8985806595996104,
+    "r_ali": 4.392777100646397,
+    "r_coh": 7.150143919941387,
+    "w_sep": 2.066989391207424,
+    "w_ali": 0.1124058384376341,
+    "w_coh": 1.452990926599698,
+    "v_min": 0.14313945142504247,
+    "v_max": 1.7999720012802212,
+    "turn": 0.544541926499879,
+    "blind": 0.11090617337679673,
+    "level": 1.2781031646923673,
+    "mill": 0.5310951511760229,
+    "pulse_amp": 0.16081588385898532,
+    "pulse_hz": 0.2048200329253755,
+    "pulse_sync": 0.16438379153443095,
+    "noise": 0.02691695939814535,
+    "home": 0.11015589516223126,
+    "leader_frac": 0.08202048816257189,
+    "leader_w": 0.050323022425763,
+    "pred_w": 2.984364977405544,
+    "pred_r": 11.873184884426044,
+    "split": 0.9216732902163821,
+    "vert_osc": 0.06974456212966355
+  },
+  "target": {
+    "groups": 2,
+    "polar": 0.55,
+    "speed_cv": 0.15,
+    "flatness": 0.8
+  },
+  "achieved": {
+    "polar": 0.4294544945377506,
+    "mill": 0.7964774354717187,
+    "nnd": 1.7331278208468488,
+    "extent": 16.391517755456658,
+    "flatness": 0.8657515601497732,
+    "speed_cv": 0.1939421711803101,
+    "groups": 2.5
+  },
+  "score": -0.3354065454502759,
+  "style": {
+    "bg": [
+      6,
+      20,
+      30
+    ],
+    "body": [
+      120,
+      230,
+      210
+    ],
+    "accent": [
+      230,
+      255,
+      250
+    ],
+    "glyph": "fish",
+    "scale": 0.9,
+    "view": 1.45,
+    "orbit": 0.0
+  },
+  "notes": "Fountain-effect school: parts into two streams around the hunter and rejoins behind it; ships that chase it end up flanked by both halves. [unfitted seed]"
+}

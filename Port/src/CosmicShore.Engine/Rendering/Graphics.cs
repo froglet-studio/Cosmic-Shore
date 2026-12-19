@@ -18,7 +18,7 @@ namespace CosmicShore.Engine
         public int layer;
         /// <summary>Per-draw property overrides (UnityEngine.RenderParams.matProps).</summary>
         public MaterialPropertyBlock matProps;
-        /// <summary>Original contract: draw for this camera only. Recorded; the headless submission ignores it.</summary>
+        /// <summary>Original contract: draw for this camera only (null: every camera). Amoebius's renderer honours it.</summary>
         public Camera camera;
 
         public RenderParams(Material material)
@@ -184,8 +184,17 @@ namespace CosmicShore.Engine
             CosmicShore.Engine.Matrix4x4[] instanceData, int instanceCount = -1, int startInstance = 0)
         {
             if (mesh is null || instanceData is null) return;
-            int available = Math.Max(0, instanceData.Length - Math.Max(0, startInstance));
+            int start = Math.Max(0, startInstance);
+            int available = Math.Max(0, instanceData.Length - start);
             int count = instanceCount < 0 ? available : Math.Min(instanceCount, available);
+            if (start > 0 && count > 0)
+            {
+                // startInstance names the first matrix drawn; record the drawn slice, not the array's head.
+                var slice = new CosmicShore.Engine.Matrix4x4[count];
+                Array.Copy(instanceData, start, slice, 0, count);
+                instanceData = slice;
+            }
+            if (CaptureImmediateDraws && count > 0) Capture(rparams, mesh, submeshIndex, instanceData, count);
 
             lock (_gate)
             {
@@ -195,5 +204,117 @@ namespace CosmicShore.Engine
                 _totalInstancedSubmissions++;
             }
         }
-    }
+    
+        /// <summary>
+        /// One immediate draw captured for the renderer this frame: the matrices drawn (copied, so a reused scratch
+        /// array cannot change them) and the property block as it was at the call (a block reused between calls,
+        /// as PilotSightMarks does per chunk, keeps each call's values).
+        /// </summary>
+        public sealed class ImmediateDraw
+        {
+            public RenderParams Params;
+            public Mesh Mesh;
+            public int Submesh;
+            public CosmicShore.Engine.Matrix4x4[] Matrices = new CosmicShore.Engine.Matrix4x4[16];
+            public int Count;
+            /// <summary>The call's matProps as they were, or null when it had none.</summary>
+            public MaterialPropertyBlock Props;
+            internal readonly MaterialPropertyBlock PropsStore = new();
+        }
+
+        /// <summary>
+        /// Set by a render backend that draws immediate submissions (Amoebius's GL renderer). Off headless, so tests
+        /// and soaks keep only the bounded recorder above.
+        /// </summary>
+        public static bool CaptureImmediateDraws;
+
+        /// <summary>
+        /// The shaders (by name) whose translation reads URP's opaque copy or depth copy (_CameraOpaqueTexture,
+        /// _CameraDepthTexture). A render backend takes the copies only in a frame that draws one of them.
+        /// </summary>
+        public static readonly HashSet<string> SceneCopyShaders = new(StringComparer.Ordinal);
+
+        static readonly List<ImmediateDraw> _frameDraws = new();
+        static int _frameDrawsUsed, _frameDrawsFrame = -1;
+
+        static void Capture(in RenderParams rparams, Mesh mesh, int submesh, CosmicShore.Engine.Matrix4x4[] matrices, int count)
+        {
+            lock (_gate)
+            {
+                // Unity draws an immediate submission in the frame it was made, then forgets it.
+                if (_frameDrawsFrame != Time.frameCount) { _frameDrawsFrame = Time.frameCount; _frameDrawsUsed = 0; }
+                if (_frameDrawsUsed == _frameDraws.Count) _frameDraws.Add(new ImmediateDraw());
+                var d = _frameDraws[_frameDrawsUsed++];
+                d.Params = rparams;
+                d.Mesh = mesh;
+                d.Submesh = submesh;
+                if (d.Matrices.Length < count) d.Matrices = new CosmicShore.Engine.Matrix4x4[Math.Max(count, d.Matrices.Length * 2)];
+                Array.Copy(matrices, 0, d.Matrices, 0, count);
+                d.Count = count;
+                if (rparams.matProps != null && !rparams.matProps.isEmpty)
+                {
+                    d.PropsStore.CopyFrom(rparams.matProps);
+                    d.Props = d.PropsStore;
+                }
+                else d.Props = null;
+            }
+        }
+
+        /// <summary>
+        /// The renderer's read of this frame's immediate draws (<see cref="RenderMesh"/>, <see cref="RenderMeshInstanced(in RenderParams, Mesh, int, CosmicShore.Engine.Matrix4x4[], int, int)"/>).
+        /// Appends them to <paramref name="into"/>; nothing from an earlier frame is returned.
+        /// </summary>
+        // Draws handed over while a frame was being rendered (a render pass's DrawMesh): kept for the next
+        // frame's scene, then forgotten. Two lists swap so the one the renderer reads is not written meanwhile.
+        static List<ImmediateDraw> _carry = new(), _carryDrawn = new();
+        static readonly List<ImmediateDraw> _carryPool = new();
+        static int _carryFrame = -1;
+
+        /// <summary>
+        /// One mesh for the NEXT frame's scene draw. For a draw recorded after this frame's scene was drawn
+        /// (a script render pass's DrawMesh), which <see cref="RenderMesh"/> would forget at the frame's end.
+        /// </summary>
+        public static void RenderMeshNextFrame(in RenderParams rparams, Mesh mesh, int submeshIndex, CosmicShore.Engine.Matrix4x4 objectToWorld)
+        {
+            if (mesh is null || rparams.material == null) return;
+            lock (_gate)
+            {
+                ImmediateDraw d;
+                if (_carryPool.Count > 0) { d = _carryPool[^1]; _carryPool.RemoveAt(_carryPool.Count - 1); }
+                else d = new ImmediateDraw();
+                d.Params = rparams;
+                d.Mesh = mesh;
+                d.Submesh = submeshIndex;
+                if (d.Matrices.Length < 1) d.Matrices = new CosmicShore.Engine.Matrix4x4[1];
+                d.Matrices[0] = objectToWorld;
+                d.Count = 1;
+                if (rparams.matProps != null && !rparams.matProps.isEmpty)
+                {
+                    d.PropsStore.CopyFrom(rparams.matProps);
+                    d.Props = d.PropsStore;
+                }
+                else d.Props = null;
+                _carry.Add(d);
+            }
+        }
+
+        public static void CollectImmediateDraws(List<ImmediateDraw> into)
+        {
+            lock (_gate)
+            {
+                // Last collect's carried draws are done with; this frame's are whatever was handed over since.
+                // Once a frame (every camera of the frame is offered the same carried draws).
+                if (_carryFrame != Time.frameCount)
+                {
+                    _carryFrame = Time.frameCount;
+                    _carryPool.AddRange(_carryDrawn);
+                    _carryDrawn.Clear();
+                    (_carry, _carryDrawn) = (_carryDrawn, _carry);
+                }
+                into.AddRange(_carryDrawn);
+                if (_frameDrawsFrame != Time.frameCount) return;
+                for (int i = 0; i < _frameDrawsUsed; i++) into.Add(_frameDraws[i]);
+            }
+        }
+}
 }

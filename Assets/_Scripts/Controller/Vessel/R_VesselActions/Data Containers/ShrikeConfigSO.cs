@@ -11,13 +11,15 @@ namespace CosmicShore.Gameplay
     /// slider labels are these tooltips). One asset, wired directly on the executor, never written at runtime.
     ///
     /// <para><b>The modes and their elements</b> (Garrett, 2026-10-15: the right trigger does the MODE's action, LT
-    /// zooms). The element dials are the Notion "Class - Shrike" document's:
+    /// zooms). The element dials are the Notion "Class - Shrike" document's. Since 2026-12-11 (canon finding
+    /// <c>finding:shrike-crossed</c>) each ability sits under the mark of the element that scales it, so the HUD's card
+    /// names the button that grows (the lance was under Space and the array under Charge, each scaled by the other's):
     /// <list type="bullet">
-    /// <item><b>Space mode — Void Lance</b>: <see cref="LanceRadius"/> scales with CHARGE ("wider radius on void
-    /// lance"); the Space upgrade lets it break super-shielded mass.</item>
-    /// <item><b>Charge mode — Targeting Array</b> (paint; the flora's missiles fly): <see cref="LockCone"/> scales with
-    /// SPACE ("larger lock-on radius").</item>
-    /// <item><b>Time mode — Void Sling</b>: <see cref="SlingCooldown"/> scales with TIME.</item>
+    /// <item><b>Charge mode (X) — Void Lance</b>: <see cref="LanceRadius"/> scales with CHARGE ("wider radius on void
+    /// lance": a wider blast is strike); the Charge upgrade, Void Pierce, lets it break super-shielded mass.</item>
+    /// <item><b>Space mode (Y) — Targeting Array</b> (paint; the flora's missiles fly): <see cref="LockCone"/> scales
+    /// with SPACE ("larger lock-on radius": reach); the Space upgrade is Salvo.</item>
+    /// <item><b>Time mode (B) — Void Sling</b>: <see cref="SlingCooldown"/> scales with TIME.</item>
     /// <item><b>Mass — detach and leave a nest</b>: <see cref="NestBlocks"/> and <see cref="TrailWavelength"/> scale
     /// with MASS.</item>
     /// </list></para>
@@ -62,12 +64,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Game only: how fast the camera eases to and from the docked distance, 1/s.")]
         [SerializeField, Min(0.1f)] float cameraEaseRate = 4f;
 
-        [Header("Void Lance (Space mode, RT held)")]
+        [Header("Void Lance (Charge mode, X; RT held)")]
         [Tooltip("Lance range, u.")]
         [SerializeField, Min(10f)] float lanceRange = 2400f;
         [Tooltip("Lance cooldown, s.")]
         [SerializeField, Min(0.05f)] float lanceCooldown = 1.2f;
-        [Tooltip("CHARGE: lance radius, u (lanceRadiusAt0 1.5 -> lanceRadiusAt10 5: \"wider radius on void lance\").")]
+        [Tooltip("CHARGE (the lance's own mark): lance radius, u (lanceRadiusAt0 1.5 -> lanceRadiusAt10 5: \"wider radius on void lance\").")]
         [SerializeField] ElementalFloat lanceRadius = ElementalFloat.Multiplier(1.5f, 5f, Element.Charge, 0.75f);
         [Tooltip("Game only: the debris speed of a block the lance breaks, u/s.")]
         [SerializeField, Min(0f)] float lanceDebrisSpeed = 60f;
@@ -75,24 +77,25 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0f)] float lanceBeamSeconds = 0.3f;
 
         // ------------------------------------------------------------------ sling
-        [Header("Void Sling (Time mode, RT)")]
+        [Header("Void Sling (Time mode, B; RT)")]
         [Tooltip("Sling range, u: how far the tether reaches.")]
         [SerializeField, Min(10f)] float slingRange = 1600f;
         [Tooltip("Tether speed, u/s.")]
         [SerializeField, Min(10f)] float tetherSpeed = 2400f;
         [Tooltip("Sling seconds: the fixed time the boost takes to reach the anchor.")]
         [SerializeField, Min(0.05f)] float slingSeconds = 1f;
-        [Tooltip("TIME: sling cooldown, s (4.75 at Time 0 -> 3.75 at Time 10: \"shorter cooldown on void sling\"; was 6 -> 2.5 " +
-                 "until the 2026-11-19 Regatta knee, which put the Shrike inside 1.10x at both starts).")]
+        [Tooltip("TIME: sling cooldown, s (\"shorter cooldown on void sling\"). ShrikeConfig.asset authors 4.4 at Time 0 -> 4.1 " +
+                 "at Time 10 (the record the ability map quotes); this default is the 2026-11-19 Regatta knee's 4.75 -> 3.75, " +
+                 "which put the Shrike inside 1.10x at both starts; the page's 6 -> 2.5 before that.")]
         [SerializeField] ElementalFloat slingCooldown = ElementalFloat.Multiplier(4.75f, 3.75f, Element.Time, 1f);
         [Tooltip("Game only (the page's own constant): how fast the nose turns onto the sling's line, 1/s.")]
         [SerializeField, Min(0.1f)] float slingTurnRate = 6f;
 
         // ------------------------------------------------------------------ array
-        [Header("Targeting Array (Charge mode, RT held): vessels, then fauna, then flora, then mass")]
+        [Header("Targeting Array (Space mode, Y; RT held): vessels, then fauna, then flora, then mass")]
         [Tooltip("Lock range, u.")]
         [SerializeField, Min(10f)] float lockRange = 1500f;
-        [Tooltip("SPACE: lock-on cone, degrees off the nose (lockConeAt0 5 -> lockConeAt10 14: \"larger lock-on radius for targeting array\").")]
+        [Tooltip("SPACE (the array's own mark): lock-on cone, degrees off the nose (lockConeAt0 5 -> lockConeAt10 14: \"larger lock-on radius for targeting array\").")]
         [SerializeField] ElementalFloat lockCone = ElementalFloat.Multiplier(5f, 14f, Element.Space, 2.5f);
         [Tooltip("Missile speed, u/s.")]
         [SerializeField, Min(1f)] float missileSpeed = 220f;
@@ -143,8 +146,8 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(1)] int maxNests = 3;
 
         [Header("Level-5 upgrades (the vessel pass, Garrett, 2026-11-13)")]
-        [Tooltip("CHARGE level-5 'Salvo': every nest flora launches salvoLaunchScale times as often while you paint. None = never.")]
-        [SerializeField] Element salvoUpgradeElement = Element.Charge;
+        [Tooltip("SPACE level-5 'Salvo' (the Targeting Array's mark; it was Charge's until 2026-12-11): every nest flora launches salvoLaunchScale times as often while you paint. None = never.")]
+        [SerializeField] Element salvoUpgradeElement = Element.Space;
         [Tooltip("Salvo: missileEvery is divided by this.")]
         [SerializeField, Min(1f)] float salvoLaunchScale = 2f;
         [Tooltip("MASS level-5 'Armed Nests': a left-behind nest's flora carries armedNestMissiles instead of detachNestMissiles. None = never.")]
@@ -271,7 +274,7 @@ namespace CosmicShore.Gameplay
         /// <summary>Seconds the sling takes to its anchor for <paramref name="status"/>: shorter under Whipcrack.</summary>
         public float SlingSecondsFor(IVesselStatus status) => WhipcrackActive(status) ? whipcrackSeconds : slingSeconds;
 
-        /// <summary>Charge 5 'Salvo'.</summary>
+        /// <summary>Space 5 'Salvo' (the Targeting Array's mark).</summary>
         public bool SalvoActive(IVesselStatus status)
         {
             if (salvoUpgradeElement == Element.None || status == null) return false;

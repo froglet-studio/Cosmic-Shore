@@ -38,7 +38,7 @@ namespace CosmicShore.Gameplay
     /// early, on the server, before a prism is laid, is <c>Cell.ExpectedConfig</c>: the config
     /// this cell WILL choose, derived from the same intensity the server already holds.</para>
     /// </summary>
-    public partial class SkeinController : GateRaceController, IPlayerSpawnLine
+    public partial class SkeinController : GateRaceController
     {
         [Header("AI nose lead")]
         [Tooltip("Each AI's nose lead by hull (AIPilot.NoseLeadGain), set as it is armed. A hull with no row flies with " +
@@ -161,7 +161,7 @@ namespace CosmicShore.Gameplay
         /// is on the SPINE - and exist so a cell that has not resolved yet still gets a start
         /// line rather than the cell ring.</para>
         /// </summary>
-        public bool TryBuildSpawnPoses(int count, out Pose[] poses)
+        public override bool TryBuildSpawnPoses(int count, out Pose[] poses)
         {
             // The intensity is deliberately NOT consulted in the fallback: only StrandCount
             // varies per intensity and the collar is on the SPINE, whose two radii are the same

@@ -575,7 +575,7 @@ class Generator:
             full = os.path.join(ROOT, rel)
             os.makedirs(os.path.dirname(full), exist_ok=True)
             with open(full, "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(placeholder_sounds(rel, content))
+                fh.write(shared_fills(rel, content))
         for rel in self.stale:
             full = os.path.join(ROOT, rel)
             if os.path.exists(full):
@@ -588,6 +588,50 @@ class Generator:
 
 def _meta_lines(text: str) -> "list[str]":
     return [ln.rstrip() for ln in text.splitlines()]
+
+
+def shared_fills(rel: str, content: str) -> str:
+    """What other tables own inside a generator's output, filled in before it is written or diffed: the listed
+    placeholder sounds (placeholder_sounds), an arcade card's short line (card_short_line) and the Charge standard's
+    wildlife fields and card line (charge_wildlife), and the Mass-Space build games' books metric and card line
+    (mass_space_books)."""
+    return mass_space_books(rel, charge_wildlife(rel, card_short_line(rel, placeholder_sounds(rel, content))))
+
+
+def mass_space_books(rel: str, content: str) -> str:
+    """A Mass-Space build game's scoring rule on the volume books (VolumeBooks) and its card with the line that says
+    so, from Tools/Build/mass_space_books.json (author_mass_space_books.py, Garrett 2026-12-09). Without it a mode
+    generator re-emits its rule on volume standing and wipes the change; with it, write and --check agree."""
+    try:
+        import author_mass_space_books as amb
+    except ImportError:
+        return content
+    return amb.fill(rel, content)
+
+
+def charge_wildlife(rel: str, content: str) -> str:
+    """A Charge game's scoring rule with its wildlife payout and its card with the line that says so, from
+    Tools/Build/charge_wildlife.json (author_charge_wildlife.py, Garrett 2026-12-09). Without it a mode generator
+    re-emits its rule and card without them and wipes the standard; with it, write and --check agree with the tree."""
+    try:
+        import author_charge_wildlife as acw
+    except ImportError:
+        return content
+    return acw.fill(rel, content)
+
+
+def card_short_line(rel: str, content: str) -> str:
+    """An arcade card with its `ShortDescription` from Tools/Build/card_short_lines.json (author_card_short_lines.py,
+    Shombith 2026-11-23: the Poster card's reveal shows a short line, not the long Description). Without it a mode
+    generator re-emits its card without the line and wipes it; with it, write and --check agree with the tree."""
+    if not re.match(rf"{re.escape(CARDS_DIR)}/ArcadeGame[^/]*\.asset$", rel.replace(os.sep, "/")):
+        return content
+    try:
+        import author_card_short_lines as acs
+    except ImportError:
+        return content
+    line = acs.line_for(os.path.splitext(os.path.basename(rel))[0])
+    return content if line is None else acs.with_line(content, line)
 
 
 def placeholder_sounds(rel: str, content: str) -> str:
@@ -627,7 +671,7 @@ def drift(files: "dict[str, str]", stale=()) -> "list[str]":
     makes a gate red for nothing. Every other file is compared byte for byte."""
     changed = []
     for rel, content in files.items():
-        content = placeholder_sounds(rel, content)
+        content = shared_fills(rel, content)
         full = os.path.join(ROOT, rel)
         if not os.path.exists(full):
             changed.append(f"{rel} (missing on disk)")

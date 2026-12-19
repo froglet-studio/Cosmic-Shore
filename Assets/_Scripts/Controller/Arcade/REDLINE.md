@@ -160,6 +160,9 @@ seeds, the median lap:
 | 3 | **2** of 8 | 184 u (17%), 228 u (76%) | 144 | 2, on the line | a rhythm: lift late, bury early |
 | 4 | **3** of 8 | 171 u (8%), 199 u (30%), a **knife-edge** 233 u (88%) | 88 | 3, inside the apexes | the triggers nearly off, a third, and a sweeper held flat only by being exact, through the tightest mouth, with greed against the line |
 
+Since 2026-12-09 each rung also has its own garden of ruins round the line (I1 the arbour, I2 the garden, I3 the
+maze, I4 the ruins), and a hit costs the Manta half its Soar: section 4b.
+
 Lift for a corner and you pay ~2 s to wind the Soar back up — against a lap of ~5 k units a
 pilot who held it covers in seven seconds. **The gap between a clean lap and a scruffy one is
 most of a lap**, which is Headlong's proposition on a hull that is fast rather than one that
@@ -288,34 +291,53 @@ slack). But with the fleet's AI nose lag a faster Manta misses more mouths: at a
 offline AI took ten levels at I4 and finished 1 of 6 races, against 6 of 6 without (§5.1). It
 waits on the AI nose rate (`Docs/AI_SYSTEM/AI_PLAN.md` decision 7).
 
-### 4b. The garden ruins (I4, 2026-11-24) - NOT compiled in Unity, NOT flown
+### 4b. The garden ruins (every rung since 2026-12-09; I4 from 2026-11-24) - NOT compiled in Unity, NOT flown
 
-Yash, 2026-11-24: the environment update Spearline got, on every Time game. At I4 only, Redline's lap carries
-Spearline's garden ruins (`SPEARLINE.md` section 2a): a pergola, a flower head, vines, a thick wall with a doorway, a
-tunnel, a 3D maze of bars and a turning wheel (25 deg/s, posed from the network clock), one on each of the seven legs
-between gates, none on the leg that closes the lap. Decoration only: plain prisms with the game's own rules. Nothing
-reads or writes a vessel, the course and the Time crystals are unchanged, and the rivals do not steer for or round them.
+**2026-12-09 (Garrett: "its time arcade games need to have interesting courses for all 4 intensity levels"; and "manta
+needs to be slowed more from collisions").** Before, I1-I3 were one open loop with a different corner mix, and at Soar
+speed reading it did not pay (section 0.1: 0 / 0 / -11 / +0.3%), because a hit cost a Soaring Manta about 0.25 s. Two
+changes, one in the vessel and one in the mode:
 
-- **The generator is Spearline's, called and not copied** (`SpearlineRuins.Lay` / `Pose` / `ForIntensity`). Its rules
-  hold here unchanged: every prism at least 8 u thick, a 60 u clear lane down each leg's line (wider than the 44 u
-  mouth), nothing within 120 u of a gate, only legs of 380 u or more (every Redline I4 leg is 466 u or more).
-- **Redline's own part** is `RedlineRuins.Hide` (`Assets/_Scripts/Controller/Arcade/Redline/RedlineRuins.cs`): a ruin
-  prism is left out within 40 u of a Time crystal's place (I4 sets them 70 u inside the apexes, just outside the lane)
-  or within 410 u of the cell's centre (the nucleus body is 392 u), and a wheel whose sweep reaches a crystal is left
-  out whole. The hook is `RedlineController.Ruins.cs` (`LayRuins` from `OnCourseRaised`, `TickRuins` from `LateUpdate`,
-  `ClearRuins` on despawn and before each lay).
+- **A hit costs Soar** (the vessel, every mode): `MantaVesselChangeSpeedByPrism.momentumRetained` 0.5. A full-strength
+  hit (every ruin prism is past the volume cap) keeps half the Manta's tracked speed, never below its unboosted cruise,
+  and it winds back at 1.5/s: at Time 6, 1104 u/s drops to 552 and a hit costs about 0.58 s, a lift's worth.
+  `Docs/claude/IMPACT_EFFECTS_AND_AUDIO.md` has the rule; `MantaCollisionMomentumTests` holds it.
+- **Every rung has its own garden** (the mode, `RedlineRuins`): each rung adds kinds, and its lane is never narrower
+  than its own mouth.
+
+| rung | name | kinds (Spearline's) | ruined legs (of 7) | lane | standing prisms a lap (mean, min-max) | what it asks |
+|---|---|---|---|---|---|---|
+| I1 | the arbour | pergola, tunnel, vines | 3 | 110 u | 531 (403-614) | they wrap the line and never cross it: fly through flat out |
+| I2 | the garden | + flower head, wall | 5 | 88 u | 656 (552-749) | the first doorway across a leg |
+| I3 | the maze | + the 3D maze of bars | 6 | 72 u | 694 (503-774) | a lattice to hold the line through, at Soar speed |
+| I4 | the ruins | + the turning wheel | 6.83 | 60 u | 738 (620-832) | time the wheel's gap (was 791 before the chord rule) |
+
+(400 seeds, `bash Tools/Build/redline_course_harness/run.sh --ruins 400`.)
+
+- **The generator is Spearline's, called and not copied** (`SpearlineRuins.Lay` / `Pose`), with Redline's lane
+  (`RedlineRuins.Settings`: Spearline's rung with the lane widened to the mouth). Its rules hold unchanged: every prism
+  at least 8 u thick, nothing within 120 u of a gate, only legs of 380 u or more (every Redline leg is longer), none on
+  the leg that closes the lap. The ruin kinds take turns round the lap from a draw on the first ring, so which legs a
+  rung ruins differs every course.
+- **Redline's own part** is what it hides (`RedlineRuins.Hide`, `HideForRung`): a ruin of a kind the rung does not stand
+  (by `SpearlineRuins.KindOf`); a prism within 40 u of a Time crystal's place or within 410 u of the cell's centre (the
+  nucleus body is 392 u); a wheel whose sweep reaches a crystal, whole; and, new on 2026-12-09, **every standing prism
+  within 30 u (plus its own reach) of the straight chord between two mouths** (`ChordClearance`). The rivals' race line
+  aims straight at the next mouth and a pilot may cut a leg the same way; once a hit costs Soar, a ruin on that line
+  would be a trap rather than a hazard. The wheel alone crosses the lane, as in Spearline, and only at I4.
+- The hook is `RedlineController.Ruins.cs` (`LayRuins` from `OnCourseRaised`, `TickRuins` from `LateUpdate`,
+  `ClearRuins` on despawn and before each lay); it was already rung-agnostic, so only `RedlineRuins` changed.
 - **Colours:** `ruinDomains` on the controller, Blue, Gold, Jade in turn, one colour a ruin; Ruby is left to the mode's
   name and its heat. Empty = Jade. The prism is `ruinPrefab` (SpawnablePrism, written into the scene by
-  `author_redline_assets.py`); empty = no ruins.
-- **Measured headless** (`bash Tools/Build/redline_course_harness/run.sh --ruins 400`, 400 seeds): a mean of 797
-  standing prisms a lap (682 to 881), 15 left out a lap, 6.83 of 7 legs carry a ruin, a wheel stands on 137 of 400
-  courses and is left out on 67 for a crystal. `RedlineRuinsTests` (9 tests) hold the lane, the gate margin, the
-  crystals, the nucleus, the counts and none below I4; the harness self-test has two negative controls for them.
-- **Open, for the first flight:** the clear lane follows the generator's curve through the gates along their axes,
-  and the AI's race line aims straight at the next mouth's centre. A mean of 32 standing prisms a lap (4%) lie within
-  30 u of a leg's straight chord, so a Manta that cuts a leg straight may clip a ruin's edge. Whether a Soaring Manta
-  (a 252 u circle at 1104 u/s) really flies inside the 60 u lane is unmeasured; if rivals or pilots plough the ruins,
-  the fix is in what Redline hides (a chord corridor in `RedlineRuins.Hide`), not in the generator.
+  `author_redline_assets.py`); empty = no ruins. **Open:** the speed effect skips a hull's OWN domain's prisms, so a
+  pilot of a ruin's colour flies through it free. Whether the ruins should all be neutral Blue is a playtest question.
+- **Tests:** `RedlineRuinsTests` (12) hold every rung's kinds, the lane per rung, the chord, the gate margin, the
+  crystals, the nucleus, the counts and that only I4 turns; the harness self-test has four ruin negative controls
+  (crystals, nucleus, the chord, I1 standing every kind).
+- **Open, for the first flight:** whether a Soaring Manta (a 252 u circle at 1104 u/s) holds the lanes, whether the
+  I1 arbour reads as a ride rather than a wall, and whether the rivals now lose time in the ruins (they fly the chord,
+  which is clear, but a turning hull leaves it). Measure in `manta_redline_sim.py` first if they do; the levers are
+  `ChordClearance` and the lane, never the vessel.
 
 ## 5. The AI Soars — a vessel change, not a mode one
 
@@ -458,10 +480,11 @@ and irrelevant: the card's `Vessels` list clamps every AI to the Manta
   out-of-editor compile covers `RedlineCourse`, `RedlineHeat` and their tests (`redline_course_harness`, 29 of 29, four
   negative controls); `RedlineController` and its `Heat` partial have not been compiled. The checklist entry is in
   `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
-- **Reading the course does not pay at Soar speed** (section 0.1: 0 / 0 / -11 / +0.3%). The next round is a re-cut for
-  the flown hull, a MODE change: either a ladder cut on the Time-6 curve with corners a flat-out Manta cannot loop back
-  from cheaply, or overshoot fences (Headlong's hedges, Breach's walls) where a full-Soar line misses a mouth, so a miss
-  costs more than a lift. Measure it in `manta_redline_sim.py --reading` first; the card art re-renders with the course.
+- **Reading the course did not pay at Soar speed** (section 0.1: 0 / 0 / -11 / +0.3%). The 2026-12-09 round (section
+  4b) answers it with obstacles rather than a re-cut: every rung now has ruins round the line and a hit costs Soar. It
+  is not yet measured: `manta_redline_sim.py --reading` does not model the ruins or the bleed. If reading still does
+  not pay, the re-cut on the Time-6 curve (corners a flat-out Manta cannot loop back from cheaply) is the next lever;
+  the card art re-renders with the course (the ruins are not drawn on it).
 - **Whether Redline's Time crystals leave the Manta's Mass decoys** (every elemental crystal it takes leaves one, and a
   rival who takes a decoy gets a danger field that could relock its Soar) is unverified for mode-minted crystals.
 

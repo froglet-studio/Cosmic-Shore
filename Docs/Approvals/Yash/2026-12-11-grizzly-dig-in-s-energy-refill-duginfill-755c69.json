@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-grizzly-dig-in-s-energy-refill-duginfill-755c69",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-11T09:00:28+00:00",
+  "area": "Grizzly element scaling",
+  "summary": "Grizzly: Dig In's energy refill (dugInFill x2->x5) now scales with Time instead of Charge; Charge now widens the blast of a trigger bomb fired while dug in (x1->x1.5); Space throws the trigger bombs faster (180->243 u/s at Space 10), moved from the retired cannon's blast size. Your balance runs that seat the Grizzly may shift.",
+  "why": "Canon finding finding:empty-scalings and finding:tempo-leaks; Garrett 2026-12-11 overnight build",
+  "branch": "claude/canon-grizzly-grammar",
+  "commit": "fa352601c",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyDigInAction.asset",
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset"
+  ]
+}

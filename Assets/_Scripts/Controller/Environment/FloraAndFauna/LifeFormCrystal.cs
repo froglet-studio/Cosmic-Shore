@@ -149,6 +149,32 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Frees a crystal a lifeform CARRIED but never wore as its heart (a shapeshifter's minted crystals) as an
+        /// active pickup at <paramref name="at"/>, on <paramref name="host"/>: the element's set prefab at the one
+        /// crystal size, skim-collectable, crossing to the free-pickup lime exactly as a freed heart does
+        /// (<see cref="Crystal.ActivateCrystal"/>), and fading in, so nothing pops. Null when the element has no
+        /// prefab or there is no cell.
+        /// </summary>
+        public static Crystal FreeLoose(Cell host, CosmicShore.Data.Element element, Vector3 at)
+        {
+            if (!host || element is CosmicShore.Data.Element.None or CosmicShore.Data.Element.Omni) return null;
+            var set = ElementalCrystalSetSO.Load();
+            var prefab = set ? set.GetPrefab(element) : null;
+            if (!prefab) return null;
+
+            var crystal = Object.Instantiate(prefab, at, Quaternion.identity, host.transform);
+            // sized before Start(): the collect reward reads the crystal's lossy scale there
+            SetWorldScale(crystal, ElementalCrystalSetSO.CrystalWorldScale);
+            WireCollection(crystal, null, set);
+            crystal.gameObject.SetActive(true);
+            foreach (var renderer in crystal.GetComponentsInChildren<Renderer>(true))
+                if (!renderer.TryGetComponent(out FadeIn _))
+                    renderer.gameObject.AddComponent<FadeIn>();
+            crystal.ActivateCrystal();
+            return crystal;
+        }
+
+        /// <summary>
         /// Makes a lifeform's heart skim-collectable. The standalone elemental prefabs in
         /// ElementalCrystalSet carry no collection components (most lifeform prefabs author them
         /// as inspector overrides, and some never did), so every heart that lacks the impactor +

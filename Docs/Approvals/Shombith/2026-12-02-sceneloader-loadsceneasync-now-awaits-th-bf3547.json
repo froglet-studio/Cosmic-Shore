@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-02-sceneloader-loadsceneasync-now-awaits-th-bf3547",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T19:03:28+00:00",
+  "area": "scene loading (SceneLoader)",
+  "summary": "SceneLoader.LoadSceneAsync now awaits the despawn of guest-owned vessels before the Netcode load: the host hands each one to the server first and despawns it 0.3-2 s later, so the guest's last writes no longer reach a despawned object (B53, 16 [Deferred OnSpawn] warnings a test).",
+  "why": "Multiplayer fix; the wait overlaps the splash cover, drain and trail release already there, and is 0 with no guest",
+  "branch": "fix/mp-b53-scene-exit-despawn",
+  "commit": "c8b1aa2ae",
+  "paths": [
+    "Assets/_Scripts/Controller/Multiplayer/SceneExitDespawn.cs",
+    "Assets/_Scripts/System/SceneLoader.cs"
+  ]
+}

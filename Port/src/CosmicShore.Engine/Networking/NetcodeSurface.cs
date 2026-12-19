@@ -215,6 +215,14 @@ namespace CosmicShore.Engine.Networking
                 handler(local, new FastBufferReader(writer.ToArray()));
         }
 
+        /// <summary>The same message to each listed client (original: the IReadOnlyList overload).</summary>
+        public void SendNamedMessage(string name, IReadOnlyList<ulong> clientIds, FastBufferWriter writer,
+            NetworkDelivery delivery = NetworkDelivery.ReliableSequenced)
+        {
+            if (clientIds == null) return;
+            for (int i = 0; i < clientIds.Count; i++) SendNamedMessage(name, clientIds[i], writer, delivery);
+        }
+
         public void SendNamedMessageToAll(string name, FastBufferWriter writer,
             NetworkDelivery delivery = NetworkDelivery.ReliableSequenced)
         {
@@ -244,6 +252,11 @@ namespace CosmicShore.Engine.Networking
         public void WriteValueSafe(in ulong value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
         public void WriteValueSafe(in float value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
         public void WriteValueSafe(in bool value) => (_bytes ??= new()).Add(value ? (byte)1 : (byte)0);
+        public void WriteValueSafe(in sbyte value) => (_bytes ??= new()).Add(unchecked((byte)value));
+        public void WriteValueSafe(in short value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
+        public void WriteValueSafe(in ushort value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
+        public void WriteValueSafe(in uint value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
+        public void WriteValueSafe(in long value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
         public void WriteValueSafe(in double value) => (_bytes ??= new()).AddRange(BitConverter.GetBytes(value));
         public void WriteValueSafe(in Vector3 value) { WriteValueSafe(value.x); WriteValueSafe(value.y); WriteValueSafe(value.z); }
         public void WriteValueSafe(in Quaternion value) { WriteValueSafe(value.x); WriteValueSafe(value.y); WriteValueSafe(value.z); WriteValueSafe(value.w); }
@@ -253,6 +266,30 @@ namespace CosmicShore.Engine.Networking
             WriteValueSafe(b.Length);
             (_bytes ??= new()).AddRange(b);
         }
+
+        /// <summary>
+        /// The bytes <see cref="WriteValueSafe(string, bool)"/> adds for <paramref name="s"/>: the length, then
+        /// the text. (This writer stores text as UTF-8, so the count is its own, not Unity's two bytes a char.)
+        /// </summary>
+        public static int GetWriteSize(string s, bool oneByteChars = false)
+            => sizeof(int) + System.Text.Encoding.UTF8.GetByteCount(s ?? string.Empty);
+
+        /// <summary>Raw bytes, with no length in front (original: WriteBytesSafe).</summary>
+        public void WriteBytesSafe(byte[] value, int size = -1, int offset = 0)
+        {
+            if (value == null) return;
+            if (size < 0) size = value.Length - offset;
+            _bytes ??= new();
+            for (int i = 0; i < size; i++) _bytes.Add(value[offset + i]);
+        }
+
+        /// <summary>Cuts the written bytes back to <paramref name="where"/> (original: Truncate; 0 empties it for reuse).</summary>
+        public void Truncate(int where = 0)
+        {
+            if (_bytes == null) return;
+            if (where < _bytes.Count) _bytes.RemoveRange(Math.Max(0, where), _bytes.Count - Math.Max(0, where));
+        }
+
         public byte[] ToArray() => _bytes?.ToArray() ?? Array.Empty<byte>();
         public void Dispose() { }
     }
@@ -270,6 +307,19 @@ namespace CosmicShore.Engine.Networking
         public void ReadValueSafe(out ulong value) { value = BitConverter.ToUInt64(_bytes, _pos); _pos += 8; }
         public void ReadValueSafe(out float value) { value = BitConverter.ToSingle(_bytes, _pos); _pos += 4; }
         public void ReadValueSafe(out bool value) { value = _bytes[_pos] != 0; _pos += 1; }
+        public void ReadValueSafe(out sbyte value) { value = unchecked((sbyte)_bytes[_pos]); _pos += 1; }
+        public void ReadValueSafe(out short value) { value = BitConverter.ToInt16(_bytes, _pos); _pos += 2; }
+        public void ReadValueSafe(out ushort value) { value = BitConverter.ToUInt16(_bytes, _pos); _pos += 2; }
+        public void ReadValueSafe(out uint value) { value = BitConverter.ToUInt32(_bytes, _pos); _pos += 4; }
+        public void ReadValueSafe(out long value) { value = BitConverter.ToInt64(_bytes, _pos); _pos += 8; }
+
+        /// <summary>Raw bytes into <paramref name="value"/> (original: ReadBytesSafe; the array must hold them).</summary>
+        public void ReadBytesSafe(ref byte[] value, int size, int offset = 0)
+        {
+            value ??= new byte[offset + size];
+            Array.Copy(_bytes, _pos, value, offset, size);
+            _pos += size;
+        }
         public void ReadValueSafe(out double value) { value = BitConverter.ToDouble(_bytes, _pos); _pos += 8; }
         public void ReadValueSafe(out Vector3 value) { ReadValueSafe(out float x); ReadValueSafe(out float y); ReadValueSafe(out float z); value = new Vector3(x, y, z); }
         public void ReadValueSafe(out Quaternion value)

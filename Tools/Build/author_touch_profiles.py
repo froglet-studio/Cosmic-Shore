@@ -9,7 +9,7 @@ The decisions are Garrett's, 2026-10-21 (Docs/Reports/MOBILE_VESSELS.md section 
   * a hull that needs its cards gets TotemButtons: no thumb-lift abilities, the cards (plus the extra
     buttons below) laid out round the right thumb;
   * the one-thumb gyro roll (gyroRollOnOneThumb: the Dolphin, the Squirrel) rolls one to one with the phone (2026-10-22: "like augmented reality"); the Manta soars and the Thresher aims its launch with no
-    thumb down, steering by tilt (the Manta's pitch turned over); the Rhino energizes with no thumb down;
+    thumb down, steering by tilt (the Manta's pitch turned over); the Rhino has a throttle slider and one big Rush button;
   * the Scarab has a set-and-hold throttle slider and a drift button, the Brittle Star two fire buttons
     whose drag aims, the Shrike a fire button and a zoom toggle, the Serpent's scope latches.
 
@@ -91,10 +91,6 @@ PROFILES = [
     profile("Swordfish", "ThumbLifts", idleTriggers=True, tiltSteer=True, tiltFlipPitch=True,
             glyphs=[("Charge", "LiftBothThumbs"), ("Mass", "LiftEitherThumb"), ("Space", "LiftEitherThumb"),
                     ("Time", "ThumbsApart")]),
-    # The Rhino (the plough, 2026-11-07): a lift is that side's trigger - a little shove that way, and the plough
-    # throws to that side while the thumb stays up. Carry and Blade are passive; nothing energizes any more.
-    profile("Rhino", "ThumbLifts", **BOTH_OFF,
-            glyphs=[("Space", "LiftEitherThumb"), ("Time", "ThumbsApart")]),
     # The Tiger Moth (the Butterfly's airframe with the Drop; the Butterfly retired 2026-10-29) keeps its LT binding: lift
     # the right thumb to drop, put it back to land (R_VesselActions/TIGER_MOTH.md).
     profile("TigerMoth", "ThumbLifts", **BOTH_OFF,
@@ -127,11 +123,16 @@ PROFILES = [
     profile("Urchin", "TotemButtons"),
     profile("Sparrow", "TotemButtons"),
     profile("Serpent", "TotemButtons", toggles=["Space"]),
-    # The Grizzly's weapons are all on the triggers (grizzly-v3): X is unbound, so the Charged Cannon (Space) card shows
+    # The Grizzly's weapons are all on the triggers (grizzly-v3): X is unbound, so the Trigger Bombs (Space) card shows
     # what Space scales and presses nothing; the two bomb buttons follow the active weapon like LT / RT.
     profile("Grizzly", "TotemButtons", displayOnly=["Space"], extras=[
         button("LeftStick", "TouchIcon_Bomb", primary=True),
         button("RightStick", "TouchIcon_Bomb", primary=True)]),
+    # The Rhino (the 2026-12-14 rework, rw-rhino-ubcxqh): a one-thumb freight train with the Scarab's set-and-hold
+    # throttle slider (the HUD's throttle bar takes a drag too), one big Rush button (the pad's A; the Time card presses
+    # it as well) and the Mass card held to lower the throttle (Braker Maker). Energize and the Plow are passive.
+    profile("Rhino", "TotemButtons", slider=True, sliderStart=0.5, extras=[
+        button("A", "TouchIcon_Dart", primary=True, tint="Time")]),
     profile("Scarab", "TotemButtons", displayOnly=["Time"], slider=True, sliderStart=0.5, extras=[
         button("LeftStick", "TouchIcon_Drift", primary=True, tint="Time")]),
     profile("Shrike", "TotemButtons", extras=[
@@ -140,12 +141,13 @@ PROFILES = [
     profile("BrittleStar", "TotemButtons", extras=[
         button("RightStick", "TouchIcon_Fire", aims=True, primary=True, tint="Space"),
         button("LeftStick", "TouchIcon_Ring", aims=True, primary=True, tint="Charge")]),
-    # Two orbit buttons and nothing else (Yash, 2026-11-02): LT the left orbit (anti-clockwise), RT the right (clockwise);
-    # a thumb anywhere else steers, as in every TotemButtons hull. The Space card shows the orbit's reach but presses
-    # nothing (LT is its disc); the Mass card is passive since Mass mode was removed. The pad's A hold has no phone button.
+    # One hole button (Yash, 2026-12-10, Docs/Stoat/CONTROLS_PLAN.md): hold the RT disc and drag to move the hole reticle,
+    # lift to place the hole there (StoatSlingConfigSO.touchPlacesOnLift); a thumb anywhere else flies, as in every
+    # TotemButtons hull. The Space card shows the hole's reach but presses nothing (RT is its disc); the Mass card is
+    # passive. LT is free for the neck latch (Docs/Stoat/CHARGE_PLAN.md), which adds its own disc. The pad's A hold has
+    # no phone button.
     profile("Stoat", "TotemButtons", displayOnly=["Space"], extras=[
-        button("LeftStick", "TouchIcon_OrbitLeft", primary=True, tint="Space"),
-        button("RightStick", "TouchIcon_OrbitRight", primary=True, tint="Space")]),
+        button("RightStick", "TouchIcon_OrbitRight", aims=True, primary=True, tint="Space")]),
     # The Angler's squad pick and recall were retired on 2026-10-21 (two alternating groups, ANGLER.md §1m): its four cards
     # are everything, so it takes no extra buttons.
     profile("Angler", "TotemButtons"),

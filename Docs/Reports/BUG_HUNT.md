@@ -155,7 +155,7 @@
   one); `check_gamelist_scenes.py` is clean.
 - **Daily sweep, 2026-12-02 (232 branches): 304 open, 119 being checked after a fix** (423 issues). Five issues were
   seen since the 12-01 sweep; none is a fault in game code, so nothing was fixed. New to this report: "Blender could
-  not be found" (E-fd64b43840, Andrew's machine since 10-26, now on a new machine `ashle`, 12-01 17:39 UTC, at editor load): Unity imports
+  not be found" (E-fd64b43840, Andrew's machine since 10-26, and on a second machine on 12-01, at editor load): Unity imports
   `Assets/_Models/shield1.blend` through Blender, which those machines do not have installed (the file is old, is
   referenced by no prefab or scene, and Amoebius's asset-tool tests read it). Machine environment: install Blender, or
   the asset's owner moves it out of `Assets/` or converts it to FBX. Seen again, unchanged: Vivox's empty server, its
@@ -375,6 +375,32 @@ games the daily challenge should offer is its owner's call.
   `NetworkVesselImpactor.PublishSilence_ClientRpc` (Caleb, Yash): fixed in `2ba10b2bf3`, validating on both branches.
   Pull `Ys-bleeding-edge`; a party match joined as a client then closes it after two clean play tests.
 
+### 2026-12-19 (seen on Amoebius only; not compiled in Unity, no Unity tests run)
+
+- "Projectile already released! Should not call twice!" again, this time mid-match in headless real play on
+  Amoebius (Breakwater, Salvo and Regatta, 2026-12-13), not at round end. The caller is the detonator's delayed
+  return: a SkyBurst missile inside two or three prisms in one physics step commits one detonation per prism, each
+  waits and then returns the round, and the pool's guard refused every return after the first.
+  `ProjectileDetonatorSO` now returns a round only while it is still out of its pool; the guard stays. Breakwater
+  and Salvo, 8 setups: 9 errors before, 0 after. `ProjectileDetonatorReturnTests` fails without the fix. No ledger
+  issue is marked: E-fc9c4c779c (the round-end listener, 12-01 below) was another caller, and this one was never
+  sent from Unity. Not played in Unity; Regatta was played twice after the fix and never reached the case.
+
+### 2026-12-03 (not compiled in Unity, no Unity tests run)
+
+- "No Player found to get domain!" (E-6e925c3b8b) came back from a fourth broadcast RPC, the silence publish, on a
+  guest still loading a scene; it also kept the window under "No-name". Earlier fixes guarded the crystal pickups and
+  the joust one at a time. The broadcast ClientRpcs on `NetworkVesselImpactor` now share one check,
+  `PilotPairedHere`, and `NetworkVesselImpactorRpcTests` fails on a broadcast RPC that skips it without a listed
+  reason. Still open: Fulmen's strike reads the igniter's domain the same way (listed, a follow-up).
+
+### 2026-12-02 (log text only; no issue marked; not compiled, no Unity tests run)
+
+- Relay timeouts (E-4d0d17e44b, E-0a098d80df) are B36: many follow a freeze of 10 s or more, and the freezes have
+  several causes. Both stay open. A `relayDrop` mark now names the longest freeze in the last 30 s that ended after the
+  previous recorded drop, not the latest one. This changes which freeze is named, not whether Relay drops anyone;
+  after a reconnect with no drop recorded it can still name an older freeze (`Docs/PartySystem/BUGS.md` B36).
+
 ### 2026-12-01 (by hand; compiled in the open editor, 0 errors)
 
 Ledger after it: 198 open that were seen since 11-01, 26 being checked. The month's open errors by cause are on
@@ -428,6 +454,15 @@ Ledger after it: 198 open that were seen since 11-01, 26 being checked. The mont
   plants the daughter with it. Not played.
 - Mode preview "no gameplay camera to lend" (E-1eea72bc60): cause not known; five absences shared the
   message. It now names the missing piece (`442f7e7e52`). Still open.
+- AppManager "not found at injection time" (E-bb0801d0dc, E-22344fbacd, E-99d4d23e58, E-4445f3521c): Play was
+  stopped during startup. In the three crash-detector logs that hold it (one on Yash's machine, two on
+  gradi's) and in belac's ledger times, the errors come 0.6 to 2.6 s after "leaving play mode". Play had been
+  running 1 to 14 s (Yash's 328 s run was about 316 s of a stuck main thread). No full stack survives, so the
+  late scene load is inferred, and why the managers are already gone is not known. While the editor is leaving
+  Play mode the lookup now returns null without the error; during play and in a build it still reports it. It
+  reads the editor's state, not `Application.quitting`: Reflex unhooks scene injection on that event, so an
+  injection that still runs may come before it. Not reproduced, not played. E-9fce069a8c and E-9fe3e1b54c
+  (September, same message) have no log, so they are not counted as this.
 
 ### 2026-11-29 (daily sweep)
 

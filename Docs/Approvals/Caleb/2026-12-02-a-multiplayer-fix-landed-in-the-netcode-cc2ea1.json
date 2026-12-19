@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-02-a-multiplayer-fix-landed-in-the-netcode-cc2ea1",
+  "to": "Caleb",
+  "by": "Yash",
+  "date": "2026-12-02T13:16:42+00:00",
+  "area": "Multiplayer netcode lane (your Cell census overlay, #2499)",
+  "summary": "A multiplayer fix landed in the netcode lane while your diag PR is open: the joust ClientRpc skips pilotless hulls. No file is shared with #2499.",
+  "branch": "fix/mp-joust-pilotless-hull",
+  "lane": "netcode",
+  "commit": "9df939b50",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/Impactors/NetworkVesselImpactor.cs"
+  ]
+}

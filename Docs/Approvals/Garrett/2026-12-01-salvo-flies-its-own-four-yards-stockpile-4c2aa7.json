@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-01-salvo-flies-its-own-four-yards-stockpile-4c2aa7",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:31:37+00:00",
+  "area": "Salvo's arena and crystals, Dog Fight's I3 crystals",
+  "summary": "Salvo flies its own four yards (Stockpile / Yard / Lattice / Pickings: 16,698 / 16,100 / 15,424 / 7,404 prisms, hulks 12 / 8 / 3 / 2) and a crystal ladder (players + 5 / + 3 / + 1 / + 0) in place of the Boneyard's four configs and players + 5 on every rung. In Dog Fight and Salvo the I3 rung's team crystals are laid inside the yard.",
+  "why": "The Boneyard's cover grows 3.8x by rung, tuned for a duel; in a demolition race that put more to score on in front of the pilot each rung up. The Boneyard configs are shared by nine scenes and are untouched. The platform scatters team crystals out to 960 u and the yard ends at 520, so five in six hung in open water. Not opened in Unity, not flown.",
+  "branch": "claude/sparrow-games-5d1f60",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/DogFightController.cs",
+    "Assets/_Scripts/Controller/Arcade/SALVO.md",
+    "Assets/_Scripts/Controller/Arcade/SalvoController.cs",
+    "Tools/Build/author_salvo_assets.py"
+  ]
+}

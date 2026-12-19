@@ -1,0 +1,125 @@
+# Flow chart: Cosmic Reef game flow (Copy). Edit on the atlas (flows.html#cosmic-reef-game-flow-v2) or here.
+# Fields: Docs/LoopAtlas/FLOWS.md. One section, node or edge per line.
+schema: 1
+id: "cosmic-reef-game-flow-v2"
+name: "Cosmic Reef game flow (Copy)"
+section: "planning"
+origin: {"tool": "figjam", "key": "W41BXOxBjPSVprDVjCXoeV", "url": "https://www.figma.com/board/W41BXOxBjPSVprDVjCXoeV", "authored": ["2023-02-01", "2023-02-01"], "imported": "2026-12-11", "note": "Recreated from the FigJam board. The atlas copy is the one to edit; FigJam is retired for it."}
+status: {"age": "Authored 2023-02-01 (a copy of the Reef game flow with edits).", "standing": "Historical. Its session ladder (no time to hardcore, 1 to 30 minutes) is the earliest form of the loop tiers.", "use": "History; compare with the loop ladder's tiers."}
+sections:
+- {"id": "116:683", "name": "Group 3", "x": 1872.0, "y": -325.3, "w": 560.0, "h": 234.7, "group": true}
+- {"id": "116:682", "name": "Group 2", "x": 2630.0, "y": -325.3, "w": 560.0, "h": 234.7, "group": true}
+- {"id": "116:684", "name": "Group 4", "x": 1098.0, "y": -325.3, "w": 576.0, "h": 234.3, "group": true}
+- {"id": "116:685", "name": "Group 5", "x": 340.0, "y": -325.3, "w": 560.0, "h": 234.7, "group": true}
+- {"id": "116:502", "name": "Group 1", "x": 1622.0, "y": -912.0, "w": 376.0, "h": 524.0, "group": true}
+nodes:
+- {"id": "116:752", "s": "TEXT", "t": "SWIPE", "x": 1534.0, "y": -293.8, "w": 496.0, "h": 24.0}
+- {"id": "116:753", "s": "TEXT", "t": "SWIPE", "x": 751.0, "y": -293.8, "w": 496.0, "h": 24.0}
+- {"id": "116:754", "s": "TEXT", "t": "SWIPE", "x": 2289.0, "y": -293.8, "w": 496.0, "h": 24.0}
+- {"id": "1:155", "s": "ELLIPSE", "t": "Login /  Main Menu", "x": -688.0, "y": -608.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:158", "s": "ELLIPSE", "t": "Shop", "x": -688.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:217", "s": "ELLIPSE", "t": "Hanger\nchange default ship", "x": -928.0, "y": -320.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:248", "s": "ELLIPSE", "t": "Choose Game Mode", "x": -416.0, "y": -16.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:265", "s": "ELLIPSE", "t": "Mods", "x": -928.0, "y": -96.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:282", "s": "ELLIPSE", "t": "Minigame/tutorials", "x": -904.0, "y": 300.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:299", "s": "ELLIPSE", "t": "Capture the Biome", "x": -472.0, "y": 300.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:316", "s": "ELLIPSE", "t": "Seasonal", "x": -688.0, "y": 300.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:354", "s": "ELLIPSE", "t": "Earn rewards", "x": -688.0, "y": 508.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:603", "s": "ELLIPSE", "t": "social\nchat", "x": -224.0, "y": -608.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "1:666", "s": "ELLIPSE", "t": "Trading", "x": -224.0, "y": -352.0, "w": 176.0, "h": 176.0, "fill": "deep-blue"}
+- {"id": "107:241", "s": "ELLIPSE", "t": "login", "x": -2200.0, "y": -560.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:242", "s": "ELLIPSE", "t": "Shop", "x": -2320.0, "y": -272.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:243", "s": "ELLIPSE", "t": "Hanger\nchange default ship", "x": -2560.0, "y": -272.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:244", "s": "ELLIPSE", "t": "Choose Game Mode", "x": -2080.0, "y": -272.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:245", "s": "ELLIPSE", "t": "Mods", "x": -2560.0, "y": -48.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:246", "s": "ELLIPSE", "t": "Minigame/tutorials", "x": -2416.0, "y": 192.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:247", "s": "ELLIPSE", "t": "Capture the Biome", "x": -1984.0, "y": 192.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:248", "s": "ELLIPSE", "t": "Seasonal", "x": -2200.0, "y": 192.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:249", "s": "ELLIPSE", "t": "Earn rewards", "x": -2200.0, "y": 400.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:253", "s": "ELLIPSE", "t": "social\nchat", "x": -1840.0, "y": -272.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:255", "s": "ELLIPSE", "t": "Trading", "x": -1840.0, "y": -48.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "107:350", "s": "STICKY", "t": "Version 1", "x": -1952.0, "y": -736.0, "w": 240.0, "h": 240.0, "fill": "light-red", "by": "Grace Carpenter"}
+- {"id": "107:354", "s": "STICKY", "t": "Version 2 - adding edits changed color to tell versions apart", "x": -480.0, "y": -800.0, "w": 240.0, "h": 240.0, "fill": "light-red", "by": "Grace Carpenter"}
+- {"id": "116:312", "s": "ELLIPSE", "t": "Launch  Game", "x": 2064.0, "y": -560.0, "w": 176.0, "h": 172.1, "fill": "deep-blue"}
+- {"id": "115:348", "s": "SQUARE", "t": "game select", "x": 1872.0, "y": -325.3, "w": 560.0, "h": 234.7, "fill": "lighter-gray", "in": "116:683"}
+- {"id": "116:329", "s": "ELLIPSE", "t": "Capture the Biome", "x": 1896.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "dark-green", "in": "116:683"}
+- {"id": "116:330", "s": "ELLIPSE", "t": "Seasonal", "x": 2236.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "dark-green", "in": "116:683"}
+- {"id": "116:403", "s": "ELLIPSE", "t": "Earn rewards", "x": 2064.0, "y": -28.1, "w": 176.0, "h": 172.1, "fill": "deep-blue"}
+- {"id": "115:358", "s": "SQUARE", "t": "social", "x": 2630.0, "y": -325.3, "w": 560.0, "h": 234.7, "fill": "lighter-gray", "in": "116:682"}
+- {"id": "115:376", "s": "ELLIPSE", "t": "chat", "x": 2676.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "deep-blue", "in": "116:682"}
+- {"id": "115:386", "s": "ELLIPSE", "t": "Trading", "x": 2962.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "deep-blue", "in": "116:682"}
+- {"id": "115:417", "s": "SQUARE", "t": "hanger", "x": 1098.0, "y": -325.3, "w": 576.0, "h": 234.3, "fill": "lighter-gray", "in": "116:684"}
+- {"id": "115:433", "s": "ELLIPSE", "t": "change default ship", "x": 1147.4, "y": -294.1, "w": 181.0, "h": 171.8, "fill": "violet", "in": "116:684"}
+- {"id": "115:461", "s": "ELLIPSE", "t": "Mods", "x": 1446.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "violet", "in": "116:684"}
+- {"id": "115:478", "s": "SQUARE", "t": "Shop", "x": 340.0, "y": -325.3, "w": 560.0, "h": 234.7, "fill": "lighter-gray", "in": "116:685"}
+- {"id": "115:479", "s": "ELLIPSE", "t": "Ships and mods", "x": 388.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "violet", "in": "116:685"}
+- {"id": "115:480", "s": "ELLIPSE", "t": "Event passes and supscriptions", "x": 688.0, "y": -294.0, "w": 176.0, "h": 172.1, "fill": "violet", "in": "116:685"}
+- {"id": "115:487", "s": "SQUARE", "t": "", "x": 1622.0, "y": -805.0, "w": 176.0, "h": 176.0, "fill": "gray", "in": "116:502"}
+- {"id": "115:490", "s": "SQUARE", "t": "", "x": 1694.0, "y": -736.0, "w": 176.0, "h": 176.0, "fill": "gray", "in": "116:502"}
+- {"id": "115:493", "s": "SQUARE", "t": "", "x": 1822.0, "y": -656.0, "w": 176.0, "h": 176.0, "fill": "medium-gray", "in": "116:502"}
+- {"id": "115:496", "s": "ELLIPSE", "t": "", "x": 1646.0, "y": -800.0, "w": 48.0, "h": 48.0, "fill": "gray", "in": "116:502"}
+- {"id": "115:513", "s": "ELLIPSE", "t": "", "x": 1717.0, "y": -800.0, "w": 48.0, "h": 48.0, "fill": "gray", "in": "116:502"}
+- {"id": "115:545", "s": "ELLIPSE", "t": "", "x": 1662.0, "y": -480.0, "w": 96.0, "h": 92.0, "fill": "gray", "in": "116:502"}
+- {"id": "115:566", "s": "ELLIPSE", "t": "", "x": 1870.0, "y": -912.0, "w": 96.0, "h": 92.0, "fill": "gray", "in": "116:502"}
+- {"id": "116:686", "s": "TRIANGLE_LEFT", "t": "", "x": 1727.0, "y": -160.0, "w": 81.2, "h": 96.0, "fill": "section-gray"}
+- {"id": "116:735", "s": "TRIANGLE_LEFT", "t": "", "x": 958.0, "y": -160.0, "w": 81.2, "h": 96.0, "fill": "section-gray"}
+- {"id": "116:732", "s": "TRIANGLE_RIGHT", "t": "", "x": 2577.2, "y": -256.0, "w": 81.2, "h": 96.0, "fill": "section-gray"}
+- {"id": "119:640", "s": "ELLIPSE", "t": "MinimalMinimal", "x": -2848.0, "y": 1024.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "119:684", "s": "ELLIPSE", "t": "low engagement", "x": -2848.0, "y": 784.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "119:712", "s": "ELLIPSE", "t": "high engagement/commitment/time required", "x": -1952.0, "y": 784.0, "w": 176.0, "h": 176.0, "fill": "light-blue"}
+- {"id": "119:743", "s": "ELLIPSE", "t": "casual", "x": -2624.0, "y": 1024.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "119:760", "s": "ELLIPSE", "t": "midcore", "x": -2400.0, "y": 1024.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "119:770", "s": "ELLIPSE", "t": "hardcore", "x": -2176.0, "y": 1024.0, "w": 176.0, "h": 176.0, "fill": "light-violet"}
+- {"id": "119:773", "s": "ELLIPSE", "t": "poking around in the hangar or shop", "x": -2848.0, "y": 1264.0, "w": 176.0, "h": 176.0, "fill": "gray"}
+- {"id": "119:776", "s": "ELLIPSE", "t": "playing character minigames", "x": -2624.0, "y": 1264.0, "w": 176.0, "h": 176.0, "fill": "dark-green"}
+- {"id": "119:779", "s": "ELLIPSE", "t": "playing the event", "x": -2400.0, "y": 1264.0, "w": 176.0, "h": 176.0, "fill": "dark-green"}
+- {"id": "119:789", "s": "ELLIPSE", "t": "playing a game of Capture the Biome", "x": -2176.0, "y": 1264.0, "w": 176.0, "h": 176.0, "fill": "dark-green"}
+- {"id": "119:807", "s": "ELLIPSE", "t": "League of legends wild rift", "x": -1952.0, "y": 1264.0, "w": 176.0, "h": 176.0, "fill": "red"}
+- {"id": "119:810", "s": "ELLIPSE", "t": "no time", "x": -2848.0, "y": 1472.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "119:813", "s": "ELLIPSE", "t": "1 minute", "x": -2624.0, "y": 1472.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "119:816", "s": "ELLIPSE", "t": "5 minutes", "x": -2400.0, "y": 1472.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "119:819", "s": "ELLIPSE", "t": "10 minutes", "x": -2176.0, "y": 1472.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+- {"id": "119:822", "s": "ELLIPSE", "t": "~30 minutes", "x": -1952.0, "y": 1472.0, "w": 176.0, "h": 176.0, "fill": "violet"}
+edges:
+- {"id": "1:568", "a": "1:155", "b": "1:158"}
+- {"id": "1:582", "a": "1:155", "b": "1:248"}
+- {"id": "107:204", "a": "1:155", "b": "1:248"}
+- {"id": "1:596", "a": "1:155", "b": "1:217"}
+- {"id": "1:659", "a": "1:603", "b": "1:666"}
+- {"id": "1:739", "a": "1:248", "b": "1:316"}
+- {"id": "1:753", "a": "1:248", "b": "1:299"}
+- {"id": "1:781", "a": "1:217", "b": "1:265"}
+- {"id": "1:795", "a": "1:217", "b": "1:282"}
+- {"id": "1:809", "a": "1:282", "b": "1:354"}
+- {"id": "1:823", "a": "1:316", "b": "1:354"}
+- {"id": "1:837", "a": "1:299", "b": "1:354"}
+- {"id": "1:865", "a": "1:354", "b": "1:155", "cap": "both"}
+- {"id": "107:215", "a": "1:155", "b": "1:603", "cap": "both"}
+- {"id": "107:250", "a": "107:241", "b": "107:242"}
+- {"id": "107:251", "a": "107:241", "b": "107:244"}
+- {"id": "107:252", "a": "107:241", "b": "107:243"}
+- {"id": "107:254", "a": "107:241", "b": "107:253"}
+- {"id": "107:256", "a": "107:253", "b": "107:255"}
+- {"id": "107:257", "a": "107:255", "b": "107:242"}
+- {"id": "107:258", "a": "107:242", "b": "107:245"}
+- {"id": "107:259", "a": "107:244", "b": "107:248"}
+- {"id": "107:260", "a": "107:244", "b": "107:247"}
+- {"id": "107:261", "a": "107:242", "b": "107:248"}
+- {"id": "107:262", "a": "107:243", "b": "107:245"}
+- {"id": "107:263", "a": "107:243", "b": "107:246"}
+- {"id": "107:264", "a": "107:246", "b": "107:249"}
+- {"id": "107:265", "a": "107:248", "b": "107:249"}
+- {"id": "107:266", "a": "107:247", "b": "107:249"}
+- {"id": "107:267", "a": "107:249", "b": "107:255"}
+- {"id": "107:268", "a": "107:249", "b": "107:242"}
+- {"id": "107:269", "a": "107:242", "b": "107:243"}
+- {"id": "107:270", "a": "107:245", "b": "107:244"}
+- {"id": "115:576", "a": "115:566", "b": "115:490"}
+- {"id": "115:598", "a": "115:490", "b": "115:545"}
+- {"id": "116:565", "a": "116:312", "b": "115:348"}
+- {"id": "116:676", "a": "115:348", "b": "116:403"}
+- {"id": "119:705", "a": "119:684", "b": "119:712"}
+- {"id": "120:383", "a": "119:810", "b": "119:813", "cap": "none"}
+- {"id": "120:397", "a": "119:813", "b": "119:816", "cap": "none"}
+- {"id": "120:411", "a": "119:816", "b": "119:819", "cap": "none"}
+- {"id": "120:425", "a": "119:819", "b": "119:822", "cap": "none"}

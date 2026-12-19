@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-a-domain-pick-made-before-the-local-play-53f68c",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T19:31:08+00:00",
+  "area": "Arcade configure modal (UI/Modals)",
+  "summary": "A domain pick made before the local Player resolves now waits up to 10 s and is sent when it does, instead of being dropped with a red error (E-9befe1d612: a guest's remembered domain was lost when the host opened a card, so the guest flew Jade). New partial ArcadeGameConfigureModal.PendingDomainPick.cs; the tile still lights only after the server request.",
+  "branch": "claude/bug-ledger-top-fixes-1204",
+  "commit": "cd3464876"
+}

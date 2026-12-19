@@ -38,12 +38,12 @@ namespace CosmicShore.Gameplay
         [Header("AI reapers - per AI difficulty (index = Easy 1, Medium 2, Hard 3, Legendary 4)")]
         [Tooltip("Seconds the AI circles a sheaf's rim, the sheaf inside its turn, so the trailing chain mows the " +
                  "stalks and banks energy in the ball, before it turns in through the core.")]
-        public float[] aiMowSeconds = { 2f, 3f, 4f, 5f };
+        public float[] aiMowSeconds = { 3f, 5f, 7f, 9f };
 
         [Tooltip("How far (u) from the stalk tips the AI's lap runs, in the wheel's plane: 0 at the tips, negative " +
                  "inside them. Deeper laps cut more (the stalk lab: 38 cuts a lap at the tips, 68 thirty u inside) and " +
                  "risk the ball meeting an uncut stalk and spending its bank there.")]
-        public float[] aiMowStandoff = { 0f, -10f, -20f, -25f };
+        public float[] aiMowStandoff = { 0f, -5f, -10f, -15f };
 
         [Tooltip("The farthest (u) an omni crystal may be for the AI to break off and take it (its 12 s windmill).")]
         public float[] aiCrystalReach = { 250f, 400f, 550f, 700f };
@@ -57,11 +57,14 @@ namespace CosmicShore.Gameplay
         [Range(5f, 90f)] public float aiMowLeadDegrees = 40f;
 
         [Tooltip("The AI flies this far (u) PAST a core's centre when it turns in, so the hull goes through and the " +
-                 "trailing ball is dragged across the core rather than braking short.")]
-        [Min(0f)] public float aiStrikeOvershoot = 120f;
+                 "trailing ball is dragged across the core rather than braking short. The slack ball trails up to a " +
+                 "chain (140 u) behind, so the run past the core must be longer than that.")]
+        [Min(0f)] public float aiStrikeOvershoot = 300f;
 
-        [Tooltip("Seconds the AI holds its dive down the axle through a core before choosing its next sheaf.")]
-        [Min(0.2f)] public float aiStrikeSeconds = 2.5f;
+        [Tooltip("Seconds the AI holds its dive down the axle through a core before choosing its next sheaf. The " +
+                 "dive starts 1.4 reaches out and the ball follows a chain behind: at 2.5 s the hull turned away " +
+                 "before the ball reached the core (thresher_arcade_lab).")]
+        [Min(0.2f)] public float aiStrikeSeconds = 4.5f;
 
         [Tooltip("Longest the AI climbs out of the wheel's plane toward the axle before it dives anyway (s).")]
         [Min(0.2f)] public float aiClimbSeconds = 3f;

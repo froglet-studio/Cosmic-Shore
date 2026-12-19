@@ -21,9 +21,9 @@ namespace CosmicShore.Gameplay
     {
         const string BarrierOwnerId = "BreakwaterBarriers";
 
-        [Header("Barriers (I4)")]
-        [Tooltip("Lay the curtain walls, locks, minefields, movers and flak batteries across the legs the ruins leave bare. Off = the legs " +
-                 "between ruins stay open water.")]
+        [Header("Barriers (I2 curtains, I3 the kinds that stand still, I4 all)")]
+        [Tooltip("Lay the curtain walls, locks, minefields, movers and flak batteries across the legs the ruins leave bare " +
+                 "(which kinds stand on which rung: BreakwaterBarriers.KindsOnRung). Off = those legs stay open water on every rung.")]
         [SerializeField] bool layBarriers = true;
         [Tooltip("How many broken barrier prisms may grow back in one frame.")]
         [SerializeField, Min(1)] int barrierRegrowPerFrame = 24;

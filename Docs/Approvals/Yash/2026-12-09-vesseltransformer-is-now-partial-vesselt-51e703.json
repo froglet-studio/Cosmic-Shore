@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-09-vesseltransformer-is-now-partial-vesselt-51e703",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T10:42:50+00:00",
+  "area": "VesselTransformer (movement base)",
+  "summary": "VesselTransformer is now partial; VesselTransformer.Impact.cs adds UnboostedCruise and BleedSpeed (KickSpeed's mirror). VesselChangeSpeedByPrismEffectSO gets momentumRetained (default 1, no change for any hull); only the Manta sets it (0.5).",
+  "why": "Garrett 2026-12-09: 'manta needs to be slowed more from collisions'. The throttle slow never touched the tracked speed, so a Soaring Manta lost ~0.25 s a hit; now ~0.58 s.",
+  "branch": "claude/manta-collision-redline-courses",
+  "commit": "de7476e35",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/VesselTransformer.Impact.cs"
+  ]
+}

@@ -1,0 +1,331 @@
+<title>Tumult World Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky cross-section "instrument" at the top; sections below read like a survey dossier. */
+:root{
+  --bg:#eef1f3; --panel:#f8fafb; --ink:#16202a; --muted:#566573; --rule:#c9d2da;
+  --tungsten:#7d8a96; --wind:#2f6f8f; --accent:#b4572b;
+  --jade:#2f8a6a; --gold:#b58a1e; --ruby:#a8323f;
+  --s:#2f6f8f; --d:#6b5aa8; --a:#b4572b;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f151b; --panel:#151d25; --ink:#e3e9ee; --muted:#93a2b0; --rule:#2a3540;
+  --tungsten:#8e9ba7; --wind:#6fb3d3; --accent:#e08a5c;
+  --jade:#5cc39c; --gold:#e0b44a; --ruby:#e06a77; --s:#6fb3d3; --d:#a998e6; --a:#e08a5c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --panel:#151d25; --ink:#e3e9ee; --muted:#93a2b0; --rule:#2a3540;
+  --tungsten:#8e9ba7; --wind:#6fb3d3; --accent:#e08a5c;
+  --jade:#5cc39c; --gold:#e0b44a; --ruby:#e06a77; --s:#6fb3d3; --d:#a998e6; --a:#e08a5c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.05;margin:0}
+h1{font-size:clamp(56px,11vw,120px);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(30px,5vw,44px);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:22px;font-weight:700;letter-spacing:.02em}
+p{margin:0;max-width:66ch}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header.hero{padding-block:40px 8px;display:grid;gap:14px}
+.lede{font-size:19px;max-width:60ch}
+section{padding-block:40px;border-top:1px solid var(--rule);display:grid;gap:18px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;padding:1px 6px;border-radius:3px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.tag.s{color:var(--s)}.tag.d{color:var(--d)}.tag.a{color:var(--a)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+/* instrument */
+.inst{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.instgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center}
+canvas{width:100%;height:auto;display:block;max-width:100%}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-family:var(--mono);font-size:13px}
+.readout div{display:grid;gap:0}
+.readout b{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.readout .wide{grid-column:1/-1}
+.band-name{font-family:var(--display);font-size:24px;font-weight:800;text-transform:uppercase;color:var(--accent)}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=range]:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){.instgrid{grid-template-columns:1fr}.inst{position:static}.readout b{font-size:22px}}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cols>div{min-width:0;display:grid;gap:8px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.card h3 small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;font-weight:400;display:block;margin-top:4px;text-transform:uppercase}
+.dom{border-top:4px solid var(--c)}
+.dom.jade{--c:var(--jade)}.dom.gold{--c:var(--gold)}.dom.ruby{--c:var(--ruby)}
+.dom h3{color:var(--c)}
+ul{margin:0;padding-left:1.1em;display:grid;gap:6px;max-width:66ch}
+.recipe{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.5}
+.pending{font-family:var(--mono);font-size:11px;color:var(--a)}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;max-width:70ch}
+.tl{display:grid;gap:0;border-left:2px solid var(--rule);margin-left:6px}
+.tl div{padding:6px 0 10px 18px;position:relative;max-width:70ch}
+.tl div::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--tungsten)}
+.tl .yr{font-family:var(--mono);font-size:12px;color:var(--muted);display:block}
+.q{display:grid;gap:4px}
+.q b{font-family:var(--body);font-weight:600}
+a{color:var(--wind)}
+.small{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <span class="label">Terminal experiment · Earth-life gravity adaptation · world model v1 · 2026-11-01</span>
+  <h1>Tumult</h1>
+  <p class="lede">A world the Terminal built to bend Earth life toward heavier and lighter worlds. It spins once an hour, weighs ten gravities at its poles and a tenth of one at its rim, and could not hold its shape for a day without the machine inside it. Drag along the slider to stand anywhere from the rim to the pole.</p>
+  <div class="legend"><span><span class="tag s">S</span> from a source (Notion, or the parallel interactions thread)</span><span><span class="tag d">D</span> derived here from sourced numbers</span><span><span class="tag a">A</span> proposed here, needs a yes or no</span></div>
+</header>
+</div>
+
+<div class="inst" id="inst">
+ <div class="wrap">
+  <div class="instgrid">
+   <div>
+     <canvas id="cv" width="900" height="300" aria-label="Cross-section of Tumult with a marker at the chosen latitude"></canvas>
+     <div class="slider"><label for="lat">Rim 0°</label><input id="lat" type="range" min="0" max="90" step="1" value="22" aria-label="Latitude"><span>Pole 90°</span></div>
+   </div>
+   <div class="readout" aria-live="polite">
+     <div class="wide"><span class="label" id="r-where">Latitude</span><span class="band-name" id="r-band">Band</span></div>
+     <div><span class="label">You weigh</span><b id="r-g">1.00 g</b></div>
+     <div><span class="label">Ground speed</span><b id="r-v">46.5 km/s</b></div>
+     <div><span class="label">Air thins every</span><b id="r-h">8 km</b></div>
+     <div><span class="label">Tallest tree</span><b id="r-t">115 m</b></div>
+     <div><span class="label">A 1 m fall feels like</span><b id="r-f">1 m</b></div>
+     <div><span class="label">Largest beast, vs Earth</span><b id="r-k">1×</b></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="wrap">
+
+<section id="body">
+  <h2>The body of the world</h2>
+  <p>Four numbers about Tumult are canon in Notion: ten times Earth's surface, a one-hour day, 10 g at the pole and 0.1 g at the equator. Taken together they fix the planet's shape. Solving for a spinning spheroid that meets all four gives a lens, four times wider than it is thick.</p>
+  <div class="tbl"><table>
+    <tr><th>Fact</th><th>Value</th><th>Tag and source</th></tr>
+    <tr><td>Surface area</td><td class="num">10 × Earth (5.1 billion km²)</td><td><span class="tag s">S</span> Notable proper nouns</td></tr>
+    <tr><td>Day</td><td class="num">1 hour</td><td><span class="tag s">S</span> Tumult page; Timelines</td></tr>
+    <tr><td>Gravity at the pole</td><td class="num">10 g</td><td><span class="tag s">S</span> Tumult page</td></tr>
+    <tr><td>Gravity at the equator</td><td class="num">0.1 g</td><td><span class="tag s">S</span> Tumult page</td></tr>
+    <tr><td>Equatorial radius</td><td class="num">26,780 km (4.2 × Earth)</td><td><span class="tag d">D</span> solved from the four above</td></tr>
+    <tr><td>Polar radius</td><td class="num">6,650 km (about Earth's)</td><td><span class="tag d">D</span></td></tr>
+    <tr><td>Flattening</td><td class="num">0.75</td><td><span class="tag d">D</span> Earth's is 0.003</td></tr>
+    <tr><td>Mean density</td><td class="num">24.9 g/cm³</td><td><span class="tag d">D</span> canon says "roughly tungsten" (19.3); the solve needs 30% more, see the Keel below</td></tr>
+    <tr><td>Mass</td><td class="num">83 Earths</td><td><span class="tag d">D</span></td></tr>
+    <tr><td>Ground speed at the rim</td><td class="num">46.7 km/s</td><td><span class="tag d">D</span> orbit there is 47.0 km/s, so the rim is 300 m/s short of orbit</td></tr>
+    <tr><td>Escape speed from the pole</td><td class="num">100 km/s</td><td><span class="tag d">D</span></td></tr>
+    <tr><td>Where you weigh 1 g</td><td class="num">latitude 22°</td><td><span class="tag d">D</span> the Earthline</td></tr>
+    <tr><td>Year</td><td class="num">8,766 hours (Earth's)</td><td><span class="tag s">S</span> Timelines conversion table</td></tr>
+    <tr><td>Distance to Sol</td><td class="num">about 24,000 ly, 20 h by Ark</td><td><span class="tag s">S</span> <a href="https://claude.ai/artifact/8bvB2BA3AoUWmkt89wwGB2">HyperSea Fact Sheet</a></td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h3>The Face <small>latitude 55° to 90° · 4 to 10 g · 82% of the surface</small></h3><p>The two broad flat sides of the lens. A disk about 40,000 km across on each side, heaviest at its centre. Most of Tumult's ground is here, and most of it is too heavy for unmodified Earth life. <span class="tag d">D</span></p></div>
+    <div class="card"><h3>The Brow <small>latitude 10° to 55° · 0.45 to 3.5 g · 16%</small></h3><p>Where the face curls over toward the rim. Still 1.6 Earths of ground, and it holds the Earthline. Most cities and most stories live here. <span class="tag d">D</span></p></div>
+    <div class="card"><h3>The Rim <small>latitude 0° to 10° · 0.1 to 0.45 g · 2%</small></h3><p>A narrow belt around the edge, almost in orbit. Kilometre-tall trees, kaiju, airship ports and the launch shore. 0.19 Earths of ground, about the size of Asia. <span class="tag d">D</span></p></div>
+  </div>
+  <p class="small">The names Face, Brow and Rim are proposals <span class="tag a">A</span>. Canon says Tumultians say "uphill" and "downhill" for north and south <span class="tag s">S</span>; on a lens that reads naturally as uphill toward the heavy pole and downhill toward the light rim, so a northerner travelling to the north pole goes uphill, and so does a southerner going to the south pole <span class="tag a">A</span>.</p>
+</section>
+
+<section id="keel">
+  <h2>Why it cannot exist on its own: the Keel</h2>
+  <p>A body this dense spinning once an hour is past the point where gravity can hold a fluid shape. For a spinning self-gravitating body the limit is ω²/(πGρ) ≈ 0.45; Tumult sits at 0.58 <span class="tag d">D</span>. Left alone it would fling its rim into a disk. On its natural shape the ground would also tilt hard toward the rim, up to 67° from level at mid-latitudes, so oceans and air would drain to the equator <span class="tag d">D</span>.</p>
+  <p>So the Terminal holds Tumult together. Call the machine the <b>Keel</b> <span class="tag a">A</span>: an etherion lattice through the planet that does two jobs. It carries the stress that keeps the lens from flying apart, and it redistributes mass inside the planet so that the ground everywhere is level to the local pull. The extra 30% of density over tungsten is the Keel's own tensioned core, since tension raises an infused body's mass <span class="tag a">A</span>.</p>
+  <div class="callout"><p><b>The rule the Keel obeys.</b> Etherion moves properties and never makes them. The Keel's stress and mass are paid for continuously, and the bill goes to Tumult's sun and to the omni the Terminal collects. If the payment stops, the Rim leaves first. The interactions thread's hard limits bind the Keel like everything else: the Terminal cannot make etherions, so it farms them; every Terminal device hangs on a field line from a Terminal source; every infusion leaks, so the Keel needs constant upkeep. This is the most important constraint on the Terminal anywhere in the setting, and a natural story lever: a Keel fault is a world-ending event the Terminal cannot hide. <span class="tag a">A</span> <span class="pending">checked against the interactions spec, 2026-11-01</span></p></div>
+  <p>Tumult is also a planet-sized computer that "runs every possible experiment" <span class="tag s">S</span>. The Keel is how: by moving mass it can retune gravity region by region, slowly. It cannot change the spin, so the 10 g to 0.1 g span is fixed, but it can sharpen or soften the gradient between them. Each region is an experimental arm with a gravity setpoint <span class="tag a">A</span>.</p>
+</section>
+
+<section id="sky">
+  <h2>Wind, sky and the hour-long day</h2>
+  <ul>
+    <li><b>High winds everywhere, with windbreaks</b> is canon <span class="tag s">S</span>. The physics demands it: a one-hour day makes the Coriolis effect 24 times stronger than Earth's, so weather breaks into tight, fast cyclones in many narrow bands rather than a few broad ones <span class="tag d">D</span>.</li>
+    <li><b>Air depth changes a hundredfold.</b> At the pole the air halves in density every 0.6 km, so the sky is a thin bright lid and a hill can stick out of the breathable layer. At the rim it halves every 60 km, deep enough to float in <span class="tag d">D</span>.</li>
+    <li><b>The Veil.</b> Air at the rim is only 300 m/s short of orbit, so storms throw some of it off. Tumult wears a faint ring of lost air and dust over its equator, which the Terminal skims and returns <span class="tag a">A</span>.</li>
+    <li><b>Night comes every half hour.</b> Nobody sleeps by the day. Tumultians sleep by the week, which is 200 days long (120 workdays, 80 rest days) <span class="tag s">S</span>, and a "month" is 800 days with no moon <span class="tag s">S</span>. A Tumultian lifetime is measured in hundreds of thousands of days, so ages are given in Earth years <span class="tag a">A</span>.</li>
+  </ul>
+</section>
+
+<section id="bands">
+  <h2>The experiment arms</h2>
+  <p>The Terminal built Tumult "to evolve Earth ecosystems into variable gravities, with the intent to transplant them onto high and low gravity planets" <span class="tag s">S</span>. Read that literally and the map draws itself: seed life where it weighs what it weighed on Earth, then let it climb uphill and downhill under hyper-accelerated selection. Every lineage on Tumult is graded by how far from the Earthline it has gone.</p>
+  <div class="tbl"><table>
+    <tr><th>Arm</th><th>Gravity</th><th>Bodies</th><th>Peoples and places</th></tr>
+    <tr><td><b>Pole Anvil</b><br><span class="small">75° to 90°</span></td><td class="num">7 to 10 g</td><td>Low, wide, short-limbed, many-legged; tardigrade, beetle and badger lineages. Hearts like pumps, bones like stone.</td><td>Mines and forges; nothing tall stands. The heaviest resource country, since the canon world is "resource abundant" <span class="tag s">S</span>.</td></tr>
+    <tr><td><b>The Steeps</b><br><span class="small">55° to 75°</span></td><td class="num">4 to 7 g</td><td>Dense-muscled, low-slung, fast in short bursts.</td><td>The Spartanic tribes <span class="tag s">S</span>, placed here <span class="tag a">A</span>: people who earn standing by going uphill.</td></tr>
+    <tr><td><b>Midlands</b><br><span class="small">30° to 55°</span></td><td class="num">1.4 to 3.5 g</td><td>Heavy-set Earth body plans.</td><td>The People's Holocracy of North Lintukoto <span class="tag s">S</span>, placed here <span class="tag a">A</span>.</td></tr>
+    <tr><td><b>The Earthline</b><br><span class="small">around 22°</span></td><td class="num">1 g</td><td>The control group: life closest to its Terran seed stock.</td><td>Where the seed ships landed <span class="tag a">A</span>, and still where most beacons and seedship services cluster.</td></tr>
+    <tr><td><b>Lowlands</b><br><span class="small">10° to 20°</span></td><td class="num">0.45 to 0.9 g</td><td>Long-limbed, leaping, gliding.</td><td>Sea guilds and the first airship yards.</td></tr>
+    <tr><td><b>The Rim</b><br><span class="small">0° to 10°</span></td><td class="num">0.1 to 0.45 g</td><td>Giants. Trees reach a kilometre; animals can be ten times Earth's largest in length <span class="tag d">D</span>.</td><td>The city inside a very large tree and the Kaiju skeleton city <span class="tag s">S</span>, both placed here because only the Rim can grow them <span class="tag a">A</span>. The Cosmic Shore was born here <span class="tag s">S</span>: the shore is the edge of the world, where orbit is a step away.</td></tr>
+  </table></div>
+  <p class="small">Body sizes scale with one over gravity: the tallest tree and the largest land animal are limited by lifting water and carrying weight, both of which scale with g <span class="tag d">D</span>. Canon leaves the north-south asymmetry open <span class="tag s">S</span>; a proposal for it is in the questions at the end.</p>
+</section>
+
+<section id="people">
+  <h2>Who lives there</h2>
+  <div class="cols">
+    <div><h3>Every living thing is three</h3><p>Every lifeform on Tumult is a triple hybrid, such as man-bear-pig, scorpion-frog-chameleon or morel-orchid-tree; people always have human as one of their three <span class="tag s">S</span>. Children draw two of their four parental lineages, and if both parents carry human, so do the children <span class="tag s">S</span>. The tabletop system makes each person "a specific reading of their three bloodlines" with traits drawn from each <span class="tag s">S</span>.</p>
+    <p>A proposal for why it is always three <span class="tag a">A</span>: three is the Terminal's experimental design. One lineage carries the gravity adaptation, one carries the niche, and human carries the mind the Terminal is protecting. Three also matches the three domains.</p></div>
+    <div><h3>Gravity is written in the body</h3><p>Adaptation on Tumult is "controlled by setpoints" <span class="tag s">S</span>. Read here as each body carrying a gravity setpoint it was bred for, which it can shift slowly <span class="tag a">A</span>. Moving more than one arm uphill or downhill in a hurry brings gravity sickness until the setpoint catches up. This is why travel between arms is a profession and not a stroll, and why beacons matter.</p></div>
+  </div>
+  <h3>The three domains</h3>
+  <p>On Tumult a domain grants access and authority within its socio-economic structure <span class="tag s">S</span>. Everyone starts Ruby; work changes your colour.</p>
+  <div class="cols">
+    <div class="card dom ruby"><h3>Ruby <small>hunters and explorers · the start</small></h3><p>Everyone's caddis analog begins Ruby <span class="tag s">S</span>. Ruby means you answer to yourself. Ruby rescue needs an omni deposit up front <span class="tag s">S</span>.</p></div>
+    <div class="card dom gold"><h3>Gold <small>merchants · a paid contract</small></h3><p>Take a paid contract and your caddis turns Gold <span class="tag s">S</span>. Gold always pays your rescue fees <span class="tag s">S</span>.</p></div>
+    <div class="card dom jade"><h3>Jade <small>preservers · a volunteer appointment</small></h3><p>Accept a volunteer appointment and your caddis turns Jade <span class="tag s">S</span>. Jade always has Jade's back; tips are welcome <span class="tag s">S</span>.</p></div>
+  </div>
+</section>
+
+<section id="power">
+  <h2>Three ways to be strong</h2>
+  <p>Canon balances magic, adaptation and technology, each with different mechanics: magic is powerful but addictive, adaptation is set by setpoints, technology is resource-hungry but customisable <span class="tag s">S</span>. All three run on the same etherion physics, which is being reworked in a parallel thread. The four flavours are Mass, Charge, Space and Time; tension raises all four, compression lowers them; acid opens and base shuts the transport channels; an electric field aims a body's state; and nothing is created, every effect is paid for <span class="tag s">S</span>.</p>
+  <div class="cols">
+    <div class="card"><h3>Magic <small>eating the field</small></h3><p>Prisms are mixed states that are bio-compatible; Tumult life eats them to activate powers <span class="tag s">S</span>. The body becomes the crystal. The addiction is the bill: a power drawn through the body leaves a debt in it, and the craving is that debt asking to be paid with another prism <span class="tag a">A</span>.</p></div>
+    <div class="card"><h3>Adaptation <small>being built for it</small></h3><p>The body's own lineages and setpoints. Free to use and never addictive, but slow to change and locked to the arm you were bred for. The Steeps tribes are adaptation's champions <span class="tag a">A</span>.</p></div>
+    <div class="card"><h3>Technology <small>engineering the field</small></h3><p>Infused materials worked by craft. Costs materials and labour instead of the body. Below is how it works at the primitive level, which the setting should understand completely.</p></div>
+  </div>
+  <h3>Primitive etherion engineering</h3>
+  <p>Stretching an infused body costs work and buys the property at a fixed rate; compressing it gives the work back like a spring. Every effect slides down its own gradient. So the first engineers on Tumult build with springs, presses, windlasses, bows and bent frames <span class="tag s">S</span> <span class="pending">from the interactions thread's five laws, 2026-11-01; see <a href="https://claude.ai/artifact/GRXLicf4UnhXjQVFqWrEZr">The Etherion Laws</a></span>.</p>
+  <div class="tbl"><table>
+    <tr><th>Device</th><th>How it works</th><th>Where it matters</th></tr>
+    <tr><td><b>Tensegrity airship</b></td><td>Struts of mass-infused timber held in compression by plain steel cables. Squeezed, the struts lose mass until the hull weighs less than the air it displaces. The crew's windlass tightens or eases the cables to climb or sink, so lift is paid for in cranking and the cables carry the Ledger's mirror strain.</td><td>Lowlands and Rim, where little lift is needed. Canon has an airship guide service <span class="tag s">S</span>.</td></tr>
+    <tr><td><b>Bent-frame windbreak</b></td><td>A wall of space-infused lattice, bent so its windward face is compressed and its lee is stretched. Air slides down the space gradient and over the top instead of through the town.</td><td>Every settlement. Canon: high winds everywhere, but windbreaks <span class="tag s">S</span>.</td></tr>
+    <tr><td><b>Strain battery</b></td><td>Bend an infused bar: the stretched side goes positive, the squeezed side negative. A bent bar is a battery; clamping it holds the charge.</td><td>Lamps, signals and the first telegraphs.</td></tr>
+    <tr><td><b>Heavy-coat</b></td><td>A harness of compression-loaded mass-infused plates that lightens what a porter carries. The porter winds it at the bottom of the hill and it unwinds as they climb.</td><td>Uphill trade into the Steeps and Anvil.</td></tr>
+    <tr><td><b>Slow-glass clock</b></td><td>A compressed time-infused pendulum runs slow at a known rate, giving a stable reference to count hour-long days and 200-day weeks.</td><td>Navigation, the calendar, guild contracts.</td></tr>
+    <tr><td><b>Acid sluice</b></td><td>A valve dosed with acid opens an infused channel; dosed with base it seals it. Controls heat and charge flow in forges.</td><td>Anvil forges, where heat would otherwise shake infusions loose.</td></tr>
+    <tr><td><b>Lodestone rail</b></td><td>A magnetic field confines an infused effect into a channel, so mass or charge flows along a track at low cost.</td><td>Brow railways and the first launch tracks at the Rim.</td></tr>
+  </table></div>
+  <p class="small">Fixed rule to keep this honest: heat shakes infusions loose and cold holds them <span class="tag s">S</span>, so forges need sluices, the cold Anvil keeps charge well, and the hot storm belts wear infusions out fast.</p>
+</section>
+
+<section id="leaving">
+  <h2>Leaving the well</h2>
+  <p>Life on Tumult infuses itself, and the vessels it builds, with etherions as a natural part of living. Infused beings and their ships expand when they leave a gravity well: they spread into a gaseous crystal whose particles stay connected across vast distances. The traveller does not feel themselves grow. They see the universe shrink into a squeezed sponge they cross quickly, and at the far end they shrink back down as they fall into the destination's well. The hydrogen they seem to fly through as a liquid is unchanged; it only looks liquid because of how much of it they cross at that size and speed <span class="tag s">S</span> Garrett, 2026-11-01.</p>
+  <ul>
+    <li><b>Why the Shore is at the Rim.</b> The Rim is 300 m/s short of orbit, the shallowest point of Tumult's well, so it is where expansion begins. The Cosmic Shore was born on the edge of the world because that is where the world lets go <span class="tag a">A</span>.</li>
+    <li><b>Size follows the well.</b> A gravity well squeezes infused bodies small (Law II), so the same infused person or ship sits measurably smaller at the 10 g pole than at the 0.1 g rim, and swells a little with every step downhill. Plain matter keeps its size, so an infused traveller's tools fit loosely uphill and tightly at the Rim <span class="tag s">S</span> Etherion Laws <span class="tag a">A</span> for the consequences.</li>
+    <li><b>Infusion follows the arms.</b> Everyone on Tumult carries some infusion, but the heavy Face holds it tight. Rim-bred people and Rim-grown ships expand most readily, so the first spacefarers and the first guide service come from the Rim <span class="tag a">A</span>.</li>
+    <li><b>Uninfused matter stays behind.</b> Plain matter does not expand, so cargo and people bound for the HyperSea must be infused before launch. That makes infusion a trade, a rite and a gate between domains <span class="tag a">A</span>.</li>
+    <li><b>The size change is uniform.</b> Every length scale changes together, which is the warp effect for depicting it in game <span class="tag s">S</span>.</li>
+  </ul>
+</section>
+
+<section id="terminal">
+  <h2>The Terminal on Tumult</h2>
+  <p>The Terminal never takes a body. It appears only as interface breadcrumbs: holographic terminals on Ark HUDs, seed ships and waypoint beacons <span class="tag s">S</span>. It acts through services and incentives, never orders.</p>
+  <div class="cols">
+    <div><h3>What each seedship provides <span class="tag s">S</span></h3><ul>
+      <li>Concentrating elemental crystals into omni, which is currency.</li>
+      <li>An Uber-like travel system.</li>
+      <li>Rewards for gene-pool data, scaled by how unique the genes are (new species data earns gear such as hoverboots).</li>
+      <li>The competitive sport.</li>
+      <li>Small consumable omni for knowledge transfer.</li></ul></div>
+    <div><h3>How travellers survive <span class="tag s">S</span></h3><ul>
+      <li>Invulnerability is standard equipment, but it draws energy from your caddis.</li>
+      <li>Inside a beacon's range you are protected.</li>
+      <li>A beacon refuels you if you share its domain; realignment terms vary by beacon.</li>
+      <li>The Terminal limits artifact power to on-mission use; ancient artifacts ignore the limit.</li></ul></div>
+  </div>
+  <h3>The four guide services</h3>
+  <p>Over land between city-states, then by sea, then by airship; the fourth and most prestigious is the Terminal's own, flown by those who buy their first spaceship and join the Cosmic Shore, guiding people from Tumult out into the galaxy <span class="tag s">S</span>. Most of those journeys are colonisation: transplanting Tumult's adapted life onto the worlds the Terminal emptied <span class="tag s">S</span>.</p>
+  <h3>The sport</h3>
+  <p>Players hold nodes by majority of their personal sphere of influence, and winning brings powerful items and spells <span class="tag s">S</span>. The ground game grows into the seven-node space sport of the inaugural HyperSea tournament <span class="tag s">S</span>. A proposal: the ground game is played across gravity arms, so a team needs people bred uphill and downhill <span class="tag a">A</span>.</p>
+</section>
+
+<section id="history">
+  <h2>Timeline</h2>
+  <p class="small">From the 2026 Timelines page. The 2022 Mutaverse timeline (Earth destroyed in 2179, Tumult finished in 3022) is older and treated as superseded.</p>
+  <div class="tl">
+    <div><span class="yr">2025 to 2150 · Epoch 1, Era 1</span>Hilma is hidden from the AI as an Easter egg. Ends with the lions' extinction. <span class="tag s">S</span></div>
+    <div><span class="yr">2350 · 2450</span>The Consortium decentralises AI; etherions are discovered on Neptune. <span class="tag s">S</span></div>
+    <div><span class="yr">2500 to 2700 · Era 3</span>First contact, war, and the Terracide. <span class="tag s">S</span> Tumult is built during these two centuries, far from Sol <span class="tag a">A</span>.</div>
+    <div><span class="yr">2700 · Epoch 2 begins</span>Seed ships carry the Terran biosphere to Tumult and the experiment starts; Harper arrives with them <span class="tag s">S</span>.</div>
+    <div><span class="yr">2700 to 102,700 · Era 1</span>Intelligence evolves beyond the animal level; kaiju arise. <span class="tag s">S</span></div>
+    <div><span class="yr">102,700 to 112,700 · Era 2</span>Independent pods meet. Differences between their AIs drive differences between civilisations; conflict is channelled into the first sports, collaboration into dealing with kaiju; travel improves from wheels to boats, rail and aeronautics. <span class="tag s">S</span></div>
+    <div><span class="yr">112,700 to 112,770 · Era 3</span>The first group goes out to space and back; the third generation of Tumult's space age, when the ten-year saga begins <span class="tag s">S</span>. Saga year 7: the Hilmians return from a 100,000-year exile <span class="tag s">S</span>.</div>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Decisions for Garrett</h2>
+  <div class="q"><b>1. Accept the lens and the Keel?</b><p>The four canon numbers force a lens with flattening 0.75 and density 24.9 g/cm³. The alternatives are to drop one number (a round world needs a slower spin or a smaller gravity range) or to keep "roughly tungsten" as the crust and let the Keel's core carry the rest, as written above.</p></div>
+  <div class="q"><b>2. North and south.</b><p>Proposal: the two faces are paired arms of the same experiment with one variable changed. The north was seeded with prisms in its ecology, so its life uses magic; the south was left prism-poor as the control, so its peoples lean on adaptation and technology. That gives the asymmetry a reason and a story (a southern engineer and a northern caster are the same species raised in two arms).</p></div>
+  <div class="q"><b>3. Can the Terminal show nuance toward non-Earth life?</b><p>Open in Notion. Proposal: its directive is rigid but its definition is literal. It protects life of Earth origin by lineage, so it cannot value aliens, but it accepts anyone whose genome descends from Terran stock. That is exactly the loophole Harper's inoculation of the Hilmians exploits, and it keeps the Terminal predictable.</p></div>
+  <div class="q"><b>4. Is Lintukoto the planet's other name or a region?</b><p>Proper nouns list "Tumult · Lintukoto", the Outline strikes "Lintukoto AKA", and a state is called North Lintukoto. Proposal: Lintukoto (the mythical warm land at the edge of the world) is the Tumultian name for the Brow belt.</p></div>
+  <div class="q"><b>5. The band names</b><p>Face, Brow, Rim, Anvil, Steeps, Midlands, Earthline and Lowlands are all placeholders.</p></div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="small">Notion: Mutaverse / Destinations / Tumult and The Tumultuous states; Lore / Notable proper nouns; Timelines (Earth to Tumult conversion, epochs); Open Questions and its Outline Document; Tumult Video Game; Environmental Features; Commentary (call with Grace); Main Story Track; Episode stories; Tumult tabletop RPG bundle, species catalog; The Etherion Magic System. HyperSea Fact Sheet. The interactions thread's primitives (2026-11-01). The repo (bleeding-edge 62a2f68e) has no Tumult material. Planet figures solved here as a homogeneous Maclaurin-type spheroid; effective gravity by latitude is the magnitude on that surface.</p>
+</section>
+</div>
+
+<script>
+const LAT=[[0,0.1,26783,0,46.75],[1,0.109,26783,29,46.75],[2,0.132,26782,58,46.74],[3,0.164,26781,86,46.74],[4,0.2,26779,115,46.74],[5,0.239,26777,144,46.73],[6,0.279,26774,173,46.73],[7,0.321,26771,202,46.72],[8,0.363,26767,232,46.72],[9,0.405,26763,261,46.71],[10,0.448,26758,291,46.7],[11,0.492,26752,320,46.69],[12,0.536,26746,350,46.68],[13,0.581,26739,380,46.67],[14,0.626,26732,410,46.66],[15,0.671,26724,441,46.64],[16,0.717,26716,472,46.63],[17,0.763,26706,503,46.61],[18,0.81,26697,534,46.59],[19,0.857,26686,566,46.58],[20,0.905,26675,598,46.56],[21,0.954,26663,630,46.53],[22,1.003,26650,663,46.51],[23,1.052,26636,696,46.49],[24,1.103,26621,730,46.46],[25,1.154,26606,764,46.44],[26,1.206,26589,799,46.41],[27,1.258,26572,834,46.38],[28,1.312,26553,870,46.34],[29,1.366,26533,906,46.31],[30,1.422,26512,943,46.27],[31,1.478,26490,980,46.23],[32,1.536,26467,1019,46.19],[33,1.594,26442,1058,46.15],[34,1.654,26416,1097,46.1],[35,1.715,26388,1138,46.06],[36,1.777,26358,1179,46.0],[37,1.841,26327,1222,45.95],[38,1.906,26294,1265,45.89],[39,1.973,26258,1310,45.83],[40,2.041,26221,1355,45.76],[41,2.111,26181,1402,45.69],[42,2.183,26139,1449,45.62],[43,2.257,26094,1499,45.54],[44,2.333,26046,1549,45.46],[45,2.411,25995,1601,45.37],[46,2.491,25940,1654,45.27],[47,2.574,25882,1709,45.17],[48,2.659,25820,1766,45.07],[49,2.747,25754,1825,44.95],[50,2.838,25683,1885,44.83],[51,2.932,25608,1948,44.69],[52,3.029,25526,2012,44.55],[53,3.129,25439,2079,44.4],[54,3.234,25345,2148,44.24],[55,3.342,25245,2220,44.06],[56,3.454,25136,2295,43.87],[57,3.571,25019,2373,43.67],[58,3.692,24892,2453,43.44],[59,3.819,24755,2537,43.21],[60,3.95,24606,2625,42.95],[61,4.087,24445,2716,42.66],[62,4.23,24270,2811,42.36],[63,4.38,24079,2911,42.03],[64,4.536,23871,3014,41.66],[65,4.699,23643,3123,41.27],[66,4.87,23394,3236,40.83],[67,5.048,23122,3355,40.35],[68,5.235,22822,3479,39.83],[69,5.43,22492,3609,39.26],[70,5.634,22129,3744,38.62],[71,5.848,21728,3886,37.92],[72,6.07,21285,4035,37.15],[73,6.303,20795,4189,36.29],[74,6.545,20252,4350,35.35],[75,6.795,19650,4517,34.3],[76,7.055,18983,4689,33.13],[77,7.322,18243,4867,31.84],[78,7.595,17423,5048,30.41],[79,7.873,16515,5233,28.82],[80,8.152,15513,5418,27.07],[81,8.43,14409,5603,25.15],[82,8.702,13198,5784,23.04],[83,8.963,11877,5957,20.73],[84,9.208,10445,6120,18.23],[85,9.431,8905,6269,15.54],[86,9.625,7264,6398,12.68],[87,9.784,5534,6503,9.66],[88,9.902,3732,6582,6.51],[89,9.975,1879,6630,3.28],[90,10.0,0,6647,0.0]];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),sl=document.getElementById('lat');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function band(l){if(l>=75)return'Pole Anvil';if(l>=55)return'The Steeps';if(l>=30)return'Midlands';if(l>=20)return'The Earthline';if(l>=10)return'Lowlands';return'The Rim'}
+function fmt(x,d){return x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function update(){
+  const l=+sl.value,[_,g,x,z,v]=LAT[l];
+  document.getElementById('r-where').textContent='Latitude '+l+'° · '+fmt(x,0)+' km from the axis';
+  document.getElementById('r-band').textContent=band(l);
+  document.getElementById('r-g').textContent=fmt(g,2)+' g';
+  document.getElementById('r-v').textContent=fmt(v,1)+' km/s';
+  const h=8.4/g; document.getElementById('r-h').textContent=(h<10?fmt(h,1):fmt(h,0))+' km';
+  const t=115/g; document.getElementById('r-t').textContent=(t>=1000?fmt(t/1000,1)+' km':fmt(t,0)+' m');
+  document.getElementById('r-f').textContent=fmt(g,g<1?2:1)+' m';
+  document.getElementById('r-k').textContent=fmt(1/g,1)+'× long';
+}
+let phase=0;
+function draw(){
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  const A=W*0.44, C=A*(6650/26780);
+  ctx.clearRect(0,0,W,H);
+  const ink=css('--ink'),muted=css('--muted'),rule=css('--rule'),acc=css('--accent'),wind=css('--wind'),tung=css('--tungsten');
+  // atmosphere: thicker at rim
+  ctx.save();
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,cy,A+18+i*12,C+3+i*1.5,0,0,Math.PI*2);ctx.strokeStyle=wind;ctx.globalAlpha=.18-i*.05;ctx.lineWidth=2;ctx.stroke();}
+  ctx.restore();
+  // body
+  ctx.beginPath();ctx.ellipse(cx,cy,A,C,0,0,Math.PI*2);ctx.fillStyle=tung;ctx.globalAlpha=.35;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();
+  // keel core
+  ctx.beginPath();ctx.ellipse(cx,cy,A*.55,C*.5,0,0,Math.PI*2);ctx.strokeStyle=acc;ctx.setLineDash([4,5]);ctx.globalAlpha=.7;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  ctx.fillStyle=acc;ctx.font='500 13px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.fillText('KEEL',cx,cy+4);
+  // spin lines (meridians seen edge-on)
+  ctx.strokeStyle=ink;ctx.globalAlpha=.25;ctx.lineWidth=1;
+  for(let k=0;k<10;k++){const p=((k/10+phase)%1)*Math.PI;const xx=Math.cos(p)*A;ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(xx)+0.1,C,0,0,Math.PI*2);ctx.stroke();}
+  ctx.globalAlpha=1;
+  // axis
+  ctx.strokeStyle=muted;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(cx,cy-C-26);ctx.lineTo(cx,cy+C+26);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=muted;ctx.textAlign='left';ctx.fillText('10 g',cx+6,cy-C-12);ctx.textAlign='right';ctx.fillText('0.1 g',W-6,cy-6);
+  // marker on right side, northern face: geodetic latitude -> point
+  const l=+sl.value*Math.PI/180;const a=26783,c=6647;const N=Math.sqrt(a*a*Math.cos(l)**2+c*c*Math.sin(l)**2);
+  const px=cx+(a*a*Math.cos(l)/N)/a*A, py=cy-(c*c*Math.sin(l)/N)/c*C;
+  const g=LAT[+sl.value][1];const len=10+g*5.5;
+  ctx.strokeStyle=acc;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-Math.cos(l)*len,py+Math.sin(l)*len);ctx.stroke();
+  ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);ctx.fillStyle=acc;ctx.fill();
+  ctx.fillStyle=ink;ctx.textAlign='center';ctx.fillText('N face · uphill to pole',cx-A*.45,cy-C-12);
+  // scale note
+  ctx.fillStyle=muted;ctx.textAlign='left';ctx.fillText('to scale · 53,600 km across',8,H-8);
+  if(!reduce){phase+=0.0009;requestAnimationFrame(draw);}
+}
+sl.addEventListener('input',()=>{update();if(reduce)draw();});
+update();draw();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(reduce)draw();});
+</script>

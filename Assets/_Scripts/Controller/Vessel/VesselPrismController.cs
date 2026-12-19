@@ -54,11 +54,36 @@ namespace CosmicShore.Gameplay
         [FormerlySerializedAs("massUpgradeShieldsTrail")]
         [SerializeField] bool driftShieldsTrail = false;
 
+        [Tooltip("While DRIFTING, slide each prism back along its own length so no part of it lies ahead of the " +
+                 "nose. The drift still reads in the trail (the prisms keep the nose's angle and the drift trail's " +
+                 "length and spacing: the trail tells the story, Docs/claude/DESIGN_PHILOSOPHY_EMERGENCE.md); only " +
+                 "their place moves. Off, a drift prism is centred on the hull, so on a narrow-gap hull (the " +
+                 "Dolphin) its front half lies on the line the hull flies down when the drift ends, and the hull " +
+                 "breaks it (Caleb, 2026-11-18/19).")]
+        [SerializeField] bool driftKeepsNoseClear = false;
+
+        [Tooltip("How far behind the nose a drift prism's front end sits, world units (Drift Keeps Nose Clear).")]
+        [SerializeField, Min(0f)] float driftNoseClearance = 2f;
+
         [Tooltip("MASS level-5 'Shielded Turn Trails' (the Manta's Yawstery): prisms laid while " +
                  "a hard TURN is held arrive shielded once the Mass upgrade is live (regular " +
                  "shield, never SuperShield). The turn window is whatever drives SetTurnTrail " +
                  "above half intensity. Off on every vessel whose Mass 5 means something else.")]
         [SerializeField] bool turnUpgradeShieldsTrail = false;
+
+        [Header("Braker Maker (the Rhino's Mass, 2026-12-14)")]
+        [Tooltip("MASS 'Braker Maker' (rw-rhino-ubcxqh, R_VesselActions/RHINO_REWORK.md section 5): while the hull is " +
+                 "SLOWING (its transformer reports ITrailSlowingSource.Slowing01, 0..1) the trail's prisms are laid larger, " +
+                 "x(1 + (growth - 1) x slowing). The Rhino authors growth 1.5 at rest to 3.0 at Mass 10. Disabled (1x) on " +
+                 "every other hull. Read at the replicated level, so every peer lays the same prism.")]
+        [SerializeField] ElementalFloat brakeGrowth = new(1f);
+
+        [Tooltip("MASS level-5 'Berm' on the Rhino: prisms laid while slowing (Slowing01 at or above the threshold below) " +
+                 "arrive shielded once the Mass upgrade is live (regular shield only). Off on every other hull.")]
+        [SerializeField] bool brakeUpgradeShieldsTrail = false;
+
+        [Tooltip("How hard the hull must be slowing (0..1 of its bleed) for Berm to shield what it lays.")]
+        [SerializeField, Range(0.01f, 1f)] float brakeShieldThreshold = 0.25f;
 
         [Tooltip("How much fatter the OUTER lane's prisms get at full turn intensity (X " +
                  "multiplier; 1 disables the flare). Visual flare only — it exaggerates the " +
@@ -75,12 +100,18 @@ namespace CosmicShore.Gameplay
                  "Picked in the Manta Trail Lab (Docs/Manta/POLISH.md).")]
         [SerializeField] TrailSpeedShape speedShape = new();
 
+        [Header("Stretch at very high speed (the fleet rule)")]
+        [Tooltip("Past 600 u/s the gap between prisms grows and each prism lengthens and thins, complete at 1100 u/s " +
+                 "(the Manta's limits, the same for every hull; Caleb, 2026-11-17). A hull that never flies that fast " +
+                 "never stretches. Not used by a vessel with the speed shape on, which stretches through it.")]
+        [SerializeField] TrailStretch stretch = new();
+
         // The vessel's yaw rate at the last lay (rad/s, + = turning right), measured lay to lay for the speed
         // shape's inside/outside rails. Only kept while the speed shape is on.
         float _layYawRate;
         Vector3 _lastLayForward;
         float _lastLayTime = -1f;
-        // The speed shape lays by distance (TrailSpeedShape.StepLay): the spacing behind this lay (unwarped)
+        // Every trail lays by distance (TrailSpeedShape.StepLay): the spacing behind this lay (unwarped)
         // and how far behind the vessel it goes (world units).
         float _laySpacing;
         float _layBack;
@@ -154,6 +185,15 @@ namespace CosmicShore.Gameplay
         /// <summary>The factory channel this vessel spawns through (read by the painting toy's restore).</summary>
         public PrismEventChannelWithReturnSO PrismSpawnChannel => _onPrismSpawnedEventChannel;
         public float MinWaveLength => minWavelength;
+        /// <summary>The live wavelength (drift and other rules change it); read by <c>TrailDiagnostics</c>.</summary>
+        public float Wavelength => wavelength;
+        /// <summary>The spacing behind the last lay, unwarped (the distance lay's nominal spacing).</summary>
+        public float LaySpacing => _laySpacing;
+        /// <summary>Lay gates for diagnostics: a painting/ability pen-up and the device-tier hold.</summary>
+        public bool PenUp => trailPenUp;
+        public bool TierHeld => tierHold;
+        /// <summary>Whether a drift prism is kept behind the nose (<see cref="driftKeepsNoseClear"/>), for diagnostics.</summary>
+        public bool DriftKeepsNoseClear => driftKeepsNoseClear;
         public ushort TrailLength => (ushort)Trail.TrailList.Count;
 
         /// <summary>
@@ -284,6 +324,23 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void SetTierHold(bool held) => tierHold = held;
 
+        // Frenzy hold: a FOURTH independent axis, owned only by the spawn loop itself. While the cell around the hull is in
+        // a Frenzy that stops trails (FrenzyVesselRules, Garrett 2026-12-17), nothing is laid; it lifts the moment the
+        // Frenzy does. Re-read a few times a second, not every frame (the lookup walks the active cells).
+        const float FrenzyHoldRecheckSeconds = 0.25f;
+        bool frenzyHold;
+        float frenzyHoldCheckedAt = float.NegativeInfinity;
+
+        /// <summary>True while a Frenzy in the hull's cell holds its trail.</summary>
+        public bool FrenzyHoldsTrail => frenzyHold;
+
+        void RefreshFrenzyHold()
+        {
+            if (Time.time - frenzyHoldCheckedAt < FrenzyHoldRecheckSeconds) return;
+            frenzyHoldCheckedAt = Time.time;
+            frenzyHold = FrenzyVesselRules.HoldsTrail(transform.position);
+        }
+
         public void ToggleBlockWaitTime(bool extended)
         {
             waitTime = extended ? defaultWaitTime * 3f : defaultWaitTime;
@@ -325,55 +382,32 @@ namespace CosmicShore.Gameplay
         }
 
 
+        /// <summary>How hard the hull is slowing right now (0..1), from a transformer that reports it
+        /// (<see cref="ITrailSlowingSource"/>, the Rhino's); 0 on every other hull.</summary>
+        float BrakeSlowing01()
+        {
+            if (!brakeGrowth.Enabled && !brakeUpgradeShieldsTrail) return 0f;
+            return vesselStatus?.VesselTransformer is ITrailSlowingSource source ? Mathf.Clamp01(source.Slowing01) : 0f;
+        }
+
         /// <summary>Main spawn loop using UniTask.</summary>
         async UniTaskVoid SpawnLoopAsync(CancellationToken ct)
         {
             await UniTask.Delay(TimeSpan.FromSeconds(startDelay), cancellationToken: ct);
 
-            if (speedShape.Enabled)
-            {
-                await ShapedSpawnLoopAsync(ct);
-                return;
-            }
-
-            while (!ct.IsCancellationRequested)
-            {
-                // The warp field's local length scale here (Docs/WARP_FIELD.md; exactly 1 with no
-                // field). Speed arrives already multiplied by it, so the gate and the wavelength
-                // are measured in the same shrunken lengths and the lay RATE is unchanged.
-                float warp = WarpFieldRuntime.ScaleAt(transform.position);
-
-                if (spawnerEnabled && !trailPenUp && !tierHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
-                {
-                    if (speedShape.Enabled) MeasureLayYawRate();
-                    if (Mathf.Approximately(Gap, 0f))
-                    {
-                        CreateBlock(ApplyBoostGap(0f), Trail);
-                    }
-                    else
-                    {
-                        CreateBlock(ApplyBoostGap(Gap * 0.5f), Trail);
-                        CreateBlock(ApplyBoostGap(-Gap * 0.5f), Trail2);
-                    }
-                }
-
-                float raw = vesselStatus.Speed > 0f ? wavelength * warp / vesselStatus.Speed : defaultWaitTime;
-                float clamped = float.IsNaN(raw) || float.IsInfinity(raw)
-                    ? defaultWaitTime
-                    : Mathf.Clamp(raw, 0f, 3f);
-
-                float finalDelay = ApplyBoostSpawnDelay(clamped);
-                await UniTask.Delay(TimeSpan.FromSeconds(finalDelay), cancellationToken: ct);
-            }
+            await DistanceSpawnLoopAsync(ct);
         }
 
         /// <summary>
-        /// The speed shape's lay loop: every frame, lay when the vessel has flown a wavelength since the last prism
+        /// The lay loop, every hull: every frame, lay when the vessel has flown a wavelength since the last prism
         /// (<see cref="TrailSpeedShape.StepLay"/>), placed back along the course to the exact wavelength point, so
-        /// the spacing is even at every speed; above Soar, one prism a frame sized to the distance flown. Same
-        /// gates as the timed loop, and a prism at least every 3 s while they hold.
+        /// the spacing is even at every speed and the mass laid per second is the same at every frame rate. It
+        /// replaced the timed lay (<c>UniTask.Delay(wavelength / speed)</c>, which ended on a frame and so laid up to
+        /// half as much on a 30 fps phone as at 60 fps, and twice as much at 120; Docs/Manta/POLISH.md, round
+        /// "trail lay by distance, fleet-wide"). Same gates as the timed loop, and a prism at least every 3 s while
+        /// they hold.
         /// </summary>
-        async UniTask ShapedSpawnLoopAsync(CancellationToken ct)
+        async UniTask DistanceSpawnLoopAsync(CancellationToken ct)
         {
             float travelled = float.PositiveInfinity, sinceLay = 0f;
             Vector3 lastPos = transform.position;
@@ -393,12 +427,13 @@ namespace CosmicShore.Gameplay
                     travelled = float.PositiveInfinity;
                     moved = 0f;
                 }
-                if (spawnerEnabled && !trailPenUp && !tierHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
+                RefreshFrenzyHold();
+                if (spawnerEnabled && !trailPenUp && !tierHold && !frenzyHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
                 {
                     float step = moved;
                     sinceLay += Time.deltaTime;
-                    // Lay spacing in unwarped lengths (it stretches above Soar), then back into the warped world.
-                    float nominal = speedShape.LaySpacing(wavelength, vesselStatus.Speed / Mathf.Max(warp, 1e-4f));
+                    // Lay spacing in unwarped lengths (it stretches past 600 u/s), then back into the warped world.
+                    float nominal = LaySpacingAt(vesselStatus.Speed / Mathf.Max(warp, 1e-4f));
                     float wl = nominal * warp;
                     // Every prism is sized to the NOMINAL spacing, so lengths stay regular whatever the frame did.
                     _laySpacing = speedShape.FrameAwareSpacing ? nominal : wavelength;
@@ -408,12 +443,12 @@ namespace CosmicShore.Gameplay
                         lay = true; back = 0f; travelled = 0f;
                     }
                     // A long frame (a hitch, a low frame rate at Top Speed) can fly past several spacing points: lay
-                    // each one back along the path, so the trail stays even. Past four, the rest open one gap.
+                    // each one back along the path, so the trail stays even. Past the cap, the rest open one gap.
                     for (int n = 0; lay; n++)
                     {
                         sinceLay = 0f;
                         _layBack = back;
-                        if (n == 0) MeasureLayYawRate();
+                        if (n == 0 && speedShape.Enabled) MeasureLayYawRate();
                         if (Mathf.Approximately(Gap, 0f))
                         {
                             CreateBlock(ApplyBoostGap(0f), Trail);
@@ -424,7 +459,7 @@ namespace CosmicShore.Gameplay
                             CreateBlock(ApplyBoostGap(-Gap * 0.5f), Trail2);
                         }
                         _layBack = 0f;
-                        if (n >= 3) { travelled = Mathf.Repeat(travelled, wl); break; }
+                        if (n >= TrailSpeedShape.MaxLaysPerFrame - 1) { travelled = Mathf.Repeat(travelled, wl); break; }
                         lay = TrailSpeedShape.NextLay(ref travelled, wl, out back);
                     }
                 }
@@ -437,6 +472,35 @@ namespace CosmicShore.Gameplay
 
                 await UniTask.Yield(PlayerLoopTiming.Update, ct);
             }
+        }
+
+        /// <summary>
+        /// Where a drift prism moves so none of it lies ahead of the nose: back along its own axis by half its length
+        /// plus <paramref name="clearance"/>. Its angle and length are untouched, so the drift still reads in the trail.
+        /// Full whenever the nose is not pointing back against the travel (nose.course 0 and up, a sideways drift
+        /// included, where the prisms are longest); faded out as the nose turns past broadside (to nose.course -0.25),
+        /// because a hull flying backwards would meet a prism slid back along its nose in the path it is travelling.
+        /// Pure, so it is testable.
+        /// </summary>
+        public static Vector3 DriftNoseClearShift(Vector3 prismAxis, Vector3 course, float length, float clearance)
+        {
+            float k = TrailSpeedShape.Smooth(-0.25f, 0f, Vector3.Dot(prismAxis.normalized, course.normalized));
+            return -prismAxis.normalized * ((length * 0.5f + clearance) * k);
+        }
+
+        /// <summary>
+        /// The gap between prisms on one rail at this (unwarped) speed: the wavelength, stretched past 600 u/s (the
+        /// speed shape's own stretch on the Manta, <see cref="TrailStretch"/> on every other hull), times the hull's
+        /// spawn rule (<see cref="ApplyBoostSpawnDelay"/>: the Sparrow family's unboosted x2, the Shrike's and the Brittle
+        /// Star's spacing multipliers). Those rules were written as a multiplier on the timed delay
+        /// <c>wavelength / speed</c>, so the same multiplier on the spacing lays exactly what they meant.
+        /// </summary>
+        float LaySpacingAt(float speed)
+        {
+            float spacing = speedShape.Enabled
+                ? speedShape.LaySpacing(wavelength, speed)
+                : stretch.LaySpacing(wavelength, speed);
+            return spacing * Mathf.Max(0.1f, ApplyBoostSpawnDelay(1f));
         }
 
         /// <summary>
@@ -551,6 +615,13 @@ namespace CosmicShore.Gameplay
                 scale = speedShape.Evaluate(BaseScale.y, BaseScale.z, halfGap, speedHere, _turnFlare01,
                     _layYawRate, (int)Mathf.Sign(halfGap), spacing);
             }
+            else if (!speedShape.Enabled)
+            {
+                // The fleet stretch (past 600 u/s only): the hull's own prism, longer and thinner.
+                float fieldScale = WarpFieldRuntime.ScaleAt(transform.position);
+                float speedHere = vesselStatus.Speed / Mathf.Max(fieldScale, 1e-4f);
+                scale = stretch.Apply(scale, speedHere, _laySpacing > 0f ? _laySpacing : wavelength);
+            }
 
             // MASS -> trail prism volume: live per-spawn read of the prefab-authored
             // ElementalFloat (1x when disabled). Cube root per axis so VOLUME scales
@@ -560,9 +631,15 @@ namespace CosmicShore.Gameplay
             if (volumeMult > 0f && !Mathf.Approximately(volumeMult, 1f))
                 scale *= Mathf.Pow(volumeMult, 1f / 3f);
 
+            // Braker Maker (the Rhino's Mass): a slowing hull lays bigger prisms.
+            float slowing = BrakeSlowing01();
+            float brake = BrakerMaker.Scale(brakeGrowth.Enabled ? brakeGrowth.EvaluateReplicated(vesselStatus) : 1f, slowing);
+            bool braked = brake > 1.0001f;
+            if (braked) scale *= brake;
+
             bool thickened = ThicknessMultiplier > 1.0001f;
             if (thickened) scale.y *= ThicknessMultiplier;
-            bool widened = WidthMultiplier > 1.0001f || thickened || shaped;
+            bool widened = WidthMultiplier > 1.0001f || thickened || shaped || braked;
             if (WidthMultiplier > 1.0001f) scale.x *= WidthMultiplier;
 
             // Yawstery flare: the OUTER lane fattens with turn intensity, so a hard bank throws
@@ -585,10 +662,13 @@ namespace CosmicShore.Gameplay
             }
 
             // --- Position & Rotation ---
+            Quaternion rot = vesselStatus.blockRotation;
             float xShift = halfGap == 0 ? 0 : (scale.x / 2f + Mathf.Abs(halfGap)) * Mathf.Sign(halfGap);
             Vector3 pos = transform.position - vesselStatus.Course * (offset * warp + _layBack)
                         + vesselStatus.ShipTransform.right * xShift;
-            Quaternion rot = vesselStatus.blockRotation;
+            if (driftKeepsNoseClear && vesselStatus.IsDrifting)
+                pos += DriftNoseClearShift(rot * Vector3.forward, vesselStatus.Course, scale.z,
+                                           driftNoseClearance * warp);
 
             // --- Ask factory to spawn Interactive prism (pooled) ---
             var ret = _onPrismSpawnedEventChannel.RaiseEvent(new PrismEventData
@@ -672,6 +752,9 @@ namespace CosmicShore.Gameplay
                              && vesselStatus is { IsDrifting: true })
                          || (turnUpgradeShieldsTrail
                              && _turnFlare01 >= 0.5f
+                             && vesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Mass) == true)
+                         || (brakeUpgradeShieldsTrail
+                             && slowing >= brakeShieldThreshold
                              && vesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Mass) == true))
                 prism.prismProperties.IsShielded = true;
 
@@ -778,5 +861,20 @@ namespace CosmicShore.Gameplay
         {
             return delay;
         }
+    }
+
+    /// <summary>A transformer that knows how hard its hull is slowing (the Rhino's throttle): the trail's Braker Maker reads it.</summary>
+    public interface ITrailSlowingSource
+    {
+        /// <summary>0 holding speed or speeding up, 1 slowing at the hull's full bleed.</summary>
+        float Slowing01 { get; }
+    }
+
+    /// <summary>Braker Maker's rule, pure so <c>RhinoReworkTests</c> can hold it.</summary>
+    public static class BrakerMaker
+    {
+        /// <summary>The trail prism's scale while slowing: 1 + (growth - 1) x slowing.</summary>
+        public static float Scale(float growth, float slowing01) =>
+            1f + Mathf.Max(0f, growth - 1f) * Mathf.Clamp01(slowing01);
     }
 }

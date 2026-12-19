@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rev 165 A - Menu, the reel: the picture plays a clip of each dealt game</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00010A}
+.abs{position:absolute}
+.lab{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#747BAD}
+.lab.w{color:#E6E9FF}
+.h1{font-size:52px;line-height:1;color:#E6E9FF}
+.h2{font-size:30px;line-height:1.1;color:#E6E9FF}
+.bd{font-size:17px;line-height:1.45;color:#B9C0EE}
+.sm{font-size:14px;line-height:1.4;color:#8D95C8}
+.num{font-variant-numeric:tabular-nums}
+.sl{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.panel{background:rgba(0,4,31,.86);box-shadow:inset 0 0 0 1px #434C89}
+.pic{overflow:hidden;background:#00010A;box-shadow:inset 0 0 0 1px #434C89}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.shade{background:linear-gradient(180deg,rgba(0,1,10,0) 40%,rgba(0,1,10,.92) 100%)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;box-shadow:inset 0 0 0 1px #434C89;background:rgba(0,1,10,.5);font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B9C0EE;box-sizing:border-box}
+.chip.on{box-shadow:inset 0 0 0 1px #00D4FF;background:rgba(0,212,255,.18);color:#E6E9FF}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.commit{background:#A600FF;font-size:24px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 4px;box-shadow:inset 0 0 0 1px currentColor;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;box-sizing:border-box}
+.ghost{background:rgba(0,1,10,.6);box-shadow:inset 0 0 0 1px #747BAD;font-size:14px;color:#E6E9FF}
+.oct{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.row{display:flex;align-items:center}
+.rule{height:1px;background:#262E66}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.hull{object-fit:contain;filter:drop-shadow(0 0 10px rgba(0,212,255,.25))}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:#00D4FF;display:block}
+@keyframes reel{0%,14%{opacity:1}17%,97%{opacity:0}100%{opacity:1}}
+.reel>img{position:absolute;inset:0;opacity:0;animation:reel 24s linear infinite}
+@keyframes seg{0%{width:0}16.6%,100%{width:100%}}
+.seg{flex:1;height:3px;background:#262E66;overflow:hidden}
+.seg b{display:block;height:100%;width:0;background:#E6E9FF;animation:seg 24s linear infinite}
+@keyframes cap{0%,14%{opacity:1}17%,97%{opacity:0}100%{opacity:1}}
+.cap{position:absolute;left:28px;right:28px;bottom:46px;opacity:0;animation:cap 24s linear infinite}
+button:focus-visible{outline:2px solid #00D4FF;outline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; background: #00041F; color: #E6E9FF; font-family: 'Aldrich', 'Chakra Petch', sans-serif">
+
+<img src="/_blob/ff044b93110ad560f6cbc6c65fb5a63c" alt="" class="abs" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.55">
+<div class="abs row" style="left:0;top:0;width:1920px;height:84px;background:rgba(0,1,10,.7);justify-content:center;gap:64px"><span class="lab" style="font-size:17px;letter-spacing:.16em">CODEX</span><span class="lab" style="font-size:17px;letter-spacing:.16em">HANGAR</span><span class="lab w" style="font-size:17px;letter-spacing:.16em">HOME</span><span class="lab" style="font-size:17px;letter-spacing:.16em">ARK</span><span class="lab" style="font-size:17px;letter-spacing:.16em">PORT</span></div>
+<div class="abs lab" style="left:70px;top:112px;">Arena</div>
+<div class="abs h1" style="left:70px;top:134px;">Maelstrom</div>
+<div class="abs btn ghost sl" style="left:1746px;top:128px;width:104px;height:40px;"><span class="key">B</span>Back</div>
+
+<div class="abs pic sl reel" style="left:70px;top:200px;width:1100px;height:620px;"><img src="/_blob/28cf5bd4248f6490eb566076c6421ba8" alt="" style="animation-delay:0s"><img src="/_blob/9848eacefb549b6f2e425c373d6f0a79" alt="" style="animation-delay:4s"><img src="/_blob/453c644e68d8bca90284bffd0acc02ab" alt="" style="animation-delay:8s"><img src="/_blob/1ad93954a8f257cb0f1fbf55a140ed96" alt="" style="animation-delay:12s"><img src="/_blob/b09f6950126434d9fb0bf0e97c4a1245" alt="" style="animation-delay:16s"><img src="/_blob/96e828f8d630c3f20db453f300067c09" alt="" style="animation-delay:20s">
+  <div class="abs shade" style="inset:0"></div>
+  <div class="abs lab w live" style="right:24px;top:20px"><i></i>Clips from this Maelstrom's games</div>
+  <div class="cap" style="animation-delay:0s"><div class="lab w">Game 1 of 6</div><div class="h1" style="margin:6px 0 14px">Hedgerow</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/5a081b7074ac982e143c2d886799bffe" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Serpent</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/e6f637e18578266c07c6623b8afaae58" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Mass</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">Grow walls that eat the hedges and turn their bricks your colour.</div></div><div class="cap" style="animation-delay:4s"><div class="lab w">Game 2 of 6</div><div class="h1" style="margin:6px 0 14px">Skim Race</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/b8868314fc70bd5a6e3398c18f7c99b9" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Squirrel</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/11a4574f367151766e63f127ca8d08ca" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Time</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">Skim trails for speed and find the fastest line to the crystals.</div></div><div class="cap" style="animation-delay:8s"><div class="lab w">Game 3 of 6</div><div class="h1" style="margin:6px 0 14px">Dog Fight</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/7d07a20dbdea69a1bd511cd86b115c49" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Sparrow</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/4a872ad85d97d439b5d7d2c7bdec7b2c" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Charge</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">Guns score one, rockets score fifty, and the Boneyard hides you.</div></div><div class="cap" style="animation-delay:12s"><div class="lab w">Game 4 of 6</div><div class="h1" style="margin:6px 0 14px">Joust</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/b8868314fc70bd5a6e3398c18f7c99b9" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Squirrel</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/4a872ad85d97d439b5d7d2c7bdec7b2c" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Charge</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">Meet a rival head on and be the one still flying.</div></div><div class="cap" style="animation-delay:16s"><div class="lab w">Game 5 of 6</div><div class="h1" style="margin:6px 0 14px">Breakwater</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/7d07a20dbdea69a1bd511cd86b115c49" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Sparrow</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/11a4574f367151766e63f127ca8d08ca" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Time</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">Fourteen walls: blow a door, saw one open or thread the eye.</div></div><div class="cap" style="animation-delay:20s"><div class="lab w">Game 6 of 6</div><div class="h1" style="margin:6px 0 14px">Longshot</div><div class="row" style="gap:14px"><img class="hull" src="/_blob/5a081b7074ac982e143c2d886799bffe" alt="" style="width:52px;height:52px"><div><div class="lab">You fly</div><div class="bd" style="color:#E6E9FF">Serpent</div></div><div style="width:1px;height:40px;background:#262E66;margin:0 6px"></div><img src="/_blob/e6f637e18578266c07c6623b8afaae58" alt="" style="width:42px;height:42px"><div><div class="lab">Element</div><div class="bd" style="color:#E6E9FF">Mass</div></div></div><div class="bd" style="margin-top:12px;max-width:760px">One sniper round every twelve seconds. Line up a whole lance.</div></div>
+  <div class="abs row" style="left:28px;right:28px;bottom:22px;gap:6px"><div class="seg"><b style="animation-delay:0s"></b></div><div class="seg"><b style="animation-delay:4s"></b></div><div class="seg"><b style="animation-delay:8s"></b></div><div class="seg"><b style="animation-delay:12s"></b></div><div class="seg"><b style="animation-delay:16s"></b></div><div class="seg"><b style="animation-delay:20s"></b></div></div>
+</div>
+<div class="abs h2" style="left:70px;top:848px;">A different game every round.</div>
+<div class="abs bd" style="left:70px;top:890px;">Six games are dealt · win rounds for your domain · first domain to 6 points</div>
+
+<div class="abs" style="left:1230px;top:200px;width:620px;height:690px;">
+  <div class="abs sl panel" style="inset:0"></div>
+  <div class="abs" style="left:32px;top:28px;right:32px">
+    <div class="lab">Games</div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="chip on">All <span class="num" style="opacity:.7">85</span></span><span class="chip">Time <span class="num" style="opacity:.7">23</span></span><span class="chip">Mass-Space <span class="num" style="opacity:.7">36</span></span><span class="chip">Charge <span class="num" style="opacity:.7">22</span></span></div>
+    <div class="row" style="gap:8px;margin-top:8px"><span class="chip" style="width:100%;justify-content:space-between">Test: curated squad <span class="num" style="opacity:.7">21</span></span></div>
+    <div class="rule" style="margin:24px 0"></div>
+    <div class="row" style="justify-content:space-between"><div class="lab">Intensity</div><div class="sm">deals 6 games</div></div>
+    <div class="row" style="gap:10px;margin-top:10px"><span class="key" style="color:#747BAD">LB</span><div style="width:52px;text-align:center"><div class="num" style="font-size:22px;color:#E6E9FF">1</div><div style="height:3px;margin-top:6px;background:#E6E9FF"></div></div><div style="width:52px;text-align:center"><div class="num" style="font-size:22px;color:#747BAD">2</div><div style="height:3px;margin-top:6px;background:#262E66"></div></div><div style="width:52px;text-align:center"><div class="num" style="font-size:22px;color:#747BAD">3</div><div style="height:3px;margin-top:6px;background:#262E66"></div></div><div style="width:52px;text-align:center"><div class="num" style="font-size:22px;color:#747BAD">4</div><div style="height:3px;margin-top:6px;background:#262E66"></div></div><span class="key" style="color:#747BAD">RB</span></div>
+    <div class="rule" style="margin:24px 0"></div>
+    <div class="lab">Format</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="bd">Wins the Maelstrom</span><span class="bd" style="color:#E6E9FF">First domain to 6 points</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="bd">Each round</span><span class="bd" style="color:#E6E9FF">A game drawn from the dealt set</span></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="bd">Pilots</span><span class="bd" style="color:#E6E9FF">3 of 6, AI fill the rest</span></div>
+    <div class="rule" style="margin:24px 0"></div>
+    <div class="lab">Pilots</div>
+    <div class="row" style="gap:18px;margin-top:14px"><div class="row" style="gap:10px"><img class="oct" src="/_blob/007219ab8d278783aacbaa4a1f8091cd" alt="" style="width:44px;height:44px;object-fit:cover"><span class="bd" style="color:#E6E9FF">Lion</span></div><div class="row" style="gap:10px"><img class="oct" src="/_blob/04071fca45eeace7799b543acf6a5739" alt="" style="width:44px;height:44px;object-fit:cover"><span class="bd" style="color:#E6E9FF">Redshirt</span></div><div class="row" style="gap:10px"><img class="oct" src="/_blob/7ccb4ec2e43d983f0e69748c33c433cd" alt="" style="width:44px;height:44px;object-fit:cover"><span class="bd" style="color:#E6E9FF">medium child</span></div></div>
+  </div>
+</div>
+<div class="abs btn commit sl" style="left:1230px;top:916px;width:620px;height:64px;"><span class="key">A</span>Start</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

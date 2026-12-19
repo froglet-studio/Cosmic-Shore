@@ -93,10 +93,38 @@ namespace CosmicShore.Gameplay
         /// <paramref name="intensity"/> / <paramref name="smoothness"/>; 0 restores home exactly.
         ///
         /// <para>SINGLE WRITER, like <see cref="SetSpeedTunnelPanini"/>: one global override with no
-        /// ref-counting. The only sanctioned driver is <c>SilenceScreenFeedback</c>.</para>
+        /// ref-counting per channel. The only sanctioned driver is <c>SilenceScreenFeedback</c>; it outranks
+        /// <see cref="SetSenseVignette"/>.</para>
         /// </summary>
         public void SetSilenceVignette(float weight, Color color, float intensity, float smoothness)
         {
+            _silenceReq = (Mathf.Clamp01(weight), color, intensity, smoothness);
+            ApplyVignette();
+        }
+
+        /// <summary>
+        /// Drive the SENSE vignette, the lower-priority channel on the same override: a coloured edge
+        /// that tells the local pilot something is in reach (the Urchin's Lime Sense, Charge level 5).
+        /// Silence always wins while its weight is above zero; the sense edge shows only when it is
+        /// off. Same arguments as <see cref="SetSilenceVignette"/>; one sanctioned driver, the
+        /// Urchin's <c>UrchinSnipeActionExecutor</c>.
+        /// </summary>
+        public void SetSenseVignette(float weight, Color color, float intensity, float smoothness)
+        {
+            _senseReq = (Mathf.Clamp01(weight), color, intensity, smoothness);
+            ApplyVignette();
+        }
+
+        (float weight, Color color, float intensity, float smoothness) _silenceReq, _senseReq;
+
+        void ApplyVignette()
+        {
+            var req = _silenceReq.weight > 0.0001f ? _silenceReq : _senseReq;
+            float weight = req.weight;
+            Color color = req.color;
+            float intensity = req.intensity;
+            float smoothness = req.smoothness;
+
             if (!thisVolume) thisVolume = GetComponent<Volume>();
             if (!thisVolume) return;
 
@@ -118,7 +146,6 @@ namespace CosmicShore.Gameplay
                 _vignetteHomeSmoothnessOverride = _silenceVignette.smoothness.overrideState;
             }
 
-            weight = Mathf.Clamp01(weight);
             if (weight > 0.0001f)
             {
                 // From an inactive home the vignette starts at zero strength, so the fade grows the

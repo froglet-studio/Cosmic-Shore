@@ -790,3 +790,43 @@ Unity's shape, replace and append, the best epoch wins across automatic and manu
 both in `compute.py self-test`; `archive_update.py update` without `--push` built a real commit on `origin/ai` for the
 Sparrow (one entry added, one file changed, parent `origin/ai`). The trainer compiled against the Unity references.
 Not played in the editor: the checklist has the steps.
+
+## 21. Analytics from automated runs: tagged `ai-test` (Yash, 2026-12-02)
+
+Every automated or AI-only run tags its analytics so AI play never mixes with player data on the analytics website.
+The game stamps **`session_class = "ai-test"`** into the Froglet Analytics envelope of every event the run sends
+(`AiTestSession` in `Assets/_Scripts/System/Instrumentation/`, applied in `AnalyticsServiceFacade.BuildSinkEnvelope`;
+`Docs/Analytics/EVENT_SCHEMA.json` `common_envelope`). A person's play carries **no** `session_class`, so its events
+are exactly what they were. The runner sets the tag, never a guess (`GameDataSO.IsTraining` is not used: the arcade's
+Training card sets it for a person practising).
+
+| Runner | Where its analytics come from | How it is tagged |
+|---|---|---|
+| Compute's Unity trainer (`unity_run.py`, `unity-train`) | the project copy's editor, Bootstrap to match | `-csAiTest` (passed by `unity_argv`), and `-frogletTrain` is listed |
+| Mode Smoke (`ModeSmokeLauncher`, menu, batch or `/froglet-compute` reflection) | the open editor, one Play per mode | `RunNext` marks each Play |
+| AI Training window's Learn, no human seat | the open editor | `TrainingPlayModeHook` marks the Play |
+| Switchback and Thresher Time soaks | the editor (launchers) or a development player (`-ttSoak`) | the launchers mark the Play; `-ttSoak` is listed |
+| Multiplayer auto-pilot (`Tools/Build/mp_auto.py`) | built development players, each on its own UGS profile | `-csMpAutoHost` / `-csMpAutoJoin` are listed |
+| Escort sim, voyage smoke, benchmark build | the project copy or a development player | `ArkEscortSimLauncher` marks its Play; `-arkEscortSim`, `-voyageSmoke`, `-csmbench` are listed |
+| AI learning sweep (`Tools/Build/ai_learn.py`) | sends nothing: it reads recorded flights in Python | nothing to tag |
+
+In the editor, launch arguments count only in batch mode (`AiTestSession.ArgumentsApply`): a windowed editor's
+arguments last as long as the editor does, so a soak left open would otherwise tag the person's later Plays. A
+windowed run is tagged by its launcher's mark. The editor mark (`AiTestSession.MarkNextPlayAsAiTest`) lasts one Play: it is cleared whenever the editor returns to Edit
+mode, so a run stopped by hand cannot tag the person's next Play. A new runner passes `-csAiTest` (or marks its Play in
+the editor) and adds its row here.
+
+**Still untagged** (follow-ups, not fixed by this change):
+- **UGS Analytics.** UGS discards any parameter its dashboard Event Manager does not declare, and every declared one is
+  a permanent schema row (`Docs/Analytics/DATA_ARCHITECTURE.md` 7.1), so the tag goes to Froglet Analytics only. The
+  automated runs still send their events to UGS untagged. Declaring `session_class` there, or not sending UGS events
+  from an `ai-test` session, is Shombith's call.
+- **The look sheet and the proven-win scene benches** (`LookSheetLauncher`, `ProvenWinSceneBench`): their arguments
+  (`-lookOut`, `-provenwinOut`) are optional outputs, not the trigger, so they are not listed; they should pass
+  `-csAiTest` or mark their Play.
+- **Hand-driven Play with the AI on every seat** (a person pressing Play with an all-AI setup, or the `unity` CLI
+  entering Play without a launcher) is not tagged: nothing tells the game it is a test.
+- **Older builds and project copies** at a commit before this change ignore `-csAiTest` and send untagged data.
+- **Events already sent** before this change are not reclassified; the analytics server would have to do that by
+  build, profile or date.
+- The analytics website does not filter on `session_class` yet: that is Shombith's change to the server's views.

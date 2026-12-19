@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- The negative control for audit.py --self-test: a page that carries every tell. Never ship anything like it. -->
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+body { font-family: 'Inter', sans-serif; background: #0a0a1a; color: #fff; text-align: center; }
+h1, h2 { font-family: 'Orbitron', sans-serif; }
+.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); padding: 90px 22px; }
+.hero h1 .gradient-text { background: linear-gradient(90deg, #a855f7, #3b82f6); -webkit-background-clip: text; color: transparent; }
+.badge { border-radius: 9999px; padding: 6px 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); text-transform: uppercase; letter-spacing: 0.2em; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.18em; }
+.label { text-transform: uppercase; letter-spacing: 3px; }
+.kicker { text-transform: uppercase; letter-spacing: 0.2em; }
+.tag { text-transform: uppercase; letter-spacing: 0.15em; }
+.over { text-transform: uppercase; letter-spacing: 0.25em; }
+.btn { border-radius: 999px; box-shadow: 0 0 30px rgba(168, 85, 247, 0.6); transition: all 0.3s ease; }
+.btn:hover { transform: translateY(-4px) scale(1.05); }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(16px); border-radius: 16px; box-shadow: 0 0 40px rgba(59, 130, 246, 0.35); transition: all 0.3s; padding: 28px; }
+.card:hover { transform: translateY(-8px); }
+.panel { background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border-radius: 12px; transition: all .2s; }
+.modal { background: rgba(255,255,255,0.06); backdrop-filter: blur(24px); border-radius: 16px; transition: all .2s; }
+.nav { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.tile:hover, .chip:hover { transform: scale(1.05); }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); }
+.blob { filter: blur(80px); background: radial-gradient(circle, #a855f7, #3b82f6); animation: float 8s ease-in-out infinite; }
+.blob2 { filter: blur(100px); animation: pulse 4s infinite; }
+.star { animation: twinkle 2s infinite; text-shadow: 0 0 20px #a855f7; }
+.shine { animation: shimmer 3s linear infinite; text-shadow: 0 0 24px rgba(236, 72, 153, .8); }
+.cta { animation: glow 2s ease-in-out infinite; box-shadow: 0 0 50px rgba(236, 72, 153, 0.5); }
+@keyframes float { 50% { transform: translateY(-20px); } }
+@keyframes pulse { 50% { opacity: .5; } }
+@keyframes twinkle { 50% { opacity: .2; } }
+@keyframes shimmer { to { background-position: 200% 0; } }
+@keyframes glow { 50% { opacity: .7; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <span class="badge">✨ Now in beta</span>
+  <h1>Unleash Your <span class="gradient-text">Inner Pilot</span></h1>
+  <p>Embark on a seamless journey through a vibrant cosmos — where every flight is a testament to your skill. It's not just a game — it's an experience like never before.</p>
+  <a class="btn btn-primary">Get Started →</a> <a class="btn btn-ghost">Learn More →</a>
+</section>
+<p>Fast. Fierce. Fun. Whether you're a seasoned ace or a curious newcomer, our cutting-edge engine will elevate your play — effortlessly.</p>
+<div class="features">
+  <div class="card"><div class="icon">🚀</div><h3>Blazing Fast</h3><p>Experience the thrill of breathtaking speed — crafted with care.</p><a>Learn more →</a></div>
+  <div class="card"><div class="icon">🎮</div><h3>Immersive Worlds</h3><p>Dive into stunning worlds and unlock your potential.</p><a>Learn more →</a></div>
+  <div class="card"><div class="icon">🌌</div><h3>Endless Adventure</h3><p>Adventure awaits — with endless possibilities at your fingertips.</p><a>Learn more →</a></div>
+</div>
+<img src="https://images.unsplash.com/photo-123" alt="A stunning view of deep space">
+</body>
+</html>

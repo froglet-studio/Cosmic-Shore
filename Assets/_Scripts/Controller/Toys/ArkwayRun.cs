@@ -135,9 +135,10 @@ namespace CosmicShore.Gameplay
         static readonly Vector3 RetiredScale = new(0.02f, 0.02f, 0.02f);
         const float WitherSeconds = 0.8f;
 
-        /// <summary>Trail prisms recycled per tick. <see cref="Trail.RemoveOldest()"/> re-indexes
-        /// the whole ribbon, so an unbounded drain is quadratic — this spreads a cell's worth
-        /// over a few seconds, far faster than any vessel lays.</summary>
+        /// <summary>Trail prisms recycled per tick. Each tick detaches them in one
+        /// <see cref="Trail.RemoveOldest(int)"/> cut, which re-indexes the survivors once; the budget
+        /// still spreads a cell's worth of withers over a few seconds, far faster than any vessel
+        /// lays.</summary>
         const int TrailRecycleBudget = 64;
         readonly List<Prism> _rollScratch = new(TrailRecycleBudget);
 
@@ -401,10 +402,11 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// A run's own course to the next cell (an Ark Race's hoops; Shombith, 2026-11-30: "the hoops should be there through
         /// which the voyages go"): asked each tick with the Ark's position and the next cell's centre, it answers the point
-        /// to sail for and the flat speed to make, or null to keep the corridor's own aim and pace. The Ark arrives (anchor,
-        /// advance) only once the answer is the cell's centre itself. Unset, nothing changes.
+        /// to sail for, the flat speed to make and whether that point is her arrival in the cell, or null to keep the
+        /// corridor's own aim and pace. The Ark arrives (anchor, advance) only once the answer is the cell's centre itself
+        /// or a point the run marks as her arrival (an Ark Race berth on her lane). Unset, nothing changes.
         /// </summary>
-        public System.Func<Vector3, Vector3, (Vector3 at, float speed)?> SteerVia { get; set; }
+        public System.Func<Vector3, Vector3, (Vector3 at, float speed, bool arrives)?> SteerVia { get; set; }
 
         bool _steeringVia;
 
@@ -772,8 +774,14 @@ namespace CosmicShore.Gameplay
             _conveyor.QueueDepartedOnceClear(_ark.Position);
 
             if (_holdingAtRouteEnd) return;
-            if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
-            if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            // Once anchored, the window runs out wherever the Ark lies: an Ark that came in fast coasts on past the
+            // arrival distance while it sheds its way, and the window must still end (the Ark Race's own Ark sat in
+            // Gullfold for good when its anchor was only ticked within the arrival distance; Shombith, 2026-12-03).
+            if (!IsAnchored)
+            {
+                if (_steeringVia) return;   // still on the run's own course (a hoop), not at the cell yet
+                if (!_ark.HasArrived(CellConveyor.ArriveDistance)) return;
+            }
             if (TickAnchor()) return;
 
             if (_conveyor.AdvancePastTarget())
@@ -874,7 +882,8 @@ namespace CosmicShore.Gameplay
                 _ark.SetSpeedProfile(v, v, 0f);
                 _ark.SetDestination(via.at);
                 _ark.ClearDeparture();
-                _steeringVia = (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
+                // A point the run says is the arrival (an Ark Race berth off the cell's centre) counts as the cell.
+                _steeringVia = !via.arrives && (via.at - _conveyor.CurrentTargetCentre).sqrMagnitude > 1f;
                 return;
             }
             if (_cfg.ArkPacing is { } pacing)

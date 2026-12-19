@@ -72,6 +72,38 @@ namespace CosmicShore.Gameplay
         public static bool Ironwood(Vector3 stickCentre, float ironwoodCoreRadius) =>
             ironwoodCoreRadius > 0f && stickCentre.sqrMagnitude < ironwoodCoreRadius * ironwoodCoreRadius;
 
+        // ── The I3 team crystals (the standard element ladder; RIPOSTE.md section 4a) ──
+
+        /// <summary>The band of a refuel clearing a team crystal floats in, as shares of the clearing's radius. Outside
+        /// the mode's own scatter (the inner half, <c>JackstrawSettingsSO.clearingFill</c> 0.5) and inside the sticks
+        /// (no stick enters a clearing), so a team crystal is never hidden in the heap and never on another crystal.</summary>
+        public const float TeamCrystalInner = 0.6f, TeamCrystalOuter = 0.9f;
+
+        /// <summary>
+        /// Which refuel (ring) clearing a team's ladder crystal <paramref name="index"/> floats in: one clearing each,
+        /// in the clearings' own order. The lanes run to the FIRST clearings (<see cref="LaneAxis"/>), so a team's
+        /// first crystals are at lane mouths: a struck pilot runs straight down a lane to their own Charge. (I4 has three
+        /// lanes for a team's four crystals, so its fourth floats in a clearing no lane reaches.) Every team
+        /// gets the same clearings (the crystals are told apart by who may take them), so no team's are nearer.
+        /// -1 when the arena has no ring clearing.
+        /// </summary>
+        public static int TeamCrystalClearing(int index, int ringClearings) =>
+            ringClearings > 0 ? index % ringClearings : -1;
+
+        /// <summary>
+        /// Where in a refuel clearing a team crystal floats: on a shell between <see cref="TeamCrystalInner"/> and
+        /// <see cref="TeamCrystalOuter"/> of its radius. <paramref name="u"/>, <paramref name="v"/> and
+        /// <paramref name="w"/> are three draws in [0, 1) from the team's own stream (the same on every peer).
+        /// </summary>
+        public static Vector3 TeamCrystalPoint(Vector3 clearingCentre, float clearingRadius, float u, float v, float w)
+        {
+            float y = 2f * Mathf.Clamp01(u) - 1f;
+            float ring = Mathf.Sqrt(Mathf.Max(0f, 1f - y * y));
+            float theta = 2f * Mathf.PI * v;
+            float r = clearingRadius * Mathf.Lerp(TeamCrystalInner, TeamCrystalOuter, Mathf.Clamp01(w));
+            return clearingCentre + new Vector3(ring * Mathf.Cos(theta), y, ring * Mathf.Sin(theta)) * r;
+        }
+
         /// <summary>Squared least distance from <paramref name="p"/> to segment a-b.</summary>
         public static float PointSegmentSqr(Vector3 p, Vector3 a, Vector3 b)
         {

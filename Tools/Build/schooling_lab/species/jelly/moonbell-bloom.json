@@ -1,0 +1,68 @@
+{
+  "name": "Moonbell Bloom",
+  "n": 120,
+  "genome": {
+    "r_sep": 1.0829458675619021,
+    "r_ali": 2.8111409798204936,
+    "r_coh": 9.202130851604045,
+    "w_sep": 2.327033359035443,
+    "w_ali": 0.8427739356581767,
+    "w_coh": 0.0,
+    "v_min": 0.0,
+    "v_max": 1.1665885030196987,
+    "turn": 0.16402462354829941,
+    "blind": 0.08394974428431111,
+    "level": 0.06964723387151012,
+    "mill": -0.06939356026807308,
+    "pulse_amp": 1.5755411581525713,
+    "pulse_hz": 0.2250435310187392,
+    "pulse_sync": 1.0,
+    "noise": 0.0,
+    "home": 0.15598554888489533,
+    "leader_frac": 0.044498736850773365,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 6.224810402058023,
+    "split": 0.0,
+    "vert_osc": 0.08128011095667245
+  },
+  "target": {
+    "speed_cv": 0.8,
+    "polar": 0.3,
+    "flatness": 0.3,
+    "groups": 1,
+    "nnd": 1.2
+  },
+  "achieved": {
+    "polar": 0.16642026252913228,
+    "mill": 0.48621159064280745,
+    "nnd": 1.1453085484568097,
+    "extent": 2.484975079887424,
+    "flatness": 0.40068427334649237,
+    "speed_cv": 0.8171137111608467,
+    "groups": 2.0
+  },
+  "score": -0.3801776888248495,
+  "style": {
+    "bg": [
+      4,
+      10,
+      28
+    ],
+    "body": [
+      190,
+      210,
+      255
+    ],
+    "accent": [
+      255,
+      200,
+      255
+    ],
+    "glyph": "jelly",
+    "scale": 0.75,
+    "view": 0.8,
+    "orbit": 0.004
+  },
+  "notes": "A loose 3D bloom of moon-jellies that contract in perfect unison, a slow heartbeat of pale light in calm nebula lagoons; synced pulses emit a shield-charging shockwave."
+}

@@ -8,28 +8,30 @@ namespace CosmicShore.UI
 {
     /// <summary>
     /// The Shrike's HUD readouts (design: <c>R_VesselActions/SHRIKE.md</c> §4). The row order IS the element map:
-    /// <b>Targeting Array (charge) · Nest (mass) · Void Lance (space) · Void Sling (time)</b>.
+    /// <b>Void Lance (charge) · Nest (mass) · Targeting Array (space) · Void Sling (time)</b> — since 2026-12-11 (canon
+    /// finding <c>finding:shrike-crossed</c>), when the lance and the array swapped marks so each card's element is the
+    /// one that grows it (Charge widens the beam, Space the lock cone).
     /// <list type="number">
-    /// <item><b>Charge</b> — the missiles left across every nest flora, as a NUMBER on the card (Garrett, 2026-10-15) and
-    /// a gauge full while any is ready; the domain colour while Charge is the selected mode.</item>
+    /// <item><b>Charge</b> — the lance's cooldown filling; the ready colour while the lance is the selected mode.</item>
     /// <item><b>Mass</b> — the nest's cooldown filling; the ready colour while docked (A detaches and leaves a nest).</item>
-    /// <item><b>Space</b> — the lance's cooldown filling; the ready colour while Space is the selected mode.</item>
+    /// <item><b>Space</b> — the missiles left across every nest flora, as a NUMBER on the card (Garrett, 2026-10-15) and
+    /// a gauge full while any is ready; the domain colour while the paint mode is selected.</item>
     /// <item><b>Time</b> — the sling's cooldown filling; the ready colour while Time is the selected mode.</item>
     /// </list>
     /// The four cards are drawn in parts (<c>Tools/Build/icon_kit/specs/shrike.py</c>) that <c>RefreshParts</c> paints
     /// from the kit's live state; the selected mode's colour is the pilot's domain (it was the CTA lime until 2026-11-07).
-    /// The count is GENERATED into the Charge card at runtime (the Squirrel's steal count is the pattern), so the HUD
+    /// The count is GENERATED into the Space card at runtime (the Squirrel's steal count is the pattern), so the HUD
     /// prefab carries no extra object. Colour here is a GAUGE channel; the upgrade lives on the lockup's card, so this
     /// view only re-anchors its captured rest scales in <see cref="SetAbilityUpgraded"/> (vessel rule 9).
     /// </summary>
     public class ShrikeHUDView : VesselHUDView
     {
         [Header("Gauges (one filled Image per card; the lockup re-homes and masks each to its plate)")]
-        [Tooltip("Charge card: the Targeting Array — full while a missile is ready.")]
+        [Tooltip("Charge card: the Void Lance's cooldown.")]
         [SerializeField] Image chargeGauge;
         [Tooltip("Mass card: the nest's cooldown.")]
         [SerializeField] Image massGauge;
-        [Tooltip("Space card: the Void Lance's cooldown.")]
+        [Tooltip("Space card: the Targeting Array — full while a missile is ready.")]
         [SerializeField] Image spaceGauge;
         [Tooltip("Time card: the Void Sling's cooldown.")]
         [SerializeField] Image timeGauge;
@@ -43,21 +45,21 @@ namespace CosmicShore.UI
         [Tooltip("How fast a gauge eases to its colour (1/s, exponential, unscaled time).")]
         [SerializeField, Min(0f)] float colorBlendRate = 15f;
 
-        [Header("Missile count (generated into the Charge card)")]
+        [Header("Missile count (generated into the Space card)")]
         [SerializeField, Min(8f)] float missileCountFontSize = 30f;
         [Tooltip("Where the count sits, as a fraction of the icon's height from its centre (negative = below).")]
         [SerializeField] float missileCountOffset = -0.62f;
 
         [Header("Ability parts (icon kit: Tools/Build/icon_kit/specs/shrike.py)")]
-        [Tooltip("Charge card: the Shrike painting (domain).")]
+        [Tooltip("Space card: the Shrike painting (domain).")]
         [SerializeField] Image arrayShrikeIcon;
-        [Tooltip("Charge card: the reticle on the target (white; faint until painted and locked).")]
+        [Tooltip("Space card: the reticle on the target (white; faint until painted and locked).")]
         [SerializeField] Image arrayReticleIcon;
-        [Tooltip("Charge card: the rival prism painted (danger).")]
+        [Tooltip("Space card: the rival prism painted (danger).")]
         [SerializeField] Image arrayTargetIcon;
-        [Tooltip("Charge card: the flora's missiles coming in (white; painted with a missile ready).")]
+        [Tooltip("Space card: the flora's missiles coming in (white; painted with a missile ready).")]
         [SerializeField] Image arrayMissilesIcon;
-        [Tooltip("Charge card, Salvo (Charge 5): a second missile volley beside the first (white; painted with Salvo).")]
+        [Tooltip("Space card, Salvo (Space 5): a second missile volley beside the first (white; painted with Salvo).")]
         [SerializeField] Image arraySalvoIcon;
         [Tooltip("Mass card: the Shrike docked (domain).")]
         [SerializeField] Image nestShrikeIcon;
@@ -67,17 +69,17 @@ namespace CosmicShore.UI
         [SerializeField] Image nestFloraIcon;
         [Tooltip("Mass card, Armed Nests (Mass 5): the nest flora's second missile (white; once a nest stands with Armed Nests).")]
         [SerializeField] Image nestArmedIcon;
-        [Tooltip("Space card: the Shrike (domain).")]
+        [Tooltip("Charge card: the Shrike (domain).")]
         [SerializeField] Image lanceShrikeIcon;
-        [Tooltip("Space card: the Void Lance (white; firing).")]
+        [Tooltip("Charge card: the Void Lance (white; firing).")]
         [SerializeField] Image lanceBeamIcon;
-        [Tooltip("Space card: the prism in its line (danger; whole at rest).")]
+        [Tooltip("Charge card: the prism in its line (danger; whole at rest).")]
         [SerializeField] Image lancePrismsIcon;
-        [Tooltip("Space card: the prism broken (danger; firing).")]
+        [Tooltip("Charge card: the prism broken (danger; firing).")]
         [SerializeField] Image lanceSplitIcon;
-        [Tooltip("Space card, Void Pierce (Space 5): a super-shielded block on the line (white; at rest).")]
+        [Tooltip("Charge card, Void Pierce (Charge 5): a super-shielded block on the line (white; at rest).")]
         [SerializeField] Image lancePierceIcon;
-        [Tooltip("Space card, Void Pierce (Space 5): that block cut by the beam (white; firing).")]
+        [Tooltip("Charge card, Void Pierce (Charge 5): that block cut by the beam (white; firing).")]
         [SerializeField] Image lancePierceCutIcon;
         [Tooltip("Time card: the Shrike (domain).")]
         [SerializeField] Image slingShrikeIcon;
@@ -109,9 +111,9 @@ namespace CosmicShore.UI
         /// <summary>Seat every readout at rest (everything ready, no missiles). Idempotent: it re-runs on a swap.</summary>
         public override void Initialize()
         {
-            Seat(chargeGauge, 0f);
+            Seat(chargeGauge, 1f);
             Seat(massGauge, 1f);
-            Seat(spaceGauge, 1f);
+            Seat(spaceGauge, 0f);
             Seat(timeGauge, 1f);
             EnsureMissileCount();
             SetMissileCount(0);
@@ -163,14 +165,14 @@ namespace CosmicShore.UI
             Paint(arrayReticleIcon, Color.white, _painted ? 1f : idlePartAlpha);
             Paint(arrayTargetIcon, danger, 1f);
             Paint(arrayMissilesIcon, Color.white, _painted ? 1f : 0f);
-            Paint(arraySalvoIcon, Color.white, _painted && IsAbilityUpgraded(Element.Charge) ? 1f : 0f);
+            Paint(arraySalvoIcon, Color.white, _painted && IsAbilityUpgraded(Element.Space) ? 1f : 0f);
 
             Paint(nestShrikeIcon, _domain, 1f);
             Paint(nestCupIcon, Color.white, _docked ? 1f : idlePartAlpha);
             Paint(nestFloraIcon, Color.white, _nestBuilt ? 1f : 0f);
             Paint(nestArmedIcon, Color.white, _nestBuilt && IsAbilityUpgraded(Element.Mass) ? 1f : 0f);
 
-            bool pierce = IsAbilityUpgraded(Element.Space);
+            bool pierce = IsAbilityUpgraded(Element.Charge);
             Paint(lanceShrikeIcon, _domain, 1f);
             Paint(lanceBeamIcon, Color.white, _lancing ? 1f : 0f);
             Paint(lancePrismsIcon, danger, _lancing ? 0f : 1f);
@@ -201,7 +203,7 @@ namespace CosmicShore.UI
 
         void EnsureMissileCount()
         {
-            if (_missileCount || !TryGetAbilityIcon(Element.Charge, out var icon)) return;
+            if (_missileCount || !TryGetAbilityIcon(Element.Space, out var icon)) return;
             _missileCount = ResolveGeneratedChild<TextMeshProUGUI>(icon.rectTransform, "MissileCount");
             var rt = _missileCount.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);

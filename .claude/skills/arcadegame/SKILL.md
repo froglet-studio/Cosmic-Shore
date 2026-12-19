@@ -40,7 +40,7 @@ Write these down before any file. Each is a decision the sibling docs record a t
 | **Intensity ladder** | The standard element ladder (Garrett, 2026-11-16; `Docs/ElementalLoop/PLAYBOOK.md` step 2): I1 nothing, I2 every hull starts at level 5 in the game's element (`ElementLadder`, applied by the platform to a card with no `StartingElements`), I3 adds team crystals of that element (each team's own, `ElementalCrystalImpactor.RestrictTo`, Harvest's pattern), I4 adds fauna of that element in the cell's colour (a per-rung spawn profile). The mode's own rungs (track, environment, AI) shape difficulty ON TOP of it. Authoring a `StartingElements` row opts the card out of the I2 default for every hull and rung, so do it only for a reason the doc states. |
 | **Team race** | Always a DOMAIN race. A per-player winner was tried (Wildlife Liberation) and reverted - three playable domains, four seats. |
 | **AI** | The narrowest hook that works: nothing (Rampage - crystal seeking IS the loop), `SetDriftLookTargetProvider` (Bends), `SetExternalTargetProvider` (Scramble). An AI's PLACED or FIRED thing must go through the replicated path (`PerformShipControllerActionsReplicated`, `ScarabJukeController.TryAutopilotDash`) - an AI runs server-only, and an all-AI domain that cannot play is a defect (the Tollway rule). |
-| **Min players / domains** | A RULE, not a preference: 2/2 for a duel (you cannot hit a teammate), 1/2 for a race against the arena. |
+| **Min players / domains** | A RULE, not a preference: 2/2 for a duel (you cannot hit a teammate), 1/2 for a race against the arena. `MinPlayersAllowed` is the seats the launch screen OPENS with; the host can remove every AI (`SO_ArcadeGame.FewestSeats` is 1, 2026-12-03). So a mode that cannot END with one team (a duel scored on `CombatPoints`, a joust) goes into `ArcadeGameConfigureModal.NeedsTwoTeams`, which holds Start until a pilot is on a second team; `OneTeamStartRuleTests` reads every listed card's scene and fails when such a mode is missing. |
 
 ## 2. The C# (four files, namespace `CosmicShore.Gameplay`)
 
@@ -533,6 +533,11 @@ python3 Tools/Build/check_conditional_compilation.py
 python3 Tools/Build/check_self_referential_locals.py
 python3 Tools/Build/check_using_directives.py
 python3 Tools/Build/check_gamelist_scenes.py
+python3 Tools/Build/arcade_fidelity.py --card <Mode> --realplay
+                                                          # the card has the standard arcade architecture (contract), its match flies
+                                                          # and reports what its configure panel showed (launch matrix), and the card
+                                                          # is PLAYED from its real panel on Amoebius. Needs the .NET 10 SDK (without
+                                                          # one: --only contract). No per-game code: a listed card is covered
 python3 Tools/Build/author_preview_spawns.py --check
 python3 Tools/Build/render_card_backgrounds.py --check    # the card's background is its CURRENT arena
 python3 Tools/Build/bake_prism_layouts.py --check       # a CellEnvironmentSpawnableBase arena loads from its bake (ECOSYSTEM §62.2b)
@@ -554,6 +559,16 @@ not a change, it is a change that has not happened yet.*
 
 These are syntax-level. What stays editor-only: a member that does not exist, an override whose
 signature drifted, an argument mismatch - and everything about how the mode PLAYS. Say so.
+
+**`arcade_fidelity.py` is the exception: it runs the game's own code.** Its matrix layer opens the card on the real
+configure modal and panel on the engine port, presses what a player presses (or nothing), presses Start, and holds
+SHOWN (the panel) = LAUNCHED (`GameDataSO`) = SEATED (the spawn) = REPORTED (the scoreboard row); `--realplay` then
+starts the game headless on Amoebius and plays the card from the menu to the end screen, reading the panel's widgets,
+the vessels in the loaded scene and the scoreboard's text. Neither needs per-game code or Unity. A new mode that puts
+its own control on the launch panel, seats pilots its own way or draws its own end screen must still pass both; if it
+cannot, the mode is breaking the shared launch contract, not the test (`Docs/Reports/ARCADE_CONTRACT.md`,
+`Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run"). A pass on Amoebius is not a
+Unity pass: the same real-play run in Unity is `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`.
 
 **Run `check_using_directives.py` AFTER the last new file is written, not once mid-branch.** It
 is scoped to changed files, so it sees a file only once the file exists - and a Roslyn stub

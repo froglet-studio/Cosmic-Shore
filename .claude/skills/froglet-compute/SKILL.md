@@ -23,6 +23,14 @@ harness and no game code.
 - **Never ask the person to run a command.** Run it yourself. Ask only for what you cannot do: open Unity, or take your
   hands off the editor while a run plays.
 - **Report what ran, not what should have.** If a step timed out, was skipped or only half ran, say so with its file.
+- **Every automated run's analytics are tagged `ai-test`** (Yash, 2026-12-02), so AI play never mixes with player
+  data on the analytics website. The game stamps `session_class = "ai-test"` on every Froglet Analytics event of the
+  run (`AiTestSession`, `Assets/_Scripts/System/Instrumentation/`); a person's play carries no `session_class` at all.
+  The runner sets it, never a guess: each runner below already does (section 3), and a command line you write by hand
+  adds `-csAiTest`. In the editor, arguments count only in batch mode (a windowed editor's last as long as it does), so
+  a windowed editor run must mark its Play (`AiTestSession.MarkNextPlayAsAiTest`). A runner that passes neither the flag nor one of the arguments `AiTestSession.RunnerArgs` lists,
+  and is not one of the editor launchers that mark their Play, sends untagged data: do not use it for a run until it
+  does. UGS Analytics is not tagged yet (Docs/Compute/README.md section 21 says why and what is still untagged).
 - One Unity per project folder. The open editor runs the **match** steps. Voyage and trainer steps need their own
   process, so they run in Froglet Compute's own copy of the project (`~/.froglet-compute/unity/Cosmic-Shore`) and
   never touch the person's checkout.
@@ -89,6 +97,17 @@ unity command                                   # match steps: lists commands wh
 
 ## 3. The runners
 
+How each one tags its analytics `ai-test` (section 0):
+
+| Runner | How the tag is set |
+|---|---|
+| match (Mode Smoke launcher, menu, batch or reflection) | `ModeSmokeLauncher.RunNext` marks each Play before it enters it |
+| voyage (escort sim, voyage smoke) | `ArkEscortSimLauncher.Run` marks the Play; a batch run also reads its arguments |
+| train (`unity_run.py`, Compute's trainer) | `-csAiTest` (batch); a watched run is marked by the Learn hook below |
+| the AI Training window's Learn, no human seat | `TrainingPlayModeHook` marks the Play |
+| Switchback / Thresher Time soaks | their launchers mark the Play; a built player's `-ttSoak` is listed |
+| multiplayer auto-pilot (`mp_auto.py`) | the `-csMpAutoHost` / `-csMpAutoJoin` argument |
+
 ### 3.1 match: the Mode Smoke Test driver, in the open editor
 
 `CosmicShore.Editor.ModeSmokeLauncher` (`Docs/LAUNCH/SMOKE_TEST.md`) does this. It enters Play from Bootstrap, offline,
@@ -140,7 +159,7 @@ What the driver cannot do (say so in the report when it matters):
    "<Unity.exe>" -projectPath "<copy>" -executeMethod CosmicShore.Editor.ArkEscortSimLauncher.Run \
      -arkEscortSim "5:Squirrel,Dolphin,Sparrow;5:Squirrel,Dolphin,Sparrow;5:Squirrel,Dolphin,Sparrow" \
      -arkEscortOut ~/froglet-tests/<run>/escort.jsonl -arkEscortTimeScale 3 -arkEscortVerbose -arkEscortQuit \
-     -logFile ~/froglet-tests/<run>/escort.log
+     -logFile ~/froglet-tests/<run>/escort.log -csAiTest
    ```
    One `difficulty:three hulls` per run, separated by `;`. Add `-batchmode` for headless runs. For the voyage scene's
    smoke test, use `RunSmoke` with `-voyageSmoke -arkEscortQuit`.

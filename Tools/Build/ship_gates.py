@@ -47,14 +47,29 @@ STATIC = [
     ('economy_catalog', 'Tools/Build/author_economy_catalog.py', ['--check']),
     ('economy_catalog_self_test', 'Tools/Build/author_economy_catalog.py', ['--self-test']),
     ('colour_set_catalog', 'Tools/Build/author_colour_set_catalog.py', ['--check']),
+    ('ecology_species_catalog', 'Tools/Build/author_ecology_species_catalog.py', ['--check']),
+    ('ecology_species_catalog_self_test', 'Tools/Build/author_ecology_species_catalog.py', ['--self-test']),
+    # The ecology sync's logic, run headless (Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md): the shipped stream, slot list,
+    # config seam and wire against stand-ins, the slices' EditMode files, fuzz, and a two-peer simulation. Skips
+    # (exit 0, and says so) on a machine with no dotnet SDK or no bash.
+    ('ecology_sync_harness', 'Tools/Build/check_ecology_sync.py', []),
+    ('ecology_sync_harness_self_test', 'Tools/Build/check_ecology_sync.py', ['--self-test']),
     ('colour_set_catalog_self_test', 'Tools/Build/author_colour_set_catalog.py', ['--self-test']),
     ('gamelist_scenes', 'Tools/Build/check_gamelist_scenes.py', []),
+    # Every card on the Arcade and Arena rosters has the standard arcade architecture (controller, spawner, shared
+    # canvas with HUD / scoreboard / results / pause, turn monitors, scoring) and its configure-panel numbers agree
+    # with its scene (Yash, 2026-12-13; Docs/Reports/ARCADE_CONTRACT.md). ~2 s; known findings are in its baseline.
+    ('arcade_contract', 'Tools/Build/check_arcade_contract.py', ['--findings']),
+    ('arcade_contract_self_test', 'Tools/Build/check_arcade_contract.py', ['--self-test']),
     # Every arcade card is playable in exactly one Maelstrom intensity tier (Garrett, 2026-11-16;
     # Docs/MaelstromSystem/INTENSITY_TIERS.md). A new card fails until `maelstrom_tiers.py --write` puts it in the Floor.
     ('maelstrom_tiers', 'Tools/Build/maelstrom_tiers.py', ['--check']),
     ('maelstrom_tiers_self_test', 'Tools/Build/maelstrom_tiers.py', ['--self-test']),
     ('hud_onscreen', 'Tools/Build/check_hud_onscreen.py', []),
     ('junie_skills', 'Tools/Build/check_junie_skills.py', []),
+    # CLAUDE.md is read by every session on every turn; new rules go in Docs/claude/ topic files (2026-12-03).
+    ('claude_md_size', 'Tools/Build/check_claude_md_size.py', []),
+    ('claude_md_size_self_test', 'Tools/Build/check_claude_md_size.py', ['--self-test']),
     ('retire_call_to_action', 'Tools/Build/retire_call_to_action.py', ['--check']),
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
@@ -70,12 +85,22 @@ STATIC = [
     ('ship_triage_self_test', 'Tools/Build/ship_triage.py', ['--self-test']),
     ('editor_themes', 'Tools/Build/author_editor_themes.py', ['--check']),
     ('editor_themes_self_test', 'Tools/Build/author_editor_themes.py', ['--self-test']),
+    ('card_short_lines', 'Tools/Build/author_card_short_lines.py', ['--check']),
+    ('card_short_lines_self_test', 'Tools/Build/author_card_short_lines.py', ['--self-test']),
+    ('charge_wildlife', 'Tools/Build/author_charge_wildlife.py', ['--check']),
+    ('charge_wildlife_self_test', 'Tools/Build/author_charge_wildlife.py', ['--self-test']),
+    ('card_acts', 'Tools/Build/author_card_acts.py', ['--check']),
+    ('card_acts_self_test', 'Tools/Build/author_card_acts.py', ['--self-test']),
     # Every colour comes from the colour set (Garrett, 2026-11-10, LOCKED; Docs/VesselModels/COLOR_TRACE.md): every
     # authored colour is traced, every set's values are kept apart, and every coloured texture is graded.
     ('colour_trace', 'Tools/Build/colour_trace.py', ['--check']),
     ('colour_trace_self_test', 'Tools/Build/colour_trace.py', ['--self-test']),
     ('colour_grade', 'Tools/Build/colour_grade.py', ['--check']),
     ('colour_grade_self_test', 'Tools/Build/colour_grade.py', ['--self-test']),
+    # A vessel is mostly its base material, the domain racing stripes (Garrett, 2026-12-02): every hull's team colour
+    # lands on its domain slot, read in Unity's first-use submesh order, and covers at most 30 % of it.
+    ('domain_share', 'Tools/Build/vessel_model/domain_share.py', ['--check']),
+    ('domain_share_self_test', 'Tools/Build/vessel_model/domain_share.py', ['--self-test']),
     # Every element flower is one petal sprite turned five times about its centre, so the sprite carries the layout:
     # the apex points INTO the centre, full size, matching ElementPetalGeometry's outline (Garrett, 2026-11-22, after
     # mass_petal.png sat flipped and shrunk for four weeks).
@@ -85,7 +110,11 @@ STATIC = [
 # Every asset generator's drift gate, plus the two generators whose names do not end in _assets.
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'
 GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/author_lifeform_heart_sizes.py',
-                   'Tools/Build/pilot_art/author.py']   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/pilot_art/author.py',   # the pilot portraits: re-finish every source, compare to disk
+                   'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
+                   # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
+                   # a fauna species gains configs and the table was not regenerated: run the script (no --check).
+                   'Tools/Build/author_shapeshifter_cell.py']
 
 
 def generators(root=ROOT):

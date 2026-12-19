@@ -1,0 +1,18 @@
+{
+  "id": "H-20261211-waystation-412d5a",
+  "kind": "open",
+  "lane": "waystation",
+  "laneName": "Waystation",
+  "laneKind": "game",
+  "by": "Garrett",
+  "on": "2026-12-11T04:03:16+00:00",
+  "branch": "claude/cross-cell-time-clumps",
+  "pr": 2727,
+  "note": "Merged in #2727: every Waystation gap now crosses the cell to a cluster of its own (1150-1400 u hops), and the shipped course stands no Lantern Towers (kept behind WithDropTowers / TowerGaps). Next: fly I1-I4 in Unity and run the EditMode tests (Docs/UNITY_VERIFICATION_CHECKLIST.md, 'Waystation: every gap crosses the cell'). Untested in the editor: the AI's Drops on the new crossings, and whether the up-to-10 s Drop recharge after a ~5 s cluster at I1 makes players wait. Start from bleeding-edge.",
+  "signals": {
+    "laneKind": "game",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

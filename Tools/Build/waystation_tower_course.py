@@ -545,6 +545,29 @@ def cluster_obstacles(clusters, per):
     return obst
 
 
+def lantern_towers_course(CT):
+    """WaystationCourseSettings.WithDropTowers: the clusters the towers were fitted to (the hops of 2026-11-01 to
+    2026-12-09, one draw a gap, an 80 degree wander). Since 2026-12-09 the SHIPPED course lays no tower: every gap
+    crosses the cell and is flown with one long Drop (waystation_course.py's "cross" and "apart"). This model proves
+    the towers stay flyable for the day they come back, on the course they come back with."""
+    src = (ROOT / "Assets/_Scripts/Controller/Arcade/Waystation/WaystationCourse.cs").read_text(encoding="utf-8")
+    body = src[src.index("WithDropTowers(int intensity)"):]
+    body = body[:body.index("return s;")]
+    def table(name):
+        m = re.search(rf"s\.{name}\s*=\s*new\[\]\s*\{{([^}}]*)\}}", body)
+        assert m, f"WithDropTowers: {name} not found"
+        return [float(x.strip().rstrip("f")) for x in m.group(1).split(",")]
+    def scalar(name):
+        m = re.search(rf"s\.{name}\s*=\s*([0-9.]+)f?;", body)
+        assert m, f"WithDropTowers: {name} not found"
+        return float(m.group(1))
+    out = dict(CT)
+    out["MinHop"], out["MaxHop"] = table("MinHop"), table("MaxHop")
+    out["WanderDegrees"] = scalar("WanderDegrees")
+    out["CrossCandidates"] = int(scalar("CrossCandidates"))
+    return out
+
+
 def build(T, CT, seed, intensity, clusters, plan=None, **kw):
     """WaystationTower.Build: Garrett's clusters, a tower in every gap but the last, seeds tried for a long last gap."""
     s = rung(T, intensity)
@@ -1075,7 +1098,7 @@ GEM_PICKUP = 12.0     # the crown gem's reach (u): a landing within it, or a lin
 def run(seeds, target, quiet=False, report=False, T=None, **kw):
     T = T or read_tower()
     assert_hull_matches(T)
-    CT = wc.read_tables()
+    CT = lantern_towers_course(wc.read_tables())
     ok = True
     for i in (1, 2, 3, 4):
         m = measure(i, T, CT, seeds, target, **kw)
@@ -1110,7 +1133,7 @@ def run(seeds, target, quiet=False, report=False, T=None, **kw):
 
 def fired_checks(seeds, target, T=None, **kw):
     T = T or read_tower()
-    CT = wc.read_tables()
+    CT = lantern_towers_course(wc.read_tables())
     fired = set()
     for i in (1, 2, 3, 4):
         m = measure(i, T, CT, seeds, target, **kw)
@@ -1257,7 +1280,7 @@ def sweep(seeds, target, fps=60):
     import random
     import statistics
     T = read_tower()
-    CT = wc.read_tables()
+    CT = lantern_towers_course(wc.read_tables())
     q = 0.5 * T["DropSpeed"] / fps      # a release on the nearest frame
     print(f"sweep: {seeds} seeds x 4 intensities, {target} clusters, release noise +-{q:.1f} u ({fps} fps) and carry "
           f"+-{AI_CARRY_U:.0f} u; a miss costs {MISS_SECONDS:.1f} s, a short landing "
@@ -1411,7 +1434,7 @@ def compile_and_compare(seeds, clusters):
             gems.setdefault(key, []).append(tuple(float(x) for x in f[3:6]))
 
     T = read_tower()
-    CT = wc.read_tables()
+    CT = lantern_towers_course(wc.read_tables())
     worst_pos = worst_axis = worst_post = worst_shelf = worst_gem = 0.0
     mismatched = []
     compared = 0
