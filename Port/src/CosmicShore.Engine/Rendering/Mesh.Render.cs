@@ -19,6 +19,17 @@ namespace CosmicShore.Engine
         public Matrix4x4[] RenderBindposes => _bindposes;
         public int RenderSubmeshCount => _submeshes.Count;
         public int[] RenderSubmesh(int i) => _submeshes[i];
+
+        /// <summary>
+        /// The render backend's own per-frame geometry (a baked blend-shape pose): the mesh takes these arrays
+        /// as its positions and normals without copying them. The caller hands over arrays it does not write
+        /// again while the mesh holds them, and a different array each time, since identity is the change signal.
+        /// </summary>
+        public void SetRenderGeometry(Vector3[] positions, Vector3[] normals)
+        {
+            _vertices = positions;
+            if (normals != null) _normals = normals;
+        }
     }
 
     public partial class Renderer

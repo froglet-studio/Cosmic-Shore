@@ -86,6 +86,7 @@ namespace CosmicShore.Gameplay
                 sim.Vx[i] = Vector3.Dot(v, _ax); sim.Vy[i] = Vector3.Dot(v, _ay); sim.Vz[i] = Vector3.Dot(v, _az);
                 var f = m.transform.forward;
                 sim.Hx[i] = Vector3.Dot(f, _ax); sim.Hy[i] = Vector3.Dot(f, _ay); sim.Hz[i] = Vector3.Dot(f, _az);
+                sim.ThinUp[i] = m.MimicThinUp;
             }
             _sim = sim;
             _lx = (float[])sim.Px.Clone(); _ly = (float[])sim.Py.Clone(); _lz = (float[])sim.Pz.Clone();
@@ -117,6 +118,16 @@ namespace CosmicShore.Gameplay
             float x = _lx[i] * F + _sim.Px[i] * f, y = _ly[i] * F + _sim.Py[i] * f, z = _lz[i] * F + _sim.Pz[i] * f;
             var fld = _sim.F;
             return _meet + _sim.UnitsPerVoxel * ((x - fld.Cx) * _ax + (y - fld.Cy) * _ay + (z - fld.Cz) * _az);
+        }
+
+        /// <summary>Member <paramref name="i"/>'s up in the world: the mimic's grid up about its heading, rolled to lie
+        /// along the shape's surface when the recipe rolls (thin-spined forms); the world's up when it does not.</summary>
+        public Vector3 Up(int i)
+        {
+            if (_sim == null || _sim.P.Roll <= 0f) return Vector3.up;
+            ShapeshifterMurmuration.Basis(_sim.Hx[i], _sim.Hy[i], _sim.Hz[i], _sim.Roll[i], out _, out _, out _,
+                out float ux, out float uy, out float uz);
+            return ux * _ax + uy * _ay + uz * _az;
         }
 
         /// <summary>The mimic's size as a share of the colony's own (the murmuration's M); 0 before it runs.</summary>

@@ -103,7 +103,7 @@ Unity type**, or the proof is lost.
    ecology (`ShapeshifterEcology`) splits, merges and breaks them to the food, and both stay off.
 10. **Networked on the fauna stream** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4, protocol 53). The host decides
     every drift, step down, step up and convert, and every closing of ranks, as alone; each decision is published
-    (`ShapeshifterFormState` on channel 16, `KaijuTopologyState` on 17, which since protocol 55 also names the members that left alive, so a new colony behaviour that removes a member must add its id to `_left` or a guest shows a death) and a puppet applies it through the SAME
+    (`ShapeshifterFormState` on channel 16, `KaijuTopologyState` on 17, which since protocol 55 also names the members that left alive, so a new colony behaviour that removes a member must add its id to `_left` or a guest shows a death, and since 56 a merged colony's growth into its size (shown, paid for, born at); a new config a cell or tool writes must opt in, `Tools/Build/ecology_opt_in.py` holds it) and a puppet applies it through the SAME
     code (`ApplyChange`, `AddGrownPrism`, `MoveSlot`). A new decision site must publish, and must not run on a puppet
     (`ShapeshifterFormReplica.MayDecide`, `IsSimAuthority`). A new serialized state of the body that a guest must see
     goes into the payload (and its round-trip test) or it is invisible to guests. Members are never streamed alone:

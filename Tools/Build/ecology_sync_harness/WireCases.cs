@@ -71,7 +71,7 @@ namespace EcologySyncHarness
                 {
                     Epoch = 7, Colony = 9, Tilt = 0.3f, Heading = 1.1f, Theta = 5f, Radius = 1500f, Clock = 33f,
                     Time = 99f, MovedAt = 97f, DeathStyle = (byte)LifeformDeathStyle.Jousted, Members = members,
-                    Flags = (byte)(KaijuTopologyState.FlagInside | KaijuTopologyState.FlagPath), WantRadius = 620f,
+                    Flags = (byte)(KaijuTopologyState.FlagInside | KaijuTopologyState.FlagPath), WantRadius = 620f, GrowShown = 0.3f, GrowTo = 0.6f, GrowFrom = 0.14f,
                     Left = new byte[] { 3, 41, 120 },
                 };
                 var bytes = new byte[sent.SizeOf];
@@ -80,7 +80,9 @@ namespace EcologySyncHarness
                 Check(sent.Epoch == got.Epoch && sent.Colony == got.Colony && sent.Tilt == got.Tilt && sent.Heading == got.Heading &&
                       sent.Theta == got.Theta && sent.Radius == got.Radius && sent.Clock == got.Clock && sent.Time == got.Time &&
                       sent.MovedAt == got.MovedAt && sent.DeathStyle == got.DeathStyle && sent.Flags == got.Flags &&
-                      sent.WantRadius == got.WantRadius, "every header field");
+                      sent.WantRadius == got.WantRadius && sent.GrowShown == got.GrowShown && sent.GrowTo == got.GrowTo && sent.GrowFrom == got.GrowFrom, "every header field");
+                Check(!got.Grown && new KaijuTopologyState().Grown && new KaijuTopologyState { GrowShown = 1f, GrowTo = 1f }.Grown,
+                      "growing reads as growing; an unset or finished growth reads as grown");
                 Check(got.Inside && got.SwimsPath && !got.Departing, "the flags read back as what they say");
                 Check(((ReadOnlySpan<byte>)sent.Members).SequenceEqual(got.Members), "the members");
                 Check(((ReadOnlySpan<byte>)sent.Left).SequenceEqual(got.Left), "the members that left alive");

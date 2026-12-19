@@ -16,7 +16,7 @@ SHAPES = [
     (0.0, [(1.0, 2.4), (15.0, 1.8), (24.6, -4.0), (25.6, -15.0), (24.6, -27.0)], [0.6, 0.75, 0.9]),
     (45.0, [(1.0, 1.6), (14.4, 0.6), (23.8, -5.0), (25.0, -16.0), (24.4, -27.0)], [0.6, 0.84]),
 ]
-wall = staves(N, "Pen", SHAPES, prisms, plate=(0.8, 4.6, 6.0), step=2.0, sway=squeeze)
+wall = staves(N, "Pen", SHAPES, prisms, plate=(0.6, 3.0, 3.8), step=2.0, sway=squeeze)
 skin(N, SHAPES, membranes, across=3)
 
 PART = member("KrakenMantle", N, [pen] + wall, prisms, membranes,

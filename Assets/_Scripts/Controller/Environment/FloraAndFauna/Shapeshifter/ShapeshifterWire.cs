@@ -98,7 +98,7 @@ namespace CosmicShore.Gameplay
     {
         /// <summary>The stream's limit for one channel's payload (<c>FaunaExtraState.MaxPayload</c>; kept here so this file stays pure C#).</summary>
         public const int MaxPayload = 255;
-        public const int HeaderSize = 1 + 2 + 2 + 1 + 4 * 7 + 1 + 1 + 4 + 1;
+        public const int HeaderSize = 1 + 2 + 2 + 1 + 4 * 7 + 1 + 1 + 4 + 1 + 4 * 3;
         /// <summary>The most member bytes one payload holds: its stations and its leavers together.</summary>
         public const int MostMembers = MaxPayload - HeaderSize;
         /// <summary>A station no member holds (a member died during the colony's birth, before it closed ranks).</summary>
@@ -136,6 +136,17 @@ namespace CosmicShore.Gameplay
         public byte[] Members;
         /// <summary>The member ids that left the body alive since the last payload (never null after a read).</summary>
         public byte[] Left;
+        /// <summary>A colony a swarm merged into is born the size its swarm was and grows into its own (Garrett,
+        /// 2026-12-18/19; protocol 56). Its size at <see cref="Time"/>, as a share of its own (1: grown).</summary>
+        public float GrowShown;
+        /// <summary>The share its mass has paid for so far, which <see cref="GrowShown"/> eases to (a Big or Giant pays
+        /// for the rest by eating, so this rises as it eats; 1 once paid).</summary>
+        public float GrowTo;
+        /// <summary>The share it was born at, which sets how fast it eases (<c>|1 - GrowFrom| / growSeconds</c> a second).</summary>
+        public float GrowFrom;
+
+        /// <summary>No growth on the wire (a payload that never set these, or a colony that is its own size).</summary>
+        public bool Grown => !(GrowShown > 0f) || (GrowShown == 1f && GrowTo == 1f);
 
         public bool Inside => (Flags & FlagInside) != 0;
         public bool Departing => (Flags & FlagDeparting) != 0;
@@ -163,6 +174,9 @@ namespace CosmicShore.Gameplay
             to[35] = Flags;
             WireFloat.Write(to.Slice(36), WantRadius);
             to[40] = (byte)left;
+            WireFloat.Write(to.Slice(41), GrowShown);
+            WireFloat.Write(to.Slice(45), GrowTo);
+            WireFloat.Write(to.Slice(49), GrowFrom);
             if (n > 0) Members.AsSpan(0, n).CopyTo(to.Slice(HeaderSize));
             if (left > 0) Left.AsSpan(0, left).CopyTo(to.Slice(HeaderSize + n));
             written = HeaderSize + n + left;
@@ -187,6 +201,9 @@ namespace CosmicShore.Gameplay
             state.DeathStyle = from[34];
             state.Flags = from[35];
             state.WantRadius = WireFloat.Read(from.Slice(36));
+            state.GrowShown = WireFloat.Read(from.Slice(41));
+            state.GrowTo = WireFloat.Read(from.Slice(45));
+            state.GrowFrom = WireFloat.Read(from.Slice(49));
             state.Members = from.Slice(HeaderSize, n).ToArray();
             state.Left = from.Slice(HeaderSize + n, left).ToArray();
             return true;

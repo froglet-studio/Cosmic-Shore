@@ -28,12 +28,12 @@ for k, a in enumerate(K.angles(N, phase=180.0)):
     rib = K.find(wall, f"Stave0_{k}")
     r0, z0 = K.rz(K.along(rib, 0.14)[0])
     r1, z1 = K.rz(K.along(rib, 0.84)[0])
-    lead = K.grown(f"Lead{k}", rib["name"], [P(r0, z0), P(26.0, 18.0), P(44.0, 8.0), P(56.0, -6.0), P(58.0, -20.0)],
-                   girth=(0.5, 0.14), design="rib", step=2.0, sway=ripple)
-    hind = K.grown(f"Hind{k}", rib["name"], [P(r1, z1), P(36.0, -29.0), P(50.0, -27.0), P(58.0, -20.0)],
-                   girth=(0.3, 0.1), design="frond", step=2.2, sway=dict(ripple, phase=0.8))
+    lead = K.grown(f"Lead{k}", rib["name"], [P(r0, z0), P(34.0, 20.0), P(62.0, 4.0), P(86.0, -14.0), P(95.0, -34.0)],
+                   girth=(0.5, 0.14), design="rib", step=4.2, sway=ripple)
+    hind = K.grown(f"Hind{k}", rib["name"], [P(r1, z1), P(44.0, -31.0), P(72.0, -34.0), P(95.0, -34.0)],
+                   girth=(0.3, 0.1), design="frond", step=4.4, sway=dict(ripple, phase=0.8))
     fins += [lead, hind]
-    membranes.append({"name": f"Fin{k}", "a": f"Lead{k}", "b": f"Hind{k}", "across": 4})
+    membranes.append({"name": f"Fin{k}", "a": f"Lead{k}", "b": f"Hind{k}", "across": 3})
     at, axis = K.along(lead, 0.9)
     prisms.append({"name": f"Vane{k}", "spindle": f"Lead{k}", "kind": "health", "at": at, "size": [0.8, 3.6, 5.0], "axis": axis})
 
