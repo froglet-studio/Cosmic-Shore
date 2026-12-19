@@ -74,26 +74,27 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The aim axis turned toward the black hole reticle (Garrett via Yash, 2026-12-19: the bite aims where the reticle
-        /// aims). <paramref name="viewForward"/> is the axis with the stick at rest, the middle of the screen.
-        /// <paramref name="aimLocal"/> is the reticle's offset in the hull's own frame (<c>StoatSlingMath.AimOffset</c>, the
-        /// one the placed hole and the drawn reticle use); at rest it lies on the nose line. The axis is turned by the
-        /// rotation that carries the nose onto the line from the hull through the reticle, by <paramref name="share"/> of
-        /// it (0 none, 1 all). The reticle at rest (or a zero share) returns <paramref name="viewForward"/> unchanged. The
-        /// offset is in the hull's frame, so the same stick gives the same turn at any heading or roll.
+        /// aims). <paramref name="viewForward"/> from <paramref name="viewOrigin"/> is the axis with the stick at rest, the
+        /// middle of the screen. <paramref name="reticleWorld"/> is where the reticle is drawn (the hole a press would
+        /// place). The axis turns from the middle of the screen toward the line from the eye through the reticle, by
+        /// <paramref name="tilt01"/> (how far the stick is pushed, 0 at rest to 1 at full tilt) times
+        /// <paramref name="share"/>. At rest (or a zero share) it is <paramref name="viewForward"/> exactly; at full tilt
+        /// and share 1 it passes through the reticle, wherever the camera looks while it trails a swing. All in world
+        /// space, so it holds at any heading or roll.
         /// </summary>
-        public static Vector3 ReticleAxis(Vector3 viewForward, Quaternion hullRotation, Vector3 aimLocal, float share)
+        public static Vector3 ReticleAxis(Vector3 viewOrigin, Vector3 viewForward, Vector3 reticleWorld, float tilt01, float share)
         {
-            share = Mathf.Clamp01(share);
-            bool onNose = aimLocal.x == 0f && aimLocal.y == 0f;
-            if (share <= 0f || onNose || aimLocal.sqrMagnitude < 1e-8f) return viewForward;
-            // The turn from the nose onto the hull-to-reticle line, in the world (Rodrigues; no engine call, so the tests
-            // run anywhere). The reticle is always ahead of the hull, so the two are never opposite.
-            Vector3 nose = hullRotation * Vector3.forward, line = (hullRotation * aimLocal).normalized;
-            Vector3 axis = Vector3.Cross(nose, line);
+            float t = Mathf.Clamp01(tilt01) * Mathf.Clamp01(share);
+            Vector3 toReticle = reticleWorld - viewOrigin;
+            float dist = toReticle.magnitude;
+            if (t <= 0f || dist < 1e-4f) return viewForward;
+            Vector3 line = toReticle / dist;
+            // Rodrigues (no engine call, so the tests run anywhere): turn viewForward toward line by t of the angle.
+            Vector3 axis = Vector3.Cross(viewForward, line);
             float sin = axis.magnitude;
             if (sin < 1e-6f) return viewForward;
             axis /= sin;
-            float angle = Mathf.Atan2(sin, Vector3.Dot(nose, line)) * share;
+            float angle = Mathf.Atan2(sin, Vector3.Dot(viewForward, line)) * t;
             float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
             var v = viewForward;
             return (v * c + Vector3.Cross(axis, v) * s + axis * (Vector3.Dot(axis, v) * (1f - c))).normalized;

@@ -12,8 +12,9 @@ ability. **Not flown in the Unity editor yet**: see "Verification" below.
 
 - **A ring marks the prey.** The creature or rival nearest the aim line, inside a 12 degree cone and 300 u of the
   hull, wears a ring in the world. **The aim line follows the black hole reticle** (Garrett via Yash, 2026-12-19): it
-  is the middle of the screen turned by the angle the reticle sits off the nose (`StoatLatchMath.ReticleAxis`), so
-  the right stick aims the bite and the hole alike. With the stick at rest the reticle is on the nose and the aim is
+  turns from the middle of the screen toward the line from the camera through the reticle, by how far the right stick
+  is pushed (`StoatLatchMath.ReticleAxis`; through the reticle at full tilt), so the stick aims the bite and the hole
+  alike. With the stick at rest the reticle is on the nose and the aim is
   the middle of the screen, as before. An AI has no reticle: it aims with its nose. The ring is the pilot's domain colour on a creature or a giant and the
   danger colour on a rival. It tightens as the prey nears the centre. It is dashed while the latch cools.
 - **Left trigger lunges.** The Stoat flies straight at the prey at 1,400 u/s (300 u in about 0.21 s), laying its ribbon
@@ -56,7 +57,7 @@ species has a body plan (`SubstrateSpeciesSO.HasBodyPlan`).
 | `latchConeDegrees` | 12 | half-angle of the aim cone |
 | `latchAngleWeight` | 4000 | the Jewel Wasp's score: `(1 - cos) x weight + distance`, lowest wins. 10 degrees off costs what 61 u further costs |
 | `latchRange`, `reach` | 300 u, x1 to x2 on Charge | measured from the hull |
-| `latchReticleShare` | 1 | how much of the reticle's angle off the nose turns the aim (0 = the middle of the screen only). Full tilt is 22 degrees off (85 ahead, 35 out) |
+| `latchReticleShare` | 1 | how far toward the reticle the aim turns, times the stick's tilt (1 = through the reticle at full tilt, 0 = the middle of the screen only). Full tilt is 22 degrees off the nose (85 ahead, 35 out) |
 | `jumpSpeed`, `jumpMaxSeconds`, `biteDistance` | 1,400 u/s, 0.5 s, 8 u | the lunge |
 | `latchCooldown` | 1.2 s | from the bite or the give-up |
 | `petalsPerElement`, `hitCooldownSeconds` | 1, 0.5 s | the rival's price |

@@ -31,13 +31,14 @@ namespace CosmicShore.Tests
         /// and one along the reticle's line for <paramref name="stick"/>. Returns which the latch picks: 0 the one ahead,
         /// 1 the one along the reticle, -1 neither.
         /// </summary>
-        static int Pick(Quaternion hull, Vector2 stick, Vector2 reticleStick, float share = 1f)
+        static int Pick(Quaternion hull, Vector2 stick, Vector2 reticleStick, float share = 1f, float cameraLagYaw = 0f)
         {
             var at = new Vector3(40f, -20f, 900f);
             var camera = at - hull * Vector3.forward * 30f + hull * Vector3.up * 8f;
-            var view = hull * Vector3.forward;
+            // A camera still easing behind the hull after a swing looks off the nose by cameraLagYaw.
+            var view = hull * (Turn(Vector3.up, cameraLagYaw) * Vector3.forward);
             var aimLocal = AimLocal(stick);
-            var axis = StoatLatchMath.ReticleAxis(view, hull, aimLocal, share);
+            var axis = StoatLatchMath.ReticleAxis(camera, view, at + hull * aimLocal, Tilt(aimLocal), share);
 
             var ahead = at + hull * Vector3.forward * Distance;
             var alongReticle = at + hull * AimLocal(reticleStick).normalized * Distance;
@@ -52,6 +53,9 @@ namespace CosmicShore.Tests
             }
             return best;
         }
+
+        /// <summary>How far the stick pushed the reticle off the nose line, 0..1, as the swing reports it.</summary>
+        static float Tilt(Vector3 aimLocal) => Mathf.Clamp01(new Vector2(aimLocal.x, aimLocal.y).magnitude / SideMax);
 
         /// <summary>A hull pose, yaw then pitch then roll (Unity's Euler order), built in C# so the tests run outside the editor.</summary>
         static Quaternion Pose(float pitch, float yaw, float roll) =>
@@ -79,11 +83,10 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(0, Pick(Quaternion.identity, Vector2.zero, push), $"fauna off at {push}: the stick at rest bites ahead");
 
             var view = new Vector3(0.1f, -0.05f, 1f).normalized;
-            var hull = Pose(20f, 70f, 35f);
-            Assert.AreEqual(view, StoatLatchMath.ReticleAxis(view, hull, AimLocal(Vector2.zero), 1f),
-                "at rest the axis is today's, exactly");
-            Assert.AreEqual(view, StoatLatchMath.ReticleAxis(view, hull, AimLocal(Vector2.right), 0f),
-                "a zero share is today's axis too");
+            var eye = new Vector3(5f, 2f, -30f);
+            var reticle = new Vector3(35f, 0f, 85f);
+            Assert.AreEqual(view, StoatLatchMath.ReticleAxis(eye, view, reticle, 0f, 1f), "at rest the axis is today's, exactly");
+            Assert.AreEqual(view, StoatLatchMath.ReticleAxis(eye, view, reticle, 1f, 0f), "a zero share is today's axis too");
         }
 
         [Test]
@@ -107,17 +110,28 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void TheAxis_IsTheLineFromTheHullThroughTheReticle_InTheWorld()
+        public void ACameraStillTrailingASwing_StillBitesUnderTheReticle()
+        {
+            foreach (float lag in new[] { -15f, 15f })
+                foreach (var push in Pushes)
+                    Assert.AreEqual(1, Pick(Pose(0f, 180f, 45f), push, push, 1f, lag),
+                        $"camera {lag} degrees off the nose, stick {push}: still the fauna along the reticle");
+        }
+
+        [Test]
+        public void AtFullTilt_TheAxisIsTheLineFromTheEyeThroughTheReticle_AndHalfASharePartWay()
         {
             var hull = Pose(0f, 180f, 90f);
-            var aimLocal = AimLocal(Vector2.left);
-            var axis = StoatLatchMath.ReticleAxis(hull * Vector3.forward, hull, aimLocal, 1f);
-            Assert.Less(Vector3.Angle(axis, hull * aimLocal), 0.01f, "the view on the nose turns onto the hull-to-reticle line");
-            Assert.AreEqual(Mathf.Atan2(SideMax, Ahead) * Mathf.Rad2Deg, Vector3.Angle(axis, hull * Vector3.forward), 0.01f);
+            var eye = new Vector3(3f, 9f, -12f);
+            var view = hull * (Turn(Vector3.right, 10f) * Vector3.forward);
+            var reticle = hull * AimLocal(Vector2.left) + new Vector3(3f, 1f, 0f);
+            var line = (reticle - eye).normalized;
+            var axis = StoatLatchMath.ReticleAxis(eye, view, reticle, 1f, 1f);
+            Assert.Less(Vector3.Angle(axis, line), 0.01f, "full tilt: the axis passes through the reticle, wherever the view looked");
 
-            var half = StoatLatchMath.ReticleAxis(hull * Vector3.forward, hull, aimLocal, 0.5f);
-            Assert.AreEqual(0.5f * Mathf.Atan2(SideMax, Ahead) * Mathf.Rad2Deg, Vector3.Angle(half, hull * Vector3.forward), 0.01f,
-                "the share turns the axis part of the way");
+            var half = StoatLatchMath.ReticleAxis(eye, view, reticle, 1f, 0.5f);
+            Assert.AreEqual(0.5f * Vector3.Angle(view, line), Vector3.Angle(half, view), 0.01f, "half the share turns half way");
+            Assert.AreEqual(0.5f * Vector3.Angle(view, line), Vector3.Angle(half, line), 0.01f, "on the way to the reticle");
         }
     }
 }

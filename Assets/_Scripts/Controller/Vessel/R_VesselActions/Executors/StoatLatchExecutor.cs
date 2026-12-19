@@ -186,7 +186,8 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ the aim
 
         /// <summary>
-        /// The aim ray: from the pilot's camera, along the middle of the screen turned toward the black hole reticle
+        /// The aim ray: from the pilot's camera, along the middle of the screen turned toward the black hole reticle, by how
+        /// far the stick is pushed (at full tilt it passes through the reticle even while the camera trails a swing)
         /// (Garrett via Yash, 2026-12-19: one reticle aims the hole and the bite; <see cref="StoatLatchMath.ReticleAxis"/>,
         /// <see cref="StoatLatchConfigSO.ReticleShare"/>). With the right stick at rest the reticle is on the nose and the
         /// ray is the middle of the screen, as before. An autopilot has no reticle: its nose.
@@ -204,8 +205,8 @@ namespace CosmicShore.Gameplay
                     forward = t.forward;
                     up = t.up;
                     ResolveSling();
-                    if (_sling && _sling.TryGetPilotAim(out var aimLocal))
-                        forward = StoatLatchMath.ReticleAxis(forward, hull.rotation, aimLocal, config.ReticleShare);
+                    if (_sling && _sling.TryGetPilotAim(out var reticle, out float tilt))
+                        forward = StoatLatchMath.ReticleAxis(origin, forward, reticle, tilt, config.ReticleShare);
                     return;
                 }
             }
