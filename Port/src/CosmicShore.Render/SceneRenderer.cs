@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using CosmicShore.Engine;
@@ -885,8 +886,10 @@ void main(){
             public int Frame;
             /// <summary>TEXCOORD2/3 (vec4 each) in their own buffer, for compiled graphs and hand translations that read them.</summary>
             public uint Uv23Vbo;
-            public object Uv2Ref, Uv3Ref;
+            public object Uv2Ref, Uv3Ref, Uv0Ref;
             public bool HasUv23;
+            /// <summary>The interleaved vertex data as uploaded, kept so a pose change rewrites positions and normals only.</summary>
+            public float[] Data;
         }
 
         sealed class MatState
@@ -1169,7 +1172,7 @@ void main(){
             Collect(mask, camPos);
             long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
             if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.SceneSetup);
-            _writeTicks = 0; _instTicks = 0; _extTicks = 0; _uploadTicks = 0; _graphBindTicks = 0;
+            _writeTicks = 0; _instTicks = 0; _extTicks = 0; _uploadTicks = 0; _graphBindTicks = 0; _tGroupTicks = 0; _tSortTicks = 0; _rebuiltMeshes = 0; _rebuiltVerts = 0;
 
             _program.Use();
             _program.Set("uViewProj", ToNumerics(viewProj));
@@ -1245,6 +1248,7 @@ void main(){
             // interleaved in depth) would otherwise be tens of thousands of calls a frame. The
             // cost is cross-group order between overlapping translucent surfaces of different
             // materials; per-object effects (the crackle shield, skinned meshes) stay single.
+            long tgs = System.Diagnostics.Stopwatch.GetTimestamp();
             foreach (var g in _tGroups.Values) { g.Items.Clear(); _tGroupPool.Add(g); }
             _tGroups.Clear();
             _tOrder.Clear();
@@ -1266,9 +1270,15 @@ void main(){
                 if (it.Distance > group.Far) group.Far = it.Distance;
             }
             _tOrder.Sort((a, b) => a.Queue != b.Queue ? a.Queue.CompareTo(b.Queue) : b.Far.CompareTo(a.Far));
+            _tGroupTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tgs;
             foreach (var g in _tOrder)
             {
-                if (g.Items.Count > 1) g.Items.Sort((a, b) => b.Distance.CompareTo(a.Distance));
+                if (g.Items.Count > 1)
+                {
+                    long ts = System.Diagnostics.Stopwatch.GetTimestamp();
+                    g.Items.Sort((a, b) => b.Distance.CompareTo(a.Distance));
+                    _tSortTicks += System.Diagnostics.Stopwatch.GetTimestamp() - ts;
+                }
                 DrawBatch(g.Items);
             }
 
@@ -1288,6 +1298,16 @@ void main(){
                 RenderCpuSplit.AddSub(RenderCpuSplit.EntityCull, _entityTicks - _entityHandTicks);
                 RenderCpuSplit.AddSub(RenderCpuSplit.MeshUploads, _uploadTicks);
                 RenderCpuSplit.AddSub(RenderCpuSplit.GraphBinds, _graphBindTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.RendererWalk, _cLoop - _ribbonTicks - _particleTicks - _lineTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.TransparentGroup, _tGroupTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.TransparentSort, _tSortTicks);
+                RenderCpuSplit.AddCount(RenderCpuSplit.OpaqueItems, _opaque.Count);
+                RenderCpuSplit.AddCount(RenderCpuSplit.TransparentItems, _transparent.Count);
+                RenderCpuSplit.AddCount(RenderCpuSplit.MeshesRebuilt, _rebuiltMeshes);
+                RenderCpuSplit.AddCount(RenderCpuSplit.VerticesRebuilt, _rebuiltVerts);
+                RenderCpuSplit.AddCount(RenderCpuSplit.LiveRenderers, _cLive);
+                RenderCpuSplit.AddCount(RenderCpuSplit.RenderersTested, _cShown);
+                RenderCpuSplit.AddCount(RenderCpuSplit.Entities, _entities.Count);
                 RenderCpuSplit.AddDraws(DrawCalls, Instances);
             }
             if (s_timing)
@@ -1329,7 +1349,9 @@ void main(){
 
         /// <summary>Diagnostics: this draw is the screen camera's, so its sections go to <see cref="RenderCpuSplit"/>.</summary>
         public bool SplitCpu;
-        long _writeTicks, _instTicks, _extTicks, _ribbonTicks, _particleTicks, _lineTicks, _uploadTicks, _graphBindTicks;
+        long _writeTicks, _instTicks, _extTicks, _ribbonTicks, _particleTicks, _lineTicks, _uploadTicks, _graphBindTicks, _tGroupTicks, _tSortTicks;
+        int _rebuiltMeshes, _rebuiltVerts;
+        readonly Dictionary<string, (int N, long Verts)> _rebuiltNames = new();
 
         void Collect(int mask, EVector3 camPos)
         {
@@ -2731,9 +2753,18 @@ void main(){
             }
         }
 
-        sealed class MorphState { public Mesh Clone; public Mesh Source; public float[] Weights = Array.Empty<float>(); }
+        sealed class MorphState
+        {
+            public Mesh Clone; public Mesh Source; public float[] Weights = Array.Empty<float>();
+            // Two pose buffers used in turn: the clone holds one while the next pose is written into the other,
+            // so a pose costs no allocation and the upload still sees a new array.
+            public EVector3[] VA, VB, NA, NB; public bool Flip;
+        }
+
+        /// <summary>A blend-shape frame's deltas, and the vertices they move (most of a shape's deltas are zero).</summary>
+        sealed class ShapeDelta { public EVector3[] V, N; public int[] Moved; }
         readonly ConditionalWeakTable<SkinnedMeshRenderer, MorphState> _morphs = new();
-        readonly ConditionalWeakTable<Mesh, Dictionary<(int, int), (EVector3[] V, EVector3[] N)>> _deltas = new();
+        readonly ConditionalWeakTable<Mesh, Dictionary<(int, int), ShapeDelta>> _deltas = new();
 
         /// <summary>
         /// Blend shapes (the elemental hull morphs): the shared mesh's positions and normals plus each
@@ -2763,8 +2794,19 @@ void main(){
             if (state.Weights.Length != count) state.Weights = new float[count];
             var baseV = mesh.RenderVertices;
             var baseN = mesh.RenderNormals;
-            var v = (EVector3[])baseV.Clone();
-            var nrm = baseN.Length == baseV.Length ? (EVector3[])baseN.Clone() : null;
+            state.Flip = !state.Flip;
+            ref var vBuf = ref (state.Flip ? ref state.VA : ref state.VB);
+            ref var nBuf = ref (state.Flip ? ref state.NA : ref state.NB);
+            if (vBuf == null || vBuf.Length != baseV.Length) vBuf = new EVector3[baseV.Length];
+            Array.Copy(baseV, vBuf, baseV.Length);
+            var v = vBuf;
+            EVector3[] nrm = null;
+            if (baseN.Length == baseV.Length)
+            {
+                if (nBuf == null || nBuf.Length != baseN.Length) nBuf = new EVector3[baseN.Length];
+                Array.Copy(baseN, nBuf, baseN.Length);
+                nrm = nBuf;
+            }
             var cache = _deltas.GetOrCreateValue(mesh);
             for (int shape = 0; shape < count; shape++)
             {
@@ -2782,12 +2824,11 @@ void main(){
                 AddDelta(mesh, cache, shape, hi, t, v, nrm);
                 if (hi > 0) AddDelta(mesh, cache, shape, hi - 1, 1f - t, v, nrm);
             }
-            state.Clone.vertices = v;
-            if (nrm != null) state.Clone.normals = nrm;
+            state.Clone.SetRenderGeometry(v, nrm);
             return state.Clone;
         }
 
-        static void AddDelta(Mesh mesh, Dictionary<(int, int), (EVector3[] V, EVector3[] N)> cache, int shape, int frame, float k,
+        static void AddDelta(Mesh mesh, Dictionary<(int, int), ShapeDelta> cache, int shape, int frame, float k,
             EVector3[] v, EVector3[] n)
         {
             if (!cache.TryGetValue((shape, frame), out var d))
@@ -2795,11 +2836,21 @@ void main(){
                 var dv = new EVector3[mesh.vertexCount];
                 var dn = new EVector3[mesh.vertexCount];
                 mesh.GetBlendShapeFrameVertices(shape, frame, dv, dn, null);
-                cache[(shape, frame)] = d = (dv, dn);
+                // A vertex whose position and normal deltas are both zero is left as it is: adding zero changes nothing.
+                var moved = new List<int>();
+                for (int i = 0; i < dv.Length; i++)
+                    if (dv[i].x != 0f || dv[i].y != 0f || dv[i].z != 0f || dn[i].x != 0f || dn[i].y != 0f || dn[i].z != 0f) moved.Add(i);
+                cache[(shape, frame)] = d = new ShapeDelta { V = dv, N = dn, Moved = moved.ToArray() };
             }
-            for (int i = 0; i < v.Length && i < d.V.Length; i++) v[i] += d.V[i] * k;
-            if (n != null)
-                for (int i = 0; i < n.Length && i < d.N.Length; i++) n[i] += d.N[i] * k;
+            var idx = d.Moved;
+            int limit = v.Length;
+            for (int j = 0; j < idx.Length; j++)
+            {
+                int i = idx[j];
+                if (i >= limit) break;
+                v[i] += d.V[i] * k;
+                if (n != null && i < n.Length) n[i] += d.N[i] * k;
+            }
         }
 
         unsafe void SetSkinUniforms(in Item it, MeshEntry entry, GlProgram program)
@@ -2915,6 +2966,13 @@ void main(){
             }
         }
 
+        static bool SameSubmeshes(MeshEntry e, Mesh mesh, int subs)
+        {
+            for (int i = 0; i < subs; i++)
+                if (!ReferenceEquals(e.SubRefs[i], mesh.RenderSubmesh(i))) return false;
+            return true;
+        }
+
         unsafe MeshEntry Upload(Mesh mesh)
         {
             var e = _meshes.GetOrCreateValue(mesh);
@@ -2937,19 +2995,56 @@ void main(){
                     if (!ReferenceEquals(e.SubRefs[i], mesh.RenderSubmesh(i))) { dirty = true; break; }
             if (!dirty) return e;
 
+            // Only the positions and normals changed (a blend-shape pose, baked every frame while it animates):
+            // rewrite those six floats per vertex in the kept copy and send it, leaving the indices, skin weights
+            // and the other channels as uploaded.
+            const int VF = 22;
+            if (e.Vao != 0 && e.Data != null && e.Data.Length == verts.Length * VF && verts.Length > 0
+                && (norms.Length == verts.Length) == (e.NormRef is EVector3[] oldN && e.VertsRef is EVector3[] oldV && oldN.Length == oldV.Length)
+                && ReferenceEquals(e.TanRef, tans) && ReferenceEquals(e.Uv1Ref, uv1) && ReferenceEquals(e.UvRef, uvs) && ReferenceEquals(e.ColRef, cols)
+                && e.SubRefs.Length == subs && ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) && ReferenceEquals(e.Uv2Ref, uv2) && ReferenceEquals(e.Uv3Ref, uv3)
+                && SameSubmeshes(e, mesh, subs) && ReferenceEquals(e.Uv0Ref, mesh.RenderUvWide(0)))
+            {
+                e.VertsRef = verts; e.NormRef = norms;
+                var kept = e.Data;
+                bool withN = norms.Length == verts.Length;
+                for (int i = 0, o = 0; i < verts.Length; i++, o += VF)
+                {
+                    kept[o] = verts[i].x; kept[o + 1] = verts[i].y; kept[o + 2] = verts[i].z;
+                    if (withN) { kept[o + 3] = norms[i].x; kept[o + 4] = norms[i].y; kept[o + 5] = norms[i].z; }
+                }
+                _rebuiltMeshes++; _rebuiltVerts += verts.Length;
+                _gl.BindBuffer(BufferTargetARB.ArrayBuffer, e.Vbo);
+                fixed (float* p = kept) _gl.BufferSubData(BufferTargetARB.ArrayBuffer, 0, (nuint)(kept.Length * sizeof(float)), p);
+                return e;
+            }
+
             e.VertsRef = verts; e.NormRef = norms; e.UvRef = uvs; e.ColRef = cols; e.TanRef = tans; e.Uv1Ref = uv1; e.Uv2Ref = uv2; e.Uv3Ref = uv3;
             e.SubRefs = new object[subs];
             int n = verts.Length;
             if (n == 0) return null;
+            _rebuiltMeshes++; _rebuiltVerts += n;
+            if (s_timing)
+            {
+                _rebuiltNames.TryGetValue(mesh.name ?? "", out var rn);
+                _rebuiltNames[mesh.name ?? ""] = (rn.N + 1, rn.Verts + n);
+                if (_frame % 600 == 0)
+                {
+                    foreach (var kv in _rebuiltNames.OrderByDescending(k => k.Value.Verts).Take(12))
+                        Console.WriteLine($"[render] mesh rebuilt '{kv.Key}': {kv.Value.N / 600.0:F1} per frame, {kv.Value.Verts / 600.0:F0} vertices per frame");
+                    _rebuiltNames.Clear();
+                }
+            }
             bool hasN = norms.Length == n, hasUv = uvs.Length == n, hasC = cols.Length == n, hasT = tans.Length == n;
             e.HasColors = hasC;
             bool hasU1 = uv1 != null && uv1.Length == n;
             // Per vertex: position 3, normal 3, uv0 4 (TEXCOORD0 at full width: a Vector4 SetUVs(0, ...)
             // carries data in zw, CrystalChargeArcs' kind and intensity), colour 4, tangent 4, uv1 4.
-            const int VF = 22;
             var uv0 = mesh.RenderUvWide(0);
+            e.Uv0Ref = uv0;
             bool hasU0 = uv0 != null && uv0.Length == n;
             var data = new float[n * VF];
+            e.Data = data;
             for (int i = 0; i < n; i++)
             {
                 int o = i * VF;

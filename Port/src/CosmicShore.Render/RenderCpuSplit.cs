@@ -24,12 +24,21 @@ namespace CosmicShore.Render
 
         /// <summary>Parts measured inside a section (they are already in that section's time).</summary>
         public const int InstanceWrites = 0, Ribbons = 1, Particles = 2, Lines = 3, EntityHandOver = 4, EntityCull = 5,
-            MeshUploads = 6, GraphBinds = 7, SubCount = 8;
+            MeshUploads = 6, GraphBinds = 7, RendererWalk = 8, TransparentGroup = 9, TransparentSort = 10, SubCount = 11;
 
         static readonly string[] s_subNames =
         {
             "instanceWrites", "collect.ribbons", "collect.particles", "collect.lines", "collect.entityHandOver",
-            "collect.entityCull", "meshUploads", "graphBinds",
+            "collect.entityCull", "meshUploads", "graphBinds", "collect.rendererWalk", "transparent.group", "transparent.sort",
+        };
+
+        /// <summary>Per-frame counts.</summary>
+        public const int OpaqueItems = 0, TransparentItems = 1, MeshesRebuilt = 2, VerticesRebuilt = 3, LiveRenderers = 4,
+            RenderersTested = 5, Entities = 6, CountCount = 7;
+
+        static readonly string[] s_countNames =
+        {
+            "n.opaqueItems", "n.transparentItems", "n.meshesRebuilt", "n.verticesRebuilt", "n.liveRenderers", "n.renderersTested", "n.entities",
         };
 
         public static bool Enabled;
@@ -37,6 +46,7 @@ namespace CosmicShore.Render
         static readonly long[] s_ticks = new long[Count];
         static readonly long[] s_sub = new long[SubCount];
         static long s_draws, s_instances;
+        static readonly long[] s_counts = new long[CountCount];
         static long s_at;
         static int s_open = -1;
         static int s_frames;
@@ -59,11 +69,13 @@ namespace CosmicShore.Render
             if (s_open >= 0) s_ticks[s_open] += now - s_at;
             s_open = -1;
             if (count) s_frames++;
-            else { Array.Clear(s_ticks); Array.Clear(s_sub); s_draws = s_instances = 0; }
+            else { Array.Clear(s_ticks); Array.Clear(s_sub); Array.Clear(s_counts); s_draws = s_instances = 0; }
         }
 
         /// <summary>Time of a part measured inside a section.</summary>
         public static void AddSub(int sub, long ticks) { if (Enabled) s_sub[sub] += ticks; }
+
+        public static void AddCount(int which, long n) { if (Enabled) s_counts[which] += n; }
 
         /// <summary>The screen camera's draw calls and instances this frame.</summary>
         public static void AddDraws(int draws, int instances) { if (Enabled) { s_draws += draws; s_instances += instances; } }
@@ -76,6 +88,7 @@ namespace CosmicShore.Render
             double k = 1000.0 / Stopwatch.Frequency / s_frames;
             for (int i = 0; i < Count; i++) d[s_names[i]] = Math.Round(s_ticks[i] * k, 3);
             for (int i = 0; i < SubCount; i++) d[s_subNames[i]] = Math.Round(s_sub[i] * k, 3);
+            for (int i = 0; i < CountCount; i++) d[s_countNames[i]] = Math.Round((double)s_counts[i] / s_frames, 1);
             d["draws"] = Math.Round((double)s_draws / s_frames, 1);
             d["instances"] = Math.Round((double)s_instances / s_frames, 1);
             return d;
