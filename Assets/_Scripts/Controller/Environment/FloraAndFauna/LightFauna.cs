@@ -1279,7 +1279,7 @@ namespace CosmicShore.Gameplay
             }
             else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
-                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
                 desiredRotation = heading;
 
             transform.position += swim * Time.deltaTime;
@@ -1324,6 +1324,11 @@ namespace CosmicShore.Gameplay
         /// faces where it swims); false, the default, keeps the tick's velocity. Not called while possessed, leashed or
         /// withering. The shapeshifters school by size here (<see cref="ShapeshifterFauna"/>).
         /// </summary>
+        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
+        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
+        /// surface).</summary>
+        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
+
         protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
         {
             velocity = intent;

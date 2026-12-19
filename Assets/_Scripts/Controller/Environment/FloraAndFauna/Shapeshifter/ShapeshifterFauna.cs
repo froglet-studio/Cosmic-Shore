@@ -375,6 +375,25 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
         /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
+        /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
+        /// along the shape's surface is then its up).</summary>
+        public bool MimicThinUp
+        {
+            get
+            {
+                var mesh = skin ? skin.sharedMesh : null;
+                if (!mesh) return true;
+                var e = mesh.bounds.extents;
+                return e.y <= e.x;
+            }
+        }
+
+        /// <summary>In a mimic it faces its swim with the mimic's rolled up (lying along a fin or spine); else the world's.</summary>
+        protected override Vector3 SwimUp(Vector3 swim) =>
+            IsConverging && _mimicIndex >= 0 && _gatherLead && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count
+                ? mimic.Up(_mimicIndex)
+                : Vector3.up;
+
         public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
         {
             prisms = _body?.PrismCount ?? 1;
