@@ -3,7 +3,8 @@
 **From:** a Claude Code session for Yash, 2026-12-13 (three rounds: the second added Play Again, the other launch
 routes and fixes 5 to 9; the third the menu's seed, the intensity locks and fixes 10 and 11; the mutation audit then
 added three setups a card and two readings, PRESSED and DRAWN: section 4). **Branch:** `claude/gifted-lovelace-i8i86f`
-(written on `claude/arcade-fidelity-s2-matrix`, merged there), not on `bleeding-edge`, no pull request. **Status:**
+(written on `claude/arcade-fidelity-s2-matrix`, merged there); a pull request into `bleeding-edge` was opened on 2026-12-19,
+with `bleeding-edge` merged in first and the matrix run again on that tree (same counts, 0 mismatches). **Status:**
 built and run on the no-Unity runner only. The fixes in the configure modal and the spawner's refactor have **never
 run in the Unity editor or on a device**; the checks only Unity can make are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`
 ("Arcade launch fidelity").
@@ -90,9 +91,16 @@ A failure reads `card [setup, seed N] STAGE -> STAGE field: expected -> actual`,
 The same card, setup count and seed reproduce it exactly: every setup starts from a fresh install's remembered values.
 
 The suite is also listed in `Tools/Build/prisma_edit_mode_tests/suites.txt`. **That default list does not build on
-`bleeding-edge` today**, for reasons outside this work (`OfflineSessionTests.cs` uses `[UnityTest]`,
-`UgsRequestPolicyTests.cs` uses `LobbyExceptionReason`; neither is in the runner's engine), so use the command above
-until those two are fixed or taken off the list.
+`bleeding-edge`** (2026-12-13, and still on 2026-12-19), for reasons outside this work (`OfflineSessionTests.cs` uses
+`[UnityTest]`, `UgsRequestPolicyTests.cs` uses `LobbyExceptionReason`; neither is in the runner's engine), so use the
+command above until those two are fixed or taken off the list.
+
+The full headless check (`python3 Tools/Build/headless_check.py --full`, `Docs/Testing/HEADLESS.md`) is not stopped
+by those two files: its EditMode layer leaves out a test file that does not compile on the engine port, names it with
+the compiler's error, runs every other test file and judges the result against the merge base. On 2026-12-19, with
+`bleeding-edge` merged into this branch, it ran this suite's 120 cases among 7,213 (all 120 passed; nothing regressed
+against the merge base), and its harness layer ran `Tools/Build/arcade_fidelity_harness` beside the other harnesses
+(135 s, passed).
 
 In the Editor's Test Runner the suite reports itself Ignored: it needs Netcode in Play mode, which edit mode does not
 have.
@@ -225,10 +233,15 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
    Proposal: the breath button does not offer a crossing the roster cannot field, or the arena card's panel opens
    instead of launching.
 3. *(Done.)* Merged with S3 through the parent branch; `ArcadeGameConfigureModal.cs` is 3,434 lines.
-4. **The runner's default suite list is broken on the trunk** (section 3).
+4. **The runner's default suite list is broken on the trunk** (section 3). Still so on 2026-12-19; the full headless
+   check's EditMode layer runs every test file that compiles, so it is the way to run them all meanwhile.
 5. **`check_agent_first.py` and `ship/gates.sh` fail on the trunk for files this branch does not touch**
    (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; on the final tree seven
    oversize files and one string-named lookup). Both reference compiles pass with this branch's files.
+   On 2026-12-19, with `bleeding-edge` merged in: four gates fail (`card_short_lines`, `colour_trace`,
+   `colour_grade`, `author.py --check`; `doc_summaries` passes now), and the headless check re-ran each on the merge
+   base and found all four failing there too, none introduced by this branch. `check_agent_first.py` names six
+   oversize files and one string-named lookup, none of them a file this branch changes. Both reference compiles pass.
 
 ## 7. Not covered, and why
 

@@ -1,7 +1,8 @@
 # Arcade contract: does every card have the standard arcade architecture? (report for Yash)
 
-**From:** a Claude session for Yash, 2026-12-13. **Branch:** `claude/gifted-lovelace-i8i86f` (not on
-`bleeding-edge`; no pull request opened; written on `claude/arcade-fidelity-s1-contract`, merged there).
+**From:** a Claude session for Yash, 2026-12-13; the counts were run again on 2026-12-19 with `bleeding-edge`
+merged in. **Branch:** `claude/gifted-lovelace-i8i86f` (a pull request into `bleeding-edge` was opened on 2026-12-19;
+written on `claude/arcade-fidelity-s1-contract`, merged there).
 **Status:** a static checker, run on all 91 listed cards in a few seconds with no Unity. **Nothing here was run in
 the Unity editor**: the checker reads the shipped YAML and C#, it does not load a scene or play a match.
 
@@ -23,9 +24,14 @@ from its real configure panel to the end screen; `ARCADE_REALPLAY_FIDELITY.md`).
   instance of the shared `CORE/GameCanvas.prefab` carrying only Unity's ten default root overrides, a turn monitor
   list that matches the scene, a scoring rule.
 - **1 defect fixed:** the Joust card said higher-is-better while its scoring rule and controller say lower-is-better.
-- **17 accepted exceptions**, all the Maelstrom card (a tournament hub, not a game scene).
-- **11 known open findings in 5 baseline lines:** four older scenes without the cell and flora network syncs, and one
-  platform-wide switch that names 3 lower-is-better modes where 66 cards score that way. Section 5 says what each needs.
+- **18 accepted exceptions**, all the Maelstrom card (a tournament hub, not a game scene).
+- **15 known open findings in 5 baseline lines:** four older scenes without the cell, flora and fauna network
+  syncs, and one platform-wide switch that names 3 lower-is-better modes where 66 cards score that way. Section 5
+  says what each needs.
+- These two counts read 17 and 11 on 2026-12-13. `bleeding-edge` then gained `FaunaPopulationSync` (the ecology
+  sync's fauna stream, pull request 2964, merged 2026-12-19) on the 86 listed scenes that already had the cell and
+  flora syncs, so each of the same five rows has one more finding. No card and no baseline line was added: the
+  checker saw the new component by itself, because nine in ten listed scenes now carry it.
 - The checker and its self-test (48 negative controls, at least one a rule) are in `/ship`'s gates.
 
 ## 2. The contract, in plain words
@@ -44,7 +50,7 @@ Each line is one column of the table. "The scene" is the scene the card's `Scene
 | hud, board, result, pause | The canvas carries the HUD, the scoreboard, the end-game sequencer and the pause menu, and the scene does not switch any of them off. |
 | turns | One `TurnMonitorController` whose list names every turn monitor in the scene, with at least one. A monitor that is in the scene and not in the list never runs. A controller that ends the match only once its own objective is reached (a race: its `OnTurnEndedCustom` returns unless `IsObjectiveReached`) is named in `RealPlayRun.EndsOnlyOnItsObjective`, so the real-play run never ends it with a raised turn end, which would restart the race (24 cards today: 23 gate races and Skim Race). |
 | score | The controller points at a `ScoringRuleSO`, or the scene has a score tracker. The card, the rule and the controller agree on whether lower is better. The rule is not another mode's (a cloned scene still scoring by its donor's rule). |
-| platf | The scene has every platform component nine in ten listed scenes have: crystal manager, cell, the cell and flora network syncs, the volume HUD controller, the session-end listener. A component the controller's own family installs at spawn (`ElementalComebackSystem.EnsureExists`) counts as present. |
+| platf | The scene has every platform component nine in ten listed scenes have: crystal manager, cell, the cell, flora and fauna network syncs, the volume HUD controller, the session-end listener. A component the controller's own family installs at spawn (`ElementalComebackSystem.EnsureExists`) counts as present. |
 | wiring | No platform reference left empty that nine in ten scenes wire, and no reference to an object the scene no longer contains. |
 | null | No scene override that nulls a reference a shared prefab wires. Overrides inside nested prefabs (the pause panel, the scoreboard rows) are resolved too. |
 | events | No UnityEvent bound to a concrete controller subclass, and none that calls a method on nothing. |
@@ -182,14 +188,14 @@ run and does not fail on them. Delete the line when the finding is gone (a spent
 
 | # | Where | What | Why it was not fixed here |
 |---|---|---|---|
-| 1 | `Assets/_Scenes/Multiplayer Scenes/MinigameSkimRace.unity`, the `RacingCellVariant.prefab` instance | No `CellNetworkSync` and no `FloraNetworkSync` on the cell. 86 of 91 listed scenes have both. `CellNetworkSync`'s own comment names Skim Race and Joust as scenes that should carry it: without it each peer computes the cell's phase and controlling domain for itself, and flora is not replicated. | It adds a `NetworkObject` and two network behaviours to a shipped multiplayer scene. That needs the editor (the in-scene `GlobalObjectIdHash`, a host and client play test). |
+| 1 | `Assets/_Scenes/Multiplayer Scenes/MinigameSkimRace.unity`, the `RacingCellVariant.prefab` instance | No `CellNetworkSync`, no `FloraNetworkSync` and no `FaunaPopulationSync` (new on `bleeding-edge` with pull request 2964) on the cell. 86 of 91 listed scenes have all three. `CellNetworkSync`'s own comment names Skim Race and Joust as scenes that should carry it: without it each peer computes the cell's phase and controlling domain for itself, and flora is not replicated. | It adds a `NetworkObject` and three network behaviours (two before `FaunaPopulationSync`) to a shipped multiplayer scene. That needs the editor (the in-scene `GlobalObjectIdHash`, a host and client play test). |
 | 2 | `MinigameSkimRace.unity` | No `NetworkVolumeUIController`, so nothing drives the canvas's volume HUD. 89 of 91 scenes have one, including all 23 gate races. | A design answer: should a crystal race show the domain volume bar? |
-| 3 | `Assets/_Scenes/Multiplayer Scenes/MinigameJoust_Gameplay.unity`, the `Cell.prefab` and `BigMembraneVariant.prefab` instances | No `CellNetworkSync`, no `FloraNetworkSync`. (The missing `NetworkCrystalManager` is by design: a joust is a collision, the mode has no crystals. It shares the baseline line because a line is one card and one rule.) | As 1. |
-| 4 | `Assets/_Scenes/Multiplayer Scenes/MinigameScurryMultiplayer_Gameplay.unity`, the `Cell.prefab` and `BigMembraneVariant.prefab` instances | No `CellNetworkSync`, no `FloraNetworkSync`. | As 1. |
-| 5 | `Assets/_Scenes/Multiplayer Scenes/MinigameAstroLeague.unity`, the scene's `Cell` | No `CellNetworkSync`, no `FloraNetworkSync`. | As 1. |
+| 3 | `Assets/_Scenes/Multiplayer Scenes/MinigameJoust_Gameplay.unity`, the `Cell.prefab` and `BigMembraneVariant.prefab` instances | No `CellNetworkSync`, no `FloraNetworkSync`, no `FaunaPopulationSync`. (The missing `NetworkCrystalManager` is by design: a joust is a collision, the mode has no crystals. It shares the baseline line because a line is one card and one rule.) | As 1. |
+| 4 | `Assets/_Scenes/Multiplayer Scenes/MinigameScurryMultiplayer_Gameplay.unity`, the `Cell.prefab` and `BigMembraneVariant.prefab` instances | No `CellNetworkSync`, no `FloraNetworkSync`, no `FaunaPopulationSync`. | As 1. |
+| 5 | `Assets/_Scenes/Multiplayer Scenes/MinigameAstroLeague.unity`, the scene's `Cell` | No `CellNetworkSync`, no `FloraNetworkSync`, no `FaunaPopulationSync`. | As 1. |
 | 6 | `Assets/_Scripts/UI/UGSStatsManager.cs`, `LowerIsBetter` | The switch names Skim Race, Joust and Scurry. 66 listed cards score lower-is-better (card, rule and controller agree on each). For the other 63, any result that reaches `ReportModeResult` keeps the highest score as the mode's best. **Checked after the audit (parent session, 2026-12-13): none of the 63 reaches it.** The record's one writer is `ReportModeResult`, and only three listed scenes carry a component that calls it: `SkimRaceScoreTracker` (Skim Race), `JoustStatsReporter` (Joust) and `ScurryStatsReporter` (Scurry), the three modes the switch names. So no saved best is compared the wrong way today. What is true instead: the other 87 listed game scenes save no per-mode record at all (games played, games won, best score), and the switch becomes wrong the day one of the 63 gets a reporter. | The fix the code's own comment names (publish `SO_Game.GolfScoring` onto `GameDataSO`) changes how saved per-mode stats are compared, so it goes through whoever owns the stats funnel and the cloud data (`Docs/Analytics/DATA_ARCHITECTURE.md` section 10). |
 
-Accepted, not open: the Maelstrom card (12 baseline lines, 17 findings). Its scene is the tournament hub: it seats the
+Accepted, not open: the Maelstrom card (12 baseline lines, 18 findings; 17 before `FaunaPopulationSync`). Its scene is the tournament hub: it seats the
 party, draws other cards and loads their scenes, so it has no mode controller, in-game canvas, turn monitors or arena.
 Each mode it draws is checked on its own card.
 

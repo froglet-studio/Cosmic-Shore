@@ -24,12 +24,12 @@ ArcadeGameMaelstrom  intensity   the Maelstrom's intensity picks the TIER of car
 ArcadeGameMaelstrom  ai          hub scene: the AI difficulty is carried to each drawn mode, whose own spawner stamps it
 
 # --- Joust -----------------------------------------------------------------------------------------------------
-ArcadeGameJoust      platform    OPEN no CellNetworkSync / FloraNetworkSync on the scene's Cell.prefab instances (cell phase and flora are per-peer in a networked match), needs the editor: Docs/Reports/ARCADE_CONTRACT.md "Open"; the missing NetworkCrystalManager is by design (a joust is a collision, the mode has no crystals)
+ArcadeGameJoust      platform    OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's Cell.prefab instances (cell phase and flora are per-peer in a networked match), needs the editor: Docs/Reports/ARCADE_CONTRACT.md "Open"; the missing NetworkCrystalManager is by design (a joust is a collision, the mode has no crystals)
 
 # --- Skim Race, Scurry (Crystal Capture), Astro League: the pre-2026-09 scenes ----------------------------------
-ArcadeGameSkimRace     platform  OPEN no CellNetworkSync / FloraNetworkSync on the RacingCellVariant instance, and no NetworkVolumeUIController (the canvas's volume HUD is never driven; a design answer is needed for a race): Docs/Reports/ARCADE_CONTRACT.md "Open"
-ArcadeGameScurry       platform  OPEN no CellNetworkSync / FloraNetworkSync on the scene's Cell.prefab instances: Docs/Reports/ARCADE_CONTRACT.md "Open"
-ArcadeGameAstroLeague  platform  OPEN no CellNetworkSync / FloraNetworkSync on the scene's cell: Docs/Reports/ARCADE_CONTRACT.md "Open"
+ArcadeGameSkimRace     platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the RacingCellVariant instance, and no NetworkVolumeUIController (the canvas's volume HUD is never driven; a design answer is needed for a race): Docs/Reports/ARCADE_CONTRACT.md "Open"
+ArcadeGameScurry       platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's Cell.prefab instances: Docs/Reports/ARCADE_CONTRACT.md "Open"
+ArcadeGameAstroLeague  platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's cell: Docs/Reports/ARCADE_CONTRACT.md "Open"
 
 # --- Platform-wide ---------------------------------------------------------------------------------------------
 (platform)  score  OPEN UGSStatsManager.LowerIsBetter names 3 modes while 66 cards score lower-is-better (only those 3 scenes report a result today, so no best is kept the wrong way yet; 87 scenes save no per-mode record); the fix its own comment names (publish SO_Game.GolfScoring onto GameDataSO) changes saved per-mode stats, so it goes through the stats owner: Docs/Reports/ARCADE_CONTRACT.md "Open"

@@ -22,7 +22,7 @@ WHAT IT ANSWERS (Yash, 2026-12-13: "Whatever is there in the config panel should
 
   1. contract   IS THE GAME BUILT THE STANDARD WAY? `check_arcade_contract.py` reads the card, its scene, the shared
                 prefabs and the menu: configure panel, spawner, shared canvas, HUD, scoreboard, results, pause, turn
-                monitors, scoring, intensity ladder, domains, seats, AI, hulls. Static; about 8 seconds for every card.
+                monitors, scoring, intensity ladder, domains, seats, AI, hulls. Static; about 3 seconds for every card.
                 Report: Docs/Reports/ARCADE_CONTRACT.md.
   2. matrix     DOES THE MATCH FLY WHAT THE PANEL SHOWED? `ArcadeLaunchFidelityMatrixTests` opens every card on the
                 real configure modal and panel, presses what a player presses (or nothing at all), presses Start, and

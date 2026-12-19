@@ -32012,10 +32012,10 @@ Yash, 2026-12-13: "Go through every single arcade game and make sure they all ar
 `Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
 (`Docs/Reports/ARCADE_CONTRACT.md`). One asset changed: `ArcadeGameJoust.asset` `GolfScoring` 0 to 1, to agree with
 `JoustScoringRule.asset` and `JoustController.UseGolfRules`. No C# changed. Verified outside Unity only: the checker,
-its self-test (47 negative controls) and `/ship`'s gates. What only the editor can confirm:
+its self-test (48 negative controls) and `/ship`'s gates. What only the editor can confirm:
 - [ ] Menu: open one Arcade card, one Arena card and the Maelstrom. Each opens its own configure panel with four intensity buttons left to right as 1-4, three team tiles, the AI difficulty row and Start. The checker read the wiring (report section 5, "The menu side"); it cannot see the panel drawn.
 - [ ] Leaderboards screen, Joust: scores read positive and best (fewest) first after the `GolfScoring` change.
-- [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` (report section 5, open items 1 and 3-5). If they differ, add both components (and a `NetworkObject`) to the scene's cell and re-run the checker.
+- [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` / `FaunaPopulationSync` (report section 5, open items 1 and 3-5). If they differ, add the three components (and a `NetworkObject`) to the scene's cell and re-run the checker.
 - [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).
 - [ ] Any mode other than Skim Race, Joust and Scurry (Rampage is one): play a match and read the mode's saved record. Read from the code, not run: only those three scenes carry a component that calls `UGSStatsManager.ReportModeResult`, so the other 87 listed scenes should save no games played, games won or best score. `UGSStatsManager.LowerIsBetter` names only those three, which is right while that holds (open item 6).
 - [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.

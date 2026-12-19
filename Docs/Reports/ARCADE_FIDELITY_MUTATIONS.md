@@ -1,7 +1,8 @@
 # Arcade fidelity mutation audit: does the launch matrix notice a broken game? (report for Yash)
 
 **From:** a Claude Code session for Yash, 2026-12-13. **Branch:** `claude/gifted-lovelace-i8i86f` (written on
-`claude/arcade-fidelity-s6-mutations`, merged there), not on `bleeding-edge`, no pull request. **Status:** run on the
+`claude/arcade-fidelity-s6-mutations`, merged there); a pull request into `bleeding-edge` was opened on 2026-12-19
+(the audit was not run again for it: "What was and was not run" below). **Status:** run on the
 no-Unity runner (the engine port) and, for two mutations, on the Amoebius real-play run. **Nothing here ran in the
 Unity editor or on a device.**
 
@@ -138,3 +139,6 @@ colour_trace, colour_grade, the pilot author check). Not run: anything in the Un
 four were run again, in place: `launch.intensity-not-written`, `spawn.placed-domain-reversed`,
 `view.pedestal-drawn-on-another-team` and `end.result-under-the-first-rows-team`. Each was CAUGHT, on 91 of 91
 cards. The other 39 were not run again there.
+
+**For the pull request (2026-12-19, `bleeding-edge` merged in):** `--list` says all 43 mutations still apply to
+the merged code, and the matrix is green on it (91 cards, 1,915 setups, 0 mismatches). No mutation was run again.
