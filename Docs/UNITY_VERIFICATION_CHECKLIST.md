@@ -31999,3 +31999,19 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] The stone a fed hole leaves is smaller than before (the 20 x 0.75 x 5.5 slab at Mass 0, 40 x 1.5 x 11 at Mass 10; it was 30 x 1.1 x 8.3 and 91 x 3.4 x 25), still shielded. Judge whether it is still too big, or now too small.
 - [ ] At Mass 5 or more the stone is super-shielded and under half that size (about 13 to 22 units wide). Judge whether it still reads as a stone. The omni crystal's super prism follows the same numbers.
 - [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge puts its AI near the field's level at Mass 10 (index 1.11 and 1.37 in two runs, third of 8) and low at Mass 0 (0.29); say whether a player's Stoat is still too strong or now too weak, and the stone numbers move from there.
+
+## 🔴 Stoat neck bite aims along the black hole reticle (2026-12-19, claude/stoat-latch-reticle-aim, NOT RUN IN EDITOR)
+
+Garrett, via Yash: the LT bite aims where the reticle aims. `Docs/Stoat/CONTROLS_PLAN.md` decision 21. Verified outside
+Unity only: Unity's Roslyn compiled Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (0 errors), and a dotnet
+reflection runner ran `StoatLatchReticleAimTests` (5) and `StoatLatchTests` (16), all green. `unity_refcompile` and
+`gates.sh` cannot run on this Windows machine.
+- [ ] EditMode: `StoatLatchReticleAimTests` and `StoatLatchTests` green.
+- [ ] Fly the Stoat with a gamepad near small fauna, right stick at rest: the lock ring picks the fauna nearest the middle of the screen, as before.
+- [ ] Hold the right stick left (then right, up, down) with fauna both ahead and beside the reticle: the ring moves to the fauna along the reticle's line, and LT lunges at that one, not the one ahead.
+- [ ] The same after turning round and rolling: stick left is the hull's left, and the bite follows the reticle there.
+- [ ] Right after a sharp swing (camera still easing behind): full tilt still rings the fauna under the reticle.
+- [ ] An AI Stoat still latches fauna ahead of its nose (Toy Box with AI seats).
+- [ ] Charge 5 (Big Game): the reticle aims the bite at a giant the same way.
+- [ ] Lookout view up: the omni hunt reticle works as before.
+- [ ] Judge `latchReticleShare` (1) in `StoatLatchConfig.asset`.
