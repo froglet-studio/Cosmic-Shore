@@ -32268,3 +32268,13 @@ compiles.
       never "Broadside"; nothing is logged.
 - [ ] Same party with one AI added on Jade. **Pass:** the button offers Broadside and the match seats that AI on
       another team (unchanged behaviour).
+
+## Web Toybox: development builds share generic code by default (2026-12-20, claude/web-toybox-optimize-size-default, NOT RUN IN EDITOR)
+
+Yash: make `-il2cppOptimizeSize` the default for development Toybox builds (`Docs/WEBGL_TOYBOX.md` §7). Checked outside
+the editor only: `Assembly-CSharp-Editor` compiled with Unity 6000.3.17f1's Roslyn and the project's own `.rsp`
+(0 errors). No build ran with the new default.
+- [ ] FrogletTools > Build > WebGL Toybox (Development, Brotli): the build log shows IL2CPP Code Generation set to
+      OptimizeSize for the build and put back after it; `build_manifest.txt` says `il2cppCodeGeneration=OptimizeSize`.
+- [ ] The same from the command line with `-development -il2cppFasterRuntime`: the manifest says the project's setting.
+- [ ] A release build (no `-development`) logs no OptimizeSize line and keeps the project's setting.

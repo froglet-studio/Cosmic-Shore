@@ -429,10 +429,13 @@ Nothing was uploaded. To let someone test from their own laptop through the webs
 
 ## 7. Follow-ups
 
-- **Make `-il2cppOptimizeSize` the default for development Toybox builds?** It cut a full C++ recompile from about
-  41 minutes to 6.5 (§6.2), and the compressed load by 20 MB. It changes the code the game runs (shared generics), so
-  a build made with it is for testing mechanics, not for frame-rate numbers. Whether release builds should use it is
-  a separate question for the pipeline's owners: it would need a frame-rate comparison on a release build.
+- ~~Make `-il2cppOptimizeSize` the default for development Toybox builds?~~ Done (Yash, 2026-12-20): every
+  development build, from the command line or either development menu entry, now shares generic code;
+  `-il2cppFasterRuntime` keeps the project's setting for one build. It cut a full C++ recompile from about 41 minutes
+  to 6.5 (§6.2), and the compressed load by 20 MB. It changes the code the game runs (shared generics), so a
+  development build is for testing mechanics, not for frame-rate numbers (`build_manifest.txt` records
+  `il2cppCodeGeneration=`). Release builds are unchanged; whether they should use it is a separate question for the
+  pipeline's owners and would need a frame-rate comparison on a release build.
 - **`promote` should refuse a development build.** Read `configuration=` from the staged build's
   `build_manifest.txt`. That gate is Shombith's, since it guards `/play`.
 - ~~Release guards trust the Development checkbox~~ — fixed: all three guards ask `ReleaseBuildKind`, which reads only
