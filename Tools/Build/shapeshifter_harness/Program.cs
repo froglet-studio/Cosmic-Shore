@@ -248,6 +248,8 @@ public static class Program
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
         Growth();
+        Skeleton(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+                 Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -1004,5 +1006,53 @@ public static class Program
         Bar("B26 a merged colony grows into its size by eating", ok,
             $"full {atFull:0.0000}, half {atHalf:0.0000}, unweighed paid {unweighed}; from 0.25 mass ({growFrom:0.0000}) to size {shown} in {frames} frames, " +
             $"largest step {worst:0.000000} <= {maxStep:0.000000}");
+    }
+
+    // B28. The skeleton a merge sheds (DRAFT, ShapeshifterFauna.shedSkeletonOnMerge; transitions study rec 2). Every crowd
+    // of choose_reference.json is chosen as the game chooses (B25), then the bodies taken are held to the form: no prism
+    // may be made or lost. Today the prisms over the form implode into nothing; with the skeleton rule each one is shed
+    // into the cell (brought == seated + shed), and a form short of prisms sheds nothing and grows the rest by eating.
+    static void Skeleton(ShapeshifterLibrary lib, string tablePath, string referencePath)
+    {
+        var table = ShapeshifterRecipes.Parse(File.ReadAllBytes(tablePath), lib);
+        using var doc = JsonDocument.Parse(File.ReadAllText(referencePath));
+        var taken = new System.Collections.Generic.List<int>();
+        int merges = 0, over = 0, under = 0, exact = 0, bad = 0;
+        long brought = 0, seated = 0, shedTotal = 0, vanishToday = 0, owed = 0, lostWithRule = 0;
+        string first = "";
+        foreach (var c in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            var bodies = c.GetProperty("bodies");
+            int n = bodies.GetArrayLength();
+            var token = new int[n]; var prisms = new int[n]; var minted = new int[n][];
+            for (int i = 0; i < n; i++)
+            {
+                var b = bodies[i];
+                token[i] = b[0].GetInt32(); prisms[i] = b[1].GetInt32();
+                minted[i] = new int[b[2].GetArrayLength()];
+                for (int j = 0; j < minted[i].Length; j++) minted[i][j] = b[2][j].GetInt32();
+            }
+            if (table.Choose(n, token, prisms, minted, taken, out int ci, out int k) == ShapeshifterRecipes.Route.None) continue;
+            merges++;
+            int m = taken.Count;
+            var have = new int[m]; var shed = new int[m];
+            int pin = 0;
+            for (int i = 0; i < m; i++) { have[i] = prisms[taken[i]]; pin += have[i]; }
+            int form = table.Prisms(ci, k);
+            int s = ShapeshifterRecipes.ShedPlan(form, m, have, shed);
+            int sum = 0; bool each = true;
+            for (int i = 0; i < m; i++) { sum += shed[i]; each &= shed[i] >= 0 && shed[i] <= have[i]; }
+            // conserved: what the bodies brought is what the form seats plus what is shed (over), or the form seats
+            // all of it and owes the rest (under: grown by eating, PR 2985)
+            int kept = pin - s;
+            bool ok = each && sum == s && (pin > form ? s == pin - form && kept == form : s == 0);
+            if (!ok) { bad++; if (first == "") first = $"; first: colony {ci} at {k}, brought {pin}, form {form}, shed {s}"; }
+            if (pin > form) { over++; vanishToday += pin - form; } else if (pin < form) { under++; owed += form - pin; } else exact++;
+            brought += pin; seated += Math.Min(pin, form); shedTotal += s;
+            lostWithRule += pin - Math.Min(pin, form) - s;
+        }
+        Bar("B28 a merge's spare prisms are shed as a skeleton, none lost", merges > 0 && bad == 0 && lostWithRule == 0 && brought == seated + shedTotal,
+            $"{merges} merges ({over} bring more than the form, {exact} exact, {under} fewer); brought {brought} = seated {seated} + shed {shedTotal}; " +
+            $"today {vanishToday} vanish, with the rule 0 ({lostWithRule}); {owed} owed are grown by eating{first}");
     }
 }

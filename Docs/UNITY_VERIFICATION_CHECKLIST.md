@@ -32256,6 +32256,13 @@ Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, 
 player and editor, the matrix on the no-Unity runner.
 - [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.
 
+## 🔴 Shapeshifter merge sheds spare prisms as a skeleton, DRAFT (2026-12-19, `claude/shapeshifter-skeleton-shed`, NOT RUN IN EDITOR)
+
+`ShapeshifterFauna.shedSkeletonOnMerge` (off by default) and `ShapeshifterRecipes.ShedPlan`. Verified outside Unity
+only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B28 (prisms conserved on 175 merges).
+- [ ] Tick `shedSkeletonOnMerge` on `Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab`, play Shifting Sea (Toy Box > Cell Selector) until a swarm merges into a Big or Giant (or a Kaiju). **Pass:** where the swarm met, a few loose prisms stay standing (no sway, no swimming) after the colony forms; nothing pops; no console errors.
+- [ ] Shoot one of those prisms, and watch a grazer near one. **Pass:** each is destroyed or eaten like any other cell prism.
+- [ ] Untick it. **Pass:** merges look exactly as before (the extras implode into the colony).
 ## 🔴 Breath button: no crossing a one-team human roster cannot field (2026-12-19, `claude/loving-clarke-cl4rr7`, NOT RUN IN EDITOR)
 
 `ScoreboardBreath.CanField` (`Assets/_Scripts/UI/ScoreboardBreath.cs`): the end screen's breath button no longer offers
