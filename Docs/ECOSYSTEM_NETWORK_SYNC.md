@@ -244,8 +244,9 @@ keeps the latest payload for each channel and sends it to late joiners right aft
     `ApplyChange` path, joins a change mid-line, queues one that arrives mid-change, reseats on its
     first event, and decides nothing itself (`ShapeshifterFormReplica.MayDecide`). A PrismLoss past
     the last event's prisms is dropped (the body re-indexes at every change).
-  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (41 + 1 byte a member + 1 byte a
-    leaver since protocol 55: the colony, the member id at each station of the layout for its count,
+  - `ColonyTopology` (17), first byte the kind: `KaijuTopologyState` (53 + 1 byte a member + 1 byte a
+    leaver since protocol 56, 41 at 55: a merged colony's size now, the size its mass has paid for and the size it was
+    born at, resent when the paid-for size rises (56), the colony, the member id at each station of the layout for its count,
     the orbit, the last closing of ranks, the death style, flags (inside the membrane, departing,
     swims a path), the radius it is easing to, and the ids of members that LEFT ALIVE since the last
     topology: a puppet lets those swim free, and kills every other member the host stops naming.
