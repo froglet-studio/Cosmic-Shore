@@ -1650,7 +1650,7 @@ namespace CosmicShore.Gameplay
             return t.WithUniformFrenzyRules();
         }
 
-        /// <summary>The live hull of every Ark whose centre is in this cell, as of each Ark's last integrity scan.</summary>
+        /// <summary>The live Ark hull prisms bound to this cell, as of each Ark's last integrity scan.</summary>
         void PhaseExemptHull(out int prisms, out float volume)
         {
             prisms = 0;
@@ -1658,10 +1658,10 @@ namespace CosmicShore.Gameplay
             var arks = Ark.Live;
             for (int i = 0; i < arks.Count; i++)
             {
-                var ark = arks[i];
-                if (!ark || FindCellContaining(ark.Position) != this) continue;
-                prisms += ark.AliveCount;
-                volume += ark.AliveVolume;
+                if (!arks[i]) continue;
+                arks[i].HullIn(this, out int p, out float v);
+                prisms += p;
+                volume += v;
             }
         }
 
