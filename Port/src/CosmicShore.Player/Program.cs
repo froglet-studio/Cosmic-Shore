@@ -145,6 +145,7 @@ namespace CosmicShore.Player
                         return UgsRelayCheckMain(region);
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
+                    case "--borderless": PlayerWindow.StartBorderless = true; break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;
                     case "--session-report" when i + 1 < args.Length: sessionReport = args[++i]; break;
                     case "--msaa" when i + 1 < args.Length: int.TryParse(args[++i], out CosmicShore.Render.RenderQuality.Msaa); break;

@@ -221,10 +221,77 @@ namespace CosmicShore.Tests
                 StringAssert.Contains(row, asset);
             string exec = Read(Exec);
             StringAssert.Contains("if (!autopilot)", exec, "an AI's swing is never corrected");
-            StringAssert.Contains("_correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds);", exec);
-            StringAssert.Contains("ease = StoatSlingMath.CorrectedTailSeconds(ease, _correct, config.SwingCorrectTailCut);", exec);
+            StringAssert.Contains("_correct = StoatSlingMath.EaseCorrect(_correct, SwingCorrectTarget(hull, left, right), dt, config.SwingCorrectEaseSeconds * _correctScale);", exec);
+            StringAssert.Contains("ease = StoatSlingMath.CorrectedTailSeconds(ease, _correct, config.SwingCorrectTailCut, _correctScale);", exec);
             StringAssert.Contains("hull.TransformDirection(_pathfinder.StickTurnAxis()), swing.normalized,", exec, "the stick's turn is read where the hull's steering reads it");
             StringAssert.Contains("_passPulled = _passSeconds = _pairPush = _correct = 0f;", exec, "every swing starts uncorrected and eases in");
+        }
+
+        // One 180 degree swing at `rate` degrees a second, a full counter-push from the moment the hole has pulled 90: the
+        // degrees the hull still turns after the push. The executor's own steps (StepPull, StepTurnTail), without the stick's
+        // separate steering. reference 0 = the correction before it followed the turn rate.
+        static float TurnAfterACounterPush(float rate, float reference, float rateCut)
+        {
+            const float want = 180f, cut = 1f, tailCut = 0.6f, correctEase = 0.12f, swingEase = 0.2f, dt = 1f / 240f;
+            float scale = StoatSlingMath.SwingCorrectRateScale(rate, reference);
+            float correct = 0f, pulled = 0f, hull = 0f, atPush = -1f;
+            var turn = Vector3.zero;
+            for (int guard = 0; guard < 100000; guard++)
+            {
+                bool pushing = pulled >= 90f;
+                if (pushing && atPush < 0f) atPush = hull;
+                correct = StoatSlingMath.EaseCorrect(correct, pushing ? -1f : 0f, dt, correctEase * scale);
+                if (pulled >= StoatSlingMath.SwingCorrectWant(want, correct, cut, 0.15f)) break;
+                turn = StoatSlingMath.EaseTurn(turn, Vector3.up * rate * StoatSlingMath.SwingCorrectTurnShare(correct, rateCut), dt,
+                    StoatSlingMath.CorrectedTailSeconds(swingEase, correct, tailCut, scale));
+                pulled += rate * dt;
+                hull += turn.magnitude * dt;
+            }
+            for (int guard = 0; guard < 100000 && turn.magnitude > 0.1f; guard++)
+            {
+                correct = StoatSlingMath.EaseCorrect(correct, -1f, dt, correctEase * scale);
+                turn = StoatSlingMath.EaseTurn(turn, Vector3.zero, dt, StoatSlingMath.CorrectedTailSeconds(swingEase, correct, tailCut, scale));
+                hull += turn.magnitude * dt;
+            }
+            return hull - atPush;
+        }
+
+        [Test]
+        public void ACounterPush_StopsTheTurnInTheSameAngle_AtAnyTurnSpeed()
+        {
+            // Yash, 2026-12-12: "still it is hard to recorrect direction during a high speed turn, we need to be able to
+            // redirect correctly during any turn speeds". The correction's times were fixed in seconds, so the degrees the
+            // hull ran on after a push grew with the swing's turn rate.
+            const float slow = 60f, normal = 174f, top = 180f, reference = 100f, rateCut = 0.5f;
+            float slowBefore = TurnAfterACounterPush(slow, 0f, 0f), normalBefore = TurnAfterACounterPush(normal, 0f, 0f);
+            Assert.Greater(normalBefore, 2f * slowBefore, "before: a fast swing ran on more than twice as far as a slow one");
+            Assert.That(normalBefore, Is.InRange(28f, 40f));
+
+            float s = TurnAfterACounterPush(slow, reference, rateCut), n = TurnAfterACounterPush(normal, reference, rateCut),
+                t = TurnAfterACounterPush(top, reference, rateCut);
+            Assert.AreEqual(n, s, 4f, "slow and normal: the same angle");
+            Assert.AreEqual(n, t, 1f, "normal and top: the same angle");
+            Assert.Less(n, 0.65f * normalBefore, "and a fast swing stops in far fewer degrees than it did");
+            Assert.That(n, Is.InRange(14f, 24f));
+
+            // The pieces.
+            Assert.AreEqual(1f, StoatSlingMath.SwingCorrectRateScale(100f, reference), 1e-6f, "at the reference rate the times are as written");
+            Assert.AreEqual(100f / 174f, StoatSlingMath.SwingCorrectRateScale(174f, reference), 1e-5f, "a fast swing: shorter");
+            Assert.AreEqual(100f / 60f, StoatSlingMath.SwingCorrectRateScale(60f, reference), 1e-5f, "a slow swing: longer, the same angle");
+            Assert.AreEqual(2f, StoatSlingMath.SwingCorrectRateScale(10f, reference), 1e-6f, "held to 2");
+            Assert.AreEqual(0.25f, StoatSlingMath.SwingCorrectRateScale(1000f, reference), 1e-6f, "and to a quarter");
+            Assert.AreEqual(1f, StoatSlingMath.SwingCorrectRateScale(174f, 0f), 1e-6f, "0 = off");
+            Assert.AreEqual(1f, StoatSlingMath.SwingCorrectTurnShare(0f, rateCut), 1e-6f, "hands off: the swing's whole rate");
+            Assert.AreEqual(0.5f, StoatSlingMath.SwingCorrectTurnShare(-1f, rateCut), 1e-6f, "full against: half of it, at any rate");
+            Assert.AreEqual(1f, StoatSlingMath.SwingCorrectTurnShare(1f, rateCut), 1e-6f, "with the turn: not slowed");
+            Assert.AreEqual(0.2f, StoatSlingMath.CorrectedTailSeconds(0.2f, 0f, 0.6f, 0.5f), 1e-6f, "hands off: the swing's own ease, at any rate");
+
+            string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
+            StringAssert.Contains("  swingCorrectReferenceRate: 100\n", asset);
+            StringAssert.Contains("  swingCorrectRateCut: 0.5\n", asset);
+            string exec = Read(Exec);
+            StringAssert.Contains("_correctScale = StoatSlingMath.SwingCorrectRateScale(pullRate, config.SwingCorrectReferenceRate);", exec);
+            StringAssert.Contains("StoatSlingMath.SwingCorrectTurnShare(_correct, config.SwingCorrectRateCut), dt,", exec);
         }
 
         [Test]
@@ -325,6 +392,71 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Ahead, p.z, 1e-4f, "the plane's depth is the hull's nose");
             // Rest is the nose line in any frame.
             Assert.AreEqual(new Vector3(0f, 0f, Ahead), StoatSlingMath.AimOffset(Vector2.zero, camRight, camUp, Ahead, SideMax, 1f));
+        }
+
+        /// <summary>A rotation of <paramref name="degrees"/> about a unit axis, in managed code (runs outside the editor too).</summary>
+        static Quaternion Rot(Vector3 axis, float degrees)
+        {
+            float half = degrees * Mathf.Deg2Rad * 0.5f, s = Mathf.Sin(half);
+            return new Quaternion(axis.x * s, axis.y * s, axis.z * s, Mathf.Cos(half));
+        }
+
+        static (string name, Quaternion rot)[] HullPoses() => new[]
+        {
+            ("heading 0", Rot(Vector3.up, 0f)),
+            ("heading 90", Rot(Vector3.up, 90f)),
+            ("heading 180", Rot(Vector3.up, 180f)),
+            ("half a pitch loop", Rot(Vector3.right, 180f)),
+            ("nose straight up", Rot(Vector3.right, -90f)),
+            ("just past vertical", Rot(Vector3.right, -91f)),
+            ("a full pitch loop", Rot(Vector3.right, 360f)),
+            ("rolled 90", Rot(Vector3.forward, 90f)),
+            ("rolled 180", Rot(Vector3.forward, 180f)),
+            ("a swing's exit", Rot(Vector3.up, 200f) * Rot(Vector3.right, 37f) * Rot(Vector3.forward, 115f)),
+        };
+
+        [Test]
+        public void TheSameStick_IsTheSamePlaceInTheVesselsFrame_AtAnyHeadingPitchOrRoll()
+        {
+            // Yash, 2026-12-13: "if we rotate 180 degree ... the input of up points the reticle downward". The view here
+            // never moves (it faces world +z, as at heading 0): the worst case for a frame that is not the hull's.
+            var view = Rot(Vector3.up, 0f);
+            var hullPos = new Vector3(40f, -15f, 220f);
+            foreach (var stick in new[] { Vector2.up, Vector2.right, Vector2.down, new Vector2(-0.6f, 0.3f) })
+            {
+                var first = Offset(stick);
+                foreach (var (name, rot) in HullPoses())
+                {
+                    StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Hull, rot, true, view, out var right, out var up);
+                    var p = StoatSlingMath.AimOffset(stick, right, up, Ahead, SideMax, 1f);
+                    Assert.That(Vector3.Distance(first, p), Is.LessThan(1e-4f), $"{name}, stick {stick}: the same offset in the vessel's frame");
+                    // In the world: out along the vessel's own up and right from the point on its nose line.
+                    var world = hullPos + rot * p - (hullPos + rot * new Vector3(0f, 0f, Ahead));
+                    Assert.AreEqual(stick.y * SideMax, Vector3.Dot(world, rot * Vector3.up), 1e-3f, $"{name}, stick {stick}: stick up is the vessel's up");
+                    Assert.AreEqual(stick.x * SideMax, Vector3.Dot(world, rot * Vector3.right), 1e-3f, $"{name}, stick {stick}: stick right is the vessel's right");
+                    Assert.AreEqual(0f, Vector3.Dot(world, rot * Vector3.forward), 1e-3f, $"{name}: on the plane across the nose");
+                }
+            }
+        }
+
+        [Test]
+        public void TheCamerasFrame_IsWhatFlipped_AndTheShippedSettingIsTheHulls()
+        {
+            // The bug, kept as a record: a view that still faces the old heading, read from a hull turned round.
+            var view = Rot(Vector3.up, 0f);
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.up, 180f), true, view, out var r, out var u);
+            Assert.Less(StoatSlingMath.AimOffset(Vector2.right, r, u, Ahead, SideMax, 1f).x, 0f, "heading 180: stick right went left");
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.right, 180f), true, view, out r, out u);
+            Assert.Less(StoatSlingMath.AimOffset(Vector2.up, r, u, Ahead, SideMax, 1f).y, 0f, "half a loop: stick up went down");
+            // With no view the Camera setting falls back to the hull's frame.
+            StoatSlingMath.AimPlaneAxes(StoatSlingMath.AimFrame.Camera, Rot(Vector3.up, 180f), false, view, out r, out u);
+            Assert.AreEqual(Vector3.right, r);
+            Assert.AreEqual(Vector3.up, u);
+
+            StringAssert.Contains("aimFrame: 1\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"), "the Stoat ships the hull's frame");
+            string exec = Read(Exec);
+            StringAssert.Contains("StoatSlingMath.AimPlaneAxes(config.AimFrame, hull.rotation,", exec, "the executor asks the frame each frame, from the hull's rotation now");
+            StringAssert.DoesNotContain("view.transform.right", exec, "no camera axis is read outside AimPlaneAxes");
         }
 
         [Test]

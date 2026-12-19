@@ -58,6 +58,20 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 16 (2026-12-11): the fauna ladder (not in this lab yet)
+
+Nineteen new one-crystal bodies were made in the kit for the size ladder (one body for every prism count from 1 to
+20), with colonies above them: `Docs/Studios/FAUNA_LADDER.md`, `/fauna-ladder`. **None of them is in this lab:**
+`lab_export.py` and its `NEW_SPECIES` are unchanged and `lab_export.py --check` reads current. Adding them is the
+owner's decision (that document, section 6, item 7). Three things this lab should know:
+- **The outline bar in a sparse checkout is wrong.** Without the vessel hull models `elements.py --silhouette` prints
+  0.522; with them the bar is 0.406, this document's "bar 0.41". `ladder/outline.py` measures every body against
+  every body with the hulls read from git.
+- **A blind naming test exists** (`ladder/blind.py`): fresh readers named 13% of this lab's 79 bodies outright from
+  an unlabelled four-view picture, under a rule we wrote. The table is in that document, section 2.
+- `fauna.py sheet` now draws a grown limb's edges (`dossier.py`, 2 lines); until then a sheet showed membranes and
+  prisms only.
+
 ## Round 15 (2026-12-09): twelve creatures into Unity, and the grazers' own forms
 
 Garrett, 2026-12-09: "complete a full batch ... including all four of their elements, then get all 12 new flora and 12

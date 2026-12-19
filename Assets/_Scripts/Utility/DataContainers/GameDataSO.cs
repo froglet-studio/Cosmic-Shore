@@ -187,6 +187,12 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
+        /// Where each human stood when the launch panel's Start was pressed - the match seats them there
+        /// (<see cref="LaunchDomainLock"/>). [NonSerialized] like the AI roster: launch state, never baked into the asset.
+        /// </summary>
+        [NonSerialized] public readonly LaunchDomainLock LaunchDomains = new();
+
+        /// <summary>
         /// How well the AI flies this match - the host's pick on the launch panel, written by the
         /// launch pipeline beside <see cref="RequestedAIDomains"/> and read on the server where the
         /// AI is installed (the Skim Race pilot first; <see cref="AIDifficultyRules.IsOfferedFor"/>
@@ -1124,6 +1130,7 @@ namespace CosmicShore.Utility
             SwitchbackFixedSeed = false;
             RequestedAIBackfillCount = 0;
             RequestedAIDomains.Clear();
+            LaunchDomains.Clear();
             RequestedAIDifficulty = AIDifficultyRules.Default;
             RequestedAIVessels.Clear();
             RequestedAIDifficulties.Clear();

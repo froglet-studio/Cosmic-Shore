@@ -580,7 +580,8 @@ def fauna_asset(r):
     lo, hi = r["band"]
     return SO_HEADER % (SO_SCRIPT["fauna"], fauna_name(r)) + (
         f"  FaunaPrefab: {{fileID: {ROOT_MB_FID}, guid: {guid(rel(os.path.join(PREFAB_DIR, anchor_name(r['model']))))}, type: 3}}\n"
-        f"  InitialSpawnCount: {r['swarms']}\n  PopulationSize: {r['swarms']}\n  SpawnProbability: 1\n  NetworkSynced: 0\n"
+        # NetworkSynced: the swarm rides the cell's fauna stream (its anchor + its census, S5: SwarmFauna.Replication.cs).
+        f"  InitialSpawnCount: {r['swarms']}\n  PopulationSize: {r['swarms']}\n  SpawnProbability: 1\n  NetworkSynced: 1\n"
         "  FeedsPerOffspring: 0\n  OffspringPerBirth: 1\n  ReproductionCooldownSeconds: 10\n"
         f"  MaxLivePopulation: {r['swarms']}\n  ReleaseTier: 0\n"
         f"  BandInnerRadius: {lo}\n  BandOuterRadius: {hi}\n  CenterFocusBias: 0\n"

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-12-the-atlas-roles-are-renamed-guest-tadpol-5bdf42",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-12T17:24:46+00:00",
+  "area": "Froglet Atlas roles and the sensitive-content rule",
+  "summary": "The atlas roles are renamed Guest, Tadpole, Froglet and Frog (ids unchanged), anyone not on the roster is now a Guest (default/guest: view, read only, guest-safe copy), and the sensitive material (tasks, call notes, For you, roster, approval queues) is read from Tadpole (propose) up instead of only at the top role.",
+  "why": "Shombith, 2026-12-12: Guest = read-only onboarding; Tadpole reads everything except credentials, keys and passwords and suggests with sticky notes; Froglet plans; Frog enacts and gives roles.",
+  "branch": "claude/project-thread-mmh0pj",
+  "lane": "loop-atlas",
+  "commit": "b5ac34888",
+  "paths": [
+    "Docs/LoopAtlas/model/access.yaml",
+    "Docs/LoopAtlas/web/PORT.md",
+    "Docs/LoopAtlas/web/atlas-rules.js"
+  ]
+}

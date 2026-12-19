@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -26,6 +27,16 @@ namespace CosmicShore.Gameplay
     /// axis, back and forth, a little behind the joint before it, so a wave runs out along the limb; the beat quickens
     /// and deepens with the creature's own speed. With the wave in the shader the joint lists are empty and the
     /// joints are left to the attack (<see cref="FaunaAttackDriver"/>).</para>
+    ///
+    /// <para><b>The gait</b> (Garrett, 2026-12-13: "fluid motions, variance in their behaviors, performant
+    /// optimization"). The creature's mood (<see cref="FaunaMood"/>, handed in by <see cref="GrownFauna"/> through
+    /// <see cref="SetMood"/>) and a rider's surge (<see cref="SetSurge"/>, the Jewel Wasp's boost) change how FAST the
+    /// wave beats and how LARGE it is. The shader's wave is clock * rate + phase, so a new rate alone would jump it: the
+    /// phase is moved with the rate (<see cref="FaunaGait.Retime"/>) and the wave never skips. Back at its own pace the
+    /// body steers its phase home (a slow phase lock, at most a tenth faster or slower) and then hands its skins the
+    /// authored numbers again, so a creature at rest draws exactly as before and nothing is written per frame.
+    /// The riders (prisms) take the same rate, phase and size on the CPU. A pulse swimmer's thrust is read off the
+    /// same wave (<see cref="TryStrokePhase"/>, <see cref="ThrustPhase"/>), so it surges when its arms snap shut.</para>
     ///
     /// <para>Everything is authored on the prefab by <c>Tools/Build/fauna_kit/unity_port.py</c> from the creature's
     /// spec, never typed here. Nothing is authoritative and nothing replicates: every peer moves its own copy.</para>
@@ -115,13 +126,51 @@ namespace CosmicShore.Gameplay
         [Tooltip("The most it ever banks, in degrees.")]
         [Range(0f, 80f)] [SerializeField] float maxBankDegrees = 38f;
 
+        [Header("The learned turn field (authored by unity_port.py; FaunaTurnField)")]
+        [Tooltip("The turn field bank (FaunaTurnFields.bytes). Empty: no learned turn, and the LAG spring answers the turn as before.")]
+        [SerializeField] TextAsset turnFields;
+
+        [Tooltip("Which field of the bank bends this body. It must be the one its meshes' basis was baked for (unity_port.py writes both).")]
+        [SerializeField] FaunaTurnField.Choice turnField = FaunaTurnField.Choice.Balanced;
+
+        [Tooltip("The body's length in its own units (its bounding box's longest side): the field works in body lengths. 0 = off.")]
+        [Min(0f)] [SerializeField] float turnLength;
+
+        [Tooltip("The body's centre in its own units: the field bends the body about it.")]
+        [SerializeField] Vector3 turnCentre;
+
+        [Tooltip("Seconds of low-pass on the turn history before the field reads it. Takes out jitter at a cost in follow-through; 0 = none.")]
+        [Min(0f)] [SerializeField] float turnSmoothing = 0.1f;
+
+        [Tooltip("Each rider's basis numbers (the field's M, 8, a rider, rider after rider): the mesh's TEXCOORD3 and TEXCOORD4 at its seat.")]
+        [SerializeField] float[] riderTurnBasis;
+
         static readonly int BendXId = Shader.PropertyToID("_GrownBendX");
         static readonly int BendYId = Shader.PropertyToID("_GrownBendY");
         static readonly int BendZId = Shader.PropertyToID("_GrownBendZ");
         static readonly int StrokeXId = Shader.PropertyToID("_GrownStrokeX");
         static readonly int StrokeYId = Shader.PropertyToID("_GrownStrokeY");
         static readonly int TwistId = Shader.PropertyToID("_GrownTwist");
+        static readonly int FrequencyId = Shader.PropertyToID("_GrownFrequency");
+        static readonly int StrengthId = Shader.PropertyToID("_GrownSway");
+        static readonly int PhaseId = Shader.PropertyToID("_Phase");
         static MaterialPropertyBlock s_block;
+        static readonly int[] TurnAIds = MakeTurnAIds();
+        static readonly Dictionary<TextAsset, FaunaTurnField.Field[]> s_turnBanks = new();
+
+        static int[] MakeTurnAIds()
+        {
+            var ids = new int[12];
+            for (int i = 0; i < ids.Length; i++) ids[i] = Shader.PropertyToID("_GrownTurnA" + i);
+            return ids;
+        }
+
+        // the learned turn: the field, this creature's history, the weights it makes now and their twelve rows
+        FaunaTurnField.Field _field;
+        FaunaTurnField.History _history;
+        float[] _turnZ, _turnA, _turnWritten, _rot9;
+        readonly Vector4[] _turnRows = new Vector4[12];
+        bool _turnChanged;
 
         Quaternion[] _rest;
         Vector3[] _seat;
@@ -138,11 +187,29 @@ namespace CosmicShore.Gameplay
         float _clock;
         bool _skinsAtRest;
 
+        // the gait: the mood's and the surge's asks, what is drawn now, and the phase moved with the rate
+        float _moodBeat = 1f, _moodSweep = 1f, _surgeBeat = 1f, _surgeSweep = 1f;
+        float _beat = 1f, _sweep = 1f, _gaitOffset;
+        float _authoredStrength = 1f;
+        float _writtenBeat = 1f, _writtenSweep = 1f, _writtenOffset;
+        bool _gaitAtRest = true, _strengthKnown;
+        float _thrustPhase;
+        bool _hasStroke;
+
+        /// <summary>How far a beat may be pulled off its own rate to bring its phase home (a tenth).</summary>
+        const float PhaseLockShare = 0.1f;
+
+        /// <summary>How quickly the drawn rate and size follow what is asked, per second.</summary>
+        const float GaitEase = 3f;
+
         /// <summary>Above this many radians a second a measured rate is held here: the hardest turns still get an answer.</summary>
         const float FastestTurn = 6f;
 
         /// <summary>A body that moved faster than this many full-beat speeds in one frame was placed, not swum.</summary>
         const float PlacedSpeeds = 10f;
+
+        /// <summary>The learned turn's weights are handed to the skins only when one moves by more than this.</summary>
+        const float TurnWriteStep = 1e-4f;
 
         void Awake()
         {
@@ -161,6 +228,101 @@ namespace CosmicShore.Gameplay
             }
             _spindle = GetComponentInChildren<Spindle>(true);
             if (bankRoot) _bankRest = bankRoot.localRotation;
+            FindTheStroke();
+            _field = LoadTurnField();
+            if (_field != null)
+            {
+                _history = new FaunaTurnField.History { Smoothing = turnSmoothing };
+                _turnZ = new float[FaunaTurnField.ZDim];
+                _turnA = new float[6 * _field.M];
+                _turnWritten = new float[6 * _field.M];
+                _rot9 = new float[9];
+            }
+        }
+
+        /// <summary>The field this body answers its turns with, or null (no bank, no length, or a bank this body's basis
+        /// does not fit). Each bank is parsed once and shared.</summary>
+        FaunaTurnField.Field LoadTurnField()
+        {
+            if (!turnFields || !(turnLength > 0f)) return null;
+            if (!s_turnBanks.TryGetValue(turnFields, out var bank))
+            {
+                bank = FaunaTurnField.Parse(turnFields.bytes);
+                s_turnBanks[turnFields] = bank;
+            }
+            int at = (int)turnField;
+            if (at < 0 || at >= bank.Length || bank[at].M * 2 != 16 || !bank[at].Rotation) return null;
+            return bank[at];
+        }
+
+        // ── the gait's surface ───────────────────────────────────────────
+
+        /// <summary>The creature's mood: its stroke rate and size, x its kind's (1, 1 = as authored).</summary>
+        public void SetMood(float beat, float sweep)
+        {
+            _moodBeat = Mathf.Clamp(beat, 0.2f, 3f);
+            _moodSweep = Mathf.Clamp(sweep, 0f, 2f);
+        }
+
+        /// <summary>A rider's surge on top of the mood (the Jewel Wasp's boost): rate and size, x (1, 1 = none).</summary>
+        public void SetSurge(float beat, float sweep)
+        {
+            _surgeBeat = Mathf.Clamp(beat, 0.2f, 3f);
+            _surgeSweep = Mathf.Clamp(sweep, 0f, 2f);
+        }
+
+        /// <summary>True when the body's power stroke is known: its prisms ride a wave that opens and closes round its
+        /// axis (an umbrella, a jet). <see cref="ThrustPhase"/> is then where it closes fastest.</summary>
+        public bool HasStroke => _hasStroke;
+
+        /// <summary>The wave phase (radians) at which the body's radial stroke closes fastest: its power stroke.</summary>
+        public float ThrustPhase => _thrustPhase;
+
+        /// <summary>The wave's phase now, the shader's own (radians, unwrapped): false until the spindle has started.</summary>
+        public bool TryStrokePhase(out float phase)
+        {
+            phase = 0f;
+            if (waveHz <= 0f) return false;
+            if (!_wavePhaseKnown && _spindle) _wavePhaseKnown = _spindle.TryGetSwayPhase(out _wavePhase);
+            if (!_wavePhaseKnown) return false;
+            phase = WaveAngle(PrismClock.Now);
+            return true;
+        }
+
+        /// <summary>The wave's angle at <paramref name="clock"/>: clock x rate x beat + the spindle's phase + the phase the
+        /// gait moved it by. With beat 1 and no offset, exactly the shader's authored t.</summary>
+        float WaveAngle(float clock) => clock * waveHz * FaunaGait.TwoPi * _beat + _wavePhase + _gaitOffset;
+
+        /// <summary>
+        /// The radial part of the riders' wave: how the body's mean reach from its axis rides sin and cos. A body whose
+        /// prisms ride a real radial stroke (the Octopus, the Nettle, the Ammon) has a power stroke where that reach
+        /// shrinks fastest. Read once, from the authored numbers, at rest.
+        /// </summary>
+        void FindTheStroke()
+        {
+            _hasStroke = false;
+            if (riders == null || riderHome == null || riderSin == null || riderCos == null) return;
+            int count = Mathf.Min(riders.Length, Mathf.Min(riderHome.Length, Mathf.Min(riderSin.Length, riderCos.Length)));
+            var body = bankRoot ? bankRoot : transform;
+            float a = 0f, b = 0f, scale = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                if (!riders[i] || !_seatParent[i]) continue;
+                Vector3 home = riderHome[i];
+                var outward = new Vector2(home.x, home.y);
+                if (outward.sqrMagnitude < 1e-6f) continue;
+                outward.Normalize();
+                // the wave is stated in the rider's parent's space; the reach is the body's
+                Vector3 s = body.InverseTransformDirection(_seatParent[i].TransformDirection(riderSin[i]));
+                Vector3 c = body.InverseTransformDirection(_seatParent[i].TransformDirection(riderCos[i]));
+                a += s.x * outward.x + s.y * outward.y;
+                b += c.x * outward.x + c.y * outward.y;
+                scale += riderSin[i].magnitude + riderCos[i].magnitude;
+            }
+            // a stroke worth the name: the radial part is at least a fifth of the whole wave
+            if (scale <= 1e-5f || Mathf.Sqrt(a * a + b * b) < 0.1f * scale) return;
+            _thrustPhase = FaunaGait.ClosingPhase(a, b);
+            _hasStroke = true;
         }
 
         void OnEnable()
@@ -171,6 +333,17 @@ namespace CosmicShore.Gameplay
             _stroke = Vector2.zero;
             _twist = _bank = 0f;
             _skinsAtRest = false;
+            _moodBeat = _moodSweep = _surgeBeat = _surgeSweep = 1f;
+            _beat = _sweep = 1f;
+            _gaitOffset = 0f;
+            _gaitAtRest = true;
+            _history?.Clear();
+            if (_turnA != null)
+            {
+                System.Array.Clear(_turnA, 0, _turnA.Length);
+                System.Array.Fill(_turnWritten, 1f);      // so the zeros are written once
+            }
+            _turnChanged = _turnA != null;
             // a pooled body starts its next life from rest, and each individual on its own beat
             _clock = (transform.position.x + transform.position.z) * 0.37f;
         }
@@ -186,9 +359,12 @@ namespace CosmicShore.Gameplay
             _lastPosition = position;
 
             float effort = Mathf.Clamp01(speed / speedForFullBeat);
-            AnswerTheTurn(dt, effort, speed > speedForFullBeat * PlacedSpeeds);
-            _clock += dt * Mathf.Lerp(idleHz, fastHz, effort) * (Mathf.PI * 2f);
-            float sweep = Mathf.Lerp(idleSweepShare, 1f, effort);
+            AdvanceGait(dt);
+            bool placed = speed > speedForFullBeat * PlacedSpeeds;
+            AdvanceTurnField(dt, placed);
+            AnswerTheTurn(dt, effort, placed);
+            _clock += dt * Mathf.Lerp(idleHz, fastHz, effort) * (Mathf.PI * 2f) * _beat;
+            float sweep = Mathf.Lerp(idleSweepShare, 1f, effort) * _sweep;
 
             int n = Mathf.Min(_rest.Length, Mathf.Min(axes.Length, Mathf.Min(degrees.Length, phases.Length)));
             for (int i = 0; i < n; i++)
@@ -210,8 +386,8 @@ namespace CosmicShore.Gameplay
             if (!_wavePhaseKnown && _spindle) _wavePhaseKnown = _spindle.TryGetSwayPhase(out _wavePhase);
             if (!_wavePhaseKnown) return;
 
-            float t = PrismClock.Now * waveHz * (Mathf.PI * 2f) + _wavePhase;
-            float sin = Mathf.Sin(t), cos = Mathf.Cos(t);
+            float t = WaveAngle(PrismClock.Now);
+            float sin = Mathf.Sin(t) * _sweep, cos = Mathf.Cos(t) * _sweep;
             int count = Mathf.Min(_seat.Length, Mathf.Min(riderSin.Length, riderCos.Length));
             bool turning = riderHome != null && riderHome.Length >= count;
             float inv = 1f / reach;
@@ -229,9 +405,56 @@ namespace CosmicShore.Gameplay
                     offset *= Mathf.Max(0f, 1f + (_stroke.x * p.x + _stroke.y * p.y) * inv);
                     offset += Vector3.Cross(lag, p) * p.magnitude;
                     offset += Vector3.Cross(new Vector3(_twist * inv * p.x, 0f, 0f), p);
+                    if (_field != null && riderTurnBasis != null && riderTurnBasis.Length >= (i + 1) * _field.M)
+                    {
+                        // the learned turn at the rider's place: SpindleGrownSway.hlsl's second half, line for line
+                        Vector3 q = (p - turnCentre) / turnLength;
+                        _field.Offset(_turnA, riderTurnBasis, i * _field.M, q.x, q.y, q.z, out float ox, out float oy, out float oz);
+                        offset += new Vector3(ox, oy, oz) * turnLength;
+                    }
                 }
                 rider.localPosition = _seat[i] + offset;
             }
+        }
+
+        /// <summary>
+        /// The gait for this frame: the drawn rate and size ease toward the mood's and the surge's, the phase moves with
+        /// the rate so the wave never skips, and at its own pace the body steers the phase home before it lets go.
+        /// </summary>
+        void AdvanceGait(float dt)
+        {
+            float wantBeat = _moodBeat * _surgeBeat;
+            float wantSweep = _moodSweep * _surgeSweep;
+            bool home = Mathf.Abs(wantBeat - 1f) < 1e-3f && Mathf.Abs(wantSweep - 1f) < 1e-3f;
+            if (home && _gaitAtRest) return;
+
+            float beat = FaunaGait.Ease(_beat, wantBeat, GaitEase, dt);
+            float sweep = FaunaGait.Ease(_sweep, wantSweep, GaitEase, dt);
+            if (home && Mathf.Abs(beat - 1f) < 0.02f)
+            {
+                // the phase lock: how far ahead of the authored wave this one would be at the authored rate, steered home
+                // by beating at most a tenth slower or faster
+                float w0 = waveHz * FaunaGait.TwoPi;
+                float ahead = FaunaGait.Wrap(FaunaGait.Retime(PrismClock.Now, w0 * _beat, w0, _gaitOffset));
+                if (Mathf.Abs(ahead) < 0.01f && Mathf.Abs(sweep - 1f) < 0.005f)
+                {
+                    // home: the authored wave, exactly (the last step is under a hundredth of a radian)
+                    _beat = _sweep = 1f;
+                    _gaitOffset = 0f;
+                    _gaitAtRest = true;
+                    WriteSkins(true);
+                    return;
+                }
+                beat = 1f - Mathf.Clamp(ahead * 0.25f, -PhaseLockShare, PhaseLockShare);
+            }
+            if (!Mathf.Approximately(beat, _beat))
+            {
+                float w0 = waveHz * FaunaGait.TwoPi;
+                _gaitOffset = FaunaGait.Retime(PrismClock.Now, w0 * _beat, w0 * beat, _gaitOffset);
+            }
+            _beat = beat;
+            _sweep = sweep;
+            _gaitAtRest = false;
         }
 
         /// <summary>
@@ -253,10 +476,11 @@ namespace CosmicShore.Gameplay
             omega = placed ? Vector3.zero : Vector3.ClampMagnitude(omega, FastestTurn);
             _omega = Vector3.Lerp(_omega, omega, 1f - Mathf.Exp(-dt * 10f));
 
-            // the lag is a spring toward "this far behind the rotation": it trails, overshoots a little and settles
+            // the lag is a spring toward "this far behind the rotation": it trails, overshoots a little and settles.
+            // A body with the learned field follows its own path instead: the field IS its lag, so the spring rests.
             float h = Mathf.Min(dt, 1f / 30f);
             float w = springHz * (Mathf.PI * 2f);
-            Vector3 target = Vector3.ClampMagnitude(-lagSeconds * _omega, maxLag);
+            Vector3 target = _field != null ? Vector3.zero : Vector3.ClampMagnitude(-lagSeconds * _omega, maxLag);
             _lagVelocity += (w * w * (target - _lag) - 2f * damping * w * _lagVelocity) * h;
             _lag = Vector3.ClampMagnitude(_lag + _lagVelocity * h, maxLag * 1.5f);
 
@@ -267,13 +491,65 @@ namespace CosmicShore.Gameplay
             _bank = Mathf.Lerp(_bank, wantBank, 1f - Mathf.Exp(-dt * 4f));
             if (bankRoot) bankRoot.localRotation = _bankRest * Quaternion.AngleAxis(_bank, Vector3.forward);
 
+            WriteSkins(false);
+        }
+
+        /// <summary>
+        /// The learned turn: the body's place and heading go into its history 30 times a second, and each new sample
+        /// gives the field's weights for this frame (zero swimming straight). A body that was placed starts a new path.
+        /// </summary>
+        void AdvanceTurnField(float dt, bool placed)
+        {
+            if (_field == null) return;
+            if (placed) _history.Clear();
+            var t = transform;
+            Vector3 right = t.right, up = t.up, forward = t.forward, at = t.position;
+            _rot9[0] = right.x; _rot9[1] = up.x; _rot9[2] = forward.x;
+            _rot9[3] = right.y; _rot9[4] = up.y; _rot9[5] = forward.y;
+            _rot9[6] = right.z; _rot9[7] = up.z; _rot9[8] = forward.z;
+            float length = turnLength * Mathf.Abs(t.lossyScale.x);
+            if (!_history.Advance(dt, at.x, at.y, at.z, _rot9, length)) return;
+            System.Array.Copy(_history.Z, _turnZ, _turnZ.Length);      // Weights clamps its input in place
+            _field.Weights(_turnZ, _turnA);
+            // a change too small to see is not written: a body swimming straight lets its skins batch again
+            float most = 0f;
+            for (int i = 0; i < _turnA.Length; i++) most = Mathf.Max(most, Mathf.Abs(_turnA[i] - _turnWritten[i]));
+            if (most > TurnWriteStep) _turnChanged = true;
+        }
+
+        /// <summary>
+        /// Hand the skins this frame's turn and gait. Swimming straight at its own pace: the turn's zeros and the authored
+        /// wave once, then nothing (the spindle clears its own block when it settles, and a renderer with no block
+        /// batches again). <paramref name="force"/> writes even then: the gait has just come home.
+        /// </summary>
+        void WriteSkins(bool force)
+        {
             if (skins == null || skins.Length == 0) return;
-            // swimming straight: hand the renderers zeros once, then leave them alone (the spindle clears its own block
-            // when it settles, and a renderer with no block batches again)
-            bool rest = _lag.sqrMagnitude < 1e-6f && _stroke.sqrMagnitude < 1e-6f && Mathf.Abs(_twist) < 1e-3f;
-            if (rest && _skinsAtRest) return;
-            _skinsAtRest = rest;
-            float inv = rest ? 0f : 1f / reach;
+            bool turnRest = _lag.sqrMagnitude < 1e-6f && _stroke.sqrMagnitude < 1e-6f && Mathf.Abs(_twist) < 1e-3f;
+            // nothing new to say: the turn at rest as last written, and the gait's three numbers as last written
+            bool same = turnRest && _skinsAtRest && _beat == _writtenBeat && _sweep == _writtenSweep && _gaitOffset == _writtenOffset
+                        && !_turnChanged;
+            if (same && !force) return;
+            bool field = _turnChanged;
+            if (field)
+            {
+                for (int k = 0; k < _turnRows.Length; k++)
+                    _turnRows[k] = new Vector4(_turnA[4 * k], _turnA[4 * k + 1], _turnA[4 * k + 2], _turnA[4 * k + 3]);
+                System.Array.Copy(_turnA, _turnWritten, _turnA.Length);
+                _turnChanged = false;
+            }
+            _skinsAtRest = turnRest;
+            _writtenBeat = _beat;
+            _writtenSweep = _sweep;
+            _writtenOffset = _gaitOffset;
+            float inv = turnRest ? 0f : 1f / reach;
+            bool gait = waveHz > 0f && _wavePhaseKnown;
+            if (gait && !_strengthKnown)
+            {
+                var shared = skins[0] ? skins[0].sharedMaterial : null;
+                if (shared && shared.HasProperty(StrengthId)) _authoredStrength = shared.GetFloat(StrengthId);
+                _strengthKnown = true;
+            }
             s_block ??= new MaterialPropertyBlock();
             for (int i = 0; i < skins.Length; i++)
             {
@@ -287,6 +563,15 @@ namespace CosmicShore.Gameplay
                 s_block.SetFloat(StrokeXId, _stroke.x * inv);
                 s_block.SetFloat(StrokeYId, _stroke.y * inv);
                 s_block.SetFloat(TwistId, _twist * inv);
+                if (field)
+                    for (int k = 0; k < _turnRows.Length; k++) s_block.SetVector(TurnAIds[k], _turnRows[k]);
+                if (gait)
+                {
+                    // the wave the riders ride: the same rate, phase and size (at rest, exactly the authored three)
+                    s_block.SetFloat(FrequencyId, waveHz * FaunaGait.TwoPi * _beat);
+                    s_block.SetFloat(PhaseId, Mathf.Repeat(_wavePhase + _gaitOffset, FaunaGait.TwoPi));
+                    s_block.SetFloat(StrengthId, _authoredStrength * _sweep);
+                }
                 skin.SetPropertyBlock(s_block);
             }
         }

@@ -2,6 +2,14 @@
 
 CLAUDE.md lists each rule in one line; this is each rule's full text, its owner's words and why.
 
+## The canon of the HyperSea is Froglet's (LOCKED rule, Garrett, 2026-12-12; Froglet's first rule)
+
+This rule outranks every other rule in this file and in every Froglet repository. Its full text, Garrett's words and
+what it means in practice are in [`Docs/Canon/OWNERSHIP.md`](../Canon/OWNERSHIP.md); it is `law:canon-is-froglets`,
+the first law in `Docs/Canon/laws.yaml`. In short: code is MIT and open to all; fan works are welcome and their makers
+never need to fear trouble; the HyperSea's story, world, characters, names and marks are Froglet's alone, never under
+an open license, and become canon only through the final gate (`Docs/Canon/STAGE_GATES.md`).
+
 ## AI learning is automatic (LOCKED rule, Yash, 2026-10-26)
 
 "I don't wanna click any commands or anything. Never." Every race played in the editor is recorded and sent on its own

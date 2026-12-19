@@ -72,6 +72,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `persona:` | a player persona (`personas/journeys.yaml` id) | `persona:lena` | players view |
 | `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
 | `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
+| `web:` | a source of froglet.games visits in its channel (`web:<channel slug>/<source>`, Froglet Analytics `/v1/traffic?game=website`) | `web:organic-social/linkedin` | data view (Website traffic) |
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `drive:` | a Google Drive shared drive, folder or file (`drive:<Drive id>`; `drive:mydrive` and `drive:shared` for Garrett's My Drive and shared-with-him files) | `drive:0ABGbt4CZxSY3Uk9PVA` | drive view (`views-in/drive/`) |
 | `case:` | a cross-platform case study (`case:<file stem>`) and its events (`case:<study>/<nn>`) | `case:manta-remake` | case studies view |
@@ -542,6 +543,15 @@ Keys while either plays: space, `[` `]`, Esc.
 (`from: fact:<name>`, `from: card-steps`), with the layer you are changing. Propose sends it like every workbench;
 planning and enacting it hands a session the edit to `model/loops/*.yaml` (and, for Current, the game). A workbench's
 `for.not` names ids it never matches (the lore workbench skips loop places).
+
+### 5.12 The four views on the website
+
+On the website (`web/app`) every map is drawn by one of four views, picked in a bar: Dynamic, Circles, Grid and
+Branches (Garrett, 2026-12-12). They read the same records as the page; what sizes a circle (Size by: content inside,
+things, words, pictures, connections, recent, equal, and any `m` key), how pictures and words are weighed per view, how
+other parents come from `r`, and how Dynamic picks and learns (votes in `atlas/viewvotes/<user>`) are in
+[`web/FORMS.md`](web/FORMS.md). A generator helps them most by giving records pictures (`img`, depictions), headlines
+(`hl`), measures (`m`), dates (`t`) and the relations that say what a thing is part of (`in`, `owner`, `game`).
 
 ## 6. A view
 

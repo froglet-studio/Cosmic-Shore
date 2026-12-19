@@ -1235,7 +1235,7 @@ def palette_lines(guids):
 def flora_asset(f):
     name = f"Garland {f.name} Flora Config Data"
     return head(SCRIPT_GUID["flora_config"], name) + f"""  FloraPrefab: {{fileID: {FLORA_COMPONENT_FID}, guid: {f.prefab_guid}, type: 3}}
-  NetworkSynced: 0
+  NetworkSynced: 1
   SpawnProbability: 1
   InitialSpawnCount: {f.floor}
   OverrideDefaultPlantPeriod: 0

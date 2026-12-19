@@ -382,7 +382,7 @@ namespace CosmicShore.Tests
             StringAssert.Contains("if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;", exec);
             StringAssert.Contains("StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,", exec,
                 "the Stoat's own Mass petals, the replicated count");
-            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));", exec);
+            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));", exec);
             StringAssert.Contains("// A hole dropped this way leaves no stone, and neither does one still fading.\n            _fading.Clear();", exec,
                 "a vessel swap or a reset leaves nothing");
             string stone = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs");
@@ -1067,7 +1067,7 @@ namespace CosmicShore.Tests
             // The reticle's plane (Yash, 2026-12-10): 100 ahead, out to 60 aside, at rest on the nose line (aimMinSide 20
             // is the autopilot's least now), the stick's position its place; the spawn rate is still Charge's.
             foreach (var row in new[] { "aimAhead: 85\n", "aimSideMax: 35\n", "aimMinSide: 20\n", "aimScalesWithReach: 1\n",
-                         "aimEaseSeconds: 0.12\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimBendFullTilt: 1\n", "aimFrame: 0\n", "placedSqueeze: 0.3\n", "touchPlacesOnLift: 1\n",
+                         "aimEaseSeconds: 0.12\n", "aimReturnSeconds: 0.15\n", "aimDeadZone: 0.2\n", "aimCurve: 1.5\n", "aimBendFullTilt: 1\n", "aimFrame: 1\n", "placedSqueeze: 0.3\n", "touchPlacesOnLift: 1\n",
                          "aiAimSharpDegrees: 0\n",
                          "swingLayCooldown:\n    Enabled: 1\n    Value: 0.3\n    Min: 0.3\n    Max: 0.1\n    element: 1\n" })
                 StringAssert.Contains("  " + row, text);

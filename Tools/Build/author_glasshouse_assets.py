@@ -444,7 +444,7 @@ if "spawnerEnabled: 1" not in prefab or "BaseScale: {x: 20, y: 0.75, z: 5.5}" no
 # The garden: a plant's children are its colour, the seeder is gated by SpawnProbability, the cactus is branching
 # flora with the leaf the model assumes.
 flora_cs = g.read(FLORA_CS)
-if "inherit: OffspringVariantPick, preInitialize: ConfigureOffspring, domainOverride: domain);" not in flora_cs:
+if "inherit: OffspringVariantPick, preInitialize: PrepareOffspring, domainOverride: domain);" not in flora_cs:
     errors.append("Flora.SpawnOffspring no longer plants a child in its parent's domain - a garden would spread "
                   "into other colours")
 if "protected virtual LifeformVariantPick<FloraVariantTuning>? OffspringVariantPick => _variantPick;" not in flora_cs:

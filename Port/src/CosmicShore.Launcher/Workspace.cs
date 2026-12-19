@@ -223,6 +223,17 @@ namespace CosmicShore.Launcher
 
         static readonly Regex Pointer = new(@"^version https://git-lfs\.github\.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n?$");
 
+        /// <summary>True when the audio library <see cref="FetchNatives"/> fetches is already in place (a start with
+        /// no launcher window keeps audio on only then; it never downloads).</summary>
+        public bool NativesReady()
+        {
+            (string rid, string lib)? plat =
+                OperatingSystem.IsWindows() ? ("win-x64", "fmodstudio.dll")
+                : OperatingSystem.IsLinux() ? ("linux-x64", "libfmodstudio.so")
+                : null;
+            return plat is { } p && File.Exists(Path.Combine(Dir, "Port", ".native", p.rid, p.lib));
+        }
+
         /// <summary>
         /// The engine plays FMOD audio through the vendor's native library, which the repository
         /// stores in Git LFS. This fetches just that library (Port/.native/&lt;platform&gt;) the same

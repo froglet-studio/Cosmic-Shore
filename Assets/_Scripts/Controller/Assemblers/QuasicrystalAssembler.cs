@@ -48,6 +48,20 @@ namespace CosmicShore.Gameplay
         public bool PhasonDrift;
 
         /// <summary>
+        /// This colony breathes by its cages (Docs/ECOSYSTEM.md 37.17): its plants hop struts across
+        /// dodecahedra and back, and a strut wears the element's state while a cage it is on is complete.
+        /// Stamped by the founder like <see cref="StarShields"/>. Such a colony is not on the star shields'
+        /// or the phason drift's books.
+        /// </summary>
+        public bool CageBreath;
+
+        /// <summary>The founder's element: which cage a breathing colony watches and which state it wears.</summary>
+        public CosmicShore.Data.Element CageElement;
+
+        /// <summary>The breathing colony's books, made by <see cref="QuasicrystalCageBreath"/> when its first strut settles.</summary>
+        internal QuasicrystalCageColony Cages;
+
+        /// <summary>
         /// The cell this lattice was anchored in, stamped by the founding plant. The colony's
         /// claim book is cleared per cell (a Cell-Selector world swap must drop ITS lattices
         /// without silencing another cell's colony), and a frame is the only object that knows
@@ -70,8 +84,26 @@ namespace CosmicShore.Gameplay
 
         readonly Dictionary<QuasicrystalEdge, Claim> occupied = new();
 
+        // Edges whose strut is away on a hop: nobody grows there until it is home (or given up on).
+        HashSet<QuasicrystalEdge> held;
+
+        /// <summary>Keeps an edge from being grown into while its own strut is away on a hop.</summary>
+        internal void Hold(QuasicrystalEdge key) => (held ??= new HashSet<QuasicrystalEdge>()).Add(key);
+
+        internal void Release(QuasicrystalEdge key) => held?.Remove(key);
+
+        internal bool IsHeld(QuasicrystalEdge key) => held != null && held.Contains(key);
+
+        /// <summary>Forgets a resident's claim on an edge it has left (a hop). Another strut's claim is left alone.</summary>
+        internal void Vacate(QuasicrystalEdge key, QuasicrystalAssembler by)
+        {
+            if (occupied.TryGetValue(key, out var claim) && claim.Resident && ReferenceEquals(claim.Occupant, by))
+                occupied.Remove(key);
+        }
+
         public bool IsOccupied(QuasicrystalEdge key)
         {
+            if (held != null && held.Contains(key)) return true;
             if (!occupied.TryGetValue(key, out var claim)) return false;
 
             if (claim.Resident)
@@ -213,7 +245,39 @@ namespace CosmicShore.Gameplay
             wantsPhasonDrift |= phasonDrift;
         }
 
-        bool wantsStarShields, wantsPhasonDrift;
+        /// <summary>
+        /// Receives the colony's opt-in to breathing by its cages, and the element that decides which cage
+        /// (Docs/ECOSYSTEM.md 37.17). Read once, when the founder seeds the lattice, like
+        /// <see cref="ConfigureAnimation"/>.
+        /// </summary>
+        public void ConfigureCageBreath(CosmicShore.Data.Element element)
+        {
+            wantsCageBreath = true;
+            cageElement = element;
+        }
+
+        bool wantsStarShields, wantsPhasonDrift, wantsCageBreath;
+        CosmicShore.Data.Element cageElement;
+
+        // ── A breathing colony's bookkeeping, written only by QuasicrystalCageBreath ──
+        internal QuasicrystalCageColony CageColony;
+        internal QuasicrystalEdge CageEdge;
+        internal QuasicrystalVertex CageHeart;
+        internal int CageSlot = -1;
+        internal float CageBusyUntil;
+        internal PrismStateManager CageStateManager;
+
+        /// <summary>
+        /// Moves this strut to another edge of the same direction on its lattice (a hop). The lattice's claim
+        /// follows it; the caller moves the prism to <paramref name="centerWorld"/>.
+        /// </summary>
+        internal void Rehome(QuasicrystalEdge to, out Vector3 centerWorld)
+        {
+            frame.Vacate(edge, this);
+            edge = to;
+            frame.Settle(edge, this);
+            EdgeSpan(frame, edge, out centerWorld, out _, out _);
+        }
 
         /// <summary>
         /// Receives the species' authored plain strut length (leafSize.x) from the flora.
@@ -343,13 +407,17 @@ namespace CosmicShore.Gameplay
         public void Program(QuasicrystalGrowthInfo info)
         {
             if (!Prism) Prism = GetComponent<Prism>();
+            // A recycled component gives up the place its last life held in a breathing colony: that colony
+            // regrows what it loses, and the lattice would count the place as taken for as long as this lives.
+            if (frame != null && frame.CageBreath) frame.Vacate(edge, this);
             frame = info.Frame;
             edge = info.Edge;
             heart = info.Heart;
             depth = info.Depth;
             frame.Settle(edge, this);
             RestampStrut();
-            QuasicrystalStarShields.Register(this);
+            if (frame.CageBreath) QuasicrystalCageBreath.OnSettled(this);
+            else QuasicrystalStarShields.Register(this);
         }
 
         public override bool IsFullyBonded()
@@ -495,8 +563,10 @@ namespace CosmicShore.Gameplay
                 WorldEdgeLength = edgeLength,
                 PlainStrutLength = plainStrutLength,
                 HeartSeatInset = heartSeatInset,
-                StarShields = wantsStarShields,
-                PhasonDrift = wantsPhasonDrift
+                StarShields = wantsStarShields && !wantsCageBreath,
+                PhasonDrift = wantsPhasonDrift && !wantsCageBreath,
+                CageBreath = wantsCageBreath,
+                CageElement = cageElement
             };
 
             // The prism sits at the CENTRE of the seed edge's visible span (which is
@@ -511,7 +581,8 @@ namespace CosmicShore.Gameplay
             frame = seededFrame;
             frame.Settle(edge, this);
             RestampStrut();
-            QuasicrystalStarShields.Register(this);
+            if (frame.CageBreath) QuasicrystalCageBreath.OnSettled(this);
+            else QuasicrystalStarShields.Register(this);
         }
 
         /// <summary>

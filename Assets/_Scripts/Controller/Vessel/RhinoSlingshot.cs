@@ -4,17 +4,17 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The Rhino's TIME level-5, <b>Slingshot</b> (2026-11-19, Garrett: "give it more interesting abilities when it is
-    /// upgraded"). The Rhino flies with inertia (<see cref="VesselTransformer"/>'s inertial grip): the nose turns a
-    /// little sharper than the travel does, so every hard turn is a short oversteer slide. With Time's upgrade active,
-    /// coming OUT of a slide flings the hull forward: when the slip (nose vs travel) has passed
+    /// The Rhino's <b>Slingshot</b>: the Time level-5 from 2026-11-19 (Garrett: "give it more interesting abilities when
+    /// it is upgraded") until the 2026-12-14 rework (rw-rhino-ubcxqh) made the freight train the hull itself, so it is
+    /// BASE now, at every level. The Rhino flies with inertia (<see cref="VesselTransformer"/>'s
+    /// inertial grip): the nose turns a little sharper than the travel does, so every hard turn is a short oversteer
+    /// slide. Coming OUT of a slide flings the hull forward: when the slip (nose vs travel) has passed
     /// <see cref="entrySlipDegrees"/> and falls back under <see cref="exitSlipDegrees"/>, the hull gains speed in
     /// proportion to the deepest slip of that slide, up to <see cref="maxKickShare"/> of its speed and never past its
     /// ramp's top speed. The high-inertia ramp then holds that speed for seconds instead of dropping it.
     ///
     /// <para>Sits on the vessel ROOT beside <see cref="VesselStatus"/> and runs wherever the transformer moves the hull,
-    /// reading the replicated upgrade bit (<see cref="R_VesselElementalAbilityHandler.IsUpgradeActive"/>), as the ramp
-    /// and the plough do. Design: <c>R_VesselActions/RHINO_RAMP_BOOST.md</c> § "Inertia and Slingshot".</para>
+    /// on every peer alike. Design: <c>R_VesselActions/RHINO_RAMP_BOOST.md</c> § "Inertia and Slingshot".</para>
     /// </summary>
     public sealed class RhinoSlingshot : MonoBehaviour
     {
@@ -68,7 +68,6 @@ namespace CosmicShore.Gameplay
             if (slip > exitSlipDegrees) return;
 
             _inSlide = false;
-            if (!Unlocked()) return;
 
             float speed = transformer.TrackedSpeed;
             float kick = Kick(_peakSlip, speed, entrySlipDegrees, fullSlipDegrees, maxKickShare, maxKick, minSpeed);
@@ -78,13 +77,6 @@ namespace CosmicShore.Gameplay
             float ceiling = _topSpeed != null && _topSpeed.TopSpeed > 0f ? _topSpeed.TopSpeed : speed + kick;
             transformer.KickSpeed(kick, ceiling);
             Flung?.Invoke(kick);
-        }
-
-        bool Unlocked()
-        {
-            var abilities = _status.ElementalAbilityHandler;
-            // The Time level-5 bit, spelled out so the element table attributes the gate.
-            return abilities && abilities.IsUpgradeActive(Element.Time);
         }
 
         /// <summary>

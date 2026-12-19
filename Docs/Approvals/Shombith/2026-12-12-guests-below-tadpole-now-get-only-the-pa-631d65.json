@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-12-guests-below-tadpole-now-get-only-the-pa-631d65",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-12T20:31:45+00:00",
+  "area": "froglet-atlas Worker guest gating (web/server/src/index.js, write_web_guest)",
+  "summary": "Guests below Tadpole now get only the page shell from the full build and everything else from _guest/, which holds only Onboarding (guest.WEB_GUEST_VIEWS), per Garrett 2026-12-12 'the guests are only going to see onboarding for now'. Closes the gap in the PORT.md hand-off; the leak was live on froglet.games.",
+  "branch": "guest-onboarding",
+  "commit": "cc58bdb44"
+}

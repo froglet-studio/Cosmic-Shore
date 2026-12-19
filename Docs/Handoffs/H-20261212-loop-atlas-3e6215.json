@@ -1,0 +1,66 @@
+{
+  "id": "H-20261212-loop-atlas-3e6215",
+  "kind": "to",
+  "lane": "loop-atlas",
+  "laneName": "Loop Atlas: the gameplay loop model and map",
+  "laneKind": "system",
+  "by": "Garrett",
+  "to": "Shombith",
+  "on": "2026-12-12T20:25:21+00:00",
+  "branch": "claude/atlas-four-views-handoff",
+  "note": "Four views merged (PR 2885) and deploying to the website atlas. Read Docs/LoopAtlas/web/FORMS.md section 6 first: Depth's place is yours and Garrett's call; open items are cross-map portals and the viewmodel steward summary. Untested: live deploy and team votes on froglet.games.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli",
+  "brief": {
+    "summary": "The four views (Dynamic default, Circles, Grid, Branches) are the website atlas's view layer, merged in PR 2885 and deploying with atlas-site.yml. Engine: Docs/LoopAtlas/web/app/js/forms.js; spec: Docs/LoopAtlas/web/FORMS.md. Older forms (spiral, timeline, ladder, orbit, rows, index) are Dynamic's toolkit, not in the bar.",
+    "decisions": [
+      "Dynamic is the default view; the bar shows Dynamic, Circles, Grid, Branches and a Size by menu (Garrett, 2026-12-12).",
+      "Size by defaults to content inside = things + text weight x (chars/300) + picture weight x pictures; Circles pictures 3 / text 0.5, Grid 0.5 / 2, Branches 1 / 1 (FORMS.md section 2-3).",
+      "Dynamic learns per situation from dwell (5 s = +0.25) and 'Reads best as' (+3), half-life 45 days; team votes in atlas/viewvotes/<user>, write needs step teach = propose (Tadpole and up).",
+      "Depth view untouched, still at #m=depth."
+    ],
+    "open": [
+      [
+        "Docs/LoopAtlas/web/FORMS.md section 6",
+        "Depth: becomes Circles' look, a fifth bar entry, or stays behind #m=depth (you and Garrett)."
+      ],
+      [
+        "forms.js links()",
+        "Cross-map portals from x equivalents and atlas.json xref."
+      ],
+      [
+        "FORMS.md section 4.2",
+        "Steward summary viewmodel/<map> once many members vote."
+      ]
+    ],
+    "steps": [
+      "Open froglet.games atlas after the deploy and check the bar on desktop and phone (FORMS.md section 7 lists the checks).",
+      "Sign in as a Tadpole and press 'Reads best as' on a card; confirm atlas/viewvotes/<you> is written and a Guest gets 403.",
+      "Decide Depth's place with Garrett.",
+      "Pick up the open items in FORMS.md section 6.4 in order."
+    ],
+    "reading": [
+      [
+        "Docs/LoopAtlas/web/FORMS.md",
+        "read first"
+      ],
+      [
+        "Docs/LoopAtlas/web/app/js/forms.js",
+        "read"
+      ],
+      [
+        "Docs/LoopAtlas/web/atlas-rules.js",
+        "skim"
+      ],
+      [
+        "Docs/LoopAtlas/VIEWS.md",
+        "reference"
+      ]
+    ],
+    "doc": "Docs/LoopAtlas/web/FORMS.md"
+  }
+}

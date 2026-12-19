@@ -20,6 +20,31 @@
 #   governs     the atlas ids it applies to (the build writes "Canon" onto each of their cards)
 #   check       the machine check that tests it, if any (froglet_atlas canon)
 laws:
+  - id: law:canon-is-froglets
+    name: The canon is Froglet's; everything else is open
+    theme: Ownership
+    layer: canon
+    authority: locked
+    law: >-
+      Only Froglet decides what is true in the HyperSea: its story, history, places, peoples, creatures, characters,
+      names and marks are Froglet's alone and are never put under an open license, and nothing becomes canon except
+      through Froglet's final gate; everything else Froglet makes (its code, tools and game rules) is open to read,
+      learn from and build on, and fans may make anything from either without fear of trouble.
+    why: >-
+      The canon of the HyperSea is the true property of Froglet: every game only has to break even to support it, and
+      the stories in every future medium grow from people who care about its secrets. Open code and welcome fan works
+      bring those people in; a canon anyone could rewrite would leave them nothing to discover. This law outranks
+      every other law, rule and plan (OWNERSHIP.md).
+    abstracts: []
+    sources:
+      - {id: f:Docs/Canon/OWNERSHIP.md, at: '2026-12-12', says: 'Garrett: the single thing Froglet should own is the canon of the HyperSea; fan art and fiction are welcome; builders should never worry about getting in trouble; players may crowd-source through stage gates, and only the final gate creates canon. LOCKED, highest rule.'}
+      - {id: f:Docs/Canon/STAGE_GATES.md, at: '2026-12-12', says: 'Proposed: five gates (spark, fit, weight, draft, canon); only gate 4, the canon keeper''s recorded decision, writes canon; contributor terms at gate 0.'}
+      - {id: f:README.md, at: '2026-12-12', says: 'Code under MIT; the HyperSea''s story, world, characters, names and marks are Froglet''s, all rights reserved.'}
+      - {id: f:Docs/Canon/README.md, at: '2026-12-11', says: 'Private, legal, financial and pitch material never enters the canon or the map.'}
+      - {id: f:Docs/Lore/HyperSea/README.md, at: '2026-12-11', says: 'Third-party data keeps its own license (HYG star catalogue CC BY-SA); Gaia data is not used because its terms forbid paid use.'}
+    governs: [f:Docs/Canon/OWNERSHIP.md, f:Docs/Canon/STAGE_GATES.md, f:README.md, f:Docs/Legal/README.md, lore:hypersea, lore:tumult-world]
+    check: canon-ownership
+
   - id: law:continuity
     name: Nothing pops, nothing is free
     theme: World and matter
@@ -151,6 +176,7 @@ laws:
       - {id: lore:artifact, at: '2026-12-09', says: 'An artifact works on any vessel and transforms the payload.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'Full Release IA: pilots give a qualitative change, artifacts a quantitative change, chosen per vessel class in the Hangar.'}
       - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-11-01', says: 'The laws are the same everywhere; a mode changes the terrain (gradients, channels, doors), never the vessel.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Before the Sky vessels carry their own kit of four (Mass, Time, Space, Charge); its modes are the same five places.'}
     governs: [L:arc.squad, lore:artifact, lore:callsign, f:Docs/claude/LOCKED_RULES.md, lore:etherion-laws]
 
   - id: law:hud-promise
@@ -192,6 +218,7 @@ laws:
       - {id: lore:domains, at: '2026-12-09', says: 'Ruby is freedom, Gold commerce, Jade order; a pilot''s gear is trimmed in the domain colour.'}
       - {id: figma:D0I4I9BYyhU8bwVsZn8SYR, at: '2025-08', says: 'The faction types are laid out in three bands that are exactly today''s three domains.'}
       - {id: notion:28840e33b3f580569e1ac76bef723f68, at: '2026-04-02', says: 'Faction Design Document: how Jade, Ruby and Gold cultures choose leaders.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Before the Sky has the same domains and very similar if not the same factions, with a planetside presence on Tumult.'}
     governs: [lore:domains, lore:factions, f:Docs/VesselModels/COLOR_DOMAINS.md, f:Docs/UI_COLOR_RULES.md]
 
   - id: law:faction-is-its-work

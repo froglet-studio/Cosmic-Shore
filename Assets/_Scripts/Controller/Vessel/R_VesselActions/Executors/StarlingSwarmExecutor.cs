@@ -768,7 +768,7 @@ namespace CosmicShore.Gameplay
                         }
                         if (stealRate > 0f && Rnd() < stealRate * dt)
                         {
-                            q.Steal(_status.PlayerName, _status.Domain);
+                            FrenzyVesselRules.StealOrDestroy(q, _status.PlayerName, _status.Domain, _status.Course * _status.Speed);
                             _rules.OnPrismRemoved();
                             continue;
                         }

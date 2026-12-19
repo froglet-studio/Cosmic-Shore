@@ -9,16 +9,18 @@ The words here (layer, step, propose, plan, enact, build order, request, decisio
 
 ## The four roles
 
-Each role can do everything the roles above it can. The source of truth is `model/access.yaml`; changing anyone's
-role is a PR to that file.
+Each role can do everything the roles above it can. Shombith named them on 2026-12-12: **Guest** (View), **Tadpole**
+(Propose), **Froglet** (Plan) and **Frog** (Initiate); the ids in the files stay `view`, `propose`, `plan` and
+`initiate`. On the website a Frog gives roles on the People page (`web/PORT.md` "Roles"); a role kept in
+`model/access.yaml` is changed by a PR to that file.
 
 | Role | Adds these steps | Layer it works on |
 | --- | --- | --- |
-| **View** | Read every view, card and layer; copy prompts; take concept tests for your own profile; save views | none (reads) |
-| **Propose** | New ideas and Spark, notes and suggestions on cards, pinned comments, vessel rework proposals, asking for a step, queueing a test, signing off a test scene | Proposed |
-| **Plan** | Plan (graduate to Planned), accept or decline a suggestion, decline an ask, drop a proposal | Planned |
+| **View** (Guest) | Read every view, card and layer (on the website: Onboarding only, for now); copy prompts; take concept tests for your own profile; save views | none (reads) |
+| **Propose** (Tadpole) | New ideas and Spark, notes and suggestions on cards, pinned comments, vessel rework proposals, asking for a step, queueing a test, signing off a test scene | Proposed |
+| **Plan** (Froglet) | Plan (graduate to Planned), accept or decline a suggestion, decline an ask, drop a proposal | Planned |
 | (Tasks page) | Propose: add, edit, assign and comment on tasks, and the calls inbox. Plan: plan a jog, set Critical, remove a task (`TASKS.md`) | none (project management) |
-| **Initiate** | Enact (graduate toward Current: opens a build order), start, done, drop a build order, the Build action | Current |
+| **Initiate** (Frog) | Enact (graduate toward Current: opens a build order), start, done, drop a build order, the Build action | Current |
 
 Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
 
@@ -27,17 +29,18 @@ Who has which today (`python3 Tools/Build/froglet_atlas access` prints it):
   already propose and ask before roles.
 - **Plan**: nobody yet. Add someone with `role: plan`.
 - Jake (call notes into tasks, the Tasks page; `TASKS.md`) has Propose.
-- **Not on the roster** and **guests**: `none` (no access). Set `default` or `guest` to a role to open it up.
+- **Not on the roster** and **guests**: View (`default: view`, `guest: view`, Shombith 2026-12-12: "Guest (read only
+  onboarding)"). On the website View reads only Onboarding (Garrett 2026-12-12: "the guests are only going to see
+  onboarding for now"; `guest.WEB_GUEST_VIEWS`, `web/PORT.md`); Propose and up are members and read everything.
 - **The website's guest door** (Shombith, 2026-12-12: "a guest account as well for just read"): anyone with the
-  link may press "Continue as a guest" and read as View, writing nothing. It is a setting of the Worker
-  (`ATLAS_GUEST`, `ATLAS_GUEST_CODE`; [`web/PORT.md`](web/PORT.md)), not of this roster, so Tumult guest accounts
-  and signed-in strangers still get `guest` and `default` above.
+  link may press "Look around as a guest" and read as a Guest, writing nothing. It is a setting of the Worker
+  (`ATLAS_GUEST`, `ATLAS_GUEST_CODE`; [`web/PORT.md`](web/PORT.md)).
 
 Area owners still apply on top of roles: graduation of an item in an area with an owner (`model/items.yaml`
 `areas[].owner`, today ai = Yash and tooling = Shombith) waits for that owner or Garrett, even for an initiator.
 
 Each person's ids: `claude` (the id the claude.ai map writes; the atlas's Profile shows yours), `froglet` (the website
-account id, `u_...`; the website's `/api/me` shows it) and `github`. An id left empty matches nothing. A roster name
+account id, `a_...` since the atlas has its own accounts; the website's `/api/me` shows it) and `github`. An id left empty matches nothing. A roster name
 whose claude id is empty counts as Propose at most, because a display name can be chosen and an id cannot.
 
 ## What enforces it, and where

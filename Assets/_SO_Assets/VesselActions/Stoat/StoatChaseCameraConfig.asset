@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5c3e2aaa0f14b1a80d6691505103c76, type: 3}
   m_Name: StoatChaseCameraConfig
   m_EditorClassIdentifier: 
-  turnDistanceScale: 1.45
-  turnFullDegrees: 180
-  turnDeadZoneDegrees: 20
-  turnCurve: 1.4
+  turnDistanceScale: 1.9
+  turnFullDegrees: 150
+  turnDeadZoneDegrees: 8
+  turnCurve: 1
   turnRateLookSeconds: 0.5
-  straightFieldOfViewAdd: 12
-  straightDistanceScale: 0.92
-  openSeconds: 0.4
+  straightFieldOfViewAdd: 20
+  straightDistanceScale: 0.82
+  openSeconds: 0.3
   settleSeconds: 0.9

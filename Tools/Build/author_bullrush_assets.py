@@ -4,10 +4,10 @@ Authors every serialized asset the Bullrush game mode needs (GameModes.Bullrush 
 Docs/ElementalLoop/GAME_KIT_ROSTER.md row 31 reserved, never "the next free one").
 
 Bullrush is the Rhino's CHARGE game: a joust built on speed. The Rhino's Charge ability is the GORE
-(RhinoGoreBySkimmerEffectSO): ramming a rival is a Strike-class combat hit, admitted only while the Rhino is faster
-than its victim AND above the gore speed (RhinoGoreSpeed: 150 u/s at Charge 0, three times the 50 u/s cruise, down to
-50 u/s at Charge 10). So a gore needs a Ramp Spool wind-up on a straight line, and Charge is how short the wind-up can
-be. Each gore is one point (a JackstrawScoringRuleSO asset); the first DOMAIN to the target wins.
+(RhinoGoreBySkimmerEffectSO): ramming a rival with the HORN is a Strike-class combat hit, admitted only while the Rhino
+is faster than its victim. Since the 2026-12-14 Rhino rework (rw-rhino-ubcxqh, RHINO_REWORK.md) there is no gore speed
+floor (RhinoGoreSpeed retired) and Charge scales the Energize wave instead, so a gore is a matter of out-running a
+rival on the set-and-hold throttle and lining up the horn. Each gore is one point (a JackstrawScoringRuleSO asset); the first DOMAIN to the target wins.
 
 REUSED, NOT FORKED: the match is JackstrawController's (BullrushController subclasses it to post its own hint), the
 arena is Jackstraw's own four heap cells (referenced - the plough throws sticks aside at no cost in speed, so for a
@@ -68,7 +68,6 @@ THRESHER_ID = lib.VESSEL_CLASS_ID["Thresher"]
 RHINO_ID = lib.VESSEL_CLASS_ID["Rhino"]
 
 GORE_EFFECT_CS = "Assets/_Scripts/Controller/ImpactEffects/EffectsSO/Vessel Skimmer Effects/RhinoGoreBySkimmerEffectSO.cs"
-GORE_SPEED = "Assets/_SO_Assets/VesselActions/Rhino/RhinoGoreSpeed.asset"
 GORE_HIT = "Assets/_SO_Assets/Effects/Vessel Skimmer Effects/VesselCombatHitByGore.asset"
 RHINO_PREFAB = "Assets/_Prefabs/Spacevessels/Rhino.prefab"
 
@@ -77,7 +76,7 @@ GORE_TARGET = 5           # kept in sync with EndConditionOverridesSO.DefaultBul
 GORE_POINTS = 1
 STRIKE_CLASS = 5          # CombatHitClass.Strike - what the gore's VesselCombatHitBySkimmerEffect reports
 # Comeback - a FUNCTION OF THE TARGET (bonusLevels = deficit x rate). A quarter of the race behind (1.25 gores) buys
-# 1.25 element levels; on this hull a Charge level lowers the gore speed by 10 u/s.
+# 1.25 element levels; on this hull a Charge level widens the Energize wave by 2.8 u.
 COMEBACK_RATE = 1.0
 CRYSTALS_PER_CLEARING = 3
 
@@ -134,9 +133,9 @@ g.emit_asset("Assets/_SO_Assets/Games/BullrushSettings.asset", G_ASSET["Bullrush
 
 # ── 4. Arcade card ───────────────────────────────────────────────────────────
 # MinPlayers 2 / MinDomains 2 is a RULE: a gore never lands on a team-mate, so a solo lobby has nobody to score on.
-DESCRIPTION = ("Rhinos only - a joust in a heap of floating sticks. Ram a rival from behind while you are faster "
-               "than them to gore them - each gore is one point and knocks their petals loose. A gore needs speed: "
-               "fly straight to wind up the Ramp Spool, and every Charge level lowers the speed a gore needs. The "
+DESCRIPTION = ("Rhinos only - a joust in a heap of floating sticks. Ram a rival with your horn while you are faster "
+               "than them to gore them - each gore is one point and knocks their petals loose. Push the throttle up "
+               "and Rush to catch them, and every stick you plough bursts and shakes petals off anyone near. The "
                "plough throws the sticks aside without slowing you, so the heap is cover, and the clearings are "
                "where you build the run. Crystals float in the clearings. Higher intensities grow the heap and add "
                "red-tipped sticks that sting. First team to the target wins.")
@@ -171,7 +170,7 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Bullrush.asset", G_A
              lib.toast(128, "{0} is a quarter of the way to {2} gores", tint_domain=1, domain_names=0) +
              lib.toast(129, "{0} is halfway - {1}/{2} gores", tint_domain=1, domain_names=0) +
              lib.toast(130, "{0} takes the lead - {1}/{2}", tint_domain=1, domain_names=0) +
-             lib.toast(HINT_TOAST, "Ram a rival from behind, faster than them - fly straight to wind up the Ramp Spool",
+             lib.toast(HINT_TOAST, "Ram a rival with your horn, faster than them - throttle up and Rush to catch them",
                        domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigBullrush"])
@@ -194,7 +193,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Bullrush.asset", G_ASS
              lib.header_for(EXISTING["ModePreviewDefinitionSO"], "ModePreview_Bullrush") + f"""  Mode: {MODE_ID}
   Notes: 'Jackstraw''s heap at each intensity, flown by a Rhino. OPEN-ENDED - it scores on goring
     rival pilots and a solo preview has none; what it teaches is the straight run through the
-    sticks that winds up the Ramp Spool. Vessel pinned to Rhino({RHINO_ID}).'
+    sticks where the throttle winds up speed. Vessel pinned to Rhino({RHINO_ID}).'
   PreviewCell: {{fileID: 11400000, guid: {CELLS[0]}, type: 2}}
   PreviewCellsByIntensity:
 {cell_list(CELLS)}  StructurePrefab: {{fileID: 0}}
@@ -243,18 +242,15 @@ if 0.25 * GORE_TARGET * COMEBACK_RATE < 1.0:
                   f"deficit buys {0.25 * GORE_TARGET * COMEBACK_RATE:.2f} element levels (< 1)")
 
 # The load-bearing assumptions: the gore is still a Charge-gated contact on rival hulls that reports a Strike, the
-# Rhino still carries it, and the gore speed still asks for a wind-up at rest.
+# Rhino still carries it (no speed floor since the 2026-12-14 rework: the gore counts at the horn).
 gore = g.read(GORE_EFFECT_CS)
 for needle in ("IContactAdmission", "public bool AdmitsContact(IVesselStatus attacker, IVesselStatus victim)",
-               "JoustSpeedConfigSO goreSpeed", "CombatHitClass.Strike"):
+               "RhinoHorn.Gores", "CombatHitClass.Strike"):
     if needle not in gore:
         errors.append(f"RhinoGoreBySkimmerEffectSO no longer has '{needle}' - Bullrush pays a gore as a Strike-class "
-                      f"combat hit gated on speed; re-check how the Rhino hits a hull")
+                      f"combat hit at the horn; re-check how the Rhino hits a hull")
 if not g.read("Assets/_Scripts/Data/Enums/CombatHitClass.cs").count(f"Strike = {STRIKE_CLASS},"):
     errors.append(f"CombatHitClass.Strike is no longer {STRIKE_CLASS}")
-gs = g.read(GORE_SPEED)
-if "    Min: 150\n    Max: 50\n    element: 1\n" not in gs:
-    errors.append("RhinoGoreSpeed no longer reads 150 -> 50 u/s on Charge - the card copy and BULLRUSH.md quote it")
 hit = g.read(GORE_HIT)
 for needle, why in ((f"  hitClass: {STRIKE_CLASS}\n", "a gore must report a Strike, the class the rule pays"),
                     ("  onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152", "the scoring channel"),
