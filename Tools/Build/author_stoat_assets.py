@@ -1710,7 +1710,7 @@ def check(files: "dict[str, str]") -> "list[str]":
     # Mass: the hole eats, the stone stays, and Mass 5 super-shields it (Docs/Stoat/MASS_PLAN.md, MASS_L5_PLAN.md).
     sling_cfg = files.get(os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT), "")
     for row in ("prismsPerFeedLevel: 0", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
-                "stoneScaleAtZero: 0.6", "stoneScalePerPetal: 0.04", "stoneScaleMin: 0.5", "stoneScaleMax: 1.2", "superStoneScale: 0.45",
+                "stoneScaleAtZero: 1", "stoneScalePerPetal: 0.1", "stoneScaleMin: 0.5", "stoneScaleMax: 2.5", "superStoneScale: 0.45",
                 "stoneLifetime: 0",
                 "massUpgradeSuperStone: 1"):
         if sling_cfg and f"  {row}\n" not in sling_cfg:
@@ -1830,7 +1830,7 @@ def self_test() -> int:
     sling_rel = os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT)
     fires("Mass 5 super stone switched off", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace(
         "  massUpgradeSuperStone: 1\n", "  massUpgradeSuperStone: 0\n", 1)))
-    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.04\n", "", 1)))
+    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.1\n", "", 1)))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
     fires("latch executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))

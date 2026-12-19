@@ -78,8 +78,8 @@ MonoBehaviour:
       (StoatSlingConfigSO.holePull). It never pulls a vessel and never changes your swing. Mass
       comes from Mass crystals: what a hole swallows does not level it (the feed ships off,
       StoatSlingConfigSO.prismsPerFeedLevel 0, 2026-12-19). When a hole that swallowed 3 prisms or
-      more dies it leaves a STONE: one small shielded prism of your colour where the hole was, a
-      little bigger the more Mass you have - x0.6 its base slab at Mass 0 -> x1 at Mass 10, x1.2 at
+      more dies it leaves a STONE: one shielded prism of your colour where the hole was, bigger
+      the more Mass you have - x1 its base slab at Mass 0 -> x2 at Mass 10, x2.5 at
       the most (StoatSlingConfigSO.stoneScaleAtZero, stoneScalePerPetal). Docs/Stoat/MASS_PLAN.md.'
     Input: 0
     UnlockLevel: 5

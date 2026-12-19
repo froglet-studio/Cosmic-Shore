@@ -25,9 +25,9 @@ super-shielded stone is at least `(1.5 + 0.305 × 5) × 0.4 = 1.21×` a trail pr
 since 2026-12-12, the last section; 3.03× and 4.55× before it, and 4× and 6.5×
 before 2026-12-10, when Yash cut the largest stone to 70%: `MASS_PLAN.md`, last section).
 
-**2026-12-19 rebalance (`MASS_PLAN.md`, last section):** the stone rule is now `0.6 + 0.04 × petals`, between 0.5 and
-1.2, and `superStoneScale` is 0.45, so a super-shielded stone is `0.36×` the base slab at Mass 5, `0.45×` at Mass 10
-and `0.54×` at the most (about one trail prism of volume). The feed is off: Mass 5 is reached by Mass crystals.
+**2026-12-19 rebalance (`MASS_PLAN.md`, last section):** the stone rule is now `1.0 + 0.1 × petals`, between 0.5 and
+2.5, and `superStoneScale` is 0.45, so a super-shielded stone is `0.675×` the base slab at Mass 5, `0.9×` at Mass 10
+and `1.125×` at the most (about two to ten trail prisms of volume). The feed is off: Mass 5 is reached by Mass crystals.
 
 ---
 

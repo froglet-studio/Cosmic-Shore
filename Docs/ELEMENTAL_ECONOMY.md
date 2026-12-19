@@ -136,7 +136,7 @@ Measured, so nobody re-derives it:
   queued for Garrett.
   **2026-12-19 (Yash and Caleb's Brood Rush playtests, `Docs/Stoat/MASS_PLAN.md` last section): the feed ships OFF**
   (`prismsPerFeedLevel` 0). A hole dropped in a dense patch levelled Mass up for free; the Stoat's Mass now comes from
-  Mass crystals, as on every other hull. The stones were cut to about 1/100 of their volume the same day.
+  Mass crystals, as on every other hull. The stones were cut to about 1/11 of their volume the same day.
 - **An OMNI crystal grants no levels at all.** It runs the vessel's `vesselCrystalEffects`, and on
   the Sparrow that is `SparrowVesselWardByCrystalEffect` (8 s, warding **every** source) plus
   haptics. Its skimmer container is empty. So in a mode whose only pickups are omni crystals, the
