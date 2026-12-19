@@ -139,6 +139,29 @@ namespace CosmicShore.Gameplay
             _toOffset.Add(Vector3.zero);
         }
 
+        /// <summary>
+        /// The volume its live prisms hold once every one has grown to its size (each prism's target size against what
+        /// it hangs from), measured against <paramref name="root"/>'s own scale: what this body weighs when
+        /// <paramref name="root"/> is scaled by <paramref name="rootScale"/> instead. Pass the root's current scale to
+        /// read what it weighs now; pass null and 1 for its world volume as it stands.
+        /// </summary>
+        public float VolumeAt(Transform root, float rootScale)
+        {
+            float rootNow = root ? Mathf.Abs(root.lossyScale.x * root.lossyScale.y * root.lossyScale.z) : 1f;
+            if (rootNow < 1e-9f) return 0f;
+            float v = 0f;
+            for (int i = 0; i < _prisms.Count; i++)
+            {
+                var hp = _prisms[i];
+                if (!hp || hp.destroyed) continue;
+                var s = hp.TargetScale;
+                var parent = hp.transform.parent;
+                var l = parent ? parent.lossyScale : Vector3.one;
+                v += Mathf.Abs(s.x * s.y * s.z * l.x * l.y * l.z);
+            }
+            return v / rootNow * rootScale * rootScale * rootScale;
+        }
+
         /// <summary>A prism has left the body (destroyed, or freed): it rides no seat from now on.</summary>
         public void Remove(HealthPrism hp)
         {

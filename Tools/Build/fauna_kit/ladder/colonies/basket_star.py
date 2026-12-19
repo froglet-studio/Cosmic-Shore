@@ -9,9 +9,8 @@ spring, then rolls it in to the mouth. A child draws: a star whose arms split in
 THE HYPERSEA'S: one member a crystal, 100 at its top: the disc is five radial shields (one a fifth); each arm is
 one thick reach (the column), a fork into two reaches, each forking again into a branch of two reaches that flares
 on outward, each of those forking into two TIP members that are themselves the last fork: two tendrils coiling
-inward. Every reach also carries a pair of fine coiled branchlets near its end, so the tree curls at EVERY scale and
-every count: 80 coils at the tips and 110 branchlets along the reaches at 100. The fractal is the noun, pushed one
-fork deeper than the members alone would give. It travels +z (into the current) with the fan open forward: every
+inward: 80 big watch-spring coils at 100, the signature, and the only curls (the forks stay clean so the Y-after-Y
+reads). The disc is a broad heart of five shields. It travels +z (into the current) with the fan open forward: every
 level lifts a little more toward +z, so from the side it is a bowl and from ahead a five-fold tree of curls.
 
 WHAT WITHERS (ORDER): the finest first, as a real one regrows its broken branchlets: the 40 tips round the five arms
@@ -30,19 +29,19 @@ K = CO.KAIJU
 ARMS = 5
 ARM_AT = [90.0 + 72.0 * k for k in range(ARMS)]
 DISC_R = 20.0                          # where a shield's crystal sits from the centre, at scale 1
-DISC_S = 1.0
+DISC_S = 2.2
 FORKS = ("a", "b")
 # The tree of one arm, level by level from the disc: (scales of the reaches between this fork and the next, degrees
 # the two branches turn apart from their parent's way at the fork that starts them, degrees toward +z). Level 0 is
 # the column (no fork before it); the last level is the tip member, itself the final fork into two coils.
 LEVELS = [
-    ([1.6], 0.0, [4.0]),               # the column: one thick reach (a real arm forks close to the disc)
-    ([1.35], 26.0, [12.0]),             # first fork
-    ([1.0, 0.9], 22.0, [20.0, 30.0]),   # second fork: two reaches each
-    ([1.5], 46.0, [52.0]),             # the tips: the third fork, each a pair of coils (exaggerated: bigger than the twig they end)
+    ([1.9], 0.0, [10.0]),               # the column: one thick reach (a real arm forks close to the disc)
+    ([1.5], 26.0, [28.0]),             # first fork
+    ([1.0, 0.9], 26.0, [38.0, 50.0]),   # second fork: two reaches each
+    ([1.9], 46.0, [62.0]),             # the tips: the third fork, each a pair of coils (exaggerated: bigger than the twig they end)
 ]
 BEND = 10.0                           # degrees a branch's second reach turns, on the way its fork turned it
-CROTCH = 6.0                           # a fork's two branches start this far either side of the parent's end (scale 1)
+CROTCH = 9.0                           # a fork's two branches start this far either side of the parent's end (scale 1)
 
 
 def _paths(level):

@@ -131,9 +131,19 @@
     fill: One hunter and prey pair per element in each Mass-Space cell, taken from the pairs that survive Garrett's pick
       on the lab page. The prey carries the heart and the hunter is after it too, so the step "Wither or kill it" becomes
       a race against the hunter.
+  - 'on': x
+    q: 'Since 2026-12-13 (PR #2908, SHAPESHIFTERS.md section 13) the largest fauna carry the largest hearts: a Giant colony a
+      sealed omni crystal, a Kaiju a little cell round one, both freed only when the colony dies, and a merge drops the
+      spare heart as an active lime crystal. This loop still says a heart is worth one petal, and a Kaiju spirals out of
+      the cell with every crystal it holds, so the biggest heart in the game can leave unhunted. What does an omni heart
+      pay whoever takes it, and does a pilot see the Kaiju leaving in time to hunt it?'
+    fill: An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's
+      departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before
+      it leaves is the cell's shared hunt.
   src:
   - Docs/ECOSYSTEM.md
   - Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs
+  - Docs/Studios/SHAPESHIFTERS.md section 13
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
 - id: sys.cellphase
   in: x
@@ -174,10 +184,19 @@
       wired to nothing in the game or the lab.
     fill: Let the phase set the chase. In Calm the prey graze, in Restless the hunters arrive, and in Frenzy they hunt,
       so the cell's mood shows in the world as a chase a pilot can fly into, not as a number on the screen.
+  - 'on': x
+    q: 'Since 2026-12-13 two flocks answer a pilot: the Hourglass Swarm parts into two lobes round a vessel''s path and the
+      Flashburst ball bursts from a vessel and snaps back (PR #2913, Docs/MURMURATION_FAUNA.md, reactsToVessels). They
+      are the first fauna whose shape changes because a pilot is near, yet they live only in the Murmurations cell and
+      their reaction is the same in Calm and Frenzy, so the shift this loop promises is still not one a pilot sees.'
+    fill: Seat the two reacting flocks in Mass-Space cells and let the phase set how hard they react (agility and burst
+      reach rising from Calm to Frenzy), so a pilot reads the cell's mood from how the flocks scatter before any hunter
+      arrives.
   src:
   - Assets/_Scripts/Data/Enums/CellPhase.cs
   - Assets/_Scripts/Controller/Environment/Cell.cs
   - Docs/Studios/FAUNA_LAB.md round 14
+  - Docs/MURMURATION_FAUNA.md
 - id: sys.trail
   in: x
   parent: round.ms

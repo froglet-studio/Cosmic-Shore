@@ -457,6 +457,7 @@ namespace CosmicShore.Tests
                 Epoch = 7, Colony = 9, Tilt = 0.3f, Heading = 1.1f, Theta = 5f, Radius = 1500f, Clock = 33f,
                 Time = 99f, MovedAt = 97f, DeathStyle = (byte)LifeformDeathStyle.Jousted, Members = members,
                 Flags = (byte)(KaijuTopologyState.FlagInside | KaijuTopologyState.FlagPath), WantRadius = 640f, Left = new byte[] { 100, 127 },
+                GrowShown = 0.3f, GrowTo = 0.6f, GrowFrom = 0.14f,
             };
             var bytes = new byte[sent.SizeOf];
             Assert.IsTrue(sent.TryWrite(bytes, out int n));
@@ -475,6 +476,12 @@ namespace CosmicShore.Tests
             CollectionAssert.AreEqual(sent.Members, got.Members);
             CollectionAssert.AreEqual(sent.Left, got.Left, "the members that left alive");
             Assert.AreEqual(sent.WantRadius, got.WantRadius);
+            Assert.AreEqual(sent.GrowShown, got.GrowShown, "a merged colony's size now");
+            Assert.AreEqual(sent.GrowTo, got.GrowTo, "the size its mass has paid for");
+            Assert.AreEqual(sent.GrowFrom, got.GrowFrom, "the size it was born at");
+            Assert.IsFalse(got.Grown, "a colony still growing reads as growing");
+            Assert.IsTrue(new KaijuTopologyState().Grown, "a payload that never set its growth is a colony its own size");
+            Assert.IsTrue(new KaijuTopologyState { GrowShown = 1f, GrowTo = 1f, GrowFrom = 0.2f }.Grown, "a grown colony");
             Assert.IsTrue(got.Inside && got.SwimsPath && !got.Departing, "the flags");
             Assert.IsFalse(WormTopologyState.TryRead(bytes, out _), "a kaiju payload is never read as a worm's");
             Assert.IsFalse(KaijuTopologyState.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, bytes.Length - 1), out _), "a payload cut short of its leavers is refused");

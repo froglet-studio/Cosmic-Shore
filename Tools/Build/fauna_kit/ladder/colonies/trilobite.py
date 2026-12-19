@@ -34,15 +34,16 @@ S = 2.0 * K                          # the trunk's scale: the head shield is 400
 SEGS = 16
 RING = [S * (1.0 - 0.022 * i) for i in range(SEGS)]          # rings narrow toward the tail (by place)
 PLEURA_OVER = 1.15                   # a pleura's scale over its ring's: its blade a touch wider than the ring is long (they overlap)
-LIMB_OVER = 1.5                      # a limb's scale over its ring's: it reaches past the pleural tip (the fringe, exaggerated)
+LIMB_OVER = 0.85                     # a limb's scale over its ring's: it reaches past the pleural tip (the fringe, exaggerated)
 SWEEP = [math.radians(6.0 + 30.0 * (i / (SEGS - 1)) ** 1.3) for i in range(SEGS)]   # each pleura's sweep back, by place (chosen)
 LIMB_SWEEP = [0.5 * a for a in SWEEP]
-DROOP = math.radians(8.0)            # the pleurae slope down from the axial furrow: the shield is an arch across (chosen)
-LIMB_DROP = math.radians(18.0)       # the limbs hang this far out of the shield's plane
+DROOP = math.radians(14.0)            # the pleurae slope down from the axial furrow: the shield is an arch across (chosen)
+LIMB_DROP = math.radians(24.0)       # the limbs hang this far out of the shield's plane
 LIMB_Y = -14.0                       # ... from a seat this far below the plane (at the ring's scale)
 SPINE = 7
 SPINE_S = [S * 1.12 * 0.93 ** i for i in range(SPINE)]
 SPINE_OUT = [0.20, 0.13, 0.08, 0.04, 0.01, -0.02, -0.04]     # each reach's way outward (x share): out, then in parallel, then in a touch
+SPINE_DOWN = [0.10, 0.10, 0.08, 0.06, 0.04, 0.02, 0.0]   # ... and its way down: the spines arch down off the shield's plane, so from ahead the shield reads as a vault, not a line
 ANT = 2
 ANT_S = [S * 0.62, S * 0.5]
 PYG = 0.9 * 2.0 * S          # drawn at half size (parts/trilobite_pygidium.py G)
@@ -123,7 +124,7 @@ def _spine(sign, ceph, have):
         return []
     lr = "lr"[sign < 0]
     start = (sign * 98.0 * ceph["s"], 0.0, ceph["p"][2] - 38.0 * ceph["s"])           # the genal angle (parts/trilobite_cephalon.py)
-    back = lambda j: (sign * SPINE_OUT[j], 0.0, -1.0)
+    back = lambda j: (sign * SPINE_OUT[j], -SPINE_DOWN[j], -1.0)
     items = [(f"s{lr}{j}", "trilobite_spine", "tail", round(SPINE_S[j - 1], 4)) for j in range(1, n + 1)]
     return CO.chain(items, start=start, back=back, side=(1.0, 0.0, 0.0), name=f"genal{lr}", first_at_start=False)
 
@@ -134,7 +135,7 @@ def _antenna(sign, ceph, have):
     if not n:
         return []
     start = (sign * 20.0 * ceph["s"], 0.0, ceph["p"][2] + 31.0 * ceph["s"])           # under the brow
-    way = [(sign * 0.45, 0.0, 1.0), (sign * 0.8, 0.0, 1.0)]                          # forward, curving out
+    way = [(sign * 0.22, 0.0, 1.0), (sign * 0.42, 0.0, 1.0)]                          # forward, curving out
     items = [(f"a{lr}{j}", "trilobite_spine", "limb", round(ANT_S[j - 1], 4)) for j in range(1, n + 1)]
     return CO.chain(items, start=start, back=lambda j: way[j], side=(0.0, 0.0, 1.0), name=f"antenna{lr}", first_at_start=False)
 

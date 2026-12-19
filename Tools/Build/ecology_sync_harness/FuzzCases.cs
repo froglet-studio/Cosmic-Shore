@@ -152,10 +152,10 @@ namespace EcologySyncHarness
                     var kaiju = new KaijuTopologyState { Epoch = (ushort)rng.Next(65536), Colony = (ushort)rng.Next(65536), Tilt = 1f, Heading = 2f, Theta = 3f, Radius = 4f, Clock = 5f, Time = 6f, MovedAt = 7f, DeathStyle = (byte)rng.Next(256), Members = members };
                     var left = new byte[rng.Next(0, KaijuTopologyState.MostMembers - members.Length + 1)];
                     rng.NextBytes(left);
-                    kaiju.Left = left; kaiju.Flags = (byte)rng.Next(256); kaiju.WantRadius = 8f;
+                    kaiju.Left = left; kaiju.Flags = (byte)rng.Next(256); kaiju.WantRadius = 8f; kaiju.GrowShown = (float)rng.NextDouble(); kaiju.GrowTo = 0.7f; kaiju.GrowFrom = 0.1f;
                     var kb = new byte[kaiju.SizeOf];
                     Check(kaiju.TryWrite(kb, out int kn) && kn == kb.Length && kn <= FaunaExtraState.MaxPayload, "kaiju written inside one channel");
-                    Check(KaijuTopologyState.TryRead(kb, out var gotKaiju) && ((ReadOnlySpan<byte>)gotKaiju.Members).SequenceEqual(members) && ((ReadOnlySpan<byte>)gotKaiju.Left).SequenceEqual(left) && gotKaiju.Flags == kaiju.Flags && gotKaiju.WantRadius == kaiju.WantRadius && gotKaiju.Epoch == kaiju.Epoch, "kaiju");
+                    Check(KaijuTopologyState.TryRead(kb, out var gotKaiju) && ((ReadOnlySpan<byte>)gotKaiju.Members).SequenceEqual(members) && ((ReadOnlySpan<byte>)gotKaiju.Left).SequenceEqual(left) && gotKaiju.Flags == kaiju.Flags && gotKaiju.WantRadius == kaiju.WantRadius && gotKaiju.GrowShown == kaiju.GrowShown && gotKaiju.GrowTo == kaiju.GrowTo && gotKaiju.GrowFrom == kaiju.GrowFrom && gotKaiju.Epoch == kaiju.Epoch, "kaiju");
                     int cut = rng.Next(0, kb.Length);
                     Check(!KaijuTopologyState.TryRead(kb.AsSpan(0, cut), out _), $"a kaiju payload cut to {cut} of {kb.Length} bytes was read");
 

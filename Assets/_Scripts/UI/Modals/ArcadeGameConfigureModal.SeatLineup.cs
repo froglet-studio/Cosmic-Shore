@@ -147,6 +147,18 @@ namespace CosmicShore.UI
         static readonly Domains[] TeamOrder = { Domains.Jade, Domains.Ruby, Domains.Gold };
 
         /// <summary>
+        /// Whether the open card seats pilots on <paramref name="domain"/>: one of its first
+        /// <see cref="TeamsOnCard"/> teams. The match's spawn re-seats a human it finds anywhere else
+        /// (<c>ServerPlayerVesselInitializerWithAI.SeatHumansForMatch</c>: a pick widens the match only up to the
+        /// mode's own limit) and the scoring counts only those teams, so the panel offers no other.
+        /// </summary>
+        bool CardSeatsTeam(Domains domain)
+        {
+            int team = System.Array.IndexOf(TeamOrder, domain);
+            return team >= 0 && team < TeamsOnCard;
+        }
+
+        /// <summary>
         /// Host only. Move a placed AI to <paramref name="domain"/> - the placement list is the roster, so the
         /// seat simply changes team where it stands; nothing else re-balances. A moved seat is placed by hand from
         /// then on (<see cref="ArcadeGameConfigSO.AIPlacedByHand"/>).
@@ -155,6 +167,7 @@ namespace CosmicShore.UI
         {
             if (IsClientMode || config == null || _selectedGame == null || _weeklyChallengeLocked) return;
             if (ordinal < 0 || ordinal >= config.AIDomains.Count) return;
+            if (!CardSeatsTeam(domain)) return;
 
             config.SyncAIVesselSlots();
             config.AIDomains[ordinal] = domain;

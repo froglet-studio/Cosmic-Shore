@@ -1279,7 +1279,7 @@ namespace CosmicShore.Gameplay
             }
             else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
-                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
                 desiredRotation = heading;
 
             transform.position += swim * Time.deltaTime;
@@ -1317,6 +1317,11 @@ namespace CosmicShore.Gameplay
         float FlockStomachShare => starvationSeconds > 0f
             ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
             : 1f;
+
+        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
+        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
+        /// surface).</summary>
+        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,

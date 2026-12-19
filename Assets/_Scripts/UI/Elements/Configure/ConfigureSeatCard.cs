@@ -108,6 +108,16 @@ namespace CosmicShore.UI
             }
         }
 
+        /// <summary>The team tile's button for <paramref name="domain"/> while that tile is offered, else null. For a
+        /// scripted press through the same onClick a pointer reaches (the arcade fidelity run).</summary>
+        public Button DomainButton(Domains domain)
+        {
+            foreach (var tile in tiles)
+                if (tile.Domain == domain && tile.Button && (!tile.Group || tile.Group.alpha > 0f))
+                    return tile.Button;
+            return null;
+        }
+
         public void Show(State state)
         {
             var palette = CosmicShore.Gameplay.ThemeManager.LiveOr(colorSet);
