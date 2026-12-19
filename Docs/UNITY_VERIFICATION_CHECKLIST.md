@@ -31992,13 +31992,13 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 
 ## Stoat Mass rebalance: smaller stones, no feed (2026-12-19, claude/stoat-mass-rebalance)
 
-`Docs/Stoat/MASS_PLAN.md`, last section. Not run in Unity: `unity_refcompile` and `gates.sh` cannot run on this Windows machine. Run instead: Unity's Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor outside the editor (0 errors); a dotnet reflection runner on `StoatSlingTests` (61 passed, the 17 that need engine calls not run); `author_stoat_assets.py --check` OK; Brood Rush before and after in the headless judge (`brood_judge.py`, 12 matches a set; the shipped sets on the game as it was before `bleeding-edge` was merged in, because the Amoebius player does not build on current `bleeding-edge`). In the editor, flying the Stoat:
+`Docs/Stoat/MASS_PLAN.md`, last section. Not run in Unity: `unity_refcompile` and `gates.sh` cannot run on this Windows machine. Run instead: Unity's Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor outside the editor (0 errors); a dotnet reflection runner on `StoatSlingTests` (61 passed, the 17 that need engine calls not run); `author_stoat_assets.py --check` OK; Brood Rush before and after in the headless judge (`brood_judge.py`, 12 matches a set; the shipped numbers twice, the second time on the branch as pushed). In the editor, flying the Stoat:
 - [ ] EditMode: `StoatSlingTests` green (all 78).
 - [ ] Brood Rush, Mass 0: place a hole (right stick, RT) in a dense rival patch. It swallows prisms, the Mass flower does NOT gain a petal, and the Mass card's gauge stays empty.
 - [ ] Collect a Mass crystal: the Mass flower gains as on any other hull, and the next hole pulls harder.
 - [ ] The stone a fed hole leaves is smaller than before (the 20 x 0.75 x 5.5 slab at Mass 0, 40 x 1.5 x 11 at Mass 10; it was 30 x 1.1 x 8.3 and 91 x 3.4 x 25), still shielded. Judge whether it is still too big, or now too small.
 - [ ] At Mass 5 or more the stone is super-shielded and under half that size (about 13 to 22 units wide). Judge whether it still reads as a stone. The omni crystal's super prism follows the same numbers.
-- [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge puts its AI near the field's level at Mass 10 (index 1.11 and 1.37 in two runs, third of 8) and low at Mass 0 (0.29); say whether a player's Stoat is still too strong or now too weak, and the stone numbers move from there.
+- [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge puts its AI near the field's level at Mass 10 (index 1.11, 1.37 and 1.22 in three runs, third of 8) and low at Mass 0 (0.24 to 0.29); say whether a player's Stoat is still too strong or now too weak, and the stone numbers move from there.
 
 ## 🔴 Stoat neck bite aims along the black hole reticle (2026-12-19, claude/stoat-latch-reticle-aim, NOT RUN IN EDITOR)
 

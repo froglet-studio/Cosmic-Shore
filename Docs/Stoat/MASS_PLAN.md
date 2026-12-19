@@ -253,7 +253,8 @@ The Mass card's gauge (`FeedProgress01`) reads empty while it is off. No AI code
 
 ### Measured: Brood Rush, the headless judge
 
-`Tools/Compute/evaluators/brood_judge.py`, the real game's C# headless (Amoebius player built from da78f933b9), 3v3,
+`Tools/Compute/evaluators/brood_judge.py`, the real game's C# headless (the Amoebius player; before, 1/100 and middle
+sets built from da78f933b9), 3v3,
 Legendary AI, intensity 2, hulls Stoat + the card's seven, 6 rounds = 12 matches a set, the same deal and seeds in every
 set. Index = the hull's VC + VD over the match's mean; 1.00 is the field, the bar is 0.90 to 1.10. The Stoat sat in 8
 matches of each set. The 1/100 and middle sets passed their numbers as in-memory overrides; the shipped sets read
@@ -265,10 +266,12 @@ matches of each set. The 1/100 and middle sets passed their numbers as in-memory
 | 1/100, card start | 248 | 0.07 | 8 | 5,823 |
 | Middle (overrides), card start | 999 | 0.28 | 6 | 4,921 |
 | **Shipped, card start** | 1,044 | **0.29** | 6 | 5,075 |
+| **Shipped, branch as pushed, card start** | 845 | **0.24** | 6 | 5,037 |
 | Before, Stoat starts at Mass 10 | 46,886 | 3.88 | 1 | 4,904 |
 | 1/100, Stoat starts at Mass 10 | 711 | 0.19 | 6 | 5,178 |
 | Middle (overrides), Mass 10 | 5,408 | 1.11 | 3 | 5,278 |
 | **Shipped, Stoat starts at Mass 10** | 6,176 | **1.37** | 3 | 4,705 |
+| **Shipped, branch as pushed, Mass 10** | 6,221 | **1.22** | 3 | 4,838 |
 
 Before, a Stoat at Mass 10 made 9.6x the field's mean and twice the next hull (Swordfish 1.78); one seat made 80,638.
 At the card's start the AI's Stoat was mid-field because the AI takes few crystals; the feed was lifting it during the
@@ -277,16 +280,15 @@ the AI taking few crystals) it is a weak builder, as the Dolphin, Manta and Rhin
 measure is rough at the low end. The Stoat's win share did not move across the sets (3 or 4 of 8): a Brood Rush win is
 the team's broods, not one pilot's volume.
 
-**The same numbers measured twice do not give the same index.** The middle and shipped sets hold the same six numbers
-and the same seeds, yet a Mass 10 Stoat read 1.11 (se 0.10) and then 1.37 (se 0.16): the judge is not repeatable run to
-run, and 8 seats is a small sample. Read together, a Mass 10 Stoat is at about 1.1 to 1.4 of the field, third of 8
-behind the Swordfish (2.9 to 3.0) and the Serpent (1.7) in both runs, where before it was first at 3.88. That is at or
-a little above the 0.90 to 1.10 bar, so the stone numbers may need one more small step down once it is hand played.
+**The same numbers do not give the same index twice.** The middle set and the two shipped sets hold the same six
+numbers and the same seeds, yet a Mass 10 Stoat read 1.11 (se 0.10), 1.37 (se 0.16) and 1.22 (se 0.19): the judge is
+not repeatable run to run, and 8 seats is a small sample. Read together, a Mass 10 Stoat is at about 1.1 to 1.4 of the
+field, third of 8 behind the Swordfish (2.9 to 3.0) and the Serpent (1.7 to 1.8) in all three runs, where before it
+was first at 3.88. That is at or a little above the 0.90 to 1.10 bar, so the stone numbers may need one more small
+step down once it is hand played.
 
-The shipped sets ran on the game as it was before `bleeding-edge` was merged into the branch (engine 01fd347484, with
-the shipped `StoatSlingConfig.asset`): after the merge the Amoebius player no longer builds (29 compile errors in the
-fauna stream code, `FaunaStreamWire.cs`, `FaunaPopulationSync.cs`, `VirtualBodyWire.cs`, against the port's Netcode
-stand-ins), so the judge cannot run on current `bleeding-edge` until that is fixed.
+The first shipped set ran on the branch before `bleeding-edge` was merged in (engine 01fd347484); the second on the
+branch as pushed, with `bleeding-edge` (the latch reticle aim) merged in (engine 56d1c50b98).
 
 Not measured: a human Stoat (a player places holes in denser spots than the AI), Fulmen, and any other hull's Mass
 game.
