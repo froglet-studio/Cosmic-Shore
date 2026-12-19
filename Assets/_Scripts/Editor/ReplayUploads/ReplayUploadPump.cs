@@ -42,19 +42,39 @@ namespace CosmicShore.Editor
         public static void ApplyRecordOverride() =>
             ReplayConfigSO.ForceRecordForUploader = ReplayUploaderSettings.instance.RecordInEditor;
 
+        const string PlayStartedKey = "ReplayUploader.Pump.PlayStartedUtcTicks";
+
         static void OnPlayModeChanged(PlayModeStateChange change)
         {
-            if (change == PlayModeStateChange.ExitingEditMode) ApplyRecordOverride();
+            if (change == PlayModeStateChange.ExitingEditMode)
+            {
+                ApplyRecordOverride();
+                SessionState.SetString(PlayStartedKey, DateTime.UtcNow.Ticks.ToString());
+            }
             if (change != PlayModeStateChange.EnteredEditMode || ReplayVideoRenderer.IsBusy) return;
+            // The Play that just ended was a render's own (finished or stopped by a person): never start another
+            // render from it. A stopped session used to come straight back here, one Play session per replay.
+            if (ReplayVideoRenderer.ConsumeRenderPlayEnded()) return;
 
             var settings = ReplayUploaderSettings.instance;
             if (!settings.UploadAllAfterEachPlay) return;
-            int added = ReplayUploadQueue.Instance.AddNewReplays(waitForVideo: settings.RenderVideoAfterPlay);
+            // Play mode is taken for a render only on a machine that can upload the video, and only for the replays
+            // of the play test that just ended. Older replays are queued without a video (Render videos makes them).
+            bool render = AutoRenderAfterPlay(settings.RenderVideoAfterPlay, settings.IsConfigured);
+            long.TryParse(SessionState.GetString(PlayStartedKey, string.Empty), out long startedTicks);
+            int added = ReplayUploadQueue.Instance.AddNewReplays(waitForVideo: render,
+                waitOnlySinceUtc: startedTicks > 0 ? new DateTime(startedTicks, DateTimeKind.Utc) : DateTime.UtcNow);
             if (added > 0) Report($"{added} new replay{(added == 1 ? "" : "s")} queued");
             // Rendering enters Play mode again; give the editor a moment to settle first.
-            if (settings.RenderVideoAfterPlay && ReplayUploadQueue.Instance.WaitingForVideo().Count > 0)
+            if (render && ReplayUploadQueue.Instance.WaitingForVideo().Count > 0)
                 EditorApplication.delayCall += ReplayVideoRenderer.StartIfWaiting;
         }
+
+        /// <summary>Whether the end of a play test may take Play mode to render videos by itself: the setting is on and
+        /// this machine has a server and a key. An editor that was never set up cannot upload a video, so it never
+        /// loses Play mode to one. Pure, so the tests drive it.</summary>
+        public static bool AutoRenderAfterPlay(bool renderVideoAfterPlay, bool configured) =>
+            renderVideoAfterPlay && configured;
 
         /// <summary>The Upload all button: picks up every local replay, renders what needs a video, and sends the rest now.</summary>
         public static void UploadAll()
