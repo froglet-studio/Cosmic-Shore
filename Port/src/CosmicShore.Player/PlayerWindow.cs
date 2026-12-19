@@ -291,6 +291,8 @@ namespace CosmicShore.Player
                 return;
             }
             long r0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            RenderCpuSplit.Enabled = SessionReport.Enabled;
+            RenderCpuSplit.Begin(RenderCpuSplit.Textures);
             if (_gpu?.BeginFrame() is { } gpuMs) SessionReport.GpuTime(_gpu.Passes, gpuMs);
             _gpu?.Begin(0);
             _frame.Ensure(w, h);
@@ -299,14 +301,17 @@ namespace CosmicShore.Player
             foreach (var cam in Camera.allCameras)
                 if (cam.targetTexture != null) RenderToTexture(cam, force: false);
             _gpu?.Begin(1);
+            RenderCpuSplit.Begin(RenderCpuSplit.Setup);
             Render3D(w, h);
             _gpu?.Begin(5);
+            RenderCpuSplit.Begin(RenderCpuSplit.Ui);
             _frame.Bind();
             _gl.ClearStencil(0);
             _gl.Clear(ClearBufferMask.DepthBufferBit | ClearBufferMask.StencilBufferBit);
 
             _ui.Render(w, h);
             _gpu?.Begin(6);
+            RenderCpuSplit.Begin(RenderCpuSplit.Present);
             if (vs != null)
             {
                 EnsureVirtual(w, h);
@@ -317,6 +322,7 @@ namespace CosmicShore.Player
             }
             else _present.Draw(_frame.Color, w, h);
             _gpu?.EndFrame();
+            RenderCpuSplit.EndFrame(count: SessionReport.Frame() > 30);
             // CPU time spent issuing the frame's GL work (the GPU's own time needs timer queries). FrameTimingManager
             // takes it with the GPU's last answer: the frame timing F3 and the game's DiagnosticsHUD read.
             double renderMs = System.Diagnostics.Stopwatch.GetElapsedTime(r0).TotalMilliseconds;
@@ -358,15 +364,20 @@ namespace CosmicShore.Player
                 post = PostSettings.For(cam, _volumes);
                 post.KeepAlpha = false;   // the window's own frame is opaque; only a camera's RenderTexture keeps its alpha
                 _gpu?.Begin(2);
+                RenderCpuSplit.Begin(RenderCpuSplit.Sky);
                 _environment.Update(_skybox);
                 RenderGraphPasses.BeginCamera(cam);
                 BeginCamera(cam);
                 _skybox.Draw(cam);
                 _gpu?.Begin(3);
                 _sceneRenderer.GpuPass = _gpu == null ? null : _gpuSceneSplit ??= p => _gpu.Begin(7 + p);
+                _sceneRenderer.SplitCpu = true;
                 _sceneRenderer.Render(cam, sw, sh);
+                _sceneRenderer.SplitCpu = false;
                 _sceneRenderer.GpuPass = null;
+                RenderCpuSplit.Begin(RenderCpuSplit.WorldText);
                 DrawWorldText(cam);
+                RenderCpuSplit.Begin(RenderCpuSplit.Injected);
                 _injected ??= new RenderGraphPasses(_gl, _textures);
                 _injected.Run(cam, _scene3d);
                 EndCamera(cam);
@@ -376,6 +387,7 @@ namespace CosmicShore.Player
             }
             else post.Panini = false;
             _gpu?.Begin(4);
+            RenderCpuSplit.Begin(RenderCpuSplit.Post);
             _scene3d.Resolve();
             _post.Draw(_scene3d.Color, sw, sh, w, h, _frame.Fbo, post);
         }

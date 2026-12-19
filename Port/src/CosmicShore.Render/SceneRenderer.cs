@@ -1163,11 +1163,13 @@ void main(){
             int mask = camera.cullingMask;
 
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Collect);
             SetFrustum(viewProj);
             _cullClock = Shader.GetGlobalFloat(IdPrismClock) is var cc && cc > 0 ? cc : Time.time;
             Collect(mask, camPos);
             long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
-            _writeTicks = 0; _instTicks = 0; _extTicks = 0;
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.SceneSetup);
+            _writeTicks = 0; _instTicks = 0; _extTicks = 0; _uploadTicks = 0; _graphBindTicks = 0;
 
             _program.Use();
             _program.Set("uViewProj", ToNumerics(viewProj));
@@ -1209,6 +1211,7 @@ void main(){
 
             // Opaque: instanced batches, front-to-back by queue.
             GpuPass?.Invoke(0);
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Opaque);
             _gl.Disable(EnableCap.Blend);
             foreach (var kv in _batches) { kv.Value.Clear(); _batchPool.Add(kv.Value); }
             _batches.Clear();
@@ -1231,8 +1234,10 @@ void main(){
             _run.Clear();
 
             // Transparent: back to front, one at a time.
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.SceneCopy);
             CopySceneForTransparents();
             GpuPass?.Invoke(1);
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Transparent);
             _gl.Enable(EnableCap.Blend);
             // Transparent: grouped by render state (queue, mesh, submesh, material), each group
             // back to front, groups ordered by queue then by their farthest member. A group draws
@@ -1273,6 +1278,18 @@ void main(){
             _gl.Disable(EnableCap.CullFace);
             _gl.Disable(EnableCap.DepthTest);
             _gl.BindVertexArray(0);
+            if (SplitCpu)
+            {
+                RenderCpuSplit.AddSub(RenderCpuSplit.InstanceWrites, _writeTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Ribbons, _ribbonTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Particles, _particleTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Lines, _lineTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.EntityHandOver, _entityHandTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.EntityCull, _entityTicks - _entityHandTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.MeshUploads, _uploadTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.GraphBinds, _graphBindTicks);
+                RenderCpuSplit.AddDraws(DrawCalls, Instances);
+            }
             if (s_timing)
             {
                 long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1309,7 +1326,10 @@ void main(){
 
         /// <summary>Diagnostics: told when the opaque (0) and transparent (1) draws start, so a GPU timer can split them.</summary>
         public Action<int> GpuPass;
-        long _writeTicks, _instTicks, _extTicks;
+
+        /// <summary>Diagnostics: this draw is the screen camera's, so its sections go to <see cref="RenderCpuSplit"/>.</summary>
+        public bool SplitCpu;
+        long _writeTicks, _instTicks, _extTicks, _ribbonTicks, _particleTicks, _lineTicks, _uploadTicks, _graphBindTicks;
 
         void Collect(int mask, EVector3 camPos)
         {
@@ -1319,10 +1339,13 @@ void main(){
             // purge only lets go of materials nothing draws with any more.
             if (_frame % 600 == 0) { _mats.Clear(); _ribbonMats.Clear(); _spheres.Clear(); }
             _cShown = 0;
+            _ribbonTicks = _particleTicks = _lineTicks = 0;
             long tm0 = System.Diagnostics.Stopwatch.GetTimestamp();
             if (s_slowCollect) CollectAllRenderers(mask, camPos);
             else CollectSlotted(mask, camPos);
+            long tl = System.Diagnostics.Stopwatch.GetTimestamp();
             CollectProceduralLines(mask, camPos);
+            _lineTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tl;
             if (s_census && _frame % 30 == 0) { Renderer.CollectLive(_renderers); RendererCensus(); }
             long te = System.Diagnostics.Stopwatch.GetTimestamp();
             _cLoop = te - tm0;
@@ -1349,12 +1372,16 @@ void main(){
             if (!r.enabled || r.forceRenderingOff) return;
             if (r is TrailRenderer || r is LineRenderer)
             {
+                long tr = System.Diagnostics.Stopwatch.GetTimestamp();
                 CollectRibbon(r, mask, camPos);
+                _ribbonTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tr;
                 return;
             }
             if (r is ParticleSystemRenderer psr)
             {
+                long tp = System.Diagnostics.Stopwatch.GetTimestamp();
                 CollectParticles(psr, mask, camPos);
+                _particleTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tp;
                 return;
             }
             if (r is not MeshRenderer && r is not SkinnedMeshRenderer) return;
@@ -2160,7 +2187,9 @@ void main(){
         {
             if (items.Count == 0) return;
             var first = items[0];
+            long tu = System.Diagnostics.Stopwatch.GetTimestamp();
             var entry = Upload(first.Mesh);
+            _uploadTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tu;
             if (entry == null || first.Submesh >= entry.SubmeshCount.Length || entry.SubmeshCount[first.Submesh] == 0) return;
             var st = first.State;
 
@@ -2194,7 +2223,13 @@ void main(){
             _writeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tw;
             ShaderDrawStats.Count(first.Material.shader, st.Route ?? "family", n);
 
-            if (st.Graph != null) { DrawGraphBatch(items, entry, st); return; }
+            if (st.Graph != null)
+            {
+                long tg = System.Diagnostics.Stopwatch.GetTimestamp();
+                DrawGraphBatch(items, entry, st);
+                _graphBindTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tg;
+                return;
+            }
 
             if (st.Family == 7 && first.Renderer != null) SetCrackleUniforms(first);
             if (st.Family == 8)
