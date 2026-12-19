@@ -1,18 +1,19 @@
 # The Stoat in Amoebius
 
-Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a`. **This is a test branch, not one to
-merge:** it carries the Stoat's three open changes together (the hole's look #2911, the neck bite aimed along the
-reticle #2965, the Mass rebalance #2966) and the engine's injected render passes (#2920), so one branch plays all of
-them. Each of those still merges through its own PR.
+Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a`, with `bleeding-edge` merged in. The
+Stoat's four changes are on `bleeding-edge` now (the hole's look #2911, its accretion disk #2972, the neck bite aimed
+along the reticle #2965, the Mass rebalance #2966). What this branch adds is engine work under `Port/`: the lens and
+the reticle drawn in Amoebius, the AI hand-over, and a rebuilt launcher zip. It also carries the engine's injected
+render passes from #2920, which the lens and reticle are built on. Section 9 is the latest check.
 Amoebius compiles `Assets/_Scripts` as it is, so the Stoat's mechanics are the game's own code. This page says how to
 fly it there, what matches the Unity design, what does not yet, and what the hole's physics cost.
 
 ## 1. Fly it yourself
 
 1. Unzip `Port/dist/Amoebius-Windows.zip` and run `Amoebius.exe`.
-2. On the PLAY page pick the branch `claude/stoat-in-amoebius-56158a`. A branch only shows a change once that change
-   is on it: `bleeding-edge` has none of the four above until their PRs merge. On 2026-12-19 `bleeding-edge` also did
-   not compile in Amoebius at all (section 5), so a START there could not show new code.
+2. On the PLAY page pick the branch `bleeding-edge` once this branch's PR is merged; until then pick
+   `claude/stoat-in-amoebius-56158a`. On `bleeding-edge` without it the Stoat flies with the game's own mechanics, but
+   the hole draws as a small shadow with no bend and the placement reticle does not draw.
 3. Press **START GAME** (the offline start, not START ONLINE). The first start builds the game and takes a few minutes.
 4. A new profile asks for a pilot name once.
 
@@ -33,9 +34,8 @@ Controls, as in Unity:
 | Place a hole (tap), or hold for the full turn | RT | left mouse button, or Right Shift |
 | Neck Bite latch | LT | |
 
-The launcher was not run in this check: the game was built and started from the same sources with
-`dotnet build -c Release Port/src/CosmicShore.Player` and driven through the control port. The menu clicks above are
-the ones that were made.
+The launcher path was run on 2026-12-19 (section 9): the zip's `Amoebius.exe`, START GAME, then both ways to the
+Stoat. The menu clicks above are the ones that were made.
 
 ## 2. What matches Unity
 
@@ -65,17 +65,18 @@ Also seen working:
 - The HUD: the ability row with its LT and RT marks.
 - The hole placement reticle: the wireframe horizon at the aim point, the curved path and its arrow (after the
   fix in section 5).
-- The Mass rebalance (#2966): with the feed off, `FeedProgress01` stays 0 while a hole eats prisms; the stone sizes
-  are the asset's new numbers (0.6 at Mass 0, 0.04 a petal, 0.5 to 1.2, super stone x0.45). No stone was laid in the
-  check run, so a stone's size on screen was not looked at.
+- The Mass rebalance (#2966) as merged: the feed is off (`prismsPerFeedLevel` 0), and the stone sizes are the asset's
+  numbers (1.0 at Mass 0, 0.1 a Mass level, 0.5 to 2.5). No stone was laid in a check run, so a stone's size on screen
+  was not looked at.
 - Keyboard A turns the hull; the left mouse button and Right Shift each place a hole.
 - No error or exception was logged in any run.
 
 ## 3. What does not match yet
 
-- **The hole's look is partial.** The black shadow, its ring and a white hole's core draw. The bend of the scene
-  behind the hole does not: the engine has no copy of the scene colour for the shader to read. The hole is easy to
-  see and fly around.
+- **The hole's lens** draws in full since section 7 (bend, shadow, ring, core), from a full-resolution scene copy where
+  URP's is half resolution.
+- **The accretion disk** (#2972: swallowed prisms wind round the hole and stretch) has its shader translation on
+  `bleeding-edge`, but no check run caught a hole swallowing prisms in view, so it has not been seen in Amoebius.
 - **The neck-latch ring is drawn flat** (`StoatLatchRing` has no translation; it draws as a plain colour).
 - **Jobs run on one thread and without Burst.** The gravity field gives the same result, but its cost here is not
   Unity's cost (section 4).
@@ -132,9 +133,8 @@ read `BlackHole.*` beside `do eval BlackHoleRegistry.Count` and `do eval BlackHo
 
 ## 6. Follow-ups, not done here
 
-- Draw the bend in Amoebius (the lite lens needs the scene-colour copy as a texture for a mesh shader).
-- The engine fixes reach `bleeding-edge` in two steps: the click order, the input verbs and the Netcode members in
-  their own PR now; the lens and reticle drawing after #2911 and #2920 merge, because they need those files.
+- The click order, the input verbs and the Netcode members merged with #2969. The lens, the reticle, the scene copy
+  and the AI hand-over are in this branch's PR.
 - `StoatSwingReticle.Tick` allocates about 700 KB per frame in Amoebius.
 - Translate `StoatLatchRing`.
 - A mouse-motion verb for the input script, to check mouse aiming.
@@ -167,3 +167,39 @@ autopilot. Code: `Port/src/CosmicShore.Player/IdleAutopilot.cs`.
 It is off in a scripted run (`--frames`), on phones, and in a run with a control port, so tools and replays fly what they
 are told. `AMOEBIUS_IDLE_AUTOPILOT=SECONDS` turns it on there, and `AMOEBIUS_IDLE_AUTOPILOT=0` turns it off everywhere.
 Checked through the control port only (scripted stick input); real keyboard, mouse and pad input were not pressed by hand.
+
+## 9. Check after merging `bleeding-edge`, 2026-12-19 (evening)
+
+**The launcher path.** The zip in the repository held a launcher from 13 October that closed itself at START GAME
+(`Process.HasExited` on a process not started yet; fixed in the source since). The zip is rebuilt from this branch.
+With the rebuilt `Amoebius.exe`, in its own data folder with a workspace it cloned itself: START GAME fetched the
+branch, built the game with 0 errors and started it. In that game:
+
+- **TOY BOX > Vessel Changer > Stoat > SWITCH** gave a flying Stoat in the menu cell (cruise 42 u/s).
+- **ARCADE > Slingshot** (intensity 2) loaded and raced.
+- Session report for the run (238 s, both of the above): 0 errors, 0 exceptions, no crash. Frame time p50 13.6 ms,
+  p95 26.8 ms (the load into the race is in it); renderer CPU p50 8.3 ms; GPU p50 6.6 ms. The 13.3 ms floor is the
+  display's 75 Hz refresh (vsync is on), so it is a cap, not the cost.
+- One START failed once with `git fetch ... cannot lock ref`; pressing it again worked.
+
+**Seen in a Slingshot run built from the sources:** the lens bends the scene round each hole; where two lenses overlap
+each pixel is drawn once (#2972's rule, brought into the translation). One run logged a save error ("Save
+'REPLAY_INDEX' failed ... object cycle", shown as a toast on the end screen) and one a fauna exception
+(`Spindle.MorphIntoShard`, index out of range). Neither is the Stoat's; both are follow-ups.
+
+**What is not faithful to Unity:**
+
+- The lens reads a full-resolution scene copy (URP's is half).
+- The reticle is drawn before the lenses with a fixed light (section 3).
+- The neck-latch ring is drawn flat.
+- Jobs run on one thread without Burst, so costs are not Unity's.
+- The accretion disk and the new latch aim were not seen in a run (the latch needs a target under the reticle).
+
+**The AI hand-over (section 8) flies badly in a race, and that is not fixed.** Yash, 2026-12-19: the AI flying his
+Stoat got 3 rings while the AI seat finished, circling near one ring. Cause found: the hand-over started the autopilot
+without the race's own steering. It now follows the game's own hand-over (`PilotControl.TrySetAIFlies`, which only a
+development build compiles): the mode arms the pilot's course (`IAIPilotArming`), the pilot's input is paused, then the
+autopilot starts. The race confirms it ("SlingshotController gave Stoat(Clone) its course") and the hull then flies
+the circuit at the AI seat's speed (120 to 150 u/s). But it still threads far fewer rings: 0 to 3 against the seat's 12
+to 15 in four runs, passing near a ring and coming round again. The difference between a handed-over hull and an AI
+seat was not found, and whether Unity's own hand-over (the Third Eye's "AI flies") does the same was not checked.
