@@ -32114,3 +32114,121 @@ reflection runner ran `StoatLatchReticleAimTests` (5) and `StoatLatchTests` (16)
 - [ ] Charge 5 (Big Game): the reticle aims the bite at a giant the same way.
 - [ ] Lookout view up: the omni hunt reticle works as before.
 - [ ] Judge `latchReticleShare` (1) in `StoatLatchConfig.asset`.
+
+## 🔴 Arcade contract: the static audit of every listed card (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Go through every single arcade game and make sure they all are using the good architecture."
+`Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
+(`Docs/Reports/ARCADE_CONTRACT.md`). One asset changed: `ArcadeGameJoust.asset` `GolfScoring` 0 to 1, to agree with
+`JoustScoringRule.asset` and `JoustController.UseGolfRules`. No C# changed. Verified outside Unity only: the checker,
+its self-test (48 negative controls) and `/ship`'s gates. What only the editor can confirm:
+- [ ] Menu: open one Arcade card, one Arena card and the Maelstrom. Each opens its own configure panel with four intensity buttons left to right as 1-4, three team tiles, the AI difficulty row and Start. The checker read the wiring (report section 5, "The menu side"); it cannot see the panel drawn.
+- [ ] Leaderboards screen, Joust: scores read positive and best (fewest) first after the `GolfScoring` change.
+- [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` / `FaunaPopulationSync` (report section 5, open items 1 and 3-5). If they differ, add the three components (and a `NetworkObject`) to the scene's cell and re-run the checker.
+- [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).
+- [ ] Any mode other than Skim Race, Joust and Scurry (Rampage is one): play a match and read the mode's saved record. Read from the code, not run: only those three scenes carry a component that calls `UGSStatsManager.ReportModeResult`, so the other 87 listed scenes should save no games played, games won or best score. `UGSStatsManager.LowerIsBetter` names only those three, which is right while that holds (open item 6).
+- [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.
+
+## 🔴 Arcade launch fidelity: the panel shows what flies (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Whatever is there in the config panel should come in the game." A no-Unity test matrix
+(`ArcadeLaunchFidelityMatrixTests`, report `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`) now opens every Arcade and Arena
+card on the real configure modal and panel prefabs, launches it under default, named and seeded random setups, and
+holds SHOWN = LAUNCHED = SEATED = REPORTED. Over three rounds it found ten mismatches and one dead-panel case, all
+fixed in the game's launch chain (the modal, the launch preference rule, the breath button, the spawner's hull draw).
+The review of pull request 2973 found an eleventh on 2026-12-19 (a remembered AI on a team the card does not seat),
+fixed in the launch preference rule. Verified outside Unity only: the matrix on the no-Unity runner (175 of 175 cases
+pass on the final tree),
+`unity_refcompile` player and editor clean for every changed file. The modal's changes and the spawner's refactor (its
+seating moved into statics; one behaviour change, fix 9: a draw leaves the hulls picked for later seats) have never
+run in the editor or on a device. The matrix itself is Ignored in the Editor's Test Runner (it needs Play mode
+Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
+- [ ] Arena, Astro League card: only the Jade and Ruby domain tiles show; the tile row's layout reads well with two tiles; the seat card under the lineup still offers two teams. Every other card: three tiles as before.
+- [ ] Astro League, start a match from the default card: you fly the team your tile showed; the console has no "[ArcadeLaunch] ... pressed Start on ... and was moved" error.
+- [ ] Broadside, solo: add an AI, tap its pedestal, step its hull with the arrows onto the hull your own carousel shows, tap your own pedestal, press SELECT VESSEL. The AI's pedestal drops its hull icon at once (no hull decided); in the match you fly your hull and the AI another.
+- [ ] Same card with a friend in the party: a guest's SELECT VESSEL on a hull an AI was put in clears that AI's hull on both screens.
+- [ ] Two players: the host opens Skim Race alone, then a friend joins the party while the card is open. The lineup shows both pilots; Start; the two vessels spawn apart (not on one pose) and the scoreboard lists two.
+- [ ] Close a card (B or X) and open another card of the same kind, three times: the intensity row, the domain tiles and Start respond every time.
+- [ ] The spawner still seats as before: Regatta with a picked AI hull on an ally and an opponent seat, Slingshot with the pilot on Ruby and bots on Jade and Gold, a Skim Race with Add AI on Gold from a two-seat lobby (the match widens to three domains). Each pilot and bot flies the domain and hull its pedestal showed.
+- [ ] Play Again after one of those: everyone is seated where the first launch put them.
+- [ ] (second round, 2026-12-13) Launch Skim Race solo on Gold, come back to the menu, open Skim Race again: your chip and pedestal are on Gold and the Gold tile is lit; Start flies Gold. Same with a squad taken in from the Ark on Ruby or Gold.
+- [ ] Weekly challenge whose domain is not Jade (set one in the challenge asset or wait for one): the card opens with your chip on the challenge's domain, that tile lit, the tiles not pressable; the run is flown on it.
+- [ ] Arena card, two players: the host presses SELECT VESSEL first, then the guest picks a different hull. On the host's panel the guest's pedestal changes to the hull they picked within a frame, and the same the other way round on the guest's panel. Profiler: the modal's Update with an arena card open stays flat (one small loop over the pilots a frame).
+- [ ] Arena card, Vessels row on Random, then on Draft, with a guest and an AI: every seat ends up in a hull, Start comes alive, and in the match each pilot and AI flies the hull its pedestal showed.
+- [ ] Finish a solo arcade round whose scoreboard offers a crossing (the breath button names an arena game) and press it: the arena match has an opponent AI on another team (Broadside: the match can end); the pilot keeps their domain. Press the next-rung line after another round: the same pilots and bots, one intensity up.
+- [ ] (third round) Arena card: pick a hull that is not the menu's vessel and press SELECT VESSEL, wait on the card for half a minute, Start: you fly the hull you picked (the shared hull is written at Start, as the intensity is).
+- [ ] A fresh profile (levels 1-3 unlocked): an arcade card shows level 4 locked, pressing it changes nothing, and Start flies the lit level. After unlocking 4 and launching at 4, a profile reset to 3 re-opens the card on 3.
+- [ ] As a guest, play a host's match in a mode you have not unlocked, then return to the menu alone: if the card re-opens, its lowest level is lit (never no button), and Start flies it.
+- [ ] Maelstrom from its panel with one AI placed on Gold and Hard picked: in rounds one, two and three the AI flies Gold at Hard and every round's intensity is the one the hub named, never above the panel's.
+- [ ] (review of pull request 2973, 2026-12-19) A lineup an older build saved. On a `bleeding-edge` build from 2026-12-12 or later without this branch: open Astro League, add two AI, put one on Gold (the Gold tile's + AI, or its seat card), Start, quit. On this build, same profile: open Astro League again. Both AI are in the lineup and neither is on Gold (the one that stood on Gold is dealt to Jade or Ruby), no Gold tile shows, and Start flies both on the teams their pedestals show. A card that seats three teams (Skim Race) still restores an AI on Gold where it stood.
+
+## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN UNITY)
+
+**What landed:** the mode smoke test's fidelity run (`Docs/LAUNCH/SMOKE_TEST.md`, "The fidelity run"):
+`Assets/_Scripts/System/RealPlayFidelity/` (`RealPlayRun`, `RealPlayProbe`, `RealPlayPanelDriver`, `RealPlayRecord`,
+`RealPlayHost`, `RealPlayConsoleCommand`; editor and development builds only), the fidelity branch of
+`ModeSmokeDriver` / `ModeSmokeLauncher` / `ModeSmokeReport`, the fidelity fields of `ModeSmokeConfigSO` and its asset,
+read-back accessors on the launch panel's widgets, the scoreboard and `Cell`, `Tools/Launch/smoke_report.py fidelity`,
+`Tools/Launch/realplay_amoebius.py`, and one game fix (`RestoreRememberedRoster` raises the domain count before the
+seat count). **Verified without Unity:** the reference compile (player, player-dev and editor configs),
+`smoke_report.py self-test`, and real runs on Amoebius (`Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). **Nothing of it
+has run in the Unity editor.** A pass on Amoebius is not a Unity pass: the scenes, uGUI and Netcode there are the
+engine's own.
+
+1. Open the project. **Pass:** it compiles; `Assets/_SO_Assets/Launch/ModeSmokeConfig.asset` shows the new "Fidelity
+   run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
+   20261213; 6 presses; remembered and rematch on).
+2. Test Runner, EditMode: `RealPlayCompareTests` (11; these already pass on the no-Unity runner,
+   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (4; never run anywhere: they
+   need `CosmicShore.Editor`) and `ModeSmokeReportTests`. **Pass:** all green.
+3. The quick set, headless (close the editor first), from a terminal in the checkout:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity`. **Pass:** 12 setups (6 cards x default + r1);
+   each opens the card's launch panel, presses, starts, plays to the end screen; the table shows every setup clean, or
+   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: Regatta's
+   default setup is clean and the report adds one line, "1 setup(s) where Play Again dealt an AI nobody picked a hull
+   for another hull ... Regatta default (Ruby AI Medium: Thresher then Serpent)" (the hulls differ run to run: the
+   deal is random; Brood Rush did the same in the wide set). It is listed, not failed, since 2026-12-13
+   (`RealPlayCompare.DiffRematch`); say whether Unity lists the same.
+4. What only Unity can say, per setup, in `Logs/ModeFidelity/modes/<Mode>.<setup>.json`: `fidelity.shown.unread` is
+   empty or names only what the panel really does not draw (an unpicked arena AI's hull; "AI level" on a card with no
+   difficulty). If it says "the pedestal's tint matches no single team colour" or "the icon is no vessel's", the
+   read-back needs a look in Unity (the palette or the icon sprites differ there), not the game.
+5. Negative control: in a scratch copy of the checkout only, make `RealPlayProbe.ReadSeated` report
+   `stage.intensity = 1` always, and run `-smokeFidelity quick -smokeModes SkimRace`. **Pass:** the `r1` setup that
+   picks another intensity fails with "seated intensity is '1', the panel showed ...". Discard the copy.
+6. The full set (every rostered card x default, 2 random, remembered), overnight:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity full -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`.
+   Record the wall time in `Docs/LAUNCH/SMOKE_TEST.md` ("How long"), and the mismatches in
+   `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`.
+7. The fix, by hand: Skim Race, add AI on Ruby, Jade and Gold (four seats), Start, leave the match, open Skim Race
+   again. **Pass:** the panel re-opens with four seats (it re-opened with three before the fix).
+8. A match the run ends (added 2026-12-13, `claude/gifted-lovelace-i8i86f`; `RealPlayRun.EndMatchAtBudget`, played on
+   Amoebius only). A fidelity setup whose match has not ended by itself within its budget now raises the game's own
+   turn-end event (`GameDataSO.InvokeGameTurnConditionsMet`) and reads the end screen that follows
+   (`Docs/LAUNCH/SMOKE_TEST.md`, "A match that does not end by itself"). In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Jackstraw,Harvest -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each setup reaches the end screen; where the match did not end by itself the entry has
+   `turnEndsRaised: 1`, `fidelity.reported.read: true` and the note "the match had not ended by itself after ...";
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity` names those setups under its tables and still
+   judges their four stages. **Also say:** whether these matches end by themselves in Unity (on Amoebius, with the
+   pilot's seat handed to the AI, Jackstraw, Harvest and Shatterplane launched alone never did), and whether the end
+   screen drawn after the raised turn end is the mode's ordinary one (winner: the leading team). The config asset
+   shows the new toggle "Fidelity Ends Match At Budget" (on). `RealPlaySmokeEntryTests` is now 4 cases.
+9. A race is never ended by the run (added 2026-12-13, same branch; `RealPlayRun.EndsOnlyOnItsObjective`, played on
+   Amoebius only). A gate race or Skim Race answers a turn end nobody finished with a new round, so the run raises
+   none there and waits for a racer to finish. In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Warpline,Redline,SkimRace -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each entry's `fidelity` block has `endsOnItsObjective: true` and `turnEndsRaised: 0`, and the race ends
+   by itself (the result's `gameEnded: true`, `reported.read: true`). A race nobody finishes within the budget fails
+   with "the race ran ... and no racer finished it", never with a raised turn end. **Also say:** how many game
+   seconds each race took in Unity (on Amoebius: 50 to 240).
+
+## 🔴 Arcade fidelity mutation audit: new matrix setups and the DRAWN reading (2026-12-13, `claude/gifted-lovelace-i8i86f`, NOT RUN IN EDITOR)
+
+Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, three hook lines in
+`ArcadeLaunchFidelityMatrixTests.cs`) and a Python tool (`Tools/Build/arcade_fidelity_mutations.py`, report
+`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). No game code changed. Verified outside Unity only: `unity_refcompile`
+player and editor, the matrix on the no-Unity runner.
+- [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.

@@ -86,6 +86,22 @@ namespace CosmicShore.Gameplay
         CellConfigDataSO cellConfigData => runtime ? runtime.Config : null;
         public CellConfigDataSO Config => cellConfigData;
 
+        /// <summary>
+        /// The intensity this cell was BUILT for: the place of the config it holds in an IntensityWise list (1-based),
+        /// or 0 when the cell cannot say (no config yet, another choice rule, or a list that names the config twice).
+        /// Read by the arcade fidelity run, which compares it with the intensity the launch panel showed.
+        /// </summary>
+        public int BuiltIntensity
+        {
+            get
+            {
+                var held = cellConfigData;
+                if (!held || CellConfigs == null || cellTypeChoiceOptions != CellTypeChoiceOptions.IntensityWise) return 0;
+                int first = CellConfigs.IndexOf(held);
+                return first >= 0 && CellConfigs.LastIndexOf(held) == first ? first + 1 : 0;
+            }
+        }
+
         // ── The fauna roster (authored species + the element ladder's I4 rung) ──
 
         readonly List<FaunaConfigurationSO> _ladderFauna = new();
