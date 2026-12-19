@@ -25,7 +25,7 @@ Play a match in the editor -> the Theater saves Recordings/<stem>.cstheater + <s
 
 **Editor only.** Every Unity file above is in an `Editor/` folder, so no player, Steam, mobile or web build contains
 it. The game side is one static switch, `ReplayConfigSO.ForceRecordForUploader`, which only this tool sets; a player
-build always reads false, so Record Matches (off since 2026-12-02) still decides for players.
+build always reads false, so Record Matches (on again since 2026-12-12; it was off from 2026-12-02) still decides for players.
 
 **No credentials in Unity.** The Worker reaches R2 through its bucket binding, so no R2 access key exists outside
 Cloudflare. Unity holds a personal Worker key (only its SHA-256 is stored in the Worker). Nothing deletes an object:

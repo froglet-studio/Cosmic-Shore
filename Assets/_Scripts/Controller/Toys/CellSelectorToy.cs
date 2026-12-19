@@ -19,6 +19,11 @@ namespace CosmicShore.Gameplay
     /// with no authored environment (so entering Menu_Main - and returning to it from an arcade
     /// game - is fast), and the multi-second world build happens only when a player picks
     /// a world in the Toy Box.
+    ///
+    /// <para><b>In a party</b> (Menu_Main's networked lava lamp, Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1) the
+    /// world is the host's. A guest's pick goes through the same <see cref="Cell.RequestCellSwap"/>, which sends
+    /// it to the host; the swap then reaches every peer together, this guest included, as the host's replicated
+    /// config. The guest never swaps locally.</para>
     /// </summary>
     public sealed class CellSelectorToy : MatrixToy
     {
@@ -114,9 +119,11 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // On a guest this asks the host (Cell.SwapIsDecidedByHost); the swap arrives as the host's config.
+            bool askedHost = cell.SwapIsDecidedByHost;
             if (cell.RequestCellSwap(config, _def.ClearLooseTrailMass) && CSDebug.IsVerbose(CSLogChannel.ToyBox))
                 CSDebug.LogVerbose(CSLogChannel.ToyBox,
-                    $"[CellSelector] -> {DisplayNameOf(config)} " +
+                    $"[CellSelector] {(askedHost ? "asked the host for" : "->")} {DisplayNameOf(config)} " +
                     $"(environment: {(config.EnvironmentPrefab ? config.EnvironmentPrefab.name : "none")}, " +
                     $"clear loose trail mass: {_def.ClearLooseTrailMass}).");
         }
