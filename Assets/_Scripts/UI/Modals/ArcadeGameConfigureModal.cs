@@ -520,6 +520,7 @@ namespace CosmicShore.UI
             // every human to Jade, spawns the chips and opens the same panel on the clients.
             // Deferring it would leave the domain tiles inert on a panel already showing them.
             CommitConfiguration();
+            RequestChallengeDomain();   // after the commit, which puts every human back on Jade
 
             // AFTER the commit, deliberately: the commit publishes the lobby (so the placements
             // can be broadcast at all - NotifyRosterChanged refuses a closed lobby) and resets
@@ -530,133 +531,6 @@ namespace CosmicShore.UI
 
             // The Vessels row opens on Pick, after the commit (the lobby it publishes into is open now).
             ResetVesselSelection();
-        }
-
-        /// <summary>
-        /// Re-place the bots the host launched this card with last time, and re-widen the domain
-        /// count to what they launched with - the host half of <see cref="LaunchPreference"/>.
-        /// Host only, never for the weekly challenge (its terms are pinned), never while the
-        /// FTUE quest funnel is shaping this card (same reason - see below), and every value is
-        /// re-clamped against the card and the party on the ground: a party that grew since
-        /// gets fewer of its bots back, a prefix the seat count cannot stretch to is clamped the
-        /// way a live placement is.
-        ///
-        /// <para>The funnel guard is not optional. This runs AFTER the card-open pin that
-        /// <see cref="QuestArcadeConstraints"/> applies to the seat and domain counts, so without
-        /// it a remembered roster silently re-places bots and re-widens the domain count over an
-        /// authored tutorial's terms - one authority accepting an input and a later one
-        /// overriding it. <see cref="QuestArcadeConstraints.AppliesTo"/> resolves through
-        /// <c>Active</c>, so the master developer unlock lifts this with the rest of the
-        /// funnel.</para>
-        /// </summary>
-        void RestoreRememberedRoster()
-        {
-            if (IsClientMode || _weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (QuestArcadeConstraints.AppliesTo(_selectedGame.Mode)) return;
-            if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
-            if (!remembered.HasHostTerms) return;
-
-            int ceiling = MatchSeatCeiling;
-            var placements = LaunchPreferenceRules.ResolveAiPlacements(
-                remembered.AIDomains, remembered.AIPlacedByHand, ceiling - BaseSeats, out var placedByHand);
-
-            // Only the bots the host placed BY HAND come back where they stood. A default seat comes back as a
-            // default seat and ReconcileAiPlacements (RefreshRoster, after the pilot's own domain is restored)
-            // re-derives it from where the humans stand now - replaying it where it stood last launch is how a pilot
-            // who came back on another domain shared it with a bot (Yash, 2026-12-12, Slingshot).
-            config.AIDomains.Clear();
-            config.AIVessels.Clear();       // ally hulls are picked per session, not remembered
-            config.AIDifficulties.Clear();  // nor is each AI's own difficulty
-            config.AIPlacedByHand.Clear();
-            for (int i = 0; i < placements.Count; i++)
-                config.AddAISeat(placements[i], placedByHand[i]);
-
-            // Seat count first (it bounds the domain count), then the domain count against the
-            // new bound - the same order a live placement takes through AddAiToDomain.
-            HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
-            config.DomainCount = LaunchPreferenceRules.ResolveDomainCount(
-                remembered.DomainCount, config.DomainCount, MinDomainsForGame,
-                ComputeMaxDomainCount(), placements);
-            if (dcStepper)
-                dcStepper.Initialize(MinDomainsForGame, ComputeMaxDomainCount(), config.DomainCount);
-
-            RefreshTileVisibility();
-            BroadcastRosterToClients();
-
-            CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
-                $"[ArcadeLaunch] Restored {_selectedGame.Mode}: {placements.Count} placed AI, " +
-                $"domains={config.DomainCount}, seats={config.PlayerCount}.");
-        }
-
-        /// <summary>
-        /// Re-pick the domain this pilot pressed ready with on this card last time - the pilot
-        /// half of <see cref="LaunchPreference"/>, and the one restore both the host and a guest
-        /// perform, since each pilot's colour is their own. Routed through
-        /// <see cref="HandleDomainSelected"/> so it is a real server request: a tile lit without
-        /// the round trip is the "UI claims a domain the server never got" case that method
-        /// exists to refuse. Jade is skipped because the commit already put everyone there.
-        ///
-        /// <para>A squad going in wins over that memory (Docs/MENU_REDESIGN_B.md section 96): the squad the player took in
-        /// from the Ark (<see cref="SquadLaunchIntent"/>), or, for a guest, their active squad when the party holds one of
-        /// its mates. A squad domain the card's domain count does not reach falls back to Jade, as a remembered one does.
-        /// The player can still press another tile.</para>
-        /// </summary>
-        void RestoreRememberedDomain()
-        {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (TryGetSquadDomain(out var squadDomain))
-            {
-                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, config.DomainCount);
-                if (squad != Domains.Jade) HandleDomainSelected(squad);
-                return;
-            }
-            if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
-            if (!remembered.HasPilotChoice) return;
-
-            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, config.DomainCount);
-            if (domain == Domains.Jade) return;
-
-            HandleDomainSelected(domain);
-        }
-
-        bool TryGetSquadDomain(out Domains domain)
-        {
-            var active = ugsData != null ? ugsData.SquadRepo?.Data?.Book?.GetActive() : null;
-            var party = new List<string>();
-            if (hostConnectionData && hostConnectionData.PartyMembers != null)
-                foreach (var member in hostConnectionData.PartyMembers) party.Add(member.PlayerId);
-            string me = hostConnectionData ? hostConnectionData.LocalPlayerId : null;
-            return SquadMembership.TryLaunchDomain(SquadLaunchIntent.Squad, IsClientMode, active, me, party, out domain);
-        }
-
-        /// <summary>
-        /// Write this card's launch setup to <see cref="LaunchPreferenceStore"/>. Called once per
-        /// launch on every instance: the launch authority writes the host terms (intensity, domain
-        /// count, placed AI) and its own pilot choice; a guest writes only its own domain and
-        /// hull, so the host terms this machine last launched with are not clobbered by a match
-        /// it merely joined. Never for the weekly challenge, and never for a card the FTUE quest
-        /// funnel is pinning - in both cases the terms on screen were authored rather than
-        /// chosen, and writing them would hand the next free launch of that mode the tutorial's
-        /// setup as if the host had picked it.
-        /// </summary>
-        void RememberLaunchPreference(bool launchAuthority)
-        {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (QuestArcadeConstraints.AppliesTo(_selectedGame.Mode)) return;
-
-            var vessel = config.SelectedShip ? config.SelectedShip.Class : VesselClassType.Random;
-            var domain = config.SelectedDomain;
-
-            if (launchAuthority)
-            {
-                config.SyncAIVesselSlots();   // one by-hand flag per seat
-                LaunchPreferenceStore.SaveHostTerms(_selectedGame.Mode, config.Intensity,
-                                                    config.DomainCount, config.AIDomains,
-                                                    config.AIDifficulty, domain, vessel,
-                                                    config.AIPlacedByHand);
-            }
-            else
-                LaunchPreferenceStore.SavePilotChoice(_selectedGame.Mode, domain, vessel);
         }
 
         #endregion
@@ -719,8 +593,8 @@ namespace CosmicShore.UI
             {
                 UnwireActivePanel();
                 _activePanel = chosen;
-                WireActivePanel();
             }
+            WireActivePanel();   // the same panel too: OnDisable unwires it and keeps it (a no-op while wired)
 
             _activePanel.Show();
 
@@ -973,7 +847,7 @@ namespace CosmicShore.UI
 
             // A weekly challenge seats exactly what the challenge names. Each domain's + AI is hidden
             // there, but the button's click is public wiring - refuse here rather than trust that.
-            if (_weeklyChallengeLocked) return;
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Placements stack ON TOP of the humans. Every AI already in the lobby is itself a
             // placement (the card's minimum is placed, not auto-filled), so a min-2 card played
@@ -1097,6 +971,7 @@ namespace CosmicShore.UI
         /// <summary>Redraw the roster from the live config. Cheap; call it whenever either moves.</summary>
         void RefreshRoster()
         {
+            if (SeatCountFollowedTheParty()) return;   // it redrew through the seat count's own writer
             // Host: every AI seat is a placement. Reconciled on every roster redraw because the
             // seat count moves from several directions (stepper, a guest joining or leaving, a
             // remembered roster) and each one lands here; a no-op when nothing moved.
@@ -1962,7 +1837,7 @@ namespace CosmicShore.UI
         void TickArenaHullClaim()
         {
             if (!ArenaHullsExclusive || !_activePanel || _availableShips.Count == 0) return;
-
+            KeepShownHullsTrue();
             var self = LocalOwnedPlayerQuiet();
 
             if (ArenaHullClaimPending)
@@ -2084,20 +1959,6 @@ namespace CosmicShore.UI
             if (config != null)
                 config.SelectedDomain = domain;
 
-            // A pinned domain other than Jade has to be REQUESTED, not just shown selected: the
-            // tiles reflect Player.NetDomain, and highlighting one without the server round trip
-            // is exactly the "UI claims a domain the server never got" case HandleDomainSelected
-            // refuses to create.
-            if (_weeklyChallengeLocked && domain != Domains.Jade)
-            {
-                var player = ResolveLocalOwnedPlayer();
-                if (player != null) player.RequestSetDomain_ServerRpc(domain);
-                else
-                    CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{domain}' DROPPED " +
-                                   "- no owned local Player resolved. The run would be flown on " +
-                                   "whatever domain the player already had.");
-            }
-
             RefreshTileVisibility();
         }
 
@@ -2136,8 +1997,8 @@ namespace CosmicShore.UI
         {
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
-            // dimmed tile, a stray inspector onClick).
-            if (_weeklyChallengeLocked) return;
+            // dimmed tile, a stray inspector onClick). Nor is a team the mode cannot seat ever picked or placed on.
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Armed Add AI mode captures the tap: the tile names WHERE the bot goes, not where
             // the local player goes. Host-only by construction (_addAiArmed can only arm on the
@@ -2798,8 +2659,8 @@ namespace CosmicShore.UI
             {
                 if (!item) continue;
 
-                // Blue is the "no team" sentinel; never expose it in the modal.
-                if (item.Domain == Domains.Blue)
+                // Blue is the "no team" sentinel, and a team the mode cannot seat is not offered (CardSeatsTeam).
+                if (!CardSeatsTeam(item.Domain))
                 {
                     item.gameObject.SetActive(false);
                     continue;
@@ -2807,7 +2668,7 @@ namespace CosmicShore.UI
 
                 item.gameObject.SetActive(true);
 
-                // EVERY domain is pickable, always. The domain count is a property of how the
+                // EVERY domain the card seats is pickable, always. The domain count is a property of how the
                 // MATCH is scored, not a gate on which colour a player may fly: dimming Gold
                 // because this card was configured for two domains reads as "Gold is locked",
                 // which is a progression claim the game does not make anywhere else.
@@ -3073,6 +2934,7 @@ namespace CosmicShore.UI
             {
                 audioSystem.PlayMenuAudio(MenuAudioCategory.LetsGo);
                 SyncAllGameDataForLaunch();
+                RaiseLaunchDataSynced();
             }
 
             // Arm (or stand down) the weekly challenge on EVERY instance, not just the launch

@@ -31,8 +31,12 @@ namespace CosmicShore.Gameplay
     /// long each change takes) comes from the library, which is generated from the repository's mesh genomes; nothing
     /// about a form is typed here. A change is never interrupted: what happens during one is queued.</para>
     ///
-    /// <para>Not replicated (no fauna species of this kind is): every peer would run its own, so a shapeshifter is for
-    /// worlds one simulation owns.</para>
+    /// <para><b>Networked</b> (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): on the fauna stream, the authority decides
+    /// every drift, step down, step up and convert exactly as alone, and publishes each decision as a form event
+    /// (<see cref="ShapeshifterFormState"/>, <see cref="FaunaExtraChannel.ShapeshifterForm"/>). A puppet applies each
+    /// event through the same change code (<see cref="ApplyChange"/>, <see cref="AddGrownPrism"/>); no timer, rest or meal
+    /// decides a puppet's form (<see cref="ShapeshifterFormReplica.MayDecide"/>). Every peer decodes the same genome
+    /// from the same library, so no vertex crosses the wire.</para>
     /// </summary>
     public class ShapeshifterFauna : LightFauna
     {
@@ -104,6 +108,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("The colony tiers a swarm may merge into: 1 Big, 2 Giant, 4 Kaiju, added (7: all three).")]
         [SerializeField, Range(0, 7)] int colonyTiers = 7;
 
+        [Tooltip("The fewest bodies a swarm may be to become a Big colony (Garrett, 2026-12-18: \"Wait for about 6 bodies\"): " +
+                 "fewer cannot draw the animal they mimic, so a smaller crowd waits until more have gathered. 0 = no floor.")]
+        [SerializeField, Min(0)] int leastBigSwarm = 6;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -124,8 +132,10 @@ namespace CosmicShore.Gameplay
         Vector3 _swim;
         bool _schooling;
         readonly List<HealthPrism> _freed = new();
+        readonly ShapeshifterFormReplica _replica = new();
+        readonly byte[] _formBytes = new byte[ShapeshifterFormState.Size];
         float _restUntil, _bank;
-        bool _leaving, _built;
+        bool _leaving, _built, _published;
 
         // the lifecycle: when it last ate, what it has eaten toward its next crystal, the crystals it has minted and not
         // spent, its next look at its school, and (a split's child only) the parent's prisms it is born with
@@ -141,8 +151,74 @@ namespace CosmicShore.Gameplay
         Vector3 _gatherAt;
         float _gatherUntil;
         List<ShapeshifterFauna> _gathered;
+        // the mimic murmuration (the lead owns it; each member knows its place in it): the swarm schools in the shape of
+        // the colony it converged to, then merges (ShapeshifterMimic)
+        ShapeshifterMimic _mimic;
+        int _mimicIndex = -1;
+        float _mimicWaitUntil;
+
+        // the ecology (ShapeshifterEcology): one controller for each cell that grows flora, ticked once a frame by the
+        // first of its shapeshifters to rest; dropped with its cell (a destroyed cell's entry goes on the next look)
+        sealed class CellEcology { public ShapeshifterEcology Eco; public int Frame = -1; public float At = -1f; }
+        static readonly Dictionary<Cell, CellEcology> s_ecology = new();
+        static readonly List<Cell> s_ecologyGone = new();
+        float _nextEcoSplit;
+
+        ShapeshifterEcology Ecology
+        {
+            get
+            {
+                var host = HostCell;
+                if (!host || !shapes) return null;
+                if (s_ecology.TryGetValue(host, out var e)) return e.Eco;
+                // only a cell that grows flora has a demand to meet
+                var floras = host.Config ? host.Config.SpawnProfile ? host.Config.SpawnProfile.SupportedFloras : null : null;
+                e = new CellEcology { Eco = floras is { Count: > 0 } ? shapes.NewEcology() : null };
+                s_ecologyGone.Clear();
+                foreach (var c in s_ecology.Keys) if (!c) s_ecologyGone.Add(c);
+                foreach (var c in s_ecologyGone) s_ecology.Remove(c);
+                s_ecology[host] = e;
+                return e.Eco;
+            }
+        }
+
+        /// <summary>
+        /// Once a frame for its cell: the controller measures what the cell's shapeshifters ate against the demand, and
+        /// the levers only the cell can pull are pulled here: a swarm sent to converge into a colony, a colony broken apart.
+        /// The grow gate and the split size are read by every body as it rests.
+        /// </summary>
+        void TickEcology(ShapeshifterEcology eco)
+        {
+            var host = HostCell;
+            if (!s_ecology.TryGetValue(host, out var e) || e.Frame == Time.frameCount) return;
+            e.Frame = Time.frameCount;
+            // the time since its last tick (a frame in which none of its shapeshifters rested is not lost)
+            float dt = e.At < 0f ? Time.deltaTime : Time.time - e.At;
+            e.At = Time.time;
+            eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
+            if (eco.WantsMerge)
+            {
+                Snapshot(); // s_count must match s_school: a death since the last snapshot shrinks it (else s_school[j] throws)
+                int forming = 0;
+                for (int j = 0; j < s_count; j++)
+                    if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;
+                if (forming < eco.P.MaxForming && ShapeshifterColony.MergedIn(host) < eco.P.MaxColonies)
+                    eco.MergeTried(TryConverge());
+            }
+            if (eco.WantsBreak)
+            {
+                var colony = ShapeshifterColony.OldestMergedIn(host, eco.Seconds(eco.P.MinGiant));
+                if (colony && colony.BreakApart()) eco.BreakDone();
+            }
+        }
         static readonly List<(ShapeshifterFauna who, float sq)> s_candidates = new();
-        static readonly int[] s_have = new int[ShapeshifterRecipes.Tokens], s_need = new int[ShapeshifterRecipes.Tokens];
+        static readonly int[] s_need = new int[ShapeshifterRecipes.Tokens];
+        static readonly List<ShapeshifterFauna> s_crowd = new();
+        static readonly List<int> s_taken = new();
+        static int[] s_tok = new int[64], s_pr = new int[64];
+        static int[][] s_mint = new int[64][];
+        // the colony the swarm it leads chose when it converged (kept unless one of the swarm is lost on the way)
+        int _mergeColony = -1, _mergeCrystals;
         List<HealthPrism> _adopt;
 
         // the tour: when it last rested at each form (never: -infinity), and the search's scratch (shared, main thread)
@@ -181,13 +257,37 @@ namespace CosmicShore.Gameplay
             return best;
         }
 
+        /// <summary>
+        /// Frees one crystal it minted as an active lime crystal beside it (Garrett, 2026-12-19: "yes spare crystals
+        /// drop as lime"). The <paramref name="nth"/> of a batch sits a little further round a ring, so a handful freed
+        /// at once do not land inside each other. Only the simulating peer frees one.
+        /// </summary>
+        void FreeMinted(int token, int nth)
+        {
+            var host = HostCell;
+            // a scene unloading takes its crystals with it: nothing is freed into a world that is going
+            if (!host || token < 0 || !IsSimAuthority || !gameObject.scene.isLoaded) return;
+            const float GoldenAngle = 2.39996f;
+            float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
+            float a = nth * GoldenAngle;
+            var at = transform.position + transform.right * (r * Mathf.Cos(a)) + transform.up * (r * Mathf.Sin(a));
+            LifeFormCrystal.FreeLoose(host, (CosmicShore.Data.Element)ShapeshifterRecipes.ElementOf(token), at);
+        }
+
+        /// <summary>Frees every crystal it minted and still carries (see <see cref="FreeMinted"/>).</summary>
+        void FreeAllMinted()
+        {
+            for (int i = 0; i < _minted.Count; i++) FreeMinted(_minted[i], i);
+            _minted.Clear();
+        }
+
         /// <summary>It is taken into a colony: its heart passes in (none drops, decision 3B) and its body implodes into
         /// <paramref name="into"/>. False when it cannot be taken (dying, immune).</summary>
         public bool PassInto(string byName, Transform into)
         {
             if (_leaving || IsPredationImmune) return false;
-            if (crystal) crystal.gameObject.SetActive(false);
-            _minted.Clear();
+            PassHeartOn();
+            FreeAllMinted();   // a colony takes in hearts only, so what it minted drops as lime (Garrett, 2026-12-19)
             return Predated(byName, into);
         }
 
@@ -201,6 +301,16 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Its live body prisms.</summary>
         public int PrismCount => _body?.PrismCount ?? 0;
+
+        /// <summary>What its body weighs: the world volume of its live prisms, each at its size.</summary>
+        public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
+
+        /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        public static void ReportEaten(Cell host, float volume)
+        {
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+        }
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -260,6 +370,43 @@ namespace CosmicShore.Gameplay
         }
 
         public override float CurrentSpeed => _schooling ? _swim.magnitude : base.CurrentSpeed;
+
+        /// <summary>The velocity it swam last frame (world units a second).</summary>
+        public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
+        /// along the shape's surface is then its up).</summary>
+        public bool MimicThinUp
+        {
+            get
+            {
+                var mesh = skin ? skin.sharedMesh : null;
+                if (!mesh) return true;
+                var e = mesh.bounds.extents;
+                return e.y <= e.x;
+            }
+        }
+
+        /// <summary>In a mimic it faces its swim with the mimic's rolled up (lying along a fin or spine); else the world's.</summary>
+        protected override Vector3 SwimUp(Vector3 swim) =>
+            IsConverging && _mimicIndex >= 0 && _gatherLead && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count
+                ? mimic.Up(_mimicIndex)
+                : Vector3.up;
+
+        /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
+        /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
+        public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
+        {
+            prisms = _body?.PrismCount ?? 1;
+            float reach = Mathf.Max(0.5f, Reach);
+            halfLength = reach; halfWidth = 0.35f * reach;
+            var mesh = skin ? skin.sharedMesh : null;
+            if (!mesh) return;
+            var e = mesh.bounds.extents; float sc = skin.transform.lossyScale.x;
+            if (e.z * sc < 1e-3f) return;
+            halfLength = e.z * sc;
+            halfWidth = Mathf.Max(1e-3f, Mathf.Sqrt(Mathf.Max(e.x, 1e-3f) * Mathf.Max(e.y, 1e-3f)) * sc);
+        }
 
         void JoinSchool()
         {
@@ -335,7 +482,17 @@ namespace CosmicShore.Gameplay
         protected override bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
         {
             velocity = intent;
-            if (!_schooling || _leaving || _body == null || !IsSimAuthority) return false;
+            if (_leaving || _body == null || !IsSimAuthority) return false;
+            // in a mimic: swim to its place in the larger form's shape (the murmuration keeps each one's room)
+            if (IsConverging && _mimicIndex >= 0 && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count)
+            {
+                var to = mimic.Place(_mimicIndex) - transform.position;
+                velocity = Vector3.ClampMagnitude(to / Mathf.Max(dt, 1e-3f), Mathf.Max(3f * mimic.TopSpeed, 2f * LeashTopSpeed));
+                if (!IsFinite(velocity)) velocity = intent;
+                _swim = velocity;
+                return true;
+            }
+            if (!_schooling) return false;
             Snapshot();
             if (_seat < 0 || _seat >= s_count || s_school[_seat] != this) return false;
             // the school's mood sets the pace; feeding keeps the meal's own pace (its brake is a hover already)
@@ -444,17 +601,157 @@ namespace CosmicShore.Gameplay
             return Mathf.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
         }
 
+        /// <summary>The authority's decision: the change to <paramref name="to"/>, then its form event.</summary>
         bool Change(int to, float librarySeconds)
         {
+            float seconds = ChangeSeconds(to, librarySeconds);
+            int from = _body.Form;
+            if (!ApplyChange(to, seconds)) return false;
+            _changeSeconds = seconds;
+            Publish(from, to, ShapeshifterNetClock.Now, seconds);
+            return true;
+        }
+
+        /// <summary>
+        /// Start the change to <paramref name="to"/> over <paramref name="seconds"/>: the ONE code path a change takes,
+        /// on the authority (its own decision) and on a puppet (the authority's, from a form event).
+        /// </summary>
+        bool ApplyChange(int to, float seconds)
+        {
             _freed.Clear();
-            if (!_body.Begin(to, ChangeSeconds(to, librarySeconds), _freed)) return false;
+            if (!_body.Begin(to, seconds, _freed)) return false;
             for (int i = 0; i < _body.PrismCount; i++) Size(i);
             // a body's own lines never leave a prism over; the nearest-body fallback can
             for (int i = 0; i < _freed.Count; i++)
                 if (_freed[i] && !_freed[i].destroyed)
                     _freed[i].LeaveAsSkeleton(cell ? cell.transform : null, recycleWhenDestroyed: true);
-            if (_freed.Count > 0) CacheBodyPrisms();
+            // Re-index the body at every change, on every peer: a prism loss names an index of the body as the last
+            // form event left it (the stream's PrismLoss, guarded by AcceptsReplicatedPrismLoss).
+            CacheBodyPrisms();
             return true;
+        }
+
+        // ── The form on the stream (ECOLOGY_SYNC_PLAN S4; Docs/ECOSYSTEM_NETWORK_SYNC.md §3.7) ──────────────────────
+
+        /// <summary>The authority's form event (sends nothing when this shapeshifter is not streamed).</summary>
+        void Publish(int from, int to, float startTime, float seconds)
+        {
+            if (!_replica.MayDecide) return;
+            // the live prisms of the body for this form: a puppet grows to it, and a loss indexed past it is dropped
+            var state = _replica.Decide(from, to, _body.PrismCount, startTime, seconds);
+            state.Write(_formBytes);
+            _published |= PublishExtraState(FaunaExtraChannel.ShapeshifterForm, _formBytes);
+        }
+
+        /// <summary>The authority's first event, once the stream holds it (it is put on the stream after its birth).</summary>
+        void PublishCurrent()
+        {
+            if (_body.Changing)
+                Publish(_body.Form, _body.Target, ShapeshifterNetClock.Now - _body.Progress * _changeSeconds, _changeSeconds);
+            else
+                Publish(_body.Form, _body.Form, ShapeshifterNetClock.Now, 0f);
+        }
+
+        float _changeSeconds;
+
+        /// <summary>Taken onto a stream (again): its form is published again on the next tick (<see cref="PublishCurrent"/>).</summary>
+        protected internal override void OnStreamBound()
+        {
+            _published = false;
+            base.OnStreamBound();
+        }
+
+        protected override void OnEnteredPuppetMode()
+        {
+            base.OnEnteredPuppetMode();
+            _replica.EnterPuppet();
+        }
+
+        protected override void OnReplicatedExtraState(FaunaExtraChannel channel, System.ReadOnlySpan<byte> payload)
+        {
+            if (channel != FaunaExtraChannel.ShapeshifterForm)
+            {
+                base.OnReplicatedExtraState(channel, payload);
+                return;
+            }
+            if (_body == null || _leaving || !ShapeshifterFormState.TryRead(payload, out var state)) return;
+            Settle(_replica.Receive(state, _body.Changing, _body.Form), state);
+        }
+
+        /// <summary>A puppet carries out what the form event says (<see cref="ShapeshifterFormReplica"/> decided which).</summary>
+        void Settle(ShapeshifterFormAction action, in ShapeshifterFormState state)
+        {
+            if (!IsValidForm(state.Form) || !IsValidForm(state.Target)) return;
+            switch (action)
+            {
+                case ShapeshifterFormAction.Reseat:
+                    Reseat(state.Form, state.Prisms);
+                    if (state.IsChanging) JoinChange(state);
+                    break;
+                case ShapeshifterFormAction.Rest:
+                    MatchPrismCount(state.Prisms);
+                    CacheBodyPrisms();
+                    break;
+                case ShapeshifterFormAction.Begin:
+                    MatchPrismCount(state.Prisms);
+                    JoinChange(state);
+                    break;
+            }
+        }
+
+        bool IsValidForm(int form) => _lib != null && form >= 0 && form < _lib.Forms.Length;
+
+        /// <summary>Start the event's change, as far along its turning line as the host is now.</summary>
+        void JoinChange(in ShapeshifterFormState state)
+        {
+            float progress = state.ProgressAt(ShapeshifterNetClock.Now);
+            if (!ApplyChange(state.Target, state.Seconds)) return;
+            _changeSeconds = state.Seconds;
+            if (progress > 0f) _body.Advance(progress);
+        }
+
+        /// <summary>
+        /// Grow prisms at the heart until the body has <paramref name="prisms"/> (the host stepped up: its new prism was
+        /// born at the heart before the change began). A puppet never sheds one here: a prism the host lost reached it
+        /// as a PrismLoss, and the change's own seat assignment frees any the new form has no place for.
+        /// </summary>
+        void MatchPrismCount(int prisms)
+        {
+            int want = Mathf.Clamp(prisms, 0, 20);
+            bool grew = false;
+            while (_body.PrismCount < want) { AddGrownPrism(); grew = true; }
+            if (grew) ArmourBody();
+        }
+
+        /// <summary>
+        /// Become <paramref name="form"/> at rest with <paramref name="prisms"/> prisms, at once. Only for a puppet's
+        /// FIRST event (it is born on the frame its event arrives, or one frame before it: the body it rolled for itself
+        /// is replaced before it is seen) or a body that no longer matches the host's. Surplus prisms are removed
+        /// outright: they were never the host's.
+        /// </summary>
+        void Reseat(int form, int prisms)
+        {
+            int want = Mathf.Clamp(prisms, 1, 20);
+            while (_body.PrismCount > want)
+            {
+                var hp = _body.PrismAt(_body.PrismCount - 1);
+                _body.Remove(hp);
+                if (hp) Destroy(hp.gameObject);
+            }
+            while (_body.PrismCount < want) AddGrownPrism();
+            _body.Rest(form);
+            _body.SeatAtRest();
+            for (int i = 0; i < _body.PrismCount; i++) Size(i);
+            CacheBodyPrisms();
+            ArmourBody();
+            ApplyElementScale();
+        }
+
+        /// <summary>A loss aimed at an older body (an index past the last form event's prisms) is dropped (S2's warning).</summary>
+        public override void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
+        {
+            if (!_replica.AcceptsPrismLoss(prismIndex)) return;
+            base.ApplyReplicatedBodyPrismLoss(prismIndex, killerName);
         }
 
         /// <summary>The seconds the library gives the line from the body's form to <paramref name="to"/>, or 0 when it
@@ -495,18 +792,42 @@ namespace CosmicShore.Gameplay
         {
             if (_body == null || _leaving) return;
             ApplyElementScale();
+            if (_replica.MayDecide && !_published && Stream) PublishCurrent();
+            // the skin answers the body's own turning (the ragdoll chain); a change shows its own decode instead
+            var eye = Camera.main;
+            if (skin && eye) _body.Turn(skin.transform, Time.deltaTime, eye.transform.position);
             if (_body.Changing)
             {
                 if (_body.Tick(Time.deltaTime))
+                {
                     _restUntil = Time.time + Random.Range(restSeconds.x, restSeconds.y);
+                    // a puppet: the event that came during the change is applied now (a change is never interrupted)
+                    if (!_replica.MayDecide)
+                    {
+                        var action = _replica.TakePending(_body.Form, out var pending);
+                        if (action != ShapeshifterFormAction.Ignore) Settle(action, pending);
+                    }
+                }
                 return;
             }
-            if (!IsSimAuthority) return;
+            // A puppet decides nothing: no rest timer, no meal and no prism count moves its form. The host's events do.
+            if (!IsSimAuthority || !_replica.MayDecide) return;
             // a swarm converging to a colony does nothing else until it merges (the lead merges it when the time is up)
             if (_gatherLead)
             {
                 if (_gatherLead._leaving) EndConverging();
-                else if (_gatherLead == this && Time.time >= _gatherUntil) MergeIntoColony();
+                else if (_gatherLead == this)
+                {
+                    if (_mimic != null)
+                    {
+                        // the colony's field builds on a worker thread; the swarm swims to its meeting point meanwhile,
+                        // then schools in the colony's shape for the mimic's time before it becomes it
+                        if (_mimic.Running) _mimic.Tick(Time.deltaTime);
+                        else if (_mimic.TryStart(_gathered)) _gatherUntil = Time.time + shapes.MimicSeconds;
+                        else if (_mimic.Failed || Time.time >= _mimicWaitUntil) _mimic = null;
+                    }
+                    if (Time.time >= _gatherUntil && (_mimic == null || _mimic.Running)) MergeIntoColony();
+                }
                 return;
             }
             if (_settle)
@@ -526,8 +847,13 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Grow: a banked meal is a new prism, and the body steps up a rung.
-            if (_bank >= growthVolume && live < 20)
+            // The ecology, in a cell that grows flora: measured once a frame; its levers below.
+            var eco = Ecology;
+            if (eco != null) TickEcology(eco);
+
+            // Grow: a banked meal is a new prism, and the body steps up a rung (not while the cell's shapeshifters eat
+            // faster than its demand: the ecology's grow gate).
+            if (_bank >= growthVolume && live < 20 && !(eco is { GrowBlocked: true }))
             {
                 int up = _lib.BodyOfCount(form, live + 1);
                 if (up >= 0)
@@ -541,8 +867,15 @@ namespace CosmicShore.Gameplay
             // Starve: a long hunger sheds one prism, and the body steps down when it next rests.
             if (Starve(live)) return;
 
-            // Merge or split, by how crowded its school is.
-            if (Time.time >= _nextKin)
+            // The ecology's split: at the size the demand asks for (smaller when the cell needs more mouths), it splits.
+            if (eco != null && live > 1 && live >= eco.SplitSize && Time.time >= _nextEcoSplit)
+            {
+                _nextEcoSplit = Time.time + kinSeconds;
+                if (TrySplit(live)) return;
+            }
+
+            // Merge or split, by how crowded its school is (with the ecology, its demand moves those levers instead).
+            if (eco == null && Time.time >= _nextKin)
             {
                 _nextKin = Time.time + kinSeconds;
                 if (Kin(live)) return;
@@ -563,20 +896,28 @@ namespace CosmicShore.Gameplay
 
         void Grow(int up)
         {
-            // born at the heart, from nothing (continuity: it grows in, it does not pop), then rides to its seat
-            var hp = _body.AddPrism(crystal ? body.transform.InverseTransformPoint(crystal.transform.position) : Vector3.zero);
-            hp.ChangeTeam(domain);
-            hp.Initialize("FaunaPrefab");
-            CacheBodyPrisms();
+            AddGrownPrism();
             Change(up, LineSeconds(up));
             ArmourBody();       // the element's law reaches the new prism (Mass shielded, Charge dangerous)
         }
 
+        /// <summary>A new prism, born at the heart from nothing (continuity: it grows in, it does not pop); the next
+        /// change carries it to its seat. The host's step up, and a puppet's copy of it.</summary>
+        void AddGrownPrism()
+        {
+            var hp = _body.AddPrism(crystal ? body.transform.InverseTransformPoint(crystal.transform.position) : Vector3.zero);
+            hp.ChangeTeam(domain);
+            hp.Initialize("FaunaPrefab");
+            CacheBodyPrisms();
+        }
+
         protected override void OnFed(float volume)
         {
-            if (_leaving) return;
+            // a puppet still grazes its own peer's mass (the movers contract), but its meals decide nothing: the host's do
+            if (_leaving || !_replica.MayDecide) return;
             volume = Mathf.Max(0f, volume);
             _lastFed = Time.time;
+            Ecology?.Eat(volume);
             // no more than a full ladder's worth is ever banked
             _bank = Mathf.Min(_bank + volume, growthVolume * 20f);
             // a crystal is minted only from what it eats (Garrett, 2026-12-13): its element, the domain of what it ate
@@ -659,10 +1000,15 @@ namespace CosmicShore.Gameplay
 
             int got = best.PrismCount;
             var minted = new List<int>(best._minted);
+            best._minted.Clear();   // they come with it, so its death frees none of them
             // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
             if (!best.Predated(name, transform)) return false;
             _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
-            for (int i = 0; i < minted.Count && _minted.Count < MostMinted; i++) _minted.Add(minted[i]);
+            for (int i = 0; i < minted.Count; i++)
+            {
+                if (_minted.Count < MostMinted) _minted.Add(minted[i]);
+                else FreeMinted(minted[i], i);   // no room to carry it: it drops as lime
+            }
             return true;
         }
 
@@ -747,30 +1093,19 @@ namespace CosmicShore.Gameplay
                 float sq = (o.transform.position - here).sqrMagnitude;
                 if (sq <= reachSq) s_candidates.Add((o, sq));
             }
-            System.Array.Clear(s_have, 0, s_have.Length);
-            for (int i = 0; i < s_candidates.Count; i++) s_candidates[i].who.CountTokens(s_have);
-            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return false;
-
-            // the nearest who between them hold the recipe: each one taken holds a crystal it still needs
+            // the crowd, nearest first, picks the colony whose prisms its bodies fit best (by its crystals, or by its
+            // prisms) and who of it goes (ShapeshifterRecipes.Choose)
             s_candidates.Sort((a, b) => a.sq.CompareTo(b.sq));
-            System.Array.Copy(recipes.Recipe(colony, crystals), s_need, s_need.Length);
-            int owed = 0;
-            for (int t = 0; t < s_need.Length; t++) owed += s_need[t];
-            _gathered = new List<ShapeshifterFauna>();
+            s_crowd.Clear();
+            for (int i = 0; i < s_candidates.Count; i++) s_crowd.Add(s_candidates[i].who);
+            if (!ChooseFrom(recipes, s_crowd, out int colony, out int crystals)) return false;
+            _gathered = new List<ShapeshifterFauna>(s_taken.Count);
             var meet = Vector3.zero;
-            for (int i = 0; i < s_candidates.Count && owed > 0; i++)
+            for (int i = 0; i < s_taken.Count; i++)
             {
-                var o = s_candidates[i].who;
-                int took = o.Spend(s_need);
-                if (took == 0) continue;
-                owed -= took;
+                var o = s_crowd[s_taken[i]];
                 _gathered.Add(o);
                 meet += o.transform.position;
-            }
-            if (owed > 0 || _gathered.Count == 0)
-            {
-                _gathered = null;           // cannot happen when the counts converged; kept honest
-                return false;
             }
             meet /= _gathered.Count;
             float until = Time.time + convergeSeconds;
@@ -781,6 +1116,7 @@ namespace CosmicShore.Gameplay
                 o._gatherAt = meet;
                 o._gatherUntil = until;
             }
+            var leader = this;
             if (_gatherLead != this)
             {
                 // the crowd that asked is not one of those it needs: one of them leads (the nearest)
@@ -788,32 +1124,65 @@ namespace CosmicShore.Gameplay
                 lead._gathered = _gathered;
                 _gathered = null;
                 for (int i = 0; i < lead._gathered.Count; i++) lead._gathered[i]._gatherLead = lead;
+                leader = lead;
+            }
+            leader._mergeColony = colony;
+            leader._mergeCrystals = crystals;
+            // the colony has a murmuration field: the swarm will school in its shape before it merges (its field starts
+            // building now); the mimic stands where they meet, drawn in from the membrane once its size is known
+            string key = _lib.Colonies[colony].Key;
+            if (shapes.HasMimic(key) && shapes.Murmurations.TryGet(key, out _))
+            {
+                var centre = host.transform.position;
+                leader._mimic = new ShapeshifterMimic(shapes, key, centre, meet, host.MembraneRadius);
+                leader._mimicWaitUntil = until + convergeSeconds;
+                shapes.TryMimicField(key, out _, out _);
+                var swarm = leader._gathered;
+                for (int i = 0; i < swarm.Count; i++)
+                {
+                    swarm[i]._mimicIndex = i;
+                    swarm[i]._gatherAt = meet;
+                }
             }
             return true;
         }
 
-        /// <summary>Take from <paramref name="need"/> every crystal of this one's it still holds a place for; how many.</summary>
-        int Spend(int[] need)
+        /// <summary>The colony <paramref name="crowd"/> (nearest first) becomes and who of it goes (into s_taken, indices
+        /// into the crowd); false when it makes none.</summary>
+        bool ChooseFrom(ShapeshifterRecipes recipes, List<ShapeshifterFauna> crowd, out int colony, out int crystals)
         {
-            int took = 0, t = Token;
-            if (t >= 0 && need[t] > 0) { need[t]--; took++; }
-            for (int i = 0; i < _minted.Count; i++)
-                if (need[_minted[i]] > 0) { need[_minted[i]]--; took++; }
-            return took;
+            int n = crowd.Count;
+            if (s_tok.Length < n) { s_tok = new int[n]; s_pr = new int[n]; s_mint = new int[n][]; }
+            for (int i = 0; i < n; i++)
+            {
+                var o = crowd[i];
+                s_tok[i] = o.Token;
+                s_pr[i] = o.PrismCount;
+                s_mint[i] = o._minted.ToArray();
+            }
+            var route = recipes.Choose(n, s_tok, s_pr, s_mint, s_taken, out colony, out crystals, colonyTiers, leastBigSwarm);
+            return route != ShapeshifterRecipes.Route.None && s_taken.Count > 0;
         }
 
         void EndConverging()
         {
             _gatherLead = null;
             _gathered = null;
+            _mimic = null;
+            _mimicIndex = -1;
         }
 
         void MergeIntoColony()
         {
             var swarm = _gathered;
             _gathered = null;
+            // the size the swarm was as a share of the colony's own: the colony grows from there (its mimic's scale)
+            float fromScale = _mimic is { Running: true } ran ? ran.Scale : 0f;
+            int chosenColony = _mergeColony, chosenCrystals = _mergeCrystals;
+            _mergeColony = -1;
             if (swarm == null) { EndConverging(); return; }
             // who is still here and still with it
+            int gathered = swarm.Count;
             swarm.RemoveAll(o => !o || o._leaving || o._gatherLead != this || o._body == null || o.IsPredationImmune);
             for (int i = 0; i < swarm.Count; i++) swarm[i].EndConverging();
             EndConverging();
@@ -822,20 +1191,45 @@ namespace CosmicShore.Gameplay
             var host = HostCell;
             var config = shapes.ColonyConfig;
             if (recipes == null || !host || !config || config.FaunaPrefab is not ShapeshifterColony prefab || swarm.Count == 0) return;
-            // the colony is what they hold NOW (one may have been eaten on the way): still the largest their crystals make
-            System.Array.Clear(s_have, 0, s_have.Length);
             var meet = Vector3.zero;
-            for (int i = 0; i < swarm.Count; i++)
-            {
-                swarm[i].CountTokens(s_have);
-                meet += swarm[i].transform.position;
-            }
+            for (int i = 0; i < swarm.Count; i++) meet += swarm[i].transform.position;
             meet /= swarm.Count;
-            if (!recipes.Converge(s_have, out int colony, out int crystals, colonyTiers)) return;
+            int colony = chosenColony, crystals = chosenCrystals;
+            if (swarm.Count != gathered || colony < 0)
+            {
+                // one was lost on the way: the colony is what those left choose NOW (nearest the meeting point first),
+                // and only the ones it takes go; the rest swim on free
+                swarm.Sort((a, b) => (a.transform.position - meet).sqrMagnitude.CompareTo((b.transform.position - meet).sqrMagnitude));
+                if (!ChooseFrom(recipes, swarm, out colony, out crystals)) return;
+                s_crowd.Clear();
+                for (int i = 0; i < s_taken.Count; i++) s_crowd.Add(swarm[s_taken[i]]);
+                swarm.Clear();
+                swarm.AddRange(s_crowd);
+                meet = Vector3.zero;
+                for (int i = 0; i < swarm.Count; i++) meet += swarm[i].transform.position;
+                meet /= swarm.Count;
+            }
+
+            if (fromScale <= 0f)
+            {
+                // no mimic: the crowd's own spread against the colony's length
+                float spread = 0f;
+                for (int i = 0; i < swarm.Count; i++) spread = Mathf.Max(spread, (swarm[i].transform.position - meet).magnitude);
+                ShapeshifterColonyPose.Extent(_lib, _lib.Colonies[colony], crystals, out float length, out _, out _);
+                fromScale = length > 0f ? Mathf.Min(1f, 2f * spread / length) : 1f;
+            }
 
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
-            born.Prepare(colony, crystals, meet);
+            // a Big or Giant is born the size its swarm's mass pays for and eats the rest (Garrett, 2026-12-19); a Kaiju
+            // leaves the cell, so it owes the cell nothing and grows to its size as it goes
+            float brought = -1f;
+            if (_lib.Colonies[colony].Tier != (int)ShapeshifterColonyTier.Kaiju)
+            {
+                brought = 0f;
+                for (int i = 0; i < swarm.Count; i++) brought += swarm[i].BodyVolume;
+            }
+            born.Prepare(colony, crystals, meet, fromScale, brought);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);
@@ -849,10 +1243,14 @@ namespace CosmicShore.Gameplay
                 bool heartUsed = t >= 0 && s_need[t] > 0;
                 if (heartUsed) s_need[t]--;
                 for (int k = 0; k < o._minted.Count; k++)
-                    if (s_need[o._minted[k]] > 0) s_need[o._minted[k]]--;
+                {
+                    int m = o._minted[k];
+                    if (s_need[m] > 0) s_need[m]--;
+                    else o.FreeMinted(m, k);   // a spare: the colony has no room for it, so it drops as lime
+                }
                 o._minted.Clear();
                 // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
-                if (heartUsed && o.crystal) o.crystal.gameObject.SetActive(false);
+                if (heartUsed) o.PassHeartOn();
                 o.Predated(born.name, born.transform);
             }
         }
@@ -901,12 +1299,14 @@ namespace CosmicShore.Gameplay
             // the shapeshifter's mass goes into the species it became, and so does its heart (Garrett, 2026-12-13,
             // decision 3B): the species' heart IS it, so this one is put out before the devour and no loose heart drops
             // (Fauna.ReleaseHeart frees only a heart that is still active)
-            if (crystal) crystal.gameObject.SetActive(false);
+            PassHeartOn();
             return Predated(born.name, born.transform);
         }
 
         protected override void OnDeath(string killerName = "")
         {
+            // every crystal it carried leaves with its heart: what it minted and never spent drops as lime
+            FreeAllMinted();
             _leaving = true;
             LeaveSchool();
             base.OnDeath(killerName);

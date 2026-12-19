@@ -71,6 +71,26 @@ namespace CosmicShore.Gameplay
         /// <summary>The colony this segment belongs to. Set by <see cref="WormFauna"/> on adoption.</summary>
         public WormFauna Colony { get; set; }
 
+        // ── Networked through its colony (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4, channel 17) ─────────────────
+        // A segment is not a streamed creature of its own: its colony's topology names it by this id (the host's,
+        // unique in the session, so a split's rear half is found again by the new colony on every peer), a prism shot
+        // on a guest's copy is reported through the colony, and its death is the host's.
+
+        /// <summary>Its id in the colony topology on the wire (0 = never put on the wire).</summary>
+        public ushort NetSegmentId { get; set; }
+
+        /// <summary>How it died, for its colony's topology (every guest's copy dies the same way).</summary>
+        public LifeformDeathStyle DeathStyleForReplication => DeathStyle;
+
+        // A guest's segments by id, so a colony born of a split finds the half it adopts (WormFauna.ApplyTopology).
+        static readonly System.Collections.Generic.Dictionary<ushort, WormSegmentFauna> s_puppetsById = new();
+
+        /// <summary>A guest's live segment with this id (it may belong to another colony: a split moves it), or null.</summary>
+        public static WormSegmentFauna PuppetById(ushort id) =>
+            id != 0 && s_puppetsById.TryGetValue(id, out var seg) && seg ? seg : null;
+
+        bool _applyingColonyLoss;
+
         /// <summary>
         /// What this member is. FIXED at birth: a colony that loses an end GROWS a real
         /// replacement on its next production cycle (WormFauna.TickProduction) rather than
@@ -163,6 +183,27 @@ namespace CosmicShore.Gameplay
         /// <summary>Public bridge so the colony can keep the spatial index honest each frame.</summary>
         public void SyncBodyPrismsToIndex() => NotifyBodyPrismsMoved();
 
+        protected override void OnEnteredPuppetMode()
+        {
+            base.OnEnteredPuppetMode();
+            if (NetSegmentId != 0) s_puppetsById[NetSegmentId] = this;
+        }
+
+        protected override void OnDestroy()
+        {
+            if (NetSegmentId != 0 && s_puppetsById.TryGetValue(NetSegmentId, out var seg) && seg == this)
+                s_puppetsById.Remove(NetSegmentId);
+            base.OnDestroy();
+        }
+
+        /// <summary>A prism loss the host resolved (or, on the host, a guest reported), routed here by the colony.</summary>
+        public void ApplyColonyPrismLoss(int prismIndex, string killerName)
+        {
+            _applyingColonyLoss = true;
+            try { ApplyReplicatedBodyPrismLoss(prismIndex, killerName); }
+            finally { _applyingColonyLoss = false; }
+        }
+
         /// <summary>
         /// The jaws: centroid of this segment's live AUTHORED danger prisms (the head's fangs /
         /// the tail's stinger - never a Charge body's elemental danger, <see cref="Fauna.IsAuthoredDanger"/>) — the suction sink a devoured creature implodes toward,
@@ -201,6 +242,15 @@ namespace CosmicShore.Gameplay
         public override void OnBodyPrismExploded(HealthPrism prism, string killerName)
         {
             if (_dead) return;
+            int index = IndexOfBodyPrism(prism);
+            if (!IsSimAuthority)
+            {
+                // A guest's segment: the shot goes to the host (a loss it just applied from the host does not), and its
+                // death is the host's to declare, through the colony's topology.
+                if (!_applyingColonyLoss && Colony && index >= 0) Colony.ReportSegmentPrismLoss(this, index, killerName);
+                return;
+            }
+            if (Colony && index >= 0) Colony.SegmentPrismLost(this, index, killerName);
             base.OnBodyPrismExploded(prism, killerName);
         }
 

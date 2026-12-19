@@ -20,6 +20,8 @@ namespace CosmicShore.Player
     ///   key NAME       tap a key (Input System Key name: Enter, Escape, Tab, UpArrow…)
     ///   hold NAME N    hold a key for N frames
     ///   pad BUTTON     tap a gamepad button (buttonSouth, startButton, dpad.up…)
+    ///   padhold BUTTON N [V]  hold a gamepad button or trigger for N frames, pressed V deep (0-1, default 1)
+    ///   stick SIDE X,Y N      hold the left or right gamepad stick at X,Y (each -1..1, y up) for N frames
     ///   scroll X,Y N   turn the mouse wheel N notches at a point (negative: towards the user)
     ///   drag X,Y X,Y F press at the first point, move to the second over F frames, release
     /// </summary>
@@ -30,6 +32,12 @@ namespace CosmicShore.Player
         Keyboard _kb;
         Mouse _mouse;
         Gamepad _pad;
+
+        /// <summary>
+        /// The sticks and triggers a script is holding now. A connected real pad is polled every frame and
+        /// would write its rest value over them, so the poll leaves these alone until the hold ends.
+        /// </summary>
+        internal static readonly HashSet<object> ScriptHeld = new();
 
         public bool IsEmpty => _steps.Count == 0;
         public int LastFrame => _steps.Count == 0 ? 0 : _steps.Keys.Max() + 4;
@@ -104,6 +112,28 @@ namespace CosmicShore.Player
                     case "pad":
                         Tap(PadButton(arg), frame, 2);
                         break;
+                    case "padhold":
+                    {
+                        // A trigger the game reads as held (the Stoat's swing), at a squeeze depth.
+                        var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        var button = PadButton(a[0]);
+                        float depth = a.Length > 2 ? float.Parse(a[2], CultureInfo.InvariantCulture) : 1f;
+                        button.SetRaw(depth);
+                        ScriptHeld.Add(button);
+                        _releases.Add((frame + Math.Max(1, int.Parse(a[1], CultureInfo.InvariantCulture)), () => { ScriptHeld.Remove(button); button.SetRaw(false); }));
+                        break;
+                    }
+                    case "stick":
+                    {
+                        var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        var stick = a[0].StartsWith("r", StringComparison.OrdinalIgnoreCase) ? _pad.rightStick : _pad.leftStick;
+                        var xy = a[1].Split(',');
+                        var tilt = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
+                        stick.SetRaw(tilt);
+                        ScriptHeld.Add(stick);
+                        _releases.Add((frame + Math.Max(1, int.Parse(a[2], CultureInfo.InvariantCulture)), () => { ScriptHeld.Remove(stick); stick.SetRaw(Vector2.zero); }));
+                        break;
+                    }
                     case "scroll":
                     {
                         // One frame of wheel at the point, in the units the window reports (a notch is 120).
@@ -167,6 +197,7 @@ namespace CosmicShore.Player
                     case "timescale": Time.timeScale = float.Parse(arg.Trim(), CultureInfo.InvariantCulture); Console.WriteLine($"[input] timeScale {Time.timeScale}"); break;
                     case "lookat": Inspector.LookAt(float.Parse(arg.Trim(), CultureInfo.InvariantCulture)); break;
                     case "vessels": Inspector.Vessels(); break;
+                    case "autopilot": Inspector.Autopilot(arg.Trim()); break;
                     case "party": Inspector.Party(arg.Trim()); break;
                     // netsim SPEC: the network simulator (docs/MULTIPLAYER.md §6.2), e.g. "4g", "latency=80", "down", "off".
                     case "netsim": Console.WriteLine(CosmicShore.Engine.Networking.NetSimulator.Apply(arg)); break;
@@ -203,7 +234,8 @@ namespace CosmicShore.Player
         void Tap(ButtonControl c, int frame, int frames)
         {
             c.SetRaw(true);
-            _releases.Add((frame + Math.Max(1, frames), () => c.SetRaw(false)));
+            ScriptHeld.Add(c);   // a tapped trigger must outlive the real pad's poll (it reads 0 at rest)
+            _releases.Add((frame + Math.Max(1, frames), () => { ScriptHeld.Remove(c); c.SetRaw(false); }));
         }
 
         ButtonControl PadButton(string name)

@@ -324,6 +324,23 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void SetTierHold(bool held) => tierHold = held;
 
+        // Frenzy hold: a FOURTH independent axis, owned only by the spawn loop itself. While the cell around the hull is in
+        // a Frenzy that stops trails (FrenzyVesselRules, Garrett 2026-12-17), nothing is laid; it lifts the moment the
+        // Frenzy does. Re-read a few times a second, not every frame (the lookup walks the active cells).
+        const float FrenzyHoldRecheckSeconds = 0.25f;
+        bool frenzyHold;
+        float frenzyHoldCheckedAt = float.NegativeInfinity;
+
+        /// <summary>True while a Frenzy in the hull's cell holds its trail.</summary>
+        public bool FrenzyHoldsTrail => frenzyHold;
+
+        void RefreshFrenzyHold()
+        {
+            if (Time.time - frenzyHoldCheckedAt < FrenzyHoldRecheckSeconds) return;
+            frenzyHoldCheckedAt = Time.time;
+            frenzyHold = FrenzyVesselRules.HoldsTrail(transform.position);
+        }
+
         public void ToggleBlockWaitTime(bool extended)
         {
             waitTime = extended ? defaultWaitTime * 3f : defaultWaitTime;
@@ -410,7 +427,8 @@ namespace CosmicShore.Gameplay
                     travelled = float.PositiveInfinity;
                     moved = 0f;
                 }
-                if (spawnerEnabled && !trailPenUp && !tierHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
+                RefreshFrenzyHold();
+                if (spawnerEnabled && !trailPenUp && !tierHold && !frenzyHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
                 {
                     float step = moved;
                     sinceLay += Time.deltaTime;

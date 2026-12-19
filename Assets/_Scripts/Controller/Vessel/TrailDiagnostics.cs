@@ -140,7 +140,7 @@ namespace CosmicShore.Gameplay
             DiagnosticsHUD.SetStat(Section, "lay",
                 $"wl {_prisms.Wavelength:0.0}  spacing {_prisms.LaySpacing:0.0}  gap {_prisms.Gap:0.0}  " +
                 $"scale x{_prisms.XScaler:0.00} y{_prisms.YScaler:0.00} z{_prisms.ZScaler:0.00}" +
-                $"{(_prisms.PenUp ? "  PEN UP" : "")}{(_prisms.TierHeld ? "  TIER HOLD" : "")}" +
+                $"{(_prisms.PenUp ? "  PEN UP" : "")}{(_prisms.TierHeld ? "  TIER HOLD" : "")}{(_prisms.FrenzyHoldsTrail ? "  FRENZY HOLD" : "")}" +
                 $"  drift keeps nose clear {(_prisms.DriftKeepsNoseClear ? "ON" : "OFF")}");
             DiagnosticsHUD.SetStat(Section, "last gap",
                 $"rail A {Show(_gapA, _hasA)}  rail B {Show(_gapB, _hasB)}  min/2s {Show(_shownMinGap, true)}");

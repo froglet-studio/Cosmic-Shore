@@ -294,16 +294,8 @@ namespace CosmicShore.Gameplay
             // deferred heart (an interrupted wither must not swallow the crystal). Idempotent.
             ReleaseHeart();
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // that covers clients whose wither started ~RTT later, and a client does nothing at
-            // all (destroying a replicated NetworkObject locally is an NGO error). Unnetworked
-            // fauna fall straight through to the legacy removal below.
-            if (DespawnOrDestroy())
-            {
-                if (LightFaunaManager) LightFaunaManager.Deregister(this);
-                return;
-            }
-
+            // Every peer removes its own husk after its own wither, a streamed creature included:
+            // it carries no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             if (LightFaunaManager)
                 LightFaunaManager.RemoveFauna(this);
             else
@@ -1259,11 +1251,11 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform: integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer though — the body prisms are registered, moving mass,
-            // so their index entries must follow the replicated transform or this peer's AOE
-            // and fauna senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame): integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer though — the body prisms are registered, moving
+            // mass, so their index entries must follow the replicated pose or this peer's AOE and
+            // fauna senses would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();
@@ -1287,7 +1279,7 @@ namespace CosmicShore.Gameplay
             }
             else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
-                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
                 desiredRotation = heading;
 
             transform.position += swim * Time.deltaTime;
@@ -1325,6 +1317,11 @@ namespace CosmicShore.Gameplay
         float FlockStomachShare => starvationSeconds > 0f
             ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
             : 1f;
+
+        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
+        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
+        /// surface).</summary>
+        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,

@@ -141,7 +141,10 @@ curl -s -X POST -d '{"cmd":"do","arg":"click 640,360"}' http://127.0.0.1:47800/
 
 Commands: `state`, `do VERB ARGS`, `wait N`, `screenshot [PATH]`, `find TEXT`,
 `hierarchy [ROOT[:DEPTH]]`, `get OBJ COMP MEMBER`, `set OBJ COMP MEMBER VALUE`, `ui_at X,Y`,
-`dump_ui NAME[:DEPTH]`, `logs [N]`, `scene NAME`, `quit` (`src/CosmicShore.Player/ControlServer.cs`).
+`dump_ui NAME[:DEPTH]`, `logs [N]`, `scene NAME`, `window show|hide|place X,Y,WxH`, `play MODE [I] [P]`, `menu`,
+`quit` (`src/CosmicShore.Player/ControlServer.cs`). The port refuses any request that carries an `Origin` header (a
+web page's), and, when `AMOEBIUS_CONTROL_KEY` is set in the player's environment, any request without that key in
+`X-Amoebius-Key`.
 An unattended run without a port: `--frames N --shot F:out.png --do "F:click X,Y"`
 (`docs/ARCHITECTURE.md` §11.4).
 

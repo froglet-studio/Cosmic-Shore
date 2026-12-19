@@ -496,7 +496,7 @@ Start a game with it shown: `--diag`, `COSMIC_SHORE_DIAG=1`, or the launcher's S
 | `--size WxH` | Window size |
 | `--frames N` | Quit after N frames |
 | `--screenshot out.png` / `--shot F:path` | Capture frame F |
-| `--do "F:click X,Y"` · `type TEXT` · `key NAME` · `hold NAME N` · `pad BUTTON` · `scroll X,Y N` (wheel notches) · `drag X,Y X,Y F` (press, move over F frames, release) | Scripted input (how these screenshots were made) |
+| `--do "F:click X,Y"` · `type TEXT` · `key NAME` · `hold NAME N` · `pad BUTTON` · `padhold BUTTON N [V]` · `stick left|right X,Y N` · `autopilot on|off` (the game's AI flies your vessel) · `scroll X,Y N` (wheel notches) · `drag X,Y X,Y F` (press, move over F frames, release) | Scripted input (how these screenshots were made) |
 | `--do "F:inspect OBJECT Component"` · `eval Type.Member` | Print live state at frame F |
 | `--record DIR:FROM-TO` | Record frames (`tools/record_session.sh` makes a video) |
 | `--headless` · `--verbose` · `--seed S` | No window · every log channel · reproducible runs |
@@ -529,6 +529,23 @@ change without writing it. Close the scene in Unity before writing to it.
 request is one command - `state`, `do click X,Y`, `wait N`, `screenshot`, `find`, `hierarchy`,
 `get`/`set` a live component member, `ui_at X,Y`, `dump_ui`, `logs`, `scene`, `quit` - run on the
 main thread between frames, where a `--do` step runs (`src/CosmicShore.Player/ControlServer.cs`).
+
+The port answers tools, never web pages: a request that carries an `Origin` header is refused (a browser adds one to
+every cross-site POST, and `do eval` runs code). When `AMOEBIUS_CONTROL_KEY` is set in the player's environment,
+every request must also repeat it in the `X-Amoebius-Key` header.
+
+**A host app's warm player** (the Froglet Hub, 2026-12-19). `amoebius://warm?port=N&owner=HWND[&size=WxH]` makes the
+launcher start the player `--windowed --hidden --borderless --owner HWND --control-port N`, with no launcher window,
+or not at all when the build is not fresh (exit code 3). The launcher honours it only when it was itself started
+with a control key in its environment, which a clicked link cannot set (`TestSceneLink.ParseWarm`); the launcher
+says it knows the link with the value `Warm` beside its `amoebius://` registration. The player's window is then
+owned by the host's window (`HostWindow`, Windows only: in front of the host, hidden with it, no taskbar button,
+closed when the host is gone), idles while hidden (a few ticks a second, nothing drawn), and the host drives it over
+the control port: `play MODE [I] [P]` opens and starts an arcade card in the running player (through the menu when a
+game is on), `window place X,Y,WxH`, `window show`, `window hide`, and `menu` (the game's own
+`SceneLoader.ReturnToMainMenu`). `state` reports `arcade`: `idle`, `menu`, `card` or `started`. A hosted player is a
+person's, so it never answers the first-run prompts for them. Run on Linux under xvfb (the port's key and Origin
+checks, `play`, `menu`, a level switch, the window commands, the idle); the ownership calls are not yet run on Windows.
 
 `cs-mcp` (`src/CosmicShore.Mcp`) wraps it, plus build, test and the Unity isolation check, as an
 MCP server, so Claude Code drives the engine with tools: `engine_build`, `engine_test`,
