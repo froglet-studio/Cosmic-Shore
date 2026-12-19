@@ -31989,3 +31989,19 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-18, claude/showcase-cell-2) A merged colony is born at its swarm's size and grows to its own over about 10 s, with no jump in place or size; its members never pass through each other while its circle widens. A mimic stands inside the membrane at its own size (a Kaiju's mimic need not sit on the nucleus).
 - [ ] (2026-12-18, claude/showcase-cell-4) A crowd becomes the colony whose prisms its bodies fit best: Big, Giant and Kaiju form less often than before (about a third fewer merges), and no Big swarm has fewer than 6 bodies. Fillers that join a swarm drop their hearts as lime crystals when it merges.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
+
+## 🔴 Stoat neck bite aims along the black hole reticle (2026-12-19, claude/stoat-latch-reticle-aim, NOT RUN IN EDITOR)
+
+Garrett, via Yash: the LT bite aims where the reticle aims. `Docs/Stoat/CONTROLS_PLAN.md` decision 21. Verified outside
+Unity only: Unity's Roslyn compiled Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (0 errors), and a dotnet
+reflection runner ran `StoatLatchReticleAimTests` (5) and `StoatLatchTests` (16), all green. `unity_refcompile` and
+`gates.sh` cannot run on this Windows machine.
+- [ ] EditMode: `StoatLatchReticleAimTests` and `StoatLatchTests` green.
+- [ ] Fly the Stoat with a gamepad near small fauna, right stick at rest: the lock ring picks the fauna nearest the middle of the screen, as before.
+- [ ] Hold the right stick left (then right, up, down) with fauna both ahead and beside the reticle: the ring moves to the fauna along the reticle's line, and LT lunges at that one, not the one ahead.
+- [ ] The same after turning round and rolling: stick left is the hull's left, and the bite follows the reticle there.
+- [ ] Right after a sharp swing (camera still easing behind): full tilt still rings the fauna under the reticle.
+- [ ] An AI Stoat still latches fauna ahead of its nose (Toy Box with AI seats).
+- [ ] Charge 5 (Big Game): the reticle aims the bite at a giant the same way.
+- [ ] Lookout view up: the omni hunt reticle works as before.
+- [ ] Judge `latchReticleShare` (1) in `StoatLatchConfig.asset`.

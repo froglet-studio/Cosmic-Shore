@@ -177,6 +177,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Where a hole would be placed now, world space (every peer; the reticle draws it for the local pilot).</summary>
         public Vector3 AimPoint => _status != null && _status.Transform
             ? StoatSlingMath.AimWorld(_status.Transform.position, _status.Transform.rotation, _aimLocal) : Vector3.zero;
+        /// <summary>
+        /// Where the reticle is drawn (world space) and how far the right stick has pushed it off the nose line (0 at rest,
+        /// 1 at full tilt), for the person flying this hull here while this mode flies the swing; false for an AI seat, a
+        /// remote peer or a mode without the swing. The neck latch aims along it (Garrett via Yash, 2026-12-19).
+        /// </summary>
+        public bool TryGetPilotAim(out Vector3 reticleWorld, out float tilt01)
+        {
+            reticleWorld = AimPoint;
+            float outward = config != null ? config.AimSideMax * Mathf.Max(0.01f, config.AimReach(_status)) : 0f;
+            tilt01 = outward > 0f ? Mathf.Clamp01(new Vector2(_aimLocal.x, _aimLocal.y).magnitude / outward) : 0f;
+            return config != null && IsLocalHumanPilot && (!_mode || _mode.UsesOrbit);
+        }
         /// <summary>True while the swing turns the hull (the simulating machine). The warp and the HUD's Time card read it.</summary>
         public bool IsOrbiting => _swinging;
         /// <summary>How well a release RIGHT NOW would be timed, 0..1: the swing has no window, so 1 while it swings you.</summary>
