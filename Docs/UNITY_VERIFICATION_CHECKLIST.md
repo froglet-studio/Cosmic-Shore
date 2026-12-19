@@ -31924,6 +31924,90 @@ the faces under it. Verified outside Unity only: `unity_refcompile` clean for ev
 - [ ] `pathLight` off on the Urchin: nothing lights and the rides are unchanged.
 - [ ] Profiler: `GunVesselTransformer.PathLight` on a rail, on a full gyroid half-pipe and in a grown quasicrystal (ms a frame); GPU frame time with the light on and off on a phone.
 
+## 🔴 Stoat black hole: the soliton disk, swallowed prisms are the accretion disk (2026-12-19, branch `claude/stoat-accretion-disk`, Docs/BLACK_HOLE.md §5.5.2) — NOT OPENED IN UNITY; see the PR for what compiled outside it
+
+What changed: a prism a LensLite hole swallows is no longer sucked straight in. Its fragments (the suction's own) wind
+round the hole, drawn out along the orbit, and drain into the shadow over the same 2 s. Nothing is drawn while the hole
+is not eating. Drawn only: capture, the Mass feed and prism movement are unchanged.
+
+Run the EditMode tests first: `BlackHoleSolitonDiskTests` (4), `BlackHoleLensLiteTests`, and the collision burst's.
+Run `python3 Tools/Shaders/verify_prism_collision_burst.py` on a machine with clang++ (here it ran with MSVC only:
+section D passed; four older checks, two of the velocity boost and two of the suction's face spread, fail under MSVC
+with and without this change).
+
+Then fly the Stoat in its Slingshot game and place holes among prisms (right trigger):
+1. **The prisms make the disk:** each swallowed prism comes apart near the hole and its pieces sweep round it in one
+   plane, long and thin along the orbit, then drain into the shadow. With a steady meal the pieces read as a disk in
+   the prisms' own colours. No golden ring, no glow, no particles.
+2. **No meal, no disk:** a hole with no prism in reach is black with its faint ring only. Two seconds after the last
+   prism is swallowed nothing is left round it.
+3. **It turns one way:** all pieces go round the same way, about the hull's up at the moment the hole was placed.
+4. **No pop:** the frame a prism is swallowed, its pieces start where the prism was (or grow in at the rim when the
+   prism was caught already inside it). A flash, a jump or a prism-sized block appearing at the rim is a fault.
+5. **Culling:** look at a hole from close, with the hole at the screen's edge: the disk must not blink out while part
+   of it is on screen.
+6. **A despawned hole:** release the swing while pieces are live: they finish their orbit where the hole was (stated
+   limit). Say if it reads badly.
+7. **Other eaters are unchanged:** a prism eaten by fauna, a Thief or a smooth well is still sucked straight in.
+8. **Tune by eye:** `BlackHoleConfig` > The soliton disk: `liteDiskRim` 3.5, `liteDiskTurns` 1.5, `liteDiskStretch` 4,
+   `liteDiskFlatten` 0.9, `liteDiskBand` 0.4. `liteDiskRim` 0 is the old straight suction, for an A/B.
+9. **Frame time, before and after** (the reason this is red): the Slingshot game at I4, a hole eating a crowded
+   cluster, `liteDiskRim` 0 vs 3.5, with the FrameTimingManager recipe or the Profiler (CPU main thread and GPU).
+   Expected: no difference on the CPU (no new per-frame work) and a few more instructions per vertex of swallowed
+   prisms on the GPU. Record both numbers here.
+10. **Amoebius:** the same look in the engine (`PrismCollisionBurst.glsl` includes the game's HLSL). Not built or run
+    in this session.
+11. **Twin holes, lenses overlapping (review of #2972):** each pixel of the LensLite look is now drawn by one quad only
+    (the nearest whose hole reaches it; `_BHLiteSolo` marks the single full-screen quad inside a reach). With two holes
+    whose lenses overlap on screen, camera outside both: no step in brightness along either lens's outline, no hole in
+    the lens where they overlap, and a prism in front of the far hole but behind the near one is still bent by the
+    near one. Compiled with DXC against the real URP library (D3D11, Vulkan, Metal); not seen in Unity.
+
+## 🔴 Stoat black hole: the lens lite look and the camera warp (2026-12-13, branch `claude/stoat-hole-lensing`, Docs/BLACK_HOLE.md §5.5) — COMPILED WITH UNITY'S ROSLYN OUTSIDE THE EDITOR, SHADER COMPILED WITH DXC (D3D11) AGAINST THE REAL URP LIBRARY, NOT OPENED IN UNITY
+
+What changed: `BlackHoleConfig.look` is now `LensLite` (2). Horizon holes draw with `BlackHoleLensLite.shader` (a black
+shadow, a thin photon ring, the scene behind bent into an Einstein ring); flying through a hole's reach bends the whole
+view. The fixed golden ring and halo of the Mobile glow no longer draw for horizon holes (smooth wells keep them).
+
+Run the EditMode tests first: `BlackHoleLensLiteTests` (6) and `BlackHoleGlowTests` (the config test now accepts
+LensLite). The shader test compiles the real shader; the others ran outside Unity on dotnet 8 (the maths ones) or need
+the AssetDatabase (the config, material and shader ones: not run).
+
+Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place holes with the right trigger:
+1. **The look at the swing's reach (~100 u):** a pure black disc with a thin warm ring hugging it, and the prisms and sky
+   around the hole visibly pulled toward it (a prism straight behind the hole smears into an arc / ring). No golden halo.
+   No magenta, no grey or black square round the hole (a black square = the camera's opaque copy is missing: report it).
+2. **Right way up:** a prism ABOVE the hole must be bent DOWN toward it, one to the LEFT bent RIGHT. If the image inside the
+   lens is upside down or bends away from the hole, `DirectionToScreen`'s y convention is wrong on this API (it uses URP's
+   ComputeScreenPos convention, `_ProjectionParams.x`).
+3. **No seam:** the lens's outer edge must be invisible (the bend fades out to the reach; a bend under a pixel blends back
+   to the crisp scene). A visible circle or square edge is a fault.
+4. **Foreground stays sharp:** your own vessel and prisms between the camera and the hole are drawn over the lens, unbent.
+   Stated limit: a ray bent onto your vessel shows a smear of the vessel near the ring (the copy cannot see behind it).
+5. **The camera warp:** fly straight through a hole (the straight slingshot) and close past one. The view should swirl
+   and stretch toward the hole as you pass, strongest at closest approach, and the black shadow must fade out before it
+   fills the screen (never a black frame). Pass between twin holes: both bend, no flicker where their lenses overlap.
+6. **Frame time, before and after** (the reason this is red): with the editor NOT in another session's Play, measure
+   the Slingshot game at I4 with two holes on screen, `look` 0 (Mobile) vs 2 (LensLite), with the FrameTimingManager
+   recipe (`windows-verify-tools` memory: toggle, read `GetLatestTimings` ~2 s after, repeat the pairs) or the Profiler's
+   GPU module, and once while flying through a hole (the full-screen moment). Record both numbers here. Expected: one
+   half-resolution opaque copy per camera while a hole is on screen, plus the lens's own pixels (~200 ALU per lensed
+   pixel for one hole). If LensLite is measurably slower, the owner decides (performance never changes the design).
+
+7. **Black, a faint ring (2026-12-19):** the hole paints only a faint thin ring (`liteRingGlow` 0.2), enough to find it
+   in empty space, never a disk or halo. With the game's
+   distant galaxy behind the hole, the galaxy must smear into arcs or a ring round the shadow. If the galaxy does not
+   bend, it is not in the camera's opaque copy (a transparent sky layer): report it.
+8. **Prisms stretch, then thin away:** a prism near a hole is drawn stretched toward it and shrinks to nothing just
+   outside the shadow. No needle or spike may sit on the shadow. `PrismGravityWarp.hlsl` compiled with DXC in a stub
+   only; `verify_prism_gravity_warp.py` did not run here (no C++ compiler on this machine): run it.
+9. **In front is never bent (the depth texture):** a prism or your own vessel in front of the hole is drawn as it
+   is, with no warped copy of it anywhere in the lens, and no straight line across prisms near the hole. Thin dark or
+   unbent patches in the bent picture shaped like a front prism are the stated limit: say how visible they are.
+   Check the Frame Debugger shows the depth texture only while a hole is in view.
+10. **Frame time of the prism stretch:** item 6's measurement again with a crowded cell, `look` 0 vs 2: the prisms'
+   vertex stage now runs the stretch while a hole is live.
+
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
 Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by
@@ -32004,3 +32088,29 @@ the after-Play step. Verified outside Unity only: `unity_refcompile` and `gates.
 - [ ] Render videos (the button) renders the ones left out, one Play session each, and ends in Edit mode by itself.
 - [ ] "Ask every Play" on, a render running: the picker never opens for the render's own Play; it still opens for your own Play press.
 - [ ] Press Render videos with a compile error in the project: after about 20 s the footer reads "rendering stopped: Play mode did not start" and the pill is back to READY.
+
+## Stoat Mass rebalance: smaller stones, no feed (2026-12-19, claude/stoat-mass-rebalance)
+
+`Docs/Stoat/MASS_PLAN.md`, last section. Not run in Unity: `unity_refcompile` and `gates.sh` cannot run on this Windows machine. Run instead: Unity's Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor outside the editor (0 errors); a dotnet reflection runner on `StoatSlingTests` (61 passed, the 17 that need engine calls not run); `author_stoat_assets.py --check` OK; Brood Rush before and after in the headless judge (`brood_judge.py`, 12 matches a set; the shipped numbers twice, the second time on the branch as pushed). In the editor, flying the Stoat:
+- [ ] EditMode: `StoatSlingTests` green (all 78).
+- [ ] Brood Rush, Mass 0: place a hole (right stick, RT) in a dense rival patch. It swallows prisms, the Mass flower does NOT gain a petal, and the Mass card's gauge stays empty.
+- [ ] Collect a Mass crystal: the Mass flower gains as on any other hull, and the next hole pulls harder.
+- [ ] The stone a fed hole leaves is smaller than before (the 20 x 0.75 x 5.5 slab at Mass 0, 40 x 1.5 x 11 at Mass 10; it was 30 x 1.1 x 8.3 and 91 x 3.4 x 25), still shielded. Judge whether it is still too big, or now too small.
+- [ ] At Mass 5 or more the stone is super-shielded and under half that size (about 13 to 22 units wide). Judge whether it still reads as a stone. The omni crystal's super prism follows the same numbers.
+- [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge puts its AI near the field's level at Mass 10 (index 1.11, 1.37 and 1.22 in three runs, third of 8) and low at Mass 0 (0.24 to 0.29); say whether a player's Stoat is still too strong or now too weak, and the stone numbers move from there.
+
+## 🔴 Stoat neck bite aims along the black hole reticle (2026-12-19, claude/stoat-latch-reticle-aim, NOT RUN IN EDITOR)
+
+Garrett, via Yash: the LT bite aims where the reticle aims. `Docs/Stoat/CONTROLS_PLAN.md` decision 21. Verified outside
+Unity only: Unity's Roslyn compiled Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (0 errors), and a dotnet
+reflection runner ran `StoatLatchReticleAimTests` (5) and `StoatLatchTests` (16), all green. `unity_refcompile` and
+`gates.sh` cannot run on this Windows machine.
+- [ ] EditMode: `StoatLatchReticleAimTests` and `StoatLatchTests` green.
+- [ ] Fly the Stoat with a gamepad near small fauna, right stick at rest: the lock ring picks the fauna nearest the middle of the screen, as before.
+- [ ] Hold the right stick left (then right, up, down) with fauna both ahead and beside the reticle: the ring moves to the fauna along the reticle's line, and LT lunges at that one, not the one ahead.
+- [ ] The same after turning round and rolling: stick left is the hull's left, and the bite follows the reticle there.
+- [ ] Right after a sharp swing (camera still easing behind): full tilt still rings the fauna under the reticle.
+- [ ] An AI Stoat still latches fauna ahead of its nose (Toy Box with AI seats).
+- [ ] Charge 5 (Big Game): the reticle aims the bite at a giant the same way.
+- [ ] Lookout view up: the omni hunt reticle works as before.
+- [ ] Judge `latchReticleShare` (1) in `StoatLatchConfig.asset`.
