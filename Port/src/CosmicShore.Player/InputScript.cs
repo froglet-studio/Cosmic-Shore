@@ -197,6 +197,7 @@ namespace CosmicShore.Player
                     case "timescale": Time.timeScale = float.Parse(arg.Trim(), CultureInfo.InvariantCulture); Console.WriteLine($"[input] timeScale {Time.timeScale}"); break;
                     case "lookat": Inspector.LookAt(float.Parse(arg.Trim(), CultureInfo.InvariantCulture)); break;
                     case "vessels": Inspector.Vessels(); break;
+                    case "autopilot": Inspector.Autopilot(arg.Trim()); break;
                     case "party": Inspector.Party(arg.Trim()); break;
                     // netsim SPEC: the network simulator (docs/MULTIPLAYER.md §6.2), e.g. "4g", "latency=80", "down", "off".
                     case "netsim": Console.WriteLine(CosmicShore.Engine.Networking.NetSimulator.Apply(arg)); break;
