@@ -256,13 +256,36 @@ namespace CosmicShore.Gameplay
             return best;
         }
 
+        /// <summary>
+        /// Frees one crystal it minted as an active lime crystal beside it (Garrett, 2026-12-19: "yes spare crystals
+        /// drop as lime"). The <paramref name="nth"/> of a batch sits a little further round a ring, so a handful freed
+        /// at once do not land inside each other. Only the simulating peer frees one.
+        /// </summary>
+        void FreeMinted(int token, int nth)
+        {
+            var host = HostCell;
+            if (!host || token < 0 || !IsSimAuthority) return;
+            const float GoldenAngle = 2.39996f;
+            float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
+            float a = nth * GoldenAngle;
+            var at = transform.position + transform.right * (r * Mathf.Cos(a)) + transform.up * (r * Mathf.Sin(a));
+            LifeFormCrystal.FreeLoose(host, (CosmicShore.Data.Element)ShapeshifterRecipes.ElementOf(token), at);
+        }
+
+        /// <summary>Frees every crystal it minted and still carries (see <see cref="FreeMinted"/>).</summary>
+        void FreeAllMinted()
+        {
+            for (int i = 0; i < _minted.Count; i++) FreeMinted(_minted[i], i);
+            _minted.Clear();
+        }
+
         /// <summary>It is taken into a colony: its heart passes in (none drops, decision 3B) and its body implodes into
         /// <paramref name="into"/>. False when it cannot be taken (dying, immune).</summary>
         public bool PassInto(string byName, Transform into)
         {
             if (_leaving || IsPredationImmune) return false;
             PassHeartOn();
-            _minted.Clear();
+            FreeAllMinted();   // a colony takes in hearts only, so what it minted drops as lime (Garrett, 2026-12-19)
             return Predated(byName, into);
         }
 
@@ -276,6 +299,16 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Its live body prisms.</summary>
         public int PrismCount => _body?.PrismCount ?? 0;
+
+        /// <summary>What its body weighs: the world volume of its live prisms, each at its size.</summary>
+        public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
+
+        /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        public static void ReportEaten(Cell host, float volume)
+        {
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+        }
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -946,10 +979,15 @@ namespace CosmicShore.Gameplay
 
             int got = best.PrismCount;
             var minted = new List<int>(best._minted);
+            best._minted.Clear();   // they come with it, so its death frees none of them
             // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
             if (!best.Predated(name, transform)) return false;
             _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
-            for (int i = 0; i < minted.Count && _minted.Count < MostMinted; i++) _minted.Add(minted[i]);
+            for (int i = 0; i < minted.Count; i++)
+            {
+                if (_minted.Count < MostMinted) _minted.Add(minted[i]);
+                else FreeMinted(minted[i], i);   // no room to carry it: it drops as lime
+            }
             return true;
         }
 
@@ -1162,7 +1200,15 @@ namespace CosmicShore.Gameplay
 
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
-            born.Prepare(colony, crystals, meet, fromScale);
+            // a Big or Giant is born the size its swarm's mass pays for and eats the rest (Garrett, 2026-12-19); a Kaiju
+            // leaves the cell, so it owes the cell nothing and grows to its size as it goes
+            float brought = -1f;
+            if (_lib.Colonies[colony].Tier != (int)ShapeshifterColonyTier.Kaiju)
+            {
+                brought = 0f;
+                for (int i = 0; i < swarm.Count; i++) brought += swarm[i].BodyVolume;
+            }
+            born.Prepare(colony, crystals, meet, fromScale, brought);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);
@@ -1176,7 +1222,11 @@ namespace CosmicShore.Gameplay
                 bool heartUsed = t >= 0 && s_need[t] > 0;
                 if (heartUsed) s_need[t]--;
                 for (int k = 0; k < o._minted.Count; k++)
-                    if (s_need[o._minted[k]] > 0) s_need[o._minted[k]]--;
+                {
+                    int m = o._minted[k];
+                    if (s_need[m] > 0) s_need[m]--;
+                    else o.FreeMinted(m, k);   // a spare: the colony has no room for it, so it drops as lime
+                }
                 o._minted.Clear();
                 // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
                 if (heartUsed) o.PassHeartOn();
@@ -1234,6 +1284,8 @@ namespace CosmicShore.Gameplay
 
         protected override void OnDeath(string killerName = "")
         {
+            // every crystal it carried leaves with its heart: what it minted and never spent drops as lime
+            FreeAllMinted();
             _leaving = true;
             LeaveSchool();
             base.OnDeath(killerName);

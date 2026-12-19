@@ -57,7 +57,7 @@ namespace CosmicShore.Gameplay
     /// as having LEFT goes without a death (the host's free shapeshifter, or its daughter colony, arrives on the stream
     /// as its own creature), and the flags say whether the circle is inside the cell or widening out of it.</para>
     /// </summary>
-    public class ShapeshifterColony : Fauna
+    public partial class ShapeshifterColony : Fauna
     {
         [Header("Shapeshifter colony")]
         [Tooltip("The library of forms and colonies.")]
@@ -112,6 +112,16 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("Seconds a colony a swarm merged into takes to grow from the size its swarm was (the mimic's scale) to its own. A Kaiju's swarm mimics it at about a seventh of its length, so it grows the rest here instead of appearing at full size.")]
         [SerializeField, Min(0.1f)] float growSeconds = 10f;
+
+        [Header("Growing into its size by eating (Garrett, 2026-12-19)")]
+        [Tooltip("Seconds between a growing Big or Giant colony's bites. A colony a swarm merged into is born the size " +
+                 "its swarm's mass pays for and grazes the cell's flora, one mouthful at a time, until it is its own size; " +
+                 "then it stops eating.")]
+        [SerializeField, Min(0.1f)] float biteSeconds = 1f;
+
+        [Tooltip("How far from a member a growing colony reaches for a mouthful of flora, in units. The members take " +
+                 "turns, so the whole body grazes as it swims.")]
+        [SerializeField, Min(0f)] float biteReach = 60f;
 
         [Tooltip("How fast a leaving Kaiju's circle widens, in units a second.")]
         [SerializeField, Min(1f)] float leaveRadiusRate = 150f;
@@ -172,8 +182,13 @@ namespace CosmicShore.Gameplay
         int _givenColony = -1, _givenCrystals;
         Vector3 _metAt;
         float _bornAt;
-        // a merged colony grows from its swarm's size (a share of its own) to its own over growSeconds
-        float _growFrom = 1f;
+        // a merged colony grows from its swarm's size (a share of its own) toward the size its mass pays for, at most
+        // (1 - _growFrom) / growSeconds a second; a Big or Giant pays for the rest by eating (Garrett, 2026-12-19)
+        float _growFrom = 1f, _growTo = 1f, _shown = 1f;
+        // what its swarm brought (world volume; negative: it owes nothing, as a Kaiju), what it has eaten since, and what
+        // its body weighs at its own size (measured once every member is born)
+        float _brought = -1f, _eaten, _fullVolume, _nextBite;
+        int _biteMember;
         // every colony a swarm made, for the ecology's break (a colony that is not one of them never breaks this way)
         static readonly List<ShapeshifterColony> s_merged = new();
         bool _inside, _departing;
@@ -222,27 +237,21 @@ namespace CosmicShore.Gameplay
         /// Before <see cref="Initialize"/>: be the colony a swarm merged into, <paramref name="colony"/> at
         /// <paramref name="crystals"/>, born where the swarm met. A Big or Giant colony then circles inside its cell
         /// through there; a Kaiju circles out of it and leaves. <paramref name="fromScale"/> is the size the swarm was,
-        /// as a share of the colony's own (its mimic's scale): the body grows from there over growSeconds, so nothing pops.
+        /// as a share of the colony's own (its mimic's scale): the body grows from there, so nothing pops.
+        /// <paramref name="broughtVolume"/> is the world volume of the prisms its swarm brought (negative: none owed, it
+        /// grows to its own size over growSeconds, as a Kaiju that leaves does). A Big or Giant colony grows only as far
+        /// as that mass pays for, then eats the rest (Garrett, 2026-12-19: "new forms can grow into their size by eating").
         /// </summary>
-        public void Prepare(int colony, int crystals, Vector3 metAt, float fromScale = 1f)
+        public void Prepare(int colony, int crystals, Vector3 metAt, float fromScale = 1f, float broughtVolume = -1f)
         {
             _givenColony = colony;
             _givenCrystals = crystals;
             _metAt = metAt;
             _growFrom = Mathf.Clamp(fromScale, 0.05f, 4f);
-        }
-
-        /// <summary>Its size now, as a share of its own: 1 except while a merged colony grows from its swarm's size.</summary>
-        float Grown
-        {
-            get
-            {
-                if (_growFrom == 1f) return 1f;
-                float t = (Time.time - _bornAt) / growSeconds;
-                if (t >= 1f) { _growFrom = 1f; return 1f; }
-                float e = t <= 0f ? 0f : t * t * (3f - 2f * t);
-                return _growFrom + (1f - _growFrom) * e;
-            }
+            _shown = _growFrom;
+            _brought = broughtVolume;
+            // until its members are born and weighed it holds the swarm's size
+            _growTo = _brought >= 0f ? _growFrom : 1f;
         }
 
         /// <summary>The crystal (token) of each live member, added to <paramref name="counts"/>.</summary>
@@ -548,8 +557,9 @@ namespace CosmicShore.Gameplay
                 _thetaCorrection = Mathf.Abs(_thetaCorrection - step) < 1e-5f ? 0f : _thetaCorrection - step;
             }
             float radiusRate = _departing ? leaveRadiusRate : orbitRadiusRate;
-            if (_growFrom != 1f)
+            if (Growing)
             {
+                GrowIntoSize(dt);
                 // a merged colony growing from its swarm's size: its circle stays wide enough for the body it is now
                 var grown = _lib.Colonies[_colony];
                 Widen(Mathf.Min(_wantRadius, InsideLeast(grown, Mathf.Clamp(_givenCrystals, grown.Lo, grown.Hi)) * Grown));
@@ -864,7 +874,10 @@ namespace CosmicShore.Gameplay
             if (host && config && config.FaunaPrefab is ShapeshifterFauna prefab && !host.IsFaunaAtCap(config))
             {
                 _given.Clear();
-                if (member.GiveUpPrisms(host.transform, _given) > 0)
+                // a colony still growing into its size goes free with the share of its prisms its mass has paid for:
+                // the prisms it still owed go with the member, so a break makes no prism from nothing
+                int most = Mathf.Max(1, Mathf.CeilToInt(member.PrismCount * PaidShare));
+                if (member.GiveUpPrisms(host.transform, _given, most) > 0)
                 {
                     var tr = member.transform;
                     ShapeshifterFauna.BornFrom(prefab, config, host, tr.position, tr.rotation,
