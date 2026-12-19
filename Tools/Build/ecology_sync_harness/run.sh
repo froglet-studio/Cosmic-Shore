@@ -11,8 +11,8 @@
 #   bash Tools/Build/ecology_sync_harness/run.sh --self-test  # plants each defect and expects the bar that holds it to fail
 #   bash Tools/Build/ecology_sync_harness/run.sh --list       # the cases, and which could not run here and why
 #
-# Needs a dotnet 8 SDK (a per-user install is fine: curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0
-# --install-dir ~/.dotnet). No .csproj on purpose: the repo gitignores *.csproj. Everything builds into $TMPDIR.
+# Needs a dotnet SDK, 8 or newer (a per-user install is fine: curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s --
+# --channel 8.0 --install-dir ~/.dotnet). No .csproj on purpose: the repo gitignores *.csproj. Everything builds into $TMPDIR.
 # What it is NOT: a Unity compile or an EditMode run. Cell.cs, Fauna.cs and the flora classes are stood in for
 # (Stubs/GameStubs.cs mirrors the call order of the lines it names); only the files in REAL below are the shipped code.
 set -euo pipefail
@@ -26,7 +26,14 @@ DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 DOTNET="$DOTNET_ROOT/dotnet"
 if [ ! -x "$DOTNET" ]; then echo "SKIP: no dotnet SDK at $DOTNET_ROOT (see the header of this script)" >&2; exit 3; fi
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
-REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)
+# The reference assemblies: net8.0 where the SDK has that pack, else the newest pack it does have. An SDK carries the
+# pack of its own version only, so a machine with just the .NET 10 SDK has ref/net10.0 and this line stopped the run
+# with "ls: cannot access .../ref/net8.0" (2026-12-19). The sources stay C# 10 (-langversion below) and the runtime
+# config names the pack's own framework, so the same cases run on either.
+REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 2>/dev/null | head -1 || true)
+[ -n "$REFDIR" ] || REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net* 2>/dev/null | sort -V | tail -1 || true)
+if [ -z "$REFDIR" ]; then echo "SKIP: no reference pack under $DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref (see the header of this script)" >&2; exit 3; fi
+TFM=$(basename "$REFDIR")
 # One build directory per run: the ship gates run this and its --self-test side by side.
 OUT="$(mktemp -d "${TMPDIR:-/tmp}/ecology_sync_harness.XXXXXX")"
 trap 'rm -rf "$OUT"' EXIT
@@ -55,6 +62,6 @@ TESTS=(
   -unsafe+ $DEFINES "@$OUT/refs.rsp" -target:exe -main:EcologySyncHarness.Program -out:"$OUT/ecology_sync.exe" \
   "${REAL[@]}" "${TESTS[@]}" "$HERE"/Stubs/*.cs "$HERE"/Sim/*.cs "$HERE"/*.cs
 V=$(ls "$DOTNET_ROOT"/shared/Microsoft.NETCore.App | head -1)
-printf '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"%s"}}}' "$V" > "$OUT/ecology_sync.runtimeconfig.json"
+printf '{"runtimeOptions":{"tfm":"%s","framework":{"name":"Microsoft.NETCore.App","version":"%s"}}}' "$TFM" "$V" > "$OUT/ecology_sync.runtimeconfig.json"
 ECOSYNC_SCRIPTS="$S" ECOSYNC_LIBRARY="${ECOSYNC_LIBRARY:-$ROOT/Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes}" \
   "$DOTNET" "$OUT/ecology_sync.exe" "$@"
