@@ -233,6 +233,17 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Join a change already under way (a guest that joined mid-change, or an event that reached it late): the
+        /// change is <paramref name="share"/> done. The next <see cref="Tick"/> decodes from there; the end stays
+        /// <see cref="Tick"/>'s, so a joined change finishes exactly as a watched one does.
+        /// </summary>
+        public void Advance(float share)
+        {
+            if (_to < 0) return;
+            _t = Mathf.Clamp(share, _t, 0.999f);
+        }
+
         readonly List<int> _order = new();
         readonly List<bool> _taken = new();
 
