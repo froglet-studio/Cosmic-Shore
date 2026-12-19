@@ -32278,3 +32278,21 @@ the editor only: `Assembly-CSharp-Editor` compiled with Unity 6000.3.17f1's Rosl
       OptimizeSize for the build and put back after it; `build_manifest.txt` says `il2cppCodeGeneration=OptimizeSize`.
 - [ ] The same from the command line with `-development -il2cppFasterRuntime`: the manifest says the project's setting.
 - [ ] A release build (no `-development`) logs no OptimizeSize line and keeps the project's setting.
+
+## 🔴 Projectiles: a detonating round goes back to its pool once (2026-12-19, claude/zealous-mayer-3ob2ym, NOT RUN IN EDITOR)
+
+Yash, 2026-12-19: find the caller behind "Projectile already released! Should not call twice!" in the Amoebius real-play
+runs, fix that caller and keep the guard. The caller is `ProjectileDetonatorSO.DetonateAsync`. A SkyBurst missile inside
+two or three prisms in one physics step commits one detonation per prism; each waits its delays and then returns the
+round, and the pool's guard refused every return after the first. The detonator now returns a round only while it is
+still out of its pool. The guard in `ProjectilePoolManager.Release` is unchanged. Verified outside Unity only: headless
+real play on Amoebius (Breakwater and Salvo, the full set of 8 setups) logged the error 9 times before the fix and 0
+times after it, in both of two full runs; `ProjectileDetonatorReturnTests` (3) passes on the no-Unity edit-mode runner
+and two of its tests fail without the fix; `unity_refcompile` 0 errors in project code. `gates.sh` fails on four checks
+that fail the same way on bleeding-edge without this change (card lines, colour trace, colour grade, pilot portraits), none of them in these files. The caller was captured on
+Amoebius, never in Unity: if the message still shows in the editor it has another caller, and it needs a stack.
+- [ ] EditMode: `ProjectileDetonatorReturnTests` (3) green in the Test Runner.
+- [ ] Sparrow in Breakwater or Salvo (AI Sparrows count): fire SkyBursts into dense mass for a whole match. No "Projectile already released!" in the Console.
+- [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
+- [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
+- [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
