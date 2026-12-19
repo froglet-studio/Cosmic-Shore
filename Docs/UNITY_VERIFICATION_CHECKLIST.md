@@ -31755,6 +31755,11 @@ Then fly the Stoat in its Slingshot game and place holes among prisms (right tri
    prisms on the GPU. Record both numbers here.
 10. **Amoebius:** the same look in the engine (`PrismCollisionBurst.glsl` includes the game's HLSL). Not built or run
     in this session.
+11. **Twin holes, lenses overlapping (review of #2972):** each pixel of the LensLite look is now drawn by one quad only
+    (the nearest whose hole reaches it; `_BHLiteSolo` marks the single full-screen quad inside a reach). With two holes
+    whose lenses overlap on screen, camera outside both: no step in brightness along either lens's outline, no hole in
+    the lens where they overlap, and a prism in front of the far hole but behind the near one is still bent by the
+    near one. Compiled with DXC against the real URP library (D3D11, Vulkan, Metal); not seen in Unity.
 
 ## 🔴 Stoat black hole: the lens lite look and the camera warp (2026-12-13, branch `claude/stoat-hole-lensing`, Docs/BLACK_HOLE.md §5.5) — COMPILED WITH UNITY'S ROSLYN OUTSIDE THE EDITOR, SHADER COMPILED WITH DXC (D3D11) AGAINST THE REAL URP LIBRARY, NOT OPENED IN UNITY
 

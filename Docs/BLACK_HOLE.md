@@ -702,6 +702,13 @@ galaxy, the stars, the prisms behind it) and by the prisms it catches.
   patch of the background shaped like the front prism is bent less than its surroundings. The lab avoids even that by
   drawing the front prisms as their own layer after the lens, which URP's single opaque copy cannot do.
 
+**One quad draws each pixel (2026-12-19, review of #2972).** Every quad's fragment sums the whole bank, so where two
+holes' quads overlapped the same result was blended twice: too strong wherever the lens is partly see-through (its
+faded edge, a bend under a pixel). Each pixel now has one owner, the nearest quad whose hole reaches it (the vertex
+stage's own depth: the hole's centre, or the near plane for a full-screen quad); the other quads discard it. The
+nearest is chosen because it passes the depth test wherever a farther one does. Inside a reach only one quad is drawn,
+marked `_BHLiteSolo`, and it draws everything.
+
 ### 5.5.2 The soliton disk: the prisms a hole swallows are its accretion disk (Yash, 2026-12-19)
 
 Yash: no disk that is always there. A swallowed prism goes round the hole, builds the disk, and then goes in; it must
