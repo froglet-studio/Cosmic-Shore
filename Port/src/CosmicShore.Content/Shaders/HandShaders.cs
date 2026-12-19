@@ -43,12 +43,14 @@ namespace CosmicShore.Content.Shaders
             ["93028aac81a047388d157b961c06d0f2"] = ("BallTrail", "Assets/_Graphics/Materials/Graphs/BallTrail.shader"),
             ["3121a1594e0345e98955ada658ac739a"] = ("PilotSightMark", "Assets/_Graphics/Materials/Graphs/PilotSightMark.shader"),
             ["9f901d0966764ba6a644c2776e1e13ac"] = ("BlackHoleLensLite", "Assets/_Graphics/Materials/Graphs/BlackHoleLensLite.shader"),
+            ["42b04c020ab1437095829fac235ba9ba"] = ("StoatSwingReticle", "Assets/_Graphics/Materials/Graphs/StoatSwingReticle.shader"),
         };
 
         /// <summary>What a translation knowingly leaves out, by translation name (shown as the program's approximations).</summary>
         static readonly Dictionary<string, string> s_approximations = new(StringComparer.Ordinal)
         {
             ["OmniDepthPrismShader"] = "LeavingPrism pass not drawn: while CrystalDepthPrisms drives a plate, the prism fading out (the arriving prism's complementary dither) is missing; at rest the shader is exact",
+            ["StoatSwingReticle"] = "The facets are shaded by a fixed key light and a flat ambient, not the scene's main light and ambient",
             ["BlackHoleLensLite"] = "The bend of the scene behind the hole is not drawn (no opaque-texture copy): the shadow, the photon ring and a white hole's core are",
             ["Wormhole"] = "Panorama: the partner's six-face capture is a texture array Amoebius does not have (copyTextureSupport None, so the game never readies one); the void colour stands in",
         };

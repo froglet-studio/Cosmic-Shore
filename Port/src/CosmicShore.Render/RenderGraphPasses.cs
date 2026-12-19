@@ -17,7 +17,7 @@ namespace CosmicShore.Render
     /// render-graph texture backed by a pooled GL texture), the render function's commands are replayed - a copy
     /// (Blitter.BlitTexture), a full-screen DrawProcedural through the game's own pass shader (ScreenPassShaders), a
     /// global - and the textures the pass publishes become globals. The camera depth is copied to a texture once, as
-    /// <c>_CameraDepthTexture</c>, when a pass runs. Not drawn yet: DrawMesh / DrawRendererList inside a pass, Blit
+    /// <c>_CameraDepthTexture</c>, when a pass runs. A DrawMesh into the camera joins the next frame's scene draws. Not drawn yet: DrawRendererList inside a pass, Blit
     /// through a material, and passes queued after post-processing (each named once in the log).
     /// </summary>
     public sealed unsafe class RenderGraphPasses : IDisposable
@@ -108,6 +108,7 @@ namespace CosmicShore.Render
                 frame.Create<UniversalLightData>();
                 try { pass.RecordRenderGraph(graph, frame); }
                 catch (Exception e) { Debug.LogException(e); continue; }
+                if (s_trace) TraceOnce($"[trace-passes] {pass.GetType().Name} ({pass.renderPassEvent}) recorded {graph.Passes.Count} raster pass(es)");
                 foreach (var rp in graph.Passes) Execute(rp, scene, camera);
             }
             foreach (var t in _pool) t.Used = false;
@@ -182,6 +183,11 @@ namespace CosmicShore.Render
             return t;
         }
 
+        /// <summary>CS_PORT_TRACE_PASSES=1 prints, once each, which injected passes record and what they draw.</summary>
+        static readonly bool s_trace = Environment.GetEnvironmentVariable("CS_PORT_TRACE_PASSES") == "1";
+        readonly HashSet<string> _traced = new();
+        void TraceOnce(string line) { if (_traced.Add(line)) Console.WriteLine(line); }
+
         void Execute(RenderGraph.RecordedPass pass, FrameTarget scene, Camera camera)
         {
             var colourRt = RenderGraph.TextureOf(pass.Color);
@@ -210,6 +216,15 @@ namespace CosmicShore.Render
                         break;
                     case RenderCommand.SetGlobal g:
                         SetGlobal(g);
+                        break;
+                    case RenderCommand.DrawMesh m when toCamera && m.Mesh != null && m.Material != null:
+                        if (s_trace) TraceOnce($"[trace-passes] {pass.Name}: DrawMesh '{m.Mesh.name}' with '{m.Material.shader?.name}'");
+                        // A world mesh drawn by a pass (the Stoat's swing reticle). It is handed to the scene's own
+                        // immediate draws, so it goes through the material's translation with the scene's depth:
+                        // drawn with the next frame's transparents (the game rebuilds the mesh before then), which
+                        // is before the lenses and not after them as in Unity.
+                        Graphics.RenderMeshNextFrame(new RenderParams(m.Material) { camera = camera, matProps = m.Properties },
+                                            m.Mesh, m.SubmeshIndex, m.Matrix);
                         break;
                     default:
                         WarnOnce($"[render] {pass.Name}: {c.GetType().Name} inside an injected pass is not drawn in Amoebius yet");

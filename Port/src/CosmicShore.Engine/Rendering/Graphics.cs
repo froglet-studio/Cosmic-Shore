@@ -258,10 +258,54 @@ namespace CosmicShore.Engine
         /// The renderer's read of this frame's immediate draws (<see cref="RenderMesh"/>, <see cref="RenderMeshInstanced(in RenderParams, Mesh, int, CosmicShore.Engine.Matrix4x4[], int, int)"/>).
         /// Appends them to <paramref name="into"/>; nothing from an earlier frame is returned.
         /// </summary>
+        // Draws handed over while a frame was being rendered (a render pass's DrawMesh): kept for the next
+        // frame's scene, then forgotten. Two lists swap so the one the renderer reads is not written meanwhile.
+        static List<ImmediateDraw> _carry = new(), _carryDrawn = new();
+        static readonly List<ImmediateDraw> _carryPool = new();
+        static int _carryFrame = -1;
+
+        /// <summary>
+        /// One mesh for the NEXT frame's scene draw. For a draw recorded after this frame's scene was drawn
+        /// (a script render pass's DrawMesh), which <see cref="RenderMesh"/> would forget at the frame's end.
+        /// </summary>
+        public static void RenderMeshNextFrame(in RenderParams rparams, Mesh mesh, int submeshIndex, CosmicShore.Engine.Matrix4x4 objectToWorld)
+        {
+            if (mesh is null || rparams.material == null) return;
+            lock (_gate)
+            {
+                ImmediateDraw d;
+                if (_carryPool.Count > 0) { d = _carryPool[^1]; _carryPool.RemoveAt(_carryPool.Count - 1); }
+                else d = new ImmediateDraw();
+                d.Params = rparams;
+                d.Mesh = mesh;
+                d.Submesh = submeshIndex;
+                if (d.Matrices.Length < 1) d.Matrices = new CosmicShore.Engine.Matrix4x4[1];
+                d.Matrices[0] = objectToWorld;
+                d.Count = 1;
+                if (rparams.matProps != null && !rparams.matProps.isEmpty)
+                {
+                    d.PropsStore.CopyFrom(rparams.matProps);
+                    d.Props = d.PropsStore;
+                }
+                else d.Props = null;
+                _carry.Add(d);
+            }
+        }
+
         public static void CollectImmediateDraws(List<ImmediateDraw> into)
         {
             lock (_gate)
             {
+                // Last collect's carried draws are done with; this frame's are whatever was handed over since.
+                // Once a frame (every camera of the frame is offered the same carried draws).
+                if (_carryFrame != Time.frameCount)
+                {
+                    _carryFrame = Time.frameCount;
+                    _carryPool.AddRange(_carryDrawn);
+                    _carryDrawn.Clear();
+                    (_carry, _carryDrawn) = (_carryDrawn, _carry);
+                }
+                into.AddRange(_carryDrawn);
                 if (_frameDrawsFrame != Time.frameCount) return;
                 for (int i = 0; i < _frameDrawsUsed; i++) into.Add(_frameDraws[i]);
             }
