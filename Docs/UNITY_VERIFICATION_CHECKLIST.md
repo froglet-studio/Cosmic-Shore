@@ -28619,3 +28619,15 @@ sections).
 - [ ] Joust I1, one human and one AI: the AI lays a Boost Ring on a straight chase, flies its bore and lands a joust (before this change it could not reach 90 u/s).
 - [ ] An all-AI Joust at each intensity reaches the joust target; at I3 team Charge crystals are on the map, at I4 Charge fauna.
 - [ ] Skim Race's launch panel offers 1-4 players.
+
+## Skim Race: rings on the skim line (2026-12-01, `claude/squirrel-games-192f41`)
+
+Nothing here has run in Unity. Design and numbers: `SKIMRACE.md`, "Rings on the skim line".
+
+- [ ] The project compiles; `SkimRaceHoopsTests`, `SkimRaceRingCrystalTests`, `SkimRaceRelativityTrackTests` and `SkimRaceTrackFingerprintTests` pass.
+- [ ] No "Rings fall back to the random shell" warning in the console on any rung.
+- [ ] I1: every ring hangs round the track; riding down the middle on either face takes it without touching the track.
+- [ ] I2 to I4: every ring stands on one face with its rim on the track; skimming that face takes it. Two teams' rings at one anchor are on the same face. The face changes 2, 4 and 6 times a lap.
+- [ ] On a second client every ring stands where the host's does, including the first rings.
+- [ ] Same rung, same AI level, once with **Rings On Skim Line** on and once off: race time, strikes (boost dropping to 1x) and rings missed. Write them into `SKIMRACE.md`.
+- [ ] Every AI still finishes on every rung with it on.

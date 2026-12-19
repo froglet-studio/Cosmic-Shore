@@ -177,7 +177,7 @@ segmentSpawner.Initialize();
 - Each segment slot calls `SelectSpawnable(currentIntensity)` to pick a track piece
 - Domain cycling: segments cycle through active player domains (Jade, Ruby, Gold) for color theming
 - Segments positioned along Z-axis: `index * StraightLineLength` offset
-- Crystals are NOT part of the track: `NetworkCrystalManager` places one per player at the scene's per-intensity anchors (an anchor plus a random point on a 35 u shell, `anchorJitterRadius`), and moves each to its next anchor on every pickup. They are drawn as race rings (§7a)
+- Crystals are NOT part of the track: `NetworkCrystalManager` places one per player at the scene's per-intensity anchors (on the skim line near an anchor since 2026-12-01, "Rings on the skim line"; before that, a random point on a 35 u shell, `anchorJitterRadius`), and moves each to its next anchor on every pickup. They are drawn as race rings (§7a)
 
 **Per-intensity waypoint tracks** (`SpawnableWaypointTrack` component in `MinigameSkimRace.unity`; the paired crystal anchors live on the scene's `CrystalManager`). Every loop is closed and begins near the shared player spawns at (700, ~0, −200) facing +Z. Crystals per lap (the waypoint count unless the track authors `crystalsPerLap`) drives the auto crystal target, with laps authored per level via `CrystalCollisionTurnMonitor.lapsPerIntensity` so the long tracks don't run as many laps as the short ones:
 
@@ -410,7 +410,7 @@ pays* (the boost).
 | **Same rings as the gate races** | `CrystalRaceRing` raises a `RaceGateRing` — the class Switchback/Redline/Headlong build their courses from — through `ToyFactory.AddSwitchRing`, the one builder every switch ring comes from. Same mesh, same prism material family, same bloom-in and wither-out. |
 | **Ring size by intensity** | At **intensity 1** the mouth radius is **24 u** = `BigCrystalVariant`'s pickup sphere (`SphereCollider` r 1.2 × root scale 20), so the target a pilot has to hit is the one the crystal had. **Intensity 4 is half that** (`intensityFourMouthFraction` 0.5) and 2 and 3 fall at even steps between: **I1 24 · I2 20 · I3 16 · I4 12 u** radius (Ø 48 / 40 / 32 / 24) (`CrystalRaceRing.MouthRadiusFor`; an intensity past 4 holds I4's size). The ring follows the switch law (*the drawn ring IS the trigger*). A ring re-raises if the intensity it was sized for changes (a client's intensity arrives over the network). `SkimRaceRingCrystalTests` reads both prefabs for the I1 number and pins the ladder. History: first cut 10% of diameter per intensity (I4 = 70%); play test asked for I4 = 50%. |
 | **The omni crystal in the middle** | The crystal's own models, root at **world scale 1.704** (`CrystalRaceRing.CrystalWorldScale` = `levelOneCrystalScale` 1.42 × `crystalSizeMultiplier` 1.2, applied in `Awake`) — **20% larger than a level-1 elemental crystal**. Level-1 size is measured, not tuned: one element level is a crystal at world scale 1 (`ElementalCrystalEjector.PetalCrystalWorldScale`), and the omni body is 0.72 u per unit of scale against the Charge body's 1.02 (the reference the elemental model corrections equalize to), so 1.02 / 0.72 = 1.42 (≈ 2 u across); × 1.2 → **≈ 2.4 u across**, in a 24–48 u ring. Tune the multiplier, not the reference. It wears its owner's domain crystal material, shatters on pickup and fades in at the next anchor exactly as the old crystal did, and the Squirrel's morph carries it onto the boost ring again. Purely visual — the omni pickup reads nothing from the crystal's size. `CrystalInTheRing_IsTwentyPercentLargerThanALevelOneElementalCrystal` measures both meshes. |
-| **Same placement** | Unchanged: the crystal is still placed and respawned by `CrystalManager` (anchor + `Random.onUnitSphere × anchorJitterRadius`, next anchor on every pickup, one per player). The ring follows its crystal: when the crystal moves, the threaded ring withers where it stood and a new one blooms at the next anchor. |
+| **Placed on the skim line** | Since 2026-12-01 the ring stands where skimming the track threads it ("Rings on the skim line", at the end of this document). Until then it stood at anchor + `Random.onUnitSphere × anchorJitterRadius`, which is still the fallback. `CrystalManager` still moves it to the next anchor on every pickup, one per player. The ring follows its crystal: when the crystal moves, the threaded ring withers where it stood and a new one blooms at the next anchor. |
 | **Square across the track** | The mouth faces the tangent of the LAID track at the ring's nearest point (`CrystalRaceRing.TrackAxisAt` over `SkimRaceCourse`, built once per match from the track prisms by `SkimRaceCourseSource`), so a pilot flying straight down the track looks into the open ring wherever the jitter put it. Crystals spawn on client-ready, often before the track is laid: such a ring raises on a placeholder axis and turns (`RaceGateRing.SetAxis`, no re-bloom) as soon as the lay finishes — behind the connecting panel, which the track's arena-build bracket holds. The course is never read mid-lay. |
 | **Domain rules** | The ring is painted the crystal's domain (`RaceGateRing.Owner` → `ToySwitchSignal.Domain`, the "belongs to" reading the Scarab's switch already uses outside the toybox). Only a pilot the crystal's `TeamCrystalImpactor` accepts (`OmniCrystalImpactor.AcceptsDomain`) is tested; any other pilot flies through with nothing happening on either side. Before, a wrong-domain hull touching a crystal was refused by the crystal but still ran the vessel half of the pickup (speed buff, boost ring); a ring does not do that. |
 
@@ -726,22 +726,67 @@ Laps are `lapsPerIntensity` in the scene (3, 3, 1, 1); the table in section 5 st
 The rings are the omni crystals: the mode lays no other. The cell (`Skim Race Cell Config`) is one config for all four
 rungs with its own shark, brittle star and tadpole; how many live at each rung was not counted here.
 
-**Where the track and the race pull apart (measured before today, `Docs/SKIM_RACE_AI.md` section 6).** A ring is placed
-at its anchor plus a random point on a 35 u shell (`anchorJitterRadius` 35 on the scene's `CrystalManager`). The
-skimmer reaches 7.5 u and the ring's mouth is 12 to 24 u. So threading a ring often means leaving the skim line, or
-crossing the ribbon and striking it:
+### Rings on the skim line (built 2026-12-01, on Yash's yes; not run in Unity)
 
-- I2: anchors 22 to 35 u from the ribbon plus the jitter; the AI took about 9 strikes a race, each a boost reset. The
-  same policy with strikes removed finished in 67 to 69 s against 98 to 110 s.
-- I4: anchors on the ribbon, 35 u jitter; about one ring in five is out of reach from the face the pilot is on.
+**The gap it closes.** A ring used to stand on a random point of a 35 u shell round its anchor. The skimmer reaches
+7.5 u, so taking a ring often meant leaving the skim line, or crossing the track and striking it. Earlier simulator
+results (`Docs/SKIM_RACE_AI.md` section 6): at I2 every controller tried either took 9 or more strikes a race, each a
+boost reset, or flew slower or farther to avoid them, and landed at 98 to 110 s; the same policy with strikes removed
+finished in 67 to 69 s.
 
-That is the gap against Garrett's sentence: the track is there, but the rings do not sit where skimming it takes you.
-**Proposed, not built:** place each ring on the skim line (a fixed lift off the ribbon's face, on the side the lap is
-flown, with little or no random shell), rung by rung, so that I1 is "skim the track and you thread every ring" and the
-higher rungs move rings off the line on purpose. It is a scene value plus a placement rule, no vessel change. It needs
-the race simulator (`Tools/Build/skimrace_sim_harness`, about a minute a run) before it ships, because the trained AI
-config was learned on today's placement and one earlier try (anchors lifted 12 and 24 u with the jitter kept, I4) was
-slower: 150 and 161 s against 146 s.
+**The rule.** Every ring can be threaded while skimming, on every rung. What climbs is how well the pilot has to place
+themselves on the track. `SkimRaceHoops` holds it (pure):
+
+| | Ring | Off the middle of the track | Face | Changes of face a lap |
+|---|---|---:|---|---:|
+| I1 | hangs round the track, mouth 24 u | up to 4 u | either | 0 |
+| I2 | stands on one face, rim on the plate, mouth 20 u | up to 4 u | one | 2 |
+| I3 | the same, mouth 16 u | up to 8 u | one | 4 |
+| I4 | the same, mouth 12 u | up to 10 u | one | 6 |
+
+- **The face comes from the place on the lap, never from a draw.** Every team's ring at one anchor is on the same
+  face, so no team gets the near side, and a lap can be learned. The place along the track (up to 30 u from the
+  anchor's foot) and across it is still drawn for each ring.
+- **How it is wired.** `CrystalManager` asks an `ICrystalAnchorPlacement` on its own GameObject before it uses the
+  random shell. `SkimRaceController.Hoops.cs` is the only one, and no other scene changes. The server asks and the
+  position replicates as before, so there is no new message. It reads the authored waypoints
+  (`SpawnableWaypointTrack.TryGetAuthoredTrack`), because the first rings are placed before the track is laid.
+- **To compare old and new:** untick **Rings On Skim Line** on `SkimRaceController` in the scene (or in Play on the
+  host: the next ring placed uses the old shell). The anchors, ring sizes, targets and laps did not change, and no
+  scene or vessel file was edited.
+- **Where it came from.** The geometry is Yash's unmerged `claude/squirrel-time-upgrade-b02f6b` (2026-11-11, "hoops on
+  the rail"). Not taken from it: random faces, Time crystals, live wires, the I4 Time 5 card row (the platform now
+  starts I2 to I4 at Time 5) and its toasts.
+
+**Computed on the four scene tracks** (a Python copy of the rule, 150 random draws an anchor; geometry only, nobody
+flew it). "Window" is how far across the plate a hull 6 u above it can be and still pass 3.5 u or more inside the rim.
+That margin is stricter than the game, which counts any crossing of the mouth.
+
+| | Window, worst ring | Threaded riding the middle of the right face | Faces round the lap |
+|---|---:|---:|---|
+| I1 | 25.9 u | 100% | `++++++++` (either face threads) |
+| I2 | 15.7 u | 100% | `+++++-----` |
+| I3 | 11.7 u | 84% | `--++++---++++-` |
+| I4 | 8.4 u | 54% | `+++++----+++++----++++----` |
+
+The old shell for comparison, with a looser test (the hull 2 u inside the mouth, the pilot free to move across the
+track and change face) and **every anchor assumed to be on the track**: 88% / 77% / 65% / 38% of rings could be
+threaded while skimming, and 30% / 19% / 12% / 7% with no steering, riding 5 u off the middle of the better face. I2's
+real anchors are 21 to 35 u off the track, so its true figures are not those. At I1 a hanging ring clears the plate
+by 3.6 u at its largest offset. No rim on any rung comes within 98 u of another part of the track.
+
+**Still guesses:**
+
+1. That it is more fun and not only easier. I1 asks for no steering beyond the track itself.
+2. The number of face changes. At I4 a change comes every four or five rings; at 300 u/s that is about 7 s.
+3. The AI. `SkimRaceAIConfig` was tuned on the 35 u shell. It picks a face for itself and may be slow to follow the
+   ring's. The simulator comparison below has not been run. Nothing was retrained.
+4. Rings of one colour at one anchor can now overlap more, because they share a face.
+
+**The simulator comparison (not run: waiting for a slot).** `ph.RingMouth=1` makes the simulator take a ring the way
+the game does, by crossing its mouth; the older numbers in `SKIM_RACE_AI.md` used a 25.5 u sphere at every rung and
+cannot judge this. Then `ph.Hoops=0` against `ph.Hoops=1` on the same seeds, each rung, compares the two placements
+for finish rate, time and strikes. The simulator change has not been compiled.
 
 **I3 against the standard ladder.** The rule's I3 is team crystals of the game's element. Skim Race gets none, because
 any crystal would count toward the ring target. Giving it Time crystals needs a platform change (ladder crystals that

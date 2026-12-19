@@ -27,6 +27,12 @@ Geometry that bounds what is possible (route = anchor-to-anchor, top speed 300 u
 | 3 dumbbell | 56 | ~37,000 u | **124 s — 70 s is physically impossible for one pilot** |
 | 4 Relativity knot (2026-10-08) | 52 | ~23,500 u (crystal chords; ribbon 24,700 u) | 78 s chords / 82 s on the ribbon |
 
+**Ring placement changed on 2026-12-01** (`SKIMRACE.md`, "Rings on the skim line"): rings stand on the track's skim
+line, not on a random 35 u shell. Every result in this document was measured on the old shell, and the shipped
+configs were tuned on it. The simulator has two new switches, both 0 by default (the old model): `ph.RingMouth=1`
+takes a ring by crossing its mouth, as the game does, and `ph.Hoops=1` places rings with the shipped rule. Neither
+has been compiled or run yet. The map fingerprint does not include placement, so it does not notice this change.
+
 ## 2. The Squirrel, measured
 
 Read from the prefab and from an in-editor probe (`SkimRaceRaceRecorder.WriteProbe`):
