@@ -37,10 +37,8 @@ namespace CosmicShore.UI
     /// is whole-cell volume against the phase ladder (every arcade arena today); in one WITH a
     /// nucleus control zone it is each domain's share of the nucleus CLAIM, because that is
     /// what <see cref="Cell.DominantDomain"/> is reading and a gauge must not be able to
-    /// disagree with the control it draws. Under a mode rule set whose Frenzy is per domain
-    /// (<see cref="Cell.FrenzyIsPerDomain"/>, the voyages) each wedge is instead that domain's whole-cell
-    /// volume against the Frenzy threshold - the measure that trips the Frenzy - and the centre still shows
-    /// who holds the cell; in a Frenzy the timer ring turns the danger colour and pulses.
+    /// disagree with the control it draws. In a Frenzy the timer ring turns the
+    /// danger colour and pulses.
     ///
     /// The cell is re-resolved on every sample from the local player's vessel position — the one
     /// whose visible MEMBRANE contains them, falling back to the nearest active cell when they
@@ -390,20 +388,7 @@ namespace CosmicShore.UI
             float ruby = cell.GetControlVolume(Domains.Ruby);
             float gold = cell.GetControlVolume(Domains.Gold);
 
-            if (Cell.FrenzyIsPerDomain && cell.FrenzyEnterVolume > 0f)
-            {
-                // A per-domain Frenzy (CellFrenzyMeasure.LargestDomain): each wedge is that domain's WHOLE-CELL live
-                // volume (every source, the controlling squad's own included) against the Frenzy threshold - the
-                // measure Cell.LargestDomainVolume trips the Frenzy on, so a wedge at the centre IS the trigger. The
-                // Restless ring is a whole-cell boundary a single domain's wedge does not describe, so it is hidden.
-                // The centre still shows who holds the cell (the control volume above).
-                float frenzy = cell.FrenzyEnterVolume;
-                _jadeTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Jade) / frenzy);
-                _rubyTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Ruby) / frenzy);
-                _goldTarget = Mathf.Clamp01(cell.GetDomainVolume(Domains.Gold) / frenzy);
-                _hasThresholds = false;
-            }
-            else if (cell.HasNucleusControlZone)
+            if (cell.HasNucleusControlZone)
             {
                 // Share of the claim. An almost-empty nucleus reading as one full wedge is
                 // honest: a single prism in there really does hold the whole cell.

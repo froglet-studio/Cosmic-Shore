@@ -2,22 +2,8 @@ using UnityEngine;
 
 namespace CosmicShore.Utility
 {
-    /// <summary>What decides whether a cell is in Frenzy.</summary>
-    public enum CellFrenzyMeasure
-    {
-        /// <summary>The whole cell's live volume, every domain summed (the platform's rule).</summary>
-        WholeCell = 0,
-
-        /// <summary>
-        /// The largest single domain's live volume (Jade, Ruby or Gold; every source counts: trail, flora, fauna
-        /// bodies, the controlling squad's own mass included). On the volume indicator this is that domain's wedge
-        /// reaching the centre.
-        /// </summary>
-        LargestDomain = 1,
-    }
-
     /// <summary>
-    /// Rules a mode lays over EVERY cell while it runs (<c>Cell.SetModeRules</c>): which volume trips a Frenzy, the
+    /// Rules a mode lays over EVERY cell while it runs (<c>Cell.SetModeRules</c>): the
     /// fauna spawn cadence and wave size, and how a cell shows control and Frenzy on its nucleus and on the volume
     /// indicator's timer ring. The cell configs and spawn profiles stay as authored, so a world shared with freestyle
     /// keeps its freestyle numbers; the voyage harbour applies the Missions set (Garrett, 2026-12-01).
@@ -25,14 +11,6 @@ namespace CosmicShore.Utility
     [CreateAssetMenu(fileName = "CellRuleSet", menuName = "ScriptableObjects/Environment/Cell Rule Set")]
     public sealed class CellRuleSetSO : ScriptableObject
     {
-        [Header("Frenzy")]
-        [SerializeField, Tooltip("What trips a Frenzy. LargestDomain: any ONE domain's live volume (all of it, the " +
-                                 "controlling squad's own included) reaching the cell's FrenzyEnterVolume; the cell " +
-                                 "leaves Frenzy when every domain is back below FrenzyExitVolume (the same buffer). " +
-                                 "WholeCell: the platform rule, every domain summed. Every cell plays WholeCell since " +
-                                 "Garrett's 2026-12-18 one-rule decision (MissionCellRules included).")]
-        CellFrenzyMeasure frenzyMeasure = CellFrenzyMeasure.WholeCell;
-
         [Header("Fauna spawning")]
         [SerializeField, Min(0f), Tooltip("Seconds between fauna spawn ticks in every cell. 0 = each spawn profile's " +
                                           "own BaseFaunaSpawnTime.")]
@@ -66,7 +44,6 @@ namespace CosmicShore.Utility
                                                 "bottom of each pulse.")]
         float frenzyPulseDepth = 0.5f;
 
-        public CellFrenzyMeasure FrenzyMeasure => frenzyMeasure;
         public float FaunaSpawnIntervalSeconds => faunaSpawnIntervalSeconds;
         public float FaunaAmountScale => faunaAmountScale;
         public float WaveReleaseSeconds => waveReleaseSeconds;

@@ -314,14 +314,12 @@ Phase is the single dial the rest of the ecology reads:
   friendly avoidance, ignore danger prisms (L2). The cell only leaves Frenzy when
   an active force eats its mass back below the Frenzy exit threshold.
 
-**A mode's rule set may move the Frenzy rung onto one domain** (Garrett, 2026-12-01; only the voyages today):
-`CellRuleSetSO.FrenzyMeasure = LargestDomain` makes the Frenzy rung read the largest single domain's live volume
-(`Cell.LargestDomainVolume`: Jade, Ruby or Gold, every source, the controlling squad's own included) against the same
-`FrenzyEnterVolume` / `FrenzyExitVolume` buffer; Restless and the prism-count backstop keep reading the whole cell
-(`CellPhaseRules.Compute(volume, frenzyVolume, ...)`). The voyage harbour lays `MissionCellRules.asset` over every cell
-(`Cell.SetModeRules`), which also moves the fauna cadence to 120 s with the amount per tick scaled to keep the rate
-(caps unchanged) and blocks every Ark's regrowth during a Frenzy (`ArkReactor.MayHeal`). With no rule set, nothing here
-changes. Decision record: `Docs/Voyages/HANDOFF.md` §8.
+**One Frenzy rule in every cell** (Garrett, 2026-12-18 and 2026-12-19: "only a party game breaks the rules of the
+HyperSea"). The whole cell's volume decides Frenzy everywhere; the per-domain measure the voyages used
+(`CellFrenzyMeasure.LargestDomain`, 2026-12-01), the mode phase floor (`Cell.ModePhaseFloor`) and the pen's intruder
+Frenzy (`Cell.ContainmentIntruderFrenzy`) were removed, along with the per-cell switch for the Frenzy vessel rules. The
+voyage harbour still lays `MissionCellRules.asset` over every cell (fauna cadence, no Ark regrowth in a Frenzy);
+that mode-level ecology override is the next exception under review. Decision record: `Docs/Voyages/HANDOFF.md` §8.
 
 ---
 
@@ -2606,7 +2604,7 @@ that is the point of the override being a domain rather than a rule.
 
 ### 22.2 Escalation rides the phase ladder, not a new system
 
-`Cell.ModePhaseFloor` (nullable, default null) lets a mode hold the cell at or above a
+*(Removed 2026-12-19: no mode may hold a phase; only a party game breaks the HyperSea's rules.)* `Cell.ModePhaseFloor` (nullable, default null) let a mode hold the cell at or above a
 phase. The volume ladder still runs every tick; the floor only ever **raises** the
 answer. Cleave floors the cell at Restless once the LEADING domain reaches 25% of the win
 target and Frenzy at 50%, so fauna aggression, steering, danger-immunity and speed all come
@@ -2648,7 +2646,7 @@ It is deliberately **not a wall**: nothing is teleported, no collider is added, 
 creature can still drift out on its own momentum — it just has no reason to and nothing
 to eat there.
 
-**The intruder response.** `Cell.ContainmentIntruderFrenzy` (opt-in) raises the pen to
+**The intruder response** *(removed 2026-12-19, nothing set it)*. `Cell.ContainmentIntruderFrenzy` (opt-in) raised the pen to
 **Frenzy** while `HasPreyInsideFaunaContainment` is true — a confined population that
 detects food goes berserk on it. That is the same phase floor a mode could set by hand,
 driven by the pen instead of by mode progress, so it adds no new ladder. Detection is one
