@@ -40,7 +40,7 @@ Classes in play. Fauna: `LightFauna` (+ `GrownFauna`, `ShapeshifterFauna`), `Boi
 | **The lava lamp** | Menu_Main's Cell is a networked cell (S1): NetworkObject, `CellNetworkSync` (host decides the config, `hostDecidesConfig`), `FloraNetworkSync`, `FaunaPopulationSync`. A guest waits for the host's config at boot (10 s fallback) and rebuilds its cell's life from the host's on join and on every swap; a guest's Cell Selector asks the host |
 | Fauna transport | ONE batched stream per cell (S2, `FaunaPopulationSync`): reliable births/deaths/losses/extra state, 12-byte poses at 4 Hz, a full snapshot for a late joiner. No creature prefab carries a NetworkObject |
 | Species naming | `EcologySpeciesCatalog` (310 fauna, 320 flora at stable indices), generated append-only and gated |
-| Fauna opted in | **287 of 310** configs: every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5), and the five canonical shapeshifter configs `Shapeshifter Shapes.asset` names (the colony a swarm merges into, the free shapeshifter a member becomes), which the shapeshifter code spawns at runtime since 2026-12-13 |
+| Fauna opted in | **336 of 339** configs (2026-12-19; every config the stream can carry but three listed local with their reasons in `Tools/Build/ecology_opt_in.py`, which the ecology sync gate runs; 287 of 310 on 2026-12-13): every `LightFauna`, `GrownFauna`, `Boid`, `BeeFauna` species (S2), the shapeshifters' cell configs and the worm colony (S4), the swarm and NCA configs (S5), and the five canonical shapeshifter configs `Shapeshifter Shapes.asset` names (the colony a swarm merges into, the free shapeshifter a member becomes), which the shapeshifter code spawns at runtime since 2026-12-13 |
 | Flora opted in | **All 320** (S3: `NetworkSynced` defaults on). Placement, domain and element replicate; growth stays each peer's own |
 | Shapeshifters | Form on channel 16, decided by the host, applied by puppets through the same code (S4) |
 | Colonies | The kaiju's and the worm colony's topology on channel 17 (S4) |
@@ -351,8 +351,8 @@ nothing was played or MPPM'd.
     (`ShapeshifterBody.Advance`), queues an event that arrives mid-change, and reseats on its first event.
   - On a puppet no timer, rest or meal decides the form (`ShapeshifterFormReplica`, pure and tested).
   - The body re-indexes its prisms at every change, and a `PrismLoss` past the last event's prisms is dropped.
-- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 41 bytes plus 1 a member and 1 a leaver since
-  protocol 55; 35 plus 1 a member before): the colony, the member id at each station of the layout for its count, the
+- **The kaiju's topology rides channel 17** (`KaijuTopologyState`, 53 bytes plus 1 a member and 1 a leaver since
+  protocol 56; 41 at 55, 35 plus 1 a member before; 56 added a merged colony's growth into its size): the colony, the member id at each station of the layout for its count, the
   orbit (tilt, heading, theta, radius, clock at a server time), the last closing of ranks, the death style, flags,
   the radius it eases to, and the members that left alive.
   - A puppet bears the members the host names, kills the ones it stops naming, closes ranks through the same
@@ -495,6 +495,18 @@ stream that despawns without a scene reload leaves frozen puppets; two smaller o
   scenario; publish "once" state through `OnStreamBound`, never a private latch.
 - **The first editor session:** the first entry of `Docs/UNITY_VERIFICATION_CHECKLIST.md`, twenty steps, cheapest
   first. Step 5 is the headline; its log marks say which seam failed.
+
+**Review of Garrett's 2026-12-17/18 shapeshifter work against the sync (2026-12-19, protocol 56).** Two gaps, both fixed:
+29 creature configs added after the merge (the Murmurations cell's four flocks, the Shifting Sea showcase cell's
+shapeshifters and kaiju, the Swift and Dragonfly species) shipped off the stream, because `NetworkSynced` defaults to
+false and their generators had cloned donors from before the opt-in; regenerated, they opt in, and the ecology sync
+gate now fails on any creature config the stream can carry that is not opted in or listed as local by design
+(`Tools/Build/ecology_opt_in.py`). And a colony a swarm merged into grows into its size on the host (paid for by eating
+since Garrett's 2026-12-19 change), which a guest never heard: the topology now carries the size now, the paid-for size
+and the birth size (53-byte header), resent when the paid-for size rises by 0.02. Reviewed and found to need nothing: the mimic
+murmuration, the ecology's merge, split and break levers and the murmuration flocks run only where the creatures are
+simulated (the host, for a streamed species); `BreakApart` names its freed members as left before the colony goes;
+the ragdoll turn and the learned turn field are drawing only, each peer's own, and a shot names a prism by index.
 
 **`bleeding-edge` merged in (2026-12-13, at `75937fa20f`, protocol 55).** Garrett's 51 commits since the branch point
 gave the shapeshifters a life S4 did not sync: free shapeshifters school, tour and starve, a swarm converges and merges

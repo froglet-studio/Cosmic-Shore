@@ -14,7 +14,8 @@ verbs:
     t: [2, 12]
   Charge:
     ability: Neck Bite
-    does: 'A ring marks the creature or rival nearest the middle of the screen; the left trigger lunges at it at 1,400 u/s
+    does: 'A ring marks the creature or rival nearest where the black hole reticle aims (since 2026-12-19 one reticle aims
+      both, StoatLatchMath.ReticleAxis; at rest it is the middle of the screen); the left trigger lunges at it at 1,400 u/s
       and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never
       killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks
       giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces
@@ -27,12 +28,16 @@ verbs:
   Mass:
     ability: Heavy Hole
     does: 'Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them.
-      Every 10 rival or neutral prisms your holes swallow is one Mass petal; your own trail pays nothing. A hole that
-      swallowed 3 or more leaves a stone when it dies: one shielded prism of your colour where the hole was. Level 5,
-      Neutron Star: the stone is super-shielded. It never pulls a vessel and never changes your swing (2026-12-10).'
+      Mass comes from Mass crystals, as on every other hull: since 2026-12-19 swallowed prisms grant no Mass petals (the
+      feed is off, prismsPerFeedLevel 0, PR #2966). A hole that swallowed 3 or more leaves a stone when it dies: one
+      shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls
+      a vessel and never changes your swing (2026-12-10).'
     trigger: Passive - while your hole is up, and when it dies
-    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger (x1.5 to x2.7 a trail
-      prism up to Mass 4; from level 5 the super-shielded stone is 0.4 of the rule, x1.2 to x1.8, since 2026-12-12).'
+    scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger: x1.0 plus 0.1 a Mass
+      level, at most x2.5, at least x0.5, of the old two-rail slab (20 x 0.75 x 5.5, StoatSlingConfigSO.stoneBaseScale,
+      PR #2933); from level 5 the super-shielded stone is x0.45 of that. Since the Mass rebalance (2026-12-19, Yash''s
+      middle point on PR #2966 after Brood Rush playtests found the stones far too big) the largest stone holds about
+      1/11 of the volume it did.'
     source: Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md
     arch: passive
     t: [2, 15]

@@ -27,7 +27,7 @@ const back = S.unpackOcc(G); for (let i = 0; i < n; i++) if (back[0][i] !== occ[
 const F = S.makeField(G, { spine: 5 });
 const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'recipe_balanced.json'), 'utf8'));
 const hls = [0.4, 0.5, 0.6, 0.8, 1.0, 1.4, 2.0, 2.6, 0.45, 0.7, 1.1, 3.2], hws = [0.15, 0.2, 0.2, 0.3, 0.4, 0.5, 0.8, 1.0, 0.18, 0.25, 0.4, 1.2], ns = [1, 1, 2, 3, 4, 6, 9, 12, 1, 2, 5, 20];
-const BODIES = {}, list = []; for (let i = 0; i < hls.length; i++) { BODIES[i] = { hl: hls[i], hw: hws[i], el: [1, 1, 1, 1] }; list.push({ form: i, n: ns[i], el: 0 }); }
+const BODIES = {}, list = []; for (let i = 0; i < hls.length; i++) { BODIES[i] = { hl: hls[i], hw: hws[i], el: [1, 1, 1, 1], pts: [-hws[i], -hws[i] * (i % 2 ? 0.4 : 1.6), 0, hws[i], hws[i] * (i % 2 ? 0.4 : 1.6), 0] }; list.push({ form: i, n: ns[i], el: 0 }); }
 const sw = S.makeSchool(F, G, BODIES, list, P, S.mulberry(7));
 const snap = () => ({ px: Array.from(sw.px), py: Array.from(sw.py), pz: Array.from(sw.pz), vx: Array.from(sw.vx), vy: Array.from(sw.vy), vz: Array.from(sw.vz), hx: Array.from(sw.hx), hy: Array.from(sw.hy), hz: Array.from(sw.hz) });
 const init = snap(), out = { steps: [] };
@@ -36,4 +36,10 @@ for (let t = 1; t <= 40; t++) { sw.step(); if (t === 1 || t === 10 || t === 40) 
 const ref = { dims: [D, H, W], K, h, area, occ: G.occ, spine: stations.map((s) => s.P), spineRadius: 5, settings: P, halfLength: hls, halfWidth: hws, prisms: ns,
   m: sw.m, centre: F.c, len: F.len, vox: F.vox, probe, init, steps: out.steps };
 fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_reference.json'), JSON.stringify(ref));
+// the same swarm with ROLL TO SHEET on (thin-spined recipes, 2026-12-19): every member's roll and place after 1, 10, 40
+// steps; each body's thin axis alternates (up, then side) so both branches run. Bar B27 holds the game's roll to it.
+{ const PR = Object.assign({}, P, { roll: 1 }), rs = S.makeSchool(F, G, BODIES, list, PR, S.mulberry(7)), rsteps = [];
+  const thinUp = list.map((it, i) => (i % 2 ? 1 : 0));
+  for (let t = 1; t <= 40; t++) { rs.step(); if (t === 1 || t === 10 || t === 40) rsteps.push({ t, roll: Array.from(rs.roll), px: Array.from(rs.px), py: Array.from(rs.py), pz: Array.from(rs.pz) }); }
+  fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_roll_reference.json'), JSON.stringify({ thinUp, steps: rsteps })); }
 console.log('m', sw.m.toFixed(4), 'far after 40:', Array.from(sw.far).reduce((a, b) => a + b, 0), 'of', sw.N);

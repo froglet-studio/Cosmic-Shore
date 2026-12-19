@@ -352,6 +352,33 @@ vec4 uiShade(vec2 uv){
 ",
             },
 
+            ["CosmicShore/UI/SilhouetteHolo"] = new Def
+            {
+                // SilhouetteHolo.shader: the vessel silhouette HUD icon - the sprite tinted toward the domain accent,
+                // a pulsing inner rim from the sprite's own alpha, and a scanline shimmer; graded like the art.
+                Name = "CosmicShore/UI/SilhouetteHolo",
+                Floats = new[] { "_BodyMix", "_RimWidth", "_RimIntensity", "_PulseSpeed", "_PulseAmount", "_ScanTiling", "_ScanSpeed", "_ScanIntensity" },
+                Colors = new[] { "_DomainColor", "_RimColor" },
+                Glsl = Tinted + @"
+uniform vec4 _DomainColor, _RimColor;
+uniform float _BodyMix, _RimWidth, _RimIntensity, _PulseSpeed, _PulseAmount, _ScanTiling, _ScanSpeed, _ScanIntensity;
+vec4 uiShade(vec2 uv){
+  vec4 tex = texture(_MainTex, uv);
+  tex.rgb = COSMIC_GRADE_UI(tex.rgb);
+  float a = tex.a;
+  vec2 t = _MainTex_TexelSize.xy * _RimWidth;
+  float aN = min(min(texture(_MainTex, uv + vec2(0.0, t.y)).a, texture(_MainTex, uv - vec2(0.0, t.y)).a),
+                 min(texture(_MainTex, uv + vec2(t.x, 0.0)).a, texture(_MainTex, uv - vec2(t.x, 0.0)).a));
+  float rim = clamp(a - aN, 0.0, 1.0);
+  float pulse = 1.0 + _PulseAmount * sin(_Time.y * _PulseSpeed);
+  float scan = _ScanIntensity * (0.5 + 0.5 * sin((uv.y * _ScanTiling + _Time.y * _ScanSpeed) * 6.2831853));
+  vec3 body = tex.rgb * mix(vec3(1.0), _DomainColor.rgb, _BodyMix);
+  body += body * scan;
+  return vec4(body + _RimColor.rgb * (rim * _RimIntensity * pulse), a) * uiTint();
+}
+",
+            },
+
             ["CosmicShore/UI/Presence"] = new Def
             {
                 // Presence.shader + UIPresence.cginc: the presence orb - a glow, the party's inner ring, the dashed

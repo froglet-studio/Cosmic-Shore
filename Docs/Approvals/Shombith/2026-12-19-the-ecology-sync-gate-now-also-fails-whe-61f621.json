@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-the-ecology-sync-gate-now-also-fails-whe-61f621",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T16:51:16+00:00",
+  "area": "the ship gates (check_ecology_sync.py, which ship_gates.py runs)",
+  "summary": "The ecology sync gate now also fails when a creature config the fauna stream can carry is not opted in and not listed as local by design (new Tools/Build/ecology_opt_in.py, with a self-test; runs without dotnet). It caught 29 configs on bleeding-edge on 2026-12-19, now fixed. No change to ship_gates.py.",
+  "why": "A new species otherwise ships off the network silently, since NetworkSynced defaults to false.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "33e35542f",
+  "paths": [
+    "Tools/Build/check_ecology_sync.py",
+    "Tools/Build/ecology_opt_in.py"
+  ]
+}

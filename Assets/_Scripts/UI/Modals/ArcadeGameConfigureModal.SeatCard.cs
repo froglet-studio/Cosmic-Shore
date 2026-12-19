@@ -92,7 +92,7 @@ namespace CosmicShore.UI
             if (picked < 0) return;
             var seat = _lineupSeats[picked];
             if (!seat.CanChangeTeam || seat.Domain == domain) return;
-            if (System.Array.IndexOf(TeamOrder, domain) >= TeamsOnCard) return;
+            if (!CardSeatsTeam(domain)) return;
 
             if (seat.Kind == ConfigureSeatLineup.SeatKind.Human) HandleDomainSelected(domain);
             else MoveAiToDomain(seat.AiOrdinal, domain);

@@ -533,6 +533,11 @@ python3 Tools/Build/check_conditional_compilation.py
 python3 Tools/Build/check_self_referential_locals.py
 python3 Tools/Build/check_using_directives.py
 python3 Tools/Build/check_gamelist_scenes.py
+python3 Tools/Build/arcade_fidelity.py --card <Mode> --realplay
+                                                          # the card has the standard arcade architecture (contract), its match flies
+                                                          # and reports what its configure panel showed (launch matrix), and the card
+                                                          # is PLAYED from its real panel on Amoebius. Needs the .NET 10 SDK (without
+                                                          # one: --only contract). No per-game code: a listed card is covered
 python3 Tools/Build/author_preview_spawns.py --check
 python3 Tools/Build/render_card_backgrounds.py --check    # the card's background is its CURRENT arena
 python3 Tools/Build/bake_prism_layouts.py --check       # a CellEnvironmentSpawnableBase arena loads from its bake (ECOSYSTEM §62.2b)
@@ -554,6 +559,16 @@ not a change, it is a change that has not happened yet.*
 
 These are syntax-level. What stays editor-only: a member that does not exist, an override whose
 signature drifted, an argument mismatch - and everything about how the mode PLAYS. Say so.
+
+**`arcade_fidelity.py` is the exception: it runs the game's own code.** Its matrix layer opens the card on the real
+configure modal and panel on the engine port, presses what a player presses (or nothing), presses Start, and holds
+SHOWN (the panel) = LAUNCHED (`GameDataSO`) = SEATED (the spawn) = REPORTED (the scoreboard row); `--realplay` then
+starts the game headless on Amoebius and plays the card from the menu to the end screen, reading the panel's widgets,
+the vessels in the loaded scene and the scoreboard's text. Neither needs per-game code or Unity. A new mode that puts
+its own control on the launch panel, seats pilots its own way or draws its own end screen must still pass both; if it
+cannot, the mode is breaking the shared launch contract, not the test (`Docs/Reports/ARCADE_CONTRACT.md`,
+`Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run"). A pass on Amoebius is not a
+Unity pass: the same real-play run in Unity is `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`.
 
 **Run `check_using_directives.py` AFTER the last new file is written, not once mid-branch.** It
 is scoped to changed files, so it sees a file only once the file exists - and a Roslyn stub

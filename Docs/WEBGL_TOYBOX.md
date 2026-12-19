@@ -309,9 +309,33 @@ files, a legacy `.unityweb`), and a real upload to a local S3 server (moto), who
 and upload → promote → rollback against moto with its refusals (an unknown version, an immutable overwrite, a
 rollback to a version with a deleted file). The UBA download has not run: it needs the real API key.
 
-## 6. Verification checklist (nobody has run this yet)
+## 6. Verification checklist (first local run 2026-12-19; the checklist itself is still open)
 
 Recorded in `Docs/UNITY_VERIFICATION_CHECKLIST.md` under the toybox branch's entry.
+
+### 6.1 First local run (2026-12-19, development build, `bleeding-edge` 2807d463a7, Windows, Unity 6000.3.17f1)
+
+One cold batch build (`WebToyboxBuild.Build -development`, a fresh checkout with an empty `Library`), served with
+`publish_toybox.py serve` and opened in a desktop Chromium browser on the same machine. Nothing was uploaded.
+
+| | Result |
+|---|---|
+| Web Build Support | Not installed on the machine at first: `install-modules -e 6000.3.17f1 -m webgl` (887 MB download, 4.1 GB on disk) |
+| Whole run | 71 min: about 18 min first import, 52 min build. Succeeded |
+| Where the 52 min went | 2,572 s (82%) "Postprocess built player", of which one pass of 41 min 10 s is the C# to C++ to wasm compile. Scenes, asset files and packaging together: 419 s. Script assemblies: 105 s |
+| Size (development, so uncompressed) | 596 MB: `.wasm` 285 MB, `.data` 274 MB, `SFX.bank` 36 MB, `framework.js` 1 MB |
+| Loads to the menu | Yes |
+| Toy Box, Vessel Changer | Open. The Stoat is listed, can be picked, and is then the vessel flown (its ability row shows) |
+| Build log errors | Five `Shader Graphs/Spindle*` graphs fail on gles3: "Duplicated input semantics can't change type, size, or layout ('TEXCOORD4')" at `MotionVectorPass.hlsl(8)`. No `error CS` |
+| Browser console | The music event `{03de9ea9-9b51-400a-b0cb-8bcc12a12697}` is in no shipped bank (`[FmodSafe] CreateInstance failed`, from `AudioSystem.StartMusic`). The arc-lightning VFX Graph outputs are "not supported on this GPU". Entities Graphics is off (no compute shaders), so prisms draw on the MeshRenderer path, as designed. `Stoat/Space` and `Stoat/Time` hull fusions have no bake and are solved at runtime |
+
+Not checked in this run, so still open: the frame rate and memory (the page ran in a hidden, throttled pane, so its
+numbers are not valid), the Stoat's black hole drawing and pulling (the hole's button registers on the ability row,
+but no hole was seen; scripted input into a hidden pane cannot tell "not placed" from "not drawn"), touch, sound, and
+every other row of the checklist. A person flying it with the page in front settles the first two in a minute.
+
+Warm rebuild times (no change, one asset changed, one C# line changed) were not measured. The split above bounds
+them: content is at most about 7 minutes of the build, the code compile about 41.
 
 ## 7. Follow-ups
 

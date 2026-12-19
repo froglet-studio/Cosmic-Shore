@@ -116,5 +116,97 @@ namespace CosmicShore.Tests
             loop.Tick(Dt);
             Assert.Empty(ProceduralLines.Current);
         }
-    }
+    
+        [Fact]
+        public void PerParticleTrails_FollowTheParticle_HeadFirst()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 2f; main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var trails = ps.trails; trails.enabled = true; trails.mode = ParticleSystemTrailMode.PerParticle; trails.ratio = 1f;
+            trails.lifetime = 1f; trails.minVertexDistance = 0f;
+            ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 1f) });
+            for (int i = 0; i < 20; i++) loop.Tick(Dt);
+            var verts = new ParticleSystem.TrailVertex[4];
+            var strips = new System.Collections.Generic.List<int>();
+            int n = ps.GetRenderTrails(ref verts, strips);
+            Assert.Single(strips);
+            Assert.True(n >= 10, $"{n} vertices");
+            var particles = new ParticleSystem.RenderParticle[1];
+            ps.GetRenderParticles(ref particles);
+            Assert.Equal(particles[0].Position, verts[0].Position);
+            // Older vertices lie back toward the emitter.
+            Assert.True(verts[n - 1].Position.magnitude < verts[0].Position.magnitude);
+        }
+
+        [Fact]
+        public void RibbonTrails_JoinTheLiveParticlesInEmissionOrder()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f;
+            var trails = ps.trails; trails.enabled = true; trails.mode = ParticleSystemTrailMode.Ribbon;
+            var emission = ps.emission; emission.rateOverTime = 60f;
+            for (int i = 0; i < 6; i++) loop.Tick(Dt);
+            var verts = new ParticleSystem.TrailVertex[4];
+            var strips = new System.Collections.Generic.List<int>();
+            int n = ps.GetRenderTrails(ref verts, strips);
+            Assert.Single(strips);
+            Assert.Equal(ps.particleCount, n);
+            trails.ribbonCount = 2;
+            ps.GetRenderTrails(ref verts, strips);
+            Assert.Equal(2, strips.Count);
+        }
+
+        [Fact]
+        public void InheritVelocity_AddsTheEmittersMotion_AndNoiseBendsTheFlight()
+        {
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var ps = Make(loop);
+            var main = ps.main; main.startLifetime = 5f; main.startSpeed = 0f; main.simulationSpace = ParticleSystemSimulationSpace.World;
+            var iv = ps.inheritVelocity; iv.enabled = true; iv.mode = ParticleSystemInheritVelocityMode.Initial; iv.curve = 1f;
+            for (int i = 0; i < 3; i++) { ps.transform.position += new Vector3(10f * Dt, 0, 0); loop.Tick(Dt); }
+            ps.Emit(1);
+            var buffer = new ParticleSystem.RenderParticle[1];
+            ps.GetRenderParticles(ref buffer);
+            Assert.True(System.Math.Abs(buffer[0].Velocity.x - 10f) < 0.5f, $"vx {buffer[0].Velocity.x}");
+
+            var still = Make(loop);
+            var m2 = still.main; m2.startLifetime = 5f; m2.startSpeed = 0f; m2.simulationSpace = ParticleSystemSimulationSpace.World;
+            var shape = still.shape; shape.shapeType = ParticleSystemShapeType.Sphere; shape.radius = 3f;
+            loop.Tick(Dt);
+            still.Emit(8);
+            var before = new ParticleSystem.RenderParticle[8];
+            still.GetRenderParticles(ref before);
+            var p0 = before.Take(8).Select(p => p.Position).ToArray();
+            for (int i = 0; i < 10; i++) loop.Tick(Dt);
+            var after = new ParticleSystem.RenderParticle[8];
+            still.GetRenderParticles(ref after);
+            Assert.All(Enumerable.Range(0, 8), k => Assert.Equal(p0[k], after[k].Position)); // no noise: they hold still
+            var noise = still.noise; noise.enabled = true; noise.strength = 2f; noise.frequency = 0.5f;
+            for (int i = 0; i < 30; i++) loop.Tick(Dt);
+            still.GetRenderParticles(ref after);
+            Assert.True(Enumerable.Range(0, 8).Count(k => (after[k].Position - p0[k]).magnitude > 0.05f) >= 6, "noise moves the particles");
+        }
+
+        [Fact]
+        public void TheCrackleTrails_LoadAsRibbonsInTheirTrailMaterial()
+        {
+            if (ContentYamlTests.ProjectRoot == null) return;
+            using var loop = new GameLoop(nameof(ParticleSystemTests));
+            var db = ContentYamlTests.Db;
+            var loader = new AssetLoader(db, new ScriptTypeMap(db, new[] { typeof(GameObject).Assembly }));
+            var scene = new SceneInstantiator(loader, new InstantiateOptions
+            {
+                IncludeScript = t => t.Namespace?.StartsWith("CosmicShore.Engine") == true,
+                Activate = true,
+            }).Instantiate(PrefabGraph.Build(db, db.LoadPath("Assets/_Prefabs/Environment/Materials/FX/fx_BlueCrackle.prefab")));
+            var ps = scene.Roots.SelectMany(r => r.GetComponentsInChildren<ParticleSystem>(true)).First(p => p.trails.enabled);
+            Assert.Equal(ParticleSystemTrailMode.Ribbon, ps.trails.mode);
+            Assert.Equal(0.2f, ps.trails.ratio, 3);
+            Assert.Equal(0.2f, ps.trails.minVertexDistance, 3);
+            Assert.True(ps.trails.sizeAffectsWidth);
+            Assert.NotNull(ps.GetComponent<ParticleSystemRenderer>().trailMaterial);
+        }
+}
 }

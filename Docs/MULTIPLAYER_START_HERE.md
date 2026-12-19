@@ -141,9 +141,9 @@ last result, on 2026-10-14 just before #1089, was 8/14, stopped by the blocker b
 | 6 | Reconnection grace | Party-level grace not started. **Mid-match rejoin already works:** AI takeover on drop, then seat reclaim by UGS id (`MatchRejoin`, `ServerPlayerVesselInitializer.TryReclaimSeat`). See `Docs/Multiplayer/MULTIPLAYER_ARCHITECTURE.md` §2.11 |
 
 **Every flora and fauna networked, the lava lamp included** (Yash, 2026-12-12): built on
-`claude/gracious-johnson-apjdmy`, not yet on `bleeding-edge`, protocol 55. The lava lamp is a networked cell (a guest's
+`claude/gracious-johnson-apjdmy`, on `bleeding-edge` since 2026-12-19 (PR 2964), protocol 56. The lava lamp is a networked cell (a guest's
 Menu_Main is rebuilt from the host's config, flora and fauna), fauna ride one batched stream per cell, all flora and
-287 fauna configs replicate, shapeshifters, colonies, the swarm and toy-released life included. State, slices and what is held:
+336 of 339 fauna configs replicate (the 3 left local are listed with their reasons in `Tools/Build/ecology_opt_in.py`), shapeshifters, colonies, the swarm and toy-released life included. State, slices and what is held:
 `Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` §0.1. Nothing of it has run in the editor.
 **Rechecked 2026-12-13** on `claude/ecosync-recheck` (not merged into the integration branch yet): two blockers (a
 guest was sent none of the life the host grew before its session started) and thirteen smaller bugs fixed, the
