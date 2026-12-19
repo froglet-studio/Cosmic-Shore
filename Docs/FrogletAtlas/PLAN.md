@@ -18,7 +18,9 @@ in the Hub's own documentation (`froglet-studio/froglet-tools`, private).
   parity scoreboard shows 0 of 33 subsystems proven against Unity; the last run against Unity recordings was 2026-10-07.
 - Three smaller gaps: join a teammate's running game from the people list, discipline groups (developer, designer,
   tester), and one testing system that holds play tests, feedback and results.
-- No single written plan covers all four games' pipelines. The pieces are spread over the documents in section 9.
+- No single written plan covers all four games' pipelines. The pieces are spread over the documents in section 12.
+- **Yash's direction, 2026-12-19 (section 11): the Hub should be a website, not an installed app.** A device installs
+  only the piece a test needs and offers to remove it afterwards, so a phone is enough for most work.
 
 ## 2. What exists today
 
@@ -93,7 +95,8 @@ So today a result in Amoebius is a strong hint and not a proof. Proposal, for Sh
 
 ## 6. Target architecture
 
-1. **The Hub is the shell.** One app, signed in once, that holds the Atlas, people and calls, engines, setup and tests.
+1. **The Hub is the shell.** One place, signed in once, that holds the Atlas, people and calls, engines, setup and
+   tests. Today it is a desktop app; section 11 proposes the website as its front door.
 2. **The Atlas is the map of the work.** Every game joins through its own manifest (planned by the Atlas's
    owners); a card is the place to read, change, play and sign off one thing.
 3. **Each game names its fast engine and its ship target** (the table in section 3). The Hub opens either from a card.
@@ -213,7 +216,82 @@ on the branch yet when this was written).
 With 1 to 4 built, the black hole's path is: Stoat card, Open in Amoebius on `claude/stoat-hole-lensing` (fly the
 hole, sign off the mechanics), Open in Unity (judge the look, sign off), merge.
 
-## 11. Sources
+## 11. Proposal: the Hub from the web (Yash, 2026-12-19; not decided)
+
+Yash: the Hub should open from the Froglet website with nothing to install. If a test needs hardware, the device
+installs only that part (a Windows program, an Android APK, an iOS build), or the hardware comes from the cloud. After
+the test a prompt asks whether to keep the build or remove it. The aim is that people can develop from a phone: they
+type or speak, and they see the result on their screen.
+
+### Four rules
+
+1. **The Hub is a website.** The map, people, calls, Claude and tests open in any browser.
+2. **Input is words, output is a screen.** Type, speak or tap; get back pictures, clips, numbers or a playable game.
+3. **Heavy work runs in the cloud first:** writing the change, making builds, running the game for a result.
+4. **Install only the test piece, then clean up.** One build on the device that needs it, and a keep-or-remove prompt.
+
+### Where a test runs: the lowest rung that answers the question
+
+| Rung | For | State (sources in this repository) |
+|---|---|---|
+| 1. In the page | A game with a web build | Parts exist. Windrift is a web game. Cosmic Shore's web Toybox is uploaded by hand, last on 2026-10-22 (`Docs/LAUNCH/READINESS.md` section 5). Missing: a web build per branch, linked from the card |
+| 2. A cloud run that returns a result | "Does the mechanic work?", answered by a clip, pictures and numbers | Parts exist. Amoebius runs headless on a Linux runner and writes a session report (`Port/docs/ARCHITECTURE.md`, `Port/CLAUDE.md`). Missing: starting it from a card and showing the result there |
+| 3. A cloud machine you play on | Flying it from a phone with no install | Not built. Streaming costs money per hour. Amoebius in the browser (WebAssembly) is a future item with no date (`Port/docs/ROADMAP.md`, open gap 13) |
+| 4. On your own device | What only real hardware shows: touch, heat, frame rate, a real network | Parts exist. Windows and Android builds can be made; Amoebius's APK has not run on a device yet (`Port/docs/ROADMAP.md`). Missing: install from a card, and keep or remove |
+
+### Keep or remove, by platform
+
+| Device | Test piece | What Remove does |
+|---|---|---|
+| Browser | A web build | Nothing to remove |
+| Windows | The player for one branch | A small helper deletes the folder |
+| Android | An APK of that branch | The build asks Android to uninstall it; Android shows its own confirmation |
+| iOS | A TestFlight build | An iOS app cannot remove itself. The Hub shows a reminder; TestFlight builds expire after 90 days |
+
+The Hub keeps a list per device of every test build still installed, with its size and age.
+
+### What this cannot promise
+
+- The Unity editor does not run on a phone or in a browser. The plan moves Unity's checks to the cloud, not the editor.
+- Amoebius is not yet proven equal to Unity (section 5), so a cloud run in Amoebius is a hint and Unity confirms.
+- Streamed play costs money, and Froglet Compute is paused (Shombith, 2026-11-06). Nothing here restarts it.
+- iOS builds need a Mac and TestFlight.
+- The desktop Hub stays as the optional PC helper for people who run Amoebius, Koto or Unity locally.
+
+### Phases (these replace the order in section 7 if the proposal is agreed)
+
+| Phase | What a person can do when it is done | Owner to ask |
+|---|---|---|
+| 0 | Garrett and Shombith answer the questions below | Garrett, Shombith |
+| 1 | From a phone: sign in, read the map, chat, call, ask Claude for a change, sign off | Shombith, Garrett |
+| 2 | Run in the cloud from a card and get a clip and numbers back; open a branch's web build | Shombith, Yash |
+| 3 | Install one test piece on Windows or Android from a card; keep or remove; iOS through TestFlight | Shombith, Yash |
+| 4 | Play a branch from a phone with no install, if the cost is approved | Garrett, Shombith |
+| 5 | Windrift, Slipstream and Before the Sky use the same card, test and sign-off flow | Garrett |
+| 6 | Unity's tests and builds run in the cloud and report on the card | Shombith |
+
+The first real case for each phase is the Stoat's black hole (section 10).
+
+### Questions this adds
+
+**For Garrett**
+1. Should the Hub's front door be the Froglet website, with the desktop app as an optional PC helper?
+2. Yash recalls six repositories under one Hub. Are they the four games, the shared tools and the website?
+3. Should every game get a fast test engine between the Atlas and its final build, or only Cosmic Shore?
+4. Is working from a phone a goal for everyone, or first for designers and testers?
+5. Will Froglet pay for cloud machines so a game can be played from a browser?
+6. For a test on a real phone, is the Unity build the one to install, since that is what ships?
+7. Is it acceptable that iOS test builds are removed by hand?
+
+**For Shombith**
+1. Does the Hub's own app already work in a plain browser, calls included?
+2. Can the desktop Hub shrink to a small helper that installs one test piece and removes it?
+3. Can a card start a headless Amoebius run in the cloud and get a clip back?
+4. Should phone tests use the Unity build until Amoebius has run on a real Android phone?
+5. Would this move Amoebius in the browser up the roadmap, or is streaming the better route?
+6. Can Unity's tests and builds run in the cloud with the licences Froglet has?
+
+## 12. Sources
 
 - Garrett, 2026-12-11: "the atlas should be a new paradigm for rapid development, testing, design, definition, in a
   loop" (`Docs/LoopAtlas/LIVE_RUNS.md`); 2026-12-12: the Atlas moves to a shared repo that reads all four games
@@ -222,4 +300,5 @@ hole, sign off the mechanics), Open in Unity (judge the look, sign off), merge.
 - Shombith, 2026-12-12: roles and the enact order (`Docs/LoopAtlas/web/PORT.md`); 2026-12-13: the Hub and Koto;
   2026-12-15: FOCUS (`Port/CLAUDE.md`).
 - `Docs/TOOLING_DECISIONS.md`, `Docs/claude/AMOEBIUS_AND_VESSEL_STUDIO.md`, `Port/docs/PARITY.md`,
-  `Port/docs/ROADMAP.md`, `Port/docs/MULTIPLAYER.md`, `Port/docs/LAUNCHER.md`.
+  `Port/docs/ROADMAP.md`, `Port/docs/MULTIPLAYER.md`, `Port/docs/LAUNCHER.md`, `Port/docs/ARCHITECTURE.md`,
+  `Docs/LAUNCH/READINESS.md` (the web Toybox).
