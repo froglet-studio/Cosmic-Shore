@@ -2,7 +2,8 @@
 
 **From:** a Claude Code session for Yash, 2026-12-13. **Branch:** `claude/gifted-lovelace-i8i86f` (written on
 `claude/arcade-fidelity-s6-mutations`, merged there); pull request 2973 into `bleeding-edge` was opened on 2026-12-19
-(the audit was not run again for it: "What was and was not run" below). **Status:** run on the
+(of the audit, only the one break added with the review fix was run for it: "What was and was not run" below).
+**Status:** run on the
 no-Unity runner (the engine port) and, for two mutations, on the Amoebius real-play run. **Nothing here ran in the
 Unity editor or on a device.**
 
@@ -18,14 +19,14 @@ must hold. The matrix's own `Control_*` cases prove the comparison fires. They d
 every line of the game's launch chain: deleting the launch-time intensity write (a card shown on 4 that flew 1, Yash's
 own example) left all 91 cards green.
 
-The audit measures that. It breaks the GAME code one line at a time (43 small breaks: at the launch, at the spawn, on
+The audit measures that. It breaks the GAME code one line at a time (44 small breaks: at the launch, at the spawn, on
 the panel, in what the pedestals draw, at the end screen, in the remembered setup, in the intensity lock), runs the
 matrix on each, and records whether a card turned red. A break no card notices is a hole: a bug of that shape can ship
 green.
 
 ## The one command
 
-    python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2            # all 43, about 48 minutes
+    python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2            # all 44 (the first 43 took 48 minutes)
     python3 Tools/Build/arcade_fidelity_mutations.py --only spawn.       # one group
     python3 Tools/Build/arcade_fidelity_mutations.py --list              # the mutations, and whether each still applies
     python3 Tools/Build/arcade_fidelity_mutations.py --markdown --json out.json
@@ -44,6 +45,11 @@ the new text, and one line on what a player would see.
 
 **43 of 43 caught. 41 by the matrix's cards, 1 by a test of the matrix run that runs every scoring rule, 1 by real
 play only.** The unmutated matrix is green: 91 cards, 1,915 setups, 2,399 launches.
+
+**A 44th break was added on 2026-12-19** with the fix it measures (the review of pull request 2973: a remembered AI
+on a team the card does not seat), and run alone on that day's tree: caught, by the named test that opens Astro League
+on a lineup an older build saved. It is the table's last row. So 44 of 44 are caught: 43 measured on 2026-12-13 and
+not run since, 1 measured on 2026-12-19.
 
 | Mutation | Where | What a player would see | Result | Caught by | Cards red | First mismatch |
 |---|---|---|---|---|---|---|
@@ -90,6 +96,7 @@ play only.** The unmutated matrix is green: 91 cards, 1,915 setups, 2,399 launch
 | `rule.skim-race-row-team` | end screen (a mode's scoring rule) | Skim Race's own scoring rule builds every pilot's row under the first pilot's team. | CAUGHT (by its own test) | a test of the matrix run and real play | 0 (EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam) | `EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam: a scoring rule builds a pilot's row under another team: [real play: CAUGHT on SkimRace (2 setups): [r1, seed 20294214] SHOWN -> REPORTED domainCount: 2 -> 1]` |
 | `remembered.intensity-one-lower` | remembered | A card launched on Intensity 4 re-opens on 3. | CAUGHT | matrix cards | 87 of 91 | `ArcadeGameBends [launch, menu, launch untouched, seed 0] LAUNCHED -> RE-OPENED intensity: 4 -> 3` |
 | `remembered.pilot-on-another-team` | remembered | A pilot who launched on Gold finds themselves on Jade the next time the card opens. | CAUGHT | matrix cards | 91 of 91 | `ArcadeGameAstroLeague [launch, menu, launch untouched, seed 0] LAUNCHED -> RE-OPENED humans[0].domain: Ruby -> Jade` |
+| `remembered.ai-on-a-team-the-card-cannot-seat` (2026-12-19) | remembered | A lineup an older build saved with an AI on Gold re-opens Astro League, a two-team card, with that AI still on Gold: it is launched and flown on a team the match never scores. | CAUGHT (by its own test) | a test of the matrix run | 0 (AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats) | `AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats: the panel shows an AI on a team it does not offer` |
 
 "Cards red" under 91 is not weakness by itself: only the 4 Arena cards let an AI be put in a hull, 4 cards have one
 intensity, and so on. Two are thinner than they should be and are worth a named setup: the two `lock.` mutations are
@@ -124,7 +131,14 @@ class as the matrix). Each card now runs 21 setups.
   miss `loop.ai-level-from-the-match`.
 - **Per card, a scoring rule.** The scoring-rule check runs each rule class once on a fresh instance, not each card's
   authored rule asset in its scene.
-- **Mutations nobody wrote.** 43 of 43 means these 43. A launch term on a line with no mutation is unmeasured.
+- **Mutations nobody wrote.** 44 of 44 means these 44. A launch term on a line with no mutation is unmeasured. The
+  review of pull request 2973 found such a line on 2026-12-19: the restore of a remembered AI's team. No card could
+  have caught a break there, because the bug needed a record that no setup of the matrix started from, and the four
+  stages agreed with each other on the wrong team. The matrix now opens a card on such a record and holds every launch
+  to the card's own teams (`ARCADE_LAUNCH_FIDELITY.md`, section 5 row 12), and the line has its mutation.
+- **A state the current game cannot write.** The matrix starts from a card nobody has launched or from a launch the
+  current panel made. What an older build left on disk (a saved lineup, a profile) is covered only where a named test
+  writes such a record by hand: today, that one test.
 - **A consistent wrong picture.** DRAWN reads the team tint, the level line and the hull icon. A pedestal's name,
   portrait or layout is not read.
 - **Unity.** The engine port stands in for the editor. Nothing here was run in Unity.
@@ -142,3 +156,8 @@ cards. The other 39 were not run again there.
 
 **For the pull request (2026-12-19, `bleeding-edge` merged in):** `--list` says all 43 mutations still apply to
 the merged code, and the matrix is green on it (91 cards, 1,915 setups, 0 mismatches). No mutation was run again.
+
+**After the review fix (2026-12-19, `bleeding-edge` merged in a third time):** `--list` says all 44 apply. The new one,
+`remembered.ai-on-a-team-the-card-cannot-seat`, was run in place: CAUGHT by its own test and by no other, 77 s for the
+mutated run and 2.6 minutes with the unmutated run first. The other 43 were not run again. The matrix is green on
+that tree: 91 cards, 1,915 setups, 2,399 launches, 0 mismatches, 175 of 175 tests.

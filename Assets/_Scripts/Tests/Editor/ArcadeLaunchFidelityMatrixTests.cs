@@ -231,27 +231,38 @@ namespace CosmicShore.Tests
         {
             var card = Card(_rig.ArenaGames, GameModes.AstroLeague);
             _rig.ForgetLaunches();
-            // What the older panel's launch wrote: two AI placed by hand, the second on Gold, three domains.
-            LaunchPreferenceStore.SaveHostTerms(card.Mode, card.MinIntensity, 3,
-                new List<Domains> { Domains.Ruby, Domains.Gold }, AIDifficultyRules.Default, Domains.Jade,
-                VesselClassType.Random, new List<bool> { true, true });
-
-            _rig.Open(card);
-            var shown = _rig.Shown();
-            Assert.AreEqual(2, shown.ai.Count, "the remembered roster keeps both its AI seats");
-            Assert.AreEqual(Domains.Ruby, shown.ai[0].domain, "an AI on a team the card seats stands where the host put it");
-            Assert.AreNotEqual(Domains.Gold, shown.ai[1].domain, "the panel shows an AI on a team it does not offer");
-            Assert.IsNull(StartAndCheck(card), "started untouched, the remembered roster flies on the card's teams");
-
-            // Negative control: the same seat put on Gold behind the panel's rules, as the old restore did. Every
-            // stage would agree on Gold; the card's own teams are what catches it, at the first stage read.
-            var broken = Broken(card, () =>
+            try
             {
-                if (_rig.AiSeatCount == 0) _rig.TapAddAiOnLineup();
-                _rig.ForceAiTeam(_rig.AiSeatCount - 1, Domains.Gold);
-            }, null, null);
-            Caught("].domain: Gold is not a team of this card", broken);
-            StringAssert.StartsWith("SHOWN ai[", broken);
+                // What the older panel's launch wrote: two AI placed by hand, the second on Gold, three domains.
+                LaunchPreferenceStore.SaveHostTerms(card.Mode, card.MinIntensity, 3,
+                    new List<Domains> { Domains.Ruby, Domains.Gold }, AIDifficultyRules.Default, Domains.Jade,
+                    VesselClassType.Random, new List<bool> { true, true });
+
+                _rig.Open(card);
+                var shown = _rig.Shown();
+                Assert.AreEqual(2, shown.ai.Count, "the remembered roster keeps both its AI seats");
+                Assert.AreEqual(Domains.Ruby, shown.ai[0].domain,
+                    "an AI on a team the card seats stands where the host put it");
+                Assert.AreNotEqual(Domains.Gold, shown.ai[1].domain,
+                    "the panel shows an AI on a team it does not offer");
+                Assert.IsNull(StartAndCheck(card),
+                    "started untouched, the remembered roster flies on the card's teams");
+
+                // Negative control: the same seat put on Gold behind the panel's rules, as the old restore did. Every
+                // stage would agree on Gold; the card's own teams are what catches it, at the first stage read.
+                var broken = Broken(card, () =>
+                {
+                    if (_rig.AiSeatCount == 0) _rig.TapAddAiOnLineup();
+                    _rig.ForceAiTeam(_rig.AiSeatCount - 1, Domains.Gold);
+                }, null, null);
+                Caught("].domain: Gold is not a team of this card", broken);
+                StringAssert.StartsWith("SHOWN ai[", broken);
+            }
+            finally
+            {
+                // A failure above must not leave the old build's record in the store for the tests after it.
+                _rig.ForgetLaunches();
+            }
         }
 
         /// <summary>

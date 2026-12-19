@@ -56,7 +56,7 @@ only: the fast tier takes recorded harnesses quickest first inside a 75 s budget
 Real play and the mutation audit are in neither tier.
 
 **Does the matrix notice a broken game?** `python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2` (about 48
-minutes; not part of the one command) breaks the game's launch chain one line at a time, 43 breaks, runs the
+minutes; not part of the one command) breaks the game's launch chain one line at a time, 44 breaks, runs the
 matrix on each and fails when a break leaves every card green (`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). Run it
 after a change to the matrix, the rig or the launch chain, and add a mutation with every new line that carries a
 launch term (a new setting on the panel). `--list` says whether each mutation still applies to the code;
