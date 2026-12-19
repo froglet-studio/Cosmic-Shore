@@ -126,6 +126,54 @@ namespace CosmicShore.Gameplay
             return _plantPositionOverride.HasValue;
         }
 
+        /// <summary>True (with the normal) when the planting spot came with an UP (an authored planting site). Read
+        /// by <see cref="FloraNetworkSync"/>, which carries it: a plant rooted in a garden bed grows away from the
+        /// bed on every peer, not toward the cell centre on the peers that were not told which way the bed faced.</summary>
+        public bool TryGetPlantUpOverride(out Vector3 up)
+        {
+            up = _plantUpOverride;
+            return _plantUpOverride.sqrMagnitude > 0.0001f;
+        }
+
+        // The ATTITUDE another peer's copy of this plant stands in (Docs/ECOSYSTEM_NETWORK_SYNC.md §4). A pinned
+        // position does not pin the attitude: several families turn themselves on Plant() (the Borromean's one shape
+        // many faces, the hive, the nested gyroid's frame, the snap trap's axis), and without this each peer turned
+        // the same plant its own way. Only FloraNetworkSync sets it, and only on a client reconstructing a slot.
+        Quaternion? _plantRotationOverride;
+
+        /// <summary>True (with the attitude) when this plant is a replicated copy whose attitude was decided on the
+        /// server. A family that turns itself on <see cref="Plant"/> stands in this attitude instead.</summary>
+        protected bool TryGetPlantRotationOverride(out Quaternion rotation)
+        {
+            rotation = _plantRotationOverride ?? Quaternion.identity;
+            return _plantRotationOverride.HasValue;
+        }
+
+        /// <summary>
+        /// True when this plant was born of a parent (reproduction, a bud) rather than seeded by the cell. A birth
+        /// and a seeding differ in where the plant's first mass comes from (a threat grove's daughter is paid from
+        /// the colony's reserve; a seeded one brings her own), which is a planting fact, so it replicates.
+        /// </summary>
+        public bool IsOffspring { get; private set; }
+
+        /// <summary>
+        /// Pins the planting facts a CLIENT reads off a replicated slot that the ordinary spawn arguments cannot
+        /// carry: the attitude and whether the plant was born of a parent. Called by <see cref="FloraNetworkSync"/>
+        /// before Initialize (the spawn path's preInitialize window); nothing else calls it.
+        /// </summary>
+        public void ApplyReplicatedPlanting(Quaternion rotation, bool offspring)
+        {
+            _plantRotationOverride = rotation;
+            if (!offspring) return;
+            IsOffspring = true;
+            OnReplicatedOffspring();
+        }
+
+        /// <summary>A replicated copy of a plant that was BORN (not seeded) on the server. A family whose daughter is
+        /// set up by her parent (<see cref="ConfigureOffspring"/>) applies here the part of that set-up that is a
+        /// planting fact, because on a client there is no parent to do it.</summary>
+        protected virtual void OnReplicatedOffspring() { }
+
         /// <summary>
         /// The pinned growth axis: the site's normal when one was supplied, else the direction
         /// away from the cell centre (a plant on an unstructured cell still grows outward, which
@@ -886,7 +934,7 @@ namespace CosmicShore.Gameplay
             var child = CellLifeSpawnerBase.SpawnFlora(
                 host, cfg.FloraPrefab, excludedDomain: null, config: cfg,
                 spawnPosition: position, spawnUp: up, spawnRotation: rotation,
-                inherit: OffspringVariantPick, preInitialize: ConfigureOffspring, domainOverride: domain);
+                inherit: OffspringVariantPick, preInitialize: PrepareOffspring, domainOverride: domain);
 
             if (!child) return false;
             return true;
@@ -921,6 +969,14 @@ namespace CosmicShore.Gameplay
         /// assembler so its lattice continues the parent's).
         /// </summary>
         protected virtual void ConfigureOffspring(Flora child) { }
+
+        // Marks the child as BORN before its family's own set-up, so the replication seam (which runs after
+        // Initialize) publishes the birth as a birth.
+        void PrepareOffspring(Flora child)
+        {
+            child.IsOffspring = true;
+            ConfigureOffspring(child);
+        }
 
         /// <summary>
         /// Pulls a point back into this species' planting band around the cell centre: never

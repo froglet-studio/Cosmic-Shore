@@ -244,16 +244,19 @@ part stays hidden since Foresight was deleted.
 - **The stone** (Yash, 2026-12-10, `Docs/Stoat/MASS_PLAN.md`; preview https://claude.ai/artifact/8Ay8on3vMhRHXQn7EzSUMD).
   When a hole's 0.25 s fade ends, if it fed on `stoneMinSwallowed` 3 prisms or more it leaves ONE prism of the Stoat's
   domain where it was (`StoatStone.Lay`: the hull's prism spawn channel, `AdmitTargetScale`), shielded, its size
-  `TrailBaseScale × clamp(stoneScaleAtZero 1.5 + stoneScalePerPetal 0.305 × Mass petals, 1, 5.6)`
+  `stoneBaseScale × clamp(stoneScaleAtZero 1.0 + stoneScalePerPetal 0.1 × Mass petals, 0.5, 2.5)`
   (`StoatSlingMath.StoneScale`; the Stoat's own REPLICATED Mass petals at that moment, so every peer lays the same
-  size): ×1.5 at Mass 0, ×4.55 at Mass 10 (×6.5 before 2026-12-10). A hole that fed on fewer leaves nothing; a vessel swap or a reset
+  size): ×1 at Mass 0, ×2 at Mass 10, ×2.5 at the most (2026-12-19, about 1/11 of the volume before: ×1.5, ×4.55 and ×5.6; a super-shielded one is ×0.45 of that, `superStoneScale`). A hole that fed on fewer leaves nothing; a vessel swap or a reset
   (`DropHoles`) leaves nothing. Every peer lays its own copy from its own copy of the hole; the count gate is each
   peer's own, so near the threshold two peers can disagree by a stone (open, see `MASS_L5_PLAN.md` §3.1). At base Mass
   your next hole can swallow your own shielded stone (it feeds nothing). **Mass 5, Neutron Star:** the stone is
   super-shielded (`StoneShield`): no shot, no hole and no thief moves it, and a stone keeps the tier it was laid
   with. `stoneLifetime` 0 = it lives as a trail prism does. The Mass card's gauge shows the feed toward the next petal
-  (`StoatSlingExecutor.FeedProgress01`).
-- **The feed** (Yash, 2026-12-04, preview https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot). Every 10 RIVAL prisms the
+  (`StoatSlingExecutor.FeedProgress01`), which is empty while the feed ships off.
+- **The feed, SHIPPED OFF since 2026-12-19** (`prismsPerFeedLevel` 0; Yash and Caleb's Brood Rush playtests: a hole
+  dropped in a dense patch levelled Mass up for free, so the Stoat's Mass now comes from Mass crystals as on every other
+  hull; `Docs/Stoat/MASS_PLAN.md`, last section). The rule is kept behind that number and reads as follows when it is on
+  (Yash, 2026-12-04, preview https://claude.ai/artifact/Jss4zvwtZzBPqgANqS8Eot). Every 10 RIVAL prisms the
   swing holes swallow is one whole Mass level, straight into the flower (`prismsPerFeedLevel` 10, `feedElement` Mass,
   `StoatSlingMath.FeedLevels`; the count carries from hole to hole and through a hole's 0.25 s fade). A hole counts only
   prisms not of its `OwnerDomain` as they fall in (`BlackHole.RivalCapturedCount`, read before a steal recolours them),

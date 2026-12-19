@@ -383,6 +383,102 @@ namespace CosmicShore.Launcher
             return true;
         }
 
+        /// <summary>How long a build stays good enough to start with no launcher window: after this the launcher
+        /// opens as before, pulls the branch and builds, so a PC that only ever plays from links still gets updates.</summary>
+        static readonly TimeSpan DirectFresh = TimeSpan.FromHours(24);
+
+        /// <summary>
+        /// Start the game at once, with no launcher window (an amoebius:// link from the Froglet Hub or Atlas: one
+        /// circle's part of the game, opened as its own light instance). Only when nothing has to be done first:
+        /// the workspace has no unsaved changes, the player was built from the commit it holds, and that build is
+        /// under a day old. Returns false otherwise, and the caller opens the launcher, which pulls and builds as
+        /// PLAY always has. Offline, like START. The session still leaves its report for the CLAUDE page.
+        /// </summary>
+        public bool TryPlayDirect(IReadOnlyList<string> extraArgs)
+        {
+            try { return DirectReady() && LaunchDirect(extraArgs); }
+            catch (Exception) { return false; } // anything unexpected: the launcher opens and says what is wrong
+        }
+
+        /// <summary>
+        /// The warm engine a host app keeps (amoebius://warm, the Froglet Hub): starts it at once when the build is
+        /// fresh, as <see cref="TryPlayDirect"/>; otherwise first pulls the branch and builds the player, with no
+        /// window (Shombith, 2026-12-19: "amoebius instance should already be running in the background in bleeding
+        /// edge branch"). A workspace with unsaved changes is built as it is, as PLAY does. Blocks until the player
+        /// started or it could not; what happened is written to warm.log in the launcher's data folder.
+        /// </summary>
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs)
+        {
+            bool ok = false;
+            try
+            {
+                if (DirectReady()) return ok = LaunchDirect(extraArgs);
+                Log.Add(LogKind.Info, $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
+                using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs);
+                return ok;
+            }
+            catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
+            finally
+            {
+                Log.Add(ok ? LogKind.Success : LogKind.Error, ok ? "Warm engine started." : "The warm engine could not start.");
+                try { Directory.CreateDirectory(LauncherSettings.DataDir); File.WriteAllText(Path.Combine(LauncherSettings.DataDir, "warm.log"), Log.AllText()); }
+                catch (Exception) { } // the log is a help, never a reason to fail
+            }
+        }
+
+        async Task<bool> FreshBuild(CancellationToken ct)
+        {
+            if (!await EnsureTools(ct)) return false;
+            int pending = _ws.HasEngine ? _ws.PendingChanges() : 0;
+            if (pending > 0) Log.Add(LogKind.Warn, $"The workspace has {pending} unsaved change{(pending == 1 ? "" : "s")}, so {_s.Branch} was not pulled: building it as it is.");
+            else if (!await SyncStep(ct)) return false;
+            if (_s.Audio) await _ws.FetchNatives(Log, ct);
+            return await BuildPlayer(ct);
+        }
+
+        /// <summary>Nothing has to be done before the player can start: no unsaved changes, built from the commit the
+        /// workspace holds, and that build is under a day old.</summary>
+        bool DirectReady()
+        {
+            if (!_ws.HasEngine) return false;
+            string cfg = _s.ReleaseBuild ? "Release" : "Debug", stampFile = BuildStamp(cfg);
+            if (!File.Exists(PlayerExeFor(cfg)) || !File.Exists(stampFile)) return false;
+            if (DateTime.UtcNow - File.GetLastWriteTimeUtc(stampFile) > DirectFresh) return false;
+            var from = BuiltFrom();
+            return from != null && File.ReadAllText(stampFile).Trim() == from;
+        }
+
+        /// <summary>Starts the built player with no launcher window, offline, as START does.</summary>
+        bool LaunchDirect(IReadOnlyList<string> extraArgs)
+        {
+            string exe = PlayerExe;
+            if (!File.Exists(exe)) return false;
+            var psi = new ProcessStartInfo(exe)
+            {
+                WorkingDirectory = Path.Combine(_ws.Dir, "Port"),
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            _oneShotArgs = extraArgs;
+            foreach (var a in PlayerArgs()) psi.ArgumentList.Add(a);
+            _oneShotArgs = null;
+            foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
+            psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
+            if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
+            psi.Environment["COSMIC_SHORE_NET"] = "off";
+            if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
+            if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+            Directory.CreateDirectory(SessionsDir);
+            psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+            psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
+            var head = _ws.HeadSha();
+            if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;
+            PruneSessions();
+            using var game = Process.Start(psi);
+            return game != null;
+        }
+
         /// <summary>Raised when a game started from PLAY closes (its session report is written by then, or a moment later).</summary>
         public event Action? GameExited;
 

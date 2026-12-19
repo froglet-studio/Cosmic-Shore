@@ -32,7 +32,7 @@ import colony as CO  # noqa: E402
 
 K = CO.KAIJU
 NB = 79                       # body rings, b1 by the mane to b79 by the tuft
-HEAD, MANE, ANTLER, WHISKER, LIMB, CLAW, TUFT = 3.0, 2.1, 2.8, 1.7, 1.25, 1.5, 1.9
+HEAD, MANE, ANTLER, WHISKER, LIMB, CLAW, TUFT = 4.5, 3.2, 3.4, 1.6, 2.0, 2.6, 3.8
 BEND_GAP = 0.6               # extra room at a sharp turn between two rings, a share of the ring's size times (1 - cos turn)
 WAVE = 52.0                   # rings in one whole wave of the S (chosen): 79 rings make a wave and a half, three great humps
 LEVEL_AT = 14                 # the ring where the S is level at a hump's crest: so the steepest points fall at rings 1, 27, 53, 79
@@ -46,9 +46,10 @@ LIMB_OFF = 18.5              # how far off its ring's axis a limb roots, in the 
 
 
 def ring_scale(j):
-    """A ring's scale by its place: thickest a fifth of the way along, slimming to 0.78 at the tail."""
+    """A ring's scale by its place: thickest a fifth of the way along, then slimming to 0.6 at the tail (the bar on how far a survivor moves holds it there),
+    so the S ends in a whip (art review 2026-12-19: was 0.78, a bottle-brush cut off square; the tuft finishes the whip)."""
     u = (j - 1) / (NB - 1)
-    return K * (1.06 - 0.28 * max(0.0, u - 0.2) / 0.8 - 0.06 * max(0.0, 0.2 - u) / 0.2)
+    return K * (1.06 - 0.46 * (max(0.0, u - 0.2) / 0.8) ** 1.0 - 0.06 * max(0.0, 0.2 - u) / 0.2)
 
 
 def ring_way(u, n=NB):
@@ -213,7 +214,7 @@ def layout(c):
             if not its:
                 continue
             out_dir = list(_norm(_vec_off((sx, 0.0, 0.0), f)))
-            r = LIMB_OFF * ring["s"]
+            r = LIMB_OFF * ring["s"] * (1.0 if n else 1.35)      # a bare claw (its reaches gone) roots further out, clear of the ring
             start = tuple(ring["p"][i] + (0.6 * out_dir[i] + 0.8 * down[i]) * r - f[i] * 8.0 * ring["s"] for i in range(3))
             rk = 1.0 if pair == 0 else -1.0                       # the front pair reaches forward, the rear pair back: a stride
             # an elbowed leg, so from above it bends like a lizard's and is not a strut: the upper reach hangs out, down and a

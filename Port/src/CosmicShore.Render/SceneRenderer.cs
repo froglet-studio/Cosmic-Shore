@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using CosmicShore.Engine;
@@ -885,8 +886,10 @@ void main(){
             public int Frame;
             /// <summary>TEXCOORD2/3 (vec4 each) in their own buffer, for compiled graphs and hand translations that read them.</summary>
             public uint Uv23Vbo;
-            public object Uv2Ref, Uv3Ref;
+            public object Uv2Ref, Uv3Ref, Uv0Ref;
             public bool HasUv23;
+            /// <summary>The interleaved vertex data as uploaded, kept so a pose change rewrites positions and normals only.</summary>
+            public float[] Data;
         }
 
         sealed class MatState
@@ -959,6 +962,7 @@ void main(){
             new("_SliceTiming", 0, 4), new("_SlicePlane", 4, 4), new("_SliceCentre", 8, 4),
             new("_SlicePivot", 12, 4), new("_SliceAxis", 16, 4), new("_SliceDrift", 20, 3),
         };
+        static readonly int SlotSliceTiming = EntityDrawList.Slot("_SliceTiming");
         static readonly int SlotDark = EntityDrawList.Slot("_DarkColor"), SlotBright = EntityDrawList.Slot("_BrightColor");
         static readonly int SlotGrowStart = EntityDrawList.Slot("_GrowStartTime"), SlotGrowRate = EntityDrawList.Slot("_GrowRate"), SlotGrowFrac = EntityDrawList.Slot("_GrowStartFrac");
         static Vector4 ToV4(Color c) => new(c.r, c.g, c.b, c.a);
@@ -1126,6 +1130,7 @@ void main(){
             _program = new GlProgram(gl, Vert, Frag, "scene");
             _graphs = new GraphProgramCache(gl, textures);
             _instanceVbo = gl.GenBuffer();
+            Graphics.CaptureImmediateDraws = true;  // RenderMesh / RenderMeshInstanced now draw (AppendImmediateDraws)
         }
 
         /// <summary>Draws the scene as seen by <paramref name="camera"/> into the bound target.</summary>
@@ -1135,6 +1140,9 @@ void main(){
         readonly Dictionary<(object, int, object, int, int), TGroup> _tGroups = new();
         readonly List<TGroup> _tGroupPool = new(), _tOrder = new();
         readonly float[] _boneData = new float[MaxBones * 16];
+        float[] _sortKeys = new float[1024];
+        int[] _sortIndex = new int[1024];
+        readonly List<Item> _sorted = new();
 
         /// <summary>
         /// Draw one camera. The whole draw is a read-only transform pass (nothing here writes a
@@ -1157,14 +1165,17 @@ void main(){
             var viewProj = proj * view;
             var camPos = camera.transform.position;
             _camPos = camPos;
+            _drawCamera = camera;
             int mask = camera.cullingMask;
 
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Collect);
             SetFrustum(viewProj);
             _cullClock = Shader.GetGlobalFloat(IdPrismClock) is var cc && cc > 0 ? cc : Time.time;
             Collect(mask, camPos);
             long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
-            _writeTicks = 0; _instTicks = 0; _extTicks = 0;
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.SceneSetup);
+            _writeTicks = 0; _instTicks = 0; _extTicks = 0; _uploadTicks = 0; _graphBindTicks = 0; _tGroupTicks = 0; _tSortTicks = 0; _rebuiltMeshes = 0; _rebuiltVerts = 0;
 
             _program.Use();
             _program.Set("uViewProj", ToNumerics(viewProj));
@@ -1206,6 +1217,7 @@ void main(){
 
             // Opaque: instanced batches, front-to-back by queue.
             GpuPass?.Invoke(0);
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Opaque);
             _gl.Disable(EnableCap.Blend);
             foreach (var kv in _batches) { kv.Value.Clear(); _batchPool.Add(kv.Value); }
             _batches.Clear();
@@ -1228,7 +1240,10 @@ void main(){
             _run.Clear();
 
             // Transparent: back to front, one at a time.
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.SceneCopy);
+            CopySceneForTransparents();
             GpuPass?.Invoke(1);
+            if (SplitCpu) RenderCpuSplit.Begin(RenderCpuSplit.Transparent);
             _gl.Enable(EnableCap.Blend);
             // Transparent: grouped by render state (queue, mesh, submesh, material), each group
             // back to front, groups ordered by queue then by their farthest member. A group draws
@@ -1236,13 +1251,25 @@ void main(){
             // interleaved in depth) would otherwise be tens of thousands of calls a frame. The
             // cost is cross-group order between overlapping translucent surfaces of different
             // materials; per-object effects (the crackle shield, skinned meshes) stay single.
+            long tgs = System.Diagnostics.Stopwatch.GetTimestamp();
             foreach (var g in _tGroups.Values) { g.Items.Clear(); _tGroupPool.Add(g); }
             _tGroups.Clear();
             _tOrder.Clear();
             int solo = 0;
+            // Items of one mesh and material arrive in runs (the entities of one prism kind, the spindles of one
+            // phase): an item with the same mesh, submesh, material and queue as the one before it joins that
+            // item's group without a dictionary lookup.
+            Mesh lastMesh = null; Material lastMat = null; int lastSub = -1, lastQueue = 0; TGroup lastGroup = null;
             foreach (var it in _transparent)
             {
                 bool single = it.State.Family == 7 || it.Skinned;
+                if (!single && lastGroup != null && ReferenceEquals(it.Mesh, lastMesh) && ReferenceEquals(it.Material, lastMat)
+                    && it.Submesh == lastSub && it.State.Queue == lastQueue)
+                {
+                    lastGroup.Items.Add(it);
+                    if (it.Distance > lastGroup.Far) lastGroup.Far = it.Distance;
+                    continue;
+                }
                 var key = single ? ((object)it.Mesh, it.Submesh, (object)it.Material, it.State.Queue, ++solo)
                                  : ((object)it.Mesh, it.Submesh, (object)it.Material, it.State.Queue, 0);
                 if (!_tGroups.TryGetValue(key, out var group))
@@ -1255,12 +1282,42 @@ void main(){
                 }
                 group.Items.Add(it);
                 if (it.Distance > group.Far) group.Far = it.Distance;
+                if (single) lastGroup = null;
+                else { lastGroup = group; lastMesh = it.Mesh; lastMat = it.Material; lastSub = it.Submesh; lastQueue = it.State.Queue; }
             }
             _tOrder.Sort((a, b) => a.Queue != b.Queue ? a.Queue.CompareTo(b.Queue) : b.Far.CompareTo(a.Far));
+            _tGroupTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tgs;
             foreach (var g in _tOrder)
             {
-                if (g.Items.Count > 1) g.Items.Sort((a, b) => b.Distance.CompareTo(a.Distance));
-                DrawBatch(g.Items);
+                var drawn = g.Items;
+                if (g.Items.Count > 1)
+                {
+                    long ts = System.Diagnostics.Stopwatch.GetTimestamp();
+                    // Back to front. The sort moves a key (the negated distance) and an index, not the items;
+                    // the items are then copied once, in order. A group already in order is drawn as it is.
+                    var span = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(g.Items);
+                    bool ordered = true;
+                    for (int i = 1; i < span.Length; i++)
+                        if (span[i].Distance > span[i - 1].Distance) { ordered = false; break; }
+                    if (!ordered)
+                    {
+                        if (_sortKeys.Length < span.Length)
+                        {
+                            _sortKeys = new float[Math.Max(span.Length, _sortKeys.Length * 2)];
+                            _sortIndex = new int[_sortKeys.Length];
+                        }
+                        var keys = _sortKeys.AsSpan(0, span.Length);
+                        var index = _sortIndex.AsSpan(0, span.Length);
+                        for (int i = 0; i < span.Length; i++) { keys[i] = -span[i].Distance; index[i] = i; }
+                        keys.Sort(index);
+                        _sorted.Clear();
+                        _sorted.EnsureCapacity(span.Length);
+                        for (int i = 0; i < index.Length; i++) _sorted.Add(span[index[i]]);
+                        drawn = _sorted;
+                    }
+                    _tSortTicks += System.Diagnostics.Stopwatch.GetTimestamp() - ts;
+                }
+                DrawBatch(drawn);
             }
 
             _gl.DepthMask(true);
@@ -1269,6 +1326,31 @@ void main(){
             _gl.Disable(EnableCap.CullFace);
             _gl.Disable(EnableCap.DepthTest);
             _gl.BindVertexArray(0);
+            if (SplitCpu)
+            {
+                RenderCpuSplit.AddSub(RenderCpuSplit.InstanceWrites, _writeTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Ribbons, _ribbonTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Particles, _particleTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Lines, _lineTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.EntityHandOver, _entityHandTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.EntityCull, _entityTicks - _entityHandTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.MeshUploads, _uploadTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.GraphBinds, _graphBindTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.RendererWalk, _cLoop - _ribbonTicks - _particleTicks - _lineTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.TransparentGroup, _tGroupTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.TransparentSort, _tSortTicks);
+                RenderCpuSplit.AddCount(RenderCpuSplit.OpaqueItems, _opaque.Count);
+                RenderCpuSplit.AddCount(RenderCpuSplit.TransparentItems, _transparent.Count);
+                RenderCpuSplit.AddCount(RenderCpuSplit.MeshesRebuilt, _rebuiltMeshes);
+                RenderCpuSplit.AddCount(RenderCpuSplit.VerticesRebuilt, _rebuiltVerts);
+                RenderCpuSplit.AddCount(RenderCpuSplit.LiveRenderers, _cLive);
+                RenderCpuSplit.AddCount(RenderCpuSplit.RenderersTested, _cShown);
+                RenderCpuSplit.AddCount(RenderCpuSplit.Entities, _entities.Count);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Morphs, _morphTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.DirtySlots, _dirtyTicks);
+                RenderCpuSplit.AddCount(RenderCpuSplit.DirtyRenderers, _dirtyCount);
+                RenderCpuSplit.AddDraws(DrawCalls, Instances);
+            }
             if (s_timing)
             {
                 long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1305,7 +1387,19 @@ void main(){
 
         /// <summary>Diagnostics: told when the opaque (0) and transparent (1) draws start, so a GPU timer can split them.</summary>
         public Action<int> GpuPass;
-        long _writeTicks, _instTicks, _extTicks;
+
+        /// <summary>
+        /// The framebuffer this draw goes into and its size, when the caller bound it with a full-size viewport
+        /// (null: the renderer asks GL when it needs to know).
+        /// </summary>
+        public (uint Fbo, int Width, int Height)? DrawTarget;
+
+        /// <summary>Diagnostics: this draw is the screen camera's, so its sections go to <see cref="RenderCpuSplit"/>.</summary>
+        public bool SplitCpu;
+        long _writeTicks, _instTicks, _extTicks, _ribbonTicks, _particleTicks, _lineTicks, _uploadTicks, _graphBindTicks, _tGroupTicks, _tSortTicks;
+        int _rebuiltMeshes, _rebuiltVerts, _dirtyCount;
+        long _morphTicks, _dirtyTicks;
+        readonly Dictionary<string, (int N, long Verts)> _rebuiltNames = new();
 
         void Collect(int mask, EVector3 camPos)
         {
@@ -1315,10 +1409,13 @@ void main(){
             // purge only lets go of materials nothing draws with any more.
             if (_frame % 600 == 0) { _mats.Clear(); _ribbonMats.Clear(); _spheres.Clear(); }
             _cShown = 0;
+            _ribbonTicks = _particleTicks = _lineTicks = _morphTicks = 0;
             long tm0 = System.Diagnostics.Stopwatch.GetTimestamp();
             if (s_slowCollect) CollectAllRenderers(mask, camPos);
             else CollectSlotted(mask, camPos);
+            long tl = System.Diagnostics.Stopwatch.GetTimestamp();
             CollectProceduralLines(mask, camPos);
+            _lineTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tl;
             if (s_census && _frame % 30 == 0) { Renderer.CollectLive(_renderers); RendererCensus(); }
             long te = System.Diagnostics.Stopwatch.GetTimestamp();
             _cLoop = te - tm0;
@@ -1345,12 +1442,16 @@ void main(){
             if (!r.enabled || r.forceRenderingOff) return;
             if (r is TrailRenderer || r is LineRenderer)
             {
+                long tr = System.Diagnostics.Stopwatch.GetTimestamp();
                 CollectRibbon(r, mask, camPos);
+                _ribbonTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tr;
                 return;
             }
             if (r is ParticleSystemRenderer psr)
             {
+                long tp = System.Diagnostics.Stopwatch.GetTimestamp();
                 CollectParticles(psr, mask, camPos);
+                _particleTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tp;
                 return;
             }
             if (r is not MeshRenderer && r is not SkinnedMeshRenderer) return;
@@ -1360,7 +1461,12 @@ void main(){
             _cShown++;
             Mesh mesh = r is SkinnedMeshRenderer s ? s.sharedMesh : r.GetComponent<MeshFilter>()?.sharedMesh;
             if (mesh == null || mesh.vertexCount == 0) return;
-            if (r is SkinnedMeshRenderer morphing && mesh.blendShapeCount > 0) mesh = Morphed(morphing, mesh);
+            if (r is SkinnedMeshRenderer morphing && mesh.blendShapeCount > 0)
+            {
+                long tmo = System.Diagnostics.Stopwatch.GetTimestamp();
+                mesh = Morphed(morphing, mesh);
+                _morphTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tmo;
+            }
             bool visible = knownVisible || r is SkinnedMeshRenderer || InFrustum(mesh, r.transform.localToWorldMatrix);
             var mats = r.sharedMaterials;
             int subs = mesh.RenderSubmeshCount;
@@ -1414,8 +1520,11 @@ void main(){
         void CollectSlotted(int mask, EVector3 camPos)
         {
             if (!Renderer.TrackChanges || _frame % 600 == 0) RebuildSlots();
+            long td = System.Diagnostics.Stopwatch.GetTimestamp();
             Renderer.DrainDirty(_dirtyRenderers);
             foreach (var r in _dirtyRenderers) UpdateSlot(r);
+            _dirtyTicks = System.Diagnostics.Stopwatch.GetTimestamp() - td;
+            _dirtyCount = _dirtyRenderers.Count;
             _cLive = _slotCount - _freeSlots.Count;
 
             for (int i = 0; i < _slotCount; i++)
@@ -1643,6 +1752,7 @@ void main(){
         bool EntityVisible(int i, Mesh mesh, in MatState st)
         {
             if (st.PrismGraph == 2 || st.Family == 8) return true;     // debris / slice halves fly off their transform
+            if (_entities.TryGet(i, SlotSliceTiming, out _)) return true;  // a collision burst rides the slice's stamps and flies too
             if (_entities.TryGet(i, SlotFlightDuration, out var fd) && fd.x > 0f
                 && _entities.TryGet(i, SlotFlightStart, out var fs) && _cullClock < fs.x + fd.x) return true;
             if (_entities.TryGet(i, SlotSuctionDuration, out var sd) && sd.x > 0f
@@ -1656,6 +1766,8 @@ void main(){
             long th = System.Diagnostics.Stopwatch.GetTimestamp();
             EntityDraws.Collect?.Invoke(_entities);
             _entityHandTicks = System.Diagnostics.Stopwatch.GetTimestamp() - th;
+            int ecsCount = _entities.Count;
+            AppendImmediateDraws(mask);
             for (int i = 0; i < _entities.Count; i++)
             {
                 if ((mask & (1 << _entities.Layers[i])) == 0) continue;
@@ -1663,7 +1775,7 @@ void main(){
                 var m = _entities.Materials[i];
                 if (mesh == null || mesh.vertexCount == 0 || m == null) continue;
                 var st = StateFor(m);
-                if (!EntityVisible(i, mesh, st)) continue;
+                if (i < ecsCount && !EntityVisible(i, mesh, st)) continue;
                 int subs = mesh.RenderSubmeshCount;
                 var item = new Item { Mesh = mesh, Submesh = Math.Clamp(_entities.Submeshes[i], 0, Math.Max(subs - 1, 0)), Material = m, State = st, Entity = i + 1 };
                 if (st.Transparent)
@@ -1675,6 +1787,115 @@ void main(){
                 else _opaque.Add(item);
             }
         }
+
+        // URP's opaque copy and depth copy (_CameraOpaqueTexture, _CameraDepthTexture), taken after the opaques and
+        // before the transparents, only in a frame where a transparent's shader reads one (Graphics.SceneCopyShaders:
+        // the black hole's lite lens). Full resolution, where URP's opaque copy is half.
+        static readonly int IdOpaqueCopy = Shader.PropertyToID("_CameraOpaqueTexture"), IdDepthCopy = Shader.PropertyToID("_CameraDepthTexture");
+        uint _copyFbo, _copyColor, _copyDepth;
+        int _copyW, _copyH;
+        RenderTexture _copyColorRt, _copyDepthRt;
+
+        unsafe void CopySceneForTransparents()
+        {
+            var users = Graphics.SceneCopyShaders;
+            if (users.Count == 0) return;
+            bool wanted = false;
+            foreach (var it in _transparent)
+                if (it.Material != null && it.Material.shader is { } sh && users.Contains(sh.name)) { wanted = true; break; }
+            if (!wanted) return;
+            // Asking GL for its bound target and viewport makes the driver wait for every queued command; a caller
+            // that draws into a target it bound itself says so (DrawTarget) and the question is not asked.
+            int target;
+            Span<int> vp = stackalloc int[4];
+            if (DrawTarget is { } known) { target = (int)known.Fbo; vp[0] = 0; vp[1] = 0; vp[2] = known.Width; vp[3] = known.Height; }
+            else
+            {
+                _gl.GetInteger(GetPName.DrawFramebufferBinding, out target);
+                _gl.GetInteger(GetPName.Viewport, vp);
+            }
+            int w = vp[2], h = vp[3];
+            if (w <= 0 || h <= 0) return;
+            if (_copyFbo == 0 || _copyW != w || _copyH != h)
+            {
+                if (_copyFbo != 0) { _gl.DeleteFramebuffer(_copyFbo); _gl.DeleteTexture(_copyColor); _gl.DeleteTexture(_copyDepth); }
+                _copyW = w; _copyH = h;
+                _copyColor = _gl.GenTexture();
+                _gl.BindTexture(TextureTarget.Texture2D, _copyColor);
+                _gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba16f, (uint)w, (uint)h, 0, PixelFormat.Rgba, PixelType.HalfFloat, null);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)GLEnum.ClampToEdge);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)GLEnum.ClampToEdge);
+                _copyDepth = _gl.GenTexture();
+                _gl.BindTexture(TextureTarget.Texture2D, _copyDepth);
+                _gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Depth24Stencil8, (uint)w, (uint)h, 0, PixelFormat.DepthStencil, PixelType.UnsignedInt248, null);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Nearest);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Nearest);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)GLEnum.ClampToEdge);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)GLEnum.ClampToEdge);
+                _copyFbo = _gl.GenFramebuffer();
+                _gl.BindFramebuffer(FramebufferTarget.Framebuffer, _copyFbo);
+                _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, _copyColor, 0);
+                _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, TextureTarget.Texture2D, _copyDepth, 0);
+                if (_copyColorRt != null) { _textures.Transient.Remove(_copyColorRt); _textures.Transient.Remove(_copyDepthRt); }
+                _copyColorRt = new RenderTexture(w, h, 0) { name = "_CameraOpaqueTexture" };
+                _copyDepthRt = new RenderTexture(w, h, 24) { name = "_CameraDepthTexture" };
+            }
+            _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, (uint)target);
+            _gl.BindFramebuffer(FramebufferTarget.DrawFramebuffer, _copyFbo);
+            _gl.BlitFramebuffer(vp[0], vp[1], vp[0] + w, vp[1] + h, 0, 0, w, h, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Nearest);
+            _gl.BlitFramebuffer(vp[0], vp[1], vp[0] + w, vp[1] + h, 0, 0, w, h, ClearBufferMask.DepthBufferBit, BlitFramebufferFilter.Nearest);
+            _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)target);
+            _textures.Transient[_copyColorRt] = _copyColor;
+            _textures.Transient[_copyDepthRt] = _copyDepth;
+            Shader.SetGlobalTexture(IdOpaqueCopy, _copyColorRt);
+            Shader.SetGlobalTexture(IdDepthCopy, _copyDepthRt);
+        }
+
+        Camera _drawCamera;
+        readonly List<Graphics.ImmediateDraw> _immediate = new();
+        readonly List<MaterialPropertyBlock> _immBlocks = new();     // per immediate entity, from _immStart; null = none
+        readonly List<MaterialPropertyBlock> _immPool = new();
+        int _immStart = int.MaxValue, _immPoolUsed;
+
+        /// <summary>
+        /// This frame's Graphics.RenderMesh / RenderMeshInstanced submissions, one entity per instance, so they draw
+        /// through the same routes as everything else (graph, hand, family). Unity culls them by worldBounds, which the
+        /// game sets wide (often 1e7); they are not frustum-culled here. A block's float and vector arrays become each
+        /// instance's own values (MaterialPropertyBlock.CopyInstance), as instanced properties do in Unity.
+        /// </summary>
+        void AppendImmediateDraws(int mask)
+        {
+            _immediate.Clear();
+            _immBlocks.Clear();
+            _immPoolUsed = 0;
+            _immStart = _entities.Count;
+            Graphics.CollectImmediateDraws(_immediate);
+            foreach (var d in _immediate)
+            {
+                var rp = d.Params;
+                if (rp.material == null || d.Mesh == null) continue;
+                if (rp.camera != null && rp.camera != _drawCamera) continue;
+                if ((mask & (1 << rp.layer)) == 0) continue;
+                bool perInstance = d.Props != null && d.Props.HasInstanceArrays;
+                for (int k = 0; k < d.Count; k++)
+                {
+                    _entities.Add(d.Mesh, rp.material, d.Submesh, d.Matrices[k], rp.layer);
+                    MaterialPropertyBlock block = d.Props;
+                    if (perInstance)
+                    {
+                        if (_immPoolUsed == _immPool.Count) _immPool.Add(new MaterialPropertyBlock());
+                        block = _immPool[_immPoolUsed++];
+                        block.CopyInstance(d.Props, k);
+                    }
+                    _immBlocks.Add(block);
+                }
+            }
+        }
+
+        /// <summary>An immediate draw's property block for entity <paramref name="ent"/>; null for an ECS entity or none.</summary>
+        MaterialPropertyBlock ImmediateBlock(int ent) => ent >= _immStart && ent - _immStart < _immBlocks.Count ? _immBlocks[ent - _immStart] : null;
 
         /// <summary>The cached state for a material, re-derived whenever the material was edited at runtime.</summary>
         MatState StateFor(Material m)
@@ -2051,7 +2272,9 @@ void main(){
         {
             if (items.Count == 0) return;
             var first = items[0];
+            long tu = System.Diagnostics.Stopwatch.GetTimestamp();
             var entry = Upload(first.Mesh);
+            _uploadTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tu;
             if (entry == null || first.Submesh >= entry.SubmeshCount.Length || entry.SubmeshCount[first.Submesh] == 0) return;
             var st = first.State;
 
@@ -2085,7 +2308,13 @@ void main(){
             _writeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tw;
             ShaderDrawStats.Count(first.Material.shader, st.Route ?? "family", n);
 
-            if (st.Graph != null) { DrawGraphBatch(items, entry, st); return; }
+            if (st.Graph != null)
+            {
+                long tg = System.Diagnostics.Stopwatch.GetTimestamp();
+                DrawGraphBatch(items, entry, st);
+                _graphBindTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tg;
+                return;
+            }
 
             if (st.Family == 7 && first.Renderer != null) SetCrackleUniforms(first);
             if (st.Family == 8)
@@ -2150,12 +2379,13 @@ void main(){
             }
             _gl.DepthMask(st.ZWrite);
             if (st.Transparent) _gl.BlendFunc(st.Src, st.Dst);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunctionOf(e.Graph.ZTest));
 
             uint count = (uint)entry.SubmeshCount[first.Submesh];
             void* offset = (void*)(entry.SubmeshStart[first.Submesh] * sizeof(uint));
             bool perItem = false;
             foreach (var it in items)
-                if (it.Renderer != null && it.Renderer.HasPropertyBlock()) { perItem = true; break; }
+                if ((it.Renderer != null && it.Renderer.HasPropertyBlock()) || (it.Entity > 0 && (_entities.Mask[it.Entity - 1] != 0 || ImmediateBlock(it.Entity - 1) != null))) { perItem = true; break; }
             bool offsetDepth = e.Graph.OffsetFactor != 0f || e.Graph.OffsetUnits != 0f;
             if (offsetDepth)
             {
@@ -2174,7 +2404,8 @@ void main(){
                 for (int i = 0; i < items.Count; i++)
                 {
                     var it = items[i];
-                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh) : null;
+                    var block = it.Renderer != null && it.Renderer.HasPropertyBlock() ? it.Renderer.PropertyBlockFor(it.Submesh)
+                              : it.Entity > 0 ? EntityBlock(it.Entity - 1) : null;
                     _graphs.Bind(e, it.Material, block, st.Transparent, st.GraphAlphaClip, st.AlphaMode);
                     BindInstanceAttributes(i);
                     BindGraphUv23(entry);
@@ -2183,9 +2414,42 @@ void main(){
                 }
             }
             if (offsetDepth) _gl.Disable(EnableCap.PolygonOffsetFill);
+            if (e.Graph.ZTest != 4) _gl.DepthFunc(DepthFunction.Lequal);
             BindInstanceAttributes();
             Instances += items.Count;
             _program.Use();
+        }
+
+        /// <summary>Unity's CompareFunction as GL's depth function.</summary>
+        static DepthFunction DepthFunctionOf(int compare) => compare switch
+        {
+            1 => DepthFunction.Never, 2 => DepthFunction.Less, 3 => DepthFunction.Equal, 5 => DepthFunction.Greater,
+            6 => DepthFunction.Notequal, 7 => DepthFunction.Gequal, 8 => DepthFunction.Always, _ => DepthFunction.Lequal,
+        };
+
+        readonly MaterialPropertyBlock _entityBlock = new();
+        static readonly int[] s_slotIds = new int[EntityDrawList.MaxSlots];
+
+        /// <summary>
+        /// A render entity's [MaterialProperty] overrides as a property block, so a compiled graph or hand
+        /// translation reads them as Entities Graphics does (a burst's _SliceTiming, its colours). Values go
+        /// verbatim (the game converts colours itself); a float override is its x.
+        /// </summary>
+        MaterialPropertyBlock EntityBlock(int ent)
+        {
+            if (ImmediateBlock(ent) is { } imm) return imm;
+            ulong mask = _entities.Mask[ent];
+            if (mask == 0) return null;
+            _entityBlock.Clear();
+            for (int slot = 0; slot < EntityDrawList.MaxSlots && mask != 0; slot++, mask >>= 1)
+            {
+                if ((mask & 1UL) == 0 || !_entities.TryGet(ent, slot, out var v)) continue;
+                int id = s_slotIds[slot];
+                if (id == 0) id = s_slotIds[slot] = Shader.PropertyToID(EntityDrawList.SlotName(slot));
+                _entityBlock.SetVector(id, v);
+                _entityBlock.SetFloat(id, v.x);
+            }
+            return _entityBlock;
         }
 
         static readonly int IdImpactPos = Shader.PropertyToID("_ImpactPositions"), IdImpactParams = Shader.PropertyToID("_ImpactParams"), IdImpactCount = Shader.PropertyToID("_ImpactCount");
@@ -2333,6 +2597,7 @@ void main(){
             if ((mask & (1 << go.layer)) == 0 || !go.activeInHierarchy || go.isPrefabAsset) return;
             if (r.renderMode == ParticleSystemRenderMode.None) return;
             if (!r.TryGetComponent<ParticleSystem>(out var ps)) return;
+            CollectParticleTrails(r, ps, camPos);
             int n = ps.GetRenderParticles(ref _particleScratch);
             if (n == 0) return;
             _cShown++;
@@ -2402,6 +2667,76 @@ void main(){
                 st.Cull = 0;
                 _ribbonMats[m] = st;
             }
+            _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
+                                        Distance = (r.transform.position - camPos).sqrMagnitude });
+        }
+
+        readonly ConditionalWeakTable<Renderer, Mesh> _particleTrailMeshes = new();
+        ParticleSystem.TrailVertex[] _trailScratch = new ParticleSystem.TrailVertex[64];
+        readonly List<int> _trailStrips = new();
+
+        /// <summary>
+        /// The trails module (per-particle trails and ribbons) as camera-facing strips in the renderer's trail
+        /// material (its second material slot): each vertex is widened across the view, coloured per vertex, with
+        /// u running 0 at the head to 1 at the tail (Stretch; Tile repeats it per world unit).
+        /// </summary>
+        void CollectParticleTrails(ParticleSystemRenderer r, ParticleSystem ps, EVector3 camPos)
+        {
+            var m = r.trailMaterial;
+            if (m == null) return;
+            int n = ps.GetRenderTrails(ref _trailScratch, _trailStrips);
+            if (n == 0) return;
+            var verts = new EVector3[n * 2];
+            var cols = new Color[n * 2];
+            var uvs = new Vector2[n * 2];
+            int segs = 0;
+            foreach (var c in _trailStrips) segs += c - 1;
+            var tris = new int[segs * 6];
+            bool tile = ps.trails.textureMode == ParticleSystemTrailTextureMode.Tile;
+            int start = 0, ti = 0;
+            foreach (int count in _trailStrips)
+            {
+                float along = 0f, total = 0f;
+                for (int k = 1; k < count; k++) total += (_trailScratch[start + k].Position - _trailScratch[start + k - 1].Position).magnitude;
+                for (int k = 0; k < count; k++)
+                {
+                    ref var v = ref _trailScratch[start + k];
+                    var prev = _trailScratch[start + Math.Max(k - 1, 0)].Position;
+                    var next = _trailScratch[start + Math.Min(k + 1, count - 1)].Position;
+                    var dir = next - prev;
+                    var toCam = camPos - v.Position;
+                    var side = EVector3.Cross(dir, toCam);
+                    side = side.sqrMagnitude > 1e-12f ? side.normalized : _camRight;
+                    if (k > 0) along += (v.Position - _trailScratch[start + k - 1].Position).magnitude;
+                    float u = tile ? along : total > 1e-6f ? along / total : 0f;
+                    int o = (start + k) * 2;
+                    var half = side * (v.Width * 0.5f);
+                    verts[o] = v.Position - half; verts[o + 1] = v.Position + half;
+                    cols[o] = cols[o + 1] = ColorSpaceRules.Linear(v.Color);
+                    uvs[o] = new Vector2(u, 0f); uvs[o + 1] = new Vector2(u, 1f);
+                    if (k > 0)
+                    {
+                        int a = o - 2;
+                        tris[ti++] = a; tris[ti++] = a + 1; tris[ti++] = o;
+                        tris[ti++] = a + 1; tris[ti++] = o + 1; tris[ti++] = o;
+                    }
+                }
+                start += count;
+            }
+            var mesh = _particleTrailMeshes.GetValue(r, _ => new Mesh { name = "particle trails" });
+            mesh.Clear();
+            mesh.vertices = verts;
+            mesh.colors = cols;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
+            if (!_ribbonMats.TryGetValue(m, out var st) || st.Revision != m.Revision)
+            {
+                st = Classify(m);
+                if (!st.Transparent) { st.Transparent = true; st.Src = BlendingFactor.SrcAlpha; st.Dst = BlendingFactor.OneMinusSrcAlpha; st.ZWrite = false; }
+                st.Cull = 0;
+                _ribbonMats[m] = st;
+            }
+            _cShown++;
             _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
                                         Distance = (r.transform.position - camPos).sqrMagnitude });
         }
@@ -2481,9 +2816,18 @@ void main(){
             }
         }
 
-        sealed class MorphState { public Mesh Clone; public Mesh Source; public float[] Weights = Array.Empty<float>(); }
+        sealed class MorphState
+        {
+            public Mesh Clone; public Mesh Source; public float[] Weights = Array.Empty<float>();
+            // Two pose buffers used in turn: the clone holds one while the next pose is written into the other,
+            // so a pose costs no allocation and the upload still sees a new array.
+            public EVector3[] VA, VB, NA, NB; public bool Flip;
+        }
+
+        /// <summary>A blend-shape frame's deltas, and the vertices they move (most of a shape's deltas are zero).</summary>
+        sealed class ShapeDelta { public EVector3[] V, N; public int[] Moved; }
         readonly ConditionalWeakTable<SkinnedMeshRenderer, MorphState> _morphs = new();
-        readonly ConditionalWeakTable<Mesh, Dictionary<(int, int), (EVector3[] V, EVector3[] N)>> _deltas = new();
+        readonly ConditionalWeakTable<Mesh, Dictionary<(int, int), ShapeDelta>> _deltas = new();
 
         /// <summary>
         /// Blend shapes (the elemental hull morphs): the shared mesh's positions and normals plus each
@@ -2513,8 +2857,19 @@ void main(){
             if (state.Weights.Length != count) state.Weights = new float[count];
             var baseV = mesh.RenderVertices;
             var baseN = mesh.RenderNormals;
-            var v = (EVector3[])baseV.Clone();
-            var nrm = baseN.Length == baseV.Length ? (EVector3[])baseN.Clone() : null;
+            state.Flip = !state.Flip;
+            ref var vBuf = ref (state.Flip ? ref state.VA : ref state.VB);
+            ref var nBuf = ref (state.Flip ? ref state.NA : ref state.NB);
+            if (vBuf == null || vBuf.Length != baseV.Length) vBuf = new EVector3[baseV.Length];
+            Array.Copy(baseV, vBuf, baseV.Length);
+            var v = vBuf;
+            EVector3[] nrm = null;
+            if (baseN.Length == baseV.Length)
+            {
+                if (nBuf == null || nBuf.Length != baseN.Length) nBuf = new EVector3[baseN.Length];
+                Array.Copy(baseN, nBuf, baseN.Length);
+                nrm = nBuf;
+            }
             var cache = _deltas.GetOrCreateValue(mesh);
             for (int shape = 0; shape < count; shape++)
             {
@@ -2532,12 +2887,11 @@ void main(){
                 AddDelta(mesh, cache, shape, hi, t, v, nrm);
                 if (hi > 0) AddDelta(mesh, cache, shape, hi - 1, 1f - t, v, nrm);
             }
-            state.Clone.vertices = v;
-            if (nrm != null) state.Clone.normals = nrm;
+            state.Clone.SetRenderGeometry(v, nrm);
             return state.Clone;
         }
 
-        static void AddDelta(Mesh mesh, Dictionary<(int, int), (EVector3[] V, EVector3[] N)> cache, int shape, int frame, float k,
+        static void AddDelta(Mesh mesh, Dictionary<(int, int), ShapeDelta> cache, int shape, int frame, float k,
             EVector3[] v, EVector3[] n)
         {
             if (!cache.TryGetValue((shape, frame), out var d))
@@ -2545,11 +2899,21 @@ void main(){
                 var dv = new EVector3[mesh.vertexCount];
                 var dn = new EVector3[mesh.vertexCount];
                 mesh.GetBlendShapeFrameVertices(shape, frame, dv, dn, null);
-                cache[(shape, frame)] = d = (dv, dn);
+                // A vertex whose position and normal deltas are both zero is left as it is: adding zero changes nothing.
+                var moved = new List<int>();
+                for (int i = 0; i < dv.Length; i++)
+                    if (dv[i].x != 0f || dv[i].y != 0f || dv[i].z != 0f || dn[i].x != 0f || dn[i].y != 0f || dn[i].z != 0f) moved.Add(i);
+                cache[(shape, frame)] = d = new ShapeDelta { V = dv, N = dn, Moved = moved.ToArray() };
             }
-            for (int i = 0; i < v.Length && i < d.V.Length; i++) v[i] += d.V[i] * k;
-            if (n != null)
-                for (int i = 0; i < n.Length && i < d.N.Length; i++) n[i] += d.N[i] * k;
+            var idx = d.Moved;
+            int limit = v.Length;
+            for (int j = 0; j < idx.Length; j++)
+            {
+                int i = idx[j];
+                if (i >= limit) break;
+                v[i] += d.V[i] * k;
+                if (n != null && i < n.Length) n[i] += d.N[i] * k;
+            }
         }
 
         unsafe void SetSkinUniforms(in Item it, MeshEntry entry, GlProgram program)
@@ -2593,7 +2957,15 @@ void main(){
             Color dark = st.Dark, bright = st.Bright;
             float growStart = 0f, growRate = 0f;
             Vector4 frac = new(1, 1, 1, 0);
-            if (ent >= 0)
+            if (ent >= 0 && ImmediateBlock(ent) is { } ib)
+            {
+                // Graphics.RenderMesh's matProps: a colour linearised, a vector raw, as a renderer's block.
+                if (st.DarkId != 0 && ib.TryGetShaderVector(st.DarkId, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);
+                if (st.BrightId != 0 && ib.TryGetShaderVector(st.BrightId, out var bv)) bright = new Color(bv.x, bv.y, bv.z, bv.w);
+                if (ib.HasFloat(IdGrowRate)) { growRate = ib.GetFloat(IdGrowRate); growStart = ib.GetFloat(IdGrowStart); }
+                if (ib.HasVector(IdGrowFrac)) frac = ib.GetVector(IdGrowFrac);
+            }
+            else if (ent >= 0)
             {
                 // Entities Graphics: [MaterialProperty] overrides, uploaded verbatim.
                 if (st.DarkId != 0 && _entities.TryGet(ent, SlotDark, out var dv)) dark = new Color(dv.x, dv.y, dv.z, dv.w);
@@ -2657,6 +3029,13 @@ void main(){
             }
         }
 
+        static bool SameSubmeshes(MeshEntry e, Mesh mesh, int subs)
+        {
+            for (int i = 0; i < subs; i++)
+                if (!ReferenceEquals(e.SubRefs[i], mesh.RenderSubmesh(i))) return false;
+            return true;
+        }
+
         unsafe MeshEntry Upload(Mesh mesh)
         {
             var e = _meshes.GetOrCreateValue(mesh);
@@ -2679,27 +3058,69 @@ void main(){
                     if (!ReferenceEquals(e.SubRefs[i], mesh.RenderSubmesh(i))) { dirty = true; break; }
             if (!dirty) return e;
 
+            // Only the positions and normals changed (a blend-shape pose, baked every frame while it animates):
+            // rewrite those six floats per vertex in the kept copy and send it, leaving the indices, skin weights
+            // and the other channels as uploaded.
+            const int VF = 22;
+            if (e.Vao != 0 && e.Data != null && e.Data.Length == verts.Length * VF && verts.Length > 0
+                && (norms.Length == verts.Length) == (e.NormRef is EVector3[] oldN && e.VertsRef is EVector3[] oldV && oldN.Length == oldV.Length)
+                && ReferenceEquals(e.TanRef, tans) && ReferenceEquals(e.Uv1Ref, uv1) && ReferenceEquals(e.UvRef, uvs) && ReferenceEquals(e.ColRef, cols)
+                && e.SubRefs.Length == subs && ReferenceEquals(e.SkinRef, mesh.RenderBoneWeights) && ReferenceEquals(e.Uv2Ref, uv2) && ReferenceEquals(e.Uv3Ref, uv3)
+                && SameSubmeshes(e, mesh, subs) && ReferenceEquals(e.Uv0Ref, mesh.RenderUvWide(0)))
+            {
+                e.VertsRef = verts; e.NormRef = norms;
+                var kept = e.Data;
+                bool withN = norms.Length == verts.Length;
+                for (int i = 0, o = 0; i < verts.Length; i++, o += VF)
+                {
+                    kept[o] = verts[i].x; kept[o + 1] = verts[i].y; kept[o + 2] = verts[i].z;
+                    if (withN) { kept[o + 3] = norms[i].x; kept[o + 4] = norms[i].y; kept[o + 5] = norms[i].z; }
+                }
+                _rebuiltMeshes++; _rebuiltVerts += verts.Length;
+                _gl.BindBuffer(BufferTargetARB.ArrayBuffer, e.Vbo);
+                fixed (float* p = kept) _gl.BufferSubData(BufferTargetARB.ArrayBuffer, 0, (nuint)(kept.Length * sizeof(float)), p);
+                return e;
+            }
+
             e.VertsRef = verts; e.NormRef = norms; e.UvRef = uvs; e.ColRef = cols; e.TanRef = tans; e.Uv1Ref = uv1; e.Uv2Ref = uv2; e.Uv3Ref = uv3;
             e.SubRefs = new object[subs];
             int n = verts.Length;
             if (n == 0) return null;
+            _rebuiltMeshes++; _rebuiltVerts += n;
+            if (s_timing)
+            {
+                _rebuiltNames.TryGetValue(mesh.name ?? "", out var rn);
+                _rebuiltNames[mesh.name ?? ""] = (rn.N + 1, rn.Verts + n);
+                if (_frame % 600 == 0)
+                {
+                    foreach (var kv in _rebuiltNames.OrderByDescending(k => k.Value.Verts).Take(12))
+                        Console.WriteLine($"[render] mesh rebuilt '{kv.Key}': {kv.Value.N / 600.0:F1} per frame, {kv.Value.Verts / 600.0:F0} vertices per frame");
+                    _rebuiltNames.Clear();
+                }
+            }
             bool hasN = norms.Length == n, hasUv = uvs.Length == n, hasC = cols.Length == n, hasT = tans.Length == n;
             e.HasColors = hasC;
             bool hasU1 = uv1 != null && uv1.Length == n;
-            const int VF = 20;
+            // Per vertex: position 3, normal 3, uv0 4 (TEXCOORD0 at full width: a Vector4 SetUVs(0, ...)
+            // carries data in zw, CrystalChargeArcs' kind and intensity), colour 4, tangent 4, uv1 4.
+            var uv0 = mesh.RenderUvWide(0);
+            e.Uv0Ref = uv0;
+            bool hasU0 = uv0 != null && uv0.Length == n;
             var data = new float[n * VF];
+            e.Data = data;
             for (int i = 0; i < n; i++)
             {
                 int o = i * VF;
-                if (hasT) { data[o + 12] = tans[i].x; data[o + 13] = tans[i].y; data[o + 14] = tans[i].z; data[o + 15] = tans[i].w; }
-                else { data[o + 12] = 1f; data[o + 15] = 1f; }
-                if (hasU1) { data[o + 16] = uv1[i].x; data[o + 17] = uv1[i].y; data[o + 18] = uv1[i].z; data[o + 19] = uv1[i].w; }
+                if (hasT) { data[o + 14] = tans[i].x; data[o + 15] = tans[i].y; data[o + 16] = tans[i].z; data[o + 17] = tans[i].w; }
+                else { data[o + 14] = 1f; data[o + 17] = 1f; }
+                if (hasU1) { data[o + 18] = uv1[i].x; data[o + 19] = uv1[i].y; data[o + 20] = uv1[i].z; data[o + 21] = uv1[i].w; }
                 data[o] = verts[i].x; data[o + 1] = verts[i].y; data[o + 2] = verts[i].z;
                 if (hasN) { data[o + 3] = norms[i].x; data[o + 4] = norms[i].y; data[o + 5] = norms[i].z; }
                 else data[o + 4] = 1f;
                 if (hasUv) { data[o + 6] = uvs[i].x; data[o + 7] = uvs[i].y; }
-                if (hasC) { data[o + 8] = cols[i].r; data[o + 9] = cols[i].g; data[o + 10] = cols[i].b; data[o + 11] = cols[i].a; }
-                else { data[o + 8] = data[o + 9] = data[o + 10] = data[o + 11] = 1f; }
+                if (hasU0) { data[o + 8] = uv0[i].z; data[o + 9] = uv0[i].w; }
+                if (hasC) { data[o + 10] = cols[i].r; data[o + 11] = cols[i].g; data[o + 12] = cols[i].b; data[o + 13] = cols[i].a; }
+                else { data[o + 10] = data[o + 11] = data[o + 12] = data[o + 13] = 1f; }
             }
             int total = 0;
             e.SubmeshStart = new int[subs];
@@ -2735,10 +3156,10 @@ void main(){
             uint stride = VF * sizeof(float);
             _gl.EnableVertexAttribArray(0); _gl.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, stride, (void*)0);
             _gl.EnableVertexAttribArray(1); _gl.VertexAttribPointer(1, 3, VertexAttribPointerType.Float, false, stride, (void*)(3 * sizeof(float)));
-            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 2, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
-            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(8 * sizeof(float)));
-            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(12 * sizeof(float)));
-            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(16 * sizeof(float)));
+            _gl.EnableVertexAttribArray(2); _gl.VertexAttribPointer(2, 4, VertexAttribPointerType.Float, false, stride, (void*)(6 * sizeof(float)));
+            _gl.EnableVertexAttribArray(3); _gl.VertexAttribPointer(3, 4, VertexAttribPointerType.Float, false, stride, (void*)(10 * sizeof(float)));
+            _gl.EnableVertexAttribArray(14); _gl.VertexAttribPointer(14, 4, VertexAttribPointerType.Float, false, stride, (void*)(14 * sizeof(float)));
+            _gl.EnableVertexAttribArray(15); _gl.VertexAttribPointer(15, 4, VertexAttribPointerType.Float, false, stride, (void*)(18 * sizeof(float)));
             var bw = mesh.RenderBoneWeights;
             e.HasSkin = bw != null && bw.Length == n;
             e.SkinRef = bw;

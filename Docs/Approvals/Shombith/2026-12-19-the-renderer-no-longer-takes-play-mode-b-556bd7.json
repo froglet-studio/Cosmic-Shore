@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-the-renderer-no-longer-takes-play-mode-b-556bd7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T08:52:00+00:00",
+  "area": "the Replay Uploader (video renderer, after-Play step)",
+  "summary": "The renderer no longer takes Play mode by itself on a machine with no server and key, renders only the replays of the play test that just ended (older ones are queued without a video), and a person's stop (the Play button or Stop rendering) now ends it for good: the replays still waiting upload without a video until Render videos is pressed. The Play-time picker no longer asks during a render.",
+  "why": "Yash and Caleb's editors kept entering and leaving Play on their own on bleeding-edge once the picker's Ask every Play was off, and stopping Play started the next render; it blocked their testing.",
+  "branch": "claude/adoring-bohr-gbl7kx",
+  "commit": "599666456",
+  "paths": [
+    "Assets/_Scripts/Editor/ReplayUploads",
+    "Tools/ReplayUploads/README.md"
+  ]
+}

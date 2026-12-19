@@ -64,6 +64,147 @@ public class CloudDataTests : IDisposable
         Assert.Equal("Squirrel", copy.SelectedVessel);
     }
 
+    // ── CloudSaveJson: what stays off the wire ──────────────────────────
+    // The real SDK writes with Newtonsoft.Json, so the game keeps a member off the wire in
+    // Newtonsoft's terms. The stand-in writes with System.Text.Json, which knows none of them.
+
+    /// <summary>Shaped like the game's replay index: summaries with public fields, two kept off the wire.</summary>
+    [Serializable]
+    sealed class ReplayLikeIndex
+    {
+        public List<ReplayLikeSummary> Entries = new();
+        public int Version = 1;
+    }
+
+    [Serializable]
+    sealed class ReplayLikeSummary
+    {
+        public string RecordingFile = string.Empty;
+        public int CourseSeed;
+        public List<string> Pilots = new();
+
+        // No JSON writer can finish a Vector3: its `normalized` is another Vector3.
+        [Newtonsoft.Json.JsonIgnore] public Vector3 ArenaOrigin;
+        [Newtonsoft.Json.JsonIgnore] public List<Vector3> Gates = new();
+    }
+
+    [Fact]
+    public async Task LocalStore_SavesAModel_WhoseIgnoredMembersNoJsonWriterCanFinish()
+    {
+        var svc = new LocalCloudSaveService();
+        var index = new ReplayLikeIndex();
+        index.Entries.Add(new ReplayLikeSummary
+        {
+            RecordingFile = "Breakwater_2026-12-19.cstheater",
+            CourseSeed = 7,
+            Pilots = { "Pilot", "Rival" },
+            ArenaOrigin = new Vector3(1f, 2f, 3f),
+            Gates = { new Vector3(4f, 5f, 6f) },
+        });
+
+        // The game's own save: a value with its write lock, and the options argument.
+        var payload = new Dictionary<string, CosmicShore.Engine.Services.Models.SaveItem>
+        {
+            { "REPLAY_INDEX", new CosmicShore.Engine.Services.Models.SaveItem(index, writeLock: null) },
+        };
+        await svc.Player.SaveAsync(payload, new CosmicShore.Engine.Services.Models.Data.Player.SaveOptions());
+        // And the plain one.
+        await svc.Player.SaveAsync(new Dictionary<string, object> { { "REPLAY_INDEX_PLAIN", index } });
+
+        var loaded = await svc.Player.LoadAsync(new HashSet<string> { "REPLAY_INDEX", "REPLAY_INDEX_PLAIN" });
+        foreach (var key in new[] { "REPLAY_INDEX", "REPLAY_INDEX_PLAIN" })
+        {
+            var copy = loaded[key].Value.GetAs<ReplayLikeIndex>();
+            var entry = Assert.Single(copy.Entries);
+            Assert.Equal("Breakwater_2026-12-19.cstheater", entry.RecordingFile);
+            Assert.Equal(7, entry.CourseSeed);
+            Assert.Equal(new[] { "Pilot", "Rival" }, entry.Pilots);
+            // Kept off the wire: never written, so the copy has what a new summary has.
+            Assert.Equal(Vector3.zero, entry.ArenaOrigin);
+            Assert.Empty(entry.Gates);
+        }
+    }
+
+    /// <summary>
+    /// Every way a member is kept on or off Newtonsoft's wire by default. Each member has its own
+    /// value, so a member read or written by mistake shows as that number.
+    /// </summary>
+    [Serializable]
+    class WireRulesBase
+    {
+        public int BaseWritten = 1;
+        [Newtonsoft.Json.JsonIgnore] public int BaseJsonIgnored = 2;
+        [Newtonsoft.Json.JsonIgnore] public virtual int JsonIgnoredThenOverridden { get; set; } = 3;
+    }
+
+    [Serializable]
+    sealed class WireRules : WireRulesBase
+    {
+        public int Written = 4;
+        public int WrittenProperty { get; set; } = 5;
+        // The attribute is on the hidden field, not on the property the serializers read.
+        [field: NonSerialized] public int WrittenPropertyOverAnUnserializedField { get; set; } = 6;
+
+        [Newtonsoft.Json.JsonIgnore] public int JsonIgnored = 7;
+        [Newtonsoft.Json.JsonIgnore] public int JsonIgnoredProperty { get; set; } = 8;
+        [NonSerialized] public int NonSerialized = 9;
+        [System.Runtime.Serialization.IgnoreDataMember] public int IgnoredDataMember = 10;
+        [System.Runtime.Serialization.IgnoreDataMember] public int IgnoredDataMemberProperty { get; set; } = 11;
+        // The ignore is declared on the base member only.
+        public override int JsonIgnoredThenOverridden { get; set; } = 12;
+
+        int m_NeverPublic = 13;
+        public int NeverPublic() => m_NeverPublic;
+
+        public int[] Values() => new[]
+        {
+            BaseWritten, BaseJsonIgnored, JsonIgnoredThenOverridden, Written, WrittenProperty,
+            WrittenPropertyOverAnUnserializedField, JsonIgnored, JsonIgnoredProperty, NonSerialized,
+            IgnoredDataMember, IgnoredDataMemberProperty, m_NeverPublic,
+        };
+    }
+
+    static string[] MemberNames(string json)
+    {
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        var names = new List<string>();
+        foreach (var member in document.RootElement.EnumerateObject()) names.Add(member.Name);
+        names.Sort(StringComparer.Ordinal);
+        return names.ToArray();
+    }
+
+    [Fact]
+    public void CloudSaveJson_WritesExactlyTheMembersNewtonsoftWrites()
+    {
+        var model = new WireRules();
+
+        var newtonsoft = MemberNames(Newtonsoft.Json.JsonConvert.SerializeObject(model));
+        var standIn = MemberNames(System.Text.Json.JsonSerializer.Serialize(model, CloudSaveJson.Options));
+
+        Assert.Equal(newtonsoft, standIn);
+        Assert.Equal(
+            new[] { "BaseWritten", "Written", "WrittenProperty", "WrittenPropertyOverAnUnserializedField" },
+            standIn);
+    }
+
+    [Fact]
+    public void CloudSaveJson_ReadsBackOnlyTheMembersNewtonsoftReads()
+    {
+        // A payload with a value for every member, as a writer without these rules would have left it.
+        const string json =
+            "{\"BaseWritten\":101,\"BaseJsonIgnored\":102,\"JsonIgnoredThenOverridden\":103,\"Written\":104," +
+            "\"WrittenProperty\":105,\"WrittenPropertyOverAnUnserializedField\":106,\"JsonIgnored\":107," +
+            "\"JsonIgnoredProperty\":108,\"NonSerialized\":109,\"IgnoredDataMember\":110," +
+            "\"IgnoredDataMemberProperty\":111,\"m_NeverPublic\":113}";
+
+        var newtonsoft = Newtonsoft.Json.JsonConvert.DeserializeObject<WireRules>(json);
+        var standIn = System.Text.Json.JsonSerializer.Deserialize<WireRules>(json, CloudSaveJson.Options);
+
+        Assert.Equal(newtonsoft.Values(), standIn.Values());
+        // Written members take the payload's value; the rest keep what a new model has.
+        Assert.Equal(new[] { 101, 2, 12, 104, 105, 106, 7, 8, 9, 10, 11, 13 }, standIn.Values());
+    }
+
     // ── UGSCloudSaveProvider ────────────────────────────────────────────
 
     [Fact]

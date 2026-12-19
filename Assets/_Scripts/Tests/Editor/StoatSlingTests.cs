@@ -311,17 +311,19 @@ namespace CosmicShore.Tests
         // ------------------------------------------------------------------ the stone (Yash, 2026-12-10, Docs/Stoat/MASS_PLAN.md)
 
         [Test]
-        public void ASuperShieldedStone_Is40PercentOfTheRule_AndAShieldedOneIsNot()
+        public void ASuperShieldedStone_Is45PercentOfTheRule_AndAShieldedOneIsNot()
         {
-            // Yash, 2026-12-12: "man those super shielded prisms are so big, they need to be reduced by 60%".
-            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f, super = 0.4f;
-            Assert.AreEqual(2.72f, StoatSlingMath.StoneScale(4, zero, per, min, max), 1e-4f, "Mass 4, the largest shielded stone: untouched");
-            Assert.AreEqual(1.21f, StoatSlingMath.StoneScale(5, zero, per, min, max) * super, 1e-4f, "Mass 5, the smallest Neutron Star stone (3.025 before)");
-            Assert.AreEqual(1.82f, StoatSlingMath.StoneScale(10, zero, per, min, max) * super, 1e-4f, "Mass 10 (4.55 before)");
-            Assert.AreEqual(2.24f, StoatSlingMath.StoneScale(15, zero, per, min, max) * super, 1e-4f, "the most (5.6 before)");
-            Assert.AreEqual(0.6f, StoatSlingMath.StoneScale(0, zero, per, min, max) * super, 1e-4f, "the omni crystal's super prism at Mass 0 (1.5 before)");
+            // Yash, 2026-12-12: "those super shielded prisms are so big, they need to be reduced by 60%"; then the
+            // 2026-12-19 rebalance (Yash and Caleb's Brood Rush playtests; Yash chose the measured middle point) cut the
+            // stones to about 1/11 of their volume.
+            const float zero = 1f, per = 0.1f, min = 0.5f, max = 2.5f, super = 0.45f;
+            Assert.AreEqual(1.4f, StoatSlingMath.StoneScale(4, zero, per, min, max), 1e-4f, "Mass 4, the largest shielded stone: untouched by the super scale");
+            Assert.AreEqual(0.675f, StoatSlingMath.StoneScale(5, zero, per, min, max) * super, 1e-4f, "Mass 5, the smallest Neutron Star stone (1.21 before)");
+            Assert.AreEqual(0.9f, StoatSlingMath.StoneScale(10, zero, per, min, max) * super, 1e-4f, "Mass 10 (1.82 before)");
+            Assert.AreEqual(1.125f, StoatSlingMath.StoneScale(15, zero, per, min, max) * super, 1e-4f, "the most (2.24 before)");
+            Assert.AreEqual(0.45f, StoatSlingMath.StoneScale(0, zero, per, min, max) * super, 1e-4f, "the omni crystal's super prism at Mass 0 (0.6 before)");
 
-            StringAssert.Contains("  superStoneScale: 0.4\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
+            StringAssert.Contains("  superStoneScale: 0.45\n", Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"));
             StringAssert.Contains("if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;",
                 Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs"), "only the super-shielded stone is scaled");
             StringAssert.Contains("if (_config.PrismUsesStoneScale && slingConfig) scale *= slingConfig.SuperStoneScale;",
@@ -331,17 +333,20 @@ namespace CosmicShore.Tests
         [Test]
         public void Stone_IsLinearInMassPetals_AndClamped()
         {
-            // Yash, 2026-12-10: "The shielded and super shielded prisms are growing way too big, reduce their max size to
-            // 70%". The growth per petal and the most were cut (0.5 -> 0.305, 8 -> 5.6); the stone at Mass 0 is unchanged.
-            const float zero = 1.5f, per = 0.305f, min = 1f, max = 5.6f;
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(0, zero, per, min, max), 1e-5f, "Mass 0: as it was");
-            Assert.AreEqual(3.025f, StoatSlingMath.StoneScale(5, zero, per, min, max), 1e-5f, "Mass 5: the least a Neutron Star is (4 before)");
-            Assert.AreEqual(4.55f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-5f, "Mass 10");
-            Assert.AreEqual(0.7f * 6.5f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-4f, "70% of the 6.5 it was at Mass 10");
-            Assert.AreEqual(5.6f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-5f, "an overcharged Mass stops at the most");
-            Assert.AreEqual(0.7f * 8f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-4f, "70% of the 8 the most was");
-            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, 0.2f, per, min, max), 1e-5f, "never under the least");
-            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(-3, zero, per, min, max), 1e-5f, "no negative petals");
+            // 2026-12-19 (Yash and Caleb, Brood Rush playtests): "far too big; make them about 100x smaller". 1/100 of the
+            // volume (0.6 + 0.04 a petal, most 1.2) measured the Stoat the weakest builder, so Yash chose the measured
+            // middle point. The stone's scale is uniform on three axes, so its VOLUME (what the books score) goes with
+            // the cube: the most went 5.6 -> 2.5 (x175.6 -> x15.6 of the base slab, 1/11), Mass 10 4.55 -> 2.0 (1/12).
+            const float zero = 1f, per = 0.1f, min = 0.5f, max = 2.5f;
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(0, zero, per, min, max), 1e-5f, "Mass 0: the base slab itself (1.5 before)");
+            Assert.AreEqual(1.5f, StoatSlingMath.StoneScale(5, zero, per, min, max), 1e-5f, "Mass 5 (3.025 before)");
+            Assert.AreEqual(2f, StoatSlingMath.StoneScale(10, zero, per, min, max), 1e-5f, "Mass 10 (4.55 before)");
+            Assert.AreEqual(2.5f, StoatSlingMath.StoneScale(15, zero, per, min, max), 1e-5f, "Mass 15 is the most");
+            Assert.AreEqual(2.5f, StoatSlingMath.StoneScale(40, zero, per, min, max), 1e-5f, "and nothing passes it");
+            float was = 5.6f * 5.6f * 5.6f, now = 2.5f * 2.5f * 2.5f;
+            Assert.AreEqual(11.2f, was / now, 0.1f, "the largest stone holds about 1/11 of the volume it did");
+            Assert.AreEqual(0.5f, StoatSlingMath.StoneScale(0, 0.2f, per, min, max), 1e-5f, "never under the least");
+            Assert.AreEqual(1f, StoatSlingMath.StoneScale(-3, zero, per, min, max), 1e-5f, "no negative petals");
             // Each petal adds the same.
             for (int petals = 0; petals < 10; petals++)
                 Assert.AreEqual(per, StoatSlingMath.StoneScale(petals + 1, zero, per, min, max) - StoatSlingMath.StoneScale(petals, zero, per, min, max), 1e-5f);
@@ -373,8 +378,8 @@ namespace CosmicShore.Tests
         public void Stone_ShipsYashsNumbers_AndIsLaidWhenTheFadeEnds_NeverOnADrop()
         {
             string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1.5\n",
-                         "stoneScalePerPetal: 0.305\n", "stoneScaleMin: 1\n", "stoneScaleMax: 5.6\n", "stoneLifetime: 0\n",
+            foreach (var row in new[] { "feedOwnDomain: 0\n", "stoneEnabled: 1\n", "stoneMinSwallowed: 3\n", "stoneScaleAtZero: 1\n",
+                         "stoneScalePerPetal: 0.1\n", "stoneScaleMin: 0.5\n", "stoneScaleMax: 2.5\n", "stoneLifetime: 0\n",
                          "massUpgradeSuperStone: 1\n" })
                 StringAssert.Contains("  " + row, asset);
             string exec = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs");
@@ -382,7 +387,7 @@ namespace CosmicShore.Tests
             StringAssert.Contains("if (!config.StoneEnabled || !StoatSlingMath.LeavesStone(fading.Swallowed, config.StoneMinSwallowed)) return;", exec);
             StringAssert.Contains("StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,", exec,
                 "the Stoat's own Mass petals, the replicated count");
-            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));", exec);
+            StringAssert.Contains("StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));", exec);
             StringAssert.Contains("// A hole dropped this way leaves no stone, and neither does one still fading.\n            _fading.Clear();", exec,
                 "a vessel swap or a reset leaves nothing");
             string stone = Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs");
@@ -501,10 +506,12 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Feed_PaysMassAtTen_CountsRivalsOnly_AndGrantsOnTheSimulatingMachine()
+        public void Feed_ShipsOff_MassComesFromCrystals_AndTheRuleStillCountsRivalsOnly()
         {
             string asset = Read("Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset");
-            StringAssert.Contains("  prismsPerFeedLevel: 10\n", asset);
+            // 2026-12-19 (Yash and Caleb): a hole dropped in a dense patch must not level Mass up. The feed ships OFF;
+            // Mass comes from Mass crystals, as on every other hull. The rule stays for whoever turns it back on.
+            StringAssert.Contains("  prismsPerFeedLevel: 0\n", asset);
             StringAssert.Contains("  feedElement: 2\n", asset, "Mass");
             string field = Read("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs");
             StringAssert.Contains("  feedOwnDomain: 0\n", asset, "only rival and neutral prisms feed (Yash, 2026-12-10)");

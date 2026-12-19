@@ -127,7 +127,7 @@ namespace CosmicShore.Utility
             return null;
         }
 
-        /// <summary>Dev console (F7): "replay latest" watches the newest replay as the match; "replay list" lists them.</summary>
+        /// <summary>Dev console (F7): "replay latest" watches the newest replay as the match; "replay list" lists them; "replay watch &lt;file&gt;" watches one.</summary>
         string HandleReplayCommand(string[] args)
         {
             var all = ListOnDevice();
@@ -135,11 +135,28 @@ namespace CosmicShore.Utility
             if (args.Length > 0 && args[0] == "list")
                 return string.Join(" | ", all.ConvertAll(r => $"{r.GameModeName} {r.RecordingFile}"));
             if (ReplayMatch.IsActive) return "a replay is already playing";
+            // "replay watch <file>": one replay by its recording's file name (the Editor-only Replay Uploader's renderer).
+            if (args.Length > 1 && args[0] == "watch")
+            {
+                var named = all.Find(r => r.RecordingFile == args[1]);
+                if (named == null) return $"no replay named {args[1]}";
+                return TryWatchMatch(named, null, out string why) ? $"watching {named.RecordingFile}" : $"cannot watch: {why}";
+            }
             return TryWatchMatch(all[0], null, out string error) ? $"watching {all[0].RecordingFile}" : $"cannot watch: {error}";
         }
 
         /// <summary>True while a match is being recorded.</summary>
         public bool IsRecording => _recorder != null && _recorder.IsRecording;
+
+        /// <summary>A match started recording its replay. For listeners outside the match, such as the editor's
+        /// live video recorder (Tools/ReplayUploads/README.md); the game itself does not use it.</summary>
+        public static event Action RecordingStarted;
+
+        /// <summary>The match's replay recording stopped (the match ended or was left).</summary>
+        public static event Action RecordingStopped;
+
+        /// <summary>A replay was saved: its .cstheater path.</summary>
+        public static event Action<string> ReplaySaved;
 
         /// <summary>
         /// The replay folder's store, created on first use - not in the constructor, which runs at
@@ -251,6 +268,7 @@ namespace CosmicShore.Utility
             RecordLoopAsync(_recorder, _recordCts.Token).Forget();
             CaptureCourseAsync(_pending, _pending.ArenaOrigin, _recordCts.Token).Forget();
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Replay] recording {_gameData.GameMode}");
+            RecordingStarted?.Invoke();
         }
 
         /// <summary>
@@ -376,7 +394,9 @@ namespace CosmicShore.Utility
 
         void StopRecorder()
         {
+            bool wasRecording = _recorder != null && _recorder.IsRecording;
             _recorder?.Stop();
+            if (wasRecording) RecordingStopped?.Invoke();
             _recordCts?.Cancel();
             _recordCts?.Dispose();
             _recordCts = null;
@@ -403,6 +423,7 @@ namespace CosmicShore.Utility
                 return;
             }
 
+            ReplaySaved?.Invoke(path);
             int pruned = store.Prune(ReplayConfigSO.Resolve().KeepNewest);
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Replay] saved {path} ({recording.Tracks.Count} vessels, {recording.Duration:0.0}s, " +

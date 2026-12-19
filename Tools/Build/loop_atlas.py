@@ -1321,6 +1321,28 @@ def _lifecycle_test() -> int:
             problems.append("MISSED  a game-card rework of a field the card does not have")
         except AtlasError as e:
             print(f"  refused  a game-card rework of a field the card does not have: {e}")
+        # a rework of who the vessel is to players (change key `vessel`): its identity and supported controls
+        try:
+            propose_rework("Sparrow", {"vessel": {"vibe": "Loud and proud", "controls": "gyro, one-stick"}}, "Claude",
+                           title="Sparrow identity", model_dir=md, ledger=ledger)
+            iw = next((r for r in assemble(md)["fleet"]["Sparrow"].get("reworks", []) if "vessel" in r["changes"]), None)
+            pr = vessel_rework.prompts("Sparrow", assemble(md)["fleet"]["Sparrow"], iw) if iw else {"orders": []}
+            if not iw or iw["changes"]["vessel"].get("controls") != "one-stick, gyro" or \
+                    {"identity", "controls"} - {o["id"] for o in pr["orders"]}:
+                problems.append(f"an identity rework did not reach its prompts: {iw}")
+            else:
+                for verb in ("develop", "done"):
+                    _move_rework(verb, iw["id"], "Garrett", None, "claude/test", None, "built", md, ledger)
+                ident = assemble(md)["fleet"]["Sparrow"].get("identity") or {}
+                if ident.get("vibe") != "Loud and proud" or ident.get("controls") != ["one-stick", "gyro"]:
+                    problems.append(f"done did not write the identity: {ident}")
+        except AtlasError as e:
+            problems.append(f"an identity rework was refused: {e}")
+        try:
+            propose_rework("Sparrow", {"vessel": {"controls": "telepathy"}}, "Claude", model_dir=md, ledger=ledger)
+            problems.append("MISSED  an identity rework with a control scheme rework.yaml does not list")
+        except AtlasError as e:
+            print(f"  refused  an identity rework with a control scheme rework.yaml does not list: {e}")
         errs = validate(assemble(md))
         if errs:
             problems.append(f"the model is invalid after the rework walk: {errs[0]}")
@@ -1357,7 +1379,7 @@ def main(argv=None) -> int:
     ap_.add_argument("file", type=Path)
     pr = sub.add_parser("propose-rework", help="brainstorm: a vessel rework (an edit of its ability matrix)")
     pr.add_argument("vessel")
-    pr.add_argument("--changes", required=True, help='JSON {element or game:<Asset>: {field: new value}}; fields and game_fields in model/rework.yaml')
+    pr.add_argument("--changes", required=True, help='JSON {element, game:<Asset> or vessel: {field: new value}}; fields, game_fields and vessel_fields in model/rework.yaml')
     pr.add_argument("--title", default="")
     pr.add_argument("--why", default="")
     pr.add_argument("--by", required=True)

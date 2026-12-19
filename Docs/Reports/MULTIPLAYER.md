@@ -91,3 +91,12 @@ the logs send themselves. Then `net_logs.py show 1` is read for the marks named 
 | 2 | A built guest joins an editor host and plays one match | No `NetworkPrefab hash was not found` on the guest | guest errors at the launch |
 | 3 | A guest leaves mid-match | Its ship flies on under AI; no RPC permission error and no projectile warnings on the host | `leaverToAI`, host errors and warnings |
 | 4 | Idle 5 min in a party of four in the menu | 429s 0-2 per player, no row changes without a cause | `429s`, `onlineRow` count |
+
+### Pending hand test: the arcade launch seats each pilot where their chip showed (#2894, not yet done)
+
+On bleeding-edge since 2026-12-13 ([#2894](https://github.com/froglet-studio/Cosmic-Shore/pull/2894)); not tested in
+Unity yet. Pull `bleeding-edge`, play **SkimRace** solo with your chip on **Ruby**, go back to the menu, open
+**Slingshot** with your chip on Ruby and press Start. Expect: you fly Ruby, and the end screen lists **three pilots, one
+per domain** (the ladder, not the two-team Gold-vs-Jade board). If a red `[ArcadeLaunch] ... was moved to ... by:` line
+shows in the console, press Send to Claude: its stack names the code that moved you. The full list, with Play Again and
+a party guest, is "Arcade launch: a pilot flies the domain they pressed Start on" in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.

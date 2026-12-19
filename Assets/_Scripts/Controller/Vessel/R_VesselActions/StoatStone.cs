@@ -16,15 +16,16 @@ namespace CosmicShore.Gameplay
     public static class StoatStone
     {
         /// <summary>
-        /// Lays one stone at <paramref name="at"/>, <paramref name="scaleFactor"/> × the hull's trail prism, with
+        /// Lays one stone at <paramref name="at"/>, <paramref name="scaleFactor"/> × <paramref name="baseScale"/>, with
         /// <paramref name="shield"/>. Returns it, or null when the hull has no prism spawn channel or the spawn was refused.
         /// </summary>
-        public static Prism Lay(IVesselStatus status, Vector3 at, Quaternion rotation, float scaleFactor, SeedWallActionSO.ShieldMode shield)
+        public static Prism Lay(IVesselStatus status, Vector3 at, Quaternion rotation, Vector3 baseScale, float scaleFactor,
+            SeedWallActionSO.ShieldMode shield)
         {
             var prisms = status?.VesselPrismController;
             var channel = prisms ? prisms.PrismSpawnChannel : null;
             if (!channel) return null;
-            Vector3 scale = prisms.TrailBaseScale * Mathf.Max(0.01f, scaleFactor);
+            Vector3 scale = baseScale * Mathf.Max(0.01f, scaleFactor);
             var spawned = channel.RaiseEvent(new PrismEventData
             {
                 ownDomain = status.Domain,

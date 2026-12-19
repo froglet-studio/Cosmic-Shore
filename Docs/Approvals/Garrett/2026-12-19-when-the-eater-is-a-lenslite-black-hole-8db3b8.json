@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-19-when-the-eater-is-a-lenslite-black-hole-8db3b8",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T12:00:25+00:00",
+  "area": "the collision burst's SUCTION kind (a consumed prism drawn into its eater)",
+  "summary": "When the eater is a LensLite black hole, the suction's fragments now wind round the hole as its accretion disk and drain at the shadow (PrismBurstAccretionPose), instead of your triangle-by-triangle path straight in. Every other eater, the caps, the life and the instances are unchanged; liteDiskRim 0 gives your path back.",
+  "why": "Yash: the Stoat hole's disk must be made by the prisms it swallows, with no fixed disk and no new particle system",
+  "branch": "claude/stoat-accretion-disk",
+  "lane": "prisms",
+  "commit": "676f30d1b",
+  "paths": [
+    "Assets/_Graphics/Materials/Graphs/PrismCollisionBurst.hlsl",
+    "Assets/_Graphics/Materials/Graphs/PrismCollisionBurst.shader",
+    "Assets/_Scripts/Utility/Effects/PrismCollisionBurst.cs",
+    "Assets/_Scripts/Utility/Effects/PrismInteractionLod.cs",
+    "Docs/PRISM_ANIMATION.md"
+  ]
+}

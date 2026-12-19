@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-04-getlevel-clamps-the-legacy-playerprefs-l-39ac90",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-04T04:00:32+00:00",
+  "area": "Hangar upgrade levels (HangarUpgradeStore)",
+  "summary": "GetLevel clamps the legacy PlayerPrefs level before comparing, so adoption cannot loop into a StackOverflow (E-7ce2c75c91); no behaviour change otherwise",
+  "branch": "Ys-bleeding-edge",
+  "commit": "255d91a65"
+}

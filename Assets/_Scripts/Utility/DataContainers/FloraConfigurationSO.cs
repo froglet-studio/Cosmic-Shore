@@ -19,12 +19,17 @@ namespace CosmicShore.Utility
                  "GROWTH stays LOCAL and is expected to differ per peer: a plant's shape is " +
                  "emergent from the local spatial index (it reserves against this peer's own " +
                  "occupancy, trails included), so a shared seed could not make the shapes match " +
-                 "and is deliberately not attempted. Off = today's fully client-local forest.\n\n" +
-                 "The prefab must also carry NetworkObject-free replication through the CELL's " +
-                 "FloraNetworkSync (the Cell holds the slot list; flora carry no NetworkObject of " +
-                 "their own), and the cell must have that component; without it this flag is " +
-                 "inert, so a half-wired species degrades to local, never to broken.")]
-        public bool NetworkSynced = false;
+                 "and is deliberately not attempted.\n\n" +
+                 "ON BY DEFAULT since 2026-12-12 (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S3): every " +
+                 "flora family passes the replication audit (Docs/ECOSYSTEM_NETWORK_SYNC.md §4), so a " +
+                 "config that says nothing replicates. Turn it OFF only with a reason written in " +
+                 "Tools/Build/author_flora_sync_assets.py's OPT_OUT table, whose --check fails on an " +
+                 "unexplained off.\n\n" +
+                 "Replication rides the CELL's FloraNetworkSync (flora carry no NetworkObject of their " +
+                 "own). Every networked scene's Cell carries one; a party CLIENT plants none of a synced " +
+                 "species itself (CellLifeSpawnerBase's client gate), so a networked cell without it " +
+                 "would leave a guest's forest bare.")]
+        public bool NetworkSynced = true;
         [MinMax(0f, 1f)]
         public float SpawnProbability;
         public int InitialSpawnCount;
