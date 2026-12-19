@@ -30238,6 +30238,10 @@ Intended to keep the same game while doing less work. Tests on the final commit:
 - [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
+
+## 2026-12-04 HangarUpgradeStore.GetLevel adoption loop (E-7ce2c75c91)
+- [ ] Not compiled (the sweep's cloud box has no .NET runtime for `unity_refcompile`). Open Menu_Main with a legacy `hangar.upgrade.*` PlayerPrefs level above 5 and check the Arcade grid draws without a StackOverflow.
+
 ## Vessel domain colour: racing stripes, not paint jobs (2026-12-02, cece/affectionate-ritchie-sekkmk) 🔴 unverified
 
 Prefab material wiring and two rebuilt models; no C#. Offline: `domain_share.py --check` passes for all 26 hulls,

@@ -567,7 +567,9 @@ namespace CosmicShore.Gameplay
                 if (IsSimAuthority && _born && Mathf.Abs(_growTo - _growToSent) >= GrowToResend) PublishTopology();
                 // a merged colony growing from its swarm's size: its circle stays wide enough for the body it is now
                 var grown = _lib.Colonies[_colony];
-                int count = _givenCrystals > 0 ? _givenCrystals : _layoutCount;     // a puppet is given none: its layout's
+                // the body it is NOW, on every peer: the host's birth count would differ from a puppet's once the colony
+                // takes in or loses a member while it grows, and the puppet's circle would then widen past the host's
+                int count = _layoutCount;
                 Widen(Mathf.Min(_wantRadius, InsideLeast(grown, Mathf.Clamp(count, grown.Lo, grown.Hi)) * Grown));
             }
             if (_path != null) SwimThePath(dt, radiusRate);

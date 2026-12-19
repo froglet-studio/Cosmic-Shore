@@ -200,12 +200,31 @@ nav .tabs{display:flex;gap:4px;margin:0 0 8px}
 nav .tabs button{justify-content:center;border:1px solid var(--line);min-height:30px;padding:3px 8px;font-weight:600}
 nav h4{margin:10px 4px 4px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 @media (max-width:760px){main{grid-template-columns:1fr}nav{display:none}.matrix,.matrix thead,.matrix tbody,.matrix tr,.matrix th,.matrix td{display:block;width:100%}.matrix thead{display:none}.matrix tbody th{border:0;padding-bottom:0}.matrix td:before{content:attr(data-el);display:block;font-size:11px;color:var(--soft)}}
+.ident{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:6px 0 12px}
+.ident .box{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:10px 12px}
+.ident .box.wide{grid-column:1/-1}
+.ident .box small{display:block;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.ident .box .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.ident .box.sup .v{font:22px/1.2 Aldrich,sans-serif}
+.ident .box.ch{box-shadow:inset 3px 0 0 var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--surf))}
+.ident .box .was{display:block;color:var(--off);text-decoration:line-through;font-size:12px;margin-top:4px}
+.ident .box .src{display:block;font-size:11px;color:var(--tone);margin-top:4px}
+.ident .box .v .muted{font:14px/1.4 "Chakra Petch",system-ui,sans-serif}
+.ident .box .help{display:block;font-size:11px;color:var(--off);margin-top:4px}
+.ident textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;resize:vertical;min-height:34px}
+.ident textarea.on{border-color:var(--cta)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.ctl label,.ctl span.c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+.ctl span.c{cursor:default}
+.ctl label.on{border-color:var(--cta)}
+.ctl input{accent-color:var(--cta);margin:0}
+.matrix tr.pl th{color:var(--sel)}
 .matrix .plate{display:inline-flex;gap:3px;flex-wrap:wrap;background:var(--deep);border-radius:8px;padding:5px}.matrix .ic{display:block}.locked{font-size:11px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:3px 6px}.ia{font-size:11px;margin-top:3px}.drift{margin:4px 0 0;padding-left:14px;font-size:11px;color:var(--danger)}.ok{color:var(--good)}
 </style>
 </head>
 <body>
 <header>
-  <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
+  <a class="btn" id="toAtlas" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Atlas</a>
   <span class="brand">Workbench</span>
   <select id="pick" aria-label="Vessel" class="btn" style="border-radius:8px"></select>
   <span class="seg" role="group" aria-label="Layer">
@@ -231,6 +250,11 @@ const SP = D.spec, FIELDS = SP.fields.map(f => ({id: f[0], label: f[1], help: f[
 const FLABEL = Object.fromEntries(FIELDS.map(f => [f.id, f.label]));
 const GFIELDS = (SP.game_fields || []).map(f => ({id: f[0], label: f[1], help: f[2]})), GLABEL = Object.fromEntries(GFIELDS.map(f => [f.id, f.label]));
 const GAME = 'game:', gameKeys = ch => Object.keys(ch || {}).filter(k => k.startsWith(GAME));
+// who the vessel is to players (model/rework.yaml vessel_fields, change key `vessel`; Tools/Build/vessel_identity.py)
+const VKEY = 'vessel', VFIELDS = (SP.vessel_fields || []).map(f => ({id: f[0], label: f[1], help: f[2]})), VLABEL = Object.fromEntries(VFIELDS.map(f => [f.id, f.label]));
+const CONTROLS = (SP.controls || []).map(c => ({id: c[0], label: c[1], help: c[2]})), CNAME = Object.fromEntries(CONTROLS.map(c => [c.id, c.label]));
+const ctlList = t => String(t || '').split(',').map(x => x.trim()).filter(Boolean);
+const ctlWords = t => ctlList(t).map(c => `${CNAME[c] || c} (${c})`).join(', ') || 'none';
 const STAGE_WORD = {proposed: 'Proposed', planned: 'Planned', building: 'Enacted · building', done: 'Built', dropped: 'Dropped', map: 'Proposed on the map'};
 const S = {v: null, game: null, compare: null, gedit: false, nav: 'vessels', layer: 'now', edit: false, draft: {}, title: '', why: ''};
 const N = {db: null, me: null, names: {}, req: [], dec: {}, app: {}};
@@ -271,10 +295,12 @@ function prompts(v, r) {
   const lines = [];
   for (const e of els) for (const [f, val] of Object.entries(r.changes[e])) { const was = (F.now[e] || {})[f]; lines.push(`- ${e} / ${FLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); }
   for (const a of games) { const now = cardNow(a); for (const [f, val] of Object.entries(r.changes[GAME + a])) { const was = now[f]; lines.push(`- Game ${now.name || a} / ${GLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`); } }
+  const ident = r.changes[VKEY] || {}, idLines = Object.entries(ident).map(([f, val]) => { const was = (F.identity || {})[f]; return `- Vessel / ${VLABEL[f] || f}: ${was ? '"' + was + '"' : '(nothing)'} -> "${val}"`; });
+  lines.push(...idLines);
   const vals = {label: F.label, vessel: v, id: r.id, title: r.title || '', why: r.why || '(not given)', by: r.by || '', changes: lines.join('\n'),
     elements: els.join(', ') || 'no element', games: games.join(', ') || 'none', combos: combos.join('; ') || 'none', branch: (r.build && r.build.branch) || 'claude/re' + r.id.replace('rw-', 'work-'),
     state: {proposed: 'proposed, not yet decided', planned: 'planned', building: 'enacted', done: 'built', dropped: 'dropped'}[r.stage] || r.stage,
-    sources: sources.join(', ') || "the vessel's ability docs"};
+    sources: sources.join(', ') || "the vessel's ability docs", identity: idLines.join('\n') || '(no change)', controls: ctlWords(ident.controls || (F.identity || {}).controls)};
   const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => k in vals ? String(vals[k]) : m).trim();
   const orders = SP.orders.filter(o => o.when.some(f => touched.has(f)) && !(o.combos && !combos.length)).map(o => ({id: o.id, title: o.title, skill: o.skill, text: fill(o.text)}));
   const intro = fill(SP.intro);
@@ -433,14 +459,16 @@ function render() {
   if (S.compare) { renderCompare(); return; }
   renderFleet();
   const v = S.v, F = D.fleet[v], els = ELS.filter(e => F.now[e]);
-  let h = `<h1>${esc(F.label)}</h1><p class="lede">${F.lean ? esc(F.lean[0].toUpperCase() + F.lean.slice(1)) + '. ' : ''}Its ability matrix on the <b>${{now: 'Current', plan: 'Planned', prop: 'Proposed'}[S.layer]}</b> layer.
+  let h = `<h1>${esc(F.label)}</h1><p class="lede">${F.lean ? esc(F.lean[0].toUpperCase() + F.lean.slice(1)) + '. ' : ''}Who it is to players and its ability matrix, on the <b>${{now: 'Current', plan: 'Planned', prop: 'Proposed'}[S.layer]}</b> layer.
     ${S.layer === 'now' ? 'This is what the game does today.' : S.layer === 'plan' ? 'Current, with every planned and enacted rework laid over it.' : 'Planned, with every proposal laid over it, the map’s too.'}
-    Edit it to propose a rework; an editor can plan or enact it, which sends the prompts that rebuild the vessel.</p>
+    Edit either to propose a rework; an editor can plan or enact it, which sends the prompts that rebuild the vessel.</p>
     <div class="legend"><span><i style="background:var(--prop)"></i>proposed</span><span><i style="background:var(--plan)"></i>planned or enacted</span><span><i style="background:var(--cta)"></i>your edit</span></div>
-    <div class="row" style="margin-bottom:10px">${S.edit ? `<button class="btn" id="stopEdit">Stop editing</button>` : `<button class="btn cta" id="startEdit">Edit the matrix</button>`}</div>
+    <div class="row" style="margin-bottom:10px">${S.edit ? `<button class="btn" id="stopEdit">Stop editing</button>` : `<button class="btn cta" id="startEdit">Edit the vessel</button>`}</div>
+    ${identityHTML(v, F)}
+    <h2>Ability matrix</h2>
     <table class="matrix"><thead><tr><th></th>${els.map(e => `<th style="--el:${EL_COLOR[e]}">${esc(e)}</th>`).join('')}</tr></thead><tbody>` + iconRows(F, els);
   for (const f of FIELDS) {
-    h += `<tr><th title="${esc(f.help)}">${esc(f.label)}</th>`;
+    h += `<tr class="${f.id === 'blurb' ? 'pl' : ''}"><th title="${esc(f.help)}">${esc(f.label)}${f.id === 'blurb' ? '<br><span class="small muted">for players</span>' : ''}</th>`;
     for (const e of els) {
       const lv = layerValue(v, e, f.id, S.edit ? 'prop' : S.layer), d = (S.draft[e] || {})[f.id];
       if (S.edit) {
@@ -460,9 +488,41 @@ function render() {
   h += assetsHTML(v, F);
   h += `<h2>Reworks</h2>`;
   const rs = reworksOf(v).sort((a, b) => ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(a.stage) - ['building', 'planned', 'proposed', 'done', 'dropped'].indexOf(b.stage));
-  h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the matrix to propose one.</p>`;
+  h += rs.length ? rs.map(r => reworkCard(v, r)).join('') : `<p class="muted">No reworks yet. Edit the vessel to propose one.</p>`;
   $('#body').innerHTML = h;
   wire(v);
+}
+// Who the vessel is to players: the boxes above the matrix (superlative, vibe, identity, player pitch, controls). They
+// fill the vessel's card; editing them is a rework like the matrix (change key `vessel`), with its own work orders.
+function identityLayer(v, f, layer) {
+  const now = ((D.fleet[v].identity || {})[f]) || '';
+  if (layer === 'now') return {val: now};
+  const stages = layer === 'plan' ? ['planned', 'building'] : ['proposed', 'planned', 'building'];
+  let val = now, by = null;
+  for (const r of reworksOf(v)) { const ch = r.changes[VKEY]; if (stages.includes(r.stage) && ch && ch[f] != null) { val = ch[f]; by = r; } }
+  return {val, by, was: by ? now : null};
+}
+function identityHTML(v, F) {
+  if (!VFIELDS.length) return '';
+  const d = S.draft[VKEY] || {}, layer = S.edit ? 'prop' : S.layer;
+  const tone = r => r ? (r.stage === 'proposed' ? 'var(--prop)' : 'var(--plan)') : null;
+  const box = f => {
+    const lv = identityLayer(v, f.id, layer), cls = 'box' + (f.id === 'superlative' ? ' sup' : '') + (f.id === 'playerPitch' || f.id === 'identity' || f.id === 'controls' ? ' wide' : '');
+    if (S.edit) {
+      const cur = d[f.id] != null ? d[f.id] : lv.val, src = lv.by ? `<span class="src" style="--tone:${tone(lv.by)}">${esc(STAGE_WORD[lv.by.stage])}: ${esc(lv.by.title)}</span>` : '';
+      const input = f.id === 'controls'
+        ? `<div class="ctl">${CONTROLS.map(c => { const on = ctlList(cur).includes(c.id); return `<label class="${d.controls != null ? 'on' : ''}" title="${esc(c.help)}"><input type="checkbox" class="vctl" value="${esc(c.id)}" ${on ? 'checked' : ''}>${esc(c.label)}</label>`; }).join('')}</div>`
+        : `<textarea class="vinp ${d[f.id] != null ? 'on' : ''}" data-f="${f.id}" rows="${f.id === 'playerPitch' || f.id === 'identity' ? 3 : 1}" placeholder="${esc(f.help)}">${esc(cur)}</textarea>`;
+      return `<div class="${cls}"><small title="${esc(f.help)}">${esc(f.label)}</small>${input}${src}${f.id === 'controls' ? `<span class="help">${esc(f.help)}</span>` : ''}</div>`;
+    }
+    const val = f.id === 'controls' ? (ctlList(lv.val).length ? `<div class="ctl">${ctlList(lv.val).map(c => `<span class="c" title="${esc((CONTROLS.find(x => x.id === c) || {}).help || '')}">${esc(CNAME[c] || c)}</span>`).join('')}</div>` : '')
+      : esc(lv.val);
+    const was = lv.by && lv.was !== lv.val ? `<span class="was">${esc(f.id === 'controls' ? ctlList(lv.was).map(c => CNAME[c] || c).join(', ') : lv.was) || '(nothing)'}</span><span class="src">${esc(lv.by.title)}</span>` : '';
+    return `<div class="${cls}${lv.by ? ' ch' : ''}" ${lv.by ? `style="--tone:${tone(lv.by)}"` : ''}><small title="${esc(f.help)}">${esc(f.label)}</small><div class="v">${val || '<span class="muted">Not written yet. Edit the vessel to give it one.</span>'}</div>${was}</div>`;
+  };
+  const drift = (F.identityDrift || []);
+  return `<h2>Who it is to players</h2><p class="muted small" style="margin:0 0 4px">What fills the ${esc(F.label)}'s card: the words players read and the ways they can fly it. The ability matrix below is the engineer's spec.</p>
+    <div class="ident">${VFIELDS.map(box).join('')}</div>${drift.length ? `<ul class="drift">${drift.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
 }
 // The icons and names the Hangar and the HUD show (hud_icons.py, the ability maps) and the Fleet Codex's entry, beside
 // the workbench's own: where they disagree, the cell says so. An icon opens its asset card on the atlas, where it is
@@ -509,7 +569,8 @@ function draftBar() {
 function reworkCard(v, r) {
   const P = prompts(v, r), open = ['proposed', 'planned', 'building'].includes(r.stage);
   const chg = ELS.filter(e => r.changes[e]).flatMap(e => Object.entries(r.changes[e]).map(([f, val]) => `<li><b>${esc(e)} · ${esc(FLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('')
-    + gameKeys(r.changes).flatMap(k => Object.entries(r.changes[k]).map(([f, val]) => `<li><b>${esc((cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))} · ${esc(GLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('');
+    + gameKeys(r.changes).flatMap(k => Object.entries(r.changes[k]).map(([f, val]) => `<li><b>${esc((cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))} · ${esc(GLABEL[f] || f)}</b>: ${esc(val)}</li>`)).join('')
+    + Object.entries(r.changes[VKEY] || {}).map(([f, val]) => `<li><b>${esc(VLABEL[f] || f)}</b>: ${esc(f === 'controls' ? ctlList(val).map(c => CNAME[c] || c).join(', ') : val)}</li>`).join('');
   const where = r.src === 'map' ? (r.applied ? (r.applied.pr ? `in ${esc(r.applied.pr)}` : esc(r.applied.msg)) : 'goes into the model on the next steward run') : `in the model · ${esc(r.at || '')}`;
   let acts = '';
   if (open && N.db) {
@@ -545,6 +606,19 @@ function wire(v) {
     };
     inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', h);
   });
+  const vset = (f, val) => {
+    const base = String(identityLayer(v, f, 'prop').val).trim(); S.draft[VKEY] = S.draft[VKEY] || {};
+    if (val === base) delete S.draft[VKEY][f]; else S.draft[VKEY][f] = val;
+    if (!Object.keys(S.draft[VKEY]).length) delete S.draft[VKEY];
+    save(); refreshBar(); return !!(S.draft[VKEY] && f in S.draft[VKEY]);
+  };
+  b.querySelectorAll('.vinp').forEach(inp => inp.addEventListener('input', () => inp.classList.toggle('on', vset(inp.dataset.f, inp.value.trim()))));
+  b.querySelectorAll('.vctl').forEach(cb => cb.addEventListener('change', () => {
+    const on = [...b.querySelectorAll('.vctl')].filter(x => x.checked).map(x => x.value), base = ctlList(identityLayer(v, 'controls', 'prop').val);
+    const val = CONTROLS.map(c => c.id).filter(c => on.includes(c)).join(', '), same = val === CONTROLS.map(c => c.id).filter(c => base.includes(c)).join(', ');
+    const ch = same ? vset('controls', String(identityLayer(v, 'controls', 'prop').val).trim()) : vset('controls', val);
+    b.querySelectorAll('.ctl label').forEach(l => l.classList.toggle('on', ch));
+  }));
   const dt = $('#dTitle'); if (dt) dt.oninput = () => { S.title = dt.value; save(); };
   const dw = $('#dWhy'); if (dw) dw.oninput = () => { S.why = dw.value; save(); };
   const cd = $('#copyDraft'); if (cd) cd.onclick = () => copy(prompts(v, draftRework()).all);
@@ -599,7 +673,7 @@ function who(id) { if (!id) return 'Someone'; const p = N.names[id]; return (p &
 async function send(step) {
   if (!N.db || !draftCount()) return;
   if (!mayDo('rework')) { toast(`Your role is ${roleName(myRole())}; proposing needs ${roleName(needsRole('rework'))}.`); return; }
-  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).concat(gameKeys(S.draft).map(k => (cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))).join(', ') + ' rework').slice(0, 80);
+  const s = stamp(), title = (S.title.trim() || ELS.filter(e => S.draft[e]).concat(S.draft[VKEY] ? ['Identity'] : []).concat(gameKeys(S.draft).map(k => (cardNow(k.slice(GAME.length)).name) || k.slice(GAME.length))).join(', ') + ' rework').slice(0, 80);
   try {
     const ref = await N.db.collection('requests').add({step: 'rework', vessel: S.v, name: title, note: S.why.trim().slice(0, 2000), changes: S.draft, target: S.v, by: s.by, at: s.at});
     const id = mapId(S.v, ref.id);
@@ -647,11 +721,14 @@ function connect() {
 function sanitize(c) { // shared data is untrusted: keep only known elements and fields, as strings
   const out = {}; if (!c || typeof c !== 'object') return out;
   for (const e of ELS) { const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of FIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 1000); if (Object.keys(k).length) out[e] = k; }
+  { const o = c[VKEY]; if (o && typeof o === 'object') { const k = {}; for (const f of VFIELDS) if (typeof o[f.id] === 'string') k[f.id] = f.id === 'controls' ? ctlList(o[f.id]).filter(x => CNAME[x]).join(', ') : o[f.id].slice(0, 2000); if (Object.keys(k).length) out[VKEY] = k; } }
   for (const e of Object.keys(c)) { if (!/^game:[A-Za-z0-9]{1,60}$/.test(e)) continue; const o = c[e]; if (!o || typeof o !== 'object') continue; const k = {}; for (const f of GFIELDS) if (typeof o[f.id] === 'string') k[f.id] = o[f.id].slice(0, 2000); if (Object.keys(k).length) out[e] = k; }
   return out;
 }
 
 // ---------------------------------------------------------------- start
+// opened inside the atlas website or the Froglet Hub (the app's Bench page, an iframe): "Atlas" closes it there
+if (window.parent !== window) { try { if (window.parent.location.origin === location.origin) $('#toAtlas').onclick = e => { e.preventDefault(); window.parent.postMessage({type: 'froglet-workbench-close'}, location.origin); }; } catch (e) {} }
 $('#pick').innerHTML = D.order.map(v => `<option value="${esc(v)}">${esc(D.fleet[v].label)}</option>`).join('');
 $('#pick').onchange = () => go($('#pick').value);
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.layer = b.dataset.l; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
