@@ -301,6 +301,39 @@ public static class Program
         double us = 1e6 * timer.Elapsed.TotalSeconds / (40.0 * sw.Count);
         Bar("B21 the mimic murmuration is the lab's", mErr < 1e-4f && probeWorst < 1e-4f && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f,
             $"scale {sw.M:0.0000} (off {mErr:0.000000}); samples off {probeWorst:0.000000}; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; {us:0.0} us a member-step");
+
+        // B27. ROLL TO SHEET (thin-spined recipes, 2026-12-19) against school.js with roll on: the same swarm, every
+        // member's roll after 1, 10 and 40 steps (radians, modulo half a turn), and places unchanged by it (drawing only)
+        var rollPath = Path.Combine(Path.GetDirectoryName(path)!, "murmuration_roll_reference.json");
+        using var rdoc = JsonDocument.Parse(File.ReadAllText(rollPath));
+        var rr = rdoc.RootElement;
+        var rset = new ShapeshifterMurmuration.Settings();
+        foreach (var kv in r.GetProperty("settings").EnumerateObject()) rset.Set(kv.Name, (float)kv.Value.GetDouble());
+        rset.Set("roll", 1f);
+        var rs = new ShapeshifterMurmuration(field, rset, hl, hw, pr);
+        for (int i = 0; i < rs.Count; i++) rs.ThinUp[i] = rr.GetProperty("thinUp")[i].GetInt32() == 1;
+        Load(init, "px", rs.Px); Load(init, "py", rs.Py); Load(init, "pz", rs.Pz); Load(init, "vx", rs.Vx); Load(init, "vy", rs.Vy); Load(init, "vz", rs.Vz);
+        Load(init, "hx", rs.Hx); Load(init, "hy", rs.Hy); Load(init, "hz", rs.Hz);
+        float rollWorst = 0, placeWorst = 0; int rolled = 0, samples = 0, agree = 0;
+        foreach (var st in rr.GetProperty("steps").EnumerateArray())
+        {
+            int t = st.GetProperty("t").GetInt32();
+            while (rs.Time < t) rs.Step();
+            var ro = new float[rs.Count]; var x = new float[rs.Count]; var y = new float[rs.Count]; var z = new float[rs.Count];
+            Load(st, "roll", ro); Load(st, "px", x); Load(st, "py", y); Load(st, "pz", z);
+            for (int i = 0; i < rs.Count; i++)
+            {
+                float d = rs.Roll[i] - ro[i]; d -= MathF.PI * MathF.Round(d / MathF.PI);
+                rollWorst = MathF.Max(rollWorst, MathF.Abs(d));
+                samples++; if (MathF.Abs(d) < 0.01f) agree++;
+                if (MathF.Abs(rs.Roll[i]) > 1e-3f) rolled++;
+                placeWorst = MathF.Max(placeWorst, MathF.Sqrt((rs.Px[i] - x[i]) * (rs.Px[i] - x[i]) + (rs.Py[i] - y[i]) * (rs.Py[i] - y[i]) + (rs.Pz[i] - z[i]) * (rs.Pz[i] - z[i])) / len);
+            }
+        }
+        // a member whose surface normal sits on a knife edge (the gradient at the 2e-3 floor, or a target exactly a
+        // quarter turn away) may go the other way in single precision than in the lab's double: 95% must agree to 0.01 rad
+        Bar("B27 a thin-spined mimic rolls its members as the lab's does", agree >= 0.95f * samples && placeWorst < 0.01f && rolled > 0,
+            $"{agree} of {samples} member rolls within 0.01 rad of the lab's after 1 / 10 / 40 steps (worst {rollWorst:0.000} rad, a knife-edge member); {rolled} rolled; worst place {100f * placeWorst:0.00}% of the body (drawing only)");
     }
 
     // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench
