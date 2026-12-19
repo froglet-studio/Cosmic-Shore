@@ -203,7 +203,7 @@ public class RenderParityTests : IDisposable
                 Assert.True(System.Text.RegularExpressions.Regex.IsMatch(source, @"\b" + prop + @"\s*\("), $"{def.Name}: {prop} is not a property of the original");
         }
         // The style-B menu's shaders in shipped prefabs are translated.
-        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond", "CosmicShore/UI/ArkPass" })
+        foreach (var name in new[] { "CosmicShore/UI/SeaLines", "CosmicShore/UI/CardDrift", "CosmicShore/UI/ElementRim", "CosmicShore/UI/HullLit", "CosmicShore/UI/Presence", "CosmicShore/UI/Bond", "CosmicShore/UI/ArkPass", "CosmicShore/UI/SilhouetteHolo" })
             Assert.True(UiCustomShaders.ByName.ContainsKey(name), name);
     }
 
