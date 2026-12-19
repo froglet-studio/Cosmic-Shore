@@ -323,7 +323,8 @@ namespace CosmicShore.Editor
             var processes = files.Select(file => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
             {
                 FileName = tool,
-                Arguments = $"-f -q {quality} -o \"{file + extension}\" \"{file}\"",
+                // Web Build Support's brotli is an old build: long flags only, no positional input.
+                Arguments = $"--force --quality {quality} --input \"{file}\" --output \"{file + extension}\"",
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardError = true,
