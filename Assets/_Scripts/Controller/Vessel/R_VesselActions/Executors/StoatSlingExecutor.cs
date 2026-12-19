@@ -177,6 +177,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Where a hole would be placed now, world space (every peer; the reticle draws it for the local pilot).</summary>
         public Vector3 AimPoint => _status != null && _status.Transform
             ? StoatSlingMath.AimWorld(_status.Transform.position, _status.Transform.rotation, _aimLocal) : Vector3.zero;
+        /// <summary>
+        /// Where the reticle is drawn (world space) and how far the right stick has pushed it off the nose line (0 at rest,
+        /// 1 at full tilt), for the person flying this hull here while this mode flies the swing; false for an AI seat, a
+        /// remote peer or a mode without the swing. The neck latch aims along it (Garrett via Yash, 2026-12-19).
+        /// </summary>
+        public bool TryGetPilotAim(out Vector3 reticleWorld, out float tilt01)
+        {
+            reticleWorld = AimPoint;
+            float outward = config != null ? config.AimSideMax * Mathf.Max(0.01f, config.AimReach(_status)) : 0f;
+            tilt01 = outward > 0f ? Mathf.Clamp01(new Vector2(_aimLocal.x, _aimLocal.y).magnitude / outward) : 0f;
+            return config != null && IsLocalHumanPilot && (!_mode || _mode.UsesOrbit);
+        }
         /// <summary>True while the swing turns the hull (the simulating machine). The warp and the HUD's Time card read it.</summary>
         public bool IsOrbiting => _swinging;
         /// <summary>How well a release RIGHT NOW would be timed, 0..1: the swing has no window, so 1 while it swings you.</summary>
@@ -211,9 +223,6 @@ namespace CosmicShore.Gameplay
         /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
         /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
         public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
-        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
-        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
-        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         /// <summary>The turn the swing plans now, degrees (the chase camera pulls back by it, <see cref="StoatChaseCamera"/>): the
         /// pulling hole's angle for this pass, the left stick's correction included. 0 with no swing, and while two holes pull
         /// against each other (the pair flies straight).</summary>
@@ -228,6 +237,9 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
+        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
+        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         public float StraightPassBonus
         {
             get
@@ -797,7 +809,7 @@ namespace CosmicShore.Gameplay
             float scale = StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,
                 config.StoneScaleMin, config.StoneScaleMax);
             if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;
-            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));
+            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));
             if (!stone) return;
             if (config.StoneLifetime > 0f) _timedStones.Add(new TimedStone { Prism = stone, DieAt = Time.time + config.StoneLifetime });
             CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] stone laid x{scale:F1} after {fading.Swallowed} prisms");
@@ -944,7 +956,7 @@ namespace CosmicShore.Gameplay
         float AimStraight() => StoatSlingMath.AimStraight(_aimLocal, config.AimSideMax, config.AimReach(_status), config.AimBendFullTilt);
 
         /// <summary>
-        /// One frame of the aim. The right stick's POSITION is the reticle's place, in the camera's frame, for the person
+        /// One frame of the aim. The right stick's POSITION is the reticle's place, in the hull's own frame, for the person
         /// flying this hull here; let go and it eases back to rest, on the nose line
         /// (<see cref="StoatSlingMath.AimTarget"/>, <see cref="StoatSlingMath.AimEase"/>, <see cref="StoatSlingMath.AimOffset"/>); an autopilot aims in
         /// <see cref="AutopilotSwing"/>. The owner publishes the result (and whether a touch hold places on its lift) on
@@ -972,14 +984,11 @@ namespace CosmicShore.Gameplay
                 // the stick, and the hole belongs where the thumb was.
                 if (!(atRest && _hold.Holding && _hold.OnLift))
                     _aim = StoatSlingMath.AimEase(_aim, target, Time.deltaTime, atRest ? config.AimReturnSeconds : config.AimEaseSeconds);
-                Vector3 right = Vector3.right, up = Vector3.up;
+                // The hull's own right and up (aimFrame Hull, Yash 2026-12-13): the same stick is the same place at any
+                // heading. The Camera setting reads the view instead, and mirrors when the view is not behind the hull.
                 var view = config.AimFrame == StoatSlingMath.AimFrame.Camera ? Camera.main : null;
-                if (view)
-                {
-                    var toHull = Quaternion.Inverse(hull.rotation);
-                    right = toHull * view.transform.right;
-                    up = toHull * view.transform.up;
-                }
+                StoatSlingMath.AimPlaneAxes(config.AimFrame, hull.rotation, view, view ? view.transform.rotation : Quaternion.identity,
+                    out var right, out var up);
                 _aimLocal = StoatSlingMath.AimOffset(_aim, right, up, config.AimAhead, config.AimSideMax, config.AimReach(_status));
                 _placesOnLift = config.TouchPlacesOnLift && input.ActiveInputDevice == InputDeviceType.Touch;
             }

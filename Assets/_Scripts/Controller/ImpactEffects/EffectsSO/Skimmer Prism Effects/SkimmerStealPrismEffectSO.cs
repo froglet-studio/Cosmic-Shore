@@ -31,7 +31,7 @@ namespace CosmicShore.Gameplay
             bool superSteal = superStealEnabled
                               && status?.ElementalAbilityHandler?.IsUpgradeActive(superStealElement) == true;
 
-            PrismEffectHelper.Steal(prismImpactee, status, superSteal);
+            if (PrismEffectHelper.Steal(prismImpactee, status, superSteal)) return;   // destroyed in a Frenzy, not stolen
 
             OnSkimmerStolenPrism?.Invoke(status.PlayerName);
         }

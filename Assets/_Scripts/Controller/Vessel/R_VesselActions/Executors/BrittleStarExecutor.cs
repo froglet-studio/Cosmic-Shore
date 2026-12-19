@@ -591,7 +591,7 @@ namespace CosmicShore.Gameplay
             }
             float travelled = Vector3.Distance(here, _lastHullPosition);
             _lastHullPosition = here;
-            if (!creating || !hull || !prisms || !prisms.SpawnerEnabled) { _creationOwed = 0f; return; }
+            if (!creating || !hull || !prisms || !prisms.SpawnerEnabled || prisms.FrenzyHoldsTrail) { _creationOwed = 0f; return; }
             if (_status.IsAttached || _status.Speed <= MinSpeedToLay) return;
 
             // The base trail's stretch applies here too, so a hand-over from Speed Mode does not burst blocks while it coasts.

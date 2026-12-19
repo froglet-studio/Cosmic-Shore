@@ -74,6 +74,22 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// This circle as <see cref="Around"/> makes it: the same centre, radius and plane, named by a lean and a heading
+        /// (what a colony's topology carries on the fauna stream, <see cref="KaijuTopologyState"/>), and the angle on
+        /// that circle where this one's angle 0 is. A body at angle a here is at <paramref name="theta"/> + a there, in
+        /// the same place facing the same way, so a circle made by <see cref="Through"/> can be sent as one made by
+        /// <see cref="Around"/>.
+        /// </summary>
+        public ShapeshifterOrbit AsAround(out float tiltRadians, out float headingRadians, out float theta)
+        {
+            tiltRadians = MathF.Acos(Math.Clamp(Ny, -1f, 1f));
+            headingRadians = MathF.Sin(tiltRadians) > 1e-5f ? MathF.Atan2(-Nx, Nz) : 0f;
+            var o = Around(Cx, Cy, Cz, Radius, tiltRadians, headingRadians);
+            theta = MathF.Atan2(Ux * o.Vx + Uy * o.Vy + Uz * o.Vz, Ux * o.Ux + Uy * o.Uy + Uz * o.Uz);
+            return o;
+        }
+
+        /// <summary>
         /// Where the station (x, y, z) of a body whose head is at <paramref name="theta"/> is in the world, and the
         /// frame it faces by there (a quaternion x, y, z, w to apply before the station's own facing).
         /// </summary>

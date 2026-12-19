@@ -294,16 +294,8 @@ namespace CosmicShore.Gameplay
             // deferred heart (an interrupted wither must not swallow the crystal). Idempotent.
             ReleaseHeart();
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // that covers clients whose wither started ~RTT later, and a client does nothing at
-            // all (destroying a replicated NetworkObject locally is an NGO error). Unnetworked
-            // fauna fall straight through to the legacy removal below.
-            if (DespawnOrDestroy())
-            {
-                if (LightFaunaManager) LightFaunaManager.Deregister(this);
-                return;
-            }
-
+            // Every peer removes its own husk after its own wither, a streamed creature included:
+            // it carries no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             if (LightFaunaManager)
                 LightFaunaManager.RemoveFauna(this);
             else
@@ -1259,11 +1251,11 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform: integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer though — the body prisms are registered, moving mass,
-            // so their index entries must follow the replicated transform or this peer's AOE
-            // and fauna senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame): integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer though — the body prisms are registered, moving
+            // mass, so their index entries must follow the replicated pose or this peer's AOE and
+            // fauna senses would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();
@@ -1273,7 +1265,19 @@ namespace CosmicShore.Gameplay
             // A species may swim its own way between flock ticks (SwimThisFrame: the shapeshifters' school by size). The
             // tick's velocity stays its intent; the rider, the leash and the wither keep the motion as it was.
             Vector3 swim = currentVelocity;
-            if (!_withering && data && !IsPossessed && Leash == null &&
+            // A murmuration species (MurmurationDataSO: Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) flies
+            // its flock's rule instead; feeding, a rider, a leash and the wither keep the motion as it was, and a hungry
+            // member leaves the flock to forage on the tick's steering, then rejoins fed.
+            if (data is MurmurationDataSO flockData && !_withering && !IsPossessed && Leash == null && !IsFeedingEngaged &&
+                FlockStomachShare > flockData.ForageBelow &&
+                MurmurationFlock.TrySwim(this, flockData, cell ? cell.transform.position : Vector3.zero, currentVelocity,
+                                         Time.deltaTime, out swim))
+            {
+                currentVelocity = swim;
+                if (swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var flockHeading, this))
+                    desiredRotation = flockHeading;
+            }
+            else if (!_withering && data && !IsPossessed && Leash == null &&
                 SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
                 !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var heading, this))
                 desiredRotation = heading;
@@ -1307,6 +1311,12 @@ namespace CosmicShore.Gameplay
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
         }
+
+        /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
+        /// than its flock's <see cref="MurmurationDataSO.ForageBelow"/> leaves the flock to forage.</summary>
+        float FlockStomachShare => starvationSeconds > 0f
+            ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
+            : 1f;
 
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,

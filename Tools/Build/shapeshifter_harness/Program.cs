@@ -1,4 +1,4 @@
-// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent: pure C#, compiled
+// Holds the game's shapeshifter cores (ShapeshifterLibrary, ShapeshifterGenome, ShapeshifterColonyPose, ShapeshifterSerpent, ShapeshifterRagdoll: pure C#, compiled
 // here exactly as they ship) to the lab's Python. reference.json is written by
 // Tools/Build/fauna_kit/shapeshifter/unity_export.py from the same corpus as the library, so a decoder that drifts from
 // the lab fails here and not in a cell.
@@ -239,8 +239,254 @@ public static class Program
         Recipes(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
                 args.Length > 3 ? args[3] : Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "recipe_reference.json"));
 
+        Choose(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+               Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
+        Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
+        Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
+        Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
+        TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
+                  Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
+        MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
+
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
+    }
+
+    // B21. The mimic murmuration (ShapeshifterMurmuration, as it ships) against the lab's school.js
+    // (fauna_kit/shapeshifter/murmuration/murmuration_ref.js): a synthetic fish field whose tail beats through six phases,
+    // twelve members of 1 to 20 prisms, the balanced recipe; the mimic's scale, three field samples, and every member's
+    // place after 1, 10 and 40 steps (grid units, as a share of the body's length). Also the cost a member-step.
+    static void Murmuration(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        int D = r.GetProperty("dims")[0].GetInt32(), H = r.GetProperty("dims")[1].GetInt32(), W = r.GetProperty("dims")[2].GetInt32(), K = r.GetProperty("K").GetInt32();
+        int n = D * H * W, per = (n + 7) / 8;
+        var packed = Convert.FromBase64String(r.GetProperty("occ").GetString());
+        var occ = new byte[K][];
+        for (int k = 0; k < K; k++) { occ[k] = new byte[n]; for (int i = 0; i < n; i++) occ[k][i] = (byte)((packed[k * per + (i >> 3)] >> (7 - (i & 7))) & 1); }
+        var sp = r.GetProperty("spine"); int ns = sp.GetArrayLength();
+        var spine = new float[K][];
+        for (int k = 0; k < K; k++) { spine[k] = new float[ns * 3]; for (int j = 0; j < ns; j++) for (int c = 0; c < 3; c++) spine[k][j * 3 + c] = (float)sp[j][k][c].GetDouble(); }
+        var field = new ShapeshifterMurmuration.Field(D, H, W, K, (float)r.GetProperty("h").GetDouble(), (float)r.GetProperty("area").GetDouble(), occ, spine, (float)r.GetProperty("spineRadius").GetDouble());
+        field.Build();
+        var set = new ShapeshifterMurmuration.Settings();
+        foreach (var kv in r.GetProperty("settings").EnumerateObject()) set.Set(kv.Name, (float)kv.Value.GetDouble());
+        float[] F(string key) { var a = r.GetProperty(key); var o = new float[a.GetArrayLength()]; for (int i = 0; i < o.Length; i++) o[i] = (float)a[i].GetDouble(); return o; }
+        var hl = F("halfLength"); var hw = F("halfWidth"); var pr = new int[hl.Length]; for (int i = 0; i < pr.Length; i++) pr[i] = r.GetProperty("prisms")[i].GetInt32();
+        var sw = new ShapeshifterMurmuration(field, set, hl, hw, pr);
+        float mErr = MathF.Abs(sw.M - (float)r.GetProperty("m").GetDouble());
+        float probeWorst = 0; var o4 = new float[4];
+        foreach (var pb in r.GetProperty("probe").EnumerateArray())
+        {
+            var at = pb.GetProperty("at"); field.Sample((float)at[3].GetDouble(), (float)at[4].GetDouble(), (float)at[0].GetDouble(), (float)at[1].GetDouble(), (float)at[2].GetDouble(), o4);
+            for (int c = 0; c < 4; c++) probeWorst = MathF.Max(probeWorst, MathF.Abs(o4[c] - (float)pb.GetProperty("s")[c].GetDouble()));
+        }
+        void Load(JsonElement e, string key, float[] dst) { var a = e.GetProperty(key); for (int i = 0; i < dst.Length; i++) dst[i] = (float)a[i].GetDouble(); }
+        var init = r.GetProperty("init");
+        Load(init, "px", sw.Px); Load(init, "py", sw.Py); Load(init, "pz", sw.Pz); Load(init, "vx", sw.Vx); Load(init, "vy", sw.Vy); Load(init, "vz", sw.Vz);
+        Load(init, "hx", sw.Hx); Load(init, "hy", sw.Hy); Load(init, "hz", sw.Hz);
+        float len = (float)r.GetProperty("len").GetDouble(), worst1 = 0, worst10 = 0, worst40 = 0;
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var st in r.GetProperty("steps").EnumerateArray())
+        {
+            int t = st.GetProperty("t").GetInt32();
+            while (sw.Time < t) sw.Step();
+            float w = 0; var x = new float[sw.Count]; var y = new float[sw.Count]; var z = new float[sw.Count];
+            Load(st, "px", x); Load(st, "py", y); Load(st, "pz", z);
+            for (int i = 0; i < sw.Count; i++) w = MathF.Max(w, MathF.Sqrt((sw.Px[i] - x[i]) * (sw.Px[i] - x[i]) + (sw.Py[i] - y[i]) * (sw.Py[i] - y[i]) + (sw.Pz[i] - z[i]) * (sw.Pz[i] - z[i])) / len);
+            if (t == 1) worst1 = w; else if (t == 10) worst10 = w; else worst40 = w;
+        }
+        double us = 1e6 * timer.Elapsed.TotalSeconds / (40.0 * sw.Count);
+        Bar("B21 the mimic murmuration is the lab's", mErr < 1e-4f && probeWorst < 1e-4f && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f,
+            $"scale {sw.M:0.0000} (off {mErr:0.000000}); samples off {probeWorst:0.000000}; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; {us:0.0} us a member-step");
+    }
+
+    // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench
+    // (turn_field/field_ref.py: feats.py zfeat and the networks in numpy): two trajectories fed sample by sample into
+    // the history; z at four frames each; both fields' A, phi at six feature rows and the offsets they make.
+    static void TurnField(string bankPath, string refPath)
+    {
+        var fields = FaunaTurnField.Parse(File.ReadAllBytes(bankPath));
+        using var doc = JsonDocument.Parse(File.ReadAllText(refPath));
+        var r = doc.RootElement;
+        float zWorst = 0f, aWorst = 0f, phiWorst = 0f, offWorst = 0f; int frames = 0;
+        var zs = new System.Collections.Generic.List<float[]>();
+        foreach (var tr in r.GetProperty("trajectories").EnumerateArray())
+        {
+            var h = new FaunaTurnField.History(1024);
+            var X = tr.GetProperty("X"); var R = tr.GetProperty("R"); var want = tr.GetProperty("frames"); var Z = tr.GetProperty("Z");
+            var rot = new float[9]; var z = new float[FaunaTurnField.ZDim]; int next = 0;
+            for (int t = 0; t < X.GetArrayLength() && next < want.GetArrayLength(); t++)
+            {
+                for (int i = 0; i < 9; i++) rot[i] = (float)R[t][i].GetDouble();
+                h.Push((float)X[t][0].GetDouble(), (float)X[t][1].GetDouble(), (float)X[t][2].GetDouble(), rot);
+                if (t != want[next].GetInt32()) continue;
+                h.Compute(1f, z);
+                for (int i = 0; i < z.Length; i++) zWorst = MathF.Max(zWorst, MathF.Abs(z[i] - (float)Z[next][i].GetDouble()));
+                zs.Add((float[])z.Clone());
+                next++; frames++;
+            }
+        }
+        var feats = r.GetProperty("features");
+        var feat = new float[6];
+        foreach (var fr in r.GetProperty("fields").EnumerateArray())
+        {
+            string name = fr.GetProperty("name").GetString();
+            FaunaTurnField.Field f = null;
+            foreach (var c in fields) if (c.Name == name) f = c;
+            if (f == null) { Bar("B24 the learned turn field is the bench's", false, $"no field named {name} in the bank"); return; }
+            var phi = new float[feats.GetArrayLength() * f.M];
+            for (int v = 0; v < feats.GetArrayLength(); v++)
+            {
+                for (int i = 0; i < 6; i++) feat[i] = (float)feats[v][i].GetDouble();
+                f.Phi(feat, phi, v * f.M);
+                for (int k = 0; k < f.M; k++) phiWorst = MathF.Max(phiWorst, MathF.Abs(phi[v * f.M + k] - (float)fr.GetProperty("phi")[v][k].GetDouble()));
+            }
+            var a = new float[6 * f.M]; int row = 0;
+            foreach (var rr in fr.GetProperty("rows").EnumerateArray())
+            {
+                var z = (float[])zs[row++].Clone();
+                f.Weights(z, a);
+                for (int i = 0; i < a.Length; i++) aWorst = MathF.Max(aWorst, MathF.Abs(a[i] - (float)rr.GetProperty("A")[i].GetDouble()));
+                for (int v = 0; v < feats.GetArrayLength(); v++)
+                {
+                    f.Offset(a, phi, v * f.M, (float)feats[v][0].GetDouble(), (float)feats[v][1].GetDouble(), (float)feats[v][2].GetDouble(), out float ox, out float oy, out float oz);
+                    var want = rr.GetProperty("offsets")[v];
+                    offWorst = MathF.Max(offWorst, MathF.Max(MathF.Abs(ox - (float)want[0].GetDouble()), MathF.Max(MathF.Abs(oy - (float)want[1].GetDouble()), MathF.Abs(oz - (float)want[2].GetDouble()))));
+                }
+            }
+        }
+        Bar("B24 the learned turn field is the bench's", frames > 0 && zWorst < 2e-4f && aWorst < 2e-4f && phiWorst < 2e-4f && offWorst < 2e-4f,
+            $"{fields.Length} fields, {frames} frames; worst z {zWorst:0.000000}, A {aWorst:0.000000}, phi {phiWorst:0.000000}, offset {offWorst:0.000000} body lengths");
+    }
+
+    // B23. The ecology's controller (ShapeshifterEcology, as it ships) against the lab's eco.js (the tuned controller,
+    // ecology_reference.json from murmuration/ecology_ref.js): two scenes step by step. Given what the lab's fauna ate,
+    // its flora's regrowth, stock and capacity, the C# must make the same consumption/demand ratio, hold the same counts
+    // toward a merge and a break, and ask the same split size every step.
+    static void Ecology(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        int steps = 0, countBad = 0, splitBad = 0, merges = 0, breaks = 0; float rhoWorst = 0f;
+        foreach (var sc in doc.RootElement.GetProperty("scenes").EnumerateArray())
+        {
+            var st = sc.GetProperty("settings");
+            float G(string k) => (float)st.GetProperty(k).GetDouble();
+            var set = new ShapeshifterEcology.Settings
+            {
+                Target = G("target"), TauD = G("tauD"), Ema = G("ema"), Band = G("band"), HoldMerge = G("holdMerge"), HoldBreak = G("holdBreak"),
+                SplitLow = (int)G("sLo"), SplitMid = (int)G("sMid"), SplitHigh = (int)G("sHi"), GateAt = G("gateAt"),
+            };
+            var eco = new ShapeshifterEcology(set);
+            foreach (var row in sc.GetProperty("rows").EnumerateArray())
+            {
+                float R(int i) => (float)row[i].GetDouble();
+                eco.Step(R(0), R(1), R(2), R(3), R(4));
+                float hi = R(6), lo = R(7);
+                // what the lab's cell did with the controller's asks (a swarm could or could not start; a colony broke)
+                if (eco.WantsMerge && hi == 0f) { eco.MergeTried(true); merges++; }
+                else if (eco.WantsMerge && hi == set.HoldMerge * 0.5f) eco.MergeTried(false);
+                if (eco.WantsBreak && lo == 0f) { eco.BreakDone(); breaks++; }
+                rhoWorst = MathF.Max(rhoWorst, MathF.Abs(eco.Rho - R(5)) / MathF.Max(1e-3f, MathF.Abs(R(5))));
+                if (eco.Hi != hi || eco.Lo != lo) countBad++;
+                if (eco.SplitSize != (int)R(8)) splitBad++;
+                steps++;
+            }
+        }
+        Bar("B23 the ecology's controller is the lab's", steps > 0 && rhoWorst < 1e-3f && countBad == 0 && splitBad == 0 && merges > 0,
+            $"{steps} steps, {merges} merges and {breaks} breaks asked; worst ratio off {100f * rhoWorst:0.0000}%; {countBad} steps with other counts, {splitBad} with another split size");
+    }
+
+    // B22. The baked bank (ShapeshifterMurmurationFields.bytes, from murmuration/bake_fields.py) as the game reads it:
+    // every entry names a colony of the library, builds (blur levels and local maxima, timed: the game does it on a
+    // worker thread), and a swarm of 24 mixed members started round it settles on its body within 240 steps (the
+    // share of members on the colony's own solid at level 0 or 1) and never leaves the grid or goes non-finite.
+    static void MurmurationBank(ShapeshifterLibrary lib, string path)
+    {
+        var bank = ShapeshifterMurmuration.Bank.Parse(File.ReadAllBytes(path));
+        int unknown = 0, broken = 0; float worstOn = 1f, sumOn = 0f; double worstMs = 0; long worstBytes = 0; string worstKey = "", slowKey = "";
+        var rnd = new Random(11);
+        foreach (var e in bank.Entries)
+        {
+            bool known = false;
+            foreach (var c in lib.Colonies) known |= c.Key == e.Key;
+            if (!known) unknown++;
+            var f = e.NewField();
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            f.Build(); f.BuildLocalMax();
+            double ms = sw.Elapsed.TotalMilliseconds;
+            if (ms > worstMs) { worstMs = ms; slowKey = e.Key; }
+            worstBytes = Math.Max(worstBytes, 8L * e.D * e.H * e.W * e.K);
+            int n = 24; var hl = new float[n]; var hw = new float[n]; var pr = new int[n];
+            for (int i = 0; i < n; i++) { pr[i] = 1 + rnd.Next(12); hl[i] = e.Voxel * (0.6f + 0.25f * pr[i]); hw[i] = 0.35f * hl[i]; }
+            var m = new ShapeshifterMurmuration(f, e.NewSettings(), hl, hw, pr);
+            float r0 = Math.Max(e.W, Math.Max(e.H, e.D)) * 0.75f;
+            for (int i = 0; i < n; i++)
+            {
+                float a, b, c; do { a = (float)rnd.NextDouble() * 2 - 1; b = (float)rnd.NextDouble() * 2 - 1; c = (float)rnd.NextDouble() * 2 - 1; } while (a * a + b * b + c * c > 1);
+                m.Px[i] = f.Cx + a * r0; m.Py[i] = f.Cy + b * r0 * 0.8f; m.Pz[i] = f.Cz + c * r0 * 0.8f; m.Hx[i] = 1f; m.Vx[i] = 0.1f;
+            }
+            var o = new float[4]; int on = 0; bool bad = false;
+            for (int t = 0; t < 240; t++) m.Step();
+            for (int i = 0; i < n; i++)
+            {
+                if (!float.IsFinite(m.Px[i]) || !float.IsFinite(m.Py[i]) || !float.IsFinite(m.Pz[i]) ||
+                    m.Px[i] < -r0 || m.Px[i] > e.W + r0 || m.Py[i] < -r0 || m.Py[i] > e.H + r0 || m.Pz[i] < -r0 || m.Pz[i] > e.D + r0) bad = true;
+                f.Sample(1f, m.Phase, m.Px[i], m.Py[i], m.Pz[i], o);
+                if (o[0] > 0.3f) on++;
+            }
+            if (bad) broken++;
+            float share = on / (float)n; sumOn += share;
+            if (share < worstOn) { worstOn = share; worstKey = e.Key; }
+        }
+        Bar("B22 the baked murmuration bank", bank.Count > 0 && unknown == 0 && broken == 0 && worstOn >= 0.5f,
+            $"{bank.Count} colonies, {unknown} not in the library, {broken} swarms broke; on the body after 240 steps: mean {100f * sumOn / Math.Max(1, bank.Count):0}%, least {100f * worstOn:0}% ({worstKey}); slowest build {worstMs:0} ms ({slowKey}), largest field {worstBytes / 1048576} MB");
+    }
+
+    // B20. The ragdoll chain (ShapeshifterRagdoll, as it ships) against the lab's (turns_lab/sim.py drag_chain, stiffness
+    // 0.5 at 30 Hz, ragdoll_reference.json from turns_lab/ragdoll_ref.py): two bodies over a jostled turn, body-space
+    // vertices at two frames, as a share of the body's length. Also its cost a body-frame.
+    static void Ragdoll(ShapeshifterLibrary lib, ShapeshifterGenome genome, string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        var X = r.GetProperty("X"); var R = r.GetProperty("R");
+        int T = X.GetArrayLength(), nv = genome.VertexCount;
+        var frames = new System.Collections.Generic.List<int>();
+        foreach (var f in r.GetProperty("frames").EnumerateArray()) frames.Add(f.GetInt32());
+        var skin = new float[nv * 3]; var centres = new float[lib.Strands * lib.Rings * 3]; var local = new float[nv * 3];
+        var x = new float[3]; var rot = new float[9];
+        float worst = 0f, peak = 0f; int bodies = 0; double ms = 0; int steps = 0;
+        foreach (var b in r.GetProperty("bodies").EnumerateArray())
+        {
+            string name = b.GetProperty("name").GetString();
+            int form = Array.FindIndex(lib.Forms, f => f.Name == name);
+            if (form < 0) { Bar("B20 the ragdoll chain is the lab's", false, $"no form named {name}"); return; }
+            float L = (float)b.GetProperty("L").GetDouble();
+            genome.Decode(lib.Genomes, form * lib.Dim, 0f, 0f, 0f, 1f, skin, null, 1f, centres);
+            var chain = new ShapeshifterRagdoll(lib);
+            chain.SetRest(skin, centres, lib.Genomes, form * lib.Dim, lib);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            for (int t = 0; t < T; t++)
+            {
+                for (int k = 0; k < 3; k++) x[k] = (float)X[t][k].GetDouble();
+                for (int k = 0; k < 9; k++) rot[k] = (float)R[t][k].GetDouble();
+                chain.Step(1f / ShapeshifterRagdoll.LabHz, x, rot, local);
+                steps++;
+                peak = MathF.Max(peak, chain.LastPeak / L);
+                if (!frames.Contains(t)) continue;
+                var want = b.GetProperty("local").GetProperty(t.ToString());
+                int k2 = 0;
+                for (int v = 0; v < nv; v += 4)
+                    for (int c = 0; c < 3; c++)
+                        worst = MathF.Max(worst, MathF.Abs(local[v * 3 + c] - (float)want[k2++].GetDouble()) / L);
+            }
+            ms += sw.Elapsed.TotalMilliseconds;
+            bodies++;
+        }
+        Bar("B20 the ragdoll chain is the lab's", bodies > 0 && worst < 0.005f && peak > 0.01f,
+            $"{bodies} bodies; worst vertex {100f * worst:0.000}% of the body (bar 0.5%), largest bend {100f * peak:0.0}% of the body; {1000.0 * ms / steps:0} us a body-frame");
     }
 
     // B12. The school (ShapeshifterSchool, as it ships): the Shapeshifters cell's 24 free shapeshifters (six of each
@@ -640,5 +886,59 @@ public static class Program
         }
         Bar("B19 a merged colony circles through where its swarm met", throughWorst < 0.05f && frameWorst < 1e-4f,
             $"200 meeting points; the circle passes within {throughWorst:0.000} u of each, frames off by {frameWorst:0.000000}");
+    }
+
+    // B25. The crowd's choice (ShapeshifterRecipes.Choose, as it ships; Garrett, 2026-12-18, "yes" to the transitions
+    // study's recommendation 4: the form whose prisms fit best). Every crowd choose_reference.json holds (written by
+    // fauna_kit/shapeshifter/transitions/choose_reference.py, the transition model's merge line for line) must come out
+    // the same: the route, the colony, its count and the bodies taken, in order.
+    static void Choose(ShapeshifterLibrary lib, string tablePath, string referencePath)
+    {
+        var table = ShapeshifterRecipes.Parse(File.ReadAllBytes(tablePath), lib);
+        using var doc = JsonDocument.Parse(File.ReadAllText(referencePath));
+        int keyBad = 0;
+        var keys = doc.RootElement.GetProperty("colonies");
+        for (int i = 0; i < keys.GetArrayLength(); i++)
+            if (i >= lib.Colonies.Length || lib.Colonies[i].Key != keys[i].GetString()) keyBad++;
+        int cases = 0, bad = 0, crystalRoute = 0, prismRoute = 0, smallBig = 0, bigWithFloor = 0;
+        string first = "";
+        var taken = new System.Collections.Generic.List<int>();
+        var floored = new System.Collections.Generic.List<int>();
+        var watch = new System.Diagnostics.Stopwatch();
+        foreach (var c in doc.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            cases++;
+            var bodies = c.GetProperty("bodies");
+            int n = bodies.GetArrayLength();
+            var token = new int[n]; var prisms = new int[n]; var minted = new int[n][];
+            for (int i = 0; i < n; i++)
+            {
+                var b = bodies[i];
+                token[i] = b[0].GetInt32(); prisms[i] = b[1].GetInt32();
+                minted[i] = new int[b[2].GetArrayLength()];
+                for (int j = 0; j < minted[i].Length; j++) minted[i][j] = b[2][j].GetInt32();
+            }
+            watch.Start();
+            var route = table.Choose(n, token, prisms, minted, taken, out int ci, out int k);
+            watch.Stop();
+            string want = c.GetProperty("route").GetString() ?? "";
+            string got = route == ShapeshifterRecipes.Route.Crystals ? "crystals" : route == ShapeshifterRecipes.Route.Prisms ? "prisms" : "";
+            bool ok = got == want && ci == c.GetProperty("colony").GetInt32() && (ci < 0 || k == c.GetProperty("crystals").GetInt32());
+            var wt = c.GetProperty("taken");
+            ok &= taken.Count == wt.GetArrayLength();
+            for (int i = 0; ok && i < taken.Count; i++) ok &= taken[i] == wt[i].GetInt32();
+            // with the game's floor (a Big only from 6 bodies or more), no Big comes from fewer
+            if (table.Choose(n, token, prisms, minted, floored, out int fc, out _, 7, 6) != ShapeshifterRecipes.Route.None && lib.Colonies[fc].Tier == 1)
+            {
+                bigWithFloor++;
+                if (floored.Count < 6) smallBig++;
+            }
+            if (route == ShapeshifterRecipes.Route.Crystals) crystalRoute++;
+            if (route == ShapeshifterRecipes.Route.Prisms) prismRoute++;
+            if (!ok) { bad++; if (first.Length == 0) first = $"; first miss: crowd {cases} of {n}, game {got} {(ci < 0 ? "-" : lib.Colonies[ci].Key)} {k}, lab {want}"; }
+        }
+        Bar("B25 the crowd picks the form whose prisms fit best", keyBad == 0 && bad == 0 && cases > 0 && smallBig == 0,
+            $"{cases} crowds ({crystalRoute} by crystals, {prismRoute} by prisms), {bad} answered unlike the model{first}; " +
+            $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
     }
 }

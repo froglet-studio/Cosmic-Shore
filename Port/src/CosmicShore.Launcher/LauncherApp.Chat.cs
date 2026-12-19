@@ -36,7 +36,10 @@ namespace CosmicShore.Launcher
         string ChatDir => _ws.Exists ? _ws.Dir : LauncherSettings.DataDir;
 
         /// <summary>The mode a message is sent in: AUTO only while this chat has the user's opt-in, else PLAN or EDIT.</summary>
-        ClaudeChat.Mode ChatModeNow => _chat.AutoAllowed ? ClaudeChat.Mode.Auto : (ClaudeChat.Mode)Math.Clamp(_s.ChatMode, 0, 1);
+        // FOCUS never plans first: the person only prompts and watches, so its turns edit (or run in AUTO once allowed).
+        ClaudeChat.Mode ChatModeNow => _chat.AutoAllowed ? ClaudeChat.Mode.Auto
+            : _chat.CurrentScope == ClaudeChat.Scope.Focus ? ClaudeChat.Mode.Edit
+            : (ClaudeChat.Mode)Math.Clamp(_s.ChatMode, 0, 1);
 
         void SetChatMode(int i)
         {
@@ -187,7 +190,7 @@ namespace CosmicShore.Launcher
                 if (c.Busy) d.AddCircleFilled(p + new Vector2(12, 17), 3.5f, Neon.U(Neon.Amber, 0.55f + 0.45f * MathF.Sin(Neon.Time * 6)));
                 string title = c.Title.Length > 0 ? c.Title : "New chat";
                 d.AddText(Neon.Small, 15, p + new Vector2(c.Busy ? 22 : 12, 7), Neon.U(active ? Neon.Ink : Neon.Mix(Neon.Ink, Neon.Dim, 0.3f)), Trim(Glyphs(title), (int)(w / 8.2f)));
-                string tag = c.CurrentScope == ClaudeChat.Scope.Milestone ? "ENGINE " + c.Milestone : "GAME";
+                string tag = c.CurrentScope switch { ClaudeChat.Scope.Milestone => "ENGINE " + c.Milestone, ClaudeChat.Scope.Focus => "FOCUS", ClaudeChat.Scope.Tool => "TOOL", _ => "GAME" };
                 d.AddText(Neon.Small, 12, p + new Vector2(12, 29), Neon.U(c.CurrentScope == ClaudeChat.Scope.Milestone ? Neon.Violet : Neon.Dim),
                     c.Busy ? $"{tag}  ·  working" : $"{tag}  ·  {Ago(c.Updated)}");
                 if (hov && !c.Busy)

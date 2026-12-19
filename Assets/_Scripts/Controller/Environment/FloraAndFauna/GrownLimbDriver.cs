@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -125,6 +126,25 @@ namespace CosmicShore.Gameplay
         [Tooltip("The most it ever banks, in degrees.")]
         [Range(0f, 80f)] [SerializeField] float maxBankDegrees = 38f;
 
+        [Header("The learned turn field (authored by unity_port.py; FaunaTurnField)")]
+        [Tooltip("The turn field bank (FaunaTurnFields.bytes). Empty: no learned turn, and the LAG spring answers the turn as before.")]
+        [SerializeField] TextAsset turnFields;
+
+        [Tooltip("Which field of the bank bends this body. It must be the one its meshes' basis was baked for (unity_port.py writes both).")]
+        [SerializeField] FaunaTurnField.Choice turnField = FaunaTurnField.Choice.Balanced;
+
+        [Tooltip("The body's length in its own units (its bounding box's longest side): the field works in body lengths. 0 = off.")]
+        [Min(0f)] [SerializeField] float turnLength;
+
+        [Tooltip("The body's centre in its own units: the field bends the body about it.")]
+        [SerializeField] Vector3 turnCentre;
+
+        [Tooltip("Seconds of low-pass on the turn history before the field reads it. Takes out jitter at a cost in follow-through; 0 = none.")]
+        [Min(0f)] [SerializeField] float turnSmoothing = 0.1f;
+
+        [Tooltip("Each rider's basis numbers (the field's M, 8, a rider, rider after rider): the mesh's TEXCOORD3 and TEXCOORD4 at its seat.")]
+        [SerializeField] float[] riderTurnBasis;
+
         static readonly int BendXId = Shader.PropertyToID("_GrownBendX");
         static readonly int BendYId = Shader.PropertyToID("_GrownBendY");
         static readonly int BendZId = Shader.PropertyToID("_GrownBendZ");
@@ -135,6 +155,22 @@ namespace CosmicShore.Gameplay
         static readonly int StrengthId = Shader.PropertyToID("_GrownSway");
         static readonly int PhaseId = Shader.PropertyToID("_Phase");
         static MaterialPropertyBlock s_block;
+        static readonly int[] TurnAIds = MakeTurnAIds();
+        static readonly Dictionary<TextAsset, FaunaTurnField.Field[]> s_turnBanks = new();
+
+        static int[] MakeTurnAIds()
+        {
+            var ids = new int[12];
+            for (int i = 0; i < ids.Length; i++) ids[i] = Shader.PropertyToID("_GrownTurnA" + i);
+            return ids;
+        }
+
+        // the learned turn: the field, this creature's history, the weights it makes now and their twelve rows
+        FaunaTurnField.Field _field;
+        FaunaTurnField.History _history;
+        float[] _turnZ, _turnA, _turnWritten, _rot9;
+        readonly Vector4[] _turnRows = new Vector4[12];
+        bool _turnChanged;
 
         Quaternion[] _rest;
         Vector3[] _seat;
@@ -172,6 +208,9 @@ namespace CosmicShore.Gameplay
         /// <summary>A body that moved faster than this many full-beat speeds in one frame was placed, not swum.</summary>
         const float PlacedSpeeds = 10f;
 
+        /// <summary>The learned turn's weights are handed to the skins only when one moves by more than this.</summary>
+        const float TurnWriteStep = 1e-4f;
+
         void Awake()
         {
             int n = joints != null ? joints.Length : 0;
@@ -190,6 +229,30 @@ namespace CosmicShore.Gameplay
             _spindle = GetComponentInChildren<Spindle>(true);
             if (bankRoot) _bankRest = bankRoot.localRotation;
             FindTheStroke();
+            _field = LoadTurnField();
+            if (_field != null)
+            {
+                _history = new FaunaTurnField.History { Smoothing = turnSmoothing };
+                _turnZ = new float[FaunaTurnField.ZDim];
+                _turnA = new float[6 * _field.M];
+                _turnWritten = new float[6 * _field.M];
+                _rot9 = new float[9];
+            }
+        }
+
+        /// <summary>The field this body answers its turns with, or null (no bank, no length, or a bank this body's basis
+        /// does not fit). Each bank is parsed once and shared.</summary>
+        FaunaTurnField.Field LoadTurnField()
+        {
+            if (!turnFields || !(turnLength > 0f)) return null;
+            if (!s_turnBanks.TryGetValue(turnFields, out var bank))
+            {
+                bank = FaunaTurnField.Parse(turnFields.bytes);
+                s_turnBanks[turnFields] = bank;
+            }
+            int at = (int)turnField;
+            if (at < 0 || at >= bank.Length || bank[at].M * 2 != 16 || !bank[at].Rotation) return null;
+            return bank[at];
         }
 
         // ── the gait's surface ───────────────────────────────────────────
@@ -274,6 +337,13 @@ namespace CosmicShore.Gameplay
             _beat = _sweep = 1f;
             _gaitOffset = 0f;
             _gaitAtRest = true;
+            _history?.Clear();
+            if (_turnA != null)
+            {
+                System.Array.Clear(_turnA, 0, _turnA.Length);
+                System.Array.Fill(_turnWritten, 1f);      // so the zeros are written once
+            }
+            _turnChanged = _turnA != null;
             // a pooled body starts its next life from rest, and each individual on its own beat
             _clock = (transform.position.x + transform.position.z) * 0.37f;
         }
@@ -290,7 +360,9 @@ namespace CosmicShore.Gameplay
 
             float effort = Mathf.Clamp01(speed / speedForFullBeat);
             AdvanceGait(dt);
-            AnswerTheTurn(dt, effort, speed > speedForFullBeat * PlacedSpeeds);
+            bool placed = speed > speedForFullBeat * PlacedSpeeds;
+            AdvanceTurnField(dt, placed);
+            AnswerTheTurn(dt, effort, placed);
             _clock += dt * Mathf.Lerp(idleHz, fastHz, effort) * (Mathf.PI * 2f) * _beat;
             float sweep = Mathf.Lerp(idleSweepShare, 1f, effort) * _sweep;
 
@@ -333,6 +405,13 @@ namespace CosmicShore.Gameplay
                     offset *= Mathf.Max(0f, 1f + (_stroke.x * p.x + _stroke.y * p.y) * inv);
                     offset += Vector3.Cross(lag, p) * p.magnitude;
                     offset += Vector3.Cross(new Vector3(_twist * inv * p.x, 0f, 0f), p);
+                    if (_field != null && riderTurnBasis != null && riderTurnBasis.Length >= (i + 1) * _field.M)
+                    {
+                        // the learned turn at the rider's place: SpindleGrownSway.hlsl's second half, line for line
+                        Vector3 q = (p - turnCentre) / turnLength;
+                        _field.Offset(_turnA, riderTurnBasis, i * _field.M, q.x, q.y, q.z, out float ox, out float oy, out float oz);
+                        offset += new Vector3(ox, oy, oz) * turnLength;
+                    }
                 }
                 rider.localPosition = _seat[i] + offset;
             }
@@ -397,10 +476,11 @@ namespace CosmicShore.Gameplay
             omega = placed ? Vector3.zero : Vector3.ClampMagnitude(omega, FastestTurn);
             _omega = Vector3.Lerp(_omega, omega, 1f - Mathf.Exp(-dt * 10f));
 
-            // the lag is a spring toward "this far behind the rotation": it trails, overshoots a little and settles
+            // the lag is a spring toward "this far behind the rotation": it trails, overshoots a little and settles.
+            // A body with the learned field follows its own path instead: the field IS its lag, so the spring rests.
             float h = Mathf.Min(dt, 1f / 30f);
             float w = springHz * (Mathf.PI * 2f);
-            Vector3 target = Vector3.ClampMagnitude(-lagSeconds * _omega, maxLag);
+            Vector3 target = _field != null ? Vector3.zero : Vector3.ClampMagnitude(-lagSeconds * _omega, maxLag);
             _lagVelocity += (w * w * (target - _lag) - 2f * damping * w * _lagVelocity) * h;
             _lag = Vector3.ClampMagnitude(_lag + _lagVelocity * h, maxLag * 1.5f);
 
@@ -415,6 +495,29 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// The learned turn: the body's place and heading go into its history 30 times a second, and each new sample
+        /// gives the field's weights for this frame (zero swimming straight). A body that was placed starts a new path.
+        /// </summary>
+        void AdvanceTurnField(float dt, bool placed)
+        {
+            if (_field == null) return;
+            if (placed) _history.Clear();
+            var t = transform;
+            Vector3 right = t.right, up = t.up, forward = t.forward, at = t.position;
+            _rot9[0] = right.x; _rot9[1] = up.x; _rot9[2] = forward.x;
+            _rot9[3] = right.y; _rot9[4] = up.y; _rot9[5] = forward.y;
+            _rot9[6] = right.z; _rot9[7] = up.z; _rot9[8] = forward.z;
+            float length = turnLength * Mathf.Abs(t.lossyScale.x);
+            if (!_history.Advance(dt, at.x, at.y, at.z, _rot9, length)) return;
+            System.Array.Copy(_history.Z, _turnZ, _turnZ.Length);      // Weights clamps its input in place
+            _field.Weights(_turnZ, _turnA);
+            // a change too small to see is not written: a body swimming straight lets its skins batch again
+            float most = 0f;
+            for (int i = 0; i < _turnA.Length; i++) most = Mathf.Max(most, Mathf.Abs(_turnA[i] - _turnWritten[i]));
+            if (most > TurnWriteStep) _turnChanged = true;
+        }
+
+        /// <summary>
         /// Hand the skins this frame's turn and gait. Swimming straight at its own pace: the turn's zeros and the authored
         /// wave once, then nothing (the spindle clears its own block when it settles, and a renderer with no block
         /// batches again). <paramref name="force"/> writes even then: the gait has just come home.
@@ -424,8 +527,17 @@ namespace CosmicShore.Gameplay
             if (skins == null || skins.Length == 0) return;
             bool turnRest = _lag.sqrMagnitude < 1e-6f && _stroke.sqrMagnitude < 1e-6f && Mathf.Abs(_twist) < 1e-3f;
             // nothing new to say: the turn at rest as last written, and the gait's three numbers as last written
-            bool same = turnRest && _skinsAtRest && _beat == _writtenBeat && _sweep == _writtenSweep && _gaitOffset == _writtenOffset;
+            bool same = turnRest && _skinsAtRest && _beat == _writtenBeat && _sweep == _writtenSweep && _gaitOffset == _writtenOffset
+                        && !_turnChanged;
             if (same && !force) return;
+            bool field = _turnChanged;
+            if (field)
+            {
+                for (int k = 0; k < _turnRows.Length; k++)
+                    _turnRows[k] = new Vector4(_turnA[4 * k], _turnA[4 * k + 1], _turnA[4 * k + 2], _turnA[4 * k + 3]);
+                System.Array.Copy(_turnA, _turnWritten, _turnA.Length);
+                _turnChanged = false;
+            }
             _skinsAtRest = turnRest;
             _writtenBeat = _beat;
             _writtenSweep = _sweep;
@@ -451,6 +563,8 @@ namespace CosmicShore.Gameplay
                 s_block.SetFloat(StrokeXId, _stroke.x * inv);
                 s_block.SetFloat(StrokeYId, _stroke.y * inv);
                 s_block.SetFloat(TwistId, _twist * inv);
+                if (field)
+                    for (int k = 0; k < _turnRows.Length; k++) s_block.SetVector(TurnAIds[k], _turnRows[k]);
                 if (gait)
                 {
                     // the wave the riders ride: the same rate, phase and size (at rest, exactly the authored three)
