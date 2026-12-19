@@ -1,18 +1,21 @@
 # The Stoat in Amoebius
 
-Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a`. **This is a test branch, not one to
-merge:** it carries the Stoat's three open changes together (the hole's look #2911, the neck bite aimed along the
-reticle #2965, the Mass rebalance #2966) and the engine's injected render passes (#2920), so one branch plays all of
-them. Each of those still merges through its own PR.
+Checked 2026-12-19 on Windows 11, on the test branch `claude/stoat-in-amoebius-56158a`, which carried the Stoat's
+three changes together (the hole's look #2911, the neck bite aimed along the reticle #2965, the Mass rebalance #2966)
+and the engine's injected render passes (#2920). **Where that work is now:** #2911, #2965 and #2966 merged into
+`bleeding-edge` on 2026-12-19. The engine side of this page (the lens, the reticle, the idle autopilot, and the fix
+that lets `bleeding-edge` compile in Amoebius) is #2977, from the branch `claude/stoat-amoebius-lens`, which also
+carries #2920's two commits.
 Amoebius compiles `Assets/_Scripts` as it is, so the Stoat's mechanics are the game's own code. This page says how to
 fly it there, what matches the Unity design, what does not yet, and what the hole's physics cost.
 
 ## 1. Fly it yourself
 
 1. Unzip `Port/dist/Amoebius-Windows.zip` and run `Amoebius.exe`.
-2. On the PLAY page pick the branch `claude/stoat-in-amoebius-56158a`. A branch only shows a change once that change
-   is on it: `bleeding-edge` has none of the four above until their PRs merge. On 2026-12-19 `bleeding-edge` also did
-   not compile in Amoebius at all (section 5), so a START there could not show new code.
+2. On the PLAY page pick the branch. Once #2977 has merged, that is `bleeding-edge`. Until then pick
+   `claude/stoat-amoebius-lens` (the #2977 branch): a branch only shows a change once that change is on it, and
+   before #2977 `bleeding-edge` neither draws the lens nor compiles in Amoebius (section 5), so a START there cannot
+   show new code.
 3. Press **START GAME** (the offline start, not START ONLINE). The first start builds the game and takes a few minutes.
 4. A new profile asks for a pilot name once.
 
