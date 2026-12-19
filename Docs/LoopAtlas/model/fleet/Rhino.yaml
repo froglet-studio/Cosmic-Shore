@@ -1,6 +1,14 @@
 # Loop Atlas model: vessel Rhino. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Rhino
+identity:
+  playerPitch: A plough. Your hull shoves every prism it hits aside, and a shoved prism that hits another breaks both. Pull a
+    trigger to throw the furrow that way, and run flat out to wind up the ramp.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Momentum
