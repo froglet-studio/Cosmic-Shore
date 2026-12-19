@@ -136,6 +136,13 @@ class Physics
     public float RollRate = 130f;
     public float Follow = 1.5f;
     public float Jitter = 35f;
+    // WHERE a ring stands and what takes it. Hoops=1 places it with the shipped SkimRaceHoops (the game since
+    // 2026-12-01); 0 = the random Jitter shell. RingMouth=1 takes it as the game has since 2026-10-12: the hull's
+    // step crosses the mouth's plane inside the mouth (24/20/16/12 u by intensity), and the pilot aims at 0.7 of
+    // it; 0 = the old CaptureReach sphere the earlier numbers in SKIM_RACE_AI.md were measured with.
+    public int Hoops = 0;
+    public int RingMouth = 0;
+    public float MouthI1 = 24f, MouthI4Fraction = 0.5f;
     public Vector3 SpawnPos = new(700, 20, -200); // the AI seat's spawn (probe)
     public Vector3 SpawnFwd = new(0, 0, 1);
     public float Dt = 1f / 60f;
@@ -353,6 +360,7 @@ static class Race
         public float Speed, Boost = 1f; public bool Boosting;
         public float SlowUntil = -1f;
         public int Anchor; public Vector3 Crystal; public int Collected;
+        public Vector3 RingPrev;   // the hull at the last ring test (RingMouth)
         public int TeamTarget = -1; public Vector3 TeamTargetAt;   // team race: the crystal flown at, and where it was
         public readonly HashSet<int> Inside = new(), Hull = new(), ObsInside = new(), ObsHull = new();
         public int Hint = -1, TargetHint = -1, HullHits;
@@ -401,6 +409,23 @@ static class Race
         var obsNear = new List<int>();
         var near = new List<int>();
         var agents = new List<Agent>();
+        float mouth = ph.MouthI1 * Mathf.Lerp(1f, ph.MouthI4Fraction, (Mathf.Clamp(def.Intensity, 1, 4) - 1) / 3f);
+        var ringTrack = ph.Hoops != 0 ? SkimRaceHoops.Ribbon.Build(def.Waypoints, def.Ups, def.Spline) : null;
+        Vector3 PlaceRing(Vector3 anchor, System.Random r) => ringTrack != null
+            ? SkimRaceHoops.Place(ringTrack, anchor, def.Intensity, mouth, (float)r.NextDouble(), (float)r.NextDouble()).Centre
+            : anchor + OnUnitSphere(r) * ph.Jitter;
+        // RaceGateRing.PlaneCrossing with the axis CrystalRaceRing.TrackAxisAt gives the ring.
+        bool TakesRing(Agent ag, Vector3 ring)
+        {
+            if (ph.RingMouth == 0) return (ring - ag.Pos).sqrMagnitude <= ph.CaptureReach * ph.CaptureReach;
+            int hint = -1;
+            course.Sample(course.Project(ring, ref hint, out _, out _), out Vector3 axis, out _);
+            float before = Vector3.Dot(ag.RingPrev - ring, axis), after = Vector3.Dot(ag.Pos - ring, axis);
+            if (before * after > 0f || Math.Abs(before - after) < 1e-6f) return false;
+            Vector3 off = Vector3.Lerp(ag.RingPrev, ag.Pos, before / (before - after)) - ring;
+            off -= Vector3.Dot(off, axis) * axis;
+            return off.sqrMagnitude <= mouth * mouth;
+        }
         // One per race, as SkimRacePilot shares one across the game's seats; marked once a frame below.
         var replanGate = new SkimRaceReplanGate();
         int frame = 0;
@@ -410,7 +435,8 @@ static class Race
             ag.Driver.Reset();
             ag.Pos = ph.SpawnPos + Vector3.up * (10f * k);
             ag.Rot = ag.Acc = Quaternion.LookRotation(ph.SpawnFwd, Vector3.up);
-            ag.Crystal = def.Anchors[0] + OnUnitSphere(ag.Rng) * ph.Jitter;
+            ag.RingPrev = ag.Pos;
+            ag.Crystal = PlaceRing(def.Anchors[0], ag.Rng);
             agents.Add(ag);
         }
         float t = 0f, maxT = limit + ph.ExtraTime;
@@ -425,7 +451,7 @@ static class Race
         if (ph.Team != 0)
             for (int k = 0; k < agents.Count; k++)
             {
-                teamCrystals.Add(def.Anchors[0] + OnUnitSphere(teamRng) * ph.Jitter);
+                teamCrystals.Add(PlaceRing(def.Anchors[0], teamRng));
                 teamAnchor.Add(0);
             }
 
@@ -532,7 +558,7 @@ static class Race
                     HasTarget = true, TargetPosition = ag.Crystal, ToTarget = ag.Crystal - ag.Pos,
                 };
                 o.TargetDistance = o.ToTarget.magnitude;
-                o.TargetRadius = ph.CaptureReach - 1.5f;
+                o.TargetRadius = ph.RingMouth != 0 ? 0.7f * mouth : ph.CaptureReach - 1.5f;
                 o.TargetAlignment = Vector3.Dot(fwd, o.ToTarget.normalized);
                 o.HasCourse = true;
                 o.CourseLength = course.Length;
@@ -698,7 +724,7 @@ static class Race
                         // the vessel's domain); it moves to ITS next anchor; the team's sum finishes everyone.
                         for (int j = 0; j < teamCrystals.Count && !ag.Done; j++)
                         {
-                            if ((teamCrystals[j] - ag.Pos).sqrMagnitude > ph.CaptureReach * ph.CaptureReach) continue;
+                            if (!TakesRing(ag, teamCrystals[j])) continue;
                             teamCollected++;
                             ag.Collected++;
                             ag.LastPickupAt = tn;
@@ -714,10 +740,10 @@ static class Race
                                 break;
                             }
                             teamAnchor[j] = (teamAnchor[j] + 1) % def.Anchors.Count;
-                            teamCrystals[j] = def.Anchors[teamAnchor[j]] + OnUnitSphere(teamRng) * ph.Jitter;
+                            teamCrystals[j] = PlaceRing(def.Anchors[teamAnchor[j]], teamRng);
                         }
                     }
-                    else if ((ag.Crystal - ag.Pos).sqrMagnitude <= ph.CaptureReach * ph.CaptureReach)
+                    else if (TakesRing(ag, ag.Crystal))
                     {
                         ag.Collected++;
                         ag.LastPickupAt = tn;
@@ -731,10 +757,11 @@ static class Race
                         else
                         {
                             ag.Anchor = (ag.Anchor + 1) % def.Anchors.Count;
-                            ag.Crystal = def.Anchors[ag.Anchor] + OnUnitSphere(ag.Rng) * ph.Jitter;
+                            ag.Crystal = PlaceRing(def.Anchors[ag.Anchor], ag.Rng);
                             ag.TargetHint = -1;
                         }
                     }
+                    ag.RingPrev = ag.Pos;
                 }
 
                 if (trace && ag.Frames % 6 == 0)

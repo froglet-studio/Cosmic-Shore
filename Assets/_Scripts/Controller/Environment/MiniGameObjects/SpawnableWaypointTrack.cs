@@ -122,6 +122,24 @@ public class SpawnableWaypointTrack : SpawnableBase
         return list is { Count: > 0 } ? new HashSet<int>(list) : null;
     }
 
+    /// <summary>
+    /// The track a 1-based intensity lays, as authored: its waypoints, its ribbon normals (null = world up) and
+    /// whether it is a Catmull-Rom spline. Read-only. Skim Race places its rings on it before the track is laid.
+    /// </summary>
+    public bool TryGetAuthoredTrack(int intensity, out IReadOnlyList<Vector3> points,
+                                    out IReadOnlyList<Vector3> ups, out bool spline)
+    {
+        points = null;
+        ups = null;
+        spline = false;
+        if (!IsValidIntensityLevel(intensity)) return false;
+        var positions = waypoints[intensity - 1].positions;
+        points = positions;
+        ups = ResolveUps(intensity, positions);
+        spline = UseSpline(intensity);
+        return true;
+    }
+
     /// <summary>Crystals one lap of the given 1-based intensity is worth (see <see cref="crystalsPerLap"/>).</summary>
     public int CrystalsPerLap(int intensity)
     {

@@ -244,7 +244,12 @@ namespace CosmicShore.Gameplay
             // Ensure runtime lists exist
             cellData.CellItems = new List<CellItem>();
             cellData.Crystals ??= new List<Crystal>();
+            TryGetComponent(out _anchorPlacement);
         }
+
+        /// <summary>The mode's own placement round an anchor, when one sits on this GameObject (Skim Race's rings);
+        /// null = the random shell.</summary>
+        ICrystalAnchorPlacement _anchorPlacement;
 
         /// <summary>
         /// Asks the machine that OWNS a collecting vessel to run that crystal's vessel-side
@@ -727,6 +732,9 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected Vector3 GetSpawnPointAroundAnchor(Vector3 anchor)
         {
+            if (_anchorPlacement != null &&
+                _anchorPlacement.TryPlaceAroundAnchor(anchor, CurrentIntensity, crystalPrefab, out var placed))
+                return placed;
             return anchor + Random.onUnitSphere * anchorJitterRadius;
         }
 
