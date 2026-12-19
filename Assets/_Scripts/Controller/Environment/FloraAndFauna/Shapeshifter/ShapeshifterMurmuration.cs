@@ -114,6 +114,10 @@ namespace CosmicShore.Gameplay
             public float Theta = 0.8f, Hold = 0.25f, Hin = 0.3f, Rho = 0.9f, Press = 0.5f, Circ = 1f, Cs = 0.7f, Cover = 0.6f, Visc = 0.15f;
             public float V0 = 0.42f, Acc = 0.06f, Turn = 0.22f, Prec = 0.004f, Blind = -1f, Vac = 0.6f, Fit = 0.5f, TFull = 0f, Rel = 0f;
             public float Sl = 1f, Pa0 = 0f, Tilt = 0f, Wc = 0f, Eps = 2e-4f, MMin = 0.12f, MMax = 1.2f;
+            /// <summary>Roll to sheet (2026-12-19, thin-spined Big swarms): each member rolls about its heading, at most
+            /// Roll x its turn cap a step, so its thinnest axis follows the field's surface normal at level RLev (or its
+            /// own level + Sl when RLev is negative). Drawing only: 0 leaves every place and heading exactly as before.</summary>
+            public float Roll = 0f, RLev = -1f;
             public int Style = 1, Cycle = 240;
 
             /// <summary>The lab's "balanced" recipe (stage 2, plain pull seed 2; the ecology page's recipe.json).</summary>
@@ -136,6 +140,7 @@ namespace CosmicShore.Gameplay
                     case "fit": Fit = v; return true; case "tfull": TFull = v; return true; case "rel": Rel = v; return true;
                     case "sl": Sl = v; return true; case "pa0": Pa0 = v; return true; case "tilt": Tilt = v; return true;
                     case "wc": Wc = v; return true; case "eps": Eps = v; return true; case "mmin": MMin = v; return true;
+                    case "roll": Roll = v; return true; case "rlev": RLev = v; return true;
                     case "mmax": MMax = v; return true; case "style": Style = (int)v; return true; case "cycle": Cycle = (int)v; return true;
                 }
                 return false;
@@ -332,6 +337,10 @@ namespace CosmicShore.Gameplay
         /// <summary>World units a grid unit in the mimic (H x M).</summary>
         public readonly float UnitsPerVoxel;
         public readonly float[] Px, Py, Pz, Vx, Vy, Vz, Hx, Hy, Hz;
+        /// <summary>Each member's roll about its heading (radians; 0 unless the recipe rolls) and whether its body's up
+        /// extent is its thin one (set by the caller; true by default).</summary>
+        public readonly float[] Roll;
+        public readonly bool[] ThinUp;
         readonly float[] _hl, _hw, _rr, _lam, _vcap, _tcap, _acap, _ux, _uy, _uz, _bulk;
         readonly byte[] _far;
         int _t;
@@ -358,6 +367,8 @@ namespace CosmicShore.Gameplay
             UnitsPerVoxel = F.H * M;
             Px = new float[n]; Py = new float[n]; Pz = new float[n]; Vx = new float[n]; Vy = new float[n]; Vz = new float[n];
             Hx = new float[n]; Hy = new float[n]; Hz = new float[n];
+            Roll = new float[n]; ThinUp = new bool[n];
+            for (int i = 0; i < n; i++) ThinUp[i] = true;
             _hl = new float[n]; _hw = new float[n]; _rr = new float[n]; _lam = new float[n]; _vcap = new float[n]; _tcap = new float[n]; _acap = new float[n];
             _ux = new float[n]; _uy = new float[n]; _uz = new float[n]; _bulk = new float[n]; _far = new byte[n];
             for (int i = 0; i < n; i++)
@@ -442,7 +453,45 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < _cn; i++) _rf[i] = T[i] - b[i];
         }
 
-        readonly float[] _a = new float[4], _a1 = new float[4], _a2 = new float[4];
+        readonly float[] _a = new float[4], _a1 = new float[4], _a2 = new float[4], _a3 = new float[4];
+
+        /// <summary>school.js "ROLL TO SHEET": the field's gradient without its heading part is the surface normal; the
+        /// member rolls toward lying in that surface, modulo half a turn, at most Roll x its turn cap.</summary>
+        void RollToSheet(int i, float ph)
+        {
+            int nl = Sig.Length;
+            F.Sample(P.RLev >= 0 ? P.RLev : Math.Min(nl - 1, _lam[i] + P.Sl), ph, Px[i], Py[i], Pz[i], _a3);
+            float gx = _a3[1], gy = _a3[2], gz = _a3[3];
+            float gh = gx * Hx[i] + gy * Hy[i] + gz * Hz[i];
+            gx -= gh * Hx[i]; gy -= gh * Hy[i]; gz -= gh * Hz[i];
+            float gl = MathF.Sqrt(gx * gx + gy * gy + gz * gz);
+            if (gl <= 2e-3f) return;
+            gx /= gl; gy /= gl; gz /= gl;
+            Basis(Hx[i], Hy[i], Hz[i], 0f, out float rx, out float ry, out float rz, out float ux, out float uy, out float uz);
+            float nr = gx * rx + gy * ry + gz * rz, nu = gx * ux + gy * uy + gz * uz;
+            float tgt = ThinUp[i] ? MathF.Atan2(-nr, nu) : MathF.Atan2(nu, nr);
+            float d = tgt - Roll[i];
+            d -= MathF.PI * MathF.Floor(d / MathF.PI + 0.5f);   // JS Math.round: a half turns up (MathF.Round would go to even)
+            float cap = P.Roll * _tcap[i];
+            Roll[i] += d > cap ? cap : d < -cap ? -cap : d;
+        }
+
+        /// <summary>school.js basisOf: a member's right and up in the grid (right = grid up x heading), rolled by
+        /// <paramref name="roll"/> about its heading.</summary>
+        public static void Basis(float hx, float hy, float hz, float roll, out float rx, out float ry, out float rz,
+            out float ux, out float uy, out float uz)
+        {
+            rx = -hy; ry = hx; rz = 0f;
+            float l = MathF.Sqrt(rx * rx + ry * ry + rz * rz);
+            if (l < 1e-4f) { rx = 1f; ry = 0f; rz = 0f; l = 1f; }
+            rx /= l; ry /= l; rz /= l;
+            float upx = hy * rz - hz * ry, upy = hz * rx - hx * rz, upz = hx * ry - hy * rx;
+            if (roll == 0f) { ux = upx; uy = upy; uz = upz; return; }
+            float c = MathF.Cos(roll), si = MathF.Sin(roll);
+            float rx2 = c * rx + si * upx, ry2 = c * ry + si * upy, rz2 = c * rz + si * upz;
+            ux = -si * rx + c * upx; uy = -si * ry + c * upy; uz = -si * rz + c * upz;
+            rx = rx2; ry = ry2; rz = rz2;
+        }
 
         /// <summary>One step of the swarm (school.js makeSchool's step).</summary>
         public void Step()
@@ -540,6 +589,7 @@ namespace CosmicShore.Gameplay
                     if (sp > _vcap[i]) sp = _vcap[i];
                     Hx[i] = dxn; Hy[i] = dyn; Hz[i] = dzn; nx = dxn * sp; ny = dyn * sp; nz = dzn * sp;
                 }
+                if (P.Roll > 0) RollToSheet(i, ph);
                 Vx[i] = nx; Vy[i] = ny; Vz[i] = nz; Px[i] += nx; Py[i] += ny; Pz[i] += nz;
             }
             _t++;

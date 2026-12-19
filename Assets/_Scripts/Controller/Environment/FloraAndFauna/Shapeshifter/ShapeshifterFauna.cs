@@ -264,7 +264,8 @@ namespace CosmicShore.Gameplay
         void FreeMinted(int token, int nth)
         {
             var host = HostCell;
-            if (!host || token < 0 || !IsSimAuthority) return;
+            // a scene unloading takes its crystals with it: nothing is freed into a world that is going
+            if (!host || token < 0 || !IsSimAuthority || !gameObject.scene.isLoaded) return;
             const float GoldenAngle = 2.39996f;
             float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
             float a = nth * GoldenAngle;
@@ -371,6 +372,25 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The velocity it swam last frame (world units a second).</summary>
         public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
+        /// along the shape's surface is then its up).</summary>
+        public bool MimicThinUp
+        {
+            get
+            {
+                var mesh = skin ? skin.sharedMesh : null;
+                if (!mesh) return true;
+                var e = mesh.bounds.extents;
+                return e.y <= e.x;
+            }
+        }
+
+        /// <summary>In a mimic it faces its swim with the mimic's rolled up (lying along a fin or spine); else the world's.</summary>
+        protected override Vector3 SwimUp(Vector3 swim) =>
+            IsConverging && _mimicIndex >= 0 && _gatherLead && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count
+                ? mimic.Up(_mimicIndex)
+                : Vector3.up;
 
         /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
         /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>

@@ -25,7 +25,21 @@ function makeField(G, opt) { opt = opt || {}; const [D, H, W] = G.dims, n = D * 
   for (let l = 0; l < SIG.length; l++) { const row = []; for (let k = 0; k < K; k++) { for (let i = 0; i < n; i++) f[i] = occ[k][i]; const b = blur3(f, D, H, W, SIG[l], t1, t2), u = new Uint8Array(n); for (let i = 0; i < n; i++) u[i] = Math.min(255, Math.round(b[i] * 255)); row.push(u); } lev.push(row); }
   // the body's centre and length, for homing and the travel measure
   let cx = 0, cy = 0, cz = 0, m = 0, x0 = W, x1 = 0; for (let d = 0; d < D; d++) for (let h = 0; h < H; h++) for (let w = 0; w < W; w++) if (occ[0][(d * H + h) * W + w]) { cx += w; cy += h; cz += d; m++; if (w < x0) x0 = w; if (w > x1) x1 = w; }
-  const F = { D, H, W, K, n, occ: target, guide: occ, lev, c: [cx / m, cy / m, cz / m], x0, x1, len: x1 - x0 + 1, vox: m };
+  // THIN-PART FINE FIELD (hypothesis, 12-19): per phase, how near a voxel is to a thin part (solid where the 3-voxel blur stays under 0.45),
+  // blurred 1.5 voxels; members there read a finer level (lam scaled by 1 - tfine x thin) so spines pull bodies bigger than they are
+  let thinF = null; if (opt.thin) { thinF = []; for (let k = 0; k < K; k++) { const L2 = lev[2][k]; for (let i = 0; i < n; i++) f[i] = target[k][i] && L2[i] < 115 ? 1 : 0; const b = blur3(f, D, H, W, 1.5, t1, t2), u = new Uint8Array(n); let mx = 1e-6; for (let i = 0; i < n; i++) if (b[i] > mx) mx = b[i]; for (let i = 0; i < n; i++) u[i] = Math.min(255, Math.round(b[i] / mx * 255 * 2.5)); thinF.push(u); } }
+  // THIN-PART ANCHORS (hypothesis, 12-19): per phase, the connected thin parts (solid voxels whose 3-voxel blur < 80/255, at least 60
+  // voxels): centroid, main axis (unit) and half length. Elongated members are given one each and patrol along it (see makeSchool, P.slots)
+  let parts = null; if (opt.parts) { parts = []; const lab = new Int32Array(n); for (let k = 0; k < K; k++) { const o = target[k], L = lev[2][k], out = []; lab.fill(-1); let id = 0;
+    for (let i = 0; i < n; i++) { if (!o[i] || L[i] >= 80 || lab[i] >= 0) continue; const st = [i], pts = []; lab[i] = id; while (st.length) { const c = st.pop(); pts.push(c); const x = c % W, y = ((c / W) | 0) % H, z = (c / (W * H)) | 0;
+        for (let d = 0; d < 6; d++) { const X = x + (d === 0 ? 1 : d === 1 ? -1 : 0), Y = y + (d === 2 ? 1 : d === 3 ? -1 : 0), Z = z + (d === 4 ? 1 : d === 5 ? -1 : 0); if (X < 0 || Y < 0 || Z < 0 || X >= W || Y >= H || Z >= D) continue; const j = (Z * H + Y) * W + X; if (o[j] && L[j] < 80 && lab[j] < 0) { lab[j] = id; st.push(j); } } }
+      id++; if (pts.length < 60) continue; let cx = 0, cy = 0, cz = 0; for (const c of pts) { cx += c % W; cy += ((c / W) | 0) % H; cz += (c / (W * H)) | 0; } cx /= pts.length; cy /= pts.length; cz /= pts.length;
+      const C = [0, 0, 0, 0, 0, 0]; for (const c of pts) { const a = c % W - cx, b = ((c / W) | 0) % H - cy, e = ((c / (W * H)) | 0) - cz; C[0] += a * a; C[1] += b * b; C[2] += e * e; C[3] += a * b; C[4] += a * e; C[5] += b * e; }
+      let v = [0.6, 0.5, 0.62]; for (let it = 0; it < 30; it++) { const w = [C[0] * v[0] + C[3] * v[1] + C[4] * v[2], C[3] * v[0] + C[1] * v[1] + C[5] * v[2], C[4] * v[0] + C[5] * v[1] + C[2] * v[2]], l = Math.hypot(w[0], w[1], w[2]) || 1; v = [w[0] / l, w[1] / l, w[2] / l]; }
+      const l1 = (v[0] * (C[0] * v[0] + C[3] * v[1] + C[4] * v[2]) + v[1] * (C[3] * v[0] + C[1] * v[1] + C[5] * v[2]) + v[2] * (C[4] * v[0] + C[5] * v[1] + C[2] * v[2])) / pts.length;
+      out.push({ c: [cx, cy, cz], a: v, L: Math.sqrt(3 * l1), n: pts.length }); }
+    out.sort((a, b) => b.n - a.n); parts.push(out); } }
+  const F = { D, H, W, K, n, occ: target, guide: occ, lev, thinF, parts, c: [cx / m, cy / m, cz / m], x0, x1, len: x1 - x0 + 1, vox: m };
   // value and gradient of one level at one phase (trilinear); out = [s, gx, gy, gz] in 0..1 per voxel
   function tri(a, x, y, z, out) { x = x < 0 ? 0 : x > W - 1.001 ? W - 1.001 : x; y = y < 0 ? 0 : y > H - 1.001 ? H - 1.001 : y; z = z < 0 ? 0 : z > D - 1.001 ? D - 1.001 : z;
     const x0 = x | 0, y0 = y | 0, z0 = z | 0, fx = x - x0, fy = y - y0, fz = z - z0, i = (z0 * H + y0) * W + x0, sy = W, sz = H * W;
@@ -67,7 +81,7 @@ function compose(LIB, total, kind, rnd, tokens) { if (kind === 'rand') kind = ['
   return list; }
 
 // ---------------------------------------------------------------- the swarm
-const DEF = { theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, sl: 1, pa0: 0, tilt: 0, wc: 0, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
+const DEF = { theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, tfine: 0, roll: 0, rlev: -1, flat: -1, slots: 0, spull: 0.15, spat: 0.4, sinset: 0.6, sl: 1, pa0: 0, tilt: 0, wc: 0, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
 function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, DEF, Pin || {}), N = list.length;
   // the mimic's scale m (mimic length / the giant's length) from an area rule: the members' footprints cover a share `cover` of the giant's surface
   let foot = 0; for (const it of list) { const b = BODIES[it.form], e = b.el[it.el]; foot += Math.PI * b.hl * b.hw * e * e; }
@@ -77,6 +91,10 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
   const px = new Float32Array(N), py = new Float32Array(N), pz = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), vz = new Float32Array(N), hx = new Float32Array(N), hy = new Float32Array(N), hz = new Float32Array(N);
   const hl = new Float32Array(N), hw = new Float32Array(N), rr = new Float32Array(N), lam = new Float32Array(N), vcap = new Float32Array(N), tcap = new Float32Array(N), acap = new Float32Array(N), sc = new Float32Array(N), sv = new Float32Array(N), ax0 = new Float32Array(N);
   const ux = new Float32Array(N), uy = new Float32Array(N), uz = new Float32Array(N), nprism = new Int32Array(N);
+  // ROLL TO SHEET (hypothesis, 12-19): each member rolls about its heading so its thinnest axis lines up with the local surface normal,
+  // so flat bodies lie IN a fin or spine fan instead of across it. roll[i] radians; thinUp[i] = 1 if the body's up extent < its right extent
+  const roll = new Float32Array(N), thinUp = new Uint8Array(N), RB = new Float32Array(9), S3 = [0, 0, 0, 0];
+  for (let i = 0; i < N; i++) { const p = BODIES[list[i].form].pts; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let j = 0; j < p.length; j += 3) { if (p[j] < a0) a0 = p[j]; if (p[j] > a1) a1 = p[j]; if (p[j + 1] < b0) b0 = p[j + 1]; if (p[j + 1] > b1) b1 = p[j + 1]; } thinUp[i] = (b1 - b0) <= (a1 - a0) ? 1 : 0; }
   const R0 = Math.max(F.W, F.H, F.D) * 0.75;
   for (let i = 0; i < N; i++) { const it = list[i], b = BODIES[it.form], e = b.el[it.el]; sc[i] = e / u; hl[i] = b.hl * sc[i]; hw[i] = b.hw * sc[i]; rr[i] = Math.sqrt(hl[i] * hw[i]); nprism[i] = it.n;
     lam[i] = P.blind >= 0 ? P.blind : Math.log2(Math.max(1e-3, P.cs * rr[i] / SIG[0]));
@@ -84,6 +102,13 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
     // a loose school arriving from one side
     let a, b2, c; do { a = rnd() * 2 - 1; b2 = rnd() * 2 - 1; c = rnd() * 2 - 1; } while (a * a + b2 * b2 + c * c > 1);
     px[i] = F.c[0] + a * R0; py[i] = F.c[1] + b2 * R0 * 0.8; pz[i] = F.c[2] + c * R0 * 0.8; hx[i] = 1; vx[i] = vcap[i] * 0.5; ax0[i] = px[i]; }
+  // FLAT BODIES READ A FINE LEVEL (hypothesis): a body flatter than 0.35 (thin extent / wide extent) lies in a sheet when rolled, so it holds level P.flat
+  for (let i = 0; i < N; i++) { const p = BODIES[list[i].form].pts; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let j = 0; j < p.length; j += 3) { if (p[j] < a0) a0 = p[j]; if (p[j] > a1) a1 = p[j]; if (p[j + 1] < b0) b0 = p[j + 1]; if (p[j + 1] > b1) b1 = p[j + 1]; }
+    if (P.flat >= 0 && P.roll > 0 && Math.min(b1 - b0, a1 - a0) < 0.35 * Math.max(b1 - b0, a1 - a0)) lam[i] = Math.min(lam[i], P.flat); }
+  // anchors: the round(P.slots x N) most elongated members each patrol one thin part (slot[i] = -1 for the rest); anc = current anchor centroid
+  const slot = new Int8Array(N).fill(-1), anc = new Float32Array(N * 3), pdir = new Float32Array(N).fill(1);
+  if (P.slots > 0 && F.parts && F.parts[0].length) { const ns = Math.min(F.parts[0].length, Math.round(P.slots * N)), ord = Array.from({ length: N }, (_, i) => i).sort((a, b) => hl[b] / hw[b] - hl[a] / hw[a]);
+    for (let q = 0; q < ns; q++) { const i = ord[q], pt = F.parts[0][q]; slot[i] = q; anc[i * 3] = pt.c[0]; anc[i * 3 + 1] = pt.c[1]; anc[i * 3 + 2] = pt.c[2]; } }
   const S = [0, 0, 0, 0], S1 = [0, 0, 0, 0], S2 = [0, 0, 0, 0]; let t = 0;
   // vacancy: where the giant's shape is still empty of members. A coarse grid (cells of 2 voxels) holds the shape minus the members'
   // own bulk, both blurred; every member drifts up its slope, so a bare fluke draws the nearest small members in and the rest close up behind.
@@ -104,7 +129,8 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
   function step() { if (P.vac > 0 && t % 4 === 0) vacancy(Math.round((t % P.cycle) / P.cycle * F.K) % F.K);
     const ph = (t % P.cycle) / P.cycle * F.K, dph = F.K / P.cycle, pa = P.pa0 + t * P.prec, tn = 1 / Math.hypot(1, P.tilt), ay = P.style === 1 ? Math.cos(pa) * tn : 0, az = P.style === 1 ? Math.sin(pa) * tn : 0, axl = P.style === 1 ? P.tilt * tn : 1;
     for (let i = 0; i < N; i++) { const x = px[i], y = py[i], z = pz[i]; let dx = 0, dy = 0, dz = 0;
-      F.sample(lam[i], ph, x, y, z, S); F.sample(lam[i], ph + dph, x, y, z, S1);
+      let li = lam[i]; if (P.tfine > 0 && F.thinF) { const a = F.thinF[Math.round(ph) % F.K], xi = Math.max(0, Math.min(F.W - 1, Math.round(x))), yi = Math.max(0, Math.min(F.H - 1, Math.round(y))), zi = Math.max(0, Math.min(F.D - 1, Math.round(z))); li *= 1 - P.tfine * a[(zi * F.H + yi) * F.W + xi] / 255; }
+      F.sample(li, ph, x, y, z, S); F.sample(li, ph + dph, x, y, z, S1);
       let g2 = S[1] * S[1] + S[2] * S[2] + S[3] * S[3]; far[i] = 0;
       if (S[0] < 0.02 && g2 < 1e-5) { // beyond its own field: follow the coarsest one, then the body's centre
         F.sample(SIG.length - 1, ph, x, y, z, S2); const q2 = S2[1] * S2[1] + S2[2] * S2[2] + S2[3] * S2[3]; far[i] = 1; let ex, ey, ez;
@@ -119,6 +145,10 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
         if (q > 1e-4) { const gx = S2[1] / q, gy = S2[2] / q, gz = S2[3] / q; tx = gy * az - gz * ay; ty = gz * axl - gx * az; tz = gx * ay - gy * axl;
           if (P.tfull > 0) { const tl = Math.hypot(tx, ty, tz), k = Math.min(1, tl / P.tfull) / (tl || 1); tx *= k; ty *= k; tz *= k; } }
         const on = Math.min(1, S[0] / 0.1) * Math.min(1, q / 0.004), cv = P.circ * vcap[i] * on; dx = nx + tx * cv; dy = ny + ty * cv; dz = nz + tz * cv; }
+      if (slot[i] >= 0) { const PS = F.parts[Math.round(ph) % F.K]; let best = null, bd = 1e9; for (const pt of PS) { const d = (pt.c[0] - anc[i * 3]) ** 2 + (pt.c[1] - anc[i * 3 + 1]) ** 2 + (pt.c[2] - anc[i * 3 + 2]) ** 2; if (d < bd) { bd = d; best = pt; } }
+        if (best) { anc[i * 3] = best.c[0]; anc[i * 3 + 1] = best.c[1]; anc[i * 3 + 2] = best.c[2]; const a = best.a, rx = x - best.c[0], ry = y - best.c[1], rz = z - best.c[2], pr = rx * a[0] + ry * a[1] + rz * a[2], Lr = Math.max(0, best.L - hl[i] * P.sinset);
+          let sg = pdir[i]; if (pr > Lr) sg = -1; else if (pr < -Lr) sg = 1; pdir[i] = sg; const qx = best.c[0] + a[0] * Math.max(-Lr, Math.min(Lr, pr)) - x, qy = best.c[1] + a[1] * Math.max(-Lr, Math.min(Lr, pr)) - y, qz = best.c[2] + a[2] * Math.max(-Lr, Math.min(Lr, pr)) - z;
+          const ql = Math.hypot(qx, qy, qz), pull = Math.min(vcap[i], ql * P.spull) / (ql || 1); dx = qx * pull + a[0] * sg * vcap[i] * P.spat; dy = qy * pull + a[1] * sg * vcap[i] * P.spat; dz = qz * pull + a[2] * sg * vcap[i] * P.spat; } }
       // room: bodies keep room by size (long along their heading), and the smaller gives way
       let ex = 0, ey = 0, ez = 0, mvx = 0, mvy = 0, mvz = 0, mw = 0;
       for (let j = 0; j < N; j++) { if (j === i) continue; const ox = x - px[j], oy = y - py[j], oz = z - pz[j], reach = (hl[i] + hl[j]) * P.rho * 1.6; if (ox > reach || ox < -reach || oy > reach || oy < -reach || oz > reach || oz < -reach) continue;
@@ -128,7 +158,7 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
         if (d >= room) continue; const share = rr[j] * rr[j] / (rr[i] * rr[i] + rr[j] * rr[j]), push = P.press * (room - d) * 2 * share; ex += ix * push; ey += iy * push; ez += iz * push; }
       const em = Math.hypot(ex, ey, ez), ecap = vcap[i] * 1.5; if (em > ecap) { ex *= ecap / em; ey *= ecap / em; ez *= ecap / em; }
       dx += ex; dy += ey; dz += ez; if (mw > 0) { dx += P.visc * (mvx / mw - dx); dy += P.visc * (mvy / mw - dy); dz += P.visc * (mvz / mw - dz); }
-      if (P.vac > 0) { vacGrad(x, y, z); const q = Math.hypot(VG[0], VG[1], VG[2]); if (q > 1e-6) { const k = P.vac * vcap[i] * Math.min(1, q / 0.03) / q; dx += VG[0] * k; dy += VG[1] * k; dz += VG[2] * k; } }
+      if (P.vac > 0 && slot[i] < 0) { vacGrad(x, y, z); const q = Math.hypot(VG[0], VG[1], VG[2]); if (q > 1e-6) { const k = P.vac * vcap[i] * Math.min(1, q / 0.03) / q; dx += VG[0] * k; dy += VG[1] * k; dz += VG[2] * k; } }
       ux[i] = dx; uy[i] = dy; uz[i] = dz; }
     for (let i = 0; i < N; i++) { // acceleration, turning and speed limits by size
       let ax = ux[i] - vx[i], ay2 = uy[i] - vy[i], az2 = uz[i] - vz[i]; const am = Math.hypot(ax, ay2, az2); if (am > acap[i]) { ax *= acap[i] / am; ay2 *= acap[i] / am; az2 *= acap[i] / am; }
@@ -138,12 +168,16 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
           let qx = dxn - c * hx[i], qy = dyn - c * hy[i], qz = dzn - c * hz[i], ql = Math.hypot(qx, qy, qz); if (ql < 1e-4) { qx = -hy[i]; qy = hx[i]; qz = 0; ql = Math.hypot(qx, qy); if (ql < 1e-4) { qx = 1; qy = 0; ql = 1; } }
           const co = Math.cos(tcap[i]), si = Math.sin(tcap[i]) / ql; dxn = hx[i] * co + qx * si; dyn = hy[i] * co + qy * si; dzn = hz[i] * co + qz * si; const nl = Math.hypot(dxn, dyn, dzn) || 1; dxn /= nl; dyn /= nl; dzn /= nl; sp *= Math.max(0.3, Math.cos(Math.min(1.4, ang - tcap[i]))); }
         if (sp > vcap[i]) sp = vcap[i]; hx[i] = dxn; hy[i] = dyn; hz[i] = dzn; nx = dxn * sp; ny = dyn * sp; nz = dzn * sp; }
+      if (P.roll > 0) { F.sample(P.rlev >= 0 ? P.rlev : Math.min(SIG.length - 1, lam[i] + P.sl), ph, px[i], py[i], pz[i], S3); let gx = S3[1], gy = S3[2], gz = S3[3]; const gh = gx * hx[i] + gy * hy[i] + gz * hz[i]; gx -= gh * hx[i]; gy -= gh * hy[i]; gz -= gh * hz[i]; const gl = Math.hypot(gx, gy, gz);
+        if (gl > 2e-3) { gx /= gl; gy /= gl; gz /= gl; basisOf(hx[i], hy[i], hz[i], RB, 0); const nr = gx * RB[0] + gy * RB[1] + gz * RB[2], nu = gx * RB[3] + gy * RB[4] + gz * RB[5];
+          const tgt = thinUp[i] ? Math.atan2(-nr, nu) : Math.atan2(nu, nr); let d = tgt - roll[i]; d -= Math.PI * Math.round(d / Math.PI); const cap = P.roll * tcap[i]; roll[i] += d > cap ? cap : d < -cap ? -cap : d; } }
       sv[i] = sp; vx[i] = nx; vy[i] = ny; vz[i] = nz; px[i] += nx; py[i] += ny; pz[i] += nz; }
     t++; }
-  return { N, P, m, u, list, vac: { Rf, cw, ch, cd }, px, py, pz, vx, vy, vz, hx, hy, hz, hl, hw, rr, lam, sc, sv, vcap, tcap, far, nprism, step, time: () => t, setTime: (v) => { t = v; }, phase: () => (t % P.cycle) / P.cycle * F.K }; }
+  return { N, P, m, u, list, vac: { Rf, cw, ch, cd }, px, py, pz, vx, vy, vz, hx, hy, hz, hl, hw, rr, lam, sc, sv, vcap, tcap, far, nprism, roll, slot, step, time: () => t, setTime: (v) => { t = v; }, phase: () => (t % P.cycle) / P.cycle * F.K }; }
 
 // world offsets of a member's skin points in grid units: local z = heading, local y = up, local x = right
-function basisOf(hx, hy, hz, out) { let rx = -hy, ry = hx, rz = 0; let l = Math.hypot(rx, ry, rz); if (l < 1e-4) { rx = 1; ry = 0; rz = 0; l = 1; } rx /= l; ry /= l; rz /= l;      // right = up(0,0,1) x heading
-  const upx = hy * rz - hz * ry, upy = hz * rx - hx * rz, upz = hx * ry - hy * rx; out[0] = rx; out[1] = ry; out[2] = rz; out[3] = upx; out[4] = upy; out[5] = upz; out[6] = hx; out[7] = hy; out[8] = hz; return out; }
+function basisOf(hx, hy, hz, out, roll) { let rx = -hy, ry = hx, rz = 0; let l = Math.hypot(rx, ry, rz); if (l < 1e-4) { rx = 1; ry = 0; rz = 0; l = 1; } rx /= l; ry /= l; rz /= l;      // right = up(0,0,1) x heading
+  const upx = hy * rz - hz * ry, upy = hz * rx - hx * rz, upz = hx * ry - hy * rx; if (roll) { const c = Math.cos(roll), si = Math.sin(roll); out[0] = c * rx + si * upx; out[1] = c * ry + si * upy; out[2] = c * rz + si * upz; out[3] = -si * rx + c * upx; out[4] = -si * ry + c * upy; out[5] = -si * rz + c * upz; out[6] = hx; out[7] = hy; out[8] = hz; return out; }
+  out[0] = rx; out[1] = ry; out[2] = rz; out[3] = upx; out[4] = upy; out[5] = upz; out[6] = hx; out[7] = hy; out[8] = hz; return out; }
 
 if (typeof module !== 'undefined') module.exports = { mulberry, SIG, makeField, makeBodies, compose, makeSchool, basisOf, DEF, COUNTS, unpackOcc };
