@@ -261,13 +261,14 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Keeps URP's opaque copy on for the game cameras a hole's reach is in this frame, and restores each camera's own
+        /// Keeps URP's opaque copy and depth texture on for the game cameras a hole's reach is in this frame, and restores each camera's own
         /// setting the frame it no longer is. Owner-restores-only: it never clears a value it did not set. Base cameras that
         /// draw to the screen only (a preview camera rendering to a texture keeps its own setting and draws no lens).
         /// </summary>
         internal static class ColorSupport
         {
-            static readonly Dictionary<Camera, CameraOverrideOption> s_patched = new();
+            // each patched camera's own settings: the opaque copy's and the depth texture's
+            static readonly Dictionary<Camera, (CameraOverrideOption colour, CameraOverrideOption depth)> s_patched = new();
             static readonly HashSet<Camera> s_needed = new();
             static readonly List<Camera> s_release = new();
             static readonly Plane[] s_planes = new Plane[6];
@@ -316,8 +317,10 @@ namespace CosmicShore.Gameplay
                 if (s_patched.ContainsKey(cam)) return;
                 var data = cam.GetUniversalAdditionalCameraData();
                 if (data == null) return;
-                s_patched[cam] = data.requiresColorOption;
+                s_patched[cam] = (data.requiresColorOption, data.requiresDepthOption);
                 data.requiresColorOption = CameraOverrideOption.On;
+                // the depth texture: what is in front of a hole is never bent, and a bent ray never picks it up
+                data.requiresDepthOption = CameraOverrideOption.On;
             }
 
             internal static void EndFrame()
@@ -339,7 +342,10 @@ namespace CosmicShore.Gameplay
             static void Restore(Camera cam)
             {
                 if (s_patched.TryGetValue(cam, out var original) && cam != null && cam.TryGetComponent<UniversalAdditionalCameraData>(out var data))
-                    data.requiresColorOption = original;
+                {
+                    data.requiresColorOption = original.colour;
+                    data.requiresDepthOption = original.depth;
+                }
                 s_patched.Remove(cam);
             }
 

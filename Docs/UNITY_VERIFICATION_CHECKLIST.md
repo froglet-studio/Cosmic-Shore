@@ -31760,8 +31760,10 @@ Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place hole
 8. **Prisms stretch, then thin away:** a prism near a hole is drawn stretched toward it and shrinks to nothing just
    outside the shadow. No needle or spike may sit on the shadow. `PrismGravityWarp.hlsl` compiled with DXC in a stub
    only; `verify_prism_gravity_warp.py` did not run here (no C++ compiler on this machine): run it.
-9. **The cut line:** look for a straight line across prisms near the hole, where one half of a prism is bent and the
-   other is not (the lens quad's depth plane). Say how visible it is.
+9. **In front is never bent (the depth texture):** a prism or your own vessel in front of the hole is drawn as it
+   is, with no warped copy of it anywhere in the lens, and no straight line across prisms near the hole. Thin dark or
+   unbent patches in the bent picture shaped like a front prism are the stated limit: say how visible they are.
+   Check the Frame Debugger shows the depth texture only while a hole is in view.
 10. **Frame time of the prism stretch:** item 6's measurement again with a crowded cell, `look` 0 vs 2: the prisms'
    vertex stage now runs the stretch while a hole is live.
 

@@ -33,7 +33,7 @@ namespace CosmicShore.Tests
         {
             var config = LoadConfig();
             Assert.AreEqual(HoleLook.LensLite, config.Look, "the shipped BlackHoleConfig must draw horizon holes with the lens lite.");
-            Assert.IsFalse(config.SpaceWarp, "LensLite must not switch on the Studio lens's depth texture, copies or stretch.");
+            Assert.IsFalse(config.SpaceWarp, "LensLite must not switch on the Studio lens's full-screen pass, copies, hull stretch or waves.");
             Assert.AreEqual(2, (int)HoleLook.LensLite, "HoleLook is serialized: its values never move.");
             Vector2 fade = config.LiteNearFade;
             Assert.Greater(fade.y, fade.x, "the near fade must have a width.");
@@ -70,7 +70,7 @@ namespace CosmicShore.Tests
 
         /// <summary>The price: one forward pass, URP's opaque copy only, no depth texture, the bank the C# fills.</summary>
         [Test]
-        public void Lens_IsOneForwardPassOnTheOpaqueCopyWithoutDepth()
+        public void Lens_IsOneForwardPassOnTheOpaqueCopyAndTheDepthTexture()
         {
             string shader = Regex.Replace(File.ReadAllText(ShaderPath), @"//[^\n]*", "");
             Assert.AreEqual(1, Regex.Matches(shader, @"\bPass\s*\{").Count, "the lens must stay ONE pass.");
@@ -79,8 +79,9 @@ namespace CosmicShore.Tests
             StringAssert.Contains("ZWrite Off", shader);
             StringAssert.Contains("#pragma target 3.0", shader, "the lens must run on GLES 3.0.");
             StringAssert.Contains("DeclareOpaqueTexture.hlsl", shader, "the lens bends URP's opaque copy, not a copy of its own.");
-            foreach (var banned in new[] { "GrabPass", "_CameraDepthTexture", "SampleSceneDepth", "DeclareDepthTexture" })
-                StringAssert.DoesNotContain(banned, shader, $"the lens must not read the depth texture ({banned}).");
+            StringAssert.Contains("DeclareDepthTexture.hlsl", shader,
+                "the depth texture is what keeps a prism in front of the hole unbent and unghosted (Yash, 2026-12-19).");
+            StringAssert.DoesNotContain("GrabPass", shader, "the lens must not take a copy of its own.");
             StringAssert.Contains($"#define BH_LITE_MAX_HOLES {BlackHoleLensLite.MaxHoles}", shader,
                 "the shader's bank and BlackHoleLensLite.MaxHoles must agree.");
         }

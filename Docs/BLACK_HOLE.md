@@ -689,9 +689,18 @@ galaxy, the stars, the prisms behind it) and by the prisms it catches.
   prism starts at rest and falls almost straight in (§2: the invented swirl was removed 2026-10-08), so there is no
   ring of orbiting prisms yet. Giving caught prisms that orbit changes how fast a hole eats (the Stoat's Mass feed) and
   is a prism-movement change: it waits for the Amoebius flight test.
-- **Known limit, the cut line.** The lens quad sits at the hole's depth, so a prism crossing that plane is bent on one
-  side of it and not on the other. The lab hides this with the depth of each pixel, which this look does not have
-  (no depth texture, by design). Judge it in the editor before paying for depth.
+- **In front is never bent (Yash, 2026-12-19): the look now reads the depth texture.** This reverses the "no depth
+  texture" trick of §5.5. `ColorSupport` switches the camera's depth texture on with the opaque copy, only while a
+  hole is in that camera's view, and restores both. In the fragment: the bend grows from zero at the hole's depth plane
+  to whole a third of the reach behind it (no cut line where a prism crosses the quad's plane); the shadow, ring and
+  core of a hole are not drawn over what is in front of that hole; and a bent ray that lands on something in front of
+  the hole is drawn back (half the bend, then none), so no warped ghost of a front prism appears.
+- **Its cost.** One depth read per lensed pixel, up to two more where a bent ray lands on the foreground. Static DXIL
+  size 665 instructions and 4 texture reads with every branch counted (432 and 1 before); a typical lensed pixel takes
+  2 reads. Plus URP's depth copy for that camera while a hole is on screen. Not measured in Unity yet (checklist).
+- **Stated limit.** Where a bent ray lands on the foreground the pixel falls back to a smaller bend or none, so a
+  patch of the background shaped like the front prism is bent less than its surroundings. The lab avoids even that by
+  drawing the front prisms as their own layer after the lens, which URP's single opaque copy cannot do.
 
 ## 6. Tools, keys, console and the test scene — retired (2026-10-10)
 
