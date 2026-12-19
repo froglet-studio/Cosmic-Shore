@@ -110,10 +110,14 @@ namespace CosmicShore.Render
         /// <summary>Resolves a GPU-produced texture (a camera's RenderTexture) to its GL handle; 0 = not rendered yet.</summary>
         public Func<EngineTexture, uint> External;
 
+        /// <summary>Render textures the renderer backs for this frame (render-graph targets, the camera's depth copy).</summary>
+        public readonly Dictionary<RenderTexture, uint> Transient = new();
+
         public uint Get(EngineTexture texture)
         {
             if (texture is RenderTexture rt)
             {
+                if (Transient.TryGetValue(rt, out var transient)) return transient;
                 uint external = External != null ? External(texture) : 0;
                 if (external != 0) return external;
                 if (rt.cpuFrame != null) texture = rt.cpuFrame;   // a decoded video frame (VideoPlayer.FrameDecoder)
@@ -287,6 +291,9 @@ namespace CosmicShore.Render
             DisposeMultisample();
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, Fbo);
         }
+
+        /// <summary>The framebuffer the scene is drawn into (the multisampled one when MSAA is on).</summary>
+        public uint DrawFbo => Samples > 1 ? _msFbo : Fbo;
 
         public void Bind()
         {

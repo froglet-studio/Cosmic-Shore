@@ -1231,6 +1231,7 @@ void main(){
             _run.Clear();
 
             // Transparent: back to front, one at a time.
+            CopySceneForTransparents();
             GpuPass?.Invoke(1);
             _gl.Enable(EnableCap.Blend);
             // Transparent: grouped by render state (queue, mesh, submesh, material), each group
@@ -1680,6 +1681,64 @@ void main(){
                 }
                 else _opaque.Add(item);
             }
+        }
+
+        // URP's opaque copy and depth copy (_CameraOpaqueTexture, _CameraDepthTexture), taken after the opaques and
+        // before the transparents, only in a frame where a transparent's shader reads one (Graphics.SceneCopyShaders:
+        // the black hole's lite lens). Full resolution, where URP's opaque copy is half.
+        static readonly int IdOpaqueCopy = Shader.PropertyToID("_CameraOpaqueTexture"), IdDepthCopy = Shader.PropertyToID("_CameraDepthTexture");
+        uint _copyFbo, _copyColor, _copyDepth;
+        int _copyW, _copyH;
+        RenderTexture _copyColorRt, _copyDepthRt;
+
+        unsafe void CopySceneForTransparents()
+        {
+            var users = Graphics.SceneCopyShaders;
+            if (users.Count == 0) return;
+            bool wanted = false;
+            foreach (var it in _transparent)
+                if (it.Material != null && it.Material.shader is { } sh && users.Contains(sh.name)) { wanted = true; break; }
+            if (!wanted) return;
+            _gl.GetInteger(GetPName.DrawFramebufferBinding, out int target);
+            Span<int> vp = stackalloc int[4];
+            _gl.GetInteger(GetPName.Viewport, vp);
+            int w = vp[2], h = vp[3];
+            if (w <= 0 || h <= 0) return;
+            if (_copyFbo == 0 || _copyW != w || _copyH != h)
+            {
+                if (_copyFbo != 0) { _gl.DeleteFramebuffer(_copyFbo); _gl.DeleteTexture(_copyColor); _gl.DeleteTexture(_copyDepth); }
+                _copyW = w; _copyH = h;
+                _copyColor = _gl.GenTexture();
+                _gl.BindTexture(TextureTarget.Texture2D, _copyColor);
+                _gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba16f, (uint)w, (uint)h, 0, PixelFormat.Rgba, PixelType.HalfFloat, null);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)GLEnum.ClampToEdge);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)GLEnum.ClampToEdge);
+                _copyDepth = _gl.GenTexture();
+                _gl.BindTexture(TextureTarget.Texture2D, _copyDepth);
+                _gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Depth24Stencil8, (uint)w, (uint)h, 0, PixelFormat.DepthStencil, PixelType.UnsignedInt248, null);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Nearest);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Nearest);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)GLEnum.ClampToEdge);
+                _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)GLEnum.ClampToEdge);
+                _copyFbo = _gl.GenFramebuffer();
+                _gl.BindFramebuffer(FramebufferTarget.Framebuffer, _copyFbo);
+                _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, _copyColor, 0);
+                _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthStencilAttachment, TextureTarget.Texture2D, _copyDepth, 0);
+                if (_copyColorRt != null) { _textures.Transient.Remove(_copyColorRt); _textures.Transient.Remove(_copyDepthRt); }
+                _copyColorRt = new RenderTexture(w, h, 0) { name = "_CameraOpaqueTexture" };
+                _copyDepthRt = new RenderTexture(w, h, 24) { name = "_CameraDepthTexture" };
+            }
+            _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, (uint)target);
+            _gl.BindFramebuffer(FramebufferTarget.DrawFramebuffer, _copyFbo);
+            _gl.BlitFramebuffer(vp[0], vp[1], vp[0] + w, vp[1] + h, 0, 0, w, h, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Nearest);
+            _gl.BlitFramebuffer(vp[0], vp[1], vp[0] + w, vp[1] + h, 0, 0, w, h, ClearBufferMask.DepthBufferBit, BlitFramebufferFilter.Nearest);
+            _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)target);
+            _textures.Transient[_copyColorRt] = _copyColor;
+            _textures.Transient[_copyDepthRt] = _copyDepth;
+            Shader.SetGlobalTexture(IdOpaqueCopy, _copyColorRt);
+            Shader.SetGlobalTexture(IdDepthCopy, _copyDepthRt);
         }
 
         Camera _drawCamera;
@@ -2418,6 +2477,7 @@ void main(){
             if ((mask & (1 << go.layer)) == 0 || !go.activeInHierarchy || go.isPrefabAsset) return;
             if (r.renderMode == ParticleSystemRenderMode.None) return;
             if (!r.TryGetComponent<ParticleSystem>(out var ps)) return;
+            CollectParticleTrails(r, ps, camPos);
             int n = ps.GetRenderParticles(ref _particleScratch);
             if (n == 0) return;
             _cShown++;
@@ -2487,6 +2547,76 @@ void main(){
                 st.Cull = 0;
                 _ribbonMats[m] = st;
             }
+            _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
+                                        Distance = (r.transform.position - camPos).sqrMagnitude });
+        }
+
+        readonly ConditionalWeakTable<Renderer, Mesh> _particleTrailMeshes = new();
+        ParticleSystem.TrailVertex[] _trailScratch = new ParticleSystem.TrailVertex[64];
+        readonly List<int> _trailStrips = new();
+
+        /// <summary>
+        /// The trails module (per-particle trails and ribbons) as camera-facing strips in the renderer's trail
+        /// material (its second material slot): each vertex is widened across the view, coloured per vertex, with
+        /// u running 0 at the head to 1 at the tail (Stretch; Tile repeats it per world unit).
+        /// </summary>
+        void CollectParticleTrails(ParticleSystemRenderer r, ParticleSystem ps, EVector3 camPos)
+        {
+            var m = r.trailMaterial;
+            if (m == null) return;
+            int n = ps.GetRenderTrails(ref _trailScratch, _trailStrips);
+            if (n == 0) return;
+            var verts = new EVector3[n * 2];
+            var cols = new Color[n * 2];
+            var uvs = new Vector2[n * 2];
+            int segs = 0;
+            foreach (var c in _trailStrips) segs += c - 1;
+            var tris = new int[segs * 6];
+            bool tile = ps.trails.textureMode == ParticleSystemTrailTextureMode.Tile;
+            int start = 0, ti = 0;
+            foreach (int count in _trailStrips)
+            {
+                float along = 0f, total = 0f;
+                for (int k = 1; k < count; k++) total += (_trailScratch[start + k].Position - _trailScratch[start + k - 1].Position).magnitude;
+                for (int k = 0; k < count; k++)
+                {
+                    ref var v = ref _trailScratch[start + k];
+                    var prev = _trailScratch[start + Math.Max(k - 1, 0)].Position;
+                    var next = _trailScratch[start + Math.Min(k + 1, count - 1)].Position;
+                    var dir = next - prev;
+                    var toCam = camPos - v.Position;
+                    var side = EVector3.Cross(dir, toCam);
+                    side = side.sqrMagnitude > 1e-12f ? side.normalized : _camRight;
+                    if (k > 0) along += (v.Position - _trailScratch[start + k - 1].Position).magnitude;
+                    float u = tile ? along : total > 1e-6f ? along / total : 0f;
+                    int o = (start + k) * 2;
+                    var half = side * (v.Width * 0.5f);
+                    verts[o] = v.Position - half; verts[o + 1] = v.Position + half;
+                    cols[o] = cols[o + 1] = ColorSpaceRules.Linear(v.Color);
+                    uvs[o] = new Vector2(u, 0f); uvs[o + 1] = new Vector2(u, 1f);
+                    if (k > 0)
+                    {
+                        int a = o - 2;
+                        tris[ti++] = a; tris[ti++] = a + 1; tris[ti++] = o;
+                        tris[ti++] = a + 1; tris[ti++] = o + 1; tris[ti++] = o;
+                    }
+                }
+                start += count;
+            }
+            var mesh = _particleTrailMeshes.GetValue(r, _ => new Mesh { name = "particle trails" });
+            mesh.Clear();
+            mesh.vertices = verts;
+            mesh.colors = cols;
+            mesh.uv = uvs;
+            mesh.triangles = tris;
+            if (!_ribbonMats.TryGetValue(m, out var st) || st.Revision != m.Revision)
+            {
+                st = Classify(m);
+                if (!st.Transparent) { st.Transparent = true; st.Src = BlendingFactor.SrcAlpha; st.Dst = BlendingFactor.OneMinusSrcAlpha; st.ZWrite = false; }
+                st.Cull = 0;
+                _ribbonMats[m] = st;
+            }
+            _cShown++;
             _transparent.Add(new Item { Renderer = r, Mesh = mesh, Submesh = 0, Material = m, State = st, WorldSpace = true,
                                         Distance = (r.transform.position - camPos).sqrMagnitude });
         }

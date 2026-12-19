@@ -85,7 +85,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             _captureLogOrder.Clear();
             Application.logMessageReceived += OnCaptureLog;
             var notes = new List<string>();
-            string burst = "", diagPath = "", profPath = "", renderers = "", cells = "", prismPath = "", cameras = "", editor = "";
+            string burst = "", diagPath = "", profPath = "", renderers = "", cells = "", prismPath = "", cameras = "", editor = "", memory = "";
             try
             {
                 // Everything up to the first yield runs inside the call that started the capture (the editor's update
@@ -132,9 +132,11 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 notes.Add("prof is Editor-only; a build's capture has no Profiler hierarchy");
 #endif
 
-                SetStat("Capture", "run", "renderers, cells");
+                SetStat("Capture", "run", "renderers, cells, memory");
                 renderers = Safe(() => HandleRenderersCommand(Array.Empty<string>()), notes, "renderers");
                 cells = Safe(() => CellStateReport.Handle(Array.Empty<string>()), notes, "cells");
+                // What the process holds, by kind (MemoryCensus): allocMB says memory grew, this says what grew.
+                memory = Safe(() => JsonUtility.ToJson(MemoryCensus.Take()), notes, "memory");
             }
             finally
             {
@@ -142,7 +144,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 _captureRunning = false;
             }
 
-            string path = WriteBundle(label, seconds, burst, prismPath, cameras, editor, diagPath, profPath, renderers, cells, notes);
+            string path = WriteBundle(label, seconds, burst, prismPath, cameras, editor, diagPath, profPath, renderers, cells, memory, notes);
             LastCapturePath = path;
             _lastSavedPath = path;
             _lastSavedShownAt = Time.unscaledTime;
@@ -219,7 +221,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         /// (JsonUtility cannot nest arbitrary documents), the text answers as strings.
         /// </summary>
         string WriteBundle(string label, int seconds, string burst, string prismPath, string cameras, string editor, string diagPath, string profPath,
-                           string renderers, string cells, List<string> notes)
+                           string renderers, string cells, string memory, List<string> notes)
         {
             var sb = new StringBuilder(64 * 1024);
             sb.Append("{\n");
@@ -255,6 +257,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 sb.Append("\n    {\"count\": ").Append(_captureLog[_captureLogOrder[i]]).Append(", \"message\": ").Append(Quote(_captureLogOrder[i])).Append('}');
             }
             sb.Append("\n  ],\n");
+            sb.Append("  \"memory\": ").Append(string.IsNullOrEmpty(memory) ? "null" : memory).Append(",\n");
             sb.Append("  \"diag\": ").Append(ReadJsonOrNull(diagPath)).Append(",\n");
             sb.Append("  \"prof\": ").Append(ReadJsonOrNull(profPath)).Append('\n');
             sb.Append("}\n");

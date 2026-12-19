@@ -65,6 +65,25 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Every capture records what the editor's memory is made of (`claude/elegant-ride-cv8c8l`, 2026-12-19, Yash) — REF-COMPILED (player, player-dev, editor: 0 errors in changed files), NOT COMPILED IN UNITY, NOT RUN
+
+**What landed.** `MemoryCensus` (new, editor and development builds only), written as the capture bundle's top-level
+`memory` object after the diag and Profiler windows: managed heap, graphics driver, per-type count and MB (Mesh,
+Texture2D, RenderTexture, Texture3D, Cubemap, Material, AudioClip, AnimationClip, ScriptableObject, GameObject) split
+into loaded-from-file and runtime-made, the 10 largest runtime-made groups by name, uptime, Play sessions since
+scripts reloaded. `perf_capture_report.py` prints it as section 5 and calls `allocMB` "Unity alloc MB". Why:
+`Docs/MEMORY_AUDIT.md` §1.1.
+
+**Verify in editor.**
+1. Play the menu until the automatic capture saves: the capture JSON has a `memory` object with non-zero type rows,
+   and `python3 Tools/Build/perf_capture_report.py <capture>` prints section 5.
+2. The capture's frame numbers are unchanged against the previous capture (the census runs after both windows); note
+   how long the "renderers, cells, memory" step took on the HUD.
+3. Play two minigames and return to the menu twice: `playSessionsSinceReload` counts Play entries, and a growing
+   `topRuntime` name across the two menu captures is the leak to fix.
+
+---
+
 ### 🔴 A Frenzy changes the vessels inside it: no trail, steals destroy, friendly fire on (`claude/project-thread-l245ht`, 2026-12-17, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Push a cell into Frenzy (Freestyle or a voyage world): every vessel inside stops laying trail (the Brittle Star's pentagon too; TrailDiagnostics shows FRENZY HOLD) and starts again within a quarter second of the Frenzy lifting.
