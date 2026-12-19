@@ -233,6 +233,7 @@ def run(names, mode, sheet_name=None, dump=None):
     looked at or blind-tested (SKILL.md 3.3) before anything under Assets/ changes."""
     failures = 0
     cands = []
+    drifted = 0
     if dump:
         os.makedirs(dump, exist_ok=True)
     for name in names:
@@ -253,6 +254,7 @@ def run(names, mode, sheet_name=None, dump=None):
             problems = check(spec, sprite)
             for p in problems:
                 print("DRIFT:", p)
+            drifted += any("differs from the finish" in p for p in problems)
             failures += len(problems) + (0 if ok else 1)
             continue
         cands.append(candidate(spec, sprite, rows, m))
@@ -266,6 +268,12 @@ def run(names, mode, sheet_name=None, dump=None):
         for p in check_wired():
             print("DRIFT:", p)
             failures += 1
+        if drifted > 1 and drifted * 2 > len(names):
+            # A hand edit or a new source moves one portrait. Most of the set at once is this machine's Pillow
+            # resampling differently (2026-12-19: Pillow 13.0.0, 16 of 18), so say that before anyone repaints.
+            print(f"NOTE: {drifted} of {len(names)} portraits drift at once. That is usually this machine's Pillow, "
+                  "not the art: run python3 Tools/Build/pilot_art/finish.py --self-test (check 7) and read lessons "
+                  "91 and 92 of .claude/skills/pilot-art/references/LESSONS.md before changing a portrait or a source")
     if cands:
         out = os.path.join(ROOT, SHEETS, (sheet_name or (names[0] if len(names) == 1 else "round")) + ".png")
         sheet_mod.sheet(cands, out, title=f"Pilot portraits: {', '.join(c['person'] for c in cands)}")
