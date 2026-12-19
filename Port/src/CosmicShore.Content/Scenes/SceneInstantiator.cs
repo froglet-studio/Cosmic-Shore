@@ -553,19 +553,28 @@ namespace CosmicShore.Content.Scenes
             var eventArgs = actionType.IsGenericType ? actionType.GetGenericArguments() : Type.EmptyTypes;
             var makeListener = ListenerFactory(actionType, eventArgs);
 
+            // Every authored call goes into the event, in order, as the original keeps its whole list:
+            // one switched off in the inspector (m_CallState 0) stays, silent, so the game can switch it
+            // on, and one the loader cannot bind stays as a silent entry, so SetPersistentListenerState(i)
+            // and GetPersistentTarget(i) address the same call as in Unity.
             foreach (var call in list)
             {
-                if (call.Int("m_CallState", 2) == 0) continue; // Off
+                var state = (UnityEventCallState)call.Int("m_CallState", (int)UnityEventCallState.RuntimeOnly);
                 var targetObj = Resolve(ObjRef.From(call["m_Target"]), typeof(EngineObject), origin) as EngineObject;
                 string methodName = call.Str("m_MethodName");
                 if (TraceCall != null && methodName == TraceCall)
                     Console.Error.WriteLine($"[trace-call] wire {methodName} on {evt.GetType().Name}#{evt.GetHashCode()} target={(targetObj == null ? "NULL fileID " + ObjRef.From(call["m_Target"]).FileId : targetObj.name + "/" + targetObj.GetType().Name)} origin={origin?.Path}");
-                if (targetObj == null || string.IsNullOrEmpty(methodName)) continue;
+                if (targetObj == null || string.IsNullOrEmpty(methodName))
+                {
+                    unityEvent.AddUnboundPersistentCall(targetObj, methodName, state);
+                    continue;
+                }
                 int mode = call.Int("m_Mode", 1);
                 var method = FindCallMethod(targetObj.GetType(), methodName, mode, eventArgs);
                 if (method == null)
                 {
                     _result.Warnings.Add($"persistent call {targetObj.GetType().Name}.{methodName} (mode {mode}) not found");
+                    unityEvent.AddUnboundPersistentCall(targetObj, methodName, state);
                     continue;
                 }
                 object argument = FixedArgument(method, mode, call["m_Arguments"], origin);
@@ -575,8 +584,12 @@ namespace CosmicShore.Content.Scenes
                 // The recipe therefore holds the method and the mode, and no object of this scene.
                 Delegate Bind(EngineObject target, object fixedArg)
                     => makeListener?.Invoke(new BoundCall(target, method, mode, fixedArg));
-                try { unityEvent.AddPersistentListener(targetObj, methodName, argument, Bind); }
-                catch (Exception e) { _result.Warnings.Add($"AddListener {methodName}: {e.Message}"); }
+                try { unityEvent.AddPersistentListener(targetObj, methodName, argument, Bind, state); }
+                catch (Exception e)
+                {
+                    _result.Warnings.Add($"AddListener {methodName}: {e.Message}");
+                    unityEvent.AddUnboundPersistentCall(targetObj, methodName, state);
+                }
             }
         }
 
