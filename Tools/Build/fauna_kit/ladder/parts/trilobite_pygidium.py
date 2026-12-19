@@ -10,7 +10,7 @@ tail, the axial furrows narrowing to the point, a crest along the axis, two pleu
 from _env import K, member
 
 N = 2
-L, W = 110.0, 120.0
+L, W = 110.0, 150.0
 prisms, membranes, limbs = [], [], []
 keel = K.grown("Keel", None, [[0, 0, 2.6], [0, 0, -40.0], [0, 0, -80.0], [0, 0, -L]], girth=(1.4, 0.8), design="core", step=10.0,
                sway={"dir": [0, 1, 0], "amp": 0.4, "waves": 0.3})
@@ -19,11 +19,11 @@ import math  # noqa: E402
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     Y = lambda h, z, a=a: [round(-h * math.sin(a), 6), round(h * math.cos(a), 6), round(z, 6)]
-    rim = K.grown(f"Rim{k}", "Keel", [[0, 0, 1.0], P(60.0, 0.5), P(W, -6.0), P(112.0, -50.0), P(70.0, -92.0), P(0.0, -L)],
+    rim = K.grown(f"Rim{k}", "Keel", [[0, 0, 1.0], P(60.0, 0.5), P(W, -6.0), P(138.0, -50.0), P(84.0, -92.0), P(0.0, -L)],
                   girth=(1.1, 0.8), design="rib", step=8.0, sway={"dir": "radial", "amp": 0.6, "waves": 0.3})
     furrow = K.grown(f"Furrow{k}", "Keel", [[0, 0, -1.0], P(36.0, -4.0), P(30.0, -40.0), P(16.0, -80.0), P(0.0, -L + 6.0)],
                      girth=(0.8, 0.5), design="rib", step=6.0, sway={"dir": "radial", "amp": 0.5, "waves": 0.3, "phase": 0.3})
-    fan = K.grown(f"Fan{k}", f"Furrow{k}", [P(33.0, -20.0), P(70.0, -24.0), P(100.0, -40.0)],
+    fan = K.grown(f"Fan{k}", f"Furrow{k}", [P(33.0, -20.0), P(82.0, -24.0), P(124.0, -42.0)],
                   girth=(0.6, 0.4), design="vein", step=4.0, sway={"dir": "radial", "amp": 0.5, "waves": 0.3, "phase": 0.5})
     crest = K.grown(f"Crest{k}", "Keel", [[0, 0, -2.0], Y(28.0, -6.0), Y(26.0, -40.0), Y(14.0, -80.0), Y(2.0, -L + 4.0)],
                     girth=(1.0, 0.6), design="rib", step=6.0, sway={"dir": "radial", "amp": 0.4, "waves": 0.3, "phase": 0.6})

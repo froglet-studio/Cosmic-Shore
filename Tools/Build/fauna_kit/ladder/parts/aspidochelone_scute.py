@@ -29,10 +29,16 @@ def _stave(off, plates):
     return (off, [(1.0, 2.4), (0.6 * r, 1.2), (0.97 * r, -6.0), (r, -21.0), (0.97 * r, -L)], plates)
 
 
-# eight staves: the vertebral line (0), the costals (45 each side) and the marginal rim (90), on an ellipse
+# eight staves: the vertebral line (0), the costals (45 each side) and the marginal rim (90), on an ellipse (more
+# staves would round the shell from ahead, but each skin panel costs about 200 vertices: 16 staves is 3,334)
 SHAPES = [_stave(0.0, [0.74, 0.93]), _stave(45.0, [0.72, 0.92]), _stave(-45.0, [0.72, 0.92]), _stave(90.0, [0.82, 0.96])]
 wall = staves(N, "Keel", SHAPES, prisms, plate=(1.2, 9.5, 10.0), design="rib", step=4.0, girth=(0.5, 0.3),
               sway={"dir": "radial", "amp": 0.4, "waves": 0.3})
+# the vertebral scutes' copies on the plastron (180 degrees) lie low and small, flush with the skin: full-size they
+# stood out below the shell in a row and read as legs
+for pr in prisms:
+    if pr["name"].startswith("Plate0_1_"):
+        pr["size"] = [0.6, 4.0, 4.0]
 skin(N, SHAPES, membranes, across=2)
 
 PART = member("AspidScute", N, [keel] + wall, prisms, membranes,
