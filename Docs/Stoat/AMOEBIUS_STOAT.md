@@ -252,7 +252,7 @@ off):
    vertices a frame. Each pose copied the base mesh four times, added every shape over every vertex, and rebuilt and
    re-sent the whole vertex buffer, skin weights and indices. Now a pose is written into a kept buffer, a shape adds
    only the vertices it moves, and only positions and normals are re-sent. Collect 2.5 to 1.7 ms, mesh uploads 0.9 to
-   0.45 ms, and most of the 40 GB less allocation.
+   0.45 ms. Allocation over the run fell from about 53 GB to 14 GB with all five changes; this one was not split out.
 2. **Transparent grouping.** About 4,700 transparent items a frame: an item with the same mesh and material as the one
    before joins its group with no lookup. 0.33 to 0.15 ms.
 3. **Transparent sort.** The back-to-front sort moves a key and an index instead of the items. 0.50 to 0.28 ms.
