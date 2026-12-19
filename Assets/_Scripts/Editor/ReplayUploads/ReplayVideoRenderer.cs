@@ -426,7 +426,8 @@ namespace CosmicShore.Editor
                 foreach (var item in queue.WaitingForVideo())
                 {
                     item.VideoNote = note;
-                    item.State = ReplayUploadState.Queued;
+                    // As FinishCurrent: a replay already in the bucket (Render videos put it back in line) stays as it was.
+                    item.State = item.UploadedUtcTicks == 0 ? ReplayUploadState.Queued : ReplayUploadState.Uploaded;
                 }
             queue.MarkDirty();
         }
