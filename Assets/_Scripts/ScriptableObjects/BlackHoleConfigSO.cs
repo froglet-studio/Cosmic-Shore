@@ -149,6 +149,17 @@ namespace CosmicShore.ScriptableObjects
                  "view without blacking the screen out. The bend itself does not fade: it is the space-time warp.")]
         [SerializeField] Vector2 liteNearFade = new(1.2f, 3f);
 
+        [Tooltip("LensLite look: the thin ring's glow at the shadow's edge, x the ring colour. Kept FAINT (0.2 shipped; the " +
+                 "Studio lens's is 0.55): no light source is near the hole, so it is black, but with nothing behind it and " +
+                 "no prism near it a hole with no ring at all cannot be found. 0 = no ring.")]
+        [Range(0f, 2f)]
+        [SerializeField] float liteRingGlow = 0.2f;
+
+        [Tooltip("LensLite look: where a stretched prism thins away to nothing, in distance from the hole / the " +
+                 "shadow's radius. Whole at y and beyond, gone at x and inside, so no needle sits on the shadow. Drawn " +
+                 "only: the prism is still there for the field until the horizon swallows it.")]
+        [SerializeField] Vector2 liteTidalFade = new(1.05f, 1.6f);
+
         [Tooltip("Mobile look: a faint glow just outside a black hole's shadow, × the ring colour (0 = none).")]
         [Range(0f, 0.5f)]
         [SerializeField] float mobileHaloGlow = 0.06f;
@@ -482,6 +493,23 @@ namespace CosmicShore.ScriptableObjects
         public HoleLook Look => look;
         /// <summary>True only in the Studio lens look: the full-screen lens, the prism / hull stretch, the view stretch and the wash.</summary>
         public bool SpaceWarp => look == HoleLook.StudioLens;
+        /// <summary>True when prisms are drawn stretched by a hole's tide: the Studio lens and the LensLite look. The hull
+        /// stretch, the view stretch and the waves stay with <see cref="SpaceWarp"/>.</summary>
+        public bool PrismTides => look != HoleLook.Mobile;
+        /// <summary>The LensLite ring's glow: faint, so a hole in empty space can be found (0 = none).</summary>
+        public float LiteRingGlow => Mathf.Clamp(liteRingGlow, 0f, 2f);
+        /// <summary>Where a stretched prism thins away, in horizons: x gone, y whole (y always above x). Zero outside the
+        /// LensLite look: nothing thins.</summary>
+        public Vector2 TidalFadeHorizons
+        {
+            get
+            {
+                if (look != HoleLook.LensLite) return Vector2.zero;
+                float gone = Mathf.Clamp(liteTidalFade.x, 0f, 20f) * ShadowSize;
+                if (gone <= 0f) return Vector2.zero;
+                return new Vector2(gone, Mathf.Max(gone * 1.02f, liteTidalFade.y * ShadowSize));
+            }
+        }
         /// <summary>The LensLite near fade (camera distance ÷ shadow radius): x gone, y whole; y always above x.</summary>
         public Vector2 LiteNearFade => new(Mathf.Clamp(liteNearFade.x, 0f, 20f), Mathf.Max(Mathf.Clamp(liteNearFade.x, 0f, 20f) + 0.05f, liteNearFade.y));
         public float MobileHaloGlow => Mathf.Clamp(mobileHaloGlow, 0f, 0.5f);

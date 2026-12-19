@@ -105,7 +105,7 @@ vec3 sky(vec3 d){
  return c;
 }`;
 
-// ---------- pass 1: the sky and the prisms, into a copy of the screen ----------
+// ---------- pass 1: the sky and the prisms BEHIND the hole, into a copy of the screen ----------
 const quadGeo=new THREE.PlaneGeometry(2,2);
 const skyMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
  uniforms:{uInv:{value:new THREE.Matrix4()},uCam:{value:new THREE.Vector3()},uGal:{value:GDIR}},
@@ -116,6 +116,7 @@ const skyMesh=new THREE.Mesh(quadGeo,skyMat);skyMesh.frustumCulled=false;skyMesh
 const rt=new THREE.WebGLRenderTarget(4,4,{depthTexture:new THREE.DepthTexture(4,4)});
 
 // ---------- pass 2: the lens. It bends the copy; it paints nothing of its own but the black shadow ----------
+// ---------- pass 3 (in frame): the prisms in FRONT of the hole, drawn on top as they are, never bent ----------
 const lensMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
  uniforms:{tCol:{value:rt.texture},tDepth:{value:rt.depthTexture},uInv:{value:new THREE.Matrix4()},uVP:{value:new THREE.Matrix4()},
   uCam:{value:new THREE.Vector3()},uFwd:{value:new THREE.Vector3()},uHole:{value:hole},uGal:{value:GDIR},
@@ -130,13 +131,14 @@ const lensMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
   float Rang=2.*atan(.5*${REACH.toFixed(1)}*uRS/D);
   float th=acos(clamp(dot(d,h),-1.,1.));
   if(uWarp<=0.||th>=Rang){gl_FragColor=vec4(base,1.);return;}
-  // what stands in front of the hole is drawn over the lens, unbent
+  // The copy holds only what is BEHIND the hole's depth plane (pass 1 clips the rest away; the front prisms are
+  // drawn on top afterwards, never bent). The bend grows smoothly with how far behind the hole a thing is.
   float z=texture2D(tDepth,uv).x,zn=z*2.-1.;
   float viewZ=2.*uNear*uFar/((uFar+uNear)-zn*(uFar-uNear)),holeZ=dot(toH,uFwd);
-  if(z<1.&&holeZ>0.&&viewZ<holeZ-uRS*${KSH.toFixed(1)}){gl_FragColor=vec4(base,1.);return;}
+  float behind=(z>=1.||holeZ<=0.)?1.:smoothstep(0.,1.,(viewZ-holeZ)/(10.*uRS));
   float sh=atan(${KSH.toFixed(1)}*uRS/D);
   float tE=min(1.2,sqrt(2.*uRS/D));
-  float a=tE*tE*uWarp/max(th,sh)*(1.-smoothstep(.55*Rang,Rang,th));
+  float a=tE*tE*uWarp/max(th,sh)*(1.-smoothstep(.55*Rang,Rang,th))*behind;
   vec3 ax=cross(d,h);float al=length(ax);
   vec3 bent=al<1e-5?d:normalize(d*cos(a)+cross(ax/al,d)*sin(a));
   vec4 c=uVP*vec4(uCam+bent,1.);vec3 col;
@@ -254,7 +256,7 @@ document.getElementById('warp').oninput=e=>{st.warp=e.target.value/100;};
 // ---------- frame ----------
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);rt.setSize(Math.max(2,Math.round(w*PR)),Math.max(2,Math.round(h*PR)));cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
-const inv=new THREE.Matrix4(),fwd=new THREE.Vector3();
+const inv=new THREE.Matrix4(),fwd=new THREE.Vector3(),backPlane=new THREE.Plane(),frontPlane=new THREE.Plane();
 let last=performance.now(),fpsS=60;
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;fpsS=fpsS*.95+.05/Math.max(dt,1e-3);
@@ -275,8 +277,16 @@ function frame(now){
  // near the camera the shadow fades (never a black frame); the bend stays
  L.uVis.value=THREE.MathUtils.smoothstep(cd/(KSH*RS),1.2,3);
  L.uWarp.value=st.lens?st.warp:0;
+ // the hole's depth plane splits the prisms: behind it they go into the copy the lens bends, in front they are
+ // drawn afterwards on top. A prism in front can then never be bent, ghosted or leave a mark in the bent picture.
+ const holeZ=v3.copy(hole).sub(cam.position).dot(fwd),split=holeZ>0;
+ backPlane.normal.copy(fwd);backPlane.constant=-fwd.dot(hole);
+ frontPlane.normal.copy(fwd).negate();frontPlane.constant=fwd.dot(hole);
+ R.autoClear=true;R.clippingPlanes=split?[backPlane]:[];
  R.setRenderTarget(rt);R.render(scene,cam);
- R.setRenderTarget(null);R.render(post,cam);
+ R.setRenderTarget(null);R.clippingPlanes=[];R.render(post,cam);
+ if(split){R.autoClear=false;R.clearDepth();R.clippingPlanes=[frontPlane];skyMesh.visible=false;
+  R.render(scene,cam);skyMesh.visible=true;R.clippingPlanes=[];R.autoClear=true;}
  const live=D.filter(d=>d.live).length;
  hud.innerHTML=`Orbiting prisms <b>${live}</b> · swallowed <b>${st.swallowed}</b> · camera <b>${(cd/RS).toFixed(0)}</b> horizons away · ${fpsS.toFixed(0)} fps`;
  requestAnimationFrame(frame);

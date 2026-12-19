@@ -12,8 +12,12 @@
 //      reach never run. Unity culls a quad whose reach sphere is off screen (RenderParams.worldBounds).
 //   2. URP's OPAQUE COPY (_CameraOpaqueTexture, half resolution, bilinear) is the scene it bends: no extra copy pass. It is
 //      switched on per camera only while a hole is in that camera's view (BlackHoleLensLite.ColorSupport).
-//   3. NO DEPTH TEXTURE: the quad sits at the hole's centre depth with ZTest LEqual, so a vessel or prism IN FRONT of the
-//      hole is drawn over the lens by the ordinary depth buffer, unbent, as it should be.
+//   3. IN FRONT IS NEVER BENT (Yash, 2026-12-19). The quad sits at the hole's centre depth with ZTest LEqual, so a
+//      vessel or prism in front of the hole is drawn over the lens by the ordinary depth buffer. The DEPTH TEXTURE
+//      (switched on per camera with the opaque copy) does the rest: the bend grows from zero at the hole's depth to
+//      whole a third of the reach behind it, so a prism crossing the quad's plane shows no cut line; and a bent ray
+//      that lands on something in front of the hole is drawn back (half the bend, then none), so no warped ghost of
+//      a front prism appears. One depth read per lensed pixel, up to two more where a ray lands on the foreground.
 //   4. ANALYTIC: the shadow, the Einstein bend θ_E² / θ and the photon ring are closed forms; no ray march.
 //   5. SPACE-TIME WARP ON PASSING: inside a hole's lens reach the quad becomes full screen. The bend is worked out in
 //      VIEW-RAY space (the ray is turned toward the hole by the bend angle), so it stays right when the hole is beside
@@ -54,6 +58,7 @@ Shader "CosmicShore/BlackHoleLensLite"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             #define BH_LITE_MAX_HOLES 4
 
@@ -149,10 +154,26 @@ Shader "CosmicShore/BlackHoleLensLite"
                 return (clip.xy * float2(1.0, _ProjectionParams.x)) / clip.w * 0.5 + 0.5;
             }
 
+            // The mirrored screen uv a direction lands on, and the eye depth of what the camera drew there.
+            float2 MirroredScreen(float3 dirWS)
+            {
+                float2 uv = DirectionToScreen(dirWS);
+                return 1.0 - abs(1.0 - 2.0 * frac(uv * 0.5));                 // a ray bent off screen shows it mirrored
+            }
+
+            float EyeDepthAt(float2 uv)
+            {
+                return LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
+            }
+
             half4 BlackHoleLensLiteFrag(Varyings input) : SV_Target
             {
                 float3 v = normalize(input.rayWS);
                 float3 bent = v;
+                float3 forward = -UNITY_MATRIX_V[2].xyz;
+                float2 uv0 = MirroredScreen(v);                               // this pixel's own uv, in the sampler's convention
+                float eye = EyeDepthAt(uv0);                                  // how far away what this pixel shows is
+                float frontLimit = 1e9;                                       // the nearest bending hole's depth plane
                 float pxPerRad = _ScreenParams.y * 0.5 * abs(UNITY_MATRIX_P[1][1]);
 
                 float bend = 0.0, shadow = 0.0, core = 0.0, coreGlow = 0.0;
@@ -180,8 +201,17 @@ Shader "CosmicShore/BlackHoleLensLite"
                     float size = black ? _BHLiteLook.x : _BHLiteLook.y;
                     float sh = FastASin(min(0.999, size * rs / D));           // the shadow's (core's) angular radius
                     float vis = smoothstep(_BHLiteLook3.x, _BHLiteLook3.y, D / max(size * rs, 1e-4));
+                    // What is in front of the hole is not bent or shadowed; the bend grows with the depth behind it.
+                    float holeDepth = dot(toHole, forward);
+                    float behind = 1.0;
+                    if (holeDepth > 0.0)
+                    {
+                        behind = smoothstep(0.0, reachWorld / 3.0, eye - holeDepth);
+                        vis *= saturate((eye - holeDepth) / max(rs, 1e-3) + 0.5);
+                        frontLimit = min(frontLimit, holeDepth);
+                    }
                     float e = min(_BHLiteLook3.z, sqrt(2.0 * rs / D));
-                    float alpha = e * e * _BHLiteKind[k].y / max(th, sh) * fade;
+                    float alpha = e * e * _BHLiteKind[k].y / max(th, sh) * fade * behind;
 
                     // turn the ray toward the hole by the bend angle (exact on the sphere: right beside / behind the camera)
                     float3 t = u - bent * dot(u, bent);
@@ -221,8 +251,14 @@ Shader "CosmicShore/BlackHoleLensLite"
                 a = max(a, saturate(dot(glow, float3(0.3, 0.5, 0.2)) * 6.0));
                 clip(a - 0.004);
 
-                float2 uv = DirectionToScreen(bent);
-                uv = 1.0 - abs(1.0 - 2.0 * frac(uv * 0.5));                   // a ray bent off screen shows it mirrored
+                // A bent ray never picks up what is in front of the hole (it would draw a warped ghost of it): where it
+                // lands on the foreground, try half the bend, then leave the pixel unbent.
+                float2 uv = MirroredScreen(bent);
+                if (bend > 0.0 && EyeDepthAt(uv) < frontLimit)
+                {
+                    uv = MirroredScreen(normalize(v + bent));
+                    if (EyeDepthAt(uv) < frontLimit) uv = uv0;
+                }
                 float3 col = SampleSceneColor(uv);
                 col = col * lerp(1.0, _BHLiteLook2.z, core) + coreColour * coreGlow;
                 col += glow;

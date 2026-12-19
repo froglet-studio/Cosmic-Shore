@@ -31753,6 +31753,20 @@ Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place hole
    half-resolution opaque copy per camera while a hole is on screen, plus the lens's own pixels (~200 ALU per lensed
    pixel for one hole). If LensLite is measurably slower, the owner decides (performance never changes the design).
 
+7. **Black, a faint ring (2026-12-19):** the hole paints only a faint thin ring (`liteRingGlow` 0.2), enough to find it
+   in empty space, never a disk or halo. With the game's
+   distant galaxy behind the hole, the galaxy must smear into arcs or a ring round the shadow. If the galaxy does not
+   bend, it is not in the camera's opaque copy (a transparent sky layer): report it.
+8. **Prisms stretch, then thin away:** a prism near a hole is drawn stretched toward it and shrinks to nothing just
+   outside the shadow. No needle or spike may sit on the shadow. `PrismGravityWarp.hlsl` compiled with DXC in a stub
+   only; `verify_prism_gravity_warp.py` did not run here (no C++ compiler on this machine): run it.
+9. **In front is never bent (the depth texture):** a prism or your own vessel in front of the hole is drawn as it
+   is, with no warped copy of it anywhere in the lens, and no straight line across prisms near the hole. Thin dark or
+   unbent patches in the bent picture shaped like a front prism are the stated limit: say how visible they are.
+   Check the Frame Debugger shows the depth texture only while a hole is in view.
+10. **Frame time of the prism stretch:** item 6's measurement again with a crowded cell, `look` 0 vs 2: the prisms'
+   vertex stage now runs the stretch while a hole is live.
+
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
 Spindle Swifts (Swifts), Kite Tail (Dragonflies), Hourglass Swarm (Terns) and Flashburst (QuadFish), 24 of each, flown by

@@ -664,6 +664,44 @@ forward pass on the opaque copy with no depth read and the bank size agreed with
 Einstein bend far away, never a fold at any distance, nothing past the reach), the reach (π at the centre) and the
 near fade.
 
+### 5.5.1 The hole is black, and prisms thin away before the shadow (Yash, 2026-12-19)
+
+Yash's review of the look lab (`Docs/Studios/BlackHoleLookLab.html`, https://claude.ai/artifact/9YcPYBJppMMgdkcT4HYz1K):
+there is no light source near the hole, so it paints nothing of its own. It is seen by what it bends (the distant
+galaxy, the stars, the prisms behind it) and by the prisms it catches.
+
+- **A faint ring only.** LensLite has its own ring glow, `liteRingGlow`, shipped 0.2 (`photonRingGlow`, 0.55, stays
+  the Studio lens's and the Mobile glow's). It was 0 for an hour: Yash then flew the Stoat in Amoebius and could not
+  find a hole that had no prism near it and nothing bright behind it. No disk and no halo.
+- **Prisms stretch in this look.** `BlackHoleConfigSO.PrismTides` (LensLite and the Studio lens) switches on the prism
+  stretch of §5 (`BlackHoleWarp.Flush`, `PrismGravityWarp.hlsl`). The hull stretch, the view stretch and the waves stay
+  with `SpaceWarp` (the Studio lens only). This reverses, for prisms only, the 2026-10-29 "Mobile never stretches" line
+  of §5.4: the Mobile look itself is unchanged.
+- **The thinning-away.** A needle sitting on the shadow reads as a spike. Between `liteTidalFade.y` and
+  `liteTidalFade.x` shadow radii (1.6 and 1.05: 4.16 and 2.73 horizons at `shadowSize` 2.6) the stretched prism is
+  scaled about its own centre down to nothing, so it is gone just outside the shadow. Published per hole in
+  `_PrismGravityWarpWeight.w` (the gone radius, world units; 0 for a smooth well) and `_PrismGravityWarpParams.w` (whole
+  radius / gone radius). Drawn only: the field still carries the prism to the horizon and the Mass feed is unchanged.
+- **Cost.** The prisms' vertex stage runs the stretch while a hole is live (it took the first branch on Mobile): per
+  vertex, a loop of at most four holes, two square roots and two exps. The thinning-away adds one saturate and three
+  multiplies. Not measured in Unity yet (checklist).
+- **Not built yet: the wide orbit.** In the lab a caught prism starts on a wide orbit and sinks slowly. In the game a
+  prism starts at rest and falls almost straight in (§2: the invented swirl was removed 2026-10-08), so there is no
+  ring of orbiting prisms yet. Giving caught prisms that orbit changes how fast a hole eats (the Stoat's Mass feed) and
+  is a prism-movement change: it waits for the Amoebius flight test.
+- **In front is never bent (Yash, 2026-12-19): the look now reads the depth texture.** This reverses the "no depth
+  texture" trick of §5.5. `ColorSupport` switches the camera's depth texture on with the opaque copy, only while a
+  hole is in that camera's view, and restores both. In the fragment: the bend grows from zero at the hole's depth plane
+  to whole a third of the reach behind it (no cut line where a prism crosses the quad's plane); the shadow, ring and
+  core of a hole are not drawn over what is in front of that hole; and a bent ray that lands on something in front of
+  the hole is drawn back (half the bend, then none), so no warped ghost of a front prism appears.
+- **Its cost.** One depth read per lensed pixel, up to two more where a bent ray lands on the foreground. Static DXIL
+  size 665 instructions and 4 texture reads with every branch counted (432 and 1 before); a typical lensed pixel takes
+  2 reads. Plus URP's depth copy for that camera while a hole is on screen. Not measured in Unity yet (checklist).
+- **Stated limit.** Where a bent ray lands on the foreground the pixel falls back to a smaller bend or none, so a
+  patch of the background shaped like the front prism is bent less than its surroundings. The lab avoids even that by
+  drawing the front prisms as their own layer after the lens, which URP's single opaque copy cannot do.
+
 ## 6. Tools, keys, console and the test scene — retired (2026-10-10)
 
 The DiagnosticsHUD console verbs (`blackhole …`, `bh`, `wormhole …`), the **Black Hole tool** panel
