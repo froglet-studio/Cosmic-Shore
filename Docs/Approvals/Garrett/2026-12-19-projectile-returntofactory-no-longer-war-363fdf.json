@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-projectile-returntofactory-no-longer-war-363fdf",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T22:34:11+00:00",
+  "area": "projectiles (Projectile.cs)",
+  "summary": "Projectile.ReturnToFactory no longer warns when the round's factory was destroyed while it flew (the shooter's vessel went at a scene change, leave or host drop); it retires the round quietly. A round never given a factory still warns. New ProjectileHome.cs, 3 edit-mode tests.",
+  "why": "394 'No projectile factory' warnings in the 11 Dec multiplayer test",
+  "branch": "claude/awesome-edison-92t0hw",
+  "commit": "178ed6114",
+  "paths": [
+    "Assets/_Scripts/Controller/Projectiles/Projectile.cs",
+    "Assets/_Scripts/Controller/Projectiles/ProjectileHome.cs"
+  ]
+}
