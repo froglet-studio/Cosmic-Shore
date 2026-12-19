@@ -32257,7 +32257,7 @@ player and editor, the matrix on the no-Unity runner.
 ## 🔴 Shapeshifter merge sheds spare prisms as a skeleton, DRAFT (2026-12-19, `claude/shapeshifter-skeleton-shed`, NOT RUN IN EDITOR)
 
 `ShapeshifterFauna.shedSkeletonOnMerge` (off by default) and `ShapeshifterRecipes.ShedPlan`. Verified outside Unity
-only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B26 (prisms conserved on 175 merges).
+only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B27 (prisms conserved on 175 merges).
 - [ ] Tick `shedSkeletonOnMerge` on `Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab`, play Shifting Sea (Toy Box > Cell Selector) until a swarm merges into a Big or Giant (or a Kaiju). **Pass:** where the swarm met, a few loose prisms stay standing (no sway, no swimming) after the colony forms; nothing pops; no console errors.
 - [ ] Shoot one of those prisms, and watch a grazer near one. **Pass:** each is destroyed or eaten like any other cell prism.
 - [ ] Untick it. **Pass:** merges look exactly as before (the extras implode into the colony).

@@ -269,7 +269,8 @@ namespace CosmicShore.Gameplay
         void FreeMinted(int token, int nth)
         {
             var host = HostCell;
-            if (!host || token < 0 || !IsSimAuthority) return;
+            // a scene unloading takes its crystals with it: nothing is freed into a world that is going
+            if (!host || token < 0 || !IsSimAuthority || !gameObject.scene.isLoaded) return;
             const float GoldenAngle = 2.39996f;
             float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
             float a = nth * GoldenAngle;

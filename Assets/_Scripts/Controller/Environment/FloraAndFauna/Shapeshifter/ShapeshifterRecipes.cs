@@ -100,7 +100,7 @@ namespace CosmicShore.Gameplay
         /// of vanishing: taken from the farthest body first, each body giving at most what it has.
         /// <paramref name="shed"/>[i] gets body i's share. Returns the prisms shed (0 when they bring no more than the
         /// form seats: then the colony grows the rest by eating). Bodies keep prisms + shed conserved exactly:
-        /// sum(prisms) == formPrisms + returned, whenever the return is positive (harness bar B26).
+        /// sum(prisms) == formPrisms + returned, whenever the return is positive (harness bar B27).
         /// </summary>
         public static int ShedPlan(int formPrisms, int count, int[] prisms, int[] shed)
         {

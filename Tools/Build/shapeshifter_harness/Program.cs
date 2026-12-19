@@ -241,14 +241,15 @@ public static class Program
 
         Choose(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
                Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
-        Skeleton(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
-                 Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
         Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
         TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
+        Growth();
+        Skeleton(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
+                 Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
 
         Console.WriteLine(_fail == 0 ? "RESULT: PASS" : $"RESULT: FAIL ({_fail})");
         return _fail == 0 ? 0 : 1;
@@ -944,7 +945,37 @@ public static class Program
             $"with the 6-body floor {bigWithFloor} Big, {smallBig} from fewer bodies; {watch.Elapsed.TotalMilliseconds / Math.Max(1, cases):0.00} ms a choice");
     }
 
-    // B26. The skeleton a merge sheds (DRAFT, ShapeshifterFauna.shedSkeletonOnMerge; transitions study rec 2). Every crowd
+    // B26. A merged colony grows into its size by eating (ShapeshifterGrowth, as ShapeshifterColony.Growth.cs ships it;
+    // Garrett, 2026-12-19): full mass is size 1, half mass the cube root of a half, a colony eating from a quarter of
+    // its mass to all of it reaches size 1 without the shown size ever moving more than rate*dt in a frame, and a colony
+    // not yet weighed counts as paid.
+    static void Growth()
+    {
+        const float full = 100f, growSeconds = 4f, dt = 1f / 30f;
+        float atFull = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full, 0f, full));
+        float atHalf = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(full * 0.5f, 0f, full));
+        float unweighed = ShapeshifterGrowth.PaidShare(10f, 0f, 0f);
+        float brought = full * 0.25f, eaten = 0f;
+        float growFrom = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+        float shown = growFrom, maxStep = ShapeshifterGrowth.Rate(growFrom, growSeconds) * dt, worst = 0f;
+        int frames = 0;
+        for (; frames < 100000 && shown != 1f; frames++)
+        {
+            if (eaten < full - brought) eaten = Math.Min(full - brought, eaten + 0.05f);
+            float to = ShapeshifterGrowth.SizeFor(ShapeshifterGrowth.PaidShare(brought, eaten, full));
+            if (to >= 0.9999f) to = 1f;
+            float next = ShapeshifterGrowth.Step(shown, to, growFrom, growSeconds, dt);
+            worst = Math.Max(worst, Math.Abs(next - shown));
+            shown = next;
+        }
+        bool ok = Math.Abs(atFull - 1f) < 1e-6f && Math.Abs(atHalf - 0.7937f) < 1e-4f && unweighed == 1f &&
+                  shown == 1f && worst <= maxStep * (1f + 1e-5f);
+        Bar("B26 a merged colony grows into its size by eating", ok,
+            $"full {atFull:0.0000}, half {atHalf:0.0000}, unweighed paid {unweighed}; from 0.25 mass ({growFrom:0.0000}) to size {shown} in {frames} frames, " +
+            $"largest step {worst:0.000000} <= {maxStep:0.000000}");
+    }
+
+    // B27. The skeleton a merge sheds (DRAFT, ShapeshifterFauna.shedSkeletonOnMerge; transitions study rec 2). Every crowd
     // of choose_reference.json is chosen as the game chooses (B25), then the bodies taken are held to the form: no prism
     // may be made or lost. Today the prisms over the form implode into nothing; with the skeleton rule each one is shed
     // into the cell (brought == seated + shed), and a form short of prisms sheds nothing and grows the rest by eating.
@@ -987,7 +1018,7 @@ public static class Program
             brought += pin; seated += Math.Min(pin, form); shedTotal += s;
             lostWithRule += pin - Math.Min(pin, form) - s;
         }
-        Bar("B26 a merge's spare prisms are shed as a skeleton, none lost", merges > 0 && bad == 0 && lostWithRule == 0 && brought == seated + shedTotal,
+        Bar("B27 a merge's spare prisms are shed as a skeleton, none lost", merges > 0 && bad == 0 && lostWithRule == 0 && brought == seated + shedTotal,
             $"{merges} merges ({over} bring more than the form, {exact} exact, {under} fewer); brought {brought} = seated {seated} + shed {shedTotal}; " +
             $"today {vanishToday} vanish, with the rule 0 ({lostWithRule}); {owed} owed are grown by eating{first}");
     }
