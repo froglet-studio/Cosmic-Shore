@@ -115,17 +115,17 @@ MonoBehaviour:
     element: 2
     UseFloor: 1
     Floor: 0.5
-  prismsPerFeedLevel: 10
+  prismsPerFeedLevel: 0
   feedElement: 2
   feedOwnDomain: 0
   stoneEnabled: 1
   stoneMinSwallowed: 3
   stoneBaseScale: {x: 20, y: 0.75, z: 5.5}
-  stoneScaleAtZero: 1.5
-  stoneScalePerPetal: 0.305
-  stoneScaleMin: 1
-  stoneScaleMax: 5.6
-  superStoneScale: 0.4
+  stoneScaleAtZero: 1
+  stoneScalePerPetal: 0.1
+  stoneScaleMin: 0.5
+  stoneScaleMax: 2.5
+  superStoneScale: 0.45
   stoneLifetime: 0
   massUpgradeSuperStone: 1
   timeUpgradeChains: 1
