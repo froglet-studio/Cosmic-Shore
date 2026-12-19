@@ -169,6 +169,7 @@ void main(){
             DrawCalls = 0;
             GraphicsDrawn = 0;
             Tmp?.BeginFrame();
+            _textTicks = _graphicTicks = 0; _nodes = 0;
 
             LiveComponents<Canvas>.CollectActive(_canvases);
             var canvases = _canvases;
@@ -210,7 +211,15 @@ void main(){
             }
 
             _gl.Disable(EnableCap.StencilTest);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiText, _textTicks);
+            RenderCpuSplit.AddSub(RenderCpuSplit.UiGraphics, _graphicTicks);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiNodes, _nodes);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiGraphicsDrawn, GraphicsDrawn);
+            RenderCpuSplit.AddCount(RenderCpuSplit.UiDraws, DrawCalls);
         }
+
+        long _textTicks, _graphicTicks;
+        int _nodes;
 
         // Stable key for "hierarchy order" between canvases in different roots.
         static long HierarchyOrder(Transform t)
@@ -247,6 +256,7 @@ void main(){
         {
             var go = node.gameObject;
             if (!go.activeInHierarchy) return;
+            _nodes++;
             if (!isLayerRoot)
             {
                 var c = go.GetComponent<Canvas>();
@@ -339,6 +349,14 @@ void main(){
         // ── Graphics ─────────────────────────────────────────────────────────
 
         void DrawGraphic(Graphic g, float alpha, Vector4 clip, bool forceVisible)
+        {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            long text0 = _textTicks;
+            DrawGraphicTimed(g, alpha, clip, forceVisible);
+            _graphicTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0 - (_textTicks - text0);
+        }
+
+        void DrawGraphicTimed(Graphic g, float alpha, Vector4 clip, bool forceVisible)
         {
             var color = g.color;
             // The CanvasRenderer colour (Selectable tints, CrossFadeColor/CrossFadeAlpha) is a
@@ -500,6 +518,13 @@ void main(){
         }
 
         void DrawText(Component text, float alpha, Vector4 clip)
+        {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            DrawTextTimed(text, alpha, clip);
+            _textTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
+        }
+
+        void DrawTextTimed(Component text, float alpha, Vector4 clip)
         {
             if (Tmp != null && (text is TMP_Text || text is Text))
             {

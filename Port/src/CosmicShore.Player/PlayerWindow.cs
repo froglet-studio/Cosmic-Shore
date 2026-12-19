@@ -372,7 +372,9 @@ namespace CosmicShore.Player
                 _gpu?.Begin(3);
                 _sceneRenderer.GpuPass = _gpu == null ? null : _gpuSceneSplit ??= p => _gpu.Begin(7 + p);
                 _sceneRenderer.SplitCpu = true;
+                _sceneRenderer.DrawTarget = (_scene3d.DrawFbo, sw, sh);
                 _sceneRenderer.Render(cam, sw, sh);
+                _sceneRenderer.DrawTarget = null;
                 _sceneRenderer.SplitCpu = false;
                 _sceneRenderer.GpuPass = null;
                 RenderCpuSplit.Begin(RenderCpuSplit.WorldText);

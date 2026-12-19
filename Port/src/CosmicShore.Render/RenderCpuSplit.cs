@@ -24,21 +24,23 @@ namespace CosmicShore.Render
 
         /// <summary>Parts measured inside a section (they are already in that section's time).</summary>
         public const int InstanceWrites = 0, Ribbons = 1, Particles = 2, Lines = 3, EntityHandOver = 4, EntityCull = 5,
-            MeshUploads = 6, GraphBinds = 7, RendererWalk = 8, TransparentGroup = 9, TransparentSort = 10, SubCount = 11;
+            MeshUploads = 6, GraphBinds = 7, RendererWalk = 8, TransparentGroup = 9, TransparentSort = 10, Morphs = 11, DirtySlots = 12, UiText = 13, UiGraphics = 14, SubCount = 15;
 
         static readonly string[] s_subNames =
         {
             "instanceWrites", "collect.ribbons", "collect.particles", "collect.lines", "collect.entityHandOver",
             "collect.entityCull", "meshUploads", "graphBinds", "collect.rendererWalk", "transparent.group", "transparent.sort",
+            "collect.morphs", "collect.dirtySlots", "ui.text", "ui.graphics",
         };
 
         /// <summary>Per-frame counts.</summary>
         public const int OpaqueItems = 0, TransparentItems = 1, MeshesRebuilt = 2, VerticesRebuilt = 3, LiveRenderers = 4,
-            RenderersTested = 5, Entities = 6, CountCount = 7;
+            RenderersTested = 5, Entities = 6, DirtyRenderers = 7, UiNodes = 8, UiGraphicsDrawn = 9, UiDraws = 10, CountCount = 11;
 
         static readonly string[] s_countNames =
         {
             "n.opaqueItems", "n.transparentItems", "n.meshesRebuilt", "n.verticesRebuilt", "n.liveRenderers", "n.renderersTested", "n.entities",
+            "n.dirtyRenderers", "n.uiNodes", "n.uiGraphics", "n.uiDraws",
         };
 
         public static bool Enabled;

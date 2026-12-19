@@ -1140,6 +1140,7 @@ void main(){
         readonly Dictionary<(object, int, object, int, int), TGroup> _tGroups = new();
         readonly List<TGroup> _tGroupPool = new(), _tOrder = new();
         readonly float[] _boneData = new float[MaxBones * 16];
+        float[] _sortKeys = new float[1024];
 
         /// <summary>
         /// Draw one camera. The whole draw is a read-only transform pass (nothing here writes a
@@ -1253,9 +1254,20 @@ void main(){
             _tGroups.Clear();
             _tOrder.Clear();
             int solo = 0;
+            // Items of one mesh and material arrive in runs (the entities of one prism kind, the spindles of one
+            // phase): an item with the same mesh, submesh, material and queue as the one before it joins that
+            // item's group without a dictionary lookup.
+            Mesh lastMesh = null; Material lastMat = null; int lastSub = -1, lastQueue = 0; TGroup lastGroup = null;
             foreach (var it in _transparent)
             {
                 bool single = it.State.Family == 7 || it.Skinned;
+                if (!single && lastGroup != null && ReferenceEquals(it.Mesh, lastMesh) && ReferenceEquals(it.Material, lastMat)
+                    && it.Submesh == lastSub && it.State.Queue == lastQueue)
+                {
+                    lastGroup.Items.Add(it);
+                    if (it.Distance > lastGroup.Far) lastGroup.Far = it.Distance;
+                    continue;
+                }
                 var key = single ? ((object)it.Mesh, it.Submesh, (object)it.Material, it.State.Queue, ++solo)
                                  : ((object)it.Mesh, it.Submesh, (object)it.Material, it.State.Queue, 0);
                 if (!_tGroups.TryGetValue(key, out var group))
@@ -1268,6 +1280,8 @@ void main(){
                 }
                 group.Items.Add(it);
                 if (it.Distance > group.Far) group.Far = it.Distance;
+                if (single) lastGroup = null;
+                else { lastGroup = group; lastMesh = it.Mesh; lastMat = it.Material; lastSub = it.Submesh; lastQueue = it.State.Queue; }
             }
             _tOrder.Sort((a, b) => a.Queue != b.Queue ? a.Queue.CompareTo(b.Queue) : b.Far.CompareTo(a.Far));
             _tGroupTicks = System.Diagnostics.Stopwatch.GetTimestamp() - tgs;
@@ -1276,7 +1290,13 @@ void main(){
                 if (g.Items.Count > 1)
                 {
                     long ts = System.Diagnostics.Stopwatch.GetTimestamp();
-                    g.Items.Sort((a, b) => b.Distance.CompareTo(a.Distance));
+                    // Back to front: sorted on a plain array of keys (the negated distances) that carries the items
+                    // with it, instead of a comparison callback per pair.
+                    var span = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(g.Items);
+                    if (_sortKeys.Length < span.Length) _sortKeys = new float[Math.Max(span.Length, _sortKeys.Length * 2)];
+                    var keys = _sortKeys.AsSpan(0, span.Length);
+                    for (int i = 0; i < span.Length; i++) keys[i] = -span[i].Distance;
+                    keys.Sort(span);
                     _tSortTicks += System.Diagnostics.Stopwatch.GetTimestamp() - ts;
                 }
                 DrawBatch(g.Items);
@@ -1308,6 +1328,9 @@ void main(){
                 RenderCpuSplit.AddCount(RenderCpuSplit.LiveRenderers, _cLive);
                 RenderCpuSplit.AddCount(RenderCpuSplit.RenderersTested, _cShown);
                 RenderCpuSplit.AddCount(RenderCpuSplit.Entities, _entities.Count);
+                RenderCpuSplit.AddSub(RenderCpuSplit.Morphs, _morphTicks);
+                RenderCpuSplit.AddSub(RenderCpuSplit.DirtySlots, _dirtyTicks);
+                RenderCpuSplit.AddCount(RenderCpuSplit.DirtyRenderers, _dirtyCount);
                 RenderCpuSplit.AddDraws(DrawCalls, Instances);
             }
             if (s_timing)
@@ -1347,10 +1370,17 @@ void main(){
         /// <summary>Diagnostics: told when the opaque (0) and transparent (1) draws start, so a GPU timer can split them.</summary>
         public Action<int> GpuPass;
 
+        /// <summary>
+        /// The framebuffer this draw goes into and its size, when the caller bound it with a full-size viewport
+        /// (null: the renderer asks GL when it needs to know).
+        /// </summary>
+        public (uint Fbo, int Width, int Height)? DrawTarget;
+
         /// <summary>Diagnostics: this draw is the screen camera's, so its sections go to <see cref="RenderCpuSplit"/>.</summary>
         public bool SplitCpu;
         long _writeTicks, _instTicks, _extTicks, _ribbonTicks, _particleTicks, _lineTicks, _uploadTicks, _graphBindTicks, _tGroupTicks, _tSortTicks;
-        int _rebuiltMeshes, _rebuiltVerts;
+        int _rebuiltMeshes, _rebuiltVerts, _dirtyCount;
+        long _morphTicks, _dirtyTicks;
         readonly Dictionary<string, (int N, long Verts)> _rebuiltNames = new();
 
         void Collect(int mask, EVector3 camPos)
@@ -1361,7 +1391,7 @@ void main(){
             // purge only lets go of materials nothing draws with any more.
             if (_frame % 600 == 0) { _mats.Clear(); _ribbonMats.Clear(); _spheres.Clear(); }
             _cShown = 0;
-            _ribbonTicks = _particleTicks = _lineTicks = 0;
+            _ribbonTicks = _particleTicks = _lineTicks = _morphTicks = 0;
             long tm0 = System.Diagnostics.Stopwatch.GetTimestamp();
             if (s_slowCollect) CollectAllRenderers(mask, camPos);
             else CollectSlotted(mask, camPos);
@@ -1413,7 +1443,12 @@ void main(){
             _cShown++;
             Mesh mesh = r is SkinnedMeshRenderer s ? s.sharedMesh : r.GetComponent<MeshFilter>()?.sharedMesh;
             if (mesh == null || mesh.vertexCount == 0) return;
-            if (r is SkinnedMeshRenderer morphing && mesh.blendShapeCount > 0) mesh = Morphed(morphing, mesh);
+            if (r is SkinnedMeshRenderer morphing && mesh.blendShapeCount > 0)
+            {
+                long tmo = System.Diagnostics.Stopwatch.GetTimestamp();
+                mesh = Morphed(morphing, mesh);
+                _morphTicks += System.Diagnostics.Stopwatch.GetTimestamp() - tmo;
+            }
             bool visible = knownVisible || r is SkinnedMeshRenderer || InFrustum(mesh, r.transform.localToWorldMatrix);
             var mats = r.sharedMaterials;
             int subs = mesh.RenderSubmeshCount;
@@ -1467,8 +1502,11 @@ void main(){
         void CollectSlotted(int mask, EVector3 camPos)
         {
             if (!Renderer.TrackChanges || _frame % 600 == 0) RebuildSlots();
+            long td = System.Diagnostics.Stopwatch.GetTimestamp();
             Renderer.DrainDirty(_dirtyRenderers);
             foreach (var r in _dirtyRenderers) UpdateSlot(r);
+            _dirtyTicks = System.Diagnostics.Stopwatch.GetTimestamp() - td;
+            _dirtyCount = _dirtyRenderers.Count;
             _cLive = _slotCount - _freeSlots.Count;
 
             for (int i = 0; i < _slotCount; i++)
@@ -1748,9 +1786,16 @@ void main(){
             foreach (var it in _transparent)
                 if (it.Material != null && it.Material.shader is { } sh && users.Contains(sh.name)) { wanted = true; break; }
             if (!wanted) return;
-            _gl.GetInteger(GetPName.DrawFramebufferBinding, out int target);
+            // Asking GL for its bound target and viewport makes the driver wait for every queued command; a caller
+            // that draws into a target it bound itself says so (DrawTarget) and the question is not asked.
+            int target;
             Span<int> vp = stackalloc int[4];
-            _gl.GetInteger(GetPName.Viewport, vp);
+            if (DrawTarget is { } known) { target = (int)known.Fbo; vp[0] = 0; vp[1] = 0; vp[2] = known.Width; vp[3] = known.Height; }
+            else
+            {
+                _gl.GetInteger(GetPName.DrawFramebufferBinding, out target);
+                _gl.GetInteger(GetPName.Viewport, vp);
+            }
             int w = vp[2], h = vp[3];
             if (w <= 0 || h <= 0) return;
             if (_copyFbo == 0 || _copyW != w || _copyH != h)
