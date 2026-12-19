@@ -198,6 +198,7 @@ namespace CosmicShore.Gameplay
             eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
             if (eco.WantsMerge)
             {
+                Snapshot(); // s_count must match s_school: a death since the last snapshot shrinks it (else s_school[j] throws)
                 int forming = 0;
                 for (int j = 0; j < s_count; j++)
                     if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;

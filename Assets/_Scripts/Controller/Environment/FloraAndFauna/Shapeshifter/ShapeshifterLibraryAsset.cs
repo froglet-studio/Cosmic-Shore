@@ -224,10 +224,13 @@ namespace CosmicShore.Gameplay
             Murmurations.TryGet(colonyKey, out var entry);
             if (!_fields.TryGetValue(colonyKey, out var task))
             {
-                while (_fieldOrder.Count >= FieldsKept)
+                // never drop a build a swarm still waits on: dropping it restarts it next frame, and three colonies
+                // converging at once would evict each other forever (endless worker builds, no mimic)
+                for (int i = 0; _fieldOrder.Count >= FieldsKept && i < _fieldOrder.Count;)
                 {
-                    _fields.Remove(_fieldOrder[0]);
-                    _fieldOrder.RemoveAt(0);
+                    if (!_fields[_fieldOrder[i]].IsCompleted) { i++; continue; }
+                    _fields.Remove(_fieldOrder[i]);
+                    _fieldOrder.RemoveAt(i);
                 }
                 var recipe = entry.NewSettings();
                 task = System.Threading.Tasks.Task.Run(() =>
@@ -303,7 +306,8 @@ namespace CosmicShore.Gameplay
         {
             for (int i = 0, k = 0; i < _v3.Length; i++, k += 3)
                 _v3[i] = new Vector3(positions[k], positions[k + 1], positions[k + 2]);
-            mesh.SetVertices(_v3);
+            // keep Upload's padded box (three scales wide, holds the sway): recalculated tight bounds cull the bend at screen edges
+            mesh.SetVertices(_v3, 0, _v3.Length, UnityEngine.Rendering.MeshUpdateFlags.DontRecalculateBounds);
         }
 
         /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
