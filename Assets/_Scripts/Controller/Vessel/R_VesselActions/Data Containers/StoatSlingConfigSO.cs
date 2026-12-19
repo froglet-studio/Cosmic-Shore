@@ -241,14 +241,15 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] Vector3 stoneBaseScale = new(20f, 0.75f, 5.5f);
         [Tooltip("The stone's size at Mass 0, x the stone's base size. The scale is uniform on all three axes, so the " +
                  "stone's VOLUME (what the volume books score) goes with its cube: x2 here is x8 the mass.")]
-        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 0.6f;
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1f;
         [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
-        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.04f;
+        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.1f;
         [Tooltip("The smallest stone, x the trail prism.")]
         [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 0.5f;
-        [Tooltip("The largest stone, x the stone's base size. 1.2 (Yash and Caleb, 2026-12-19: \"far too big, about 100x " +
-                 "smaller\"): 1/102 of the volume the 5.6 before it gave.")]
-        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 1.2f;
+        [Tooltip("The largest stone, x the stone's base size. 2.5 (Yash, 2026-12-19, after the Brood Rush judge: 1.2, 1/102 of " +
+                 "the volume, left the Stoat the weakest builder; 2.5 is 1/11 of the volume the 5.6 before it gave and " +
+                 "puts a Mass 10 Stoat near the field's level).")]
+        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 2.5f;
         [Tooltip("A SUPER-shielded stone's size, x the size the rule above gives (Yash, 2026-12-12: \"those super shielded " +
                  "prisms are so big, they need to be reduced by 60%\"). The Mass 5 Neutron Star's stone and the omni crystal's " +
                  "super prism; a plain shielded stone is not scaled. Applied after the clamp, so it may go under stoneScaleMin. 1 = the same size.")]

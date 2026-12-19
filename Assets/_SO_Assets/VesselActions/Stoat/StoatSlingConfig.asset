@@ -121,10 +121,10 @@ MonoBehaviour:
   stoneEnabled: 1
   stoneMinSwallowed: 3
   stoneBaseScale: {x: 20, y: 0.75, z: 5.5}
-  stoneScaleAtZero: 0.6
-  stoneScalePerPetal: 0.04
+  stoneScaleAtZero: 1
+  stoneScalePerPetal: 0.1
   stoneScaleMin: 0.5
-  stoneScaleMax: 1.2
+  stoneScaleMax: 2.5
   superStoneScale: 0.45
   stoneLifetime: 0
   massUpgradeSuperStone: 1

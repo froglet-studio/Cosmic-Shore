@@ -4,8 +4,8 @@
   "by": "Yash",
   "date": "2026-12-19T08:20:07+00:00",
   "area": "Brood Rush (the Mass-Space arena game)",
-  "summary": "The Stoat's Mass is rebalanced after your and Yash's playtests: its stones hold about 1/100 of their volume (stoneScaleMax 5.6 to 1.2) and a hole's swallowed prisms no longer level Mass (prismsPerFeedLevel 0). In the headless Brood Rush judge a Mass 10 Stoat went from index 3.88 (first of 8) to 0.19.",
-  "why": "Vessel numbers, so they apply in every game; nothing in Brood Rush itself changed. Docs/Stoat/MASS_PLAN.md, last section, has the tables and a measured middle point if it now plays too weak.",
+  "summary": "The Stoat's Mass is rebalanced after your and Yash's playtests: its stones hold about 1/11 of their volume (stoneScaleMax 5.6 to 2.5; Yash chose this middle point after 1/100 measured the Stoat the weakest builder) and a hole's swallowed prisms no longer level Mass (prismsPerFeedLevel 0). In the headless Brood Rush judge a Mass 10 Stoat went from index 3.88 (first of 8) to 1.1 to 1.4 (third of 8).",
+  "why": "Vessel numbers, so they apply in every game; nothing in Brood Rush itself changed. Docs/Stoat/MASS_PLAN.md, last section, has the tables.",
   "branch": "claude/stoat-mass-rebalance",
   "commit": "da78f933b",
   "paths": [

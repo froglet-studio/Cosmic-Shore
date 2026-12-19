@@ -28,12 +28,14 @@
 //
 // Per-hole numbers are WORLD terms (camera-independent), set once a frame as globals by BlackHoleLensLite.cs; every
 // camera (game, Scene view) works its own angles out here. Each quad loops over every hole in the bank, so two
-// overlapping lenses (the Stoat's twin holes) compute the same pixel the same way whichever quad draws it.
+// overlapping lenses (the Stoat's twin holes) compute the same pixel the same way whichever quad draws it, and only one
+// quad draws it: the nearest one whose hole reaches that pixel (the others discard it), so the blend lays it down once.
 Shader "CosmicShore/BlackHoleLensLite"
 {
     Properties
     {
         _BHLiteIndex ("Hole index in the bank (set per draw)", Float) = 0
+        _BHLiteSolo ("This quad is the only one drawn for its camera (set per draw)", Float) = 0
     }
 
     SubShader
@@ -64,6 +66,7 @@ Shader "CosmicShore/BlackHoleLensLite"
 
             CBUFFER_START(UnityPerMaterial)
                 float _BHLiteIndex;
+                float _BHLiteSolo;
             CBUFFER_END
 
             // The bank (globals, BlackHoleLensLite.Publish): the nearest BH_LITE_MAX_HOLES horizon holes.
@@ -179,6 +182,11 @@ Shader "CosmicShore/BlackHoleLensLite"
                 float bend = 0.0, shadow = 0.0, core = 0.0, coreGlow = 0.0;
                 float3 glow = 0.0, shadowColour = 0.0, coreColour = _BHLiteCoreColour.rgb;
                 int count = (int)_BHLiteLook3.w;
+                // Where two holes' quads overlap, every quad would work out the same pixel and the blend would lay it down
+                // twice (too strong wherever the lens is partly see-through). One quad owns each pixel: the nearest quad
+                // whose hole reaches it, which passes the depth test wherever a farther one does.
+                int owner = -1;
+                float ownerDepth = 1e9;
 
                 for (int k = 0; k < BH_LITE_MAX_HOLES; k++)
                 {
@@ -203,6 +211,9 @@ Shader "CosmicShore/BlackHoleLensLite"
                     float vis = smoothstep(_BHLiteLook3.x, _BHLiteLook3.y, D / max(size * rs, 1e-4));
                     // What is in front of the hole is not bent or shadowed; the bend grows with the depth behind it.
                     float holeDepth = dot(toHole, forward);
+                    // the depth the vertex stage draws this hole's quad at: its centre, or the near plane (full screen)
+                    float quadDepth = (D >= reachWorld && holeDepth > 2.0 * _ProjectionParams.y) ? holeDepth : 0.0;
+                    if (quadDepth < ownerDepth) { ownerDepth = quadDepth; owner = k; }
                     float behind = 1.0;
                     if (holeDepth > 0.0)
                     {
@@ -250,6 +261,7 @@ Shader "CosmicShore/BlackHoleLensLite"
                 a = max(a, max(shadow, core));
                 a = max(a, saturate(dot(glow, float3(0.3, 0.5, 0.2)) * 6.0));
                 clip(a - 0.004);
+                if (_BHLiteSolo < 0.5 && owner != (int)_BHLiteIndex) discard;
 
                 // A bent ray never picks up what is in front of the hole (it would draw a warped ghost of it): where it
                 // lands on the foreground, try half the bend, then leave the pixel unbent.

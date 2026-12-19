@@ -46,6 +46,7 @@ namespace CosmicShore.Gameplay
         static readonly int RingColourId = Shader.PropertyToID("_BHLiteRingColour");
         static readonly int CoreColourId = Shader.PropertyToID("_BHLiteCoreColour");
         static readonly int IndexId = Shader.PropertyToID("_BHLiteIndex");
+        static readonly int SoloId = Shader.PropertyToID("_BHLiteSolo");
 
         static readonly ProfilerMarker s_publishMarker = new("BlackHole.LensLite");
 
@@ -232,6 +233,9 @@ namespace CosmicShore.Gameplay
                     if (only >= 0 ? i != only : !ColorSupport.Sees(i)) continue;
                     var block = s_blocks[i] ??= new MaterialPropertyBlock();
                     block.SetFloat(IndexId, i);
+                    // outside every reach each visible hole has a quad, and each pixel is drawn by one of them only (the
+                    // shader's owner rule); inside a reach this quad is the only one, so it draws every pixel
+                    block.SetFloat(SoloId, only >= 0 ? 1f : 0f);
                     var rp = new RenderParams(material)
                     {
                         camera = cam,
