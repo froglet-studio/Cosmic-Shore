@@ -112,6 +112,11 @@ namespace CosmicShore.Gameplay
                  "fewer cannot draw the animal they mimic, so a smaller crowd waits until more have gathered. 0 = no floor.")]
         [SerializeField, Min(0)] int leastBigSwarm = 6;
 
+        [Tooltip("DRAFT, off by default (transitions study rec 2, not yet approved): when a swarm merges into a colony and " +
+                 "brings more prisms than the colony's form seats, the extras stay in the cell as a skeleton (ordinary cell " +
+                 "mass: grazed, shot, recycled; Docs/ECOSYSTEM.md 26.2) instead of imploding into nothing.")]
+        [SerializeField] bool shedSkeletonOnMerge;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -1198,6 +1203,9 @@ namespace CosmicShore.Gameplay
                 fromScale = length > 0f ? Mathf.Min(1f, 2f * spread / length) : 1f;
             }
 
+            // the prisms the form has no seat for stay in the cell (before the swarm's mass is weighed for growth)
+            if (shedSkeletonOnMerge) ShedSkeleton(swarm, recipes.Prisms(colony, crystals));
+
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
             // a Big or Giant is born the size its swarm's mass pays for and eats the rest (Garrett, 2026-12-19); a Kaiju
@@ -1231,6 +1239,36 @@ namespace CosmicShore.Gameplay
                 // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
                 if (heartUsed) o.PassHeartOn();
                 o.Predated(born.name, born.transform);
+            }
+        }
+
+        static int[] s_shedHave = new int[64], s_shed = new int[64];
+
+        /// <summary>
+        /// DRAFT (<see cref="shedSkeletonOnMerge"/>): the swarm brings more prisms than the colony's form seats, so the
+        /// extras are left where they are as a skeleton (<see cref="HealthPrism.LeaveAsSkeleton"/>, as a starving
+        /// shapeshifter sheds one) instead of imploding into the colony and leaving the cell. The farthest bodies give
+        /// first (<see cref="ShapeshifterRecipes.ShedPlan"/>). Only the simulating peer sheds.
+        /// </summary>
+        void ShedSkeleton(List<ShapeshifterFauna> swarm, int formPrisms)
+        {
+            if (!IsSimAuthority || formPrisms <= 0) return;
+            int n = swarm.Count;
+            if (s_shedHave.Length < n) { s_shedHave = new int[n * 2]; s_shed = new int[n * 2]; }
+            for (int i = 0; i < n; i++) s_shedHave[i] = swarm[i].PrismCount;
+            if (ShapeshifterRecipes.ShedPlan(formPrisms, n, s_shedHave, s_shed) <= 0) return;
+            var parent = HostCell ? HostCell.transform : null;
+            for (int i = 0; i < n; i++)
+            {
+                var o = swarm[i];
+                if (s_shed[i] <= 0 || o._body == null) continue;
+                for (int k = 0; k < s_shed[i] && o._body.PrismCount > 0; k++)
+                {
+                    var hp = o._body.PrismAt(o._body.PrismCount - 1);
+                    o._body.Remove(hp);
+                    if (hp && !hp.destroyed) hp.LeaveAsSkeleton(parent, recycleWhenDestroyed: true);
+                }
+                o.CacheBodyPrisms();
             }
         }
 
