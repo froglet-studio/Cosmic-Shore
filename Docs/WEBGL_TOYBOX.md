@@ -334,11 +334,80 @@ numbers are not valid), the Stoat's black hole drawing and pulling (the hole's b
 but no hole was seen; scripted input into a hidden pane cannot tell "not placed" from "not drawn"), touch, sound, and
 every other row of the checklist. A person flying it with the page in front settles the first two in a minute.
 
-Warm rebuild times (no change, one asset changed, one C# line changed) were not measured. The split above bounds
-them: content is at most about 7 minutes of the build, the code compile about 41.
+Warm rebuild times are in §6.2.
+
+### 6.2 Warm rebuilds and a compressed development build (2026-12-19, same machine and checkout)
+
+Unity never compresses a development Web build: its Compression Format setting says it applies to release builds
+only. So `WebToyboxBuild` now has `-developmentCompression brotli|gzip` (menu: FrogletTools > Build > WebGL Toybox
+(Development, Brotli)). After the build it compresses the `.data`, `.wasm` and `.framework.js` with the brotli tool
+that ships with Web Build Support (or gzip), deletes the originals and points `index.html` at the `.br` / `.gz`
+names, the way a release build ships. It is still a development build. Like a release build it must be served
+with `Content-Encoding` set; `publish_toybox.py serve` and R2 both do. Checked: the compressed build, served on
+localhost, loads to the main menu in a desktop Chromium browser (the `.wasm.br` arrives with
+`Content-Encoding: br` and `application/wasm`).
+
+The same checkout as §6.1 (`B:\CosmicShoreBuild\wt\stoat-web`, its `Library` and Bee cache warm), each run a
+batch build `-development -developmentCompression brotli` into one output folder:
+
+| Run | What changed | Whole run | Build (Unity's own total) | Code step (IL2CPP + wasm) | Content (scenes + asset files + package) |
+|---|---|---|---|---|---|
+| Cold (§6.1) | empty `Library` | 71 min | 52 min | 41 min 10 s | 419 s |
+| Update | `2807d463a7` to `bleeding-edge` `c4ff652794` plus this branch: 84 changed asset files and new C# | 50.3 min | 46 min 50 s | 41 min 40 s | 92 s |
+| No change | nothing (one editor script, which is not in the player) | 6.4 min | 2 min 40 s | 11 s | 92 s |
+| One asset | `BlackHoleConfig.asset` `spin` 0.9 to 0.91 | ASSET_WALL | ASSET_BUILD | ASSET_CODE | ASSET_CONTENT |
+| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | CS_WALL | CS_BUILD | CS_CODE | CS_CONTENT |
+
+The whole run also holds about 2 minutes of editor start-up and asset refresh, and the compression.
+
+**Why any C# change costs about 40 minutes.** Bee's trace of the update run (`Library/Bee/backend4.traceevents`)
+shows the code step recompiled 1,464 C++ files on the machine's 12 threads; all but one were done 16 minutes in. The
+one left is IL2CPP's generated `Il2CppGenericMethodPointerTable.c`, 92 MB of C, which took **2,282 s (38 min) on one
+core**, from minute 1 to minute 39; the wasm link then took 3 minutes. It is regenerated whenever the C# changes, and it is compiled with `-O3` even in a development build, because
+the project leaves IL2CPP Compiler Configuration at its default (Release). Content is no longer the slow part once
+`Library` is warm. So caching alone will not bring a C# change under about 40 minutes. The levers are in §7.
+
+**Brotli quality** (both files compressed at once, measured on the update run's output: `.wasm` 287 MB, `.data`
+274 MB):
+
+| Quality | Time | `.wasm.br` | `.data.br` |
+|---|---|---|---|
+| 5 (the default) | 8 s | 49.1 MB | 217.7 MB |
+| 9 | 90 s | 47.4 MB | 211.9 MB |
+| 11 (what release builds use) | 15.5 min | 38.5 MB | 204.2 MB |
+
+So a compressed development build is about **300 MB to download** (`Build/` 267 MB plus the 36 MB `SFX.bank`, which
+no build compresses), against 596 MB before. That is still more than twice the ~114 MiB release load recorded in
+`Docs/LAUNCH/READINESS.md`. The `.wasm` gap is the development build (symbol names, `BuildTimes` optimisation). The
+`.data` gap is content. Textures are 348 MB of the build's 597 MB, already GPU-compressed, so brotli barely touches
+them. Shrinking that means Web texture size overrides, which changes how the game looks and needs a person's yes.
+
+### 6.3 What a test address others can open would need (not done: uploads go through Shombith)
+
+Nothing was uploaded. To let someone test from their own laptop through the website, in order:
+
+1. **Yash confirms the Stoat's hole on localhost** (§6.1: not yet seen drawn in a browser).
+2. **The build:** a compressed development build from this section (about 300 MB), or a release build made by the
+   pipeline's owners. No release build was made here.
+3. **An upload to the staging root:** `publish_toybox.py upload --root staging --build-dir <dir> --version <v>
+   --commit <sha>` writes `toybox-staging/builds/<v>/` and `toybox-staging/latest.json`. It needs the four `R2_*`
+   variables (§5.2 D), and **Shombith runs or approves it** (anything posted to the live backend goes through him).
+   `--dry-run` lists every object and header without keys, and is safe to run first.
+4. **A page that loads staging:** `/play-staging` in the website repo (§5.2 E) does not exist yet. Until it does,
+   the uploaded build's own `index.html` plays from the bucket's URL, since R2 sends the `Content-Encoding` headers.
+5. **Never promote a development build.** `publish_toybox.py promote` does not read `configuration=` from
+   `build_manifest.txt`, so nothing stops a development build that was staged from being promoted to `/play` (§7).
 
 ## 7. Follow-ups
 
+- **A C# change costs about 40 minutes (§6.2).** All of it is one file: IL2CPP's 92 MB generic method table,
+  compiled at `-O3` on one core. Two settings to try, development builds only, each measured before it is kept:
+  IL2CPP Compiler Configuration Debug (`PlayerSettings.SetIl2CppCompilerConfiguration`, set for the build and put
+  back after it, the way `-buildVersion` is), and IL2CPP Code Generation "Faster (smaller) builds"
+  (`Il2CppCodeGeneration.OptimizeSize`), which shrinks that table. The first slows the game itself, so frame-rate
+  numbers from such a build would not count.
+- **`promote` should refuse a development build.** Read `configuration=` from the staged build's
+  `build_manifest.txt`. That gate is Shombith's, since it guards `/play`.
 - ~~Release guards trust the Development checkbox~~ — fixed: all three guards ask `ReleaseBuildKind`, which reads only
   the build's own options.
 - **Display settings in a browser.** The settings modal still shows display mode and resolution, which do nothing

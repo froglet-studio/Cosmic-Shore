@@ -296,6 +296,14 @@ namespace CosmicShore.Editor
             string indexPath = Path.Combine(outputFolder, "index.html");
             string extension = compression == DevelopmentCompression.Brotli ? ".br" : ".gz";
 
+            // A development build writes its files uncompressed, so any .br or .gz already here is an earlier
+            // build's under an older hash. Left in place, Build/ would hold two .data files and the page and
+            // publish_toybox.py could not tell which is current.
+            foreach (string stale in Directory.GetFiles(buildDir)
+                         .Where(f => f.EndsWith(".br", StringComparison.OrdinalIgnoreCase) ||
+                                     f.EndsWith(".gz", StringComparison.OrdinalIgnoreCase)))
+                File.Delete(stale);
+
             string[] files = Directory.GetFiles(buildDir)
                 .Where(f => CompressedSuffixes.Any(s => f.EndsWith(s, StringComparison.OrdinalIgnoreCase)))
                 .ToArray();
