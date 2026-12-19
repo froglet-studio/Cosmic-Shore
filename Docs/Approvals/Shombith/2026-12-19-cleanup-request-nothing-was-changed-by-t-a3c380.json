@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-cleanup-request-nothing-was-changed-by-t-a3c380",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T11:21:30+00:00",
+  "area": "UGS and the backend: the amoebius environment (project 3030fd69-28ab-433f-b4bd-22b9b93c5118)",
+  "summary": "CLEANUP REQUEST, nothing was changed by this entry. On 2026-12-13, about 11:30 to 12:35 UTC, a headless session ran Tools/Build/prisma_party_scenarios twice, not knowing it signs in to live UGS. It created up to 10 anonymous players, at least 3 party lobbies (session prefixes ELmzsHts, HZo4qNwm, k77QMxsG) and 9+ relay allocations in the amoebius environment. Asked: (1) confirm in the Dashboard that those lobbies and allocations have expired; (2) in Player Management filter anonymous players created in that window, check none is from another Amoebius test that day, and delete them with their Cloud Save data, or decide to leave them. Known player ids (second run): 2aMKKgxZMNS4kYXfeFfDl9bUYW8N, 5nmLju65HZ7ddlA6JUEn0zJqGumX, COLoM4exEBk7HpQFObndBwSZ0vKQ, goJrnZwyYsP9RbLDC4TQnuBAmVwC, udvrak9WlCuNsr4qbK4IplanttGI; the first run's five ids were lost. DO NOT delete presence lobby NtUUocVhpRVdXq9SQp7htc: the players joined it as an existing shared lobby. Then note what was done in Docs/Testing/HEADLESS.md section 4.4b",
+  "why": "Yash asked for the cleanup to be queued for the UGS owner; the session had no UGS credentials and Tools/UGS has no player-deletion tool. Test-only environment, no real player affected; the cost of leaving them is inflated player counts there",
+  "branch": "claude/headless-bug-hunt",
+  "commit": "139797701",
+  "paths": [
+    "Docs/Testing/HEADLESS.md",
+    "Tools/Build/prisma_party_scenarios"
+  ]
+}
