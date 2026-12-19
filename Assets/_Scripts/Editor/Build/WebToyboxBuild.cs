@@ -36,7 +36,7 @@ namespace CosmicShore.Editor
     /// Unity -quit -batchmode -nographics -buildTarget WebGL -projectPath &lt;proj&gt; \
     ///       -executeMethod CosmicShore.Editor.WebToyboxBuild.Build \
     ///       [-buildOutput Builds/WebGLToybox] [-buildVersion 0.2.1] [-buildCommit &lt;sha&gt;] \
-    ///       [-development [-developmentCompression brotli|gzip] [-il2cppOptimizeSize]] -logFile -
+    ///       [-development [-developmentCompression brotli|gzip] [-il2cppFasterRuntime]] -logFile -
     /// </code>
     /// The output folder holds <c>index.html</c> (the <c>FrogletToybox</c> template), <c>Build/</c>,
     /// <c>StreamingAssets/</c> (the FMOD banks) and <c>build_manifest.txt</c>.
@@ -49,9 +49,11 @@ namespace CosmicShore.Editor
     /// profiler hook and the dev overlay stay in. Like a release build, it must be served with
     /// <c>Content-Encoding</c> set (<c>publish_toybox.py serve</c> and R2 both do).</para>
     ///
-    /// <para><b>A faster C# rebuild (experiment).</b> <c>-il2cppOptimizeSize</c> builds a development build with
-    /// IL2CPP Code Generation "Faster (smaller) builds" instead of the project's (Faster runtime), and puts the
-    /// setting back after the build only when it changed it. It shares generic code, which shrinks the generic
+    /// <para><b>A faster C# rebuild (the default for development builds, Yash, 2026-12-20).</b> Every development
+    /// build uses IL2CPP Code Generation "Faster (smaller) builds" instead of the project's (Faster runtime), and puts
+    /// the setting back after the build only when it changed it. <c>-il2cppFasterRuntime</c> keeps the project's
+    /// setting for one development build; <c>-il2cppOptimizeSize</c> is still accepted and changes nothing. A release
+    /// build never uses it. It shares generic code, which shrinks the generic
     /// method table that costs a generics-touching C# rebuild about 38 minutes (<c>Docs/WEBGL_TOYBOX.md</c>
     /// §6.2): a full C++ recompile went from about 41 minutes to 6.5. The game runs different code in such a build,
     /// so its frame rate does not count. Putting the setting back writes it out explicitly, so the checkout's
@@ -109,20 +111,27 @@ namespace CosmicShore.Editor
         [FrogletTool(FrogletToolCategory.Build, Importance = 3,
             Description = "Browser Toybox WebGL build: four scenes, FROGLET_WEB_TOYBOX, Builds/WebGLToybox.",
             DocPath = "Docs/WEBGL_TOYBOX.md")]
-        public static void Build() => Run(development: HasFlag("-development"),
-            ParseCompression(GetArg("-developmentCompression")), optimizeSize: HasFlag("-il2cppOptimizeSize"));
+        public static void Build()
+        {
+            bool development = HasFlag("-development");
+            // A development build shares generic code unless asked not to; an explicit -il2cppOptimizeSize on a
+            // release build reaches Run, which warns that it is ignored.
+            bool optimizeSize = HasFlag("-il2cppOptimizeSize") || (development && !HasFlag("-il2cppFasterRuntime"));
+            Run(development, ParseCompression(GetArg("-developmentCompression")), optimizeSize);
+        }
 
         [MenuItem("FrogletTools/Build/WebGL Toybox (Development)", false, 124)]
         [FrogletTool(FrogletToolCategory.Build, Importance = 2,
             Description = "Development WebGL build of the browser Toybox (logging FMOD, profiler).",
             DocPath = "Docs/WEBGL_TOYBOX.md")]
-        public static void BuildDevelopment() => Run(development: true);
+        public static void BuildDevelopment() => Run(development: true, optimizeSize: true);
 
         [MenuItem("FrogletTools/Build/WebGL Toybox (Development, Brotli)", false, 125)]
         [FrogletTool(FrogletToolCategory.Build, Importance = 2,
             Description = "Development WebGL Toybox build, Brotli-compressed after the build (Unity leaves dev builds uncompressed).",
             DocPath = "Docs/WEBGL_TOYBOX.md")]
-        public static void BuildDevelopmentCompressed() => Run(development: true, DevelopmentCompression.Brotli);
+        public static void BuildDevelopmentCompressed() =>
+            Run(development: true, DevelopmentCompression.Brotli, optimizeSize: true);
 
         /// <summary>
         /// Unity Build Automation's Pre-Export Method (<c>CosmicShore.Editor.WebToyboxBuild.PreExport</c>)
