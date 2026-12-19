@@ -373,6 +373,19 @@ namespace CosmicShore.Tests
             }
 
             int rung = Mathf.Clamp(SO_ArcadeGame.ArenaIntensity, arena.MinIntensity, arena.MaxIntensity);
+            var teamsPlayed = new HashSet<Domains>();
+            foreach (var human in match.humans) teamsPlayed.Add(human.domain);
+            foreach (var ai in match.ai) teamsPlayed.Add(ai.domain);
+            int seats = Mathf.Max(match.seatCount, arena.MinPlayersAllowed);
+            // Humans alone on one team, with no AI to move, cannot field a card that needs two teams: the button does
+            // not offer that crossing (ScoreboardBreath.CanField). Every other roster is offered it.
+            bool unfieldable = ArcadeGameConfigureModal.NeedsTwoTeams(arena.Mode) && teamsPlayed.Count == 1 &&
+                               seats == match.humans.Count;
+            bool offered = ScoreboardBreath.CanField(_rig.GameData, arena);
+            if (offered == unfieldable)
+                return $"CROSSING to {arena.name} offered: {!unfieldable} -> {offered}\n  match    {match}";
+            if (!offered) return null;
+
             _rig.BreathLaunch(arena, rung);
             if (_rig.GameData.GameMode != arena.Mode) return $"CROSSING mode: {arena.Mode} -> {_rig.GameData.GameMode}";
             _rig.LoadGameScene();
@@ -381,11 +394,7 @@ namespace CosmicShore.Tests
             // The match's pilots, domains and AI levels carry over. A card the roster is too small for seats its own
             // opening count (the added AI are the spawn's to balance), and a one-team roster's last AI changes team
             // on a card that cannot end with one team (ScoreboardBreath.SeatAtLeastTheCardsOpening).
-            int seats = Mathf.Max(match.seatCount, arena.MinPlayersAllowed);
             if (crossed.seatCount != seats) return $"MATCH -> CROSSING to {arena.name} seatCount: {seats} -> {crossed.seatCount}";
-            var teamsPlayed = new HashSet<Domains>();
-            foreach (var human in match.humans) teamsPlayed.Add(human.domain);
-            foreach (var ai in match.ai) teamsPlayed.Add(ai.domain);
             bool lastAiMoves = ArcadeGameConfigureModal.NeedsTwoTeams(arena.Mode) && teamsPlayed.Count == 1 &&
                                match.ai.Count > 0 && crossed.ai.Count == match.ai.Count;
             var carried = new ArcadeLaunchTerms { intensity = rung, seatCount = seats, domainCount = crossed.domainCount };
@@ -399,10 +408,6 @@ namespace CosmicShore.Tests
             }
             var moved = ArcadeLaunchTerms.FirstDifference(carried, crossed);
             if (moved != null) return $"MATCH -> CROSSING to {arena.name} {moved}\n  match    {match}\n  crossing {crossed}";
-            // Open (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md): humans alone on one team, no AI to move, crossing into
-            // a card that needs two teams. The button launches it; nothing here can field a second team.
-            if (ArcadeGameConfigureModal.NeedsTwoTeams(arena.Mode) && teamsPlayed.Count == 1 && crossed.ai.Count == 0)
-                return null;
             var limits = CardLimitsMismatch(arena, crossed, pilotsClaimedHulls: false);
             return limits == null ? null : $"CROSSING to {arena.name} {limits}\n  match    {match}\n  crossing {crossed}";
         }

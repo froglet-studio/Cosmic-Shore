@@ -17,3 +17,9 @@ SceneTransitionManagerTests.SetFadeImmediate_VerySmallAlpha_DoesNotBlockRaycasts
 # Destroy is refused in Edit Mode: Unity logs "Destroy may not be called from edit mode" and keeps
 # the object, and the test LogAssert.Expects that error. Prisma's Destroy just destroys.
 AppManagerBootstrapTests.Awake_WhenAlreadyBootstrapped_SkipsBootstrapWork  Prisma Destroy never logs Unity's edit-mode refusal the test expects
+#
+# [UnityTest] runs on the shim's coroutine runner (shim/UnityTest.cs, 2026-12-19): each yield is one GameLoop tick.
+# The data-init timeout's cancellation goes through the port's UniTask compat (AttachExternalCancellation,
+# .AsMainThread -> GameSynchronizationContext), and on Prisma the wait did not end inside the test's 5 s; the sibling
+# DataInitFinishedInTime_ReportsTrue_OnTheMainThread passes. Not traced further: the compat layer is Port/'s.
+OfflineSessionTests.DataInitTimeout_ResumesOnTheMainThread  Prisma's UniTask compat: the timeout's cancellation does not end the wait within the test's 5 s
