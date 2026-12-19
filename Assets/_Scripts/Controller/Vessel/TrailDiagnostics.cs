@@ -1,5 +1,4 @@
 using UnityEngine;
-using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 
 namespace CosmicShore.Gameplay
@@ -14,13 +13,8 @@ namespace CosmicShore.Gameplay
     ///
     /// <para>Editor and development builds only (pattern 1 of <c>Docs/CONDITIONAL_COMPILATION.md</c>: the type exists
     /// everywhere, its body does not). It spawns itself after the first scene loads, draws nothing of its own (the
-    /// HUD's one-surface rule) and does nothing while development diagnostics are off. The HUD console command
-    /// <c>trail off</c> / <c>trail on</c> removes or restores the section.</para>
-    ///
-    /// <para>It never searches the scene. The local hull comes from <see cref="VesselVisionShading.LocalVessel"/>,
-    /// which every spawn path binds, and is looked up at most once a second. An earlier version called
-    /// <c>FindObjectsByType</c> every frame while no human was flying (the lava lamp idling on autopilot) and once a
-    /// second otherwise: 25-70 ms a frame on every collaborator's editor, 2026-12-09 to 12-12.</para>
+    /// HUD's one-surface rule) and costs nothing while the HUD is hidden beyond a few reads a frame. The HUD console
+    /// command <c>trail off</c> / <c>trail on</c> removes or restores the section.</para>
     /// </summary>
     public sealed class TrailDiagnostics : MonoBehaviour
     {
@@ -85,10 +79,9 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
-            if (!_enabled || !DevDiagnostics.Enabled) return;
+            if (!_enabled) return;
 
-            // Once a second, never per frame: "|| !_vessel" here once made an idle autopilot lava lamp rescan every frame.
-            if (Time.unscaledTime >= _rescanAt)
+            if (Time.unscaledTime >= _rescanAt || !_vessel)
             {
                 _rescanAt = Time.unscaledTime + VesselRescanSeconds;
                 Rebind(FindLocalVessel());
@@ -209,16 +202,15 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        // The hull VesselController bound as the local pilot's, if a human (not its autopilot) is flying it.
         static VesselStatus FindLocalVessel()
         {
-            var hull = VesselVisionShading.LocalVessel;
-            if (!hull) return null;
-            var status = hull.GetComponentInParent<VesselStatus>();
-            if (!status) status = hull.GetComponentInChildren<VesselStatus>();
-            if (!status || status.Player == null) return null;
-            IVesselStatus iv = status;
-            return iv.IsLocalUser && !iv.AutoPilotEnabled ? status : null;
+            foreach (var status in FindObjectsByType<VesselStatus>(FindObjectsSortMode.None))
+            {
+                if (!status || status.Player == null) continue;
+                IVesselStatus iv = status;
+                if (iv.IsLocalUser && !iv.AutoPilotEnabled) return status;
+            }
+            return null;
         }
 
         void Rebind(VesselStatus vessel)

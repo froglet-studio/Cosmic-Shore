@@ -65,25 +65,6 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 The lava lamp's 12-25 fps was the F7 Trail section searching the scene every frame (`claude/elegant-ride-cv8c8l`, 2026-12-12, Yash) — REF-COMPILED (0 project errors), NOT COMPILED IN UNITY, NOT PLAYED
-
-**What landed.** `TrailDiagnostics` (the F7 HUD's Trail rows, from 9c2046d60f on 2026-12-09) re-ran
-`FindObjectsByType<VesselStatus>` every frame while no human was flying (the lava lamp idling on autopilot) and once
-a second otherwise. Every slow menu capture from Yash, Caleb and owner since 12-09 shows its `Update` at 25-70 ms
-(18-19 fps on Yash's 75 Hz screen, 9-15 fps for owner); the fast ones show it under 1.5 ms but carry a 34-68 ms spike
-every second (p99 65-84 ms). It now reads the local hull from `VesselVisionShading.LocalVessel` (no scene search),
-at most once a second, and does nothing while development diagnostics are off.
-
-**Verify in editor.**
-1. Menu, hands off until the lava lamp's vessel goes to autopilot: fps back at the monitor cap (Yash 75, Caleb 120),
-   and the next automatic `Menu_Main` capture shows `TrailDiagnostics.Update` under 0.5 ms with no
-   `FindObjectsOfType` under it.
-2. Take the controls: F7's Trail section shows the vessel, lay and gap rows within a second; release them: it says
-   "none (no local pilot)". No once-a-second spike frame in the Profiler.
-3. Spectate in a match: the Trail section does not show the spectated vessel.
-
----
-
 ### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
 
 **What landed.** The Web profile starts every browser on the Low preset (for CPU reasons), and Low's row in

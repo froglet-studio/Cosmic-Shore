@@ -6,11 +6,6 @@
 
 ## 1. In one minute
 
-- **2026-12-12, the lava lamp at 12-25 fps on every editor:** the F7 HUD's Trail section (`TrailDiagnostics`, landed
-  12-09) searched the scene for the local vessel every frame while the lava lamp idled on autopilot: 25-70 ms a frame
-  in every slow menu capture from Yash, Caleb and owner, plus a 34-68 ms spike once a second even while flying. Fixed
-  on `claude/elegant-ride-cv8c8l` (reads `VesselVisionShading.LocalVessel`, once a second). The Unity after-number is
-  owed: the next automatic menu capture.
 - **The target** (Yash, 2026-10-14): 100,000 prisms at 60+ fps on a phone — at least twice today's performance.
 - **The prisms are not the cost.** 103k instanced prisms render at 122 fps in the lab; the scene with the MOST prisms
   (S4 Scurry, 69k) is the fastest scenario. What costs the frame is what grows beside them: spindles and snow
