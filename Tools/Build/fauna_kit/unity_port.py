@@ -585,6 +585,11 @@ def data_so(key, spec):
         t, n = re.subn(r"(?m)^(  %s: ).*$" % field, r"\g<1>" + num(value), t, count=1)
         if n != 1:
             raise SystemExit(f"{DONOR_DATA}: no {field}")
+    # a grown body carries the learned turn field: it swims and faces a low-passed copy of its steering, so the field
+    # bends it for real turns instead of shivering with every school nudge (LightFaunaDataSO.steeringSmoothingSeconds)
+    t, n = re.subn(r"(?m)^(  rotationLerpSpeed: .*\n)(?:  steeringSmoothingSeconds: .*\n)?", r"\g<1>  steeringSmoothingSeconds: 0.2\n", t, count=1)
+    if n != 1:
+        raise SystemExit(f"{DONOR_DATA}: no rotationLerpSpeed")
     return t
 
 
