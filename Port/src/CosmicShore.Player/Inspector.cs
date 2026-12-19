@@ -495,6 +495,25 @@ namespace CosmicShore.Player
         }
 
         /// <summary>Every vessel: distance from the camera, screen position, and its vision tint.</summary>
+        /// <summary>
+        /// "autopilot on|off": hands every vessel a person flies to the game's own AI pilot, or takes it back
+        /// (VesselController.ToggleAIPilot, what the game's previews and crew stations call). For watching an AI fly
+        /// your vessel in a test.
+        /// </summary>
+        public static void Autopilot(string arg)
+        {
+            bool on = !arg.Equals("off", StringComparison.OrdinalIgnoreCase);
+            int n = 0;
+            foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+            {
+                var status = v.VesselStatus;
+                if (status == null || status.IsInitializedAsAI || status.AIPilot == null) continue;
+                v.ToggleAIPilot(on);
+                n++;
+            }
+            Console.WriteLine($"[autopilot] {(on ? "on" : "off")} for {n} player vessel(s)");
+        }
+
         public static void Vessels()
         {
             var cam = Camera.main;

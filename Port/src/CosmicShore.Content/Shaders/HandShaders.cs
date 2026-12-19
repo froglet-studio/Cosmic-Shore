@@ -51,7 +51,7 @@ namespace CosmicShore.Content.Shaders
         {
             ["OmniDepthPrismShader"] = "LeavingPrism pass not drawn: while CrystalDepthPrisms drives a plate, the prism fading out (the arriving prism's complementary dither) is missing; at rest the shader is exact",
             ["StoatSwingReticle"] = "The facets are shaded by a fixed key light and a flat ambient, not the scene's main light and ambient",
-            ["BlackHoleLensLite"] = "The bend of the scene behind the hole is not drawn (no opaque-texture copy): the shadow, the photon ring and a white hole's core are",
+            ["BlackHoleLensLite"] = "The opaque copy it bends is full resolution (URP's is half) and already holds the sky; FastACos / FastASin are the exact functions",
             ["Wormhole"] = "Panorama: the partner's six-face capture is a texture array Amoebius does not have (copyTextureSupport None, so the game never readies one); the void colour stands in",
         };
 
@@ -86,6 +86,9 @@ namespace CosmicShore.Content.Shaders
             prog.Fragment = glsl[f..];
             prog.Uniforms = Uniforms(lab, prog);
             ApplyState(lab, prog);
+            if (glsl.Contains("sampler2D _CameraOpaqueTexture", StringComparison.Ordinal)
+                || glsl.Contains("sampler2D _CameraDepthTexture", StringComparison.Ordinal))
+                lock (CosmicShore.Engine.Graphics.SceneCopyShaders) CosmicShore.Engine.Graphics.SceneCopyShaders.Add(lab.Name);
             if (s_approximations.TryGetValue(entry.Glsl, out var approx)) prog.Approximations.Add(approx);
             return prog;
         }

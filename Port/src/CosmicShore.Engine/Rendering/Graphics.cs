@@ -228,6 +228,12 @@ namespace CosmicShore.Engine
         /// </summary>
         public static bool CaptureImmediateDraws;
 
+        /// <summary>
+        /// The shaders (by name) whose translation reads URP's opaque copy or depth copy (_CameraOpaqueTexture,
+        /// _CameraDepthTexture). A render backend takes the copies only in a frame that draws one of them.
+        /// </summary>
+        public static readonly HashSet<string> SceneCopyShaders = new(StringComparer.Ordinal);
+
         static readonly List<ImmediateDraw> _frameDraws = new();
         static int _frameDrawsUsed, _frameDrawsFrame = -1;
 

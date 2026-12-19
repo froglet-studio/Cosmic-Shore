@@ -138,3 +138,21 @@ read `BlackHole.*` beside `do eval BlackHoleRegistry.Count` and `do eval BlackHo
 - `StoatSwingReticle.Tick` allocates about 700 KB per frame in Amoebius.
 - Translate `StoatLatchRing`.
 - A mouse-motion verb for the input script, to check mouse aiming.
+
+## 7. Update, 2026-12-19 (later the same day)
+
+- **The hole was close to invisible.** The engine gave a mesh shader no copy of the scene, so the lens's bend (most of
+  what a hole shows against empty space) was left out, and only a small tinted shadow and a faint ring drew. The
+  renderer now takes URP's opaque copy and depth copy (`_CameraOpaqueTexture`, `_CameraDepthTexture`) before the
+  transparents, in a frame that draws a shader that reads them, and the lite lens translation is the whole shader: the
+  bend, the shadow, the ring, the white core, the near fade and the depth rules. Seen in Slingshot: the scene warps
+  round both holes. Differences left: the copy is full resolution (URP's is half). The stretched and thinning prisms
+  (`PrismGravityWarp.hlsl`) were not looked at.
+- **The AI flies the Stoat.** In Slingshot the AI seat laps the course at 120 to 139 u/s, laying a hole and
+  slingshotting each cycle. The input script's new verb `autopilot on|off` hands your own vessel to the game's AI pilot
+  (`VesselController.ToggleAIPilot`); with it on, the player's Stoat flew at about 148 u/s and kept laying holes. It is a
+  control-port verb; the launcher has no button for it.
+- **Where the frame goes** (Slingshot I2, Release, 1600x900, one 100 s run, session report): frame p50 13.3 ms, p95
+  16.4 ms. CPU: game code 1.6 ms (p50), the renderer's own CPU work 6.6 ms (p50), 13.3 ms at p95. GPU 6.6 ms (p50):
+  sky 2.4, transparents 2.7, opaques 0.6, post 0.6. So the renderer's CPU side is the largest part, not the game's
+  code and not the hole. No Unity figure was measured beside it.
