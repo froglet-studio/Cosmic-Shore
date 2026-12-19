@@ -1318,17 +1318,17 @@ namespace CosmicShore.Gameplay
             ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
             : 1f;
 
+        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
+        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
+        /// surface).</summary>
+        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
+
         /// <summary>
         /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,
         /// meal and the push of prisms), the velocity it moves at this frame. True when it swims its own way (it then
         /// faces where it swims); false, the default, keeps the tick's velocity. Not called while possessed, leashed or
         /// withering. The shapeshifters school by size here (<see cref="ShapeshifterFauna"/>).
         /// </summary>
-        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
-        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
-        /// surface).</summary>
-        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
-
         protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
         {
             velocity = intent;

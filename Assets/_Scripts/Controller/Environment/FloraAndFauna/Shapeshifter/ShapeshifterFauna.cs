@@ -373,8 +373,6 @@ namespace CosmicShore.Gameplay
         /// <summary>The velocity it swam last frame (world units a second).</summary>
         public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
 
-        /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
-        /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
         /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
         /// along the shape's surface is then its up).</summary>
         public bool MimicThinUp
@@ -394,6 +392,8 @@ namespace CosmicShore.Gameplay
                 ? mimic.Up(_mimicIndex)
                 : Vector3.up;
 
+        /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
+        /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
         public void MimicSize(out float halfLength, out float halfWidth, out int prisms)
         {
             prisms = _body?.PrismCount ?? 1;
