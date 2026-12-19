@@ -84,9 +84,10 @@ namespace CosmicShore.Editor
         }
 
         /// <summary>Brotli quality for a compressed development build (0-11, <c>-compressionQuality</c>
-        /// overrides). Picked by measurement on the 2026-12-19 development build (<c>Docs/WEBGL_TOYBOX.md</c>
-        /// §6.2): a test build is rebuilt often, so the level trades a little size for minutes of build time.</summary>
-        public const int DefaultBrotliQuality = 9;
+        /// overrides). Measured on the 2026-12-19 development build (<c>Docs/WEBGL_TOYBOX.md</c> §6.2): quality 5
+        /// compresses its .wasm and .data in 8 s, 9 takes 90 s and 11 takes 15.5 min for 3% and 9% less in all. A test
+        /// build is rebuilt often, so it takes 5.</summary>
+        public const int DefaultBrotliQuality = 5;
 
         // The build files Unity itself would compress in a release build. The loader stays plain: the page
         // loads it with a script tag.
