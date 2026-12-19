@@ -334,11 +334,107 @@ numbers are not valid), the Stoat's black hole drawing and pulling (the hole's b
 but no hole was seen; scripted input into a hidden pane cannot tell "not placed" from "not drawn"), touch, sound, and
 every other row of the checklist. A person flying it with the page in front settles the first two in a minute.
 
-Warm rebuild times (no change, one asset changed, one C# line changed) were not measured. The split above bounds
-them: content is at most about 7 minutes of the build, the code compile about 41.
+Warm rebuild times are in §6.2.
+
+### 6.2 Warm rebuilds and a compressed development build (2026-12-19, same machine and checkout)
+
+Unity never compresses a development Web build: its Compression Format setting says it applies to release builds
+only. So `WebToyboxBuild` now has `-developmentCompression brotli|gzip` (menu: FrogletTools > Build > WebGL Toybox
+(Development, Brotli)). After the build it compresses the `.data`, `.wasm` and `.framework.js` with the brotli tool
+that ships with Web Build Support (or gzip), deletes the originals and points `index.html` at the `.br` / `.gz`
+names, the way a release build ships. It is still a development build. Like a release build it must be served
+with `Content-Encoding` set; `publish_toybox.py serve` and R2 both do. Checked: the compressed build, served on
+localhost, loads to the main menu in a desktop Chromium browser (the `.wasm.br` arrives with
+`Content-Encoding: br` and `application/wasm`).
+
+The same checkout as §6.1 (`B:\CosmicShoreBuild\wt\stoat-web`, its `Library` and Bee cache warm), each run a
+batch build `-development -developmentCompression brotli` into one output folder:
+
+| Run | What changed | Whole run | Build (Unity's own total) | Code step (IL2CPP + wasm) | Content (scenes + asset files + package) |
+|---|---|---|---|---|---|
+| Cold (§6.1) | empty `Library` | 71 min | 52 min | 41 min 10 s | 419 s |
+| Update | `2807d463a7` to `bleeding-edge` `c4ff652794` plus this branch: 84 changed asset files and new C# | 50.3 min | 46 min 50 s | 41 min 40 s | 92 s |
+| No change | nothing (one editor script, which is not in the player) | 6.4 min | 2 min 40 s | 11 s | 92 s |
+| One asset | `BlackHoleConfig.asset` `spin` 0.9 to 0.91 | 3.1 min | 2 min 08 s | 10 s | 85 s |
+| One C# line | `BlackHole.cs`, a clamp's `0.9f` to `0.89f` | 8.9 min (10.3 on a second run) | 7 min 03 s (7 min 26 s) | 4 min 09 s (4 min 06 s) | 89 s |
+
+The whole run also holds editor start-up and the asset refresh (30 s to 2 min; a C# change adds a 1 min script
+compile), and the compression (8 s at quality 5; the no-change run used quality 9, 76 s; the update run stopped at
+a compression bug since fixed, after its build had succeeded). Every run spends about 50 s on "Creating compressed player
+package", which rewrites the whole `.data` even when one asset changed.
+
+**A C# change costs 9 or 40 minutes, depending on one file.** Bee's trace of the update run
+(`Library/Bee/backend4.traceevents`) shows the code step recompiled 1,464 C++ files on the machine's 12 threads;
+all but one were done 16 minutes in. The one left is IL2CPP's generated `Il2CppGenericMethodPointerTable.c`, 92 MB
+of C, which took **2,282 s (38 min) on one core**, from minute 1 to minute 39; the wasm link then took 3 minutes. It
+is compiled with `-O3` even in a development build (IL2CPP Compiler Configuration does not change that on Web; see
+below). The one-line run shows the other case: IL2CPP rewrote that file with the same contents, so Bee
+kept its object file and the code step took 4 minutes. That table lists the game's generic method instantiations,
+so a change that adds or changes one (a new generic type argument, a new generic call) pays the 38 minutes; an edit
+inside existing code does not. Content is no longer the slow part once `Library` is warm. The levers are in §7.
+
+**IL2CPP Compiler Configuration Debug does nothing on Web (tried 2026-12-20).** A build with
+`PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL, Debug)` set for the build (its manifest
+recorded `Debug`) ran Bee's same build graph (`Player141caf0a`): the table still compiles with `-O3` into
+`release_WebGL_wasm`, nothing was recompiled, and the output was the same size to the byte, in 8.3 minutes. Unity
+6000.3's Web pipeline takes its C++ optimisation from somewhere else, so that setting is no lever here, and the
+experimental flag was taken back out.
+
+**IL2CPP Code Generation "Faster (smaller) builds" does work (`-il2cppOptimizeSize`, tried 2026-12-20).** It sets
+`Il2CppCodeGeneration.OptimizeSize` for a development build and puts the project's value back after it. Shared
+generic code shrinks the generic method table from 92 MB to **2.4 MB**:
+
+| Run (same checkout, `-il2cppOptimizeSize`) | Whole run | Build | Code step | C++ files compiled | Uncompressed | `Build/` compressed |
+|---|---|---|---|---|---|---|
+| Switch (every C++ file recompiled) | 13.2 min | 11 min 11 s | 6 min 32 s (all files done at 5.6 min, link 0.9 min) | 728, all of them (the update run compiled 1,464) | 432 MB (597) | 247 MB (267): `.wasm.br` 30.3 MB (49.7) |
+| One C# line (as above) | 6.3 min (8.9 without) | 4 min 26 s (7 min 03 s) | 100 s (4 min 09 s) | | 432 MB | 247 MB |
+
+So with it, even a change that recompiles every C++ file costs about 13 minutes, against about 50. Checked: the
+one-line build, served on localhost, loads to the main menu with no exception beyond the FMOD music event already
+listed in §6.1. Not checked: how much slower the game runs with shared generics (a development build's frame rate is
+no valid number anyway), and every screen past the main menu. After such a build the
+checkout's `ProjectSettings.asset` shows `il2cppCodeGeneration: WebGL: 0` where it had `{}`: the same value (Faster
+runtime) written out explicitly when it is put back. Discard that line; do not commit it.
+
+**Brotli quality** (both files compressed at once, measured on the update run's output: `.wasm` 287 MB, `.data`
+274 MB):
+
+| Quality | Time | `.wasm.br` | `.data.br` |
+|---|---|---|---|
+| 5 (the default) | 8 s | 49.1 MB | 217.7 MB |
+| 9 | 90 s | 47.4 MB | 211.9 MB |
+| 11 | 15.5 min | 38.5 MB | 204.2 MB |
+
+So a compressed development build is about **300 MB to download** (`Build/` 267 MB plus the 36 MB `SFX.bank`, which
+no build compresses; about 280 MB with `-il2cppOptimizeSize`), against 596 MB before. That is still more than twice the ~114 MiB release load recorded in
+`Docs/LAUNCH/READINESS.md`. The `.wasm` gap is the development build (symbol names, `BuildTimes` optimisation). The
+`.data` gap is content. Textures are 348 MB of the build's 597 MB, already GPU-compressed, so brotli barely touches
+them. Shrinking that means Web texture size overrides, which changes how the game looks and needs a person's yes.
+
+### 6.3 What a test address others can open would need (not done: uploads go through Shombith)
+
+Nothing was uploaded. To let someone test from their own laptop through the website, in order:
+
+1. **Yash confirms the Stoat's hole on localhost** (§6.1: not yet seen drawn in a browser).
+2. **The build:** a compressed development build from this section (about 300 MB), or a release build made by the
+   pipeline's owners. No release build was made here.
+3. **An upload to the staging root:** `publish_toybox.py upload --root staging --build-dir <dir> --version <v>
+   --commit <sha>` writes `toybox-staging/builds/<v>/` and `toybox-staging/latest.json`. It needs the four `R2_*`
+   variables (§5.2 D), and **Shombith runs or approves it** (anything posted to the live backend goes through him).
+   `--dry-run` lists every object and header without keys, and is safe to run first.
+4. **A page that loads staging:** `/play-staging` in the website repo (§5.2 E) does not exist yet. Until it does,
+   the uploaded build's own `index.html` plays from the bucket's URL, since R2 sends the `Content-Encoding` headers.
+5. **Never promote a development build.** `publish_toybox.py promote` does not read `configuration=` from
+   `build_manifest.txt`, so nothing stops a development build that was staged from being promoted to `/play` (§7).
 
 ## 7. Follow-ups
 
+- **Make `-il2cppOptimizeSize` the default for development Toybox builds?** It cut a full C++ recompile from about
+  41 minutes to 6.5 (§6.2), and the compressed load by 20 MB. It changes the code the game runs (shared generics), so
+  a build made with it is for testing mechanics, not for frame-rate numbers. Whether release builds should use it is
+  a separate question for the pipeline's owners: it would need a frame-rate comparison on a release build.
+- **`promote` should refuse a development build.** Read `configuration=` from the staged build's
+  `build_manifest.txt`. That gate is Shombith's, since it guards `/play`.
 - ~~Release guards trust the Development checkbox~~ — fixed: all three guards ask `ReleaseBuildKind`, which reads only
   the build's own options.
 - **Display settings in a browser.** The settings modal still shows display mode and resolution, which do nothing
