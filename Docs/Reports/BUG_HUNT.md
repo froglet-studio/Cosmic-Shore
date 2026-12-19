@@ -237,6 +237,17 @@ games the daily challenge should offer is its owner's call.
 
 ## 3. Fixed
 
+### 2026-12-19 (seen on Amoebius only; not compiled in Unity, no Unity tests run)
+
+- "Projectile already released! Should not call twice!" again, this time mid-match in headless real play on
+  Amoebius (Breakwater, Salvo and Regatta, 2026-12-13), not at round end. The caller is the detonator's delayed
+  return: a SkyBurst missile inside two or three prisms in one physics step commits one detonation per prism, each
+  waits and then returns the round, and the pool's guard refused every return after the first.
+  `ProjectileDetonatorSO` now returns a round only while it is still out of its pool; the guard stays. Breakwater
+  and Salvo, 8 setups: 9 errors before, 0 after. `ProjectileDetonatorReturnTests` fails without the fix. No ledger
+  issue is marked: E-fc9c4c779c (the round-end listener, 12-01 below) was another caller, and this one was never
+  sent from Unity. Not played in Unity; Regatta was played twice after the fix and never reached the case.
+
 ### 2026-12-03 (not compiled in Unity, no Unity tests run)
 
 - "No Player found to get domain!" (E-6e925c3b8b) came back from a fourth broadcast RPC, the silence publish, on a
