@@ -91,9 +91,12 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// A hold bursts at <paramref name="at"/> (a beaten crew's haul, Bounty; Frogma Rev 137): <paramref name="count"/>
         /// loose crystals scatter within <paramref name="spread"/> and drift there, the same crystals a Salvage cell holds.
-        /// Parented to <paramref name="parent"/> (the cell), so they retire with it. Seeded by the caller.
+        /// Parented to <paramref name="parent"/> (the cell), so they retire with it. Seeded by the caller. With
+        /// <paramref name="seekable"/>, each joins that cell's crystals, so an AI pilot hunting in the cell goes after it
+        /// (the Ark Race's lanes, which lie between cells).
         /// </summary>
-        void SpillLoose(Transform parent, Vector3 at, int count, float spread, System.Random rng)
+        void SpillLoose(Transform parent, Vector3 at, int count, float spread, System.Random rng,
+            CellRuntimeDataSO seekable = null)
         {
             if (count <= 0 || !_def) return;
             var set = ElementalCrystalSetSO.Load();
@@ -103,20 +106,27 @@ namespace CosmicShore.Gameplay
                 return;
             }
             for (int i = 0; i < count; i++)
-                LooseCrystal(set, rng, at + RandomDirection(rng) * spread * Mathf.Pow((float)rng.NextDouble(), 1f / 3f), parent,
-                    at, spread * 2f);
+            {
+                var crystal = LooseCrystal(set, rng, at + RandomDirection(rng) * spread * Mathf.Pow((float)rng.NextDouble(), 1f / 3f),
+                    parent, at, spread * 2f);
+                if (crystal && seekable) seekable.AddCrystalToList(crystal);
+            }
         }
 
         /// <summary>One loose elemental crystal at <paramref name="at"/>, collectable by any hull, drifting about
         /// <paramref name="centre"/> within <paramref name="radius"/> (<see cref="VoyageDriftCrystal"/>).</summary>
-        void LooseCrystal(ElementalCrystalSetSO set, System.Random rng, Vector3 at, Transform parent, Vector3 centre, float radius)
+        Crystal LooseCrystal(ElementalCrystalSetSO set, System.Random rng, Vector3 at, Transform parent, Vector3 centre, float radius)
         {
             var element = ElementalCrystalSetSO.RandomElementFrom(rng);
             var prefab = set.GetPrefab(element);
-            if (!prefab) return;
+            if (!prefab) return null;
             var crystal = Instantiate(prefab, at, Quaternion.identity, parent);
             float parentScale = parent ? parent.lossyScale.x : 1f;
             crystal.transform.localScale = Vector3.one * ElementalCrystalSetSO.CrystalWorldScale / Mathf.Max(1e-3f, parentScale);
+            // Anyone's to take (Blue is the free-for-all sentinel). The elemental prefabs carry no domain (-1), and an AI
+            // pilot skips any crystal whose domain is neither Blue nor its own, so no AI ever went for a loose crystal
+            // (Shombith, 2026-12-07: the rival crews "are not collecting elements").
+            crystal.ownDomain = Domains.Blue;
             crystal.enabled = true;
             crystal.gameObject.SetActive(true);
             var impactor = crystal.gameObject.AddComponent<ElementalCrystalImpactor>();
@@ -126,6 +136,7 @@ namespace CosmicShore.Gameplay
             crystal.gameObject.AddComponent<VoyageDriftCrystal>()
                 .Drift(RandomDirection(rng), _def.DriftSpeed * Mathf.Lerp(0.5f, 1.5f, (float)rng.NextDouble()),
                     (float)rng.NextDouble() * 2f - 1f, centre, radius);
+            return crystal;
         }
 
         static Vector3 RandomDirection(System.Random rng)

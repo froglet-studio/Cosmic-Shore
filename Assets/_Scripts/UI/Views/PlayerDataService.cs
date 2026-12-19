@@ -279,7 +279,7 @@ namespace CosmicShore.UI
             if (AccountInventoryStore.IsCloudLoaded)
             {
                 int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons ? profileIcons.ProfileIcons : null,
-                    AccountInventoryStore.Current.Crew, PaintedCrewSO.Load());
+                    CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
                 if (own != CurrentProfile.Identity.AvatarId)
                 {
                     CurrentProfile.Identity.AvatarId = own;
@@ -542,7 +542,7 @@ namespace CosmicShore.UI
         {
             if (CurrentProfile?.Identity == null || !profileIcons || !AccountInventoryStore.IsCloudLoaded) return;
             int own = CrewAvatars.Consistent(CurrentProfile.Identity.AvatarId, profileIcons.ProfileIcons,
-                AccountInventoryStore.Current.Crew, PaintedCrewSO.Load());
+                CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
             if (own != CurrentProfile.Identity.AvatarId) SetAvatarId(own);
         }
 

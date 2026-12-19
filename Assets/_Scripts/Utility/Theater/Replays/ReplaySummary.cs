@@ -138,6 +138,36 @@ namespace CosmicShore.Utility
         public int CoursePoolEntry;
 
         /// <summary>
+        /// The install that recorded it (<see cref="ThisDeviceId"/>): a random id made on first use, never a hardware
+        /// id. The frames never leave that device, so the Cloud Save index uses this to say where a replay lives.
+        /// Empty for a summary written before 2026-11-29.
+        /// </summary>
+        public string DeviceId = string.Empty;
+
+        /// <summary>The recording device's model (<c>SystemInfo.deviceModel</c>), to name it in the browser.</summary>
+        public string DeviceModel = string.Empty;
+
+        const string DeviceIdPrefKey = "CosmicShore.ReplayDeviceId";
+
+        /// <summary>This install's replay device id, made once and kept in PlayerPrefs.</summary>
+        public static string ThisDeviceId
+        {
+            get
+            {
+                string id = PlayerPrefs.GetString(DeviceIdPrefKey, string.Empty);
+                if (!string.IsNullOrEmpty(id)) return id;
+                id = Guid.NewGuid().ToString("N");
+                PlayerPrefs.SetString(DeviceIdPrefKey, id);
+                PlayerPrefs.Save();
+                return id;
+            }
+        }
+
+        /// <summary>True when this install recorded <paramref name="summary"/> (false for one older than the field).</summary>
+        public static bool RecordedOnThisDevice(ReplaySummary summary) =>
+            summary != null && !string.IsNullOrEmpty(summary.DeviceId) && summary.DeviceId == ThisDeviceId;
+
+        /// <summary>
         /// Seconds as <c>m:ss</c> - a number format, not a sentence: the browser and the playback HUD
         /// put it inside authored templates. Negative and fractional seconds floor to whole ones.
         /// </summary>

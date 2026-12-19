@@ -98,7 +98,7 @@ namespace CosmicShore.Gameplay
         public virtual float PossessionAimConeDegrees => 50f;
 
         /// <summary>How far the creature's own suction reaches (u) before a rider's Space scales it.</summary>
-        public virtual float PossessionMouthReach => Mathf.Max(LeashMouthReach, PossessionBodyRadius * 2f, 6f);
+        public virtual float PossessionMouthReach => CosmicShore.Utility.MathfNoAlloc.Max(LeashMouthReach, PossessionBodyRadius * 2f, 6f);
 
         static readonly List<Prism> s_possessionScratch = new(96);
 
@@ -185,6 +185,18 @@ namespace CosmicShore.Gameplay
         {
             if (!TryGetComponent(out FaunaAttackDriver driver)) driver = gameObject.AddComponent<FaunaAttackDriver>();
             driver.Play(at, seconds);
+        }
+
+        /// <summary>
+        /// Play this creature's BOOST for <paramref name="seconds"/> (Garrett, 2026-12-13: "the jewel wasp needs an
+        /// animation for attacking and boosting (its triggers) when it takes over a fauna or a shapeshifter"): it
+        /// streamlines - limbs fold back and stroke fast, a body with no rig stretches and pulses, a grown body's wave beats
+        /// faster - through <see cref="FaunaAttackDriver.PlayBoost"/>. Presentation only: the rider decides the speed.
+        /// </summary>
+        public virtual void PlayPossessionBoost(float seconds)
+        {
+            if (!TryGetComponent(out FaunaAttackDriver driver)) driver = gameObject.AddComponent<FaunaAttackDriver>();
+            driver.PlayBoost(seconds);
         }
 
         /// <summary>The point the attack reaches from (u): the mouth, or the tip of the whipping limbs.</summary>

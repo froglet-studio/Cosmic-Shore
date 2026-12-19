@@ -95,6 +95,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnNetworkDespawn()
         {
+            MassSpaceBooks.CloseRound(gameData);   // the nucleus zone ends with the game
             StopProgressSampler();
             _guide.Disarm();
             _crystals.Clear();

@@ -1421,7 +1421,10 @@ namespace CosmicShore.Gameplay
                 // Don't latch the previous frame's turn input (which would keep the vessel
                 // veering with nothing to steer toward). Fly a clean straight pass-through.
                 if (VesselStatus.IsSingleStickControls)
+                {
                     _inputStatus.EasedLeftJoystickPosition = Vector2.zero;
+                    WriteTriggerThrottle(SteeringThrottle);
+                }
                 else
                 {
                     _inputStatus.XSum = 0;
@@ -1450,6 +1453,7 @@ namespace CosmicShore.Gameplay
             {
                 // A single stick's roll is its x (SingleStickVesselTransformer): no roll the pilot could decouple.
                 _inputStatus.EasedLeftJoystickPosition = new Vector2(stick.x, -stick.y);
+                WriteTriggerThrottle((LookingAtCrystal && ram) ? 1 : SteeringThrottle);
             }
             else
             {
@@ -1463,6 +1467,13 @@ namespace CosmicShore.Gameplay
 
             if (_boostActive && _boostDriver.HoldsLine && !EmergencyActive)
                 CentreStick();
+            if (_boostActive && !EmergencyActive && VesselStatus.IsSingleStickControls)
+            {
+                // The trigger-throttle hull takes the boost driver's throttle on RT/LT.
+                if (_boostDriver.HoldsFullThrottle) WriteTriggerThrottle(1f);
+                float driverThrottle = _boostDriver.Throttle;
+                if (driverThrottle >= 0f) WriteTriggerThrottle(Mathf.Clamp01(driverThrottle));
+            }
             if (_boostActive && !EmergencyActive && !VesselStatus.IsSingleStickControls)
             {
                 if (_boostDriver.HoldsFullThrottle) _inputStatus.XDiff = 1f;
@@ -1890,6 +1901,21 @@ namespace CosmicShore.Gameplay
             _inputStatus.XSum *= k;
             _inputStatus.YSum *= k;
             _inputStatus.YDiff *= k;
+        }
+
+        /// <summary>
+        /// A one-thumb hull whose throttle is its triggers (the reworked Urchin,
+        /// <see cref="GunVesselTransformer.FliesOnTriggers"/>) gets the throttle on RT/LT, the only
+        /// throttle it has. <paramref name="throttle01"/> is the XDiff the pilot would have written,
+        /// rest 0.5 = stop, so 1 is full RT, 0 full LT, and every AI tuning keeps its meaning. Any
+        /// other single-stick hull has an implicit full throttle and is left alone.
+        /// </summary>
+        void WriteTriggerThrottle(float throttle01)
+        {
+            if (VesselStatus.VesselTransformer is not GunVesselTransformer { FliesOnTriggers: true }) return;
+            float signed = Mathf.Clamp((throttle01 - 0.5f) / 0.5f, -1f, 1f);
+            _inputStatus.RightTriggerAnalog = Mathf.Max(0f, signed);
+            _inputStatus.LeftTriggerAnalog = Mathf.Max(0f, -signed);
         }
 
         /// <summary>Hold the line: no turn input this frame, throttle untouched.</summary>

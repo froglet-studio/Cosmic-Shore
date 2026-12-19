@@ -88,6 +88,21 @@ namespace CosmicShore.Utility
             return director;
         }
 
+        /// <summary>Where the start stands, for a tool that waits on it (the editor's video renderer):
+        /// the phase, seats spawned of the recording's tracks, and whether Ready was pressed.</summary>
+        public string StartState
+        {
+            get
+            {
+                int seated = 0;
+                if (_gameData)
+                    foreach (var p in _gameData.Players)
+                        if (p != null && p.Vessel != null) seated++;
+                int tracks = _recording?.Tracks.Count ?? 0;
+                return $"{_phase}, {seated}/{tracks} seats, ready {(_readyPressed ? "pressed" : "not pressed")}";
+            }
+        }
+
         /// <summary>Seconds into the recording now.</summary>
         public float Position => _phase == Phase.Playing ? Time.time - _goTime : ReplayMatch.StartAt;
 
@@ -185,6 +200,7 @@ namespace CosmicShore.Utility
             _goTime = Time.time - ReplayMatch.StartAt;
             _actionCursor = 0;
             _phase = Phase.Playing;
+            ReplayMatch.IsPlaying = true;
             // Actions before the start point are skipped; their effects are what the fast-forward replays.
             if (ReplayMatch.StartAt > 0f)
             {
@@ -365,6 +381,7 @@ namespace CosmicShore.Utility
             if (_phase == Phase.Leaving) return;
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Replay] leaving at {Position:0.0}s of {_recording.Duration:0.0}s: {why}");
             _phase = Phase.Leaving;
+            ReplayMatch.IsPlaying = false;
             Time.timeScale = 1f;
             ReplayMatch.Clear();
             var loader = FindAnyObjectByType<SceneLoader>();

@@ -11,8 +11,8 @@ namespace CosmicShore.Gameplay
     /// <para><b>Why it exists.</b> A skimmer sphere strictly contains its hull, so whatever the
     /// skimmer collects the hull never touches (the elemental crystal's collider is disabled the
     /// moment <see cref="ElementalCrystalImpactor.CollectBy"/> takes it). On a hull whose OWN crystal
-    /// chain is part of its kit - the Serpent's every crystal re-shields its seed walls
-    /// (<see cref="SerpentWallShieldByCrystalEffectSO"/>, in all five lists of its vessel container) -
+    /// chain is part of its kit - the Serpent's omni crystal re-shields its seed walls
+    /// (<see cref="SerpentWallShieldByCrystalEffectSO"/>, in the omni list of its vessel container) -
     /// giving it a skimmer would otherwise trade that chain for the element level. With this effect in
     /// the skimmer's container it keeps both: the skimmer collects the element, the hull runs its chain.</para>
     ///

@@ -17,7 +17,7 @@ and calls missiles down from its nests' turrets.
 | `Shrike.fbx` (`Tools/Build/vessel_model/specs/shrike.py`) | The hull: a real model since 2026-10-18 (§2), nested under the prefab's `ShrikeHull`. |
 | `ShrikeHullForm` / `ShrikeHullBuilder` | The retired procedural placeholder: the page's `makeHull`, with Unity's +Z nose. Off the prefab, kept in the tree until the model is accepted (§2). |
 | `ShrikeExecutor` | The whole kit, ported from the page's `stepPilot`, `fireLance`, `stepTether`, `stepSling`, `updateLock`, `launchMissiles`, `stepMissiles`, `detonate` and `stepNests`. Also holds the input-only autopilot. |
-| `ShrikeActionSO` | The six controls: Trigger, Zoom, Mass, and the Space / Charge / Time mode buttons. |
+| `ShrikeActionSO` | The six controls: Trigger, Zoom, Mass, and the lance / paint / sling mode buttons (`ShrikeControl.LanceMode` / `PaintMode` / `SlingMode`; named by ability since 2026-12-11, the element is the map's). |
 | `ShrikeNestFlora` / `ShrikeMeshes` | The flora that grows missiles, and the missile, bud and stem meshes. |
 | `ShrikeScopeOverlay` | The Serpent-style eyepiece cut to the mode's petal, the flight reticle on the weapons' axis, and the painted-target marker (local pilot only). |
 | `ElementPetalGeometry` / `ElementPetalImage` (UI) | Every element petal's traced outline, and the Serpent's petal window generalised to any of them. |
@@ -95,9 +95,9 @@ mode's action.** The three modes are picked with face and shoulder buttons. Mass
 
 | Input | Control | What it does | Element dial |
 |---|---|---|---|
-| X / Q | **Space mode** | RT (held) fires the Void Lance. | Charge: radius 1.5 → 5. The Space upgrade "Void Pierce" lets it break super-shielded mass. |
-| Y / F | **Charge mode** (RB / E until 2026-10-27) | RT (held) paints a target for the flora's missiles. | Space: lock cone 5° → 14° |
-| B / R | **Time mode** | RT shoots the Void Sling. | Time: cooldown 6 → 2.5 s |
+| X / Q | **Charge mode** (lance; the Space mode until 2026-12-11) | RT (held) fires the Void Lance. | Charge: radius 1.5 → 5. The Charge upgrade "Void Pierce" lets it break super-shielded mass. |
+| Y / F | **Space mode** (paint; the Charge mode until 2026-12-11; RB / E until 2026-10-27) | RT (held) paints a target for the flora's missiles. | Space: lock cone 5° → 14°. The Space upgrade "Salvo". |
+| B / R | **Time mode** | RT shoots the Void Sling. | Time: cooldown 4.4 → 4.1 s (`ShrikeConfig.asset`) |
 | A / Space | **Mass** | Docked: detach, leaving a nest behind. | Mass: 12 → 32 nest blocks; trail wavelength 8 → 4 |
 | LT / RMB (held) | **Zoom** | The Serpent's eyepiece: a magnified window in the top left, cut to the mode's element petal, with the targeted mass lit. | none |
 
@@ -105,9 +105,9 @@ mode's action.** The three modes are picked with face and shoulder buttons. Mass
 
 | Element | Upgrade | What it does |
 |---|---|---|
-| Charge | **Salvo** | Every nest flora launches `salvoLaunchScale` (2) times as often while you paint (`MissileEveryFor`). |
+| Charge | **Void Pierce** | The lance breaks super-shielded mass (gated in `ShrikeExecutor.IsPierceUnlocked`). |
 | Mass | **Armed Nests** | A nest you leave behind carries `armedNestMissiles` (2) instead of `detachNestMissiles` (`NestMissilesFor`). |
-| Space | **Void Pierce** | The lance breaks super-shielded mass. |
+| Space | **Salvo** | Every nest flora launches `salvoLaunchScale` (2) times as often while you paint (`MissileEveryFor`). |
 | Time | **Whipcrack** | The sling reaches its anchor in `whipcrackSeconds` (0.6 s) instead of `slingSeconds` (`SlingSecondsFor`). |
 
 **Docking.**
@@ -135,10 +135,10 @@ mode's action.** The three modes are picked with face and shoulder buttons. Mass
   - Each block faces outward.
   - `ShrikeTests.Nest_NoTwoBlocksClip_AtAnyCount` holds it for every count from 4 to 40.
 
-**Void Lance (Space mode, RT held).**
+**Void Lance (Charge mode, RT held).**
 - A 2400 u hitscan that breaks every block it passes, tested by ray against the block's box.
-- **Super-shielded mass only with the Space upgrade.** Below it, the beam passes super-shielded blocks
-  (`ShrikeRules.LanceBreaks`; the Serpent's Pierce gate, `IsUpgradeActive(Element.Space)`).
+- **Super-shielded mass only with the Charge upgrade, Void Pierce.** Below it, the beam passes super-shielded blocks
+  (`ShrikeRules.LanceBreaks`; the Serpent's Pierce gate, `IsUpgradeActive(Element.Charge)`).
 - It skips the block you sit on and the nest you are docked in.
 - A rival hull on the line is a scored petal hit.
 
@@ -152,7 +152,7 @@ mode's action.** The three modes are picked with face and shoulder buttons. Mass
 - An anchor broken while the tether is out gives the cooldown back.
 - A crystal resets the sling.
 
-**Targeting Array (Charge mode, RT held).**
+**Targeting Array (Space mode, RT held).**
 - Lock priority is **vessels, then fauna, then flora, then prisms**, by class first and then nearest the aim
   (`ShrikeRules.BetterLock`). A held lock stays to 1.6× the cone until something of a higher class enters the cone.
   - Vessels: rival hulls.
@@ -178,14 +178,15 @@ camera, weapons, zoom, etc. need to be aligned".
     (`SniperScopeActionExecutor`'s law). A pad's analog trigger is the dial; a mouse button ramps.
 - **The window is the selected mode's element petal**, cut by `ElementPetalImage`, a subclass of the Serpent's
   `ScopePetalImage`, from `ElementPetalGeometry`:
-  - Space mode: the Space kite. Charge mode: the Charge gem (the Serpent's window). Time mode: the Time diamond.
+  - Paint (Space) mode: the Space kite. Lance (Charge) mode: the Charge gem (the Serpent's window). Sling (Time)
+    mode: the Time diamond (`ShrikeRules.ModeElement`).
   - The outlines are traced off `Resources/ElementPetals/*_petal.png` and fitted into the square keeping each petal's
     true aspect. `ShrikeTests.Petals_*` hold them.
 - **What the mode would act on is LIT while scoped**, through `PrismLit` (the platform's GPU volume test, no
   per-prism CPU work), in the pilot's domain colour, its strength the zoom depth:
-  - **Space:** the lance's own swept cylinder (range 2400, the lance radius).
-  - **Charge:** the lock cone, plus a sphere on the painted target (the missile blast for mass).
-  - **Time:** the sling's path to the anchor and the anchor itself. Nothing is lit when there is no anchor, which
+  - **Lance:** the lance's own swept cylinder (range 2400, the lance radius).
+  - **Paint:** the lock cone, plus a sphere on the painted target (the missile blast for mass).
+  - **Sling:** the sling's path to the anchor and the anchor itself. Nothing is lit when there is no anchor, which
     reads as "the sling would not fire".
 - **Everything is on one axis.**
   - The lance's hit test, the tether, the lock cone, the eyepiece's camera and the lit volumes all start at the hull's
@@ -197,7 +198,7 @@ camera, weapons, zoom, etc. need to be aligned".
     lag.
   - The lance's beam is drawn from the barrel's muzzle to that point, so it leaves the gun and lands where the hit test
     ran.
-  - In Charge mode, both reticles draw the lock cone's true angular size.
+  - In the paint mode, both reticles draw the lock cone's true angular size.
 - **Painted-target marker:** a spinning, pulsing diamond at the target's screen position.
 - **Crosshairs in both views** (Garrett, 2026-10-16: "the zoom views needs crosshairs so i know where it is aiming in
   there"):
@@ -236,7 +237,7 @@ right thumb. The prefab has no touch overrides, so every button reaches the shar
 
 | Button | Raises | What it does |
 |---|---|---|
-| The four cards | `Button3Action` (Space mode), `FlipAction` (Charge mode), `Button2Action` (Time mode), `Button1Action` (Mass) | Pick the mode; Mass detaches from a dock |
+| The four cards | `Button3Action` (lance, the Charge card), `Button4Action` (paint, the Space card), `Button2Action` (sling, Time), `Button1Action` (Mass) | Pick the mode; Mass detaches from a dock |
 | **Trigger** (extra, primary, held) | `RightStickAction` (RT) | The mode's action while held: the lance fires, the paint holds, the sling shoots on the press |
 | **Zoom** (extra, **toggle**) | `LeftStickAction` (LT) | A tap raises the eyepiece and it stays up; the next tap lowers it |
 
@@ -251,20 +252,22 @@ right thumb. The prefab has no touch overrides, so every button reaches the shar
 
 ## 4. HUD
 
-The four cards follow the element map: Charge (Targeting Array) · Mass (Nest) · Space (Void Lance) · Time (Void Sling).
+The four cards follow the element map: Charge (Void Lance) · Mass (Nest) · Space (Targeting Array) · Time (Void Sling).
+Since 2026-12-11 (canon finding `finding:shrike-crossed`): the lance and the array swapped marks, so each card sits under
+the element that grows it (Charge widens the beam, Space the lock cone); each kept its own button, label and upgrade.
 The **selected mode's card** turns the ready colour.
 
 | Card | Shows | Ready colour when |
 |---|---|---|
-| Charge | **The count of missiles left across every flora**, a number generated into the card at runtime (the Squirrel's steal count is the pattern). The gauge is full while any missile is ready. | Charge is selected |
+| Charge | The lance cooldown | the lance (X) is selected |
 | Mass | The nest cooldown | docked |
-| Space | The lance cooldown | Space is selected |
+| Space | **The count of missiles left across every flora**, a number generated into the card at runtime (the Squirrel's steal count is the pattern). The gauge is full while any missile is ready. | the paint (Y) is selected |
 | Time | The sling cooldown | Time is selected |
 
 **The cards (2026-11-07 icon roster pass, `Tools/Build/icon_kit/specs/shrike.py`):** each card is drawn from the real
 hull in parts under its slot icon, painted by `ShrikeHUDView.RefreshParts`: the reticle solid and the missiles in while a
 lock is painted with a missile ready; the nest cup solid while docked and a flora once a nest stands; the lance's beam and
-broken prism while RT is held in Space mode (Void Pierce's block at Space 5); the sling's tether and laid blocks. Each
+broken prism while RT is held in the lance mode (Void Pierce's block at Charge 5); the sling's tether and laid blocks. Each
 level-5 upgrade adds a part once it unlocks: Salvo a second volley beside the missiles (while painting), Armed Nests
 the flora's second missile (once a nest stands), Whipcrack the whip chevrons on the tether. The
 "ready colour" is the pilot's domain now, not the CTA lime.
@@ -294,8 +297,8 @@ blocks. The 2026-10-15 control scheme and flora live in Unity only, until the st
 
 ## 7. Open
 
-- **Level-5 upgrades:** Space has "Void Pierce" (the lance breaks super-shielded mass). Charge, Mass and Time are open
-  design slots.
+- **Level-5 upgrades:** all four are filled (§3): Charge "Void Pierce", Mass "Armed Nests", Space "Salvo", Time
+  "Whipcrack".
 - **FMOD:** every event slot on `ShrikeConfig.asset` ships empty.
 - **Element minigames.** The Shrike's two studio minigames do not yet follow labmaker §1.5, one minigame per element:
   - Time: race - **Thornline** (`GameModes.Thornline`, 2026-11-07, `Arcade/THORNLINE.md`): thorn to thorn on the Void

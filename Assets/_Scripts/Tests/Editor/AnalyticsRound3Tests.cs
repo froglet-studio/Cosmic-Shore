@@ -267,6 +267,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AGuestNamesTheReplicatedLevelOnlyWhenEveryOpponentCarriesOne()
+        {
+            Assert.IsNull(MatchStanding.StampedAiDifficultyLabel(new int[0]), "no AI opponents: nothing sent");
+            Assert.AreEqual("Easy", MatchStanding.StampedAiDifficultyLabel(new[] { 1, 1, 1 }), "a coop guest's three Easy bots");
+            Assert.AreEqual("Mixed", MatchStanding.StampedAiDifficultyLabel(new[] { 2, 4 }));
+            Assert.IsNull(MatchStanding.StampedAiDifficultyLabel(new[] { 3, 0 }), "an unstamped bot: never guessed");
+            Assert.IsNull(MatchStanding.StampedAiDifficultyLabel(new[] { 9 }), "a level this build does not know");
+        }
+
+        [Test]
         public void PlacementAtQuitNeedsSomeScoreOnTheBoard()
         {
             Assert.IsNull(MatchStanding.PlacementAmong(new List<float> { 0f, 0f, 0f }, 0f), "a row of zeros is no order");

@@ -13,9 +13,12 @@ namespace CosmicShore.Gameplay
 
         protected override int ResolvePointTarget()
         {
+            // Per intensity: from I2 every hull starts at Charge 5 (the Magnet), and strikes come far faster.
+            int intensity = gameData != null && gameData.SelectedIntensity != null
+                ? gameData.SelectedIntensity.Value : 1;
             var overrides = EndConditionOverridesSO.Instance;
             return overrides != null
-                ? overrides.GetJackstrawStrikeTarget()
+                ? overrides.GetJackstrawStrikeTarget(intensity)
                 : EndConditionOverridesSO.DefaultJackstrawStrikeTarget;
         }
     }

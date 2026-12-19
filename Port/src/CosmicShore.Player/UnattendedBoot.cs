@@ -16,7 +16,8 @@ namespace CosmicShore.Player
     /// </list>
     /// Without this every unattended run (<c>--train</c>, <c>--race-judge</c>) sat in the Authentication scene
     /// forever: the overlay's wait was added to the boot after the trainer was written (2026-11).
-    /// It is used only by runs that have no person; a windowed or <c>--arcade</c> run still answers the prompts.
+    /// It is used only by runs that have no person: --train, --race-judge, a headless <c>--arcade</c> run and a windowed
+    /// <c>--arcade</c> run with a control port (an agent's). A windowed run a person plays still answers the prompts.
     /// </summary>
     internal static class UnattendedBoot
     {

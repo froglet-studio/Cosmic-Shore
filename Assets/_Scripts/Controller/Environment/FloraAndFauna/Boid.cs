@@ -684,12 +684,8 @@ namespace CosmicShore.Gameplay
                 yield return null;
             }
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // covering clients whose fade started ~RTT later, and a client does nothing (a
-            // client destroying a replicated NetworkObject is an NGO error). Unnetworked boids
-            // fall through to the legacy Destroy exactly as before.
-            if (DespawnOrDestroy()) yield break;
-
+            // Every peer removes its own husk after its own fade, a streamed boid included: it carries
+            // no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             Destroy(gameObject);
         }
 
@@ -706,17 +702,21 @@ namespace CosmicShore.Gameplay
             // by NewBlock WITHOUT Prism.Initialize, so they never register with the
             // spatial index - their colliders on the dedicated Mound layer are the
             // only way to find them (tiny population, narrow layer; physics is fine).
-            Collider[] colliders = new Collider[0];
-            while (colliders.Length == 0)
+            // Per frame per boid until it bonds, so no allocation (perf hunt 2026-12-01): the layer
+            // mask is resolved once and the query fills a shared growable buffer, so no hit is cut off.
+            // A non-empty result whose LAST visited assembler is non-null ends the hunt; otherwise retry
+            // next frame. That is decided BEFORE the yield, as the old loop did: an assembler destroyed
+            // during the yielded frame must not restart the hunt.
+            if (s_moundMask == 0) s_moundMask = 1 << LayerMask.NameToLayer("Mound");
+            bool done;
+            do
             {
-                int layerIndex = LayerMask.NameToLayer("Mound");
-                int layerMask = 1 << layerIndex;
-                colliders = Physics.OverlapSphere(transform.position, scanRadius, layerMask);
+                int found = OverlapMound(transform.position, scanRadius);
 
                 GyroidAssembler nakedEdge = null;
-                foreach (var collider in colliders)
+                for (int i = 0; i < found; i++)
                 {
-                    nakedEdge = collider.GetComponent<GyroidAssembler>();
+                    nakedEdge = s_moundHits[i].GetComponent<GyroidAssembler>();
                     if (nakedEdge && !nakedEdge.IsFullyBonded() && nakedEdge.preferedBlocks.Count == 0 && (nakedEdge.IsBonded() || nakedEdge.isSeed))
                     {
                         (var newBlock1, var gyroidBlock1) = NewBlock();
@@ -729,9 +729,10 @@ namespace CosmicShore.Gameplay
                     }
                 }
 
-                if (!nakedEdge) colliders = new Collider[0];
+                done = found > 0 && nakedEdge;
                 yield return null;
             }
+            while (!done);
 
             isTraveling = false;
 
@@ -739,6 +740,27 @@ namespace CosmicShore.Gameplay
             embeddedHealthPrism.IsLargest = false;
             embeddedHealthPrism.DeactivateShields();
             embeddedHealthPrism.Grow(-3);
+        }
+
+        static int s_moundMask;
+        static Collider[] s_moundHits = new Collider[32];
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetMoundQueryStatics()
+        {
+            s_moundMask = 0;
+            s_moundHits = new Collider[32];
+        }
+
+        /// <summary>OverlapSphere on the Mound layer into the shared buffer, grown until it holds every hit.</summary>
+        static int OverlapMound(Vector3 position, float radius)
+        {
+            while (true)
+            {
+                int n = Physics.OverlapSphereNonAlloc(position, radius, s_moundHits, s_moundMask);
+                if (n < s_moundHits.Length) return n;
+                s_moundHits = new Collider[s_moundHits.Length * 2];
+            }
         }
 
         private (Prism, GyroidAssembler) NewBlock()
@@ -1022,7 +1044,7 @@ namespace CosmicShore.Gameplay
         // --- Possession (Fauna.Possession) -------------------------------------
 
         public override float PossessionTopSpeed => Mathf.Max(1f, maxSpeed);
-        public override float PossessionMouthReach => Mathf.Max(base.PossessionMouthReach, FeedReach, feedingClusterRadius);
+        public override float PossessionMouthReach => CosmicShore.Utility.MathfNoAlloc.Max(base.PossessionMouthReach, FeedReach, feedingClusterRadius);
 
         /// <summary>A boid's body is its own prisms (and every block it lays takes its domain when laid), so it can be stolen.</summary>
         public override bool CanBeStolen => true;
@@ -1098,11 +1120,11 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform; integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer — the body prism is registered, moving mass, so its
-            // index entry must follow the replicated transform or this peer's AOE and fauna
-            // senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame); integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer — the body prism is registered, moving mass, so
+            // its index entry must follow the replicated pose or this peer's AOE and fauna senses
+            // would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();

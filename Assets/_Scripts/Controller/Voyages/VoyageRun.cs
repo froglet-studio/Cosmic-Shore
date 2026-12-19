@@ -127,11 +127,12 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Live hostile creatures (another domain than the Ark's) within <paramref name="radius"/> of
         /// <paramref name="at"/> in the world the Ark is in, nearest first into <paramref name="into"/> when given.</summary>
-        public int CountThreats(Vector3 at, float radius, List<Fauna> into)
+        public int CountThreats(Vector3 at, float radius, List<Fauna> into) => CountThreatsIn(CurrentCell, Ark, at, radius, into);
+
+        /// <summary><see cref="CountThreats"/> for any Ark in any cell (a rival Ark's crew counts its own).</summary>
+        static int CountThreatsIn(Cell cell, Ark ark, Vector3 at, float radius, List<Fauna> into)
         {
             into?.Clear();
-            var ark = Ark;
-            var cell = CurrentCell;
             if (!ark || !cell) return 0;
             int n = 0;
             float r2 = radius * radius;
@@ -200,6 +201,7 @@ namespace CosmicShore.Gameplay
             _active = true;
             _underway = _fallen = _fallTaken = _docked = _stickHanded = false;
             _seeded.Clear();
+            _seatSwaps.Clear();
             _voyageRaid.Clear();
             EnsureSea();
             // The escort's roles, at their defaults (an escort sim's overrides never leak into a voyage).
@@ -437,6 +439,8 @@ namespace CosmicShore.Gameplay
                     if (!_active) { swapper.DespawnAiCompanion(vessel); return; }
                     _wingmates.Add(vessel);
                     SquadDeployment.Seat(vessel.VesselStatus, seated);
+                    // The seat stays with the hull through a seat swap (VoyageRun.Seats.cs).
+                    _seatSwaps.Note(vessel.VesselStatus, seated);
                     Escort(vessel, seated);
                     // Released after the voyage opened: beside the Ark with the squad (or in the hangar, mid-intro).
                     FormUpLate(vessel.VesselStatus, seated);
@@ -582,7 +586,12 @@ namespace CosmicShore.Gameplay
         void PrepareLeg(VoyageJob job)
         {
             _profile = VoyageRules.CorridorProfile(_state, Content, job.From, job.To);
-            if (IsArkRace(job)) _raceCentres.Clear();   // the race's cells, as this leg's corridor stands them
+            if (IsArkRace(job))
+            {
+                // The race's cells, as this leg's corridor stands them.
+                _raceCentres.Clear();
+                _raceCells.Clear();
+            }
             // The way home sails faster (nothing is stolen on it; Voyage.asset, Homeward Ark Speed Factor); a named
             // voyage's Ark keeps the cell clock (VoyageRun.Sea.cs).
             if (_arkCfg != null && _baseArkSpeed > 0f)
@@ -601,6 +610,7 @@ namespace CosmicShore.Gameplay
             if (!cell || !_active || routeIndex < 0 || _profile == null || routeIndex >= _profile.Count) return;
             NoteLegCell(cell, routeIndex);
             NoteRaceCell(cell, routeIndex);
+            if (QuietRaceStart(cell, routeIndex)) return;   // the Ark Race's empty start cell (VoyageRun.ArkRace.cs)
             // The leg's pacing, times the voyage's own life scale (its cells are big: Shombith 2026-11-17, more fauna and
             // more crystals).
             float life = _def ? Mathf.Max(0.1f, _def.CellLifeScale) : 1f;
@@ -680,6 +690,7 @@ namespace CosmicShore.Gameplay
             else if (job.Verb == WorkVerb.Arrive) Resolve(VoyageRules.WorkDone(job, Tally()) ? JobOutcome.Succeeded : JobOutcome.Failed);
             else if (IsBounty(job)) BeginBounty(job);
             else if (IsHeist(job)) BeginHeist(job);
+            else if (IsLamplighter(job)) BeginLamplighter(job);
             else if (IsLeviathan(job)) CornerLeviathan(job);
             else if (job.Verb == WorkVerb.Meet) CheckWork();
             else if (IsCoreHold(job)) BeginCore(job);
@@ -865,6 +876,7 @@ namespace CosmicShore.Gameplay
             ClearCore();
             ClearBounty();
             ClearHeist();
+            ClearLamplighter();
             ClearLeviathan();
             _arrival = null;
         }
@@ -876,9 +888,11 @@ namespace CosmicShore.Gameplay
             {
                 // Not sailing yet (the leg is being laid): leaving freestyle ends the voyage.
                 if (_context?.IsFreestyleActive != null && !_context.IsFreestyleActive()) GiveUp("left freestyle");
+                TickSeatSwaps();
                 SeedSeats();
                 return;
             }
+            TickSeatSwaps();
             SeedSeats();
             TickParty();
             TickEscort();
@@ -891,6 +905,7 @@ namespace CosmicShore.Gameplay
             TickHold();
             TickBounty();
             TickHeist();
+            TickLamplighter();
             TickLeviathan();
             TickArkRace();
             TickNeighbours();
@@ -1146,7 +1161,8 @@ namespace CosmicShore.Gameplay
             var job = _state.Current;
             if (job == null || _state.AtSea) return;
             if (IsBounty(job)) return;   // a Bounty is decided by its fight (VoyageRun.Bounty.cs), not by arriving
-            if (IsHeist(job) || IsLeviathan(job)) return;   // decided by the heart and by the Leviathan, not by arriving
+            // Decided by the heart, by the Leviathan and at the Lamplighter, not by arriving.
+            if (IsHeist(job) || IsLeviathan(job) || IsLamplighter(job)) return;
             if (IsArkRace(job)) return;   // decided by the race (VoyageRun.ArkRace.cs)
             if (VoyageRules.WorkDone(job, Tally())) Resolve(JobOutcome.Succeeded);
         }
@@ -1163,24 +1179,6 @@ namespace CosmicShore.Gameplay
             Relic(r);
             SaveState();
             VoyageHarbour.RaiseChanged();
-        }
-
-        /// <summary>The pilot who brought the job carries it in their chronicle (Docs/Pilots/INVENTORY.md §3.1).</summary>
-        static void Chronicle(VoyageRules.Resolution r)
-        {
-            if (r == null || string.IsNullOrEmpty(r.ChronicleLine) || string.IsNullOrEmpty(r.PilotId)) return;
-            if (!PilotLoadoutStore.TryGetPilot(r.PilotId, out var person) || person == null) return;
-            person.AddChronicle(r.ChronicleLine);
-            AccountInventoryStore.Save();
-        }
-
-        /// <summary>A relic that came aboard rides in the Ark's hold like any find (DEPTH.md §5): at stake until home.</summary>
-        void Relic(VoyageRules.Resolution r)
-        {
-            if (r == null || string.IsNullOrEmpty(r.RelicId)) return;
-            var hold = _sea && _sea.Ark ? _sea.Ark.Hold : null;
-            if (hold) hold.Stow(r.RelicId);
-            Banner(TemplateText.Fill(Lines.Relic, "relic", r.RelicName));
         }
 
         /// <summary>
@@ -1306,6 +1304,7 @@ namespace CosmicShore.Gameplay
                 if (swapper && Alive(w) != null) swapper.DespawnAiCompanion(w);
             _wingmates.Clear();
             _seeded.Clear();
+            _seatSwaps.Clear();
             _holdMirror.Clear();
             EndAssaults();
             EndRaid();
@@ -1394,8 +1393,9 @@ namespace CosmicShore.Gameplay
         public static Domains LiveDomain(GameDataSO gameData) =>
             // The Ark's one domain, the host's pick (VoyageLobbyLink.ArkDomain; Shombith, 2026-11-21): every seat, the
             // Ark's hull and model and the home harbour fly it. The voyage scene spawns every person's vessel in it
-            // (MenuServerPlayerVesselInitializer), so the local player's domain agrees with it there.
-            VoyageLobbyLink.ArkDomain;
+            // (MenuServerPlayerVesselInitializer), so the local player's domain agrees with it there. The Ark Race's squads
+            // each fly their own Ark's (VoyageLobbyLink.MySquad, ArkDomain outside the race).
+            VoyageLobbyLink.MySquad;
 
         IVesselStatus LocalVessel() => Alive(_context?.GameData?.LocalPlayer?.Vessel);
 

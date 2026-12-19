@@ -60,6 +60,10 @@ namespace CosmicShore.UI
                                  "panel without one draws its pilots on the domain tiles' seat strips.")]
         protected ConfigureSeatLineup seatLineup;
 
+        [SerializeField, Tooltip("The picked seat's card under the lineup: its team tiles and the AI row (Rev 164, " +
+                                 "section 259). Optional.")]
+        protected ConfigureSeatCard seatCard;
+
         [SerializeField, Tooltip("Start / ready-up button.")]
         protected Button startButton;
 
@@ -197,6 +201,7 @@ namespace CosmicShore.UI
         public IReadOnlyList<DomainInfoData> DomainTiles => domainTiles;
         public Button StartButton => startButton;
         public ConfigureSeatLineup SeatLineup => seatLineup;
+        public ConfigureSeatCard SeatCard => seatCard;
         public GameObject WaitingForOthersLabel => waitingForOthersLabel;
         public FavoriteIcon Favorite => favoriteIcon;
 
@@ -456,6 +461,12 @@ namespace CosmicShore.UI
 
         /// <summary>Whether this panel shows an AI difficulty row at all.</summary>
         public bool HasAIDifficultyRow => aiDifficultyPicker;
+
+        /// <summary>The AI difficulty row, or null (read and pressed by the arcade fidelity run).</summary>
+        public AIDifficultyPicker AIDifficultyRow => aiDifficultyPicker;
+
+        /// <summary>The line the panel draws while Start is held ("Every pilot is on one team"), or empty.</summary>
+        public string ShownStartRefusal => startUnavailableLabel ? startUnavailableLabel.text : string.Empty;
 
         /// <summary>
         /// Show or hide the AI difficulty row. Passed either way, never only switched ON - the

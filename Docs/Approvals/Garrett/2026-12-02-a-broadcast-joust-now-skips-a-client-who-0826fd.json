@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-02-a-broadcast-joust-now-skips-a-client-who-0826fd",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-02T13:16:42+00:00",
+  "area": "vessel impacts (the joust)",
+  "summary": "A broadcast joust now skips a client whose copy of either hull has no pilot paired yet, the rule the crystal broadcasts already keep; it threw NullReferenceException in IsLocalUser on a guest loading a Maelstrom Skim Race.",
+  "why": "Unhandled RPC exception on Yash's guest, 2026-12-02 test with Caleb; the server still records the point.",
+  "branch": "fix/mp-joust-pilotless-hull",
+  "commit": "9df939b50",
+  "paths": [
+    "Assets/_Scripts/Controller/ImpactEffects/Impactors/NetworkVesselImpactor.cs"
+  ]
+}

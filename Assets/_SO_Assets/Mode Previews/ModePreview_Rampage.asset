@@ -23,6 +23,11 @@ MonoBehaviour:
   DurationSeconds: 90
   SpawnFromCellRing: 1
   SpawnDistanceOutsideNucleus: 500
-  SpawnRingRadiusFloor: 0
+  SpawnRingRadiusFloor: 990
+  SpawnRingRadiusFloorByIntensity:
+  - 990
+  - 892
+  - 794
+  - 696
   SpawnFormation: 0
   SpawnPoints: []

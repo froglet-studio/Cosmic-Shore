@@ -501,23 +501,23 @@ dated heading, with the intensity and who was an AI.
 
 ## The kit slot, and the joust against the silence rule (2026-12-01)
 
-**Slot: Charge** (Garrett, 2026-12-01: every vessel's kit is Charge, Time, one Mass-Space game, and a Party game
-later). Joust teaches the Squirrel's Charge ability, Crystal Joust: a joust needs speed, and Charge lowers the speed it
+**Slot: Charge** (Yash's core game rule of 2026-12-02 in `Docs/ArcadeRestructure/PLAN.md`: every vessel's kit is one
+Time, one Charge and one Mass-Space game, Party games later). Joust teaches the Squirrel's Charge ability, Crystal Joust: a joust needs speed, and Charge lowers the speed it
 needs. It teaches that today: the only score is a joust, and at I1 a joust needs 1.5 times cruise.
 
-**Garrett, the same day:** "when hitting a vessel with charge, the vessel looses its charge and space abilities
-momentarily... for squirrel, when jousted / hit by another vessel or it's charge / space abilities, then the squirrel
-looses it's stealing ability (space), but keeps skimming (time)".
+**The Charge idea in Yash's account of 2026-12-01** (not confirmed by Garrett; `PLAN.md` lists Charge as still open):
+a Charge hit takes away the victim's Charge and Space abilities for a moment. For the Squirrel, a pilot jousted or hit
+by another vessel's Charge or Space ability loses its stealing (Space) and keeps skimming (Time).
 
 **Checked against the code: Joust already does this, through the platform. Nothing in the mode was changed.**
 
-| Garrett's rule | What the code does | Where |
+| The idea | What the code does | Where |
 |---|---|---|
 | a joust takes the loser's abilities for a moment | a joust is a Strike, 8 points, admitted by `CombatHitDrain.TryAdmit`, which silences the loser for 8 / 10 x 4 x 1 = **3.2 s**; a second joust adds 3.2 s; the ceiling is 8 s | `VesselCombatHitBySkimmerEffectSO`, `VesselSilence.OnHitAdmitted`, `VesselSilenceConfig.asset` (`secondsPerPetal` 1, `maxSeconds` 8, contact is a silencing source) |
 | loses its Charge ability | a silenced Squirrel's overtake scores no joust point and takes no petals; it cannot joust a creature's crystal | `VesselExplosionBySkimmerEffectSO.Execute` (the `IsSilenced` return), `CombatHitDrain.TryAdmit`, `LifeForm.Jousted`, `Fauna.Predated` |
 | loses its stealing (Space) | every prism that is not its own colour deflects its steal, a rival's and a neutral one alike | `Prism.Steal` asks `DeflectsSilenced` first |
 | keeps skimming (Time) | the skim boost is a separate effect with no silence gate, so every prism it passes still pays boost | `SkimmerBoostPrismEffectSO` |
-| (not in Garrett's sentence) the Boost Ring | still laid, but its prisms come out plain, not danger, so at Time 5 it does not pay Live Wire's 10x | `Prism.Initialize`, `suppressDangerProduction` 1 |
+| (not in the idea) the Boost Ring | still laid, but its prisms come out plain, not danger, so at Time 5 it does not pay Live Wire's 10x | `Prism.Initialize`, `suppressDangerProduction` 1 |
 
 So in a Joust match the loser of a joust cannot joust back for 3.2 s and can still fly, skim and build boost. At
 90 u/s that is 288 u of flight; a second joust inside the window makes it 6.4 s.

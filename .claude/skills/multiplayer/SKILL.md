@@ -29,11 +29,11 @@ leaves exactly what to test and the result to expect. Unity keeps shipping on NG
 - **Do not change Unity versions or packages.** A new dependency in Amoebius (for example Steamworks.NET) is flagged to
   the owner first.
 - **Never accept consent or a privacy prompt on the owner's or a player's behalf** (harnesses press "No thanks").
-- **`/verify-unity` gates every Unity C# commit.** A cloud session has no editor: say so in the commit and add the
+- **The verify rule gates every Unity C# commit.** A cloud session has no editor: say so in the commit and add the
   change to `Docs/UNITY_VERIFICATION_CHECKLIST.md` with an MPPM repro. Never claim a verification that did not run.
   *Dated note: CLAUDE.md (Shombith, 2026-10-29) spells the rule as `bash Tools/Build/unity_refcompile/run.sh` plus
   `bash .claude/skills/ship/gates.sh`; `bash Tools/Build/verify_unity.sh --project <worktree>` is the headless
-  real-editor compile and EditMode run; `/verify-unity` itself is not required until that skill merges.*
+  real-editor compile and EditMode run.*
 - **Amoebius (`Port/`) never changes the Unity project** (`Port/CLAUDE.md`). A commit is either Port-only or Unity-side,
   never both.
 - **Never copy code from Unity's Netcode, Unity Transport or Multiplayer Services packages.** They are under the Unity
@@ -80,7 +80,7 @@ learner, a report or a test command (root `CLAUDE.md` § "AI learning is automat
 | The pinned packages (`Packages/manifest.json`; never bumped without the owner) | NGO `com.unity.netcode.gameobjects` 2.13.3, Sessions `com.unity.services.multiplayer` 2.3.3, Transport 2.7.4, MPPM `com.unity.multiplayer.playmode` 2.0.2, Friends 1.3.0, `com.unity.multiplayer.tools` 2.2.12 (`com.unity.multiplayer.widgets` removed) |
 | The test logs and the sweep | `Tools/Build/net_logs.py` (§5); `Assets/_Scripts/Editor/Diagnostics/NetTestLogs.cs` and `BugHuntAutoSend.cs` (the writer and the send); `Docs/PartySystem/SWEEP_LOG.md` (one row per sweep) |
 | Scenarios a machine runs | `Tools/Build/prisma_party_scenarios/` (five Amoebius processes, 14 rows: T1-T7, T4-lobby, `net`; 14/14 on 2026-10-09; down since #1089, 2026-10-14, until it moves to the UGS stand-ins); **`Tools/Build/net_scenarios.py`** (the owner's rows 2-5 as scripted Amoebius runs with injected faults, judged from the merged timeline; `--self-test` green on 2026-11-07, its `--run` driver unverified; §4); `Tools/Build/mp_auto.py` (in flight on `claude/mp-plan-p0`: built development players host and join from a terminal, `-csMpAutoHost` / `-csMpAutoJoin`, each step an `mpAuto` mark) |
-| The edit-mode suites | `Assets/_Scripts/Tests/Editor/` (`Docs/Multiplayer/TESTS.md` lists them by area); headless in Amoebius: `bash Tools/Build/prisma_edit_mode_tests/run.sh` (it stopped building on 2026-11-01, 102 engine APIs; 72 filled 2026-11-05) |
+| The edit-mode suites | `Assets/_Scripts/Tests/Editor/` (`Docs/Multiplayer/TESTS.md` lists them by area); headless in Amoebius: `python3 Tools/Build/editmode_headless/run.py` (every test file, judged against the merge base; `Docs/Testing/HEADLESS.md`, 2026-12-13). The older `bash Tools/Build/prisma_edit_mode_tests/run.sh` runs a list of 48 files and stops at the first compile error (it stopped building on 2026-11-01; on 2026-12-13 the whole block was 20 errors in the fauna stream's FastBuffer calls, fixed in `Port/`) |
 | Amoebius networking, built in one place (`NetStack.Install`) | `Port/src/CosmicShore.Engine/Networking/Wire/` (transport, relay, `Ugs/` sign-in and Lobby, simulator, faults: `COSMIC_SHORE_NET_SIM`, `COSMIC_SHORE_NET_FAULT`, `do netsim` / `do netfault` on the control port); `Port/src/CosmicShore.Player/NetTestLog.cs` |
 | The Relay region (Settings > REGION) | `RelayRegionPreference` (the choice; `CreateWithFallbackAsync` wraps every Relay session create and falls back to Auto once), `RelayRegionProbe` (regions + QoS ping), `UI/Modals/RegionSettingsView`. Only the HOST's region counts: Auto puts the relay closest to the host, which is what gave a US-host / India-guest party ~1200 ms |
 | The party docs route table | `Docs/claude/MULTIPLAYER_AND_SOCIAL.md` § "Party / Presence / NetDiag docs": the doc to read first for each class you touch, and the rule that every UGS call goes through `UgsRequestPolicy.ExecuteAsync` |

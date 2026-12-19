@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-b40-again-the-policy-no-longer-spends-it-add693",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-03T17:51:06+00:00",
+  "area": "UGS request policy (UgsRequestPolicy)",
+  "summary": "B40 again: the policy no longer spends its one Conflict retry on a lobby join refused 'player is already a member of the lobby' (IsAlreadyLobbyMember); it stays a Conflict for every reader of the class, and StaleLobbyMembership retries it after removing the stale membership. Also: a failed client party leave now removes us from that lobby (one RemovePlayer request, only on a failed leave). Branch claude/b40-first-join-clean.",
+  "branch": "claude/b40-first-join-clean",
+  "commit": "ee148dcc1"
+}

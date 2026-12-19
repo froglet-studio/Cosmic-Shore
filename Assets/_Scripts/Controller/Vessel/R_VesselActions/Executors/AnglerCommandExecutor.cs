@@ -136,7 +136,7 @@ namespace CosmicShore.Gameplay
         // ------------------------------------------------------------------ read by the HUD
 
         public int TamedCount => _tamed.Count;
-        public int SquadCap => config ? config.SquadCap : 0;
+        public int SquadCap => config ? config.SquadCapFor(_status) : 0;   // Mass grows the school
         public int PaintedCount => _painted.Count;
         public bool Luring => _luring;
         public bool Painting => _cmdHeld && _eraseDepth <= 0.5f;
@@ -336,7 +336,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public bool OmniMorph(Vector3 at)
         {
-            if (_status == null || !config || _tamed.Count >= config.SquadCap) return false;
+            if (_status == null || !config || _tamed.Count >= config.SquadCapFor(_status)) return false;
             var cell = NearestCell(at);
             if (!cell) return false;
             var pool = config.OmniFauna;
@@ -347,7 +347,7 @@ namespace CosmicShore.Gameplay
             FaunaConfigurationSO cfg = null;
             for (int i = 0; i < pool.Count && !cfg; i++)
                 if (IsMorphable(pool[i]) && pick-- == 0) cfg = pool[i];
-            if (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority) return false;
+            if (FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority, cell.IsSatellite, FaunaPopulationSync.Streams(cell))) return false;   // the cell's stream brings it
             if (cell.HasFaunaPen) at = cell.ClampToFaunaContainment(at, at);
             var f = CellLifeSpawnerBase.SpawnFaunaWithDomain(cell, cfg.FaunaPrefab, at, cell.ControllingDomain, at, cfg);
             if (!f) return false;
@@ -561,7 +561,7 @@ namespace CosmicShore.Gameplay
             {
                 var cfg = _floraSeeds[i];
                 if (!cfg || !cfg.FloraPrefab) continue;
-                if (cfg.NetworkSynced && !FloraNetworkSync.IsSimAuthority) continue;
+                if (FloraNetworkSync.CanReplicate(cell, cfg) && !FloraNetworkSync.IsSimAuthority && !cell.IsSatellite) continue;   // the host plants it
                 float th = i * AnglerCommandMath.GoldenAngle, ring = i == 0 ? 0f : 8f + Mathf.Sqrt(i) * 6f;
                 Vector3 at = lure + (t.right * Mathf.Cos(th) + t.up * Mathf.Sin(th)) * ring;
                 CellLifeSpawnerBase.SpawnFlora(cell, cfg.FloraPrefab, null, cfg, at, domainOverride: _status.Domain);
@@ -886,7 +886,7 @@ namespace CosmicShore.Gameplay
             if (!cell) return;
             var cfg = KeeperSpecies(cell);
             if (!cfg) return;
-            if (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority) return;   // a client never originates a replicated species
+            if (FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority, cell.IsSatellite, FaunaPopulationSync.Streams(cell))) return;   // a client never originates a species its cell streams
 
             Vector3 at = AnglerCommandMath.FormationSlot(0, t.position, t.forward, t.right, t.up, config.FormBack);
             if (cell.HasFaunaPen) at = cell.ClampToFaunaContainment(at, at);
@@ -1082,7 +1082,7 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
                 m.Tame = AnglerCommandMath.TameStep(m.Tame, dL < HoldReach, dt, config.TameTime, config.TameDecay);
-                if (m.Tame >= 1f && _tamed.Count < config.SquadCap)
+                if (m.Tame >= 1f && _tamed.Count < config.SquadCapFor(_status))
                 {
                     _lured.RemoveAt(i);
                     JoinSchool(m);

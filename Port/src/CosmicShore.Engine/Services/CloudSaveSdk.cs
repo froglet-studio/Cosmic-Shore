@@ -70,6 +70,13 @@ namespace CosmicShore.Engine.Services
             var copy = new Dictionary<string, object>(data);
             return SaveAsync(copy).ContinueWith(_ => new Dictionary<string, string>());
         }
+        /// <summary>The write-locked save (SaveItem values): the value is stored, the lock is not checked locally.</summary>
+        Task<Dictionary<string, string>> SaveAsync(IDictionary<string, Models.SaveItem> data, Models.Data.Player.SaveOptions options)
+        {
+            var copy = new Dictionary<string, object>();
+            foreach (var kv in data) copy[kv.Key] = kv.Value?.Value;
+            return SaveAsync(copy, options);
+        }
         Task DeleteAsync(string key, Models.Data.Player.DeleteOptions options = null) => Task.CompletedTask;
         Task DeleteAllAsync(Models.Data.Player.DeleteAllOptions options = null) => Task.CompletedTask;
         Task<List<Models.ItemKey>> ListAllKeysAsync(Models.Data.Player.ListAllKeysOptions options = null)

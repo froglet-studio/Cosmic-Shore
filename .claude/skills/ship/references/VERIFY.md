@@ -4,6 +4,11 @@
 
 Read when a gate exits non-zero and you are about to report it, when you need to state what `unity_refcompile` proved, or when Amoebius comes up.
 
+- **`ship_gates.py` has no `--help`: an unknown flag RUNS EVERY GATE.** It reads `--list`,
+  `--self-test`, `--changed`, `--jobs N` and `--no-refcompile` and ignores anything else, so
+  `ship_gates.py --help` starts a second full run (reference compile included) beside the one
+  already going (2026-12-11). To see the gates and their commands use `--list`; to A/B one gate
+  on a clean base, run its own script from that list in the base worktree.
 - **These gates do not share a command line, and a wrong flag exits 2 — which reads as a
   FAILURE.** `check_enum_member_references.py`, `check_switch_label_collisions.py`,
   `check_using_directives.py` and `check_elemental_floats.py` take `--check`;
@@ -35,6 +40,20 @@ audits changed YAML assets against the schema it wrote. A green run of it (negat
 evidence: the verification line may say "compiled against Unity reference assemblies
 (`unity_refcompile`), not opened in the editor" instead of "not compiled". How to run it, and its
 false positives: `/asset-surgery` §4.
+
+**A SPARSE checkout (a cloud session that checked out only `Assets/**/*.cs` and docs) fails dozens of asset gates
+with `FileNotFoundError`, `is missing` or `DRIFT`, none of them the branch's** (2026-12-13, claude/urchin-ride-feel:
+148 FAIL lines, every one a missing prefab, asset or .meta). Do not widen the checkout to chase them (a `blob:none`
+clone fetches every blob). A/B instead: `git worktree add --no-checkout --detach <tmp> origin/bleeding-edge`, copy the
+branch worktree's `info/sparse-checkout` into `git sparse-checkout set --no-cone`, check out, run
+`ship_gates.py --no-refcompile` in both, and diff the sorted `ok/FAIL/SKIP <label>` lines: identical sets mean the
+reds are the checkout's. For `unity_refcompile` itself the sparse set needs `/Packages/`, `/ProjectSettings/`,
+`/Assets/**/*.asmdef`, `*.asmref`, `*.rsp`, `*.dll` AND their `.meta` files: without `*.dll.meta` it reports ~49,000
+errors ("Vector3 exists in both Microsoft.Unity.Analyzers and UnityEngine.CoreModule"), because the plugin import
+settings live in the metas. A pure-math file's edit-mode tests run outside Unity on the shared stubs:
+`Tools/Build/brittlestar_harness/{Stubs,NUnitShim}.cs` + `Tools/Build/angler_command_parity/Runner.cs` + the math file
++ its test, compiled with the SDK's `csc.dll` (copy `angler_command_parity/run.sh`); the stubs lack `Mathf.Pow` and the
+`Vector3` indexer, so write `r * r` and a component helper.
 
 **Amoebius is not part of a ship.** A ship never builds, tests or patches Amoebius (Shombith, 2026-10-31). The
 engine is brought up to date with the game every three weeks by the scheduled **Amoebius update** task (a fresh cloud

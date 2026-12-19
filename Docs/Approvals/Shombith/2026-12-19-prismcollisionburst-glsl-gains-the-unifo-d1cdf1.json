@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-prismcollisionburst-glsl-gains-the-unifo-d1cdf1",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T12:00:26+00:00",
+  "area": "Amoebius's hand shader for the collision burst",
+  "summary": "PrismCollisionBurst.glsl gains the uniform _PrismAccretionShape and one branch in pcbSuction that calls the game's PrismBurstAccretionPose (included from the HLSL) when the stamp carries a disk. Not built or run in Amoebius in this session.",
+  "why": "keeps the engine's suction the same as Unity's for the Stoat hole's prism-made disk",
+  "branch": "claude/stoat-accretion-disk",
+  "lane": "amoebius",
+  "commit": "676f30d1b",
+  "paths": [
+    "Port/src/CosmicShore.Content/Shaders/Hand/PrismCollisionBurst.glsl"
+  ]
+}

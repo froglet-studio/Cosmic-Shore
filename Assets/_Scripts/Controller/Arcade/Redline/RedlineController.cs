@@ -18,7 +18,10 @@ namespace CosmicShore.Gameplay
     /// than Soar alone can make, so the race never needs the trigger difference (Yawstery, Mass), the
     /// Sting or the Kabloom. Intensity 1 is flat out end to end; 2 asks one corner, 3 two, and 4
     /// three (one with the triggers off, one at a third, a knife-edge held flat only by being
-    /// exact) through 44 u mouths. See <see cref="RedlineCourse"/> for the curve and the ladder.</para>
+    /// exact) through 44 u mouths. See <see cref="RedlineCourse"/> for the curve and the ladder. Every rung also stands
+    /// its own garden of ruins round the line (<see cref="RedlineRuins"/>, 2026-12-09): I1 arches, a tunnel and vines
+    /// that wrap it, I2 the first doorway, I3 a maze of bars, I4 the turning wheel. A hit bleeds the Manta's Soar, so a
+    /// line that strays into one costs a wind-up.</para>
     ///
     /// <para><b>Time crystals</b> (<see cref="RedlineTimeCrystals"/>, from intensity 2): one Time
     /// level each, which on the Manta is Soar's top speed. On the line at I2-I3, inside the apexes
@@ -208,7 +211,7 @@ namespace CosmicShore.Gameplay
             ResetHeat();
             ClearTimeCrystals();
             RedlineTimeCrystals.Place(_course, Intensity, _placeScratch);
-            // The I4 ruins stand round the crystals' places (RedlineController.Ruins), so they are laid from them.
+            // Every rung's ruins stand round the crystals' places (RedlineController.Ruins), so they are laid from them.
             LayRuins(_placeScratch);
             if (_placeScratch.Count == 0) return;
             if (ElementalCrystalSetSO.Load() == null)

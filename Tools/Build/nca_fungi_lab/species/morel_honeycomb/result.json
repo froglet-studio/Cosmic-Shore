@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "morel_honeycomb",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.501,
+  "grown_iou": 0.345,
+  "stability_iou": 0.483,
+  "stability_drift": 0.003147,
+  "regen_iou": 0.466,
+  "wall_secs": 546
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.01416,
+   "iou": 0.004,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.01041,
+   "iou": 0.295,
+   "secs": 71
+  },
+  {
+   "it": 100,
+   "loss": 0.00707,
+   "iou": 0.348,
+   "secs": 193
+  },
+  {
+   "it": 150,
+   "loss": 0.00737,
+   "iou": 0.501,
+   "secs": 320
+  },
+  {
+   "it": 200,
+   "loss": 0.00552,
+   "iou": 0.409,
+   "secs": 432
+  },
+  {
+   "it": 250,
+   "loss": 0.00529,
+   "iou": 0.414,
+   "secs": 487
+  },
+  {
+   "it": 299,
+   "loss": 0.00539,
+   "iou": 0.414,
+   "secs": 542
+  }
+ ]
+}

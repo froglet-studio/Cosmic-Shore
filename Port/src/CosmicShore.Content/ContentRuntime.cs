@@ -84,6 +84,7 @@ namespace CosmicShore.Content
             Shader.SourceInfoCatalog = ShaderProperties.SourceInfo;
             ShaderGraphs = new Shaders.ShaderGraphCatalog(Db);
             Shader.GraphCompiler = ShaderGraphs.For;
+            Shader.ScreenPassCompiler = ShaderGraphs.ScreenPass;
             Shader.TextureByGuid = guid => Assets.Load<Texture>(new ObjRef(2800000, guid, 3));
         }
 

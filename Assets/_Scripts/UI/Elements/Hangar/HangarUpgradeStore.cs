@@ -36,11 +36,14 @@ namespace CosmicShore.UI
         {
             var profile = PlayerDataService.Instance;
             int saved = profile ? profile.GetHangarUpgradeLevel((int)vessel, (int)element) : 0;
-            int device = PlayerPrefs.GetInt(LegacyDeviceKey(vessel, element), 0);
+            // Clamped before the comparison: a stored legacy level above MaxLevel would otherwise stay "higher" than the
+            // clamped level written back, adopt again on every read, and each adoption raises OnProfileChanged, which
+            // redraws the cards, which read again (the StackOverflow on E-7ce2c75c91).
+            int device = Mathf.Clamp(PlayerPrefs.GetInt(LegacyDeviceKey(vessel, element), 0), 0, MaxLevel);
             // Levels only go up, so the higher of the two is what the player paid for. Adopted only once the
             // cloud profile has loaded: a save before then would copy a default profile over the player's record.
             if (device > saved && profile && profile.IsInitialized)
-                profile.SetHangarUpgradeLevel((int)vessel, (int)element, Mathf.Clamp(device, 0, MaxLevel));
+                profile.SetHangarUpgradeLevel((int)vessel, (int)element, device);
             return Shown(Mathf.Max(saved, device));
         }
 

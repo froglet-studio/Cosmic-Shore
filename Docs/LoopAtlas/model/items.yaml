@@ -10,6 +10,7 @@ areas:
 - id: ai
   name: AI
   is: Vessel AIs, their training and the learning sweeps.
+  owner: Yash
 - id: art
   name: Art and sound
   is: Models, icons, portraits, colour, music and sound.
@@ -19,6 +20,13 @@ areas:
 - id: tooling
   name: Tooling
   is: The team's tools, such as studios, skills, Amoebius, CI and this atlas.
+  owner: Shombith
+- id: qa
+  name: Testing and QA
+  is: Tests asked for from the atlas (a card's Test button), playtests and verification passes (the atlas Tests view).
+- id: lore
+  name: Lore
+  is: Canon and speculation about the world, its factions, places and pilots (Docs/Lore, the atlas Lore view).
 items:
 - id: kit-drift
   name: Kit drift check
@@ -45,10 +53,309 @@ items:
   in: x
   prop:
     s: add
-    note: 'Garrett''s design: every move the Goby makes is a charged launch from one perch to the next. A tap is a short
-      hop (140 u) and a full 0.8 s charge goes 600 u; the landing is always a perch, so short hops count too. While perched,
-      the person''s two thumbs turn the hull, and the turn sets the Pistol''s plane. Today the Goby cruises between perches
-      on two-thumb flight (its AI at aiCruiseSpeed 100), only darts that end 900 u or more from the last perch make a perch,
-      and shorter ones are dashes.'
+    note: 'Built in the game on Garrett''s word (1a5ece719, 2026-11-24): the Goby is pinned at every landing, the two thumbs
+      only turn it and set the Pistol''s plane, and a 140-600 u dart by charge is its only movement; the seat AI and the
+      Perch Run and Regatta coaches turn in place and hop aside when coral blocks the line. Perch Run''s reader clocks stay
+      36.0 / 37.8 / 36.8 / 30.5 s. The atlas still shows this as an idea: it needs the owner''s develop and done to reach
+      Now, and the Goby''s Proposed combo ''Length and line'' describes what now ships. Not yet flown in the Unity editor
+      (checklist entry).'
   src:
   - Garrett, project chat, 2026-11-24
+- id: fauna-lab-pick
+  name: Pick the new lab creatures for the game
+  area: art
+  is: Choose which of the new lab creatures go into the game, then port them.
+  in: x
+  prop:
+    s: add
+    note: 'The Fauna Lab holds about seventy new bodies from 2026-12-06 (24 murmuration flyers, 3 burrowing grazers, 40
+      predator and prey creatures). Thirteen of the forty sit under the 0.41 outline bar, mostly against a flyer, and the
+      three grazers and most flyers have no element forms of their own yet. Nothing moves to Unity until a person picks:
+      choose on the lab page which bodies stay, which get reshaped and which are cut, then port the picks with unity_port.py.
+      Since 2026-12-13 the first picks are in: Garrett approved four lab flock rules (Spindle Swifts, Kite Tail, Hourglass
+      Swarm, Flashburst) and they fly in the game in a new Murmurations cell (PR #2913, Docs/MURMURATION_FAUNA.md), Giant
+      Kelp and Veil Lantern joined the Untested Lifeforms cell (PR #2912), and the Spawn Matrix reaches every one of them
+      (PR #2914). None is opened in Unity yet. Still unpicked: the burrowing grazers and the forty predator and prey bodies,
+      and the Swift has no Time, Mass or Space anatomy of its own.'
+  src:
+  - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
+  - Docs/MURMURATION_FAUNA.md (PRs
+- id: a-blind-spots-these-should-all-be-instrume-8zs6
+  name: 'Blind spots: These should all be instrumented'
+  area: app
+  is: 'On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass through
+    these loops'
+  in: x
+  prop:
+    s: add
+    note: 'On Blind spots (bucket:data/gaps): These should all be instrumented. Why: then we can measure when people pass
+      through these loops'
+  src:
+  - map idea, Garrett, 2026-12-10
+- id: a-docs-5-2-h-this-should-allow-people-to-i-hguf
+  name: 'Docs · 5.2 h: This should allow people to interrogate the audio docs'
+  area: game
+  is: 'On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs. Why:
+    then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout so
+    people con continue zooming into the relevant informantion of interest for every location that we zoom into'
+  in: x
+  prop:
+    s: add
+    note: 'On Docs · 5.2 h (bucket:people/unattributed/kind/docs): This should allow people to interrogate the audio docs.
+      Why: then we can see what docs influence the audio of the game. this idea should be generalized and applied throughout
+      so people con continue zooming into the relevant informantion of interest for every location that we zoom into'
+  src:
+  - map idea, Garrett, 2026-12-10
+- id: a-dbrutus-for-each-user-i-should-be-able-t-gha7
+  name: 'dbrutus: for each user I should be able to see and inspect what game, vessel or '
+  area: game
+  is: 'On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they worked
+    on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on in the arcade..
+    Why: then we can see what people did instead of just what areas they touched.'
+  in: x
+  prop:
+    s: add
+    note: 'On dbrutus (P:dbrutus): for each user I should be able to see and inspect what game, vessel or minigame they
+      worked on, the portal into arcade etc. should not take me to the arcade it should take me to the game he worked on
+      in the arcade.. Why: then we can see what people did instead of just what areas they touched.'
+  src:
+  - map idea, Garrett, 2026-12-10
+- id: canon-grammar-pass
+  name: Every element reads as itself on every hull
+  area: game
+  is: 'Canon findings tempo-leaks, strike-in-space, scarab-swapped, shrike-crossed, empty-scalings: move each misplaced
+    scaling to the element it reads as and give each slot its own reading, so the four-icon row tells the truth.'
+  src: ['Claude, 2026-12-11']
+  now:
+    s: built
+    note: 'Built and merged 2026-12-11 on Garrett 2026-12-11 08:35 UTC (''do it all. ship it all. merge it all.''). PRs
+      2773, 2774, 2779, 2780, 2781, 2782, 2783, 2788, 2789, 2790, 2795. Shrike''s Void Lance is under Charge and the Targeting
+      Array under Space; eight tempo scalings moved to Time with numbers kept, each slot given its own reading; Thresher
+      and Orca blasts on Charge; Angler leads a bigger school; Grizzly''s Space throws the bombs. Open: Scarab Space, Urchin
+      (rework), Grizzly Space 5. Not flown: playtest 2026-12-12.'
+- id: a-understand-cosmic-shore-don-t-use-the-ct-zbjy
+  name: 'Understand Cosmic Shore: don''t use the CTA color for learned content.'
+  area: game
+  is: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to learn
+    should be the call to action. Something learned doesn''t make sense as a call to action'
+  in: x
+  prop:
+    s: add
+    note: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to
+      learn should be the call to action. Something learned doesn''t make sense as a call to action'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': onboarding
+  build:
+    s: building
+    what: 'On Understand Cosmic Shore (onboarding): don''t use the CTA color for learned content.. Why: the next thing to
+      learn should be the call to action. Something learned doesn''t make sense as a call to action'
+    by: Garrett
+    at: '2026-12-11'
+    branch: claude/live-onboarding-cta-zbjy
+- id: a-skills-there-should-be-other-views-into--31mt
+  name: 'Skills: there should be other views into skills like their usage'
+  area: tooling
+  is: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the time
+    but it is buried. the skills in frequent usage should have a view that shows that.'
+  in: x
+  prop:
+    s: add
+    note: 'On Skills (tools/skills): there should be other views into skills like their usage. Why: we use ship all the
+      time but it is buried. the skills in frequent usage should have a view that shows that.'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': tools/skills
+- id: jewel-wasp-kit
+  name: Put the Jewel Wasp's kit in the atlas and the Fleet Codex
+  area: game
+  is: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+    Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+    has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+    it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+    the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  in: x
+  prop:
+    s: add
+    note: 'The Jewel Wasp ships with an ability map (Assets/Resources/ElementalAbilityMaps/JewelWasp.asset: Leave / Attack,
+      Root, Sting / Suction, Swim / Burst) and three element games (Burrow Run, Marionette, Gorge), yet model/fleet/JewelWasp.yaml
+      has no verbs and no combos, and Docs/FleetCodex/abilities.json has no entry. froglet_atlas insights (2026-12-11) ranks
+      it the fleet''s one high ''uneven'' finding: no vessel doc, no combos, no pilots who fly it, no AI experiment. Fill
+      the kit from the ability map''s own prose, then one combo per genome so its AI has genes.'
+  src: ['Claude, 2026-12-11']
+- id: stale-proposal-review
+  name: Steward asks keep, park or drop for proposals that wait 30 days
+  area: tooling
+  is: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and no decision
+    for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park / drop question
+    for its area owner (a request row, never a decision), so nothing waits silently. The Insights view already names them;
+    this closes the loop to a person.'
+  in: x
+  prop:
+    s: add
+    note: 'froglet_atlas insights (2026-12-11) finds 24 ''ideas everyone forgot'': proposals and ideas with no task and
+      no decision for over 30 days (P13, P15 among them). The steward run could list each one on the Board as a keep / park
+      / drop question for its area owner (a request row, never a decision), so nothing waits silently. The Insights view
+      already names them; this closes the loop to a person.'
+  src: ['Claude, 2026-12-11']
+- id: a-understand-cosmic-shore-we-should-be-abl-47qh
+  name: 'Understand Cosmic Shore: We should be able to rearrange different graphs into di'
+  area: game
+  is: 'On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views. Why:
+    The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying it
+    in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the graph
+    into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be available
+    for all graphs, especially when they have loops. there are always connections between nodes. we should have a quick
+    ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify the atlas
+    by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming into that
+    region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that the side
+    bar information and relevant content surrounding a location could still populate.'
+  in: x
+  prop:
+    s: add
+    note: 'On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views.
+      Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying
+      it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the
+      graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be
+      available for all graphs, especially when they have loops. there are always connections between nodes. we should have
+      a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify
+      the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming
+      into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that
+      the side bar information and relevant content surrounding a location could still populate.'
+  src:
+  - map idea, Garrett, 2026-12-11
+  'on': onboarding
+  build:
+    s: building
+    what: 'On Understand Cosmic Shore (onboarding): We should be able to rearrange different graphs into different views.
+      Why: The previous view was a more inviting structure. see the mess can have value, with optimized values for displaying
+      it in the most consumable way. alternatively, we should have a parallel circle sitting beside it that unravels the
+      graph into a tree with non unique locations as onezoom does with incestuous genealogy. the tree version should be
+      available for all graphs, especially when they have loops. there are always connections between nodes. we should have
+      a quick ability to filter and expand those connections. identify equivalent nodes in different atlas pages and unify
+      the atlas by forming bridges for one graph to another in the super graph. color code the edges so we know by zooming
+      into that region we are changing graphs. the side bar is great, but where possible there is a lot of empty space that
+      the side bar information and relevant content surrounding a location could still populate.'
+    by: Garrett
+    at: '2026-12-11'
+    branch: claude/live-graph-views-47qh
+- id: signoff-offers-done
+  name: A right sign-off offers Done
+  area: tooling
+  is: 'When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed
+    off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md''s build orders
+    as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768), all
+    merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes a done
+    decision named after the presser) instead of leaving the steward unable to close it.'
+  in: x
+  prop:
+    s: add
+    note: 'When an Initiate member signs off a live run as right, offer Done on the same card. On 2026-12-11 Garrett signed
+      off the onboarding CTA change four times as right (PR #2860, merged), yet it still sits in BOARD.md''s build orders
+      as building, beside the graph views (PR #2864), the Urchin rework (PR #2735) and the skills usage idea (PR #2768),
+      all merged. Done is a decision only a person makes, so the sign-off form should end with a Done button (it writes
+      a done decision named after the presser) instead of leaving the steward unable to close it.'
+  src:
+  - atlas requests 2026-12-11 (4 signoff rows on zbjy); BOARD.md build orders
+- id: restore-a-species
+  name: Restore a species with the fixing artifact
+  area: game
+  is: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one fixing
+    artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting shapeshifter
+    for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md section 6,
+    which is still design only: travel to the rim, read the nearest species, bring it to the right prism count and form,
+    fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one lost species,
+    counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer (section 6,
+    Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift, which the tour
+    now guarantees visits every body of a count.'
+  in: x
+  prop:
+    s: add
+    note: 'Make the shapeshifter conversion a loop a pilot can finish. Since 2026-12-13 (PR #2898, ShapeshifterFixer) one
+      fixing artifact waits in each shapeshifter cell: any vessel takes it with RB, carries it within 60 u of a resting
+      shapeshifter for 2.5 s, and it converts. That is step 4 of the extinction and restoration mission in SHAPESHIFTERS.md
+      section 6, which is still design only: travel to the rim, read the nearest species, bring it to the right prism count
+      and form, fix it, bring it home. Give the fix a reason and an end: a port job ''Restore a species'' that names one
+      lost species, counts as done when the converted fauna is released at home, and pays like a Crystal Run. Hold and steer
+      (section 6, Garrett''s item 16C: vessel abilities) stay open; the job works with fix alone by waiting for the drift,
+      which the tour now guarantees visits every body of a count.'
+  src:
+  - 'Docs/Studios/SHAPESHIFTERS.md sections 6 and 12 (PR #2898, 2026-12-13)'
+- id: urchin-ghost-ai
+  name: Urchin AI reads the path light's ghost
+  area: ai
+  is: The Urchin AI plans its rail choices from the same ghost ride that lights the player's path.
+  in: x
+  prop:
+    s: add
+    note: Since 2026-12-14 the Urchin runs its own ride forward as a ghost each frame (rail, half-pipe and volume, up to
+      100 prisms or the scape's edge) to light the faces it will cross (d164b0703, GunVesselTransformer.PathLight.cs, TrailFollower.StepGhost).
+      The Urchin AI still decides ride, launch or slip from a separate geometric scan of the rail (UrchinRailAssessment.Decide
+      over UrchinRailScan), so the AI and the player see two different futures, and the roll-to-prismscape change (885ab00e3)
+      reaches only the ghost. Feed the ghost's path (prisms crossed, where it leaves the scape, the helix a held stick carves)
+      into UrchinRailAssessment, so the AI flies only with what the vessel shows, as Garrett asked on 2026-12-11, and one
+      tested predictor serves both.
+  src:
+  - d164b0703, 885ab00e3 (2026-12-14); Assets/_Scripts/Controller/AI/Urchin/UrchinRailAssessment.cs
+- id: ai-look-lens
+  name: AI-look score as an atlas lens
+  area: tooling
+  is: Colour every screen card on the atlas by its AI-look score, and keep the atlas's own score.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-15 the AI-look audit scores a screen out of 100 for how generated and unedited it reads, area by
+      area, with each finding and its fix (PR #2930, Docs/UI/AI_LOOK_AUDIT.md, hub https://claude.ai/artifact/J9XvnpTLGX9cTSLQ7H2adi).
+      Its results live only on the hub. Snapshot the audit''s per-page scores into the atlas so menu, HUD, Frogma and website
+      cards carry the score and their top finding, a lens colours them by it, and the atlas''s own pages are audited too,
+      so a redesign shows its score change and what is left.'
+  src:
+  - 'Docs/UI/AI_LOOK_AUDIT.md (PR #2930, 2026-12-15)'
+- id: atlas-focus-fly
+  name: Fly links open Amoebius FOCUS
+  area: tooling
+  is: A card's Fly link and a live run's human check open Amoebius FOCUS on that scene, with Claude beside the game.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-15 Amoebius has a FOCUS page: the whole window is one Claude prompt beside the live game, and after
+      a turn that changed files it rebuilds and restarts the game by itself (PR #2931); a play link now starts the game
+      at once with no launcher window (PR #2928). The atlas''s amoebius:// fly links and a live run''s ''ready'' checks
+      still open the plain game, so a person who flies a build and finds what is wrong goes back to the atlas or a thread
+      to ask for the fix. Open those links on FOCUS (Amoebius --page focus) with the card''s test scene loaded and the card''s
+      id and run in the prompt''s context, so the check, the fix and the sign-off happen in one window and the sign-off
+      comes back to the run.'
+  src:
+  - 'Port Amoebius FOCUS (PR #2931), play links (PR #2928), 2026-12-15'
+- id: economy-loop-links
+  name: Economy map links to the loops
+  area: tooling
+  is: Each earn, hold and spend item in Docs/ECONOMY_MAP.yaml names the loop it belongs to, so the Economy map and the loop
+    cards open each other.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-16 the economy is data the Atlas reads (Docs/ECONOMY_MAP.yaml, PR #2950; froglet-tools atlas/froglet_atlas/views/economy.py),
+      but no item names a loop: Jade voyage, the intensity objective, a team Maelstrom and the Hangar''s vessel are cards
+      in the loop model (voyages, ladder, round.party, arc.fleet) and the Economy map cannot reach them, nor can a loop
+      card show what it pays. Add an optional loop: field to each item (arcade-play -> arcade, intensity-objective -> ladder,
+      maelstrom-team and competitive -> round.party, arena and arena-daily -> arena, jade/ruby/gold-voyage -> voyages, vessel
+      -> arc.fleet, lifeforms/pickup/steal-eject/danger-prism -> sys.petals), check the ids against model.json in froglet_atlas
+      check, and draw the link both ways, so the Economy map becomes part of the canon instead of a picture beside it.'
+  src:
+  - 'Docs/ECONOMY_MAP.yaml (PR #2950, 2026-12-16)'
+- id: stoat-disk-stone-cue
+  name: The disk shows when a stone is earned
+  area: art
+  is: The Stoat's accretion disk tells the pilot when the hole has swallowed enough to leave a stone.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-19 the prisms a hole swallows wind round it as its accretion disk before they drain at the shadow
+      (the soliton disk, Docs/BLACK_HOLE.md 5.5.2, PR #2972), so a pilot can see that the hole is eating. The Stoat''s Heavy
+      Hole leaves a stone only when the hole swallowed 3 or more (Docs/Stoat/MASS_PLAN.md), and nothing shows that count:
+      a pilot cannot tell a hole that will leave a stone from one that will not. Let the disk carry it: from the third swallowed
+      prism the disk''s fragments take the Stoat''s rim colour (or the rim brightens once), so the stone is promised where
+      the hole is, from the same drawn fragments and at no new cost. The look is Yash''s call (the disk''s owner).'
+  src:
+  - 'Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19'

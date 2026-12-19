@@ -50,9 +50,11 @@ Headlong's question (hold the line and keep the ramp, or turn and lose it).
 The vessel is untouched (the LOCKED mode rule): the bill, the ram, the shields' two hits, Quickdraw and Flurry are the
 shipped kit. The mode's levers are the seals, their armour, their regrowth, the circuit and the AI.
 
-**What the race does not ask: Time.** Quickdraw shortens the swipe recovery, which starts when a trigger is released;
-a pilot holds the stroke through the pane and never re-presses at one seal, so the recovery never binds. The fun pass
-measured it and did not invent a use (a kit proposal is in §6).
+**What the race asks of Time (corrected 2026-12-01).** The slice fuel. Since 2026-11-18 Time multiplies the ramp fuel
+each slice pays, x1 at rest to x4.5 at level 10 (`SwordfishSliceFuelByPrismEffect`; about x2.75 at level 5 if the scale
+is linear). So from I2, where every hull starts at Time 5, cutting on the way refills the ramp faster. Quickdraw's swipe
+recovery still never binds: a pilot holds one stroke through the pane and never re-presses at one seal (a kit proposal
+is in §6). Nobody has measured what the fuel is worth to a person here; section 8 says what to read.
 
 ## 2. The ladder (`SpearlineSeals.ForIntensity`, held by `SpearlineSealsTests`)
 
@@ -248,7 +250,7 @@ move the seals, ruins and their golden counts, so they wait for Yash's call.
 
 - **Give Quickdraw something to do in a race.** Its recovery starts on release, so a held stroke never meets it. If
   Time also sped the bill's swing-out (`analogSmoothing`, 0.04 s) or let a stroke re-press mid-pane, a Time race could
-  ask for two strokes at one seal. Today Spearline is a sword race, not a Time race.
+  ask for two strokes at one seal. (Time already pays more ramp fuel a slice, section 1; this is about the swing.)
 - **The sword hand's crowd rule** (`SwordfishSwordAutopilot`, energize when 6 hostile prisms are in reach) stands the
   bill up in front of any pane. Spearline's coach covers it in this mode; other prism-dense modes may want the same.
 - **A death cause on `Prism`** (cut by a bill vs rammed) would let the feedback name a clean cut.
@@ -296,3 +298,19 @@ move the seals, ruins and their golden counts, so they wait for Yash's call.
 - **Not flown.** Hand test (`Docs/UNITY_VERIFICATION_CHECKLIST.md`): fly I1
   and I3 in the Toybox; confirm a straight ram does not count a seal and a stroke into it does; the armour reads; the
   worn seal lets a ram through by the fifth pass; an AI strokes through a seal.
+
+## 8. What to measure in a flight (2026-12-01)
+
+Switch on the `ArcadeMatch` log channel (FrogletTools > Toolbox > Logging) before the race. At the end
+`SpearlineController.Record.cs` logs one line, `[Spearline] record I<rung> ...`. It has only the pilots that machine
+flies, so the host's line covers the AI seats. Not compiled or run yet.
+
+| Read | Compare with | What it answers |
+|---|---|---|
+| `laps=` (seconds a lap) | the AI's first lap, about 50 s on every rung (section 2b) | does a slow first lap spoil the start? |
+| `meanSpeed=` / `topSpeed=` | 125 u/s on an empty tank; the AI peaks near 500; the ramp's top is 840 | does cutting keep the tank fed, and is the course long enough for the ramp? |
+| `sealsFirstPass=` / `sealsLater=` / `closedPasses=` | the model: a pilot who does not read closes 3.65 passes a lap at I4 | does a person read the armour? |
+
+**Inherited, not chosen:** the scene's four cells are the Thresher's (`Thresher Time Cell Config 1-4`), each with a
+Thresher spawn profile. The standard ladder adds fauna only at I4 and keeps the species a cell already has. Giving
+Spearline its own cells is a decision for Yash, like the corner profile (section 2b). Neither was changed.

@@ -119,6 +119,8 @@ namespace CosmicShore.Gameplay
         /// <summary>A crystal came to someone: it counts when a seat of this squad took it, while the run is on.</summary>
         void OnRaidCrystal(string playerName, Element element)
         {
+            // The other Arks' crews carry theirs to their own Ark (the Ark Race), never the squad's.
+            if (_active && RaceCrewCrystal(playerName, element)) return;
             if (!_active || !Raiding || _fallen || !IsSquadSeat(playerName)) return;
             NoteSeatVessel(playerName);
             // Carried until banked at the Ark (P6), or counted at once when the settings turn that off.
@@ -490,6 +492,11 @@ namespace CosmicShore.Gameplay
                 FillHeistObjective(job, ref objective);
                 return true;
             }
+            if (IsLamplighter(job))
+            {
+                FillLampObjective(job, ref objective);
+                return true;
+            }
             if (IsLeviathan(job))
             {
                 FillLeviathanObjective(job, ref objective);
@@ -774,6 +781,7 @@ namespace CosmicShore.Gameplay
         void EndRaid()
         {
             HookRaid(false);
+            HookLamp(false);
             _raid.Clear();
             _voyageRaid.Clear();
             _legIndex.Clear();

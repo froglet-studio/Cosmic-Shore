@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-09-amoebius-test-scene-links-open-amoebius-7fdd71",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-09T22:18:36+00:00",
+  "area": "Amoebius launcher and player",
+  "summary": "amoebius:// test-scene links open Amoebius.exe at an arcade card and intensity (TestSceneLink, per-user scheme registration); --arcade-intensity/--arcade-players on the player; Port/tools/amoebius_scenes.py renders scenes in CI (amoebius-scenes.yml). Additions only.",
+  "why": "Garrett 2026-12-09: build and test from the Froglet Atlas, feel-check Amoebius test scenes from a link and sign builds off, so less risk waits on Unity testing",
+  "branch": "claude/atlas-build-test",
+  "pr": 2711,
+  "commit": "f6bd5bbef"
+}

@@ -1,0 +1,7 @@
+# lancet-stream
+*Flavor:* "Cut through it and it simply flows around you: a living river with a hole where you are."
+**Rule (new vs boids):** uses flocklab's built-in predator (w_pred, homes on the flock centre). Birds near it steer only SIDEWAYS (the predator-away vector minus its part along their own heading) with a forward surge (`boost`), so they flow past instead of scattering. Birds already behind the predator and off-axis get a rejoin pull back toward the line through it.
+**Target signature / score:** an empty vacuole fully surrounded by birds while the flock stays polarized. score = log(hole/nn) * surround * (0.3 + pred_inside_frac) * (0.5 + polarization); hole = mean distance to the 5 nearest birds / nn spacing; surround = 1 - |mean unit vector to the 30 nearest birds|.
+**Measured (10-sim search, best 0.71, default 0.25):** hole 14.5x nn spacing, predator inside the median radius 79% of the time, surround 0.24, polarization 0.50.
+**Honest notes:** PARTLY works. A clear empty hole and sideways deflection form, and the predator sits inside the cloud's extent. But surround is only 0.24, so the predator mostly sits in a gap between sub-clumps rather than in a closed vacuole in one cloud (flock fragments, the baseline k problem). The rejoin pull is weak. Raise k and cohesion next.
+**Unity port:** `avoidLateralStrength`=w_lat, `avoidRadius`=hole_r, `passBoost`=boost, `rejoinStrength`=w_rejoin. Cheap per boid: one projection against its own forward vector.

@@ -3,12 +3,13 @@
 label: Goby
 verbs:
   Time:
-    ability: Quick Jump
-    does: 'Switched off: the Pistol''s aimed jump is disabled in the Goby and Pistol config, so nothing fires it right now,
-      neither a player nor the AI. Its level-5 upgrade is wired for when it returns.'
-    trigger: Switched off
-    scales: Time has nothing to act on while the jump is off.
-    source: Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset
+    ability: Dart
+    does: 'The Goby darts: a quick lunge that lays the Pistol''s ground, so a quick Goby keeps the Pistol fed. A full dart
+      takes 1 s at rest.'
+    trigger: Passive - the Goby darts as it flies
+    scales: More Time makes each dart faster and the next one ready sooner (under half a second at level 10).
+    source: Assets/Resources/ElementalAbilityMaps/Goby.asset (the map's own prose); Assets/_SO_Assets/VesselActions/GobyPistol/GobyPistolConfig.asset
+      dartPace
     arch: 'off'
     t: [1, 1]
   Charge:
@@ -88,8 +89,8 @@ combos:
   name: Length and line
   t: [1, 4]
   src: 'Garrett 2026-11-24 (project chat): the Goby never flies; its only movement is charged launches of different lengths
-    from perch to perch, and two thumbs orient the shrimp''s plane. Dart numbers from PERCH_RUN.md section 1; Goby Time step
-    1 signed fun by Will (loop.json).'
+    from perch to perch, and two thumbs orient the shrimp''s plane. Dart numbers from PERCH_RUN.md section 1; Goby Time
+    step 1 signed fun by Will (loop.json).'
   is: The Goby never flies. On a perch, two thumbs turn it to set the Pistol's plane; it charges a length and shoots itself
     to the next perch, so every move is one choice of line and length.
   chain:

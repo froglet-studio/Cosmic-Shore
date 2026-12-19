@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-the-charge-ability-s-behaviour-is-built-8412ee",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T16:41:16+00:00",
+  "area": "Stoat Charge ability (rework rw-stoat-xjdn21, PR #2692)",
+  "summary": "The Charge ability's behaviour is built as the neck latch: LT lunges at the creature or rival nearest the screen centre and bites it (a creature dies and leaves its heart, a rival loses one petal of every element as a scored VesselContact hit); Charge 5 is Big Game, a bite out of a giant. The Ripple and Siphon are retired. The label is your Neck Bite. This PR edits the same AbilityLabel line and generator check as #2692, so #2692 will conflict on those lines. As built: Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT_LATCH.md",
+  "branch": "claude/stoat-latch-build",
+  "commit": "c000ded54"
+}

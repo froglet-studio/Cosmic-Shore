@@ -686,7 +686,7 @@ Transform:
   - {fileID: 777000000000000051}
   - {fileID: 3397189760217659071}
   - {fileID: 3480115844721855881}
-  - {fileID: 777000000000000061}
+  - {fileID: 777000000000000401}
   - {fileID: 3901220300002003}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -997,6 +997,8 @@ MonoBehaviour:
   _domainMaterialSlot: 0
   _domainReplacesMaterials:
   - {fileID: 2100000, guid: 539a8c65974bf0b48aae77d83884c13b, type: 2}
+  _engineMaterials:
+  - {fileID: 2100000, guid: 0c127fffc48780b4d93a10811a37ae8a, type: 2}
 --- !u!114 &4248184753307651523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1956,12 +1958,16 @@ MonoBehaviour:
   pipReady: {r: 1, g: 1, b: 1, a: 1}
   pipSpent: {r: 1, g: 1, b: 1, a: 0.25}
   weaponModeLabel: {fileID: 777000000000000123}
+  explosivesWord: EXPLOSIVES
+  clawWord: PLASMA CLAW
+  sniperWord: SNIPER
   dugInIndicator: {fileID: 777000000000000124}
   scopePanel: {fileID: 777000000000000064}
   scopeImage: {fileID: 777000000000000067}
   scopeCamera: {fileID: 777000000000000052}
   scopeTextureSize: 512
   reticle: {fileID: 777000000000000071}
+  omniAbilitySprite: {fileID: 21300000, guid: 025a6824d975be294a1e074b2dfdcf27, type: 3}
   abilityIcons:
   - element: 1
     icon: {fileID: 777000000000000077}
@@ -2058,6 +2064,44 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!1 &777000000000000400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 777000000000000401}
+  - component: {fileID: 777000000000000062}
+  - component: {fileID: 777000000000000063}
+  m_Layer: 5
+  m_Name: ShipHUDContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &777000000000000401
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777000000000000400}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 777000000000000061}
+  m_Father: {fileID: 5928382658856804067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &777000000000000060
 GameObject:
   m_ObjectHideFlags: 0
@@ -2067,8 +2111,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 777000000000000061}
-  - component: {fileID: 777000000000000062}
-  - component: {fileID: 777000000000000063}
   - component: {fileID: 777000000000000040}
   m_Layer: 5
   m_Name: GrizzlyHUD
@@ -2102,10 +2144,10 @@ RectTransform:
   - {fileID: 777000000000000117}
   - {fileID: 777000000000000121}
   - {fileID: 777000000000000125}
-  m_Father: {fileID: 5928382658856804067}
+  m_Father: {fileID: 777000000000000401}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2115,7 +2157,7 @@ Canvas:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 777000000000000060}
+  m_GameObject: {fileID: 777000000000000400}
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
@@ -2138,7 +2180,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 777000000000000060}
+  m_GameObject: {fileID: 777000000000000400}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}

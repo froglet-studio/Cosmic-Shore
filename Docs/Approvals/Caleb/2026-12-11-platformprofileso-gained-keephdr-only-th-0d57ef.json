@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-platformprofileso-gained-keephdr-only-th-0d57ef",
+  "to": "Caleb",
+  "by": "Garrett",
+  "date": "2026-12-11T05:56:51+00:00",
+  "area": "the platform profiles (PlatformProfile_Web)",
+  "summary": "PlatformProfileSO gained keepHdr; only the Web profile sets it, so the browser keeps HDR through the Low preset's HDR cut",
+  "why": "HDR colours were not blooming on the website",
+  "branch": "cece/practical-planck-fuq2v8",
+  "commit": "cf6f62097",
+  "paths": [
+    "Assets/_SO_Assets/Platform/PlatformProfile_Web.asset",
+    "Assets/_Scripts/ScriptableObjects/PlatformProfileSO.cs"
+  ]
+}

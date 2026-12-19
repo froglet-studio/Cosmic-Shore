@@ -5448,38 +5448,31 @@ MonoBehaviour:
   vessels: {fileID: 11400000, guid: 17dcd58a38dad2a498afe518e6a0bb58, type: 2}
   font: {fileID: 596846135559406478}
   screenSwitcher: {fileID: 0}
+  sceneDim: 0.78
   stubMorale: 0.6
   morale: {fileID: 773776509384248663}
-  nameTemplate: '{name}'
-  heritageCaption: Heritage
-  heritageTemplate: '{species}'
-  factionCaption: Faction
-  factionTemplate: '{faction}'
-  classCaption: Class
-  classTemplate: '{class}'
-  sightCaption: Sight
-  sightTemplate: 'Sees {brief}'
+  identityTemplate: "{name}  \u00b7  {faction}  \u00b7  {class}"
+  sightTemplate: 'Sees {brief}.'
   squadCaption: Squad
-  squadTemplate: '{squad} / {seat} / {vessel}'
+  squadTemplate: "{squad}  \u00b7  {seat}  \u00b7  {vessel}"
   noSquadLine: Not in a squad
   moraleCaption: Morale
   moraleStubMark: Not tracked yet
-  moraleTemplate: '{band}  /  {morale} of 10'
+  moraleTemplate: '{band}'
   leavingMark: Thinking of leaving
+  leavingCountTemplate: '{count} thinking of leaving'
+  requestsCountTemplate: '{count} asking for a bunk'
   crewMoraleWord: Crew morale
-  readLoreWord: Read lore
   giveWord: Give to a seat
   profileWord: Full profile
+  previousWord: '<'
+  nextWord: '>'
   giveCaption: 'Give to a seat in {squad}'
   giveSeatTemplate: '{seat} / {vessel} / {pilot}'
   cannotFlyNote: 'Cannot fly the {vessel}'
   notYoursNote: 'Only {owner} changes this seat'
   noSquadToGive: Make a squad on the Squads tab first.
   cancelWord: Cancel
-  backWord: '< Crew'
-  loreCaption: Lore
-  noLoreLine: Their story is not written yet.
-  pageTemplate: '{page} / {pages}'
   emptyLine: No pilots yet.
   ownerFallback: 'the squad''s owner'
 --- !u!1 &329437538682486268

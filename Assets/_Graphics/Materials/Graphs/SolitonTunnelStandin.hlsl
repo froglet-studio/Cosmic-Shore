@@ -147,7 +147,8 @@ float2 MWContourStandin(float2 p, float sceneZ)
             float3 nW = MWToWorld(i, nl);
             float glint = pow(saturate(abs(dot(nW, hv))), 48.0);
             float network = kk > 0 ? 1.0 : 0.0;
-            g_mwLayer.a += float4(lw, lut.w * shape, lw * glint, lw * network);
+            float lip = smoothstep(0.0, MW_LIP_CLEAR, min(q.u, 1.0 - q.u));   // no light round an opening (as the march)
+            g_mwLayer.a += float4(lw, lut.w * shape * lip, lw * glint * lip, lw * network);
             float4 tt = _MWTubeTint[i];
             g_mwLayer.tint += lw * float4(tt.rgb * tt.a, tt.a);
             if (k == 0 || entry > 1e19) entry = min(entry, (u + sgn * lc * rk / max(sg, 0.03)) * dot(rd, camF));

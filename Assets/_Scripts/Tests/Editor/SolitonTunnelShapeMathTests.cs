@@ -396,5 +396,97 @@ namespace CosmicShore.Tests
                 Assert.LessOrEqual(b, rider - SolitonTunnelShapeMath.TubeGap + 1e-3f);
             }
         }
+
+        // ---- 2026-12-03 (Yash: "once we came out of it, then it should be destroyed after ... 10 seconds") ----
+
+        /// <summary>The clock starts when its maker comes out, not when it forms: however long the ride, it then stands
+        /// its stay and no longer.</summary>
+        [TestCase(20)]
+        [TestCase(200)]
+        [TestCase(2000)]
+        public void TheStay_StartsWhenTheRiderComesOut_AndLastsTheAuthoredSeconds(int outOnStep)
+        {
+            const float L = 300f, dt = 0.0625f, stay = 10f;
+            var w = SolitonTunnelShapeMath.NewWindow(L);
+            int collapseOn = -1;
+            for (int k = 1; k <= outOnStep + 400 && collapseOn < 0; k++)
+            {
+                if (k == outOnStep) SolitonTunnelShapeMath.RiderOut(ref w);
+                SolitonTunnelShapeMath.Step(ref w, L, 0.5f, stay, 0.8f, dt);
+                if (k < outOnStep) Assert.AreNotEqual(SolitonTunnelShapeMath.Phase.Collapse, w.Phase, "it stands while its maker rides it");
+                if (w.Phase == SolitonTunnelShapeMath.Phase.Collapse) collapseOn = k;
+            }
+            Assert.AreEqual(stay, (collapseOn - outOnStep + 1) * dt, dt + 1e-4f, "it starts to collapse the stay after the way out");
+        }
+
+        [Test]
+        public void ATunnelNobodyComesOutOf_StandsOpen_UntilItIsLeftUnridden()
+        {
+            const float L = 300f, dt = 0.0625f;
+            var w = SolitonTunnelShapeMath.NewWindow(L);
+            for (int k = 0; k < 4000; k++) SolitonTunnelShapeMath.Step(ref w, L, 0.5f, 10f, 0.8f, dt);
+            Assert.AreEqual(SolitonTunnelShapeMath.Phase.Open, w.Phase, "nothing but its rider's way out starts its stay");
+
+            float idle = 0f;
+            int left = -1;
+            for (int k = 1; k <= 1000 && left < 0; k++)
+                if (SolitonTunnelShapeMath.LeftUnridden(ref idle, w.Phase, false, false, 20f, dt)) left = k;
+            Assert.AreEqual(20f, left * dt, 1e-3f, "empty for the authored seconds");
+            SolitonTunnelShapeMath.RiderOut(ref w);
+            Assert.AreEqual(SolitonTunnelShapeMath.Phase.Stay, w.Phase, "then it stays and collapses like any other");
+        }
+
+        [Test]
+        public void LeftUnridden_NeverFiresForAHeldOrOccupiedTunnel_AndSomeoneInsideStartsItAgain()
+        {
+            const float dt = 0.0625f;
+            var open = SolitonTunnelShapeMath.Phase.Open;
+            float idle = 0f;
+            for (int k = 0; k < 4000; k++)
+                Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, true, false, 20f, dt), "a sentinel's tunnel stands as long as its sentinel");
+            for (int k = 0; k < 4000; k++)
+                Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, true, 20f, dt), "someone is riding it");
+            for (int k = 0; k < 4000; k++)
+                Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, false, 0f, dt), "0 = the rule is off");
+            foreach (var phase in new[] { SolitonTunnelShapeMath.Phase.Form, SolitonTunnelShapeMath.Phase.Stay,
+                         SolitonTunnelShapeMath.Phase.Collapse, SolitonTunnelShapeMath.Phase.Gone })
+                for (int k = 0; k < 4000; k++)
+                    Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, phase, false, false, 20f, dt), phase.ToString());
+            // 19 s empty, a rider passes through, then it needs the full 20 s again
+            idle = 0f;
+            for (int k = 0; k < 304; k++) Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, false, 20f, dt));
+            Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, true, 20f, dt));
+            Assert.AreEqual(0f, idle);
+            for (int k = 0; k < 319; k++) Assert.IsFalse(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, false, 20f, dt));
+            Assert.IsTrue(SolitonTunnelShapeMath.LeftUnridden(ref idle, open, false, false, 20f, dt));
+        }
+
+        /// <summary>The whole rule on a tunnel itself: 10 s after its maker is out it collapses; held, it does not; and
+        /// the shipped default is the 10 s Yash asked for.</summary>
+        [Test]
+        public void ATunnel_IsGoneTheStayAfterItsMakerIsOut_UnlessASentinelHoldsIt()
+        {
+            var shape = new SolitonTunnelShapeMath.Shape { L = 300f, S = 300f, R = 10f, B = 3.5f, M = 22f, Theta = 0f, Oval = 1f };
+            const float dt = 0.0625f;
+            var free = SolitonTunnel.Make(null, null, Color.white, 1, Vector3.zero, Vector3.forward, Vector3.right, shape, 0.5f);
+            var held = SolitonTunnel.Make(null, null, Color.white, 2, Vector3.zero, Vector3.forward, Vector3.right, shape, 0.5f);
+            held.Held = true;
+            for (int k = 0; k < 16; k++) { free.Step(dt, out _); held.Step(dt, out _); }
+            free.RiderOut();
+            held.RiderOut();
+            float t = 0f, collapsedAt = -1f;
+            for (int k = 0; k < 16 * 60 && collapsedAt < 0f; k++)
+            {
+                t += dt;
+                free.Step(dt, out _);
+                held.Step(dt, out _);
+                if (free.W.Phase == SolitonTunnelShapeMath.Phase.Collapse) collapsedAt = t;
+            }
+            Assert.AreEqual(10f, collapsedAt, dt + 1e-4f, "with no config a tunnel's stay is the same 10 s the assets author");
+            for (int k = 0; k < 16 * 600; k++) held.Step(dt, out _);
+            Assert.AreEqual(SolitonTunnelShapeMath.Phase.Stay, held.W.Phase, "held: its stay never runs out");
+            Assert.IsFalse(held.Dying);
+            Assert.IsFalse(held.LeftUnridden(false, dt), "and it is never counted as left");
+        }
     }
 }

@@ -119,10 +119,16 @@ button{font:inherit;color:inherit}
 .tier.tu{box-shadow:inset 0 0 0 1px var(--hair);color:var(--off);font-size:14px}
 .tier.tn{color:var(--off);font-size:14px}
 .tier.hot{outline:2px solid var(--sel);outline-offset:1px}
-.eg{display:grid;grid-template-columns:18px 76px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.eg{display:grid;grid-template-columns:36px 92px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .eg .flower{width:16px;height:16px}
 .eg span{font-size:11px;letter-spacing:.16em;color:var(--soft)}
 .eg.none{color:var(--off)}
+/* the core games (Yash's rule, 2026-12-02, Docs/ArcadeRestructure/PLAN.md): Time, Charge and ONE Mass-Space game; a slot
+   holding two games says so, because those are to be merged */
+.eg .fls{display:flex;gap:2px}
+.eg .fls .flower{width:16px;height:16px}
+.eg .nm small{display:block;font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.eg .tw{display:flex;gap:4px;font-weight:400}
 /* Party (no element) and the arena cards, drawn apart from the four element games (Shombith 2026-11-28) */
 .eg .pmark{display:block;width:12px;height:12px;margin:0 2px;box-shadow:inset 0 0 0 1.5px var(--soft);transform:rotate(45deg)}
 .arena{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
@@ -440,7 +446,7 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
   function nextWords(c){
     if(!c.next) return "Certified for the arena";
     return "Next: " + ({"Abilities":"an ability in every element", "Level 5":"wire its level-5 upgrades", "Time game":"a Time game",
-      "Mass or Space game":"a Mass or a Space game", "Charge game":"a Charge game", "Party game":"a Party game",
+      "Mass-Space game":"a Mass-Space game", "Charge game":"a Charge game", "Party game":"a Party game",
       "Audio and SFX":"author its audio and SFX"}[c.next] || c.next);
   }
   function certBlock(c){
@@ -641,6 +647,14 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     by.Arena = v.cards.filter(function(c){ return !isArcade(c); });
     return by;
   }
+  /* the three core-game slots (Yash's rule, 2026-12-02): Time, Charge, and Mass and Space together as one Mass-Space slot */
+  var SLOTS = [["Time", ["Time"]], ["Charge", ["Charge"]], ["Mass-Space", ["Mass", "Space"]]];
+  function slotGames(by, els){ var out = []; els.forEach(function(el){ (by[el] || []).forEach(function(c){ if(out.indexOf(c) < 0) out.push(c); }); }); return out; }
+  function inFilter(c, f){
+    var els = c.elements || [];
+    return f === "All" || (f === "Arcade" && isArcade(c)) || (f === "Arena" && !isArcade(c)) || (f === "Party" && c.party) ||
+      (f === "Mass-Space" && (els.indexOf("Mass") >= 0 || els.indexOf("Space") >= 0)) || els.indexOf(f) >= 0;
+  }
   function gameLabel(c){ var els = c.elements || []; return els.length ? els.join(" + ") + (isArcade(c) ? " game" : " arena") : "Party game"; }
 
   /* ---------- the vessel page ---------- */
@@ -656,8 +670,11 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
       '<div class="hullbox">' + img(vimg(v), crewName(v) + " in the " + dom + " domain's livery") + '</div>' +
       '<div class="hud brief"><div class="lab" style="color:var(--sel)">' + tag + '</div><h1 class="disp">' + esc(crewName(v)) + '</h1>' + archBlock(v) + (v.description ? '<p>' + esc(v.description) + '</p>' : '') +
         (cert ? certBlock(cert) : '<div class="stats">' + stats.map(function(x){ return '<div><span class="disp">' + x[0] + '</span><small>' + x[1] + '</small></div>'; }).join("") + '</div>') + '</div>' +
-      '<div class="hud egs"><div class="lab">' + (tiers ? 'Its element games and tiers' : 'Its element games') + '</div><div style="margin-top:8px">' + D.elements.map(function(el){
-          var cs = by[el]; return '<div class="eg' + (cs.length ? '' : ' none') + '">' + flower(el, 5) + '<span>' + el.toUpperCase() + '</span>' + esc(cs.length ? cs.map(function(c){ return c.name; }).join(", ") : "None yet") + (tiers ? tierBadge(tiers[el], el) : '') + '</div>'; }).join("") +
+      '<div class="hud egs"><div class="lab">' + (tiers ? 'Its core games and tiers' : 'Its core games') + '</div><div style="margin-top:8px">' + SLOTS.map(function(s){
+          var cs = slotGames(by, s[1]);
+          return '<div class="eg' + (cs.length ? '' : ' none') + '"><span class="fls">' + s[1].map(function(el){ return flower(el, 5); }).join("") + '</span><span>' + s[0].toUpperCase() + '</span>' +
+            '<div class="nm">' + esc(cs.length ? cs.map(function(c){ return c.name; }).join(", ") : "None yet") + (cs.length > 1 ? '<small>' + cs.length + ' games in one slot: to merge</small>' : '') + '</div>' +
+            (tiers ? (s[1].length > 1 ? '<b class="tw">' + s[1].map(function(el){ return tierBadge(tiers[el], el); }).join("") + '</b>' : tierBadge(tiers[s[1][0]], s[1][0])) : '') + '</div>'; }).join("") +
         '<div class="eg party' + (by.Party.length ? '' : ' none') + '"><i class="pmark" aria-hidden="true"></i><span>PARTY</span>' + esc(by.Party.length ? by.Party.map(function(c){ return c.name; }).join(", ") : "None yet") + '<i></i></div>' +
         (by.Arena.length ? '<div class="arena"><span class="lab">Arena games</span>' + by.Arena.map(function(c){
           return '<span class="ar">' + (c.elements || []).map(function(el){ return flower(el, 5); }).join("") + esc(c.name) + '<small>' + esc((c.elements || []).join(" + ") || "Any") + '</small></span>'; }).join("") + '</div>' : '') +
@@ -679,10 +696,10 @@ footer{margin:56px auto 40px;font-size:12px;color:var(--off)}
     });
 
     /* missions */
-    var shown = v.cards.filter(function(c){ var els = c.elements || []; return filt === "All" || (filt === "Arcade" && isArcade(c)) || (filt === "Arena" && !isArcade(c)) || els.indexOf(filt) >= 0; });
+    var shown = v.cards.filter(function(c){ return inFilter(c, filt); });
     shown.sort(function(a, b){ return (isArcade(b) - isArcade(a)) || D.elements.indexOf((a.elements || [])[0]) - D.elements.indexOf((b.elements || [])[0]); });
     html += '<div class="sec" id="missions"><span class="disp">Missions</span><span class="lab">Every game that seats it</span><span class="rule"></span><div class="filters" role="group" aria-label="Filter the games">' +
-      ["All"].concat(D.elements, ["Arcade", "Arena"]).map(function(x){ return '<button type="button" class="chip" data-filt="' + x + '" aria-pressed="' + (x === filt) + '">' + x + '</button>'; }).join("") + '</div></div>' +
+      ["All", "Time", "Charge", "Mass-Space", "Party", "Arcade", "Arena"].map(function(x){ return '<button type="button" class="chip" data-filt="' + x + '" aria-pressed="' + (x === filt) + '">' + x + '</button>'; }).join("") + '</div></div>' +
       (shown.length ? '<div class="games">' + shown.map(function(c){
         var els = c.elements || [];
         return '<div class="gm">' + img(c.art, "") + '<span>' + (els.length ? flower(els[0], 5) + ' ' : '') + esc(gameLabel(c)) + ' &middot; ' + (c.hullsOnCard > 1 ? c.hullsOnCard + ' hulls' : 'this hull only') + (c.intensity ? ' &middot; I' + c.intensity[0] + '&ndash;I' + c.intensity[1] : '') + '</span><span class="disp">' + esc(c.name) + '</span>' +

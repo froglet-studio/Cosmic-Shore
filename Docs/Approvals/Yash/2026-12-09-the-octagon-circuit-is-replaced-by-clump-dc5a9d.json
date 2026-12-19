@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-09-the-octagon-circuit-is-replaced-by-clump-dc5a9d",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T11:00:34+00:00",
+  "area": "Thresher Time's course, Belfry and ruins",
+  "summary": "The octagon circuit is replaced by clumps of three rings (3/3/4/4 clumps at I1-I4) across the cell, joined by 1000-1540 u crossings for the aimed launch. Maces hang on crossings only (MaceMinLeg = 400), I4 ruins stand on crossings only, and the race length comes from the laid course.",
+  "why": "Garrett: Thresher's Time maps should send players across the cell to different clumps of rings so the aimed sling launch gets used at every intensity.",
+  "branch": "claude/cross-cell-time-clumps",
+  "lane": "threshertime",
+  "commit": "34f9aa5b1",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/ThresherTime/ThresherBelfry.cs",
+    "Assets/_Scripts/Controller/Arcade/ThresherTime/ThresherTimeCourse.cs",
+    "Assets/_Scripts/Controller/Arcade/ThresherTime/ThresherTimeCourseSource.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Thresher"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}

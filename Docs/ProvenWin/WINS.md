@@ -3,6 +3,30 @@
 One row per change that passed `Docs/ProvenWin/PLAYBOOK.md`: one change, one machine-read metric, B better in every
 paired sample, output identical, controls behaving, a human sign-off. Newest first.
 
+## W7. Soliton Tunnel lens: no scene copy or full-screen pass while nothing in view can bend (2026-12-03)
+
+| | |
+|---|---|
+| Change | `SolitonTunnelLensPass.RecordRenderGraph` returns before recording its two full-screen passes (the scene copy and the lens triangle) when `CanBendAnyPixel` finds that every tube's bounding sphere lies wholly outside one of the view's four side planes or behind the eye, no mouth's lens (three Einstein angles round its centre) reaches the screen, and the eye neither rides a tube nor has just left one. Those are exactly the conditions under which `SolitonTunnel.shader` discards every pixel (`MWShade`), so the picture cannot change. One inserted early return, nothing moved. |
+| Metric | GPU: `GPU (FrameTimingManager)` ms per frame, scene bench, editor Play mode, one placed tunnel (`SolitonTunnelBench.prefab`), 40 ABBA pairs of 30 frames |
+| Result | Tunnel behind the camera: 1.281 -> 1.003 ms, B lower in 100 % of frames (about 0.28 ms on an RTX 3080 at the editor's size). Tunnel in view: 2.468 vs 2.466 ms (51 %), no cost. |
+| Exactness | Screenshots identical in both states. Negative control (a centre-point test that ignores the mouths, the tube's near end in view and its centre outside): 311 k px differ. |
+| Exposure | Every camera while a Meerkat's tunnel or network (or a placed tunnel) is live: the lava lamp with the Meerkat, where the perf checkup of 2026-12-03 saw the GPU double, and the Meerkat's games. |
+| Gates | See the PR. Not measured on a phone, where a full-screen copy costs more. |
+| Lane | Ecology lane open (`approvals.py check`, no collision); Yash's Meerkat look, queued for his /approve. |
+
+## W6. Cell membrane: each camera draws only the capsules it can see (2026-12-03)
+
+| | |
+|---|---|
+| Change | `CapsuleMembrane` submits its 2,562 capsules per camera from `beginCameraRendering`, keeping only those whose conservative sphere (mesh bounds x the largest scale x the material's sway bend x 1.25, times the runtime scale) is not wholly outside a frustum plane, in their original order. Before, one whole-sphere instanced draw shaded and clipped every capsule, most of them behind the eye. |
+| Metric | GPU: `GPU (FrameTimingManager)` ms per frame, scene bench, editor Play mode, the membrane prefab seen near its wall and from its centre, 40 ABBA pairs of 30 frames |
+| Result | Near the wall: 1.270 -> 1.070 ms, B lower in 96 % of frames. From the centre: 1.231 -> 1.056 ms, 93 %. CPU: the cull costs 0.04 ms a camera and saves the 0.02 ms submit; CPU main 1.498 -> 1.479 ms. (Two earlier runs read 87 % because Garrett's editor was open on the same GPU; this one had the machine to itself.) |
+| Exactness | Screenshots identical in both views. Negative control (a centre-point test, so capsules straddling the frustum edge vanish): 30.9 k px differ. |
+| Exposure | `CapsuleMembrane.prefab` in 104 cell configs, including Garland (the menu world) and Skim Race. |
+| Gates | See the PR. Not measured on a phone. |
+| Lane | Ecology lane open; Yash (ecology) and Shombith (the membrane's last change) queued for /approve. |
+
 ## W5. Space hearts stop re-deforming while off screen (2026-11-12)
 
 | | |
@@ -139,6 +163,8 @@ Rejected:
 
 | Date | Candidate | Why | Evidence |
 |---|---|---|---|
+| 2026-11-12 | PrismPaperBurn ember skip (queue `paper-burn-ember-skip`) | Two shapes, Vulkan, RTX 3080 (another session's trailer render shared the GPU; pairing absorbs it). Block guard (`if (charT > 0 && burn.x >= 0.001) { flicker, ember, col += }`): half-burned 1.04x (B faster in 64.5 % of pairs), early burn 1.38x (99.5 %), igniting 1.43x (97 %, bit-identical), but 11 px at the half-burned state move one display level. Narrowed to a guard on the flicker noise alone (said here because B was changed after a HOLD): 333,239 px move one level and no gain (0.98x, 39 %). The branch changes Vulkan's arithmetic in this shader, as with the sky nebula. | `candidates/paper-burn-ember-skip/` (reports are the narrowed B; the block guard's numbers are above) |
+| 2026-11-18 | Vessel hulls stop skinning off screen (queue `vessel-hull-offscreen-skinning`) | Viability probe, scene bench, editor Play mode, RTX 3080: Angler.fbx, 8 copies behind the camera and 4 in view, A updateWhenOffscreen on, B off with a 20 u bounds cube. `MeshSkinning.Update` 0.075 -> 0.050 ms (B lower in 89 % of frames), GPU 2.09 vs 2.11 ms, screen identical, negative control caught. About 3 us of CPU per off-screen hull: not worth a proven bound for each of 15 vessels. | `candidates/vessel-hull-offscreen-skinning/` |
 | 2026-11-12 | Sky nebula skip at the call site (sweep N1b, the "Vulkan-safe" rewrite) | Vulkan still moves 2.86 M px by up to 3 levels (270,000 by more than one), 1.13x. N1a (inserted in place, no reorder) had already failed as `W3S1`. So the branch itself changes Vulkan's arithmetic, not the line order. Dead on Vulkan. | `rejected_nebula/` |
 | 2026-11-12 | SeaLines wave-line early-out (sweep U1) | Bit-identical but no gain on desktop: Sea_Window 1.000x (52 % of pairs), Sea_Panel 1.000x (47 %); the negative control caught 216,000 px. 32 full-screen draws take 3.5 ms, so the pass is fill- or bandwidth-bound here, not ALU-bound. May matter on a phone. | `rejected_sea/` |
 | 2026-11-12 | Scene-transition doors Animator sleep (sweep UI-1) | No gain anywhere it runs. In-scene bench, editor Play mode, the doors opened as SceneLoader does, then 40 ABBA pairs of 30 frames, Animator enabled vs disabled. GameCanvas.prefab: PlayerUpdateCanvases 0.063 vs 0.066 ms, Canvas.BuildBatch 0.0061 vs 0.0063 ms (screens identical). Menu_Main: PlayerUpdateCanvases 1.854 vs 1.857 ms, B lower in 49 % of frames. The settled Animator does not cost a measurable rebuild; the menu canvas rebuilds every frame for other reasons. | `rejected_doors/` |

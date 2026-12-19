@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-07-added-the-missing-using-cosmicshore-util-e680fd",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-07T19:51:41+00:00",
+  "area": "party B57 roster seed tests",
+  "summary": "Added the missing using CosmicShore.Utility (and the UnityEngine.Object alias) to PartyJoinRosterSeedTests.cs; the editor failed to compile with CS0246 on HostConnectionDataSO.",
+  "why": "bleeding-edge did not compile in the editor; the reference compile skips Tests/Editor, so the gates missed it.",
+  "branch": "claude/vibrant-noether-9orp2z",
+  "commit": "9f4af71af",
+  "paths": [
+    "Assets/_Scripts/Tests/Editor/PartyJoinRosterSeedTests.cs"
+  ]
+}

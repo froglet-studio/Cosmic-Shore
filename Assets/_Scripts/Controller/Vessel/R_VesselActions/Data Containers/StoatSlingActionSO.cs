@@ -4,17 +4,17 @@ using UnityEngine;
 namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
-    /// One trigger of the Stoat's slingshot (<c>R_VesselActions/STOAT.md</c>), bound to
-    /// <c>InputEvents.LeftStickAction</c> (LT) or <c>RightStickAction</c> (RT). Both edges carry
-    /// meaning — the press starts the squeeze, the release slings — so this is a real SO with a
-    /// body, the <c>GibbonArmActionSO</c> shape. The asset is SHARED and STATELESS: which side it
-    /// is comes from <see cref="side"/>, and every per-vessel number (the hold, the last pair)
-    /// lives on <see cref="StoatSlingExecutor"/>.
+    /// The trigger of the Stoat's slingshot (<c>R_VesselActions/STOAT.md</c>), bound to
+    /// <c>InputEvents.RightStickAction</c> (RT) since 2026-12-09: the press places a black hole where
+    /// the right stick's reticle is, the release lets a swing go. Both edges carry meaning, so this
+    /// is a real SO with a body, the <c>GibbonArmActionSO</c> shape. The asset is SHARED and
+    /// STATELESS; every per-vessel number lives on <see cref="StoatSlingExecutor"/>. The left
+    /// trigger is the neck latch's, so the left asset is bound to nothing on the prefab.
     /// </summary>
     [CreateAssetMenu(fileName = "StoatSlingAction", menuName = "ScriptableObjects/Vessel Actions/Stoat Sling")]
     public sealed class StoatSlingActionSO : ShipActionSO
     {
-        [Tooltip("The trigger this asset is bound to. The ATTRACTOR lands on this side, the repulsor on the other.")]
+        [Tooltip("The trigger this asset was authored for. The reticle picks the hole's side now; the autopilot presses the Right one.")]
         [SerializeField] StoatSlingExecutor.Side side = StoatSlingExecutor.Side.Left;
 
         public StoatSlingExecutor.Side Side => side;
@@ -23,13 +23,13 @@ namespace CosmicShore.ScriptableObjects
         public override void StartAction(ActionExecutorRegistry executors, IVesselStatus status)
         {
             var exec = executors ? executors.Get<StoatSlingExecutor>() : null;
-            if (exec) exec.BeginHold(side);
+            if (exec) exec.BeginHold();
         }
 
         public override void StopAction(ActionExecutorRegistry executors, IVesselStatus status)
         {
             var exec = executors ? executors.Get<StoatSlingExecutor>() : null;
-            if (exec) exec.Release(side);
+            if (exec) exec.Release();
         }
     }
 }

@@ -274,12 +274,15 @@ namespace CosmicShore.Data
         // The Swordfish's three games (SPEARLINE.md, RIPOSTE.md, PALISADE.md), ids reserved in
         // Docs/ElementalLoop/GAME_KIT_ROSTER.md. Posted to the LOCAL pilot only, once, at the start.
         SpearlineHint = 171,            // a sealed ring counts only through a hole: swing the bill on the way through
-        // Spearline's fun pass (SPEARLINE.md §4, 2026-11-16; ids 400-409 reserved for it, 403-409 spare). Posted to
+        // Spearline's fun pass (SPEARLINE.md §4, 2026-11-16; ids 400-409 reserved for it, 404-409 spare; 403 is Riposte's). Posted to
         // the LOCAL pilot only.
         SpearlineSealHeld = 400,        // once a race, the first closed pass: cut a hole of your own, then come back through it
         SpearlineCleanStreak = 401,     // a run of seals threaded on the first pass is called (3, 6, 12): {0} = the run
         SpearlineArmourHint = 402,      // once, the first armoured seal: cross the bright face and swing into it
         RiposteHint = 172,              // a sword hit lands only while you are faster: cut a straight lane, ramp, strike
+        // Riposte's strike lesson (RIPOSTE.md section 4a, 2026-12-01), on the Swordfish games' spare band (403-409).
+        // Posted to the LOCAL pilot only.
+        RiposteStruck = 403,            // once a match, the first time you are struck: {0} = seconds your sword is blunt
         PalisadeHint = 173,             // light the blade and let go to lay afterimages; cut the rivals' walls down
         // The Shrike's games (Docs/ElementalLoop/GAME_KIT_ROSTER.md rows 12-14 reserved 177-179). Posted to the LOCAL
         // pilot only. Larder's race beats are the shared 128-130 and a missile hit is 81 (MissileHitsLanded rose);
@@ -400,6 +403,15 @@ namespace CosmicShore.Data
         // Treeline, the Squirrel's mass-space game (_Scripts/Controller/Arcade/TREELINE.md). Its lead change is the shared
         // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
         TreelineHint = 210,             // once, at the start: fly down an avenue and your skimmer steals both rails
+
+        // Undermine, the Meerkat's mass-space game (_Scripts/Controller/Arcade/UNDERMINE.md). Its lead change is the shared
+        // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
+        UndermineHint = 211,            // once, at the start: build with trail and portals, tunnel to raid
+
+        // THE MENTOR'S IN-GAME TIPS. Shared (authored in the shared config), said ONCE PER ACCOUNT
+        // (remembered in the Mentor's seen tips, DrillProgressStore), posted to the LOCAL pilot only.
+        // 500+ so no per-mode block can collide with it. No args.
+        MentorPetalTip = 500,           // the first time a hit knocks one of your petals loose: it is yours, take it back
 
         // END-OF-GAME LOBBY. Shared across every multiplayer mode, so 100+ rather than crowding
         // the per-mode blocks. {0} = player name, {1} = how many have asked so far, {2} = how many

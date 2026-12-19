@@ -328,7 +328,7 @@ namespace CosmicShore.UI
 
         private static string CrewKey()
         {
-            var crew = AccountInventoryStore.Current.Crew;
+            var crew = CrewAvatars.Faces(AccountInventoryStore.Current);
             return crew == null ? string.Empty : string.Join(",", crew);
         }
 
@@ -339,7 +339,7 @@ namespace CosmicShore.UI
             var service = Service;
             if (!profileIcons || service == null || service.CurrentProfile == null || !AccountInventoryStore.IsCloudLoaded) return;
             int id = service.CurrentProfile.Identity.AvatarId;
-            int own = CrewAvatars.Consistent(id, profileIcons.ProfileIcons, AccountInventoryStore.Current.Crew, PaintedCrewSO.Load());
+            int own = CrewAvatars.Consistent(id, profileIcons.ProfileIcons, CrewAvatars.Faces(AccountInventoryStore.Current), PaintedCrewSO.Load());
             if (own != id) service.SetAvatarId(own);
         }
 
@@ -350,7 +350,7 @@ namespace CosmicShore.UI
             ClearGrid();
 
             // Only the account's own crew (CrewAvatars; Garrett, 2026-11-19).
-            var offered = CrewAvatars.Offered(profileIcons.ProfileIcons, AccountInventoryStore.Current.Crew);
+            var offered = CrewAvatars.Offered(profileIcons.ProfileIcons, CrewAvatars.Faces(AccountInventoryStore.Current));
             _builtFor = CrewKey();
             foreach (var profileIcon in offered)
             {

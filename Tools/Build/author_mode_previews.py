@@ -74,8 +74,9 @@ MODES = [
     ("Salvo", "Salvo", "MinigameSalvo", "Sparrow",
      "Tear the wreckage apart",
      "PrismsDestroyed",
-     "Dog Fight's Boneyard referenced outright - the cell is per-arena, not per-mode, so the "
-     "four intensities are Dog Fight's four. Prisms destroyed fires solo, so the objective "
+     "The Boneyard's arena script on Salvo's own four yards (Stockpile, Yard, Lattice, Pickings: "
+     "author_salvo_assets.py SALVO_YARDS), so the preview shows the yard the rung flies. "
+     "Prisms destroyed fires solo, so the objective "
      "COUNTS: the guns and the skyburst both pay here, and every hostile prism refills the "
      "missile bay. No nucleus, so SpawnRingRadiusFloor carries the whole standoff."),
     ("Switchback", "Switchback", "MinigameSwitchback", "Dolphin",

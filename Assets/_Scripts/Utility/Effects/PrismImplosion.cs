@@ -296,6 +296,9 @@ namespace CosmicShore.Utility
 
         static readonly int SuctionStartTimeId = Shader.PropertyToID("_SuctionStartTime");
 
+        // Cached once per instance: a method-group conversion allocates a delegate per schedule.
+        System.Action _onEffectComplete, _onWatchdogFired;
+
         /// <summary>
         /// The ONLY animation driver for StartImplosion/StartGrow (STRICT MODE —
         /// no legacy per-frame fallback). A missing entity or unwired graph fails
@@ -353,7 +356,7 @@ namespace CosmicShore.Utility
 
             var timers = PrismTimerManager.EnsureInstance();
             timers?.CancelScheduledActions(this);
-            timers?.ScheduleAction(this, delay + EffectiveDuration, OnEffectComplete);
+            timers?.ScheduleAction(this, delay + EffectiveDuration, _onEffectComplete ??= OnEffectComplete);
             // Re-arm after Cancel — OnEnable's watchdog was cleared above. Must not
             // Cancel again here or the completion schedule above is lost.
             ArmWatchdog();
@@ -371,7 +374,7 @@ namespace CosmicShore.Utility
         {
             float window = Mathf.Max(0.01f, EffectiveDuration * WatchdogDurationMultiplier);
             PrismTimerManager.EnsureInstance()
-                ?.ScheduleAction(this, window, OnWatchdogFired);
+                ?.ScheduleAction(this, window, _onWatchdogFired ??= OnWatchdogFired);
         }
 
         void OnWatchdogFired()

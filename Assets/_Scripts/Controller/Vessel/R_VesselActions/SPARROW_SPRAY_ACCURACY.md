@@ -1079,7 +1079,9 @@ Sparrow, fire on input 1.
   not the tool lying: SPACE still scales the Sparrow's SKIMMER (`Skimmer.Scale`, 20 -> 40 on
   `Sparrow.prefab`). The hole is that the ability the row is NAMED for no longer reads the element,
   which a per-element wiring census cannot see. Its map prose ("Space extends their range
-  dramatically") is now false and is part of the re-cut.
+  dramatically") is now false and is part of the re-cut. *(2026-12-01: the prose on `Sparrow.asset` now says what
+  the code does - fixed range, Space widens the skimmer 20 to 40, pierce at 5. The re-cut of WHICH ability the Space
+  row names is still open and is Garrett's.)*
 - **`verify_projectile_charge_field.py` was not re-run for Round 7's 1350 u/s muzzle.** Its
   `MUZZLE_SPEED` constant was updated, but the script diffs against a baseline revision that is not
   in this environment's shallow clone. The light budget is a function of rounds ON SCREEN, which the

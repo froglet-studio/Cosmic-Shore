@@ -131,5 +131,49 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(1f, e2.magnitude, 1e-4f);
             }
         }
+
+        // ── The I3 team crystals (RIPOSTE.md section 4a) ──
+
+        [Test]
+        public void ATeamsFirstCrystals_AreAtLaneMouths_OneAClearing()
+        {
+            // The lanes run to the first clearings (LaneAxis(k, n) is clearing k's direction), so crystal k of a team
+            // sits in lane k's refuel clearing; with more crystals than clearings they wrap.
+            for (int ring = 1; ring <= 8; ring++)
+            {
+                for (int i = 0; i < ring; i++)
+                    Assert.AreEqual(i, RiposteYard.TeamCrystalClearing(i, ring), $"crystal {i} of a {ring}-clearing ring");
+                Assert.AreEqual(0, RiposteYard.TeamCrystalClearing(ring, ring), "wraps to the first lane mouth");
+            }
+            Assert.AreEqual(-1, RiposteYard.TeamCrystalClearing(0, 0), "an arena with no ring clearing has no place");
+        }
+
+        [Test]
+        public void ATeamCrystal_FloatsInTheClearingsOuterBand_NeverInTheSticksOrOnTheModesOwn()
+        {
+            // The mode's own crystals fill the inner half of a clearing (clearingFill 0.5); no stick enters a clearing.
+            var centre = SpawnableJackstraw.Fibonacci(2, 6) * 525f;
+            const float radius = 65f;
+            for (int a = 0; a < 10; a++)
+                for (int b = 0; b < 10; b++)
+                    for (int c = 0; c < 10; c++)
+                    {
+                        var p = RiposteYard.TeamCrystalPoint(centre, radius, a / 10f, b / 10f, c / 10f);
+                        float d = (p - centre).magnitude;
+                        Assert.GreaterOrEqual(d, radius * RiposteYard.TeamCrystalInner - 1e-2f, "outside the mode's scatter");
+                        Assert.LessOrEqual(d, radius * RiposteYard.TeamCrystalOuter + 1e-2f, "inside the clearing");
+                    }
+            Assert.Greater(RiposteYard.TeamCrystalInner, 0.5f, "clear of the mode's own crystals (clearingFill 0.5)");
+            Assert.Less(RiposteYard.TeamCrystalOuter, 1f, "clear of the sticks");
+        }
+
+        [Test]
+        public void TwoDraws_PutTwoTeamsCrystalsInDifferentPlaces()
+        {
+            var centre = new Vector3(0f, 0f, 525f);
+            var a = RiposteYard.TeamCrystalPoint(centre, 65f, 0.2f, 0.1f, 0.5f);
+            var b = RiposteYard.TeamCrystalPoint(centre, 65f, 0.7f, 0.6f, 0.5f);
+            Assert.Greater((a - b).magnitude, 10f);
+        }
     }
 }

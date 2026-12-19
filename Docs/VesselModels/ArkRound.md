@@ -49,16 +49,22 @@ sockets, prisms, solid, streams, crystal and launch tubes. The tube's open radiu
 mouth in the booster (round 15 narrowed it, below). The voyage reads the Ark's half length from the model (`Ark.HalfLengthOr`), not from the spindle's
 `arkHullLength`, for the intro's framing, the squad's slots and the crystals a raid sheds.
 
-**Prism budget.** `PRISM_CELL = 2.2` gives **625 hull prisms**:
+**Prism budget and layout.** Since 2026-12-07 the game lays **Broken rows** (`PRISM_CELL = 1.7`, `LAYOUT = "broken"`):
+**724 hull prisms**. Shombith picked it on the layout comparison page (https://claude.ai/artifact/61rqRWqoM2nyZ2Y8HKHLVN,
+source `/mnt/project-files/ark-prisms/`), because the in-game Ark had lost the artifact's uneven look: at 2.2 the page's
+rows grew 2.2 times longer and wider but no taller, so they became 625 flat slabs. Broken rows lays smaller cells, heights
+from 0.35 to 1.85 (artifact units), widths that vary by a third, and a gap in about one block in three so the black hull
+shows between them (`LAYOUTS` and `layoutRows` / `layoutPod` in `ark_round_geometry.js`; at PC 1 the page's own rows run).
+Only the rig table's sockets change: the model's mesh is the same.
 
 | Tier | Count |
 |---|---|
-| Plain | 331 |
-| SuperShielded | 129 |
-| Shielded | 115 |
+| Plain | 371 |
+| SuperShielded | 169 |
+| Shielded | 134 |
 | Danger | 50 |
 
-The artifact draws 1,985. Changing that one number changes the count: 2.0 gives 667 and 2.4 gives 556. Danger prisms
+The artifact draws 1,846. Danger prisms
 sit only at the mouth's front lip and the stern.
 
 **Turning parts** are in the rig table under `spins`. `ArkModel` turns them; their prisms ride the bones.

@@ -378,6 +378,15 @@ namespace CosmicShore.Gameplay
         public void SetChainRangeScale(float scale) => ChainRangeScale = Mathf.Max(0.01f, scale);
 
         /// <summary>
+        /// Spikes this projectile's chain volley sprays when it lands (<see cref="Gun.ChainVolleySize"/>);
+        /// its children carry one fewer. 0 = the legacy energy-derived count. Per-flight, cleared
+        /// by <see cref="Initialize"/>.
+        /// </summary>
+        public int ChainVolleySize { get; private set; }
+
+        public void SetChainVolleySize(int size) => ChainVolleySize = Mathf.Max(0, size);
+
+        /// <summary>
         /// How much of its reach each generation hands to the next: the children of this spike
         /// launch at <see cref="ChainRangeScale"/> × this. Below 1 the cascade visibly runs out
         /// of steam as it spreads, which is what makes a deep chain feel like a wave rather
@@ -638,6 +647,7 @@ namespace CosmicShore.Gameplay
             ChainGeneration = 0;
             ChainRangeScale = 1f;
             ChainRangeFalloff = 1f;
+            ChainVolleySize = 0;
             _embedded = false;
 
             // A chain spike carries its own gun. It is a pooled prefab, so it cannot be
@@ -699,7 +709,8 @@ namespace CosmicShore.Gameplay
         #region Impact Checks
         /// <summary>
         /// Two independent reasons a projectile ignores a prism:
-        /// (1) authored friendly-fire off for this projectile family (domain gate);
+        /// (1) authored friendly-fire off for this projectile family (domain gate), unless the prism sits in a
+        ///     Frenzy cell that turns friendly fire back on (<see cref="FrenzyVesselRules"/>);
         /// (2) the prism's PLACEMENT-IMMUNITY window (<see cref="Prism.ProjectileImmuneUntil"/>)
         ///     is still open. The Sparrow turret stamps a window on each fired prism spanning
         ///     its flight (it is parked live at the anchor from fire time) plus a short settle
@@ -708,7 +719,7 @@ namespace CosmicShore.Gameplay
         ///     cases; once the window closes the prism is ordinary friendly-fire mass.
         /// </summary>
         public bool DisallowImpactOnPrism(Prism prism) =>
-            (!friendlyFire && prism.Domain == OwnDomain)
+            (!friendlyFire && prism.Domain == OwnDomain && !FrenzyVesselRules.ForcesFriendlyFire(prism.transform.position))
             || Time.time < prism.ProjectileImmuneUntil
             // A round never detonates on the ribbon IT laid. An IDENTITY test, not a window:
             // the mass is directly behind the round and inside its own hit sphere on the very

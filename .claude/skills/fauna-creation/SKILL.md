@@ -58,7 +58,7 @@ that out of the HyperSea's own parts.
 | L1 | **The Etherion leads; the body trails.** The heart sits at the origin and every spindle and prism lies behind it (−z); prisms clear the heart by its radius + 2.55 u. | ECOSYSTEM.md §23.9, §46.2; /fauna §5 |
 | L2 | **The body is a wireframe of braid spindles** (3 at least), every one with a spindle path back to the Etherion (a root starts at the heart; a child starts on its parent). No sculpted model skin. | Garrett 2026-11-01; SPINDLE_LOD.md §1; PRINCIPLES "spindle path" (LOCKED) |
 | L3 | **Every prism is a DIRECT child of the limb it rides**, sitting on that limb. Otherwise it does not sway and the creature reads stiff. Nothing is parented under a prism. | /fauna §4; PRINCIPLES "living mass is the mass that moves" (LOCKED) |
-| L4 | **Health prisms around the body** (3 at least), on the extremities first: starvation withers outside-in, so the outermost mass goes first. | Garrett 2026-11-01; /fauna §2.5 |
+| L4 | **Every prism on a lifeform is a health prism**, whatever its shield or danger state (a sting is a health prism in its danger state). No count is required. Place them on the extremities first: starvation withers outside-in, so the outermost mass goes first. Trail prisms are not a lifeform's prisms. | Garrett 2026-11-01, 2026-12-13 ("all prisms on a lifeform should be healthprisms, regardless of shield or danger state"); /fauna §2.5 |
 | L5 | **A stinger: one long, skinny, authored danger prism** at the trailing extremity, on a terminal limb (length ≥ 4 and ≥ 6× its thickness). Any axis outside the scale animator's [0.5, 10] window is `seat_authored` (`Fauna.SeatAuthoredSize`). The spec declares where the creature feeds (`mouth`), because LightFauna puts the mouth at the authored-danger centroid. | Garrett 2026-11-01; ECOSYSTEM.md §64.9; `LightFauna.cs` 458-465 |
 | L6 | **No sense of up.** The body is n-fold symmetric round +z, n ≥ 3, and the species steers with a CARRIED up (parallel-transported, like `SubstrateArms.Frame`), never `Vector3.up`. | Garrett 2026-11-01; ECOSYSTEM.md §18.1 |
 | L7 | **Prisms never interpenetrate**; spindles may pass through anything. Fit flush: keep every prism, shrink minimally, at authoring time. | PRINCIPLES (LOCKED); Garrett 2026-10-20 |
@@ -409,7 +409,7 @@ gate is green today without ever having been proven to fire):
 
 | Gate | Script | Negative control today |
 |---|---|---|
-| the ten celestial laws on the spec | `fauna_kit/celestial.py --self-test` | yes: 15 planted defects (L1-L3, L5-L9); L4 (three health prisms) and L10 (premise) have none |
+| the ten celestial laws on the spec | `fauna_kit/celestial.py --self-test` | yes: planted defects for L1-L9 and L11 (L4 since 2026-12-13: a trail prism on the body); L10 (premise) has none |
 | the built prefab held to the spec | `author_bee_assets.py --self-test` | yes: 8 planted defects, 8/8 caught |
 | `build.read_back` (prefab-to-spec drift) | `fauna_kit/build.py` | owed: no `__main__`; `--self-test` prints nothing and exits 0, a gate-shaped command that passes by doing nothing |
 | `render_prefab.py` refuses a prefab that is not its spec | `fauna_kit/render_prefab.py` | owed: the refusal is never asserted |

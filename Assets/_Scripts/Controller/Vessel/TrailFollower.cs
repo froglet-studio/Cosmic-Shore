@@ -23,6 +23,9 @@ namespace CosmicShore.Gameplay
         TrailFollowerDirection direction;
         public TrailFollowerDirection Direction { get { return direction; } }
 
+        /// <summary>Index of the block the follower is on in <see cref="AttachedTrail"/>'s list.</summary>
+        public int AttachedIndex => attachedBlockIndex;
+
         /// <summary>
         /// The projected point ON the trail's centerline for the current index + lerp. The
         /// follower deliberately does NOT write the vessel's transform: the ride composes the
@@ -362,6 +365,84 @@ namespace CosmicShore.Gameplay
             }
             TravelHeading = course;
             vesselData.Course = course;
+        }
+
+        /// <summary>
+        /// A copy of the ride's position and speed, run forward by <see cref="StepGhost"/> to predict where the
+        /// ride goes (the Urchin's path light). Nothing a ghost does reaches the trail, the rider or a prism.
+        /// </summary>
+        public struct Ghost
+        {
+            public int Index;
+            public float Percent;
+            public TrailFollowerDirection Direction;
+            public float Speed;
+            /// <summary>True once the ghost has entered a block it started off: the real ride's payoff steals
+            /// every block it enters, so from then on it rides at its own-terrain speed.</summary>
+            public bool Entered;
+        }
+
+        /// <summary>The ride as it stands now, as a <see cref="Ghost"/>.</summary>
+        public Ghost GhostNow => new Ghost
+        {
+            Index = attachedBlockIndex,
+            Percent = percentTowardNextBlock,
+            Direction = direction,
+            Speed = _rideSpeed,
+        };
+
+        /// <summary>The block a ghost is on.</summary>
+        public Prism GhostPrism(in Ghost ghost) => attachedTrail != null ? attachedTrail.GetBlock(ghost.Index) : null;
+
+        /// <summary>
+        /// One step of <see cref="RideTheTrail"/>, on a copy: the same speed chase and the same projection, with no
+        /// payoff and nothing written to the rider. False when the ghost runs off the end of an open ribbon (the
+        /// real ride launches there). <paramref name="centerline"/> and <paramref name="course"/> keep their values
+        /// while the ghost is parked.
+        /// </summary>
+        public bool StepGhost(ref Ghost ghost, float throttle, float dt, ref Vector3 centerline, ref Vector3 course)
+        {
+            if (!IsAttached) return false;
+            var block = attachedTrail.GetBlock(ghost.Index);
+            float terrain = ghost.Entered || !block ? FriendlyTerrainSpeed : GetTerrainAwareBlockSpeed(block);
+            float multiplier = vesselData.VesselTransformer ? vesselData.VesselTransformer.SpeedMultiplier : 1f;
+            multiplier *= rideSpeedMultiplier.EvaluateLive(vesselData);
+            ghost.Speed = Mathf.Lerp(ghost.Speed, throttle * terrain * multiplier,
+                                     1f - Mathf.Exp(-speedTrackingRate * dt));
+
+            float distance = ghost.Speed * dt;
+            if (distance <= 1e-5f) return true;
+
+            var projected = attachedTrail.Project(ghost.Index, ghost.Percent, ghost.Direction, distance,
+                                                  out int index, out float percent, out TrailFollowerDirection outDirection,
+                                                  out Vector3 heading);
+            if (outDirection != ghost.Direction) return false;
+
+            centerline = projected;
+            ghost.Percent = percent;
+            if (index != ghost.Index)
+            {
+                ghost.Index = index;
+                ghost.Entered = true;
+            }
+            if (heading.sqrMagnitude > 1e-6f) course = heading;
+            return true;
+        }
+
+        /// <summary><see cref="SetDirection"/>, on a ghost.</summary>
+        public void SetGhostDirection(ref Ghost ghost, TrailFollowerDirection newDirection)
+        {
+            if (ghost.Direction == newDirection) return;
+            ghost.Direction = newDirection;
+            ghost.Percent = 1 - ghost.Percent;
+            if (newDirection == TrailFollowerDirection.Forward) ghost.Index--;
+            else ghost.Index++;
+            if (attachedTrail != null)
+            {
+                int last = attachedTrail.TrailList.Count - 1;
+                if (ghost.Index < 0) { ghost.Index = 0; ghost.Percent = 0f; }
+                else if (ghost.Index > last) { ghost.Index = last; ghost.Percent = 0f; }
+            }
         }
 
         public void SetDirection(TrailFollowerDirection direction)

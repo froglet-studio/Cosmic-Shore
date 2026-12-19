@@ -12,6 +12,31 @@ namespace CosmicShore.Gameplay
         menuName = "ScriptableObjects/Arcade/DustupSettings")]
     public class DustupSettingsSO : ScriptableObject
     {
+        [Header("The petal bank (elemental crystal pickups)")]
+        [Tooltip("Elemental crystals standing in the Boneyard, by intensity (index = intensity - 1). The dust " +
+                 "takes only petals a rival HOLDS, and at I1 every hull starts with none, so these are what there " +
+                 "is to shred. Many at I1 (everyone is soon worth dusting), few at I4 (a petal is rare, and the " +
+                 "pilot holding it is the target).")]
+        public int[] elementalCrystalCountByIntensity = { 18, 12, 8, 6 };
+
+        /// <summary>The bank's size for <paramref name="intensity"/> (1-based, clamped).</summary>
+        public int CrystalCountFor(int intensity)
+        {
+            if (elementalCrystalCountByIntensity == null || elementalCrystalCountByIntensity.Length == 0) return 0;
+            int i = Mathf.Clamp(intensity, 1, elementalCrystalCountByIntensity.Length) - 1;
+            return Mathf.Max(0, elementalCrystalCountByIntensity[i]);
+        }
+
+        [Tooltip("Radius of the shell the crystals scatter through (equal-volume draw). Dog Fight scatters its own " +
+                 "through 400 in the same Boneyard.")]
+        [Min(1f)] public float crystalScatterRadius = 420f;
+
+        [Tooltip("Scatter seed: every peer lays the same crystals in the same places.")]
+        public int crystalScatterSeed = 59;
+
+        [Tooltip("Seconds after a crystal is taken before its slot grows a new one. 0 = the bank never refills.")]
+        [Min(0f)] public float crystalRegrowSeconds = 10f;
+
         [Header("Progress feedback")]
         [Tooltip("Fraction of the point target at which the LEADING DOMAIN crosses the first " +
                  "milestone (toast + alert haptic). A FRACTION, so moving the target moves the " +
@@ -44,6 +69,13 @@ namespace CosmicShore.Gameplay
                  "with its body and misses with its dust. Half the resting capsule puts the " +
                  "rival in the middle of it.")]
         [Min(0f)] public float aiDustHover = 30f;
+
+        [Tooltip("An AI with no rival worth dusting flies for a bank crystal within this many units.")]
+        [Min(0f)] public float aiCrystalReach = 600f;
+
+        [Tooltip("A rival who holds NO petals must be this many times closer than one who does before an AI " +
+                 "hunts it: dust over an empty rival takes nothing and scores nothing. 1 = petals are ignored.")]
+        [Min(1f)] public float aiEmptyRivalPenalty = 4f;
 
         [Tooltip("Seconds an AI waits for a mode-switch press to round-trip through the server " +
                  "before it asks again. The switch is a TOGGLE, so a second press inside the round " +

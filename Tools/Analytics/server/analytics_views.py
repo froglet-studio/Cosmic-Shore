@@ -1615,6 +1615,149 @@ def errors(agg_path, build="release", days=90, play="all", era=None, device="all
     return out
 
 
+SIGNIN_NOTES = [
+    "a sign-in is a signed_in event: Cosmic Shore builds after 2026-12-02 send one each time a player signs in (at "
+    "launch, and again when they switch account), naming the identity provider and the kind of account; the browser "
+    "Toybox has no account, so it sends one per visit as browser; Tumult's web version sends one when a page opens "
+    "with a session, a guest account is made, or a player signs in or links Google, Discord or email",
+    "players are counted once each in the range; a player who signed in two ways counts under both",
+    "country comes from the sender's IP at ingest (the IP is never stored); unknown when it could not be read",
+    "every player in the range is counted by device and country from any event, so those two charts go back before "
+    "sign-ins were sent; Not recorded in the account split is the players of the range no sign-in arrived from",
+]
+
+
+def signins(agg_path, build="release", days=90, play="all", era=None, device="all"):
+    """Sign-ins page (Shombith, 2026-12-02: "how much user logged in from what device and which identity provider they
+    used ... location and share between guest accounts and username accounts"): signed_in by day, account type,
+    identity provider, device and country, and every player of the range by device and country."""
+    sc = Scope(build, days, "all", era, device=device)
+    db = _open(agg_path)
+    base = {"build": build, "days": days, "play": play, **sc.describe(), "notes": SIGNIN_NOTES,
+            "unfiltered": ["page"] if play != "all" else []}
+    if db is None:
+        return {**base, "empty": True}
+    w, a = sc.where(play=False)
+
+    def rows(col):
+        return [dict(r) for r in db.execute(
+            f"SELECT {col} AS key, SUM(sign_ins) AS sign_ins FROM sign_ins WHERE {w} GROUP BY 1 "
+            f"ORDER BY sign_ins DESC LIMIT 40", a)]
+
+    def players(dim):
+        table, dx = sc.counted("player_counts")
+        marks = ",".join("?" * len(sc.pc_builds)) or "NULL"
+        return dict(db.execute(
+            f"SELECT key, SUM(players) FROM {table} WHERE span=? AND source=? AND dim=? AND build_kind IN ({marks}){dx} "
+            f"GROUP BY key", (sc.span_none, sc.source, dim, *sc.pc_builds)).fetchall())
+
+    def with_players(found, dim):
+        counted = players(dim)
+        for r in found:
+            r["players"] = counted.get(r["key"], 0)
+        return found
+
+    def everyone(dim):
+        return sorted(({"key": k, "players": v} for k, v in players(dim).items() if v), key=lambda r: -r["players"])
+
+    total = db.execute("SELECT COALESCE(SUM(sign_ins), 0) FROM sign_ins WHERE " + w, a).fetchone()[0]
+    accounts = with_players(rows("account_type"), "account_type")
+    all_players = _player_count(db, sc)
+    signed = _player_count(db, sc, "signin", "any")
+    split = [{"key": r["key"], "players": r["players"]} for r in accounts if r["players"]]
+    # the players of the range no sign-in arrived from (older builds, or a session that never signed in)
+    missing = max(0, all_players - signed)
+    if missing:
+        split.append({"key": "not_recorded", "players": missing})
+    by_day = {}
+    for d, kind, n in db.execute("SELECT day, account_type, SUM(sign_ins) FROM sign_ins WHERE " + w + " GROUP BY 1, 2", a):
+        by_day.setdefault(d, {})[kind] = n
+    kinds = sorted({k for v in by_day.values() for k in v})
+    per_day = [{"day": d, **{k: by_day.get(d, {}).get(k, 0) for k in kinds}} for d in _range_days(sc)]
+    guest = sum(r["players"] for r in split if r["key"] == "guest")
+    named = sum(r["players"] for r in split if r["key"] in ("username", "account", "platform"))
+    out = {**base, "built_ms": _built_ms(db),
+           "tiles": {"sign_ins": total, "players_signed_in": signed, "players": all_players,
+                     "guest_pct": _pct(guest, guest + named) if guest + named else None,
+                     "account_pct": _pct(named, guest + named) if guest + named else None},
+           "kinds": kinds, "per_day": per_day, "account_split": split,
+           "by_account_type": accounts,
+           "by_provider": with_players(rows("provider"), "signin_provider"),
+           "by_device": rows("device"), "by_country": rows("country"), "by_how": rows("how"),
+           "by_platform": rows("platform"), "by_build": [dict(r) for r in db.execute(
+               "SELECT build_kind AS key, SUM(sign_ins) AS sign_ins FROM sign_ins WHERE "
+               + sc.with_builds(BUILD_KINDS).where(play=False)[0] + " GROUP BY 1 ORDER BY 2 DESC",
+               sc.with_builds(BUILD_KINDS).where(play=False)[1])],
+           "players_by_device": everyone("device"), "players_by_country": everyone("country"),
+           "history": {"first_signin_day": db.execute("SELECT MIN(day) FROM sign_ins").fetchone()[0]}}
+    db.close()
+    return out
+
+
+PAIR_LADDER_NOTES = [
+    "a pair is exactly two humans, the same two, on one team against the AI (Teams vs AI with two humans); a match "
+    "counts when every game_started of it says so, and the pair is the two players who sent it (player_ids names a "
+    "partner whose events never arrived)",
+    "each game mode is its own ladder: Easy, Medium, Hard, Legendary. At each level: played together, finished "
+    "together (every one of the pair that sent the match finished it), beat it together (the team won)",
+    "a level counts as climbed only once the same pair has beaten the level below in the same game: matches at a "
+    "level before that are left off the ladder (Easy is open from the start)",
+    "standing: a pair stands on its highest step in that game; reached: every pair that got at least that far",
+    "the AI level is the opponents' level from game_completed or match_abandoned. Until the builds after 2026-12-03 "
+    "only the host sent it, so a guest's match takes the host's from the same match (both faced the same AI); "
+    "matches where neither named one level (older builds, Mixed opponents) are listed apart and never guessed",
+    "rebuilt nightly from the raw events (and at the first start of a new server); every build is in All",
+]
+
+
+def pair_ladder(agg_path, build="all", days=None, play="all", era=None, device="all"):
+    """Coop ladder page (Garrett, 2026-12-03: "how close we are to, and the date we first see, the same two people
+    climbing a game's AI levels together in coop"): per game mode, the pairs on each step of Easy..Legendary and the
+    first day any pair reached it. Counts only; the pairs themselves stay in events.db."""
+    scope = "*" if build in (None, "all", "*") else build
+    db = _open(agg_path)
+    base = {"build": build or "all", "notes": PAIR_LADDER_NOTES,
+            "unfiltered": ["page"] if (days not in (None, 90) or play != "all" or era or device != "all") else []}
+    if db is None:
+        return {**base, "empty": True}
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='pair_ladder_steps'").fetchone():
+        db.close()
+        return {**base, "empty": True}
+    games = {}
+    for r in db.execute("SELECT game_mode, ai_level, level_rank, step, step_rank, pairs_reached, pairs_standing, "
+                        "matches, first_day FROM pair_ladder_steps WHERE build_kind=? ORDER BY game_mode, level_rank, "
+                        "step_rank", (scope,)):
+        games.setdefault(r["game_mode"], []).append({k: r[k] for k in r.keys() if k != "game_mode"})
+    loose = {r[0]: {"matches": r[1], "pairs": r[2]} for r in db.execute(
+        "SELECT game_mode, matches, pairs FROM pair_ladder_unlevelled WHERE build_kind=?", (scope,))}
+    ladders = []
+    for mode in sorted(set(games) | set(loose)):
+        steps = games.get(mode, [])
+        top = steps[-1] if steps else None
+        ladders.append({"game_mode": mode, "steps": steps, "top": top, "unlevelled": loose.get(mode)})
+    # the furthest any pair has got in any game, then the most pairs: the games furthest up the ladder come first
+    ladders.sort(key=lambda g: (-(g["top"]["level_rank"] * 10 + g["top"]["step_rank"]) if g["top"] else 0,
+                                -max((s["pairs_reached"] for s in g["steps"]), default=0), g["game_mode"]))
+    firsts = {}
+    for g in ladders:
+        for s in g["steps"]:
+            key = f"{s['ai_level']}.{s['step']}"
+            if s["first_day"] and (key not in firsts or s["first_day"] < firsts[key]["first_day"]):
+                firsts[key] = {"ai_level": s["ai_level"], "level_rank": s["level_rank"], "step": s["step"],
+                               "step_rank": s["step_rank"], "first_day": s["first_day"], "game_mode": g["game_mode"]}
+    total = db.execute("SELECT pairs, matches, first_day FROM pair_ladder_totals WHERE build_kind=?",
+                       (scope,)).fetchone()
+    out = {**base, "built_ms": _built_ms(db), "ladders": ladders,
+           "firsts": sorted(firsts.values(), key=lambda f: (f["level_rank"], f["step_rank"])),
+           "tiles": {"pairs": total["pairs"] if total else 0, "matches": total["matches"] if total else 0,
+                     "first_day": total["first_day"] if total else None,
+                     "games": sum(1 for g in ladders if g["steps"]),
+                     "highest": max(firsts.values(), key=lambda f: (f["level_rank"], f["step_rank"]), default=None),
+                     "unlevelled_matches": sum(v["matches"] for v in loose.values())}}
+    db.close()
+    return out
+
+
 def digest_facts(agg_path):
     """The aggregates Claude's overnight read is written from: totals, last 7 days against the 7 before, health.
     Numbers only, no ids of any kind (match ids included)."""

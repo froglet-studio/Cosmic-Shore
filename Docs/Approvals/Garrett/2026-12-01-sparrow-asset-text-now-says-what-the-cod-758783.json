@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-01-sparrow-asset-text-now-says-what-the-cod-758783",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-01T15:31:36+00:00",
+  "area": "the Sparrow's elemental ability map",
+  "summary": "Sparrow.asset text now says what the code does: the Space description says the guns' range is fixed and Space widens the skimmer (20 to 40), and the omni label is 'wards its elements for 8 seconds' (was 'reloads its missiles'). No ability changed.",
+  "why": "The map said Space extends cannon range; the range has been fixed since Round 7 (FullAutoActionSO.ResolveSpeed returns the authored 1350 u/s). The omni crystal is an 8 s ward since 2026-09. Open for you: the Space row's re-cut. The skimmer Space scales has an empty effect container, so Space below level 5 changes nothing a Sparrow pilot feels.",
+  "branch": "claude/sparrow-games-5d1f60",
+  "commit": "c37d36636",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/Sparrow.asset",
+    "Docs/FleetCodex/abilities.json"
+  ]
+}

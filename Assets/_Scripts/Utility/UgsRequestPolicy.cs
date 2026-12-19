@@ -186,6 +186,20 @@ namespace CosmicShore.Utility
                 or UgsFailureClass.Conflict;
 
         /// <summary>
+        /// True when a lobby refused a join because it already lists this player ("player is already a member of
+        /// the lobby", a <see cref="SessionError.SessionConflict"/>). It classifies as a Conflict, but no wait cures
+        /// it: the lobby lists us until someone removes us. <c>StaleLobbyMembership</c> owns that retry, after the
+        /// removal, so the policy throws it at once instead of spending a second join request on it (B40).
+        /// </summary>
+        public static bool IsAlreadyLobbyMember(Exception e)
+        {
+            for (var current = e; current != null; current = current.InnerException)
+                if (current.Message != null && Has(current.Message, "already a member"))
+                    return true;
+            return false;
+        }
+
+        /// <summary>
         /// Maps a thrown exception to a <see cref="UgsFailureClass"/>. Structured first - the
         /// SDK's own <see cref="SessionError"/>, then <see cref="RequestFailedException.ErrorCode"/>,
         /// then the exception's type - walking the <see cref="Exception.InnerException"/> chain
@@ -297,6 +311,77 @@ namespace CosmicShore.Utility
             return false;
         }
 
+        /// <summary>
+        /// True when <paramref name="rendered"/> (an exception's <c>ToString()</c>, or the log line the SDK
+        /// made from one) is the Lobby SDK's OWN re-read of a lobby refused with HTTP 429
+        /// (Docs/PartySystem/BUGS.md B31, 2026-12-01): a <c>LobbyServiceException</c>
+        /// (<c>request_rate_limited</c>) thrown through <c>LobbyChannel.ProcessEvent</c>.
+        /// <para>
+        /// The SDK reads a lobby itself, outside <see cref="LobbyReadPacer"/>, twice: once right after it
+        /// subscribes to a lobby's events (every create and join), and once whenever a change event's
+        /// version is not the one after its cached lobby. Both land in the same second when somebody
+        /// else joins the lobby we are joining, and UGS allows one GET per second per player. The SDK
+        /// catches the 429 on its event task, logs it as an exception and drops that one event; the read
+        /// it collided with already brought the lobby up to date. No caller of ours can catch it, so
+        /// <c>BenignLobbyLogFilter</c> counts it and reports it as the warning a refused read of ours is.
+        /// </para>
+        /// Narrow on purpose: the rate-limit words AND the SDK's event frame. A 429 on a request of ours
+        /// never passes through LobbyChannel, and the SDK's re-read failing for any other reason (a lobby
+        /// that is gone, a lost connection) stays the error it is.
+        /// </summary>
+        public static bool IsSdkLobbyRereadRateLimited(string rendered)
+        {
+            if (string.IsNullOrEmpty(rendered)) return false;
+            // Both spellings of the frame: "LobbyChannel.ProcessEvent (" in a player build and the raw
+            // async state machine "LobbyChannel+<ProcessEvent>d__N.MoveNext ()" in the editor.
+            return rendered.Contains("LobbyServiceException")
+                && rendered.Contains("LobbyChannel")
+                && rendered.Contains("ProcessEvent")
+                && (rendered.Contains("request_rate_limited") || rendered.Contains("429 Too Many Requests"));
+        }
+
+        /// <summary>The same rule for the exception itself: its <c>ToString()</c> is what the SDK logs.</summary>
+        public static bool IsSdkLobbyRereadRateLimited(Exception e) =>
+            e != null && IsSdkLobbyRereadRateLimited(e.ToString());
+
+        /// <summary>
+        /// True when <paramref name="rendered"/> is the Lobby SDK's OWN re-read of a lobby that no longer
+        /// exists (Docs/PartySystem/BUGS.md B62): a <c>LobbyServiceException</c> ("lobby not found", HTTP 404)
+        /// thrown through <c>LobbyChannel</c>'s event task. A change event was still queued when we left
+        /// the lobby (or its host deleted it); the SDK re-reads the lobby for that event, the lobby is
+        /// gone, and the SDK logs the exception from a task no caller of ours awaits. Nothing is lost:
+        /// a lobby that vanished under us is found by our own next read, which classifies it
+        /// <see cref="UgsFailureClass.Gone"/> and recovers. <c>BenignLobbyLogFilter</c> shows it as one
+        /// warning line. Narrow on purpose: the not-found words AND the SDK's event frame; a 404 on a
+        /// request of ours never passes through LobbyChannel.
+        /// </summary>
+        public static bool IsSdkLobbyRereadLobbyGone(string rendered)
+        {
+            if (string.IsNullOrEmpty(rendered)) return false;
+            return rendered.Contains("LobbyServiceException")
+                && rendered.Contains("LobbyChannel")
+                && (rendered.Contains("lobby not found") || rendered.Contains("404 Not Found"));
+        }
+
+        /// <summary>The same rule for the exception itself: its <c>ToString()</c> is what the SDK logs.</summary>
+        public static bool IsSdkLobbyRereadLobbyGone(Exception e) =>
+            e != null && IsSdkLobbyRereadLobbyGone(e.ToString());
+
+        /// <summary>
+        /// True when <paramref name="rendered"/> is one of the two error lines the Sessions SDK writes
+        /// itself when a lobby's events subscription fails, just before it THROWS the same failure to
+        /// the create or join that asked for it (<c>LobbyHandler.SubscribeToLobbyEventsAsync</c>; B62).
+        /// The thrown copy is the one with an owner: <see cref="Classify"/> reads it as
+        /// <see cref="UgsFailureClass.Transient"/> and the policy retries the create or join, and a
+        /// caller that gives up logs its own error. The SDK's line is the same fact a second time.
+        /// </summary>
+        public static bool IsSdkLobbyEventsSubscribeFailedLine(string rendered)
+        {
+            if (string.IsNullOrEmpty(rendered)) return false;
+            return rendered.Contains("Subscription to lobby events was lost while it was busy trying to subscribe")
+                || rendered.Contains("Failed to connect to lobby events.");
+        }
+
         private static bool HasLobbyPatcherFrame(Exception e) =>
             e.StackTrace != null && e.StackTrace.Contains("LobbyPatcher");
 
@@ -367,6 +452,13 @@ namespace CosmicShore.Utility
             if (Has(reason, "RateLimited"))  { cls = UgsFailureClass.RateLimited; return true; }
             if (Has(reason, "LobbyNotFound")) { cls = UgsFailureClass.Gone;        return true; }
             if (Has(reason, "LobbyFull"))     { cls = UgsFailureClass.Full;        return true; }
+            // B62: the events subscription of a create or join dropped (the Wire connection was lost, or
+            // could not be made). Nothing about the lobby is wrong; the same create or join made again works.
+            if (Has(reason, "SubscriptionToLobbyLostWhileBusy") || Has(reason, "LobbyEventServiceConnectionError"))
+            {
+                cls = UgsFailureClass.Transient;
+                return true;
+            }
             if (Has(reason, "Forbidden") || Has(reason, "Unauthorized") || Has(reason, "ValidationError"))
             {
                 cls = UgsFailureClass.Fatal;
@@ -411,7 +503,8 @@ namespace CosmicShore.Utility
                 Has(msg, "Index must be within the bounds") ||
                 Has(msg, "lobby service for events") ||
                 Has(msg, "Error Code[23006]") ||
-                Has(msg, "valid Lobby ID"))
+                Has(msg, "valid Lobby ID") ||
+                Has(msg, "lost or dropped while attempting to subscribe"))   // B62, the wrapped spelling
                 return UgsFailureClass.Transient;
 
             if (Has(msg, "NetworkManager"))
@@ -639,7 +732,9 @@ namespace CosmicShore.Utility
                         UgsRequestTelemetry.CountFailure(cls);
 
                         int retriesForClass = cls == UgsFailureClass.Conflict ? 1 : Math.Max(0, _settings.maxRetries);
-                        if (!IsRetryable(cls) || attempt >= retriesForClass)
+                        // An "already a member" refusal is retried one layer up, after the stale membership is
+                        // removed (StaleLobbyMembership); a retry here would only be refused the same way (B40).
+                        if (!IsRetryable(cls) || attempt >= retriesForClass || IsAlreadyLobbyMember(e))
                             throw;
 
                         if (!TryConsumeRetryBudget())

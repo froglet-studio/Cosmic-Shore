@@ -1,0 +1,55 @@
+{
+  "name": "orca_missile_burst",
+  "round": "R3 (Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md section 8)",
+  "fact": "the flown missile has burst: its body breaks into a few plates of its seat's element, thrown on along its course, where it used to vanish in one frame",
+  "layered_on": "the missile's own round-8 look (the skyburst rocket body, the faceted motor flame and its light, the bank into the stick, the faceted plume tube), which is unchanged; the burst is the warhead's own AOE blast, unchanged. Garrett 2026-12-09: a bit more juice, don't overdo it",
+  "owner": {
+    "what": "the flown missile",
+    "size": "half the missile's length",
+    "radius_units": [3.5, 3.5],
+    "radius_note": "OrcaCrewConfig missileLength 7",
+    "chase_distance_units": 17
+  },
+  "primitive": "shard_burst",
+  "rules": [1, 3, 4, 6, 7, 9, 10, 11, 13],
+  "shards": {
+    "shape_by_element": {
+      "Space": "kite",
+      "Mass": "triangle",
+      "Charge": "pentagon"
+    },
+    "why_shapes": "each gunner seat is an element (round 6): the sniper Space, the fast gun Mass, the bomb Charge; each plate is that element's omni-crystal plate, as the crystal capture's shards are (R1)",
+    "count": 6,
+    "plate_radius": 0.16,
+    "thickness": 0.07,
+    "bevel": 0.22,
+    "seed": 20261228
+  },
+  "motion": {
+    "life_seconds": 0.32,
+    "in": "eased",
+    "in_share": 0.1,
+    "out": "eased",
+    "out_from": 0.5,
+    "reach": [1.2, 2.0],
+    "wake_cone_degrees": [15, 75],
+    "why_cone": "the burst throws into its -Z; the missile hands it its own back as the course, so the plates carry on along its flight and fan out",
+    "stagger": 0.2,
+    "tumble_revolutions": [0.6, 1.2]
+  },
+  "payoff_seconds": 0.5,
+  "payoff_note": "the warhead's blast reaching full size (OrcaCrewConfig blastSeconds 0.5); the plates are gone first",
+  "colour": "the missile trail's material at the burst (the firing pilot's trail colours); nothing keyed by element",
+  "material": "the missile visual's trail material (one per seat, made once), MaterialPropertyBlock only",
+  "budget": {
+    "triangles": 260,
+    "materials": 1,
+    "renderers": 6
+  },
+  "distances": {
+    "chase": 17,
+    "far": 1000,
+    "far_note": "under 2 px at 1,000 u and gone in 0.32 s; the far view keeps the warhead's blast",
+    "card": "not on a card: a moment of play"
+  }
+}

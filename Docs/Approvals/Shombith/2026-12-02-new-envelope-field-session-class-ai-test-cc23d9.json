@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-02-new-envelope-field-session-class-ai-test-cc23d9",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-02T17:00:46+00:00",
+  "area": "Froglet Analytics envelope and event schema",
+  "summary": "New envelope field session_class = ai-test, stamped by FrogletAnalyticsSink's envelope only on automated or AI-only runs (AiTestSession); absent on a person's play, not sent to UGS. Listed in EVENT_SCHEMA.json common_envelope and DATA_ARCHITECTURE.md 7.1.",
+  "why": "Yash, 2026-12-02: automated test data must not mix with player data on the analytics backend and website. The website does not filter on it yet; that change is yours to make or decline.",
+  "branch": "claude/compute-ai-test-analytics-tag-291304",
+  "lane": "analytics",
+  "commit": "b6cdfccd6",
+  "paths": [
+    "Assets/_Scripts/System/Instrumentation/AiTestSession.cs",
+    "Assets/_Scripts/System/Instrumentation/AnalyticsServiceFacade.cs",
+    "Docs/Analytics/DATA_ARCHITECTURE.md",
+    "Docs/Analytics/EVENT_SCHEMA.json"
+  ]
+}

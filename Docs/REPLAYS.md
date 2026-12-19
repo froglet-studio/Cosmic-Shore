@@ -11,6 +11,13 @@ Design record with diagrams: https://claude.ai/artifact/4Ykh9qZEdf81cY6hPZonaK (
 in the header. Also Arcade -> **REPLAYS**, beside BACK. Both open My Replays: the player's last 10 games, newest first;
 **WATCH** plays one inside its arena. (Overwatch 2 keeps replays in the career profile; this follows that.)
 
+**Recording is ON again (Yash, 2026-12-12: "turn replay recording back on").** It was off from 2026-12-02 to
+2026-12-12 ("let's turn off the replay system for now, to get more performance"); no match played in that window was
+recorded. `ReplayConfigSO` **Record Matches** is the master switch and its code default is `true` again: untick it (or
+set the default to `false` in `ReplayConfigSO.cs`) to stop every match recording itself, while the browser and saved
+replays keep working. Froglet Compute's training runs switch it on in their own copy either way. The frame time
+recording costs has still not been measured.
+
 ---
 
 ## 1. Decisions (2026-10-15)
@@ -86,6 +93,7 @@ returns the summaries that are not on this device.
 
 | Field | Default | Meaning |
 |---|---|---|
+| Record Matches | on (off 2026-12-02 to 2026-12-12) | The master switch: off, no match records itself, whatever the next three fields say |
 | Record Every Mode | on | Every mode records itself (the main menu scene never does) |
 | Auto Record Modes | Regatta | With Record Every Mode off, the modes that record |
 | Never Record Modes | Random | Never recorded, even with Record Every Mode on |

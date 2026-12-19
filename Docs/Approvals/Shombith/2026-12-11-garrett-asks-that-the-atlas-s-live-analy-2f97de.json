@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-11-garrett-asks-that-the-atlas-s-live-analy-2f97de",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T06:59:59+00:00",
+  "area": "Froglet Analytics and the froglet.games hosting move",
+  "summary": "Garrett asks that the atlas's live analytics hookup be part of your move to froglet.games hosting: new serverUrl, a read/admin key as FROGLET_ANALYTICS_KEY where the fetch runs, the host reachable from cloud sessions, and a nightly fetch_analytics.py so Docs/LoopAtlas/views-in/analytics/live.json stays live. Checklist in that folder's README.",
+  "why": "Garrett, 2026-12-11: please be sure that shombith hooks this up as part of his move to froglet.games hosting",
+  "branch": "claude/analytics-froglet-games-hookup",
+  "commit": "7075d855b",
+  "paths": [
+    "Docs/LoopAtlas/views-in/analytics/README.md",
+    "Tools/Build/froglet_atlas/fetch_analytics.py"
+  ]
+}

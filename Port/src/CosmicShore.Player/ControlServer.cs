@@ -27,7 +27,8 @@ namespace CosmicShore.Player
     ///   state                        scene, frame, time, size, fps
     ///   do VERB ARGS                 any --do action (click X,Y / type / key / pad / inspect / eval / score ...)
     ///   wait N                       return after N more frames
-    ///   screenshot [PATH]            PNG of the next presented frame (default: a temp file)
+    ///   screenshot [PATH]            PNG of the next presented frame (default: a temp file); a PATH ending in .rgba
+    ///                                gets the raw RGBA read-back instead (bottom row first, width x height x 4 bytes)
     ///   find TEXT                    objects whose name contains TEXT: path, active, components
     ///   hierarchy [ROOT[:DEPTH]]     the scene tree (roots, or the subtree under ROOT)
     ///   get OBJ COMP MEMBER          a field/property of a live component ("quote" names with spaces)
@@ -38,7 +39,17 @@ namespace CosmicShore.Player
     ///   scene NAME                   load a scene by name or build index
     ///   resize WxH | off             render (and capture) at WxH whatever the window is; off = the window's size
     ///   ui_sweep DIR[;WxH,...]       every screen of the loaded scene at each resolution: PNG + rect dump (UiSweep)
+    ///   window show|hide|place X,Y,WxH|state   the desktop window itself (a host app keeps the game in a slot of its own)
+    ///   play MODE [I] [P]            open that arcade card and start it at intensity I with P seats (from the menu, or
+    ///                                back through the menu when a game is on), as <c>--arcade</c> does at start-up
+    ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
     ///   quit                         close the player
+    ///
+    /// <para><b>Who may call.</b> The port listens on 127.0.0.1 only, and a request that carries an <c>Origin</c>
+    /// header is refused: a browser adds one to every cross-site POST, so no web page can drive a running player
+    /// (<c>do eval</c> runs code). When AMOEBIUS_CONTROL_KEY is set in the player's environment, every request must
+    /// also carry it in the <c>X-Amoebius-Key</c> header. A host app that starts the engine for a person (the
+    /// Froglet Hub's warm engine) sets a fresh random key, so nothing else on the PC can use the port it opened.</para>
     /// </summary>
     public sealed class ControlServer : IDisposable
     {
@@ -64,6 +75,26 @@ namespace CosmicShore.Player
         public Action Quit;
         public Func<double> FrameMs;
 
+        /// <summary><c>window ARG</c>: the player's desktop window answers (null in a headless run).</summary>
+        public Func<string, string> Window;
+
+        /// <summary>The variable a host app puts its key in; the header a request repeats it in.</summary>
+        public const string KeyVariable = "AMOEBIUS_CONTROL_KEY", KeyHeader = "X-Amoebius-Key";
+
+        readonly byte[] _key;
+
+        /// <summary>
+        /// Why a request is refused, or null when it may run: never one a web page sent (it carries Origin), and,
+        /// when this player was started with a key, only one that repeats the key (compared in constant time).
+        /// </summary>
+        public static string Refusal(string origin, string given, byte[] key)
+        {
+            if (origin != null) return "the control port does not answer web pages";
+            if (key == null) return null;
+            var g = Encoding.UTF8.GetBytes(given ?? "");
+            return System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(g, key) ? null : "this player was started with a control key; send it as " + KeyHeader;
+        }
+
         /// <summary><c>resize WxH</c>: the resolution the game renders and captures at; null = the window's.</summary>
         public (int w, int h)? VirtualSize;
 
@@ -71,12 +102,13 @@ namespace CosmicShore.Player
         {
             Port = port;
             _script = script;
+            _key = Environment.GetEnvironmentVariable(KeyVariable) is { Length: > 0 } k ? Encoding.UTF8.GetBytes(k) : null;
             _tee = new Tee(Console.Out);
             Console.SetOut(_tee);
             _http.Prefixes.Add($"http://127.0.0.1:{port}/");
             _http.Start();
             Task.Run(Accept);
-            Console.WriteLine($"[control] listening on http://127.0.0.1:{port}/");
+            Console.WriteLine($"[control] listening on http://127.0.0.1:{port}/{(_key != null ? " (key required)" : "")}");
         }
 
         /// <summary>The port from <c>--control-port</c> or COSMIC_SHORE_CONTROL_PORT; null when neither asks for one.</summary>
@@ -99,6 +131,15 @@ namespace CosmicShore.Player
         async Task Serve(HttpListenerContext ctx)
         {
             Dictionary<string, object> reply;
+            if (Refusal(ctx.Request.Headers["Origin"], ctx.Request.Headers[KeyHeader], _key) is { } refused)
+            {
+                ctx.Response.StatusCode = 403;
+                var no = JsonSerializer.SerializeToUtf8Bytes(Fail(refused));
+                ctx.Response.ContentType = "application/json";
+                ctx.Response.ContentLength64 = no.Length;
+                try { await ctx.Response.OutputStream.WriteAsync(no); ctx.Response.Close(); } catch { }
+                return;
+            }
             try
             {
                 var p = new Pending { Cmd = "state", Arg = "" };
@@ -211,6 +252,32 @@ namespace CosmicShore.Player
                     else SceneManager.LoadSceneAsync(arg);
                     Console.WriteLine($"[control] loading scene '{arg}'");
                     break;
+                case "window":
+                {
+                    string said = Window != null ? Window(arg) : "no desktop window (a headless run)";
+                    Console.WriteLine("[control] window " + said);
+                    if (Window == null || said.StartsWith("bad ", StringComparison.Ordinal)) { Finish(p, false, null); return; }
+                    break;
+                }
+                case "play":
+                {
+                    var w = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    int i = 0, seats = 0;
+                    if (w.Length == 0 || w.Length > 3 || !ArcadeAutoStart.ModeOk(w[0])
+                        || (w.Length > 1 && (!int.TryParse(w[1], NumberStyles.None, CultureInfo.InvariantCulture, out i) || i > 4))
+                        || (w.Length > 2 && (!int.TryParse(w[2], NumberStyles.None, CultureInfo.InvariantCulture, out seats) || seats > 12)))
+                    {
+                        Console.WriteLine("play MODE [INTENSITY 1-4] [SEATS 1-12]");
+                        Finish(p, false, null);
+                        return;
+                    }
+                    ArcadeAutoStart.Begin(w[0], i, seats);
+                    break;
+                }
+                case "menu":
+                    ArcadeAutoStart.Cancel();
+                    if (!ArcadeAutoStart.ReturnToMenu()) { Finish(p, false, null); return; }
+                    break;
                 case "quit":
                     Quit?.Invoke();
                     break;
@@ -223,7 +290,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, menu, quit)");
                     Finish(p, false, null);
                     return;
             }
@@ -239,6 +306,8 @@ namespace CosmicShore.Player
             ["width"] = Screen.width,
             ["height"] = Screen.height,
             ["frameMs"] = Math.Round(FrameMs?.Invoke() ?? 0, 1),
+            // Where a `play` (or --arcade) stands: idle, menu (waiting for the menu), card (its modal is open), started.
+            ["arcade"] = ArcadeAutoStart.Phase,
             ["behaviours"] = CosmicShore.Engine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Length,
             // The current pad's motors (low, high) and how many rumbles it has started: haptics without a controller.
             ["rumble"] = CosmicShore.Engine.InputSystem.Gamepad.current is { } pad

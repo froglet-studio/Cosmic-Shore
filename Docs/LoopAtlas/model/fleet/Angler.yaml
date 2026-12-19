@@ -16,7 +16,7 @@ verbs:
     does: 'A narrow beam unpaints prisms. Sweep it onto a rival vessel to lock on: one creature leaves your school and chases
       that vessel until it dies, every bite taking petals.'
     trigger: Hold
-    scales: Charge does not change this ability yet.
+    scales: More Charge makes your hunters bite a locked rival, and take its petals, more often.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md
     arch: hold
     t: [2, 12]
@@ -25,7 +25,7 @@ verbs:
     does: 'Light the lure and stop: wild herbivores in reach turn to you, and one held in the light long enough joins your
       school. Plants in the light grow faster; let go to plant any seed an omni crystal left.'
     trigger: Hold
-    scales: Mass does not change this ability yet.
+    scales: More Mass lets you lead a bigger school and widens the lure's light.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md
     arch: hold
     t: [2, 12]
@@ -34,7 +34,7 @@ verbs:
     does: A long beam paints prisms, which light up while half your school balls up ahead. Let go to throw that half at
       the newest painted prisms to eat them; the next throw sends the other half.
     trigger: Hold, release to throw
-    scales: Space does not change this ability yet.
+    scales: More Space widens your paint brush.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/ANGLER.md
     arch: hold_release
     t: [2, 12]

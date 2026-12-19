@@ -14,6 +14,28 @@ namespace CosmicShore.Tests
     /// </summary>
     public class UrchinChainReactionTests
     {
+        // ---------------------------------------------------------------- Burst counts (rw-urchin-1xe8jv)
+
+        [Test]
+        public void LerpByLevel_BurstCountsAnchorOnTheDesign()
+        {
+            // URCHIN_REWORK.md 4: a full burst is 12 spikes at Charge 0 and 36 at Charge 10; the first
+            // chain volley 4 and 7.
+            Assert.AreEqual(12, UrchinSpikeActionSO.LerpByLevel(12, 36, 0, 1, 64));
+            Assert.AreEqual(36, UrchinSpikeActionSO.LerpByLevel(12, 36, 10, 1, 64));
+            Assert.AreEqual(24, UrchinSpikeActionSO.LerpByLevel(12, 36, 5, 1, 64));
+            Assert.AreEqual(4, UrchinSpikeActionSO.LerpByLevel(4, 7, 0, 2, 16));
+            Assert.AreEqual(7, UrchinSpikeActionSO.LerpByLevel(4, 7, 10, 2, 16));
+        }
+
+        [Test]
+        public void LerpByLevel_ClampsTheExtrapolatedBand()
+        {
+            // A Charge deficit (level -5) extrapolates below the resting count and is held at the floor.
+            Assert.AreEqual(2, UrchinSpikeActionSO.LerpByLevel(4, 7, -10, 2, 16));
+            Assert.AreEqual(64, UrchinSpikeActionSO.LerpByLevel(12, 36, 30, 1, 64));
+        }
+
         // ---------------------------------------------------------------- depth curve
 
         [Test]

@@ -173,7 +173,10 @@ namespace CosmicShore.Gameplay
             // A SATELLITE cell (a voyage corridor's world, a mode preview) is stood by each peer for itself and has no
             // network identity (CellConveyor strips it), so every peer seeds every species there, replicated or not
             // (Docs/Voyages/PARTY.md §2; Garrett's claude/voyage-coop).
-            if (config && config.NetworkSynced && !fromReplication && !FloraNetworkSync.IsSimAuthority && !host.IsSatellite)
+            // Only a species the cell can actually replicate (FloraNetworkSync.CanReplicate: a spawned sync that can
+            // name it, by profile or by the species catalog) stands a client down; anything else every peer grows.
+            if (config && FloraNetworkSync.CanReplicate(host, config) && !fromReplication &&
+                !FloraNetworkSync.IsSimAuthority && !host.IsSatellite)
                 return null;
 
             // IsRecording-guarded label: this runs for EVERY gameplay spawn, so the disarmed
@@ -305,10 +308,8 @@ namespace CosmicShore.Gameplay
 
             RegisterSpawned(host, pop.gameObject);
 
-            // No config reaches this overload, so this newborn is never replicated - but it
-            // still carries the prefab's NetworkObject, and an un-spawned one is a scene-object
-            // index collision waiting for the next joiner. Resolve it here rather than leaving
-            // the hazard parked in an entry point that currently has no callers.
+            // No config reaches this overload, so this newborn is never streamed; the seam still
+            // runs so every producer reaches it (it also strips a stray NetworkObject, B16).
             FaunaNetworkSync.ServerSpawn(pop);
             return pop;
         }
@@ -358,16 +359,15 @@ namespace CosmicShore.Gameplay
             // Here it is enforced at the one Instantiate every producer reaches, so a fourth
             // site cannot bypass it by construction.
             //
-            // What bypassing it COST is Docs/PartySystem/BUGS.md B5: an un-spawned NetworkObject
-            // is adopted by Netcode as an IN-SCENE object, and two of one prefab in one scene
-            // collide in the scene-object index and break synchronization for every LATER
-            // joiner. The preview alone released four of one prefab into Menu_Main.
+            // What bypassing it COST, while each creature carried its own NetworkObject, was
+            // Docs/PartySystem/BUGS.md B5 (an un-spawned NetworkObject is adopted as an IN-SCENE
+            // object and breaks every later join). Since the stream no creature carries one, and
+            // what a bypass costs now is a creature the host simulates and no guest ever sees.
             //
             // AFTER AssignLineage, never before: the lineage bind rolls this individual's
-            // element, and that element is the identity the spawn payload carries to peers.
-            // No-ops unless the species is rolled out (FaunaConfigurationSO.NetworkSynced); a
-            // newborn with NO config is neutralized, which is the correct reading of "a species
-            // with no config is never replicated".
+            // element, and that element is the identity the birth event carries to peers.
+            // No-ops unless the species is opted in (FaunaConfigurationSO.NetworkSynced) and this
+            // peer is the live server of a cell with a stream (FaunaPopulationSync).
             if (cfg) pop.AssignLineage(host, cfg);
             FaunaNetworkSync.ServerSpawn(pop);
             return pop;
@@ -510,14 +510,17 @@ namespace CosmicShore.Gameplay
         {
             if (!host || !cfg || !cfg.FaunaPrefab) return null;
 
-            // A CLIENT never originates a replicated species: the population it sees arrives from
-            // the server's spawns, and a locally-seeded creature would be a second, invisible
-            // swarm on that peer alone. Placed here rather than in the loops for the same reason
-            // the banded placement is here - a gate added to one spawner is dead code in every
-            // cell that runs the other. Unreplicated species (the default) fall straight through
-            // and every peer seeds its own, exactly as today.
+            // A CLIENT never originates a streamed species: the population it sees arrives on its
+            // cell's stream (FaunaPopulationSync), and a locally-seeded creature would be a second,
+            // invisible swarm on that peer alone. Placed here rather than in the loops for the same
+            // reason the banded placement is here - a gate added to one spawner is dead code in
+            // every cell that runs the other. Unreplicated species fall straight through and every
+            // peer seeds its own, exactly as before.
             // A satellite cell is each peer's own (see SpawnFlora): every peer seeds it, nothing there replicates.
-            if (cfg.NetworkSynced && !FaunaNetworkSync.IsSimAuthority && !host.IsSatellite) return null;
+            // A cell with NO stream (a tool scene; the lava lamp until it is a networked cell) streams
+            // nothing, so its client seeds its own as before rather than showing an empty cell.
+            if (FaunaNetworkSync.ComputeClientSkipsSeeding(cfg.NetworkSynced, FaunaNetworkSync.IsSimAuthority,
+                    host.IsSatellite, FaunaPopulationSync.Streams(host))) return null;
 
             Vector3 goal = fallbackGoal;
             Vector3? position = fallbackPosition;

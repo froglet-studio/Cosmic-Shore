@@ -489,6 +489,13 @@ def loop_impact(e, el, board):
     return score, hits
 
 
+def queue_key(e):
+    """The queue's order: open entries the loop is building on first, the most rework first; then risky merges
+    (risky_merge.py); then talk-about before waiting; oldest first. Also the For you view's order (froglet_atlas)."""
+    return (e['status'] not in OPEN_STATUSES, -(e.get('loopImpact') or 0), not e.get('risky'), e['status'] != 'discuss',
+            e['status'] != 'pending', e.get('date', ''))
+
+
 def print_entries(rows, header, show_to=False):
     print(header)
     if not rows:
@@ -527,10 +534,7 @@ def list_queue(entries, person=None, sender=None, show_all=False, as_json=False,
     el, board = loop
     for e in rows:
         e['loopImpact'], e['loopRework'] = loop_impact(e, el, board) if e['status'] in OPEN_STATUSES else (0, [])
-    # Open entries the loop is building on first, the most rework first; then risky merges (risky_merge.py); then
-    # talk-about before waiting; oldest first.
-    rows.sort(key=lambda e: (e['status'] not in OPEN_STATUSES, -e['loopImpact'], not e.get('risky'), e['status'] != 'discuss',
-                             e['status'] != 'pending', e['date']))
+    rows.sort(key=queue_key)
     if as_json:
         print(json.dumps(rows, indent=1, ensure_ascii=False))
         return rows

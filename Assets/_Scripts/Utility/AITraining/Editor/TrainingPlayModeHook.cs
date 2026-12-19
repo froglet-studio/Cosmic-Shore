@@ -35,6 +35,7 @@ namespace CosmicShore.Utility.AITraining.Editor
                     // Arm the training channel here, before that reload, so the
                     // first rollout line is audible when Learn auto-starts.
                     ArmTrainingLogChannel();
+                    MarkAiOnlyRun();
                     break;
                 case PlayModeStateChange.EnteredPlayMode:
                     HandleEntered();
@@ -56,6 +57,18 @@ namespace CosmicShore.Utility.AITraining.Editor
             int bits = EditorPrefs.GetInt(key, 0) | (int)CSLogChannel.AITraining;
             EditorPrefs.SetInt(key, bits);
             CSDebug.VerboseChannels |= CSLogChannel.AITraining;
+        }
+
+        /// <summary>
+        /// Learn with no human seat (AutoStartOnPlay and not HumanPlaysThisLaunch: TrainingAutoLauncher sets IsTraining
+        /// and every seat flies the trainer's AI) is an AI-only run, so this Play's analytics are tagged ai-test. Set
+        /// before Play so the boot events carry it too; AiTestSession clears it back in Edit mode.
+        /// </summary>
+        static void MarkAiOnlyRun()
+        {
+            var control = FindControlAsset();
+            if (control == null || !control.AutoStartOnPlay || control.HumanPlaysThisLaunch || control.Scenario == null) return;
+            CosmicShore.Core.AiTestSession.MarkNextPlayAsAiTest("ai-trainer");
         }
 
         static void HandleEntered()

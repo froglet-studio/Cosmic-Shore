@@ -37,6 +37,8 @@ namespace CosmicShore.ScriptableObjects
         public string KindEscort = "Escort the Ark";
         public string KindBounty = "Bounty";
         public string KindHold = "Hold the Core";
+        [Tooltip("The Lamplighter's strip path (Shombith, 2026-12-08: Salvage or Piracy); its mend path is Salvage.")]
+        public string KindPiracy = "Piracy";
 
         [Header("The sea's danger by difficulty (1-2, 3-4, 5-7, 8-9)")]
         public string DangerCalm = "Calm";
@@ -251,6 +253,8 @@ namespace CosmicShore.ScriptableObjects
             NamedVoyage.EscortType => KindEscort,
             "job.bounty.crew" => KindBounty,
             "job.defence.aid" => KindHold,
+            VoyageLamplighter.MendJobId => KindSalvage,
+            VoyageLamplighter.StripJobId => KindPiracy,
             _ => null,
         };
 

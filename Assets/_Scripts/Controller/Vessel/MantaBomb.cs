@@ -22,6 +22,7 @@ namespace CosmicShore.Gameplay
         public MantaStingActionExecutor Owner; // ditto; the shared fuse lives here while it does
         public Container DiContainer;
         public bool Contagion;                 // CHARGE 5 snapshot
+        public float BlastMultiplier;          // CHARGE: every bloom's size, at the planter's Charge when it went on (0 = x1)
         public float FuseDeadline;             // the shared fuse as it stood at plant (the owner moves it on)
         public bool LocalHumanPlanter;         // may this machine draw the planter's markers?
     }
@@ -243,6 +244,10 @@ namespace CosmicShore.Gameplay
             if (cfg != null)
             {
                 if (reason == MantaDetonation.OmniCrystal) PlayCue(cfg.CascadeBloomEvent);
+
+                // CHARGE: the planter's strike, snapshotted at plant - a harder sting blooms wider (and so does its
+                // Contagion catch, which reads the same scale).
+                if (_snap.BlastMultiplier > 0f) scale *= _snap.BlastMultiplier;
 
                 Vector3 position = transform.position;
                 SpawnBloom(cfg, _snap.GameData, position, transform.rotation, scale, growSeconds,

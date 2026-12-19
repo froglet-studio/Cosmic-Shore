@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-11-references-to-deleted-types-growskimmera-0961fd",
+  "to": "Caleb",
+  "by": "Garrett",
+  "date": "2026-12-11T11:14:13+00:00",
+  "area": "the /vessel and /ability-icon skills",
+  "summary": "References to deleted types (GrowSkimmerActionSO, StoatDipoleTests, ButterflyVesselSetup, ToyEmblem...) now say they were deleted; the control-hint bullet in vessel CONTRACT.md describes today's chip + device-detector switcher (BindHintsToAbilities was deleted 2026-08-26).",
+  "branch": "claude/atlas-dead-ends",
+  "commit": "b6b64cb7d",
+  "paths": [
+    ".claude/skills/ability-icon",
+    ".claude/skills/vessel"
+  ]
+}

@@ -58,6 +58,9 @@ namespace CosmicShore.Gameplay
         {
             Subscribe();
 
+            // The Vessel Changer's crossing: a picked hull, flown a while, is offered its Time game when the flight ends.
+            CosmicShore.UI.ToyCrossingOffer.Ensure(gameObject, _gameData, _freestyleEvents);
+
             // If the menu vessel is already up (controller added/enabled after OnClientReady
             // already fired), place immediately. The _placed guard makes this idempotent.
             if (_gameData?.LocalPlayer?.Vessel != null)

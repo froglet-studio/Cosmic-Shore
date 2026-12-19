@@ -27,6 +27,13 @@ namespace CosmicShore.Editor
     /// <c>-smokeConfig</c>: another config asset. <c>-smokeQuit</c>: exit when done, 0 = every mode that ran passed,
     /// 1 = a mode failed or never ran, 3 = the run could not start (no config, an unknown mode name).</para>
     ///
+    /// <para><b>The fidelity run</b> (<c>-smokeFidelity quick</c> or <c>full</c>; Docs/LAUNCH/SMOKE_TEST.md): each
+    /// card is played several times, once per SETUP, and every setup is launched from the card's real launch panel
+    /// (<c>CosmicShore.RealPlay.RealPlayRun</c>): the default (open, touch nothing, Start), seeded-random presses, and
+    /// what the panel remembers afterwards. It adds an eighth check to the seven: what the panel showed is what was
+    /// launched, seated and reported. <c>quick</c> plays the config's fidelity quick set; <c>-smokeModes</c> narrows
+    /// either.</para>
+    ///
     /// <para>A READER tool: it writes only its result files (default <c>Logs/ModeSmoke</c>, git-ignored), never a
     /// scene, prefab or asset, so it carries no FrogletToolChangeLedger. Shipped assets the game itself writes while
     /// it plays (GameDataSO's runtime state) are written exactly as a person's Play session writes them.</para>
@@ -84,11 +91,12 @@ namespace CosmicShore.Editor
         /// <summary>The batchmode entry (<c>-executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run</c>).</summary>
         public static void Run()
         {
-            string modes = Arg("-smokeModes", "all");
-            string outDir = Arg("-smokeOut", Path.Combine("Logs", "ModeSmoke"));
+            string fidelity = Arg("-smokeFidelity", "");
+            string modes = Arg("-smokeModes", fidelity.Equals("quick", StringComparison.OrdinalIgnoreCase) ? "quick" : "all");
+            string outDir = Arg("-smokeOut", Path.Combine("Logs", fidelity.Length > 0 ? "ModeFidelity" : "ModeSmoke"));
             string config = Arg("-smokeConfig", ModeSmokeConfigSO.AssetPath);
             bool quit = HasArg("-smokeQuit");
-            if (!Start(modes, outDir, config, quit, out string error))
+            if (!Start(modes, outDir, config, quit, out string error, fidelity))
             {
                 Debug.LogWarning("[ModeSmoke] cannot start: " + error);
                 if (quit) EditorApplication.Exit(3);
@@ -115,7 +123,17 @@ namespace CosmicShore.Editor
             else EditorUtility.DisplayDialog("Mode Smoke Test", "No config at " + ModeSmokeConfigSO.AssetPath, "OK");
         }
 
-        static void StartFromMenu(string modes)
+        [MenuItem("FrogletTools/Build/Mode Smoke Test/Run Fidelity Quick Set", priority = 310)]
+        [FrogletTool(FrogletToolCategory.Build, Importance = 4,
+            Description = "The fidelity run on the config's quick cards: each launched from its real launch panel (default and one seeded-random setup); what the panel showed must be what was launched, seated and reported. Results in Logs/ModeFidelity.")]
+        static void RunFidelityQuickMenu() => StartFromMenu("quick", "quick");
+
+        [MenuItem("FrogletTools/Build/Mode Smoke Test/Run Fidelity Every Card", priority = 311)]
+        [FrogletTool(FrogletToolCategory.Build, Importance = 3,
+            Description = "The fidelity run on every rostered card: default, seeded-random and remembered setups through the real launch panel. Long. Results in Logs/ModeFidelity.")]
+        static void RunFidelityFullMenu() => StartFromMenu("all", "full");
+
+        static void StartFromMenu(string modes, string fidelity = "")
         {
             if (EditorApplication.isPlaying)
             {
@@ -123,14 +141,21 @@ namespace CosmicShore.Editor
                 return;
             }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            if (!Start(modes, Path.Combine("Logs", "ModeSmoke"), ModeSmokeConfigSO.AssetPath, false, out string error))
+            string outDir = Path.Combine("Logs", fidelity.Length > 0 ? "ModeFidelity" : "ModeSmoke");
+            if (!Start(modes, outDir, ModeSmokeConfigSO.AssetPath, false, out string error, fidelity))
                 EditorUtility.DisplayDialog("Mode Smoke Test", "Cannot start: " + error, "OK");
         }
 
         // ── Planning ─────────────────────────────────────────
-        static bool Start(string modes, string outDir, string configPath, bool quit, out string error)
+        static bool Start(string modes, string outDir, string configPath, bool quit, out string error, string fidelity = "")
         {
             error = null;
+            fidelity = (fidelity ?? "").Trim().ToLowerInvariant();
+            if (fidelity.Length > 0 && fidelity != "quick" && fidelity != "full")
+            {
+                error = $"-smokeFidelity is 'quick' or 'full', not '{fidelity}'";
+                return false;
+            }
             if (_state is { active: true }) { error = "a smoke run is already in progress"; return false; }
             // Every entry point, not the menu alone: a run started from the command line or the Unity CLI while the
             // editor was playing reached RunNext, whose EditorSceneManager.OpenScene throws in Play mode, after the
@@ -141,7 +166,7 @@ namespace CosmicShore.Editor
 
             var cards = RosterCards(config);
             if (cards.Count == 0) { error = "the config's rosters list no cards"; return false; }
-            if (!SelectModes(config, cards, modes, out var selected, out error)) return false;
+            if (!SelectModes(config, cards, modes, out var selected, out error, fidelity.Length > 0)) return false;
 
             var buildScenes = EditorBuildSettings.scenes.Where(s => s.enabled)
                 .Select(s => Path.GetFileNameWithoutExtension(s.path)).ToList();
@@ -154,24 +179,32 @@ namespace CosmicShore.Editor
                 aiDifficulty = config.AIDifficulty.ToString(),
                 batchMode = Application.isBatchMode,
                 endConditionsMatchBuild = EndConditionsMatchBuild(),
+                fidelity = fidelity,
             };
             foreach (var card in selected)
             {
-                var r = new ModeSmokeResult
+                foreach (var (setup, label, seed, rematch) in SetupsFor(config, card, fidelity))
                 {
-                    mode = card.Mode.ToString(),
-                    modeId = (int)card.Mode,
-                    scene = card.SceneName,
-                    vessel = card.Vessels is { Count: > 0 } && card.Vessels[0] ? card.Vessels[0].Class.ToString() : "",
-                    intensity = config.IntensityFor(card),
-                    players = config.PlayersFor(card),
-                    matchBudgetSeconds = config.MatchBudgetFor(card.Mode),
-                    inBuild = buildScenes.Contains(card.SceneName),
-                };
-                string reason = config.ExclusionReason(card.Mode);
-                if (reason != null) { r.status = ModeSmokeResult.Skipped; r.skipReason = reason; }
-                else if (!r.inBuild) r.Evaluate();
-                summary.modes.Add(r);
+                    var r = new ModeSmokeResult
+                    {
+                        mode = card.Mode.ToString(),
+                        modeId = (int)card.Mode,
+                        scene = card.SceneName,
+                        vessel = card.Vessels is { Count: > 0 } && card.Vessels[0] ? card.Vessels[0].Class.ToString() : "",
+                        intensity = config.IntensityFor(card),
+                        players = config.PlayersFor(card),
+                        matchBudgetSeconds = config.MatchBudgetFor(card.Mode),
+                        inBuild = buildScenes.Contains(card.SceneName),
+                        setup = setup,
+                        setupLabel = label,
+                        seed = seed,
+                        rematch = rematch,
+                    };
+                    string reason = config.ExclusionReason(card.Mode);
+                    if (reason != null) { r.status = ModeSmokeResult.Skipped; r.skipReason = reason; }
+                    else if (!r.inBuild) r.Evaluate();
+                    summary.modes.Add(r);
+                }
             }
             var rostered = new HashSet<string>(cards.Select(c => c.SceneName));
             foreach (var scene in buildScenes)
@@ -200,6 +233,22 @@ namespace CosmicShore.Editor
             return true;
         }
 
+        /// <summary>
+        /// The entries one card is played as: one plain smoke entry, or the fidelity run's setups in the order they
+        /// are played (the order matters: "remembered" opens the card after the launches before it).
+        /// </summary>
+        static List<(string setup, string label, int seed, bool rematch)> SetupsFor(ModeSmokeConfigSO config, SO_ArcadeGame card, string fidelity)
+        {
+            var setups = new List<(string, string, int, bool)>();
+            if (fidelity.Length == 0) { setups.Add(("", "", 0, false)); return setups; }
+            setups.Add(("default", "default", 0, config.FidelityRematch));
+            int randoms = fidelity == "quick" ? Mathf.Min(1, config.FidelityRandomSetups) : config.FidelityRandomSetups;
+            for (int i = 1; i <= randoms; i++)
+                setups.Add(("random", "r" + i, config.FidelitySeedFor(card.Mode, i), false));
+            if (fidelity == "full" && config.FidelityRememberedSetup) setups.Add(("remembered", "remembered", 0, false));
+            return setups;
+        }
+
         /// <summary>Every card on the config's rosters, first listing of each mode wins.</summary>
         static List<SO_ArcadeGame> RosterCards(ModeSmokeConfigSO config)
         {
@@ -215,7 +264,7 @@ namespace CosmicShore.Editor
         }
 
         static bool SelectModes(ModeSmokeConfigSO config, List<SO_ArcadeGame> cards, string modes,
-            out List<SO_ArcadeGame> selected, out string error)
+            out List<SO_ArcadeGame> selected, out string error, bool fidelity = false)
         {
             error = null;
             string spec = (modes ?? "all").Trim();
@@ -225,7 +274,7 @@ namespace CosmicShore.Editor
                 return true;
             }
             IEnumerable<string> names = spec.Equals("quick", StringComparison.OrdinalIgnoreCase)
-                ? config.QuickModes.Select(m => m.ToString())
+                ? (fidelity ? config.FidelityQuickModes : config.QuickModes).Select(m => m.ToString())
                 : spec.Split(',').Select(n => n.Trim()).Where(n => n.Length > 0);
             selected = new List<SO_ArcadeGame>();
             foreach (var name in names)
@@ -266,7 +315,10 @@ namespace CosmicShore.Editor
             _state.current = next;
             SaveState();
             var r = _state.summary.modes[next];
-            Debug.Log($"[ModeSmoke] {next + 1}/{_state.summary.modes.Count} {r.mode}: I{r.intensity}, {r.players} seats, scene {r.scene}");
+            Debug.Log(string.IsNullOrEmpty(r.setup)
+                ? $"[ModeSmoke] {next + 1}/{_state.summary.modes.Count} {r.mode}: I{r.intensity}, {r.players} seats, scene {r.scene}"
+                : $"[ModeSmoke] {next + 1}/{_state.summary.modes.Count} {r.Label}: the launch panel's {r.setup} setup" +
+                  (r.setup == "random" ? $" (seed {r.seed})" : "") + $", scene {r.scene}");
             _modeStartedAt = EditorApplication.timeSinceStartup;
             _exitRequestedAt = -1;
             _driver = null;
@@ -274,6 +326,8 @@ namespace CosmicShore.Editor
             lock (LogLock) PendingLogs.Clear();
             _logPhase = 1;
             EditorSceneManager.OpenScene(BootstrapScene, OpenSceneMode.Single);
+            // AI on every seat: this Play's analytics are tagged ai-test (cleared when the editor is back in Edit mode).
+            CosmicShore.Core.AiTestSession.MarkNextPlayAsAiTest("mode-smoke");
             EditorApplication.isPlaying = true;
         }
 
@@ -386,12 +440,28 @@ namespace CosmicShore.Editor
                 ModeSmokeReport.KeepError(result, phase == 1 ? "boot" : phase == 2 ? "match" : "exit", message);
             }
             if (result.wallSeconds <= 0f) result.wallSeconds = (float)(EditorApplication.timeSinceStartup - _modeStartedAt);
+            if (result.setup == "remembered") CompareWithLastLaunch(result);
             result.Evaluate();
             ModeSmokeReport.Write(_state.summary, _state.outDir);
-            Debug.Log($"[ModeSmoke] {result.mode}: {result.status}" +
+            Debug.Log($"[ModeSmoke] {result.Label}: {result.status}" +
                       (string.IsNullOrEmpty(result.failure) ? "" : " - " + result.failure) +
                       $" (seats {result.aiSeats}/{result.seats} AI, {result.movingSeats} moving, {result.gameSeconds:0} game s, " +
                       $"{result.errors} errors, {result.exceptions} exceptions)");
+        }
+
+        /// <summary>The fidelity run's "remembered" setup: the panel re-opened must show what the card's launch before
+        /// it showed (<see cref="CosmicShore.RealPlay.RealPlayCompare.DiffRemembered"/>).</summary>
+        static void CompareWithLastLaunch(ModeSmokeResult remembered)
+        {
+            var modes = _state.summary.modes;
+            for (int i = modes.IndexOf(remembered) - 1; i >= 0; i--)
+            {
+                if (modes[i].modeId != remembered.modeId) break;
+                if (modes[i].fidelity == null || !modes[i].fidelity.launched.read) continue;   // that setup never launched
+                CosmicShore.RealPlay.RealPlayCompare.DiffRemembered(modes[i].fidelity.shown, remembered.fidelity.shown,
+                                                                    remembered.fidelity.mismatches);
+                return;
+            }
         }
 
         static void Complete()

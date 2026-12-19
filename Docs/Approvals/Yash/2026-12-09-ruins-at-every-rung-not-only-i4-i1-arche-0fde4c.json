@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-ruins-at-every-rung-not-only-i4-i1-arche-0fde4c",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-09T10:42:49+00:00",
+  "area": "Redline's garden ruins (REDLINE.md 4b)",
+  "summary": "Ruins at every rung, not only I4: I1 arches/tunnel/vines, I2 + flower head and wall, I3 + maze, I4 all seven (the wheel). Lane widened to each rung's mouth (110/88/72/60). New rule at every rung, I4 included: no standing prism within 30 u of the straight chord between two mouths, so I4 stands 738 prisms a lap (was 791).",
+  "why": "Garrett 2026-12-09: the Manta's Time game needs interesting courses at all four intensities; and a prism hit now bleeds the Manta's Soar (momentumRetained 0.5), which makes a ruin on the rivals' straight race line a trap.",
+  "branch": "claude/manta-collision-redline-courses",
+  "commit": "de7476e35",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Redline/RedlineRuins.cs",
+    "Assets/_Scripts/Tests/Editor/RedlineRuinsTests.cs"
+  ]
+}

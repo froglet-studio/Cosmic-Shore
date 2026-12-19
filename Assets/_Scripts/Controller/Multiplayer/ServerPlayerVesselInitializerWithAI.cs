@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
@@ -94,37 +96,7 @@ namespace CosmicShore.Gameplay
             // It can only ever WIDEN on a real pick: NetDomain's sole writer is that RPC, which
             // rejects Blue, and its initializer is Jade - already slice[0].
             var humans = GatherHumanPlayers();
-            foreach (var h in humans)
-            {
-                if (h == null || h.NetIsAI.Value) continue;
-                int idx = System.Array.IndexOf(GameDataSO.ActiveDomains, h.NetDomain.Value);
-                if (idx < 0) continue;
-                // Capped at the MODE's own limit, never just the playable set: the host's
-                // DomainCount is a preference a pick may widen, but Astro League's two goals and
-                // Brood Rush's two-domain shape are RULES, and a pick must not widen past those.
-                // A pick BEYOND the cap is still rebalanced by NormalizeUnassignedHumans below,
-                // and that is correct rather than a leftover of the bug: the mode genuinely
-                // cannot seat a third team, so the pick is one it can never honour. The defect
-                // was overriding a pick the mode COULD have honoured and the host had merely not
-                // asked for.
-                int cap = Mathf.Clamp(gameData.MaxDomainsForGame, 1, GameDataSO.ActiveDomains.Length);
-                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= cap)
-                    gameData.RequestedDomainCount = idx + 1;
-            }
-
-            var activeDomains = BuildActiveDomains(gameData.RequestedDomainCount);
-
-            // Two dicts for AI placement:
-            //   humanCounts: how many humans are on each active domain (fixed across SpawnAIs)
-            //   totalCounts: humans + AI assigned so far (mutated as AI spawn)
-            // GetBalancedDomain breaks ties by lowest total, then fewest humans, then enum order.
-            var humanCounts = GameDataSO.BuildHumanCounts(humans, activeDomains);
-            var totalCounts = new Dictionary<Domains, int>(humanCounts);
-
-            // Normalize humans whose domain isn't in the active set. They get a
-            // balanced assignment via the same algorithm AI uses, and both dicts
-            // are bumped to reflect the new placement.
-            NormalizeUnassignedHumans(humans, activeDomains, totalCounts, humanCounts);
+            SeatHumansForMatch(humans, gameData, out var totalCounts, out var humanCounts);
 
             // Spawn AIs BEFORE subscribing to OnPlayerNetworkSpawnedUlong.
             // AI players fire the event during Spawn(), but since we haven't
@@ -163,6 +135,66 @@ namespace CosmicShore.Gameplay
             base.OnNetworkSpawn();
         }
 
+        /// <summary>
+        /// Where every human flies, decided from the launch data alone: each is seated where the launch held them
+        /// (<see cref="SeatHumansWhereLaunched"/>), a pick widens the match's domain count up to the mode's own limit,
+        /// and a human outside the active set is re-seated balanced (<see cref="NormalizeUnassignedHumans"/>). Writes
+        /// each human's <see cref="Player.NetDomain"/> and <see cref="GameDataSO.RequestedDomainCount"/>, and returns
+        /// the two tallies the AI seats are then balanced against.
+        /// <para>Static, and the one body both the spawn (<see cref="OnNetworkSpawn"/>) and the launch fidelity matrix
+        /// (<c>ArcadeLaunchTerms.Seated</c>, <c>ArcadeLaunchFidelityMatrixTests</c>) run, so the test seats pilots
+        /// with the code the match seats them with.</para>
+        /// </summary>
+        internal static void SeatHumansForMatch(List<Player> humans, GameDataSO gameData,
+                                                out Dictionary<Domains, int> totalCounts,
+                                                out Dictionary<Domains, int> humanCounts)
+        {
+            SeatHumansWhereLaunched(humans, gameData.LaunchDomains);
+            foreach (var h in humans)
+            {
+                if (h == null || h.NetIsAI.Value) continue;
+                int idx = System.Array.IndexOf(GameDataSO.ActiveDomains, h.NetDomain.Value);
+                if (idx < 0) continue;
+                // Capped at the MODE's own limit, never just the playable set: the host's
+                // DomainCount is a preference a pick may widen, but Astro League's two goals and
+                // Brood Rush's two-domain shape are RULES, and a pick must not widen past those.
+                // A pick BEYOND the cap is still rebalanced by NormalizeUnassignedHumans below,
+                // and that is correct rather than a leftover of the bug: the mode genuinely
+                // cannot seat a third team, so the pick is one it can never honour. The defect
+                // was overriding a pick the mode COULD have honoured and the host had merely not
+                // asked for.
+                int cap = Mathf.Clamp(gameData.MaxDomainsForGame, 1, GameDataSO.ActiveDomains.Length);
+                if (idx + 1 > gameData.RequestedDomainCount && idx + 1 <= cap)
+                    gameData.RequestedDomainCount = idx + 1;
+            }
+
+            var activeDomains = BuildActiveDomains(gameData.RequestedDomainCount);
+
+            // Two dicts for AI placement:
+            //   humanCounts: how many humans are on each active domain (fixed across SpawnAIs)
+            //   totalCounts: humans + AI assigned so far (mutated as AI spawn)
+            // GetBalancedDomain breaks ties by lowest total, then fewest humans, then enum order.
+            humanCounts = GameDataSO.BuildHumanCounts(humans, activeDomains);
+            totalCounts = new Dictionary<Domains, int>(humanCounts);
+
+            // Normalize humans whose domain isn't in the active set. They get a
+            // balanced assignment via the same algorithm AI uses, and both dicts
+            // are bumped to reflect the new placement.
+            NormalizeUnassignedHumans(humans, activeDomains, totalCounts, humanCounts);
+        }
+
+        /// <summary>
+        /// Each human is seated where they launched once more as their own vessel spawns, so a write that lands
+        /// between this initializer's spawn and theirs cannot paint them on a domain the panel never showed
+        /// (<see cref="SeatHumansWhereLaunched"/>; a no-op when they already stand there).
+        /// </summary>
+        protected override UniTask OnPlayerReadyToSpawnAsync(Player player, CancellationToken ct)
+        {
+            if (player && !player.NetIsAI.Value)
+                SeatHumansWhereLaunched(new List<Player> { player }, gameData.LaunchDomains);
+            return base.OnPlayerReadyToSpawnAsync(player, ct);
+        }
+
         void SpawnAIs(Dictionary<Domains, int> totalCounts, Dictionary<Domains, int> humanCounts)
         {
             if (!aiPlayerPrefab)
@@ -180,10 +212,12 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            // Use AI profile list for names when available; fall back to aiInitializeDatas templates.
+            // Use AI profile list for names when available; fall back to aiInitializeDatas templates. Seat i flies
+            // the pilot the configure panel showed on AI seat i's pedestal (SO_AIProfileList.ForSeat, the rule
+            // ConfigureSeatLineup draws with); it used to be a random draw, so the pilot shown never played.
             List<AIProfile> profiles = null;
             if (aiProfileList != null)
-                profiles = aiProfileList.PickRandom(aiCount);
+                profiles = aiProfileList.ForSeats(aiCount);
 
             // Maelstrom: the AI roster is dealt ONCE and replayed into every later round, so the
             // party races the same named, same-coloured opponents all tournament instead of a
@@ -202,14 +236,10 @@ namespace CosmicShore.Gameplay
             // apply (ResolveSpawnVesselType), so a bot can never be dealt the hull a human is about
             // to be clamped INTO. Outside an arena this set is still filled but never consulted.
             var hullsInUse = new HashSet<VesselClassType>();
-            foreach (var human in GatherHumanPlayers())
-                if (human) hullsInUse.Add(gameData.ClampVesselToGame(human.NetDefaultVesselType.Value));
-
             // Domains a human flies - after NormalizeUnassignedHumans, so a re-seated human
             // counts where they will actually fly. An AI elsewhere is an OPPONENT seat.
             var humanDomains = new HashSet<Domains>();
-            foreach (var kv in humanCounts)
-                if (kv.Value > 0) humanDomains.Add(kv.Key);
+            PrepareAISeating(gameData, GatherHumanPlayers(), humanCounts, hullsInUse, humanDomains);
 
             // The whole loop runs synchronously in ONE frame — the dominant launch spike at
             // high player counts. The span makes that cost (and its scaling) visible.
@@ -255,8 +285,7 @@ namespace CosmicShore.Gameplay
                 if (seat != null)
                 {
                     aiName = seat.Name;
-                    aiDomain = seat.Domain;
-                    if (totalCounts.ContainsKey(aiDomain)) totalCounts[aiDomain]++;
+                    aiDomain = DealtDomain(seat, totalCounts);
                 }
                 else
                 {
@@ -307,8 +336,21 @@ namespace CosmicShore.Gameplay
                 // every handicap installed later (a gate race arming its racers) reads the same one.
                 var difficulty = gameData.RequestedAIDifficultyAt(i);
                 gameData.SetAIPilotDifficulty(aiPlayer.PlayerNetId, difficulty);
+                // Replicated too, so a guest's analytics can name the level it raced (ai_difficulty).
+                aiPlayer.NetAIDifficulty.Value = (int)AIDifficultyRules.Resolve(difficulty);
                 ConfigureAIPilot(aiVesselNO, difficulty);
             }
+        }
+
+        /// <summary>
+        /// The domain of an AI seat a Maelstrom already dealt (replayed every round), counted into
+        /// <paramref name="totalCounts"/> so a seat not yet dealt is balanced against it. Static, shared with the
+        /// launch fidelity matrix (<c>ArcadeLaunchTerms.Seated</c>).
+        /// </summary>
+        internal static Domains DealtDomain(MaelstromAISeat seat, Dictionary<Domains, int> totalCounts)
+        {
+            if (totalCounts.ContainsKey(seat.Domain)) totalCounts[seat.Domain]++;
+            return seat.Domain;
         }
 
         /// <summary>
@@ -407,6 +449,26 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// Seat every human on the domain they stood on when Start was pressed (<see cref="LaunchDomainLock"/>), before
+        /// anything is derived from where the humans stand. A human found anywhere else was moved after the panel showed
+        /// them - the panel is what the player chose, so it wins, and the move is reported with both domains (the write
+        /// itself was reported where it happened, by <c>Player.OnNetDomainChanged</c>). A launch that held nothing (a
+        /// replay, a smoke drive, a mode launched outside the arcade panel) changes nothing.
+        /// </summary>
+        internal static void SeatHumansWhereLaunched(List<Player> humans, LaunchDomainLock launch)
+        {
+            if (launch == null || !launch.IsArmed) return;
+            foreach (var h in humans)
+            {
+                if (h == null || h.NetIsAI.Value) continue;
+                if (!launch.Disagrees(h.OwnerClientId, h.NetDomain.Value, out var held)) continue;
+                CSDebug.LogError($"[ArcadeLaunch] {h.NetName.Value} pressed Start on {held} but reached the match on " +
+                                 $"{h.NetDomain.Value}; seated on {held}, as the panel showed.");
+                h.NetDomain.Value = held;
+            }
+        }
+
+        /// <summary>
         /// Reassigns any human whose <see cref="Player.NetDomain"/> is outside
         /// the active set onto a balanced active domain (same algorithm AI uses).
         /// Mutates both <paramref name="totalCounts"/> and <paramref name="humanCounts"/>
@@ -452,7 +514,65 @@ namespace CosmicShore.Gameplay
         /// </summary>
         VesselClassType ResolveAIVesselType(int seat, bool hasTemplate, Domains aiDomain,
                                             ICollection<Domains> humanDomains,
-                                            HashSet<VesselClassType> hullsInUse)
+                                            HashSet<VesselClassType> hullsInUse) =>
+            SeatAIHull(gameData, seat, hasTemplate ? aiInitializeDatas[seat].vesselClass : VesselClassType.Random,
+                       aiDomain, humanDomains, hullsInUse,
+                       hull => vesselPrefabContainer.TryGetShipPrefab(hull, out _, reportMissing: false),
+                       PickAIVesselType);
+
+        /// <summary>
+        /// The humans' side of the AI seating, filled before the first AI is seated: the hulls the humans fly
+        /// (through the same clamp their own spawn applies) into <paramref name="hullsInUse"/>, and the domains a
+        /// human flies into <paramref name="humanDomains"/> (an AI elsewhere is an opponent seat). Static, shared
+        /// with the launch fidelity matrix (<c>ArcadeLaunchTerms.Seated</c>).
+        /// </summary>
+        internal static void PrepareAISeating(GameDataSO gameData, IEnumerable<Player> humans,
+                                              Dictionary<Domains, int> humanCounts,
+                                              HashSet<VesselClassType> hullsInUse, HashSet<Domains> humanDomains)
+        {
+            foreach (var human in humans)
+                if (human) hullsInUse.Add(gameData.ClampVesselToGame(human.NetDefaultVesselType.Value));
+
+            foreach (var kv in humanCounts)
+                if (kv.Value > 0) humanDomains.Add(kv.Key);
+        }
+
+        /// <summary>
+        /// The hulls a draw for AI seat <paramref name="seat"/> must leave alone: the hulls already flown, and on an
+        /// arena card the hulls PICKED for the AI seats still to come. The seats are seated in order, and a seat
+        /// nobody picked for used to draw among every free hull - the one picked for a later seat included, which
+        /// then found its pick "already flown" and flew another than its pedestal showed (found by
+        /// ArcadeLaunchFidelityMatrixTests, Broadside seed 1302414222: shown Meerkat, flown Angler).
+        /// </summary>
+        static ICollection<VesselClassType> HullsADrawMustLeave(GameDataSO gameData, int seat,
+                                                                HashSet<VesselClassType> hullsInUse)
+        {
+            if (!gameData.IsArenaMatch) return hullsInUse;
+
+            HashSet<VesselClassType> taken = null;
+            int seats = Mathf.Min(gameData.RequestedAIVessels.Count, gameData.RequestedAIBackfillCount);
+            for (int later = seat + 1; later < seats; later++)
+            {
+                var pick = gameData.RequestedAIVessels[later];
+                if (!AIHullSeating.IsConcrete(pick) || hullsInUse.Contains(pick)) continue;
+                taken ??= new HashSet<VesselClassType>(hullsInUse);
+                taken.Add(pick);
+            }
+            return taken ?? hullsInUse;
+        }
+
+        /// <summary>
+        /// <see cref="ResolveAIVesselType"/>'s decision with the scene's parts passed in, so the launch fidelity
+        /// matrix seats an AI's hull with the code the match uses (<c>ArcadeLaunchTerms.Seated</c>).
+        /// </summary>
+        /// <param name="templateHull">The scene template's hull for this seat, Random when it has none.</param>
+        /// <param name="isBuilt">Whether a hull has a prefab to spawn (the scene's vessel prefab container).</param>
+        /// <param name="draw">The card's draw for a seat nobody decided (<see cref="PickAIVesselType"/>).</param>
+        internal static VesselClassType SeatAIHull(GameDataSO gameData, int seat, VesselClassType templateHull,
+                                                   Domains aiDomain, ICollection<Domains> humanDomains,
+                                                   HashSet<VesselClassType> hullsInUse,
+                                                   System.Func<VesselClassType, bool> isBuilt,
+                                                   System.Func<ICollection<VesselClassType>, VesselClassType> draw)
         {
             var picked = seat < gameData.RequestedAIVessels.Count
                 ? gameData.RequestedAIVessels[seat]
@@ -461,7 +581,7 @@ namespace CosmicShore.Gameplay
             {
                 bool legal = gameData.ClampVesselToGame(picked) == picked;
                 bool free = !gameData.IsArenaMatch || !hullsInUse.Contains(picked);
-                if (legal && free && vesselPrefabContainer.TryGetShipPrefab(picked, out _, reportMissing: false))
+                if (legal && free && isBuilt(picked))
                 {
                     hullsInUse.Add(picked);
                     return picked;
@@ -473,16 +593,16 @@ namespace CosmicShore.Gameplay
             }
 
             var opponentHull = gameData.OpponentAIVesselClass;
-            if (AIHullSeating.IsOpponentSeat(opponentHull, aiDomain, humanDomains) &&
-                vesselPrefabContainer.TryGetShipPrefab(opponentHull, out _, reportMissing: false))
+            if (AIHullSeating.IsOpponentSeat(opponentHull, aiDomain, humanDomains) && isBuilt(opponentHull))
                 return opponentHull;
 
-            var aiVesselType = hasTemplate ? aiInitializeDatas[seat].vesselClass : VesselClassType.Random;
+            var aiVesselType = templateHull;
             // ARENA: a hull is flown by ONE pilot, so an authored template that names a hull
-            // somebody already has is re-drawn like an unset one.
+            // somebody already has (or that is picked for a seat still to come) is re-drawn like an unset one.
+            var taken = HullsADrawMustLeave(gameData, seat, hullsInUse);
             if (!AIHullSeating.IsConcrete(aiVesselType) ||
-                (gameData.IsArenaMatch && hullsInUse.Contains(aiVesselType)))
-                aiVesselType = PickAIVesselType(hullsInUse);
+                (gameData.IsArenaMatch && taken.Contains(aiVesselType)))
+                aiVesselType = draw(taken);
 
             // A restricted-vessel mode restricts the AI too. The AI's class comes from the
             // scene's aiInitializeDatas (or the captain roll), neither of which knows the

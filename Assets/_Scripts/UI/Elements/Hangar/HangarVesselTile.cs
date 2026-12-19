@@ -62,12 +62,15 @@ namespace CosmicShore.UI
             }
         }
 
-        /// <summary>Re-reads ownership and price.</summary>
+        /// <summary>Re-reads ownership, price and the vessel's flower.</summary>
         public void Refresh()
         {
             if (!_vessel) return;
             if (tile) tile.IsLocked = _vessel.IsLocked;
             if (statusText) statusText.SetText(StatusFor(_vessel));
+            // The vessel's flower (Loop Atlas P8): which of the hull's Time, Charge and Mass-Space games this account has
+            // won at Intensity 3. Built in code in the card's free lower-right corner, so the generated prefab is unchanged.
+            HangarVesselFlower.Ensure((RectTransform)transform)?.Set(_vessel.Class);
         }
 
         /// <summary>The status line: "Owned", "Locked / 4000", or "Locked / Free" for a zero price.</summary>

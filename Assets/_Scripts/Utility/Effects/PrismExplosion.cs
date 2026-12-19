@@ -265,6 +265,9 @@ namespace CosmicShore.Utility
             PrismRenderService.Destroy(ref RenderHandle);
         }
 
+        // Cached once per instance: a method-group conversion allocates a delegate per schedule.
+        System.Action _onEffectComplete;
+
         /// <summary>
         /// Fire the explosion animation: ONE clock stamp + ONE scheduled completion
         /// (Docs/PRISM_ANIMATION.md B3 — no per-frame stepping anywhere).
@@ -401,7 +404,7 @@ namespace CosmicShore.Utility
             // pool flow never wedges.
             var timers = PrismTimerManager.EnsureInstance();
             timers?.CancelScheduledActions(this);
-            timers?.ScheduleAction(this, MaxDuration, OnEffectComplete);
+            timers?.ScheduleAction(this, MaxDuration, _onEffectComplete ??= OnEffectComplete);
         }
 
         /// <summary>

@@ -94,7 +94,9 @@ def static_checks(shader):
     config = read(CONFIG_CS)
     asset = read(CONFIG_ASSET)
     need(re.search(r"HoleLook look = HoleLook\.Mobile;", config) is not None, "the Mobile look is the code default")
-    need(re.search(r"^  look: 0$", asset, re.M) is not None, "the shipped config is the Mobile look")
+    # 2026-12-13: the shipped look is LensLite (2), which draws horizon holes with BlackHoleLensLite.shader and keeps this glow
+    # for smooth wells and waves; it warps nothing the Studio lens did (no depth texture, no prism / hull stretch).
+    need(re.search(r"^  look: [02]$", asset, re.M) is not None, "the shipped config is the Mobile or LensLite look")
     need(re.search(r"public bool SpaceWarp => look == HoleLook\.StudioLens;", config) is not None, "SpaceWarp only in the Studio lens look")
     hole = read(os.path.join(HOLE_DIR, "BlackHole.cs"))
     need("if (BlackHoleGlow.Active(config)) return;" in hole and "config.LensEnabled && config.SpaceWarp" in hole,

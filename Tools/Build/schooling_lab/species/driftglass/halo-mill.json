@@ -1,0 +1,67 @@
+{
+  "name": "Halo Mill Wheelfin",
+  "n": 200,
+  "genome": {
+    "r_sep": 1.7999999999999998,
+    "r_ali": 3.0,
+    "r_coh": 8.016522532737792,
+    "w_sep": 3.397319504855843,
+    "w_ali": 1.446895985985427,
+    "w_coh": 1.0131384870439382,
+    "v_min": 0.9,
+    "v_max": 1.5,
+    "turn": 0.25,
+    "blind": 0.3,
+    "level": 1.548086123154921,
+    "mill": 1.5,
+    "pulse_amp": 0.0,
+    "pulse_hz": 0.1,
+    "pulse_sync": 0.0,
+    "noise": 0.05,
+    "home": 0.289426056838077,
+    "leader_frac": 0.0,
+    "leader_w": 0.0,
+    "pred_w": 0.0,
+    "pred_r": 6.0,
+    "split": 0.0,
+    "vert_osc": 0.0
+  },
+  "target": {
+    "mill": 0.8,
+    "polar": 0.1,
+    "extent": 5.0,
+    "flatness": 0.75
+  },
+  "achieved": {
+    "polar": 0.018919017857442284,
+    "mill": 0.9627775167393244,
+    "nnd": 1.7740573885950313,
+    "extent": 5.397155675147601,
+    "flatness": 0.7248089757143642,
+    "speed_cv": 0.06976721111198898,
+    "groups": 1.0
+  },
+  "score": -0.37309837208859675,
+  "style": {
+    "bg": [
+      2,
+      16,
+      26
+    ],
+    "body": [
+      90,
+      255,
+      200
+    ],
+    "accent": [
+      255,
+      255,
+      255
+    ],
+    "glyph": "fish",
+    "scale": 0.8,
+    "view": 0.35,
+    "orbit": 0.003
+  },
+  "notes": "Spins in a slow glowing torus around gravity wells, marking wormhole mouths; ships passing through the hole are spun outward."
+}

@@ -655,10 +655,12 @@ namespace CosmicShore.Gameplay
                 _exactEyeData.antialiasing = UnityEngine.Rendering.Universal.AntialiasingMode.None;
             }
             _exactEye.targetTexture = _exactTex;
-            // At one exact tilt of the oblique plane a far corner of this frustum is at infinity,
-            // and Unity logs an error in place of the render. Skip that one frame's render the
-            // quiet way: the target keeps the frame before, which is what the failed render left.
-            if (WormholeGeometry.FarCornersAreFinite(_exactEye.projectionMatrix))
+            // At some tilts of the oblique plane Unity cannot find this frustum's corners and logs
+            // an error in place of the render. Skip that one frame's render the quiet way: the
+            // target keeps the frame before, which is what the failed render left.
+            Matrix4x4 projection = _exactEye.projectionMatrix;
+            if (WormholeGeometry.FarCornersAreFinite(projection)
+                && WormholeGeometry.CornersUnproject(projection, _exactEye.worldToCameraMatrix))
                 _exactEye.Render();
 
             // The surface samples at its screen position; map that into the footprint the

@@ -44,6 +44,13 @@ namespace CosmicShore.Core
         /// than reading emptiness as "unknown".
         /// </summary>
         public List<Domains> AIDomains;
+        /// <summary>
+        /// Parallel to <see cref="AIDomains"/>: whether the host placed that bot BY HAND (Add AI, a moved seat). A
+        /// bot that was not is a default seat - the card's minimum filling itself - and is restored as one, so it
+        /// is re-derived from where the humans stand when the card opens again rather than replayed where it stood
+        /// last time. Null on every record saved before 2026-12-12: all its bots restore as default seats.
+        /// </summary>
+        public List<bool> AIPlacedByHand;
 
         /// <summary>
         /// How well the AI flies, as the host launched it. 0 = never written (every record saved
@@ -77,12 +84,14 @@ namespace CosmicShore.Core
         public readonly LaunchPreference WithHostTerms(int intensity, int domainCount,
                                                        IList<Domains> aiDomains,
                                                        AIDifficulty aiDifficulty,
-                                                       Domains domain, VesselClassType vessel)
+                                                       Domains domain, VesselClassType vessel,
+                                                       IList<bool> aiPlacedByHand = null)
         {
             var next = WithPilotChoice(domain, vessel);
             next.Intensity    = intensity;
             next.DomainCount  = domainCount;
             next.AIDomains    = aiDomains != null ? new List<Domains>(aiDomains) : new List<Domains>();
+            next.AIPlacedByHand = aiPlacedByHand != null ? new List<bool>(aiPlacedByHand) : new List<bool>();
             next.AIDifficulty = aiDifficulty;
             next.HasHostTerms = true;
             return next;
@@ -93,6 +102,7 @@ namespace CosmicShore.Core
         {
             var next = this;
             next.AIDomains      = AIDomains != null ? new List<Domains>(AIDomains) : new List<Domains>();
+            next.AIPlacedByHand = AIPlacedByHand != null ? new List<bool>(AIPlacedByHand) : null;
             next.Domain         = domain;
             next.Vessel         = vessel;
             next.HasPilotChoice = true;
@@ -116,9 +126,11 @@ namespace CosmicShore.Core
         /// </summary>
         public static int ResolveIntensity(int saved, int cardMin, int cardMax, int maxUnlocked)
         {
-            int ceiling = Mathf.Min(cardMax, maxUnlocked);
-            if (saved <= 0) return Mathf.Clamp(cardMin, cardMin, ceiling);
-            return Mathf.Clamp(saved, cardMin, Mathf.Max(cardMin, ceiling));
+            // Never below the card's minimum, written record or not. The unwritten branch used to clamp the minimum
+            // into [cardMin, ceiling], and with a ceiling under the minimum (0 for a mode this player has not
+            // unlocked) Mathf.Clamp answers the CEILING: the card opened with no button lit and launched intensity 0.
+            int ceiling = Mathf.Max(cardMin, Mathf.Min(cardMax, maxUnlocked));
+            return Mathf.Clamp(saved <= 0 ? cardMin : saved, cardMin, ceiling);
         }
 
         /// <summary>
@@ -126,20 +138,54 @@ namespace CosmicShore.Core
         /// their saved order, cut to the seats the card still has free above the humans present.
         /// A party that grew since the last launch simply gets fewer of its bots back.
         /// </summary>
-        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, int freeSeats)
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, int freeSeats) =>
+            ResolveAiPlacements(saved, null, freeSeats, AllTeams, out _);
+
+        /// <summary>
+        /// <see cref="ResolveAiPlacements(IList{Domains}, int)"/> with each kept bot's by-hand flag carried beside it
+        /// (<paramref name="savedPlacedByHand"/> is read in step with <paramref name="saved"/>; a missing flag, as on
+        /// a record saved before the flags existed, restores the bot as a default seat). No card: every playable team
+        /// is kept. The panel restores through the overload that takes the card's teams.
+        /// </summary>
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, IList<bool> savedPlacedByHand,
+                                                        int freeSeats, out List<bool> placedByHand) =>
+            ResolveAiPlacements(saved, savedPlacedByHand, freeSeats, AllTeams, out placedByHand);
+
+        /// <summary>
+        /// The placements and their by-hand flags, held to the teams the card seats (<paramref name="teamsOnCard"/>:
+        /// its first teams in Jade, Ruby, Gold order, as <see cref="ResolvePilotDomain"/> reads it).
+        ///
+        /// <para>A bot saved on a team the card does not seat keeps its SEAT and loses its place: it comes back as a
+        /// default seat on the card's first team, and the panel's reconcile then deals it among the card's teams as it
+        /// deals every default seat. A record an older build wrote can hold one - its panel offered Gold on a two-team
+        /// card, which the panel no longer does (<c>CardSeatsTeam</c>) - and restoring it where it stood showed an AI
+        /// on a team the panel does not offer and seated it there, on a team the mode never scores (the spawn honours
+        /// a placed domain past the domain count). The roster keeps its size, as it does when a by-hand flag is
+        /// missing.</para>
+        /// </summary>
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, IList<bool> savedPlacedByHand,
+                                                        int freeSeats, int teamsOnCard, out List<bool> placedByHand)
         {
             var result = new List<Domains>();
+            placedByHand = new List<bool>();
             if (saved == null || freeSeats <= 0) return result;
 
-            foreach (var d in saved)
+            for (int i = 0; i < saved.Count; i++)
             {
+                var d = saved[i];
                 if (result.Count >= freeSeats) break;
                 if (d == Domains.Blue) continue;
-                if (Array.IndexOf(GameDataSOActiveDomains, d) < 0) continue;
-                result.Add(d);
+                int team = Array.IndexOf(GameDataSOActiveDomains, d);
+                if (team < 0) continue;
+                bool seated = team < teamsOnCard;
+                result.Add(seated ? d : GameDataSOActiveDomains[0]);
+                placedByHand.Add(seated && savedPlacedByHand != null && i < savedPlacedByHand.Count && savedPlacedByHand[i]);
             }
             return result;
         }
+
+        /// <summary>Every playable team: the bound for a caller that holds no card.</summary>
+        static int AllTeams => GameDataSOActiveDomains.Length;
 
         /// <summary>
         /// The domain count to restore. It must cover every placed bot's domain (a saved Gold
@@ -157,15 +203,19 @@ namespace CosmicShore.Core
 
         /// <summary>
         /// The pilot's own domain to restore, or <see cref="Domains.Jade"/> - the value the commit
-        /// already put every human on - when the saved pick is unwritten or outside the match's
-        /// active prefix. A pick outside the prefix is not restored silently: the tile it would
-        /// light is dimmed, and a highlighted dimmed tile is a promise the spawn would break.
+        /// already put every human on - when the saved pick is unwritten or is a team the card
+        /// does not seat (<paramref name="teamsOnCard"/>: its first teams in Jade, Ruby, Gold order;
+        /// Astro League seats two).
+        /// <para>Never the match's domain COUNT. It was, from when a tile outside the count was dimmed; every
+        /// tile the card seats is pickable now and a pick widens the match at the spawn, so a solo pilot who
+        /// launched on Gold (a count of 1) came back to a card showing them on Jade (Yash, 2026-12-13: what
+        /// was set is what comes back; Skim Race, seed 2098106073).</para>
         /// </summary>
-        public static Domains ResolvePilotDomain(Domains saved, int domainCount)
+        public static Domains ResolvePilotDomain(Domains saved, int teamsOnCard)
         {
             if (saved == Domains.Blue) return Domains.Jade;
             int index = Array.IndexOf(GameDataSOActiveDomains, saved);
-            if (index < 0 || index >= domainCount) return Domains.Jade;
+            if (index < 0 || index >= teamsOnCard) return Domains.Jade;
             return saved;
         }
 

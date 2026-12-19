@@ -1,0 +1,7 @@
+# shoal-veil
+*Flavor:* "A silver veil that shatters outward when anything dives at it, then knits itself back together."
+**Rule (new vs boids):** hook-level striker predator dives through the flock every 110 steps (the built-in w_pred predator homes on the centre and parks there, so it never "passes"). Alarm = exp(-dist(striker, centre)/alarm_r), fast attack / slow release; while alarmed every bird gets a radial outward push (`burst`), when calm a recondense pull to the centre.
+**Target signature / score:** spread oscillates with predator proximity. score = corr(predator closeness, spread 6 frames later) + 0.4*min(burst_ratio-1, 2.5) - 0.05*max(spread_min-8, 0).
+**Measured (10-sim search, best 0.74, default 0.39):** burst_ratio 9.1 (spread 2.9 to 26.3), but the lagged closeness/spread correlation is -0.26.
+**Honest notes:** PARTLY works. The flock does burst and re-condense hard, but it fragments into clumps after the first burst, and the timing is not cleanly tied to striker distance. The score was earned mostly by the burst_ratio term (weighted too heavily), so it rewarded the burst without the timing. Fix next time: stronger global cohesion (k ~18, smaller roost_r), and weight the correlation more.
+**Unity port:** flock controller `burstStrength`=burst, `alarmRadius`=alarm_r, `recondenseStrength`=recondense, separation/alignment/cohesion map directly. Trigger from the predator/player-ship distance to the flock centroid.

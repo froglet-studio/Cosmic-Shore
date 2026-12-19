@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-11-the-port-board-now-keeps-at-least-one-jo-ba5d44",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T11:50:14+00:00",
+  "area": "Voyages port board: one job within reach",
+  "summary": "The port board now keeps at least one job recommended at or below the difficulty the crew last succeeded at (new VoyageState.LastFinishedDifficulty, saved with the voyage; 2 before any). Re-picks one seated pilot's job from its own candidates (last seat first); when no candidate is that cool, recommends the easiest job at the bar via VoyageDifficulty.At (course and pay follow). No new jobs.",
+  "why": "Loop Atlas voy.port hole 1; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-port-easy-job",
+  "commit": "0b708fa6a",
+  "paths": [
+    "Assets/_Scripts/Data/Voyages/VoyageRules.cs",
+    "Assets/_Scripts/Data/Voyages/VoyageState.cs",
+    "Docs/Voyages/DEPTH.md"
+  ]
+}

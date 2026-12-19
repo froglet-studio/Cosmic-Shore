@@ -246,6 +246,12 @@ namespace CosmicShore.Utility
         ///   nothing at all when this runs over assets, and the skimmer silently becomes the
         ///   "hull" for most of the fleet. It also matters in play: a vessel whose skimmer
         ///   object is deactivated would otherwise have its field volume measured as hull.
+        /// - Anything under a <see cref="NotVesselHull"/> marker is skipped the same way. A vessel
+        ///   may parent to itself things it does not carry rigidly (the Starling's swarm members
+        ///   are skinned copies of its model under the vessel, each flying free in world space),
+        ///   and such a child is as far from the vessel's origin as it has flown: the Starling
+        ///   measured 1,710 world units (Bug Ledger E-b9faca746a). Whatever spawns a subtree like
+        ///   that puts the marker on its root.
         /// - A SKINNED mesh measures its <c>localBounds</c> in ROOT-BONE space — the culling
         ///   bounds the renderer actually draws with — never <c>sharedMesh.bounds</c>. The
         ///   bind-pose mesh bounds live in MESH space, and on a rig whose scale is carried by
@@ -255,28 +261,35 @@ namespace CosmicShore.Utility
         ///   Sparrow's dither read as wrong while the (compact-mesh) Squirrel looked right.
         ///   localBounds + rootBone matches what renders BY CONSTRUCTION: if culling is
         ///   right on screen, this number is right.
+        ///
+        /// <paramref name="includeHidden"/> also counts the enabled renderers of INACTIVE objects.
+        /// It is for a vessel that keeps its hull switched off while it flies (the Starling's
+        /// carrier): the hidden hull is still the ship's authored size. The corridor asks for it
+        /// only once the hull has stayed hidden past its grace; every other caller leaves it off.
         /// </summary>
-        public static float MeasureCircumscribedRadius(Transform vessel)
+        public static float MeasureCircumscribedRadius(Transform vessel, bool includeHidden = false)
         {
             if (vessel == null) return 0f;
 
             Vector3 origin = vessel.position;
             float maxSqr = 0f;
 
-            foreach (var filter in vessel.GetComponentsInChildren<MeshFilter>())
+            foreach (var filter in vessel.GetComponentsInChildren<MeshFilter>(includeHidden))
             {
                 if (filter.sharedMesh == null) continue;
                 if (!filter.TryGetComponent<MeshRenderer>(out var renderer)) continue; // collider-only mesh
                 if (!renderer.enabled) continue;
                 if (filter.GetComponentInParent<Skimmer>(true) != null) continue;
+                if (filter.GetComponentInParent<NotVesselHull>(true) != null) continue;
                 Accumulate(filter.sharedMesh.bounds, filter.transform, origin, ref maxSqr);
             }
 
-            foreach (var skinned in vessel.GetComponentsInChildren<SkinnedMeshRenderer>())
+            foreach (var skinned in vessel.GetComponentsInChildren<SkinnedMeshRenderer>(includeHidden))
             {
                 if (skinned.sharedMesh == null) continue;
                 if (!skinned.enabled) continue;
                 if (skinned.GetComponentInParent<Skimmer>(true) != null) continue;
+                if (skinned.GetComponentInParent<NotVesselHull>(true) != null) continue;
                 var space = skinned.rootBone != null ? skinned.rootBone : skinned.transform;
                 Accumulate(skinned.localBounds, space, origin, ref maxSqr);
             }
@@ -387,12 +400,16 @@ namespace CosmicShore.Utility
             // objects count. A hull still hidden at that moment measured to nothing and the corridor stayed on
             // the fallback guess for the whole flight (the Serpent and the Jacks, both of which have a hull).
             // So an unmeasured hull is measured again until it shows, and only one that stays unmeasurable is
-            // reported.
+            // reported. A hull that is still hidden when the grace runs out is hidden on purpose (the Starling's
+            // carrier is switched off while its swarm flies), so from then on its hidden meshes are measured:
+            // the corridor is sized from the ship's authored hull, and the error is kept for a vessel with no
+            // hull mesh at all.
             float radius = _targetRadius;
             if (radius <= 0f && Time.unscaledTime >= _nextRemeasureAt)
             {
                 _nextRemeasureAt = Time.unscaledTime + RemeasureEverySeconds;
-                _targetRadius = radius = MeasureCircumscribedRadius(_target);
+                bool graceOver = Time.unscaledTime - _targetBoundAt >= UnmeasurableGraceSeconds;
+                _targetRadius = radius = MeasureCircumscribedRadius(_target, includeHidden: graceOver);
             }
             if (radius <= 0f)
             {

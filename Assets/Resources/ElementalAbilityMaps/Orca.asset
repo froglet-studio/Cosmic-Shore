@@ -16,7 +16,7 @@ MonoBehaviour:
   entries:
   - Element: 1
     AbilityLabel: 'Flown Missiles'
-    AbilityDescription: 'Each gunner launches missiles from its own magazine and flies them by hand; Charge makes them faster and sharper. An omni crystal gives every gunner a missile. The card counts your missiles.'
+    AbilityDescription: 'Each gunner launches missiles from its own magazine and flies them by hand; Charge widens every missile and bomb blast. An omni crystal gives every gunner a missile. The card counts your missiles.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -25,7 +25,7 @@ MonoBehaviour:
     UpgradeDescription: 'Every gunner''s magazine regains a missile every 12 seconds, up to its size, so the crew never runs dry between omni crystals. Gated on IsUpgradeActive(Charge).'
   - Element: 3
     AbilityLabel: 'Burst'
-    AbilityDescription: 'A missile bursts on contact, after five seconds, or when its gunner presses Missile again, and the third gunner''s bomb bursts the same way; Space widens both blasts. The card flashes on every burst.'
+    AbilityDescription: 'A missile bursts on contact, after five seconds, or when its gunner presses Missile again, and the third gunner''s bomb bursts the same way; Space widens the hull''s skim reach. The card flashes on every burst.'
     Input: 0
     UnlockLevel: 5
     RelockBelowLevel: 4
@@ -43,7 +43,7 @@ MonoBehaviour:
     UpgradeDescription: 'The shield is laid twice, a second shell 14 u further out, so the wall the helm carries is twice as thick. Gated on IsUpgradeActive(Mass).'
   - Element: 4
     AbilityLabel: 'Boost Tank'
-    AbilityDescription: 'The helm boosts on the right trigger while the tank lasts; it refills on its own, faster with Time. The card shows the tank.'
+    AbilityDescription: 'The helm boosts on the right trigger while the tank lasts; it refills on its own. Time refills it faster, boosts faster, and flies the missiles faster and sharper. The card shows the tank.'
     Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4

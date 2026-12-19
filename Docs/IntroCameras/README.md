@@ -1,9 +1,25 @@
 # Per-mode intro cameras
 
-**Status: built; compiles against real Unity references and in Amoebius; not yet played in the editor.**
+**Status: built; compiles against real Unity references and in Amoebius; not yet played in the editor. The mode intros (below) are built headless and not yet played in the editor either.**
 
 Artifact: https://claude.ai/artifact/Py9YqiPqdUZQsPfmNU7N1f (source: `intro-cam-lab.html` here). Shombith
 approved all 35 intros on 2026-10-26 and asked for them to be shuffled within families.
+
+## Mode intros that teach the objective (2026-12-02)
+
+Shombith, 2026-12-02: an intro should show what the player has to do ("go through the omni crystals, collect 14"),
+and an arcade intro should teach the vessel's element. Every game on the Arcade and Arena lists except Maelstrom
+(no intro of its own, his call) now plays ITS OWN four-beat intro, about 12 s (every intro lasts at least 5 s, `minimumSeconds`): 1 the set-up (title and "Squirrel
+Time training" / "Party game" / "Arena game"), 2 the thing you play with, 3 the vessel's verb, 4 how you win on a
+hero move. Each beat carries a **Callout** cue (`IntroCaptionSlot.Callout`) whose line is authored on the cue and
+drawn centred above the bottom bar in Aldrich. `IntroCameraLibrarySO.TryPick` plays a mode's own intro
+(`ModeIntroFor`) before its family's; families stay as the fallback (Maelstrom, anything new).
+
+The beats are DATA shared with the Game Intro Board (https://claude.ai/artifact/2GMeXBVLRfrwfFywydKf1Q), where
+Shombith approved them: [`intro_scripts.json`](intro_scripts.json). Change a line there, then run
+`author_intro_cameras.py`. A board focus the game has no anchor for is framed by the nearest one: prisms,
+creatures and rails as the arena's biggest geometry (`Landmark`), a ball as a crystal, the nucleus as the centre.
+Real prism, creature, rail and ball anchors are the follow-up if a frame lands wrong in the editor.
 
 ## What happens before a match
 

@@ -629,6 +629,10 @@ EDITOR_REFERENCE_GAPS = [
     (r"'EditorUtility' does not contain a definition for 'EntityIdToObject'", "EditorUtility.EntityIdToObject, 6000.2"),
     (r"name 'TestTools' does not exist in the namespace 'UnityEditor'", "com.unity.test-framework (not fetched)"),
     (r"name 'LogAssert' does not exist", "UnityEngine.TestTools.LogAssert, com.unity.test-framework (not fetched)"),
+    # com.unity.recorder is an editor-only package (Unity.Recorder.Editor), which the editor config does not compile.
+    (r"name 'Recorder' does not exist in the namespace 'UnityEditor'", "com.unity.recorder editor assembly (not compiled)"),
+    (r"name '(RecorderController|RecorderControllerSettings|MovieRecorderSettings|CoreEncoderSettings|CameraInputSettings|"
+     r"ImageSource|FrameRatePlayback)' (could not be found|does not exist)", "com.unity.recorder editor assembly (not compiled)"),
 ]
 _DECLARED_TYPE = re.compile(r"\b(?:class|struct|interface|enum|record)\s+(\w+)|\bdelegate\s+[^;{(=]*?\b(\w+)\s*(?:<[^>]*>)?\s*\(")
 

@@ -324,6 +324,8 @@ namespace CosmicShore.UI
             ReconcileClientLobby();
             TickArenaHullClaim();
             TickVesselSelection();
+            TickPendingDomainPick();
+            TickCrewPicks();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -518,6 +520,7 @@ namespace CosmicShore.UI
             // every human to Jade, spawns the chips and opens the same panel on the clients.
             // Deferring it would leave the domain tiles inert on a panel already showing them.
             CommitConfiguration();
+            RequestChallengeDomain();   // after the commit, which puts every human back on Jade
 
             // AFTER the commit, deliberately: the commit publishes the lobby (so the placements
             // can be broadcast at all - NotifyRosterChanged refuses a closed lobby) and resets
@@ -528,123 +531,6 @@ namespace CosmicShore.UI
 
             // The Vessels row opens on Pick, after the commit (the lobby it publishes into is open now).
             ResetVesselSelection();
-        }
-
-        /// <summary>
-        /// Re-place the bots the host launched this card with last time, and re-widen the domain
-        /// count to what they launched with - the host half of <see cref="LaunchPreference"/>.
-        /// Host only, never for the weekly challenge (its terms are pinned), never while the
-        /// FTUE quest funnel is shaping this card (same reason - see below), and every value is
-        /// re-clamped against the card and the party on the ground: a party that grew since
-        /// gets fewer of its bots back, a prefix the seat count cannot stretch to is clamped the
-        /// way a live placement is.
-        ///
-        /// <para>The funnel guard is not optional. This runs AFTER the card-open pin that
-        /// <see cref="QuestArcadeConstraints"/> applies to the seat and domain counts, so without
-        /// it a remembered roster silently re-places bots and re-widens the domain count over an
-        /// authored tutorial's terms - one authority accepting an input and a later one
-        /// overriding it. <see cref="QuestArcadeConstraints.AppliesTo"/> resolves through
-        /// <c>Active</c>, so the master developer unlock lifts this with the rest of the
-        /// funnel.</para>
-        /// </summary>
-        void RestoreRememberedRoster()
-        {
-            if (IsClientMode || _weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (QuestArcadeConstraints.AppliesTo(_selectedGame.Mode)) return;
-            if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
-            if (!remembered.HasHostTerms) return;
-
-            int ceiling = MatchSeatCeiling;
-            var placements = LaunchPreferenceRules.ResolveAiPlacements(
-                remembered.AIDomains, ceiling - BaseSeats);
-
-            config.AIDomains.Clear();
-            config.AIDomains.AddRange(placements);
-            config.AIVessels.Clear();       // ally hulls are picked per session, not remembered
-            config.AIDifficulties.Clear();  // nor is each AI's own difficulty
-
-            // Seat count first (it bounds the domain count), then the domain count against the
-            // new bound - the same order a live placement takes through AddAiToDomain.
-            HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
-            config.DomainCount = LaunchPreferenceRules.ResolveDomainCount(
-                remembered.DomainCount, config.DomainCount, MinDomainsForGame,
-                ComputeMaxDomainCount(), placements);
-            if (dcStepper)
-                dcStepper.Initialize(MinDomainsForGame, ComputeMaxDomainCount(), config.DomainCount);
-
-            RefreshTileVisibility();
-            BroadcastRosterToClients();
-
-            CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
-                $"[ArcadeLaunch] Restored {_selectedGame.Mode}: {placements.Count} placed AI, " +
-                $"domains={config.DomainCount}, seats={config.PlayerCount}.");
-        }
-
-        /// <summary>
-        /// Re-pick the domain this pilot pressed ready with on this card last time - the pilot
-        /// half of <see cref="LaunchPreference"/>, and the one restore both the host and a guest
-        /// perform, since each pilot's colour is their own. Routed through
-        /// <see cref="HandleDomainSelected"/> so it is a real server request: a tile lit without
-        /// the round trip is the "UI claims a domain the server never got" case that method
-        /// exists to refuse. Jade is skipped because the commit already put everyone there.
-        ///
-        /// <para>A squad going in wins over that memory (Docs/MENU_REDESIGN_B.md section 96): the squad the player took in
-        /// from the Ark (<see cref="SquadLaunchIntent"/>), or, for a guest, their active squad when the party holds one of
-        /// its mates. A squad domain the card's domain count does not reach falls back to Jade, as a remembered one does.
-        /// The player can still press another tile.</para>
-        /// </summary>
-        void RestoreRememberedDomain()
-        {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (TryGetSquadDomain(out var squadDomain))
-            {
-                var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, config.DomainCount);
-                if (squad != Domains.Jade) HandleDomainSelected(squad);
-                return;
-            }
-            if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
-            if (!remembered.HasPilotChoice) return;
-
-            var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, config.DomainCount);
-            if (domain == Domains.Jade) return;
-
-            HandleDomainSelected(domain);
-        }
-
-        bool TryGetSquadDomain(out Domains domain)
-        {
-            var active = ugsData != null ? ugsData.SquadRepo?.Data?.Book?.GetActive() : null;
-            var party = new List<string>();
-            if (hostConnectionData && hostConnectionData.PartyMembers != null)
-                foreach (var member in hostConnectionData.PartyMembers) party.Add(member.PlayerId);
-            string me = hostConnectionData ? hostConnectionData.LocalPlayerId : null;
-            return SquadMembership.TryLaunchDomain(SquadLaunchIntent.Squad, IsClientMode, active, me, party, out domain);
-        }
-
-        /// <summary>
-        /// Write this card's launch setup to <see cref="LaunchPreferenceStore"/>. Called once per
-        /// launch on every instance: the launch authority writes the host terms (intensity, domain
-        /// count, placed AI) and its own pilot choice; a guest writes only its own domain and
-        /// hull, so the host terms this machine last launched with are not clobbered by a match
-        /// it merely joined. Never for the weekly challenge, and never for a card the FTUE quest
-        /// funnel is pinning - in both cases the terms on screen were authored rather than
-        /// chosen, and writing them would hand the next free launch of that mode the tutorial's
-        /// setup as if the host had picked it.
-        /// </summary>
-        void RememberLaunchPreference(bool launchAuthority)
-        {
-            if (_weeklyChallengeLocked || config == null || _selectedGame == null) return;
-            if (QuestArcadeConstraints.AppliesTo(_selectedGame.Mode)) return;
-
-            var vessel = config.SelectedShip ? config.SelectedShip.Class : VesselClassType.Random;
-            var domain = config.SelectedDomain;
-
-            if (launchAuthority)
-                LaunchPreferenceStore.SaveHostTerms(_selectedGame.Mode, config.Intensity,
-                                                    config.DomainCount, config.AIDomains,
-                                                    config.AIDifficulty, domain, vessel);
-            else
-                LaunchPreferenceStore.SavePilotChoice(_selectedGame.Mode, domain, vessel);
         }
 
         #endregion
@@ -707,8 +593,8 @@ namespace CosmicShore.UI
             {
                 UnwireActivePanel();
                 _activePanel = chosen;
-                WireActivePanel();
             }
+            WireActivePanel();   // the same panel too: OnDisable unwires it and keeps it (a no-op while wired)
 
             _activePanel.Show();
 
@@ -772,6 +658,7 @@ namespace CosmicShore.UI
             }
 
             WireSeatLineup(_activePanel.SeatLineup);
+            WireSeatCard(_activePanel);
             _activePanelWired = true;
         }
 
@@ -819,6 +706,7 @@ namespace CosmicShore.UI
             }
 
             UnwireSeatLineup(_activePanel.SeatLineup);
+            UnwireSeatCard(_activePanel);
             _activePanelWired = false;
         }
 
@@ -827,17 +715,16 @@ namespace CosmicShore.UI
         /// game scene from <c>GameDataSO.RequestedAIDomains</c> - so kicking one is removing its
         /// entry from the placement list, which is both what the player means and the only
         /// representation that cannot go out of step with what actually spawns. The seat count
-        /// then re-derives. A seat the card's minimum still needs is not kickable (see
-        /// <see cref="CanKickAi"/>).
+        /// then re-derives. Every AI is kickable (<see cref="CanKickAi"/>) except under a weekly challenge, whose
+        /// seats are pinned; a mode that needs a second team then holds Start (<see cref="IsOneTeamLobby"/>).
         /// </summary>
         void HandleKickAIRequested(int aiOrdinal)
         {
             if (IsClientMode || config == null || _selectedGame == null) return;
             if (aiOrdinal < 0 || aiOrdinal >= config.AIDomains.Count) return;
 
-            // A seat the match still needs cannot be kicked: removing it would only have it
-            // re-placed balanced, i.e. moved somewhere the host did not choose. To MOVE a
-            // required bot, place its replacement first (Add AI) and then kick the old one.
+            // A seat the match still needs cannot be kicked (only a weekly challenge's pinned seats, now):
+            // removing it would only have it re-placed balanced, somewhere the host did not choose.
             if (!CanKickAi)
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
@@ -867,11 +754,18 @@ namespace CosmicShore.UI
         /// </summary>
         int BaseSeats => CurrentPartyHumanCount;
 
-        /// <summary>The fewest seats the match may hold: the card's minimum, or the party if it
-        /// is larger. A kick that would drop below it is refused rather than silently re-filled
-        /// with a balanced bot somewhere the host did not choose.</summary>
-        int MinSeats => _selectedGame
-            ? Mathf.Max(_selectedGame.MinPlayersAllowed, CurrentPartyHumanCount)
+        /// <summary>The fewest seats the match may hold: the party's humans (<see cref="SO_ArcadeGame.FewestSeats"/>
+        /// is one), so the host can remove every AI. A kick that would drop below it is refused rather than silently
+        /// re-filled with a balanced bot somewhere the host did not choose.
+        /// <para>NOT the count the card opens with (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>): a Swordfish
+        /// card opens with 4 seats, and with that as the floor its AIs had no ✕ at all, so three people could not
+        /// play a 3-pilot match (Garrett, 2026-12-01); and a solo host could not remove the last AI on a card that
+        /// opens with two (Yash, 2026-12-03). A weekly challenge keeps the opening count: its seats are pinned. A
+        /// mode that cannot end with one team holds Start instead (<see cref="NeedsTwoTeams"/>).</para></summary>
+        int MinSeats => MinSeatsFor(_selectedGame);
+
+        int MinSeatsFor(SO_ArcadeGame game) => game
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -881,11 +775,13 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Host only. Makes the placement list hold EXACTLY one entry per AI seat the config asks
-        /// for (<c>PlayerCount - humans</c>): surplus placements are dropped from the end (the
-        /// party grew, or the stepper went down), and missing ones are placed domain-balanced
-        /// against the humans and the placements already made - once. After that a seat is
-        /// fixed: nothing re-balances it, and the host moves it with the chip's ✕ and Add AI.
-        /// Returns whether the list changed (so the caller knows to tell the clients).
+        /// for (<c>PlayerCount - humans</c>): surplus seats are dropped from the end (the party
+        /// grew, or the stepper went down) and missing ones are added as DEFAULT seats. Then every
+        /// default seat is re-derived from where the humans stand now
+        /// (<see cref="ArcadeSeatTerms.ResolveDefaultSeats"/>), so a pilot who changes domain - by a
+        /// tap, a remembered pick or their squad's - never shares it with a bot nobody chose. A seat
+        /// placed by hand (Add AI, a moved seat) is never moved. Returns whether the list changed
+        /// (so the caller knows to tell the clients).
         /// </summary>
         bool ReconcileAiPlacements()
         {
@@ -893,34 +789,26 @@ namespace CosmicShore.UI
 
             int want = Mathf.Max(0, config.PlayerCount - BaseSeats);
             bool changed = false;
+            config.SyncAIVesselSlots();
 
             while (config.AIDomains.Count > want)
             {
-                config.AIDomains.RemoveAt(config.AIDomains.Count - 1);
+                config.RemoveAISeat(config.AIDomains.Count - 1);
                 changed = true;
             }
-            if (config.AIDomains.Count == want) return changed;
-
-            var activeDomains = ServerPlayerVesselInitializerWithAI.BuildActiveDomains(
-                Mathf.Max(1, config.DomainCount));
-            if (activeDomains == null || activeDomains.Count == 0) return changed;
-
-            var humans = new List<Player>();
-            foreach (var ip in gameData.Players)
-                if (ip is Player p && p && !p.NetIsAI.Value) humans.Add(p);
-
-            var humanCounts = GameDataSO.BuildHumanCounts(humans, activeDomains);
-            var totalCounts = new Dictionary<Domains, int>(humanCounts);
-            foreach (var placed in config.AIDomains)
-                if (totalCounts.ContainsKey(placed)) totalCounts[placed]++;
-
             while (config.AIDomains.Count < want)
             {
-                var domain = ServerPlayerVesselInitializerWithAI.GetBalancedDomain(totalCounts, humanCounts);
-                config.AIDomains.Add(domain);
-                totalCounts[domain] = totalCounts.TryGetValue(domain, out var t) ? t + 1 : 1;
+                config.AddAISeat(Domains.Blue, byHand: false);   // a default seat; resolved just below
                 changed = true;
             }
+
+            var humanDomains = new List<Domains>();
+            foreach (var ip in gameData.Players)
+                if (ip is Player p && p && !p.NetIsAI.Value) humanDomains.Add(p.NetDomain.Value);
+
+            if (ArcadeSeatTerms.ResolveDefaultSeats(config.AIDomains, config.AIPlacedByHand, humanDomains,
+                                                    config.DomainCount))
+                changed = true;
             return changed;
         }
 
@@ -959,7 +847,7 @@ namespace CosmicShore.UI
 
             // A weekly challenge seats exactly what the challenge names. Each domain's + AI is hidden
             // there, but the button's click is public wiring - refuse here rather than trust that.
-            if (_weeklyChallengeLocked) return;
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Placements stack ON TOP of the humans. Every AI already in the lobby is itself a
             // placement (the card's minimum is placed, not auto-filled), so a min-2 card played
@@ -973,7 +861,7 @@ namespace CosmicShore.UI
                 return;
             }
 
-            config.AIDomains.Add(domain);
+            config.AddAISeat(domain, byHand: true);
 
             // A placement is the host declaring that domain IS in the match, so the domain count
             // rises to cover it where the DC<=PC clamp allows (HandlePlayerCountSelected re-clamps
@@ -1083,6 +971,7 @@ namespace CosmicShore.UI
         /// <summary>Redraw the roster from the live config. Cheap; call it whenever either moves.</summary>
         void RefreshRoster()
         {
+            if (SeatCountFollowedTheParty()) return;   // it redrew through the seat count's own writer
             // Host: every AI seat is a placement. Reconciled on every roster redraw because the
             // seat count moves from several directions (stepper, a guest joining or leaving, a
             // remembered roster) and each one lands here; a no-op when nothing moved.
@@ -1503,6 +1392,8 @@ namespace CosmicShore.UI
                 : LaunchPreferenceRules.ResolveIntensity(
                     rememberedIntensity, game.MinIntensity, game.MaxIntensity, maxUnlocked);
 
+            ApplyOpeningIntensity(game, maxUnlocked);   // a one-shot rung asked for by the opener (ToyCrossingOffer)
+
             // An arena card has no intensity row: it always plays the one arena intensity, whatever was remembered or
             // unlocked (ResolveIntensity would clamp it to a player's unlocked ceiling, which can sit below it).
             if (game.ArenaRules) config.Intensity = SO_ArcadeGame.ArenaIntensity;
@@ -1522,6 +1413,7 @@ namespace CosmicShore.UI
             config.AIDomains.Clear();
             config.AIVessels.Clear();
             config.AIDifficulties.Clear();
+            config.AIPlacedByHand.Clear();
             _addAiArmed = false;
             if (vesselInfoPopup) vesselInfoPopup.Hide();   // it described the previous card's seat
             // The weekly challenge seats the card's MINIMUM - it is a personal objective, and every
@@ -1610,8 +1502,9 @@ namespace CosmicShore.UI
             }
 
             // Player count - enforce minimum = party size so host can't select
-            // fewer total players than there are humans in the lobby.
-            int effectiveMin = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            // fewer total players than there are humans in the lobby. The floor is what the card
+            // needs (MinSeatsFor), not the count it opens with.
+            int effectiveMin = MinSeatsFor(game);
             int pcMax = Mathf.Min(game.MaxSeats, MaxSupportedPlayers);
 
             // Pinned for the weekly challenge: min == max, so the stepper renders with both arrows
@@ -1944,7 +1837,7 @@ namespace CosmicShore.UI
         void TickArenaHullClaim()
         {
             if (!ArenaHullsExclusive || !_activePanel || _availableShips.Count == 0) return;
-
+            KeepShownHullsTrue();
             var self = LocalOwnedPlayerQuiet();
 
             if (ArenaHullClaimPending)
@@ -2066,20 +1959,6 @@ namespace CosmicShore.UI
             if (config != null)
                 config.SelectedDomain = domain;
 
-            // A pinned domain other than Jade has to be REQUESTED, not just shown selected: the
-            // tiles reflect Player.NetDomain, and highlighting one without the server round trip
-            // is exactly the "UI claims a domain the server never got" case HandleDomainSelected
-            // refuses to create.
-            if (_weeklyChallengeLocked && domain != Domains.Jade)
-            {
-                var player = ResolveLocalOwnedPlayer();
-                if (player != null) player.RequestSetDomain_ServerRpc(domain);
-                else
-                    CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{domain}' DROPPED " +
-                                   "- no owned local Player resolved. The run would be flown on " +
-                                   "whatever domain the player already had.");
-            }
-
             RefreshTileVisibility();
         }
 
@@ -2118,8 +1997,8 @@ namespace CosmicShore.UI
         {
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
-            // dimmed tile, a stray inspector onClick).
-            if (_weeklyChallengeLocked) return;
+            // dimmed tile, a stray inspector onClick). Nor is a team the mode cannot seat ever picked or placed on.
+            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
 
             // Armed Add AI mode captures the tap: the tile names WHERE the bot goes, not where
             // the local player goes. Host-only by construction (_addAiArmed can only arm on the
@@ -2135,13 +2014,8 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null)
-            {
-                CSDebug.LogError($"[ArcadeConfigModal] Domain pick '{domain}' DROPPED - no owned local " +
-                               "Player resolved (pair-init incomplete after scene return?). " +
-                               "Pick not sent to server; tile selection unchanged.");
-                return;
-            }
+            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -2492,13 +2366,14 @@ namespace CosmicShore.UI
 
         /// <summary>
         /// Whether this pilot may select AI <paramref name="ordinal"/>'s pedestal: to pick its hull
-        /// (<see cref="MayEditAiSeat"/>), or - on any card with the AI row, Arcade included - for the HOST to set
-        /// that AI's own difficulty. A guest only reads each AI's level off its pedestal.
+        /// (<see cref="MayEditAiSeat"/>), or - on any card, Arcade included - for the HOST to move that AI to another
+        /// team and, where the card offers the AI row, set its own difficulty (the seat card, section 259). A guest
+        /// only reads each AI's level off its pedestal.
         /// </summary>
         bool MaySelectAiSeat(int ordinal)
         {
             if (MayEditAiSeat(ordinal)) return true;
-            if (IsClientMode || !SeatDifficultyAvailable) return false;
+            if (IsClientMode || config == null) return false;
             return ordinal >= 0 && ordinal < config.AIDomains.Count && config.AIDomains[ordinal] != Domains.Blue;
         }
 
@@ -2784,8 +2659,8 @@ namespace CosmicShore.UI
             {
                 if (!item) continue;
 
-                // Blue is the "no team" sentinel; never expose it in the modal.
-                if (item.Domain == Domains.Blue)
+                // Blue is the "no team" sentinel, and a team the mode cannot seat is not offered (CardSeatsTeam).
+                if (!CardSeatsTeam(item.Domain))
                 {
                     item.gameObject.SetActive(false);
                     continue;
@@ -2793,7 +2668,7 @@ namespace CosmicShore.UI
 
                 item.gameObject.SetActive(true);
 
-                // EVERY domain is pickable, always. The domain count is a property of how the
+                // EVERY domain the card seats is pickable, always. The domain count is a property of how the
                 // MATCH is scored, not a gate on which colour a player may fly: dimming Gold
                 // because this card was configured for two domains reads as "Gold is locked",
                 // which is a progression claim the game does not make anywhere else.
@@ -2887,6 +2762,7 @@ namespace CosmicShore.UI
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
             ReleaseArenaHullClaim();
+            ReleaseCrewPick();
             ClearVesselSelectionGate();
 
             // A satellite arena is the expensive half of the preview - it must never outlive the
@@ -3058,6 +2934,7 @@ namespace CosmicShore.UI
             {
                 audioSystem.PlayMenuAudio(MenuAudioCategory.LetsGo);
                 SyncAllGameDataForLaunch();
+                RaiseLaunchDataSynced();
             }
 
             // Arm (or stand down) the weekly challenge on EVERY instance, not just the launch
@@ -3227,28 +3104,20 @@ namespace CosmicShore.UI
             // Single source of truth - GameDataSO owns the player count computation
             gameData.ConfigurePlayerCounts(config.PlayerCount, humanCount);
 
-            // The host's AI domains - one per seat, since every AI seat is a placement. The
-            // spawner seats bot i in entry i; its balanced pick past the end is a backstop for a
-            // path that never reached the lobby, not a seat the host can see.
-            ReconcileAiPlacements();
-            gameData.SetRequestedAIDomains(config.AIDomains);
+            // The AI seats exactly as the panel shows them (ArcadeSeatTerms): entry i of each list is bot i - its
+            // placed domain, an ally's picked hull, its level. Reconciled first only as a backstop; a roster that
+            // moves here is one the player never saw, and SyncLaunchRosterAsShown says so.
+            SyncLaunchRosterAsShown();
 
-            // The hulls teammates picked for their ally AI, entry i for bot i. The spawner reads
-            // them for ally seats only (AIHullSeating) and re-validates each one.
-            config.SyncAIVesselSlots();
-            gameData.SetRequestedAIVessels(AllyHullPickerAvailable ? config.AIVessels : null);
+            // And where every human stands - the domain the panel shows them on is the one they fly
+            // (GameDataSO.LaunchDomains; the match's spawn seats them there).
+            HoldLaunchDomains();
 
             // Domain count - controls how many domains AI can be assigned to
             gameData.RequestedDomainCount = config.DomainCount;
 
-            // Switchback's seed mode (ArcadeGameConfigureModal.SwitchbackSeedPicker.cs).
-            SyncSwitchbackSeedMode();
-
-            // How well the AI flies. A card that does not offer the setting launches on the
-            // default, so a value remembered on a card nobody could see never reaches a match.
-            gameData.RequestedAIDifficulty = OffersAIDifficulty ? config.AIDifficulty : AIDifficultyRules.Default;
-            // Each AI's own level (entry i for bot i, 0 = the card's), where an AI's pedestal can be selected to set it.
-            gameData.SetRequestedAIDifficulties(SeatDifficultyAvailable ? config.AIDifficulties : null);
+            // The row's intensity (what is on screen flies) and Switchback's seed mode.
+            SyncLaunchTermsFromRow();
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-2] [ArcadeConfigModal] SyncAllGameDataForLaunch - " +
                       $"Scene={selectedGame.SceneName}, Mode={selectedGame.Mode}, IsMultiplayer={selectedGame.IsMultiplayer}, " +

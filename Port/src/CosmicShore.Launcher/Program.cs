@@ -24,7 +24,29 @@ namespace CosmicShore.Launcher
         }
 
         /// <summary>
-        /// Amoebius [--page play|build|options|console] [--screenshot out.png --frames N] [--offline] [--auto play|play-online|update|android|ios|claude-install|launcher-update:REV] [--updated FROM]
+        /// An amoebius://play link starts its game straight away when nothing needs doing first
+        /// (<see cref="LauncherJobs.TryPlayDirect"/>): no launcher window, no START to press. <c>ui=1</c> on the
+        /// link keeps the old behaviour (the launcher opens, pulls, builds and then plays). A refused link also
+        /// goes to the launcher, which says why.
+        /// </summary>
+        static bool StartDirect(string link)
+        {
+            try
+            {
+                if (link.Contains("ui=1", StringComparison.Ordinal)) return false;
+                var scene = TestSceneLink.Parse(link, out _);
+                if (scene == null) return false;
+                var s = LauncherSettings.Load();
+                var tools = new Toolchain();
+                tools.Detect(s);
+                var ws = new Workspace(s, tools);
+                return new LauncherJobs(s, tools, ws).TryPlayDirect(scene.PlayerArgs());
+            }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>
+        /// Amoebius [--page play|build|options|console] [--screenshot out.png --frames N] [--offline] [amoebius://play/MODE?i=N&amp;p=N] [--auto play|play-online|update|android|ios|claude-install|launcher-update:REV] [--updated FROM]
         /// The flags exist for docs and tests: a scripted run renders N frames, saves a screenshot and exits.
         /// </summary>
         [STAThread]
@@ -35,8 +57,10 @@ namespace CosmicShore.Launcher
             bool offline = false; int tour = -1;
             string? auto = null, updatedFrom = null, installTo = null, clone = null;
             int waitPid = 0;
+            string? link = null;
             for (int i = 0; i < args.Length; i++)
             {
+                if (TestSceneLink.IsLink(args[i])) { link = args[i]; auto = "link"; continue; }   // a clicked amoebius:// link
                 switch (args[i])
                 {
                     case "--screenshot" when i + 1 < args.Length: shot = args[++i]; break;
@@ -52,10 +76,13 @@ namespace CosmicShore.Launcher
                 }
             }
             if (installTo != null) return LauncherUpdater.FinishInstall(installTo, waitPid, updatedFrom); // no window: swap and relaunch
+            // A host app's warm engine starts with no window or not at all (3: the build is not fresh, or the link was refused).
+            if (link != null && TestSceneLink.IsWarm(link)) return StartDirect(link) ? 0 : 3;
+            if (link != null && shot == null && StartDirect(link)) return 0; // a link whose game is already built: no launcher window
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();
             PreloadBundledNatives();
-            new LauncherApp(new LauncherApp.Args(shot, frames, page, offline, auto, updatedFrom, tour, clone)).Run();
+            new LauncherApp(new LauncherApp.Args(shot, frames, page, offline, auto, updatedFrom, tour, clone, link)).Run();
             return 0;
         }
     }

@@ -90,7 +90,10 @@ CYTOPLASM_FILEID = 639495419069806261
 SPAWNABLE_GO, SPAWNABLE_TR, SPAWNABLE_MB = 8800000000000201, 8800000000000202, 8800000000000203
 
 # ── The race ─────────────────────────────────────────────────────────────────
-PRISM_TARGET = 750        # kept in sync with EndConditionOverridesSO.DefaultHarvestPrismTarget
+# 600 since 2026-12-01 (750 before, an unplayed estimate): thresher_arcade_lab has a Medium reaper destroying 150 to
+# 245 prisms a minute, so two of them reach 750 in about two minutes and 600 in about 100 s; a person who lands the
+# core blast is faster. Still unplayed.
+PRISM_TARGET = 600        # kept in sync with EndConditionOverridesSO.DefaultHarvestPrismTarget
 MAX_DOMAINS = 3
 # Comeback - a FUNCTION OF THE TARGET (bonusLevels = deficit x rate). A quarter of the race behind (187.5 prisms) buys
 # 2.25 element levels: Wrecking Ball's rate (0.014 against 650) scaled to this target. On this hull a Space level is a
@@ -148,12 +151,15 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/HarvestScoringRule.asset", G_ASSET
 
 # ── 3. Mode settings (the ladders: index = AI difficulty - 1; Easy, Medium, Hard, Legendary) ──
 LADDERS = {
-    "aiMowSeconds":     ([2, 3, 4, 5], "up"),
-    "aiMowStandoff":    ([0, -10, -20, -25], "down"),
+    # 2026-12-01, from Tools/Build/thresher_arcade_lab (harvest): a longer, shallower lap banks more before the dive.
+    "aiMowSeconds":     ([3, 5, 7, 9], "up"),
+    "aiMowStandoff":    ([0, -5, -10, -15], "down"),
     "aiCrystalReach":   ([250, 400, 550, 700], "up"),
     "aiRevisitSeconds": ([8, 12, 16, 20], "up"),
 }
-SHARED = {"aiMowLeadDegrees": 40, "aiStrikeOvershoot": 120, "aiStrikeSeconds": 2.5, "aiClimbSeconds": 3,
+# aiStrikeOvershoot / aiStrikeSeconds were 120 / 2.5: the hull turned away before the ball, a chain behind it, reached
+# the core (the lab's "bank at dive" stood and no blast went off). 300 / 4.5 carries the ball through.
+SHARED = {"aiMowLeadDegrees": 40, "aiStrikeOvershoot": 300, "aiStrikeSeconds": 4.5, "aiClimbSeconds": 3,
           "aiAxleArrive": 60, "aiAxleReachFactor": 1.4, "aiMassModeCheckSeconds": 1.5}  # the SO's field order
 # The team Space crystals (I3 only, Shombith 2026-11-10: "for intensities 3 make elemental crystals of mass just for teams
 # present there", corrected the same day: "crystals of space I meant"): per team, per intensity, and how they sit and

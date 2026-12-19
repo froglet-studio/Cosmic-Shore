@@ -9,8 +9,8 @@ description: The thorough lane of the ship protocol - for a large branch, a LOCK
 it replaces nothing. Run them after §2 and before the §4 go/no-go.
 
 **§0.05 (the verify rule) applies here in full, and depth does not buy an exception.** Every
-pass below is a READING and GREP discipline on top of it — none of it needs `/verify-unity`
-(not required until that skill merges), an extra `Tools/Build/check_*.py` run, or a green CI build, and "deep" must not
+pass below is a READING and GREP discipline on top of it — none of it needs `bash Tools/Build/verify_unity.sh`
+(not required by the verify rule), an extra `Tools/Build/check_*.py` run, or a green CI build, and "deep" must not
 be read as licence to go install one. Depth here means more eyes on the diff, not a
 manufactured compile. D5's matrix carries "not compiled" as a first-class row value.
 
@@ -214,7 +214,7 @@ If `/ship` §3.55's detect step hits, run §3.55 in full and then add three chec
 ## Then
 
 Return to `/ship` §3.5 (skill capture — a branch this size almost always taught
-something), §3.55 (lab capture, fed by D9), §3.6 (refactor opportunities, now fed by D8), §4 (go/no-go), §5 (PR), §5.5 (fire CI once), §5.6 (refresh the Fleet Codex), §5.7 (merge into bleeding-edge on the GO). The PR body carries D5's matrix and D2's sweep
+something), §3.55 (lab capture, fed by D9), §3.6 (refactor opportunities, now fed by D8), §4 (go/no-go), §5 (PR), §5.5 (fire CI once), §5.6 (refresh the Fleet Codex), §5.7 (merge into bleeding-edge on the GO), then §6 (report), §6.5 (hand-off) and §6.6 (suggest archiving the thread once everything is done). The PR body carries D5's matrix and D2's sweep
 results; the report carries every pass's verdict, including the ones that found nothing —
 "D3 found no duplicate members across the 2 genuinely-merged files" is a result. D8's rows
 go in the report as rows, with where each one lives; a row that turned into a diff hunk on

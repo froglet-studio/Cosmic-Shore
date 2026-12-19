@@ -29,6 +29,11 @@
       "privacy": "P0",
       "description": "editor | port | web | development | release (AnalyticsDevice.BuildKindOf). web is every WebGL build: the website's Toybox. The server derives it from platform and app_version for events that lack it."
     },
+    "session_class": {
+      "type": "string",
+      "privacy": "P0",
+      "description": "ai-test on every event of an automated or AI-only run (Froglet Compute's trainer, Mode Smoke, the soaks, the multiplayer auto-pilot, the AI Training window's Learn; AiTestSession). Absent on a person's play: absent means player data. Set by the runner (the -csAiTest launch argument or an editor launcher's mark), never inferred. Docs/Compute/README.md section 21."
+    },
     "device": {
       "type": "string",
       "privacy": "P0",
@@ -363,7 +368,7 @@
             "froglet"
           ],
           "optional": true,
-          "description": "The level the AI opponents (AI on another domain than the local player's) flew, as the AIDifficulty enum names it: Easy, Medium, Hard, Legendary, or Mixed when per-seat picks differed. Sent only by the machine that seated the bots (the host, or a solo game); absent on a guest and when no AI opposed the player. Froglet Analytics only (2026-11-07): the UGS sink strips it, so UGS needs no Event Manager row."
+          "description": "The level the AI opponents (AI on another domain than the local player's) flew, as the AIDifficulty enum names it: Easy, Medium, Hard, Legendary, or Mixed when per-seat picks differed. The machine that seated the bots (the host, or a solo game) reads each pilot's stamped level; a guest, from builds after 2026-12-03, reads the level the server replicated on each pilot (Player.NetAIDifficulty) and sends nothing when any opponent carries none. Absent when no AI opposed the player. Froglet Analytics only (2026-11-07): the UGS sink strips it, so UGS needs no Event Manager row."
         },
         "behind_by": {
           "type": "float",
@@ -932,7 +937,7 @@
         "ai_difficulty": {
           "type": "string",
           "optional": true,
-          "description": "As on game_completed: the opponent AI's level, sent only by the machine that seated the bots."
+          "description": "As on game_completed: the opponent AI's level, from the host and (builds after 2026-12-03) from a guest too."
         },
         "elapsed_seconds": {
           "type": "int",
@@ -984,6 +989,26 @@
         "count": {
           "type": "int",
           "description": "Occurrences folded into this event: the first sighting plus the repeats seen before it was sent."
+        }
+      }
+    },
+    "signed_in": {
+      "sinks": [
+        "froglet"
+      ],
+      "description": "A player signed in: once when collection starts for a signed-in player, and again when the signed-in player id changes (a username sign-in or a platform account). The browser Toybox has no account and sends one per visit with provider none and account_type browser. Feeds the console's Sign-ins page. Froglet Analytics only (2026-12-02): the UGS sink drops it, so UGS needs no Event Manager row.",
+      "parameters": {
+        "provider": {
+          "type": "string",
+          "description": "The identity provider the account signed in with: anonymous | username | steam | apple_game_center | google_play_games | other | none (the browser Toybox)."
+        },
+        "account_type": {
+          "type": "string",
+          "description": "guest (anonymous only) | username (has a username and password) | platform (Steam, Game Center or Play Games) | browser (the browser Toybox, no account)."
+        },
+        "how": {
+          "type": "string",
+          "description": "launch (the first sign-in of the session) | switch (the player id changed during the session)."
         }
       }
     }

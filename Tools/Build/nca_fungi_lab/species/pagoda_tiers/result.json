@@ -1,0 +1,60 @@
+{
+ "metrics": {
+  "species": "pagoda_tiers",
+  "size": 20,
+  "channels": 12,
+  "hidden": 48,
+  "iters": 300,
+  "params": 3516,
+  "best_iou": 0.275,
+  "grown_iou": 0.223,
+  "stability_iou": 0.284,
+  "stability_drift": 0.002164,
+  "regen_iou": 0.252,
+  "wall_secs": 342
+ },
+ "history": [
+  {
+   "it": 0,
+   "loss": 0.0162,
+   "iou": 0.003,
+   "secs": 1
+  },
+  {
+   "it": 50,
+   "loss": 0.0148,
+   "iou": 0.202,
+   "secs": 59
+  },
+  {
+   "it": 100,
+   "loss": 0.01242,
+   "iou": 0.193,
+   "secs": 111
+  },
+  {
+   "it": 150,
+   "loss": 0.0123,
+   "iou": 0.218,
+   "secs": 166
+  },
+  {
+   "it": 200,
+   "loss": 0.01143,
+   "iou": 0.275,
+   "secs": 225
+  },
+  {
+   "it": 250,
+   "loss": 0.0111,
+   "iou": 0.242,
+   "secs": 286
+  },
+  {
+   "it": 299,
+   "loss": 0.01099,
+   "iou": 0.268,
+   "secs": 340
+  }
+ ]
+}

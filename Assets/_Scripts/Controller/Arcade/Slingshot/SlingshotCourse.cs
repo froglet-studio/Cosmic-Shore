@@ -29,7 +29,9 @@ namespace CosmicShore.Gameplay
     {
         // ── The vessel this course is cut for ────────────────────────────────
 
-        /// <summary>`DefaultThrottleScaler` on Stoat.prefab - cruise speed at full throttle.</summary>
+        /// <summary>The Stoat's cruise the course was cut for: `DefaultThrottleScaler` on Stoat.prefab until 2026-12-05 (60). The
+        /// hull flies 48 since then (Yash: every speed 20% slower), so it turns tighter than the course needs;
+        /// the course is kept as it was.</summary>
         public const float StoatThrottleScaler = 60f;
 
         /// <summary>`YawScaler` / `PitchScaler` on Stoat.prefab (both 48 since the dipole round's

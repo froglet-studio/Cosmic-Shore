@@ -12,8 +12,8 @@ namespace CosmicShore.UI
     ///
     /// <para>One gauge per card, each answering the one question its element poses:</para>
     /// <list type="number">
-    /// <item><b>Ripple</b> (charge) — how big a ripple letting go RIGHT NOW would throw: the open pair's separation as a
-    /// share of the largest ripple. Empty with no pair held.</item>
+    /// <item><b>Neck Latch</b> (charge, since 2026-12-10; the fields keep the ripple's names) — the latch's cooldown: full
+    /// when LT will jump, refilling after a bite. The card's rings light while a prey is in the lock ring.</item>
     /// <item><b>Mode</b> (mass) — 1 in Mass mode, 0.5 in Gate, 0 in Time mode, eased: a SWITCH moving between its
     /// ends, never a meter being spent (the Butterfly's Mass card). The card's ICON follows the mode too
     /// (<see cref="SetModeIcon"/>), so the mode B is in reads at a glance on every device - on a phone the card is the
@@ -72,7 +72,7 @@ namespace CosmicShore.UI
         [SerializeField] Image launchKickIcon;
         [Tooltip("Mass card: its wake (domain; faint at rest).")]
         [SerializeField] Image launchWakeIcon;
-        [Tooltip("Mass card, Armoured Wake (Mass 5): the wake rimmed (white).")]
+        [Tooltip("Mass card, Mass 5 (Neutron Star since 2026-12-10; drawn for Armoured Wake): the wake rimmed (white).")]
         [SerializeField] Image launchShieldIcon;
         [Tooltip("Space card: the Stoat (domain).")]
         [SerializeField] Image orbitStoatIcon;
@@ -148,6 +148,14 @@ namespace CosmicShore.UI
             RefreshParts();
         }
 
+        /// <summary>The neck latch's live state (Charge card): a prey is in the ring, so LT has something to jump to.</summary>
+        public void SetLatchState(bool locked)
+        {
+            if (locked == _latchLocked) return;
+            _latchLocked = locked;
+            RefreshParts();
+        }
+
         // A colour set worn while the cards show repaints their parts (ColorTrace).
         void OnEnable()
         {
@@ -157,13 +165,17 @@ namespace CosmicShore.UI
 
         void OnDisable() => ColorTrace.Changed -= RefreshParts;
 
+        bool _latchLocked;
+
         void RefreshParts()
         {
             float held = _pairHeld ? 1f : idlePartAlpha;
             var danger = ColorTrace.Retrace(ColorTrace.Ui, dangerColor);
             Paint(rippleStoatIcon, _domain, 1f);
-            Paint(ripplePairIcon, Color.white, held);
-            Paint(rippleRingsIcon, Color.white, held);
+            // The Charge card is the neck latch since 2026-12-10: the Stoat, its prey, and the rings as the lock ring
+            // (bright while a prey is locked). The hole pair is the retired ripple's and is not drawn.
+            Paint(ripplePairIcon, Color.white, 0f);
+            Paint(rippleRingsIcon, Color.white, _latchLocked ? 1f : idlePartAlpha);
             Paint(rippleFaunaIcon, danger, 1f);
             Paint(rippleSiphonIcon, danger, IsAbilityUpgraded(Element.Charge) ? 1f : 0f);
 

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-09-each-anchor-now-implements-igiantbody-ce-912440",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-09T16:41:16+00:00",
+  "area": "Ecology: SwarmFauna, SubstrateFauna, WormFauna",
+  "summary": "Each anchor now implements IGiantBody (centre, radius, live members, Bite) so the Stoat's Charge-5 latch can take a bite out of a giant. A bite is Fauna.Predated once per member, materialised first; no new death rule, collider or per-frame cost. Docs/ECOSYSTEM.md section 70",
+  "branch": "claude/stoat-latch-build",
+  "commit": "c000ded54"
+}

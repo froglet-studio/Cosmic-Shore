@@ -1,0 +1,68 @@
+{
+  "name": "Pyrosome Ember Swarm",
+  "n": 200,
+  "genome": {
+    "r_sep": 1.1030199039383377,
+    "r_ali": 4.1113024389512685,
+    "r_coh": 9.301042293392532,
+    "w_sep": 1.882374344367965,
+    "w_ali": 1.6117991463780894,
+    "w_coh": 0.15350942600860434,
+    "v_min": 0.2741218994949969,
+    "v_max": 1.3864442882243355,
+    "turn": 0.4091028128329264,
+    "blind": 0.26920904492715697,
+    "level": 0.5375729687772254,
+    "mill": -0.0189696165895179,
+    "pulse_amp": 0.6190004272658777,
+    "pulse_hz": 0.223013296705968,
+    "pulse_sync": 0.4716688880364125,
+    "noise": 0.11492477205091668,
+    "home": 0.403404933693136,
+    "leader_frac": 0.03739182393791394,
+    "leader_w": 0.27376668784560443,
+    "pred_w": 2.049240370706735,
+    "pred_r": 7.434311627594702,
+    "split": 0.15950301081090057,
+    "vert_osc": 0.4721122026069453
+  },
+  "target": {
+    "polar": 0.7,
+    "speed_cv": 0.3,
+    "flatness": 0.5,
+    "extent": 5.0,
+    "groups": 1
+  },
+  "achieved": {
+    "polar": 0.7286843882991654,
+    "mill": 0.016252619703928283,
+    "nnd": 1.1047635601986987,
+    "extent": 2.2364395153621266,
+    "flatness": 0.31195621023359504,
+    "speed_cv": 0.418587626701974,
+    "groups": 1.0
+  },
+  "score": -0.6407090901534217,
+  "style": {
+    "bg": [
+      20,
+      4,
+      2
+    ],
+    "body": [
+      255,
+      140,
+      40
+    ],
+    "accent": [
+      255,
+      240,
+      160
+    ],
+    "glyph": "eel",
+    "scale": 1.0,
+    "view": 0.6,
+    "orbit": 0.004
+  },
+  "notes": "A pyrosome swarm of ember-glowing tubes that migrates vertically on a diel tide, flashing in rippling waves; touching it ignites a chain of light boosting nearby ships."
+}

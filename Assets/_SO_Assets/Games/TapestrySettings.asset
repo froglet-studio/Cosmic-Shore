@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65f02484393f83db0ff9d621af1f80ef, type: 3}
   m_Name: TapestrySettings
   m_EditorClassIdentifier:
+  arenaPrism: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
   elementalCrystalCountByIntensity:
   - 24
   - 16
@@ -32,4 +33,8 @@ MonoBehaviour:
   aiPaintOrbitFraction: 0.6
   aiPaintOrbitDegreesPerSecond: 6
   aiCrystalReach: 900
+  aiClaimEverySeconds: 22
+  aiClaimMinStanding: 12
+  aiTubeArriveDistance: 60
+  aiTubeLegSeconds: 30
   aiModeRetrySeconds: 1

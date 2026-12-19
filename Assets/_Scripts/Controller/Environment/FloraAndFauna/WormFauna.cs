@@ -42,8 +42,18 @@ namespace CosmicShore.Gameplay
     /// root is classified Predator so nothing in the food web preys on it (nothing eats
     /// a kaiju), and <see cref="Predated"/> is sealed off — the segments are the
     /// killable surface.
+    ///
+    /// Networked (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): the root rides the fauna stream (its
+    /// pose is the head's position and the leader's steered heading) and its TOPOLOGY rides
+    /// channel 17 (<see cref="WormTopologyState"/>: the chain head first as segment ids and
+    /// roles, the death of the ones it drops, the tail whip). The host decides everything it
+    /// decides alone - steering, feeding, growth, wounds, splits, fission, starvation - and a
+    /// guest's colony follows the streamed head with the same follow-the-leader pass, grows,
+    /// drops and adopts exactly the segments the host names, and decides nothing. Each segment
+    /// keeps its own heart; a segment's prism loss travels on the colony's stream id
+    /// (<see cref="ColonyMemberPrism"/>).
     /// </summary>
-    public class WormFauna : Fauna, ISpeciesDataOverride
+    public partial class WormFauna : Fauna, ISpeciesDataOverride, IGiantBody
     {
         const string PLAYER_NAME = "WormColony";
         const string MouthName = "Mouth";
@@ -114,6 +124,7 @@ namespace CosmicShore.Gameplay
         // between ticks (the goal pull is likewise tick-scoped).
         Vector3 _separation;
 
+
         /// <summary>Live head speed — jousting a segment heart means outracing the kaiju.</summary>
         public override float CurrentSpeed => _currentSpeed;
 
@@ -124,7 +135,7 @@ namespace CosmicShore.Gameplay
         public override Vector3 PossessionForward => segments.Count > 0 && segments[0] ? segments[0].transform.forward : transform.forward;
         public override Transform PossessionMouth => _mouth ? _mouth : transform;
         public override float PossessionMouthReach => config
-            ? Mathf.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
+            ? CosmicShore.Utility.MathfNoAlloc.Max(config.MouthRadius, config.FaunaBiteRange, 6f) : base.PossessionMouthReach;
         public override float PossessionTopSpeed => config ? config.CruiseSpeed * Mathf.Max(1f, config.PursuitSpeedMultiplier) : base.PossessionTopSpeed;
         public override float PossessionBodyRadius => segments.Count > 0 && segments[0]
             ? Mathf.Max(2f, segments[0].PossessionBodyRadius * 1.5f) : base.PossessionBodyRadius;
@@ -156,6 +167,56 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Current chain length (the boss's visible health-and-history bar).</summary>
         public int SegmentCount => segments.Count;
+
+        // --- IGiantBody: the colony hunted as ONE body (the Stoat's Charge-5 latch, R_VesselActions/STOAT_LATCH.md) --------
+
+        static readonly GiantBite.Nearest s_bite = new();
+        static readonly List<WormSegmentFauna> s_bitten = new(4);
+
+        bool IGiantBody.IsGiant => segments.Count > 0;
+        Vector3 IGiantBody.BodyCentre
+        {
+            get
+            {
+                var sum = Vector3.zero;
+                int n = 0;
+                for (int i = 0; i < segments.Count; i++)
+                    if (segments[i]) { sum += segments[i].transform.position; n++; }
+                return n > 0 ? sum / n : transform.position;
+            }
+        }
+        float IGiantBody.BodyRadius
+        {
+            get
+            {
+                var centre = ((IGiantBody)this).BodyCentre;
+                float far = 0f;
+                for (int i = 0; i < segments.Count; i++)
+                    if (segments[i]) far = Mathf.Max(far, (segments[i].transform.position - centre).sqrMagnitude);
+                float girth = segments.Count > 0 && segments[0] ? segments[0].PossessionBodyRadius : 0f;
+                return Mathf.Sqrt(far) + girth;
+            }
+        }
+        int IGiantBody.LiveMembers => segments.Count;
+        bool IGiantBody.MembersAreSegments => true;
+
+        /// <summary>The <paramref name="count"/> segments nearest <paramref name="at"/> die by the sealed predation death;
+        /// the colony then splits or regrows by its own rules (<see cref="HandleSegmentDeath"/>). The targets are picked
+        /// before the first dies, because each death edits the chain.</summary>
+        int IGiantBody.Bite(Vector3 at, int count, string killer, Transform mouth)
+        {
+            if (count <= 0 || !IsSimAuthority) return 0;
+            s_bite.Reset(count);
+            for (int i = 0; i < segments.Count; i++)
+                if (segments[i] && !segments[i].IsDying) s_bite.Offer(i, (segments[i].transform.position - at).sqrMagnitude);
+            s_bitten.Clear();
+            for (int q = 0; q < s_bite.Count; q++) s_bitten.Add(segments[s_bite[q]]);
+            int killed = 0;
+            for (int q = 0; q < s_bitten.Count; q++)
+                if (s_bitten[q] && s_bitten[q].Predated(killer, mouth)) killed++;
+            s_bitten.Clear();
+            return killed;
+        }
 
         /// <summary>
         /// Squared distance from <paramref name="from"/> to the nearest point of this
@@ -275,10 +336,14 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if (_pendingAdoption != null)
-                AdoptChain(_pendingAdoption);
-            else
-                BuildChain();
+            // A guest's colony builds nothing: the host's topology names its chain (ApplyTopology).
+            if (IsSimAuthority)
+            {
+                if (_pendingAdoption != null)
+                    AdoptChain(_pendingAdoption);
+                else
+                    BuildChain();
+            }
             _pendingAdoption = null;
 
             if (segments.Count > 0)
@@ -308,7 +373,9 @@ namespace CosmicShore.Gameplay
         protected override void Start()
         {
             base.Start(); // goal coroutine (the colony DOES steer by Fauna.ResolveGoal)
-            StartCoroutine(BehaviorTickCoroutine());
+            // A guest's colony senses, grows, splits and starves nothing: the host does (S4). It still GRAZES its own
+            // peer's prisms through the head, as every puppet does (consumption is the only down-force on mass).
+            StartCoroutine(IsSimAuthority ? BehaviorTickCoroutine() : PuppetGrazeCoroutine());
         }
 
         /// <summary>
@@ -386,10 +453,29 @@ namespace CosmicShore.Gameplay
         WormSegmentFauna AddSegmentToChain(WormSegmentFauna prefab, Vector3 pos, Quaternion rot,
                                            int index, Vector3 scale)
         {
+            var seg = MakeSegment(prefab, pos, rot, scale, NextSegmentId());   // its key is free in THIS chain
+            segments.Insert(index, seg);
+            PublishTopology();   // a growth: every guest grows the same member (a no-op until the root is streamed)
+            return seg;
+        }
+
+        ushort NextSegmentId()
+        {
+            System.Span<ushort> chain = stackalloc ushort[Mathf.Min(segments.Count, ColonyMemberPrism.MostMember + 1)];
+            for (int i = 0; i < chain.Length; i++) chain[i] = segments[i] ? segments[i].NetSegmentId : (ushort)0;
+            return ColonyMemberPrism.NextSegmentId(ref s_nextSegmentId, chain);
+        }
+
+        /// <summary>Instantiate and bring up one member: the host's growth, and a guest's copy of a member the host
+        /// named (<paramref name="netId"/> is the host's id; a guest's member is a puppet from before its Initialize).</summary>
+        WormSegmentFauna MakeSegment(WormSegmentFauna prefab, Vector3 pos, Quaternion rot, Vector3 scale, ushort netId)
+        {
             var seg = Instantiate(prefab, pos, rot);
             seg.transform.localScale = scale;
             seg.domain = domain;
             seg.Colony = this;
+            seg.NetSegmentId = netId;
+            if (!IsSimAuthority) seg.EnterPuppetMode();
             seg.Initialize(cell);
             // A colony breeds true: a member grown after the species config picked an
             // element carries that element's heart model, not the body prefab's authored one.
@@ -407,7 +493,6 @@ namespace CosmicShore.Gameplay
             // cannot silently leak four producers' worth of strays
             // (Docs/PartySystem/BUGS.md B16, B5).
             FaunaNetworkSync.ServerSpawn(seg);
-            segments.Insert(index, seg);
             return seg;
         }
 
@@ -425,21 +510,33 @@ namespace CosmicShore.Gameplay
             // the follow pass, and an emptied colony must die, not idle.
             if (segments.RemoveAll(s => !s) > 0 && segments.Count == 0)
             {
-                Die();
+                if (IsSimAuthority) Die();   // a guest's colony dies when the host's does
                 return;
             }
             if (segments.Count == 0 || !config) return;
+            if (IsSimAuthority && !_published && Stream) PublishTopology();
 
             float dt = Time.deltaTime;
-            UpdateAttackState();
-            MoveLeader(dt);
+            if (IsSimAuthority)
+            {
+                UpdateAttackState();
+                MoveLeader(dt);
+            }
+            else
+                FollowStreamedHead(dt);
             FollowChain(dt);
             GlideScales(dt);
 
             // Root anchors at the head so registry/cell distance reads track the
             // creature; the jaws track the head's fang centroid so a devoured
-            // creature suctions into the actual mouth as the worm swims.
-            transform.position = segments[0].transform.position;
+            // creature suctions into the actual mouth as the worm swims. On the
+            // stream the root also carries the steered heading (the slither is
+            // layered on by each peer), which is the pose a guest's head follows.
+            if (IsSimAuthority)
+            {
+                if (Stream) transform.SetPositionAndRotation(segments[0].transform.position, _leaderBaseRotation);
+                else transform.position = segments[0].transform.position;
+            }
             if (_mouth) _mouth.position = segments[0].MouthPoint;
             for (int i = 0; i < segments.Count; i++)
                 segments[i].SyncBodyPrismsToIndex();
@@ -1008,6 +1105,7 @@ namespace CosmicShore.Gameplay
             var rear = segments.GetRange(mid, count - mid);
             segments.RemoveRange(mid, count - mid);
             SpawnSplitColony(rear);
+            PublishTopology();
         }
 
         /// <summary>
@@ -1065,6 +1163,7 @@ namespace CosmicShore.Gameplay
 
             _lastWhip = Time.time;
             _whipUntil = Time.time + config.TailWhipSeconds;
+            PublishTopology();   // the whip is motion the stinger strikes with: every guest sees it
         }
 
         // -------------------------------------------------------------------
@@ -1084,9 +1183,13 @@ namespace CosmicShore.Gameplay
             int index = segments.IndexOf(segment);
             if (index < 0) return;
             segments.RemoveAt(index);
+            // A guest's colony: the host decided this death and what it does to the chain; its topology says so.
+            if (!IsSimAuthority) return;
+            _lastDeathStyle = (byte)segment.DeathStyleForReplication;
 
             if (segments.Count == 0)
             {
+                PublishTopology();   // every guest's last member dies before the colony does
                 Die(killerName);
                 return;
             }
@@ -1114,6 +1217,9 @@ namespace CosmicShore.Gameplay
             }
             // else: the TAIL died — the rear stays soft until the next production cycle
             // grows a replacement stinger.
+
+            // AFTER a split's new colony sent its own topology (it adopts the rear half first on every guest).
+            PublishTopology();
         }
 
         /// <summary>
@@ -1157,6 +1263,9 @@ namespace CosmicShore.Gameplay
             // payload would carry). A split is a second population, so it is a producer like any
             // other - see AddSegmentToChain.
             FaunaNetworkSync.ServerSpawn(colony);
+            // Its topology goes out before its parent's shorter one, so every guest's new colony takes the rear half
+            // from the parent's chain before the parent lets go of it.
+            colony.PublishTopology();
 
             // Both populations feel each other NOW (see the summary above).
             colony.TickSeparation();

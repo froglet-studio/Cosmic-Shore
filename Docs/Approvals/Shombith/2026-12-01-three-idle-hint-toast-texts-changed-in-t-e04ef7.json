@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-three-idle-hint-toast-texts-changed-in-t-e04ef7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-01T15:29:14+00:00",
+  "area": "the in-game toasts (your In-game HUD and scoreboard lane, occupied on claude/project-thread-jyvyv6, PR #2448)",
+  "summary": "Three idle-hint toast TEXTS changed in the Tiger Moth's own per-mode toast configs, one line each: Dustup 122 now ends '...so fly over a rival who holds petals'; Tapestry 125 is 'Pull the right trigger for Dust mode and fly down a spool - the dust steals its cloth'; Sirocco 127 is 'Pull the right trigger for Dust mode and fly down a flue - the dust takes its wall'. No toast code, situation id, canvas or scoreboard file is touched, and your branch (Scoreboard.cs) shares no file with this.",
+  "why": "The hints now name what the three games gained on 2026-12-01 (the petal bank, the Loom's spools, the flues). approvals.py check reported a COLLISION because the lane's token GameToast matches the file names GameToastConfig_<Mode>.asset; Yash decided to go ahead (2026-12-01).",
+  "branch": "claude/tigermoth-games-f50212",
+  "lane": "game-hud",
+  "commit": "9c76d7744",
+  "paths": [
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Dustup.asset",
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Sirocco.asset",
+    "Assets/_SO_Assets/Game Toasts/GameToastConfig_Tapestry.asset"
+  ],
+  "loop": {
+    "vessels": [
+      "TigerMoth"
+    ],
+    "elements": [
+      "Charge",
+      "Mass",
+      "Space"
+    ],
+    "step": "1"
+  }
+}

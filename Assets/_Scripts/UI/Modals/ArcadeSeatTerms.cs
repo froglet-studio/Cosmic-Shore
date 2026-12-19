@@ -1,0 +1,125 @@
+using System.Collections.Generic;
+using CosmicShore.Data;
+using CosmicShore.Gameplay;
+using CosmicShore.Utility;
+
+namespace CosmicShore.UI
+{
+    /// <summary>
+    /// What an AI seat on the configure panel SHOWS and what that seat FLIES, from one place (Yash, 2026-12-05: "if
+    /// the player presses Start without touching them, the game must launch with exactly those shown values").
+    ///
+    /// <para>The panel draws each AI seat (its team, its level) with the Show* rules here, and the launch writes the
+    /// match's AI seats with <see cref="WriteAiSeats"/>, so a pedestal can only name what the spawner will seat.
+    /// The spawner reads entry i of each list for bot i (<c>ServerPlayerVesselInitializerWithAI</c>,
+    /// <see cref="GameDataSO.RequestedAIDifficultyAt"/>).</para>
+    /// </summary>
+    public static class ArcadeSeatTerms
+    {
+        /// <summary>
+        /// The domain AI seat <paramref name="ordinal"/> shows: its placement, which is what the launch writes, whenever
+        /// it has one. <paramref name="drawn"/> (the balanced draw) only for a seat nobody placed, which happens only on
+        /// a guest drawing before the host's roster lands; a guest never launches.
+        /// </summary>
+        public static Domains ShownAiDomain(IReadOnlyList<Domains> placed, int ordinal, Domains drawn) =>
+            IsPlaced(placed, ordinal) ? placed[ordinal] : drawn;
+
+        /// <summary>Whether AI seat <paramref name="ordinal"/> has a placement (Blue means none).</summary>
+        public static bool IsPlaced(IReadOnlyList<Domains> placed, int ordinal) =>
+            placed != null && ordinal >= 0 && ordinal < placed.Count && placed[ordinal] != Domains.Blue;
+
+        /// <summary>
+        /// The level AI seat <paramref name="ordinal"/>'s pedestal names: the level it flies, its own when it has one,
+        /// else the card's (<see cref="ArcadeGameConfigSO.AIDifficultyAt"/>). 0 where the card offers no difficulty
+        /// (the pedestal then says only "AI").
+        /// <para>Always the RESOLVED level, never the raw per-seat entry: the lineup re-resolves a 0 against the level
+        /// the difficulty row lights, and with an AI picked that row lights THAT AI's level, so every other AI's
+        /// pedestal named the picked AI's level while it launched on the card's.</para>
+        /// </summary>
+        public static AIDifficulty ShownAiDifficulty(ArcadeGameConfigSO config, int ordinal, bool offered) =>
+            offered && config ? config.AIDifficultyAt(ordinal) : 0;
+
+        /// <summary>
+        /// Write the AI seats the panel shows into the launch data: entry i of each list is bot i. The one writer of
+        /// these fields on an arcade launch (<c>ArcadeGameConfigureModal.SyncAllGameDataForLaunch</c>).
+        /// </summary>
+        /// <param name="offersDifficulty">The card offers AI difficulty; otherwise every seat flies the default.</param>
+        /// <param name="alliesPickHulls">The card lets teammates pick their ally AI's hulls (an arena card).</param>
+        public static void WriteAiSeats(ArcadeGameConfigSO config, GameDataSO gameData, bool offersDifficulty,
+                                        bool alliesPickHulls)
+        {
+            if (!config || !gameData) return;
+
+            gameData.SetRequestedAIDomains(config.AIDomains);
+
+            config.SyncAIVesselSlots();
+            gameData.SetRequestedAIVessels(alliesPickHulls ? config.AIVessels : null);
+
+            // A card that does not offer the setting launches on the default, so a value remembered on a card nobody
+            // could see never reaches a match.
+            gameData.RequestedAIDifficulty = offersDifficulty ? config.AIDifficulty : AIDifficultyRules.Default;
+            gameData.SetRequestedAIDifficulties(offersDifficulty ? config.AIDifficulties : null);
+        }
+
+        /// <summary>
+        /// Re-derive every DEFAULT AI seat (one not placed by hand) from the humans' domains, in seat order: each takes
+        /// the balanced domain (<see cref="ServerPlayerVesselInitializerWithAI.GetBalancedDomain"/>) against the humans
+        /// on the match's active domains and the default seats before it. Seats placed by hand are never moved and are
+        /// not counted, so building a roster by hand never makes a default seat jump. Returns whether any seat moved.
+        ///
+        /// <para>Why (Yash, 2026-12-12, Slingshot): the default seats used to be placed ONCE, against wherever the
+        /// humans stood at that moment, and then kept - also across launches, through the remembered roster. A pilot
+        /// whose own domain landed afterwards (their remembered pick, their squad's, a tile tap) could end up sharing it
+        /// with a bot nobody had chosen: "me and an AI on Gold, one on Jade". A default seat now always answers the
+        /// humans as they stand, so what the card opens with is the default for THIS party, and what the host or a pilot
+        /// sets by hand is what plays.</para>
+        /// </summary>
+        /// <param name="aiDomains">The AI seats, entry i is bot i; default seats are rewritten in place.</param>
+        /// <param name="placedByHand">Parallel to <paramref name="aiDomains"/>; a missing entry is a default seat.</param>
+        /// <param name="humanDomains">Every human's domain (any order). Domains outside the active set are not counted.</param>
+        /// <param name="domainCount">The match's domain count: the active set is its prefix of the playable domains.</param>
+        public static bool ResolveDefaultSeats(IList<Domains> aiDomains, IReadOnlyList<bool> placedByHand,
+                                               IEnumerable<Domains> humanDomains, int domainCount)
+        {
+            if (aiDomains == null || aiDomains.Count == 0) return false;
+
+            var active = ServerPlayerVesselInitializerWithAI.BuildActiveDomains(System.Math.Max(1, domainCount));
+            if (active == null || active.Count == 0) return false;
+
+            var humanCounts = new Dictionary<Domains, int>();
+            foreach (var d in active) humanCounts[d] = 0;
+            if (humanDomains != null)
+                foreach (var d in humanDomains)
+                    if (humanCounts.ContainsKey(d)) humanCounts[d]++;
+            var totalCounts = new Dictionary<Domains, int>(humanCounts);
+
+            bool changed = false;
+            for (int i = 0; i < aiDomains.Count; i++)
+            {
+                bool byHand = placedByHand != null && i < placedByHand.Count && placedByHand[i];
+                if (byHand) continue;
+
+                var domain = ServerPlayerVesselInitializerWithAI.GetBalancedDomain(totalCounts, humanCounts);
+                totalCounts[domain] = totalCounts.TryGetValue(domain, out var t) ? t + 1 : 1;
+                if (aiDomains[i] == domain) continue;
+                aiDomains[i] = domain;
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// The first AI seat whose shown domain differs from the launched one, or -1 when they agree (same count, same
+        /// domain in every seat). The launch's tripwire: a mismatch is a roster the player never saw.
+        /// </summary>
+        public static int FirstMismatch(IReadOnlyList<Domains> shown, IReadOnlyList<Domains> launched)
+        {
+            int shownCount = shown?.Count ?? 0;
+            int launchedCount = launched?.Count ?? 0;
+            int n = System.Math.Min(shownCount, launchedCount);
+            for (int i = 0; i < n; i++)
+                if (shown[i] != launched[i]) return i;
+            return shownCount == launchedCount ? -1 : n;
+        }
+    }
+}

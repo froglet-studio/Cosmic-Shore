@@ -219,10 +219,11 @@ What only the editor can judge:
 - **A client's steals** reach the books through the platform's client round-trip, as in every mode.
 - **No offline model.** The mode has no simulator, so no AI can be searched for it until one exists.
 
-## The kit slot: creator or destroyer (Garrett, 2026-12-01)
+## The kit slot: creator or destroyer (2026-12-01)
 
-**Slot: Mass-Space**, the Squirrel's one game for both elements. Garrett: "creator or destroyer, but usually a kit
-stays either creator or destroyer".
+**Slot: Mass-Space**, the Squirrel's one game for both elements (Yash's core game rule, 2026-12-02,
+`Docs/ArcadeRestructure/PLAN.md`). In Yash's account of 2026-12-01 (not confirmed by Garrett), a kit is usually either a
+creator or a destroyer.
 
 **The Squirrel is a creator.** Nothing in its kit removes volume from the cell:
 
@@ -255,9 +256,9 @@ quarters of it. Every hull starts at Charge 0 on every rung, so the joust needs 
 **Where this differs from the restructure plan.** `Docs/ArcadeRestructure/PLAN.md` ruling 2 says a Mass-Space game
 uses Brood Rush's rule (fauna born under your nucleus claim score your team), with the volume books as the personal
 measure (ruling 12). Treeline is won on the books themselves and has no broods; that was this game's brief
-(2026-12-01, before Garrett's sitting). Whether Treeline moves to the brood rule is Garrett's and Yash's call. It
+(2026-12-01, before the kit direction in Yash's account of that day). Whether Treeline moves to the brood rule is Garrett's and Yash's call. It
 would be a change to the win rule and the end screen, with the field and the AI kept.
 
-**Omni crystals.** The mode lays none. If level 5 were earned by collecting omni crystals (Garrett's open idea), I2's
+**Omni crystals.** The mode lays none. If level 5 were earned by collecting omni crystals (an idea in Yash's account of 2026-12-01, not a ruling), I2's
 "start at Mass 5 and Space 5" row would go and the field would need omni crystals to collect: see the plan note in
 `SKIMRACE.md`.
