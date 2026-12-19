@@ -224,13 +224,15 @@
   - 'on': n
     q: Whether 'take the cell, the Ark regrows, move on' is the built loop or the intended one needs one editor run to confirm.
   - 'on': nx
-    q: Since 2026-12-01 a Frenzy in a voyage cell starts when any one domain reaches the cell's Frenzy volume, the squad's
-      own included, and no Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy
-      and fauna rules', PR 2489). So cultivators who grow their own volume too far stop their own Ark regrowing. Is that
-      tension meant to be part of 'the Ark regrows', and how does a player learn it?
-    fill: It is meant. The cultivator's job in a voyage becomes holding the domain's wedge just short of the centre of the
-      volume indicator; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens
-      names the cause.
+    q: No Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy and fauna rules',
+      PR 2489). Since 2026-12-18 one Frenzy rule serves every cell (d7a648aac, Garrett's design yes) - the voyage's Frenzy
+      reads the whole cell instead of the largest domain, the Ark's own hull no longer counts, and it ends at 85% of the
+      entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator
+      who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant
+      to be part of 'the Ark regrows', and how does a player learn it?
+    fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the
+      volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the
+      nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause.
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md

@@ -156,6 +156,20 @@
     fill: Treat the board's role as the design intent and the volume judge (standing volume by trail type, e90ea20a9) as
       the measure. A hull whose measured place contradicts its role goes back to its redesign, and 'Guard your claim'
       joins the phases once a Guardian is seated.
+  - 'on': p
+    q: 'The brood judge that measures a hull''s place is not repeatable run to run: on the same seeds and the same numbers
+      the Stoat read index 0.28, 0.29 and 0.24 at the card start and 1.11, 1.22 and 1.37 from Mass 10 (12 matches a set,
+      Tools/Compute/evaluators/brood_judge.py, PR #2966 and Docs/Stoat/MASS_PLAN.md, 2026-12-19). Step 5 tunes a hull
+      until its place is in range, so a change smaller than that spread cannot be told from noise.'
+    fill: The judge reports each index with its spread over at least three sets (or finds and seeds what is not
+      deterministic), and a hull counts as in range, or a tuning as a win, only when the move is larger than the spread.
+  - 'on': np
+    q: 'The roster proposal below seats the Stoat as balanced (within 10% of the mean on net control of space), measured
+      when its stones were their old size and swallowed prisms fed Mass. The Mass rebalance of 2026-12-19 (PR #2966)
+      turned the feed off and shrank the largest stone to about 1/11 of its volume; the brood judge now ranks the Stoat
+      6 of 8 at the card start (index 0.29) and 3 of 8 from Mass 10 (1.37, rank 1 at 3.88 before).'
+    fill: Re-run the trail-volume lever's 124-match measure for the Stoat on bleeding-edge before it is seated, and hold it
+      with the flagged hulls if it now falls outside 10%.
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 10 to 12
   - Docs/ElementalLoop/PLAYBOOK.md section 1

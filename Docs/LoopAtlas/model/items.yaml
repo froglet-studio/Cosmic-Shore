@@ -344,3 +344,18 @@ items:
       check, and draw the link both ways, so the Economy map becomes part of the canon instead of a picture beside it.'
   src:
   - 'Docs/ECONOMY_MAP.yaml (PR #2950, 2026-12-16)'
+- id: stoat-disk-stone-cue
+  name: The disk shows when a stone is earned
+  area: art
+  is: The Stoat's accretion disk tells the pilot when the hole has swallowed enough to leave a stone.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-19 the prisms a hole swallows wind round it as its accretion disk before they drain at the shadow
+      (the soliton disk, Docs/BLACK_HOLE.md 5.5.2, PR #2972), so a pilot can see that the hole is eating. The Stoat''s Heavy
+      Hole leaves a stone only when the hole swallowed 3 or more (Docs/Stoat/MASS_PLAN.md), and nothing shows that count:
+      a pilot cannot tell a hole that will leave a stone from one that will not. Let the disk carry it: from the third swallowed
+      prism the disk''s fragments take the Stoat''s rim colour (or the rim brightens once), so the stone is promised where
+      the hole is, from the same drawn fragments and at no new cost. The look is Yash''s call (the disk''s owner).'
+  src:
+  - 'Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19'
