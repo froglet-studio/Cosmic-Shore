@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Black hole look lab</title>
-<meta name="claude:search" content="An interactive 3D preview of three black hole looks for a space game: a gas accretion disk traced with bent light rays, a disk built from the glowing prisms the hole swallows, and both together. Drag to orbit, fly the camera straight through the hole or graze past it, and feed it prisms that stretch and spiral in. A dark starfield scene with lensed stars, like the Interstellar black hole.">
+<meta name="claude:search" content="An interactive 3D preview of a black hole for a space game: a pure black hole with no painted disk, which bends the galaxy and the prisms behind it into arcs and a ring. Captured prisms orbit wide, stretch slowly into a rainbow ring and vanish before they reach the shadow. Drag to orbit, put the galaxy behind the hole, fly through it or graze past it.">
 <style>
 :root{color-scheme:dark;--bg:#04060d;--panel:#0b1120;--ink:#e8ecf5;--dim:#9aa6bd;--acc:#ffb35c;--line:#1d2740}
 *{box-sizing:border-box;min-width:0}
@@ -35,46 +35,47 @@ ul{padding-left:20px;margin:6px 0}
 </head>
 <body>
 <header>
-<h1>The Stoat's black hole: pick a look</h1>
-<p>Three looks for the swing hole, flown here before anything goes into Unity. Space bends only near the hole, and bends the most as the camera goes past or through it. Drag to orbit and scroll or pinch to zoom.</p>
+<h1>The Stoat's black hole: black, and it bends what is behind it</h1>
+<p>No painted disk and no glow: the hole is black. You see it by what it does to the galaxy and the prisms behind it, and by the prisms it catches. Drag to orbit, scroll or pinch to zoom.</p>
 </header>
 <div id="stage"><canvas id="c"></canvas><div id="hud"></div></div>
-<div class="bar" id="looks">
-<button data-look="0">A · Gas disk</button>
-<button data-look="1">B · Prism disk</button>
-<button data-look="2">C · Both</button>
+<div class="bar">
+<button id="gal">Galaxy behind the hole</button>
+<button id="lens" class="on">Bending on</button>
 <span class="sep"></span>
 <button id="fly">Fly through</button>
 <button id="graze">Graze past</button>
 <button id="feed">Feed a cluster</button>
 <span class="sep"></span>
-<label>Disk tilt <input id="tilt" type="range" min="0" max="80" value="14"></label>
-<label>Warp <input id="warp" type="range" min="0" max="150" value="100"></label>
+<label>Ring tilt <input id="tilt" type="range" min="0" max="80" value="14"></label>
+<label>Bend <input id="warp" type="range" min="0" max="150" value="100"></label>
 </div>
 <main>
-<section><h2>A · Gas disk</h2><p>A hot, thin disk traced with bent light. The far side shows as an arc over the top and under the shadow, so seen edge-on it is never the flat line through the hole that was removed in October. The side coming toward you is brighter, and the colour runs from deep red at the rim to white-hot at the inner edge.</p></section>
-<section><h2>B · Prism disk</h2><p>No painted gas. The disk is the prisms the hole catches: they fall into its plane, orbit faster as they sink, stretch into streaks along the spiral and heat to white before the shadow takes them. The swallow count is the feed the Stoat already scores.</p></section>
-<section><h2>C · Both</h2><p>A faint gas disk under the prism disk. The prisms are the story and the gas makes the plane legible from any angle.</p></section>
+<section><h2>The hole</h2><p>A black shadow and nothing else. There is no light source near it, so there is no gas disk, no halo and no painted ring.</p></section>
+<section><h2>The background bends</h2><p>Everything behind the hole is bent toward it: the distant galaxy, the stars and the prisms. Press <span class="k">Galaxy behind the hole</span> and the galaxy smears into a ring round the shadow. Turn <span class="k">Bending</span> off and on to compare.</p></section>
+<section><h2>The prisms make the ring</h2><p>A caught prism starts on a wide, slow orbit. As it sinks it speeds up and stretches, a little at first and more near the hole, and it thins away to nothing before it reaches the shadow. No spikes sit on the hole. The colours are the prisms' own, shifted bluer on the side coming toward you and redder on the side going away.</p></section>
 <section><h2>What it costs on a phone</h2><ul>
-<li>The lens runs only inside the hole's reach: one screen-space quad over it. The HUD shows its share of the screen, usually a few percent.</li>
-<li>No copy of the screen and no depth texture. Bent rays sample the skybox by direction, and the disk is shaded in the same pass.</li>
-<li>Prisms are real geometry, stretched in the vertex stage (the existing <span class="k">PrismGravityWarp</span>), with nothing extra per frame.</li>
-<li>Near the camera the bend eases off, so flying through the hole swirls the sky instead of blacking out the screen.</li></ul></section>
+<li>One half-size copy of the screen, read once per lensed pixel. That is how prisms behind the hole bend too.</li>
+<li>The lens draws only inside the hole's reach.</li>
+<li>Prisms are stretched in the vertex stage (the existing <span class="k">PrismGravityWarp</span>). The thinning-away is one more multiply there.</li>
+<li>Near the camera the shadow fades, so flying through the hole swirls the view and never blacks it out.</li></ul></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const cv=document.getElementById('c'),stage=document.getElementById('stage'),hud=document.getElementById('hud');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.autoClear=false;
-const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(60,1,0.3,4000);
-const RS=6, REACH=13; // horizon radius (world units) and lens reach in horizons
+const PR=Math.min(devicePixelRatio,2);R.setPixelRatio(PR);
+const scene=new THREE.Scene(),post=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(60,1,0.5,4000);
+const RS=6, REACH=30, KSH=2.6; // horizon radius, lens reach in horizons, shadow size in horizons (the Unity config's numbers)
 const hole=new THREE.Vector3(0,0,0);
-const st={look:1,tilt:14,warp:1,swallowed:0,fly:null};
+const GAZ=.6,GEL=.2; // the orbit angles that put the galaxy straight behind the hole
+const GDIR=new THREE.Vector3(Math.cos(GAZ)*Math.cos(GEL),Math.sin(GEL),Math.sin(GAZ)*Math.cos(GEL)).negate();
+const st={tilt:14,warp:1,lens:true,swallowed:0,fly:null};
 
-// ---------- shared GLSL: sky, noise ----------
 const NOISE=`
+uniform vec3 uGal;
 float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),
@@ -82,153 +83,144 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n3(p);p*=2.03;a*=.5;}return s;}
 vec3 sky(vec3 d){
  float n=fbm(d*2.2+vec3(3.1,0.,1.7)), m=fbm(d*5.+vec3(9.));
- vec3 c=mix(vec3(.004,.008,.02),vec3(.02,.09,.12),smoothstep(.35,.85,n));
- c+=vec3(.07,.03,.10)*smoothstep(.55,.9,m)*n;
+ vec3 c=mix(vec3(.006,.012,.03),vec3(.03,.12,.16),smoothstep(.35,.85,n));
+ c+=vec3(.09,.04,.13)*smoothstep(.55,.9,m)*n;
  vec3 p=d*260.;vec3 ci=floor(p);float h=h13(ci);
  vec3 f=fract(p)-.5-(vec3(h13(ci+7.),h13(ci+13.),h13(ci+19.))-.5)*.5;
- float s=step(.982,h)*smoothstep(.16,0.,length(f))*(.4+30.*(h-.982));
- vec3 sc=mix(vec3(1.,.85,.7),vec3(.75,.85,1.),h13(ci+3.));
- return c+sc*s;
+ float s=step(.975,h)*smoothstep(.17,0.,length(f))*(.5+34.*(h-.975));
+ c+=mix(vec3(1.,.85,.7),vec3(.75,.85,1.),h13(ci+3.))*s;
+ // the distant galaxy: a tilted spiral at a fixed place in the sky
+ float cg=dot(d,uGal);
+ if(cg>.6){
+  vec3 e1=normalize(cross(uGal,vec3(0.,1.,0.))),e2=cross(uGal,e1);
+  vec2 g=vec2(dot(d,e1),dot(d,e2))/.26;
+  g=mat2(.82,.57,-.57,.82)*g;g.y*=2.1;
+  float r=length(g),a=atan(g.y,g.x);
+  float arms=.5+.5*cos(2.*a-5.5*log(r+.06));
+  float dust=fbm(vec3(g*7.,1.));
+  float disc=exp(-r*2.6)*(.25+.95*arms*arms)*(.55+.9*dust);
+  vec3 gc=mix(vec3(.5,.68,1.),vec3(1.,.5,.75),smoothstep(.45,.8,dust)*arms);
+  c+=gc*disc*1.5+vec3(1.,.86,.62)*exp(-r*r*22.)*1.05;
+ }
+ return c;
 }`;
 
-// ---------- full-screen sky ----------
+// ---------- pass 1: the sky and the prisms, into a copy of the screen ----------
+const quadGeo=new THREE.PlaneGeometry(2,2);
 const skyMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
- uniforms:{uInv:{value:new THREE.Matrix4()},uCam:{value:new THREE.Vector3()}},
+ uniforms:{uInv:{value:new THREE.Matrix4()},uCam:{value:new THREE.Vector3()},uGal:{value:GDIR}},
  vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}`,
  fragmentShader:`varying vec2 v;uniform mat4 uInv;uniform vec3 uCam;${NOISE}
  void main(){vec4 p=uInv*vec4(v,1.,1.);vec3 d=normalize(p.xyz/p.w-uCam);gl_FragColor=vec4(sky(d),1.);}`});
-const quadGeo=new THREE.PlaneGeometry(2,2);
 const skyMesh=new THREE.Mesh(quadGeo,skyMat);skyMesh.frustumCulled=false;skyMesh.renderOrder=-2;scene.add(skyMesh);
+const rt=new THREE.WebGLRenderTarget(4,4,{depthTexture:new THREE.DepthTexture(4,4)});
 
-// ---------- the lens: one quad over the hole's reach ----------
+// ---------- pass 2: the lens. It bends the copy; it paints nothing of its own but the black shadow ----------
 const lensMat=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
- uniforms:{uInv:{value:new THREE.Matrix4()},uCam:{value:new THREE.Vector3()},uHole:{value:hole},uRS:{value:RS},
-  uRect:{value:new THREE.Vector4(-1,-1,1,1)},uMass:{value:1},uN:{value:new THREE.Vector3(0,1,0)},uGas:{value:0},uT:{value:0},uRing:{value:.35}},
- vertexShader:`varying vec2 v;uniform vec4 uRect;void main(){v=mix(uRect.xy,uRect.zw,position.xy*.5+.5);gl_Position=vec4(v,0.,1.);}`,
- fragmentShader:`varying vec2 v;uniform mat4 uInv;uniform vec3 uCam,uHole,uN;uniform float uRS,uMass,uGas,uT,uRing;${NOISE}
- const float R0=${REACH.toFixed(1)};
- vec3 bb(float k){ // temperature ramp: ember -> orange -> warm white -> blue white
-  k=clamp(k,0.,2.);
-  vec3 c=mix(vec3(.5,.06,.01),vec3(1.,.42,.08),smoothstep(0.,.45,k));
-  c=mix(c,vec3(1.,.86,.62),smoothstep(.45,1.,k));
-  return mix(c,vec3(.8,.88,1.),smoothstep(1.,1.8,k));}
+ uniforms:{tCol:{value:rt.texture},tDepth:{value:rt.depthTexture},uInv:{value:new THREE.Matrix4()},uVP:{value:new THREE.Matrix4()},
+  uCam:{value:new THREE.Vector3()},uFwd:{value:new THREE.Vector3()},uHole:{value:hole},uGal:{value:GDIR},
+  uRS:{value:RS},uWarp:{value:1},uVis:{value:1},uNear:{value:cam.near},uFar:{value:cam.far}},
+ vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`varying vec2 v;uniform sampler2D tCol,tDepth;uniform mat4 uInv,uVP;uniform vec3 uCam,uFwd,uHole;
+ uniform float uRS,uWarp,uVis,uNear,uFar;${NOISE}
  void main(){
-  vec4 q=uInv*vec4(v,1.,1.);vec3 dir=normalize(q.xyz/q.w-uCam);
-  vec3 pos=(uCam-uHole)/uRS;
-  float b=length(cross(pos,dir));
-  float c0=dot(pos,pos)-R0*R0, bq=dot(pos,dir), disc=bq*bq-c0;
-  if(c0>0.&&(disc<0.||bq>0.)){gl_FragColor=vec4(sky(dir),1.);return;}
-  if(c0>0.) pos+=dir*(-bq-sqrt(disc));
-  float taper=smoothstep(R0,R0*.55,b)*uMass;
-  float h2=b*b;
-  vec3 n=normalize(uN);vec3 u=normalize(cross(n,abs(n.y)<.9?vec3(0,1,0):vec3(1,0,0)));vec3 w=cross(n,u);
-  vec3 col=vec3(0.);float al=0.,glow=0.;bool fell=false;
-  for(int i=0;i<110;i++){
-   float r=length(pos);
-   if(r<1.&&uMass>.5){fell=true;break;}
-   if(r>R0+.02&&dot(pos,dir)>0.)break;
-   float dt=clamp(.09*r,.03,1.2);
-   vec3 acc=-1.5*h2*pos/pow(max(r,.6),5.)*taper;
-   vec3 prev=pos;dir=normalize(dir+acc*dt);pos+=dir*dt;
-   glow+=exp(-pow((r-1.5)*7.,2.))*dt*taper;
-   float s0=dot(prev,n),s1=dot(pos,n);
-   if(uGas>0.&&s0*s1<0.&&al<.99){
-    vec3 hp=mix(prev,pos,s0/(s0-s1));float x=length(hp);
-    if(x>2.6&&x<12.){
-     float t=pow(max(1.-sqrt(3./max(x,3.)),0.)/(x*x*x),.25)/.2142;
-     float ph=atan(dot(hp,w),dot(hp,u));
-     float om=2.2/pow(x,1.5);
-     float sw=fbm(vec3(x*2.4,ph*3.-uT*om*3.,x*.5));
-     float beta=.75*sqrt(.5/max(x-1.,.6));
-     vec3 vel=normalize(cross(n,hp));
-     float dop=1./(inversesqrt(1.-beta*beta)*(1.-beta*dot(vel,-dir)));
-     dop=clamp(dop,.25,3.);
-     float red=sqrt(max(1.-1./x,0.));
-     float k=t*dop*red;
-     float a=clamp((.25+.9*t)*(.55+.6*sw),0.,1.)*smoothstep(2.6,3.4,x)*smoothstep(12.,7.5,x)*uGas;
-     vec3 cc=bb(k*1.05)*pow(dop,2.2)*(.6+.8*sw)*1.25;
-     col+=(1.-al)*cc*a;al+=(1.-al)*a;
-    }
-   }
-  }
-  vec3 bg=fell?vec3(0.):sky(dir);
-  col+=(1.-al)*bg+(fell?0.:1.)*vec3(1.,.8,.55)*glow*uRing*(1.-al);
+  vec2 uv=v*.5+.5;vec3 base=texture2D(tCol,uv).rgb;
+  vec4 q=uInv*vec4(v,1.,1.);vec3 d=normalize(q.xyz/q.w-uCam);
+  vec3 toH=uHole-uCam;float D=length(toH);vec3 h=toH/D;
+  float Rang=2.*atan(.5*${REACH.toFixed(1)}*uRS/D);
+  float th=acos(clamp(dot(d,h),-1.,1.));
+  if(uWarp<=0.||th>=Rang){gl_FragColor=vec4(base,1.);return;}
+  // what stands in front of the hole is drawn over the lens, unbent
+  float z=texture2D(tDepth,uv).x,zn=z*2.-1.;
+  float viewZ=2.*uNear*uFar/((uFar+uNear)-zn*(uFar-uNear)),holeZ=dot(toH,uFwd);
+  if(z<1.&&holeZ>0.&&viewZ<holeZ-uRS*${KSH.toFixed(1)}){gl_FragColor=vec4(base,1.);return;}
+  float sh=atan(${KSH.toFixed(1)}*uRS/D);
+  float tE=min(1.2,sqrt(2.*uRS/D));
+  float a=tE*tE*uWarp/max(th,sh)*(1.-smoothstep(.55*Rang,Rang,th));
+  vec3 ax=cross(d,h);float al=length(ax);
+  vec3 bent=al<1e-5?d:normalize(d*cos(a)+cross(ax/al,d)*sin(a));
+  vec4 c=uVP*vec4(uCam+bent,1.);vec3 col;
+  vec2 u2=c.xy/max(c.w,1e-4)*.5+.5;
+  if(c.w>0.&&u2.x>0.&&u2.x<1.&&u2.y>0.&&u2.y<1.)col=texture2D(tCol,u2).rgb;else col=sky(bent);
+  col*=1.-uVis*min(uWarp,1.)*(1.-smoothstep(sh*.96,sh*1.03,th));
   gl_FragColor=vec4(col,1.);
  }`});
-const lensMesh=new THREE.Mesh(quadGeo,lensMat);lensMesh.frustumCulled=false;lensMesh.renderOrder=-1;scene.add(lensMesh);
-
-// shadow occluder: writes depth only, so prisms behind the hole are hidden by its shadow
-const occ=new THREE.Mesh(new THREE.SphereGeometry(RS*2.55,32,16),new THREE.MeshBasicMaterial({colorWrite:false}));
-occ.renderOrder=0;scene.add(occ);
+const lensMesh=new THREE.Mesh(quadGeo,lensMat);lensMesh.frustumCulled=false;post.add(lensMesh);
 
 // ---------- prisms ----------
 let pg=new THREE.CylinderGeometry(.55,.55,1.6,3,1).toNonIndexed();pg.computeVertexNormals();
-const pmat=new THREE.MeshStandardMaterial({flatShading:true,roughness:.45,metalness:.15});
+const pmat=new THREE.MeshStandardMaterial({flatShading:true,roughness:.5,metalness:.1});
 const DOM=[[.18,.83,.63],[.88,.2,.35],[.95,.7,.19],[.25,.55,1.]].map(a=>new THREE.Color(...a));
-const NF=320,ND=300;
+const NF=440,ND=340;
 const field=new THREE.InstancedMesh(pg,pmat,NF),disk=new THREE.InstancedMesh(pg,pmat,ND);
 field.instanceMatrix.setUsage(THREE.DynamicDrawUsage);disk.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+field.frustumCulled=false;disk.frustumCulled=false;
 scene.add(field,disk);
-scene.add(new THREE.HemisphereLight(0x9ab8ff,0x120a1a,.55));
-const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(80,120,60);scene.add(key);
-const holeLight=new THREE.PointLight(0xffb070,2.2,260,1.6);scene.add(holeLight);
+// no light at the hole: the prisms are lit by the sky only
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x2a2038,1.05));
+const key=new THREE.DirectionalLight(0xffffff,.75);key.position.set(80,120,60);scene.add(key);
 
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function farPoint(){const d=new THREE.Vector3(rnd(-1,1),rnd(-.6,.6),rnd(-1,1)).normalize();return d.multiplyScalar(rnd(70,260));}
+function farPoint(){const d=new THREE.Vector3(rnd(-1,1),rnd(-.6,.6),rnd(-1,1)).normalize();return d.multiplyScalar(rnd(150,330));}
 const F=[...Array(NF)].map((_,i)=>({p:farPoint(),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(0,6),rnd(0,6),rnd(0,6))),
  spin:new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).normalize(),w:rnd(.2,.8),dom:i%4,grow:1}));
 F.forEach((f,i)=>field.setColorAt(i,DOM[f.dom]));
 for(let i=0;i<ND;i++)disk.setColorAt(i,DOM[i%4]);
 const D=[...Array(ND)].map(()=>({live:false}));
-const m4=new THREE.Matrix4(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),qq=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),tc=new THREE.Color();
+const m4=new THREE.Matrix4(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),qq=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),tc=new THREE.Color(),hsl={};
+const radial=new THREE.Vector3(),tang=new THREE.Vector3(),pp=new THREE.Vector3(),axis=new THREE.Vector3(),view=new THREE.Vector3();
 const N=new THREE.Vector3(0,1,0),U=new THREE.Vector3(),W=new THREE.Vector3();
 function basis(){N.set(0,Math.cos(st.tilt*Math.PI/180),Math.sin(st.tilt*Math.PI/180)).normalize();U.set(1,0,0);W.crossVectors(N,U).normalize();U.crossVectors(W,N).normalize();}
 basis();
+// Orbit numbers, in horizons. OUTER: where a caught prism starts its wide orbit. ISCO: the last stable orbit (3 r_s).
+// GONE: where a prism has thinned to nothing, just outside the shadow (2.6 r_s), so nothing reaches it as a spike.
+const OUTER=26, ISCO=3, GONE=2.75, TIDE=42, MAXSTRETCH=4.5;
 function capture(p,dom){
  const k=D.findIndex(d=>!d.live);if(k<0)return;
  const rel=p.clone().sub(hole);const y=rel.dot(N);
  const r=Math.hypot(rel.dot(U),rel.dot(W))/RS, th=Math.atan2(rel.dot(W),rel.dot(U));
- Object.assign(D[k],{live:true,r:Math.max(r,4),th,z:y/RS,dom,ph:rnd(0,6)});
+ Object.assign(D[k],{live:true,r:Math.min(Math.max(r,OUTER*.75),OUTER*1.3),th,z:y/RS,dom,age:0});
 }
-function feed(){const a=rnd(0,6.28),c=new THREE.Vector3().addScaledVector(U,Math.cos(a)*22*RS).addScaledVector(W,Math.sin(a)*22*RS).addScaledVector(N,rnd(-30,30));
- const dom=Math.floor(rnd(0,4));for(let i=0;i<22;i++)capture(c.clone().add(new THREE.Vector3(rnd(-12,12),rnd(-12,12),rnd(-12,12))),dom);}
-
-// tidal stretch: along the axis, squeezed across (the PrismGravityWarp idea)
-function placeStretched(mesh,i,p,axis,s,base){
- qq.setFromUnitVectors(up,axis);s3.set(base/Math.sqrt(s),base*s,base/Math.sqrt(s));m4.compose(p,qq,s3);mesh.setMatrixAt(i,m4);}
+function feed(){const a=rnd(0,6.28),c=new THREE.Vector3().addScaledVector(U,Math.cos(a)*OUTER*RS).addScaledVector(W,Math.sin(a)*OUTER*RS).addScaledVector(N,rnd(-30,30));
+ const dom=Math.floor(rnd(0,4));for(let i=0;i<24;i++)capture(c.clone().add(new THREE.Vector3(rnd(-14,14),rnd(-14,14),rnd(-14,14))),dom);}
+// start with a ring already in orbit, spread from the wide orbit down to the last stable one
+for(let i=0;i<220;i++){const r=ISCO+1+Math.pow(Math.random(),.7)*(OUTER-ISCO-1);Object.assign(D[i],{live:true,r,th:rnd(0,6.283),z:rnd(-1,1)*r*.06,dom:i%4,age:1});}
+const stretchAt=r=>Math.exp(Math.min(TIDE/(r*r*r),Math.log(MAXSTRETCH)));
 
 let capAcc=0;
-function step(dt,t){
- const feedOn=st.look!==0;
- // field: drift and tumble, a little stretched near the hole
+function step(dt){
  F.forEach((f,i)=>{
   qq.setFromAxisAngle(f.spin,f.w*dt);f.q.premultiply(qq);
   f.grow=Math.min(1,f.grow+dt*.8);
-  const d=f.p.distanceTo(hole)/RS;
-  const s=1+Math.min(30/(d*d*d),6);
-  if(s>1.05){v3.copy(hole).sub(f.p).normalize();placeStretched(field,i,f.p,v3,s,2.2*f.grow);}
-  else{s3.setScalar(2.2*f.grow);m4.compose(f.p,f.q,s3);field.setMatrixAt(i,m4);}
+  s3.setScalar(2.4*f.grow);m4.compose(f.p,f.q,s3);field.setMatrixAt(i,m4);
  });
- if(feedOn){capAcc+=dt*16;while(capAcc>1){capAcc--;
-  let best=-1,bd=1e9;for(let i=0;i<NF;i++){const d=F[i].p.distanceTo(hole);if(F[i].grow>=1&&d<bd&&d<200){bd=d;best=i;}}
-  if(best<0){best=Math.floor(rnd(0,NF));}
-  capture(F[best].p,F[best].dom);F[best].p=farPoint();F[best].grow=0;}}
- // disk: fall into the plane, orbit faster as they sink, stretch and heat, then the shadow takes them
+ capAcc+=dt*6;while(capAcc>1){capAcc--;
+  let best=-1,bd=1e9;for(let i=0;i<NF;i++){const d=F[i].p.distanceTo(hole);if(F[i].grow>=1&&d<bd&&d<OUTER*RS*1.35){bd=d;best=i;}}
+  if(best<0)best=Math.floor(rnd(0,NF));
+  capture(F[best].p,F[best].dom);F[best].p=farPoint();F[best].grow=0;}
+ view.copy(cam.position).sub(hole).normalize();
  D.forEach((d,i)=>{
   if(!d.live){s3.setScalar(0);m4.compose(hole,qq.identity(),s3);disk.setMatrixAt(i,m4);return;}
-  const r=d.r;
-  let dr=-(.07*r+.25)*(r>13?4:1);if(r<3)dr-=4;
-  d.r+=dr*dt; d.th+=dt*5.2/Math.pow(Math.max(r,1),1.5); d.z*=Math.exp(-1.8*dt);
-  if(d.r<1.05){d.live=false;st.swallowed++;return;}
+  const r=d.r;d.age+=dt;
+  // a slow sink on the wide orbits, a plunge inside the last stable orbit
+  let dr=-(.03*r+.08);if(r<ISCO+.3)dr-=(ISCO+.3-r)*5+.3;
+  d.r+=dr*dt; d.th+=dt*7/(Math.sqrt(r)*Math.max(r-1,.5)); d.z*=Math.exp(-.45*dt);
+  if(d.r<GONE){d.live=false;st.swallowed++;return;}
   const cr=Math.cos(d.th),sr=Math.sin(d.th);
-  const radial=v3.copy(U).multiplyScalar(cr).addScaledVector(W,sr);
-  const tang=new THREE.Vector3().copy(W).multiplyScalar(cr).addScaledVector(U,-sr);
-  const p=hole.clone().addScaledVector(radial,d.r*RS).addScaledVector(N,d.z*RS);
-  const s=1+Math.min(28/(d.r*d.r*d.r),7);
-  const axis=radial.clone().multiplyScalar(-.55).addScaledVector(tang,1).normalize();
-  placeStretched(disk,i,p,axis,s*1.6,3.2);
-  const heat=Math.min(1,Math.max(0,(9-d.r)/6));
-  tc.copy(DOM[d.dom]).lerp(new THREE.Color(1,.78,.5),heat).multiplyScalar(1+.7*heat*heat);
+  radial.copy(U).multiplyScalar(cr).addScaledVector(W,sr);
+  tang.copy(W).multiplyScalar(cr).addScaledVector(U,-sr);
+  pp.copy(hole).addScaledVector(radial,d.r*RS).addScaledVector(N,d.z*RS);
+  const s=stretchAt(d.r);
+  // thin away to nothing between the last stable orbit and the shadow: gone before it is a spike
+  const k=THREE.MathUtils.smoothstep(d.r,GONE,ISCO+.9)*Math.min(1,d.age*1.5);
+  axis.copy(tang).addScaledVector(radial,-.3).normalize();
+  qq.setFromUnitVectors(up,axis);
+  if(s<1.04)s3.setScalar(3*k);else s3.set(3*k/Math.sqrt(s),3*k*s,3*k/Math.sqrt(s));
+  m4.compose(pp,qq,s3);disk.setMatrixAt(i,m4);
+  // the prism's own colour, bluer coming toward the camera and redder going away
+  const beta=Math.min(.55,1.1/Math.sqrt(Math.max(d.r,1.5)))*tang.dot(view);
+  tc.copy(DOM[d.dom]).getHSL(hsl);
+  tc.setHSL((hsl.h+.22*beta+1)%1,Math.min(1,hsl.s+.15),Math.min(.72,hsl.l*(1+.5*beta)+.06*s));
   disk.setColorAt(i,tc);
  });
  field.instanceMatrix.needsUpdate=true;disk.instanceMatrix.needsUpdate=true;
@@ -236,65 +228,57 @@ function step(dt,t){
 }
 
 // ---------- camera: orbit, fly through, graze ----------
-const orb={az:.6,el:.2,dist:150};
+const orb={az:.95,el:.3,dist:190};
 function orbitCam(){cam.position.set(Math.cos(orb.az)*Math.cos(orb.el),Math.sin(orb.el),Math.sin(orb.az)*Math.cos(orb.el)).multiplyScalar(orb.dist).add(hole);cam.up.set(0,1,0);cam.lookAt(hole);}
-let drag=null;
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);});
+let drag=null,glide=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};glide=null;stage.setPointerCapture(e.pointerId);});
 stage.addEventListener('pointermove',e=>{if(!drag||st.fly)return;orb.az+=(e.clientX-drag.x)*.006;orb.el=Math.max(-1.4,Math.min(1.4,orb.el+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY};});
 stage.addEventListener('pointerup',()=>drag=null);
-stage.addEventListener('wheel',e=>{e.preventDefault();orb.dist=Math.max(25,Math.min(400,orb.dist*Math.exp(e.deltaY*.001)));},{passive:false});
-let pinch=0;stage.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)orb.dist=Math.max(25,Math.min(400,orb.dist*pinch/d));pinch=d;}},{passive:true});
+stage.addEventListener('wheel',e=>{e.preventDefault();orb.dist=Math.max(25,Math.min(420,orb.dist*Math.exp(e.deltaY*.001)));},{passive:false});
+let pinch=0;stage.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)orb.dist=Math.max(25,Math.min(420,orb.dist*pinch/d));pinch=d;}},{passive:true});
 stage.addEventListener('touchend',()=>pinch=0);
 function startFly(offset){
  const dirn=new THREE.Vector3(Math.cos(orb.az+Math.PI),-.08,Math.sin(orb.az+Math.PI)).normalize();
  const side=new THREE.Vector3().crossVectors(dirn,up).normalize().multiplyScalar(offset*RS);
- st.fly={t:0,dur:6,a:hole.clone().addScaledVector(dirn,-230).add(side),b:hole.clone().addScaledVector(dirn,230).add(side),dir:dirn};
+ st.fly={t:0,dur:7,a:hole.clone().addScaledVector(dirn,-230).add(side),b:hole.clone().addScaledVector(dirn,230).add(side),dir:dirn};
 }
 document.getElementById('fly').onclick=()=>startFly(0);
-document.getElementById('graze').onclick=()=>startFly(4.2);
+document.getElementById('graze').onclick=()=>startFly(5);
 document.getElementById('feed').onclick=feed;
+document.getElementById('gal').onclick=()=>{st.fly=null;glide={az:GAZ,el:GEL,dist:170};};
+const lensBtn=document.getElementById('lens');
+lensBtn.onclick=()=>{st.lens=!st.lens;lensBtn.classList.toggle('on',st.lens);lensBtn.textContent=st.lens?'Bending on':'Bending off';};
 document.getElementById('tilt').oninput=e=>{st.tilt=+e.target.value;basis();};
 document.getElementById('warp').oninput=e=>{st.warp=e.target.value/100;};
-const lookBtns=[...document.querySelectorAll('[data-look]')];
-function setLook(k){st.look=k;lookBtns.forEach(b=>b.classList.toggle('on',+b.dataset.look===k));try{localStorage.setItem('bhLook',k)}catch(e){}}
-lookBtns.forEach(b=>b.onclick=()=>setLook(+b.dataset.look));
-let saved=1;try{saved=+(localStorage.getItem('bhLook')??1)}catch(e){}setLook([0,1,2].includes(saved)?saved:1);
 
 // ---------- frame ----------
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);rt.setSize(Math.max(2,Math.round(w*PR)),Math.max(2,Math.round(h*PR)));cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stage);resize();
-const inv=new THREE.Matrix4(),pv=new THREE.Vector3();
+const inv=new THREE.Matrix4(),fwd=new THREE.Vector3();
 let last=performance.now(),fpsS=60;
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;fpsS=fpsS*.95+.05/Math.max(dt,1e-3);const t=now/1000;
+ const dt=Math.min(.05,(now-last)/1000);last=now;fpsS=fpsS*.95+.05/Math.max(dt,1e-3);
  if(st.fly){const f=st.fly;f.t+=dt/f.dur;const e=f.t<.5?2*f.t*f.t:1-2*(1-f.t)**2;
   cam.position.lerpVectors(f.a,f.b,Math.min(e,1));cam.up.set(0,1,0);cam.lookAt(cam.position.clone().add(f.dir));if(f.t>=1)st.fly=null;}
- else orbitCam();
- cam.updateMatrixWorld();
- step(dt,t);
+ else{
+  if(glide){const k=1-Math.exp(-4*dt);orb.az+=(glide.az-orb.az)*k;orb.el+=(glide.el-orb.el)*k;orb.dist+=(glide.dist-orb.dist)*k;
+   if(Math.abs(glide.az-orb.az)<.002&&Math.abs(glide.el-orb.el)<.002)glide=null;}
+  orbitCam();}
+ cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+ step(dt);
  inv.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  skyMat.uniforms.uInv.value.copy(inv);skyMat.uniforms.uCam.value.copy(cam.position);
- const L=lensMat.uniforms;L.uInv.value.copy(inv);L.uCam.value.copy(cam.position);L.uT.value=t;
- L.uN.value.copy(N);L.uGas.value=st.look===0?1:st.look===2?.38:0;L.uRing.value=st.look===1?1.1:.35;
+ const L=lensMat.uniforms;L.uInv.value.copy(inv);L.uCam.value.copy(cam.position);
+ L.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+ L.uFwd.value.copy(cam.getWorldDirection(fwd));
  const cd=cam.position.distanceTo(hole);
- const ease=THREE.MathUtils.smoothstep(cd/RS,.8,4.);
- L.uMass.value=ease*st.warp;
- occ.scale.setScalar(Math.max(ease,.001));occ.visible=ease>.5;
- holeLight.intensity=st.look===1?1.2:2.4;
- // the quad covers only the lens reach on screen
- const Rw=REACH*RS;let rect=[-1,-1,1,1],show=true;
- if(cd>Rw*1.04){
-  pv.copy(hole).project(cam);const ahead=hole.clone().sub(cam.position).dot(cam.getWorldDirection(v3))>0;
-  const ang=Math.asin(Math.min(Rw/cd,.999));const ry=Math.tan(ang)/Math.tan(cam.fov*Math.PI/360)*1.06,rx=ry/cam.aspect;
-  if(!ahead&&ang<1.2)show=false;
-  rect=[Math.max(-1,pv.x-rx),Math.max(-1,pv.y-ry),Math.min(1,pv.x+rx),Math.min(1,pv.y+ry)];
-  if(rect[0]>=rect[2]||rect[1]>=rect[3])show=false;
- }
- lensMesh.visible=show;L.uRect.value.set(...rect);
- const cover=show?Math.max(0,(rect[2]-rect[0])*(rect[3]-rect[1])/4):0;
+ // near the camera the shadow fades (never a black frame); the bend stays
+ L.uVis.value=THREE.MathUtils.smoothstep(cd/(KSH*RS),1.2,3);
+ L.uWarp.value=st.lens?st.warp:0;
+ R.setRenderTarget(rt);R.render(scene,cam);
+ R.setRenderTarget(null);R.render(post,cam);
  const live=D.filter(d=>d.live).length;
- hud.innerHTML=`Lens covers <b>${(cover*100).toFixed(0)}%</b> of the screen · disk prisms <b>${live}</b> · swallowed <b>${st.swallowed}</b> · ${fpsS.toFixed(0)} fps`;
- R.clear();R.render(scene,cam);
+ hud.innerHTML=`Orbiting prisms <b>${live}</b> · swallowed <b>${st.swallowed}</b> · camera <b>${(cd/RS).toFixed(0)}</b> horizons away · ${fpsS.toFixed(0)} fps`;
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
