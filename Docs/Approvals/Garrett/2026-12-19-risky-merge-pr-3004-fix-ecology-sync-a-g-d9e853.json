@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-19-risky-merge-pr-3004-fix-ecology-sync-a-g-d9e853",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T21:58:08+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3004 (fix(ecology-sync): a growing colony's circle sized from the same count on host and guest) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "pr": 3004,
+  "commit": "7585b4759",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterColony.cs"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}
