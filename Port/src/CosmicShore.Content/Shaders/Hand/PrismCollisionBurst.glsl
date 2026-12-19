@@ -11,6 +11,8 @@
 
 // The platform clock every prism stamp is written against (PrismClock.cs). NEVER _Time.
 uniform float _PrismClock;
+// The soliton disk's shape (turns, stretch, flatten, band): BlackHoleWarp's per-frame global (Docs/BLACK_HOLE.md 5.6).
+uniform vec4 _PrismAccretionShape;
 // The occlusion corridor's globals (Docs/PRISM_ANIMATION.md section 4.7), obeyed through the DEBRIS entry point.
 uniform vec4 _PrismOcclusionTarget;
 uniform vec4 _PrismOcclusionParams;
@@ -66,6 +68,19 @@ void pcbSuction(PrismBurstFrame f, vec3 uOS, vec3 vOS, float age, vec4 timing, o
   shape.spinCap = _FragmentSize.z;
   shape.levelRef = _FragmentSize.w;
   shape.variety = _FragmentVariety;
+  // A black hole's meal is its accretion disk: the stamp carries the hole's spin axis x the rim radius.
+  vec3 disk = _SlicePlane.yzw;
+  float rim = length(disk);
+  if (rim > 1e-4) {
+    PrismBurstAccretionShape ring;
+    ring.turns = _PrismAccretionShape.x;
+    ring.stretch = _PrismAccretionShape.y;
+    ring.flatten = _PrismAccretionShape.z;
+    ring.band = _PrismAccretionShape.w;
+    PrismBurstAccretionPose(f.rest, f.normal, pcbToWorld(centroidOS), f.centre, f.radius, age, timing.y,
+        _SliceCentre.xyz, _SliceAxis.xyz, disk / rim, rim, _SliceAxis.w, timing.z, ring, posWS, nrmWS);
+    return;
+  }
   PrismBurstSuctionPose(f.rest, f.normal, pcbToWorld(centroidOS), f.centre, f.faceCentre, f.faceU, f.faceV,
       centroidOS, tri.z, f.radius, age, timing.y, _SliceCentre.xyz, _SliceAxis.xyz,
       vec4(_FragmentNoise.x, _FragmentNoise.y, timing.z, _SuctionShape.w), shape, posWS, nrmWS);
