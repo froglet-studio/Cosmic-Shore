@@ -1,19 +1,20 @@
 # The Stoat in Amoebius
 
-Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a`, with `bleeding-edge` merged in. The
-Stoat's four changes are on `bleeding-edge` now (the hole's look #2911, its accretion disk #2972, the neck bite aimed
-along the reticle #2965, the Mass rebalance #2966). What this branch adds is engine work under `Port/`: the lens and
-the reticle drawn in Amoebius, the AI hand-over, and a rebuilt launcher zip. It also carries the engine's injected
-render passes from #2920, which the lens and reticle are built on. Section 9 is the latest check.
+Checked 2026-12-19 on Windows 11, on the test branch `claude/stoat-in-amoebius-56158a`, with `bleeding-edge` merged
+in. The Stoat's four changes are on `bleeding-edge` now (the hole's look #2911, its accretion disk #2972, the neck bite
+aimed along the reticle #2965, the Mass rebalance #2966). **Where the engine side is:** the lens, the reticle, the idle
+autopilot and the fix that lets `bleeding-edge` compile in Amoebius are in #2977 (branch `claude/stoat-amoebius-lens`)
+and in #2981 (this test branch, which adds the idle hand-over's course arming and a rebuilt launcher zip). Both carry
+#2920's injected render passes. Only one of the two is meant to merge. Section 9 is the latest check.
 Amoebius compiles `Assets/_Scripts` as it is, so the Stoat's mechanics are the game's own code. This page says how to
 fly it there, what matches the Unity design, what does not yet, and what the hole's physics cost.
 
 ## 1. Fly it yourself
 
 1. Unzip `Port/dist/Amoebius-Windows.zip` and run `Amoebius.exe`.
-2. On the PLAY page pick the branch `bleeding-edge` once this branch's PR is merged; until then pick
-   `claude/stoat-in-amoebius-56158a`. On `bleeding-edge` without it the Stoat flies with the game's own mechanics, but
-   the hole draws as a small shadow with no bend and the placement reticle does not draw.
+2. On the PLAY page pick the branch. Once the engine PR has merged (#2977 or #2981), that is `bleeding-edge`. Until
+   then pick `claude/stoat-amoebius-lens` or `claude/stoat-in-amoebius-56158a`: a branch only shows a change once that
+   change is on it, and before the engine PR `bleeding-edge` neither draws the lens nor the placement reticle.
 3. Press **START GAME** (the offline start, not START ONLINE). The first start builds the game and takes a few minutes.
 4. A new profile asks for a pilot name once.
 
