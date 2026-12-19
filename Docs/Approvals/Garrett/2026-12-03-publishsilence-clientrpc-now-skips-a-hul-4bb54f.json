@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-03-publishsilence-clientrpc-now-skips-a-hul-4bb54f",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-03T04:02:05+00:00",
+  "area": "silence (VesselSilence / NetworkVesselImpactor)",
+  "summary": "PublishSilence_ClientRpc now skips a hull whose pilot is not paired on this client yet (IsInitializedForImpact), the rule the crystal ClientRpcs keep since fb2466b822; before, a joining client recorded the window under 'No-name' in the Jade fallback (Bug Ledger E-6e925c3b8b).",
+  "branch": "Ys-bleeding-edge",
+  "commit": "61044006c"
+}
