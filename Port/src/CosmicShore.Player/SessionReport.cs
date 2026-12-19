@@ -201,6 +201,7 @@ namespace CosmicShore.Player
             {
                 simP50Ms = Percentile(s_simBuckets, 0.50), simP95Ms = Percentile(s_simBuckets, 0.95),
                 renderP50Ms = Percentile(s_renderBuckets, 0.50), renderP95Ms = Percentile(s_renderBuckets, 0.95),
+                renderSplitAvgMs = CosmicShore.Render.RenderCpuSplit.Snapshot(),
                 phaseAvgMs = loop == null ? new Dictionary<string, double>() : loop.PhaseTotals.ToDictionary(
                     kv => kv.Key, kv => Math.Round(kv.Value * 1000.0 / System.Diagnostics.Stopwatch.Frequency / frames, 3)),
             };

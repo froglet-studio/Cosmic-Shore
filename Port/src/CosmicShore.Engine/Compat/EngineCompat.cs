@@ -304,6 +304,23 @@ namespace CosmicShore.Engine
         /// </summary>
         public static void UnloadAsset(Object assetToUnload) { }
 
+        /// <summary>
+        /// Unity contract: every loaded object of <paramref name="type"/> - assets and scene objects, active or not (the
+        /// editor's <c>MemoryCensus</c> counts them by type). Same set as the generic form.
+        /// </summary>
+        public static Object[] FindObjectsOfTypeAll(Type type)
+        {
+            var results = new List<Object>();
+            foreach (var asset in Registry)
+                if (type.IsInstanceOfType(asset)) results.Add(asset);
+            foreach (var asset in PathRegistry.Values)
+                if (type.IsInstanceOfType(asset) && !results.Contains(asset)) results.Add(asset);
+            if (!typeof(ScriptableObject).IsAssignableFrom(type))
+                foreach (var o in Object.FindObjectsByType(type, FindObjectsInactive.Include, FindObjectsSortMode.None))
+                    if (!results.Contains(o)) results.Add(o);
+            return results.ToArray();
+        }
+
         public static T[] FindObjectsOfTypeAll<T>() where T : Object
         {
             var results = new List<T>();
