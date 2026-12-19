@@ -10,8 +10,9 @@ namespace CosmicShore.Gameplay
         /// <summary>Its size now, as a share of its own: 1 except while a merged colony grows into its size.</summary>
         float Grown => _shown;
 
-        /// <summary>True while a merged colony is not yet its own size.</summary>
-        bool Growing => _shown != 1f || _growTo != 1f;
+        /// <summary>True while a merged colony is not yet its own size, or still owes for it (a swarm whose mimic was
+        /// already its own size is weighed and may still owe).</summary>
+        bool Growing => _shown != 1f || _growTo != 1f || _brought >= 0f;
 
         /// <summary>The share of its own size its mass has paid for (1 once it has).</summary>
         public float PaidShare => ShapeshifterGrowth.PaidShare(_brought, _eaten, _fullVolume);
