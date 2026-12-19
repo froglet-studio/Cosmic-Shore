@@ -37,8 +37,9 @@ namespace CosmicShore.Gameplay
         /// <summary>Per colony (library order), per station id (Station.Id): its token, -1 when the table has none.</summary>
         public int[][] StationTokens { get; }
 
-        // per colony, per crystal count from its HurtTo to its Hi: the recipe's token counts
+        // per colony, per crystal count from its HurtTo to its Hi: the recipe's token counts, and its parts' prisms
         readonly int[][][] _recipes;
+        readonly int[][] _prisms;
         readonly bool[] _buds;
 
         ShapeshifterRecipes(ShapeshifterLibrary lib, int[][] stationTokens, bool[] buds)
@@ -47,19 +48,24 @@ namespace CosmicShore.Gameplay
             _buds = buds;
             StationTokens = stationTokens;
             _recipes = new int[lib.Colonies.Length][][];
+            _prisms = new int[lib.Colonies.Length][];
             for (int ci = 0; ci < lib.Colonies.Length; ci++)
             {
                 var col = lib.Colonies[ci];
                 _recipes[ci] = new int[col.Hi - col.HurtTo + 1][];
+                _prisms[ci] = new int[col.Hi - col.HurtTo + 1];
                 for (int c = col.HurtTo; c <= col.Hi; c++)
                 {
                     var counts = new int[Tokens];
+                    int prisms = 0;
                     foreach (int r in col.Layout(c))
                     {
                         int t = TokenOfRecord(ci, r);
                         if (t >= 0) counts[t]++;
+                        prisms += lib.Forms[col.Records[r].Form].PrismCount;
                     }
                     _recipes[ci][c - col.HurtTo] = counts;
+                    _prisms[ci][c - col.HurtTo] = prisms;
                 }
             }
         }
@@ -77,6 +83,13 @@ namespace CosmicShore.Gameplay
         {
             var col = _lib.Colonies[colony];
             return crystals < col.HurtTo || crystals > col.Hi ? null : _recipes[colony][crystals - col.HurtTo];
+        }
+
+        /// <summary>The prisms of a colony's parts at a crystal count (what its members are born with); 0 outside its counts.</summary>
+        public int Prisms(int colony, int crystals)
+        {
+            var col = _lib.Colonies[colony];
+            return crystals < col.HurtTo || crystals > col.Hi ? 0 : _prisms[colony][crystals - col.HurtTo];
         }
 
         /// <summary>Read the table against the library it was written with. Throws FormatException when it does not fit.</summary>
@@ -162,6 +175,133 @@ namespace CosmicShore.Gameplay
                 d += Math.Abs(sa / na - sb / nb);
             }
             return d;
+        }
+
+        /// <summary>How a crowd becomes a colony (<see cref="Choose"/>).</summary>
+        public enum Route { None = 0, Crystals = 1, Prisms = 2 }
+
+        readonly int[] _have = new int[Tokens], _need = new int[Tokens];
+        readonly List<int> _try = new(), _best = new();
+        readonly HashSet<int> _in = new();
+
+        /// <summary>
+        /// The colony a CROWD becomes, and who of it (Garrett, 2026-12-18, "yes" to recommendation 4 of the
+        /// transitions study: the crowd picks the form whose prisms fit best; his rule the same day: "if the prism
+        /// count or the crystal count match a new form then the other can be shed or grown to fill in"). The crowd is
+        /// bodies nearest first: body i holds its heart <paramref name="token"/>[i], <paramref name="prisms"/>[i]
+        /// prisms and the crystals it minted, <paramref name="minted"/>[i].
+        /// <list type="number">
+        /// <item>Crystal route: every (colony, count) whose recipe is a subset of the crowd's crystals. The recipe is
+        /// spent nearest first (<see cref="Converge"/>'s holders), then fillers join (bodies holding none of it, nearest
+        /// first, each only if it brings the taken prisms nearer the form's). Cost: |form prisms - taken prisms|.</item>
+        /// <item>Prism route: every (colony, count) that some bodies, nearest first, skipping any that would overshoot,
+        /// make exactly in prisms. Cost: |crystals the whole crowd holds - count| x (form prisms / count).</item>
+        /// </list>
+        /// The lowest cost wins; a crystal route breaks a tie toward the larger count, a prism route must be cheaper.
+        /// <paramref name="taken"/> gets the indices of the bodies it takes, in the order taken. Twin of the transition
+        /// model's merge (Tools/Build/fauna_kit/shapeshifter/transitions/choose_reference.py; harness bar B25).
+        /// <paramref name="leastBigBodies"/>: a Big colony is no choice for fewer bodies than this (Garrett, 2026-12-18:
+        /// "Wait for about 6 bodies" - two or three bodies cannot draw the animal they mimic); 0 = no floor, the model's.
+        /// </summary>
+        public Route Choose(int count, int[] token, int[] prisms, int[][] minted, List<int> taken, out int colony, out int crystals,
+                            int tierMask = 7, int leastBigBodies = 0)
+        {
+            colony = -1;
+            crystals = 0;
+            taken.Clear();
+            _best.Clear();
+            Array.Clear(_have, 0, Tokens);
+            for (int i = 0; i < count; i++)
+            {
+                if (token[i] >= 0) _have[token[i]]++;
+                var m = minted[i];
+                if (m != null) for (int j = 0; j < m.Length; j++) if (m[j] >= 0) _have[m[j]]++;
+            }
+            int n = 0;
+            for (int t = 0; t < Tokens; t++) n += _have[t];
+
+            double bestCost = double.PositiveInfinity;
+            var route = Route.None;
+            for (int ci = 0; ci < _lib.Colonies.Length; ci++)
+            {
+                var col = _lib.Colonies[ci];
+                if ((tierMask & (1 << (col.Tier - 1))) == 0 || n < col.Lo) continue;
+                for (int c = col.Lo; c <= Math.Min(col.Hi, n); c++)
+                {
+                    var need = _recipes[ci][c - col.HurtTo];
+                    if (!Subset(need, _have)) continue;
+                    int target = _prisms[ci][c - col.HurtTo];
+                    int took = SpendAndRecruit(count, token, prisms, minted, need, target, _try);
+                    if (col.Tier == 1 && _try.Count < leastBigBodies) continue;
+                    double cost = Math.Abs(target - took);
+                    if (route == Route.None || cost < bestCost || (cost == bestCost && c > crystals))
+                    {
+                        route = Route.Crystals; bestCost = cost; colony = ci; crystals = c;
+                        _best.Clear(); _best.AddRange(_try);
+                    }
+                }
+            }
+            for (int ci = 0; ci < _lib.Colonies.Length; ci++)
+            {
+                var col = _lib.Colonies[ci];
+                if ((tierMask & (1 << (col.Tier - 1))) == 0) continue;
+                for (int c = col.Lo; c <= col.Hi; c++)
+                {
+                    int target = _prisms[ci][c - col.HurtTo];
+                    if (!Prefix(count, prisms, target, _try) || (col.Tier == 1 && _try.Count < leastBigBodies)) continue;
+                    double cost = Math.Abs(n - c) * ((double)target / c);
+                    if (route == Route.None || cost < bestCost)
+                    {
+                        route = Route.Prisms; bestCost = cost; colony = ci; crystals = c;
+                        _best.Clear(); _best.AddRange(_try);
+                    }
+                }
+            }
+            taken.AddRange(_best);
+            return route;
+        }
+
+        // the recipe's holders nearest first (a body is taken when its heart or a crystal it minted is still owed), then
+        // fillers nearest first while each brings the taken prisms nearer the target; the taken prisms
+        int SpendAndRecruit(int count, int[] token, int[] prisms, int[][] minted, int[] need, int target, List<int> into)
+        {
+            into.Clear();
+            _in.Clear();
+            Array.Copy(need, _need, Tokens);
+            int owed = 0, sum = 0;
+            for (int t = 0; t < Tokens; t++) owed += _need[t];
+            for (int i = 0; i < count && owed > 0; i++)
+            {
+                bool used = false;
+                if (token[i] >= 0 && _need[token[i]] > 0) { _need[token[i]]--; owed--; used = true; }
+                var m = minted[i];
+                if (m != null)
+                    for (int j = 0; j < m.Length; j++)
+                        if (m[j] >= 0 && _need[m[j]] > 0) { _need[m[j]]--; owed--; used = true; }
+                if (used) { into.Add(i); _in.Add(i); sum += prisms[i]; }
+            }
+            for (int i = 0; i < count; i++)
+            {
+                if (_in.Contains(i)) continue;
+                if (Math.Abs(target - (sum + prisms[i])) < Math.Abs(target - sum)) { into.Add(i); _in.Add(i); sum += prisms[i]; }
+            }
+            return sum;
+        }
+
+        // the bodies, nearest first, skipping any that would overshoot, until they make the target exactly
+        static bool Prefix(int count, int[] prisms, int target, List<int> into)
+        {
+            into.Clear();
+            int sum = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (sum + prisms[i] > target) continue;
+                sum += prisms[i];
+                into.Add(i);
+                if (sum == target) return true;
+            }
+            into.Clear();
+            return false;
         }
 
         /// <summary>

@@ -37,6 +37,8 @@ namespace CosmicShore.Gameplay
         // ease completes and the object destroys itself.
         static readonly List<BlackHole> _fading = new();
         static readonly List<BlackHole> _warpHoles = new();
+        // the holes the glow still draws in the LensLite look (smooth wells), rebuilt each frame
+        static readonly List<BlackHole> _glowHoles = new();
         static readonly List<BlackHole> _stale = new();
         static readonly List<Pair> _pairs = new();
         static int _nextId = 1;
@@ -494,8 +496,16 @@ namespace CosmicShore.Gameplay
             using (s_lensMarker.Auto())
             {
                 BlackHoleLens.CameraSupport.Maintain();
-                // The Mobile look (the default): one small forward mesh per hole and per wave, no full-screen pass.
-                BlackHoleGlow.DrawHoles(_warpHoles, config);
+                // The LensLite look (shipped, Docs/BLACK_HOLE.md §5.5): one lens quad per horizon hole; the smooth wells keep
+                // the glow. The Mobile look: one small forward mesh per hole and per wave, no full-screen pass.
+                if (BlackHoleLensLite.DrawHoles(_warpHoles, config))
+                {
+                    _glowHoles.Clear();
+                    for (int i = 0; i < _warpHoles.Count; i++)
+                        if (_warpHoles[i] != null && _warpHoles[i].IsSmooth) _glowHoles.Add(_warpHoles[i]);
+                    BlackHoleGlow.DrawHoles(_glowHoles, config);
+                }
+                else BlackHoleGlow.DrawHoles(_warpHoles, config);
                 BlackHoleGlow.DrawWaves(config);
             }
 

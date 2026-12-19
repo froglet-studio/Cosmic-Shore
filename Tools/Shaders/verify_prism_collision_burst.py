@@ -52,6 +52,13 @@ A. EXECUTION (clang++, /asset-surgery §4.5c). The file under Assets/ is transla
      the LIVE sink (the CPU's bounds); every fragment in, at the live sink, by 95% of the life; on each face the
      triangles let go from the face's point nearest the sink outward (S6), ONE AT A TIME, spread over the face's share
      of the life (S7, round 15b).
+  D. THE SOLITON DISK (2026-12-19, Docs/BLACK_HOLE.md 5.6: a suction whose sink is a black hole; both cuts, the
+     shipped shape and every slider at the end of its range, prisms caught at the horizon and prisms consumed far
+     outside the rim, the hole drifting): a prism consumed outside the rim starts as the prism (D1); a prism the
+     horizon took starts unseen and enters in the rim's band (D6); unit normals (D2); every pose inside
+     PrismBurstAccretionReach about the LIVE sink (D3); no fragment's centre ever inside the inner edge (D4); every
+     fragment gone by 97% of the life, at the inner edge (D5); every fragment goes round the hole's way, never back,
+     by the turns asked for (D7); with the flatten at 1 the fragments are in the disk plane (D8).
   X. THE EXPLOSION MAP (the lab draws the explosion with it) equals the harness's own Rodrigues statement of
      RotateFacesAlongAxis' closed form with the graph's constants.
   NEGATIVE CONTROLS, each must FAIL the test it guards:
@@ -101,7 +108,7 @@ import verify_prism_slice as slice_verifier  # noqa: E402  (the URP mock + the p
 SHIM = r"""#pragma once
 #include <cmath>
 #include <algorithm>
-using std::exp; using std::sin; using std::cos; using std::sqrt; using std::floor;
+using std::exp; using std::sin; using std::cos; using std::sqrt; using std::floor; using std::log;
 struct float2 { float x=0,y=0; float2(){} float2(float a,float b):x(a),y(b){} };
 struct float3 {
     float x=0,y=0,z=0;
@@ -1041,6 +1048,105 @@ static void run_suction_tests() {
     CHECK(gaps > 0 && together <= gaps / 50, "%d of %d consecutive departures of a face at one instant: not one at a time", together, gaps);
 }
 
+// D. THE SOLITON DISK (Docs/BLACK_HOLE.md 5.6): a suction whose sink is a black hole is drawn as that hole's accretion
+// disk. A prism the horizon took enters at the rim; one consumed outside the rim starts as itself.
+static void run_accretion_tests() {
+    const float life = 2.0f;   // PrismImplosion.prefab implosionDuration
+    float worstReach = 0, shallowest = 1e9f, leastTurn = 1e9f, worstPlane = 0;
+    int pieces = 0;
+    struct Cut { bool sier; int depth; };
+    for (bool extreme : {false, true})
+    for (Cut cut : {Cut{true, 0}, Cut{true, 3}, Cut{false, 0}, Cut{false, 4}, Cut{false, 7}})
+    for (bool caught : {true, false}) {
+        PrismBurstAccretionShape s;
+        // the shipped shape (BlackHoleConfig.asset), or every slider at the end of its range
+        s.turns = extreme ? 4.0f : 1.5f; s.stretch = extreme ? 12.0f : 4.0f; s.flatten = extreme ? 1.0f : 0.9f;
+        s.band = extreme ? 0.8f : 0.4f;
+        std::vector<WVert> m = cut.sier ? sierpinski(cut.depth) : silver(cut.depth);
+        for (int trial = 0; trial < 3; trial++) {
+            Pose P = rndPose();
+            float R = length(linear(P, float3(0.5f, 0.5f, 0.5f)));
+            // the Stoat's swing hole: horizon 1 u, the inner edge at 2.73 u; the rim well outside the prism, so the
+            // band is a band whatever the prism's size
+            float inner = 2.73f, rim = (extreme ? 6.0f : 3.0f) * R + 9.1f;
+            float3 axis = rndDir();
+            // caught: at the horizon (1 u from the hole); otherwise consumed out in the pull, beyond the rim
+            float3 sink0 = P.t + rndDir() * (caught ? 1.0f : rim * rnd(1.05f, 4.0f));
+            float3 drift = rndDir() * rnd(0.0f, 3.0f);
+            float seed = rnd(0, 1);
+            bool inside = length(P.t - sink0) < rim;
+            for (size_t i = 0; i < m.size(); i += 3) {
+                FragFrame f0 = fragFrame(P, m[i]);
+                float3 prev(0, 0, 0); float swept = 0; bool have = false;
+                const int STEPS = 80;
+                for (int k = 0; k <= STEPS; k++) {
+                    float age = life * k / STEPS;
+                    float3 sink = sink0 + drift * age;
+                    float reach = PrismBurstAccretionReach(R, length(sink - P.t), rim);
+                    float3 wp[3], wn[3];
+                    for (int j = 0; j < 3; j++) {
+                        FragFrame f = fragFrame(P, m[i + j]);
+                        PrismBurstAccretionPose(f.rest, f.n, f.centroid, P.t, R, age, life, sink, sink0, axis, rim, inner,
+                                                seed, s, wp[j], wn[j]);
+                        // D1. consumed outside the rim: the first frame is the prism
+                        if (k == 0 && !inside)
+                            CHECK(length(wp[j] - f.rest) <= 2e-4f * (R + length(sink0 - P.t)) && length(wn[j] - f.n) <= 1e-3f,
+                                  "disk: age 0 moved a vertex of a prism consumed outside the rim (%.4g)", length(wp[j] - f.rest));
+                        // D2. unit normals
+                        CHECK(std::fabs(length(wn[j]) - 1.0f) <= 1e-3f, "disk: normal length %g", length(wn[j]));
+                        // D3. within the reach about the LIVE sink the CPU sizes the bounds by
+                        float r = length(wp[j] - sink);
+                        worstReach = std::max(worstReach, r / reach);
+                        CHECK(r <= reach * (1 + 1e-4f), "disk %d: a vertex %.3f from the sink escapes the reach %.3f", cut.depth, r, reach);
+                    }
+                    float size = std::max(length(wp[0] - wp[1]), std::max(length(wp[1] - wp[2]), length(wp[2] - wp[0])));
+                    // D6. caught at the horizon: unseen at age 0
+                    if (k == 0 && inside) CHECK(size <= 1e-5f * R, "disk: a prism caught at the horizon is drawn at age 0");
+                    // D5. gone by 97% of the life
+                    if (age >= 0.975f * life) CHECK(size <= 1e-4f * R, "disk %d: a fragment is still %.4f R wide at %.0f%% of the life", cut.depth, size / R, 100 * age / life);
+                    // its centre: the pose of the centroid itself
+                    float3 c, cn;
+                    PrismBurstAccretionPose(f0.centroid, f0.n, f0.centroid, P.t, R, age, life, sink, sink0, axis, rim, inner, seed, s, c, cn);
+                    float3 rel = c - sink;
+                    float dist = length(rel);
+                    // D4. never inside the inner edge; D5. at it when gone
+                    shallowest = std::min(shallowest, dist / inner);
+                    CHECK(dist >= inner * (1 - 1e-4f), "disk %d: a fragment's centre is %.3f from the hole, inside the inner edge %.3f", cut.depth, dist, inner);
+                    if (age >= 0.975f * life) CHECK(dist <= inner * (1 + 1e-3f), "disk: a fragment ends %.3f from the hole, not at the inner edge", dist);
+                    // D6. caught at the horizon: it enters in the rim's band
+                    if (k == 0 && inside)
+                        CHECK(dist <= rim + R * (1 + 1e-4f) && dist >= rim * (1 - s.band) - R * (1 + 1e-4f),
+                              "disk: a caught prism's fragment enters %.3f from the hole, outside the band [%.3f, %.3f]", dist, rim * (1 - s.band) - R, rim + R);
+                    // D7. it goes round the hole's way, never back
+                    float3 flat = rel - axis * dot(rel, axis);
+                    if (length(flat) > 1e-3f * dist) {
+                        if (have) {
+                            float step = std::atan2(dot(cross(prev, flat), axis), dot(prev, flat));
+                            CHECK(step >= -1e-3f, "disk: a fragment turned back by %.4f rad", -step);
+                            swept += step;
+                        }
+                        prev = flat; have = true;
+                    }
+                    // D8. pressed flat: in the disk plane from 35% of its trip on (the latest start is 15% of the life)
+                    if (s.flatten >= 1.0f && age >= (0.15f + 0.35f * 0.82f) * life && have) {
+                        worstPlane = std::max(worstPlane, std::fabs(dot(rel, axis)) / dist);
+                        CHECK(std::fabs(dot(rel, axis)) <= 1e-3f * dist, "disk: a fragment is %.4f off the disk plane at full flatten", std::fabs(dot(rel, axis)) / dist);
+                    }
+                }
+                // D7. by the turns asked for (a fragment that fell in along the axis has no angle to sweep)
+                if (have) {
+                    leastTurn = std::min(leastTurn, swept / (6.2831853f * s.turns));
+                    CHECK(swept >= 0.97f * 6.2831853f * s.turns, "disk %d: a fragment swept %.3f turns of %.3f", cut.depth, swept / 6.2831853f, s.turns);
+                }
+                pieces++;
+            }
+        }
+    }
+    printf("disk: %d fragments; worst reach use %.3f; nearest the hole %.4f of the inner edge; least sweep %.3f of the turns; "
+           "farthest off the plane at full flatten %.2g\n", pieces, worstReach, shallowest, leastTurn, worstPlane);
+    CHECK(pieces > 1000, "too few fragments (%d) to mean anything", pieces);
+}
+
 // 10. voronoi; 11. unknown kind.
 static void run_misc_tests() {
     for (int k = 0; k < 20000; k++) {
@@ -1074,6 +1180,7 @@ int main(int argc, char** argv) {
     bool rollOnly = argc > 1 && std::strcmp(argv[1], "roll") == 0;
     bool varietyOnly = argc > 1 && std::strcmp(argv[1], "variety") == 0;
     bool suctionOnly = argc > 1 && std::strcmp(argv[1], "suction") == 0;
+    bool diskOnly = argc > 1 && std::strcmp(argv[1], "disk") == 0;
     if (envelopeOnly) run_pose_tests(true);
     else if (fadeOnly) run_fade_tests();
     else if (bendOnly) run_bend_tests();
@@ -1084,7 +1191,8 @@ int main(int argc, char** argv) {
     else if (rollOnly) run_roll_tests();
     else if (varietyOnly) run_variety_tests();
     else if (suctionOnly) run_suction_tests();
-    else { run_pose_tests(false); run_bend_tests(); run_fade_tests(); run_grade_tests(); run_noise_tests(); run_fragment_tests(); run_velocity_tests(); run_variety_tests(); run_explosion_tests(); run_roll_tests(); run_suction_tests(); run_misc_tests(); }
+    else if (diskOnly) run_accretion_tests();
+    else { run_pose_tests(false); run_bend_tests(); run_fade_tests(); run_grade_tests(); run_noise_tests(); run_fragment_tests(); run_velocity_tests(); run_variety_tests(); run_explosion_tests(); run_roll_tests(); run_suction_tests(); run_accretion_tests(); run_misc_tests(); }
     printf("collision burst: %d failure(s)\n", failures);
     return failures ? 1 : 0;
 }
@@ -1150,7 +1258,8 @@ def translate(src, required=True):
                  "float PrismBurstFragmentReach(", "void PrismBurstExplosionMap(", "float PrismBurstFragmentEnd(",
                  "float PrismBurstFragmentBoost(", "PrismBurstFragmentCharacter PrismBurstFragmentVariety(",
                  "float PrismBurstFragmentVarietyReach(", "float3 PrismBurstSeedWave(",
-                 "float3 PrismBurstWedgePivot(", "void PrismBurstSuctionPose(", "float PrismBurstSuctionReach("):
+                 "float3 PrismBurstWedgePivot(", "void PrismBurstSuctionPose(", "float PrismBurstSuctionReach(",
+                 "void PrismBurstAccretionPose(", "float PrismBurstAccretionReach("):
         assert not required or name in out, f"{name} missing from the shipped HLSL"
     return out
 

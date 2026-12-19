@@ -18,6 +18,10 @@ namespace CosmicShore.Gameplay
     /// <para>The body is built at run time from the library, as <see cref="ShapeshifterFauna"/>'s is. When a member
     /// changes part, a prism the new part has no seat for is freed into the cell as ordinary mass and a seat it has no
     /// prism for stays empty: a change never mints mass.</para>
+    ///
+    /// <para>Networked through its colony (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4): in a guest's world a member is a
+    /// puppet of the host's. A prism shot here is reported through the colony, the host applies it and every guest
+    /// drops the same prism, and the member dies when the host's colony topology no longer names it.</para>
     /// </summary>
     public class ShapeshifterMember : Fauna
     {
@@ -38,6 +42,14 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0.1f)] float leastChangeSeconds = 1.5f;
 
         public ShapeshifterColony Colony { get; set; }
+
+        /// <summary>Its member id in its colony on the wire (its birth order; <see cref="ColonyMemberPrism"/>).</summary>
+        public byte ColonyId { get; set; }
+
+        /// <summary>How it died, for its colony's topology (every guest's copy dies the same way).</summary>
+        public LifeformDeathStyle DeathStyleForReplication => DeathStyle;
+
+        bool _applyingColonyLoss;
 
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
@@ -211,8 +223,25 @@ namespace CosmicShore.Gameplay
         public override void OnBodyPrismExploded(HealthPrism prism, string killerName)
         {
             if (_dead) return;
+            int index = IndexOfBodyPrism(prism);
             if (_body != null) _body.Remove(prism);
+            if (!IsSimAuthority)
+            {
+                // A guest's member: a shot here goes to the host (the loss it just applied from the host does not), and
+                // its death is the host's to declare, through its colony's topology.
+                if (!_applyingColonyLoss && Colony && index >= 0) Colony.ReportMemberPrismLoss(this, index, killerName);
+                return;
+            }
+            if (Colony && index >= 0) Colony.MemberPrismLost(this, index, killerName);
             base.OnBodyPrismExploded(prism, killerName);
+        }
+
+        /// <summary>A prism loss the host resolved (or, on the host, a guest reported), routed here by the colony.</summary>
+        public void ApplyColonyPrismLoss(int prismIndex, string killerName)
+        {
+            _applyingColonyLoss = true;
+            try { ApplyReplicatedBodyPrismLoss(prismIndex, killerName); }
+            finally { _applyingColonyLoss = false; }
         }
 
         protected override void OnDeath(string killerName = "")

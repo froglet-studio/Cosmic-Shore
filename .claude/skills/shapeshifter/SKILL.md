@@ -99,9 +99,15 @@ Unity type**, or the proof is lost.
 8. **A colony root is heartless; every member carries its own heart** and drops it when it dies.
 9. **Free shapeshifters do not breed and do not starve** (`FeedsPerOffspring 0`, `starvationSeconds 0`): their cell
    grows no food. They grow by eating trail. If you put shapeshifters in a cell WITH flora, decide both again with
-   `/ecology`, and say so.
-10. **Not replicated.** No peer owns a shapeshifter's state; they are for worlds one simulation owns (the Cell
-    Selector's freestyle cells). Putting them in a networked mode needs `/multiplayer` and a design.
+   `/ecology`, and say so. Shifting Sea (`author_showcase_cell.py`, SHAPESHIFTERS.md s14) is that cell: there the
+   ecology (`ShapeshifterEcology`) splits, merges and breaks them to the food, and both stay off.
+10. **Networked on the fauna stream** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4, protocol 53). The host decides
+    every drift, step down, step up and convert, and every closing of ranks, as alone; each decision is published
+    (`ShapeshifterFormState` on channel 16, `KaijuTopologyState` on 17, which since protocol 55 also names the members that left alive, so a new colony behaviour that removes a member must add its id to `_left` or a guest shows a death) and a puppet applies it through the SAME
+    code (`ApplyChange`, `AddGrownPrism`, `MoveSlot`). A new decision site must publish, and must not run on a puppet
+    (`ShapeshifterFormReplica.MayDecide`, `IsSimAuthority`). A new serialized state of the body that a guest must see
+    goes into the payload (and its round-trip test) or it is invisible to guests. Members are never streamed alone:
+    their prism losses ride the colony's id (`ColonyMemberPrism`).
 11. **The kaiju is not the cell's mass.** It swims outside the membrane, so `Cell.LiveVolume` does not count it. If
     you bring it inside, the ladder must be authored again (a kaiju is millions of volume).
 

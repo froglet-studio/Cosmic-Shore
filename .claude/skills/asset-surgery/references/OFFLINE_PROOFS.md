@@ -255,6 +255,12 @@ write its own three-line `extern "C"` ABI around any function in `PrismOcclusion
 global directly (`_PrismOcclusionNearRadius = n`) — no copy of the substitution list, so a fix to
 the harness reaches both. Then diff the compiled function against a Python reference over random
 samples; 40k samples at 2.8e-6 max deviation is a real proof, "I read the lerp" is not.
+`Tools/Shaders/verify_spindle_grown_turn.py` (2026-12-18) does the same for a file the harness was not written for
+(`SpindleGrownSway.hlsl`'s learned turn against `FaunaTurnField.Offset`): it appends the two helpers the shim lacks
+(`dot(float4)`, `cross`) to `SHIM` instead of copying it. Trap it hit: a Custom Function with many scalar inputs
+(Clock, Phase, Strength, Frequency, ...) is easy to call in the wrong ORDER from the ABI, and the formula half still
+passes; only its exact-no-op check (Strength 0 returns the position bit for bit) caught it. Give every such proof a
+no-op case and a negative control (`--negative` packs two rows swapped and must fail).
 
 **A new per-frame scalar for a Custom Function node is cheaper as a FILE-SCOPE HLSL global than as
 a new node input.** Widening `float3 Params` to `float4` costs a `.shadergraph` edit on every graph
