@@ -283,7 +283,17 @@ namespace CosmicShore.Gameplay
         /// A blast that destroys everything it touches publishes nothing, so every fully
         /// destructive blast in the game looks exactly as it did.
         /// </summary>
-        bool SparesWhatItTouches => !affectSelf || !destructive;
+        bool SparesWhatItTouches => !HitsOwnPrisms || !destructive;
+
+        bool? _frenzyFriendlyFire;
+
+        /// <summary>
+        /// Does this blast hit its own domain's PRISMS? The authored or overridden <c>affectSelf</c>, or a pilot's blast
+        /// inside a Frenzy cell (<see cref="FrenzyVesselRules.ForcesFriendlyFire"/>), read once per blast. Allied
+        /// VESSELS still follow <c>affectSelf</c> alone: the Frenzy turns friendly fire on for mass, not for hulls.
+        /// </summary>
+        bool HitsOwnPrisms => affectSelf || (_frenzyFriendlyFire ??=
+            explosion && !explosion.AnonymousExplosion && FrenzyVesselRules.ForcesFriendlyFire(transform.position));
 
         /// <summary>
         /// Publish this frame's swept volume as a light in the blast's own domain. Keyed on the
@@ -340,7 +350,7 @@ namespace CosmicShore.Gameplay
                 return registry.ProcessExplosionFrame(
                     center, radius, blastOrigin, impulse,
                     explosion.Domain,
-                    affectSelf, destructive, devastating, shielding,
+                    HitsOwnPrisms, destructive, devastating, shielding,
                     explosion.AnonymousExplosion,
                     explosion.Vessel,
                     _batchHitTracker,
@@ -391,7 +401,7 @@ namespace CosmicShore.Gameplay
                     apex, axis, gapeAxis, sliceMin, sliceMax,
                     tanCoreHalfAngle, tanGapePerUnit, impulse,
                     explosion.Domain,
-                    affectSelf, destructive, devastating, shielding,
+                    HitsOwnPrisms, destructive, devastating, shielding,
                     explosion.AnonymousExplosion,
                     explosion.Vessel,
                     _batchHitTracker,
@@ -458,7 +468,7 @@ namespace CosmicShore.Gameplay
                 bool shouldContinue = registry.ProcessExplosionCylinderFrame(
                     origin, axis, sliceMin, sliceMax, radius, mirrored, impulse,
                     explosion.Domain,
-                    affectSelf, destructive, devastating, shielding,
+                    HitsOwnPrisms, destructive, devastating, shielding,
                     explosion.AnonymousExplosion,
                     explosion.Vessel,
                     _batchHitTracker,
@@ -503,7 +513,7 @@ namespace CosmicShore.Gameplay
                 registry.DrainPendingExplosionDamage(
                     _batchPending, impulse,
                     explosion.Domain,
-                    affectSelf, destructive, devastating, shielding,
+                    HitsOwnPrisms, destructive, devastating, shielding,
                     explosion.AnonymousExplosion, explosion.Vessel);
                 return HasPendingBatchWork;
             }
@@ -1050,7 +1060,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            if ((prism.Domain == explosion.Domain && !affectSelf) || !destructive)
+            if ((prism.Domain == explosion.Domain && !HitsOwnPrisms) || !destructive)
             {
                 // The blast is ACCEPTED, not ignored: the prism armours up instead of the
                 // explosion visibly passing through it. It carries this blow's magnitude

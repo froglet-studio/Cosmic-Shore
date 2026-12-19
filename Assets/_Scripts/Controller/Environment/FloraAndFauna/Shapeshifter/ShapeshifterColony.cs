@@ -110,6 +110,9 @@ namespace CosmicShore.Gameplay
                  "leaving a cell is how a cell can deal with too many shifters\").")]
         [SerializeField, Min(0f)] float kaijuLingerSeconds = 20f;
 
+        [Tooltip("Seconds a colony a swarm merged into takes to grow from the size its swarm was (the mimic's scale) to its own. A Kaiju's swarm mimics it at about a seventh of its length, so it grows the rest here instead of appearing at full size.")]
+        [SerializeField, Min(0.1f)] float growSeconds = 10f;
+
         [Tooltip("How fast a leaving Kaiju's circle widens, in units a second.")]
         [SerializeField, Min(1f)] float leaveRadiusRate = 150f;
 
@@ -168,6 +171,11 @@ namespace CosmicShore.Gameplay
         // cell, and (a Kaiju) when it starts to leave and whether it is leaving
         int _givenColony = -1, _givenCrystals;
         Vector3 _metAt;
+        float _bornAt;
+        // a merged colony grows from its swarm's size (a share of its own) to its own over growSeconds
+        float _growFrom = 1f;
+        // every colony a swarm made, for the ecology's break (a colony that is not one of them never breaks this way)
+        static readonly List<ShapeshifterColony> s_merged = new();
         bool _inside, _departing;
         float _leaveAt = float.PositiveInfinity;
         ShapeshifterRecipes _recipes;
@@ -213,13 +221,28 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// Before <see cref="Initialize"/>: be the colony a swarm merged into, <paramref name="colony"/> at
         /// <paramref name="crystals"/>, born where the swarm met. A Big or Giant colony then circles inside its cell
-        /// through there; a Kaiju circles out of it and leaves.
+        /// through there; a Kaiju circles out of it and leaves. <paramref name="fromScale"/> is the size the swarm was,
+        /// as a share of the colony's own (its mimic's scale): the body grows from there over growSeconds, so nothing pops.
         /// </summary>
-        public void Prepare(int colony, int crystals, Vector3 metAt)
+        public void Prepare(int colony, int crystals, Vector3 metAt, float fromScale = 1f)
         {
             _givenColony = colony;
             _givenCrystals = crystals;
             _metAt = metAt;
+            _growFrom = Mathf.Clamp(fromScale, 0.05f, 4f);
+        }
+
+        /// <summary>Its size now, as a share of its own: 1 except while a merged colony grows from its swarm's size.</summary>
+        float Grown
+        {
+            get
+            {
+                if (_growFrom == 1f) return 1f;
+                float t = (Time.time - _bornAt) / growSeconds;
+                if (t >= 1f) { _growFrom = 1f; return 1f; }
+                float e = t <= 0f ? 0f : t * t * (3f - 2f * t);
+                return _growFrom + (1f - _growFrom) * e;
+            }
         }
 
         /// <summary>The crystal (token) of each live member, added to <paramref name="counts"/>.</summary>
@@ -284,9 +307,14 @@ namespace CosmicShore.Gameplay
                 // the same circle, the meeting point at _theta
                 _orbit = ShapeshifterOrbit.Through(centre.x, centre.y, centre.z, _metAt.x, _metAt.y, _metAt.z)
                     .AsAround(out _tilt, out _heading, out _theta);
-                _wantRadius = _orbit.Radius = Mathf.Clamp(_orbit.Radius, InsideLeast(colony, crystals), Mathf.Max(InsideLeast(colony, crystals), insideShare * MembraneRadius));
+                _wantRadius = Mathf.Clamp(_orbit.Radius, InsideLeast(colony, crystals), Mathf.Max(InsideLeast(colony, crystals), insideShare * MembraneRadius));
+                // it starts on the circle through where its swarm met (never a jump away from it), only as wide as the
+                // body it is at the swarm's size needs, and widens with its growth (SwimTheCircle / SwimThePath)
+                _orbit.Radius = Mathf.Max(_orbit.Radius, Mathf.Min(_wantRadius, InsideLeast(colony, crystals) * _growFrom));
                 if (kaiju) _leaveAt = Time.time + kaijuLingerSeconds;
                 transform.position = _metAt;        // the swarm implodes into it here
+                _bornAt = Time.time;
+                if (!kaiju) s_merged.Add(this);
             }
             else
             {
@@ -413,7 +441,7 @@ namespace CosmicShore.Gameplay
             member.ColonyId = id;
             // a puppet colony's members are puppets too: the host decides what happens to each (S4)
             if (!IsSimAuthority) member.EnterPuppetMode();
-            member.transform.localScale = Vector3.one * station.S;
+            member.transform.localScale = Vector3.one * slot.Scale;     // its station's size, at the colony's growth
             member.Configure(station.Form, slot.Token >= 0 ? (Element)ShapeshifterRecipes.ElementOf(slot.Token) : _element);
             member.Initialize(HostCell);
             member.ApplyHeartSize();
@@ -447,9 +475,10 @@ namespace CosmicShore.Gameplay
         {
             ShapeshifterColonyPose.Posed(colony, in colony.Records[slot.Record], _clock,
                 out float px, out float py, out float pz, out float qx, out float qy, out float qz, out float qw);
-            var p = new Vector3(px, py, pz);
+            float grown = Grown;
+            var p = new Vector3(px, py, pz) * grown;
             var q = new Quaternion(qx, qy, qz, qw);
-            float scale = colony.Records[slot.Record].S;
+            float scale = colony.Records[slot.Record].S * grown;
 
             // a member that was moved to this station swims to it from where it was
             float moved = (Time.time - slot.MovedAt) / closeRanksSeconds;
@@ -519,6 +548,12 @@ namespace CosmicShore.Gameplay
                 _thetaCorrection = Mathf.Abs(_thetaCorrection - step) < 1e-5f ? 0f : _thetaCorrection - step;
             }
             float radiusRate = _departing ? leaveRadiusRate : orbitRadiusRate;
+            if (_growFrom != 1f)
+            {
+                // a merged colony growing from its swarm's size: its circle stays wide enough for the body it is now
+                var grown = _lib.Colonies[_colony];
+                Widen(Mathf.Min(_wantRadius, InsideLeast(grown, Mathf.Clamp(_givenCrystals, grown.Lo, grown.Hi)) * Grown));
+            }
             if (_path != null) SwimThePath(dt, radiusRate);
             else
             {
@@ -647,6 +682,19 @@ namespace CosmicShore.Gameplay
                 else if (slot.Strikes) member.PlayPossessionAttack(_triggerTarget, left);
             }
             if (!owed) _triggerAt = -1f;
+        }
+
+        /// <summary>Make its circle at least <paramref name="radius"/> now (a serpent's path is rescaled with it).</summary>
+        void Widen(float radius)
+        {
+            if (radius <= _orbit.Radius) return;
+            if (_path != null)
+            {
+                float g = radius / _orbit.Radius;
+                _sigma *= g;
+                _path.Rescale(g);
+            }
+            _orbit.Radius = radius;
         }
 
         /// <summary>
@@ -1116,6 +1164,55 @@ namespace CosmicShore.Gameplay
             FreeColonyHeart();
             StopAllCoroutines();
             Destroy(gameObject);
+        }
+
+        /// <summary>How many colonies a swarm made are alive in <paramref name="cell"/>, inside its membrane.</summary>
+        public static int MergedIn(Cell cell)
+        {
+            int n = 0;
+            for (int i = s_merged.Count - 1; i >= 0; i--)
+            {
+                var c = s_merged[i];
+                if (!c) { s_merged.RemoveAt(i); continue; }
+                if (c.HostCell == cell && !c._departing) n++;
+            }
+            return n;
+        }
+
+        /// <summary>The oldest colony a swarm made in <paramref name="cell"/> that has lived <paramref name="seconds"/>, or null.</summary>
+        public static ShapeshifterColony OldestMergedIn(Cell cell, float seconds)
+        {
+            ShapeshifterColony best = null;
+            for (int i = s_merged.Count - 1; i >= 0; i--)
+            {
+                var c = s_merged[i];
+                if (!c) { s_merged.RemoveAt(i); continue; }
+                if (c.HostCell != cell || c._departing || !c._born || Time.time - c._bornAt < seconds) continue;
+                if (!best || c._bornAt < best._bornAt) best = c;
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// The cell's ecology asks for more mouths (ShapeshifterEcology): the colony breaks apart. Every member goes free
+        /// as a shapeshifter of its crystal, from its own prisms, its heart passing into it (or, with no room in the cell,
+        /// dies its own way and frees its heart); a Giant's omni heart is freed into the cell. Nothing pops: the members
+        /// keep their bodies and swim off from where they are. False when it is not a colony a swarm made, or is busy
+        /// being born or leaving.
+        /// </summary>
+        public bool BreakApart()
+        {
+            if (!_born || _departing || !s_merged.Contains(this)) return false;
+            for (int i = _slots.Count - 1; i >= 0; i--) GoFree(_slots[i]);
+            _slots.Clear();
+            // every guest's copy lets its freed members go (the topology's Left) before the colony is gone (S4), as the
+            // last member's death does
+            PublishTopology();
+            s_merged.Remove(this);
+            FreeColonyHeart();
+            StopAllCoroutines();
+            Destroy(gameObject);
+            return true;
         }
 
         // ── The heart of a Giant and a Kaiju (Garrett, 2026-12-13) ──────────────────────────────────────────────────

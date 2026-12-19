@@ -1606,10 +1606,12 @@ namespace CosmicShore.Gameplay
             var thresholds = ResolveThresholds();
             // Volume is the spine: the ladder climbs on live volume; prism count is
             // only the Frenzy perf backstop inside Compute.
-            // A mode's rule set may move the Frenzy rung onto the largest single domain's volume (Cell.RuleSet.cs);
-            // Restless and the count backstop keep reading the whole cell.
-            float volume = LiveVolume;
-            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), LiveBlockCount, phase, in thresholds);
+            // ResolveThresholds applies the one Frenzy rule (CellPhaseThresholds.WithUniformFrenzyRules).
+            // The Ark sailing here is the squads' ship, not this world's growth: its live hull leaves both measures.
+            PhaseExemptHull(out int hullPrisms, out float hullVolume);
+            float volume = Mathf.Max(0f, LiveVolume - hullVolume);
+            int count = Mathf.Max(0, LiveBlockCount - hullPrisms);
+            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), count, phase, in thresholds);
 
             // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
             // ladder is unchanged - the floor can only raise the answer, never lower it,
@@ -1645,7 +1647,22 @@ namespace CosmicShore.Gameplay
             if (cfg.EnvironmentPrefab is ICellPhaseBaseline baseline
                 && (baseline.PhaseBaselineVolume > 0f || baseline.PhaseBaselinePrisms > 0))
                 t = t.Raised(baseline.PhaseBaselineVolume, baseline.PhaseBaselinePrisms);
-            return t;
+            return t.WithUniformFrenzyRules();
+        }
+
+        /// <summary>The live hull of every Ark whose centre is in this cell, as of each Ark's last integrity scan.</summary>
+        void PhaseExemptHull(out int prisms, out float volume)
+        {
+            prisms = 0;
+            volume = 0f;
+            var arks = Ark.Live;
+            for (int i = 0; i < arks.Count; i++)
+            {
+                var ark = arks[i];
+                if (!ark || FindCellContaining(ark.Position) != this) continue;
+                prisms += ark.AliveCount;
+                volume += ark.AliveVolume;
+            }
         }
 
         readonly ICellLifeSpawner intensitySpawner = new IntensityWiseLifeSpawner();

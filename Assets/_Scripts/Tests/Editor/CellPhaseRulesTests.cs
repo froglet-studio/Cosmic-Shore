@@ -2,6 +2,7 @@
 using NUnit.Framework;
 using CosmicShore.Data;
 using CosmicShore.Utility;
+using UnityEngine;
 
 namespace CosmicShore.Tests
 {
@@ -268,6 +269,60 @@ namespace CosmicShore.Tests
         {
             Assert.AreEqual(T.RestlessEnterVolume, T.GetEnterVolume(CellPhase.Restless));
             Assert.AreEqual(T.FrenzyEnterVolume, T.GetEnterVolume(CellPhase.Frenzy));
+        }
+        // ---- The one Frenzy rule (Garrett, 2026-12-18) ----
+
+        // The Escort Scarab world as authored before the rule: a count line (5,810) that real trail and hull reached
+        // at 57k volume, against a 391k volume line, with an exit only 210 prisms below the entry.
+        static readonly CellPhaseThresholds Scarab = new CellPhaseThresholds
+        {
+            RestlessEnter = 2180, RestlessExit = 2080, FrenzyEnter = 5810, FrenzyExit = 5600,
+            RestlessEnterVolume = 164000f, RestlessExitVolume = 162000f,
+            FrenzyEnterVolume = 391000f, FrenzyExitVolume = 388000f,
+        };
+
+        [Test]
+        public void OneRule_EveryCellLeavesFrenzyAtTheSameShare()
+        {
+            foreach (var t in new[] { Scarab, CellPhaseThresholds.Default, T })
+            {
+                var u = t.WithUniformFrenzyRules();
+                Assert.AreEqual(u.FrenzyEnterVolume * CellPhaseThresholds.FrenzyExitShare, u.FrenzyExitVolume, 1e-2f);
+                Assert.AreEqual(t.WithDerivedVolumeScale().FrenzyEnterVolume, u.FrenzyEnterVolume, "entry stays the world's own");
+            }
+        }
+
+        [Test]
+        public void OneRule_TheCountIsACeilingNotTheTrigger()
+        {
+            var u = Scarab.WithUniformFrenzyRules();
+            int implied = Mathf.CeilToInt(391000f / CellPhaseThresholds.NominalPrismVolume);
+            Assert.GreaterOrEqual(u.FrenzyEnter, implied * 2, "twice the count the volume line implies");
+            Assert.AreEqual(Mathf.FloorToInt(u.FrenzyEnter * CellPhaseThresholds.FrenzyExitShare), u.FrenzyExit);
+            // What held the escort world in Frenzy: ~5,900 prisms at 57k volume. Under the rule it is Calm.
+            Assert.AreEqual(CellPhase.Calm, CellPhaseRules.Compute(57000f, 5900, CellPhase.Calm, in u));
+            Assert.AreEqual(CellPhase.Calm, CellPhaseRules.Compute(57000f, 5900, CellPhase.Frenzy, in u),
+                "a Frenzy held only by count comes down");
+            // A real runaway of tiny prisms still trips it.
+            Assert.AreEqual(CellPhase.Frenzy, CellPhaseRules.Compute(0f, u.FrenzyEnter, CellPhase.Calm, in u));
+        }
+
+        [Test]
+        public void OneRule_NeverLowersAHigherCountBackstop()
+        {
+            var high = new CellPhaseThresholds { FrenzyEnter = 50000, FrenzyExit = 49000, FrenzyEnterVolume = 1600f };
+            Assert.AreEqual(50000, high.WithUniformFrenzyRules().FrenzyEnter);
+            var none = new CellPhaseThresholds { FrenzyEnterVolume = 1600f, FrenzyExitVolume = 1500f };
+            Assert.AreEqual(0, none.WithUniformFrenzyRules().FrenzyEnter, "no backstop authored, none added");
+        }
+
+        [Test]
+        public void OneRule_TheBufferIsWideEnoughToComeDown()
+        {
+            var u = Scarab.WithUniformFrenzyRules();
+            // In Frenzy, 90% of the entry volume holds it; 80% brings it down.
+            Assert.AreEqual(CellPhase.Frenzy, CellPhaseRules.Compute(391000f * 0.9f, 0, CellPhase.Frenzy, in u));
+            Assert.AreNotEqual(CellPhase.Frenzy, CellPhaseRules.Compute(391000f * 0.8f, 0, CellPhase.Frenzy, in u));
         }
     }
 }

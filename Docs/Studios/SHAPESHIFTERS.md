@@ -448,6 +448,8 @@ mimicking giant fauna. kaiju should have a little cell with its own omnicrystal 
 | a crystal minted by eating | the shapeshifter's element, the domain of the prism it ate | `ShapeshifterFauna.OnFed`, `Fauna.LastBiteDomain` |
 | converge, then merge | a crowded shapeshifter counts the crystals within 600 u; if they converge to a colony, the nearest who hold its recipe swim together 6 s, then merge; used hearts pass in (3B), spare hearts drop | `TryConverge`, `MergeIntoColony` |
 | where a merged colony lives | Big and Giant: a circle round the cell's centre through where the swarm met, inside the membrane; Kaiju: the same, then it spirals out and leaves with every crystal | `ShapeshifterColony.Prepare`, `ShapeshifterOrbit.Through`, `Depart` |
+| which colony a crowd becomes (2026-12-18, Garrett's "yes" to the transitions study's recommendation 4) | not only the largest recipe it holds: every colony and count it can make by its crystals (recipe holders nearest first, then fillers that bring the prisms nearer) or by its prisms (bodies nearest first summing exactly to the form's), the lowest change winning; a Big needs at least 6 bodies (`leastBigSwarm`, Garrett's card: "Wait for about 6 bodies"). Twin of the model, bar B25 | `ShapeshifterRecipes.Choose`, `ShapeshifterFauna.ChooseFrom` |
+| a merged colony grows in (2026-12-18) | it is born at the size its swarm was (its mimic's scale, or the crowd's spread without one) and grows to its own over `growSeconds` (10 s), its circle widening only as the body needs; a Kaiju's swarm mimics it at about 0.13-0.16 of its length, so without this it appeared six times larger than the swarm that made it | `Prepare(fromScale)`, `Grown`, `Widen` |
 | grow | a colony takes in the free shapeshifter whose crystal its next count asks for | `ShapeshifterColony.TryAbsorb` |
 | hurt, split | a member's death: the largest count of its own colony its members hold, else the largest colony they make; members with no station go free as shapeshifters | `CloseRanks`, `GoFree` |
 | bud (the Volvox) | at its full count it ripens 90 s, then becomes two of its kind | `Bud`, the table's `@buds` line |
@@ -474,3 +476,22 @@ floor and top, seeded random swarms, a one-domain swarm), and the merged colony'
 - A split's second-largest form as a colony of its own (only budding makes two colonies; other splits keep the
   largest and free the rest).
 
+
+## 14. Shifting Sea: the showcase cell (2026-12-18)
+
+Garrett, 2026-12-17: "the learned field balanced is perfect for the fauna and the ragdoll chain is perfect for the
+shapeshifters. the ecology test was great. now get everything into the game and make me a new cell in the cell selector
+that lets me feel the full potential of everything we have done." What came in, each held to its lab by a harness bar:
+
+| piece | code | lab | bar |
+|---|---|---|---|
+| ragdoll chain turns (shapeshifter skins) | `ShapeshifterRagdoll`, `ShapeshifterBody.Turn` | vertex-turns bench drag chain | B20 |
+| mimic murmuration (a converging swarm schools as its colony, then merges) | `ShapeshifterMurmuration`, `ShapeshifterMimic`, baked bank `ShapeshifterMurmurationFields.bytes` (`fauna_kit/shapeshifter/murmuration/bake_fields.py`) | field-boids mimic page, school.js | B21, B22 |
+| ecology (graze, grow gate, split, merge, break to meet the cell's demand) | `ShapeshifterEcology`, `ShapeshifterFauna.TickEcology`, `ShapeshifterColony.BreakApart` | shapeshifter-eco eco.js | B23 |
+| learned turn field (grown fauna) | `FaunaTurnField`, `GrownLimbDriver`, `SpindleGrownSway.hlsl`, basis baked by `fauna_kit/unity_port.py` (`turn_field/basis.py`) | vertex-turns balanced field r1m8 | B24 |
+
+The ecology runs only in a cell whose spawn profile has flora, so the Shapeshifters cell is unchanged. In Shifting Sea
+(`Tools/Build/author_showcase_cell.py`) shapeshifters eat flora; they still do not breed by feeds and do not starve: the
+split is their birth and the ecology's merge and break keep their number at the food (rule 9, decided again for this
+cell). Jitter (Garrett, same day): the learned field reads its turn history through a 0.1 s low-pass
+(`GrownLimbDriver.turnSmoothing`); a retrained smoother field ships in the bank too (`turnField`, spec `unity.turn_field`).
