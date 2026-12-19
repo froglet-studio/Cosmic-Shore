@@ -10,7 +10,7 @@ namespace CosmicShore.Player
     /// Hands the pilot's own vessel to the game's AI pilot after a few seconds with no input, and gives it back on
     /// the first input (a key, a mouse button or move, a pad button, stick or trigger). For watching the AI fly your
     /// vessel in a test without a key for it: let go, watch, touch the controls to take over.
-    /// <para>It uses the game's own <c>VesselController.ToggleAIPilot</c>, only on a vessel that is flying (not
+    /// <para>It hands over as the game does (<see cref="HandOver"/>), only on a vessel that is flying (not
     /// stationary before the go, not paused), and only takes back the vessels it handed over itself, so the menu's
     /// own autopilot and a crew station's are never touched.</para>
     /// <para>On in a normal windowed run (5 s). Off in a scripted run (<c>--frames</c>), and off with a control port
@@ -63,10 +63,66 @@ namespace CosmicShore.Player
                 var player = status?.Player;
                 if (player == null || !player.IsLocalPilot || status.AIPilot == null) continue;
                 if (status.AutoPilotEnabled || status.IsStationary) continue;
-                v.ToggleAIPilot(true);
+                HandOver(v);
                 if (!s_taken.Contains(v)) s_taken.Add(v);
                 Console.WriteLine($"[idle-autopilot] the AI flies {v.name}");
             }
+        }
+
+        static CosmicShore.Utility.GameDataSO s_gameData;
+        static readonly HashSet<CosmicShore.Gameplay.VesselController> s_paused = new();
+
+        static CosmicShore.Utility.GameDataSO GameData()
+        {
+            if (s_gameData) return s_gameData;
+            var found = Resources.FindObjectsOfTypeAll<CosmicShore.Utility.GameDataSO>();
+            return s_gameData = found.Length > 0 ? found[0] : null;
+        }
+
+        /// <summary>
+        /// The AI flies this hull the way the game hands one over (PilotControl.TrySetAIFlies, which only a
+        /// development build compiles): the pilot is set up for the mode, the mode arms its own steering (a ring
+        /// race gives the pilot its course; without it the hull circles one ring), then the autopilot starts, and a
+        /// Squirrel in a rail race gets its racing pilot.
+        /// </summary>
+        public static void HandOver(CosmicShore.Gameplay.VesselController v)
+        {
+            var player = v.VesselStatus?.Player;
+            var gameData = GameData();
+            if (v.TryGetComponent(out CosmicShore.Gameplay.AIPilot pilot))
+            {
+                pilot.enabled = true;
+                if (gameData != null) CosmicShore.Gameplay.ServerPlayerVesselInitializerWithAI.ConfigureAIPilotForMode(pilot, gameData);
+            }
+            if (player != null)
+                foreach (var controller in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.MiniGameControllerBase>(FindObjectsSortMode.None))
+                    if (controller is CosmicShore.Gameplay.IAIPilotArming arming && arming.ArmAIPilot(player))
+                    {
+                        Console.WriteLine($"[autopilot] {controller.GetType().Name} gave {v.name} its course");
+                        break;
+                    }
+            // The pilot's own (resting) sticks must not be read against the AI's, as PilotControl pauses them.
+            if (player is CosmicShore.Gameplay.Player human && human.InputController != null)
+            {
+                human.InputController.SetPause(true);
+                s_paused.Add(v);
+            }
+            v.ToggleAIPilot(true);
+            if (gameData != null)
+            {
+                var skim = CosmicShore.Gameplay.SkimRaceAIDeployment.TryInstall(v.gameObject, v, gameData);
+                if (skim) skim.FlyingForHuman = true;
+            }
+        }
+
+        /// <summary>The hull goes back to its pilot, holding nothing the AI was holding.</summary>
+        public static void TakeBack(CosmicShore.Gameplay.VesselController v)
+        {
+            if (v.TryGetComponent(out CosmicShore.Gameplay.SkimRacePilot skim)) skim.FlyingForHuman = false;
+            v.ToggleAIPilot(false);
+            v.VesselStatus?.ActionHandler?.ReleaseHeldInputs();
+            if (s_paused.Remove(v) && v.VesselStatus?.Player is CosmicShore.Gameplay.Player human && human.InputController != null)
+                human.InputController.SetPause(false);
         }
 
         static void GiveBack()
@@ -74,7 +130,7 @@ namespace CosmicShore.Player
             foreach (var v in s_taken)
             {
                 if (v == null || v.VesselStatus == null || !v.VesselStatus.AutoPilotEnabled) continue;
-                v.ToggleAIPilot(false);
+                TakeBack(v);
                 Console.WriteLine($"[idle-autopilot] {v.name} is yours again");
             }
             s_taken.Clear();

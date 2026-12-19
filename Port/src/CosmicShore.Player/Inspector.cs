@@ -508,7 +508,7 @@ namespace CosmicShore.Player
             {
                 var status = v.VesselStatus;
                 if (status == null || status.IsInitializedAsAI || status.AIPilot == null) continue;
-                v.ToggleAIPilot(on);
+                if (on) IdleAutopilot.HandOver(v); else IdleAutopilot.TakeBack(v);
                 n++;
             }
             Console.WriteLine($"[autopilot] {(on ? "on" : "off")} for {n} player vessel(s)");
