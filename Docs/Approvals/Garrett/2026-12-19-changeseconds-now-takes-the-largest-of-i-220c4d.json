@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-changeseconds-now-takes-the-largest-of-i-220c4d",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T21:56:52+00:00",
+  "area": "Shapeshifters (ShapeshifterFauna.cs)",
+  "summary": "ChangeSeconds now takes the largest of its three values with MathfNoAlloc.Max instead of Mathf.Max, which allocated a params array on every call and kept the perf gate (mathf params alloc) red since PR 2853. Same value bit for bit; no change to how a shapeshifter changes form.",
+  "branch": "claude/intelligent-gates-9ysn6z",
+  "commit": "8ad0f1210"
+}

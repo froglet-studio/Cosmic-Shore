@@ -603,7 +603,7 @@ namespace CosmicShore.Gameplay
             int element = (int)Element;
             float ratio = _lib.Forms[to].ElementScale(element) / _lib.Forms[_body.Form].ElementScale(element);
             float sizeSeconds = ratio > 0f ? SizePaceSeconds * Mathf.Abs(Mathf.Log(ratio)) : 0f;
-            return Mathf.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
+            return MathfNoAlloc.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
         }
 
         /// <summary>The authority's decision: the change to <paramref name="to"/>, then its form event.</summary>
