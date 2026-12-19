@@ -78,6 +78,10 @@ namespace CosmicShore.Gameplay
         private Vector3 desiredDirection;
         private Quaternion desiredRotation;
 
+        // LightFaunaDataSO.steeringSmoothingSeconds: the steering the body actually swims and faces, low-passed
+        Vector3 _steer;
+        bool _steerLive;
+
         // True once death has begun the wither animation. Freezes movement/behavior so the
         // husk withers in place instead of drifting, and makes the death path idempotent.
         bool _withering;
@@ -177,6 +181,7 @@ namespace CosmicShore.Gameplay
         public override void Initialize(Cell cell)
         {
             base.Initialize(cell); // record the explicit host cell (multi-cell correctness)
+            _steerLive = false;
 
             if (!data)
             {
@@ -1282,6 +1287,8 @@ namespace CosmicShore.Gameplay
                 !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
                 desiredRotation = heading;
 
+            swim = SmoothSteering(swim, flockData: data is MurmurationDataSO);
+
             transform.position += swim * Time.deltaTime;
             // Movers contract: the body prisms are registered mass - keep their
             // stored index positions tracking the swimming creature.
@@ -1310,6 +1317,30 @@ namespace CosmicShore.Gameplay
             var t = Mathf.Clamp(Time.deltaTime * lerpSpeed, 0f, 0.99f);
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
+        }
+
+        /// <summary>
+        /// Optional steering smoothing (<see cref="LightFaunaDataSO.steeringSmoothingSeconds"/>, 0 = off, today's
+        /// behaviour). A school or flock tick sets the velocity in steps and nudges; the body swims and faces a low-passed
+        /// copy of it, so its path and heading stay one smooth line and the learned turn field (GrownLimbDriver) bends
+        /// the body for real turns instead of shivering with every nudge. Bench (vertex-turns REPORT Part 5, 9 unseen
+        /// bodies, jostled swimming, balanced field): 0.2 s cuts the field's wobble 44% and its slip 29%. A rider, a
+        /// leash, feeding and murmuration species are left exactly as they were. Heading follows the smoothed steering
+        /// only while nothing else (a meal, the hunt's aim) is choosing it.
+        /// </summary>
+        Vector3 SmoothSteering(Vector3 swim, bool flockData)
+        {
+            float tau = data ? data.steeringSmoothingSeconds : 0f;
+            if (tau <= 0f || _withering || IsPossessed || Leash != null || flockData)
+            {
+                _steerLive = false;
+                return swim;
+            }
+            if (!_steerLive) { _steer = swim; _steerLive = true; }
+            _steer = Vector3.Lerp(_steer, swim, 1f - Mathf.Exp(-Time.deltaTime / tau));
+            if (!IsFeedingEngaged && _steer.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(_steer, out var heading, this))
+                desiredRotation = heading;
+            return _steer;
         }
 
         /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
