@@ -34,8 +34,9 @@ played from its real panel to the end screen (`ARCADE_REALPLAY_FIDELITY.md`). Wh
   and the end screen's breath button (next rung and crossing) from every arcade card. About 5 s more.
 - **Eleven real mismatches were found and fixed**, each kept as a named test (section 5): ten by the matrix, one by
   the review of pull request 2973. A further find was a panel left dead after the modal was switched off and on.
-- **One thing stays open** (section 6): a crossing by humans alone on one team. The re-open check (a card re-opens
-  on what it was last launched with) is on by default since the merge with S3's remembered-roster fix.
+- **Nothing in the launch chain stays open** (section 6): the last case, a crossing by humans alone on one team, is
+  closed on 2026-12-19 (the button no longer offers it). The re-open check (a card re-opens on what it was last
+  launched with) is on by default since the merge with S3's remembered-roster fix.
 - **Not covered:** a real scene load, the pixels of the real widgets, a second machine (section 7).
 
 ## 2. The chain
@@ -92,10 +93,14 @@ card, so the result table says which game failed.
 A failure reads `card [setup, seed N] STAGE -> STAGE field: expected -> actual`, followed by both stages in full.
 The same card, setup count and seed reproduce it exactly: every setup starts from a fresh install's remembered values.
 
-The suite is also listed in `Tools/Build/prisma_edit_mode_tests/suites.txt`. **That default list does not build on
-`bleeding-edge`** (2026-12-13, and still on 2026-12-19), for reasons outside this work (`OfflineSessionTests.cs` uses
-`[UnityTest]`, `UgsRequestPolicyTests.cs` uses `LobbyExceptionReason`; neither is in the runner's engine), so use the
-command above until those two are fixed or taken off the list.
+The suite is also listed in `Tools/Build/prisma_edit_mode_tests/suites.txt`. That default list did not build on
+`bleeding-edge` from 2026-12-13 (`OfflineSessionTests.cs` uses `[UnityTest]`, `UgsRequestPolicyTests.cs` uses
+`LobbyExceptionReason`; neither was in the runner's engine). **Fixed 2026-12-19** in the runner's own shim
+(`shim/UnityTest.cs`: a coroutine runner for `[UnityTest]`, one engine frame a yield, and the SDK's
+`LobbyServiceException` shape); the engine under `Port/` is unchanged. The list then builds and runs 881 cases: 870
+pass, one `[UnityTest]` is a listed engine divergence (`known_divergences.txt`), and 6 party, presence and Sparrow
+cases outside this work fail there (`PresencePushTests` 2, `PartyAcceptFlowPlayModeTests`, which needs a built player,
+`PartyRecoveryAfterPlayTests`, `PartyPushAndVoidedReadTests`, `SparrowCombatTierTests`).
 
 The full headless check (`python3 Tools/Build/headless_check.py --full`, `Docs/Testing/HEADLESS.md`) is not stopped
 by those two files: its EditMode layer leaves out a test file that does not compile on the engine port, names it with
@@ -246,14 +251,18 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 
 1. *(Closed by the merge.)* A remembered roster of more than three seats lost its last bots on re-open; S3 fixed it
    in `RestoreRememberedRoster`, the fix is in this branch since the merge, and the re-open check is on by default.
-2. **A crossing by humans alone on one team.** Two or three humans who played on one team with no AI, crossing to
-   Broadside (which cannot end with one team), launch as one team: there is no AI to move and nothing in the launch
-   data says who would change sides (Grizzly Time, breath seed 1854713675). The test lets this one case through.
-   Proposal: the breath button does not offer a crossing the roster cannot field, or the arena card's panel opens
-   instead of launching.
+2. *(Closed 2026-12-19.)* **A crossing by humans alone on one team.** Two or three humans who played on one team
+   with no AI, crossing to Broadside (which cannot end with one team), launched as one team: there was no AI to move
+   and nothing in the launch data says who would change sides (Grizzly Time, breath seed 1854713675). The first
+   proposal is what landed: the breath button does not offer a crossing the roster cannot field
+   (`ScoreboardBreath.CanField`; the button then offers the next rung or the daily job, as `BreathRules.Choose` does
+   for a locked crossing). On the trunk of 2026-12-19 the matrix reaches it from Decoy Run (breath seed 678274757)
+   and Shatterplane (breath seed 1760762088), two humans on Ruby; with the check removed both fail. The breath test
+   now holds the offer itself: every other roster is offered its crossing,
+   and this one is not (`BreathButton_FromEveryCard_LaunchesWhatItNamesWithTheMatchJustPlayed`, "offered").
 3. *(Done.)* Merged with S3 through the parent branch; `ArcadeGameConfigureModal.cs` is 3,434 lines.
-4. **The runner's default suite list is broken on the trunk** (section 3). Still so on 2026-12-19; the full headless
-   check's EditMode layer runs every test file that compiles, so it is the way to run them all meanwhile.
+4. *(Closed 2026-12-19.)* **The runner's default suite list was broken on the trunk** (section 3): it builds again
+   through the runner's shim; six cases outside this work fail there, listed in section 3.
 5. **`check_agent_first.py` and `ship/gates.sh` fail on the trunk for files this branch does not touch**
    (`doc_summaries`, `card_short_lines`, `colour_trace`, `colour_grade`, a pilot portrait; on the final tree seven
    oversize files and one string-named lookup). Both reference compiles pass with this branch's files.

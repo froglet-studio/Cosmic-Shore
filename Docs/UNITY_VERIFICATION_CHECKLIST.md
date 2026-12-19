@@ -32256,6 +32256,29 @@ Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, 
 player and editor, the matrix on the no-Unity runner.
 - [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.
 
+## 🔴 Breath button: no crossing a one-team human roster cannot field (2026-12-19, `claude/loving-clarke-cl4rr7`, NOT RUN IN EDITOR)
+
+`ScoreboardBreath.CanField` (`Assets/_Scripts/UI/ScoreboardBreath.cs`): the end screen's breath button no longer offers
+a crossing to a card that cannot end with one team (Broadside) when every human played on one team and no AI is there
+to change sides. Closes `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md` section 6 item 2. Verified outside Unity only: the
+launch matrix's breath test on the no-Unity runner (it now holds whether the crossing is offered), both reference
+compiles.
+- [ ] Party of two (MPPM), both humans on Jade, no AI, play a Charge arcade card whose crossing is Broadside and win
+      enough rounds for the crossing to come up. **Pass:** the breath button shows the next rung (or the daily job),
+      never "Broadside"; nothing is logged.
+- [ ] Same party with one AI added on Jade. **Pass:** the button offers Broadside and the match seats that AI on
+      another team (unchanged behaviour).
+
+## Web Toybox: development builds share generic code by default (2026-12-20, claude/web-toybox-optimize-size-default, NOT RUN IN EDITOR)
+
+Yash: make `-il2cppOptimizeSize` the default for development Toybox builds (`Docs/WEBGL_TOYBOX.md` §7). Checked outside
+the editor only: `Assembly-CSharp-Editor` compiled with Unity 6000.3.17f1's Roslyn and the project's own `.rsp`
+(0 errors). No build ran with the new default.
+- [ ] FrogletTools > Build > WebGL Toybox (Development, Brotli): the build log shows IL2CPP Code Generation set to
+      OptimizeSize for the build and put back after it; `build_manifest.txt` says `il2cppCodeGeneration=OptimizeSize`.
+- [ ] The same from the command line with `-development -il2cppFasterRuntime`: the manifest says the project's setting.
+- [ ] A release build (no `-development`) logs no OptimizeSize line and keeps the project's setting.
+
 ## 🔴 Projectiles: a detonating round goes back to its pool once (2026-12-19, claude/zealous-mayer-3ob2ym, NOT RUN IN EDITOR)
 
 Yash, 2026-12-19: find the caller behind "Projectile already released! Should not call twice!" in the Amoebius real-play

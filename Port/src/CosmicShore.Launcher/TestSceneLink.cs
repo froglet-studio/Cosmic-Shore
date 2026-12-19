@@ -15,6 +15,12 @@ namespace CosmicShore.Launcher
     /// <para><b>Safety.</b> A link is a request from a web page, so it only ever becomes these fixed player flags with
     /// validated values: a mode name (letters and digits), small integers, a scene id (letters, digits, <c>/._-</c>).
     /// Anything else is refused; a link never passes free text to the player or a shell.</para>
+    /// <para><b>The warm engine.</b> <c>amoebius://warm?port=N&amp;owner=HWND[&amp;size=WxH]</c> starts the game hidden,
+    /// owned by a host app's window, with a control port the host then plays levels through (the Froglet Hub keeps
+    /// one running while a person is in Cosmic Shore; the player's <c>HostWindow</c>). A control port runs commands,
+    /// so this link is honoured only when the launcher was started with a control key in its environment
+    /// (<see cref="KeyVariable"/>, which the player then demands on every request). A web page can open a link but
+    /// cannot set a variable, so a warm link from a page is refused, and it never opens the launcher's window.</para>
     /// </summary>
     public static class TestSceneLink
     {
@@ -24,11 +30,31 @@ namespace CosmicShore.Launcher
         /// Hub sets them so the scene plays in place, over the Froglet Atlas circle it was opened from, with no frame.</summary>
         public sealed record Placement(int X, int Y, int Width, int Height);
 
-        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id, Placement? At = null)
+        /// <summary>The warm engine a host app asked for: its control port, the host window's handle, its first size.</summary>
+        public sealed record WarmEngine(int Port, long Owner, int Width, int Height);
+
+        /// <summary>The variable a host app puts its control key in (the player's ControlServer reads the same one).</summary>
+        public const string KeyVariable = "AMOEBIUS_CONTROL_KEY";
+
+        static readonly Regex KeyRx = new("^[A-Za-z0-9]{32,128}$", RegexOptions.CultureInvariant);
+
+        /// <summary>True for a warm link, whether or not it is a valid one: it must never open the launcher's window.</summary>
+        public static bool IsWarm(string? arg) =>
+            arg != null && arg.StartsWith(Scheme + "://warm", StringComparison.OrdinalIgnoreCase);
+
+        public sealed record Scene(string Mode, int Intensity, int Players, int? Seed, string Id, Placement? At = null, WarmEngine? Warm = null)
         {
             /// <summary>The extra player arguments for one PLAY (<see cref="LauncherJobs.Play(IReadOnlyList{string})"/>).</summary>
             public IReadOnlyList<string> PlayerArgs()
             {
+                if (Warm is { } e)
+                    return new List<string>
+                    {
+                        "--windowed", "--hidden", "--borderless",
+                        "--size", string.Create(CultureInfo.InvariantCulture, $"{e.Width}x{e.Height}"),
+                        "--owner", e.Owner.ToString(CultureInfo.InvariantCulture),
+                        "--control-port", e.Port.ToString(CultureInfo.InvariantCulture),
+                    };
                 // amoebius://start is the whole game, as START opens it: no arcade card
                 var a = Mode.Length > 0 ? new List<string> { "--arcade", Mode } : new List<string>();
                 if (Intensity > 0) { a.Add("--arcade-intensity"); a.Add(Intensity.ToString(CultureInfo.InvariantCulture)); }
@@ -39,11 +65,12 @@ namespace CosmicShore.Launcher
                     a.Add("--position"); a.Add(string.Create(CultureInfo.InvariantCulture, $"{p.X},{p.Y}"));
                     a.Add("--size"); a.Add(string.Create(CultureInfo.InvariantCulture, $"{p.Width}x{p.Height}"));
                     a.Add("--borderless");
+                    a.Add("--windowed");   // a scene laid over a circle is never full-screen, whatever SETTINGS says
                 }
                 return a;
             }
 
-            public string Label => Mode.Length == 0 ? "the whole game" : $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
+            public string Label => Warm != null ? "the engine, kept warm for a host app" : Mode.Length == 0 ? "the whole game" : $"{Id} ({Mode}{(Intensity > 0 ? $" I{Intensity}" : "")}{(Players > 0 ? $", {Players} seats" : "")})";
         }
 
         static readonly Regex ModeRx = new("^[A-Za-z][A-Za-z0-9]{1,40}$", RegexOptions.CultureInvariant);
@@ -54,10 +81,15 @@ namespace CosmicShore.Launcher
             arg != null && arg.StartsWith(Scheme + "://", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>Parse a link; null with <paramref name="error"/> set when it is not a valid test-scene link.</summary>
-        public static Scene? Parse(string link, out string error)
+        public static Scene? Parse(string link, out string error) =>
+            Parse(link, Environment.GetEnvironmentVariable(KeyVariable), out error);
+
+        /// <summary>Parse with the control key this process was started with (null or empty: none), which a warm link needs.</summary>
+        public static Scene? Parse(string link, string? controlKey, out string error)
         {
             error = "";
             if (!IsLink(link) || link.Length > 400) { error = "not an amoebius:// link"; return null; }
+            if (IsWarm(link)) return ParseWarm(link, controlKey, out error);
             string rest = link[(Scheme.Length + 3)..];
             string query = "";
             int q = rest.IndexOf('?');
@@ -106,6 +138,36 @@ namespace CosmicShore.Launcher
             return new Scene(mode, intensity, players, seed, id, place);
         }
 
+        static Scene? ParseWarm(string link, string? controlKey, out string error)
+        {
+            error = "";
+            if (string.IsNullOrEmpty(controlKey) || !KeyRx.IsMatch(controlKey)) { error = "a warm engine is started by a host app, not by a link"; return null; }
+            string rest = link[(Scheme.Length + 3)..];
+            int q = rest.IndexOf('?');
+            if (!(q < 0 ? rest : rest[..q]).Trim('/').Equals("warm", StringComparison.OrdinalIgnoreCase)) { error = "expected amoebius://warm?port=N&owner=HWND"; return null; }
+            int port = 0; long owner = 0; (int w, int h) size = (1280, 720);
+            foreach (var pair in (q < 0 ? "" : rest[(q + 1)..]).Split('&', StringSplitOptions.RemoveEmptyEntries))
+            {
+                int eq = pair.IndexOf('=');
+                string k = eq < 0 ? pair : pair[..eq], v = eq < 0 ? "" : pair[(eq + 1)..];
+                switch (k)
+                {
+                    case "port":
+                        if (!int.TryParse(v, NumberStyles.None, CultureInfo.InvariantCulture, out port) || port < 1024 || port > 65535) { error = $"bad port '{v}'"; return null; }
+                        break;
+                    case "owner":
+                        if (!long.TryParse(v, NumberStyles.None, CultureInfo.InvariantCulture, out owner) || owner <= 0) { error = $"bad owner '{v}'"; return null; }
+                        break;
+                    case "size":
+                        if (!TryPair(v, 'x', 160, 16000, out size)) { error = $"bad size '{v}'"; return null; }
+                        break;
+                    default: break;
+                }
+            }
+            if (port == 0 || owner == 0) { error = "a warm engine needs port= and owner="; return null; }
+            return new Scene("", 0, 0, null, "warm", null, new WarmEngine(port, owner, size.w, size.h));
+        }
+
         /// <summary>Two integers in [min, max] joined by one separator ("120,-40", "1280x720").</summary>
         static bool TryPair(string v, char sep, int min, int max, out (int, int) pair)
         {
@@ -134,6 +196,9 @@ namespace CosmicShore.Launcher
                     Reg("add", key, "/ve", "/d", "URL:Amoebius test scene", "/f");
                     Reg("add", key, "/v", "URL Protocol", "/d", "", "/f");
                     Reg("add", key + @"\shell\open\command", "/ve", "/d", $"\"{exePath}\" \"%1\"", "/f");
+                    // What this launcher's links can do, for a host app that would otherwise have to try and see
+                    // (an older launcher opens its window on a link it does not know): 1 = amoebius://warm.
+                    Reg("add", key, "/v", "Warm", "/d", "1", "/f");
                     return "registered";
                 }
                 if (OperatingSystem.IsLinux())

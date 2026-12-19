@@ -105,7 +105,8 @@ namespace CosmicShore.UI
             if (progression) highest = Mathf.Min(highest, progression.GetMaxUnlockedIntensity(gameData.GameMode));
 
             var crossing = CrossingFor(config, gameData);
-            bool crossingOpen = crossing && (!progression || progression.IsGameModeUnlocked(crossing.Mode));
+            bool crossingOpen = crossing && (!progression || progression.IsGameModeUnlocked(crossing.Mode)) &&
+                                CanField(gameData, crossing);
             var job = DailyJob?.Invoke() ?? default;
 
             var step = BreathRules.Choose(won, intensity, highest, crossingOpen, RoundsThisSitting,
@@ -160,6 +161,30 @@ namespace CosmicShore.UI
             if (arena == GameModes.Random || arena == gameData.GameMode || gameData.IsArenaMatch) return null;
             var card = config.Card(arena);
             return card && card.ArenaRules ? card : null;
+        }
+
+        /// <summary>
+        /// Whether the roster of the match just played can field <paramref name="card"/>. False only for a card that
+        /// cannot end with one team (<see cref="ArcadeGameConfigureModal.NeedsTwoTeams"/>), a roster with no AI (none
+        /// played, none the card's opening seat count adds) and every human on one team: no AI can change sides and
+        /// nothing in the launch data says which human would, so the button does not offer that crossing
+        /// (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, section 6). A roster whose humans it cannot see is not held back.
+        /// </summary>
+        internal static bool CanField(GameDataSO gameData, SO_ArcadeGame card)
+        {
+            if (!ArcadeGameConfigureModal.NeedsTwoTeams(card.Mode) || gameData.SelectedPlayerCount == null) return true;
+            int seats = gameData.SelectedPlayerCount.Value;
+            int humans = Mathf.Max(0, seats - gameData.RequestedAIBackfillCount);
+            if (Mathf.Max(seats, card.MinPlayersAllowed) > humans) return true;
+
+            Domains? team = null;
+            foreach (var player in gameData.Players)
+            {
+                if (player is not Player human || !human || human.NetIsAI.Value) continue;
+                if (team.HasValue && human.NetDomain.Value != team.Value) return true;
+                team = human.NetDomain.Value;
+            }
+            return !team.HasValue;
         }
 
         /// <summary>
