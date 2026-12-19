@@ -31989,3 +31989,18 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-18, claude/showcase-cell-2) A merged colony is born at its swarm's size and grows to its own over about 10 s, with no jump in place or size; its members never pass through each other while its circle widens. A mimic stands inside the membrane at its own size (a Kaiju's mimic need not sit on the nucleus).
 - [ ] (2026-12-18, claude/showcase-cell-4) A crowd becomes the colony whose prisms its bodies fit best: Big, Giant and Kaiju form less often than before (about a third fewer merges), and no Big swarm has fewer than 6 bodies. Fillers that join a swarm drop their hearts as lime crystals when it merges.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
+
+## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
+
+Yash and Caleb, 2026-12-19: with the Play-time picker's "Ask every Play" off, the editor kept entering and leaving Play
+by itself (boot, sign-in, a game mode, stop, again) and stopping Play did not stop it. Cause: the Replay Uploader's
+video renderer (one Play session per replay, on by default, set up or not); a stopped session was started again by
+the after-Play step. Verified outside Unity only: `unity_refcompile` and `gates.sh`. Edit-mode tests to run:
+`ReplayUploaderAutoRenderTests` (4), `TestPurposePickerTests`.
+- [ ] Replay Uploader NOT set up (no server or key), "Ask every Play" off: play a recorded match, stop Play. The editor stays in Edit mode; the new replay is in the queue without a video.
+- [ ] Replay Uploader set up, Record video while I play off, Render video after Play on: play a match, stop Play. One render session starts for that match only (older replays in the list are "No video", not rendered).
+- [ ] During that render press Stop (the Play button): the editor stays in Edit mode and no other render starts; the replays left read "Render stopped (Render videos renders it)" and upload without a video.
+- [ ] Same with the window's Stop rendering button.
+- [ ] Render videos (the button) renders the ones left out, one Play session each, and ends in Edit mode by itself.
+- [ ] "Ask every Play" on, a render running: the picker never opens for the render's own Play; it still opens for your own Play press.
+- [ ] Press Render videos with a compile error in the project: after about 20 s the footer reads "rendering stopped: Play mode did not start" and the pill is back to READY.
