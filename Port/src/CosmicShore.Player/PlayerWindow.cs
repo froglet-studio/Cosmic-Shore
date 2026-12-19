@@ -216,6 +216,10 @@ namespace CosmicShore.Player
             _inputBridge.BeforeTick();
             BeforeTick?.Invoke(step);
             _script.BeforeTick(_frameIndex);
+            // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
+            // headless run does: closed unanswered, nothing granted (UnattendedBoot).
+            if (ArcadeAutoStart.Wanted && Control != null &&
+                !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
             if (ModelViewer.Path != null)
