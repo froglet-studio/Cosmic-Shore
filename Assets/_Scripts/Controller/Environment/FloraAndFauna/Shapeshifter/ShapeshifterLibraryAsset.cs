@@ -51,6 +51,43 @@ namespace CosmicShore.Gameplay
                  "granted a decode waits: its change takes longer, it never skips.")]
         [SerializeField, Min(1)] int decodesAFrame = 8;
 
+        [Header("Turns (Garrett, 2026-12-17: \"the ragdoll chain is perfect for the shapeshifters\")")]
+        [Tooltip("A body at rest answers its own turning with the ragdoll chain (ShapeshifterRagdoll): the head leads, " +
+                 "every strand follows through and springs back. Off: the skin turns rigidly, as before.")]
+        [SerializeField] bool ragdollTurns = true;
+        [Tooltip("How stiff the chain is: 0 a rope, 1 rigid. The lab's page, which Garrett picked, is 0.5.")]
+        [SerializeField, Range(0f, 1f)] float ragdollStiffness = ShapeshifterRagdoll.LabStiffness;
+        [Tooltip("The most bodies whose chain steps in one frame (about 0.2 ms each). A body not granted a step keeps the " +
+                 "skin it showed and steps the time it missed when it next is.")]
+        [SerializeField, Min(1)] int bendsAFrame = 10;
+        [Tooltip("Bodies farther than this from the camera turn rigidly (their bend is too small to see).")]
+        [SerializeField, Min(10f)] float bendReach = 700f;
+
+        [Header("Mimic murmuration (Garrett, 2026-12-17: a swarm swims as a mimic of the larger form, then becomes it)")]
+        [Tooltip("ShapeshifterMurmurationFields.bytes (generated: murmuration/bake_fields.py): each colony's solid shape per " +
+                 "phase and its learned recipe. A converging swarm whose colony has one schools in its shape before it " +
+                 "merges; one without converges on a point as before.")]
+        [SerializeField] TextAsset murmurationFields;
+        [Tooltip("Off: every swarm converges on a point and merges, as before.")]
+        [SerializeField] bool mimicMurmuration = true;
+        [Tooltip("Steps of the murmuration a second (the lab's page runs one a frame). Its speeds and its swim cycle " +
+                 "(240 steps) are in steps, so this sets how fast the mimic moves.")]
+        [SerializeField, Range(5f, 60f)] float mimicStepsPerSecond = 20f;
+        [Tooltip("How long a swarm holds the larger form's shape before it becomes it, from when its field is ready. The " +
+                 "lab's swarms take shape in 120 to 240 steps.")]
+        [SerializeField, Min(2f)] float mimicSeconds = 16f;
+
+        [Header("Ecology (Garrett, 2026-12-17: \"the ecology test was great\")")]
+        [Tooltip("In a cell that grows flora, its shapeshifters meet the cell's demand (ShapeshifterEcology): eating too " +
+                 "fast closes the grow gate, splits later and sends a swarm to become a colony; too slowly splits sooner " +
+                 "and breaks a colony apart. A cell with no flora is untouched. Off: the lifecycle as before.")]
+        [SerializeField] bool ecology = true;
+        [Tooltip("The flora stock the cell's shapeshifters hold, a share of the cell's planting budget (its Frenzy volume).")]
+        [SerializeField, Range(0.1f, 0.9f)] float ecologyTarget = 0.5f;
+        [Tooltip("Steps of the lab's ecology a game second: its time constants (how fast it measures, how long it waits " +
+                 "before a merge or a break) are in steps, learned on the lab's page at about 20 a second.")]
+        [SerializeField, Range(1f, 60f)] float ecologyStepsPerSecond = 20f;
+
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
                  "Space forms are thinned in the decoder). Every other element is 1.")]
@@ -145,6 +182,130 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        int _bendFrame = -1, _bendsTaken;
+
+        public bool MimicMurmuration => mimicMurmuration && murmurationFields;
+        public float MimicStepsPerSecond => mimicStepsPerSecond;
+        public float MimicSeconds => mimicSeconds;
+
+        ShapeshifterMurmuration.Bank _bank;
+        bool _bankRead;
+        readonly Dictionary<string, System.Threading.Tasks.Task<ShapeshifterMurmuration.Field>> _fields = new();
+        readonly List<string> _fieldOrder = new();
+        /// <summary>The most built fields kept between swarms (a Giant's is up to about 56 MB while it is built).</summary>
+        const int FieldsKept = 2;
+
+        /// <summary>The baked murmuration bank, or null without one.</summary>
+        public ShapeshifterMurmuration.Bank Murmurations
+        {
+            get
+            {
+                if (_bankRead) return _bank;
+                _bankRead = true;
+                if (!murmurationFields) return null;
+                try { _bank = ShapeshifterMurmuration.Bank.Parse(murmurationFields.bytes); }
+                catch (Exception e) { CSDebug.LogError($"{name}: the murmuration bank does not read ({e.Message}); swarms converge on a point."); }
+                return _bank;
+            }
+        }
+
+        /// <summary>True when <paramref name="colonyKey"/> has a baked murmuration field.</summary>
+        public bool HasMimic(string colonyKey) => MimicMurmuration && Murmurations != null && Murmurations.TryGet(colonyKey, out _);
+
+        /// <summary>
+        /// The colony's built murmuration field and recipe. The first ask starts building it on a worker thread (blur
+        /// levels and local maxima, 0.2 to 2.5 s) and answers false; ask again each frame until it is ready. The last
+        /// <see cref="FieldsKept"/> fields stay built for the next swarm.
+        /// </summary>
+        public bool TryMimicField(string colonyKey, out ShapeshifterMurmuration.Field field, out ShapeshifterMurmuration.Settings settings)
+        {
+            field = null; settings = null;
+            if (!HasMimic(colonyKey)) return false;
+            Murmurations.TryGet(colonyKey, out var entry);
+            if (!_fields.TryGetValue(colonyKey, out var task))
+            {
+                while (_fieldOrder.Count >= FieldsKept)
+                {
+                    _fields.Remove(_fieldOrder[0]);
+                    _fieldOrder.RemoveAt(0);
+                }
+                var recipe = entry.NewSettings();
+                task = System.Threading.Tasks.Task.Run(() =>
+                {
+                    var f = entry.NewField();
+                    f.Build();
+                    if (recipe.Rel > 0f) f.BuildLocalMax();
+                    return f;
+                });
+                _fields[colonyKey] = task;
+                _fieldOrder.Add(colonyKey);
+                return false;
+            }
+            if (!task.IsCompleted) return false;
+            if (task.IsFaulted)
+            {
+                CSDebug.LogError($"{name}: the murmuration field of {colonyKey} did not build ({task.Exception?.GetBaseException().Message}).");
+                return false;
+            }
+            field = task.Result;
+            settings = entry.NewSettings();
+            return true;
+        }
+
+        /// <summary>True when the field of <paramref name="colonyKey"/> failed to build (the swarm stops waiting for it).</summary>
+        public bool MimicFailed(string colonyKey) => _fields.TryGetValue(colonyKey, out var t) && t.IsFaulted;
+
+        /// <summary>A new ecology controller for a cell that grows flora, or null with the ecology off.</summary>
+        public ShapeshifterEcology NewEcology() => ecology
+            ? new ShapeshifterEcology(new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
+            : null;
+
+        public bool RagdollTurns => ragdollTurns;
+        public float RagdollStiffness => ragdollStiffness;
+        public float BendReach => bendReach;
+
+        /// <summary>One of this frame's chain steps, if any is left (<see cref="bendsAFrame"/>).</summary>
+        public bool TakeBend()
+        {
+            int frame = Time.frameCount;
+            if (frame != _bendFrame)
+            {
+                _bendFrame = frame;
+                _bendsTaken = 0;
+            }
+            if (_bendsTaken >= bendsAFrame) return false;
+            _bendsTaken++;
+            return true;
+        }
+
+        /// <summary>The rest skin of <paramref name="form"/> at a strand width into the caller's arrays: its vertices
+        /// (VertexCount x 3) and every strand's centre line (strands x rings x 3), in the body's space (the ragdoll
+        /// chain's rest).</summary>
+        public void RestSkin(int form, float strandWidth, float[] positions, float[] centres)
+        {
+            var lib = Library;
+            var f = lib.Forms[form];
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, positions, _normals, strandWidth, centres);
+        }
+
+        /// <summary>A body's own mesh shows the rest skin of <paramref name="form"/> (vertices and normals), ready to be
+        /// bent with <see cref="UploadVertices"/>.</summary>
+        public void ShowRest(Mesh mesh, int form, float strandWidth)
+        {
+            var lib = Library;
+            var f = lib.Forms[form];
+            _genome.Decode(lib.Genomes, form * lib.Dim, f.Cx, f.Cy, f.Cz, f.Scale, _positions, _normals, strandWidth);
+            Upload(mesh, f.Cx, f.Cy, f.Cz, f.Scale);
+        }
+
+        /// <summary>New vertices for a body's own mesh (a bend: the normals stay the rest skin's).</summary>
+        public void UploadVertices(Mesh mesh, float[] positions)
+        {
+            for (int i = 0, k = 0; i < _v3.Length; i++, k += 3)
+                _v3[i] = new Vector3(positions[k], positions[k + 1], positions[k + 2]);
+            mesh.SetVertices(_v3);
+        }
+
         /// <summary>What every colony member is made of, and which colony a swarm can become; null (logged once) when
         /// the table is missing or does not fit the library.</summary>
         public ShapeshifterRecipes Recipes
@@ -203,6 +364,10 @@ namespace CosmicShore.Gameplay
             _thinMeshes = null;
             _speciesOfForm = null;
             _recipes = null;
+            _bank = null;
+            _bankRead = false;
+            _fields.Clear();
+            _fieldOrder.Clear();
             _recipesFailed = false;
         }
 

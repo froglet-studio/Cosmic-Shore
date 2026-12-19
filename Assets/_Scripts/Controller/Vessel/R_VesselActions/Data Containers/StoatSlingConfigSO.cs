@@ -221,9 +221,11 @@ namespace CosmicShore.ScriptableObjects
 
         [Header("Mass - the hole eats, the stone stays (Yash, 2026-12-10; Docs/Stoat/MASS_PLAN.md)")]
         [Tooltip("Every this many prisms the placed holes swallow, the Stoat gains one whole petal of feedElement, straight " +
-                 "into its flower - no crystal. The count carries from hole to hole. 0 = off. Granted only on the machine " +
-                 "that simulates the hull; levels travel to the other peers from there.")]
-        [SerializeField, Range(0, 100)] int prismsPerFeedLevel = 10;
+                 "into its flower - no crystal. The count carries from hole to hole. 0 = off, and 0 SHIPS (Yash and Caleb, " +
+                 "2026-12-19: a hole dropped in a dense patch levelled Mass up for free; Mass comes from Mass crystals, as on " +
+                 "every other hull). Granted only on the machine that simulates the hull; levels travel to the other peers " +
+                 "from there.")]
+        [SerializeField, Range(0, 100)] int prismsPerFeedLevel;
         [Tooltip("The element the feed pays. Mass: a fed hole makes the next hole heavier (holePull).")]
         [SerializeField] Element feedElement = Element.Mass;
         [Tooltip("Off (Yash, 2026-12-10): only rival and neutral prisms feed; a hole in your own trail pays nothing. " +
@@ -237,18 +239,21 @@ namespace CosmicShore.ScriptableObjects
                  "two-rail trail slab, which the stone was sized from until the Stoat laid one trail (Caleb, 2026-12-14); " +
                  "kept so the stones did not change size with the trail.")]
         [SerializeField] Vector3 stoneBaseScale = new(20f, 0.75f, 5.5f);
-        [Tooltip("The stone's size at Mass 0, x the stone's base size.")]
-        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1.5f;
+        [Tooltip("The stone's size at Mass 0, x the stone's base size. The scale is uniform on all three axes, so the " +
+                 "stone's VOLUME (what the volume books score) goes with its cube: x2 here is x8 the mass.")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1f;
         [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
-        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.5f;
+        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.1f;
         [Tooltip("The smallest stone, x the trail prism.")]
-        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 1f;
-        [Tooltip("The largest stone, x the trail prism.")]
-        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 8f;
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 0.5f;
+        [Tooltip("The largest stone, x the stone's base size. 2.5 (Yash, 2026-12-19, after the Brood Rush judge: 1.2, 1/102 of " +
+                 "the volume, left the Stoat the weakest builder; 2.5 is 1/11 of the volume the 5.6 before it gave and " +
+                 "puts a Mass 10 Stoat near the field's level).")]
+        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 2.5f;
         [Tooltip("A SUPER-shielded stone's size, x the size the rule above gives (Yash, 2026-12-12: \"those super shielded " +
                  "prisms are so big, they need to be reduced by 60%\"). The Mass 5 Neutron Star's stone and the omni crystal's " +
                  "super prism; a plain shielded stone is not scaled. Applied after the clamp, so it may go under stoneScaleMin. 1 = the same size.")]
-        [SerializeField, Range(0.1f, 2f)] float superStoneScale = 1f;
+        [SerializeField, Range(0.1f, 2f)] float superStoneScale = 0.45f;
         [Tooltip("Seconds a stone lives. 0 (Yash, 2026-12-10): it lives as a trail prism does.")]
         [SerializeField, Min(0f)] float stoneLifetime;
         [Tooltip("MASS level 5, Neutron Star (Yash, 2026-12-10; Docs/Stoat/MASS_L5_PLAN.md): the stone is laid SUPER-shielded " +

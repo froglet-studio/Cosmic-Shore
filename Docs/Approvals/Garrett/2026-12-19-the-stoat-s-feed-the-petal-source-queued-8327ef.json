@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-19-the-stoat-s-feed-the-petal-source-queued-8327ef",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T08:20:07+00:00",
+  "area": "the element economy (Docs/ELEMENTAL_ECONOMY.md)",
+  "summary": "The Stoat's feed, the petal source queued for you on 2026-12-04, now ships off (prismsPerFeedLevel 0): the Stoat's Mass comes from Mass crystals only.",
+  "why": "Yash and Caleb's Brood Rush playtests: a hole dropped in a dense patch levelled Mass up for free.",
+  "branch": "claude/stoat-mass-rebalance",
+  "commit": "da78f933b",
+  "paths": [
+    "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset",
+    "Docs/ELEMENTAL_ECONOMY.md"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ],
+    "elements": [
+      "Mass"
+    ],
+    "step": "1"
+  }
+}

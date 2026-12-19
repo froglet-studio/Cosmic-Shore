@@ -2806,6 +2806,11 @@ effect) and by the shared budget (`PrismInteractionLod`, config `Resources/Prism
 **Round 15 (Garrett, 2026-10-25) — the suction comes apart on the destruction's cut and ladder:** *"lets use the silver
 gnomen triangles that are used on the explosion shader on the suction shader. Use the same LOD system as well."*
 
+- **The SUCTION kind into a black hole: the soliton disk** (2026-12-19, `PrismBurstAccretionPose`, the same program):
+  when the eater is a hole with a disk (`BlackHoleWarp.TryGetDisk`, LensLite), the suction's fragments wind round the
+  hole's spin axis, are drawn out along the orbit and drain at the shadow, instead of the path below. Same instances,
+  caps, life and live sink; the stamp carries the disk in `_SlicePlane.yzw` (axis x rim; zero = the ordinary suction)
+  and `_SliceAxis.w` (inner radius), the shape is the global `_PrismAccretionShape`. `Docs/BLACK_HOLE.md` §5.5.2.
 - **The SUCTION kind** (kind 7, `PrismBurstSuctionPose`, its own program `_BURST_SUCTION`): a consumed prism is drawn
   on the destruction's own mesh at the destruction's own depth (`PrismInteractionLod.TrySuction` runs `PickDepth`,
   the crowding steps and the triangle fit exactly as `TryDestruction` does), and every silver triangle and gnomon is

@@ -290,7 +290,7 @@ namespace CosmicShore.Editor
             bool record = EditorGUILayout.Toggle(new GUIContent("Record matches in the editor",
                 "Record every match in this editor even while the game's Record Matches is off. Player builds are not affected."), settings.RecordInEditor);
             bool render = EditorGUILayout.Toggle(new GUIContent("Render video after Play",
-                "Render an MP4 of each new replay after Play mode ends."), settings.RenderVideoAfterPlay);
+                "Render an MP4 of each replay of the play test that just ended (Play mode starts and stops by itself, once per replay). Only once the server and key are set. Stopping Play, or Stop rendering, stops it for good; Render videos makes the videos left out."), settings.RenderVideoAfterPlay);
             var resolution = (ReplayVideoResolution)EditorGUILayout.EnumPopup(new GUIContent("Recording resolution",
                 "Video resolution. 1080p unless you choose otherwise."), settings.Resolution);
             int fps = EditorGUILayout.IntSlider(new GUIContent("Frame rate"), settings.FrameRate, 24, 120);

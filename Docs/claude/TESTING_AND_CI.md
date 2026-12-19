@@ -11,6 +11,17 @@
 - **SOAP tests**: `Assets/_Scripts/Tests/Editor/SoapCoreTests.cs` (behaviour) and `SoapFormatTests.cs` (the asset format our SOAP shares with the Obvious plugin it replaced on 2026-11-06; `Docs/claude/ARCHITECTURE_CORE.md` § SOAP)
 - **Test scenes**: `Assets/_Scenes/TestInput/`, `Assets/_Scenes/Game_TestDesign/`
 
+### Headless: one command, no Unity editor (2026-12-13)
+
+**`python3 Tools/Build/headless_check.py`** (fast tier, every commit) and **`--full`** (before a merge) run every
+headless layer and print one table: the `/ship` gates and the reference compile, every discovered
+`Tools/Build/*_harness`, and, in the full tier, **every EditMode test file executed on Amoebius and judged against the
+merge base** (`Tools/Build/editmode_headless/run.py`: 7,071 tests ran on 2026-12-13, where none ran headless before).
+A layer that could not run is never reported as passed. `bash Tools/Build/ensure_dotnet.sh [--sdk]` installs the .NET
+roots a cloud session lacks (27 s). The measured inventory, what each layer proves and does not, the gap ranking and
+the next upgrades: [`Docs/Testing/HEADLESS.md`](../Testing/HEADLESS.md). It does not replace the verify rule below or
+the real editor.
+
 ### Build & CI
 
 Workflows in `.github/workflows/` (2026-10-29):
