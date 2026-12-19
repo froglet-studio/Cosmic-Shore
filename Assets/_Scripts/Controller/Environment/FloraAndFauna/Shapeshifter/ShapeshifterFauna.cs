@@ -300,6 +300,16 @@ namespace CosmicShore.Gameplay
         /// <summary>Its live body prisms.</summary>
         public int PrismCount => _body?.PrismCount ?? 0;
 
+        /// <summary>What its body weighs: the world volume of its live prisms, each at its size.</summary>
+        public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
+
+        /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        public static void ReportEaten(Cell host, float volume)
+        {
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+        }
+
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
 
@@ -1190,7 +1200,15 @@ namespace CosmicShore.Gameplay
 
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
-            born.Prepare(colony, crystals, meet, fromScale);
+            // a Big or Giant is born the size its swarm's mass pays for and eats the rest (Garrett, 2026-12-19); a Kaiju
+            // leaves the cell, so it owes the cell nothing and grows to its size as it goes
+            float brought = -1f;
+            if (_lib.Colonies[colony].Tier != (int)ShapeshifterColonyTier.Kaiju)
+            {
+                brought = 0f;
+                for (int i = 0; i < swarm.Count; i++) brought += swarm[i].BodyVolume;
+            }
+            born.Prepare(colony, crystals, meet, fromScale, brought);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);

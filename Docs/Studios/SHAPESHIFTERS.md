@@ -450,6 +450,7 @@ mimicking giant fauna. kaiju should have a little cell with its own omnicrystal 
 | where a merged colony lives | Big and Giant: a circle round the cell's centre through where the swarm met, inside the membrane; Kaiju: the same, then it spirals out and leaves with every crystal | `ShapeshifterColony.Prepare`, `ShapeshifterOrbit.Through`, `Depart` |
 | which colony a crowd becomes (2026-12-18, Garrett's "yes" to the transitions study's recommendation 4) | not only the largest recipe it holds: every colony and count it can make by its crystals (recipe holders nearest first, then fillers that bring the prisms nearer) or by its prisms (bodies nearest first summing exactly to the form's), the lowest change winning; a Big needs at least 6 bodies (`leastBigSwarm`, Garrett's card: "Wait for about 6 bodies"). Twin of the model, bar B25 | `ShapeshifterRecipes.Choose`, `ShapeshifterFauna.ChooseFrom` |
 | a merged colony grows in (2026-12-18) | it is born at the size its swarm was (its mimic's scale, or the crowd's spread without one) and grows to its own over `growSeconds` (10 s), its circle widening only as the body needs; a Kaiju's swarm mimics it at about 0.13-0.16 of its length, so without this it appeared six times larger than the swarm that made it | `Prepare(fromScale)`, `Grown`, `Widen` |
+| a merged colony grows into its size by eating (2026-12-19, Garrett: "new forms can grow into their size by eating") | a Big or Giant is weighed at its own size once its members are born; it shows the size its swarm's mass pays for (the cube root of brought over full volume) and, while short, grazes the nearest flora prism within `biteReach` of each member in turn every `biteSeconds`, the meal counted by the cell's ecology, until it is full; then it stops eating. A colony that breaks before it is full frees its members with that share of their prisms. A Kaiju owes the cell nothing (it leaves) and grows over `growSeconds` | `Prepare(broughtVolume)`, `GrowIntoSize`, `Graze`, `PaidShare` |
 | grow | a colony takes in the free shapeshifter whose crystal its next count asks for | `ShapeshifterColony.TryAbsorb` |
 | hurt, split | a member's death: the largest count of its own colony its members hold, else the largest colony they make; members with no station go free as shapeshifters | `CloseRanks`, `GoFree` |
 | bud (the Volvox) | at its full count it ripens 90 s, then becomes two of its kind | `Bud`, the table's `@buds` line |
@@ -463,7 +464,10 @@ floor and top, seeded random swarms, a one-domain swarm), and the merged colony'
 - Free shapeshifters are born in any of the four domains (`bornInAnyDomain`, set by the generator). Without it a
   one-domain cell can never hold a many-domain recipe; it departs from "fauna spawn in one colour" for this cell only.
 - A minted crystal takes the shapeshifter's own element and the domain of what it ate.
-- A minted crystal the merge has no room for is lost (it was never an object); a spare heart drops as a lime crystal.
+- A minted crystal the merge has no room for drops as an active lime crystal beside the body that carried it (Garrett,
+  2026-12-19: "yes spare crystals drop as lime"), as does every minted crystal of a shapeshifter that dies, that a
+  colony takes in, or that a pairwise merge cannot carry past four (`LifeFormCrystal.FreeLoose`). A spare heart drops
+  as a lime crystal as before.
 - A Giant's omni heart costs no crystals. Garrett (2026-12-13): "it should be inactive (blue) and activate upon death
   consistent with other fauna": it is a living heart (blue, sealed) and activates when the colony dies.
 - The shipped random kaiju also uses its recipe: hurt, it sheds free shapeshifters outside the membrane, which swim
