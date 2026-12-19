@@ -32254,3 +32254,16 @@ Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, 
 `Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). No game code changed. Verified outside Unity only: `unity_refcompile`
 player and editor, the matrix on the no-Unity runner.
 - [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.
+
+## 🔴 Breath button: no crossing a one-team human roster cannot field (2026-12-19, `claude/loving-clarke-cl4rr7`, NOT RUN IN EDITOR)
+
+`ScoreboardBreath.CanField` (`Assets/_Scripts/UI/ScoreboardBreath.cs`): the end screen's breath button no longer offers
+a crossing to a card that cannot end with one team (Broadside) when every human played on one team and no AI is there
+to change sides. Closes `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md` section 6 item 2. Verified outside Unity only: the
+launch matrix's breath test on the no-Unity runner (it now holds whether the crossing is offered), both reference
+compiles.
+- [ ] Party of two (MPPM), both humans on Jade, no AI, play a Charge arcade card whose crossing is Broadside and win
+      enough rounds for the crossing to come up. **Pass:** the breath button shows the next rung (or the daily job),
+      never "Broadside"; nothing is logged.
+- [ ] Same party with one AI added on Jade. **Pass:** the button offers Broadside and the match seats that AI on
+      another team (unchanged behaviour).
