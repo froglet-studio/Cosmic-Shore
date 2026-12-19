@@ -180,8 +180,15 @@ namespace CosmicShore.Player
             // game's Entities Graphics support probe passes as it does on a desktop GPU. A
             // headless run never gets here and stays on the MeshRenderer path, like -nographics.
             SystemInfo.supportsComputeShaders = true;
-            if (Control != null) { Control.Quit = () => _window.Close(); Control.FrameMs = LastFrameMs; }
+            if (Control != null)
+            {
+                Control.Quit = () => _window.Close();
+                Control.FrameMs = LastFrameMs;
+                // window show / place: from then on the game draws at the window's own size, not the hidden run's.
+                Control.Window = arg => HostWindow.Command(_window, arg, () => Control.VirtualSize = null);
+            }
             if (StartHidden && Control != null) Control.VirtualSize = (_width, _height);
+            HostWindow.Attach(_window);
             _boot = new PlayerBoot { NoScene = ModelViewer.Path != null };
             SessionReport.Log = _boot.Log;
             SessionReport.Frame = () => _frameIndex;
@@ -218,7 +225,8 @@ namespace CosmicShore.Player
             _script.BeforeTick(_frameIndex);
             // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
             // headless run does: closed unanswered, nothing granted (UnattendedBoot).
-            if (ArcadeAutoStart.Wanted && Control != null &&
+            // A host's player (--owner) is a person's: they answer the prompts themselves, in the host's slot.
+            if (ArcadeAutoStart.Wanted && Control != null && HostWindow.Owner == 0 &&
                 !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
@@ -233,7 +241,7 @@ namespace CosmicShore.Player
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
             _boot.Tick(step);
-            if (_boot.QuitNow) _window.Close();
+            if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
             // One clock for every frame figure (session report, F3, the control port, the game's DiagnosticsHUD):
             // the frame the loop just completed, as FrameTimingManager measured it.
@@ -248,7 +256,18 @@ namespace CosmicShore.Player
                 Console.WriteLine($"[tick] simulation {(System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency:F1} ms (frame {_frameIndex})"
                     + $" | avg/30: {CosmicShore.Engine.GameLoop.Current?.TakePhaseReport(30)} | {GcReport()}");
             _inputBridge.AfterTick();
+            if (HostIdle) System.Threading.Thread.Sleep(70);
         }
+
+        /// <summary>
+        /// A host's warm player (--owner) with its window hidden, booted and with nothing asked of it: it ticks a few
+        /// times a second and draws nothing. A `play` on its way to a level, a screenshot and a shown window all run at full speed.
+        /// </summary>
+        bool HostIdle => HostWindow.Owner != 0 && !Scripted && _window is IWindow { IsVisible: false }
+                         && (ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames)   // the boot itself runs at full speed
+                         && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+
+        const int BootFrames = 3600;
 
         int _gc0, _gc1, _gc2; TimeSpan _gcPause;
 
@@ -284,6 +303,7 @@ namespace CosmicShore.Player
             int w = vs?.w ?? winW, h = vs?.h ?? winH;
             Screen.width = w;
             Screen.height = h;
+            if (HostIdle) { _frameIndex++; return; }
             if (_frameIndex + 1 < RenderFrom && !_shots.ContainsKey(_frameIndex + 1) && !FrameRecorder.Wants(_frameIndex + 1) && Control is not { WantsFrame: true })
             {
                 _frameIndex++;
