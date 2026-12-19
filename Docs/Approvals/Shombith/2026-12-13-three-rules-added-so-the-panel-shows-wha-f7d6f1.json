@@ -7,6 +7,7 @@
   "summary": "Three rules added so the panel shows what flies: (1) a team the mode cannot seat is not offered - on Astro League the Gold tile is hidden and Gold cannot be picked or given an AI (the match moved such a pilot to Jade); (2) on an arena card, an AI put in a hull that a pilot then claims goes back to no pick and its seat shows no hull (the match was dealing it another hull); (3) when a guest joins after the card opened, the seat count follows the party (the launch kept the old count). Also: a panel is re-wired after the modal was disabled and enabled.",
   "why": "Found by the launch fidelity matrix Yash asked for (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md); each was a case of the panel showing one thing and the match flying another.",
   "branch": "claude/arcade-fidelity-s2-matrix",
+  "pr": 2973,
   "lane": "arcade-screen",
   "commit": "e37dab50c",
   "paths": [

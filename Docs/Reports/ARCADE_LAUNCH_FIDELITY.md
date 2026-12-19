@@ -3,7 +3,7 @@
 **From:** a Claude Code session for Yash, 2026-12-13 (three rounds: the second added Play Again, the other launch
 routes and fixes 5 to 9; the third the menu's seed, the intensity locks and fixes 10 and 11; the mutation audit then
 added three setups a card and two readings, PRESSED and DRAWN: section 4). **Branch:** `claude/gifted-lovelace-i8i86f`
-(written on `claude/arcade-fidelity-s2-matrix`, merged there); a pull request into `bleeding-edge` was opened on 2026-12-19,
+(written on `claude/arcade-fidelity-s2-matrix`, merged there); pull request 2973 into `bleeding-edge` was opened on 2026-12-19,
 with `bleeding-edge` merged in first and the matrix run again on that tree (same counts, 0 mismatches). **Status:**
 built and run on the no-Unity runner only. The fixes in the configure modal and the spawner's refactor have **never
 run in the Unity editor or on a device**; the checks only Unity can make are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`

@@ -914,7 +914,7 @@
         "the core four"
       ],
       "branch": "claude/gifted-lovelace-i8i86f",
-      "branchNote": "pull request into bleeding-edge opened 2026-12-19",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
       "summary": "A static checker that reads every card on the Arcade and Arena rosters (91) and says, in a few seconds with no Unity, whether its scene has the standard arcade architecture (controller, AI spawner, the shared canvas with HUD, scoreboard, results and pause, turn monitors, scoring) and whether the card's intensity, domain, seat, AI and hull numbers agree with the scene. It also checks the menu side: that every card opens on the right configure panel and that the three panels have their controls wired. 86 cards are clean, 1 defect fixed (Joust's lower-is-better flag), the Maelstrom hub accepted (18 exceptions), 15 known open findings listed (four older scenes without the cell, flora and fauna network syncs, and a lower-is-better switch that names 3 of 66 modes). It also fails a race whose controller the real-play run does not know it must never end. Never run in the Unity editor.",
       "paths": [
         "Tools/Build/check_arcade_contract.py",
@@ -954,7 +954,7 @@
         "the core four"
       ],
       "branch": "claude/gifted-lovelace-i8i86f",
-      "branchNote": "pull request into bleeding-edge opened 2026-12-19",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
       "summary": "A no-Unity test matrix that opens every Arcade and Arena card on the real configure modal and panel, launches it under default, named and seeded random setups (1,915 setups for 91 cards in about 23 seconds of tests, 110 with the build), and holds what was pressed equal to what the panel shows and draws, what the launch writes, what the spawn seats and what the scoreboard reports; Play Again and the re-opened card are held too. Ten mismatches and a dead panel were found and fixed in the game's launch chain, each kept as a named test. A mutation audit breaks the launch chain one line at a time (43 breaks) and shows the checks notice every one: 41 through the matrix's cards, 1 through its scoring-rule check, 1 through real play only. One command runs it with the contract and real play: python3 Tools/Build/arcade_fidelity.py. Never run in the Unity editor.",
       "paths": [
         "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
@@ -1004,7 +1004,7 @@
         "the core four"
       ],
       "branch": "claude/gifted-lovelace-i8i86f",
-      "branchNote": "pull request into bleeding-edge opened 2026-12-19",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
       "summary": "Every playable Arcade and Arena card (90; the Maelstrom hub is not played) is launched from its real launch panel on Amoebius, the no-Unity engine, four times: nothing pressed and then Play Again, two seeded-random setups, and the card opened again. What the panel showed at Start is compared with what was launched, what the match seated and what the end screen reports. 2026-12-13: 360 setups, 0 mismatches; the end screen was read in all 360; Play Again and the re-opened card held on all 90 cards; 349 setups clean, 11 with an error logged during the match. One defect found and fixed (a remembered roster lost a seat). Two decisions are listed for Garrett (Play Again deals an unpicked arena AI another hull; more than three AI can be put on one team). The same run exists for Unity batchmode (ModeSmokeLauncher, -smokeFidelity) and has never been run there.",
       "paths": [
         "Assets/_Scripts/System/RealPlayFidelity",

@@ -7,6 +7,7 @@
   "summary": "Third round: Start now also writes the shared selected hull (GameDataSO.selectedVesselClass) from the panel, beside the intensity, in SyncLaunchTermsFromRow: the menu's seed could rewrite it between a pilot's hull claim and Start, and the scene re-reads the owner's hull from it (claimed Dolphin, flew Squirrel). LaunchPreferenceRules.ResolveIntensity never answers below the card's lowest level (it answered 0 for a mode the player has not unlocked).",
   "why": "Found by the launch fidelity matrix after a mutation audit (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, section 4c and rows 10-11).",
   "branch": "claude/arcade-fidelity-s2-matrix",
+  "pr": 2973,
   "lane": "arcade-screen",
   "commit": "b4b8fa014",
   "paths": [

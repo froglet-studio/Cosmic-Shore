@@ -7,6 +7,7 @@
   "summary": "The spawner's seating decisions were moved, unchanged, into statics the new launch fidelity matrix also runs: SeatHumansForMatch (the humans block of OnNetworkSpawn), PrepareAISeating and SeatAIHull (the body of ResolveAIVesselType). No behaviour change, but the same lines moved, so prototype-level's edits to this file will need a hand merge.",
   "why": "Yash asked for a headless check that what the configure panel shows is what the match seats; the test has to seat pilots with the spawner's own code.",
   "branch": "claude/arcade-fidelity-s2-matrix",
+  "pr": 2973,
   "lane": "netcode",
   "commit": "e37dab50c",
   "paths": [

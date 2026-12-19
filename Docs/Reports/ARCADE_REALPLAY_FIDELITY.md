@@ -4,7 +4,7 @@ For Yash, who asked: "whatever is there in the config panel should come in the g
 ends that I chose one gold, one jade, one ruby, and here it shows I had a teammate of gold and one ruby. I chose no
 intensity, it defaulted to 4, I saw it in the UI, but when I'm playing it's intensity 1."
 
-Branch `claude/gifted-lovelace-i8i86f` (a pull request into `bleeding-edge` was opened on 2026-12-19). How the run works and how to run it:
+Branch `claude/gifted-lovelace-i8i86f` (pull request 2973 into `bleeding-edge` was opened on 2026-12-19). How the run works and how to run it:
 `Docs/LAUNCH/SMOKE_TEST.md`, "The fidelity run". This file is the results of the slowest of three layers; the other
 two have their own reports: the static contract (`ARCADE_CONTRACT.md`) and the launch matrix
 (`ARCADE_LAUNCH_FIDELITY.md`, and `ARCADE_FIDELITY_MUTATIONS.md` for what the matrix is proven to catch). One command

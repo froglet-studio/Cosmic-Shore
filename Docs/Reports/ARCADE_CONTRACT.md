@@ -1,7 +1,7 @@
 # Arcade contract: does every card have the standard arcade architecture? (report for Yash)
 
 **From:** a Claude session for Yash, 2026-12-13; the counts were run again on 2026-12-19 with `bleeding-edge`
-merged in. **Branch:** `claude/gifted-lovelace-i8i86f` (a pull request into `bleeding-edge` was opened on 2026-12-19;
+merged in. **Branch:** `claude/gifted-lovelace-i8i86f` (pull request 2973 into `bleeding-edge` was opened on 2026-12-19;
 written on `claude/arcade-fidelity-s1-contract`, merged there).
 **Status:** a static checker, run on all 91 listed cards in a few seconds with no Unity. **Nothing here was run in
 the Unity editor**: the checker reads the shipped YAML and C#, it does not load a scene or play a match.

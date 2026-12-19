@@ -1,7 +1,7 @@
 # Arcade fidelity mutation audit: does the launch matrix notice a broken game? (report for Yash)
 
 **From:** a Claude Code session for Yash, 2026-12-13. **Branch:** `claude/gifted-lovelace-i8i86f` (written on
-`claude/arcade-fidelity-s6-mutations`, merged there); a pull request into `bleeding-edge` was opened on 2026-12-19
+`claude/arcade-fidelity-s6-mutations`, merged there); pull request 2973 into `bleeding-edge` was opened on 2026-12-19
 (the audit was not run again for it: "What was and was not run" below). **Status:** run on the
 no-Unity runner (the engine port) and, for two mutations, on the Amoebius real-play run. **Nothing here ran in the
 Unity editor or on a device.**
