@@ -1,13 +1,18 @@
 # The Stoat in Amoebius
 
-Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a` (cut from `claude/stoat-hole-lensing`).
+Checked 2026-12-19 on Windows 11, branch `claude/stoat-in-amoebius-56158a`. **This is a test branch, not one to
+merge:** it carries the Stoat's three open changes together (the hole's look #2911, the neck bite aimed along the
+reticle #2965, the Mass rebalance #2966) and the engine's injected render passes (#2920), so one branch plays all of
+them. Each of those still merges through its own PR.
 Amoebius compiles `Assets/_Scripts` as it is, so the Stoat's mechanics are the game's own code. This page says how to
 fly it there, what matches the Unity design, what does not yet, and what the hole's physics cost.
 
 ## 1. Fly it yourself
 
 1. Unzip `Port/dist/Amoebius-Windows.zip` and run `Amoebius.exe`.
-2. On the PLAY page pick the branch `claude/stoat-in-amoebius-56158a` (or `bleeding-edge` once the PR is merged).
+2. On the PLAY page pick the branch `claude/stoat-in-amoebius-56158a`. A branch only shows a change once that change
+   is on it: `bleeding-edge` has none of the four above until their PRs merge. On 2026-12-19 `bleeding-edge` also did
+   not compile in Amoebius at all (section 5), so a START there could not show new code.
 3. Press **START GAME** (the offline start, not START ONLINE). The first start builds the game and takes a few minutes.
 4. A new profile asks for a pilot name once.
 
@@ -54,9 +59,15 @@ Also seen working:
   gravity field's box pass runs every frame a hole is up (`BlackHole.GravityField.BoxContacts`).
 - The hole does not pull the vessel that laid it (`BlackHoleVesselPull` pulled 0 vessels in a two-Stoat race, as
   designed for owned holes).
-- The Mass feed gauge (`StoatSlingExecutor.FeedProgress01`) rises as a hole eats prisms that are not its owner's.
+- Before the Mass rebalance was merged in, the feed gauge (`StoatSlingExecutor.FeedProgress01`) rose as a hole ate
+  prisms that were not its owner's.
 - The AI Stoat lays its own holes and finishes the race.
-- The HUD: the ability row with its LT and RT marks, and the hole reticle.
+- The HUD: the ability row with its LT and RT marks.
+- The hole placement reticle: the wireframe horizon at the aim point, the curved path and its arrow (after the
+  fix in section 5).
+- The Mass rebalance (#2966): with the feed off, `FeedProgress01` stays 0 while a hole eats prisms; the stone sizes
+  are the asset's new numbers (0.6 at Mass 0, 0.04 a petal, 0.5 to 1.2, super stone x0.45). No stone was laid in the
+  check run, so a stone's size on screen was not looked at.
 - Keyboard A turns the hull; the left mouse button and Right Shift each place a hole.
 - No error or exception was logged in any run.
 
@@ -68,8 +79,10 @@ Also seen working:
 - **The neck-latch ring is drawn flat** (`StoatLatchRing` has no translation; it draws as a plain colour).
 - **Jobs run on one thread and without Burst.** The gravity field gives the same result, but its cost here is not
   Unity's cost (section 4).
+- **The reticle is drawn before the lenses**, with the next frame's scene, not after them as in Unity, and its
+  facets are shaded by a fixed light, not the scene's.
 - **Not checked:** aiming the reticle with the mouse (the script can move the pointer but cannot send mouse motion),
-  the LT latch on a target, and whether a full feed grants its Mass petal.
+  the LT latch on a target, and a stone's size on screen.
 - **Log noise only:** `[MouseFlight] ... unknown reason` at start (the Stoat is a two-stick hull, so one-thumb mouse
   flight is not meant to engage), and "Stoat/... has no bake" for the hull fusions (solved at runtime instead).
 
@@ -106,6 +119,11 @@ read `BlackHole.*` beside `do eval BlackHoleRegistry.Count` and `do eval BlackHo
 
 ## 5. Engine fixes made for this (all under `Port/`)
 
+- **`bleeding-edge` did not compile in Amoebius** (29 errors): the fauna network stream calls Netcode buffer members
+  the engine lacked. They are added. Until that fix is on a branch, Amoebius cannot build that branch's new code.
+- **The hole placement reticle did not draw.** It is a mesh drawn by a script render pass. The engine now draws a
+  pass's mesh, and the reticle's shader has a hand translation. This builds on #2920.
+
 - **The Toy Box's top row of cards could not be clicked** (Vessel Changer among them): a Home-screen button in
   another nested canvas took the click. Hit depth is now counted across the whole root canvas, as Unity does.
 - **The hole was invisible** (`BlackHoleLensLite` had no translation). It now has a hand translation without the bend.
@@ -114,8 +132,9 @@ read `BlackHole.*` beside `do eval BlackHoleRegistry.Count` and `do eval BlackHo
 
 ## 6. Follow-ups, not done here
 
-- Draw the bend in Amoebius (needs a scene-colour copy; the branch `claude/project-thread-nxvprn` adds the game's
-  full-screen passes and may be the place for it).
+- Draw the bend in Amoebius (the lite lens needs the scene-colour copy as a texture for a mesh shader).
+- The engine fixes reach `bleeding-edge` in two steps: the click order, the input verbs and the Netcode members in
+  their own PR now; the lens and reticle drawing after #2911 and #2920 merge, because they need those files.
 - `StoatSwingReticle.Tick` allocates about 700 KB per frame in Amoebius.
 - Translate `StoatLatchRing`.
 - A mouse-motion verb for the input script, to check mouse aiming.
