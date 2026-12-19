@@ -32121,7 +32121,9 @@ Yash, 2026-12-13: "Whatever is there in the config panel should come in the game
 card on the real configure modal and panel prefabs, launches it under default, named and seeded random setups, and
 holds SHOWN = LAUNCHED = SEATED = REPORTED. Over three rounds it found ten mismatches and one dead-panel case, all
 fixed in the game's launch chain (the modal, the launch preference rule, the breath button, the spawner's hull draw).
-Verified outside Unity only: the matrix on the no-Unity runner (173 of 173 cases pass on the final tree),
+The review of pull request 2973 found an eleventh on 2026-12-19 (a remembered AI on a team the card does not seat),
+fixed in the launch preference rule. Verified outside Unity only: the matrix on the no-Unity runner (175 of 175 cases
+pass on the final tree),
 `unity_refcompile` player and editor clean for every changed file. The modal's changes and the spawner's refactor (its
 seating moved into statics; one behaviour change, fix 9: a draw leaves the hulls picked for later seats) have never
 run in the editor or on a device. The matrix itself is Ignored in the Editor's Test Runner (it needs Play mode
@@ -32143,6 +32145,7 @@ Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
 - [ ] A fresh profile (levels 1-3 unlocked): an arcade card shows level 4 locked, pressing it changes nothing, and Start flies the lit level. After unlocking 4 and launching at 4, a profile reset to 3 re-opens the card on 3.
 - [ ] As a guest, play a host's match in a mode you have not unlocked, then return to the menu alone: if the card re-opens, its lowest level is lit (never no button), and Start flies it.
 - [ ] Maelstrom from its panel with one AI placed on Gold and Hard picked: in rounds one, two and three the AI flies Gold at Hard and every round's intensity is the one the hub named, never above the panel's.
+- [ ] (review of pull request 2973, 2026-12-19) A lineup an older build saved. On a `bleeding-edge` build from 2026-12-12 or later without this branch: open Astro League, add two AI, put one on Gold (the Gold tile's + AI, or its seat card), Start, quit. On this build, same profile: open Astro League again. Both AI are in the lineup and neither is on Gold (the one that stood on Gold is dealt to Jade or Ruby), no Gold tile shows, and Start flies both on the teams their pedestals show. A card that seats three teams (Skim Race) still restores an AI on Gold where it stood.
 
 ## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN UNITY)
 

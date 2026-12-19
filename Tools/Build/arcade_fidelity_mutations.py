@@ -353,6 +353,13 @@ MUTATIONS = [
       "            var domain = " + OTHER_TEAM.format("config.SelectedDomain") + ";\n\n            if (launchAuthority)\n",
       "A pilot who launched on Gold finds themselves on Jade the next time the card opens.",
       "LAUNCHED -> RE-OPENED humans[0].domain", reopen=True),
+    m("remembered.ai-on-a-team-the-card-cannot-seat", "remembered", MODAL_REMEMBERED,
+      "ceiling - BaseSeats, TeamsOnCard, out var placedByHand);\n",
+      "ceiling - BaseSeats, MaxSupportedDomains, out var placedByHand);\n",
+      "A lineup an older build saved with an AI on Gold re-opens Astro League, a two-team card, with that AI still on "
+      "Gold: it is launched and flown on a team the match never scores.",
+      "AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats",
+      test="AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats"),
 ]
 
 

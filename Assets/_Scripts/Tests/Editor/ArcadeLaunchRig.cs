@@ -518,6 +518,19 @@ namespace CosmicShore.Tests
             Frame();
         }
 
+        /// <summary>
+        /// Put AI seat <paramref name="ordinal"/> on a team by hand BEHIND the panel's own rules, and redraw: no press
+        /// does this (the tiles and the seat card refuse a team the card does not seat). A negative control's tool.
+        /// </summary>
+        public void ForceAiTeam(int ordinal, Domains domain)
+        {
+            Config.SyncAIVesselSlots();
+            Config.AIDomains[ordinal] = domain;
+            Config.AIPlacedByHand[ordinal] = true;
+            Call(Modal, "RefreshRoster");
+            Frame();
+        }
+
         /// <summary>A button on the AI difficulty row: the picked AI's level, or every AI's.</summary>
         public void PressDifficulty(AIDifficulty level) => Call(Modal, "HandleAIDifficultySelected", level);
 

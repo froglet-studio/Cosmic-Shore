@@ -10,8 +10,9 @@ namespace CosmicShore.UI
 {
     // Part of ArcadeGameConfigureModal (Docs/REFACTOR_BACKLOG.md M13): the remembered launch setup - what a card
     // re-opens on (the host's roster and domain count, each pilot's own domain) and what a launch writes back. Moved
-    // here verbatim from ArcadeGameConfigureModal.cs on 2026-12-13, with one fix in RestoreRememberedRoster (the
-    // remembered bots declare their domains before the seats are counted).
+    // here verbatim from ArcadeGameConfigureModal.cs on 2026-12-13, with two fixes in RestoreRememberedRoster (the
+    // remembered bots declare their domains before the seats are counted, and a bot remembered on a team the card
+    // does not seat comes back as a default seat).
     public partial class ArcadeGameConfigureModal
     {
         /// <summary>
@@ -46,9 +47,12 @@ namespace CosmicShore.UI
             config.DomainCount = Mathf.Max(config.DomainCount,
                 Mathf.Min(LaunchPreferenceRules.DomainPrefixCount(remembered.AIDomains), TeamsOnCard));
 
+            // Held to the teams the card seats, as the pilot's own remembered domain is (RestoreRememberedDomain): a
+            // record an older build wrote can hold a bot on a team this card no longer offers, and it comes back as a
+            // default seat (LaunchPreferenceRules.ResolveAiPlacements).
             int ceiling = MatchSeatCeiling;
             var placements = LaunchPreferenceRules.ResolveAiPlacements(
-                remembered.AIDomains, remembered.AIPlacedByHand, ceiling - BaseSeats, out var placedByHand);
+                remembered.AIDomains, remembered.AIPlacedByHand, ceiling - BaseSeats, TeamsOnCard, out var placedByHand);
 
             // Only the bots the host placed BY HAND come back where they stood. A default seat comes back as a
             // default seat and ReconcileAiPlacements (RefreshRoster, after the pilot's own domain is restored)

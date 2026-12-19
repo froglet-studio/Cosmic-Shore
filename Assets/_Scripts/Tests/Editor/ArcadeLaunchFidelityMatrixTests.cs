@@ -219,6 +219,42 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>
+        /// A lineup an older build saved can hold an AI the host put, by hand, on a team the card does not seat: that
+        /// build's panel offered Gold on Astro League. Opened again, the panel offers no Gold tile and still showed
+        /// that AI on Gold, Start launched it and the spawn seated it there, on a team the mode never scores (review
+        /// of pull request 2973). The seat comes back as a default seat, on a team the card seats
+        /// (<c>LaunchPreferenceRules.ResolveAiPlacements</c>). The stages agreed with each other throughout, so every
+        /// launch is also held to the card's own teams (<see cref="TeamMismatch"/>).
+        /// </summary>
+        [Test]
+        public void AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats()
+        {
+            var card = Card(_rig.ArenaGames, GameModes.AstroLeague);
+            _rig.ForgetLaunches();
+            // What the older panel's launch wrote: two AI placed by hand, the second on Gold, three domains.
+            LaunchPreferenceStore.SaveHostTerms(card.Mode, card.MinIntensity, 3,
+                new List<Domains> { Domains.Ruby, Domains.Gold }, AIDifficultyRules.Default, Domains.Jade,
+                VesselClassType.Random, new List<bool> { true, true });
+
+            _rig.Open(card);
+            var shown = _rig.Shown();
+            Assert.AreEqual(2, shown.ai.Count, "the remembered roster keeps both its AI seats");
+            Assert.AreEqual(Domains.Ruby, shown.ai[0].domain, "an AI on a team the card seats stands where the host put it");
+            Assert.AreNotEqual(Domains.Gold, shown.ai[1].domain, "the panel shows an AI on a team it does not offer");
+            Assert.IsNull(StartAndCheck(card), "started untouched, the remembered roster flies on the card's teams");
+
+            // Negative control: the same seat put on Gold behind the panel's rules, as the old restore did. Every
+            // stage would agree on Gold; the card's own teams are what catches it, at the first stage read.
+            var broken = Broken(card, () =>
+            {
+                if (_rig.AiSeatCount == 0) _rig.TapAddAiOnLineup();
+                _rig.ForceAiTeam(_rig.AiSeatCount - 1, Domains.Gold);
+            }, null, null);
+            Caught("].domain: Gold is not a team of this card", broken);
+            StringAssert.StartsWith("SHOWN ai[", broken);
+        }
+
+        /// <summary>
         /// An arena card: the host put an AI in the hull on their own carousel and then claimed that hull. The panel
         /// showed both in it; the spawn seats the humans' hulls first and dealt the AI another (Broadside, seed
         /// 1930511517: shown Scarab, flown Stoat). A pilot's claim now releases the AI's pick, and its seat shows none.
@@ -953,6 +989,8 @@ namespace CosmicShore.Tests
             if (lock_ != null) return lock_;
             var drawn = DrawnMismatch(card, shown);   // the pedestals against the seat model (ArcadeLaunchFidelityHolesTests.cs)
             if (drawn != null) return drawn;
+            var team = TeamMismatch(card, "SHOWN", shown);
+            if (team != null) return team;
             beforeStart?.Invoke();
 
 
@@ -1003,6 +1041,8 @@ namespace CosmicShore.Tests
                 if (!OnCard(card, ai.hull)) return $"SEATED ai[{ai.ordinal}].hull: {ai.hull} is not a hull of this card";
             foreach (var human in seated.humans)
                 if (!OnCard(card, human.hull)) return $"SEATED humans[{human.clientId}].hull: {human.hull} is not a hull of this card";
+            team = TeamMismatch(card, "SEATED", seated);
+            if (team != null) return team;
 
             // (d) REPORTED: every pilot's scoreboard row carries the domain they were seated on.
             var reported = Reported(seated);
@@ -1082,6 +1122,31 @@ namespace CosmicShore.Tests
             foreach (var ai in seated.ai)
                 if (!flown.Add(ai.hull)) return $"ai[{ai.ordinal}].hull: {ai.hull} is flown twice on an arena card";
             return null;
+        }
+
+        /// <summary>
+        /// Every pilot and AI at <paramref name="stage"/> stands on a team the card seats: one of its first
+        /// <see cref="SO_ArcadeGame.MaxDomainsAllowed"/> of Jade, Ruby, Gold, the limit the spawn widens a match to
+        /// (<see cref="WidenedDomainCount"/>). The stages can agree with each other on a team the mode never scores (a
+        /// lineup an older build saved was shown, launched and seated on Gold on a two-team card), so the chain alone
+        /// does not hold this.
+        /// </summary>
+        static string TeamMismatch(SO_ArcadeGame card, string stage, ArcadeLaunchTerms terms)
+        {
+            int teams = Math.Clamp(card.MaxDomainsAllowed, 1, Teams.Length);
+            foreach (var human in terms.humans)
+                if (!IsTeamOf(teams, human.domain))
+                    return $"{stage} humans[{human.clientId}].domain: {human.domain} is not a team of this card";
+            foreach (var ai in terms.ai)
+                if (!IsTeamOf(teams, ai.domain))
+                    return $"{stage} ai[{ai.ordinal}].domain: {ai.domain} is not a team of this card";
+            return null;
+        }
+
+        static bool IsTeamOf(int teams, Domains domain)
+        {
+            int team = Array.IndexOf(Teams, domain);
+            return team >= 0 && team < teams;
         }
 
         static bool OnCard(SO_ArcadeGame card, VesselClassType hull)

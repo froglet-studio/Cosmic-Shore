@@ -139,15 +139,32 @@ namespace CosmicShore.Core
         /// A party that grew since the last launch simply gets fewer of its bots back.
         /// </summary>
         public static List<Domains> ResolveAiPlacements(IList<Domains> saved, int freeSeats) =>
-            ResolveAiPlacements(saved, null, freeSeats, out _);
+            ResolveAiPlacements(saved, null, freeSeats, AllTeams, out _);
 
         /// <summary>
         /// <see cref="ResolveAiPlacements(IList{Domains}, int)"/> with each kept bot's by-hand flag carried beside it
         /// (<paramref name="savedPlacedByHand"/> is read in step with <paramref name="saved"/>; a missing flag, as on
-        /// a record saved before the flags existed, restores the bot as a default seat).
+        /// a record saved before the flags existed, restores the bot as a default seat). No card: every playable team
+        /// is kept. The panel restores through the overload that takes the card's teams.
         /// </summary>
         public static List<Domains> ResolveAiPlacements(IList<Domains> saved, IList<bool> savedPlacedByHand,
-                                                        int freeSeats, out List<bool> placedByHand)
+                                                        int freeSeats, out List<bool> placedByHand) =>
+            ResolveAiPlacements(saved, savedPlacedByHand, freeSeats, AllTeams, out placedByHand);
+
+        /// <summary>
+        /// The placements and their by-hand flags, held to the teams the card seats (<paramref name="teamsOnCard"/>:
+        /// its first teams in Jade, Ruby, Gold order, as <see cref="ResolvePilotDomain"/> reads it).
+        ///
+        /// <para>A bot saved on a team the card does not seat keeps its SEAT and loses its place: it comes back as a
+        /// default seat on the card's first team, and the panel's reconcile then deals it among the card's teams as it
+        /// deals every default seat. A record an older build wrote can hold one - its panel offered Gold on a two-team
+        /// card, which the panel no longer does (<c>CardSeatsTeam</c>) - and restoring it where it stood showed an AI
+        /// on a team the panel does not offer and seated it there, on a team the mode never scores (the spawn honours
+        /// a placed domain past the domain count). The roster keeps its size, as it does when a by-hand flag is
+        /// missing.</para>
+        /// </summary>
+        public static List<Domains> ResolveAiPlacements(IList<Domains> saved, IList<bool> savedPlacedByHand,
+                                                        int freeSeats, int teamsOnCard, out List<bool> placedByHand)
         {
             var result = new List<Domains>();
             placedByHand = new List<bool>();
@@ -158,12 +175,17 @@ namespace CosmicShore.Core
                 var d = saved[i];
                 if (result.Count >= freeSeats) break;
                 if (d == Domains.Blue) continue;
-                if (Array.IndexOf(GameDataSOActiveDomains, d) < 0) continue;
-                result.Add(d);
-                placedByHand.Add(savedPlacedByHand != null && i < savedPlacedByHand.Count && savedPlacedByHand[i]);
+                int team = Array.IndexOf(GameDataSOActiveDomains, d);
+                if (team < 0) continue;
+                bool seated = team < teamsOnCard;
+                result.Add(seated ? d : GameDataSOActiveDomains[0]);
+                placedByHand.Add(seated && savedPlacedByHand != null && i < savedPlacedByHand.Count && savedPlacedByHand[i]);
             }
             return result;
         }
+
+        /// <summary>Every playable team: the bound for a caller that holds no card.</summary>
+        static int AllTeams => GameDataSOActiveDomains.Length;
 
         /// <summary>
         /// The domain count to restore. It must cover every placed bot's domain (a saved Gold

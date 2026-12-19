@@ -4,7 +4,9 @@
 routes and fixes 5 to 9; the third the menu's seed, the intensity locks and fixes 10 and 11; the mutation audit then
 added three setups a card and two readings, PRESSED and DRAWN: section 4). **Branch:** `claude/gifted-lovelace-i8i86f`
 (written on `claude/arcade-fidelity-s2-matrix`, merged there); pull request 2973 into `bleeding-edge` was opened on 2026-12-19,
-with `bleeding-edge` merged in first and the matrix run again on that tree (same counts, 0 mismatches). **Status:**
+with `bleeding-edge` merged in first and the matrix run again on that tree (same counts, 0 mismatches). Its review
+found one more mismatch the same day, which no setup of the matrix could reach (section 5, row 12); it is fixed and the
+matrix holds it now. **Status:**
 built and run on the no-Unity runner only. The fixes in the configure modal and the spawner's refactor have **never
 run in the Unity editor or on a device**; the checks only Unity can make are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`
 ("Arcade launch fidelity").
@@ -30,8 +32,8 @@ played from its real panel to the end screen (`ARCADE_REALPLAY_FIDELITY.md`). Wh
 - **The other ways into a match are driven too** (second round, section 4b): the weekly challenge on every card, a
   squad taken in, the arena's Pick / Random / Draft / Squad hulls with one to three humans, the Maelstrom's rounds,
   and the end screen's breath button (next rung and crossing) from every arcade card. About 5 s more.
-- **Ten real mismatches were found and fixed**, each kept as a named test (section 5). A further find was a panel
-  left dead after the modal was switched off and on.
+- **Eleven real mismatches were found and fixed**, each kept as a named test (section 5): ten by the matrix, one by
+  the review of pull request 2973. A further find was a panel left dead after the modal was switched off and on.
 - **One thing stays open** (section 6): a crossing by humans alone on one team. The re-open check (a card re-opens
   on what it was last launched with) is on by default since the merge with S3's remembered-roster fix.
 - **Not covered:** a real scene load, the pixels of the real widgets, a second machine (section 7).
@@ -131,6 +133,12 @@ icon. A pedestal drawn in another team's colour fails the launch (`DrawnMismatch
 blind). And once for every scoring rule in the game: the rows a mode's own rule builds for the end screen carry
 each pilot's own team (`EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam`).
 
+**On every launch, nobody stands on a team the card does not seat** (added 2026-12-19, section 5 row 12): every
+pilot and AI SHOWN on the panel and SEATED by the spawn is on one of the card's own teams, its first
+`MaxDomainsAllowed` of Jade, Ruby, Gold (`TeamMismatch`). The four stages can agree with each other on a team the mode
+never scores, so the chain alone does not hold this. The Maelstrom's rounds and the crossing were already held to the
+dealt card's teams (`CardLimitsMismatch`).
+
 **The default run** (seed 20261213, 12 random setups a card), by the official command:
 
 | | |
@@ -142,7 +150,7 @@ each pilot's own team (`EveryScoringRule_BuildsEachPilotsRowUnderTheirOwnTeam`).
 | runtime, all 91 card cases | 22.9 s (median card 0.24 s, slowest 0.66 s) |
 | the route tests (4b) | 2.9 s together |
 | the named tests and controls | about 1 s together |
-| result | 120 of 120 cases pass (173 of 173 with the neighbouring rule suites the one-command tool adds) |
+| result | 121 of 121 cases pass (175 of 175 with the neighbouring rule suites the one-command tool adds; 120 and 173 before the fix of 2026-12-19, which adds a test to each) |
 
 **The wide sweep**, run before the mutation audit's setups were added (this branch with
 `claude/gifted-lovelace-i8i86f` at ee29956059, S3's remembered-roster fix included; 150 random setups a card, seed
@@ -189,7 +197,8 @@ this axis beyond rule 11 below.
 ## 5. Mismatches found, and fixed
 
 Each was found by the matrix, has its root cause fixed in game code, and is kept as a named test that fails when the
-fix is taken out (checked for the first three: all three fail with the fixes disabled).
+fix is taken out (checked for the first three: all three fail with the fixes disabled). Row 12 is the exception: the
+review of pull request 2973 found it, and the paragraph under the table says why the matrix had not.
 
 | # | Card, setup, seed | Field | What the player saw | Root cause | Fix |
 |---|---|---|---|---|---|
@@ -211,6 +220,16 @@ fix is taken out (checked for the first three: all three fail with the fixes dis
 
 | 10 | All four arena cards, "the menu's seed lands before Start" | `humans[0].hull` Dolphin -> Squirrel | Claimed a hull; flew the menu's hull. | Start wrote the pilot's own hull but not the shared one (`selectedVesselClass`); the menu's seed had rewritten the shared one, and the scene re-reads the owner's hull from it (`Player.PrepareForNewScene`). The twin of the intensity bug. | Start writes the shared hull too (`SyncLaunchTermsFromRow`). Test: `Regatta_TheMenusHullLandingAfterTheClaim_DoesNotReachTheMatch`. |
 | 11 | Any card of a mode the player has not unlocked (rule; not seen on a card in the lists' ordinary route) | intensity 0 | No button lit, a launch at intensity 0. | `LaunchPreferenceRules.ResolveIntensity` with nothing remembered clamped the card's minimum into [minimum, ceiling]; with a ceiling of 0 `Mathf.Clamp` answers the ceiling. | The rule never answers below the card's minimum. Routes: the arcade grid marks such a card locked (`ArcadeExploreView.IsLocked`; whether its press is refused was not traced further), but two routes open a card without asking the progression service: `VoyageView` (its cards are arena cards, which hold the arena intensity anyway) and the return-to-card after a match (`MenuReturnCard` in `ScreenSwitcher`), which a guest reaches after a host's match in a mode the guest has not unlocked. So it was fixed rather than only pinned. |
+| 12 | Astro League, opened on a lineup an older build saved (found by the review of pull request 2973 on 2026-12-19, the Codex bot; no setup of the matrix: see below) | `ai[1].domain` Gold, on a card that seats Jade and Ruby | A host who had put an AI on Gold on Astro League on a `bleeding-edge` build from 2026-12-12 or later (the panel there offers that tile, and since that day a placement made by hand is saved as one) opened the card again on this branch: the lineup showed the AI on Gold beside a panel with no Gold tile, and the match seated it on Gold, a team the mode never scores. | `RestoreRememberedRoster` put a by-hand placement back wherever it stood. `ResolveAiPlacements` was given the free seats and not the card's teams; the reconcile never moves a by-hand seat; the spawn honours a placed domain past the domain count. | `LaunchPreferenceRules.ResolveAiPlacements` takes the card's teams (`TeamsOnCard`), as `ResolvePilotDomain` does for the pilot. A seat saved on a team the card does not seat is kept and comes back as a default seat, which the panel deals among the card's teams: the roster keeps its size. Tests: `AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats` and the pure rule `AiPlacements_OnATeamTheCardDoesNotSeat_ComeBackAsDefaultSeats`. Every launch is now also held to the card's own teams (`TeamMismatch`, section 4). |
+
+**Why the matrix had not found row 12.** Two reasons, both closed. Every setup starts from a card nobody has launched
+or from a launch the current panel made, and the current panel cannot put an AI on a team the card does not seat: no
+setup opened a card on a record only an older build could have written. And the chain compares the stages with each
+other: SHOWN, LAUNCHED, SEATED and REPORTED all said Gold, so nothing differed. Reproduced before the fix: the named
+test failed with "the panel shows an AI on a team it does not offer ... But was: Gold", and with the panel-stage rule
+switched off the launch ran on to "SEATED ai[1].domain: Gold is not a team of this card". The other three values a
+record holds were already held to the card when it is opened: the intensity to the card's range and the player's
+unlocks, the pilot's team to `TeamsOnCard`, the hull to the card's hulls.
 
 **Play Again found nothing:** over every launch of the default run and both wide sweeps, the second and third seatings
 equal the first (the launch's held domains, the widened domain count and the requested lists all survive the reload).
