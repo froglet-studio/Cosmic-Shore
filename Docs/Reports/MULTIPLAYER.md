@@ -61,9 +61,13 @@ Press to seated: will 5.8 s (with a clear), Kyoki 3.7 s, Caleb 4.4 s and 4.9 s, 
 | B60-B64 | Relay "not connected" flood, Play stopped during a create, Lobby SDK event errors, an invite during a session swap, a crystal RPC during a restart | None of these situations came up | 🟡 fixed 8 Dec, not played |
 
 Not explained yet, from these tests:
-- **394 `No projectile factory found to release projectile!` warnings** on Kyoki's machine in the second after the 11 Dec
-  host drop (2084.7 s on): the match's projectiles return to a factory that the scene exit already tore down. Same
-  shape as the Maelstrom runs of 16 Nov (`MAELSTROM_MULTIPLAYER_RUNS.md`). Warning only; worth a quiet path.
+- **394 `No projectile factory found to release projectile!` warnings** in the 11 Dec test, in seven bursts of 32-74:
+  five on Caleb's machine (scene changes, and medium child's leave at 1733 s), one on will's (a scene change) and one on
+  Kyoki's (the host drop, 2084.7 s). Corrected 2026-12-19: the first read put all 394 on Kyoki's machine at the host
+  drop. Cause: a round in the air outlives its shooter; the vessel and the projectile factory on it are destroyed, and
+  each round then ends its flight with no pool to go back to. **Fixed 2026-12-19** (`claude/awesome-edison-92t0hw`,
+  `ProjectileHome`): such a round leaves the scene without a word; a round never given a factory still warns.
+  Ref-compiled, not compiled in Unity, not played.
 - **Vivox `HTTP/1.1 403 Forbidden`** on Kyoki's machine again (11 Dec, 4729.5 s): not party code; for whoever owns
   voice.
 - Why Dragun's party ended at 501.6 s: his log shows a leave, not a crash; if he did not press Leave, the next log with
@@ -74,7 +78,8 @@ Not explained yet, from these tests:
 1. **B58 hand test**: four in a party, the host stops Play, a fifth pilot who was NOT in the party presses Join on a
    bounced member within 30 s (and one bounced member presses Join on another). Expect a seat or "that party has
    ended", never "full".
-2. **A quiet path for projectiles released after their factory is gone** (the 394 warnings above).
+2. **Play the projectile fix**: one multiplayer Maelstrom with a Sparrow in it; expect no `No projectile factory`
+   warning at a scene change, a leave or a host drop (fixed 2026-12-19, not played).
 3. **B52**: one test with a built guest and an editor host.
 4. **B60-B64** stay "fixed, not played" until their situations come up; read for them in every log.
 5. Ask testers to pick **multiplayer** in the test-purpose picker, so the Party and NetworkFlow channels explain the next

@@ -65,6 +65,24 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A round whose shooter is gone leaves without a warning (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `Projectile.ReturnToFactory` reads its factory through `ProjectileHome.Read` (new,
+`Controller/Projectiles/ProjectileHome.cs`): a live factory takes the round back as before; a factory that was
+destroyed while the round flew (its vessel went at a scene change, a leave or a host drop) retires the round with no
+log; a round never given a factory still logs `No projectile factory found to release projectile!`. Why: 394 of those
+warnings in the 11 Dec Maelstrom test (`gradi+belac+will-20261211_231425`), in bursts of 32-74.
+`ProjectileShooterGoneTests` (3, edit mode).
+
+**Verify in editor.**
+1. Test Runner, EditMode: `ProjectileShooterGoneTests` and `ProjectileDetonatorReturnTests` pass.
+2. Two players, a Maelstrom with a Sparrow (or any full-auto vessel) in it, three rounds: no `No projectile factory`
+   warning at any scene change in either console.
+3. The guest leaves mid-match, then the host stops Play in a later match: no such warning on the machine that stays.
+4. A normal match: rounds still return to their pool (fire for a minute; the pool's instance count stops growing).
+
+---
+
 ### 🔴 Every capture records what the editor's memory is made of (`claude/elegant-ride-cv8c8l`, 2026-12-19, Yash) — REF-COMPILED (player, player-dev, editor: 0 errors in changed files), NOT COMPILED IN UNITY, NOT RUN
 
 **What landed.** `MemoryCensus` (new, editor and development builds only), written as the capture bundle's top-level
