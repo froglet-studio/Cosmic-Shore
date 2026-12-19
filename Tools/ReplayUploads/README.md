@@ -138,3 +138,11 @@ plan (100,000 requests a day; a 1 GB video is about 65 requests).
 - The game keeps the newest 10 replays on disk (`ReplayConfigSO.KeepNewest`). With uploads on after each Play, each
   is queued before it can be pruned; a backlog over 10 is not.
 - Rendering uses the open scene's Play mode: open the scene you normally press Play in.
+- **When the editor takes Play mode by itself, and how it stops** (2026-12-19, after two editors kept entering Play
+  on their own once the Play-time picker's "Ask every Play" was off; the picker's question had been the only thing
+  holding the renderer back). After a play test the renderer starts by itself only when the server and key are set
+  and Render video after Play is on, and only for the replays of that play test: older replays are queued without a
+  video. Stopping Play by hand, or Stop rendering, ends the session and takes every replay still waiting out of the
+  render line; they upload without a video and the **Render videos** button renders them when asked. The Play
+  session a render ends in never starts another render. A render whose Play never started ends after 20 s. The
+  Play-time picker never asks during a render.
