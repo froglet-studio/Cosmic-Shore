@@ -156,3 +156,14 @@ read `BlackHole.*` beside `do eval BlackHoleRegistry.Count` and `do eval BlackHo
   16.4 ms. CPU: game code 1.6 ms (p50), the renderer's own CPU work 6.6 ms (p50), 13.3 ms at p95. GPU 6.6 ms (p50):
   sky 2.4, transparents 2.7, opaques 0.6, post 0.6. So the renderer's CPU side is the largest part, not the game's
   code and not the hole. No Unity figure was measured beside it.
+
+## 8. The AI flies your vessel when you let go
+
+In a game started from the launcher, leave the controls alone for 5 seconds and the game's own AI pilot flies your
+vessel. Any input (a key, a mouse button or move, a pad button, stick or trigger) gives it back at once. There is no key
+for it. It only acts on a vessel that is flying (not before the go, not while paused) and never touches the menu's own
+autopilot. Code: `Port/src/CosmicShore.Player/IdleAutopilot.cs`.
+
+It is off in a scripted run (`--frames`), on phones, and in a run with a control port, so tools and replays fly what they
+are told. `AMOEBIUS_IDLE_AUTOPILOT=SECONDS` turns it on there, and `AMOEBIUS_IDLE_AUTOPILOT=0` turns it off everywhere.
+Checked through the control port only (scripted stick input); real keyboard, mouse and pad input were not pressed by hand.

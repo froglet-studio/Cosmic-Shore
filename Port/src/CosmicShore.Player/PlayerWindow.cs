@@ -224,6 +224,7 @@ namespace CosmicShore.Player
                 ModelViewer.Tick(step);
             }
             Control?.BeforeTick(_frameIndex);
+            IdleAutopilot.Tick(_frameIndex, _inputBridge.InputActive, Scripted, Control != null);
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
