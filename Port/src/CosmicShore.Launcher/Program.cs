@@ -42,7 +42,7 @@ namespace CosmicShore.Launcher
                 var ws = new Workspace(s, tools);
                 var jobs = new LauncherJobs(s, tools, ws);
                 // the warm engine builds first when it has to (no window); any other link opens the launcher for that
-                return scene.Warm is { } warm ? jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update) : jobs.TryPlayDirect(scene.PlayerArgs());
+                return scene.Warm is { } warm ? jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null) : jobs.TryPlayDirect(scene.PlayerArgs());
             }
             catch (Exception) { return false; }
         }

@@ -112,6 +112,7 @@
     <!-- The desktop host window (an owned window, the new Amoebius window's frame link): inert on phones too. -->
     <Compile Include="../CosmicShore.Player/HostWindow.cs" Link="Player/HostWindow.cs" />
     <Compile Include="../CosmicShore.Player/EngineLink.cs" Link="Player/EngineLink.cs" />
+    <Compile Include="../CosmicShore.Player/AiSeat.cs" Link="Player/AiSeat.cs" />
     <Compile Include="../CosmicShore.Player/SessionReport.cs" Link="Player/SessionReport.cs" />
     <Compile Include="../CosmicShore.Player/NetTestLog.cs" Link="Player/NetTestLog.cs" />
     <Compile Include="../Shared/NetTestLogFormat.cs" Link="Shared/NetTestLogFormat.cs" />
