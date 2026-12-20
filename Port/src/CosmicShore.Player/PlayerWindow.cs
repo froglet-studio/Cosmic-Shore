@@ -229,6 +229,8 @@ namespace CosmicShore.Player
             if (ArcadeAutoStart.Wanted && Control != null && HostWindow.Owner == 0 &&
                 !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
+            HubParty.Tick(_frameIndex);
+            AiSeat.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
             if (ModelViewer.Path != null)
             {
@@ -263,7 +265,7 @@ namespace CosmicShore.Player
         /// A host's warm player (--owner) with its window hidden, booted and with nothing asked of it: it ticks a few
         /// times a second and draws nothing. A `play` on its way to a level, a screenshot and a shown window all run at full speed.
         /// </summary>
-        bool HostIdle => HostWindow.Owner != 0 && !Scripted && _window is IWindow { IsVisible: false }
+        bool HostIdle => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
                          && (ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames)   // the boot itself runs at full speed
                          && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
 
@@ -304,6 +306,8 @@ namespace CosmicShore.Player
             Screen.width = w;
             Screen.height = h;
             if (HostIdle) { _frameIndex++; return; }
+            // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
+            if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
             if (_frameIndex + 1 < RenderFrom && !_shots.ContainsKey(_frameIndex + 1) && !FrameRecorder.Wants(_frameIndex + 1) && Control is not { WantsFrame: true })
             {
                 _frameIndex++;
