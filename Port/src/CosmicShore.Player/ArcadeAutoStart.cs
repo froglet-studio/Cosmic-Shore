@@ -17,6 +17,8 @@ namespace CosmicShore.Player
     {
         public static string Mode;
         public static int Intensity, Players;   // 0 = leave the card's own default
+        /// <summary>A party guest's start (<see cref="Follow"/>): the host opens the card, this player only presses Start.</summary>
+        public static bool Guest;
 
         /// <summary>True when this run was asked to start an arcade card (<c>--arcade MODE</c>).</summary>
         public static bool Wanted => !string.IsNullOrWhiteSpace(Mode);
@@ -50,15 +52,27 @@ namespace CosmicShore.Player
         /// </summary>
         public static void Begin(string mode, int intensity, int players)
         {
-            Mode = mode; Intensity = intensity; Players = players;
+            Mode = mode; Intensity = intensity; Players = players; Guest = false;
             _cardAt = -1; _done = false; _configured = false;
             Console.WriteLine($"[arcade] play {mode}{(intensity > 0 ? " I" + intensity : "")}{(players > 0 ? $", {players} seats" : "")}");
             // A game is on: leave it first. A player still booting reaches the menu by itself, and the card opens then.
             if (MenuSeen && (SceneManager.GetActiveScene()?.name ?? "") != MenuScene) ReturnToMenu();
         }
 
+        /// <summary>
+        /// The control port's <c>join MODE</c>: this player is a guest in a party (the Froglet Hub's Play together). The
+        /// party's host opens the MODE card, which opens here too; once it is up this player presses its Start, as a
+        /// guest does. Nothing is opened from here, and the host's intensity and seats stand.
+        /// </summary>
+        public static void Follow(string mode)
+        {
+            Mode = mode; Intensity = 0; Players = 0; Guest = true;
+            _cardAt = -1; _done = false; _configured = true;
+            Console.WriteLine($"[arcade] join {mode}: waiting for the host's card");
+        }
+
         /// <summary>Forget the card that was asked for (the control port's <c>menu</c>).</summary>
-        public static void Cancel() { Mode = null; _cardAt = -1; _done = false; _configured = false; }
+        public static void Cancel() { Mode = null; Guest = false; _cardAt = -1; _done = false; _configured = false; }
 
         /// <summary>Back to the main menu through the game's own SceneLoader, as the pause menu's Main Menu button goes.</summary>
         public static bool ReturnToMenu()
@@ -80,6 +94,16 @@ namespace CosmicShore.Player
             if (scene != MenuScene) _menuSince = -1;
             else if (_menuSince < 0) { _menuSince = frame; MenuSeen = true; }
             if (string.IsNullOrWhiteSpace(Mode) || _done) return;
+            if (Guest)
+            {
+                // the host's card, open here: wait a moment for it to finish building, then Start
+                if (_cardAt < 0) { if (HostCardOpen()) { Console.WriteLine($"[arcade] {Mode}: the host's card is open"); _cardAt = frame; } return; }
+                if (frame - _cardAt < StartAfter) return;
+                if (!HostCardOpen()) { _cardAt = -1; return; }
+                Inspector.Arcade("start");
+                _done = true;
+                return;
+            }
             if (_cardAt < 0)
             {
                 if (_menuSince < 0 || frame - _menuSince < SettleFrames) return;
@@ -98,6 +122,13 @@ namespace CosmicShore.Player
             }
             Inspector.Arcade("start");
             _done = true;
+        }
+
+        static bool HostCardOpen()
+        {
+            foreach (var m in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.UI.ArcadeGameConfigureModal>(CosmicShore.Engine.FindObjectsSortMode.None))
+                if (m.isActiveAndEnabled && m.OpenCard != null && string.Equals(m.OpenCard.Mode.ToString(), Mode, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
         }
     }
 }
