@@ -88,6 +88,9 @@ namespace CosmicShore.Launcher
             var pageArg = args.Page?.Split(':');
             if (pageArg != null && Enum.TryParse<Page>(pageArg[0], true, out var p)) _page = p;
             if (_page == Page.Focus) _focusAtStart = true;   // --page focus: opened once the window is up
+            // --page focus:theater|duet|reel opens the new window on that layout (docs screenshots)
+            if (_page == Page.Focus && pageArg is { Length: > 1 } && Array.FindIndex(LayoutNames, n => n.Equals(pageArg[1], StringComparison.OrdinalIgnoreCase)) is var lay and >= 0)
+                _s.AmoebiusLayout = lay;
             if (pageArg is { Length: > 1 } && int.TryParse(pageArg[1], out var tab)) { _projTab = tab; _edTab = tab; }
             if (pageArg is { Length: > 2 }) _edOpen = string.Join(":", pageArg.Skip(2)); // --page editor:1:Assets/x.asset opens that file (docs screenshots)
             if (pageArg is { Length: > 1 } && pageArg[1] == "usage") _usageOpen = true; // --page chat:usage (docs screenshots)
