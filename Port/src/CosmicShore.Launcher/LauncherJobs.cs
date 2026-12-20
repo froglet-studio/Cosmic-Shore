@@ -406,14 +406,19 @@ namespace CosmicShore.Launcher
         /// window (Shombith, 2026-12-19: "amoebius instance should already be running in the background in bleeding
         /// edge branch"). A workspace with unsaved changes is built as it is, as PLAY does. Blocks until the player
         /// started or it could not; what happened is written to warm.log in the launcher's data folder.
+        /// <paramref name="latest"/> (the warm link's <c>update=1</c>, the Froglet Atlas's "Update to latest"; Shombith,
+        /// 2026-12-20: test Cosmic Shore at the bleeding edge with the Atlas doing the work) pulls and builds even when
+        /// the build is fresh, so the engine runs the branch's newest commit.
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool latest = false)
         {
             bool ok = false;
             try
             {
-                if (DirectReady()) return ok = LaunchDirect(extraArgs);
-                Log.Add(LogKind.Info, $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
+                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs);
+                Log.Add(LogKind.Info, latest
+                    ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
+                    : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
                 ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs);
                 return ok;
