@@ -634,12 +634,15 @@ for i in INTENSITIES:
     row = budget.all_intensities()[i - 1]
     seed_pop, cap_pop = SCAVENGER_SEED[i - 1], SCAVENGER_CAP[i - 1]
 
+    # NetworkSynced: the QuadFish is a LightFauna, which rides the fauna stream (2026-12-12,
+    # Docs/ECOSYSTEM_NETWORK_SYNC.md §5): the host's scavengers are every guest's scavengers.
     emit(f"{FOLDER}/Boneyard Scavenger {i}.asset",
          HEADER_FOR(EXISTING["FaunaConfigurationSO"], f"Boneyard Scavenger {i}") +
          f"""  FaunaPrefab: {{fileID: {QUADFISH_FILEID}, guid: {EXISTING['QuadFishPrefab']}, type: 3}}
   InitialSpawnCount: {seed_pop}
   PopulationSize: {seed_pop}
   SpawnProbability: 1
+  NetworkSynced: 1
   FeedsPerOffspring: 20
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 12

@@ -27,6 +27,20 @@ MonoBehaviour:
   aiDifficulty: 4
   timeScale: 4
   overrides: []
+  fidelityQuickModes:
+  - 33
+  - 34
+  - 45
+  - 52
+  - 97
+  - 56
+  fidelityRandomSetups: 2
+  fidelityBaseSeed: 20261213
+  fidelityPresses: 6
+  fidelityRememberedSetup: 1
+  fidelityRematch: 1
+  fidelityEndsMatchAtBudget: 1
+  endScreenTimeoutSeconds: 60
   matchBudgetSeconds: 600
   bootTimeoutSeconds: 180
   sceneTimeoutSeconds: 180

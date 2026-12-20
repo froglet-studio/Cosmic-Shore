@@ -11,7 +11,7 @@ from _env import K, member
 
 N = 2
 L = 80.0
-R = 20.0
+R = 30.0
 TAPER = 0.82
 NEST = 4.0
 prisms, membranes, limbs = [], [], []
@@ -30,10 +30,10 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     membranes.append({"name": f"Web{k}1", "a": f"Ray{k}", "b": f"Rim{k}", "across": 2})
     for i, t in enumerate((0.3, 0.5, 0.7, 0.9)):
         at, axis = K.along(ray, t)
-        prisms.append({"name": f"Scale{k}{i}", "spindle": ray["name"], "kind": "health", "at": at, "size": [0.7, 4.6, 9.0], "axis": axis})
+        prisms.append({"name": f"Scale{k}{i}", "spindle": ray["name"], "kind": "health", "at": at, "size": [0.9, 6.5, 10.0], "axis": axis})
     for i, t in enumerate((0.45, 0.75)):
         at, axis = K.along(rim, t)
-        prisms.append({"name": f"Edge{k}{i}", "spindle": rim["name"], "kind": "health", "at": at, "size": [0.6, 3.0, 9.0], "axis": axis})
+        prisms.append({"name": f"Edge{k}{i}", "spindle": rim["name"], "kind": "health", "at": at, "size": [0.8, 4.6, 10.0], "axis": axis})
 
 PART = member("AspidPaddle", N, limbs, prisms, membranes,
               premise="A reach of the world turtle's flipper: a flat scaled blade that flies through the water.",

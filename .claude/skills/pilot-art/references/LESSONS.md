@@ -522,3 +522,27 @@ and no frame of the game). 55 of the 66 credits are spent and one run is unused.
     or a second display, point the words at it. A scene patched twice keeps both notes (`earlier`). Each `apply`
     encodes the picture again: the avatar's cut moved by 2 of 255 at most, so it is re-cut and committed with
     the scene.
+
+## 2026-12-19 - a new Pillow called sixteen portraits drift, and none had changed
+
+`author.py --check` failed on a clean `bleeding-edge` in the cloud sessions, whose Pillow is 13.0.0: 16 of the 18
+portraits "differ from the finish" of their source, by up to 255 levels in 7 to 11 % of their values. Nothing had
+touched a source, a portrait or the finish since 2026-11-07, and the same 16 failed at that commit too.
+
+91. **The order of a resample's two passes is the library's choice, and it decides the bytes.** `finish.py` called
+    `Image.resize` once for both axes. Each pass rounds to 8 bits, so width-then-height and height-then-width differ
+    in a tenth of the values (measured on the 18 crops: 9 to 12 %, almost all by one or two levels), and where an
+    edge pixel's alpha rounds to nothing in one order and not in the other, its colour is there or it is black:
+    255. Every Pillow up to 12 ran the width first. Pillow 13.0.0 runs the height first when the height shrinks by
+    more than twice what the width does ("Resizing vertically first" in its release notes; `Resample.c`:
+    `in_h - out_h > 2 * (in_w - out_w)`). That is 16 of the 18 crops; Haradek (615x1220) and Zeko (625x1226) are
+    wide enough to keep the old order and were the two that still passed. `finish._resample` now makes the two
+    passes itself, one axis at a time, width first: a resize along one axis has one pass, which every Pillow
+    resamples alike. All 18 portraits re-finish to the shipped PNG value for value on Pillow 11.3, 12.0, 12.3 and
+    13.0, so no portrait and no source changed. `finish.py --self-test` check 7 holds the bytes of a tall test
+    card; it fails on the one-call resize under Pillow 13.
+92. **When most portraits drift at once, suspect the machine before the art.** A hand edit or a new source moves
+    one portrait. The same verdict on sixteen, and the same at the commit that last wrote them, is the toolchain:
+    install the older library beside the new one (`pip install --target <dir> pillow==12.3.0`, then `PYTHONPATH`)
+    and run the check under both. The tolerance of lesson 24 is for the matte's float maths; never widen it to pass
+    a changed resample, and never re-finish the set to match a new library.

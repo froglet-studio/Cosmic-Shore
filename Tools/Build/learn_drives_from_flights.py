@@ -285,6 +285,12 @@ REPORT_ONLY_MODES = {
     ("Serpent", "SerpentGulag"): _STEERED.format("SerpentGulagMarksman, to a sniper post"),
     ("Serpent", "SerpentHood"): _STEERED.format("SerpentHoodMarksman, round the rim to a perch"),
     ("Thresher", "Jackstraw"): _STEERED.format("JackstrawHunter, at its rival"),
+    # Landslide (the Rhino's Space game) is a CleaveController: its AI cage-breakers steer each Rhino to stations
+    # OUTSIDE the arena and every 4th beat to a raid target (SetExternalTargetProvider), never at a crystal. Its first
+    # learned variant (2026-12-16: alignDegrees 113.7 off the crystal, clamped to 90) was held back by the sweep.
+    ("Rhino", "Landslide"): ("its controller steers the AI (CleaveController's cage-breakers: SetExternalTargetProvider, "
+                             "to stations outside the arena and raid targets), not at the crystal the learner measures "
+                             "against: reported, never written"),
 }
 
 

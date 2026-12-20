@@ -7,7 +7,7 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The rules a running mode lays over every cell (<see cref="CellRuleSetSO"/>): which volume trips a Frenzy, the
+    /// The rules a running mode lays over every cell (<see cref="CellRuleSetSO"/>): the
     /// fauna cadence and wave size, and the nucleus and timer-ring read of control and Frenzy. Null (every mode but the
     /// voyages today) keeps the platform rules exactly.
     /// </summary>
@@ -30,28 +30,6 @@ namespace CosmicShore.Gameplay
 
         /// <summary>True while this cell is in <see cref="CellPhase.Frenzy"/>.</summary>
         public bool IsInFrenzy => phase == CellPhase.Frenzy;
-
-        /// <summary>True when the Frenzy rung reads each domain's own volume (<see cref="CellFrenzyMeasure.LargestDomain"/>).</summary>
-        public static bool FrenzyIsPerDomain => ModeRules && ModeRules.FrenzyMeasure == CellFrenzyMeasure.LargestDomain;
-
-        /// <summary>
-        /// The largest live volume any one playable domain (Jade, Ruby, Gold) holds in this cell - every source counts:
-        /// trail, flora, fauna bodies. It is the measure that trips a per-domain Frenzy and what the volume indicator's
-        /// wedges draw against the Frenzy threshold, so a wedge at the centre IS the trigger.
-        /// </summary>
-        public float LargestDomainVolume
-        {
-            get
-            {
-                EnsureVolumeFresh();
-                return Mathf.Max(liveVolumeByDomain.GetValueOrDefault(Domains.Jade, 0f),
-                    Mathf.Max(liveVolumeByDomain.GetValueOrDefault(Domains.Ruby, 0f),
-                        liveVolumeByDomain.GetValueOrDefault(Domains.Gold, 0f)));
-            }
-        }
-
-        /// <summary>The volume the Frenzy rung reads: the largest domain's under a per-domain rule, else the cell's.</summary>
-        float FrenzyMeasureVolume(float wholeCellVolume) => FrenzyIsPerDomain ? LargestDomainVolume : wholeCellVolume;
 
         /// <summary>
         /// Seconds between this cell's fauna spawn ticks for <paramref name="profile"/>: the mode's interval when its rule

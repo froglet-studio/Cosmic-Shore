@@ -55,7 +55,9 @@
 //   7 SUCTION — consumption (round 15). The same cut, at the same detail level, drawn into a moving sink: each
 //     fragment lifts off its face, winds in along a curve and shrinks away as it arrives, the side facing the sink
 //     first (PrismBurstSuctionPose). It stands in for the SuctionGraph's implosion exactly as FRAGMENT stands in for
-//     the explosion's graph.
+//     the explosion's graph. When its sink is a black hole it is drawn as that hole's ACCRETION DISK instead
+//     (PrismBurstAccretionPose, Docs/BLACK_HOLE.md §5.6): the fragments wind round the hole, drawn out along their
+//     orbit, and drain into it.
 //
 // EXACTNESS. Rigid pieces rotate their normal with them (Rodrigues). A bend's normal is the bend's
 // derivative: the strip at arc length s is rotated by a = κ·s about the hinge, so its normal is that
@@ -958,6 +960,110 @@ void PrismBurstSuctionPose(float3 rest, float3 N, float3 middle, float3 centre, 
 float PrismBurstSuctionReach(float radius, float sinkDistance, float lift, float variety)
 {
     return sinkDistance + radius * (3.0 + max(lift, 0.0) * (1.0 + 0.5 * saturate(variety)));
+}
+
+// ─── the soliton disk (a SUCTION whose sink is a black hole) ──────────────────────────────────────
+
+// A black hole has no disk of its own (Docs/BLACK_HOLE.md §5.6, Yash, 2026-12-19): the prisms it swallows ARE its
+// accretion disk, and with nothing swallowed there is nothing to see. The field carries a prism almost straight in and
+// the horizon takes it in a few frames, so the disk is drawn where a consumed prism's fragments already live for the
+// implosion's whole life: here. Same cut, same detail ladder, same caps, same entities as the suction above; only the
+// path is the disk's. Written by BlackHoleWarp from BlackHoleConfig (the global _PrismAccretionShape).
+struct PrismBurstAccretionShape
+{
+    float turns;     // how many times a fragment goes round the hole between entering the disk and its inner edge
+    float stretch;   // the most a fragment is drawn out along its orbit (×); it thins across by 1/sqrt of it
+    float flatten;   // how far the fragments are pressed into the disk plane (0 a shell winding in, 1 a flat sheet)
+    float band;      // the disk's depth at the start: a prism caught inside the rim enters between (1 − band)·rim and the rim
+};
+
+// The share of the life the fragments' starts are spread over (the leading end of the prism first), the share of a
+// fragment's own trip over which it grows in at the rim, and the share over which it thins to nothing at the inner edge.
+#define PRISM_BURST_ACCRETION_ENTRY 0.15
+#define PRISM_BURST_ACCRETION_GROW 0.08
+#define PRISM_BURST_ACCRETION_SHRINK 0.25
+
+// One fragment of the cut as a SOLITON of the disk, in WORLD space: it keeps its volume while its shape is drawn out.
+// spinAxis is the hole's (unit): the disk's plane is across it and everything turns the hole's way about it. rim and
+// inner are the disk's outer and inner radii (world units); inner sits just outside the shadow.
+//
+// Where it starts. A prism the horizon took is at the hole (inside the shadow, already thinned to nothing by
+// PrismGravityWarp), so its fragments enter AT THE RIM, on the side the prism fell in from: the prism is set down
+// with its centre at (1 − band·hash)·rim along its line of fall and each fragment keeps its place in it, growing in
+// from nothing over the first PRISM_BURST_ACCRETION_GROW of its trip — the prism shredded into the disk as it passed.
+// A prism consumed OUTSIDE the rim (two bodies that met on the way in) starts exactly where it is, whole: its first
+// frame is the prism.
+//
+// Its trip, u in [0, 1] of its own time (starts spread over the first PRISM_BURST_ACCRETION_ENTRY of the life, the end
+// of the prism nearest the hole first): its distance from the hole sinks from the start to inner as 1 − u², slowly on
+// the wide orbit and plunging at the end; its direction is pressed toward the disk plane and wound about the spin axis
+// by 2π·turns·u·(0.4 + 0.6u), quickening as it sinks; it turns with its orbit. SPAGHETTIFICATION: it is drawn out along
+// its orbit by e^ε and thinned across it by e^(−ε/2) (volume kept, never a fold), ε rising to ln(stretch), and the
+// drawn-out length is laid ALONG the orbit (an arc about the hole, not a tangent stick), by the same measure the tide
+// has taken hold, so an undrawn fragment is exactly its rest shape. Over the last
+// PRISM_BURST_ACCRETION_SHRINK of the trip it thins to nothing: gone exactly at the inner edge, into the hole.
+// Every rotation is about an axis through the sink, so no pose is ever farther from it than the fragment's start.
+void PrismBurstAccretionPose(float3 rest, float3 N, float3 middle, float3 centre, float radius, float age, float life,
+    float3 sink, float3 sink0, float3 spinAxis, float rim, float inner, float seed, PrismBurstAccretionShape s,
+    out float3 pos, out float3 nrm)
+{
+    float3 a = spinAxis;
+    float3 fall = centre - sink0;                       // the prism's line of fall (hole → prism)
+    float fallLen = length(fall);
+    float3 fallDir = PrismBurstAxis(fall, PrismBurstAxis(cross(a, float3(0.31, 0.83, 0.47)), float3(1.0, 0.0, 0.0)));
+    float inside = fallLen < rim ? 1.0 : 0.0;           // caught inside the rim: it enters at the rim, growing in
+
+    float h1 = PrismBurstHash(float3(seed * 91.7, seed * 37.3, 5.1));
+    float startAt = inside > 0.5 ? rim * (1.0 - saturate(s.band) * h1) : fallLen;
+    float3 rel = fallDir * startAt + (middle - centre); // the fragment's place in the prism, kept
+    float d0 = max(length(rel), inner);
+    float3 m0 = PrismBurstAxis(rel, fallDir);
+
+    // Its turn: the end of the prism nearest the hole first, a hash breaking the ties.
+    float lead = saturate(0.5 + dot(middle - centre, fallDir) / max(2.0 * radius, 1e-4));
+    float order = saturate(0.8 * lead + 0.2 * PrismBurstHash(middle * 13.7 + seed));
+    float start = order * PRISM_BURST_ACCRETION_ENTRY * life;
+    float trip = (0.97 - PRISM_BURST_ACCRETION_ENTRY) * life;
+    float u = saturate((age - start) / max(trip, 1e-4));
+
+    float press = saturate(s.flatten) * smoothstep(0.0, 0.35, u);
+    float3 m = m0 - a * (press * dot(m0, a));
+    m = PrismBurstAxis(m, m0);
+    float theta = PRISM_BURST_TAU * s.turns * u * (0.4 + 0.6 * u);
+    float r = inner + (d0 - inner) * (1.0 - u * u);
+    float3 arm = PrismBurstRotate(m, a, theta) * r;     // from the sink to the fragment's centroid
+
+    float3 d = PrismBurstRotate(rest - middle, a, theta);
+    float3 n = PrismBurstRotate(N, a, theta);
+    float3 tangent = PrismBurstAxis(cross(a, arm), n);  // the way it is going round
+
+    float drawn = smoothstep(0.05, 0.6, u);             // how far the tide has drawn it out, 0 at its start
+    float eps = log(max(s.stretch, 1.0)) * drawn;
+    float along = exp(eps);
+    float across = exp(-0.5 * eps);
+    float grow = lerp(1.0, smoothstep(0.0, PRISM_BURST_ACCRETION_GROW, u), inside);
+    float scale = grow * (1.0 - smoothstep(1.0 - PRISM_BURST_ACCRETION_SHRINK, 1.0, u));
+
+    float dt = dot(d, tangent);
+    float3 side = (d - tangent * dt) * (across * scale);
+    // Its drawn-out length is laid along the orbit as the tide takes hold: straight at its start (so the first
+    // frame is the prism), an arc about the spin axis once it is drawn out.
+    float reachAlong = dt * along * scale;
+    float bend = drawn * reachAlong / max(length(cross(a, arm)), 1e-3);
+    pos = sink + PrismBurstRotate(arm + side + tangent * (reachAlong * (1.0 - drawn)), a, bend);
+    float nt = dot(n, tangent);
+    float3 nNew = tangent * (nt / along) + (n - tangent * nt) / across;   // the stretch's inverse transpose
+    nrm = PrismBurstRotate(PrismBurstAxis(nNew, n), a, bend);
+}
+
+// How far, in WORLD units, a disk fragment can be from the LIVE sink: its centroid starts within
+// max(sinkDistance, rim) + R of it and only sinks; every rotation is about an axis through the sink; a vertex is within
+// 2R of its centroid across the orbit, and along it the part not yet laid round the hole is at most
+// 2R × (1 − w)·stretch^w ≤ 3.56R for a stretch up to 12 (the config's ceiling) — together under 4.1R. The CPU sizes
+// the culling bounds by the same sum (PrismCollisionBurst.AccretionReach).
+float PrismBurstAccretionReach(float radius, float sinkDistance, float rim)
+{
+    return max(sinkDistance, rim) + 5.5 * radius;
 }
 
 // ─── the fade ─────────────────────────────────────────────────────────────────────────────────

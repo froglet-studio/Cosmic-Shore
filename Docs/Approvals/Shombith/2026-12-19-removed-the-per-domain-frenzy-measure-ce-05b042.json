@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-removed-the-per-domain-frenzy-measure-ce-05b042",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-19T22:04:40+00:00",
+  "area": "Voyage cell rules and the volume HUD",
+  "summary": "Removed the per-domain Frenzy measure (CellFrenzyMeasure.LargestDomain, Cell.FrenzyIsPerDomain/LargestDomainVolume, the HUD's per-domain wedges) and the per-cell switch for the Frenzy vessel rules. Garrett 2026-12-19: only a party game breaks the rules of the HyperSea.",
+  "branch": "claude/frenzy-no-exceptions-1797717429",
+  "commit": "aca110ced"
+}

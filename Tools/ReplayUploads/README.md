@@ -25,7 +25,7 @@ Play a match in the editor -> the Theater saves Recordings/<stem>.cstheater + <s
 
 **Editor only.** Every Unity file above is in an `Editor/` folder, so no player, Steam, mobile or web build contains
 it. The game side is one static switch, `ReplayConfigSO.ForceRecordForUploader`, which only this tool sets; a player
-build always reads false, so Record Matches (off since 2026-12-02) still decides for players.
+build always reads false, so Record Matches (on again since 2026-12-12; it was off from 2026-12-02) still decides for players.
 
 **No credentials in Unity.** The Worker reaches R2 through its bucket binding, so no R2 access key exists outside
 Cloudflare. Unity holds a personal Worker key (only its SHA-256 is stored in the Worker). Nothing deletes an object:
@@ -138,3 +138,11 @@ plan (100,000 requests a day; a 1 GB video is about 65 requests).
 - The game keeps the newest 10 replays on disk (`ReplayConfigSO.KeepNewest`). With uploads on after each Play, each
   is queued before it can be pruned; a backlog over 10 is not.
 - Rendering uses the open scene's Play mode: open the scene you normally press Play in.
+- **When the editor takes Play mode by itself, and how it stops** (2026-12-19, after two editors kept entering Play
+  on their own once the Play-time picker's "Ask every Play" was off; the picker's question had been the only thing
+  holding the renderer back). After a play test the renderer starts by itself only when the server and key are set
+  and Render video after Play is on, and only for the replays of that play test: older replays are queued without a
+  video. Stopping Play by hand, or Stop rendering, ends the session and takes every replay still waiting out of the
+  render line; they upload without a video and the **Render videos** button renders them when asked. The Play
+  session a render ends in never starts another render. A render whose Play never started ends after 20 s. The
+  Play-time picker never asks during a render.

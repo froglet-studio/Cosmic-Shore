@@ -1447,7 +1447,9 @@ class Builder:
                         sheet.paste(im, ((j % SHEET) * THUMB, (j // SHEET) * THUMB))
                 except Exception:
                     continue
-            sheet.save(out / "img" / f"sheet{sheet_i:02d}.webp", "WEBP", quality=78, method=6)
+            # method 4, not 6 (2026-12-17): the same picture within 1% of the bytes, about three times faster to encode;
+            # method 6 was over half of the build's write time, and the Atlas waits on this build after every push.
+            sheet.save(out / "img" / f"sheet{sheet_i:02d}.webp", "WEBP", quality=78, method=4)
 
     # -- write
     def write(self, out: Path):

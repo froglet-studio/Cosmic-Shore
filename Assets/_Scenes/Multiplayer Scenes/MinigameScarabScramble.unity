@@ -919,6 +919,7 @@ GameObject:
   - component: {fileID: 1700000901}
   - component: {fileID: 1700000902}
   - component: {fileID: 643137641924021340}
+  - component: {fileID: 186846094014784190}
   m_Layer: 14
   m_Name: Cell
   m_TagString: Untagged
@@ -1030,6 +1031,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
   cell: {fileID: 1700000065}
+--- !u!114 &186846094014784190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700000063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b8c5fc0f50e48bafa12c3ff44237967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  cell: {fileID: 1700000065}
+  catalog: {fileID: 11400000, guid: d2b31f49d7077d251814f7542ed8dae9, type: 2}
+  poseRateHz: 4
+  keepAliveSeconds: 1
+  interpolationDelaySeconds: 0.35
+  poseExtent: 4096
+  maxMessageBytes: 1100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

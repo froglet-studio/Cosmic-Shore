@@ -65,6 +65,26 @@ namespace CosmicShore.Tests
             Assert.IsEmpty(LaunchPreferenceRules.ResolveAiPlacements(null, 3));
         }
 
+        [Test]
+        public void AiPlacements_OnATeamTheCardDoesNotSeat_ComeBackAsDefaultSeats()
+        {
+            // A record an older build wrote for a card that seats two teams (Astro League): its panel offered Gold.
+            var saved = new List<Domains> { Domains.Ruby, Domains.Gold, Domains.Gold };
+            var byHand = new List<bool> { true, true, false };
+
+            var got = LaunchPreferenceRules.ResolveAiPlacements(saved, byHand, 4, 2, out var flags);
+            CollectionAssert.AreEqual(new[] { Domains.Ruby, Domains.Jade, Domains.Jade }, got,
+                "every seat is kept, and none stands on a team the card does not seat");
+            CollectionAssert.AreEqual(new[] { true, false, false }, flags,
+                "a seat that lost its team is a default seat: the panel deals it among the card's teams");
+
+            // A card that seats all three restores them where they stood, as does a caller that holds no card.
+            got = LaunchPreferenceRules.ResolveAiPlacements(saved, byHand, 4, 3, out flags);
+            CollectionAssert.AreEqual(saved, got);
+            CollectionAssert.AreEqual(byHand, flags);
+            CollectionAssert.AreEqual(saved, LaunchPreferenceRules.ResolveAiPlacements(saved, byHand, 4, out _));
+        }
+
         // ── Domain count ─────────────────────────────────────────────────────
 
         [Test]
@@ -108,7 +128,7 @@ namespace CosmicShore.Tests
         [Test]
         public void PilotDomain_OutsideThePrefix_FallsBackToJade()
         {
-            // A Gold pick on a two-domain lobby would light a dimmed tile.
+            // Gold on a card that seats two teams (Astro League): its tile is not offered.
             Assert.AreEqual(Domains.Jade, LaunchPreferenceRules.ResolvePilotDomain(Domains.Gold, 2));
         }
 
