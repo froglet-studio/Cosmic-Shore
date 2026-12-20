@@ -3,13 +3,14 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// A side-by-side TRIAL of the learned turn field (Garrett, 2026-12-20: "make something i can use to test and de-risk
     /// your suggestions ... compare both the advanced and simplified versions to make sure we don't lose quality in the
-    /// pursuit of simplicity"). Every switch here defaults to the game as it shipped, so nothing changes until a person
-    /// flips one (FrogletTools ▸ Fauna ▸ Turn Field Trial, in Play mode); nothing is saved into any asset.
+    /// pursuit of simplicity"). The bend defaults to the matrix; every other switch defaults to the game as it shipped,
+    /// so nothing else changes until a person flips one (FrogletTools ▸ Fauna ▸ Turn Field Trial, in Play mode); nothing is saved into any asset.
     ///
     /// <list type="bullet">
-    /// <item><see cref="Field"/>: which version bends a grown body. <see cref="Version.Network"/> is the trained network
-    /// (today); <see cref="Version.Matrix"/> its single-matrix twin (FaunaTurnFields.bytes v2, fit_matrix.py);
-    /// <see cref="Version.Split"/> gives every other creature the matrix, so both swim in the same shot.</item>
+    /// <item><see cref="Field"/>: which version bends a grown body. <see cref="Version.Matrix"/>, the single-matrix twin
+    /// (FaunaTurnFields.bytes v2, fit_matrix.py), is the default since Garrett's comparison (2026-12-20: "the single
+    /// matrix seems just as good"); <see cref="Version.Network"/> is the trained network it replaced, kept for
+    /// comparison; <see cref="Version.Split"/> puts every other creature on the network, so both swim in one shot.</item>
     /// <item><see cref="BlendSamples"/>: the field's weights are drawn between the last two 30 Hz samples by where the
     /// frame sits between them, instead of held for several frames and then stepped. Costs one sample (33 ms) of lag.</item>
     /// <item><see cref="KeepRowsThroughFades"/>: the twelve rows are written on every skin write while the body bends,
@@ -28,9 +29,9 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class FaunaTurnTrial
     {
-        public enum Version { Network = 0, Matrix = 1, Split = 2 }
+        public enum Version { Matrix = 0, Network = 1, Split = 2 }
 
-        public static Version Field = Version.Network;
+        public static Version Field = Version.Matrix;
         public static bool BlendSamples;
         public static bool KeepRowsThroughFades;
         public static bool CapBend;
@@ -41,8 +42,8 @@ namespace CosmicShore.Gameplay
         /// <summary>The cap: unity_port.py grows each grown mesh's bounds by this share of its length (basis.py REACH_SHARE).</summary>
         public const float CapShare = 0.4f;
 
-        /// <summary>True when every switch is as the game shipped.</summary>
-        public static bool AsShipped => Field == Version.Network && !BlendSamples && !KeepRowsThroughFades && !CapBend
+        /// <summary>True when every switch is at its default (the matrix, no fixes).</summary>
+        public static bool AtDefaults => Field == Version.Matrix && !BlendSamples && !KeepRowsThroughFades && !CapBend
                                         && !SampleAfterMove && !SmoothHitches && !Measure;
 
         // ── what the bodies report (written on the main thread by GrownLimbDriver) ──
@@ -77,6 +78,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>Whether the body with this id bends with the matrix twin under the current <see cref="Field"/>.</summary>
-        public static bool UsesMatrix(int id) => Field == Version.Matrix || (Field == Version.Split && (id & 1) != 0);
+        public static bool UsesMatrix(int id) => Field == Version.Matrix || (Field == Version.Split && (id & 1) == 0);
     }
 }

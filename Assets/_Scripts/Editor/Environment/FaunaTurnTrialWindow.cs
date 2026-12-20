@@ -12,7 +12,7 @@ namespace CosmicShore.Editor.Froglet
     /// bodies use each version and, when measuring, how far apart the two would draw them.
     ///
     /// <para>Reader plus a runtime switch: it writes no assets, so it needs no ship panel (Docs/TOOLING.md). The switches
-    /// are machine-local and live only in memory: every Play starts as the game shipped unless "Keep for next Play" is on
+    /// are machine-local and live only in memory: every Play starts at the defaults (the matrix, no fixes) unless "Keep for next Play" is on
     /// (EditorPrefs). Guide: Tools/Build/fauna_kit/turn_field/TRIAL.md.</para>
     /// </summary>
     public class FaunaTurnTrialWindow : EditorWindow
@@ -71,8 +71,8 @@ namespace CosmicShore.Editor.Froglet
 
             var pill = GUILayoutUtility.GetRect(GUIContent.none, FrogletEditorPalette.Pill,
                 GUILayout.Height(20f), GUILayout.ExpandWidth(true));
-            FrogletEditorPalette.StatusPill(pill, FaunaTurnTrial.AsShipped ? "AS SHIPPED" : "TRIAL ON",
-                FaunaTurnTrial.AsShipped ? FrogletEditorPalette.Ok : FrogletEditorPalette.Warn);
+            FrogletEditorPalette.StatusPill(pill, FaunaTurnTrial.AtDefaults ? "DEFAULTS" : "TRIAL ON",
+                FaunaTurnTrial.AtDefaults ? FrogletEditorPalette.Ok : FrogletEditorPalette.Warn);
             if (!EditorApplication.isPlaying)
                 EditorGUILayout.HelpBox("Enter Play mode and fly to grown fauna (the Shifting Sea cell has many). " +
                                         "Switches apply at once.", MessageType.Info);
@@ -80,11 +80,11 @@ namespace CosmicShore.Editor.Froglet
             Section("Which version bends the fauna");
             using (new EditorGUILayout.HorizontalScope())
             {
-                VersionButton(FaunaTurnTrial.Version.Network, "Network (today)");
-                VersionButton(FaunaTurnTrial.Version.Matrix, "Matrix");
+                VersionButton(FaunaTurnTrial.Version.Matrix, "Matrix (default)");
+                VersionButton(FaunaTurnTrial.Version.Network, "Network (old)");
                 VersionButton(FaunaTurnTrial.Version.Split, "Split: every other");
             }
-            Note("Split puts the matrix on every other creature, so both versions swim in the same shot. Look for: " +
+            Note("Split puts the network on every other creature, so both versions swim in the same shot. Look for: " +
                  "tails that lag or overshoot differently, ribbons that stretch more, shimmer while jostled.");
 
             Section("The fixes, one at a time");
@@ -107,7 +107,7 @@ namespace CosmicShore.Editor.Froglet
                 if (FrogletEditorPalette.ColorButton("All fixes on", FrogletEditorPalette.Jade, 120f, outline: true))
                     FaunaTurnTrial.BlendSamples = FaunaTurnTrial.KeepRowsThroughFades = FaunaTurnTrial.CapBend =
                         FaunaTurnTrial.SampleAfterMove = FaunaTurnTrial.SmoothHitches = true;
-                if (FrogletEditorPalette.ColorButton("Back to as shipped", FrogletEditorPalette.Slate, 150f, outline: true))
+                if (FrogletEditorPalette.ColorButton("Back to defaults", FrogletEditorPalette.Slate, 150f, outline: true))
                 {
                     Restore(0);
                     FaunaTurnTrial.ResetStats();
@@ -134,7 +134,7 @@ namespace CosmicShore.Editor.Froglet
             Section("Next Play");
             bool keep = EditorPrefs.GetBool(KeepKey, false);
             bool keepNow = Toggle("Keep these switches for the next Play", keep,
-                "Off (default): every Play starts as the game shipped.");
+                "Off (default): every Play starts at the defaults.");
             if (keepNow != keep) EditorPrefs.SetBool(KeepKey, keepNow);
             if (keepNow) EditorPrefs.SetInt(StateKey, Pack());
 

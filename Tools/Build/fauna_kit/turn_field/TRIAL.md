@@ -3,21 +3,23 @@
 Garrett, 2026-12-20: "make something i can use to test and de-risk your suggestions ... compare both the advanced and
 simplified versions to make sure we don't lose quality in the pursuit of simplicity."
 
-Nothing here changes the game until someone flips a switch. Every switch defaults to the game as shipped.
+**Decision 2026-12-20 (Garrett, on the comparison page): "the single matrix seems just as good. in the comparison page
+the jitter is seen equally on both."** So the matrix is now the default bend; the network stays one switch away for
+comparison until the in-game check agrees, then it goes. Every fix still defaults to off.
 
 ## Where
 - **In Unity (Play mode):** FrogletTools ▸ Ecology ▸ Fauna ▸ Turn Field Trial (`FaunaTurnTrialWindow`, switches in
-  `FaunaTurnTrial`). Grown fauna only (the 19 species with a baked turn basis). Every Play starts as shipped unless
+  `FaunaTurnTrial`). Grown fauna only (the 19 species with a baked turn basis). Every Play starts at the defaults unless
   "Keep these switches for the next Play" is on.
 - **In a browser:** https://claude.ai/artifact/4XUdP9HKeHUioGMnJqsdEu (two panes, same creature, same path; a blind
   mode that hides which side is which; the same switches; live gap and wobble numbers).
 
 ## The two versions
-- **Network** (today): A(z) = tanh(z W1) W2, the trained field.
-- **Matrix**: A(z) = clip(z) Wz, one 48 x 48 matrix fitted to the network by least squares (`fit_matrix.py`, R² 0.995).
+- **Matrix** (default): A(z) = clip(z) Wz, one 48 x 48 matrix fitted to the network by least squares (`fit_matrix.py`, R² 0.995).
   Same per-vertex basis, so no mesh changes. Both ship in `FaunaTurnFields.bytes` (version 2); the networks keep their
   indices.
-- **Split**: every other creature on the matrix, so both swim in one shot.
+- **Network** (the old default): A(z) = tanh(z W1) W2, the trained field.
+- **Split**: every other creature on the network, so both swim in one shot.
 
 Bench (9 creatures it never trained on, 4 unseen paths each; slip = sideways vertex motion vs a rigid body, lower is better):
 
