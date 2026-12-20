@@ -416,17 +416,17 @@ namespace CosmicShore.Launcher
         /// 2026-12-20: test Cosmic Shore at the bleeding edge with the Atlas doing the work) pulls and builds even when
         /// the build is fresh, so the engine runs the branch's newest commit.
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null)
         {
             bool ok = false;
             try
             {
-                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online);
+                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online, profile);
                 Log.Add(LogKind.Info, latest
                     ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
                     : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
-                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online);
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online, profile);
                 return ok;
             }
             catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
@@ -465,8 +465,9 @@ namespace CosmicShore.Launcher
             string.IsNullOrEmpty(commit) || (BuiltFrom() is { } from && from.StartsWith(commit, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
-        /// does (a join link, or a host app's warm engine that asked for it: the Froglet Hub's Play together).</summary>
-        bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false)
+        /// does (a join link, or a host app's warm engine that asked for it: the Froglet Hub's Play together).
+        /// <paramref name="profile"/> replaces SETTINGS' profile (an AI seat's own, TestSceneLink.AiProfile).</summary>
+        bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false, string? profile = null)
         {
             string exe = PlayerExe;
             if (!File.Exists(exe)) return false;
@@ -482,13 +483,14 @@ namespace CosmicShore.Launcher
             foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
             psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
             if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
-            if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, "hub"); }
+            if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, profile == null ? "hub" : "hub-ai"); }
             else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
-            if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+            if (profile != null) psi.Environment["COSMIC_SHORE_PROFILE"] = profile;
+            else if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
             psi.Environment["COSMIC_SHORE_PRESENCE_DIR"] = PresenceDir;
             Directory.CreateDirectory(SessionsDir);
-            psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+            psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}{(profile != null ? "-" + profile : "")}.json");
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
             var head = _ws.HeadSha();
             if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;

@@ -149,6 +149,7 @@ namespace CosmicShore.Player
                         return UgsRelayCheckMain(region);
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
+                    case "--ai-pilot": AiSeat.On = true; break;   // an AI seat in a party match (AiSeat)
                     case "--borderless": PlayerWindow.StartBorderless = true; break;
                     case "--owner" when i + 1 < args.Length: long.TryParse(args[++i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out HostWindow.Owner); break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;
@@ -332,6 +333,7 @@ namespace CosmicShore.Player
                     !SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
                 ArcadeAutoStart.Tick(f);
                 HubParty.Tick(f);
+                AiSeat.Tick(f);
                 HubJoin.Tick();
                 HubPresence.Tick();
                 control?.BeforeTick(f);

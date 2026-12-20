@@ -142,8 +142,9 @@ curl -s -X POST -d '{"cmd":"do","arg":"click 640,360"}' http://127.0.0.1:47800/
 Commands: `state`, `do VERB ARGS`, `wait N`, `screenshot [PATH]`, `find TEXT`,
 `hierarchy [ROOT[:DEPTH]]`, `get OBJ COMP MEMBER`, `set OBJ COMP MEMBER VALUE`, `ui_at X,Y`,
 `dump_ui NAME[:DEPTH]`, `logs [N]`, `scene NAME`, `window show|hide|place X,Y,WxH`, `play MODE [I] [P]`, `join MODE`
-(a party guest's Start), `party [state|invite ID|accept ID|leave]` (the game's own party, `HubParty.cs`),
-`joinparty SESSION [watch]`, `presence` (docs/LAUNCHER.md "Join links and the presence file"), `menu`,
+(a party guest's Start), `party [state|invite ID|accept ID|leave]` (the game's own party, `HubParty.cs`; a player
+started with `--ai-pilot` is an AI seat in a party match, `AiSeat.cs`), `joinparty SESSION [watch]`, `presence`
+(docs/LAUNCHER.md "Join links and the presence file"), `menu`,
 `quit` (`src/CosmicShore.Player/ControlServer.cs`). The port refuses any request that carries an `Origin` header (a
 web page's), and, when `AMOEBIUS_CONTROL_KEY` is set in the player's environment, any request without that key in
 `X-Amoebius-Key`.
