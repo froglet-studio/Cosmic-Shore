@@ -19,13 +19,15 @@ namespace CosmicShore.Player
     internal static class HubJoin
     {
         const string MenuScene = "Menu_Main";
-        const int FindHostMs = 90_000, LandMs = 60_000;
+        const int FindHostMs = 90_000, LandMs = 60_000, SettleMs = 2_000;
 
         public static string Session;
         public static bool Watch;
 
         static string _phase = "";
-        static long _since = -1, _pressedAt = -1;
+        static long _since = -1, _pressedAt = -1, _returnedAt = -1;
+        static int _press;        // which press an in-flight join belongs to: a later `join` must not hear an earlier one's end
+        static string _error;
         static bool _pressed, _done, _watching;
 
         /// <summary>True when this run was asked to join a party (<c>--join SESSION</c>).</summary>
@@ -49,7 +51,7 @@ namespace CosmicShore.Player
         public static void Begin(string session, bool watch)
         {
             Session = session; Watch = watch;
-            _since = _pressedAt = -1; _pressed = _done = _watching = false;
+            _since = _pressedAt = _returnedAt = -1; _pressed = _done = _watching = false; _error = null; _press++;
             if (HubPresence.NetOff) { Finish("failed: this game is offline (START ONLINE joins a party)"); return; }
             Set("waiting: the menu");
             // A game is on: leave it first, as `play` does.
@@ -65,6 +67,10 @@ namespace CosmicShore.Player
             {
                 // The game's join runs on its own; what landed is read from the party it holds.
                 if (hcs && hcs.PartySession?.Id == Session && hcs.StateMachine.Turns.CanBeginJoin) Finish(_watching ? "watching" : "joined");
+                // The game's join has returned without the party: it refused up front (party full, hosting others,
+                // a busy party layer) or the join bounced. Said at once, not after the long wait.
+                else if (_returnedAt >= 0 && now - _returnedAt > SettleMs)
+                    Finish("failed: the game refused or the join did not hold" + (_error != null ? " (" + _error + ")" : " (its own message says why)"));
                 else if (now - _pressedAt > LandMs) Finish("failed: the game did not join (its own message says why)");
                 return;
             }
@@ -87,7 +93,18 @@ namespace CosmicShore.Player
             _pressed = true; _pressedAt = now;
             Set(_watching ? "watching: connecting" : "joining");
             Console.WriteLine($"[hub-join] {(_watching ? "spectate" : "join")} pressed on {row.DisplayName}");
-            (_watching ? buttons.SpectateAsync(row) : buttons.JoinPartyAsync(row)).Forget();
+            Press(_watching ? buttons.SpectateAsync(row) : buttons.JoinPartyAsync(row), ++_press).Forget();
+        }
+
+        /// <summary>Waits for the game's own join to return, so a refusal is known when it happens.</summary>
+        static async UniTaskVoid Press(UniTask join, int press)
+        {
+            string error = null;
+            try { await join; }
+            catch (Exception e) { error = e.Message; }   // the game has logged and toasted it; the phase says it too
+            if (press != _press) return;
+            _error = error;
+            _returnedAt = Environment.TickCount64;
         }
 
         static void Wait(string phase, long now)

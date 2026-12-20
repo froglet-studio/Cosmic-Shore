@@ -590,7 +590,8 @@ the same in a running online game, and `join` alone says how it went.
 - **Safety.** The link carries a session id (8 to 64 letters, digits, `_`, `-`) and validated flags, nothing else. The
   id only picks a row the game already shows, and the game's own checks decide (still online, a seat free, not
   hosting others); a refusal shows the game's own toast. A game started offline says it cannot join.
-- **It gives up** after 90 s without the host in the online list, or 60 s after the press without the party; `join`
+- **It gives up** after 90 s without the host in the online list, two seconds after the game's own join returns without
+  the party (a refusal, or a join that bounced), or 60 s after the press; `join`
   in the presence file then starts with `failed:`.
 - **Not checked yet:** against live UGS (the live check of Amoebius online has not run, docs/MULTIPLAYER.md §6.10),
   and between two PCs. Parser tests: `TestSceneLinkTests` (`Join_*`).
