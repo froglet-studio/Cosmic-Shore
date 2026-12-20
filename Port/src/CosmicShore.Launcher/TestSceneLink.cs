@@ -32,8 +32,10 @@ namespace CosmicShore.Launcher
 
         /// <summary>The warm engine a host app asked for: its control port, the host window's handle, its first size, and
         /// whether it plays online (<c>online=1</c>: signed in to UGS as START ONLINE is, so the host app can pull a friend
-        /// into a level through the game's own party; the Froglet Hub's Play together).</summary>
-        public sealed record WarmEngine(int Port, long Owner, int Width, int Height, bool Online = false);
+        /// into a level through the game's own party; the Froglet Hub's Play together), and <c>update=1</c>: get the
+        /// newest commit of the branch and build it before starting, even when the build is fresh (the Froglet Atlas's
+        /// "Update to latest"; an older launcher ignores it and starts what it has).</summary>
+        public sealed record WarmEngine(int Port, long Owner, int Width, int Height, bool Online = false, bool Update = false);
 
         /// <summary>The variable a host app puts its control key in (the player's ControlServer reads the same one).</summary>
         public const string KeyVariable = "AMOEBIUS_CONTROL_KEY";
@@ -147,7 +149,7 @@ namespace CosmicShore.Launcher
             string rest = link[(Scheme.Length + 3)..];
             int q = rest.IndexOf('?');
             if (!(q < 0 ? rest : rest[..q]).Trim('/').Equals("warm", StringComparison.OrdinalIgnoreCase)) { error = "expected amoebius://warm?port=N&owner=HWND"; return null; }
-            int port = 0; long owner = 0; (int w, int h) size = (1280, 720); bool online = false;
+            int port = 0; long owner = 0; (int w, int h) size = (1280, 720); bool online = false, update = false;
             foreach (var pair in (q < 0 ? "" : rest[(q + 1)..]).Split('&', StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = pair.IndexOf('=');
@@ -166,11 +168,15 @@ namespace CosmicShore.Launcher
                     case "online":
                         online = v == "1";
                         break;
+                    case "update":
+                        if (v != "1" && v != "0") { error = $"bad update '{v}'"; return null; }
+                        update = v == "1";
+                        break;
                     default: break;
                 }
             }
             if (port == 0 || owner == 0) { error = "a warm engine needs port= and owner="; return null; }
-            return new Scene("", 0, 0, null, "warm", null, new WarmEngine(port, owner, size.w, size.h, online));
+            return new Scene("", 0, 0, null, "warm", null, new WarmEngine(port, owner, size.w, size.h, online, update));
         }
 
         /// <summary>Two integers in [min, max] joined by one separator ("120,-40", "1280x720").</summary>

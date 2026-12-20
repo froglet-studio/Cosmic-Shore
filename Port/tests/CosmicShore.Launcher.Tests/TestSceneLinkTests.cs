@@ -104,6 +104,19 @@ namespace CosmicShore.Launcher.Tests
         }
 
         [Theory]
+        [InlineData("amoebius://warm?port=47833&owner=1312456", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=0", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=1", true)]
+        public void Warm_UpdateOne_AsksForTheNewestBuild_AndPlaysTheSameHiddenPlayer(string link, bool update)
+        {
+            var s = TestSceneLink.Parse(link, Key, out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(update, s!.Warm!.Update);
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "1312456", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
+        [Theory]
         [InlineData(null)]
         [InlineData("")]
         [InlineData("short")]
@@ -122,6 +135,7 @@ namespace CosmicShore.Launcher.Tests
         [InlineData("amoebius://warm?port=47833&owner=-5")]
         [InlineData("amoebius://warm?port=47833%20--do&owner=5")]
         [InlineData("amoebius://warm?port=47833&owner=5&size=1x1")]
+        [InlineData("amoebius://warm?port=47833&owner=5&update=yes")]
         [InlineData("amoebius://warmer?port=47833&owner=5")]
         [InlineData("amoebius://warm/extra?port=47833&owner=5")]
         public void Warm_BadLinks_AreRefused_EvenWithAKey(string link)
