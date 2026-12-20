@@ -345,6 +345,10 @@ namespace CosmicShore.Player
             ["frameMs"] = Math.Round(FrameMs?.Invoke() ?? 0, 1),
             // Where a `play` (or --arcade) stands: idle, menu (waiting for the menu), card (its modal is open), started.
             ["arcade"] = ArcadeAutoStart.Phase,
+            // What this player was built from, as its launcher said (COSMIC_SHORE_BRANCH, COSMIC_SHORE_COMMIT): the Froglet
+            // Hub compares it with the branch's newest commit to say how far behind the warm engine is.
+            ["branch"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_BRANCH") ?? "",
+            ["commit"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_COMMIT") ?? "",
             ["behaviours"] = CosmicShore.Engine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Length,
             // The current pad's motors (low, high) and how many rumbles it has started: haptics without a controller.
             ["rumble"] = CosmicShore.Engine.InputSystem.Gamepad.current is { } pad
