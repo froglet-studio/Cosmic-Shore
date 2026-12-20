@@ -64,8 +64,43 @@ namespace CosmicShore.Gameplay
         void EnsureNucleusControlTint()
         {
             if (_nucleusControlTint || !nucleus) return;
-            if (!ModeRules || !ModeRules.ShowControlAndFrenzy) return;
+            if (!ShowsControl && (!ModeRules || !ModeRules.ShowControlAndFrenzy)) return;
             _nucleusControlTint = NucleusControlTint.For(this);
+        }
+
+        /// <summary>
+        /// A mode that runs without a rule set can still ask this ONE cell's nucleus to wear its holder's colour (the Ark
+        /// escort's worlds, so a hostile world reads as the enemy's and the turn to the squad shows on screen). Seconds is
+        /// the ease between colours. Pass false to hand the nucleus back to its authored colours.
+        /// </summary>
+        public void ShowControl(bool show, float easeSeconds = 1.5f, Domains highlight = Domains.Blue, float highlightGain = 1f)
+        {
+            ShowsControl = show;
+            ShowControlEaseSeconds = Mathf.Max(0.01f, easeSeconds);
+            ControlHighlightDomain = highlight;
+            ControlHighlightGain = Mathf.Max(0f, highlightGain);
+            if (show) EnsureNucleusControlTint();
+        }
+
+        /// <summary>The domain whose hold glows brighter while <see cref="ShowsControl"/> (the escort's squad; Blue: none).</summary>
+        public Domains ControlHighlightDomain { get; private set; } = Domains.Blue;
+
+        /// <summary>How much brighter a nucleus held by <see cref="ControlHighlightDomain"/> glows (1: as authored).</summary>
+        public float ControlHighlightGain { get; private set; } = 1f;
+
+        /// <summary>True while a mode asked this cell's nucleus to show who holds it (<see cref="ShowControl"/>).</summary>
+        public bool ShowsControl { get; private set; }
+
+        /// <summary>The ease between holder colours while <see cref="ShowsControl"/> (a rule set's own ease wins).</summary>
+        public float ShowControlEaseSeconds { get; private set; } = 1.5f;
+
+        /// <summary>Flare the nucleus (a claim won): it snaps to <paramref name="holder"/>'s colour, glows
+        /// <paramref name="gain"/> times brighter and settles over <paramref name="seconds"/>. Nothing when the nucleus does
+        /// not show its holder.</summary>
+        public void FlareNucleus(float seconds, float gain, Domains holder)
+        {
+            EnsureNucleusControlTint();
+            if (_nucleusControlTint) _nucleusControlTint.Flare(seconds, gain, holder);
         }
 
         /// <summary>The worn colour set (the theme's), or null in a tooling scene with no theme.</summary>

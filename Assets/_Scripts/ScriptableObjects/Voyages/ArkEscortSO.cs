@@ -223,6 +223,26 @@ namespace CosmicShore.ScriptableObjects
                                           "inside its nucleus: cultivation is deliberate work, not a pass through the core.")]
         float pacifyNucleusSeconds = 40f;
 
+        [Header("Taking a world (what shows on screen)")]
+        [SerializeField, Tooltip("Each escort world's nucleus wears its holder's colour (from the worn colour set): a hostile " +
+                                 "world's core reads as the enemy's, and it turns to the squad's as the claim is laid " +
+                                 "(Garrett 2026-12-14: taking the cell is the story's fourth beat, and it had no picture).")]
+        bool showNucleusHolder = true;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds the nucleus eases from one holder's colour to the next.")]
+        float nucleusEaseSeconds = 2.5f;
+
+        [SerializeField, Min(1f), Tooltip("How much brighter a nucleus the squad holds glows than an enemy's: in a colour set " +
+                                          "where the squad's colour is also its trails' and the Ark's, a taken core vanished " +
+                                          "into them at 1 (Gbox fix01, 2026-12-15).")]
+        float squadNucleusGlow = 1.8f;
+
+        [SerializeField, Min(0f), Tooltip("Seconds the nucleus flares when the world turns to the squad (0 = no flare).")]
+        float pacifyFlareSeconds = 3f;
+
+        [SerializeField, Min(0f), Tooltip("How much brighter the nucleus glows at the start of that flare (2 = three times).")]
+        float pacifyFlareGain = 2f;
+
         [Header("Assaults")]
         [SerializeField, Min(0f), Tooltip("Seconds after the Ark crosses into a hostile world before its first assault is " +
                                           "announced.")]
@@ -312,6 +332,11 @@ namespace CosmicShore.ScriptableObjects
         public float PacifyShare { get => pacifyShare; set => pacifyShare = Mathf.Clamp01(value); }
         public float SecondWaveAt { get => secondWaveAt; set => secondWaveAt = Mathf.Clamp01(value); }
         public float PacifyMinVolume { get => pacifyMinVolume; set => pacifyMinVolume = Mathf.Max(0f, value); }
+        public bool ShowNucleusHolder => showNucleusHolder;
+        public float NucleusEaseSeconds => nucleusEaseSeconds;
+        public float SquadNucleusGlow => squadNucleusGlow;
+        public float PacifyFlareSeconds => pacifyFlareSeconds;
+        public float PacifyFlareGain => pacifyFlareGain;
         public float PacifyNucleusSeconds { get => pacifyNucleusSeconds; set => pacifyNucleusSeconds = Mathf.Max(0f, value); }
         public VesselElementalDebuffByDangerPrismEffectSO FaunaStrikeEffect => faunaStrikeEffect;
         public float FaunaStrikeReach => faunaStrikeReach;

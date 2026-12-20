@@ -737,8 +737,9 @@ namespace CosmicShore.Gameplay
             }
             if (!any) return false;
 
-            int pick = ArkReactor.NearestEmpty(_slotPositions, _slotEmpty,
-                transform.InverseTransformPoint(ReactorTransform.position));
+            int pick = ArkReactor.WoundEmpty(_slotPositions, _slotEmpty,
+                transform.InverseTransformPoint(ReactorTransform.position),
+                _reactorDefinition ? _reactorDefinition.WoundRadius : 0f);
             if (pick < 0) return false;
             var target = _slots[pick];
 
