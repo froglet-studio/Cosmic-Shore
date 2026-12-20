@@ -831,19 +831,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// While the brood is penned, does a creature that DETECTS prey inside the pen go to full
-        /// aggression? Off by default. Cleave turns it on: the cage is meant to be intimidating,
-        /// so flying in does not merely put your trail on the menu - it sends the whole penned
-        /// population berserk (Frenzy → CellAggressionLevel.Level2: any-colour steering, friendly
-        /// avoidance off, danger-immune, fastest cadence and widest consume radius) until you
-        /// leave and the mass you laid is gone.
-        ///
-        /// This is a confinement response, not a new fundamental: it only raises the SAME phase
-        /// floor a mode could set by hand, and only while a pen exists.
-        /// </summary>
-        public bool ContainmentIntruderFrenzy { get; set; }
-
-        /// <summary>
         /// True when the pen currently holds edible mass - i.e. somebody flew in and laid trail.
         /// Sampled on the PHASE tick (not per frame) through the canonical spatial index
         /// (Docs/SPATIAL_INDEX.md), never a physics query, and only while a pen exists.
@@ -1039,21 +1026,6 @@ namespace CosmicShore.Gameplay
             }
         }
         bool _nucleusIsControlZone = true;
-
-        /// <summary>
-        /// Minimum phase this cell may sit at, or null for "no floor" (the default -
-        /// every cell that does not opt in behaves exactly as before). The volume ladder
-        /// still runs every tick; the floor only ever RAISES the result, so a mode can
-        /// escalate its ecology on its own scored signal without the phase compute
-        /// becoming a mode concern.
-        ///
-        /// Cleave drives it from race progress: the leader passing 25% of the cage
-        /// target floors the cell at Restless (fauna hunt the opposing-colour centroid),
-        /// 50% floors it at Frenzy (any-colour steering, no friendly avoidance,
-        /// danger-immune). This is NOT a decay/growth oscillator - it is monotonic in an
-        /// ACTIVE player force (mass destroyed) and never removes a prism.
-        /// </summary>
-        public CellPhase? ModePhaseFloor { get; set; }
 
         /// <summary>
         /// Staged fauna release: a species may seed only when its
@@ -1627,20 +1599,9 @@ namespace CosmicShore.Gameplay
             PhaseExemptHull(out int hullPrisms, out float hullVolume);
             float volume = Mathf.Max(0f, LiveVolume - hullVolume);
             int count = Mathf.Max(0, LiveBlockCount - hullPrisms);
-            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), count, phase, in thresholds);
+            var newPhase = CellPhaseRules.Compute(volume, count, phase, in thresholds);
 
-            // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
-            // ladder is unchanged - the floor can only raise the answer, never lower it,
-            // so volume remains the spine and the floor is pure escalation on top.
-            if (ModePhaseFloor.HasValue && newPhase < ModePhaseFloor.Value)
-                newPhase = ModePhaseFloor.Value;
-
-            // A penned population that detects an intruder's mass goes berserk (see
-            // ContainmentIntruderFrenzy). Same ladder, same floor mechanism - just driven by the
-            // pen instead of by the mode's progress.
-            if (ContainmentIntruderFrenzy && FaunaContainmentRadius > 0f &&
-                newPhase < CellPhase.Frenzy && HasPreyInsideFaunaContainment)
-                newPhase = CellPhase.Frenzy;
+            // No floor, no forced Frenzy: only a party game breaks the rules of the HyperSea (Garrett, 2026-12-19).
 
             ApplyAuthoritativePhaseAndDomain(newPhase, DominantDomain);
             EnsureNucleusControlTint();
