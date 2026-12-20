@@ -557,9 +557,11 @@ into their game (2026-12-20, Yash: "others can join me while testing"). Neither 
 own Join button, pressed for the player.
 
 **The presence file.** The game PLAY starts (START, START ONLINE and a link's game; not player 2, a test or a trainer)
-writes `presence.json` in the launcher's data folder (`%LOCALAPPDATA%\Amoebius` on Windows; the launcher passes the
-path in `COSMIC_SHORE_PRESENCE_FILE`, the player's `HubPresence`). One JSON object, rewritten when something changes
-and at least every five seconds, deleted when the game closes:
+writes `presence\PID.json` in the launcher's data folder (`%LOCALAPPDATA%\Amoebius` on Windows; the launcher passes
+the folder in `COSMIC_SHORE_PRESENCE_DIR`, the player's `HubPresence`). One file per running game, because a host's
+hidden warm engine and a game a person plays can run at once. Each is one JSON object, rewritten when something
+changes and at least every five seconds, deleted when the game closes (a starting game removes files a crashed one
+left). A reader takes the online game first, then the one in a game, then the newest:
 
 | Key | Meaning |
 |---|---|

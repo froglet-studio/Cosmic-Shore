@@ -148,9 +148,10 @@ namespace CosmicShore.Launcher
         /// <summary>PLAY, with <paramref name="extraArgs"/> added to this one launch.</summary>
         public void Play(IReadOnlyList<string> extraArgs, bool online = false) { _oneShotArgs = extraArgs; Play(online); }
 
-        /// <summary>Where the game PLAY started says what it is doing (branch, commit, scene, mode, vessel, party), for a
-        /// host app to read (the player's <c>HubPresence</c>; docs/LAUNCHER.md "Presence file").</summary>
-        public static string PresenceFile => Path.Combine(LauncherSettings.DataDir, "presence.json");
+        /// <summary>Where each game PLAY started says what it is doing (branch, commit, scene, mode, vessel, party), one
+        /// <c>PID.json</c> per running game, for a host app to read (the player's <c>HubPresence</c>; docs/LAUNCHER.md
+        /// "Join links and the presence file").</summary>
+        public static string PresenceDir => Path.Combine(LauncherSettings.DataDir, "presence");
 
         /// <summary>
         /// START (offline, the default) or START ONLINE (<paramref name="online"/>: signed in to UGS, parties and
@@ -370,7 +371,7 @@ namespace CosmicShore.Launcher
             var commit = ProcessRunner.Capture(_tools.Git ?? "git", "-C", _ws.Dir, "rev-parse", "--short", "HEAD");
             if (commit != null) psi.Environment["COSMIC_SHORE_COMMIT"] = commit;
             if (PlayingOnline) NetLogEnvironment(psi, "main");
-            psi.Environment["COSMIC_SHORE_PRESENCE_FILE"] = PresenceFile;
+            psi.Environment["COSMIC_SHORE_PRESENCE_DIR"] = PresenceDir;
             PruneSessions();
 
             // Published only once it has started: the UI reads GameRunning every frame, and on Windows
@@ -480,7 +481,7 @@ namespace CosmicShore.Launcher
             else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
             if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
-            psi.Environment["COSMIC_SHORE_PRESENCE_FILE"] = PresenceFile;
+            psi.Environment["COSMIC_SHORE_PRESENCE_DIR"] = PresenceDir;
             Directory.CreateDirectory(SessionsDir);
             psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}.json");
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;

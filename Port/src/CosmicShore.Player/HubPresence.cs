@@ -10,12 +10,13 @@ namespace CosmicShore.Player
 {
     /// <summary>
     /// The presence file: what this running game is doing, for a host app beside it to read (the Froglet Hub shows
-    /// teammates where a person is working, and offers them Join when the game is online). The launcher names the
-    /// file in COSMIC_SHORE_PRESENCE_FILE for the game PLAY starts; a run without it (a test, a trainer, a second
-    /// player) writes nothing.
+    /// teammates where a person is working, and offers them Join when the game is online). The launcher names a
+    /// folder in COSMIC_SHORE_PRESENCE_DIR for the game PLAY starts, and each game writes <c>PID.json</c> there (a
+    /// host's hidden warm engine and a game a person plays can run at once, so one shared file would flip between
+    /// them); a run without the variable (a test, a trainer, a second player) writes nothing.
     /// <para>One small JSON object with fixed keys, rewritten when something changes and at least every five seconds
     /// (<c>at</c> is the heartbeat: a reader treats a file older than fifteen seconds, or one whose <c>pid</c> is gone,
-    /// as no game). It is deleted when the game closes. The file says nothing about the person: no name and no
+    /// as no game). It is deleted when the game closes, and a starting game removes files a crashed one left. The file says nothing about the person: no name and no
     /// player id. <c>session</c> is the party session a teammate's <c>amoebius://join</c> link names, and it is
     /// empty offline and while this player only watches a match. docs/LAUNCHER.md "Presence file" lists the keys.</para>
     /// </summary>
@@ -24,7 +25,9 @@ namespace CosmicShore.Player
         const string MenuScene = "Menu_Main";
         const int EveryMs = 1000, HeartbeatMs = 5000;
 
-        static readonly string s_path = Environment.GetEnvironmentVariable("COSMIC_SHORE_PRESENCE_FILE");
+        static readonly string s_dir = Environment.GetEnvironmentVariable("COSMIC_SHORE_PRESENCE_DIR");
+        static readonly string s_path = string.IsNullOrWhiteSpace(s_dir) ? null : Path.Combine(s_dir, Environment.ProcessId + ".json");
+        static bool s_swept;
         static readonly string s_branch = Environment.GetEnvironmentVariable("COSMIC_SHORE_BRANCH") ?? "";
         static readonly string s_commit = Environment.GetEnvironmentVariable("COSMIC_SHORE_COMMIT") ?? "";
         static long s_nextAt, s_wroteAt;
@@ -52,13 +55,21 @@ namespace CosmicShore.Player
                 if (body == s_last && now - s_wroteAt < HeartbeatMs) return;
                 // Written beside the file and moved over it, so a reader never sees half an object.
                 string tmp = s_path + ".tmp";
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(s_path))!);
+                Directory.CreateDirectory(s_dir);
+                if (!s_swept) { s_swept = true; Sweep(); }
                 File.WriteAllText(tmp, Json(state, stamp: true));
                 File.Move(tmp, s_path, overwrite: true);
                 s_last = body;
                 s_wroteAt = now;
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // a reader holds it: the next second writes
+        }
+
+        /// <summary>Files no game has written for a minute: a game that crashed never deleted its own.</summary>
+        static void Sweep()
+        {
+            foreach (var f in new DirectoryInfo(s_dir).GetFiles("*.json"))
+                if (DateTime.UtcNow - f.LastWriteTimeUtc > TimeSpan.FromSeconds(60)) f.Delete();
         }
 
         /// <summary>The game is closing: no file means no game.</summary>
