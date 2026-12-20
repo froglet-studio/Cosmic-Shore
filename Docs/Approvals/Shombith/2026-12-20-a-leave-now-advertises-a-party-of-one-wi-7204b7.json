@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-20-a-leave-now-advertises-a-party-of-one-wi-7204b7",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-20T00:04:43+00:00",
+  "area": "the party leave flow (LeavePartyAndReturnToMenuAsync)",
+  "summary": "A Leave now advertises a party of one with no session on the presence row as it starts (B58, the leaver's half); RecoveryEnded in its finally. offerRejoin and the rest of the flow are unchanged.",
+  "why": "8 Dec: the host's row kept the party he left for 17.5 s",
+  "branch": "claude/awesome-edison-92t0hw",
+  "commit": "a73ed434d",
+  "paths": [
+    "Assets/_Scripts/Controller/Party/PartyInviteController.cs"
+  ]
+}

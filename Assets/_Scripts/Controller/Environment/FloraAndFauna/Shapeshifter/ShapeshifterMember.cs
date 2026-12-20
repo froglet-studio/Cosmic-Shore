@@ -161,13 +161,22 @@ namespace CosmicShore.Gameplay
         /// <summary>The colony moved this member: its prisms' places in the spatial index follow.</summary>
         public void SyncBodyPrismsToIndex() => NotifyBodyPrismsMoved();
 
+        /// <summary>Its live body prisms.</summary>
+        public int PrismCount => _body?.PrismCount ?? 0;
+
+        /// <summary>What its body weighs (world volume, every prism at its size) with its root at
+        /// <paramref name="scale"/>: a growing colony's measure of what it owes.</summary>
+        public float VolumeAt(float scale) => _body?.VolumeAt(transform, scale) ?? 0f;
+
         /// <summary>Its live prisms leave its body (as a split's do: no longer its tissue) into <paramref name="into"/>,
-        /// at most twenty, for a free shapeshifter to be born from; how many.</summary>
-        public int GiveUpPrisms(Transform parent, List<HealthPrism> into)
+        /// at most <paramref name="most"/> (and twenty), for a free shapeshifter to be born from; how many. A prism it
+        /// does not give up stays its own, and goes with it.</summary>
+        public int GiveUpPrisms(Transform parent, List<HealthPrism> into, int most = 20)
         {
             if (_body == null || _dead) return 0;
             int n = 0;
-            for (int i = _body.PrismCount - 1; i >= 0 && n < 20; i--)
+            most = Mathf.Min(most, 20);
+            for (int i = _body.PrismCount - 1; i >= 0 && n < most; i--)
             {
                 var hp = _body.PrismAt(i);
                 _body.Remove(hp);

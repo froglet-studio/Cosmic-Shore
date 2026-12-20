@@ -1,6 +1,16 @@
 # Loop Atlas model: vessel Thresher. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Thresher
+identity:
+  playerPitch: A small, nimble hull towing a heavy wrecking ball on a chain. Turn hard and snap back and the ball whips round;
+    wind the chain out and let it reel in, and it cracks red-hot through everything. Plant it and swing round it to sling
+    yourself off.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Plant

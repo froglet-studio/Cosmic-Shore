@@ -25,10 +25,10 @@ for k, a in enumerate(K.angles(N, phase=90.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     ridge = K.find(wall, f"Stave0_{k}")
     r0, z0 = K.rz(K.along(ridge, 0.35)[0])
-    fore = K.grown(f"Crest{k}", ridge["name"], [P(r0, z0), P(r0 + 7.0, z0 - 4.0), P(r0 + 15.0, z0 - 10.0), P(r0 + 21.0, z0 - 17.0)],
+    fore = K.grown(f"Crest{k}", ridge["name"], [P(r0, z0), P(r0 + 6.0, z0 - 6.0), P(r0 + 12.0, z0 - 15.0), P(r0 + 17.0, z0 - 28.0)],
                    girth=(0.5, 0.12), design="spar", step=1.8, sway=flick)
     r1, z1 = K.rz(K.along(ridge, 0.62)[0])
-    hind = K.grown(f"Fringe{k}", ridge["name"], [P(r1, z1), P(r1 + 9.0, z1 - 3.0), P(r0 + 21.0, z0 - 17.0)],
+    hind = K.grown(f"Fringe{k}", ridge["name"], [P(r1, z1), P(r1 + 5.0, z1 - 8.0), P(r0 + 17.0, z0 - 28.0)],
                    girth=(0.3, 0.1), design="frond", step=2.0, sway=dict(flick, phase=0.6))
     crest += [fore, hind]
     membranes.append({"name": f"Sail{k}", "a": f"Crest{k}", "b": f"Fringe{k}", "across": 3})

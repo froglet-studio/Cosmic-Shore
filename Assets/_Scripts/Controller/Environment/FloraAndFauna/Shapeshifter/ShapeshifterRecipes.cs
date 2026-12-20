@@ -92,6 +92,32 @@ namespace CosmicShore.Gameplay
             return crystals < col.HurtTo || crystals > col.Hi ? 0 : _prisms[colony][crystals - col.HurtTo];
         }
 
+        /// <summary>
+        /// The skeleton a merge sheds (DRAFT, behind ShapeshifterFauna.shedSkeletonOnMerge; transitions study rec 2, on
+        /// Garrett's rule of 2026-12-18: "if the prism count or the crystal count match a new form then the other can be
+        /// shed or grown to fill in"). The bodies taken bring <paramref name="prisms"/>[0..count), nearest first; the
+        /// form seats <paramref name="formPrisms"/>. What they bring over that is left in the cell as a skeleton instead
+        /// of vanishing: taken from the farthest body first, each body giving at most what it has.
+        /// <paramref name="shed"/>[i] gets body i's share. Returns the prisms shed (0 when they bring no more than the
+        /// form seats: then the colony grows the rest by eating). Bodies keep prisms + shed conserved exactly:
+        /// sum(prisms) == formPrisms + returned, whenever the return is positive (harness bar B28).
+        /// </summary>
+        public static int ShedPlan(int formPrisms, int count, int[] prisms, int[] shed)
+        {
+            int have = 0;
+            for (int i = 0; i < count; i++) { have += prisms[i]; shed[i] = 0; }
+            int over = have - Math.Max(0, formPrisms);
+            if (over <= 0) return 0;
+            int left = over;
+            for (int i = count - 1; i >= 0 && left > 0; i--)
+            {
+                int s = Math.Min(Math.Max(0, prisms[i]), left);
+                shed[i] = s;
+                left -= s;
+            }
+            return over - left;
+        }
+
         /// <summary>Read the table against the library it was written with. Throws FormatException when it does not fit.</summary>
         public static ShapeshifterRecipes Parse(string text, ShapeshifterLibrary lib)
         {

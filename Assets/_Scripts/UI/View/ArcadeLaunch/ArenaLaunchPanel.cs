@@ -494,6 +494,12 @@ namespace CosmicShore.UI
             changeVesselButton.interactable = shown;
         }
 
+        /// <summary>The vessel picker's buttons, for a scripted press through the same onClick a pointer reaches (the
+        /// arcade fidelity run).</summary>
+        public Button PrevVesselButton => prevButton;
+        public Button NextVesselButton => nextButton;
+        public Button SelectVesselButton => selectVesselButton;
+
         void RequestPrev()    => OnVesselCycleRequested?.Invoke(-1);
         void RequestNext()    => OnVesselCycleRequested?.Invoke(+1);
         void RequestConfirm() => OnVesselConfirmRequested?.Invoke();

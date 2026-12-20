@@ -585,6 +585,11 @@ def data_so(key, spec):
         t, n = re.subn(r"(?m)^(  %s: ).*$" % field, r"\g<1>" + num(value), t, count=1)
         if n != 1:
             raise SystemExit(f"{DONOR_DATA}: no {field}")
+    # a grown body carries the learned turn field: it swims and faces a low-passed copy of its steering, so the field
+    # bends it for real turns instead of shivering with every school nudge (LightFaunaDataSO.steeringSmoothingSeconds)
+    t, n = re.subn(r"(?m)^(  rotationLerpSpeed: .*\n)(?:  steeringSmoothingSeconds: .*\n)?", r"\g<1>  steeringSmoothingSeconds: 0.2\n", t, count=1)
+    if n != 1:
+        raise SystemExit(f"{DONOR_DATA}: no rotationLerpSpeed")
     return t
 
 
@@ -610,9 +615,10 @@ def form_key(key, e):
 
 
 def network(text, key):
-    """The network prefab list WITHOUT this creature. A grown creature carries no network rig: no fauna species is
-    network-synced, and the rig was taken off the donor for that reason (3d802353d3, 2026-11-02: every birth paid to
-    destroy it). The list is also part of the protocol (a prefab joining or leaving it bumps ProtocolVersion), so this
+    """The network prefab list WITHOUT this creature. A grown creature carries no network rig of its own (3d802353d3,
+    2026-11-02: every birth paid to destroy it); since the ecology sync (2026-12-12) a synced species rides its cell's
+    fauna stream instead (FaunaPopulationSync), and its config opts in by the donor's `NetworkSynced: 1`, which config()
+    copies (Tools/Build/ecology_opt_in.py holds every config to it). The list is also part of the protocol (a prefab joining or leaving it bumps ProtocolVersion), so this
     tool keeps a creature OUT of it and removes what an earlier version of itself added."""
     for e in ELEMENTS:
         pg = guid("prefab:" + form_key(key, e))

@@ -14,6 +14,12 @@
 //   - THE JOIN PRE-FLIGHT (SawDrop): for RecentWindow after the bounce, a row that still shows that session as full
 //     is answered "no longer available", never "full": the count it shows includes a host who is gone.
 //
+// A pilot who LEAVES on purpose (the Leave button, the pause menu, the scoreboard, Maelstrom's leave) vacates the
+// same way through MarkVacated: their row goes to a party of one with no session at once, as a bounce does. Without it
+// the leaver's row kept the party it left until the re-host was up (Dragun, the host, 8 Dec: 17.5 s from the leave to
+// his new solo party), and a Join on that row read the party as it was. A leave does NOT feed the pre-flight's memory:
+// the party a guest leaves usually goes on, and it may be joined again.
+//
 // Not DeadPartySessions: that list hides a session's Join, Spectate and Rejoin for five minutes, which is wrong for a
 // member whose own link dropped while the party lives on. This record never hides anything.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -42,6 +48,16 @@ namespace CosmicShore.Gameplay
             s_vacatedId       = sessionId;
             s_droppedId       = sessionId;
             s_droppedUntilUtc = nowUtc + RecentWindow;
+        }
+
+        /// <summary>
+        /// Record that this machine is leaving <paramref name="sessionId"/> on purpose: our own row advertises a party of
+        /// one with no session until a new session is live. The pre-flight memory (<see cref="SawDrop"/>) is not touched.
+        /// </summary>
+        public static void MarkVacated(string sessionId)
+        {
+            if (string.IsNullOrEmpty(sessionId)) return;
+            s_vacatedId = sessionId;
         }
 
         /// <summary>The recovery ended: our own row follows the live session again. The pre-flight memory stays.</summary>

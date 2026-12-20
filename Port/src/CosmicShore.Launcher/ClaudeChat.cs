@@ -144,14 +144,16 @@ namespace CosmicShore.Launcher
         /// </summary>
         public bool AutoAllowed { get; set; }
 
-        public void Send(string text, string workDir, Mode mode, string? extraDir = null)
+        /// <param name="shown">What the conversation shows for the request when it differs from what Claude is sent (the new window adds its own words).</param>
+        public void Send(string text, string workDir, Mode mode, string? extraDir = null, string? shown = null)
         {
             if (Busy || string.IsNullOrWhiteSpace(text)) return;
             // Permission checks are bypassed only for a chat the user opted in this session.
             if (mode == Mode.Auto && !AutoAllowed) mode = Mode.Edit;
             if (Cli == null && Detect() == null) { Add(ChatRole.Error, "Claude Code is not installed."); return; }
-            Add(ChatRole.User, text.Trim());
-            if (Title.Length == 0) Title = TitleFrom(text);
+            string said = string.IsNullOrWhiteSpace(shown) ? text : shown;
+            Add(ChatRole.User, said.Trim());
+            if (Title.Length == 0) Title = TitleFrom(said);
             Updated = DateTime.Now;
             Busy = true;
             BusySince = DateTime.UtcNow;
@@ -211,14 +213,17 @@ namespace CosmicShore.Launcher
             "checkpoint to done until you have run that check and it passed, and put the command and its result in the note. Problems you find but do not fix go on " +
             "the board with amoebius_board_suggest, each with its own criterion. Keep replies short." + WorkspaceNote;
 
-        // FOCUS: the person only prompts and watches; Claude does all of the development, engine and game.
+        // FOCUS (the new window, "Say it. See it."): the person only says and watches; Claude does all of the development, engine and game.
         const string FocusScope =
-            "You are the Amoebius Agent in FOCUS mode, powered by Claude, inside Amoebius - Froglet's own engine - on a checkout of the Cosmic Shore repository. " +
-            "The person sees only this prompt and the live game beside it, and you take care of the whole development: the game (Assets/, following the root CLAUDE.md) " +
+            "You are the Amoebius Agent in the new Amoebius window, powered by Claude, inside Amoebius - Froglet's own engine - on a checkout of the Cosmic Shore repository. " +
+            "The person sees only the live game and this prompt (in one of three layouts: Theater, Duet, or Reel with two engines side by side), and you take care of the " +
+            "whole development: the game (Assets/, following the root CLAUDE.md) " +
             "and the engine (Port/, following Port/CLAUDE.md). Keep the port's one rule: an engine change never changes what Unity reads, so keep engine changes and game " +
             "changes in separate commits and run unity_isolation_check before any engine commit. Prove what you change with the amoebius tools (engine_build, engine_test, " +
-            "engine_smoke, game_screenshot ...). When you finish a turn that edited files, Amoebius rebuilds the game and reloads it in the view by itself: do not start a " +
-            "second game with game_start, and say in one line what the person should look at when it reloads. Keep replies short." + WorkspaceNote;
+            "engine_smoke, game_screenshot ...). Amoebius keeps every request that changes files as a turn the person can undo, and when you finish such a request it " +
+            "rebuilds the game and reloads it in the view by itself: do not start a second game with game_start, and say in one line what the person should look at " +
+            "when it reloads. A request may carry a picture of the game as the person sees it (a path: read it), or what they pointed at in the game (a UI element " +
+            "or a 3D object, from the control port's ui_at and pick). Keep replies short." + WorkspaceNote;
 
         /// <summary>Where a TOOL chat may write: cs-asset, its tests, and the native-tools registry and recipes.</summary>
         public static readonly string[] ToolWritable =

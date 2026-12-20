@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-19-a-persistent-unityevent-call-is-now-kept-5ad4c9",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T21:00:57+00:00",
+  "area": "Amoebius engine: UnityEvent persistent calls, the clone rules, the prefab loader's event wiring, and the Cloud Save stand-in",
+  "summary": "A persistent UnityEvent call is now kept as data (UnityEventBase's PersistentCall records) instead of a closure over the template; Instantiate re-aims in-tree targets at the clone and shares the rest; SceneInstantiator hands calls over as data plus a binder; CloudSaveJson leaves out members marked Newtonsoft [JsonIgnore], [NonSerialized] or [IgnoreDataMember].",
+  "why": "A clone's inspector-wired call ran on the prefab template (Breakwater's round-end missile return destroyed the template, then the missile pool threw NullReferenceException after the rematch; 2,503 template calls in 14 launches), and the stand-in could not save REPLAY_INDEX (object cycle through Vector3.normalized). Merged past the review rule on Yash's word, labelled risky-merge.",
+  "branch": "claude/blissful-pasteur-z3wcqz",
+  "pr": 3001,
+  "lane": "amoebius",
+  "commit": "d0e1a9a04",
+  "paths": [
+    "Port/src/CosmicShore.Content/Scenes/SceneInstantiator.cs",
+    "Port/src/CosmicShore.Engine/Compat/EngineCompat.cs",
+    "Port/src/CosmicShore.Engine/Events/UnityEvent.cs",
+    "Port/src/CosmicShore.Engine/Services/CloudSaveSdk.cs"
+  ]
+}

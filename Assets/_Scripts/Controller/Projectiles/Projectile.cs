@@ -838,7 +838,7 @@ namespace CosmicShore.Gameplay
 
             // Carried by a pooled HOST (the turret prism): the host owns the lifetime
             // and its own end-of-flight handler does the reattach. Returning here would
-            // fall through to the null-factory branch and Destroy the host's child.
+            // fall through to the no-factory branch and Destroy the host's child.
             if (IsCarriedByHost) return;
 
             // Everything below deactivates this object, which would take a live ribbon with
@@ -854,13 +854,31 @@ namespace CosmicShore.Gameplay
                 transform.localScale    = Vector3.one; // or InitialScale
             }
 
-            if (_factory) _factory.ReturnProjectile(this);
-            else
+            switch (ProjectileHome.Read(_factory))
             {
-                // This should not happen, make sure to handle later
-                CSDebug.LogWarning("No projectile factory found to release projectile!");
-                Destroy(gameObject);
+                case ProjectileHome.State.Pool:
+                    _factory.ReturnProjectile(this);
+                    break;
+
+                // The shooter went while this round was in the air and its pools went with it
+                // (see ProjectileHome): nothing is wrong and nothing is reported.
+                case ProjectileHome.State.ShooterGone:
+                    Retire();
+                    break;
+
+                // No factory was ever handed to this round: a wiring fault, which stays loud.
+                default:
+                    CSDebug.LogWarning("No projectile factory found to release projectile!");
+                    Retire();
+                    break;
             }
+        }
+
+        /// <summary>A round with no pool to go back to leaves the scene.</summary>
+        void Retire()
+        {
+            if (Application.isPlaying) Destroy(gameObject);
+            else DestroyImmediate(gameObject);
         }
 
         #region Embed (the Urchin spike's landing)

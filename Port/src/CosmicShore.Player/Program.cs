@@ -10,6 +10,8 @@ namespace CosmicShore.Player
     /// game take it from there.
     ///
     ///   CosmicShore [--scene NAME] [--arcade MODE] [--size WxH] [--screenshot out.png] [--frames N]
+    ///               [--hidden --borderless --owner HWND --control-port N]   (a host app's warm player, see HostWindow)
+    ///               [--hidden --control-port N --link BASE]   (an input-output engine: frames out, input in, see EngineLink)
     ///               [--shot FRAME:out.png]... [--do FRAME:ACTION]...
     ///   CosmicShore --headless [--realtime] [--frames N] [--scene NAME] [--quiet] [--do FRAME:ACTION]...
     ///   CosmicShore [--headless] --replay FILE --parity-out DIR     (parity harness, see ParityRun)
@@ -127,6 +129,7 @@ namespace CosmicShore.Player
                     case "--dump-ui" when i + 1 < args.Length: dumps.Add(args[++i]); break;
                     case "--dump-ui-at" when i + 1 < args.Length: dumps.Add("@" + args[++i]); break;
                     case "--fullscreen": PlayerWindow.StartFullscreen = true; break;
+                    case "--windowed": PlayerWindow.StartFullscreen = false; break;   // after --fullscreen: a placed or hosted window
                     case "--check-shaders": PlayerWindow.CheckShaders = true; break;
                     case "--shader-gallery" when i + 1 < args.Length:
                     {
@@ -145,7 +148,10 @@ namespace CosmicShore.Player
                         return UgsRelayCheckMain(region);
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
+                    case "--link" when i + 1 < args.Length: EngineLink.Base = args[++i]; break;
+                    case "--ai-pilot": AiSeat.On = true; break;   // an AI seat in a party match (AiSeat)
                     case "--borderless": PlayerWindow.StartBorderless = true; break;
+                    case "--owner" when i + 1 < args.Length: long.TryParse(args[++i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out HostWindow.Owner); break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;
                     case "--session-report" when i + 1 < args.Length: sessionReport = args[++i]; break;
                     case "--msaa" when i + 1 < args.Length: int.TryParse(args[++i], out CosmicShore.Render.RenderQuality.Msaa); break;
@@ -322,7 +328,12 @@ namespace CosmicShore.Player
             {
                 frameNow = f;
                 script.BeforeTick(f);
+                // A headless --arcade run has nobody to answer the first-run prompts either (UnattendedBoot).
+                if (ArcadeAutoStart.Wanted && train == null && judge == null &&
+                    !SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
                 ArcadeAutoStart.Tick(f);
+                HubParty.Tick(f);
+                AiSeat.Tick(f);
                 control?.BeforeTick(f);
                 long tickStart = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (control is { WantsFrame: true }) control.AfterPresent(_ => throw new InvalidOperationException("a --headless player draws nothing; start it with a window (xvfb-run on a server) to take screenshots"), width, height);

@@ -164,9 +164,10 @@ namespace CosmicShore.Gameplay
         /// half-RTT after the local fire, which shifts the window late by the same latency the
         /// dashed vessel's NetworkTransform pose arrives with — the two travel together.
         /// </summary>
-        [ServerRpc]
-        void NotifyJukeFired_ServerRpc(float rollSign, float strength01, bool committed)
+        [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
+        void NotifyJukeFired_ServerRpc(float rollSign, float strength01, bool committed, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             _lastJukeTime = Time.time;
             _lastJukeCommitted = committed;
             _lastJukeStrength01 = strength01;

@@ -112,6 +112,11 @@ namespace CosmicShore.Gameplay
                  "fewer cannot draw the animal they mimic, so a smaller crowd waits until more have gathered. 0 = no floor.")]
         [SerializeField, Min(0)] int leastBigSwarm = 6;
 
+        [Tooltip("DRAFT, off by default (transitions study rec 2, not yet approved): when a swarm merges into a colony and " +
+                 "brings more prisms than the colony's form seats, the extras stay in the cell as a skeleton (ordinary cell " +
+                 "mass: grazed, shot, recycled; Docs/ECOSYSTEM.md 26.2) instead of imploding into nothing.")]
+        [SerializeField] bool shedSkeletonOnMerge;
+
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
 
@@ -198,6 +203,7 @@ namespace CosmicShore.Gameplay
             eco.Tick(dt, host.LiveEnvironmentVolume, host.FrenzyEnterVolume);
             if (eco.WantsMerge)
             {
+                Snapshot(); // s_count must match s_school: a death since the last snapshot shrinks it (else s_school[j] throws)
                 int forming = 0;
                 for (int j = 0; j < s_count; j++)
                     if (s_school[j] && s_school[j]._gathered != null && s_school[j].HostCell == host) forming++;
@@ -256,13 +262,37 @@ namespace CosmicShore.Gameplay
             return best;
         }
 
+        /// <summary>
+        /// Frees one crystal it minted as an active lime crystal beside it (Garrett, 2026-12-19: "yes spare crystals
+        /// drop as lime"). The <paramref name="nth"/> of a batch sits a little further round a ring, so a handful freed
+        /// at once do not land inside each other. Only the simulating peer frees one.
+        /// </summary>
+        void FreeMinted(int token, int nth)
+        {
+            var host = HostCell;
+            // a scene unloading takes its crystals with it: nothing is freed into a world that is going
+            if (!host || token < 0 || !IsSimAuthority || !gameObject.scene.isLoaded) return;
+            const float GoldenAngle = 2.39996f;
+            float r = CosmicShore.ScriptableObjects.ElementalCrystalSetSO.CrystalWorldScale * (1f + 0.5f * nth);
+            float a = nth * GoldenAngle;
+            var at = transform.position + transform.right * (r * Mathf.Cos(a)) + transform.up * (r * Mathf.Sin(a));
+            LifeFormCrystal.FreeLoose(host, (CosmicShore.Data.Element)ShapeshifterRecipes.ElementOf(token), at);
+        }
+
+        /// <summary>Frees every crystal it minted and still carries (see <see cref="FreeMinted"/>).</summary>
+        void FreeAllMinted()
+        {
+            for (int i = 0; i < _minted.Count; i++) FreeMinted(_minted[i], i);
+            _minted.Clear();
+        }
+
         /// <summary>It is taken into a colony: its heart passes in (none drops, decision 3B) and its body implodes into
         /// <paramref name="into"/>. False when it cannot be taken (dying, immune).</summary>
         public bool PassInto(string byName, Transform into)
         {
             if (_leaving || IsPredationImmune) return false;
             PassHeartOn();
-            _minted.Clear();
+            FreeAllMinted();   // a colony takes in hearts only, so what it minted drops as lime (Garrett, 2026-12-19)
             return Predated(byName, into);
         }
 
@@ -276,6 +306,16 @@ namespace CosmicShore.Gameplay
 
         /// <summary>Its live body prisms.</summary>
         public int PrismCount => _body?.PrismCount ?? 0;
+
+        /// <summary>What its body weighs: the world volume of its live prisms, each at its size.</summary>
+        public float BodyVolume => _body?.VolumeAt(null, 1f) ?? 0f;
+
+        /// <summary>A colony growing into its size ate <paramref name="volume"/> in <paramref name="host"/>: the cell's
+        /// ecology counts it with every free shapeshifter's meals (consumption against demand).</summary>
+        public static void ReportEaten(Cell host, float volume)
+        {
+            if (host && volume > 0f && s_ecology.TryGetValue(host, out var e)) e.Eco.Eat(volume);
+        }
 
         /// <summary>The form it rests at or is leaving (an index into the library), -1 before it is built.</summary>
         public int Form => _body != null ? _body.Form : -1;
@@ -338,6 +378,25 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The velocity it swam last frame (world units a second).</summary>
         public Vector3 SwimVelocity => _schooling ? _swim : transform.forward * Mathf.Max(0f, base.CurrentSpeed);
+
+        /// <summary>True when its body's up extent is no larger than its side extent (the axis a mimic's roll lays
+        /// along the shape's surface is then its up).</summary>
+        public bool MimicThinUp
+        {
+            get
+            {
+                var mesh = skin ? skin.sharedMesh : null;
+                if (!mesh) return true;
+                var e = mesh.bounds.extents;
+                return e.y <= e.x;
+            }
+        }
+
+        /// <summary>In a mimic it faces its swim with the mimic's rolled up (lying along a fin or spine); else the world's.</summary>
+        protected override Vector3 SwimUp(Vector3 swim) =>
+            IsConverging && _mimicIndex >= 0 && _gatherLead && _gatherLead._mimic is { Running: true } mimic && _mimicIndex < mimic.Count
+                ? mimic.Up(_mimicIndex)
+                : Vector3.up;
 
         /// <summary>Its body's half length (along its heading) and half width in world units, from its skin as it is
         /// drawn now, and its prism count: what the mimic murmuration keeps room by.</summary>
@@ -544,7 +603,7 @@ namespace CosmicShore.Gameplay
             int element = (int)Element;
             float ratio = _lib.Forms[to].ElementScale(element) / _lib.Forms[_body.Form].ElementScale(element);
             float sizeSeconds = ratio > 0f ? SizePaceSeconds * Mathf.Abs(Mathf.Log(ratio)) : 0f;
-            return Mathf.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
+            return MathfNoAlloc.Max(leastChangeSeconds, librarySeconds, sizeSeconds);
         }
 
         /// <summary>The authority's decision: the change to <paramref name="to"/>, then its form event.</summary>
@@ -946,10 +1005,15 @@ namespace CosmicShore.Gameplay
 
             int got = best.PrismCount;
             var minted = new List<int>(best._minted);
+            best._minted.Clear();   // they come with it, so its death frees none of them
             // Predated drops its heart first (Fauna.Die: every lifeform drops its crystal), and its body implodes here
             if (!best.Predated(name, transform)) return false;
             _bank = Mathf.Min(_bank + got * growthVolume, growthVolume * 20f);
-            for (int i = 0; i < minted.Count && _minted.Count < MostMinted; i++) _minted.Add(minted[i]);
+            for (int i = 0; i < minted.Count; i++)
+            {
+                if (_minted.Count < MostMinted) _minted.Add(minted[i]);
+                else FreeMinted(minted[i], i);   // no room to carry it: it drops as lime
+            }
             return true;
         }
 
@@ -1160,9 +1224,20 @@ namespace CosmicShore.Gameplay
                 fromScale = length > 0f ? Mathf.Min(1f, 2f * spread / length) : 1f;
             }
 
+            // the prisms the form has no seat for stay in the cell (before the swarm's mass is weighed for growth)
+            if (shedSkeletonOnMerge) ShedSkeleton(swarm, recipes.Prisms(colony, crystals));
+
             var born = Instantiate(prefab, meet, transform.rotation);
             born.domain = domain;
-            born.Prepare(colony, crystals, meet, fromScale);
+            // a Big or Giant is born the size its swarm's mass pays for and eats the rest (Garrett, 2026-12-19); a Kaiju
+            // leaves the cell, so it owes the cell nothing and grows to its size as it goes
+            float brought = -1f;
+            if (_lib.Colonies[colony].Tier != (int)ShapeshifterColonyTier.Kaiju)
+            {
+                brought = 0f;
+                for (int i = 0; i < swarm.Count; i++) brought += swarm[i].BodyVolume;
+            }
+            born.Prepare(colony, crystals, meet, fromScale, brought);
             born.Initialize(host);
             born.AssignLineage(host, config);
             host.RegisterSpawnedObject(born.gameObject);
@@ -1176,11 +1251,45 @@ namespace CosmicShore.Gameplay
                 bool heartUsed = t >= 0 && s_need[t] > 0;
                 if (heartUsed) s_need[t]--;
                 for (int k = 0; k < o._minted.Count; k++)
-                    if (s_need[o._minted[k]] > 0) s_need[o._minted[k]]--;
+                {
+                    int m = o._minted[k];
+                    if (s_need[m] > 0) s_need[m]--;
+                    else o.FreeMinted(m, k);   // a spare: the colony has no room for it, so it drops as lime
+                }
                 o._minted.Clear();
                 // a heart the colony takes passes into it, none drops (3B); one it has no room for is freed by the devour
                 if (heartUsed) o.PassHeartOn();
                 o.Predated(born.name, born.transform);
+            }
+        }
+
+        static int[] s_shedHave = new int[64], s_shed = new int[64];
+
+        /// <summary>
+        /// DRAFT (<see cref="shedSkeletonOnMerge"/>): the swarm brings more prisms than the colony's form seats, so the
+        /// extras are left where they are as a skeleton (<see cref="HealthPrism.LeaveAsSkeleton"/>, as a starving
+        /// shapeshifter sheds one) instead of imploding into the colony and leaving the cell. The farthest bodies give
+        /// first (<see cref="ShapeshifterRecipes.ShedPlan"/>). Only the simulating peer sheds.
+        /// </summary>
+        void ShedSkeleton(List<ShapeshifterFauna> swarm, int formPrisms)
+        {
+            if (!IsSimAuthority || formPrisms <= 0) return;
+            int n = swarm.Count;
+            if (s_shedHave.Length < n) { s_shedHave = new int[n * 2]; s_shed = new int[n * 2]; }
+            for (int i = 0; i < n; i++) s_shedHave[i] = swarm[i].PrismCount;
+            if (ShapeshifterRecipes.ShedPlan(formPrisms, n, s_shedHave, s_shed) <= 0) return;
+            var parent = HostCell ? HostCell.transform : null;
+            for (int i = 0; i < n; i++)
+            {
+                var o = swarm[i];
+                if (s_shed[i] <= 0 || o._body == null) continue;
+                for (int k = 0; k < s_shed[i] && o._body.PrismCount > 0; k++)
+                {
+                    var hp = o._body.PrismAt(o._body.PrismCount - 1);
+                    o._body.Remove(hp);
+                    if (hp && !hp.destroyed) hp.LeaveAsSkeleton(parent, recycleWhenDestroyed: true);
+                }
+                o.CacheBodyPrisms();
             }
         }
 
@@ -1234,6 +1343,8 @@ namespace CosmicShore.Gameplay
 
         protected override void OnDeath(string killerName = "")
         {
+            // every crystal it carried leaves with its heart: what it minted and never spent drops as lime
+            FreeAllMinted();
             _leaving = true;
             LeaveSchool();
             base.OnDeath(killerName);

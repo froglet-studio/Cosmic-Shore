@@ -357,7 +357,7 @@ namespace CosmicShore.Player
 
             foreach (var s in gd.RoundStatsList)
                 if (s != null)
-                    Console.WriteLine($"[score] stats '{s.Name}' domain={s.Domain} Score={s.Score} crystals={s.CrystalsCollected}");
+                    Console.WriteLine($"[score] stats '{s.Name}' domain={s.Domain} Score={s.Score} crystals={s.CrystalsCollected} rings={s.SwitchesThreaded}");
             foreach (var d in CosmicShore.Utility.GameDataSO.ActiveDomains)
                 Console.WriteLine($"[score] gameData sum {d} = {gd.GetDomainMetricSum(d)}");
             foreach (var p in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.UI.DomainScorePanel>(FindObjectsSortMode.None))
@@ -495,6 +495,25 @@ namespace CosmicShore.Player
         }
 
         /// <summary>Every vessel: distance from the camera, screen position, and its vision tint.</summary>
+        /// <summary>
+        /// "autopilot on|off": hands every vessel a person flies to the game's own AI pilot, or takes it back
+        /// (VesselController.ToggleAIPilot, what the game's previews and crew stations call). For watching an AI fly
+        /// your vessel in a test.
+        /// </summary>
+        public static void Autopilot(string arg)
+        {
+            bool on = !arg.Equals("off", StringComparison.OrdinalIgnoreCase);
+            int n = 0;
+            foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+            {
+                var status = v.VesselStatus;
+                if (status == null || status.IsInitializedAsAI || status.AIPilot == null) continue;
+                if (on) IdleAutopilot.HandOver(v); else IdleAutopilot.TakeBack(v);
+                n++;
+            }
+            Console.WriteLine($"[autopilot] {(on ? "on" : "off")} for {n} player vessel(s)");
+        }
+
         public static void Vessels()
         {
             var cam = Camera.main;

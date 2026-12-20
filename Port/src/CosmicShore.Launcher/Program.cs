@@ -40,7 +40,9 @@ namespace CosmicShore.Launcher
                 var tools = new Toolchain();
                 tools.Detect(s);
                 var ws = new Workspace(s, tools);
-                return new LauncherJobs(s, tools, ws).TryPlayDirect(scene.PlayerArgs());
+                var jobs = new LauncherJobs(s, tools, ws);
+                // the warm engine builds first when it has to (no window); any other link opens the launcher for that
+                return scene.Warm is { } warm ? jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null) : jobs.TryPlayDirect(scene.PlayerArgs());
             }
             catch (Exception) { return false; }
         }
@@ -76,6 +78,8 @@ namespace CosmicShore.Launcher
                 }
             }
             if (installTo != null) return LauncherUpdater.FinishInstall(installTo, waitPid, updatedFrom); // no window: swap and relaunch
+            // A host app's warm engine starts with no window, building the branch first when it has to (3: it could not, or the link was refused).
+            if (link != null && TestSceneLink.IsWarm(link)) return StartDirect(link) ? 0 : 3;
             if (link != null && shot == null && StartDirect(link)) return 0; // a link whose game is already built: no launcher window
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();

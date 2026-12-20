@@ -1,6 +1,17 @@
 # Loop Atlas model: vessel Goby. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Goby
+identity:
+  playerPitch: Two seats, one hull, like a goby and the pistol shrimp it shares a burrow with. One player flies the Goby, the
+    hull, on two thumbs and lays the path; the other rides that path side on as the Pistol, a sidescroller - diving down
+    the hills, launching into clusters and firing vortex rings. D-pad left or right swaps seats; the AI takes the empty
+    one.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Dart
