@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B52: an editor host and a built guest agree on every match scene's network objects (`claude/awesome-edison-92t0hw`, 2026-12-20, Yash) — SHIP GATES ALL OK, NOT RETESTED WITH AN EDITOR HOST AND A BUILT GUEST
+
+**What landed.** Root cause of B52 found: the cloned match scenes carried their donor scene's `GlobalObjectIdHash` for
+`Game` and `Cell` (154 of 183 stale on 27 Nov), so an editor and a build disagreed on those two objects. The scenes
+were already corrected on 1 Dec (`ff3062afe2`); `check_network_prefab_hashes.py` is now a ship gate so a copied scene
+cannot bring it back. No scene, asset or C# changed. Full entry: `Docs/PartySystem/BUGS.md` B52.
+
+**Verify in editor.**
+1. Build a player from the editor's commit. The editor hosts, the built player joins the party, a match launches.
+2. The guest's console has no `NetworkPrefab hash was not found` and no `[Deferred OnSpawn]` timeout; its HUD and the
+   cell's world appear, and the match plays to its end screen on both.
+3. Return to the menu and launch a second match: the same.
+
+---
+
 ### 🔴 B58, the leaver's half: a pilot who presses Leave stops advertising the party at once (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
 **What landed.** `PartyInviteController.LeavePartyAndReturnToMenuAsync` calls `AdvertiseSoloNow(dropped: false)` as it
