@@ -11,6 +11,7 @@ namespace CosmicShore.Player
     ///
     ///   CosmicShore [--scene NAME] [--arcade MODE] [--size WxH] [--screenshot out.png] [--frames N]
     ///               [--hidden --borderless --owner HWND --control-port N]   (a host app's warm player, see HostWindow)
+    ///               [--hidden --control-port N --link BASE]   (an input-output engine: frames out, input in, see EngineLink)
     ///               [--shot FRAME:out.png]... [--do FRAME:ACTION]...
     ///   CosmicShore --headless [--realtime] [--frames N] [--scene NAME] [--quiet] [--do FRAME:ACTION]...
     ///   CosmicShore [--headless] --replay FILE --parity-out DIR     (parity harness, see ParityRun)
@@ -147,6 +148,7 @@ namespace CosmicShore.Player
                         return UgsRelayCheckMain(region);
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
+                    case "--link" when i + 1 < args.Length: EngineLink.Base = args[++i]; break;
                     case "--borderless": PlayerWindow.StartBorderless = true; break;
                     case "--owner" when i + 1 < args.Length: long.TryParse(args[++i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out HostWindow.Owner); break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;
