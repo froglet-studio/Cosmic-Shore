@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-19 21:40:18",
+    "timestamp": "2026-12-19 22:51:01",
     "label": "",
-    "secondsSinceSceneLoad": 90.74771118164063,
-    "floraObjectsInScene": 17,
+    "secondsSinceSceneLoad": 263.9705505371094,
+    "floraObjectsInScene": 21,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1967929.625,
-            "liveEnvironmentVolume": 1949627.375,
-            "livePrismCount": 6015,
+            "liveVolume": 1763339.75,
+            "liveEnvironmentVolume": 1723022.5,
+            "livePrismCount": 12337,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,27 +37,27 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 17,
+            "floraLiveTotal": 21,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 3,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 5,
+                    "live": 6,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -73,11 +73,11 @@
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 2,
+                    "live": 3,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 }
             ],
