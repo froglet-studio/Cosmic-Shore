@@ -413,15 +413,15 @@ namespace CosmicShore.Launcher
         /// edge branch"). A workspace with unsaved changes is built as it is, as PLAY does. Blocks until the player
         /// started or it could not; what happened is written to warm.log in the launcher's data folder.
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false)
         {
             bool ok = false;
             try
             {
-                if (DirectReady()) return ok = LaunchDirect(extraArgs);
+                if (DirectReady()) return ok = LaunchDirect(extraArgs, online);
                 Log.Add(LogKind.Info, $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
-                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs);
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online);
                 return ok;
             }
             catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
@@ -459,8 +459,8 @@ namespace CosmicShore.Launcher
         bool BuiltFromCommit(string? commit) =>
             string.IsNullOrEmpty(commit) || (BuiltFrom() is { } from && from.StartsWith(commit, StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>Starts the built player with no launcher window: offline, as START does, or <paramref name="online"/>
-        /// as START ONLINE does (a join link).</summary>
+        /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
+        /// does (a join link, or a host app's warm engine that asked for it: the Froglet Hub's Play together).</summary>
         bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false)
         {
             string exe = PlayerExe;
@@ -477,7 +477,7 @@ namespace CosmicShore.Launcher
             foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
             psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
             if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
-            if (online) OnlineEnvironment(psi);
+            if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, "hub"); }
             else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
             if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
@@ -487,7 +487,6 @@ namespace CosmicShore.Launcher
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
             var head = _ws.HeadSha();
             if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;
-            if (online) NetLogEnvironment(psi, "main");
             PruneSessions();
             using var game = Process.Start(psi);
             return game != null;

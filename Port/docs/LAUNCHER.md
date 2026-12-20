@@ -581,7 +581,7 @@ It says nothing about the person: no name and no player id. The control port's `
 `--join SESSION` (`--join-watch` for `watch=1`). Once the main menu is up and the game sees, in its own online list,
 the pilot whose party session that is, the player's `HubJoin` presses the game's own Join on that pilot
 (`PartyInviteController.JoinPartyAsync`), or its Spectate when watching was asked or that pilot is in a match (a
-running match takes no new pilot; the watcher can join when it ends). The control port's `join SESSION [watch]` does
+running match takes no new pilot; the watcher can join when it ends). The control port's `joinparty SESSION [watch]` does
 the same in a running online game, and `join` alone says how it went.
 
 - **Same build.** `commit` is the commit the host's game was built from. A link starts the game with no launcher
@@ -596,9 +596,9 @@ the same in a running online game, and `join` alone says how it went.
 - **Checked against live UGS, 2026-12-20** (three headless online games on one PC, the `amoebius` UGS environment,
   driven over the control port; the owner's go-ahead in chat). `--ugs-relay-check` passed first: two sign-ins, relay
   in us-central1, 10 round trips averaging 595 ms.
-  - `join SESSION` at the menu: the second player was in the host's party within 8 s (`join: joined`, both presence
+  - `joinparty SESSION` at the menu: the second player was in the host's party within 8 s (`join: joined`, both presence
     files `members: 2` and the host's session id).
-  - `join SESSION` on a pilot in a Slingshot match: the game's Spectate was pressed, the player left its party and
+  - `joinparty SESSION` on a pilot in a Slingshot match: the game's Spectate was pressed, the player left its party and
     loaded the match (`watching: true`, `join: watching`).
   - A host with a guest asked to join someone else: refused by the game ("we host a party with other pilots in it"),
     said as `failed:` within 4 s.

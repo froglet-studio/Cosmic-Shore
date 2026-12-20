@@ -8,7 +8,7 @@ namespace CosmicShore.Player
 {
     /// <summary>
     /// <c>--join SESSION</c> (an <c>amoebius://join/SESSION</c> link, the launcher's <c>TestSceneLink</c>) and the control
-    /// port's <c>join SESSION [watch]</c>: join a teammate's party from outside the game. Once the main menu is up and
+    /// port's <c>joinparty SESSION [watch]</c>: join a teammate's party from outside the game. Once the main menu is up and
     /// the game sees, in its own online list, the pilot whose party session that is, this presses the game's own
     /// Join on that pilot (<c>PartyInviteController.JoinPartyAsync</c>, the online row's button), or its Spectate
     /// when <c>--join-watch</c> was given or that pilot is in a match (a running match takes no new pilot).
@@ -47,7 +47,7 @@ namespace CosmicShore.Player
             return true;
         }
 
-        /// <summary>The control port's <c>join SESSION [watch]</c>: join now, from a player that is already running.</summary>
+        /// <summary>The control port's <c>joinparty SESSION [watch]</c>: join now, from a player that is already running.</summary>
         public static void Begin(string session, bool watch)
         {
             Session = session; Watch = watch;

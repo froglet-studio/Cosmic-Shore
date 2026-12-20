@@ -331,6 +331,7 @@ namespace CosmicShore.Player
                 if (ArcadeAutoStart.Wanted && train == null && judge == null &&
                     !SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
                 ArcadeAutoStart.Tick(f);
+                HubParty.Tick(f);
                 HubJoin.Tick();
                 HubPresence.Tick();
                 control?.BeforeTick(f);
