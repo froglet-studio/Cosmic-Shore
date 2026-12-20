@@ -593,8 +593,22 @@ the same in a running online game, and `join` alone says how it went.
 - **It gives up** after 90 s without the host in the online list, two seconds after the game's own join returns without
   the party (a refusal, or a join that bounced), or 60 s after the press; `join`
   in the presence file then starts with `failed:`.
-- **Not checked yet:** against live UGS (the live check of Amoebius online has not run, docs/MULTIPLAYER.md §6.10),
-  and between two PCs. Parser tests: `TestSceneLinkTests` (`Join_*`).
+- **Checked against live UGS, 2026-12-20** (three headless online games on one PC, the `amoebius` UGS environment,
+  driven over the control port; the owner's go-ahead in chat). `--ugs-relay-check` passed first: two sign-ins, relay
+  in us-central1, 10 round trips averaging 595 ms.
+  - `join SESSION` at the menu: the second player was in the host's party within 8 s (`join: joined`, both presence
+    files `members: 2` and the host's session id).
+  - `join SESSION` on a pilot in a Slingshot match: the game's Spectate was pressed, the player left its party and
+    loaded the match (`watching: true`, `join: watching`).
+  - A host with a guest asked to join someone else: refused by the game ("we host a party with other pilots in it"),
+    said as `failed:` within 4 s.
+  - Presence files were deleted when each game closed.
+- **Seen in that run, not part of this change:** the host's START with a guest in the party did not begin a match
+  while the headless guest sat at the menu, and began once the guest left; a `KeyNotFoundException` in
+  `ThemeManagerDataContainerSO.GetTeamTransparentBlockMaterial` (domain 199) on the guest from a fauna birth sent by
+  the host; an `IndexOutOfRangeException` in `SnowChanger.AddMorphedShardUngated` on the host.
+- **Not checked yet:** two PCs; a clicked link through an installed launcher (the launcher's online start); a match
+  played together after the join. Parser tests: `TestSceneLinkTests` (`Join_*`).
 
 ## How START works
 
