@@ -16,7 +16,8 @@ namespace CosmicShore.Engine.Networking
     /// before the lobby exists, and the lobby carries the join code a joiner uses. Every call goes to UGS as the
     /// signed-in player, so players on any network meet with no server of our own and no setup.
     ///
-    /// A host heartbeats every lobby it holds (UGS marks a lobby inactive after 30 s without one). Lobby refusals
+    /// A host keeps every lobby it holds alive (UGS marks a lobby inactive after 30 s without a heartbeat), one
+    /// heartbeat at a time within UGS's budget for a player (<see cref="HeartbeatEvery"/>). Lobby refusals
     /// become the SDK's <see cref="SessionException"/> codes the game's <c>UgsRequestPolicy</c> classifies
     /// (429 rate limited, 404 gone, a full lobby by its words, 5xx and no answer as a transient
     /// <see cref="RequestFailedException"/>).
@@ -27,10 +28,18 @@ namespace CosmicShore.Engine.Networking
         readonly Func<string> _selfId;
         readonly List<UgsSession> _live = new();
         readonly Timer _heartbeat;
+        int _beating; // 1 while a heartbeat is out: a slow answer (15 s at most, UgsLobbyClient) holds the next tick back
         volatile bool _disposed;
 
-        /// <summary>How often a host heartbeats its lobbies (UGS's limit is 30 s).</summary>
-        public static TimeSpan HeartbeatEvery { get; set; } = TimeSpan.FromSeconds(15);
+        /// <summary>
+        /// How often the host sends ONE heartbeat, to the lobby it holds that has waited longest. UGS marks a lobby
+        /// inactive after 30 s without one and limits heartbeats to 5 per 30 s (Unity's Lobby samples pace theirs
+        /// at one per 8 s for it); the limit is the player's, not each lobby's: the Hub's online engine, hosting
+        /// its presence lobby and a match and heartbeating both every 15 s, drew 429 request_rate_limited
+        /// (Shombith's PC, 2026-12-20). One every 8 s is 4 in 30 s, and keeps one lobby at 8 s, two at 16 s each
+        /// and three at 24 s.
+        /// </summary>
+        public static TimeSpan HeartbeatEvery { get; set; } = TimeSpan.FromSeconds(8);
 
         /// <summary>
         /// Start and stop the NetworkManager with Relay-networked sessions, as the SDK's network handler does
@@ -160,14 +169,26 @@ namespace CosmicShore.Engine.Networking
         void Register(UgsSession s) { lock (_live) _live.Add(s); }
         internal void Unregister(UgsSession s) { lock (_live) _live.Remove(s); }
 
-        void Heartbeat()
+        /// <summary>
+        /// One heartbeat (the timer's tick), to the hosted lobby kept alive longest ago. It counts as that lobby's
+        /// turn whatever UGS answers, so a lobby that keeps failing never starves the others.
+        /// </summary>
+        internal void Heartbeat()
         {
-            if (_disposed) return;
-            List<UgsSession> hosted;
-            lock (_live) hosted = _live.Where(s => s.IsHost).ToList();
-            foreach (var s in hosted)
-                try { _lobby.HeartbeatAsync(s.Id).GetAwaiter().GetResult(); LastHeartbeat = DateTime.UtcNow; }
+            if (_disposed || Interlocked.Exchange(ref _beating, 1) == 1) return;
+            try
+            {
+                UgsSession next;
+                lock (_live)
+                {
+                    next = _live.Where(s => s.IsHost).OrderBy(s => s.KeptAlive).FirstOrDefault();
+                    if (next != null) next.KeptAlive = DateTime.UtcNow;
+                }
+                if (next == null) return;
+                try { _lobby.HeartbeatAsync(next.Id).GetAwaiter().GetResult(); LastHeartbeat = DateTime.UtcNow; }
                 catch (Exception e) { LastProblem = "heartbeat: " + e.Message; } // the next refresh reports a lobby that is gone
+            }
+            finally { Interlocked.Exchange(ref _beating, 0); }
         }
 
         static Dictionary<string, PropRecord> Records(Dictionary<string, PlayerProperty> props) => SessionRules.ToRecords(props);
@@ -211,6 +232,9 @@ namespace CosmicShore.Engine.Networking
             }
 
             internal SessionRecord LastRecord { get; private set; }
+
+            /// <summary>When this lobby was created, joined or last heartbeat (UTC): the oldest goes next.</summary>
+            internal DateTime KeptAlive { get; set; } = DateTime.UtcNow;
 
             public string Id { get; }
             public string Code { get; }
