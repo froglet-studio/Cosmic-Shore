@@ -65,6 +65,26 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B58, the leaver's half: a pilot who presses Leave stops advertising the party at once (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `PartyInviteController.LeavePartyAndReturnToMenuAsync` calls `AdvertiseSoloNow(dropped: false)` as it
+starts: the leaver's presence row goes to a party of one with no session right away instead of keeping the party it
+left until the re-host (17.5 s for Dragun, the host, on 8 Dec). `DroppedPartySession.MarkVacated` (new) changes only
+the leaver's own row, not the Join pre-flight. Every vacate marks the test log (`advertiseSolo bounce` / `leave`).
+Three new `B58_` tests in `JoinTargetValidatorTests`. Full entry: `Docs/PartySystem/BUGS.md` B58.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `JoinTargetValidatorTests` pass (twelve `B58_` tests).
+2. Five pilots, four in A's party, E outside it. A presses Leave. On E, A's row reads 1/4 within about 3 s; E's Join on
+   A in the next 15 s seats in A's new solo party or says "no longer available", never "full". A's log has
+   `advertiseSolo leave`.
+3. A guest of the party presses Leave: the party's own rows show 3/4; the guest's row shows 1/4 within about 3 s; a
+   Join on the party's host still seats.
+4. The host stops Play (no Leave): the others bounce and their rows read 1/4 within about 3 s on E (`advertiseSolo
+   bounce` in each bounced member's log).
+
+---
+
 ### 🔴 A round whose shooter is gone leaves without a warning (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
 **What landed.** `Projectile.ReturnToFactory` reads its factory through `ProjectileHome.Read` (new,

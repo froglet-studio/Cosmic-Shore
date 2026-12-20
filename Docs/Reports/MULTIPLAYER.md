@@ -55,7 +55,7 @@ Press to seated: will 5.8 s (with a clear), Kyoki 3.7 s, Caleb 4.4 s and 4.9 s, 
 
 | # | What | Evidence | State |
 |---|---|---|---|
-| B58 | After a host drop, a Join on a bounced member is refused "party is full" | Not exercised: in both drops the only observers were bounced members themselves, whose lists refresh after their own re-host (rows turned 1/4 at 519.5-523.6 s, 4 s after each re-host); nobody pressed Join in the gap | 🟡 fixed 7 Dec, hand test owed |
+| B58 | After a host drop, a Join on a bounced member is refused "party is full" | Not exercised: in both drops the only observers were bounced members themselves, whose lists refresh after their own re-host (rows turned 1/4 at 519.5-523.6 s, 4 s after each re-host); nobody pressed Join in the gap | 🟡 fixed 7 Dec; the leaver's half (a host or guest who presses Leave kept advertising the party for up to 17.5 s) fixed 19 Dec; hand tests owed |
 | B45 / B36 | Relay drops after a long freeze | Not seen; Kyoki's longest freeze 6.2 s | 🔴 / 🟠 as before |
 | B52 | Editor host + built guest: in-scene NetworkObject sync failure | Not tested (all editors) | 🔴 as before |
 | B60-B64 | Relay "not connected" flood, Play stopped during a create, Lobby SDK event errors, an invite during a session swap, a crystal RPC during a restart | None of these situations came up | 🟡 fixed 8 Dec, not played |
@@ -78,6 +78,8 @@ Not explained yet, from these tests:
 1. **B58 hand test**: four in a party, the host stops Play, a fifth pilot who was NOT in the party presses Join on a
    bounced member within 30 s (and one bounced member presses Join on another). Expect a seat or "that party has
    ended", never "full".
+   And the leaver's half (fixed 2026-12-19): the host presses Leave instead; the fifth pilot sees the host's row go
+   to 1/4 within about 3 s (`advertiseSolo leave` in the host's log).
 2. **Play the projectile fix**: one multiplayer Maelstrom with a Sparrow in it; expect no `No projectile factory`
    warning at a scene change, a leave or a host drop (fixed 2026-12-19, not played).
 3. **B52**: one test with a built guest and an editor host.
