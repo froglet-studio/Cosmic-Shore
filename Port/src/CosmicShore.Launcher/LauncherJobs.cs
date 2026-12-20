@@ -148,6 +148,31 @@ namespace CosmicShore.Launcher
         /// <summary>PLAY, with <paramref name="extraArgs"/> added to this one launch.</summary>
         public void Play(IReadOnlyList<string> extraArgs) { _oneShotArgs = extraArgs; Play(); }
 
+        bool _oneShotSilent;
+
+        /// <summary>
+        /// PLAY with extra arguments and, when <paramref name="silent"/>, no audio at all: the new Amoebius window's engine is
+        /// an input-output engine (words and input in, frames out) and carries no sound (Shombith, 2026-12-20).
+        /// </summary>
+        public void Play(IReadOnlyList<string> extraArgs, bool silent) { _oneShotArgs = extraArgs; _oneShotSilent = silent; Play(); }
+
+        /// <summary>
+        /// A second engine from the build PLAY made (Reel's take B): silent, offline, its own profile so the two never
+        /// share a save. Null when there is no build yet.
+        /// </summary>
+        public Process? StartEngine(IReadOnlyList<string> args, string profile)
+        {
+            if (!File.Exists(PlayerExe)) return null;
+            var psi = PlayerStart(PlayerExe, args, audio: false, network: false, profile: profile);
+            var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
+            p.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
+            p.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
+            p.Start();
+            p.BeginOutputReadLine();
+            p.BeginErrorReadLine();
+            return p;
+        }
+
         /// <summary>
         /// START (offline, the default) or START ONLINE (<paramref name="online"/>: signed in to UGS, parties and
         /// matches through UGS Lobby and Relay).
@@ -164,7 +189,9 @@ namespace CosmicShore.Launcher
             else if (_s.PullBeforePlay || !_ws.HasEngine)
                 if (!await SyncStep(ct)) return false;
             Step("Audio library");
-            bool audio = _s.Audio && await _ws.FetchNatives(Log, ct);
+            bool silent = _oneShotSilent;
+            _oneShotSilent = false;
+            bool audio = !silent && _s.Audio && await _ws.FetchNatives(Log, ct);
             if (!await BuildPlayer(ct)) return false;
             return LaunchGame(audio);
         });
@@ -507,7 +534,7 @@ namespace CosmicShore.Launcher
         {
             var a = new List<string>();
             if (!string.IsNullOrWhiteSpace(_s.Resolution)) { a.Add("--size"); a.Add(_s.Resolution.Trim()); }
-            if (_s.Fullscreen) a.Add("--fullscreen");
+            if (_s.Fullscreen && !(_oneShotArgs?.Contains("--hidden") ?? false)) a.Add("--fullscreen");
             if (!string.IsNullOrWhiteSpace(_s.StartScene)) { a.Add("--scene"); a.Add(_s.StartScene); }
 
             if (_s.VerboseLogs) a.Add("--verbose");
