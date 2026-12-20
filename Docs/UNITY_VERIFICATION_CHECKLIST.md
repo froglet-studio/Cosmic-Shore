@@ -65,6 +65,22 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B59, second half: no RPC permission error from any vessel component at a scene exit (protocol 57) (`claude/awesome-edison-92t0hw`, 2026-12-20, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** Seven owner-only ServerRpcs on vessel components (`NetworkVesselImpactor` x5,
+`VesselRearmOnPrismDestruction`, `StoatLatchNetworkRelay` x2, `MantaBombNetworkRelay`, `ScarabJukeController`) check
+their sender with `OwnerOnlyRpc` instead of Netcode's check, so a call in flight when the host takes a guest's ship
+back is dropped without `Rpc message received from a client without permission`. `ProtocolVersion` 56 -> 57: every
+tester needs the new build. Full entry: `Docs/PartySystem/BUGS.md` B59.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `OwnerOnlyRpcTests` pass (21 cases).
+2. Two players, a Serpent and a Sparrow among them, three matches in a row: crystals, a joust, petal steals, the
+   Sparrow's rearm. Neither console shows the permission error at any launch or return to the menu.
+3. The Stoat (a neck bite), the Manta (a bomb) and the Scarab (a juke) still act on the other player's screen.
+
+---
+
 ### 🔴 B52: an editor host and a built guest agree on every match scene's network objects (`claude/awesome-edison-92t0hw`, 2026-12-20, Yash) — SHIP GATES ALL OK, NOT RETESTED WITH AN EDITOR HOST AND A BUILT GUEST
 
 **What landed.** Root cause of B52 found: the cloned match scenes carried their donor scene's `GlobalObjectIdHash` for
