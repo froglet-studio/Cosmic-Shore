@@ -359,3 +359,20 @@ items:
       the hole is, from the same drawn fragments and at no new cost. The look is Yash''s call (the disk''s owner).'
   src:
   - 'Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19'
+- id: party-amoebius-test
+  name: Party up in an Amoebius test
+  area: tooling
+  is: An Amoebius scenario plays a party end to end (invite, accept, AI seat, match, leave) before each multiplayer merge.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-20 Amoebius drives the game''s own party from its control port (party invite, accept, leave, join
+      MODE; PR #3018) and can add an AI seat that takes the invite, presses GO and is flown by the game''s AI (PR #3020);
+      two headless players already played one Switchback match together that way. The party''s hand tests stay manual: B58''s
+      leaver half (a Leave stops advertising at once, Docs/PartySystem/BUGS.md) and B52''s editor-host plus built-guest
+      check (Docs/Multiplayer/BUGS.md) were both written as four-person or two-machine steps, and arc.social''s Party up
+      step (AI fills the empty seats) has never been flown. Turn them into one Amoebius scenario (host, guest, AI seat,
+      a fifth player watching the row) that runs before a party or multiplayer merge, and let the atlas show its last result
+      on arc.social.'
+  src:
+  - 'Port PRs #3018 and #3020, Docs/PartySystem/BUGS.md B58, Docs/Multiplayer/BUGS.md B52, 2026-12-20'

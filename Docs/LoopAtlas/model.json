@@ -955,6 +955,11 @@
      "on": "n",
      "q": "Since 2026-12-05 the Stoat cruises at 48, 20% slower (cb8a1c7ac), but its Time game's Slingshot course stays cut for 60 (SlingshotCourse.StoatThrottleScaler). Every corner stays flyable, yet a ~460 u leg now takes about 9.6 s at cruise instead of 7.7, so the race runs about a quarter longer and its rungs were judged at the old speed.",
      "fill": "Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a cruise change re-times that hull's Time course in the same PR."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-20 (PR #3003) Skim Race's rings stand on the track's skim line instead of a random point on a 35 u shell, but its time limits (I1 70 s, I2 80 s, I3 70 s, I4 70 s), the Squirrel AI's benchmark and the shipped configs were all measured on the old shell, and the simulator's RingMouth and Hoops switches have never been run (Docs/SKIM_RACE_AI.md section 1). The I3 limit was already below what one pilot can fly (124 s at top speed).",
+     "fill": "Run the skim race harness with ph.RingMouth=1 and ph.Hoops=1, re-measure each intensity's best time and the AI's finish, and set the limits from those numbers (I3 above 124 s, or a shorter I3 route) in the same PR."
     }
    ],
    "src": [
@@ -12056,6 +12061,20 @@
    },
    "src": [
     "Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19"
+   ]
+  },
+  {
+   "id": "party-amoebius-test",
+   "name": "Party up in an Amoebius test",
+   "area": "tooling",
+   "is": "An Amoebius scenario plays a party end to end (invite, accept, AI seat, match, leave) before each multiplayer merge.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-20 Amoebius drives the game's own party from its control port (party invite, accept, leave, join MODE; PR #3018) and can add an AI seat that takes the invite, presses GO and is flown by the game's AI (PR #3020); two headless players already played one Switchback match together that way. The party's hand tests stay manual: B58's leaver half (a Leave stops advertising at once, Docs/PartySystem/BUGS.md) and B52's editor-host plus built-guest check (Docs/Multiplayer/BUGS.md) were both written as four-person or two-machine steps, and arc.social's Party up step (AI fills the empty seats) has never been flown. Turn them into one Amoebius scenario (host, guest, AI seat, a fifth player watching the row) that runs before a party or multiplayer merge, and let the atlas show its last result on arc.social."
+   },
+   "src": [
+    "Port PRs #3018 and #3020, Docs/PartySystem/BUGS.md B58, Docs/Multiplayer/BUGS.md B52, 2026-12-20"
    ]
   }
  ],
