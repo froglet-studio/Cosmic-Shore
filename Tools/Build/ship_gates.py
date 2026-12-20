@@ -74,6 +74,11 @@ STATIC = [
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
     ('arcade_mode_lib', 'Tools/Build/arcade_mode_lib.py', ['--self-test']),
+    # Netcode keys every network prefab and in-scene NetworkObject on GlobalObjectIdHash. A prefab or scene copied on
+    # disk keeps its donor's hash: two prefabs collide, or an editor and a build disagree on a scene's "Game" and "Cell"
+    # and the guest never gets them (B52, Docs/PartySystem/BUGS.md; 154 stale scene hashes on 27 Nov). ~0.5 s.
+    ('network_prefab_hashes', 'Tools/Build/check_network_prefab_hashes.py', []),
+    ('network_prefab_hashes_self_test', 'Tools/Build/check_network_prefab_hashes.py', ['--self-test']),
     ('crew_vessels', 'Tools/Build/check_crew_vessels.py', []),
     ('crew_vessels_self_test', 'Tools/Build/check_crew_vessels.py', ['--self-test']),
     ('ship_gates_self_test', 'Tools/Build/ship_gates.py', ['--self-test']),

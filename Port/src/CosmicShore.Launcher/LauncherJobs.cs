@@ -410,17 +410,17 @@ namespace CosmicShore.Launcher
         /// 2026-12-20: test Cosmic Shore at the bleeding edge with the Atlas doing the work) pulls and builds even when
         /// the build is fresh, so the engine runs the branch's newest commit.
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool latest = false)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false)
         {
             bool ok = false;
             try
             {
-                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs);
+                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online);
                 Log.Add(LogKind.Info, latest
                     ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
                     : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
-                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs);
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online);
                 return ok;
             }
             catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
@@ -454,8 +454,9 @@ namespace CosmicShore.Launcher
             return from != null && File.ReadAllText(stampFile).Trim() == from;
         }
 
-        /// <summary>Starts the built player with no launcher window, offline, as START does.</summary>
-        bool LaunchDirect(IReadOnlyList<string> extraArgs)
+        /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
+        /// does (a host app's warm engine that asked for it: the Froglet Hub's Play together).</summary>
+        bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false)
         {
             string exe = PlayerExe;
             if (!File.Exists(exe)) return false;
@@ -471,7 +472,8 @@ namespace CosmicShore.Launcher
             foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
             psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
             if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
-            psi.Environment["COSMIC_SHORE_NET"] = "off";
+            if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, "hub"); }
+            else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
             if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
             Directory.CreateDirectory(SessionsDir);

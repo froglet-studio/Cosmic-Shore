@@ -42,6 +42,10 @@ namespace CosmicShore.Player
     ///   window show|hide|place X,Y,WxH|state   the desktop window itself (a host app keeps the game in a slot of its own)
     ///   play MODE [I] [P]            open that arcade card and start it at intensity I with P seats (from the menu, or
     ///                                back through the menu when a game is on), as <c>--arcade</c> does at start-up
+    ///   join MODE                    a party guest's start: wait for the host's MODE card to open here, then press its
+    ///                                Start (the Froglet Hub's Play together; the host sends `play`)
+    ///   party [state|invite ID|accept ID|leave]   the game's own party, for a host app that pulls a friend into a level
+    ///                                (HubParty: the reply carries me, online, members, invite)
     ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
     ///   quit                         close the player
     ///
@@ -274,6 +278,18 @@ namespace CosmicShore.Player
                     ArcadeAutoStart.Begin(w[0], i, seats);
                     break;
                 }
+                case "join":
+                    // a guest's card: the party host opens it, this player presses Start once it is up (HubParty)
+                    if (!ArcadeAutoStart.ModeOk(arg)) { Console.WriteLine("join MODE"); Finish(p, false, null); return; }
+                    ArcadeAutoStart.Follow(arg);
+                    break;
+                case "party":
+                {
+                    var extra = new Dictionary<string, object>();
+                    bool done = HubParty.Run(arg, frame, extra);
+                    Finish(p, done, extra);
+                    return;
+                }
                 case "menu":
                     ArcadeAutoStart.Cancel();
                     if (!ArcadeAutoStart.ReturnToMenu()) { Finish(p, false, null); return; }
@@ -290,7 +306,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, menu, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, menu, quit)");
                     Finish(p, false, null);
                     return;
             }

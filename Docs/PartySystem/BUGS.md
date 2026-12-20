@@ -60,7 +60,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
 | B50 | A pilot who rejoins a running match lands on READY: the HUD plays the intro and shows the button, the press shows "Waiting for others" for good, because the racing pilots never press Ready again (Yash, 2026-11-10) | Fixed 2026-11-10 (section below): nothing told the rejoiner the turn was running; the seat hand-back now carries the turn state and the client joins the turn where the others are. Not editor-verified | 🟡 |
 | B51 | Three pilots pressed Join on one party in the same 40 ms: the host's roster showed all three within 4 s, but on each joiner `PartySessionService.JoinByIdAsync` never returned and nothing timed out, so all three sat in `JoiningParty` for 5.5 min until the harness gave up (built Release players on one PC, 2026-12-01; once in four runs) | Time limit added 2026-12-01 (section below): a join with no answer in 30 s fails, leaves the lobby and returns the pilot to a solo party with a toast. Why the SDK's join hangs is not found; no player build has run it | 🟡 |
-| B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Open (section below): cause not found. It only affects editor + exe testing | 🔴 |
+| B52 | Editor host + built guest: at a match launch the guest logs `NetworkPrefab hash was not found! In-Scene placed NetworkObject soft synchronization failure!` twice, then `[Deferred OnSpawn]` timeouts, and never gets the scene's `Game` and `Cell` (22 Nov, 26 Nov, and on a Release guest of the editor's own commit 27 Nov). Never seen between two built players | Root-caused 2026-12-20 (section below): the match scenes were cloned on disk and carried their donor scene's `GlobalObjectIdHash` for `Game` and `Cell` (154 of 183 stale on 27 Nov), so an editor and a build disagreed on exactly those two objects. The scenes were corrected and the generators fixed on 1 Dec (`ff3062afe2`); `check_network_prefab_hashes.py` is now a ship gate. Not retested with an editor host and a built guest | 🟡 |
 | B53 | At every scene change (a launch, a return to the menu) the HOST logs `[Netcode] [Deferred OnSpawn] Messages were received for a trigger of type NetworkVariableDeltaMessage` (or `NetworkTransformMessage`) `associated with id (N), but the NetworkObject was not received within the timeout period 10 second(s)`, 10 s after the load starts: 16 in `belac+yskha-20261201_224501` (Caleb hosting, Yash the guest) | Fixed 2026-12-03 (section below): the host despawned the guest's vessel while the guest was still writing to it; it now takes the vessel back for the server first and despawns it once the writes on the wire have landed (`SceneExitDespawn`). Not played | 🟡 |
 | B54 | One party read refused (429) on the host 10 s after a guest left (`belac+yskha-20261201_224501`, +2070.9 s), one on the guest too: a read of ours in the same second as one of the Sessions SDK's own lobby reads, which the B31 pacer did not see | Fixed 2026-12-03 (section below): the pacer reserves the SDK's refresh 2 s after each create or join, and every pushed change of the presence lobby and the party session claims the read slot. Not played | 🟡 |
 | B55 | Rejoin pressed in the first seconds after Play: the pilot ends as a HOST who is still listed in the other party's session, with no bounce, no toast and no error; the two screens disagree about who hosts whom (Yash, Caleb and Will on three PCs, 2026-12-03) | Fixed 2026-12-03 (section below): a join that cannot begin is refused before anything is torn down, a session create stands down for a join, and a join counts only as a real client of the session it asked for. Compiled outside Unity; no editor run, no two-PC run | 🟡 |
@@ -3135,7 +3135,7 @@ which this change does not touch, and is not explained. **Not proven:** the limi
 hang came once in four runs and cannot be made on demand, and no player build carries the change yet. Why the SDK's
 join stays pending is still not known. Stays 🟡 until a built four-player run shows either no hang or the bounce.
 
-## B52 - editor host + built guest: the guest never gets the scene's network objects (2026-11-22, open)
+## B52 - editor host + built guest: the guest never gets the scene's network objects (2026-11-22; root-caused 2026-12-20, fixed 2026-12-01, not retested)
 
 Seen every time the editor hosts and a built player joins and a match launches: 22 Nov (`b45guest2/3`), 26 Nov
 (`ed1126b/c/d`) and 27 Nov with a Release guest built from the editor's own commit (`5c5affcecf`, `ed1127r`). The
@@ -3149,6 +3149,33 @@ values of the scene file (they match the scene, 26 Nov). Never seen between two 
 above log 0 such lines) or between the editor and an MPPM virtual player. Not known: which two in-scene objects,
 and why the editor's hash for them differs from the player's. It blocks only editor + exe testing, which is how a
 session checks a multiplayer change without two builds.
+
+**Root cause (found 2026-12-20, by reading the scenes as they were on 27 Nov).** The two objects are every match
+scene's in-scene NetworkObjects, `Game` and `Cell`. Netcode keys them on `GlobalObjectIdHash`, which
+`NetworkObject.OnValidate` derives from the scene's GUID and the object's file id
+(`"GlobalObjectId_V1-2-<scene guid>-<file id>-0".Hash32()`, Netcode 2.13.3) but recomputes only outside Play; a build
+reads the value committed in the scene file. The mode scenes are CLONED from a donor scene on disk
+(`arcade_mode_lib.committed_scene`), so they carried the donor's values: on `bleeding-edge` of 27 Nov (`a180769f19`),
+154 of the 183 in-scene NetworkObjects in the 95 build scenes held a hash that was not their own, dozens of scenes
+sharing the same pair (`832162383` for `Game`, `1184899663` for `Cell`). An editor and a build then computed
+different keys for those two objects, which is exactly the two `NetworkPrefab hash was not found` lines per launch,
+and the guest never received `Game` and `Cell`. Two builds read the same committed values and agree; an MPPM virtual
+player shares the editor's project and agrees too. Both match what was seen.
+
+**Already fixed, but never recorded here.** On 2026-12-01 the committed hashes were rewritten to each scene's own and
+the generators were changed to stamp them (`ff3062afe2`, `arcade_mode_lib.own_scene_hashes`), and
+`Tools/Build/check_network_prefab_hashes.py` learned to flag a stale scene hash. On today's `bleeding-edge`, 188 of 188
+in-scene NetworkObjects in 97 scenes hold their own hash.
+
+**Guard (2026-12-20, `claude/awesome-edison-92t0hw`).** That check ran only inside the generators, so a scene copied by
+hand, or by a generator that does not use `arcade_mode_lib`, would have brought B52 back silently. It is now a ship gate
+(`network_prefab_hashes` and its self-test in `Tools/Build/ship_gates.py`, about 0.5 s); a planted stale hash in
+`MinigameBreakwater.unity` fails it with the scene and object named. It is not in CI's static validation (that would
+change a workflow under `.github/`, which needs a code owner).
+
+**Hand test.** The editor hosts, a built player of the same commit joins, a match launches: the guest logs no
+`NetworkPrefab hash was not found` and no `[Deferred OnSpawn]` timeout, and gets `Game` and `Cell` (its HUD and the
+cell's world appear).
 
 ## B53 - the host's `[Deferred OnSpawn]` timeout at every scene change (2026-12-03, fixed, not played)
 

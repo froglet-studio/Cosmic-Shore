@@ -91,6 +91,18 @@ namespace CosmicShore.Launcher.Tests
             Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "1312456", "--control-port", "47833" }, s!.PlayerArgs());
         }
 
+        [Fact]
+        public void Warm_PlaysOfflineUnlessTheHostAsksForOnline()
+        {
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5", Key, out _)!.Warm!.Online);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&online=yes", Key, out _)!.Warm!.Online);
+            var s = TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&size=960x540&online=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Online);
+            // online is the player's environment (START ONLINE's), never an argument a link could add
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "5", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
         [Theory]
         [InlineData("amoebius://warm?port=47833&owner=1312456", false)]
         [InlineData("amoebius://warm?port=47833&owner=1312456&update=0", false)]
