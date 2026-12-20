@@ -103,6 +103,20 @@ namespace CosmicShore.Launcher.Tests
             Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "5", "--control-port", "47833" }, s.PlayerArgs());
         }
 
+        [Fact]
+        public void Warm_AiOne_IsAnOnlineAiSeatThatNeverUpdates()
+        {
+            var s = TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=1&update=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Ai);
+            Assert.True(s.Warm.Online);    // an AI seat only plays in a party
+            Assert.False(s.Warm.Update);   // the person's own engine updates; the seat starts what is built
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "5", "--control-port", "47834", "--ai-pilot" }, s.PlayerArgs());
+            Assert.Null(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=yes", Key, out err));
+            Assert.Contains("ai", err);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5", Key, out _)!.Warm!.Ai);
+        }
+
         [Theory]
         [InlineData("amoebius://warm?port=47833&owner=1312456", false)]
         [InlineData("amoebius://warm?port=47833&owner=1312456&update=0", false)]
