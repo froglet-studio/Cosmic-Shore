@@ -249,6 +249,12 @@ namespace CosmicShore.Launcher
                         // amoebius://play/MODE?i=&p=&seed=&scene= (TestSceneLink): PLAY with that arcade mode opened.
                         var scene = TestSceneLink.Parse(_args.Link ?? "", out var why);
                         if (scene == null) _jobs.Log.Add(LogKind.Error, "Test scene link refused: " + why);
+                        else if (scene.Join is { } join)
+                        {
+                            _jobs.Log.Add(LogKind.Info, (join.Watch ? "Watching" : "Joining") + " a teammate's game: this game starts online" +
+                                (join.Commit != null ? $" (their game was built from {join.Commit}; a build from another commit may be refused by the game)." : "."));
+                            _jobs.Play(scene.PlayerArgs(), online: true);
+                        }
                         else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); _jobs.Play(scene.PlayerArgs()); }
                         break;
                     case "play-online": _jobs.Play(online: true); break;

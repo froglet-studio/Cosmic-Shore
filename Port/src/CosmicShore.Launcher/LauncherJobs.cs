@@ -146,7 +146,11 @@ namespace CosmicShore.Launcher
         IReadOnlyList<string>? _oneShotArgs;
 
         /// <summary>PLAY, with <paramref name="extraArgs"/> added to this one launch.</summary>
-        public void Play(IReadOnlyList<string> extraArgs) { _oneShotArgs = extraArgs; Play(); }
+        public void Play(IReadOnlyList<string> extraArgs, bool online = false) { _oneShotArgs = extraArgs; Play(online); }
+
+        /// <summary>Where the game PLAY started says what it is doing (branch, commit, scene, mode, vessel, party), for a
+        /// host app to read (the player's <c>HubPresence</c>; docs/LAUNCHER.md "Presence file").</summary>
+        public static string PresenceFile => Path.Combine(LauncherSettings.DataDir, "presence.json");
 
         /// <summary>
         /// START (offline, the default) or START ONLINE (<paramref name="online"/>: signed in to UGS, parties and
@@ -366,6 +370,7 @@ namespace CosmicShore.Launcher
             var commit = ProcessRunner.Capture(_tools.Git ?? "git", "-C", _ws.Dir, "rev-parse", "--short", "HEAD");
             if (commit != null) psi.Environment["COSMIC_SHORE_COMMIT"] = commit;
             if (PlayingOnline) NetLogEnvironment(psi, "main");
+            psi.Environment["COSMIC_SHORE_PRESENCE_FILE"] = PresenceFile;
             PruneSessions();
 
             // Published only once it has started: the UI reads GameRunning every frame, and on Windows
@@ -394,9 +399,9 @@ namespace CosmicShore.Launcher
         /// under a day old. Returns false otherwise, and the caller opens the launcher, which pulls and builds as
         /// PLAY always has. Offline, like START. The session still leaves its report for the CLAUDE page.
         /// </summary>
-        public bool TryPlayDirect(IReadOnlyList<string> extraArgs)
+        public bool TryPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, string? commit = null)
         {
-            try { return DirectReady() && LaunchDirect(extraArgs); }
+            try { return DirectReady() && BuiltFromCommit(commit) && LaunchDirect(extraArgs, online); }
             catch (Exception) { return false; } // anything unexpected: the launcher opens and says what is wrong
         }
 
@@ -449,8 +454,13 @@ namespace CosmicShore.Launcher
             return from != null && File.ReadAllText(stampFile).Trim() == from;
         }
 
-        /// <summary>Starts the built player with no launcher window, offline, as START does.</summary>
-        bool LaunchDirect(IReadOnlyList<string> extraArgs)
+        /// <summary>True when no commit is asked for, or the player was built from it (a link's short or full hash).</summary>
+        bool BuiltFromCommit(string? commit) =>
+            string.IsNullOrEmpty(commit) || (BuiltFrom() is { } from && from.StartsWith(commit, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Starts the built player with no launcher window: offline, as START does, or <paramref name="online"/>
+        /// as START ONLINE does (a join link).</summary>
+        bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false)
         {
             string exe = PlayerExe;
             if (!File.Exists(exe)) return false;
@@ -466,14 +476,17 @@ namespace CosmicShore.Launcher
             foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
             psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
             if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
-            psi.Environment["COSMIC_SHORE_NET"] = "off";
+            if (online) OnlineEnvironment(psi);
+            else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
             if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+            psi.Environment["COSMIC_SHORE_PRESENCE_FILE"] = PresenceFile;
             Directory.CreateDirectory(SessionsDir);
             psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}.json");
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
             var head = _ws.HeadSha();
             if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;
+            if (online) NetLogEnvironment(psi, "main");
             PruneSessions();
             using var game = Process.Start(psi);
             return game != null;

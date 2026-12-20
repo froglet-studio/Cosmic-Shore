@@ -550,6 +550,49 @@ and signs it off on the atlas.
   threw). CI: `.github/workflows/amoebius-scenes.yml` (manual, and on PRs to the scene tooling); the atlas's Build
   action opens its Run button.
 
+## Join links and the presence file - joining a teammate's game from outside it
+
+Two small pieces let a host app beside the game (the Froglet Hub) show where a person is working and put a teammate
+into their game (2026-12-20, Yash: "others can join me while testing"). Neither adds netcode: the join is the game's
+own Join button, pressed for the player.
+
+**The presence file.** The game PLAY starts (START, START ONLINE and a link's game; not player 2, a test or a trainer)
+writes `presence.json` in the launcher's data folder (`%LOCALAPPDATA%\Amoebius` on Windows; the launcher passes the
+path in `COSMIC_SHORE_PRESENCE_FILE`, the player's `HubPresence`). One JSON object, rewritten when something changes
+and at least every five seconds, deleted when the game closes:
+
+| Key | Meaning |
+|---|---|
+| `v`, `pid`, `at` | Format version (1), the game's process id, the UTC time it was written. A reader treats a file older than 15 s, or one whose process is gone, as no game. |
+| `game`, `engine` | `cosmic-shore`, `amoebius`. |
+| `branch`, `commit` | What the launcher built the game from. |
+| `scene`, `mode`, `intensity` | The loaded scene; the game mode and intensity while a game is on (empty and 0 on the menu). |
+| `vessel` | The local pilot's vessel class, when it has one. |
+| `online` | False for START (offline): nobody can join it. |
+| `session` | The party session a teammate can join. Empty offline, and while this player only watches a match. |
+| `host`, `members`, `seats`, `watching`, `inMatch` | Whether this player hosts its party, how many are in it, the party's seats, whether it is a spectator, whether a match is running. |
+| `join` | How a join asked of this game is going: empty, `waiting: ...`, `joining`, `joined`, `watching`, `failed: why`. |
+
+It says nothing about the person: no name and no player id. The control port's `presence` prints the same object.
+
+**The join link.** `amoebius://join/SESSION[?watch=1&commit=SHA&at=X,Y&size=WxH]` starts the game ONLINE with
+`--join SESSION` (`--join-watch` for `watch=1`). Once the main menu is up and the game sees, in its own online list,
+the pilot whose party session that is, the player's `HubJoin` presses the game's own Join on that pilot
+(`PartyInviteController.JoinPartyAsync`), or its Spectate when watching was asked or that pilot is in a match (a
+running match takes no new pilot; the watcher can join when it ends). The control port's `join SESSION [watch]` does
+the same in a running online game, and `join` alone says how it went.
+
+- **Same build.** `commit` is the commit the host's game was built from. A link starts the game with no launcher
+  window only when this PC's build is from that commit; otherwise the launcher opens, gets the branch and builds, as
+  for any link. The game's own protocol check still decides whether two builds may play together.
+- **Safety.** The link carries a session id (8 to 64 letters, digits, `_`, `-`) and validated flags, nothing else. The
+  id only picks a row the game already shows, and the game's own checks decide (still online, a seat free, not
+  hosting others); a refusal shows the game's own toast. A game started offline says it cannot join.
+- **It gives up** after 90 s without the host in the online list, or 60 s after the press without the party; `join`
+  in the presence file then starts with `failed:`.
+- **Not checked yet:** against live UGS (the live check of Amoebius online has not run, docs/MULTIPLAYER.md §6.10),
+  and between two PCs. Parser tests: `TestSceneLinkTests` (`Join_*`).
+
 ## How START works
 
 ```
