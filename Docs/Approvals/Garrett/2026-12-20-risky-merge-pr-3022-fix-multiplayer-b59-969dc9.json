@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-20-risky-merge-pr-3022-fix-multiplayer-b59-969dc9",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-20T13:20:52+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3022 (fix(multiplayer): B59, second half - every vessel RPC drops a late call silently (protocol 57)) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab",
+  "branch": "claude/awesome-edison-92t0hw",
+  "pr": 3022,
+  "commit": "030ad5b70",
+  "paths": [
+    "Assets/_Prefabs/CORE/NetworkManager.prefab",
+    "Assets/_Scripts/Controller/ImpactEffects/Impactors/NetworkVesselImpactor.cs",
+    "Assets/_Scripts/Controller/Multiplayer/Tests/Editor/OwnerOnlyRpcTests.cs",
+    "Assets/_Scripts/Controller/Vessel/MantaBombNetworkRelay.cs",
+    "Assets/_Scripts/Controller/Vessel/ScarabJukeController.cs",
+    "Assets/_Scripts/Controller/Vessel/StoatLatchNetworkRelay.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselRearmOnPrismDestruction.cs",
+    "Docs/Multiplayer/BUGS.md",
+    "Docs/PartySystem/BUGS.md",
+    "Docs/Reports/MULTIPLAYER.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Docs/claude/MULTIPLAYER_AND_SOCIAL.md"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    }
+  ]
+}
