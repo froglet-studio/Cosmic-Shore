@@ -1,10 +1,10 @@
 {
     "scene": "MinigameSpearline",
-    "timestamp": "2026-12-19 22:11:26",
+    "timestamp": "2026-12-19 22:19:52",
     "label": "",
-    "secondsSinceSceneLoad": 0.20458689332008363,
-    "floraObjectsInScene": 4,
-    "faunaObjectsInScene": 0,
+    "secondsSinceSceneLoad": 47.009056091308597,
+    "floraObjectsInScene": 8,
+    "faunaObjectsInScene": 10,
     "cells": [
         {
             "id": 0,
@@ -17,12 +17,12 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "IntensityWiseLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 0.0,
-            "liveEnvironmentVolume": 0.0,
-            "livePrismCount": 1027,
-            "floraPlantingEnabled": true,
-            "faunaSpawningEnabled": false,
+            "phase": "Frenzy",
+            "liveVolume": 345984.40625,
+            "liveEnvironmentVolume": 345960.03125,
+            "livePrismCount": 1197,
+            "floraPlantingEnabled": false,
+            "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 128000.0,
             "frenzyEnterVolume": 240000.0,
@@ -33,21 +33,21 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Jade",
+            "controllingDomain": "Gold",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 4,
-            "faunaLiveTotal": 0,
+            "floraLiveTotal": 8,
+            "faunaLiveTotal": 10,
             "flora": [
                 {
                     "config": "Thresher Time I1 Spire Flora",
                     "prefab": "SpireFlora",
-                    "live": 4,
+                    "live": 8,
                     "initialBatch": 8,
                     "seedFloor": 8,
                     "cap": 8,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 }
             ],
@@ -55,15 +55,17 @@
                 {
                     "config": "Thresher Time I1 Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 0,
+                    "live": 10,
                     "initialBatch": 6,
                     "cap": 10,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 }
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
