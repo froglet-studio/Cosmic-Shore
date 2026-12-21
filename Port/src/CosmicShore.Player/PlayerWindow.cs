@@ -244,6 +244,7 @@ namespace CosmicShore.Player
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
+            PlayerAudio.Hush(HostWindow.Owner != 0 && _window is IWindow { IsVisible: false } && !EngineLink.Active);
             _boot.Tick(step);
             if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
