@@ -31,7 +31,21 @@ namespace CosmicShore.Mcp
         /// <summary>The parity harness (manifest, replays, tolerances) when it is not this checkout's own: a bisect judges old commits with today's harness.</summary>
         readonly string? _parityRoot;
 
-        public Tools(string repo, string? parityRoot = null) { _repo = repo; _parityRoot = parityRoot; }
+        /// <summary>
+        /// The Froglet Hub's own engine, when Claude Code runs on the Hub's desk (froglet-tools hub/src-tauri/src/term.rs):
+        /// the warm player that plays a level inside the person's Atlas circle. The Hub hands its control port and key
+        /// over in the environment (AMOEBIUS_CONTROL_PORT, AMOEBIUS_CONTROL_KEY), never on a command line, so every
+        /// game_* tool reaches it with no game_start, and game_stop leaves it running: the Hub owns it.
+        /// </summary>
+        readonly int _hubPort;
+        readonly string? _key;
+
+        public Tools(string repo, string? parityRoot = null)
+        {
+            _repo = repo; _parityRoot = parityRoot;
+            _key = Environment.GetEnvironmentVariable("AMOEBIUS_CONTROL_KEY") is { Length: > 0 } k ? k : null;
+            if (int.TryParse(Environment.GetEnvironmentVariable("AMOEBIUS_CONTROL_PORT"), out var hub) && hub is > 0 and < 65536) _port = _hubPort = hub;
+        }
 
         string PortSrc(string project) => Path.Combine(_repo, "Port", "src", project);
 
@@ -325,8 +339,12 @@ namespace CosmicShore.Mcp
         {
             if (_port == 0) throw new ToolException("No player is running. Call game_start (or game_attach).");
             var body = new StringContent(JsonSerializer.Serialize(new { cmd, arg }), Encoding.UTF8, "application/json");
+            using var req = new HttpRequestMessage(HttpMethod.Post, $"http://127.0.0.1:{_port}/") { Content = body };
+            // a player started with AMOEBIUS_CONTROL_KEY set (the Hub's, or one game_start started from here, which
+            // inherits it) answers only with the key (ControlServer.cs)
+            if (_key != null) req.Headers.Add("X-Amoebius-Key", _key);
             HttpResponseMessage resp;
-            try { resp = await _http.PostAsync($"http://127.0.0.1:{_port}/", body); }
+            try { resp = await _http.SendAsync(req); }
             catch (HttpRequestException)
             {
                 throw new ToolException("The player is not answering" + (_game is { HasExited: true } ? $" - it exited with code {_game.ExitCode}.\n" + LogTail(60) : "."));
@@ -413,7 +431,7 @@ namespace CosmicShore.Mcp
             {
                 if (_game.HasExited)
                 {
-                    _port = 0;
+                    _port = _hubPort;
                     return report + $"The player exited during boot (code {_game.ExitCode}):\n" + LogTail(80);
                 }
                 try
@@ -429,7 +447,12 @@ namespace CosmicShore.Mcp
 
         async Task<string> Stop()
         {
-            if (_game == null) { if (_port != 0) { try { await Command("quit", ""); } catch { } _port = 0; return "asked the attached player to quit"; } return "no player running"; }
+            if (_game == null)
+            {
+                if (_port != 0 && _port == _hubPort) return "This is the Froglet Hub's engine: it keeps running (the Hub owns it). The game_* tools still reach it.";
+                if (_port != 0) { try { await Command("quit", ""); } catch { } _port = 0; return "asked the attached player to quit"; }
+                return "no player running";
+            }
             var g = _game;
             _game = null;
             if (!g.HasExited)
@@ -437,8 +460,8 @@ namespace CosmicShore.Mcp
                 try { await Command("quit", ""); } catch { }
                 if (!g.WaitForExit(15000)) try { g.Kill(entireProcessTree: true); } catch { }
             }
-            _port = 0;
-            return "player stopped";
+            _port = _hubPort; // back to the Hub's engine, when there is one
+            return _hubPort != 0 ? "player stopped; the game_* tools reach the Froglet Hub's engine again" : "player stopped";
         }
 
         async Task<string> Smoke(JsonObject a) => (await SmokeRun(a)).Text;
