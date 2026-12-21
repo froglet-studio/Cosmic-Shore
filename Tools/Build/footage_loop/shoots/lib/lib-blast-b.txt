@@ -1,0 +1,13 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Grizzly
+spawn vessel all 6
+autopilot on
+sec 12
+tq local 45 35 15
+slowmo 4
+cue 60 action local Ability1 30
+record lib-blast-b 480
+menu

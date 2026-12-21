@@ -1599,6 +1599,10 @@ namespace CosmicShore.Gameplay
 
         #region Cell density view
 
+        /// <summary>The cell a registered slot is bound to (its volume membership), or null. Quiet on a bad slot.</summary>
+        public Cell BoundCell(int index) =>
+            _cells != null && index >= 0 && index < _cells.Length ? _cells[index] : null;
+
         /// <summary>
         /// Files the prism into the per-domain density grids of the cell that
         /// spatially contains it - the COARSE view of this same registration
