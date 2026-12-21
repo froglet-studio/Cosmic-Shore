@@ -1,0 +1,537 @@
+==== Cosmic Shore editor crash report ====
+written:        2026-12-16 23:09:05 (next editor launch after the abnormal exit)
+session:        20261216-165115904  (pid 25176, Unity 6000.3.17f1)
+started:        2026-12-16T16:51:15.922Z UTC
+last heartbeat: 2026-12-16T16:57:39.076Z UTC
+last state:     DomainReload
+main thread:    responsive at the last heartbeat — the process ended abruptly (hard crash or kill)
+hang dump:      C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261216-165115904.dmp — open in Visual Studio / WinDbg; the main thread's stack names the deadlock
+
+---- Captured errors (crash-detector journal) ----
+==== Cosmic Shore crash-detector journal ====
+session: 20261216-165115904
+started: 2026-12-16T16:51:15.922Z UTC
+unity:   6000.3.17f1
+pid:     25176
+Errors, exceptions and asserts land here as they happen; a background thread
+flushes after every entry so the tail survives a hard crash.
+
+[22:22:02.492] ---- main thread unresponsive ~45s — wrote hang dump: C:\Users\Shombith\Documents\GitHub\Cosmic-Shore\Logs\CrashDetector\HangDump-20261216-165115904.dmp (open in Visual Studio or WinDbg; the main thread's stack names the deadlock) ----
+[22:23:22.130] ---- main thread stalled ~126s and RECOVERED — slow, not hung ----
+[22:23:52.948] ---- entering play mode ----
+[22:24:03.377] ---- play mode running ----
+[22:27:31.174] ---- leaving play mode ----
+[22:27:35.750] ---- edit mode restored ----
+[22:27:39.073] ---- domain reload begins (script compilation / play-mode transition) ----
+
+---- Tail of Unity's own log (Editor-prev.log) ----
+(...truncated...)
+[Licensing::Client] Successfully resolved entitlement details
+[ServicesCore]: System.OperationCanceledException: The operation was canceled.
+  at System.Threading.CancellationToken.ThrowOperationCanceledException () [0x00010] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at System.Threading.CancellationToken.ThrowIfCancellationRequested () [0x00008] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at (wrapper unbox) System.Threading.CancellationToken.ThrowIfCancellationRequested()
+  at Unity.Services.Core.Scheduler.Internal.ActionScheduler.ExecuteExpiredActions () [0x000cc] in .\Library\PackageCache\com.unity.services.core@3464cb68d709\Runtime\Scheduler\ActionScheduler.cs:116 
+0x00007ffdccc94e2e (Unity) StackWalker::ShowCallstack
+0x00007ffdce4cf369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffdce4cfbee (Unity) Stacktrace::GetStacktrace
+0x00007ffdccc4587f (Unity) DebugStringToFile
+0x00007ffdccb01b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x0000017eb542f4ad (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x0000017eb542f363 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x0000017eb542ef7b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000017fe8e12f66 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:156)
+0x0000018054ab1d8b (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,string,object)
+0x0000018054ab1c8f (Mono JIT Code) Unity.Services.Core.Internal.CoreLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.core@3464cb68d709/Runtime/Core.Internal/Logging/CoreLogger.cs:19)
+0x000001803727d30b (Mono JIT Code) Unity.Services.Core.Scheduler.Internal.ActionScheduler:ExecuteExpiredActions () (at ./Library/PackageCache/com.unity.services.core@3464cb68d709/Runtime/Scheduler/ActionScheduler.cs:121)
+0x0000017e724453e8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffdfab26c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffdfaa68984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffdfaa68a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffdcd4cfdd4 (Unity) scripting_method_invoke
+0x00007ffdcd4d6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffdcd37ad44 (Unity) ExecutePlayerLoop
+0x00007ffdcd37fc0f (Unity) PlayerLoop
+0x00007ffdcdcf56da (Unity) EditorPlayerLoop::Execute
+0x00007ffdcdd0c7cf (Unity) PlayerLoopController::InternalUpdateScene
+0x00007ffdcdd0b987 (Unity) PlayerLoopController::ExitPlayMode
+0x00007ffdcdd0d4b4 (Unity) PlayerLoopController::SetIsPlaying
+0x00007ffdcdd0896c (Unity) Application::TickTimer
+0x00007ffdcdae9f7c (Unity) MainMessageLoop
+0x00007ffdcdaf1a12 (Unity) UnityMain
+0x00007ff7de512f2a (Unity) __scrt_common_main_seh
+0x00007ffeab5fdda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffeac559c6c (ntdll) RtlUserThreadStart
+
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 0.2692ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Shombith/Documents/GitHub/Cosmic-Shore
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Current configuration matches the requested one, skipping
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 2.5494ms
+[HostConnectionService] PublishPartyState error: lobby not found
+0x00007ffdccc94e2e (Unity) StackWalker::ShowCallstack
+0x00007ffdce4cf369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffdce4cfbee (Unity) Stacktrace::GetStacktrace
+0x00007ffdccc4587f (Unity) DebugStringToFile
+0x00007ffdccb01b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x0000017eb542f4ad (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x0000017eb542f363 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x0000017eb542ef7b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000017fe8e12f66 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:156)
+0x0000017eb542ecc0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x0000017eb542eb88 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x00000180539a1e7b (Mono JIT Code) CosmicShore.Gameplay.HostConnectionService/<PublishPartyStateIfChangedAsync>d__187:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:2978)
+0x00000180539def1b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.HostConnectionService/<PublishPartyStateIfChangedAsync>d__187>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001805ad13c96 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000180370af793 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.LobbyPropertyWriter/<SaveAsync>d__13>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x00000180539a2c65 (Mono JIT Code) CosmicShore.Gameplay.LobbyPropertyWriter/<SaveAsync>d__13:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/LobbyPropertyWriter.cs:173)
+0x00000180539b4e1b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.LobbyPropertyWriter/<SaveAsync>d__13>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001805ad13c96 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000180370af723 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UgsRequestPolicy/<ExecuteAsync>d__36>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x00000180539a351d (Mono JIT Code) CosmicShore.Utility.UgsRequestPolicy/<ExecuteAsync>d__36:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/UgsRequestPolicy.cs:693)
+0x00000180539b4a8b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UgsRequestPolicy/<ExecuteAsync>d__36>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x00000180539b4702 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSource`1<bool>:TrySignalCompletion (Cysharp.Threading.Tasks.UniTaskStatus) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:912)
+0x00000180370af6a3 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSource`1<bool>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:820)
+0x00000180539a533b (Mono JIT Code) CosmicShore.Utility.UgsRequestPolicy/<RunAsync>d__38`1<bool>:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/UgsRequestPolicy.cs:766)
+0x00000180539b3f0b (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoid`1<CosmicShore.Utility.UgsRequestPolicy/<RunAsync>d__38`1<bool>>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:105)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x00000180370ae916 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<bool>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000180370ae743 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2<CosmicShore.Utility.UgsRequestPolicy/<>c__DisplayClass36_0/<<ExecuteAsync>b__0>d, bool>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:335)
+0x00000180539a5ef5 (Mono JIT Code) CosmicShore.Utility.UgsRequestPolicy/<>c__DisplayClass36_0/<<ExecuteAsync>b__0>d:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/UgsRequestPolicy.cs:693)
+0x00000180539b38bb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2<CosmicShore.Utility.UgsRequestPolicy/<>c__DisplayClass36_0/<<ExecuteAsync>b__0>d, bool>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:314)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001805ad13c96 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000180370ae673 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.LobbyPropertyWriter/<>c__DisplayClass13_0/<<SaveAsync>b__0>d>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x00000180539a6a2d (Mono JIT Code) CosmicShore.Gameplay.LobbyPropertyWriter/<>c__DisplayClass13_0/<<SaveAsync>b__0>d:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/LobbyPropertyWriter.cs:166)
+0x00000180539b37cb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Gameplay.LobbyPropertyWriter/<>c__DisplayClass13_0/<<SaveAsync>b__0>d>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x000001805ad13c96 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<Cysharp.Threading.Tasks.AsyncUnit>:TrySetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:167)
+0x00000180370ae5b3 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:SetException (System.Exception) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:211)
+0x0000017fe8f9cb3d (Mono JIT Code) CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/ClassExtensions/UniTaskExtensions.cs:61)
+0x0000018037262dcb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__2>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:190)
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017da1355a23 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x0000017da1354e6b (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x0000017fe96904bb (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x0000017fe9707fab (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetException (System.Exception)
+0x0000017fe9707ec3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)
+0x0000018053987e9b (Mono JIT Code) Unity.Services.Multiplayer.SessionHandler/<SavePlayerDataAsync>d__143:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Session/SessionHandler.cs:963)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017da1355a23 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x0000017da1354e6b (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x0000017fe96904bb (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x0000017fe9707fab (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Threading.Tasks.VoidTaskResult>:SetException (System.Exception)
+0x0000017fe9707ec3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)
+0x00000180539a74db (Mono JIT Code) Unity.Services.Multiplayer.LobbyHandler/<UpdatePlayerAsync>d__92:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Lobby/LobbyHandler.cs:541)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017da1355a23 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x0000017da1354e6b (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x0000017fe96904bb (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x0000017fe96902fb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x00000180539a7e73 (Mono JIT Code) Unity.Services.Lobbies.Internal.WrappedLobbyService/<UpdatePlayerAsync>d__34:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/SDK/WrappedLobbyService.cs:399)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017da1355a23 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x0000017da1354e6b (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x0000017fe96904bb (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x0000017fe96902fb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x000001803733e4a3 (Mono JIT Code) Unity.Services.Lobbies.Internal.WrappedLobbyService/<TryCatchRequest>d__42`2<TRequest_REF, TReturn_REF>:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/SDK/WrappedLobbyService.cs:601)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017da1355a23 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageTwo ()
+0x0000017da1354e6b (Mono JIT Code) System.Threading.Tasks.Task:Finish (bool)
+0x0000017fe96904bb (Mono JIT Code) System.Threading.Tasks.Task:TrySetException (object)
+0x0000017fe96902fb (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetException (System.Exception)
+0x00000180539a8c83 (Mono JIT Code) Unity.Services.Lobbies.Apis.Lobby.LobbyApiClient/<UpdatePlayerAsync>d__24:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Apis/LobbyApi.cs:731)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x0000018037342a63 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<MakeRequestAsync>d__1:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:41)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180373430fb (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<CreateWebRequestAsync>d__3:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:56)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x0000018037343a53 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<CreateHttpClientResponse>d__4:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:84)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x0000018037367343 (Mono JIT Code) Unity.Services.Lobbies.Http.HttpClient/<>c__DisplayClass4_0/<<CreateHttpClientResponse>b__0>d:MoveNext () (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/HttpClient.cs:81)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549a9c13 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017fe94ccd13 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180374b9d13 (Mono JIT Code) Unity.Services.Lobbies.Http.UnityWebRequestHelpers/<>c__DisplayClass0_0:<GetAwaiter>b__0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Lobbies/Http/UnityWebRequestHelpers.cs:35)
+0x0000017f549a9a6b (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x0000017e724453e8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffdfab26c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffdfaa68984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffdfaa68a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffdcd4cfdd4 (Unity) scripting_method_invoke
+0x00007ffdcd4d6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffdcd4d2235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffdcc9ab129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ffdcd392657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ffdcee00bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ffdcee00dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ffdcd3128ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ffdcd39b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ffdcdd0833d (Unity) Application::TickTimer
+0x00007ffdcdae9f7c (Unity) MainMessageLoop
+0x00007ffdcdaf1a12 (Unity) UnityMain
+0x00007ff7de512f2a (Unity) __scrt_common_main_seh
+0x00007ffeab5fdda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffeac559c6c (ntdll) RtlUserThreadStart
+
+[UGSCloudSaveProvider] Load 'PLAYER_PROFILE' failed: Unable to deserialize object.
+0x00007ffdccc94e2e (Unity) StackWalker::ShowCallstack
+0x00007ffdce4cf369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffdce4cfbee (Unity) Stacktrace::GetStacktrace
+0x00007ffdccc4587f (Unity) DebugStringToFile
+0x00007ffdccb01b20 (Unity) DebugLogHandler_CUSTOM_Internal_Log
+0x0000017eb542f4ad (Mono JIT Code) (wrapper managed-to-native) UnityEngine.DebugLogHandler:Internal_Log_Injected (UnityEngine.LogType,UnityEngine.LogOption,UnityEngine.Bindings.ManagedSpanWrapper&,intptr)
+0x0000017eb542f363 (Mono JIT Code) UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+0x0000017eb542ef7b (Mono JIT Code) UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+0x0000017fe8e12f66 (Mono JIT Code) CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:156)
+0x0000017eb542ecc0 (Mono JIT Code) UnityEngine.Logger:Log (UnityEngine.LogType,object)
+0x0000017eb542eb88 (Mono JIT Code) UnityEngine.Debug:LogWarning (object)
+0x000001803724a63b (Mono JIT Code) CosmicShore.Core.UGSCloudSaveProvider/<TryLoadAsync>d__13`1<T_REF>:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/CloudData/Providers/UGSCloudSaveProvider.cs:171)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017fe8f555fa (Mono JIT Code) Cysharp.Threading.Tasks.AwaiterActions:Continuation (object) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTask.cs:25)
+0x0000017fe8f55586 (Mono JIT Code) Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1<TResult_REF>:TrySetResult (TResult_REF) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/UniTaskCompletionSource.cs:139)
+0x00000180372ef6fb (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__3`1<System.Collections.Generic.Dictionary`2<string, Unity.Services.CloudSave.Models.Item>>, System.Collections.Generic.Dictionary`2<string, Unity.Services.CloudSave.Models.Item>>:SetResult (System.Collections.Generic.Dictionary`2<string, Unity.Services.CloudSave.Models.Item>) (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:329)
+0x000001803722d5bd (Mono JIT Code) CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__3`1<T_REF>:MoveNext () (at C:/Users/Shombith/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/ClassExtensions/UniTaskExtensions.cs:68)
+0x00000180372ef613 (Mono JIT Code) Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2<CosmicShore.Utility.UniTaskExtensions/<AsMainThread>d__3`1<System.Collections.Generic.Dictionary`2<string, Unity.Services.CloudSave.Models.Item>>, System.Collections.Generic.Dictionary`2<string, Unity.Services.CloudSave.Models.Item>>:Run () (at ./Library/PackageCache/com.cysharp.unitask@86b6e6a2e286/Runtime/CompilerServices/StateMachineRunner.cs:314)
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724b34b (Mono JIT Code) Unity.Services.CloudSave.Internal.PlayerDataService/<LoadAsync>d__14:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/PlayerDataService.deprecated.cs:127)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724ba3b (Mono JIT Code) Unity.Services.CloudSave.Internal.PlayerDataService/<LoadAsync>d__4:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/PlayerDataService.cs:175)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724c16b (Mono JIT Code) Unity.Services.CloudSave.Internal.PlayerDataService/<LoadWithErrorHandlingAsync>d__6:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/PlayerDataService.cs:207)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724c96b (Mono JIT Code) Unity.Services.CloudSave.Internal.ApiErrorHandler/<RunWithErrorHandling>d__4`1<T_REF>:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Exceptions/ApiErrorHandler.cs:61)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724d43b (Mono JIT Code) Unity.Services.CloudSave.Internal.PlayerDataService/<>c__DisplayClass6_0/<<LoadWithErrorHandlingAsync>b__0>d:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/PlayerDataService.cs:206)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724e38b (Mono JIT Code) Unity.Services.CloudSave.Internal.PlayerDataApiClient/<LoadAsync>d__9:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/PlayerDataApiClient.cs:161)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803724fdcb (Mono JIT Code) Unity.Services.CloudSave.Internal.Apis.Data.DataApiClient/<GetItemsAsync>d__19:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Apis/DataApi.cs:767)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180372512c3 (Mono JIT Code) Unity.Services.CloudSave.Internal.Http.HttpClient/<MakeRequestAsync>d__1:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Http/HttpClient.cs:41)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x000001803725195b (Mono JIT Code) Unity.Services.CloudSave.Internal.Http.HttpClient/<CreateWebRequestAsync>d__3:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Http/HttpClient.cs:56)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180372522b3 (Mono JIT Code) Unity.Services.CloudSave.Internal.Http.HttpClient/<CreateHttpClientResponse>d__4:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Http/HttpClient.cs:84)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549591c3 (Mono JIT Code) System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180372763c3 (Mono JIT Code) Unity.Services.CloudSave.Internal.Http.HttpClient/<>c__DisplayClass4_0/<<CreateHttpClientResponse>b__0>d:MoveNext () (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Http/HttpClient.cs:81)
+0x0000017f546e7a02 (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+0x0000017bb4d0abee (Mono JIT Code) System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017bb4d096fb (Mono JIT Code) System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+0x0000017f546e78bb (Mono JIT Code) System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+0x0000017f5492761a (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+0x0000017ed16ec3f5 (Mono JIT Code) System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+0x0000017ed16ec253 (Mono JIT Code) System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+0x0000017da1356f33 (Mono JIT Code) System.Threading.Tasks.Task:FinishContinuations ()
+0x0000017da13566f3 (Mono JIT Code) System.Threading.Tasks.Task:FinishStageThree ()
+0x0000017eb5fbdea3 (Mono JIT Code) System.Threading.Tasks.Task`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017f549a9c13 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:TrySetResult (TResult_REF)
+0x0000017fe94ccd13 (Mono JIT Code) System.Threading.Tasks.TaskCompletionSource`1<TResult_REF>:SetResult (TResult_REF)
+0x00000180372ecde3 (Mono JIT Code) Unity.Services.CloudSave.Internal.Http.UnityWebRequestHelpers/<>c__DisplayClass0_0:<GetAwaiter>b__0 (UnityEngine.AsyncOperation) (at ./Library/PackageCache/com.unity.services.cloudsave@271cfa0557ba/Runtime/com.unity.services.cloudsave.internal/Runtime/Http/UnityWebRequestHelpers.cs:35)
+0x0000017f549a9a6b (Mono JIT Code) UnityEngine.AsyncOperation:InvokeCompletionEvent ()
+0x0000017e724453e8 (Mono JIT Code) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007ffdfab26c0e (mono-2.0-bdwgc) mono_jit_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/mini/mini-runtime.c:3445)
+0x00007ffdfaa68984 (mono-2.0-bdwgc) do_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3068)
+0x00007ffdfaa68a70 (mono-2.0-bdwgc) mono_runtime_invoke (at C:/build/output/Unity-Technologies/mono/mono/metadata/object.c:3115)
+0x00007ffdcd4cfdd4 (Unity) scripting_method_invoke
+0x00007ffdcd4d6c93 (Unity) ScriptingInvocation::Invoke
+0x00007ffdcd4d2235 (Unity) ScriptingInvocation::Invoke<void>
+0x00007ffdcc9ab129 (Unity) Scripting::UnityEngine::AsyncOperationProxy::InvokeCompletionEvent
+0x00007ffdcd392657 (Unity) AsyncOperation::InvokeCoroutine
+0x00007ffdcee00bce (Unity) UnityWebRequestAsyncOperation::InvokeCoroutine
+0x00007ffdcee00dc6 (Unity) UnityWebRequestProto<UnityWebRequestTransport,AtomicRefCounter,RedirectHelper,ResponseHelper,DownloadHandler,UploadHandler,CertificateHandler,HeaderHelper,AsyncOperation>::Job_InvokeCoroutine
+0x00007ffdcd3128ca (Unity) BackgroundJobQueue::ExecuteMainThreadJobs
+0x00007ffdcd39b65e (Unity) `InitPlayerLoopCallbacks'::`2'::EarlyUpdateExecuteMainThreadJobsRegistrator::Forward
+0x00007ffdcdd0833d (Unity) Application::TickTimer
+0x00007ffdcdae9f7c (Unity) MainMessageLoop
+0x00007ffdcdaf1a12 (Unity) UnityMain
+0x00007ff7de512f2a (Unity) __scrt_common_main_seh
+0x00007ffeab5fdda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffeac559c6c (ntdll) RtlUserThreadStart
+
+ExitCode: 0 Duration: 1s441ms
+[2361/3175  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (1.37 seconds), 1 items updated, 3175 evaluated
+[BugLedger] Sent to Claude automatically: 4 performance capture(s); 1 AI training record(s): Squirrel in SkimRace; 2 load timing report(s). Nothing in your project or branch changed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+CosmicShore.Utility.BenignLobbyLogFilter/FilteringLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at Assets/_Scripts/Utility/BenignLobbyLogFilter.cs:155)
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CosmicShore.Editor.BugHuntAutoSend:AskAfterPlay () (at Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs:146)
+CosmicShore.Editor.BugHuntAutoSend:AskWhenPeersLanded () (at Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs:57)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+(Filename: Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs Line: 146)
+
+Reloading assemblies after finishing script compilation.
+Reloading assemblies after forced synchronous recompile.
+Attempted to call .Dispose on an already disposed CancellationTokenSource
+Duplicate assembly 'System.Runtime.CompilerServices.Unsafe.dll' with different versions detected, using 'Packages/com.unity.collections/Unity.Collections.Tests/System.Runtime.CompilerServices.Unsafe/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' and ignoring 'Packages/com.unity.pipeline/Runtime/Plugins/CodeAnalysis/System.Runtime.CompilerServices.Unsafe.dll, AssemblyName=System.Runtime.CompilerServices.Unsafe, Version=4.0.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Begin MonoManager ReloadAssembly
+[INFO ] [relay] log Domain reload signal received from client editor-25176-5hzcu1
+[Logcat] [WorkThread] 22:27:39.6342 Worker thread exited
+[Logcat] [MainThread]22:27:39.6357 Dispatcher shutting down
+[INFO ] [relay] log Client disconnected - blocking and caching for recovery
+[WARN ] [relay] connection.lost clientId=null
+[WARN ] [relay] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[INFO ] [relay] log Auto-shutdown timer started due to client disconnection
+[INFO ] [relay] log Auto-shutdown timer fired after 180s inactivity, shutting down: Dedicated client disconnected
+[INFO ] [relay] log Shutdown: Initiating graceful shutdown: Dedicated client disconnected
+IPCStream (Upm-25176): IPC stream failed to read (Not connected)
+Unexpected transport error from import worker 1 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker1.log
+0x00007ffdccc94e2e (Unity) StackWalker::ShowCallstack
+0x00007ffdce4cf369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffdce4cfbee (Unity) Stacktrace::GetStacktrace
+0x00007ffdccc4587f (Unity) DebugStringToFile
+0x00007ffdcf4e0ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffdcf4eda2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffdcf4b0207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffdcf4b2aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffdcf4a90c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffdcf4b3f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffdcf4c0867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffdcf4aca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffdcf4adcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffdcf4bd809 (Unity) IOService::Run
+0x00007ffdcf4be46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffdce4c2b80 (Unity) Thread::RunThreadWrapper
+0x00007ffeab5fdda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffeac559c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 1: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker1.log
+Unexpected transport error from import worker 0 (possible crash). code=10054 error=An existing connection was forcibly closed by the remote host. -- for more information, check Logs/AssetImportWorker0.log
+0x00007ffdccc94e2e (Unity) StackWalker::ShowCallstack
+0x00007ffdce4cf369 (Unity) PlatformStacktrace::GetStacktrace
+0x00007ffdce4cfbee (Unity) Stacktrace::GetStacktrace
+0x00007ffdccc4587f (Unity) DebugStringToFile
+0x00007ffdcf4e0ffe (Unity) WorkerManagerASIO::OnTransportError
+0x00007ffdcf4eda2a (Unity) TcpMessagingSession::OnReceiveCompleted
+0x00007ffdcf4b0207 (Unity) asio::asio_handler_invoke<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64> >
+0x00007ffdcf4b2aea (Unity) asio::detail::executor_function::complete<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,std::allocator<void> >
+0x00007ffdcf4a90c9 (Unity) asio::io_context::basic_executor_type<std::allocator<void>,4>::execute<asio::detail::executor_function>
+0x00007ffdcf4b3f5e (Unity) asio::detail::handler_work_base<asio::any_io_executor,void,asio::io_context,asio::executor,void>::dispatch<asio::detail::binder2<<lambda_e236e2fc9e7ee82e7162d86d6937b199>,std::error_code,unsigned __int64>,<lambda_e236e2fc9e7ee82e7162d86d6937b199> >
+0x00007ffdcf4c0867 (Unity) asio::detail::win_iocp_socket_recv_op<asio::mutable_buffers_1,<lambda_e236e2fc9e7ee82e7162d86d6937b199>,asio::any_io_executor>::do_complete
+0x00007ffdcf4aca91 (Unity) asio::detail::win_iocp_io_context::do_one
+0x00007ffdcf4adcb4 (Unity) asio::detail::win_iocp_io_context::run
+0x00007ffdcf4bd809 (Unity) IOService::Run
+0x00007ffdcf4be46b (Unity) IOService::Impl::ThreadFunction
+0x00007ffdce4c2b80 (Unity) Thread::RunThreadWrapper
+0x00007ffeab5fdda7 (KERNEL32) BaseThreadInitThunk
+0x00007ffeac559c6c (ntdll) RtlUserThreadStart
+
+[OnDemand] Worker 0: WorkerState(Connected), ImporterState(Idle) session transport - while handling artifactKey Guid(00000000000000000000000000000000) Importer(-2,00000000000000000000000000000000) - path  - see Logs/AssetImportWorker0.log
+
