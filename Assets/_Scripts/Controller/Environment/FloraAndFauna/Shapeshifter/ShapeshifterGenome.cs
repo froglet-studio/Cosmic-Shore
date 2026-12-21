@@ -87,10 +87,12 @@ namespace CosmicShore.Gameplay
         /// centre + scale * (unit vertex). Writes <see cref="VertexCount"/> x 3 positions, and the same of normals when
         /// <paramref name="normals"/> is given (a ribbon's face normal, a tube's outward one). <paramref name="strandWidth"/>
         /// narrows every strand (a ribbon's width, a tube's girth) about its own line: 1 is the genome's own body, and a
-        /// Space body is thinned below it (Garrett, 2026-12-13, decision 4B).
+        /// Space body is thinned below it (Garrett, 2026-12-13, decision 4B). <paramref name="centres"/>, when given,
+        /// takes every strand's centre line in the same space (strands x rings x 3): the ragdoll chain's nodes
+        /// (<see cref="ShapeshifterRagdoll"/>).
         /// </summary>
         public void Decode(float[] genome, int offset, float cx, float cy, float cz, float scale, float[] positions, float[] normals = null,
-                           float strandWidth = 1f)
+                           float strandWidth = 1f, float[] centres = null)
         {
             BuildControl(genome, offset);
             var lib = _lib;
@@ -115,6 +117,11 @@ namespace CosmicShore.Gameplay
                     }
                     _p[r * 3] = px; _p[r * 3 + 1] = py; _p[r * 3 + 2] = pz;
                     _w[r] = w * strandWidth; _a[r] = a;
+                    if (centres != null)
+                    {
+                        int ci = (s * _rings + r) * 3;
+                        centres[ci] = cx + scale * px; centres[ci + 1] = cy + scale * py; centres[ci + 2] = cz + scale * pz;
+                    }
                 }
                 for (int r = 0; r < _rings; r++)
                 {

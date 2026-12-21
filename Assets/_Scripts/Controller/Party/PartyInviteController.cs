@@ -718,6 +718,9 @@ namespace CosmicShore.Gameplay
             _cts = new CancellationTokenSource();
             var ct = _cts.Token;
 
+            // B58, the leaver's half: our row stops advertising the party we are leaving now, not when the re-host is up.
+            AdvertiseSoloNow(dropped: false);
+
             // Cover the screen immediately - NM shutdown + solo Relay creation
             // takes 1-3s and the user should not see the frozen lava-lamp state.
             _sceneTransitionManager?.SetFadeImmediate(1f);
@@ -784,6 +787,7 @@ namespace CosmicShore.Gameplay
             }
             finally
             {
+                DroppedPartySession.RecoveryEnded();
                 EndTransition();
             }
         }
@@ -901,7 +905,7 @@ namespace CosmicShore.Gameplay
                 // (section 103). A no-op when no match was remembered.
                 MatchRejoin.MarkDropped();
 
-                AdvertiseSoloNow();
+                AdvertiseSoloNow(dropped: true);
                 try { await BounceToSoloMenuAsync(reason); }
                 finally { DroppedPartySession.RecoveryEnded(); }
             }
@@ -935,7 +939,7 @@ namespace CosmicShore.Gameplay
                 NetSessionRecorder.Mark("bounce", "party session gone server-side");
                 // A recovery lands on HOME, never on the launch panel of a lobby that no longer exists (MenuReturnCard).
                 CosmicShore.UI.MenuReturnCard.Clear();
-                AdvertiseSoloNow();
+                AdvertiseSoloNow(dropped: true);
                 try { await RecoverFromFailedTransitionAsync(); }
                 finally { DroppedPartySession.RecoveryEnded(); }
                 return true;
@@ -953,12 +957,19 @@ namespace CosmicShore.Gameplay
         /// was refused "party is full" (Docs/PartySystem/BUGS.md B58). One change-gated presence write through the
         /// usual publish (the lobby mutex, <c>LobbyPropertyWriter</c>, <c>UgsRequestPolicy</c>); fire-and-forget, as
         /// the presence lobby outlives the party teardown and the recovery must not wait on it.
+        /// <para><paramref name="dropped"/>: true for a bounce (the party ended under us; the Join pre-flight remembers
+        /// it), false for a leave on purpose (the party usually goes on, so only our own row changes).</para>
         /// </summary>
-        private static void AdvertiseSoloNow()
+        private static void AdvertiseSoloNow(bool dropped)
         {
             var hcs = HostConnectionService.Instance;
             if (!hcs) return;
-            DroppedPartySession.Mark(hcs.PartySession?.Id);
+            string sessionId = hcs.PartySession?.Id;
+            // Both ignore an empty id; the publish still goes out (the refresh tick that would send it is paused for
+            // the whole transition).
+            if (dropped) DroppedPartySession.Mark(sessionId);
+            else DroppedPartySession.MarkVacated(sessionId);
+            NetSessionRecorder.Mark("advertiseSolo", dropped ? "bounce" : "leave");
             hcs.PublishPresenceImmediateAsync().Forget();
         }
 

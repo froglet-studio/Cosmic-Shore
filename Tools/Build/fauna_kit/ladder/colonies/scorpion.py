@@ -16,12 +16,15 @@ legs of 6 reaches, each arching up to its knee and down to its foot. At 4.97 tim
 colony's Kaiju scale) and the body's own multipliers it is more than three cells long.
 
 EXAGGERATED (Garrett, 2026-12-13: "make the awesome parts that distinguish a silhouette more awesome"): the pincers
-(a hand of three beads swelling to 3.6 times a member, twice a tail bead, and a pincer 4.6 times a member whose gape
-is as wide as its fingers are long, rolled 37 degrees so it reads from the side too, on arms as long as the body);
-the tail (taller than the body is long, arching through 178 degrees so the bulb and needle hang over the carapace);
-the legs bowing fore and aft reach by reach. Everything else is plain.
+(a hand of three full-bellied manus beads nested into ONE swollen palm, 3.6 times a member, and a pincer 5.0 times a
+member whose fingers splay outward to a gape wider than they are long, rolled 37 degrees so it reads from the side too,
+on arms as long as the body);
+the tail (taller than the body is long, arching through 178 degrees so ONE teardrop bulb and its needle hang over the
+carapace: the last bead before the telson is a plain segment, so the telson never reads as two bulbs);
+the legs arching up to a knee above the back and bowing fore and aft reach by reach; the body plates deep enough to
+read from the side. The chelicerae grow out of the carapace's front, never ahead of it. Everything else is plain.
 
-THREE SHAPES A CHILD DRAWS, AND WHO CARRIES THEM: the pincers (scorpion_limb arms, scorpion_knob hands,
+THREE SHAPES A CHILD DRAWS, AND WHO CARRIES THEM: the pincers (scorpion_limb arms, scorpion_manus hands,
 scorpion_chela); the tail curling over with its stinger (scorpion_knob beads, their ways set by their place along the
 arch, scorpion_sting); the flat body with eight legs (scorpion_plate, scorpion_limb legs).
 
@@ -46,19 +49,19 @@ PLATES = ["p0", "p1"] + [f"m{j}" for j in range(1, 8)]
 TAIL = 1.75                                    # a tail bead's scale (chosen): the tail is thick and tall
 SEG_GROW = [0.86, 0.92, 0.98, 1.05, 1.14]      # segment I to V: segment V is the longest (science), so the tail swells to the bulb
 BEAD = [0.80, 1.0, 1.0, 0.86]                  # a bead's scale by its place in its segment: waisted at each joint
-BULB, NEEDLE = 2.7, 2.6                         # the telson: a fat bulb and its needle (EXAGGERATED)
+BULB, NEEDLE = 2.3, 2.9                         # the last plain bead (the "bulb" member, segment-sized) and the telson: one fat teardrop bulb and its long needle
 ARC0, ARC1 = 38.0, 216.0                       # degrees the tail turns, from up-and-back at its root to forward-and-down at the needle
 LIMB, LEG_TAPER = 1.85, 0.94                   # a leg reach's scale at its root, and each next reach's share
 ARM = [2.1, 2.1, 2.1, 2.1, 2.1]              # an arm's reaches, root to wrist (EXAGGERATED: the arms are longer than the body)
 HAND = [3.2, 3.6, 3.5]                       # the hand's three beads, swelling (EXAGGERATED)
-CHELA, CHELICERA, COMB = 4.6, 1.0, 1.5
+CHELA, CHELICERA, COMB = 5.0, 1.0, 1.5
 
 LEGS_AT = ["p0", "p1", "m1", "m2"]             # the plates the four leg pairs grow from (in the animal, all from the prosoma)
 RAKE = [0.65, 0.25, -0.2, -0.6]                # how far each pair reaches fore (+) or aft (-)
 LEG_SWEEP = [0.2, 0.45, 0.8, 1.0, 1.2, 1.5]   # the rake grows reach by reach, so from above each leg bows fore or aft like a real scorpion's (chosen)
-LEG_WAY = [(0.9, 0.4), (0.85, -0.05), (0.55, -0.6), (0.4, -0.85), (0.35, -0.9), (0.55, -0.7)]   # out, up per reach: up to the knee, then down to the foot
+LEG_WAY = [(0.8, 0.55), (0.85, 0.1), (0.55, -0.6), (0.4, -0.85), (0.35, -0.9), (0.55, -0.7)]   # out, up per reach: up to the knee, then down to the foot
 ARM_WAY = [(0.75, 0.12, 0.55), (0.55, 0.12, 0.85), (0.2, 0.08, 1.0), (-0.12, 0.04, 1.0), (-0.22, 0.0, 1.0)]   # out, up, fore per reach: an elbow out, then in
-HAND_WAY = (-0.12, 0.0, 1.0)
+HAND_WAY = (0.0, 0.0, 1.0)
 
 LEGS = range(8)
 CHELA_ROLL = 0.75                              # the pincer's gape rolled 37 degrees out of level, so it reads from the side as well as from above (chosen)
@@ -158,19 +161,19 @@ def layout(c):
         its = [(f"a{k}_{i}", "scorpion_limb", "limb", round(K * ARM[i - 1], 4)) for i in range(1, 6) if f"a{k}_{i}" in have]
         ways = [_norm((ARM_WAY[i][0] * sx, ARM_WAY[i][1], ARM_WAY[i][2])) for i in range(len(its))]
         bare = len(its) <= 1                                          # no arm left: the hand and pincer splay out from the carapace
-        hand = [(f"h{k}_{i}", "scorpion_knob", "limb", round(K * HAND[i - 1], 4)) for i in range(1, 4) if f"h{k}_{i}" in have]
+        hand = [(f"h{k}_{i}", "scorpion_manus", "limb", round(K * HAND[i - 1], 4)) for i in range(1, 4) if f"h{k}_{i}" in have]
         its += hand
         hw = _norm((0.6 * sx, 0.0, 0.8)) if bare else _norm((HAND_WAY[0] * sx, HAND_WAY[1], HAND_WAY[2]))
         ways += [hw] * len(hand)
         if f"c{k}" in have:
             its.append((f"c{k}", "scorpion_chela", "claw", round(K * CHELA, 4)))
-            ways.append(hw if bare else _norm((HAND_WAY[0] * sx * 0.5, 0.0, 1.0)))
+            ways.append(hw if bare else _norm((0.12 * sx, 0.0, 1.0)))
         if its:
             start = (sx * 26.0 * hs, 0.0, front_z - 6.0 * hs)
             out += CO.chain(its, start=start, back=lambda i, w=ways: w[i], side=_norm((1.0, CHELA_ROLL * sx, 0.0)),
                             name=f"arm{k}", first_at_start=False)
     if "chel" in have:                                         # the chelicerae: a small pincer at the carapace's front
-        out += CO.chain([("chel", "scorpion_chela", "claw", round(K * CHELICERA, 4))], start=(0.0, 0.0, front_z), back=(0.0, 0.0, 1.0),
+        out += CO.chain([("chel", "scorpion_chela", "claw", round(K * CHELICERA, 4))], start=(0.0, 0.0, front_z - 14.0 * hs), back=(0.0, 0.0, 1.0),
                         side=(1.0, 0.0, 0.0), name="chel", first_at_start=False)
     # the legs: a pair off each of four plates, out to the knee above the back, down to the foot
     for k in LEGS:

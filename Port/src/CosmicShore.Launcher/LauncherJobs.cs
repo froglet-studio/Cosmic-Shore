@@ -148,6 +148,31 @@ namespace CosmicShore.Launcher
         /// <summary>PLAY, with <paramref name="extraArgs"/> added to this one launch.</summary>
         public void Play(IReadOnlyList<string> extraArgs) { _oneShotArgs = extraArgs; Play(); }
 
+        bool _oneShotSilent;
+
+        /// <summary>
+        /// PLAY with extra arguments and, when <paramref name="silent"/>, no audio at all: the new Amoebius window's engine is
+        /// an input-output engine (words and input in, frames out) and carries no sound (Shombith, 2026-12-20).
+        /// </summary>
+        public void Play(IReadOnlyList<string> extraArgs, bool silent) { _oneShotArgs = extraArgs; _oneShotSilent = silent; Play(); }
+
+        /// <summary>
+        /// A second engine from the build PLAY made (Reel's take B): silent, offline, its own profile so the two never
+        /// share a save. Null when there is no build yet.
+        /// </summary>
+        public Process? StartEngine(IReadOnlyList<string> args, string profile)
+        {
+            if (!File.Exists(PlayerExe)) return null;
+            var psi = PlayerStart(PlayerExe, args, audio: false, network: false, profile: profile);
+            var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
+            p.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
+            p.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
+            p.Start();
+            p.BeginOutputReadLine();
+            p.BeginErrorReadLine();
+            return p;
+        }
+
         /// <summary>
         /// START (offline, the default) or START ONLINE (<paramref name="online"/>: signed in to UGS, parties and
         /// matches through UGS Lobby and Relay).
@@ -164,7 +189,9 @@ namespace CosmicShore.Launcher
             else if (_s.PullBeforePlay || !_ws.HasEngine)
                 if (!await SyncStep(ct)) return false;
             Step("Audio library");
-            bool audio = _s.Audio && await _ws.FetchNatives(Log, ct);
+            bool silent = _oneShotSilent;
+            _oneShotSilent = false;
+            bool audio = !silent && _s.Audio && await _ws.FetchNatives(Log, ct);
             if (!await BuildPlayer(ct)) return false;
             return LaunchGame(audio);
         });
@@ -383,6 +410,111 @@ namespace CosmicShore.Launcher
             return true;
         }
 
+        /// <summary>How long a build stays good enough to start with no launcher window: after this the launcher
+        /// opens as before, pulls the branch and builds, so a PC that only ever plays from links still gets updates.</summary>
+        static readonly TimeSpan DirectFresh = TimeSpan.FromHours(24);
+
+        /// <summary>
+        /// Start the game at once, with no launcher window (an amoebius:// link from the Froglet Hub or Atlas: one
+        /// circle's part of the game, opened as its own light instance). Only when nothing has to be done first:
+        /// the workspace has no unsaved changes, the player was built from the commit it holds, and that build is
+        /// under a day old. Returns false otherwise, and the caller opens the launcher, which pulls and builds as
+        /// PLAY always has. Offline, like START. The session still leaves its report for the CLAUDE page.
+        /// </summary>
+        public bool TryPlayDirect(IReadOnlyList<string> extraArgs)
+        {
+            try { return DirectReady() && LaunchDirect(extraArgs); }
+            catch (Exception) { return false; } // anything unexpected: the launcher opens and says what is wrong
+        }
+
+        /// <summary>
+        /// The warm engine a host app keeps (amoebius://warm, the Froglet Hub): starts it at once when the build is
+        /// fresh, as <see cref="TryPlayDirect"/>; otherwise first pulls the branch and builds the player, with no
+        /// window (Shombith, 2026-12-19: "amoebius instance should already be running in the background in bleeding
+        /// edge branch"). A workspace with unsaved changes is built as it is, as PLAY does. Blocks until the player
+        /// started or it could not; what happened is written to warm.log in the launcher's data folder.
+        /// <paramref name="latest"/> (the warm link's <c>update=1</c>, the Froglet Atlas's "Update to latest"; Shombith,
+        /// 2026-12-20: test Cosmic Shore at the bleeding edge with the Atlas doing the work) pulls and builds even when
+        /// the build is fresh, so the engine runs the branch's newest commit.
+        /// </summary>
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null)
+        {
+            bool ok = false;
+            try
+            {
+                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online, profile);
+                Log.Add(LogKind.Info, latest
+                    ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
+                    : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
+                using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online, profile);
+                return ok;
+            }
+            catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
+            finally
+            {
+                Log.Add(ok ? LogKind.Success : LogKind.Error, ok ? "Warm engine started." : "The warm engine could not start.");
+                try { Directory.CreateDirectory(LauncherSettings.DataDir); File.WriteAllText(Path.Combine(LauncherSettings.DataDir, "warm.log"), Log.AllText()); }
+                catch (Exception) { } // the log is a help, never a reason to fail
+            }
+        }
+
+        async Task<bool> FreshBuild(CancellationToken ct)
+        {
+            if (!await EnsureTools(ct)) return false;
+            int pending = _ws.HasEngine ? _ws.PendingChanges() : 0;
+            if (pending > 0) Log.Add(LogKind.Warn, $"The workspace has {pending} unsaved change{(pending == 1 ? "" : "s")}, so {_s.Branch} was not pulled: building it as it is.");
+            else if (!await SyncStep(ct)) return false;
+            if (_s.Audio) await _ws.FetchNatives(Log, ct);
+            return await BuildPlayer(ct);
+        }
+
+        /// <summary>Nothing has to be done before the player can start: no unsaved changes, built from the commit the
+        /// workspace holds, and that build is under a day old.</summary>
+        bool DirectReady()
+        {
+            if (!_ws.HasEngine) return false;
+            string cfg = _s.ReleaseBuild ? "Release" : "Debug", stampFile = BuildStamp(cfg);
+            if (!File.Exists(PlayerExeFor(cfg)) || !File.Exists(stampFile)) return false;
+            if (DateTime.UtcNow - File.GetLastWriteTimeUtc(stampFile) > DirectFresh) return false;
+            var from = BuiltFrom();
+            return from != null && File.ReadAllText(stampFile).Trim() == from;
+        }
+
+        /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
+        /// does (a host app's warm engine that asked for it: the Froglet Hub's Play together). <paramref name="profile"/>
+        /// replaces SETTINGS' profile (an AI seat's own, TestSceneLink.AiProfile).</summary>
+        bool LaunchDirect(IReadOnlyList<string> extraArgs, bool online = false, string? profile = null)
+        {
+            string exe = PlayerExe;
+            if (!File.Exists(exe)) return false;
+            var psi = new ProcessStartInfo(exe)
+            {
+                WorkingDirectory = Path.Combine(_ws.Dir, "Port"),
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            _oneShotArgs = extraArgs;
+            foreach (var a in PlayerArgs()) psi.ArgumentList.Add(a);
+            _oneShotArgs = null;
+            foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
+            psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
+            if (!(_s.Audio && _ws.NativesReady())) psi.Environment["COSMIC_SHORE_AUDIO"] = "off";
+            if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, profile == null ? "hub" : "hub-ai"); }
+            else psi.Environment["COSMIC_SHORE_NET"] = "off";
+            if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
+            if (profile != null) psi.Environment["COSMIC_SHORE_PROFILE"] = profile;
+            else if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
+            Directory.CreateDirectory(SessionsDir);
+            psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}{(profile != null ? "-" + profile : "")}.json");
+            psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
+            var head = _ws.HeadSha();
+            if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;
+            PruneSessions();
+            using var game = Process.Start(psi);
+            return game != null;
+        }
+
         /// <summary>Raised when a game started from PLAY closes (its session report is written by then, or a moment later).</summary>
         public event Action? GameExited;
 
@@ -404,7 +536,7 @@ namespace CosmicShore.Launcher
         {
             var a = new List<string>();
             if (!string.IsNullOrWhiteSpace(_s.Resolution)) { a.Add("--size"); a.Add(_s.Resolution.Trim()); }
-            if (_s.Fullscreen) a.Add("--fullscreen");
+            if (_s.Fullscreen && !(_oneShotArgs?.Contains("--hidden") ?? false)) a.Add("--fullscreen");
             if (!string.IsNullOrWhiteSpace(_s.StartScene)) { a.Add("--scene"); a.Add(_s.StartScene); }
 
             if (_s.VerboseLogs) a.Add("--verbose");

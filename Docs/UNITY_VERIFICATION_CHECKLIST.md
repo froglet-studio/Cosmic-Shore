@@ -65,6 +65,315 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.
+- [ ] Bite a hole in the Ark (several plates in one area), then hold a taken world's nucleus on an escort: plates grow back into that hole, rim first, one beat at a time, not one by one beside the reactor.
+- [ ] ArkReactorSO.woundRadius 0 restores the old order (nearest the reactor).
+
+### 🔴 B59, second half: no RPC permission error from any vessel component at a scene exit (protocol 57) (`claude/awesome-edison-92t0hw`, 2026-12-20, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** Seven owner-only ServerRpcs on vessel components (`NetworkVesselImpactor` x5,
+`VesselRearmOnPrismDestruction`, `StoatLatchNetworkRelay` x2, `MantaBombNetworkRelay`, `ScarabJukeController`) check
+their sender with `OwnerOnlyRpc` instead of Netcode's check, so a call in flight when the host takes a guest's ship
+back is dropped without `Rpc message received from a client without permission`. `ProtocolVersion` 56 -> 57: every
+tester needs the new build. Full entry: `Docs/PartySystem/BUGS.md` B59.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `OwnerOnlyRpcTests` pass (21 cases).
+2. Two players, a Serpent and a Sparrow among them, three matches in a row: crystals, a joust, petal steals, the
+   Sparrow's rearm. Neither console shows the permission error at any launch or return to the menu.
+3. The Stoat (a neck bite), the Manta (a bomb) and the Scarab (a juke) still act on the other player's screen.
+
+---
+
+### 🔴 B52: an editor host and a built guest agree on every match scene's network objects (`claude/awesome-edison-92t0hw`, 2026-12-20, Yash) — SHIP GATES ALL OK, NOT RETESTED WITH AN EDITOR HOST AND A BUILT GUEST
+
+**What landed.** Root cause of B52 found: the cloned match scenes carried their donor scene's `GlobalObjectIdHash` for
+`Game` and `Cell` (154 of 183 stale on 27 Nov), so an editor and a build disagreed on those two objects. The scenes
+were already corrected on 1 Dec (`ff3062afe2`); `check_network_prefab_hashes.py` is now a ship gate so a copied scene
+cannot bring it back. No scene, asset or C# changed. Full entry: `Docs/PartySystem/BUGS.md` B52.
+
+**Verify in editor.**
+1. Build a player from the editor's commit. The editor hosts, the built player joins the party, a match launches.
+2. The guest's console has no `NetworkPrefab hash was not found` and no `[Deferred OnSpawn]` timeout; its HUD and the
+   cell's world appear, and the match plays to its end screen on both.
+3. Return to the menu and launch a second match: the same.
+
+---
+
+### 🔴 B58, the leaver's half: a pilot who presses Leave stops advertising the party at once (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `PartyInviteController.LeavePartyAndReturnToMenuAsync` calls `AdvertiseSoloNow(dropped: false)` as it
+starts: the leaver's presence row goes to a party of one with no session right away instead of keeping the party it
+left until the re-host (17.5 s for Dragun, the host, on 8 Dec). `DroppedPartySession.MarkVacated` (new) changes only
+the leaver's own row, not the Join pre-flight. Every vacate marks the test log (`advertiseSolo bounce` / `leave`).
+Three new `B58_` tests in `JoinTargetValidatorTests`. Full entry: `Docs/PartySystem/BUGS.md` B58.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `JoinTargetValidatorTests` pass (twelve `B58_` tests).
+2. Five pilots, four in A's party, E outside it. A presses Leave. On E, A's row reads 1/4 within about 3 s; E's Join on
+   A in the next 15 s seats in A's new solo party or says "no longer available", never "full". A's log has
+   `advertiseSolo leave`.
+3. A guest of the party presses Leave: the party's own rows show 3/4; the guest's row shows 1/4 within about 3 s; a
+   Join on the party's host still seats.
+4. The host stops Play (no Leave): the others bounce and their rows read 1/4 within about 3 s on E (`advertiseSolo
+   bounce` in each bounced member's log).
+
+---
+
+### 🔴 A round whose shooter is gone leaves without a warning (`claude/awesome-edison-92t0hw`, 2026-12-19, Yash) — REF-COMPILED (player and editor, 0 errors in project code), SHIP GATES ALL OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `Projectile.ReturnToFactory` reads its factory through `ProjectileHome.Read` (new,
+`Controller/Projectiles/ProjectileHome.cs`): a live factory takes the round back as before; a factory that was
+destroyed while the round flew (its vessel went at a scene change, a leave or a host drop) retires the round with no
+log; a round never given a factory still logs `No projectile factory found to release projectile!`. Why: 394 of those
+warnings in the 11 Dec Maelstrom test (`gradi+belac+will-20261211_231425`), in bursts of 32-74.
+`ProjectileShooterGoneTests` (3, edit mode).
+
+**Verify in editor.**
+1. Test Runner, EditMode: `ProjectileShooterGoneTests` and `ProjectileDetonatorReturnTests` pass.
+2. Two players, a Maelstrom with a Sparrow (or any full-auto vessel) in it, three rounds: no `No projectile factory`
+   warning at any scene change in either console.
+3. The guest leaves mid-match, then the host stops Play in a later match: no such warning on the machine that stays.
+4. A normal match: rounds still return to their pool (fire for a minute; the pool's instance count stops growing).
+
+---
+
+### 🔴 Every capture records what the editor's memory is made of (`claude/elegant-ride-cv8c8l`, 2026-12-19, Yash) — REF-COMPILED (player, player-dev, editor: 0 errors in changed files), NOT COMPILED IN UNITY, NOT RUN
+
+**What landed.** `MemoryCensus` (new, editor and development builds only), written as the capture bundle's top-level
+`memory` object after the diag and Profiler windows: managed heap, graphics driver, per-type count and MB (Mesh,
+Texture2D, RenderTexture, Texture3D, Cubemap, Material, AudioClip, AnimationClip, ScriptableObject, GameObject) split
+into loaded-from-file and runtime-made, the 10 largest runtime-made groups by name, uptime, Play sessions since
+scripts reloaded. `perf_capture_report.py` prints it as section 5 and calls `allocMB` "Unity alloc MB". Why:
+`Docs/MEMORY_AUDIT.md` §1.1.
+
+**Verify in editor.**
+1. Play the menu until the automatic capture saves: the capture JSON has a `memory` object with non-zero type rows,
+   and `python3 Tools/Build/perf_capture_report.py <capture>` prints section 5.
+2. The capture's frame numbers are unchanged against the previous capture (the census runs after both windows); note
+   how long the "renderers, cells, memory" step took on the HUD.
+3. Play two minigames and return to the menu twice: `playSessionsSinceReload` counts Play entries, and a growing
+   `topRuntime` name across the two menu captures is the leak to fix.
+
+---
+
+### 🔴 A Frenzy changes the vessels inside it: no trail, steals destroy, friendly fire on (`claude/project-thread-l245ht`, 2026-12-17, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] Push a cell into Frenzy (Freestyle or a voyage world): every vessel inside stops laying trail (the Brittle Star's pentagon too; TrailDiagnostics shows FRENZY HOLD) and starts again within a quarter second of the Frenzy lifting.
+- [ ] In the Frenzy, a Squirrel's skim steal, a Gun's steal, a Thresher crush, Starling bites and Mass-5 plasma burns DESTROY the prism instead of taking it; outside a Frenzy they steal as before.
+- [ ] In the Frenzy, Sparrow rounds, Sky Bursts (even with Charge 5), skimmer blades with "opposing domain only" (the upgraded Dolphin) and blasts destroy the pilot's OWN domain's prisms; allied hulls are still never hit by allied blasts.
+- [ ] Cell `Frenzy: what it changes for vessels` set to None brings back the old behaviour in that cell.
+- [ ] One Frenzy rule (2026-12-18): in a voyage world, the squad flies out after a Frenzy and the cell comes back down within a couple of minutes (exit at 85% of the entry volume; the count backstop now sits at twice the count the volume line implies). The Ark's own hull does not push its cell toward Frenzy: the volume HUD reads the same with the Ark parked in or out of the cell. The voyage's Frenzy reads the whole cell, not one domain.
+- [ ] Multiplayer: host and guest agree on which prisms were destroyed rather than stolen (the phase is the replicated one).
+
+### 🔴 Ark escort: a squad with no Squirrel takes worlds; the nucleus shows who holds it and flares on the turn (`claude/project-thread-l245ht`, 2026-12-15, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+- [ ] `-arkEscortSim "1:Sparrow,Rhino,Manta"` at d4: the last seat leaves for a hostile world's nucleus when fewer than 2 creatures threaten the Ark, weaves through it, comes back when they rise; the report shows `Pacified` on at least one hostile leg (none turned in the E020 shoot).
+- [ ] With a Squirrel in the squad nothing changes: the Squirrel cultivates, no other seat leaves (ClaimSeat returns -1).
+- [ ] Each escort world's nucleus wears its holder's colour from the worn colour set (a hostile world's in the enemy's), eases to the squad's as the claim grows, and flares about three times brighter for 3 s when the world turns; at the run's end the nuclei go back to their authored colours.
+- [ ] (v2, after Gbox fix01) The flare is in the SQUAD's colour from its first frame and does not flicker; a squad-held nucleus glows about 1.8x brighter than an enemy's (ArkEscortSO squadNucleusGlow) so it reads against the squad's own trails in Photic.
+- [ ] A voyage that sets its own wingmate errands (VoyageRun) still flies its own duties: OfferClaim skips a pilot whose Errand is set.
+
+
+- [ ] No exceptions (2026-12-19): every cell in every non-party mode applies all three Frenzy vessel rules (there is no per-cell switch), the voyage volume HUD shows the claim share (no per-domain Frenzy wedges), and no cell is held at a phase floor.
+- [ ] One Frenzy rule (2026-12-18): in a voyage world, the squad flies out after a Frenzy and the cell comes back down within a couple of minutes (exit at 85% of the entry volume; the count backstop now sits at twice the count the volume line implies). The Ark's own hull does not push its cell toward Frenzy: the volume HUD reads the same with the Ark parked in or out of the cell. The voyage's Frenzy reads the whole cell, not one domain.
+- [ ] Multiplayer: host and guest agree on which prisms were destroyed rather than stolen (the phase is the replicated one).
+
+
+### 🔴 Ecology sync: the first editor session, ONE ordered run for S1-S5 and the recheck's fixes (`claude/ecosync-recheck`, then `bleeding-edge` at `75937fa20f` merged into `claude/gracious-johnson-apjdmy`, 2026-12-13, Yash; protocol 55) — REF-COMPILED (player and editor), HARNESS 119 OF 119 (`Tools/Build/ecology_sync_harness`: the shipped replication code against stand-ins), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED, NO MPPM RUN
+
+**What landed.** Every flora and fauna networked, the lava lamp included (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`
+S1-S5), then a recheck that found and fixed two blockers and thirteen smaller seam bugs
+(`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md` §1). This run replaces the MPPM steps of the five entries below.
+
+**Proven without the editor.** `unity_refcompile` player and editor, 0 errors in project code. The harness: 119 cases
+ran and passed (70 from the slices' own EditMode files run unmodified, 17 wire, 8 fuzz, 24 two-peer scenarios), and its
+self-test catches 6 of 6 planted defects. Each fix was reverted alone and its case turned red. The catalog, scene,
+prefab-hash and generator checks are green.
+
+**Added by the `bleeding-edge` merge (2026-12-13).** Garrett's new shapeshifter life (merge, absorb, go free, bud, depart,
+the serpent's path) is synced by topology v2 and channel 4 (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`, "`bleeding-edge` merged
+in"); steps 12a-12c are its run. Headless, only its wire round-trip, the merged circle's lean and heading (the real `ShapeshifterOrbit`) and the heart case ran; the colony's own code never ran.
+
+**Not run.** A Unity compile. The EditMode suites in Unity (7 cases could not run headless: 4 of `FloraSlotDataTests`
+that plant real flora, 3 of `EcologySpeciesCatalogTests`, plus `ShapeshifterTests.TheShapeshiftersFlyOnTheStream`).
+Any play. Any MPPM run. The kaiju's and the worm's topology being applied on a guest (wire-tested only). The real
+`SwarmFauna` and `NcaCreatureFauna` as puppets (the harness runs models of them over the real census and scar wire).
+
+**Before you start.** MPPM with ONE virtual player, tagged P2 (its own tag, or both sign in as one account). In both
+editors: FrogletTools > Toolbox, the log channels: turn **Ecology** and **ToyBox** on (every mark below is on one of them). P1 is the main
+editor and hosts. Cheapest and most decisive first: stop at the first step that fails and send the logs (after-Play
+Send); the step number says where to look.
+
+| # | Do | Expect | The mark that proves it |
+|---|---|---|---|
+| 1 | Open the project | It compiles. No missing-script warning. Menu_Main's Cell shows NetworkObject, Cell Network Sync (Host Decides Config ticked), Flora Network Sync, Fauna Population Sync (catalog assigned) | A clean console. If this fails nothing else can run |
+| 2 | Test Runner, EditMode: `FaunaStreamWireTests`, `FaunaStreamAuthorityTests`, `EcologyNetworkAuthorityTests`, `CellConfigReplicationTests`, `FloraSlotDataTests`, `EcologySpeciesCatalogTests`, `VirtualBodyWireTests`, `ShapeshifterTests` | All green: 15, 10, 4, 17, 13, 3, 15, and ShapeshifterTests whole | The Test Runner. The 8 cases that never ran anywhere are in the last three files |
+| 3 | FrogletTools: Audit Stray Network Objects | 0 stray NetworkObjects, 0 dead opt-ins | Its console summary line |
+| 4 | **Solo.** Play from the boot scene on P1 alone. Wait in the lava lamp 60 s. Pick a world with the Cell Selector, then pick the same one again | The lava lamp is exactly as before: creatures swim, eat, breed, wither; both swaps run; no wait at boot | P1's log, once the session is up: `[FaunaPopulationSync] took N standing creature(s) onto the stream` and `[FloraNetworkSync] ... took N standing plant(s) onto the slot list`, N about what you see. No `The host's cell config did not arrive` |
+| 5 | **The headline (E1).** P1 stays in the lava lamp 2 minutes. P2 joins P1's party | P2's lava lamp is P1's: the same world, the same plants in the same places, the same creatures swimming where P1 sees them, gliding (no 4 Hz stepping). Nothing P2 shows is missing on P1 | P2: `[CellNetworkSync] guest: Pin the host's config K (epoch E).` P1, within about 5 s of the join: `[FaunaPopulationSync] client 1 subscribed: snapshot of M creature(s).` with M about P1's creature count. P2: `[FloraNetworkSync] ... replayed S slot(s); S plant(s) stand from the host's list.` |
+| 6 | Still in step 5: count one species on both screens (the sharks, or the largest plants) | The same count. A creature that stops on P1 stops in the same place on P2, without swimming past and back | By eye. This is the recheck's blocker fix: before it, P2 showed only what was born after P1's session started |
+| 7 | **P2 shoots.** P2 shoots one prism off a creature that survives, then shoots another to death | The same prism goes on both screens. The second dies on both in the same style, withers on both, and each screen drops one crystal. P2's score rises once | No error on either console. P1's score for P2's kill: +1 |
+| 8 | **P1 swaps (E2).** With P2 in, P1 picks another world, waits for it, then picks the SAME world again | Both screens suction the old world and grow the new one. P2 ends on P1's world both times, with P1's plants and creatures | Both logs: `Cell swap -> X` then `Cell swap complete -> X`, twice. P2: `guest: Swap the host's config`, twice. P1: a second `client 1 subscribed` after each swap |
+| 9 | **P2 swaps (E3).** P2 picks a world. While it is still changing, P2 picks another | The first pick changes BOTH screens together. The second is ignored on both. P2's world never changes on its own | P2: `[CellSelector] asked the host for X`. P1: `Cell swap -> X`, and for the second pick `cell swap was refused (a swap is in flight)` |
+| 10 | **Shapeshifters (E4).** P1 picks the Shapeshifters world. Watch one free shapeshifter 30 s. P2 shoots one of its prisms. Let it eat trail until it steps up | Each drift starts on both screens together and ends on the same form. The shot steps it down to the same smaller body on both. The step up grows the same prism on both | By eye. A newborn on P2 may show a random body for one frame (known) |
+| 11 | **The kaiju (E5).** Same world. Watch the kaiju circle. P2 kills one member | It is at the same place on the circle on both screens (within a body length). The member withers on both and the SAME member swims to fill the hole on both | By eye. Never ran headless: if it is wrong, it is `ShapeshifterColony.ApplyTopology` |
+| 12 | **A late joiner mid-change.** P2 leaves the party and joins again while a shapeshifter is mid-change and the kaiju is hurt | P2's shapeshifter is already partway along the same change and ends with P1's. The kaiju has P1's members. No creature on P2 that P1 does not show | P1: `client N subscribed: snapshot of M` again, M as before |
+| 12a | **A swarm becomes a colony (new with the `bleeding-edge` merge).** Shapeshifters world, both in. Watch free shapeshifters of one kind gather and merge | On both screens the same swarm gathers, a colony appears in the same place and circles through where they met, and no heart is left floating where a merged shapeshifter was | By eye. P2 must show ONE colony, never a colony plus the shapeshifters it was made of (that is `PassHeartOn` / the stream's Remove failing) |
+| 12b | **A colony grows, sheds and buds.** Keep watching a colony 2-3 minutes; shoot one of its members from P2; wait for a Volvox to ripen and break | A free shapeshifter that swims into the colony on P1 becomes a member on P2 too (it may pop in at its station, known). The shot member withers on both. A member that swims away free on P1 swims away on P2 and does NOT wither there. A Volvox's daughters appear on both | By eye. A member that withers on P2 but swims free on P1 is `KaijuTopologyState.Left` not arriving |
+| 12c | **The serpent, and a kaiju that leaves.** Watch a serpent colony swim its S path; watch a kaiju grow its circle and leave the cell | The serpent is the same shape in the same place on both (small differences while it changes length are known). The leaving kaiju widens and goes on both, and is gone on both | By eye. Never ran headless: `ShapeshifterColony.ApplyTopology` (flags, `WantRadius`, `RetargetPath`) |
+| 12d | **New since 2026-12-19 (protocol 56): a merged colony grows, and the new cells' creatures.** Pick the Shifting Sea world; wait for a crowd of shapeshifters to school in a colony's shape and merge. Then pick the Murmurations world | The new colony starts small and grows on BOTH screens, the same size at the same moment, including while a Big or Giant grazes to pay for the rest of its size. In Murmurations both screens show the same flocks in the same places (the Spindle Swifts, Kite Tail, Hourglass Swarm and Flashburst), and P2 never shows a flock or a shapeshifter P1 does not | By eye. A colony full size on P2 while P1's is small is `ShapeshifterColony.TakeGrowth`; extra creatures on P2 are a config off the stream (`python3 Tools/Build/ecology_opt_in.py`) |
+| 13 | **A minigame.** Launch Wildlife Liberation as a party. After a minute P2 kills a worm's middle segment | The same sharks, brittlestars and quadfish on both screens. The worm splits into the same two worms on both. Launching from the menu mid-spawn leaves no leak and no `[Invalid Destroy]` | P1 in the minigame: `client 1 subscribed`. No error on either console |
+| 14 | Return to the menu from the scoreboard, as a party | Both are back in P1's lava lamp, as in step 5 | The step 5 marks again |
+| 15 | **Offline.** NIC off (or Offline in the menu). Repeat step 4 | As step 4. No wait at boot | No `Config choice held for the host's config` |
+| 16 | **The swarm and the NCA lizard (S5).** P1 picks the Swarm world with P2 in. Watch 30 s. P2 shoots a few swarm members, then the lizard | The same three swarms in the same bands and body plans on both, member counts within a few and closing in a second or two. Each member P2 shoots dies on P2 at once and P1's swarm sheds one of that element a moment later. The lizard's hole shows on P2 at once, on P1 a moment later | By eye. Models only ran headless: if the counts drift apart for good it is `SwarmFauna.FollowCensus` |
+| 17 | **A late joiner in the Swarm world.** P2 leaves and joins again after 2 minutes | P2 sees P1's swarms at their current count and plan, and the lizard grown (not a seed growing in), with its wounds | P1: `client N subscribed: snapshot of M`. This is the recheck's S5 fix: a swarm or lizard that stood before the session, or through a second one, sent nothing |
+| 18 | **The Spawn Matrix (S5).** P1 opens the Spawn Matrix and presses a creature, then a plant. Then P2 presses the same stations | P1's release shows on both screens. P2's release is decided by P1, in P2's colour for a creature, on both screens; nothing exists on P2 alone | P2: `[SpawnMatrix] Asked the host to release X`. If P1 has NOT opened its own Spawn Matrix, P2's press does nothing (open decision 7): press with P1's open |
+| 19 | **A guest's abilities.** In a party minigame P2 flies an Angler, a Jacks or a Jewel Wasp and uses the ability that spawns a creature; P2 pops a crystal that hatches one | Record what happens. The gate declines it on a guest and nothing asks the host, so today the ability spawns nothing for P2 (open decision 8) | P2's log names the decline for a crystal: `is replicated and born on the ecology's peer` |
+| 20 | **Bandwidth (E6).** Wildlife Liberation at its cap (1,198), P2 in | Every species matches. Record NetDiag's per-guest download: about 58 KB/s at cap while everything swims (48 B per creature per second, measured in the harness) | The NetDiag number, written into this entry |
+
+**If a step fails, look here first** (`ECOLOGY_SYNC_RECHECK.md` §5, ranked): step 5 with NO `client 1 subscribed` line
+on P1 means P2's cell never started life (the first-crystal event did not fire on the guest; `Cell.CanPlaceReplicatedLife`
+stayed false). Step 5 with `The host's cell config did not arrive in 10s` on P2 means P2's `CellNetworkSync` spawned late
+or P1 published no config. Step 1 failing is Netcode's code generation on `CellConfigChoice` or `FloraSlotData`. Steps
+10-12 wrong with 5-9 right is S4's body code, which only the editor can run.
+
+**Known, not to report** (open decisions, `ECOLOGY_SYNC_RECHECK.md` §4): a creature wounded before P2 joined shows
+whole on P2. A guest's Arkway or Wanderway reverts everyone's world. On a lossy link a puppet can overshoot a stop and
+pop back within a second. A guest's Spawn Matrix press needs the host's Spawn Matrix open; a guest's creature-spawning
+ability spawns nothing; a swarm member's kill is credited on the shooter's peer.
+
+---
+
+
+### 🔴 Shapeshifters, the kaiju and the worm colony networked on the fauna stream (protocol 53) (`claude/ecosync-s4-shapeshifters`, 2026-12-13, Yash; ECOLOGY_SYNC_PLAN S4) — REF-COMPILED (player and editor configurations, 0 errors in project code; a planted error was reported), SHAPESHIFTER HARNESS PASS (11 of 11), WIRE STRUCTS ROUND-TRIPPED OUTSIDE UNITY, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
+
+**What landed.** A shapeshifter's form rides channel 16 (`ShapeshifterFormState`): the host decides every drift, step
+down and step up as alone and sends it; a guest applies it through the same change code and decides nothing itself.
+The kaiju (`ShapeshifterColony` + members) and the worm colony (`WormFauna` + segments) send their topology on channel
+17: which members exist, the station each holds, the kaiju's orbit, the worm's chain and tail whip. Each member keeps
+its own heart; a guest's shot at a member reaches the host through the colony. Configs opted in: the five shapeshifter
+configs and the thirteen worm configs.
+
+**Proven without the editor.** `unity_refcompile` player and editor: 0 errors in project code. The wire structs
+round-trip in a dotnet scratch program, and compile against netstandard2.1. The shapeshifter harness passes (11 of 11
+bars). `author_shapeshifter_cell.py`, `author_wildlife_liberation_assets.py`, `author_jacks_assets.py` and the species
+catalog `--check` are green.
+
+**Not run.** `ShapeshifterTests` (7 new: the form, kaiju and worm round trips, member-prism packing, a puppet applies a
+form event and refuses a local drift, the stale prism-loss guard, the opt-ins) and `FaunaStreamAuthorityTests`
+(updated). `fauna_kit/shapeshifter/sync.py --check` (needs torch).
+
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 1-5: run steps 10, 11, 12.)
+
+**Watch first.** A guest's shapeshifter is built with a random body for one frame before the host's first form event
+replaces it (live births only; a late joiner gets both in one message). Prism indices are the body's own at the last
+change: a prism the host destroyed but has not recycled yet can shift them, so the prism that flies off on a guest may
+be a different one of the same body (the count matches after the next form event). A client's joust of a puppet member
+or segment does not kill it (S2's puppet rule: `Predated` is the host's).
+### 🔴 Virtual-body fauna on the stream (the swarm, the NCA creature), toy-released life through the host, flora named by the catalog (protocol 54) (`claude/ecosync-s5-virtual-fauna`, 2026-12-13, Yash; ECOLOGY_SYNC_PLAN S5) — REF-COMPILED (player and editor configurations), EDIT-MODE TESTS NOT RUN, NOT COMPILED IN UNITY, NOT PLAYED, NO MPPM RUN
+
+**What landed** (design: `Docs/ECOSYSTEM_NETWORK_SYNC.md` §3.8, §3.9):
+- `SwarmFauna` and `NcaCreatureFauna` ride the cell's fauna stream (`FaunaNetworkSync.StreamFlies`), opted in on 17
+  configs (the Swarm cell's three swarms, 13 Spawn Matrix bench swarms, the NCA lizard). A swarm's anchor is a stream
+  creature and its census rides channel 18; an NCA creature's pose rides the stream and its open wounds ride channel 18.
+- A guest's kill of a swarm member / bite of an NCA creature goes to the host (`FaunaStreamRequest.VirtualLoss`).
+- The Spawn Matrix and the freestyle conveyor on a guest ask the host (`FaunaStreamRequest.ToyRelease`,
+  `EcologyToyRelay`); the Spawn Matrix's lineage clone is named by the config it was cloned from.
+- A Spawn Matrix lineage clone is named by its authored config in `EcologySpeciesCatalog` (fauna on the stream, flora
+  through S2's catalog-named slots).
+- The client gates of `AnglerCommandExecutor`, `JewelWaspExecutor`, `JacksExecutor` and
+  `VesselSpawnFaunaByCrystalEffectSO` ask whether the cell streams the species (`ComputeClientSkipsSeeding`).
+- Kept local, written down in §3.8: builder colonies, substrate populations, the managers, Tandava's directed swarms.
+
+**Proven without the editor:** `unity_refcompile` (player and editor, 0 errors in project code); `VirtualBodyWireTests`
+(16, compiled, not run); `author_ecology_species_catalog.py --check`, `author_nca_creatures.py --check`,
+`author_spawn_matrix_roster.py --check`, `author_flora_sync_assets.py --check` OK; `author_swarm_fauna.py --check`
+fails on four `Swarm*FaunaConfig.asset` files on this branch and on its base alike (not the configs flipped here).
+
+**Not run:** the Unity compile, the EditMode suite, any play or MPPM session.
+
+**Needs the editor.** One ordered run covers this entry and the other four ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (old steps 1-9: run steps 4, 15, 16, 17, 18).
+
+Watch first: the puppet swarm's count lagging during a fast birth burst (it lays only what it is funded for); a swarm
+whose host extinction removes the anchor while the guest still holds members (they would pop); the NCA pre-grow's
+one-frame cost on a late join (`GrowSteps` steps on the main thread).
+
+### 🔴 The fauna stream: every LightFauna and Boid species networked through ONE batched stream per cell (`claude/ecosync-s2-fauna-stream`, 2026-12-12, Yash; ECOLOGY_SYNC_PLAN S2) — REF-COMPILED (player and editor configurations, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, NO MPPM RUN
+
+**What landed** (`Docs/ECOSYSTEM_NETWORK_SYNC.md` §3, §5):
+- `FaunaPopulationSync` is on the Cell of the 89 scenes with `CellNetworkSync`. It carries births,
+  deaths, removals, prism losses and extra state as reliable events, and 12-byte quantized poses at
+  4 Hz unreliable. Clients interpolate 0.35 s behind; a late joiner gets Reset plus a full snapshot.
+- `EcologySpeciesCatalog` names each species by a stable index.
+- The per-creature rig is retired. Shark, Tadpole and Bee lost NetworkObject, NetworkTransform and
+  FaunaNetworkSync, and left `DefaultNetworkPrefabs`. `FaunaNetworkSync` is now a static seam.
+- 247 configs are opted in (the orphan Skim Race shark config left off): 75 LightFauna, 128 GrownFauna, 40 Boid, 4 BeeFauna.
+- Protocol version 52 (after merging S1's 49 and S3's 51).
+- Merged with S1 and S3: the stream is wired to the cell's config seam and on Menu_Main's Cell. Flora no profile names
+  replicate through the species catalog.
+
+**Proven without the editor:**
+- `unity_refcompile` passes in the player and editor configs (0 errors in project code).
+- `author_ecology_species_catalog.py --self-test` passes, and so does `--check`.
+- `check_fauna_replication_seam.py` passes with its self-test.
+- `author_bee_assets.py --check` and `--self-test` pass (9/9 planted defects caught).
+- Every scene generator that clones a networked scene passes `--check`.
+- `check_network_prefab_hashes.py` passes.
+- Bandwidth is computed from the wire structs: about 51 B a creature a second, 61 KB/s per guest at
+  Wildlife Liberation's cap of 1,198.
+
+**Not run:**
+- EditMode: `FaunaStreamWireTests` (15), `FaunaStreamAuthorityTests` (7), `EcologySpeciesCatalogTests` (3).
+- Any Play session, MPPM, or NetDiag.
+- Game Mode Prefab Kit on the 89 edited scenes.
+- FrogletTools > Utilities > Audit Stray Network Objects.
+
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 0-10: run steps 1, 2, 3, 4, 5, 6, 12, 13, 14.)
+
+---
+
+### 🔴 Every flora species replicates its planting; the slot is packed (protocol 51) (`claude/ecosync-s3-flora`, 2026-12-12, Yash) — REF-COMPILED (player and editor configurations, 0 errors in project code, the new test file included), EDIT-MODE TESTS NOT RUN, NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` S3; the audit is `Docs/ECOSYSTEM_NETWORK_SYNC.md` §4.2).
+`FloraConfigurationSO.NetworkSynced` defaults to ON, so all 320 flora configs replicate their placement (12 did).
+`FloraNetworkSync.FloraSlotData` is packed: 21 bytes a slot instead of 33, and it now carries the planting site's up,
+whether the plant was born, and a species source ready for S2's catalog. A replicated copy stands in the server's
+attitude (the Borromean's face, the hive, the nested gyroid's frame, the snap trap's axis, a breathing crystal at
+identity), and a replicated snap-trap or sclerotium daughter is paid from her colony instead of minting a body.
+Protocol 48 → 51.
+
+**Proven without the editor.** `author_flora_sync_assets.py --check` (every config resolves to an audited class, none
+off without a reason; the C# slot size matches the priced one); `--measure`: the Lattice cell's 1,080-slot forest is
+22.7 KB on a late join (35.6 KB before). `FloraSlotDataTests` (12 tests: pack round trip, 2,000 attitudes, 2,000 ups,
+the range, the wither, Equals by reflection, the wire size through `NetworkSerialize`, the per-class attitude pin, the
+replicated daughter's budding) was written and ref-compiled (editor configuration), **not run**.
+
+**Not run.** The edit-mode tests; a Unity compile; any play. There is no editor in a cloud session.
+
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 1-11: run steps 2, 6, 7, 8, 9, 13.)
+
+---
+
+### 🔴 The lava lamp is a networked cell: a guest's Menu_Main cell becomes the host's (`claude/ecosync-s1-lavalamp`, 2026-12-12, Yash) — REF-COMPILED (unity_refcompile), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed** (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S1). Menu_Main's Cell (a `Cell.prefab` instance) gains, as
+scene-added components, an in-scene `NetworkObject`, `CellNetworkSync` with **Host Decides Config** on, and
+`FloraNetworkSync`. The host's config (the boot choice and every Cell Selector swap) replicates as an index into the
+cell's `CellConfigs` plus a swap epoch. A guest's cell holds its boot until the host's config arrives (10 s fallback,
+`Cell.hostConfigWaitSeconds`), and a guest whose world differs (another config, a reset, or a world grown before the
+join) retires its world and population and becomes the host's; the flora slots replay on `Cell.PopulationReady`. A
+guest's Cell Selector pick goes to the host (`RequestConfigSwap_ServerRpc`). Protocol version 49.
+
+**Proven without the editor:** `CellConfigReplicationTests` (wire round trip, Equals over every field, the guest
+rule, both authority branches) written, not run; `check_network_prefab_hashes.py` OK (the new NetworkObject's hash is
+the scene formula's); `check_console_logging.py` OK.
+
+**Not run:** a Unity compile, the edit-mode suite, any play. `Tools/Build/verify_unity.sh` was not available here.
+
+**Needs the editor.** One ordered run covers this entry and the other three ecology sync entries: the first entry of this file, "Ecology sync: the first editor session". The steps that were listed here are folded into it (its step numbers are named beside each). (Old steps 0-4: run steps 1, 4, 5, 9, 10, 11.)
 ### 🔴 Shapeshifters: 24 Large, Giant and Kaiju forms; swarms converge then merge by subset; colonies grow, split, bud and leave; omni hearts (`claude/multi-element-large-forms`, 2026-12-13, Garrett) — REF-COMPILED (player, 0 errors in changed files), SOLVER HELD BY HARNESS BARS B18-B19, NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** 17 new colonies (Big nautilus, sailfish, lionfish, mantis shrimp, horseshoe crab, seadragon; Giant
@@ -847,15 +1156,16 @@ raises it; the round setup stays server-only. No Unity editor ran; compiled with
 - [ ] Play Again (the host's replay) on the same pair: the guest reloads and plays; no new app-state warning.
 - [ ] Return to the menu from the scoreboard (host's Main Menu): both land in the menu, and the guest's party stays (`party` marks show no `InParty->HostingParty`).
 
-### 🔴 Match replay recording is off (`claude/replay-recording-off`, 2026-12-02, Yash) — NOT EDITOR-VERIFIED
+### 🔴 Match replay recording is back on (`claude/kind-brahmagupta-9hdbtl`, 2026-12-12, Yash) — NOT EDITOR-VERIFIED
 
-`ReplayConfigSO` **Record Matches** (new, off by default) stops every match from recording itself; the trainer's copy
-switches it on for itself (`FrogletComputeTraining.cs`). Compiled with Unity 6000.3.17f1's own compiler, 0 errors;
-no editor was open, so nothing was played and the frame time saved was not measured. `Docs/REPLAYS.md`, top note.
+`ReplayConfigSO` **Record Matches** defaults to `true` again (it was off from 2026-12-02, entry
+`claude/replay-recording-off`, whose steps no longer apply). One default flipped; checked with `unity_refcompile` only,
+no editor open, nothing played. `Docs/REPLAYS.md`, top note.
 
-1. Play any match to the end screen. **Pass:** no new `.cstheater` or `.replay.json` in `<repo>/Recordings/`.
-2. Open MY REPLAYS. **Pass:** replays saved earlier are still listed, and WATCH still plays one.
-3. The replay checks further down need Record Matches on first.
+1. Play any match to the end screen. **Pass:** a new `.cstheater` and its `.replay.json` in `<repo>/Recordings/`.
+2. Open MY REPLAYS. **Pass:** that match is the first row, and WATCH plays it in its own scene.
+3. With the Profiler open, compare a match's frame time with Record Matches on and off (untick it on a
+   `Resources/ReplayConfig` asset). **Record:** the cost, in `Docs/REPLAYS.md`'s top note.
 
 ---
 
@@ -30016,6 +30326,10 @@ Intended to keep the same game while doing less work. Tests on the final commit:
 - [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
+
+## 2026-12-04 HangarUpgradeStore.GetLevel adoption loop (E-7ce2c75c91)
+- [ ] Not compiled (the sweep's cloud box has no .NET runtime for `unity_refcompile`). Open Menu_Main with a legacy `hangar.upgrade.*` PlayerPrefs level above 5 and check the Arcade grid draws without a StackOverflow.
+
 ## Vessel domain colour: racing stripes, not paint jobs (2026-12-02, cece/affectionate-ritchie-sekkmk) 🔴 unverified
 
 Prefab material wiring and two rebuilt models; no C#. Offline: `domain_share.py --check` passes for all 26 hulls,
@@ -30223,6 +30537,18 @@ sections).
 - [ ] Joust I1, one human and one AI: the AI lays a Boost Ring on a straight chase, flies its bore and lands a joust (before this change it could not reach 90 u/s).
 - [ ] An all-AI Joust at each intensity reaches the joust target; at I3 team Charge crystals are on the map, at I4 Charge fauna.
 - [ ] Skim Race's launch panel offers 1-4 players.
+
+## Skim Race: rings on the skim line (2026-12-01, `claude/squirrel-games-192f41`)
+
+Nothing here has run in Unity. Design and numbers: `SKIMRACE.md`, "Rings on the skim line".
+
+- [ ] The project compiles; `SkimRaceHoopsTests`, `SkimRaceRingCrystalTests`, `SkimRaceRelativityTrackTests` and `SkimRaceTrackFingerprintTests` pass.
+- [ ] No "Rings fall back to the random shell" warning in the console on any rung.
+- [ ] I1: every ring hangs round the track; riding down the middle on either face takes it without touching the track.
+- [ ] I2 to I4: every ring stands on one face with its rim on the track; skimming that face takes it. Two teams' rings at one anchor are on the same face. The face changes 2, 4 and 6 times a lap.
+- [ ] On a second client every ring stands where the host's does, including the first rings.
+- [ ] Same rung, same AI level, once with **Rings On Skim Line** on and once off: race time, strikes (boost dropping to 1x) and rings missed. Write them into `SKIMRACE.md`.
+- [ ] Every AI still finishes on every rung with it on.
 
 ## Swordfish kit pass: Riposte's strike lesson and team crystals, match records (2026-12-01, `claude/swordfish-games-acb941`)
 
@@ -31698,8 +32024,113 @@ Urchin. Never run in the editor or on a device.
 - [ ] On your own surface the half-pipe tops out near 180 u/s (rival ~20); a stolen prism becomes yours as you roll over it.
 - [ ] Fly into a quasicrystal and a nested gyroid with RT held, hands off: the network turns you onto its struts and sheets subtly and speeds you up; push the stick and you fly out; reverse (LT) through it works the same. Leaving it for 0.35 s ends the guidance and the speed returns to flight's.
 - [ ] Space gyroid (crowded): the whole plant rides as a half-pipe, never guided flight on some prisms.
-- [ ] Set `railControl` Arc, `railCornerRound` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
+- [ ] Roll alignment (2026-12-14, `railRollAlignRate` 6): on a rail, yaw a little across it: the hull rolls (about its own nose, aim unchanged) until its up is square to the rail. Looking dead along the rail, nothing rolls.
+- [ ] Hold the stick straight up (pitch) on a rail: the hull rolls a quarter turn and keeps walking you round the rail the same way, without flip-flopping between left and right.
+- [ ] Half-pipe: up stays the floor normal on walls and crests (no roll drift). Guided flight: as the network takes you onto a strut the hull rolls square to it, gently; set `guidedFlight.rollAlignRate` 0 and it does not.
+- [ ] Set `railControl` Arc, `railCornerRound` 0, `railRollAlignRate` 0, `surfaceRide` Marble, `volumeRide` Marble and `routeByPlant` off on the Urchin: the shipped rides return unchanged.
 - [ ] Profiler, half-pipe on a full gyroid and guided flight in a grown quasicrystal: GunVesselTransformer.Update cost, and 0 B GC a frame after the first second (guided flight caches each blob's bonds once).
+
+## 🔴 Urchin path light: the faces the ride will carry you over light up (2026-12-14, claude/urchin-path-light, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-14: "light up to 100 or untill moving off an edge"; "some trajectories should calculate as helical on a
+1D prismscape and show a fun contours on a 2d prismscape." `GunVesselTransformer.PathLight.cs` runs the ride forward on
+copies of its state and `PrismPathLight` publishes the path; `PrismDestructionSight.hlsl` (`PrismPathFaceFill`) lights
+the faces under it. Verified outside Unity only: `unity_refcompile` clean for every changed file;
+`verify_prism_sight_composition.py` (all properties, the path light's included) over the shipped HLSL;
+`PrismPathLightMathTests` (6) outside Unity. Never compiled as a shader by Unity, never seen in the editor or on a device.
+- [ ] The prism shaders (BlockGraph, ExplodingBlockGraph) compile with no error in the console, on PC and on an Android build.
+- [ ] Run PrismPathLightMathTests in the Test Runner: all pass.
+- [ ] Urchin on a rail, RT held, stick centred: a stripe of lit faces runs ahead along the face you ride, up to 100 prisms or the rail's end, dimming with distance.
+- [ ] Hold the stick a little across the rail: the lit stripe winds round the rail as a helix, and it changes the same frame you move the stick. The far side of the rail never lights.
+- [ ] Half-pipe (gyroid, Schwarz, Borromean): let go on a wall: the lit faces trace the swing's contour across the floor and stop at the rim if you would fly off.
+- [ ] Guided flight in a quasicrystal or nested gyroid: the strut faces the network is carrying you along light.
+- [ ] Leave the ride: the light fades out (no pop); fly freely: nothing is lit. An AI Urchin never lights anything; in a multiplayer match only your own path shows on your screen.
+- [ ] `pathLight` off on the Urchin: nothing lights and the rides are unchanged.
+- [ ] Profiler: `GunVesselTransformer.PathLight` on a rail, on a full gyroid half-pipe and in a grown quasicrystal (ms a frame); GPU frame time with the light on and off on a phone.
+
+## 🔴 Stoat black hole: the soliton disk, swallowed prisms are the accretion disk (2026-12-19, branch `claude/stoat-accretion-disk`, Docs/BLACK_HOLE.md §5.5.2) — NOT OPENED IN UNITY; see the PR for what compiled outside it
+
+What changed: a prism a LensLite hole swallows is no longer sucked straight in. Its fragments (the suction's own) wind
+round the hole, drawn out along the orbit, and drain into the shadow over the same 2 s. Nothing is drawn while the hole
+is not eating. Drawn only: capture, the Mass feed and prism movement are unchanged.
+
+Run the EditMode tests first: `BlackHoleSolitonDiskTests` (4), `BlackHoleLensLiteTests`, and the collision burst's.
+Run `python3 Tools/Shaders/verify_prism_collision_burst.py` on a machine with clang++ (here it ran with MSVC only:
+section D passed; four older checks, two of the velocity boost and two of the suction's face spread, fail under MSVC
+with and without this change).
+
+Then fly the Stoat in its Slingshot game and place holes among prisms (right trigger):
+1. **The prisms make the disk:** each swallowed prism comes apart near the hole and its pieces sweep round it in one
+   plane, long and thin along the orbit, then drain into the shadow. With a steady meal the pieces read as a disk in
+   the prisms' own colours. No golden ring, no glow, no particles.
+2. **No meal, no disk:** a hole with no prism in reach is black with its faint ring only. Two seconds after the last
+   prism is swallowed nothing is left round it.
+3. **It turns one way:** all pieces go round the same way, about the hull's up at the moment the hole was placed.
+4. **No pop:** the frame a prism is swallowed, its pieces start where the prism was (or grow in at the rim when the
+   prism was caught already inside it). A flash, a jump or a prism-sized block appearing at the rim is a fault.
+5. **Culling:** look at a hole from close, with the hole at the screen's edge: the disk must not blink out while part
+   of it is on screen.
+6. **A despawned hole:** release the swing while pieces are live: they finish their orbit where the hole was (stated
+   limit). Say if it reads badly.
+7. **Other eaters are unchanged:** a prism eaten by fauna, a Thief or a smooth well is still sucked straight in.
+8. **Tune by eye:** `BlackHoleConfig` > The soliton disk: `liteDiskRim` 3.5, `liteDiskTurns` 1.5, `liteDiskStretch` 4,
+   `liteDiskFlatten` 0.9, `liteDiskBand` 0.4. `liteDiskRim` 0 is the old straight suction, for an A/B.
+9. **Frame time, before and after** (the reason this is red): the Slingshot game at I4, a hole eating a crowded
+   cluster, `liteDiskRim` 0 vs 3.5, with the FrameTimingManager recipe or the Profiler (CPU main thread and GPU).
+   Expected: no difference on the CPU (no new per-frame work) and a few more instructions per vertex of swallowed
+   prisms on the GPU. Record both numbers here.
+10. **Amoebius:** the same look in the engine (`PrismCollisionBurst.glsl` includes the game's HLSL). Not built or run
+    in this session.
+11. **Twin holes, lenses overlapping (review of #2972):** each pixel of the LensLite look is now drawn by one quad only
+    (the nearest whose hole reaches it; `_BHLiteSolo` marks the single full-screen quad inside a reach). With two holes
+    whose lenses overlap on screen, camera outside both: no step in brightness along either lens's outline, no hole in
+    the lens where they overlap, and a prism in front of the far hole but behind the near one is still bent by the
+    near one. Compiled with DXC against the real URP library (D3D11, Vulkan, Metal); not seen in Unity.
+
+## 🔴 Stoat black hole: the lens lite look and the camera warp (2026-12-13, branch `claude/stoat-hole-lensing`, Docs/BLACK_HOLE.md §5.5) — COMPILED WITH UNITY'S ROSLYN OUTSIDE THE EDITOR, SHADER COMPILED WITH DXC (D3D11) AGAINST THE REAL URP LIBRARY, NOT OPENED IN UNITY
+
+What changed: `BlackHoleConfig.look` is now `LensLite` (2). Horizon holes draw with `BlackHoleLensLite.shader` (a black
+shadow, a thin photon ring, the scene behind bent into an Einstein ring); flying through a hole's reach bends the whole
+view. The fixed golden ring and halo of the Mobile glow no longer draw for horizon holes (smooth wells keep them).
+
+Run the EditMode tests first: `BlackHoleLensLiteTests` (6) and `BlackHoleGlowTests` (the config test now accepts
+LensLite). The shader test compiles the real shader; the others ran outside Unity on dotnet 8 (the maths ones) or need
+the AssetDatabase (the config, material and shader ones: not run).
+
+Then fly the Stoat in its Slingshot game (or lava-lamp freestyle) and place holes with the right trigger:
+1. **The look at the swing's reach (~100 u):** a pure black disc with a thin warm ring hugging it, and the prisms and sky
+   around the hole visibly pulled toward it (a prism straight behind the hole smears into an arc / ring). No golden halo.
+   No magenta, no grey or black square round the hole (a black square = the camera's opaque copy is missing: report it).
+2. **Right way up:** a prism ABOVE the hole must be bent DOWN toward it, one to the LEFT bent RIGHT. If the image inside the
+   lens is upside down or bends away from the hole, `DirectionToScreen`'s y convention is wrong on this API (it uses URP's
+   ComputeScreenPos convention, `_ProjectionParams.x`).
+3. **No seam:** the lens's outer edge must be invisible (the bend fades out to the reach; a bend under a pixel blends back
+   to the crisp scene). A visible circle or square edge is a fault.
+4. **Foreground stays sharp:** your own vessel and prisms between the camera and the hole are drawn over the lens, unbent.
+   Stated limit: a ray bent onto your vessel shows a smear of the vessel near the ring (the copy cannot see behind it).
+5. **The camera warp:** fly straight through a hole (the straight slingshot) and close past one. The view should swirl
+   and stretch toward the hole as you pass, strongest at closest approach, and the black shadow must fade out before it
+   fills the screen (never a black frame). Pass between twin holes: both bend, no flicker where their lenses overlap.
+6. **Frame time, before and after** (the reason this is red): with the editor NOT in another session's Play, measure
+   the Slingshot game at I4 with two holes on screen, `look` 0 (Mobile) vs 2 (LensLite), with the FrameTimingManager
+   recipe (`windows-verify-tools` memory: toggle, read `GetLatestTimings` ~2 s after, repeat the pairs) or the Profiler's
+   GPU module, and once while flying through a hole (the full-screen moment). Record both numbers here. Expected: one
+   half-resolution opaque copy per camera while a hole is on screen, plus the lens's own pixels (~200 ALU per lensed
+   pixel for one hole). If LensLite is measurably slower, the owner decides (performance never changes the design).
+
+7. **Black, a faint ring (2026-12-19):** the hole paints only a faint thin ring (`liteRingGlow` 0.2), enough to find it
+   in empty space, never a disk or halo. With the game's
+   distant galaxy behind the hole, the galaxy must smear into arcs or a ring round the shadow. If the galaxy does not
+   bend, it is not in the camera's opaque copy (a transparent sky layer): report it.
+8. **Prisms stretch, then thin away:** a prism near a hole is drawn stretched toward it and shrinks to nothing just
+   outside the shadow. No needle or spike may sit on the shadow. `PrismGravityWarp.hlsl` compiled with DXC in a stub
+   only; `verify_prism_gravity_warp.py` did not run here (no C++ compiler on this machine): run it.
+9. **In front is never bent (the depth texture):** a prism or your own vessel in front of the hole is drawn as it
+   is, with no warped copy of it anywhere in the lens, and no straight line across prisms near the hole. Thin dark or
+   unbent patches in the bent picture shaped like a front prism are the stated limit: say how visible they are.
+   Check the Frame Debugger shows the depth texture only while a hole is in view.
+10. **Frame time of the prism stretch:** item 6's measurement again with a crowded cell, `look` 0 vs 2: the prisms'
+   vertex stage now runs the stretch while a hole is live.
 
 ## 🔴 Murmurations cell: four approved flock rules on real creatures (2026-12-13, claude/murmuration-flocks-unity, NOT RUN IN EDITOR)
 
@@ -31715,3 +32146,264 @@ rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py 
 - [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
 - [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
 - [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.
+
+## 🔴 Rhino rework: throttle, Rush, Energize, Braker Maker, the Plow cone (2026-12-15, claude/rework-rhino-ubcxqh, NOT RUN IN EDITOR)
+
+Garrett's rework rw-rhino-ubcxqh (`Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md`). Verified outside
+Unity only: `unity_refcompile` player and editor configs, 0 errors in changed files; `author_swordfish_assets.py --check`
+and `--self-test`, `author_touch_profiles.py --check`, `author_bullrush/landslide/windrow_assets.py --check`,
+`elemental_floor_rule.py`, `element_ability_table.py Rhino` (0 disagreements). Edit-mode tests to run: `RhinoReworkTests`,
+`RhinoThrottleTests`, `RhinoPloughTests`, `RhinoInertiaTests`, `OneThumbVesselCoverageTests`.
+- [ ] Toybox, Rhino, mouse: the cursor steers (one-mouse), the wheel moves the throttle bar's marker a tenth a notch and the speed fill catches up slowly; RMB or Left Shift held lowers it. Clicking or dragging the bar on the right sets the throttle.
+- [ ] Pad: RT raises, LT lowers the throttle (a half pull half as fast); RT never rushes. A rushes.
+- [ ] Rush (LMB, Space, pad A): a forward lunge, then a 4 s cooldown that the Time card counts back; during the lunge a super-shielded lining breaks instead of being shoved. At Time 5 the Time card shows the ward for the rush plus 1 s and a danger prism takes nothing.
+- [ ] The Plow: the cone sits low on the nose with its tip on the horn (check the trigger mesh in the Scene view); prisms it catches fly straight out from the nose, a prism above the nose goes up; the horn tip itself destroys what it touches. Space 10 widens the cone to 20 u.
+- [ ] Energize: every ploughed prism bursts about a quarter second after it lands, a ring (the Stoat's ripple look, shorter); a rival inside loses petals and the Charge card lights. At Charge 5 a burst breaks nearby prisms and the ring runs on through the field, five generations, no frame spike (Profiler: RhinoEnergizeExecutor.Update).
+- [ ] Gore: hit a rival with the horn at any speed: a Strike and loose petals; a rival beside or behind the hull is not gored.
+- [ ] Braker Maker: pull the throttle down hard: the trail's prisms come out visibly bigger while the hull slows (x1.5 at Mass 0, x3 at Mass 10), normal again at steady speed. At Mass 5 those prisms are shielded.
+- [ ] Phone: the throttle slider sets speed, the big Rush button rushes, holding the Mass card lowers the throttle.
+- [ ] Two machines: a remote Rhino's speed follows its owner's throttle; a rush and its wall-breaking happen on both.
+- [ ] Headlong, Bullrush, Windrow, Landslide each still start and score with a Rhino seated (their numbers were tuned on the old kit).
+
+## 🔴 Grizzly HUD on a phone, the Trigger Bombs card and the Resupply omni crystal (2026-12-15, claude/grizzly-hud-mobile-matrix, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-15: "grizzly has no icons and doesn't work on mobile". The Grizzly's HUD was its own root Canvas, so it
+had no touch raycaster, no safe area, and the lockup stretched the canvas itself; it now sits under a `ShipHUDContainer`
+canvas like every hull (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, phone section). Verified outside Unity only:
+`unity_refcompile`, `icon_kit/author.py grizzly --check`, `author_touch_profiles.py --check`,
+`element_ability_table.py Grizzly` (0 disagreements), `hud_icons.py --hull Grizzly` (all five cards bound),
+`loop_atlas.py --check`. Edit-mode tests to run: `VesselHudCanvasTests`, `GrizzlyTriggerBombTests`.
+- [ ] Open `Grizzly.prefab`: `ShipHUDContainer` (Canvas + CanvasScaler) holds `GrizzlyHUD`; no missing-script or missing-reference warnings.
+- [ ] Toybox, Grizzly, pad: the row shows five cards with art - Resupply (omni), Dig In, Weapon Systems, Trigger Bombs, Rush - plus the energy and ammo bars, rush pips and the weapon label (EXPLOSIVES / PLASMA CLAW / SNIPER as Y cycles).
+- [ ] Phone (or Device Simulator with touch): tap the Dig In card - the hull digs in; tap Rush - it rams; tap Weapon Systems - the label cycles. The two bomb buttons beside the cards fire, freeze and blow a bomb. A thumb that starts on a card does not steer.
+- [ ] Phone with a notch: the cards and buttons stay inside the safe area.
+- [ ] Fly into an omni crystal with the energy and ammo bars low: both fill to the top and the phone buzzes.
+- [ ] Sniper mode: hold LT, the scope picture-in-picture still opens and the reticle colours rivals red.
+
+## 🔴 Shifting Sea showcase cell: ragdoll turns, mimic murmuration, shapeshifter ecology, learned fauna turns (2026-12-18, claude/showcase-cell, NOT RUN IN EDITOR)
+
+Garrett, 2026-12-17: "get everything into the game and make me a new cell in the cell selector that lets me feel the full
+potential of everything we have done". Verified outside Unity only: `Tools/Build/shapeshifter_harness/run.sh` (B20 ragdoll
+chain vs the bench 0.048%, B21 murmuration vs school.js exact, B22 the baked bank 96% of members on the body, B23 ecology
+vs eco.js exact over 5,000 steps, B24 the learned turn field vs the bench 1e-6); `unity_refcompile` 0 errors in changed
+files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, `author_shapeshifter_cell.py --check`,
+`unity_port.py <species> --check` for the 19 grown species, `wire_spindle_grown_sway.py --self-test`,
+`wire_spindle_lod.py --check`.
+- [ ] Toy Box > Cell Selector > Shifting Sea loads; two gyroid meadows start growing, 32 shapeshifters and five grown species appear, a kaiju circles outside.
+- [ ] Shapeshifters graze the meadow, grow, and split when the meadow is lush; their bodies bend through turns (head first, tail following), with no popping.
+- [ ] When the meadow is being stripped, a crowd gathers, swims as a moving outline of a Big or Giant colony for about 16 s (members streaming along the body, none fading into the background), then becomes that colony. When food runs short a merged colony breaks back into free shapeshifters.
+- [ ] Ray, Whale, Dragonfly, Nettle and Salp: in a hard turn the head leads and the body follows its path and springs back; swimming straight they are their rest pose. Watch for jitter while they cruise.
+- [ ] Every grown fauna elsewhere (Ray in its own cells) draws as before when swimming straight (the turn field is off at rest), and no flora or other spindle material changed look.
+- [ ] (2026-12-18, claude/showcase-cell-2) A merged colony is born at its swarm's size and grows to its own over about 10 s, with no jump in place or size; its members never pass through each other while its circle widens. A mimic stands inside the membrane at its own size (a Kaiju's mimic need not sit on the nucleus).
+- [ ] (2026-12-18, claude/showcase-cell-4) A crowd becomes the colony whose prisms its bodies fit best: Big, Giant and Kaiju form less often than before (about a third fewer merges), and no Big swarm has fewer than 6 bodies. Fillers that join a swarm drop their hearts as lime crystals when it merges.
+- [ ] (2026-12-19, claude/showcase-cell-6) Spare crystals drop as lime: when a swarm merges, each crystal a body minted that the colony has no room for fades in beside that body as a collectable lime crystal, a few spaced round it, none inside another. Also when a colony takes in a free shapeshifter, when two merge past four carried crystals, and when a shapeshifter dies. Skim one: it collects like any heart.
+- [ ] (2026-12-19) A merged Big or Giant is born the size its swarm's mass pays for (often smaller than its own) and grows as it eats: watch its members take mouthfuls of the meadow as it circles, the body swelling in steps, then stop eating at its own size. A Kaiju still grows to its full size over about 10 s and leaves. A colony that breaks before it is full gives its free shapeshifters fewer prisms. Judge `biteSeconds` (1) and `biteReach` (60) on `ShapeshifterColony.prefab` (via `author_shapeshifter_cell.py`).
+- [ ] (2026-12-19, claude/showcase-cell-8) A lionfish, mantis shrimp or seadragon mimic: flat members roll about their heading to lie along the fins and spines instead of across them, turning smoothly (no flips). Other mimics face as before.
+- [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
+
+## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
+
+Yash and Caleb, 2026-12-19: with the Play-time picker's "Ask every Play" off, the editor kept entering and leaving Play
+by itself (boot, sign-in, a game mode, stop, again) and stopping Play did not stop it. Cause: the Replay Uploader's
+video renderer (one Play session per replay, on by default, set up or not); a stopped session was started again by
+the after-Play step. Verified outside Unity only: `unity_refcompile` and `gates.sh`. Edit-mode tests to run:
+`ReplayUploaderAutoRenderTests` (4), `TestPurposePickerTests`.
+- [ ] Replay Uploader NOT set up (no server or key), "Ask every Play" off: play a recorded match, stop Play. The editor stays in Edit mode; the new replay is in the queue without a video.
+- [ ] Replay Uploader set up, Record video while I play off, Render video after Play on: play a match, stop Play. One render session starts for that match only (older replays in the list are "No video", not rendered).
+- [ ] During that render press Stop (the Play button): the editor stays in Edit mode and no other render starts; the replays left read "Render stopped (Render videos renders it)" and upload without a video.
+- [ ] Same with the window's Stop rendering button.
+- [ ] Render videos (the button) renders the ones left out, one Play session each, and ends in Edit mode by itself.
+- [ ] "Ask every Play" on, a render running: the picker never opens for the render's own Play; it still opens for your own Play press.
+- [ ] Press Render videos with a compile error in the project: after about 20 s the footer reads "rendering stopped: Play mode did not start" and the pill is back to READY.
+
+## Stoat Mass rebalance: smaller stones, no feed (2026-12-19, claude/stoat-mass-rebalance)
+
+`Docs/Stoat/MASS_PLAN.md`, last section. Not run in Unity: `unity_refcompile` and `gates.sh` cannot run on this Windows machine. Run instead: Unity's Roslyn compile of Assembly-CSharp and Assembly-CSharp-Editor outside the editor (0 errors); a dotnet reflection runner on `StoatSlingTests` (61 passed, the 17 that need engine calls not run); `author_stoat_assets.py --check` OK; Brood Rush before and after in the headless judge (`brood_judge.py`, 12 matches a set; the shipped numbers twice, the second time on the branch as pushed). In the editor, flying the Stoat:
+- [ ] EditMode: `StoatSlingTests` green (all 78).
+- [ ] Brood Rush, Mass 0: place a hole (right stick, RT) in a dense rival patch. It swallows prisms, the Mass flower does NOT gain a petal, and the Mass card's gauge stays empty.
+- [ ] Collect a Mass crystal: the Mass flower gains as on any other hull, and the next hole pulls harder.
+- [ ] The stone a fed hole leaves is smaller than before (the 20 x 0.75 x 5.5 slab at Mass 0, 40 x 1.5 x 11 at Mass 10; it was 30 x 1.1 x 8.3 and 91 x 3.4 x 25), still shielded. Judge whether it is still too big, or now too small.
+- [ ] At Mass 5 or more the stone is super-shielded and under half that size (about 13 to 22 units wide). Judge whether it still reads as a stone. The omni crystal's super prism follows the same numbers.
+- [ ] Brood Rush with Caleb: the Stoat no longer wins on stones. The judge puts its AI near the field's level at Mass 10 (index 1.11, 1.37 and 1.22 in three runs, third of 8) and low at Mass 0 (0.24 to 0.29); say whether a player's Stoat is still too strong or now too weak, and the stone numbers move from there.
+
+## 🔴 Stoat neck bite aims along the black hole reticle (2026-12-19, claude/stoat-latch-reticle-aim, NOT RUN IN EDITOR)
+
+Garrett, via Yash: the LT bite aims where the reticle aims. `Docs/Stoat/CONTROLS_PLAN.md` decision 21. Verified outside
+Unity only: Unity's Roslyn compiled Assembly-CSharp and Assembly-CSharp-Editor against B:'s `.rsp` (0 errors), and a dotnet
+reflection runner ran `StoatLatchReticleAimTests` (5) and `StoatLatchTests` (16), all green. `unity_refcompile` and
+`gates.sh` cannot run on this Windows machine.
+- [ ] EditMode: `StoatLatchReticleAimTests` and `StoatLatchTests` green.
+- [ ] Fly the Stoat with a gamepad near small fauna, right stick at rest: the lock ring picks the fauna nearest the middle of the screen, as before.
+- [ ] Hold the right stick left (then right, up, down) with fauna both ahead and beside the reticle: the ring moves to the fauna along the reticle's line, and LT lunges at that one, not the one ahead.
+- [ ] The same after turning round and rolling: stick left is the hull's left, and the bite follows the reticle there.
+- [ ] Right after a sharp swing (camera still easing behind): full tilt still rings the fauna under the reticle.
+- [ ] An AI Stoat still latches fauna ahead of its nose (Toy Box with AI seats).
+- [ ] Charge 5 (Big Game): the reticle aims the bite at a giant the same way.
+- [ ] Lookout view up: the omni hunt reticle works as before.
+- [ ] Judge `latchReticleShare` (1) in `StoatLatchConfig.asset`.
+
+## 🔴 Arcade contract: the static audit of every listed card (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Go through every single arcade game and make sure they all are using the good architecture."
+`Tools/Build/check_arcade_contract.py` reads all 91 cards on the Arcade and Arena rosters offline
+(`Docs/Reports/ARCADE_CONTRACT.md`). One asset changed: `ArcadeGameJoust.asset` `GolfScoring` 0 to 1, to agree with
+`JoustScoringRule.asset` and `JoustController.UseGolfRules`. No C# changed. Verified outside Unity only: the checker,
+its self-test (48 negative controls) and `/ship`'s gates. What only the editor can confirm:
+- [ ] Menu: open one Arcade card, one Arena card and the Maelstrom. Each opens its own configure panel with four intensity buttons left to right as 1-4, three team tiles, the AI difficulty row and Start. The checker read the wiring (report section 5, "The menu side"); it cannot see the panel drawn.
+- [ ] Leaderboards screen, Joust: scores read positive and best (fewest) first after the `GolfScoring` change.
+- [ ] Skim Race, Joust, Crystal Capture (Scurry) and Astro League, host plus one client: does the client's cell show the host's colour and flora? These four scenes have no `CellNetworkSync` / `FloraNetworkSync` / `FaunaPopulationSync` (report section 5, open items 1 and 3-5). If they differ, add the three components (and a `NetworkObject`) to the scene's cell and re-run the checker.
+- [ ] Skim Race: is the domain volume bar meant to show? The scene has no `NetworkVolumeUIController` (open item 2).
+- [ ] Any mode other than Skim Race, Joust and Scurry (Rampage is one): play a match and read the mode's saved record. Read from the code, not run: only those three scenes carry a component that calls `UGSStatsManager.ReportModeResult`, so the other 87 listed scenes should save no games played, games won or best score. `UGSStatsManager.LowerIsBetter` names only those three, which is right while that holds (open item 6).
+- [ ] The Maelstrom: play one tournament through. Its hub scene is outside what the static checker can judge.
+
+## 🔴 Arcade launch fidelity: the panel shows what flies (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN EDITOR)
+
+Yash, 2026-12-13: "Whatever is there in the config panel should come in the game." A no-Unity test matrix
+(`ArcadeLaunchFidelityMatrixTests`, report `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`) now opens every Arcade and Arena
+card on the real configure modal and panel prefabs, launches it under default, named and seeded random setups, and
+holds SHOWN = LAUNCHED = SEATED = REPORTED. Over three rounds it found ten mismatches and one dead-panel case, all
+fixed in the game's launch chain (the modal, the launch preference rule, the breath button, the spawner's hull draw).
+The review of pull request 2973 found an eleventh on 2026-12-19 (a remembered AI on a team the card does not seat),
+fixed in the launch preference rule. Verified outside Unity only: the matrix on the no-Unity runner (175 of 175 cases
+pass on the final tree),
+`unity_refcompile` player and editor clean for every changed file. The modal's changes and the spawner's refactor (its
+seating moved into statics; one behaviour change, fix 9: a draw leaves the hulls picked for later seats) have never
+run in the editor or on a device. The matrix itself is Ignored in the Editor's Test Runner (it needs Play mode
+Netcode); it runs with `Tools/Build/prisma_edit_mode_tests/run.sh`.
+- [ ] Arena, Astro League card: only the Jade and Ruby domain tiles show; the tile row's layout reads well with two tiles; the seat card under the lineup still offers two teams. Every other card: three tiles as before.
+- [ ] Astro League, start a match from the default card: you fly the team your tile showed; the console has no "[ArcadeLaunch] ... pressed Start on ... and was moved" error.
+- [ ] Broadside, solo: add an AI, tap its pedestal, step its hull with the arrows onto the hull your own carousel shows, tap your own pedestal, press SELECT VESSEL. The AI's pedestal drops its hull icon at once (no hull decided); in the match you fly your hull and the AI another.
+- [ ] Same card with a friend in the party: a guest's SELECT VESSEL on a hull an AI was put in clears that AI's hull on both screens.
+- [ ] Two players: the host opens Skim Race alone, then a friend joins the party while the card is open. The lineup shows both pilots; Start; the two vessels spawn apart (not on one pose) and the scoreboard lists two.
+- [ ] Close a card (B or X) and open another card of the same kind, three times: the intensity row, the domain tiles and Start respond every time.
+- [ ] The spawner still seats as before: Regatta with a picked AI hull on an ally and an opponent seat, Slingshot with the pilot on Ruby and bots on Jade and Gold, a Skim Race with Add AI on Gold from a two-seat lobby (the match widens to three domains). Each pilot and bot flies the domain and hull its pedestal showed.
+- [ ] Play Again after one of those: everyone is seated where the first launch put them.
+- [ ] (second round, 2026-12-13) Launch Skim Race solo on Gold, come back to the menu, open Skim Race again: your chip and pedestal are on Gold and the Gold tile is lit; Start flies Gold. Same with a squad taken in from the Ark on Ruby or Gold.
+- [ ] Weekly challenge whose domain is not Jade (set one in the challenge asset or wait for one): the card opens with your chip on the challenge's domain, that tile lit, the tiles not pressable; the run is flown on it.
+- [ ] Arena card, two players: the host presses SELECT VESSEL first, then the guest picks a different hull. On the host's panel the guest's pedestal changes to the hull they picked within a frame, and the same the other way round on the guest's panel. Profiler: the modal's Update with an arena card open stays flat (one small loop over the pilots a frame).
+- [ ] Arena card, Vessels row on Random, then on Draft, with a guest and an AI: every seat ends up in a hull, Start comes alive, and in the match each pilot and AI flies the hull its pedestal showed.
+- [ ] Finish a solo arcade round whose scoreboard offers a crossing (the breath button names an arena game) and press it: the arena match has an opponent AI on another team (Broadside: the match can end); the pilot keeps their domain. Press the next-rung line after another round: the same pilots and bots, one intensity up.
+- [ ] (third round) Arena card: pick a hull that is not the menu's vessel and press SELECT VESSEL, wait on the card for half a minute, Start: you fly the hull you picked (the shared hull is written at Start, as the intensity is).
+- [ ] A fresh profile (levels 1-3 unlocked): an arcade card shows level 4 locked, pressing it changes nothing, and Start flies the lit level. After unlocking 4 and launching at 4, a profile reset to 3 re-opens the card on 3.
+- [ ] As a guest, play a host's match in a mode you have not unlocked, then return to the menu alone: if the card re-opens, its lowest level is lit (never no button), and Start flies it.
+- [ ] Maelstrom from its panel with one AI placed on Gold and Hard picked: in rounds one, two and three the AI flies Gold at Hard and every round's intensity is the one the hub named, never above the panel's.
+- [ ] (review of pull request 2973, 2026-12-19) A lineup an older build saved. On a `bleeding-edge` build from 2026-12-12 or later without this branch: open Astro League, add two AI, put one on Gold (the Gold tile's + AI, or its seat card), Start, quit. On this build, same profile: open Astro League again. Both AI are in the lineup and neither is on Gold (the one that stood on Gold is dealt to Jade or Ruby), no Gold tile shows, and Start flies both on the teams their pedestals show. A card that seats three teams (Skim Race) still restores an AI on Gold where it stood.
+
+## 🔴 Arcade real-play fidelity: every card launched from its real launch panel (2026-12-13, claude/gifted-lovelace-i8i86f, NOT RUN IN UNITY)
+
+**What landed:** the mode smoke test's fidelity run (`Docs/LAUNCH/SMOKE_TEST.md`, "The fidelity run"):
+`Assets/_Scripts/System/RealPlayFidelity/` (`RealPlayRun`, `RealPlayProbe`, `RealPlayPanelDriver`, `RealPlayRecord`,
+`RealPlayHost`, `RealPlayConsoleCommand`; editor and development builds only), the fidelity branch of
+`ModeSmokeDriver` / `ModeSmokeLauncher` / `ModeSmokeReport`, the fidelity fields of `ModeSmokeConfigSO` and its asset,
+read-back accessors on the launch panel's widgets, the scoreboard and `Cell`, `Tools/Launch/smoke_report.py fidelity`,
+`Tools/Launch/realplay_amoebius.py`, and one game fix (`RestoreRememberedRoster` raises the domain count before the
+seat count). **Verified without Unity:** the reference compile (player, player-dev and editor configs),
+`smoke_report.py self-test`, and real runs on Amoebius (`Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). **Nothing of it
+has run in the Unity editor.** A pass on Amoebius is not a Unity pass: the scenes, uGUI and Netcode there are the
+engine's own.
+
+1. Open the project. **Pass:** it compiles; `Assets/_SO_Assets/Launch/ModeSmokeConfig.asset` shows the new "Fidelity
+   run" block (six quick cards: Skim Race, Joust, Switchback, Bloomrush, Riposte, Regatta; 2 random setups; base seed
+   20261213; 6 presses; remembered and rematch on).
+2. Test Runner, EditMode: `RealPlayCompareTests` (11; these already pass on the no-Unity runner,
+   `Tools/Build/prisma_edit_mode_tests/run.sh`, 2026-12-13), `RealPlaySmokeEntryTests` (4; never run anywhere: they
+   need `CosmicShore.Editor`) and `ModeSmokeReportTests`. **Pass:** all green.
+3. The quick set, headless (close the editor first), from a terminal in the checkout:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   (or, in the editor, `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, hands off). Then
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity`. **Pass:** 12 setups (6 cards x default + r1);
+   each opens the card's launch panel, presses, starts, plays to the end screen; the table shows every setup clean, or
+   names card, setup, seed, stage, field and both values for each mismatch. Expected from the Amoebius run: Regatta's
+   default setup is clean and the report adds one line, "1 setup(s) where Play Again dealt an AI nobody picked a hull
+   for another hull ... Regatta default (Ruby AI Medium: Thresher then Serpent)" (the hulls differ run to run: the
+   deal is random; Brood Rush did the same in the wide set). It is listed, not failed, since 2026-12-13
+   (`RealPlayCompare.DiffRematch`); say whether Unity lists the same.
+4. What only Unity can say, per setup, in `Logs/ModeFidelity/modes/<Mode>.<setup>.json`: `fidelity.shown.unread` is
+   empty or names only what the panel really does not draw (an unpicked arena AI's hull; "AI level" on a card with no
+   difficulty). If it says "the pedestal's tint matches no single team colour" or "the icon is no vessel's", the
+   read-back needs a look in Unity (the palette or the icon sprites differ there), not the game.
+5. Negative control: in a scratch copy of the checkout only, make `RealPlayProbe.ReadSeated` report
+   `stage.intensity = 1` always, and run `-smokeFidelity quick -smokeModes SkimRace`. **Pass:** the `r1` setup that
+   picks another intensity fails with "seated intensity is '1', the panel showed ...". Discard the copy.
+6. The full set (every rostered card x default, 2 random, remembered), overnight:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity full -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`.
+   Record the wall time in `Docs/LAUNCH/SMOKE_TEST.md` ("How long"), and the mismatches in
+   `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`.
+7. The fix, by hand: Skim Race, add AI on Ruby, Jade and Gold (four seats), Start, leave the match, open Skim Race
+   again. **Pass:** the panel re-opens with four seats (it re-opened with three before the fix).
+8. A match the run ends (added 2026-12-13, `claude/gifted-lovelace-i8i86f`; `RealPlayRun.EndMatchAtBudget`, played on
+   Amoebius only). A fidelity setup whose match has not ended by itself within its budget now raises the game's own
+   turn-end event (`GameDataSO.InvokeGameTurnConditionsMet`) and reads the end screen that follows
+   (`Docs/LAUNCH/SMOKE_TEST.md`, "A match that does not end by itself"). In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Jackstraw,Harvest -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each setup reaches the end screen; where the match did not end by itself the entry has
+   `turnEndsRaised: 1`, `fidelity.reported.read: true` and the note "the match had not ended by itself after ...";
+   `python3 Tools/Launch/smoke_report.py fidelity Logs/ModeFidelity` names those setups under its tables and still
+   judges their four stages. **Also say:** whether these matches end by themselves in Unity (on Amoebius, with the
+   pilot's seat handed to the AI, Jackstraw, Harvest and Shatterplane launched alone never did), and whether the end
+   screen drawn after the raised turn end is the mode's ordinary one (winner: the leading team). The config asset
+   shows the new toggle "Fidelity Ends Match At Budget" (on). `RealPlaySmokeEntryTests` is now 4 cases.
+9. A race is never ended by the run (added 2026-12-13, same branch; `RealPlayRun.EndsOnlyOnItsObjective`, played on
+   Amoebius only). A gate race or Skim Race answers a turn end nobody finished with a new round, so the run raises
+   none there and waits for a racer to finish. In Unity:
+   `Unity -batchmode -projectPath . -executeMethod CosmicShore.Editor.ModeSmokeLauncher.Run -smokeFidelity quick -smokeModes Warpline,Redline,SkimRace -smokeOut Logs/ModeFidelity -smokeQuit -logFile -`
+   **Pass:** each entry's `fidelity` block has `endsOnItsObjective: true` and `turnEndsRaised: 0`, and the race ends
+   by itself (the result's `gameEnded: true`, `reported.read: true`). A race nobody finishes within the budget fails
+   with "the race ran ... and no racer finished it", never with a raised turn end. **Also say:** how many game
+   seconds each race took in Unity (on Amoebius: 50 to 240).
+
+## 🔴 Arcade fidelity mutation audit: new matrix setups and the DRAWN reading (2026-12-13, `claude/gifted-lovelace-i8i86f`, NOT RUN IN EDITOR)
+
+Test-only C# (`Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs`, three hook lines in
+`ArcadeLaunchFidelityMatrixTests.cs`) and a Python tool (`Tools/Build/arcade_fidelity_mutations.py`, report
+`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). No game code changed. Verified outside Unity only: `unity_refcompile`
+player and editor, the matrix on the no-Unity runner.
+- [ ] The project compiles in the editor with the new test file; in the Test Runner the matrix cases are Ignored (they need the no-Unity runner), not failed.
+
+## 🔴 Shapeshifter merge sheds spare prisms as a skeleton, DRAFT (2026-12-19, `claude/shapeshifter-skeleton-shed`, NOT RUN IN EDITOR)
+
+`ShapeshifterFauna.shedSkeletonOnMerge` (off by default) and `ShapeshifterRecipes.ShedPlan`. Verified outside Unity
+only: `unity_refcompile` (0 errors in changed files), shapeshifter harness B28 (prisms conserved on 175 merges).
+- [ ] Tick `shedSkeletonOnMerge` on `Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab`, play Shifting Sea (Toy Box > Cell Selector) until a swarm merges into a Big or Giant (or a Kaiju). **Pass:** where the swarm met, a few loose prisms stay standing (no sway, no swimming) after the colony forms; nothing pops; no console errors.
+- [ ] Shoot one of those prisms, and watch a grazer near one. **Pass:** each is destroyed or eaten like any other cell prism.
+- [ ] Untick it. **Pass:** merges look exactly as before (the extras implode into the colony).
+## 🔴 Breath button: no crossing a one-team human roster cannot field (2026-12-19, `claude/loving-clarke-cl4rr7`, NOT RUN IN EDITOR)
+
+`ScoreboardBreath.CanField` (`Assets/_Scripts/UI/ScoreboardBreath.cs`): the end screen's breath button no longer offers
+a crossing to a card that cannot end with one team (Broadside) when every human played on one team and no AI is there
+to change sides. Closes `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md` section 6 item 2. Verified outside Unity only: the
+launch matrix's breath test on the no-Unity runner (it now holds whether the crossing is offered), both reference
+compiles.
+- [ ] Party of two (MPPM), both humans on Jade, no AI, play a Charge arcade card whose crossing is Broadside and win
+      enough rounds for the crossing to come up. **Pass:** the breath button shows the next rung (or the daily job),
+      never "Broadside"; nothing is logged.
+- [ ] Same party with one AI added on Jade. **Pass:** the button offers Broadside and the match seats that AI on
+      another team (unchanged behaviour).
+
+## Web Toybox: development builds share generic code by default (2026-12-20, claude/web-toybox-optimize-size-default, NOT RUN IN EDITOR)
+
+Yash: make `-il2cppOptimizeSize` the default for development Toybox builds (`Docs/WEBGL_TOYBOX.md` §7). Checked outside
+the editor only: `Assembly-CSharp-Editor` compiled with Unity 6000.3.17f1's Roslyn and the project's own `.rsp`
+(0 errors). No build ran with the new default.
+- [ ] FrogletTools > Build > WebGL Toybox (Development, Brotli): the build log shows IL2CPP Code Generation set to
+      OptimizeSize for the build and put back after it; `build_manifest.txt` says `il2cppCodeGeneration=OptimizeSize`.
+- [ ] The same from the command line with `-development -il2cppFasterRuntime`: the manifest says the project's setting.
+- [ ] A release build (no `-development`) logs no OptimizeSize line and keeps the project's setting.
+
+## 🔴 Projectiles: a detonating round goes back to its pool once (2026-12-19, claude/zealous-mayer-3ob2ym, NOT RUN IN EDITOR)
+
+Yash, 2026-12-19: find the caller behind "Projectile already released! Should not call twice!" in the Amoebius real-play
+runs, fix that caller and keep the guard. The caller is `ProjectileDetonatorSO.DetonateAsync`. A SkyBurst missile inside
+two or three prisms in one physics step commits one detonation per prism; each waits its delays and then returns the
+round, and the pool's guard refused every return after the first. The detonator now returns a round only while it is
+still out of its pool. The guard in `ProjectilePoolManager.Release` is unchanged. Verified outside Unity only: headless
+real play on Amoebius (Breakwater and Salvo, the full set of 8 setups) logged the error 9 times before the fix and 0
+times after it, in both of two full runs; `ProjectileDetonatorReturnTests` (3) passes on the no-Unity edit-mode runner
+and two of its tests fail without the fix; `unity_refcompile` 0 errors in project code. `gates.sh` fails on four checks
+that fail the same way on bleeding-edge without this change (card lines, colour trace, colour grade, pilot portraits), none of them in these files. The caller was captured on
+Amoebius, never in Unity: if the message still shows in the editor it has another caller, and it needs a stack.
+- [ ] EditMode: `ProjectileDetonatorReturnTests` (3) green in the Test Runner.
+- [ ] Sparrow in Breakwater or Salvo (AI Sparrows count): fire SkyBursts into dense mass for a whole match. No "Projectile already released!" in the Console.
+- [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
+- [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
+- [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.

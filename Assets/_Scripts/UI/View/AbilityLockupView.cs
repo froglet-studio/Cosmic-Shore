@@ -133,10 +133,12 @@ namespace CosmicShore.UI
             // nested Canvas on the row confines that re-batch to the row; it needs its own raycaster for
             // the touch ability buttons inside it.
             if (!TryGetComponent<Canvas>(out _))
-            {
                 gameObject.AddComponent<Canvas>();
+            // The raycaster is ensured on its own, not only with the nested Canvas: a HUD whose root is
+            // already a Canvas skipped it, and every card and phone button under it went deaf to touch (the
+            // Grizzly's embedded GrizzlyHUD until 2026-12-15: "doesn't work on mobile").
+            if (!TryGetComponent<GraphicRaycaster>(out _))
                 gameObject.AddComponent<GraphicRaycaster>();
-            }
             Build();
         }
 

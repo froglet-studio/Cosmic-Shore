@@ -33,6 +33,17 @@ namespace CosmicShore.Player
         readonly List<ButtonControl> _pendingRelease = new();
         readonly HashSet<ButtonControl> _pressedSinceTick = new();
         System.Numerics.Vector2 _delta, _scroll;
+        readonly HashSet<ButtonControl> _down = new();
+        bool _touched;
+
+        /// <summary>
+        /// True when a person (or a script holding a control) gave input since the last tick: a key or button
+        /// pressed or still held, the mouse moved or scrolled, a stick or trigger off its rest. Set in
+        /// <see cref="BeforeTick"/>; <see cref="IdleAutopilot"/> reads it.
+        /// </summary>
+        public bool InputActive { get; private set; }
+
+        const float StickRest = 0.25f, TriggerRest = 0.15f, MouseRest = 2f;
 
         public SilkInputBridge(IView window)
         {
@@ -238,14 +249,21 @@ namespace CosmicShore.Player
         {
             foreach (var (g, pad) in _pads)
             {
+                // A control a script is holding (InputScript's stick / padhold) keeps the script's value.
+                var held = InputScript.ScriptHeld;
                 var sticks = g.Thumbsticks;
-                if (sticks.Count > 0) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
-                if (sticks.Count > 1) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
+                if (sticks.Count > 0 && !held.Contains(pad.leftStick)) pad.leftStick.SetRaw(new EVector2(sticks[0].X, -sticks[0].Y));
+                if (sticks.Count > 1 && !held.Contains(pad.rightStick)) pad.rightStick.SetRaw(new EVector2(sticks[1].X, -sticks[1].Y));
                 var triggers = g.Triggers;
+                foreach (var st in sticks) if (Math.Abs(st.X) > StickRest || Math.Abs(st.Y) > StickRest) _touched = true;
+                foreach (var tr in triggers) if ((tr.Position + 1f) * 0.5f > TriggerRest) _touched = true;
                 // GLFW reports triggers in [-1, 1] with -1 at rest; Unity's are [0, 1].
-                if (triggers.Count > 0) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
-                if (triggers.Count > 1) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 0 && !held.Contains(pad.leftTrigger)) pad.leftTrigger.SetRaw(Math.Clamp((triggers[0].Position + 1f) * 0.5f, 0f, 1f));
+                if (triggers.Count > 1 && !held.Contains(pad.rightTrigger)) pad.rightTrigger.SetRaw(Math.Clamp((triggers[1].Position + 1f) * 0.5f, 0f, 1f));
             }
+            InputActive = _touched || _down.Count > 0 || InputScript.ScriptHeld.Count > 0
+                || _delta.Length() > MouseRest || _scroll != default;
+            _touched = false;
             _mouse.delta.SetRaw(new EVector2(_delta.X, _delta.Y));
             _mouse.scroll.SetRaw(new EVector2(_scroll.X, _scroll.Y));
             _delta = default;
@@ -260,15 +278,50 @@ namespace CosmicShore.Player
             _pendingRelease.Clear();
         }
 
+        // ── a host's link (EngineLink: the Amoebius window draws the frame and sends the person's input) ──
+
+        System.Numerics.Vector2? _lastLinkPos;
+
+        /// <summary>A key from the host's link, by the Input System's <see cref="EKey"/> value.</summary>
+        public void LinkKey(int key, bool down)
+        {
+            if (key <= 0 || key > Keyboard.KeyCount) return;
+            var c = _keyboard[(EKey)key];
+            if (down) Press(c); else Release(c);
+        }
+
+        /// <summary>A mouse button from the host's link: 0 left, 1 right, 2 middle.</summary>
+        public void LinkMouseButton(int button, bool down)
+        {
+            ButtonControl c = button switch { 0 => _mouse.leftButton, 1 => _mouse.rightButton, 2 => _mouse.middleButton, _ => null };
+            if (c == null) return;
+            if (down) Press(c); else Release(c);
+        }
+
+        /// <summary>The pointer from the host's link, in frame pixels with a top-left origin (the frame the link sends).</summary>
+        public void LinkMouseAt(float x, float y, bool first)
+        {
+            float fh = CosmicShore.Engine.Screen.height > 0 ? CosmicShore.Engine.Screen.height : _window.FramebufferSize.Y;
+            _mouse.position.SetRaw(new EVector2(x, fh - y));
+            if (!first && _lastLinkPos is { } last) _delta += new System.Numerics.Vector2(x - last.X, -(y - last.Y));
+            _lastLinkPos = new System.Numerics.Vector2(x, y);
+        }
+
+        /// <summary>Wheel notches from the host's link (Unity reports a notch as 120).</summary>
+        public void LinkScroll(float dx, float dy) => _scroll += new System.Numerics.Vector2(dx, dy) * 120f;
+
         void Press(ButtonControl c)
         {
             _pendingRelease.Remove(c);
             _pressedSinceTick.Add(c);
+            _down.Add(c);
+            _touched = true;
             c.SetRaw(true);
         }
 
         void Release(ButtonControl c)
         {
+            _down.Remove(c);
             if (_pressedSinceTick.Contains(c)) { if (!_pendingRelease.Contains(c)) _pendingRelease.Add(c); }
             else c.SetRaw(false);
         }

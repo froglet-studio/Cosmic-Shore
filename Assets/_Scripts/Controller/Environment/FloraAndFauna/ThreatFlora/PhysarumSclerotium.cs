@@ -84,6 +84,10 @@ namespace CosmicShore.Gameplay
             if (child is PhysarumSclerotium daughter) daughter._budded = true;
         }
 
+        /// <summary>A replicated daughter brought no mass on the server (her shell is paid from the network's
+        /// reserve), so this peer's copy brings none either (mass conservation per peer).</summary>
+        protected override void OnReplicatedOffspring() => _budded = true;
+
         void LayShell()
         {
             if (!healthPrism) return;

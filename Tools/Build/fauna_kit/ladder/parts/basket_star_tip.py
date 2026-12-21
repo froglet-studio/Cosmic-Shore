@@ -12,13 +12,13 @@ N = 2
 prisms, membranes, curls = [], [], []
 coil = {"dir": [1, 0, 0], "amp": 2.4, "waves": 0.8, "pow": 1.6}
 stem = K.grown("Stem", None, [[0, 0, 2.6], [0, 0, -8.0], [0, 0, -16.0]], girth=(3.4, 2.6), design="spar", step=1.6, sway=coil)
-CX, CZ = 17.0, -50.0                   # the coil's centre, in the member's own x (out across the fork) and z
+CX, CZ = 20.0, -56.0                   # the coil's centre, in the member's own x (out across the fork) and z
 
 
 def _coil():
     """(r, z) of a coil: out from the stem's end, then a spiral winding inward one and a half turns (a watch spring)."""
     pts = [(0.6, -14.0), (6.0, -22.0), (11.0, -30.0)]
-    turns, r0, r1, n = 1.45, 19.0, 3.4, 22
+    turns, r0, r1, n = 2.0, 28.0, 3.4, 30
     a0 = math.atan2(-30.0 - CZ, 11.0 - CX)            # where the spiral picks up the lead-in
     for i in range(1, n + 1):
         f = i / n
@@ -32,7 +32,7 @@ COIL = _coil()
 LOW = min(range(len(COIL)), key=lambda i: COIL[i][1])  # the coil's lowest point: the body's last
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    c = K.grown(f"Coil{k}", "Stem", [P(r, z) for r, z in COIL], girth=(1.6, 0.4), design="whip", step=1.5,
+    c = K.grown(f"Coil{k}", "Stem", [P(r, z) for r, z in COIL], girth=(2.6, 0.6), design="whip", step=1.5,
                 barbs={"count": 22, "length": [3.0, 1.0], "angle": 64.0, "sides": 2, "flutter": 0.1, "from": 0.05, "to": 0.8},
                 sway=dict(coil, phase=0.3 * k))
     crotch = K.grown(f"Crotch{k}", "Stem", [P(0.6, -14.0), P(3.0, -19.0), P(5.6, -23.0)], girth=(0.3, 0.12), design="vein", step=1.6,

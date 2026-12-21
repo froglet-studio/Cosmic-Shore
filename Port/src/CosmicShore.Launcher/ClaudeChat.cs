@@ -144,14 +144,16 @@ namespace CosmicShore.Launcher
         /// </summary>
         public bool AutoAllowed { get; set; }
 
-        public void Send(string text, string workDir, Mode mode, string? extraDir = null)
+        /// <param name="shown">What the conversation shows for the request when it differs from what Claude is sent (the new window adds its own words).</param>
+        public void Send(string text, string workDir, Mode mode, string? extraDir = null, string? shown = null)
         {
             if (Busy || string.IsNullOrWhiteSpace(text)) return;
             // Permission checks are bypassed only for a chat the user opted in this session.
             if (mode == Mode.Auto && !AutoAllowed) mode = Mode.Edit;
             if (Cli == null && Detect() == null) { Add(ChatRole.Error, "Claude Code is not installed."); return; }
-            Add(ChatRole.User, text.Trim());
-            if (Title.Length == 0) Title = TitleFrom(text);
+            string said = string.IsNullOrWhiteSpace(shown) ? text : shown;
+            Add(ChatRole.User, said.Trim());
+            if (Title.Length == 0) Title = TitleFrom(said);
             Updated = DateTime.Now;
             Busy = true;
             BusySince = DateTime.UtcNow;
@@ -171,7 +173,12 @@ namespace CosmicShore.Launcher
         /// </summary>
         /// TOOL: builds one FrogletTools tool natively in Amoebius (EDITOR > TOOLS > BUILD) - a cs-asset
         /// command, its test and its registry entry, and nothing else of Amoebius or the game.
-        public enum Scope { Game = 0, Milestone = 1, Tool = 2 }
+        /// FOCUS: the whole development from one prompt beside the live game (the FOCUS page, Koto's way of working) -
+        /// the game (Assets/) and the engine (Port/) both, each change kept on its own side of the port's isolation rule.
+        public enum Scope { Game = 0, Milestone = 1, Tool = 2, Focus = 3 }
+
+        /// <summary>FOCUS: the control port of the game the page is showing, so Claude attaches to it instead of starting another (0 = none yet).</summary>
+        public int GamePort { get; set; }
 
         public Scope CurrentScope { get; }
         public string? Milestone { get; }
@@ -205,6 +212,18 @@ namespace CosmicShore.Launcher
             "Port/docs/milestones.json: status (todo, in-progress, done) and a dated note with the evidence. The exit criterion is the acceptance test: never set a " +
             "checkpoint to done until you have run that check and it passed, and put the command and its result in the note. Problems you find but do not fix go on " +
             "the board with amoebius_board_suggest, each with its own criterion. Keep replies short." + WorkspaceNote;
+
+        // FOCUS (the new window, "Say it. See it."): the person only says and watches; Claude does all of the development, engine and game.
+        const string FocusScope =
+            "You are the Amoebius Agent in the new Amoebius window, powered by Claude, inside Amoebius - Froglet's own engine - on a checkout of the Cosmic Shore repository. " +
+            "The person sees only the live game and this prompt (in one of three layouts: Theater, Duet, or Reel with two engines side by side), and you take care of the " +
+            "whole development: the game (Assets/, following the root CLAUDE.md) " +
+            "and the engine (Port/, following Port/CLAUDE.md). Keep the port's one rule: an engine change never changes what Unity reads, so keep engine changes and game " +
+            "changes in separate commits and run unity_isolation_check before any engine commit. Prove what you change with the amoebius tools (engine_build, engine_test, " +
+            "engine_smoke, game_screenshot ...). Amoebius keeps every request that changes files as a turn the person can undo, and when you finish such a request it " +
+            "rebuilds the game and reloads it in the view by itself: do not start a second game with game_start, and say in one line what the person should look at " +
+            "when it reloads. A request may carry a picture of the game as the person sees it (a path: read it), or what they pointed at in the game (a UI element " +
+            "or a 3D object, from the control port's ui_at and pick). Keep replies short." + WorkspaceNote;
 
         /// <summary>Where a TOOL chat may write: cs-asset, its tests, and the native-tools registry and recipes.</summary>
         public static readonly string[] ToolWritable =
@@ -280,19 +299,21 @@ namespace CosmicShore.Launcher
                 if (model.Length > 0 && model != "default") { psi.ArgumentList.Add("--model"); psi.ArgumentList.Add(model); }
                 var effort = _s.ClaudeEffort?.Trim() ?? "";
                 if (effort.Length > 0 && effort != "default") { psi.ArgumentList.Add("--effort"); psi.ArgumentList.Add(effort); }
-                psi.ArgumentList.Add("--disallowedTools");
-                foreach (var d in CurrentScope switch
-                         {
-                             Scope.Game => EngineDenies,
-                             Scope.Tool => ToolDenies(psi.WorkingDirectory),
-                             _ => UnityDenies,
-                         })
-                    psi.ArgumentList.Add(d);
+                var denies = CurrentScope switch
+                {
+                    Scope.Game => EngineDenies,
+                    Scope.Tool => ToolDenies(psi.WorkingDirectory),
+                    Scope.Focus => Array.Empty<string>(),   // FOCUS edits the game and the engine both
+                    _ => UnityDenies,
+                };
+                if (denies.Any()) psi.ArgumentList.Add("--disallowedTools");
+                foreach (var d in denies) psi.ArgumentList.Add(d);
                 foreach (var dir in new[] { extraDir, Path.Combine(LauncherSettings.DataDir, "tracks") })
                     if (dir != null && Directory.Exists(dir)) { psi.ArgumentList.Add("--add-dir"); psi.ArgumentList.Add(dir); }
                 WireEngine(psi, psi.WorkingDirectory);
                 psi.ArgumentList.Add("--append-system-prompt");
-                psi.ArgumentList.Add(CurrentScope switch { Scope.Game => GameScope, Scope.Tool => ToolScope, _ => MilestoneScope() } + $"\n\nBranch: {_s.Branch}." + (mode == Mode.Plan
+                psi.ArgumentList.Add(CurrentScope switch { Scope.Game => GameScope, Scope.Tool => ToolScope, Scope.Focus => FocusScope, _ => MilestoneScope() } + $"\n\nBranch: {_s.Branch}." +
+                    (CurrentScope == Scope.Focus && GamePort > 0 ? $" The game in the view is running with --control-port {GamePort}: call game_attach with port {GamePort} to see and drive it." : "") + (mode == Mode.Plan
                     ? " You are in PLAN mode: investigate (reading files and using the amoebius tools is fine), then make your final message " +
                       "the plan itself - a short title line and numbered steps naming the files to change. The launcher shows that message as the plan " +
                       "with Approve buttons, so do not write plan files and do not ask how to submit it."

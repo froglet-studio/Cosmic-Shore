@@ -23,6 +23,7 @@ namespace CosmicShore.Player
         TextureCache _textures;
         FrameTarget _frame;
         FrameTarget _scene3d;
+        RenderGraphPasses _injected;
         SceneRenderer _sceneRenderer;
         SkyboxPass _skybox;
         EnvironmentLighting _environment;
@@ -123,6 +124,7 @@ namespace CosmicShore.Player
             _boot?.Dispose();
             _inputBridge?.Dispose();
             Control?.Dispose();
+            EngineLink.Dispose();
         }
 
         /// <summary>Called after GL is up, before the game boots — a mobile host adds its touch backend here.</summary>
@@ -157,7 +159,8 @@ namespace CosmicShore.Player
             if (CheckShaders)
             {
                 Environment.ExitCode = ShaderCheck.Run((g, es) => GraphProgramCache.TryLink(_gl, g, es), (d, es) => UguiRenderer.TryLinkCustom(_gl, d, es),
-                    new (string, Func<bool, string>)[] { ("ugui default", es => UguiRenderer.TryLinkDefault(_gl, es)), ("static sky panorama", es => SkyboxPass.TryLinkPanorama(_gl, es)) });
+                    new (string, Func<bool, string>)[] { ("ugui default", es => UguiRenderer.TryLinkDefault(_gl, es)), ("static sky panorama", es => SkyboxPass.TryLinkPanorama(_gl, es)) },
+                    (fragment, es) => RenderGraphPasses.TryLink(_gl, fragment, es));
                 _window.Close();
                 return;
             }
@@ -178,8 +181,15 @@ namespace CosmicShore.Player
             // game's Entities Graphics support probe passes as it does on a desktop GPU. A
             // headless run never gets here and stays on the MeshRenderer path, like -nographics.
             SystemInfo.supportsComputeShaders = true;
-            if (Control != null) { Control.Quit = () => _window.Close(); Control.FrameMs = LastFrameMs; }
+            if (Control != null)
+            {
+                Control.Quit = () => _window.Close();
+                Control.FrameMs = LastFrameMs;
+                // window show / place: from then on the game draws at the window's own size, not the hidden run's.
+                Control.Window = arg => HostWindow.Command(_window, arg, () => Control.VirtualSize = null);
+            }
             if (StartHidden && Control != null) Control.VirtualSize = (_width, _height);
+            HostWindow.Attach(_window);
             _boot = new PlayerBoot { NoScene = ModelViewer.Path != null };
             SessionReport.Log = _boot.Log;
             SessionReport.Frame = () => _frameIndex;
@@ -211,10 +221,18 @@ namespace CosmicShore.Player
             // Unity. Time.Advance caps deltaTime at the project's Maximum Allowed Timestep, so a slow frame
             // cannot run away the simulation. FrameTimingManager measures the real frame in both kinds of run.
             float step = Scripted ? 1f / 60f : (float)dt;
+            if (EngineLink.Active) EngineLink.ApplyInput(_inputBridge);
             _inputBridge.BeforeTick();
             BeforeTick?.Invoke(step);
             _script.BeforeTick(_frameIndex);
+            // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
+            // headless run does: closed unanswered, nothing granted (UnattendedBoot).
+            // A host's player (--owner) is a person's: they answer the prompts themselves, in the host's slot.
+            if (ArcadeAutoStart.Wanted && Control != null && HostWindow.Owner == 0 &&
+                !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
+            HubParty.Tick(_frameIndex);
+            AiSeat.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
             if (ModelViewer.Path != null)
             {
@@ -222,11 +240,12 @@ namespace CosmicShore.Player
                 ModelViewer.Tick(step);
             }
             Control?.BeforeTick(_frameIndex);
+            IdleAutopilot.Tick(_frameIndex, _inputBridge.InputActive, Scripted, Control != null);
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
             _boot.Tick(step);
-            if (_boot.QuitNow) _window.Close();
+            if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
             // One clock for every frame figure (session report, F3, the control port, the game's DiagnosticsHUD):
             // the frame the loop just completed, as FrameTimingManager measured it.
@@ -241,7 +260,18 @@ namespace CosmicShore.Player
                 Console.WriteLine($"[tick] simulation {(System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency:F1} ms (frame {_frameIndex})"
                     + $" | avg/30: {CosmicShore.Engine.GameLoop.Current?.TakePhaseReport(30)} | {GcReport()}");
             _inputBridge.AfterTick();
+            if (HostIdle) System.Threading.Thread.Sleep(70);
         }
+
+        /// <summary>
+        /// A host's warm player (--owner) with its window hidden, booted and with nothing asked of it: it ticks a few
+        /// times a second and draws nothing. A `play` on its way to a level, a screenshot and a shown window all run at full speed.
+        /// </summary>
+        bool HostIdle => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
+                         && (ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames)   // the boot itself runs at full speed
+                         && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+
+        const int BootFrames = 3600;
 
         int _gc0, _gc1, _gc2; TimeSpan _gcPause;
 
@@ -277,6 +307,9 @@ namespace CosmicShore.Player
             int w = vs?.w ?? winW, h = vs?.h ?? winH;
             Screen.width = w;
             Screen.height = h;
+            if (HostIdle) { _frameIndex++; return; }
+            // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
+            if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
             if (_frameIndex + 1 < RenderFrom && !_shots.ContainsKey(_frameIndex + 1) && !FrameRecorder.Wants(_frameIndex + 1) && Control is not { WantsFrame: true })
             {
                 _frameIndex++;
@@ -288,6 +321,8 @@ namespace CosmicShore.Player
                 return;
             }
             long r0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            RenderCpuSplit.Enabled = SessionReport.Enabled;
+            RenderCpuSplit.Begin(RenderCpuSplit.Textures);
             if (_gpu?.BeginFrame() is { } gpuMs) SessionReport.GpuTime(_gpu.Passes, gpuMs);
             _gpu?.Begin(0);
             _frame.Ensure(w, h);
@@ -296,14 +331,17 @@ namespace CosmicShore.Player
             foreach (var cam in Camera.allCameras)
                 if (cam.targetTexture != null) RenderToTexture(cam, force: false);
             _gpu?.Begin(1);
+            RenderCpuSplit.Begin(RenderCpuSplit.Setup);
             Render3D(w, h);
             _gpu?.Begin(5);
+            RenderCpuSplit.Begin(RenderCpuSplit.Ui);
             _frame.Bind();
             _gl.ClearStencil(0);
             _gl.Clear(ClearBufferMask.DepthBufferBit | ClearBufferMask.StencilBufferBit);
 
             _ui.Render(w, h);
             _gpu?.Begin(6);
+            RenderCpuSplit.Begin(RenderCpuSplit.Present);
             if (vs != null)
             {
                 EnsureVirtual(w, h);
@@ -314,6 +352,7 @@ namespace CosmicShore.Player
             }
             else _present.Draw(_frame.Color, w, h);
             _gpu?.EndFrame();
+            RenderCpuSplit.EndFrame(count: SessionReport.Frame() > 30);
             // CPU time spent issuing the frame's GL work (the GPU's own time needs timer queries). FrameTimingManager
             // takes it with the GPU's last answer: the frame timing F3 and the game's DiagnosticsHUD read.
             double renderMs = System.Diagnostics.Stopwatch.GetElapsedTime(r0).TotalMilliseconds;
@@ -329,6 +368,7 @@ namespace CosmicShore.Player
             if (FrameRecorder.TryPath(_frameIndex, out var recPath))
                 Capture(recPath, w, h);
             Control?.AfterPresent(p => Capture(p, w, h), w, h);
+            if (EngineLink.Active) LinkReadBack(w, h, renderMs);
             if (Scripted && _frameIndex >= _lastFrame)
             {
                 _boot.Log.PrintSummary();
@@ -355,14 +395,24 @@ namespace CosmicShore.Player
                 post = PostSettings.For(cam, _volumes);
                 post.KeepAlpha = false;   // the window's own frame is opaque; only a camera's RenderTexture keeps its alpha
                 _gpu?.Begin(2);
+                RenderCpuSplit.Begin(RenderCpuSplit.Sky);
                 _environment.Update(_skybox);
+                RenderGraphPasses.BeginCamera(cam);
                 BeginCamera(cam);
                 _skybox.Draw(cam);
                 _gpu?.Begin(3);
                 _sceneRenderer.GpuPass = _gpu == null ? null : _gpuSceneSplit ??= p => _gpu.Begin(7 + p);
+                _sceneRenderer.SplitCpu = true;
+                _sceneRenderer.DrawTarget = (_scene3d.DrawFbo, sw, sh);
                 _sceneRenderer.Render(cam, sw, sh);
+                _sceneRenderer.DrawTarget = null;
+                _sceneRenderer.SplitCpu = false;
                 _sceneRenderer.GpuPass = null;
+                RenderCpuSplit.Begin(RenderCpuSplit.WorldText);
                 DrawWorldText(cam);
+                RenderCpuSplit.Begin(RenderCpuSplit.Injected);
+                _injected ??= new RenderGraphPasses(_gl, _textures);
+                _injected.Run(cam, _scene3d);
                 EndCamera(cam);
                 float tanY = MathF.Tan(cam.fieldOfView * 0.5f * MathF.PI / 180f);
                 post.TanHalfFovY = tanY;
@@ -370,6 +420,7 @@ namespace CosmicShore.Player
             }
             else post.Panini = false;
             _gpu?.Begin(4);
+            RenderCpuSplit.Begin(RenderCpuSplit.Post);
             _scene3d.Resolve();
             _post.Draw(_scene3d.Color, sw, sh, w, h, _frame.Fbo, post);
         }
@@ -480,12 +531,57 @@ namespace CosmicShore.Player
             _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, _virtualColor, 0);
         }
 
+        readonly uint[] _linkPbo = new uint[2];
+        int _linkW, _linkH;
+        long _linkDrawn, _linkPending;
+
+        /// <summary>
+        /// The frame to the host's link (<see cref="EngineLink"/>): read into one pixel-pack buffer while the one
+        /// filled last frame is mapped and sent, so the read-back never waits on the GPU's current frame.
+        /// </summary>
+        unsafe void LinkReadBack(int w, int h, double renderMs)
+        {
+            if (!EngineLink.Fits(w, h)) return;
+            long bytes = (long)w * h * 4;
+            if (_linkPbo[0] == 0) _gl.GenBuffers(2, _linkPbo);
+            if (w != _linkW || h != _linkH)
+            {
+                foreach (var b in _linkPbo)
+                {
+                    _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, b);
+                    _gl.BufferData(BufferTargetARB.PixelPackBuffer, (nuint)bytes, null, BufferUsageARB.StreamRead);
+                }
+                _linkW = w; _linkH = h; _linkDrawn = 0;
+            }
+            int write = (int)(_linkDrawn & 1);
+            _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write]);
+            _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, null);
+            long previous = _linkPending;
+            _linkPending = _frameIndex;
+            if (++_linkDrawn > 1)
+            {
+                _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write ^ 1]);
+                void* src = _gl.MapBufferRange(BufferTargetARB.PixelPackBuffer, 0, (nuint)bytes, MapBufferAccessMask.ReadBit);
+                if (src != null)
+                {
+                    FrameTimingManager.TryGetLastFrame(out _, out double simMs);
+                    EngineLink.Publish(src, w, h, previous, LastFrameMs() > 0 ? LastFrameMs() : renderMs, simMs);
+                    _gl.UnmapBuffer(BufferTargetARB.PixelPackBuffer);
+                }
+            }
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, 0);
+        }
+
         unsafe void Capture(string path, int w, int h)
         {
             var pixels = new byte[w * h * 4];
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
             fixed (byte* p = pixels)
                 _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, p);
+            // A .rgba path is a live-view frame (Amoebius's FOCUS page): the raw read-back, bottom row first,
+            // with no PNG encode, so the game can be watched several times a second at little cost.
+            if (path.EndsWith(".rgba", StringComparison.OrdinalIgnoreCase)) { System.IO.File.WriteAllBytes(path, pixels); return; }
             CosmicShore.Client.MiniPng.Write(path, pixels, w, h, flipY: true);
         }
     }

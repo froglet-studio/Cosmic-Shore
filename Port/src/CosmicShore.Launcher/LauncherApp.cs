@@ -24,7 +24,7 @@ namespace CosmicShore.Launcher
     /// </summary>
     public sealed partial class LauncherApp
     {
-        enum Page { Play, Build, Project, Chat, Options, Console, Tracks, Board, Git, Editor, Time, Studios }
+        enum Page { Play, Build, Project, Chat, Options, Console, Tracks, Board, Git, Editor, Time, Studios, Focus }
 
         public sealed record Args(string? Screenshot, int Frames, string? Page, bool Offline, string? Auto = null, string? UpdatedFrom = null, int Tour = -1, string? ClonePathArg = null, string? Link = null);
 
@@ -87,6 +87,10 @@ namespace CosmicShore.Launcher
             if (args.Tour >= 0) _tour = args.Tour;
             var pageArg = args.Page?.Split(':');
             if (pageArg != null && Enum.TryParse<Page>(pageArg[0], true, out var p)) _page = p;
+            if (_page == Page.Focus) _focusAtStart = true;   // --page focus: opened once the window is up
+            // --page focus:theater|duet|reel opens the new window on that layout (docs screenshots)
+            if (_page == Page.Focus && pageArg is { Length: > 1 } && Array.FindIndex(LayoutNames, n => n.Equals(pageArg[1], StringComparison.OrdinalIgnoreCase)) is var lay and >= 0)
+                _s.AmoebiusLayout = lay;
             if (pageArg is { Length: > 1 } && int.TryParse(pageArg[1], out var tab)) { _projTab = tab; _edTab = tab; }
             if (pageArg is { Length: > 2 }) _edOpen = string.Join(":", pageArg.Skip(2)); // --page editor:1:Assets/x.asset opens that file (docs screenshots)
             if (pageArg is { Length: > 1 } && pageArg[1] == "usage") _usageOpen = true; // --page chat:usage (docs screenshots)
@@ -310,6 +314,17 @@ namespace CosmicShore.Launcher
             ImGui.SetNextWindowSize(size);
             ImGui.Begin("##root", ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoBringToFrontOnFocus |
                 ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoScrollWithMouse);
+            if (_focusAtStart && _toolsScanned) { _focusAtStart = false; EnterFocus(); }
+            if (_page == Page.Focus && !_focusAtStart)
+            {
+                // FOCUS is the whole window: the prompt and the live game, no rail, title or status bar.
+                DrawFocus(size);
+                ImGui.End();
+                DrawUpdateUi(size, dt);
+                DrawNotifications(size, dt);
+                WatchJobs();
+                return;
+            }
             DrawRail(size);
             DrawTitleBar(size);
             var contentA = new Vector2(RailW + 44, TitleH + 22);
@@ -431,6 +446,7 @@ namespace CosmicShore.Launcher
                 (Page.Build, "BUILD", Neon.IconPhone),
                 (Page.Project, "PROJECT", Neon.IconSliders),
                 (Page.Chat, "AGENT", Neon.IconChat),
+                (Page.Focus, "FOCUS", Neon.IconPlay),
                 (Page.Git, "GIT", IconBranch),
                 (Page.Editor, "EDITOR", IconCube),
                 (Page.Studios, "VESSEL\nSTUDIO", IconStudio),
@@ -440,7 +456,7 @@ namespace CosmicShore.Launcher
                 (Page.Options, "SETTINGS", Neon.IconGear),
                 (Page.Console, "CONSOLE", Neon.IconTerminal),
             };
-            const float itemH = 56, step = 58; // 12 pages fit an 800 px window
+            const float itemH = 52, step = 54; // 13 pages fit an 800 px window
             float y = mb.Y + 18;
             // The selection glides between items rather than jumping.
             if (_railY < 0) _railY = _railTarget;
@@ -455,7 +471,7 @@ namespace CosmicShore.Launcher
             {
                 var a = new Vector2(8, y); var b = new Vector2(RailW - 8, y + itemH);
                 ImGui.SetCursorScreenPos(a);
-                if (ImGui.InvisibleButton("nav" + it.name, b - a)) _page = it.page;
+                if (ImGui.InvisibleButton("nav" + it.name, b - a)) { if (it.page == Page.Focus) EnterFocus(); else _page = it.page; }
                 _railRects[it.page] = (a, b);
                 bool hov = ImGui.IsItemHovered(), on = _page == it.page;
                 if (hov) ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);

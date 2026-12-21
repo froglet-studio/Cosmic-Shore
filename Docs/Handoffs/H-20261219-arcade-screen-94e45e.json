@@ -1,0 +1,18 @@
+{
+  "id": "H-20261219-arcade-screen-94e45e",
+  "kind": "open",
+  "lane": "arcade-screen",
+  "laneName": "Arcade screen and launch panel",
+  "laneKind": "shell",
+  "by": "Yash",
+  "on": "2026-12-19T13:45:05+00:00",
+  "branch": "claude/gifted-lovelace-i8i86f",
+  "pr": 2973,
+  "note": "The headless arcade fidelity check is built and waits in pull request 2973 (branch claude/gifted-lovelace-i8i86f into bleeding-edge, opened 2026-12-19, not merged, waiting on a review; Shombith was requested). One command, python3 Tools/Build/arcade_fidelity.py, checks every Arcade and Arena card: the scene contract, the launch matrix (what the panel shows = what is launched, seated and reported) and, with --realplay, real play on Amoebius. 14 mismatches it found are fixed, the last one from the pull request's review (a remembered AI on a team the card does not seat). Next step: get the pull request reviewed and merged; start any new work in this lane from that branch until it merges, then from bleeding-edge. Untested: nothing has run in the Unity editor, on a device or on two machines; the hand tests are the four 'Arcade ...' sections of Docs/UNITY_VERIFICATION_CHECKLIST.md. Reports: Docs/Reports/ARCADE_CONTRACT.md, ARCADE_LAUNCH_FIDELITY.md, ARCADE_REALPLAY_FIDELITY.md, ARCADE_FIDELITY_MUTATIONS.md. Open in the reports: 15 known contract defects on cards, a crossing by humans alone on one team, and errors logged in real play that need a Unity run.",
+  "signals": {
+    "laneKind": "shell",
+    "handTests": false,
+    "merged": false
+  },
+  "source": "cli"
+}

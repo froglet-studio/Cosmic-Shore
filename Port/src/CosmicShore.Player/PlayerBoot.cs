@@ -95,6 +95,11 @@ namespace CosmicShore.Player
             EnableVerboseChannels(Environment.GetEnvironmentVariable("CS_VERBOSE"));
             var sw = Stopwatch.StartNew();
             Loop = new GameLoop("Boot");
+            // Unity's main thread always carries its SynchronizationContext, also before the first frame: the game captures
+            // it in RuntimeInitializeOnLoadMethod(BeforeSceneLoad) (MainThreadDispatcher) and posts back to it later. Without
+            // it here that capture was null, and every SwitchToMainThreadAsync off the main thread threw (an invite's
+            // lobby save, the Hub's Play together).
+            System.Threading.SynchronizationContext.SetSynchronizationContext(Loop.SyncContext);
             Runtime = new ContentRuntime(root, new[] { GameAssembly, typeof(DG.Tweening.DOTween).Assembly });
             Runtime.Install();
 

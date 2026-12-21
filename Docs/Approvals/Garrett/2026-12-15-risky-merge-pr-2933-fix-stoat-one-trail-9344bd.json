@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-15-risky-merge-pr-2933-fix-stoat-one-trail-9344bd",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-15T17:35:41+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2933 (fix(stoat): one trail, not two, spaced as the Squirrel's; stones keep their size) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/_Prefabs/Spacevessels/Stoat.prefab, Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset",
+  "branch": "claude/intelligent-wright-rb0q34",
+  "pr": 2933,
+  "commit": "d9052aa6e",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Stoat.prefab",
+    "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatOmniHunt.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs",
+    "Assets/_Scripts/Tests/Editor/StoatSlingTests.cs",
+    "Containers/StoatSlingConfigSO.cs",
+    "Docs/Approvals/Yash/2026-12-14-the-stoat-lays-one-trail-not-two-gap-18-049687.json"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/_Prefabs/Spacevessels/Stoat.prefab, Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"
+    }
+  ]
+}

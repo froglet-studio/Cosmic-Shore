@@ -86,6 +86,22 @@ namespace CosmicShore.Gameplay
         CellConfigDataSO cellConfigData => runtime ? runtime.Config : null;
         public CellConfigDataSO Config => cellConfigData;
 
+        /// <summary>
+        /// The intensity this cell was BUILT for: the place of the config it holds in an IntensityWise list (1-based),
+        /// or 0 when the cell cannot say (no config yet, another choice rule, or a list that names the config twice).
+        /// Read by the arcade fidelity run, which compares it with the intensity the launch panel showed.
+        /// </summary>
+        public int BuiltIntensity
+        {
+            get
+            {
+                var held = cellConfigData;
+                if (!held || CellConfigs == null || cellTypeChoiceOptions != CellTypeChoiceOptions.IntensityWise) return 0;
+                int first = CellConfigs.IndexOf(held);
+                return first >= 0 && CellConfigs.LastIndexOf(held) == first ? first + 1 : 0;
+            }
+        }
+
         // ── The fauna roster (authored species + the element ladder's I4 rung) ──
 
         readonly List<FaunaConfigurationSO> _ladderFauna = new();
@@ -277,6 +293,14 @@ namespace CosmicShore.Gameplay
                 if (latched) return latched;
 
                 if (CellConfigs == null || CellConfigs.Count == 0) return null;
+
+                // A guest of a host-decided cell (the networked lava lamp) will be the HOST's config: the
+                // pinned one if it has arrived, and no answer while it has not (Cell.ConfigReplication.cs).
+                // This also keeps CoverBootWorld from covering a boot world this guest may never build.
+                if (ConfigIndexOf(_hostConfigPin) >= 0) return _hostConfigPin;
+                if (ComputeWaitsForHostConfig(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig,
+                        hasPin: false, _hostConfigWaitExpired))
+                    return null;
                 if (!IntensityChoiceReady) return null;
 
                 switch (cellTypeChoiceOptions)
@@ -807,19 +831,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// While the brood is penned, does a creature that DETECTS prey inside the pen go to full
-        /// aggression? Off by default. Cleave turns it on: the cage is meant to be intimidating,
-        /// so flying in does not merely put your trail on the menu - it sends the whole penned
-        /// population berserk (Frenzy → CellAggressionLevel.Level2: any-colour steering, friendly
-        /// avoidance off, danger-immune, fastest cadence and widest consume radius) until you
-        /// leave and the mass you laid is gone.
-        ///
-        /// This is a confinement response, not a new fundamental: it only raises the SAME phase
-        /// floor a mode could set by hand, and only while a pen exists.
-        /// </summary>
-        public bool ContainmentIntruderFrenzy { get; set; }
-
-        /// <summary>
         /// True when the pen currently holds edible mass - i.e. somebody flew in and laid trail.
         /// Sampled on the PHASE tick (not per frame) through the canonical spatial index
         /// (Docs/SPATIAL_INDEX.md), never a physics query, and only while a pen exists.
@@ -1015,21 +1026,6 @@ namespace CosmicShore.Gameplay
             }
         }
         bool _nucleusIsControlZone = true;
-
-        /// <summary>
-        /// Minimum phase this cell may sit at, or null for "no floor" (the default -
-        /// every cell that does not opt in behaves exactly as before). The volume ladder
-        /// still runs every tick; the floor only ever RAISES the result, so a mode can
-        /// escalate its ecology on its own scored signal without the phase compute
-        /// becoming a mode concern.
-        ///
-        /// Cleave drives it from race progress: the leader passing 25% of the cage
-        /// target floors the cell at Restless (fauna hunt the opposing-colour centroid),
-        /// 50% floors it at Frenzy (any-colour steering, no friendly avoidance,
-        /// danger-immune). This is NOT a decay/growth oscillator - it is monotonic in an
-        /// ACTIVE player force (mass destroyed) and never removes a prism.
-        /// </summary>
-        public CellPhase? ModePhaseFloor { get; set; }
 
         /// <summary>
         /// Staged fauna release: a species may seed only when its
@@ -1598,23 +1594,14 @@ namespace CosmicShore.Gameplay
             var thresholds = ResolveThresholds();
             // Volume is the spine: the ladder climbs on live volume; prism count is
             // only the Frenzy perf backstop inside Compute.
-            // A mode's rule set may move the Frenzy rung onto the largest single domain's volume (Cell.RuleSet.cs);
-            // Restless and the count backstop keep reading the whole cell.
-            float volume = LiveVolume;
-            var newPhase = CellPhaseRules.Compute(volume, FrenzyMeasureVolume(volume), LiveBlockCount, phase, in thresholds);
+            // ResolveThresholds applies the one Frenzy rule (CellPhaseThresholds.WithUniformFrenzyRules).
+            // The Ark sailing here is the squads' ship, not this world's growth: its live hull leaves both measures.
+            PhaseExemptHull(out int hullPrisms, out float hullVolume);
+            float volume = Mathf.Max(0f, LiveVolume - hullVolume);
+            int count = Mathf.Max(0, LiveBlockCount - hullPrisms);
+            var newPhase = CellPhaseRules.Compute(volume, count, phase, in thresholds);
 
-            // A mode may hold the cell at or above a phase (see ModePhaseFloor). The
-            // ladder is unchanged - the floor can only raise the answer, never lower it,
-            // so volume remains the spine and the floor is pure escalation on top.
-            if (ModePhaseFloor.HasValue && newPhase < ModePhaseFloor.Value)
-                newPhase = ModePhaseFloor.Value;
-
-            // A penned population that detects an intruder's mass goes berserk (see
-            // ContainmentIntruderFrenzy). Same ladder, same floor mechanism - just driven by the
-            // pen instead of by the mode's progress.
-            if (ContainmentIntruderFrenzy && FaunaContainmentRadius > 0f &&
-                newPhase < CellPhase.Frenzy && HasPreyInsideFaunaContainment)
-                newPhase = CellPhase.Frenzy;
+            // No floor, no forced Frenzy: only a party game breaks the rules of the HyperSea (Garrett, 2026-12-19).
 
             ApplyAuthoritativePhaseAndDomain(newPhase, DominantDomain);
             EnsureNucleusControlTint();
@@ -1637,7 +1624,22 @@ namespace CosmicShore.Gameplay
             if (cfg.EnvironmentPrefab is ICellPhaseBaseline baseline
                 && (baseline.PhaseBaselineVolume > 0f || baseline.PhaseBaselinePrisms > 0))
                 t = t.Raised(baseline.PhaseBaselineVolume, baseline.PhaseBaselinePrisms);
-            return t;
+            return t.WithUniformFrenzyRules();
+        }
+
+        /// <summary>The live Ark hull prisms bound to this cell, as of each Ark's last integrity scan.</summary>
+        void PhaseExemptHull(out int prisms, out float volume)
+        {
+            prisms = 0;
+            volume = 0f;
+            var arks = Ark.Live;
+            for (int i = 0; i < arks.Count; i++)
+            {
+                if (!arks[i]) continue;
+                arks[i].HullIn(this, out int p, out float v);
+                prisms += p;
+                volume += v;
+            }
         }
 
         readonly ICellLifeSpawner intensitySpawner = new IntensityWiseLifeSpawner();
@@ -2230,6 +2232,7 @@ namespace CosmicShore.Gameplay
             SpawnCytoplasm();
             ApplyModifiers();
             StartSpawnerForMode();
+            RaisePopulationReady();
         }
 
         // Set when the first-crystal bootstrap ran before this peer could choose a config.
@@ -2259,6 +2262,11 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A guest of a host-decided cell (the networked lava lamp) takes the HOST's config, so it
+            // must not choose before it arrives (Cell.ConfigReplication.cs). Bail without latching,
+            // like the IntensityWise deferral below; PinHostConfig resumes the boot.
+            if (HoldBootForHostConfig()) return;
+
             // A connected CLIENT derives its IntensityWise index from a value only the server can
             // send it, and the choice above is STICKY - so choosing early is choosing wrong,
             // permanently. Bail without latching; the caller retries (see postInitDeferred).
@@ -2276,7 +2284,8 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            var index = cellTypeChoiceOptions switch
+            int hostIndex = TakeHostConfigIndex();
+            var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
                 CellTypeChoiceOptions.Random => Random.Range(0, CellConfigs.Count),
                 CellTypeChoiceOptions.IntensityWise => IntensityIndex(),
@@ -2296,6 +2305,8 @@ namespace CosmicShore.Gameplay
             var assigned = CellConfigs[index];
             if (assigned && assigned.SpawnProfile)
                 FaunaReleaseTier = assigned.SpawnProfile.InitialFaunaReleaseTier;
+
+            RaiseConfigChosen(assigned, isSwap: false, clearLooseTrailMass: false);
         }
 
         /// <summary>
@@ -3206,6 +3217,26 @@ namespace CosmicShore.Gameplay
                 return false;
             }
             if (!Application.isPlaying) return false;
+
+            // A guest of a host-decided cell never swaps locally: it asks the host, and the swap reaches
+            // every peer (this one included) as the host's replicated config (Cell.ConfigReplication.cs).
+            switch (CurrentSwapRoute)
+            {
+                case SwapRoute.AskHost:
+                    return TryGetComponent(out CellNetworkSync sync) && sync.AskHostToSwap(config, clearLooseTrailMass);
+                case SwapRoute.Refuse:
+                    CSDebug.LogVerbose(CSLogChannel.Ecology,
+                        $"[Cell {ID}] Swap refused: the host decides this cell's config and is not reachable yet.");
+                    return false;
+            }
+            return BeginLocalSwap(config, clearLooseTrailMass);
+        }
+
+        /// <summary>The swap itself, on THIS peer: the host's own swap, or the host's decision arriving on a
+        /// guest (<see cref="ApplyHostConfigSwap"/>). Never routed.</summary>
+        bool BeginLocalSwap(CellConfigDataSO config, bool clearLooseTrailMass)
+        {
+            if (!config || !Application.isPlaying) return false;
             if (_swapping || _retiringForSceneExit) return false;
             if (WorldIsClosing) return false;   // a swap's first step is the retiring root (E-c703a8f80b)
             if (!runtime)
@@ -3214,6 +3245,8 @@ namespace CosmicShore.Gameplay
                 return false;
             }
 
+            _configFromHost = false;
+            RaiseConfigChosen(config, isSwap: true, clearLooseTrailMass);
             StartCoroutine(SwapCellConfigRoutine(config, clearLooseTrailMass));
             return true;
         }
@@ -3310,6 +3343,7 @@ namespace CosmicShore.Gameplay
 
             _swapping = false;
             CSDebug.LogVerbose(CSLogChannel.Ecology, $"[Cell {ID}] Cell swap complete -> {config.CellName}.");
+            RaisePopulationReady();
         }
 
         /// <summary>The swap's Load Time Insights recording ends when the player can see the new

@@ -1,0 +1,38 @@
+# Atlas ping (Shombith, 2026-12-17: "yes asap"): every push to bleeding-edge tells froglet-tools to rebuild and deploy
+# the Froglet Atlas, so the game's changes show there in minutes instead of waiting for the twice-daily run. The
+# Atlas is built in froglet-studio/froglet-tools (.github/workflows/atlas-site.yml listens for `game-changed`).
+# Needs the repository secret ATLAS_DISPATCH_TOKEN: a fine-grained token, owner froglet-studio, only the repository
+# froglet-tools, permission Contents read and write. Without it this passes with a notice and sends nothing.
+# A burst of pushes is fine: froglet-tools' atlas-site run keeps only the newest (cancel-in-progress).
+name: Atlas ping
+
+on:
+  push:
+    branches: [bleeding-edge]
+
+permissions: {}
+
+concurrency:
+  group: atlas-ping
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Tell froglet-tools to rebuild the Atlas
+        env:
+          TOKEN: ${{ secrets.ATLAS_DISPATCH_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::notice::No ATLAS_DISPATCH_TOKEN secret: the Atlas picks this push up on its twice-daily run."; exit 0; fi
+          jq -n --arg sha "$SHA" '{event_type: "game-changed", client_payload: {game: "Cosmic-Shore", sha: $sha}}' > body.json
+          for i in 1 2 3; do
+            code=$(curl -s -o out.txt -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" \
+              --data @body.json https://api.github.com/repos/froglet-studio/froglet-tools/dispatches)
+            [ "$code" = "204" ] && { echo "Asked froglet-tools to rebuild the Atlas for $SHA." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+            echo "Attempt $i: HTTP $code $(cat out.txt)"; sleep $((i * 5))
+          done
+          echo "::warning::froglet-tools did not take the ping (check ATLAS_DISPATCH_TOKEN: froglet-tools only, Contents read and write); the twice-daily run still picks this push up"
