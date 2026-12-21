@@ -59,7 +59,9 @@ displaced, so they do not run the rule. They are valid TARGETS of it.
    - **The gravity field:** the body's velocity rebounds off the contact normal (from the struck prism's centre to
      the mover's). Against another body the impulse is shared equally, equal and opposite, so momentum is kept;
      against a prism that is not a body, the mover takes all of it and the other keeps still
-     (`BlackHoleGravityField.Bounce`, `BouncesTotal`).
+     (`BlackHoleGravityField.Bounce`, `BouncesTotal`). Two bodies that meet each report the contact, so each pair is
+     resolved once per step (`PrismBounce.PairKey`, 2026-12-21; before, both reports were applied and a pair parted at
+     2.2 times its closing speed instead of 0.6).
    - **The Rhino plough:** the thrown prism stops at the contact and the rest of the throw rebounds off it, mirrored
      and shortened by the restitution (`PrismBounce.Rebound`). A second prism in the way of the rebound stops it
      there: a bounce again, or both go if neither of that pair is shielded.

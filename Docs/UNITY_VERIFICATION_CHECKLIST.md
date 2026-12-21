@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — `PrismBounceTests` 14/14 UNDER DOTNET WITH A UNITY MATHS STAND-IN (putting the bug back fails the new one), REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+`BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met were bounced twice from the
+same step: closing at 60 u/s they parted at 132 instead of 36. Each pair is now resolved once per step
+(`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a).
+- [ ] EditMode: `PrismBounceTests` green in the Test Runner (two are new).
+- [ ] Stoat, a hole laid in a cluster of shielded prisms: they jostle and settle toward the hole; none is flung out
+      faster than it fell in. `BouncesTotal` counts a pair of bodies once.
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.

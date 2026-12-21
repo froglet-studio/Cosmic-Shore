@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using CosmicShore.Gameplay;
 using NUnit.Framework;
 using UnityEngine;
@@ -53,6 +54,34 @@ namespace CosmicShore.Tests
             Assert.AreEqual(0f, Vector3.Distance(new Vector3(-5f, 0f, 0f), va + dv), Eps, "a rebounds");
             Assert.AreEqual(0f, Vector3.Distance(new Vector3(5f, 0f, 0f), vb - dv), Eps, "b rebounds");
             Assert.AreEqual(0f, Vector3.Distance(va + vb, (va + dv) + (vb - dv)), Eps, "momentum is kept");
+        }
+
+        [Test]
+        public void TwoMovingBodies_ThatEachReportTheContact_BounceOnce()
+        {
+            // The gravity field's contact pass writes one contact per mover, so a pair of bodies arrives twice.
+            var contacts = new[] { (mover: 7, struck: 3), (mover: 3, struck: 7) };
+            var at = new Dictionary<int, Vector3> { [7] = Vector3.left, [3] = Vector3.right };
+            var step = new Dictionary<int, Vector3> { [7] = new Vector3(30f, 0f, 0f), [3] = new Vector3(-30f, 0f, 0f) };
+            var v = new Dictionary<int, Vector3>(step);
+            var bounced = new HashSet<long>();
+            foreach (var (mover, struck) in contacts)
+            {
+                if (!bounced.Add(PrismBounce.PairKey(mover, struck))) continue;
+                var relative = step[mover] - step[struck];
+                var dv = PrismBounce.Impulse(relative, PrismBounce.Normal(at[mover], at[struck], relative), 0.6f, 0.5f);
+                v[mover] += dv;
+                v[struck] -= dv;
+            }
+            Assert.AreEqual(36f, v[3].x - v[7].x, Eps, "they part at 0.6 of the 60 u/s they closed at");
+            Assert.AreEqual(0f, (v[3] + v[7]).magnitude, Eps, "momentum is kept");
+        }
+
+        [Test]
+        public void PairKey_TellsDifferentPairsApart()
+        {
+            Assert.AreNotEqual(PrismBounce.PairKey(1, 2), PrismBounce.PairKey(1, 3));
+            Assert.AreNotEqual(PrismBounce.PairKey(0, 5), PrismBounce.PairKey(5, 5));
         }
 
         [Test]

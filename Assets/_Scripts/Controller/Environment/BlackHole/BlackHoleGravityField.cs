@@ -118,6 +118,10 @@ namespace CosmicShore.Gameplay
         static NativeArray<byte> _boxEligible;
         static PrismBoxPass _boxPass;
 
+        // The pairs already bounced this frame (PrismBounce.PairKey). Two bodies that meet each report the contact, and
+        // both are read from the same step, so the second report is the same bounce again, not another one.
+        static readonly HashSet<long> _bouncedPairs = new();
+
         // The ladder level the body count has the contact pass on (PrismMotion.NextLevel).
         static PrismMotionLevel _level = PrismMotionLevel.Showcase;
 
@@ -348,6 +352,7 @@ namespace CosmicShore.Gameplay
         static void ApplyContacts(PrismSpatialIndex index, float dt, PrismMotionLevel level)
         {
             if (_contacts.Length == 0 || index == null) return;
+            _bouncedPairs.Clear();
             for (int c = 0; c < _contacts.Length; c++)
             {
                 var contact = _contacts[c];
@@ -365,6 +370,7 @@ namespace CosmicShore.Gameplay
 
                 if (PrismMotion.Bounces(mover, struck))
                 {
+                    if (!_bouncedPairs.Add(PrismBounce.PairKey(_indexIds[i], contact.Slot))) continue;
                     Bounce(mover, struck, contact.Slot, velocity);
                     BouncesTotal++;
                     continue;

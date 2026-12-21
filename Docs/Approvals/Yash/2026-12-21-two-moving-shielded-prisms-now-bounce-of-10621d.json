@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-21-two-moving-shielded-prisms-now-bounce-of-10621d",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-21T23:37:20+00:00",
+  "area": "the black hole's prism field (Stoat)",
+  "summary": "Two moving shielded prisms now bounce off each other once per step, not twice: both bodies reported the contact and both reports were applied, so a pair closing at 60 u/s parted at 132 instead of 36 (restitution 0.6).",
+  "why": "Restores the locked shield rule in Docs/PRISM_MOTION.md 1a; the restitution number is unchanged, but shielded clusters near a hole will look calmer.",
+  "branch": "cece/dreamy-knuth-tcqflb",
+  "commit": "00aabc729",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs",
+    "Assets/_Scripts/Controller/Prisms/PrismBounce.cs"
+  ]
+}
