@@ -47,7 +47,10 @@ namespace CosmicShore.Player
     ///   join MODE                    a party guest's start: wait for the host's MODE card to open here, then press its
     ///                                Start (the Froglet Hub's Play together; the host sends `play`)
     ///   party [state|invite ID|accept ID|leave]   the game's own party, for a host app that pulls a friend into a level
-    ///                                (HubParty: the reply carries me, online, members, invite)
+    ///                                (HubParty: the reply carries me, online, members, invite, lobby, match)
+    ///   party lobby MODE [I] [P] | wait MODE | ready   a game together that starts only when everyone is ready: the
+    ///                                host opens the card for the party, a guest waits for it, each person's Ready
+    ///                                is theirs (HubParty)
     ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
     ///   quit                         close the player
     ///
