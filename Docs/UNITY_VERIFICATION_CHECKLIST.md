@@ -32407,3 +32407,19 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## Spearline I1: rivals fuel only at the seals; the fuel hint (2026-12-21, claude/project-thread-eisxoj, NOT RUN IN EDITOR)
+
+Garrett's I1 fun card (2026-12-19: "fun no, rung hard, weakest Fairness") read with its flights: the Legendary rivals
+cut the fuel hedges and ramped to about 280 u/s while he never swung and flew the whole race at the 125 u/s fumes cap.
+On I1 the AI's sword hand now rests off the seals and its refuel detour stands down; the hedges stay for the pilot.
+Toast 404 says where the fuel is (`SPEARLINE.md` section 3b). Checked outside Unity only (reference compile, tests
+written, not run).
+- [ ] EditMode: `SpearlineIntroRungTests` (3) green.
+- [ ] Spearline I1, two Legendary rivals, fly the rings without swinging: the rivals' bills stay at rest between seals and
+      they no longer run beside the hedges; they still stroke into each seal. Note the race time and whether you finish.
+- [ ] Same race: on the first hedge-lined leg with an empty tank the toast "Your ramp runs on what the bill cuts - swing
+      it into the hedges beside the line" shows once, and not again that race.
+- [ ] Swing into a hedge: the Ramp Fuel meter fills and the ramp climbs past 125 u/s.
+- [ ] Spearline I2, Legendary: the rivals still swing at the hedges and take the refuel detour (unchanged).
+- [ ] Answer the fun card after the I1 race.

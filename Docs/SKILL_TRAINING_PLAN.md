@@ -459,6 +459,7 @@ and "again" every month so a repeat is seen.
 | elemental loop | PLAYBOOK §7 item 3: the per-attacker petal ledger (SILENCE §6) | **built 2026-11-23, PR open**: `PetalLedger` credits strips, steals and danger burns to the pilot who caused them, once, on the victim's owner (a client forwards to the server); readable as `IRoundStats.PetalsTaken` and `ScoringMetric.PetalsTaken` (13); the trainer's fitness hook is left to the AI lane (occupied, Yash). EditMode tests plus harness T12 (passes here, negative control fails); not yet run in the editor |
 | elemental loop | step 1 fun pass driven by a card: Honeyguide Time (Slip Line) | **built 2026-11-16, PR open**: the Rivals floor raised from Garrett's recorded race (race line clear of the rails, Regatta steering, throttle floor; a ride's landing no longer un-counts a ring), measured in `slip_line_ai_sim.py`; waits on Garrett flying I1 again and answering the card |
 | elemental loop | step 1 fun pass driven by a card: Goby Time (Perch Run), two cards that disagree | **built 2026-11-30, PR open**: Will's yes (11-23) and Shombith's no (11-26, weakest Verb) read with their flights: Will never pressed the dart (the Goby still cruised; it stopped flying on 11-24), Shombith's presses did nothing 26 times in 82 (15 let go during the cooldown, 11 into a block at the nose, his first race all five on his own start pad). On the vessel: the press is kept through the cooldown (`GobyDartPress`), a walled line draws its reach ring round the hull, the Goby's own pads never stop its dart (`PERCH_RUN.md` 4.4). Not compiled here (no .NET SDK). PLAYBOOK §7 item 3 struck (landed b09bb299). How a yes and a no on one rung count is Garrett's (PLAYBOOK §9.6); waits on Shombith and Will flying it again |
+| elemental loop | step 2 rung pass driven by a card: Swordfish Time (Spearline) I1, weakest Fairness | **built 2026-12-21, PR open**: Garrett's 12-19 card (fun no, rung hard) read with his four I1 races: no soft lock; the Legendary rivals cut the I1 fuel hedges and ramped to about 280 u/s while he never swung and flew at the 125 u/s fumes cap, losing by 3-5 gates of 40 (he beat two Easy rivals, which never fuelled). On I1 the AI's sword hand now rests off the seals and its refuel detour stands down (`GateRaceController.AIRefuelsFor`), so the rivals race on a first-time pilot's tank; the hedges stay for the pilot, and toast 404 says the ramp runs on what the bill cuts (`SPEARLINE.md` 3b). `rung_bars.py` I1 still FAIL (5 races, 20%) until it is flown again; not run in the editor |
 
 ## 7. What each step taught (append; newest last)
 
@@ -548,6 +549,14 @@ and "again" every month so a repeat is seen.
   round 8 had answered "cheap" with a body of parts, a faceted flame and a plume tube; the one thing still flat in time
   was the one-frame vanish at the burst. The plume tube became the shared wake, so the next trail round starts from
   code that already shipped.
+
+- **2026-12-21, Spearline I1 from a Fairness card.** (1) **"Unfair" was a resource only one side was shown**: no gate
+  took more than about 7 s and nothing trapped the pilot; the record's meter column (Ramp Fuel, never above 0.04) beside
+  the rivals' speeds (p90 about 280 u/s against his 125) named the cause in one pass. (2) **Compare against the race he
+  won**: the same pilot beat two Easy rivals that never reached the hedges, which separated "the AI flies better" from
+  "the AI is fuelled". (3) **Help that only the AI takes is a cost to the person**: the I1 garden was measured as making
+  Legendary faster at I1, which the ladder read as "I1 helps"; Garrett's ruling ("they will be slower too") says I1 help
+  must reach the first-time pilot first.
 
 ## 8. Appendix A: the skills, hand-audited (2026-11-07)
 

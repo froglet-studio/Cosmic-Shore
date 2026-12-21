@@ -8,7 +8,9 @@ namespace CosmicShore.Gameplay
     /// Spearline's feedback for the LOCAL pilot (SPEARLINE.md §4). In the world: the plain face of the next armoured
     /// seal is drawn lifted from <c>plainFaceShowDistance</c>, so the face that cuts reads against the shields; a seal
     /// threaded on the first pass flashes round its hole. As toasts (authored text, <c>GameToastConfig_Spearline</c>):
-    /// the armour hint at the first armoured seal, the seal that held (once), and a run of first-pass seals called. As
+    /// the armour hint at the first armoured seal, the seal that held (once), a run of first-pass seals called, and the
+    /// fuel hint (once, the first time the pilot flies a hedge leg on an empty tank: the ramp runs on what the bill
+    /// cuts, which nothing else in the race says; Garrett's I1 races of 2026-12-19 never swung and never fuelled). As
     /// sounds: the three slots, shipped empty. A look and a word only: nothing here is read by the race, and nothing is
     /// replicated.
     /// </summary>
@@ -16,15 +18,24 @@ namespace CosmicShore.Gameplay
     {
         int _litRing = -1;
         int _cleanStreak;
-        bool _heldToastPosted, _armourToastPosted;
+        bool _heldToastPosted, _armourToastPosted, _fuelToastPosted;
         float _nextFeedbackTick;
+        RampBoostActionExecutor _localRamp;
+        bool _localRampLooked;
+
+        [Header("Fuel hint")]
+        [Tooltip("The fuel hint is posted once a race, when the local pilot flies a leg lined with fuel hedges and its " +
+                 "ramp tank holds less than this share.")]
+        [SerializeField, Range(0f, 1f)] float fuelHintBelowTank = 0.05f;
 
         void ResetFeedback()
         {
             _litRing = -1;
             _cleanStreak = 0;
-            _heldToastPosted = _armourToastPosted = false;
+            _heldToastPosted = _armourToastPosted = _fuelToastPosted = false;
             _nextFeedbackTick = 0f;
+            _localRamp = null;
+            _localRampLooked = false;
         }
 
         /// <summary>A few times a second: light the plain face of the local pilot's next armoured seal once it is near,
@@ -40,6 +51,7 @@ namespace CosmicShore.Gameplay
             {
                 int threaded = local.RoundStats?.SwitchesThreaded ?? 0;
                 int ring = threaded < RaceLength ? RingIndexFor(threaded) : -1;
+                if (ring > 0 && !_fuelToastPosted) TryPostFuelHint(local, tf, ring);
                 if (ring >= 0 && _sealOf.TryGetValue(ring, out var seal) && seal.Armoured &&
                     (tf.position - _course[ring].Position).sqrMagnitude <= plainFaceShowDistance * plainFaceShowDistance)
                 {
@@ -55,6 +67,21 @@ namespace CosmicShore.Gameplay
             if (_litRing >= 0) LiftPlainFace(_litRing, 0f);
             _litRing = want;
             if (_litRing >= 0) LiftPlainFace(_litRing, plainFaceLift);
+        }
+
+        /// <summary>Once a race: the local pilot is on a hedge-lined leg (into <paramref name="ring"/>) with an empty
+        /// tank, so say where the ramp's fuel is.</summary>
+        void TryPostFuelHint(IPlayer local, Transform tf, int ring)
+        {
+            if (!_hedgeLegs.Contains(ring - 1)) return;
+            if (!_localRampLooked)
+            {
+                _localRampLooked = true;
+                _localRamp = tf.GetComponentInChildren<RampBoostActionExecutor>(true);
+            }
+            if (!_localRamp || _localRamp.Fuel01 >= fuelHintBelowTank) return;
+            _fuelToastPosted = true;
+            GameToastAPI.Post(GameToastSituation.SpearlineFuelHint, local.Domain);
         }
 
         void LiftPlainFace(int ring, float lift)

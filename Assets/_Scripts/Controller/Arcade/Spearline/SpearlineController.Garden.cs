@@ -27,6 +27,7 @@ namespace CosmicShore.Gameplay
         readonly List<SpearlineGardenPart> _gardenParts = new();
         readonly List<Prism> _gardenPrisms = new();
         readonly List<float> _gardenGoneAt = new();
+        readonly HashSet<int> _hedgeLegs = new();   // legs of the lap that carry a fuel hedge (leg k runs ring k -> k + 1)
         Transform _gardenRoot;
         int _gardenCursor;
 
@@ -36,6 +37,8 @@ namespace CosmicShore.Gameplay
             SpearlineGarden.Lay(_course, SpearlineSeals.SealedRings(_course, Settings),
                                 SpearlineGarden.ForIntensity(Intensity), _gardenParts);
             if (_gardenParts.Count == 0) return;
+            for (int i = 0; i < _gardenParts.Count; i++)
+                if (!_gardenParts[i].Pillar) _hedgeLegs.Add(_gardenParts[i].Leg);
             _gardenRoot = new GameObject("SpearlineGarden").transform;
             for (int i = 0; i < _gardenParts.Count; i++)
             {
@@ -93,6 +96,7 @@ namespace CosmicShore.Gameplay
             _gardenPrisms.Clear();
             _gardenParts.Clear();
             _gardenGoneAt.Clear();
+            _hedgeLegs.Clear();
             _gardenCursor = 0;
             if (_gardenRoot) Destroy(_gardenRoot.gameObject);
             _gardenRoot = null;

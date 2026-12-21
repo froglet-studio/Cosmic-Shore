@@ -19,6 +19,11 @@ namespace CosmicShore.Gameplay
     /// holds both triggers at rest otherwise, so the hand never stands the bill up to energize in front of a pane. A
     /// pass that held is a closed pass like a human's: the worn seal lowers the AI's need, its own cut stays (a seal
     /// does not grow back while a pilot is still flying for it), and the next read starts from the hole it made.</para>
+    ///
+    /// <para><b>The intro rung</b> (<see cref="RivalsFuelOnlyAtSeals"/>, SPEARLINE.md section 3b; Garrett's fun card,
+    /// 2026-12-19, I1: "fun no, rung hard, weakest Fairness"). At I1 the coach holds the hand at rest everywhere but the
+    /// seal stroke, and the hull's refuel detour stands down (<see cref="AIRefuelsFor"/>), so a rival fuels its ramp only
+    /// where the hint tells every pilot to swing: at the seals. The fuel hedges stay, and are the pilot's to find.</para>
     /// </summary>
     public partial class SpearlineController
     {
@@ -33,6 +38,20 @@ namespace CosmicShore.Gameplay
             public int Passes;                  // the pilot's closed passes at this seal when it was read
             public bool Frozen;
         }
+
+        /// <summary>The rung whose rivals race on the tank a first-time pilot has.</summary>
+        public const int IntroRung = 1;
+
+        /// <summary>
+        /// Whether rivals on <paramref name="intensity"/> fuel their ramp only at the seals: the sword hand rests off
+        /// them and the refuel detour stands down. True on the intro rung only. Why: the recorded I1 races
+        /// (2026-12-19) show the Legendary rivals cutting the fuel hedges, which stand outside the hull's path and
+        /// inside a stroke, and climbing to about 280 u/s on the straights, while a pilot who had not yet found the
+        /// swing ran an empty tank at the 125 u/s fumes cap all race and lost by 3-5 gates of 40.
+        /// </summary>
+        public static bool RivalsFuelOnlyAtSeals(int intensity) => Mathf.Clamp(intensity, 1, 4) <= IntroRung;
+
+        protected override bool AIRefuelsFor(IPlayer pilot) => !RivalsFuelOnlyAtSeals(Intensity);
 
         protected override void OnRacerArmed(IPlayer pilot)
         {
@@ -139,16 +158,19 @@ namespace CosmicShore.Gameplay
                                             _bufCutNow, _bufInHole, _readHole);
         }
 
-        /// <summary>The triggers for one AI this frame (<see cref="ISwordfishSwordCoach"/>): false far from any seal (the
-        /// hand decides), at rest while closing on one, and the read's stroke across its plane.</summary>
+        /// <summary>The triggers for one AI this frame (<see cref="ISwordfishSwordCoach"/>): far from any seal, false (the
+        /// hand decides) or, on the intro rung, at rest; at rest while closing on one, and the read's stroke across its
+        /// plane.</summary>
         bool CoachTriggers(IPlayer pilot, Transform ship, out float left, out float right)
         {
             left = right = 0f;
             if (pilot == null || !ship || _course.Count == 0) return false;
             int raceIndex = pilot.RoundStats?.SwitchesThreaded ?? 0;
             if (raceIndex >= RaceLength) return false;
+            // Off the seals the hand is its own, except on the intro rung, where it rests (no hedge, no fuel).
+            bool restOffSeals = RivalsFuelOnlyAtSeals(Intensity);
             int ringNo = RingIndexFor(raceIndex);
-            if (!_sealOf.ContainsKey(ringNo)) return false;
+            if (!_sealOf.ContainsKey(ringNo)) return restOffSeals;
             var gate = _course[ringNo];
             Vector3 n = gate.Axis.normalized;
             float side = Vector3.Dot(ship.position - gate.Position, n);
@@ -158,9 +180,9 @@ namespace CosmicShore.Gameplay
             // Near the seal itself, not anywhere in the slab its plane cuts through space.
             if (distance > aiCoachOwnsTriggersWithin ||
                 (ship.position - gate.Position).sqrMagnitude > aiCoachOwnsTriggersWithin * aiCoachOwnsTriggersWithin)
-                return false;
+                return restOffSeals;
             var read = ReadFor(pilot, ringNo);
-            if (read == null) return false;
+            if (read == null) return restOffSeals;
             bool closing = Vector3.Dot(ship.forward, -Mathf.Sign(side) * n) > 0.2f;
             float speed = SpeedOf(pilot, ship);
             bool stroke = inMouth && ((closing && distance <= Mathf.Max(40f, aiStrokeLeadSeconds * speed))

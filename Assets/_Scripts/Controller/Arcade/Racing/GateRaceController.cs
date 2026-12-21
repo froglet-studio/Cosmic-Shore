@@ -364,6 +364,13 @@ namespace CosmicShore.Gameplay
             Mathf.Max(AICrystalDetourSlack, LearnedCrystalDetourSlack(pilot));
 
         /// <summary>
+        /// Whether <paramref name="pilot"/> may take its hull's learned REFUEL detour (<see cref="RaceAIRefuelGenesSO"/>:
+        /// a prism on the way while the ramp's tank is low). True in every mode unless it says otherwise; Spearline's
+        /// intro rung stands it down, so its rivals race on the tank a first-time pilot has (SPEARLINE.md section 3b).
+        /// </summary>
+        protected virtual bool AIRefuelsFor(IPlayer pilot) => true;
+
+        /// <summary>
         /// The pilot's hull's LEARNED crystal detour budget (<see cref="RaceAICrystalGenesSO"/>, Garrett 2026-11-16): a
         /// gene of the hull's Time genome, 0 until a search finds that taking crystals on the way wins. Relaxes Yash's
         /// waypoints-only rule only as far as the training proves it pays.
@@ -1490,7 +1497,8 @@ namespace CosmicShore.Gameplay
                 // A prism ON THE WAY while the ramp's tank is low (the Rhino ploughs fuel, the Swordfish slices it;
                 // RHINO_RAMP_BOOST.md § Fuel), as far as the hull's learned refuel genes allow (RaceAIRefuelGenesSO, no
                 // row = never). Before the race line, so a hull flying one still refuels when its genes say it pays.
-                if (!misjudged && refuel.TryAim(captured, self, gate.Position, aiCrystalScanSeconds, out Vector3 prismAim))
+                if (!misjudged && AIRefuelsFor(captured) &&
+                    refuel.TryAim(captured, self, gate.Position, aiCrystalScanSeconds, out Vector3 prismAim))
                 {
                     pilot.ReportObjective(AIPilot.ObjectivePhase.CrystalDetour, prismAim, ringNo, lap);
                     return prismAim;
