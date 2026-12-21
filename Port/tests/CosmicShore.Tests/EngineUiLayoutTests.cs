@@ -380,4 +380,36 @@ public class TmpAutoSizePreferredTests : IDisposable
 
         Assert.Equal(9 * 6f * 36f / 10f, title.rectTransform.rect.width, 1);
     }
+
+    /// <summary>TMP's text setter marks the layout dirty: a title set after the first pass is re-sized by its group.</summary>
+    [Fact]
+    public void SettingTheText_ReSizesItInItsGroup_AtTheNextCanvasUpdate()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        row.sizeDelta = new Vector2(1100f, 46f);
+        var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.childControlWidth = true;
+        h.childForceExpandWidth = false;
+        var title = AutoSized(row, "Run");
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        Assert.Equal(3 * 6f * 3.6f, title.rectTransform.rect.width, 1);
+
+        title.text = "Skim Race";
+        loop.Tick(1f / 60f);
+
+        Assert.Equal(9 * 6f * 3.6f, title.rectTransform.rect.width, 1);
+    }
+
+    [Fact]
+    public void SettingTheSameText_LeavesTheLayoutAlone()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        var title = AutoSized(row, "Skim Race");
+        _ = title.preferredWidth;                      // laid out once
+        Assert.False(title.havePropertiesChanged);
+        title.text = "Skim Race";
+        Assert.False(title.havePropertiesChanged);
+        title.fontSizeMax = 40f;
+        Assert.True(title.havePropertiesChanged);
+    }
 }
