@@ -48,6 +48,20 @@ namespace CosmicShore.Launcher
         }
 
         /// <summary>
+        /// The warm engine starts behind the host app the person is using (the Froglet Hub, Shombith 2026-12-21: "everything
+        /// is very slow in the actual Atlas because the engine is starting"): this launcher, and so everything it starts
+        /// (git, the build, the player), runs below normal priority, so it takes only the time the PC is not using.
+        /// Windows hands the priority down to child processes; the player raises its own when its window is shown
+        /// (HostWindow.Foreground).
+        /// </summary>
+        static void Background()
+        {
+            if (!OperatingSystem.IsWindows()) return;
+            try { System.Diagnostics.Process.GetCurrentProcess().PriorityClass = System.Diagnostics.ProcessPriorityClass.BelowNormal; }
+            catch (Exception) { } // a start at normal priority is slower for the host, never wrong
+        }
+
+        /// <summary>
         /// Amoebius [--page play|build|options|console] [--screenshot out.png --frames N] [--offline] [amoebius://play/MODE?i=N&amp;p=N] [--auto play|play-online|update|android|ios|claude-install|launcher-update:REV] [--updated FROM]
         /// The flags exist for docs and tests: a scripted run renders N frames, saves a screenshot and exits.
         /// </summary>
@@ -79,7 +93,7 @@ namespace CosmicShore.Launcher
             }
             if (installTo != null) return LauncherUpdater.FinishInstall(installTo, waitPid, updatedFrom); // no window: swap and relaunch
             // A host app's warm engine starts with no window, building the branch first when it has to (3: it could not, or the link was refused).
-            if (link != null && TestSceneLink.IsWarm(link)) return StartDirect(link) ? 0 : 3;
+            if (link != null && TestSceneLink.IsWarm(link)) { Background(); return StartDirect(link) ? 0 : 3; }
             if (link != null && shot == null && StartDirect(link)) return 0; // a link whose game is already built: no launcher window
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();

@@ -12,7 +12,9 @@ namespace CosmicShore.Player
     /// no taskbar button of its own, and the player closes when the host is gone. The host starts it
     /// <c>--hidden --borderless</c> with a control port and tells it where to be: <c>window place X,Y,WxH</c>,
     /// <c>window show</c>, <c>window hide</c> (<see cref="ControlServer"/>). While hidden with nothing asked of it,
-    /// the player idles (a few ticks a second, nothing drawn) so a warm engine costs the PC next to nothing.
+    /// the player idles (a few ticks a second, nothing drawn) so a warm engine costs the PC next to nothing. While it is
+    /// hidden it also runs below normal priority, and its boot draws only a few frames a second
+    /// (<see cref="Foreground"/>, PlayerWindow.HostBooting), so the host stays quick while the engine starts.
     /// <para>Ownership is Windows only (user32). On other systems the window commands still work; the window is
     /// then an ordinary top-level one.</para>
     /// </summary>
@@ -31,10 +33,28 @@ namespace CosmicShore.Player
 
         static long _checkedAt;
 
+        /// <summary>
+        /// Priority follows the window (Shombith, 2026-12-21: the Atlas was slow while the engine started): normal while the
+        /// level is shown and played, below normal while hidden, so a warm engine never takes time the host needs. An AI
+        /// seat plays while hidden and keeps normal priority. Windows only: elsewhere raising it again needs a privilege.
+        /// </summary>
+        public static void Foreground(bool shown)
+        {
+            if (Owner == 0 || !OperatingSystem.IsWindows()) return;
+            var want = shown || AiSeat.On ? System.Diagnostics.ProcessPriorityClass.Normal : System.Diagnostics.ProcessPriorityClass.BelowNormal;
+            try
+            {
+                using var me = System.Diagnostics.Process.GetCurrentProcess();
+                if (me.PriorityClass != want) me.PriorityClass = want;
+            }
+            catch (Exception e) { Console.WriteLine("[host] priority: " + e.Message); }
+        }
+
         /// <summary>Make the host's window the owner of ours. Called once, while ours is still hidden.</summary>
         public static void Attach(IView view)
         {
             if (Owner == 0) return;
+            Foreground(view is IWindow { IsVisible: true });
             if (!OperatingSystem.IsWindows()) { Console.WriteLine("[host] --owner needs Windows: the window stays its own"); return; }
             try
             {
@@ -73,11 +93,13 @@ namespace CosmicShore.Player
             {
                 case "show":
                     shown();
+                    Foreground(true);
                     w.IsVisible = true;
                     w.Focus();
                     break;
                 case "hide":
                     w.IsVisible = false;
+                    Foreground(false);
                     GiveFocusBack();
                     break;
                 case "place":
@@ -85,6 +107,7 @@ namespace CosmicShore.Player
                     shown();
                     w.Position = at;
                     w.Size = size;
+                    Foreground(w.IsVisible); // a hidden window can be placed ahead of its show
                     break;
                 case "state": break;
                 default: return $"bad verb '{verb}': show, hide, place X,Y,WxH, state";
