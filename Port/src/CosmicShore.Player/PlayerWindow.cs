@@ -124,6 +124,7 @@ namespace CosmicShore.Player
             _boot?.Dispose();
             _inputBridge?.Dispose();
             Control?.Dispose();
+            EngineLink.Dispose();
         }
 
         /// <summary>Called after GL is up, before the game boots — a mobile host adds its touch backend here.</summary>
@@ -220,6 +221,7 @@ namespace CosmicShore.Player
             // Unity. Time.Advance caps deltaTime at the project's Maximum Allowed Timestep, so a slow frame
             // cannot run away the simulation. FrameTimingManager measures the real frame in both kinds of run.
             float step = Scripted ? 1f / 60f : (float)dt;
+            if (EngineLink.Active) EngineLink.ApplyInput(_inputBridge);
             _inputBridge.BeforeTick();
             BeforeTick?.Invoke(step);
             _script.BeforeTick(_frameIndex);
@@ -366,6 +368,7 @@ namespace CosmicShore.Player
             if (FrameRecorder.TryPath(_frameIndex, out var recPath))
                 Capture(recPath, w, h);
             Control?.AfterPresent(p => Capture(p, w, h), w, h);
+            if (EngineLink.Active) LinkReadBack(w, h, renderMs);
             if (Scripted && _frameIndex >= _lastFrame)
             {
                 _boot.Log.PrintSummary();
@@ -526,6 +529,48 @@ namespace CosmicShore.Player
             _virtualFbo = _gl.GenFramebuffer();
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, _virtualFbo);
             _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, _virtualColor, 0);
+        }
+
+        readonly uint[] _linkPbo = new uint[2];
+        int _linkW, _linkH;
+        long _linkDrawn, _linkPending;
+
+        /// <summary>
+        /// The frame to the host's link (<see cref="EngineLink"/>): read into one pixel-pack buffer while the one
+        /// filled last frame is mapped and sent, so the read-back never waits on the GPU's current frame.
+        /// </summary>
+        unsafe void LinkReadBack(int w, int h, double renderMs)
+        {
+            if (!EngineLink.Fits(w, h)) return;
+            long bytes = (long)w * h * 4;
+            if (_linkPbo[0] == 0) _gl.GenBuffers(2, _linkPbo);
+            if (w != _linkW || h != _linkH)
+            {
+                foreach (var b in _linkPbo)
+                {
+                    _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, b);
+                    _gl.BufferData(BufferTargetARB.PixelPackBuffer, (nuint)bytes, null, BufferUsageARB.StreamRead);
+                }
+                _linkW = w; _linkH = h; _linkDrawn = 0;
+            }
+            int write = (int)(_linkDrawn & 1);
+            _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write]);
+            _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, null);
+            long previous = _linkPending;
+            _linkPending = _frameIndex;
+            if (++_linkDrawn > 1)
+            {
+                _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write ^ 1]);
+                void* src = _gl.MapBufferRange(BufferTargetARB.PixelPackBuffer, 0, (nuint)bytes, MapBufferAccessMask.ReadBit);
+                if (src != null)
+                {
+                    FrameTimingManager.TryGetLastFrame(out _, out double simMs);
+                    EngineLink.Publish(src, w, h, previous, LastFrameMs() > 0 ? LastFrameMs() : renderMs, simMs);
+                    _gl.UnmapBuffer(BufferTargetARB.PixelPackBuffer);
+                }
+            }
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, 0);
         }
 
         unsafe void Capture(string path, int w, int h)

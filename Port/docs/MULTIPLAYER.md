@@ -514,7 +514,9 @@ play). The launcher's **START ONLINE** runs the game with networking on; **START
   removed key is sent as null), leaves, deletes (host) and removes players (host). A refresh that finds the
   lobby gone (404) or the player no longer in it (403, or missing from the roster) closes the handle and
   raises `Deleted`, as the SDK does; players missing since the last refresh raise `PlayerLeaving`.
-- **Heartbeat**: the host heartbeats every lobby it holds every 15 s (UGS marks one inactive after 30 s).
+- **Heartbeat**: the host sends one heartbeat every 8 s, to the lobby it holds that waited longest (UGS
+  allows a player 5 per 30 s across all its lobbies, and marks a lobby inactive after 30 s without one): one
+  lobby is kept at 8 s, two at 16 s each, three at 24 s.
 - **The match**: with `WithRelayNetwork`, the host allocates on UGS Relay and starts the NetworkManager
   host on it before the lobby exists; the lobby carries the join code as member-visible data
   (`amoebius_relay`, never shown to the game as a session property) and the host's allocation id. A joiner

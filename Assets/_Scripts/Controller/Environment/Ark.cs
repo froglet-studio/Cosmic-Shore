@@ -238,12 +238,40 @@ namespace CosmicShore.Gameplay
         public int AliveCount => _aliveCount;
 
         /// <summary>
-        /// Summed volume of the live hull prisms as of the last integrity scan. The cell the Ark sails in takes this
-        /// (and <see cref="AliveCount"/>) back out of the measures its phase reads: the Ark is the squads' ship, not
-        /// the world's growth, so it never holds a world in Frenzy (Garrett, 2026-12-18).
+        /// The live hull prisms bound to <paramref name="cell"/>, and their summed volume, as of the last integrity
+        /// scan. Each cell takes exactly these back out of the measures its phase reads: the Ark is the squads' ship,
+        /// not the world's growth, so it never holds a world in Frenzy (Garrett, 2026-12-18). Per cell, so an Ark
+        /// straddling a boundary or sailing out never makes a cell's measure jump.
         /// </summary>
-        public float AliveVolume => _aliveVolume;
-        float _aliveVolume;
+        public void HullIn(Cell cell, out int prisms, out float volume)
+        {
+            prisms = 0;
+            volume = 0f;
+            for (int i = 0; i < _hullByCell.Count; i++)
+                if (_hullByCell[i].Cell == cell)
+                {
+                    prisms = _hullByCell[i].Prisms;
+                    volume = _hullByCell[i].Volume;
+                    return;
+                }
+        }
+
+        struct HullShare { public Cell Cell; public int Prisms; public float Volume; }
+        readonly List<HullShare> _hullByCell = new(2);
+
+        void AddHullShare(Cell cell, float volume)
+        {
+            for (int i = 0; i < _hullByCell.Count; i++)
+                if (_hullByCell[i].Cell == cell)
+                {
+                    var share = _hullByCell[i];
+                    share.Prisms++;
+                    share.Volume += volume;
+                    _hullByCell[i] = share;
+                    return;
+                }
+            _hullByCell.Add(new HullShare { Cell = cell, Prisms = 1, Volume = volume });
+        }
 
         /// <summary>Hull integrity in [0, 1]. 1 until the hull has finished laying.</summary>
         public float HealthFraction =>
@@ -709,8 +737,9 @@ namespace CosmicShore.Gameplay
             }
             if (!any) return false;
 
-            int pick = ArkReactor.NearestEmpty(_slotPositions, _slotEmpty,
-                transform.InverseTransformPoint(ReactorTransform.position));
+            int pick = ArkReactor.WoundEmpty(_slotPositions, _slotEmpty,
+                transform.InverseTransformPoint(ReactorTransform.position),
+                _reactorDefinition ? _reactorDefinition.WoundRadius : 0f);
             if (pick < 0) return false;
             var target = _slots[pick];
 
@@ -1244,18 +1273,19 @@ namespace CosmicShore.Gameplay
             }
 
             int alive = 0;
-            float aliveVolume = 0f;
+            _hullByCell.Clear();
+            var index = PrismSpatialIndex.Instance;
             for (int i = 0; i < _prisms.Count; i++)
             {
                 var prism = _prisms[i];
                 if (prism && !prism.destroyed && prism.gameObject.activeInHierarchy)
                 {
                     alive++;
-                    aliveVolume += prism.CachedVolume;
+                    var cell = index != null && prism.SpatialIndexId >= 0 ? index.BoundCell(prism.SpatialIndexId) : null;
+                    if (cell) AddHullShare(cell, prism.CachedVolume);
                 }
             }
             _aliveCount = alive;
-            _aliveVolume = aliveVolume;
 
             if (alive == 0 && TotalCount > 0)
             {

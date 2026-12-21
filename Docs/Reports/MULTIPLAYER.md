@@ -18,7 +18,7 @@ report on the 2-5 Dec tests (2026-12-07) and the one before it (2026-10-24) are 
 - **B65's lobby reconnect worked twice live.** Kyoki's lobby websocket failed twice on 11 Dec; both times the game told
   the lobby service it was still there (`lobbyReconnect ... ok (3/3)`) and nobody was removed from the party.
 - **B59 did not come back:** no Netcode RPC permission error on any host, across 11 launches and returns with guests
-  and four guests leaving.
+  and four guests leaving. Corrected 2026-12-20: the Bug Ledger has it on a Serpent on 8 Dec 00:15 UTC on a build with the fix (`NetworkVesselImpactor`, not covered by it); the second half covers the vessel's seven other owner-only RPCs (protocol 57), not played.
 - **B58 is not proven yet.** Two host drops, no "party is full" refusal, but nobody pressed Join in the gap.
 - Joins are faster: press to seated 3.7-6.9 s (5 Dec: 6.0-13.8 s).
 
