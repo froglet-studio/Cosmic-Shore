@@ -376,3 +376,32 @@ items:
       on arc.social.'
   src:
   - 'Port PRs #3018 and #3020, Docs/PartySystem/BUGS.md B58, Docs/Multiplayer/BUGS.md B52, 2026-12-20'
+- id: mode-override-review
+  name: Review every mode override against the HyperSea rule
+  area: game
+  is: A check that lists every place a mode bends the HyperSea's rules outside a party game, so each one is reviewed.
+  in: x
+  prop:
+    s: add
+    note: 'Since 2026-12-19 only a party game may break the rules of the HyperSea (LOCKED_RULES.md, PR #3007), and Garrett''s
+      companion rule is to fix the system rather than bolt on an exception. The Frenzy exceptions were removed by hand (#2968,
+      #3009), but nothing finds the rest: CellRuleSetSO assets laid on with Cell.SetModeRules, per-mode vessel switches,
+      mode-only phase or spawn rules. A small check (a Tools/Build script, run by /ship and shown on the atlas as a lens
+      on game cards) would list each override that sits outside a ModeGenre.IsParty game, with its file and the mode that
+      sets it, so the list shrinks to zero or each survivor gets a decision.'
+  src:
+  - 'Docs/claude/LOCKED_RULES.md (2026-12-19); Docs/ECOSYSTEM.md; PRs #3007, #2968, #3009'
+- id: footage-look-requests
+  name: Trailer look requests land on the atlas card they change
+  area: tooling
+  is: The footage loop's look-layer requests (game changes a trailer needs) become atlas ideas on the card they touch.
+  in: x
+  prop:
+    s: add
+    note: 'The footage quality loop (PR #2673, Docs/FootageLoop/README.md) escalates a problem the cut and shoot levers
+      cannot fix to the look layer: a change to the game, sent to a look thread. Those requests sit in the loop''s own folder,
+      where nobody planning the game sees them. Writing each one as an atlas idea on the card it changes (a vessel, a cell,
+      the sky, a colour set), with the failing criterion and the reel that showed it, puts what the trailer needs beside
+      the game work it competes with, and lets an editor plan it like any other idea.'
+  src:
+  - 'Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673'
