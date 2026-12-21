@@ -5,19 +5,19 @@
       "topGameAllocators": [
         [
           "PoolRefill.Squirrel Prism",
-          29.293
+          26.369
         ],
         [
           "VesselImpactor.AcceptImpactee",
-          6.753
+          6.78
         ],
         [
           "Vessel.Prism.CreateBlock",
-          5.06
+          5.25
         ],
         [
           "PoolActivate.Squirrel Prism",
-          2.209
+          1.97
         ],
         [
           "SnowChanger.RenderMeshInstanced",
@@ -25,7 +25,7 @@
         ],
         [
           "Prism.Destroy.EffectRequest",
-          1.518
+          1.439
         ]
       ],
       "verdict": "REGRESSION"
@@ -72,7 +72,7 @@
   ],
   "bugs": {
     "open": 345,
-    "source": "263 branch(es)",
+    "source": "261 branch(es)",
     "top": [
       {
         "id": "E-cdf0c783c1",
@@ -247,7 +247,7 @@
     }
   ],
   "gatesOk": true,
-  "generatedUtc": "2026-12-20T11:11:50Z",
+  "generatedUtc": "2026-12-21T13:33:58Z",
   "next": [
     "Resolve: Performance regression in MinigameGrizzlyCharge|MinigameGrizzlyCharge (mrglo, 2026-11-26 07:35:31, commit ?..0b161b0e22): gcKB 84.00566864013672 -> 181.32281494140625 (+116%)",
     "Resolve: Performance regression in Menu_Main|S2-4min (will, 2026-11-09 12:18:51, commit 2cf1b6587f..d07176ee34): p95Ms 5.383793830871582 -> 6.65119743347168 (+24%)",
@@ -263,22 +263,24 @@
     "Resolve: Performance regression in Menu_Main|Garland (owner, 2026-12-15 23:48:56, commit ?..4a1f39c8ae): marker BehaviourUpdate 1.7693 -> 3.0452 ms/frame (+72%)",
     "Resolve: Performance regression in Menu_Main|Garland (owner, 2026-12-15 23:48:56, commit ?..4a1f39c8ae): marker CoroutinesDelayedCalls 0.1594 -> 0.4127 ms/frame (+159%)",
     "Resolve: Performance regression in Menu_Main|Garland (belac, 2026-12-17 12:02:43, commit ?..ac06f34959): gcKB 16.043190002441406 -> 34.20168685913086 (+113%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 29.293 KB/frame (+229%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: VesselImpactor.AcceptImpactee allocates 3.412 -> 6.753 KB/frame (+98%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 5.06 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 1.518 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 2.209 KB/frame (+204%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: SkimmerImpactor.AcceptImpactee allocates 0.069 -> 0.169 KB/frame (+145%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.066 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.FastGrowPrism allocates 0.693 -> 1.011 KB/frame (+46%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.799 KB/frame (+403%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.975 KB/frame (+98%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: TeamCrystalImpactor.AcceptImpactee allocates 0.022 -> 0.082 KB/frame (+273%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Schedule: 0.063 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.829 KB/frame (+198%)",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: SnowChanger.RenderMeshInstanced allocates 0 -> 1.523 KB/frame (n/a)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 26.369 KB/frame (+196%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: VesselImpactor.AcceptImpactee allocates 3.412 -> 6.78 KB/frame (+99%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 5.25 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: ShellContact.Dispatch allocates 0.137 -> 0.2 KB/frame (+46%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 1.439 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: SkimmerImpactor.AcceptImpactee allocates 0.069 -> 0.205 KB/frame (+197%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.97 KB/frame (+171%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.FastGrowPrism allocates 0.693 -> 1.101 KB/frame (+59%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.79 KB/frame (+397%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: TeamCrystalImpactor.AcceptImpactee allocates 0.022 -> 0.092 KB/frame (+318%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.878 KB/frame (+78%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Schedule: 0.064 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker PoolMiss.Squirrel Prism: 0.657 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: ForcefieldCrackleController.Update allocates 0.497 -> 0.654 KB/frame (+32%)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.764 KB/frame (+175%)",
     "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker UIThemeLive.Sweep: 0.207 KB/frame",
-    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.198 KB/frame",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: SnowChanger.RenderMeshInstanced allocates 0 -> 1.523 KB/frame (n/a)",
+    "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.144 KB/frame",
     "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker UIThemeLive.Sweep.Collect: 0.207 KB/frame",
     "Resolve: Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Sleep: 0.063 KB/frame",
     "Capture S2 Lattice in Release (no valid baseline yet): Play Menu_Main in Release, Cell Selector > Lattice, and keep playing 8 minutes: the editor captures S2 by itself",
@@ -303,22 +305,24 @@
     "Performance regression in Menu_Main|Garland (owner, 2026-12-15 23:48:56, commit ?..4a1f39c8ae): marker BehaviourUpdate 1.7693 -> 3.0452 ms/frame (+72%)",
     "Performance regression in Menu_Main|Garland (owner, 2026-12-15 23:48:56, commit ?..4a1f39c8ae): marker CoroutinesDelayedCalls 0.1594 -> 0.4127 ms/frame (+159%)",
     "Performance regression in Menu_Main|Garland (belac, 2026-12-17 12:02:43, commit ?..ac06f34959): gcKB 16.043190002441406 -> 34.20168685913086 (+113%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 29.293 KB/frame (+229%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: VesselImpactor.AcceptImpactee allocates 3.412 -> 6.753 KB/frame (+98%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 5.06 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 1.518 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 2.209 KB/frame (+204%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: SkimmerImpactor.AcceptImpactee allocates 0.069 -> 0.169 KB/frame (+145%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Fauna.Boid.Update: 0.066 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.FastGrowPrism allocates 0.693 -> 1.011 KB/frame (+46%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.799 KB/frame (+403%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.975 KB/frame (+98%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: TeamCrystalImpactor.AcceptImpactee allocates 0.022 -> 0.082 KB/frame (+273%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Schedule: 0.063 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.829 KB/frame (+198%)",
-    "Allocation regression in Amoebius SkimRace|I2|3p: SnowChanger.RenderMeshInstanced allocates 0 -> 1.523 KB/frame (n/a)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.Squirrel Prism allocates 8.908 -> 26.369 KB/frame (+196%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: VesselImpactor.AcceptImpactee allocates 3.412 -> 6.78 KB/frame (+99%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Vessel.Prism.CreateBlock: 5.25 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: ShellContact.Dispatch allocates 0.137 -> 0.2 KB/frame (+46%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.Destroy.EffectRequest: 1.439 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: SkimmerImpactor.AcceptImpactee allocates 0.069 -> 0.205 KB/frame (+197%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: PoolActivate.Squirrel Prism allocates 0.726 -> 1.97 KB/frame (+171%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: PoolRefill.FastGrowPrism allocates 0.693 -> 1.101 KB/frame (+59%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SpatialBind allocates 0.159 -> 0.79 KB/frame (+397%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: TeamCrystalImpactor.AcceptImpactee allocates 0.022 -> 0.092 KB/frame (+318%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: LOD.Sweep allocates 0.493 -> 0.878 KB/frame (+78%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Schedule: 0.064 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker PoolMiss.Squirrel Prism: 0.657 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: ForcefieldCrackleController.Update allocates 0.497 -> 0.654 KB/frame (+32%)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: Prism.Create.SOAPRaise allocates 0.278 -> 0.764 KB/frame (+175%)",
     "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker UIThemeLive.Sweep: 0.207 KB/frame",
-    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.198 KB/frame",
+    "Allocation regression in Amoebius SkimRace|I2|3p: SnowChanger.RenderMeshInstanced allocates 0 -> 1.523 KB/frame (n/a)",
+    "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker Prism.CreationQueue.Drain: 0.144 KB/frame",
     "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker UIThemeLive.Sweep.Collect: 0.207 KB/frame",
     "Allocation regression in Amoebius SkimRace|I2|3p: new allocating marker CrystalChargeArcs.Sleep: 0.063 KB/frame"
   ],
