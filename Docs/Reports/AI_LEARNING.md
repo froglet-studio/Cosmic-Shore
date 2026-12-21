@@ -1,86 +1,70 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-20 22:23 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-21 22:25 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**8 new flight(s)** since the last learn.
+**2 new flight(s)** since the last learn.
 
-## Marionette
+## SkimRace
 
-New flights: JewelWasp 1.
+New flights: Squirrel 1.
 
-**No learner reads these yet** (the sweep's to-do): JewelWasp.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| JewelWasp | I1 | 1 | 0 | - | - | 2026-11-22 20:11 |
-| JewelWasp | I2 | 1 | 0 | - | 0 of 1 | 2026-12-19 22:10 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-```
-
-## Spearline
-
-New flights: Swordfish 6.
-
-- **Swordfish: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy SwordfishAIBoostPolicy).
+- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Swordfish | I1 | 13 | 1 | 238 s | 2 of 5 | 2026-12-19 22:46 |
+| Squirrel | I1 | 28 | 4 | 40 s | 4 of 15 | 2026-12-16 22:27 |
+| Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
+| Squirrel | I3 | 2 | 0 | - | 0 of 1 | 2026-12-10 09:19 |
+| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-swordfish     31      9   11.5   124       0%     0%    4/31   0: 20, 4: 9, 1: 4, 2: 3
+squirrel      88      0    0.0   180       1%     2%    0/88   0: 86
 ```
 
-## Windrow
+## Slingshot
 
-New flights: Rhino 1.
+New flights: Stoat 1.
 
-- `learn_drives_from_flights --write`: OK. nothing.
-- `learn_drives_from_flights --check`: OK. check: OK
+- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Rhino | I1 | 1 | 0 | - | 1 of 1 | 2026-11-18 00:29 |
-| Rhino | I2 | 1 | 0 | - | 1 of 1 | 2026-12-19 22:09 |
+| Stoat | I1 | 47 | 16 | 48 s | 18 of 47 | 2026-12-13 01:41 |
+| Stoat | I2 | 22 | 1 | 75 s | 1 of 21 | 2026-12-13 22:08 |
+| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
+| Stoat | I4 | 58 | 1 | 281 s | 2 of 52 | 2026-12-21 13:21 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+stoat        294     15   14.8   140       0%     1%  129/294  0: 89, 1: 39, 5: 28, 7: 22
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_DRIVES_Windrow.md`
+- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-12-21)
+## What the sweep judged (2026-12-22)
 
-8 new races, all flown by Yash on 2026-12-19 on `bleeding-edge` (build `cffe50cdfb`): Spearline 6 (Swordfish, I1),
-Windrow 1 (Rhino, I2) and Marionette 1 (Jewel Wasp, I2). No policy asset changed, so there was no number to check
-against a build.
-- **Spearline (Swordfish, report only: no measure for `RampBoostAIPolicySO`):** three matches have a result, all
-  against Legendary rivals. The AI won two (175.7 s and 194.1 s, the person 5 and 4 gates short) and the person won
-  one (237.5 s, the AIs 3 and 4 gates short). The AI races well enough to win here; the rival table's "4 of 31
-  finished, 20 stalls at index 0" is the recorder item below, not a stuck AI. The other three races were left or
-  stopped after 0 to 2 gates.
-- **Windrow (Rhino, nothing written: 2 finished races, the learner writes from 3):** the person won 12607 volume to
-  0 and 0 against two Legendary Rhino seats at I2. The rival report has no rows for Windrow although the flight
-  carries 836 rival samples, so the sweep cannot say why the seats scored nothing (see Waiting on).
-- **Marionette (Jewel Wasp, no learner):** a Legendary AI seat won in 69.5 s at I2 with the person 11 hits short and
-  the other seat 7 short. Nothing to write.
+2 new races, both on `bleeding-edge`: Skim Race 1 (Squirrel, I1, shombith's ledger, flown 2026-12-16 on build
+`1988fd599f`) and Slingshot 1 (Stoat, I4, gradi's ledger, flown 2026-12-21 on build `47e46c1185`). No policy asset
+changed, so there was no number to keep or drop.
+- **Skim Race (Squirrel, report only):** the person finished 24 of 24 in 39.8 s, the fastest finished I1 race on
+  record, and Gold won. The build has the AI's last change (`3ed6ef212`). The three AI seats were Easy (the flight's
+  `rivalDifficulty` field says Medium, its `rivalDifficulties` say Easy): Bob, on the person's own team, shares the
+  winning time, and the two opposing seats ended 15 and 16 crystals short. Easy seats at I1 losing to a clean run is
+  the intended rung, so nothing to fix. This race replaces an AI-won race among the learner's "fastest 3 finished",
+  but one AI-won race (2026-12-11 15:24) is still there (the learner item below stays open).
+- **Slingshot (Stoat, report only, not judged: Yash, 2026-11-10):** a solo I4 run, 16 of 16 rings in 281 s, no AI
+  seats in the race.
 - `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK.
 
 ## Waiting on
@@ -169,3 +153,6 @@ against a build.
   the "finished" mismatch item (the flight says not finished, the learner counts 2 of 2). Spearline adds 6 Swordfish
   races to the `RampBoostAIPolicySO` item (13 now; the AI won 2 of the 3 new matches with a result, so the measure is
   what is missing, not the AI). Marionette adds 1 Jewel Wasp race to To build (2 there).
+- **2026-12-22:** nothing new to wait on. Skim Race's rival table still reads 0 rings and 0 of 88 finished while an
+  AI seat shared the win (the rival ring progress item above), and the flight's `rivalDifficulty` field said Medium
+  for Easy seats: check that field in the same recorder fix.
