@@ -233,6 +233,15 @@
     fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the
       volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the
       nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause.
+  - 'on': nx
+    q: 'Since 2026-12-19 a locked rule says only a party game breaks the rules of the HyperSea (Docs/claude/LOCKED_RULES.md,
+      PR #3007), and Docs/ECOSYSTEM.md now names the voyage harbour''s MissionCellRules overlay (fauna every 120 s, no Ark
+      regrowth in a Frenzy, laid over every cell by VoyageHarbour through Cell.SetModeRules) as the next exception under
+      review. The step "The Ark regrows" leans on that overlay: if it goes, what stops an Ark healing in a Frenzy?'
+    fill: 'Derive it instead of laying it on: an Ark heals from its held nucleus, and a nucleus in a Frenzy cell is
+      contested by every creature and rival, so it is not held while the cell is in Frenzy. Then the no-heal rule falls
+      out of what a held nucleus means in every cell, the harbour overlay keeps only what is truly ecology (or goes),
+      and MissionFrenzyRulesTests checks the derived rule.'
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md
