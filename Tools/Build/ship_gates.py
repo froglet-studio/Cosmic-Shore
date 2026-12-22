@@ -119,7 +119,9 @@ GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/auth
                    'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
                    # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
                    # a fauna species gains configs and the table was not regenerated: run the script (no --check).
-                   'Tools/Build/author_shapeshifter_cell.py']
+                   'Tools/Build/author_shapeshifter_cell.py',
+                   # every cell made by the cell kit: layout flush and balanced, assets equal to its Python (/cell-maker)
+                   'Tools/Build/cell_kit/cell.py']
 
 
 def generators(root=ROOT):
