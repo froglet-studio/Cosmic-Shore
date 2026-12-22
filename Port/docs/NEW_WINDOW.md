@@ -5,6 +5,10 @@ engine plays one level, silent, and the window around it holds everything else. 
 `Page.Focus`, `--page focus`, the FOCUS chat scope) and opens on the layout last used, or the one named:
 `--page focus:theater|duet|reel`. The rest of the launcher stays one click away (**All pages**).
 
+Amoebius opens here (Shombith, 2026-12-22): with no page named, and for `--page play`, which is what the Froglet Hub's
+Play button sends. The classic pages still open first for another page by name, a link, `--auto`, a docs screenshot, and
+the first start on a PC (`LauncherApp.OpensNewWindow`).
+
 ## What the person sees
 
 - **The bar**: the mark (Nucleus, Mitosis, Pseudopod A, Hex membrane: click to pick), the branch, the **level** (every
