@@ -9,6 +9,11 @@ questionnaire to take to whoever sets prices.
 > [`PROGRESSION_REWARDS.md`](PROGRESSION_REWARDS.md). Where it differs from the payouts below is in its §5;
 > its §4 sets the scale (payouts small; a faction share large, a vessel and an episode medium).
 
+> **Launch and prices (Shombith, 2026-12-22):** Cosmic Shore launches on froglet.games first; Steam is delayed. The website
+> sells 1 Episode Token at $5, 12 at $30 and lifetime access (every episode) at $99, each half price until the beta ends.
+> This replaces the $2 token below. The store, its checkout and its setup guide are in Cosmic-Shore-landing-page
+> `tools/store/README.md`; sales are not open. §5's Steam rules apply again once there is a Steam version.
+
 Owner: Shombith · Related: `Docs/MENU_PROGRESSION_AND_IAP.md`, `Docs/STEAM_EA_INVESTOR_CHECKPOINT.pdf`
 
 ---
