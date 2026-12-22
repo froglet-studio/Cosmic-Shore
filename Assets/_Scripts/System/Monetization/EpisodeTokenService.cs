@@ -78,14 +78,21 @@ namespace CosmicShore.Core
 
         static ProfileEconomy Economy => PlayerDataService.Instance?.CurrentProfile?.Economy;
 
+        // Before the cloud profile merges, CurrentProfile is a local default that the merge throws away.
+        static ProfileEconomy LoadedEconomy => PlayerDataService.Instance is { IsInitialized: true } ? Economy : null;
+
         /// <summary>Unspent tokens. 0 when the profile has not loaded yet.</summary>
         public static int TokenBalance => Economy?.EpisodeTokenBalance ?? 0;
 
-        /// <summary>True when the player already owns this episode.</summary>
+        /// <summary>True when the player bought lifetime access: every episode, now and later.</summary>
+        public static bool HasLifetimeAccess => Economy?.LifetimeAccessOrderIds is { Count: > 0 };
+
+        /// <summary>True when the player already owns this episode, by a token or by lifetime access.</summary>
         public static bool OwnsEpisode(string episodeId)
         {
             var economy = Economy;
             if (economy == null || string.IsNullOrWhiteSpace(episodeId)) return false;
+            if (HasLifetimeAccess) return true;
             return economy.OwnedEpisodeIds != null && economy.OwnedEpisodeIds.Contains(episodeId);
         }
 
@@ -161,6 +168,44 @@ namespace CosmicShore.Core
             return true;
         }
 
+        /// <summary>
+        /// Records a verified order for lifetime access. Repeating an order changes nothing. False when the profile has
+        /// not loaded; the caller retries.
+        /// </summary>
+        public static bool GrantLifetimeAccess(string orderId)
+        {
+            var economy = LoadedEconomy;
+            if (economy == null || string.IsNullOrWhiteSpace(orderId)) return false;
+            economy.LifetimeAccessOrderIds ??= new List<string>();
+            if (economy.LifetimeAccessOrderIds.Contains(orderId)) return true;
+
+            economy.LifetimeAccessOrderIds.Add(orderId);
+            PersistNow();
+            OnTokenBalanceChanged?.Invoke(economy.EpisodeTokenBalance);
+            return true;
+        }
+
+        /// <summary>
+        /// Takes back a refunded order: its lifetime access, and its tokens as far as they are unspent. The order is
+        /// forgotten, so it is credited again if it turns good again (a payment dispute the buyer withdraws).
+        /// </summary>
+        public static void RevokeOrder(string orderId, int tokens)
+        {
+            var economy = LoadedEconomy;
+            if (economy == null) return;
+            bool changed = economy.LifetimeAccessOrderIds != null && economy.LifetimeAccessOrderIds.Remove(orderId);
+            if (economy.RedeemedOrderIds != null && economy.RedeemedOrderIds.Remove(orderId))
+            {
+                economy.EpisodeTokenBalance = Mathf.Max(0, economy.EpisodeTokenBalance - tokens);
+                economy.LifetimeEpisodeTokensPurchased = Math.Max(0, economy.LifetimeEpisodeTokensPurchased - tokens);
+                changed = true;
+            }
+            if (!changed) return;
+
+            PersistNow();
+            OnTokenBalanceChanged?.Invoke(economy.EpisodeTokenBalance);
+        }
+
         // ──────────────────────────────────────────────
         //  Spend
         // ──────────────────────────────────────────────
@@ -188,7 +233,7 @@ namespace CosmicShore.Core
 
             economy.OwnedEpisodeIds ??= new List<string>();
 
-            if (economy.OwnedEpisodeIds.Contains(episodeId))
+            if (OwnsEpisode(episodeId))
             {
                 CSDebug.LogVerbose(CSLogChannel.CloudData, $"[EpisodeToken] '{episodeId}' is already owned - nothing spent.");
                 return false;

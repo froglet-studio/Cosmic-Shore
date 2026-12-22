@@ -65,6 +65,18 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Access codes in release builds (`claude/project-thread-996ouf`, 2026-12-22, Shombith) — REF-COMPILED (player and editor, 0 errors in changed files), PLAYED IN AMOEBIUS AGAINST THE STORE WORKER'S OWN CODE, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY
+
+Notes: `Docs/LAUNCH/ACCESS_CODES.md`. Needs the store's Worker running and its address in `Resources/AccessCodeConfig`.
+
+- [ ] Edit-mode tests `AccessCodeTests` pass.
+- [ ] FrogletTools > Build > Windows x64 (Release) from `development`: the log says the build asks for a code, and `build_manifest.txt` says `accessCode=on`. From `bleeding-edge`: `accessCode=off`.
+- [ ] That build: a wrong code is refused; a guest code opens the menu; closing and starting again does not ask.
+- [ ] Ctrl + Shift + F turns the screen into Team password; the team password opens the menu. Same with both bumpers + Y, and on a phone by holding the title for 3 seconds.
+- [ ] Switch the code off on the store's codes page and start again: the screen says it is no longer active.
+- [ ] Unplug the network with a good code saved: the game still starts.
+- [ ] On a phone, the keyboard does not cover the code field.
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.

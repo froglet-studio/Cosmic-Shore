@@ -1,0 +1,71 @@
+# Access codes: who can start a release build from `development`
+
+Decided by Shombith, 2026-12-22: every release build that goes out from `development` asks for a code before the game
+starts. Each new player gets their own code, from Shombith or from the website store with the game. The Froglet team
+uses one shared password, behind a key combination.
+
+## What a player sees
+
+1. The game signs in and asks for a pilot name, as before. Then **Enter your code** holds the way to the menu.
+2. A good code is remembered on that device. Every start asks the server about it again, so a refunded or switched-off
+   code stops opening the game.
+3. If the server does not answer, a remembered code keeps working for 14 days since its last good check. A first code
+   always needs the internet.
+4. A bought code also adds its Episode Tokens, or lifetime access, to the player's wallet. A refund takes the lifetime
+   access and the unspent tokens back at the next start.
+
+**The team:** on that screen press **Ctrl + Shift + F** (gamepad: both bumpers + Y; touch: hold the title for 3 seconds)
+and type the team password. The combination is public, like this repository. The password is made and replaced on the
+store's private page and checked by the server, so it is not in the game or in this repository.
+
+## Turning it on
+
+1. Set up the store's Worker (landing-page repo, `tools/store/README.md`).
+2. Put its `https://` address in `Assets/Resources/AccessCodeConfig.asset`, **Server Url**.
+
+**While that address is empty, no build asks for a code**, and a build that should have asked says so in the build log.
+
+## Which builds ask
+
+`AccessCodeRule` decides when the player is built, and the build stamp carries the answer (`accessCode`;
+`build_manifest.txt` shows it for Windows builds).
+
+| Build | Asks |
+|---|---|
+| Release build of `development`, a `build/*` branch or a `testbuild/*` tag | yes |
+| Release build that cannot tell where it came from (no git, no ref given) | yes |
+| Release build of any other branch or tag (`master`, `bleeding-edge`, `v*`) | no |
+| Unity development build, the Editor, the browser Toybox | never |
+
+`-accessCode on|off` or `CS_ACCESS_CODE=on|off` overrides the first three rows. On a build server that checks out a bare
+commit, every branch and tag on that commit counts, so set `CS_ACCESS_CODE=off` on the target that builds `master`.
+
+This covers phone builds too. **Before an iOS or Android build with codes goes to a store**, give the reviewer a code,
+and check the store's rules on codes sold outside it.
+
+## The server call
+
+`POST {Server Url}/redeem` with `{"code", "player"}`, where `player` is the Unity player id.
+
+| Answer | The game |
+|---|---|
+| 200 `{"ok":true,"kind","item","tokens","lifetime"}` | opens, and credits `tokens` / `lifetime` |
+| 403 with `reason` `unknown`, `used` or `off` | refuses, in the config's words |
+| anything else, or nothing | treats the server as unreachable; never a refusal |
+
+A buyer or guest code works for 3 player ids, because a reinstall can make a new one. A purchase is credited to each of
+them, once per profile (the order id is a hash of the code). To allow only one credit per purchase, the server has to
+hold the wallet: `ServerEntitlementGate`, which does not know codes yet, so teach `entitlements.js` about them before
+switching it on.
+
+## Limits
+
+It is a door, not a vault. The source is public and the check runs on the player's computer, so someone who builds or
+patches the game themselves can walk round it.
+
+## Where it lives
+
+- `System/Access/AccessCodes.cs` (the check and the credit), `AccessCodeRecord.cs` (the saved codes, one spelling per code)
+- `UI/Privacy/AccessCodeOverlay.cs` (the screen; `ShowRedeem()` opens it from the menu, offered while `AccessCodes.CanRedeem`)
+- `AuthenticationSceneController.NavigateToMainMenu` (the one place the start is held)
+- `Editor/Build/AccessCodeRule.cs`, `Tests/Editor/AccessCodeTests.cs`
