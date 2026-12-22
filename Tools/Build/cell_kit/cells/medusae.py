@@ -15,6 +15,11 @@ KEY = "medusae"
 SEED = 61
 NAME = "Medusae"
 DESCRIPTION = "Six great jellyfish follow one another round the core. Thread their open crowns, ride their arms, and mind the tips of the tentacles."
+ORIGIN = {
+    "maker": "six giant drifters, each jousted for the crystal in its crown, whose bodies stayed where they stopped",
+    "today": "a joust withers the limbs and leaves the body prisms standing (ECOSYSTEM 26.2), for a creature with one body",
+    "needs": "the same death for a giant: a colony comes apart into free members today and leaves no body",
+}
 ORBIT = 800.0            # the procession's radius
 BELL = 225.0             # a great bell's radius
 RIBS = 16

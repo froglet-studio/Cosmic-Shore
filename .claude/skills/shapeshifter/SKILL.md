@@ -1,6 +1,6 @@
 ---
 name: shapeshifter
-description: Work on the SHAPESHIFTERS in the Unity game - the fauna whose body is, at any moment, one body of the fauna ladder or on its way to another (drift, step down when a prism dies, step up when it eats, convert to a real species), the kaiju colony that circles a cell, and the Shapeshifters cell in the Cell Selector. Loads where every part lives (the library, the three prefabs, the nine classes, the cell generator), the rules a change must keep, the tuning knobs, the gates and the hand tests. Use on "/shapeshifter", "the shapeshifters", "the shapeshifter cell", "the kaiju", "make shapeshifters do X", "why does a shapeshifter look / not change / not grow", "convert a shapeshifter", "restore a species", or before editing Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/**, Tools/Build/author_shapeshifter_cell.py or Tools/Build/shapeshifter_harness/**. When a fauna was ADDED or RESHAPED, use /shapeshifter-sync instead. For the system rules load /ecology and /fauna first.
+description: Work on the SHAPESHIFTERS in the Unity game - the fauna whose body is, at any moment, one body of the fauna ladder or on its way to another (drift, step down when a prism dies, step up when it eats, convert to a real species), the kaiju colony that circles a cell, and the Shapeshifters cell in the Cell Selector. Loads where every part lives (the library, the three prefabs, the classes, the cell generator), the rules a change must keep, the tuning knobs, the gates and the hand tests. Use on "/shapeshifter", "the shapeshifters", "the shapeshifter cell", "the kaiju", "make shapeshifters do X", "why does a shapeshifter look / not change / not grow", "convert a shapeshifter", "restore a species", or before editing Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/**, Tools/Build/author_shapeshifter_cell.py or Tools/Build/shapeshifter_harness/**. When a fauna was ADDED or RESHAPED, use /shapeshifter-sync instead. For the system rules load /ecology and /fauna first.
 ---
 
 # Shapeshifters in the game
@@ -61,7 +61,7 @@ one (freed when it dies). The Volvox (`@buds`) ripens at its full count and beco
 **Every asset is generated. Never edit one by hand**: change the generator and run it, or `--check` fails on the next
 session. The library's binary layout is in `unity_export.py`'s header; `ShapeshifterLibrary.cs` is its only reader.
 
-The nine classes, and which may use Unity:
+The classes, and which may use Unity (`Shapeshifter/*.cs` is the full list):
 
 | class | Unity? | job |
 |---|---|---|
@@ -72,6 +72,10 @@ The nine classes, and which may use Unity:
 | `ShapeshifterSerpent` | no | a serpent colony's path (the dragon): circle + swell + its own S, every member on the head's trail |
 | `ShapeshifterSchool` | no | how free shapeshifters swim together by size: room, company, speed and agility (`Steer`, `MannerOf`) |
 | `ShapeshifterRecipes` | no | every colony station's crystal (element x domain); `Converge`, `Split`, `Holds` (twin of `ladder/recipes.py`, bar B18) |
+| `ShapeshifterMurmuration` | no | the swarm that takes a colony's shape before it merges (bars B21, B22, B27); its baked bank is `/shapeshifter-sync`'s |
+| `ShapeshifterEcology`, `ShapeshifterGrowth` | no | graze, split, merge and break to the cell's food (B23); a merged colony grows into its size by eating (B26) |
+| `ShapeshifterRagdoll` | no | how a skin follows its own turning: a hand-made drag chain, stiffness 0.5 (B20; `/fauna-motion` section 3.5) |
+| `ShapeshifterMimic` | yes | runs the murmuration for a converging crowd |
 | `ShapeshifterLibraryAsset` | yes | the ScriptableObject: parse once, shared meshes per form, a decode budget a frame, the species table |
 | `ShapeshifterBody` | yes | one body: its prisms, `Begin` / `Tick` / `Finish` of a change, seats |
 | `ShapeshifterFauna` | yes | the free shapeshifter (a `LightFauna`) |
@@ -159,6 +163,14 @@ head without moving anything behind it, no lap enters the membrane's clearance).
 shrinks (a shrinking circle would move the path under the body). Do not put the S back into a serpent's stations, and
 do not add a dance wave to its spine: either fights the path.
 
+## 4.7 Life in a cell with flora (Shifting Sea, 2026-12-18; `SHAPESHIFTERS.md` section 14)
+
+- The ecology runs ONLY in a cell whose spawn profile has flora. Merging is the lever that holds the number of bodies at the
+  food; a body stops growing when grazing passes what the plants regrow. A cell author adds flora first, shapeshifters second.
+- A crowd merges into the form whose PRISMS it fits best (B25), a Big one needs six bodies, a merged colony is born
+  small and eats its way to size (B26). Spare crystals drop as lime; spare prisms are shed as a skeleton (B28, off by default).
+- Kaiju may be "rare and special, as long as it happens" (Garrett): do not raise their rate to show them off.
+
 ## 5. Colliders (the hard gate)
 
 Hearts are always on: two colliders each, 248 at 24 free shapeshifters and a 100-crystal kaiju. Prism colliders are
@@ -171,7 +183,7 @@ re-run the generator and quote that line.
 
 ```bash
 python3 Tools/Build/fauna_kit/shapeshifter/sync.py --check       # corpus, library, prefabs and cell are current
-bash Tools/Build/shapeshifter_harness/run.sh                     # the C# decoder against the lab: RESULT: PASS, 11 bars
+bash Tools/Build/shapeshifter_harness/run.sh                     # the C# decoder against the lab: RESULT: PASS, every bar from B1 up
 bash Tools/Build/unity_refcompile/run.sh                         # 0 errors in changed files
 bash Tools/Build/unity_refcompile/run.sh --config editor         # the same for ShapeshifterTests.cs
 python3 Tools/Build/check_agent_first.py

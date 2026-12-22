@@ -16,6 +16,11 @@ KEY = "combwild"
 SEED = 67
 NAME = "Combwild"
 DESCRIPTION = "A wild bees' nest with no floor. Fly the lanes between the combs, thread their windows, and skim the dance that tells the bees where the flowers are."
+ORIGIN = {
+    "maker": "bees, over many seasons, laying comb from the mass they bring home",
+    "today": "a Bee Hive builds a hexagonal comb cell by cell in all three teams' colours (ECOSYSTEM 66), 57 cells at most",
+    "needs": "a hive with no last cell, that starts a new sheet one lane away when the old one is full",
+}
 HEX = 31.0               # a cell's side
 LANE = 178.0             # between two combs of a stand
 TETRA = W.unit(np.array([(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)], float))

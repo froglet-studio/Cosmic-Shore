@@ -1562,6 +1562,20 @@ body after the heart is provisioned (one line). Reference compile: 0 errors in c
 4. **A pooled body** that comes back as another element sheds the last one's armour (it did in the harness's
    Time and Space controls; not tested through the pool).
 
+### 🔴 The Spanish dancer (`SpanishDancer`), four element prefabs (`claude/shapeshifter-craft-skills`, 2026-12-21, Garrett) — NOT EDITOR-VERIFIED
+
+Made by `Tools/Build/fauna_kit/unity_port.py spanish_dancer`. Not opened in Unity and not run in Amoebius.
+**Where:** Cell Selector > Barren > Spawn Matrix > "Spanish Dancer".
+
+1. Each element draws as its own form (compare `Docs/Studios/FaunaLab.html`), with no missing mesh or pink material.
+2. The mantle's wave travels along the skirt, and the body answers its turns without wobbling.
+3. Under a Jewel Wasp, RT at a vessel whips the limbs and they return to rest.
+4. Mass and Time from a distance: the kit measures them close to the Rhino's and the Scarab's outline. Can you tell
+   them apart in play?
+5. Shapeshifters cell: a shapeshifter can take this form and convert to the species.
+6. The Atlas beetle (a Big colony of shapeshifters, 2026-12-22): when a crowd forms one, the swarm takes a three-horned
+   beetle's shape before it merges, and the merged body opens its shell and closes its horns without gaps at the joints.
+
 ### 🔴 Four more grown creatures in Unity: Plume, Lantern, Ammon, Nettle, each as four element prefabs (`cece/peaceful-babbage-tsg0kd`, 2026-11-21, Garrett) — NOT EDITOR-VERIFIED
 
 Made exactly as the Ray was (`Tools/Build/fauna_kit/unity_port.py <name>` from `specs/<name>.py`; the Ray's entry
@@ -1705,6 +1719,19 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+
+## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
+
+Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last
+four entries, after Medusae and Combwild.
+
+1. Test Runner, Edit Mode: run `SpawnableAuthoredWorldTests`. All six worlds load.
+2. **Nautilus**: fly in at the great mouth and on through the door in every wall. Say at which room the hull stops fitting.
+3. **Orb Webs**: skim a spiral from rim to hub, leave through the open sector, ride a line to the next web.
+4. **Sea Fans**: dive through a gap in a fan, then turn side on and slalom. A Spanish dancer swims among them.
+5. **Whale Fall**: in at the jaws, down the hall of ribs, out along the tail. The skull is hollow and open at the back.
+6. In each, wait two minutes: plants stand on the world and grow, every creature of the cast appears, the frame rate holds
+   in the densest place (a Nautilus room; a web's hub).
 
 ## 🔴 Cell kit: the Medusae and Combwild cells (Garrett, 2026-12-21)
 
