@@ -24,6 +24,7 @@ python3 Tools/Build/fauna_kit/shapeshifter/sync.py --check      # the gate (abou
 | 1 fit | `corpus.py fit` | a genome for every form with none, and again for every reshaped form | about 10 minutes a body a core |
 | 2 add | `corpus.py add` | the new genome in the corpus's correspondence; no older genome moves | seconds |
 | 3 export | `unity_export.py` | `ShapeshifterLibrary.bytes`: forms, prism seats, lines, paces, element sizes, colonies | under a minute; new lines are measured, about 5 minutes for many |
+| 3b choices | `transitions/choose_reference.py` | which colony a crowd picks, as the lab answers it (bar B25): stale after any new colony | seconds |
 | 4 mimic | `murmuration/fields.py build --stale` | for each new or reshaped COLONY, the solid shape a free swarm gathers into, in `ShapeshifterMurmurationFields.bytes` | seconds a colony |
 | 5 author | `author_shapeshifter_cell.py` | prefabs, the species a shapeshifter can be converted to, the cell and its ladder | seconds |
 | 6 prove | `shapeshifter_harness/run.sh` | the game's C# against the lab, every bar from B1 up | a minute (needs .NET) |

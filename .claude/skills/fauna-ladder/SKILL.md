@@ -258,7 +258,7 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
   better, `references/brief_look.md`.
 - Bars C0 to C7 are printed by `colony.py check <species>`; all must pass. Then sheets at the top count, the bottom
   count and one above `hurt_to`: a stranger must name the animal at all three.
-- There are 26 species (`ladder/colonies/`), all in the game. Worked examples: `whale` (Big, one straight chain), `volvox` (Big, cells on a sphere that close up as one leaves),
+- There are 27 species (`ladder/colonies/`), all in the game. Worked examples: `whale` (Big, one straight chain), `volvox` (Big, cells on a sphere that close up as one leaves),
   `siphonophore` (Giant, literal science), `lionsmane` (Giant, a dome with a curtain; joints solved one by one),
   `kraken` (Kaiju, eleven chains off a hub, an explicit wither order), `dragon` (Kaiju, bonkers: each ring's direction
   comes from its PLACE, so survivors do not move), `leviathan` (Kaiju, a wing as a lattice of spar chains).
@@ -275,7 +275,9 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
 | does it READ as the animal | `blind.py`, then fresh readers | see below |
 | the kit's own gates | fauna-maker step 7 | as on a clean tree |
 
-**The blind naming test** (the independent check on "a stranger names it"; run it after every batch of bodies):
+**The blind naming test** (the independent check on "a stranger names it"; run it after every batch of bodies).
+For colonies: `blind.py /tmp/ladder/cb --colonies atlas_beetle,whale,nautilus,sailfish,luna_moth --lists 1`, and a second set
+with the new one at `<key>@<hurt_to + 1>`; add its `colony:<key>` row to `blind_meant.py` first. Then:
 1. `blind.py --new --lists 2` draws each body as ONE unlabelled four-view picture under a random id in
    `/tmp/ladder/blind/`, writes shuffled `list_<k>.txt`, and puts the key in the SIBLING folder `/tmp/ladder/blindkey/`
    (`--new`: the ladder's new bodies and rung leaders; no flag: all the lab; `--only a,b`). Every run makes new ids

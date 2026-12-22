@@ -73,4 +73,12 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "tern": ("a tern", ["tern"], ["gull", "seabird", "bird"]), "wasp": ("a wasp", ["wasp", "hornet"], ["bee", "insect", "mosquito"]),
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
+    # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
+    "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
+    "colony:horseshoe_crab": ("a horseshoe crab", ["horseshoe crab"], ["trilobite", "stingray", "ray"]),
+    "colony:nautilus": ("a nautilus", ["nautilus", "ammonite"], ["snail", "shell", "squid"]),
+    "colony:whale": ("a whale", ["whale"], ["dolphin", "fish"]),
+    "colony:sailfish": ("a sailfish", ["sailfish", "marlin", "swordfish"], ["fish"]),
+    "colony:luna_moth": ("a luna moth", ["moth"], ["butterfly"]),
+    "colony:mantis_shrimp": ("a mantis shrimp", ["mantis shrimp"], ["shrimp", "lobster", "prawn", "crayfish"]),
 }

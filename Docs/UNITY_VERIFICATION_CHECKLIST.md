@@ -1573,6 +1573,8 @@ Made by `Tools/Build/fauna_kit/unity_port.py spanish_dancer`. Not opened in Unit
 4. Mass and Time from a distance: the kit measures them close to the Rhino's and the Scarab's outline. Can you tell
    them apart in play?
 5. Shapeshifters cell: a shapeshifter can take this form and convert to the species.
+6. The Atlas beetle (a Big colony of shapeshifters, 2026-12-22): when a crowd forms one, the swarm takes a three-horned
+   beetle's shape before it merges, and the merged body opens its shell and closes its horns without gaps at the joints.
 
 ### 🔴 Four more grown creatures in Unity: Plume, Lantern, Ammon, Nettle, each as four element prefabs (`cece/peaceful-babbage-tsg0kd`, 2026-11-21, Garrett) — NOT EDITOR-VERIFIED
 

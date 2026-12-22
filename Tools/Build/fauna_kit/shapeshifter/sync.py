@@ -13,6 +13,7 @@ corpus (corpus.py). So keeping it current is six steps, and this runs them in or
                         genome was fitted (about ten minutes a body a core: the only slow step)
   2  corpus.py add      the new genomes, brought to the corpus's own correspondence; no older genome moves
   3  unity_export.py    the game's library (ShapeshifterLibrary.bytes): forms, seats, lines, paces, element sizes, colonies
+                        then transitions/choose_reference.py: which colony a crowd picks (bar B25)
   4  murmuration/fields.py  a mimic field for every colony that is new or reshaped, so a free swarm can take its shape
   5  author_shapeshifter_cell.py   the prefabs, the species a shapeshifter can be converted to, the cell and its ladder
   6  shapeshifter_harness/run.sh   the game's C# decoder held to the lab's Python (every bar, B1 up)
@@ -50,6 +51,7 @@ import corpus as CORPUS  # noqa: E402
 BODIES = os.path.join(CORPUS.DIR, "bodies.json")
 LIFEFORMS = os.path.join(REPO, "Assets", "_SO_Assets", "Lifeforms")
 EXPORT = os.path.join(HERE, "unity_export.py")
+CHOOSE = os.path.join(HERE, "transitions", "choose_reference.py")      # which colony a crowd picks: a new colony changes the answers
 AUTHOR = os.path.join(BUILD, "author_shapeshifter_cell.py")
 FIELDS = os.path.join(HERE, "murmuration", "fields.py")
 HARNESS = os.path.join(BUILD, "shapeshifter_harness", "run.sh")
@@ -172,7 +174,7 @@ def main(argv):
             problems.append("no fingerprint recorded: " + ", ".join(s["unrecorded"]))
         if s["uncovered"]:
             problems.append("game fauna a shapeshifter cannot be: " + ", ".join(s["uncovered"]))
-        for title, c in (("the game's library", [sys.executable, EXPORT, "--check"]), ("the mimic fields", [sys.executable, FIELDS, "--check"]), ("the prefabs and the cell", [sys.executable, AUTHOR, "--check"])):
+        for title, c in (("the game's library", [sys.executable, EXPORT, "--check"]), ("the crowd's choices (bar B25)", [sys.executable, CHOOSE, "--check"]), ("the mimic fields", [sys.executable, FIELDS, "--check"]), ("the prefabs and the cell", [sys.executable, AUTHOR, "--check"])):
             ok, last = check_of(c)
             print(f"  {title}: {last}")
             if not ok:
@@ -205,6 +207,7 @@ def main(argv):
             step("2 add", [sys.executable, os.path.join(HERE, "corpus.py"), "add"])
         record()
         step("3 the game's library", [sys.executable, EXPORT])
+        step("3b the crowd's choices the game is checked against", [sys.executable, CHOOSE])
         step("4 the mimic fields", [sys.executable, FIELDS, "build", "--stale"])
         step("5 the prefabs, the species table and the cell", [sys.executable, AUTHOR])
         step("6 the decoder against the lab", ["bash", HARNESS])

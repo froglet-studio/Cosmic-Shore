@@ -58,6 +58,21 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 18 (2026-12-22): the Atlas beetle, the same test for a colony
+
+A Big colony (3 to 10 crystals, leads with Charge and Jade) made from `/fauna-ladder` section 6 and `brief_colony.md`:
+`ladder/colonies/atlas_beetle.py`, seven parts. Three long horns ahead of a broad shield, a split domed shell, six legs.
+
+- **Checks:** every colony bar and part bar passes; the roster is still balanced (`recipes.py check`).
+- **Blind naming, two fresh judges a round, among other colonies.** Round 1 (side horns bent 32 degrees): both named a
+  horned beetle, and both said the side horns looked like arms. Round 2 (19 degrees): one "atlas beetle", one "weevil",
+  because the feelers sat halfway up the middle horn. Round 3 (11 degrees, feelers back on the skull): both a horned beetle
+  first, but not sure (2 and 1 of 3): three horns of one length still make them hesitate.
+- **At 2 crystals** (shield and head) both said "weevil": a beetle, not this one.
+- **In the game's library:** a form a crowd can swarm into and merge into; every harness bar passes. Not opened in Unity.
+- **What it taught the skills:** `blind.py --colonies` (it could not draw a colony before), four lessons in
+  `brief_colony.md`, and a step `sync.py` skipped (`choose_reference.py`, without which bar B25 fails on any new colony).
+
 ## Round 17 (2026-12-21): the Spanish dancer, made from the skills alone
 
 The test of whether the shapeshifters' craft is in the skills: one new creature made by following `/fauna-ladder`

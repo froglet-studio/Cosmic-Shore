@@ -103,6 +103,15 @@ order; `check`; sheets at `hi`, `lo` and `hurt_to + 1`. 5. Motion; a moving shee
 rounds: each round write what a stranger would call the picture, and change the body until it is your animal.
 Bimodal rule: each choice is true science (stated with its source) or deliberately bonkers. Never "almost real".
 
+Four things the Atlas beetle taught (2026-12-22, made from this brief alone; `colonies/atlas_beetle.py`):
+- **What reaches AHEAD of the body is a member set facing the tail** (a horn, a bill): then its prisms trail its own crystal
+  as law L1 asks. A limb that reaches ahead of its own crystal carries no prism past that point.
+- **A curve made of two members turns about 10 degrees at the joint.** At 32 judges saw jointed arms, at 19 one still did; at 11 it is a horn.
+- **A straight split between two halves:** each half is a closed lens turned in by A degrees, its half-width falling by
+  sin(A) a unit of length, so the inner edges run parallel; no prisms on those edges.
+- **Tune angles, places and scales in `layout` last and freely:** they need no new fit. Changing a PART does (ten
+  minutes a part a core), so settle the parts before `/shapeshifter-sync`.
+
 Before you call it done: is the head big enough, does any row of plates read as legs, is there ONE exaggerated
 signature, do long limbs cross in any view? (`brief_look.md`, section 1: these caught eight finished Kaiju.)
 
