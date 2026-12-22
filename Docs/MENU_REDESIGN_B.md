@@ -11835,3 +11835,21 @@ would make one voyage carry two types and two suggested crews, and the dock boar
 map in place of the stop buttons (the map stays; the wreck picture of board A is not drawn), the mood list under the rewards.
 HUD A: her hull regrows as a mend banks and breaks as a strip breaks her; the four petal sockets are not built. Givers are
 Merrin Tal (mend) and Cass Morrow (strip), not the mockups' Karenth and Jorin.
+
+## 286. Rev 191 mockups: Episodes are coming - four ways to show it, on Home and around a match (2026-12-22, awaiting a pick)
+
+**Asked** (Shombith, 2026-12-22), on the first design (the Home card and window of PR 3045): "I don't like them at all.
+Come on, we have to be better." That design went straight to a build with no board; this round is the board.
+
+**On the canvas** (Frogma v2, tab Episodes, section "Rev 191", version 1797971817-a494; copies
+`Docs/MenuRedesignB/board/R191*`). The game's own renders, pilot scenes and the round Ark; the same few words on all four;
+no price, no date, no episode name. The pilots are stand-ins.
+- A, The Ark arrives: the Ark flies in behind Home; in a match it passes far away.
+- B, The poster (recommended): one tall picture on Home that fills the screen when pressed, and shows while a match loads.
+  The most colour for the fewest words, and never over the flying.
+- C, The gallery: slanted pictures on Home, the one in focus slides open; again beside the score after a match.
+- D, A pilot calls: a pilot on Home says it; in a match, a small call in the corner that goes away.
+
+**Differs from the build:** PR 3045's folded card and window are replaced by the picked option; its authored words asset
+(`UpcomingEpisodesSO`) stays. The repo copy's index and README are not refreshed here: the live index lists other
+rounds' boards that are still on their own branches.
