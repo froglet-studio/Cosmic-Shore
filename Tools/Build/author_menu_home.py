@@ -67,7 +67,7 @@ image_node = A.image_node
 S = dict(kitbutton=K.kit_script("KitButton"), dismiss=C.script("DismissibleHint"), dock=C.script("HomeDockCard"), hub=C.script("MenuHubButton"), avail=C.script("MenuAvailabilityView"),
          lamp=C.script("OnlineStatusIndicator"), bar=C.script("ConfirmQuestionBar"), home=C.script("HomeScreen"),
          crystals=C.script("CrystalCurrencyDisplay"), cbp=C.script("ControllerButtonPress"), button=A.BUTTON,
-         upnext=C.script("HomeUpNext"), episodes=C.script("HomeEpisodesCard"), invite=C.script("PartyInviteNotificationPanel"), drain=K.kit_script("KitDrain"),
+         upnext=C.script("HomeUpNext"), invite=C.script("PartyInviteNotificationPanel"), drain=K.kit_script("KitDrain"),
          gate=C.script("OfflineUIGate"), switcher=C.script("ScreenSwitcher"), themed=H.KIT_THEMED,
          guide_ok=C.script("MenuGuideAlwaysAvailable"), relay=C.script("DoubleTapRelay"),
          crystal=C.script("MenuCrystalClickHandler"))
@@ -143,7 +143,6 @@ CARD_W = 420
 PAD_X = 20                    # where a card's words start
 INNER_W = CARD_W - 2 * PAD_X
 TIDE_H, QUEST_H = 132, 178    # each card opened
-EPISODES_H = 112              # the Episodes card opened (Shombith, 2026-12-22, Docs/UI/specs/episodes-window.md)
 
 
 def ctx_new():
@@ -601,7 +600,7 @@ DOCK_GAP = 10                 # the cards stack under the pilot chip
 FOLDED_H = 56                 # a card at rest: its eyebrow, its summary and (on the Tide) the clock
 TIDE_WEEKS = 6
 CHAIN_SLOTS, CHAIN_R, CHAIN_GAP, CHAIN_X, CHAIN_Y = 5, 9, 82, 32, 46
-UPNEXT_H = 2 * (FOLDED_H + DOCK_GAP) + max(TIDE_H, QUEST_H, EPISODES_H)   # the stack with the tallest card open
+UPNEXT_H = FOLDED_H + DOCK_GAP + max(TIDE_H, QUEST_H)   # the stack with the taller card open
 
 
 def dock_card(key, eyebrow, summary_x, expanded):
@@ -691,16 +690,6 @@ def upnext_node():
     line(qd, "UpNext/Quest/MeterText", "MeterText", TL(PAD_X, 124, INNER_W, 18), "", "DataSmall", "NeutralLightest")
     line(qd, "UpNext/Quest/Hint", "Hint", TL(PAD_X, 150, INNER_W, 18), "Press A or click to open", "BodySmall", "Selection")
     root.children.append(q)
-    # Episodes are coming: one line on the strip, one more and the way in once opened. Its words are
-    # Resources/UpcomingEpisodes.asset's, written by HomeEpisodesCard.
-    e, ed = dock_card("Episodes", "Episodes", 120, EPISODES_H)
-    line(ed, "UpNext/Episodes/Line", "Line", TL(PAD_X, 48, INNER_W, 20), "", "Body", "TextLight")
-    line(ed, "UpNext/Episodes/Hint", "Hint", TL(PAD_X, 80, INNER_W, 18), "Press A or click to open", "BodySmall", "Selection")
-    e.add("episodes", 114, lambda ctx, go: mono(go, S["episodes"],
-          f"  button: {ref(ctx.c('UpNext/Episodes', 'button'))}\n  group: {ref(ctx.c('UpNext/Episodes', 'cg'))}\n"
-          f"  summaryText: {ref(ctx.c('UpNext/Episodes/Summary', 'tmp'))}\n"
-          f"  lineText: {ref(ctx.c('UpNext/Episodes/Line', 'tmp'))}\n  screenSwitcher: {ref(SWITCHER)}\n"))
-    root.children.append(e)
     root.add("upnext", 114, lambda ctx, go: mono(go, S["upnext"],
              f"  weeklyButton: {ref(ctx.c('UpNext/Weekly', 'button'))}\n  weeklyGroup: {ref(ctx.c('UpNext/Weekly', 'cg'))}\n"
              f"  tideSummaryText: {ref(ctx.c('UpNext/Weekly/Summary', 'tmp'))}\n"
@@ -1026,9 +1015,6 @@ def validate(files):
         assert m and m.group(1).count("  - ") == n, f"HomeUpNext.{f} needs {n} wired entries"
     assert f"  tideWeeks: {TIDE_WEEKS}\n" in up and re.search(r"^  tideStartUtc: \d{4}-\d{2}-\d{2}\n", up, re.M), \
         "the Tide's clock has no start date or the wrong number of weeks"
-    ep = sc.docs[str(ctx.c("UpNext/Episodes", "episodes"))]
-    for f in ("button", "group", "summaryText", "lineText", "screenSwitcher"):
-        assert re.search(r"^  %s: \{fileID: [1-9]" % f, ep, re.M), f"HomeEpisodesCard.{f} is not wired"
     for word in ("Minimise", "Close", "Clip", "Meter1"):   # no x, no fold button, no art, no old meter
         for key in ("Weekly", "Quest"):
             assert not sc.has(str(ctx.go(f"UpNext/{key}/{word}"))), f"the {key} card still has its old {word}"
@@ -1045,13 +1031,13 @@ def validate(files):
     assert handlers == [CRYSTAL_HANDLER], f"Menu_Main must hold exactly one MenuCrystalClickHandler, found {handlers}"
     assert f"  crystalClickHandler: {{fileID: {CRYSTAL_HANDLER}}}\n" in sc.docs[SWITCHER], \
         "ScreenSwitcher.crystalClickHandler is not the scene's MenuCrystalClickHandler (pad Y on Home would not fly)"
-    for key in ("Weekly", "Quest", "Episodes"):   # era.tide: each docked card rests folded and opens on focus or hover
+    for key in ("Weekly", "Quest"):   # era.tide: each docked card rests folded and opens on focus or hover
         dk = sc.docs[str(ctx.c(f"UpNext/{key}", "dock"))]
-        # The cards must end clear of the friends orb (author_menu_arcade.ORB_*, top at y 944 at 1080) with any
-        # one of them open: the owner's "friends is overlaying vessel hangar".
+        # Both cards must end clear of the friends orb (author_menu_arcade.ORB_*, top at y 944 at 1080) with the
+        # taller card open: the owner's "friends is overlaying vessel hangar".
         exp = int(re.search(r"expandedHeight: (\d+)", dk).group(1))
         fold = int(re.search(r"foldedHeight: (\d+)", dk).group(1))
-        bottom = CHIP["y"] + CHIP["h"] + 16 + 2 * (fold + DOCK_GAP) + exp
+        bottom = CHIP["y"] + CHIP["h"] + 16 + fold + exp + DOCK_GAP
         orb_top = 1080 - (A.ORB_Y + A.ORB_SIZE)
         assert bottom <= orb_top - 16, f"the docked cards reach y {bottom}: over the friends orb (top {orb_top})"
         assert fold < exp, f"{key} card: folded is not smaller than open"
@@ -1248,8 +1234,6 @@ def self_test(files):
         ("the invite with no drain bar", lambda f: f.__setitem__(invite_path(), re.sub(
             r"(  timerBar: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[invite_path()]))),
         ("a docked card that cannot fold", lambda f: f.__setitem__(SCENE, re.sub(r"(  detailGroup: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[SCENE], count=1))),
-        ("the Episodes card opening nothing", lambda f: f.__setitem__(SCENE, re.sub(
-            r"(  lineText: \{fileID: -?\d+\}\n  screenSwitcher: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[SCENE], count=1))),
         ("the Tide's clock missing a week", lambda f: f.__setitem__(SCENE, re.sub(r"(  tideSegments:\n  - \{fileID: -?\d+\}\n)", "  tideSegments:\n", f[SCENE], count=1))),
         ("the fly hint's x unwired", lambda f: f.__setitem__(SCENE, re.sub(r"(  closeButton: )\{fileID: -?\d+\}", r"\1{fileID: 0}", f[SCENE], count=1))),
         ("the double-tap surface back over the panel", lambda f: f.__setitem__(SCENE, f[SCENE].replace(

@@ -126,10 +126,11 @@ namespace CosmicShore.UI
             // (section 151, reverted in section 159) and nothing took it since.
             QUESTS = 20,
 
-            // The What's new window (Docs/MENU_REDESIGN_B.md section 216): every update and what it brought. Opened from
-            // Settings and once by itself after an update, so B out of it lands back on Settings (EnsureWhatsNewModal).
+            // The What's new window (Docs/MENU_REDESIGN_B.md section 216, Frogma Rev 121 C; Shombith, 2026-11-21): every
+            // update and what it brought. Opened from Settings and once by itself after an update, so its own modal
+            // TYPE: gamepad B out of it lands back on Settings. Built in code beside the Quests window
+            // (EnsureWhatsNewModal).
             WHATS_NEW = 22,
-            EPISODES = 24, // Home's Episodes card (EnsureEpisodesModal). 23 is REWARDS on open PRs 2649 and 2700.
         }
 
         [System.Serializable]
@@ -724,7 +725,6 @@ namespace CosmicShore.UI
             EnsurePilotProfileModal();
             EnsureQuestsModal();
             EnsureWhatsNewModal();
-            EnsureEpisodesModal();
             LayoutScreensToViewport();
             MarkDisabledNavLinks();
             UpdateHubButtonsVisibility();

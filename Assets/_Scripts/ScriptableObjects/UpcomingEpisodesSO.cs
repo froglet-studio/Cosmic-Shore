@@ -1,17 +1,15 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CosmicShore.ScriptableObjects
 {
     /// <summary>
-    /// What the game says about the episodes that are coming (Shombith, 2026-12-22: "a proper way to show the episodes
-    /// are coming in the game"; spec <c>Docs/UI/specs/episodes-window.md</c>): the Episodes card on Home and the window it
-    /// opens (<see cref="CosmicShore.UI.EpisodesModal"/>). Every word is a field here (CLAUDE.md, the words rule); an
-    /// empty field shows nothing.
+    /// What the game says about the episodes that are coming (Shombith, 2026-12-22; spec
+    /// <c>Docs/UI/specs/episodes-screen.md</c>): the Episodes button in the Voyages window and the screen it opens
+    /// (<see cref="CosmicShore.UI.VoyageEpisodesPage"/>). Every word is a field here (CLAUDE.md, the words rule); an empty
+    /// field shows nothing.
     ///
     /// <para>There is exactly one asset, at <c>Assets/Resources/UpcomingEpisodes.asset</c>, loaded with no scene wiring, as
-    /// the What's new words are. Naming the first episode, changing the picture, or taking the card down
+    /// the What's new words are. Naming the first episode, changing the pictures, or taking the button down
     /// (<see cref="Show"/>) is an asset edit. No price and no date belongs here: the store owns the first, and nobody has
     /// given the second.</para>
     /// </summary>
@@ -21,73 +19,49 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>Where <see cref="Load"/> looks.</summary>
         public const string ResourcePath = "UpcomingEpisodes";
 
-        [Serializable]
-        public class Part
-        {
-            [Tooltip("One kind of thing an episode brings, one word (\"Voyages\").")]
-            public string Title;
-
-            [Tooltip("What it means for the player, one short sentence.")]
-            [TextArea(1, 2)]
-            public string Line;
-        }
-
-        [Header("Shown at all")]
-        [SerializeField, Tooltip("Off takes the Episodes card off Home, which is the window's only door.")]
+        [Header("The button in the Voyages window")]
+        [SerializeField, Tooltip("Off takes the Episodes button out of the Voyages window, which is the screen's only door.")]
         bool show = true;
+        [SerializeField, Tooltip("The button's word.")]
+        string buttonLabel = "Episodes";
 
-        [Header("The card on Home")]
-        [SerializeField, Tooltip("Beside the card's name, while it is folded.")]
-        string cardSummary = "Coming soon";
-        [SerializeField, Tooltip("Under it, once the card is open.")]
-        string cardLine = "New voyages, characters and pilots.";
-
-        [Header("The window")]
-        [SerializeField, Tooltip("The picture. Empty shows the HyperSea.")]
-        Sprite art;
-        [SerializeField, Tooltip("Which part of the picture stays in view when it is cut to fit: 0,0 top left, 1,1 bottom right.")]
-        Vector2 artFocus = new(0.5f, 0.5f);
-        [SerializeField, Tooltip("Over the title.")]
-        string status = "Coming soon";
-        [SerializeField] string title = "Episodes";
-        [SerializeField, TextArea(1, 3), Tooltip("Under the title.")]
-        string line = "Each episode is a new part of Cosmic Shore to play.";
+        [Header("The screen's words")]
+        [SerializeField, TextArea(1, 2)]
+        string title = "Episodes are on their way";
         [SerializeField, Tooltip("The next episode's own name, once it has one. Empty shows nothing.")]
         string nextEpisode = "";
-        [SerializeField] string partsHeading = "In every episode";
-        [SerializeField, Tooltip("What an episode brings, one row each. The window has room for four.")]
-        List<Part> parts = new();
+        [SerializeField, TextArea(1, 3), Tooltip("Under the title.")]
+        string line = "New voyages, characters and pilots.\nComing soon.";
+        [SerializeField] string backLabel = "Back";
+        [SerializeField, Tooltip("The keycap before Back. Empty: none.")]
+        string backKey = "B";
 
-        [Header("Episode Tokens")]
-        [SerializeField] string tokensHeading = "Episode Tokens";
-        [SerializeField, TextArea(1, 2)]
-        string tokensLine = "One token opens one episode, and it stays yours.";
-        [SerializeField, Tooltip("What the player holds when it is exactly one token.")]
-        string holdingOne = "You have 1 token ready.";
-        [SerializeField, Tooltip("What the player holds when it is more than one; {count} is filled in. Holding none shows nothing.")]
-        string holdingMany = "You have {count} tokens ready.";
+        [Header("The screen's pictures")]
+        [SerializeField, Tooltip("What fills the screen behind the Ark.")]
+        Sprite sea;
+        [SerializeField, Tooltip("The Ark, on a clear background.")]
+        Sprite ark;
 
-        [Header("Close")]
-        [SerializeField] string closeLabel = "Close";
-        [SerializeField] string closeKey = "B";
+        [Header("The Ark's arrival")]
+        [SerializeField, Min(0.1f), Tooltip("Seconds the Ark takes to fly in when the screen opens.")]
+        float arriveSeconds = 2.8f;
+        [SerializeField, Range(0.05f, 1f), Tooltip("How large the Ark is, far away, when it starts.")]
+        float arriveFrom = 0.12f;
+        [SerializeField, Min(0f), Tooltip("How far the Ark drifts once it is there, in units of a 1920 x 1080 screen.")]
+        float drift = 16f;
 
         public bool Show => show;
-        public string CardSummary => cardSummary;
-        public string CardLine => cardLine;
-        public Sprite Art => art;
-        public Vector2 ArtFocus => artFocus;
-        public string Status => status;
+        public string ButtonLabel => buttonLabel;
         public string Title => title;
-        public string Line => line;
         public string NextEpisode => nextEpisode;
-        public string PartsHeading => partsHeading;
-        public IReadOnlyList<Part> Parts => parts;
-        public string TokensHeading => tokensHeading;
-        public string TokensLine => tokensLine;
-        public string HoldingOne => holdingOne;
-        public string HoldingMany => holdingMany;
-        public string CloseLabel => closeLabel;
-        public string CloseKey => closeKey;
+        public string Line => line;
+        public string BackLabel => backLabel;
+        public string BackKey => backKey;
+        public Sprite Sea => sea;
+        public Sprite Ark => ark;
+        public float ArriveSeconds => arriveSeconds;
+        public float ArriveFrom => arriveFrom;
+        public float Drift => drift;
 
         static UpcomingEpisodesSO s_Loaded;
 

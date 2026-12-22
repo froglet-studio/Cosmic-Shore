@@ -6,48 +6,80 @@ using UnityEngine;
 
 namespace CosmicShore.Tests
 {
-    /// <summary>The Episodes card and window (Docs/UI/specs/episodes-window.md): when the card shows, what it says about
-    /// tokens held, and that the shipped words promise no price and no date.</summary>
+    /// <summary>The Episodes button and screen in the Voyages window (Docs/UI/specs/episodes-screen.md): when the button
+    /// shows and where, how the Ark flies in, that the screen opens and steps back, and that the shipped words promise no
+    /// price and no date.</summary>
     [TestFixture]
     public class EpisodesRulesTests
     {
-        const string One = "one", Many = "{count} many";
-
         [Test]
-        public void HoldingNoTokensSaysNothing()
-        {
-            Assert.AreEqual(string.Empty, EpisodesRules.Holding(0, One, Many));
-            Assert.AreEqual(string.Empty, EpisodesRules.Holding(-1, One, Many));
-        }
-
-        [Test]
-        public void HoldingTokensCountsThem()
-        {
-            Assert.AreEqual("one", EpisodesRules.Holding(1, One, Many));
-            Assert.AreEqual("12 many", EpisodesRules.Holding(12, One, Many));
-        }
-
-        [Test]
-        public void TheCardNeedsWordsAndIsNeverInTheBrowserToybox()
+        public void TheButtonNeedsWordsAndIsNeverInTheBrowserToybox()
         {
             var data = ScriptableObject.CreateInstance<UpcomingEpisodesSO>();
-            Assert.IsTrue(EpisodesRules.ShowsCard(data, webToybox: false));
-            Assert.IsFalse(EpisodesRules.ShowsCard(data, webToybox: true));
-            Assert.IsFalse(EpisodesRules.ShowsCard(null, webToybox: false));
+            Assert.IsTrue(EpisodesRules.Shows(data, webToybox: false));
+            Assert.IsFalse(EpisodesRules.Shows(data, webToybox: true));
+            Assert.IsFalse(EpisodesRules.Shows(null, webToybox: false));
             Object.DestroyImmediate(data);
         }
 
         [Test]
-        public void TheShippedWordsFitAndPromiseNoPriceAndNoDate()
+        public void TheButtonLeavesTheStepsRowWhenItIsNarrow()
+        {
+            Assert.IsTrue(EpisodesRules.FitsBesideSteps(1760f));
+            Assert.IsFalse(EpisodesRules.FitsBesideSteps(920f));
+        }
+
+        [Test]
+        public void TheArkArrivesAndNeverTurnsBack()
+        {
+            Assert.AreEqual(0f, VoyageEpisodesPage.Arrival(0f));
+            Assert.AreEqual(1f, VoyageEpisodesPage.Arrival(1f));
+            Assert.AreEqual(1f, VoyageEpisodesPage.Arrival(5f));
+            float last = 0f;
+            for (float t = 0.05f; t <= 1f; t += 0.05f)
+            {
+                float now = VoyageEpisodesPage.Arrival(t);
+                Assert.Greater(now, last);
+                last = now;
+            }
+        }
+
+        [Test]
+        public void TheScreenOpensOverTheQuayAndBackClosesItFirst()
+        {
+            var lines = VoyageContentSO.Load()?.Lines;
+            Assert.IsNotNull(lines);
+            var host = new GameObject("Host", typeof(RectTransform));
+            try
+            {
+                ((RectTransform)host.transform).sizeDelta = new Vector2(1760f, 800f);
+                var board = VoyageBoard.Create((RectTransform)host.transform, null, null, lines);
+                Assert.IsFalse(board.EpisodesOpen);
+                board.OpenEpisodes();
+                Assert.IsTrue(board.EpisodesOpen);
+                board.StepBack();
+                Assert.IsFalse(board.EpisodesOpen);
+                Assert.IsFalse(board.CloseEpisodes(), "a second back is the window's");
+                Assert.AreEqual(VoyageBoard.Page.Sea, board.Shown);
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void TheShippedWordsAndPicturesAreThereAndPromiseNoPriceAndNoDate()
         {
             var data = Resources.Load<UpcomingEpisodesSO>(UpcomingEpisodesSO.ResourcePath);
             Assert.IsNotNull(data, "Assets/Resources/UpcomingEpisodes.asset is missing");
-            Assert.IsFalse(string.IsNullOrWhiteSpace(data.CardSummary), "the card on Home says nothing");
-            Assert.IsTrue(data.Art, "the window's picture is missing");
-            Assert.That(data.Parts.Count, Is.InRange(1, EpisodesRules.MostParts));
-            foreach (var words in new[] { data.CardSummary, data.CardLine, data.Status, data.Title, data.Line,
-                         data.TokensLine, data.HoldingOne, data.HoldingMany })
+            Assert.IsTrue(data.Sea, "the sea's picture is missing");
+            Assert.IsTrue(data.Ark, "the Ark's picture is missing");
+            foreach (var words in new[] { data.ButtonLabel, data.Title, data.Line, data.BackLabel })
+            {
+                Assert.IsFalse(string.IsNullOrWhiteSpace(words));
                 StringAssert.DoesNotMatch(@"\$|20\d\d", words);
+            }
         }
     }
 }

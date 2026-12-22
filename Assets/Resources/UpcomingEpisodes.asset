@@ -13,27 +13,14 @@ MonoBehaviour:
   m_Name: UpcomingEpisodes
   m_EditorClassIdentifier: 
   show: 1
-  cardSummary: Coming soon
-  cardLine: New voyages, characters and pilots.
-  art: {fileID: 21300000, guid: 3441b446f3c7df7325ce1824d9b773f9, type: 3}
-  artFocus: {x: 0.9, y: 0.5}
-  status: Coming soon
-  title: Episodes
-  line: Each episode is a new part of Cosmic Shore to play.
+  buttonLabel: Episodes
+  title: Episodes are on their way
   nextEpisode: 
-  partsHeading: In every episode
-  parts:
-  - Title: Voyages
-    Line: New routes to sail with your squad.
-  - Title: Characters
-    Line: New people to meet on the way.
-  - Title: Pilots
-    Line: New pilots for your crew.
-  - Title: Themes
-    Line: A new look to fly in.
-  tokensHeading: Episode Tokens
-  tokensLine: One token opens one episode, and it stays yours.
-  holdingOne: You have 1 token ready.
-  holdingMany: You have {count} tokens ready.
-  closeLabel: Close
-  closeKey: B
+  line: "New voyages, characters and pilots.\nComing soon."
+  backLabel: Back
+  backKey: B
+  sea: {fileID: 21300000, guid: 0f4d4b5a517f4f9cb1328387e197d211, type: 3}
+  ark: {fileID: 21300000, guid: e5ad535fdbab447c801b735c42a8a023, type: 3}
+  arriveSeconds: 2.8
+  arriveFrom: 0.12
+  drift: 16

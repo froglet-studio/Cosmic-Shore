@@ -32450,13 +32450,15 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
 
-## 🔴 Episodes card on Home and the Episodes window (2026-12-22, `claude/project-thread-5qtwny`, NOT RUN IN EDITOR)
+## 🔴 The Episodes screen inside Voyages (2026-12-22, `claude/project-thread-5qtwny`, NOT RUN IN EDITOR)
 
-Shombith: show in the game that episodes are coming. Spec `Docs/UI/specs/episodes-window.md`.
-- [ ] Menu_Main, Home: a third card, "Episodes - Coming soon", stands under the quest chain. Hover it, and reach it with
-      the pad: it opens to two more lines and covers nothing (the friends orb, the hub row).
-- [ ] Press it with the mouse, with A and by touch. **Pass:** the Episodes window opens with the pilot picture on the
-      left, four rows and the token line on the right, no text cut. Close, B and reopening all work.
-- [ ] Game view at 390 x 844: the picture stands over the words, everything inside the window. Rotate while it is open.
-- [ ] An account holding tokens shows "You have n tokens ready."; one holding none shows no such line.
-- [ ] First-login guide running: the card does not open the window over the guide.
+Shombith picked Rev 191 A, "The Ark arrives", as a screen of its own inside Voyages. Spec `Docs/UI/specs/episodes-screen.md`.
+- [ ] Run `EpisodesRulesTests` in the Test Runner. **Pass:** all green.
+- [ ] Menu_Main, open Voyages. **Pass:** an "Episodes" button at the right of the three steps, covering nothing. It is not on
+      The voyage or Your Ark. Nothing about episodes is on Home.
+- [ ] Press it with the mouse, with A and by touch. **Pass:** the sea fills the whole window, the Ark flies in from the right
+      and then drifts, its picture sharp with no hard edge; the words fade in at the bottom left.
+- [ ] Press B, then B again. **Pass:** the first returns to the quay with the button focused, the second closes the window.
+      The Back button does as the first B. LB / RB do not slide the hub while the screen is open, and do after it closes.
+- [ ] Phone upright, phone sideways, iPad. **Pass:** upright, the button is at the window's foot and covers nothing; Ark, words
+      and Back are all on the screen and clear of the notch, and the sea reaches every edge of the screen.
