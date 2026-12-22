@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 
@@ -80,8 +79,10 @@ namespace CosmicShore.Core
         public sealed class Entry
         {
             public string code;
-            /// <summary>Tokens the code carried when it was accepted, so a refund takes back that many.</summary>
+            /// <summary>Tokens on the code, by the server's last answer. Shown, never spent from here.</summary>
             public int tokens;
+            /// <summary>Whether the code carries lifetime access, by the server's last answer.</summary>
+            public bool lifetime;
         }
 
         public List<Entry> codes = new();
@@ -89,13 +90,27 @@ namespace CosmicShore.Core
 
         public bool HasCode => codes is { Count: > 0 };
 
-        public void Add(string code, int tokens)
+        public int Tokens
+        {
+            get
+            {
+                int sum = 0;
+                foreach (var entry in codes) sum += entry.tokens;
+                return sum;
+            }
+        }
+
+        public bool Lifetime => codes.Exists(e => e.lifetime);
+
+        /// <summary>Saves a code with what it carries; a code already here takes the new answer.</summary>
+        public void Add(string code, int tokens, bool lifetime)
         {
             code = Normalize(code);
             if (code.Length == 0) return;
             var known = codes.Find(e => e.code == code);
-            if (known != null) known.tokens = tokens;
-            else codes.Add(new Entry { code = code, tokens = tokens });
+            if (known == null) codes.Add(known = new Entry { code = code });
+            known.tokens = tokens;
+            known.lifetime = lifetime;
         }
 
         public void Remove(string code) => codes.RemoveAll(e => e.code == Normalize(code));
@@ -133,19 +148,6 @@ namespace CosmicShore.Core
             string s = sb.ToString();
             if (s.StartsWith("FROG", StringComparison.Ordinal) || s.StartsWith("FR0G", StringComparison.Ordinal)) s = s.Substring(4);
             return s.Replace('O', '0').Replace('I', '1').Replace('L', '1');
-        }
-
-        /// <summary>
-        /// The order id a code's purchase is credited under. A hash, so the code itself is not copied into the player's
-        /// cloud profile; stable, so checking the code at every start credits it once.
-        /// </summary>
-        public static string OrderIdFor(string code)
-        {
-            using var sha = SHA256.Create();
-            byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(Normalize(code)));
-            var sb = new StringBuilder("code:");
-            for (int i = 0; i < 12; i++) sb.Append(hash[i].ToString("x2"));
-            return sb.ToString();
         }
     }
 }

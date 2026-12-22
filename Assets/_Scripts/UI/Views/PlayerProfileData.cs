@@ -95,12 +95,6 @@ namespace CosmicShore.UI
         public List<string> RedeemedOrderIds = new();
 
         /// <summary>
-        /// Orders that bought lifetime access: every episode, now and later. Any entry means the player has it. A list,
-        /// so refunding one order does not end access another order still pays for.
-        /// </summary>
-        public List<string> LifetimeAccessOrderIds = new();
-
-        /// <summary>
         /// The Hangar's bought elemental levels (<c>HangarUpgradeStore</c>): one entry per vessel and element
         /// with a level above 0. Here, beside the balance, because they are paid for with it: the debit and the
         /// level go up in the same save, so a reinstall or a second device keeps both.

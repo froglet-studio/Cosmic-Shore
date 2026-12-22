@@ -11,8 +11,8 @@ uses one shared password, behind a key combination.
    code stops opening the game.
 3. If the server does not answer, a remembered code keeps working for 14 days since its last good check. A first code
    always needs the internet.
-4. A bought code also adds its Episode Tokens, or lifetime access, to the player's wallet. A refund takes the lifetime
-   access and the unspent tokens back at the next start.
+4. The game knows what a bought code carries (`AccessCodes.TokensOnCodes`, `LifetimeOnCodes`), so a screen can show it.
+   The numbers are the server's last answer and leave with a refunded code. They are not in the player's wallet.
 
 **The team:** on that screen press **Ctrl + Shift + F** (gamepad: both bumpers + Y; touch: hold the title for 3 seconds)
 and type the team password. The combination is public, like this repository. The password is made and replaced on the
@@ -49,14 +49,15 @@ and check the store's rules on codes sold outside it.
 
 | Answer | The game |
 |---|---|
-| 200 `{"ok":true,"kind","item","tokens","lifetime"}` | opens, and credits `tokens` / `lifetime` |
+| 200 `{"ok":true,"kind","item","tokens","lifetime"}` | opens, and remembers `tokens` / `lifetime` for display |
 | 403 with `reason` `unknown`, `used` or `off` | refuses, in the config's words |
 | anything else, or nothing | treats the server as unreachable; never a refusal |
 
-A buyer or guest code works for 3 player ids, because a reinstall can make a new one. A purchase is credited to each of
-them, once per profile (the order id is a hash of the code). To allow only one credit per purchase, the server has to
-hold the wallet: `ServerEntitlementGate`, which does not know codes yet, so teach `entitlements.js` about them before
-switching it on.
+A buyer or guest code works for 3 player ids, because a reinstall can make a new one. That is why the game never writes
+its tokens or lifetime access to the wallet (`EpisodeTokenService`): each of the three could keep a full copy.
+
+**Not built, and needed before the first episode opens:** the store server holds one balance per code, shared by its
+player ids, and takes tokens off when an episode is opened.
 
 ## Limits
 
@@ -65,7 +66,7 @@ patches the game themselves can walk round it.
 
 ## Where it lives
 
-- `System/Access/AccessCodes.cs` (the check and the credit), `AccessCodeRecord.cs` (the saved codes, one spelling per code)
+- `System/Access/AccessCodes.cs` (the check, and what the codes carry), `AccessCodeRecord.cs` (the saved codes, one spelling per code)
 - `UI/Privacy/AccessCodeOverlay.cs` (the screen; `ShowRedeem()` opens it from the menu, offered while `AccessCodes.CanRedeem`)
 - `AuthenticationSceneController.NavigateToMainMenu` (the one place the start is held)
 - `Editor/Build/AccessCodeRule.cs`, `Tests/Editor/AccessCodeTests.cs`

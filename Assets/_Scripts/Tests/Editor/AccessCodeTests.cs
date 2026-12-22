@@ -108,29 +108,40 @@ namespace CosmicShore.Tests
         // ───────── The saved code ─────────
 
         [Test]
-        public void OneCode_HasOneSpelling_AndOneOrder()
+        public void OneCode_HasOneSpelling()
         {
             string plain = AccessCodeRecord.Normalize("FROG-0A1B-1C2D-3E4F-5G6H");
             Assert.AreEqual("0A1B1C2D3E4F5G6H", plain);
             Assert.AreEqual(plain, AccessCodeRecord.Normalize(" fr0g oa1b lc2d 3e4f 5g6h "));
             Assert.AreEqual(plain, AccessCodeRecord.Normalize("OAIB-IC2D-3E4F-5G6H"));
-            Assert.AreEqual(AccessCodeRecord.OrderIdFor("FROG-0A1B-1C2D-3E4F-5G6H"), AccessCodeRecord.OrderIdFor("oa1blc2d3e4f5g6h"));
-            Assert.AreNotEqual(AccessCodeRecord.OrderIdFor(Code), AccessCodeRecord.OrderIdFor("FROG-0A1B-1C2D-3E4F-5G6H"));
-            StringAssert.DoesNotContain("ABCD", AccessCodeRecord.OrderIdFor(Code).ToUpperInvariant());
         }
 
         [Test]
         public void ASavedCode_SurvivesARestart_AndIsKeptOnce()
         {
             var record = new AccessCodeRecord { lastGoodUtcMs = Now };
-            record.Add(Code, 1);
-            record.Add(Code.ToLowerInvariant(), 12);
+            record.Add(Code, 1, true);
+            record.Add(Code.ToLowerInvariant(), 12, false);
             var back = AccessCodeRecord.FromJson(JsonUtility.ToJson(record));
             Assert.AreEqual(1, back.codes.Count);
-            Assert.AreEqual(12, back.codes[0].tokens);
+            Assert.AreEqual(12, back.Tokens, "the newest answer replaces the last one");
+            Assert.IsFalse(back.Lifetime);
             Assert.AreEqual(Now, back.lastGoodUtcMs);
             back.Remove(Code);
             Assert.IsFalse(back.HasCode);
+        }
+
+        [Test]
+        public void WhatTheCodesCarry_AddsUp_AndLeavesWithARefundedCode()
+        {
+            var record = new AccessCodeRecord();
+            record.Add(Code, 12, false);
+            record.Add("FROG-0A1B-1C2D-3E4F-5G6H", 1, true);
+            Assert.AreEqual(13, record.Tokens);
+            Assert.IsTrue(record.Lifetime);
+            record.Remove("FROG-0A1B-1C2D-3E4F-5G6H");
+            Assert.AreEqual(12, record.Tokens);
+            Assert.IsFalse(record.Lifetime);
         }
 
         [TestCase("")]
@@ -143,7 +154,7 @@ namespace CosmicShore.Tests
         {
             var record = new AccessCodeRecord { lastGoodUtcMs = Now };
             Assert.IsFalse(record.WithinGrace(Now, 14), "no code was ever entered");
-            record.Add(Code, 0);
+            record.Add(Code, 0, false);
             Assert.IsTrue(record.WithinGrace(Now + 14 * Day, 14));
             Assert.IsFalse(record.WithinGrace(Now + 14 * Day + 1, 14));
             Assert.IsFalse(record.WithinGrace(Now - 2 * Day, 14), "the clock was set back");

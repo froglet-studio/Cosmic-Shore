@@ -17,12 +17,14 @@ namespace CosmicShore.Core
     /// at first entry and again at every start, so a refunded code stops opening the game. Whether a build asks is
     /// decided when it is built (<see cref="BuildStampData.accessCode"/>). Docs/LAUNCH/ACCESS_CODES.md.
     ///
+    /// <para>What a code carries is only shown, never written to the player's wallet: a code works for several player ids,
+    /// so each could keep a full copy. The store server has to hold the one balance before tokens can be spent.</para>
+    ///
     /// <para>This is a door, not a vault: the game's source is public and the check runs on the player's computer.</para>
     /// </summary>
     public static class AccessCodes
     {
         const string RecordKey = "AccessCodes.Record";
-        const string Provider = "code";
 
         static AccessCodeConfigSO s_config;
 
@@ -38,8 +40,21 @@ namespace CosmicShore.Core
         internal static bool IsRequiredFor(BuildStampData stamp, bool canRedeem) =>
             canRedeem && stamp is { accessCode: true, development: false };
 
+        /// <summary>Episode Tokens on the codes saved here, by the server's last answer. For display; nothing can spend them.</summary>
+        public static int TokensOnCodes => Load().Tokens;
+
+        /// <summary>Whether a code saved here carries lifetime access, by the server's last answer. For display.</summary>
+        public static bool LifetimeOnCodes => Load().Lifetime;
+
+        /// <summary><see cref="TokensOnCodes"/> or <see cref="LifetimeOnCodes"/> may have changed.</summary>
+        public static event Action OnCodesChanged;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => s_config = null;
+        static void ResetStatics()
+        {
+            s_config = null;
+            OnCodesChanged = null;
+        }
 
         /// <summary>
         /// Asks the server about every saved code. Returns whether the game may start; when it may not, <c>why</c> is the
@@ -63,13 +78,12 @@ namespace CosmicShore.Core
                 {
                     open = true;
                     record.lastGoodUtcMs = NowUtcMs();
-                    CreditAsync(codes[i].code, results[i]).Forget();
+                    record.Add(codes[i].code, results[i].Tokens, results[i].Lifetime);
                 }
                 else if (results[i].Refused)
                 {
                     refusal = results[i].Answer;
                     record.Remove(codes[i].code);
-                    if (results[i].Answer == AccessAnswer.Off) TakeBackAsync(codes[i].code, codes[i].tokens).Forget();
                 }
             }
             Save(record);
@@ -78,7 +92,7 @@ namespace CosmicShore.Core
             return (false, refusal ?? AccessAnswer.Unreachable);
         }
 
-        /// <summary>Checks a code the player typed, and on a yes saves it and credits what it carries.</summary>
+        /// <summary>Checks a code the player typed, and on a yes saves it with what it carries.</summary>
         public static async UniTask<AccessResult> RedeemAsync(string code, string playerId, CancellationToken ct)
         {
             if (AccessCodeRecord.Normalize(code).Length == 0) return new AccessResult(AccessAnswer.Unknown);
@@ -87,10 +101,9 @@ namespace CosmicShore.Core
             if (!result.Accepted) return result;
 
             var record = Load();
-            record.Add(code, result.Tokens);
+            record.Add(code, result.Tokens, result.Lifetime);
             record.lastGoodUtcMs = NowUtcMs();
             Save(record);
-            CreditAsync(code, result).Forget();
             return result;
         }
 
@@ -137,33 +150,6 @@ namespace CosmicShore.Core
             return result;
         }
 
-        // The wallet lives in the cloud profile, which may still be loading. A credit missed because the game closed first
-        // is made at the next start, when the same code is asked about again.
-        static async UniTaskVoid CreditAsync(string code, AccessResult result)
-        {
-            if (result.Tokens <= 0 && !result.Lifetime) return;
-            if (!await ProfileLoadedAsync()) return;
-            string order = AccessCodeRecord.OrderIdFor(code);
-            if (result.Lifetime) EpisodeTokenService.GrantLifetimeAccess(order);
-            if (result.Tokens > 0)
-                await EpisodeTokenService.GrantTokensAsync(
-                    new EpisodeTokenService.OrderReceipt(order, string.Empty, result.Tokens, Provider));
-        }
-
-        static async UniTaskVoid TakeBackAsync(string code, int tokens)
-        {
-            if (await ProfileLoadedAsync()) EpisodeTokenService.RevokeOrder(AccessCodeRecord.OrderIdFor(code), tokens);
-        }
-
-        static async UniTask<bool> ProfileLoadedAsync()
-        {
-            bool cancelled = await UniTask.WaitUntil(
-                    () => PlayerDataService.Instance is { IsInitialized: true },
-                    cancellationToken: Application.exitCancellationToken)
-                .SuppressCancellationThrow();
-            return !cancelled;
-        }
-
         static long NowUtcMs() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
         static AccessCodeRecord Load() => AccessCodeRecord.FromJson(PlayerPrefs.GetString(RecordKey, string.Empty));
@@ -172,6 +158,7 @@ namespace CosmicShore.Core
         {
             PlayerPrefs.SetString(RecordKey, JsonUtility.ToJson(record));
             PlayerPrefs.Save();
+            OnCodesChanged?.Invoke();
         }
     }
 }

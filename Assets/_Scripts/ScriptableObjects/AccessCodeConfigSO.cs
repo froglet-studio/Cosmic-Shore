@@ -65,7 +65,7 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("The saved code was good, but it could not be checked for longer than the offline days. {days} is that number.")]
         [SerializeField] string offlineTooLongLine = "Your code has not been checked for {days} days. Connect to the internet and press the button.";
         [Tooltip("Shown after a code is redeemed from the menu. {item} is what was bought, in the store's words.")]
-        [SerializeField] string redeemedLine = "Added: {item}";
+        [SerializeField] string redeemedLine = "On your code: {item}";
 
         public string ServerUrl => (serverUrl ?? string.Empty).Trim().TrimEnd('/');
         public int StartCheckSeconds => Mathf.Max(1, startCheckSeconds);
