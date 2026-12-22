@@ -43,3 +43,19 @@ extra:   # scenes that are not one card at one intensity
     mode: ""
     checks:
       - "The menu builds, the vessel carousel turns, and every arcade card opens its configure modal."
+  - id: Urchin/Snipe
+    name: Snipe (Urchin, Space)
+    # The Urchin has no Space game (Docs/LoopAtlas/model/fleet/Urchin.yaml excuses it), so its Snipe circle plays
+    # the Urchin on Railrush's Switchyard at I1: rails to latch onto and a rival hull and rival prisms to shoot.
+    node: A:Urchin/Space
+    game: G:Railrush
+    element: Space
+    mode: Railrush
+    scene: MinigameRailrush
+    intensity: 1
+    players: 2
+    checks:
+      - "Latching onto a rail brings the scope out; in open space X does nothing."
+      - "The scope lights the first prism along the aim, and a tap of X sends one long spike that reaches it."
+      - "Holding X and letting go fires a charged spike that sprays a chain of spikes where it lands."
+      - "A spike that lands on rival prisms steals them; one that hits the rival hull counts on the scoreboard."
