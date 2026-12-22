@@ -150,7 +150,7 @@ namespace CosmicShore.Launcher
             _window.Load += OnLoad;
             _window.Render += OnRender;
             _window.FramebufferResize += s => _gl?.Viewport(s);
-            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); _s.Save(); _imgui?.Dispose(); };
+            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); CloseEngines(); _s.Save(); _imgui?.Dispose(); };
             _window.Run();
             _window.Dispose();
         }
