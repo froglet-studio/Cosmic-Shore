@@ -460,7 +460,7 @@ namespace CosmicShore.UI
             element.preferredHeight = 56f;
             NewImage(r, _kit ? _kit.ButtonFillSprite : null, primary ? Tint(UIColorToken.Cta) : Tint(UIColorToken.SurfaceVeryDark));
             AddLayer(r, "Border", _kit ? _kit.ButtonBorderSprite : null, primary ? Tint(UIColorToken.Cta) : Tint(UIColorToken.NeutralLightest));
-            var ring = AddLayer(r, "FocusRing", _kit ? _kit.FocusRingSprite : null, Tint(UIColorToken.TextLight), 6f);
+            var ring = AddLayer(r, "FocusRing", _kit ? _kit.FocusRingSprite : null, Tint(UIColorToken.Selection), 6f);
 
             var layout = r.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.padding = new RectOffset(24, 24, 0, 0);
