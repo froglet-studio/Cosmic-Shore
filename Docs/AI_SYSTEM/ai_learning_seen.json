@@ -1,6 +1,6 @@
 {
  "note": "Every flight ai_learn.py has learned from (paths on origin/bugledger/*), and the learners it used: when a learner changes, every flight is learned from again. Delete a line to relearn it. 'waiting' holds the flights no learner read yet (mode on hold, hull with no learner) and why: each is learned from once its reason goes away. A flight whose learner failed is in neither, so the next sweep tries it again.",
- "learners": "56feb3313efa0bd5",
+ "learners": "319809869503c323",
  "flights": [
   "BugLedger/shared/reports/ashle/flights/flight_Scurry_Squirrel_20261204_144949.json",
   "BugLedger/shared/reports/ashle/flights/flight_SkimRace_Squirrel_20261201_123152.json",

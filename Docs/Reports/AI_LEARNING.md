@@ -55,20 +55,21 @@ no number to keep or drop, and neither AI is judged:
   and the Squirrel flew straight out to 3220 u from the centre, so this was not a fought match. The two AI Squirrels
   moved the whole time (109 and 92 u/s, never stopped) and followed to about 2800 u. **The learner still counted it as
   finished**, which brings Joust to the 3 it needs; it wrote nothing only because there were too few boost ring moments.
-  See the first item below.
+  Fixed the same day: see the first item below.
 - **Riposte (Swordfish, I1, Medium seats, report only):** left after 29 s with no result, too short to judge. Both AI
   Swordfish kept moving (91 and 75 u/s) and used the ramp.
 - `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --mode Joust --check`: OK.
 
 ## Waiting on
 
-- **The learner counts abandoned matches as finished** (2026-12-23, Yash's learner): `completed()` in
-  `learn_drives_from_flights.py` counts a match without rings that was left after 60 s or more. Its docstring means that
-  only for flights before the recorder's 2026-10-24 fix, but the code has no date check. The recorder does write "race
-  over" with a result for matches that end since then, so the exception is no longer needed for new flights. Flights
-  since 2026-10-25 that it wrongly counts are in 18 modes (41 flights: Broadside 8, Jackstraw 8, Brood Rush 3, Joust 3, the rest 1 or 2 each). This explains at least part of the "finished" mismatch noted
-  below. The fix is the date check, then a relearn of those modes to see which written numbers move: a normal session,
-  since it touches many modes. Until then, **drop any first Joust number**: 2 of its 3 "finished" races were left early.
+- **The learner counted abandoned matches as finished** (found and closed 2026-12-23, on Yash's word): `completed()` in
+  `learn_drives_from_flights.py` counted any match without rings left after 60 s or more. It now does so only for the
+  old recorder's wording ("race left before the finish", last written 2026-10-25); the fixed recorder's "left before the
+  end" means the person quit and never counts. That drops 40 flights in 17 modes (Broadside 8, Jackstraw 8, Brood Rush
+  3, Joust 3, the rest 1 or 2 each). Every mode with a learned record was compared under both rules and the 10 whose
+  counts changed were relearned: **no AI number moved**. Joust is back to 1 finished race. Brood Rush proposed its held
+  Dolphin, Manta and Rhino numbers again, as it did under the old rule; dropped again (the arena-game item below). The
+  person table's 0 finished in Friction, Corona, Scurry and Landslide is a separate fault and stays open below.
 - **The Skim Race learner learns from races the AI won** (2026-12-12): `learn_from_flights.py` `done_of` counts a Skim
   Race as finished when it ended "race over", so the race the AI won in 47.7 s (person 10 crystals left) is now one of
   the "fastest 3 finished" it measures. It is report only, so no policy moved; the fix is to require the person's own
