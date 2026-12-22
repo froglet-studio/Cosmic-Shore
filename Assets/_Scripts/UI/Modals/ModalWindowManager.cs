@@ -30,6 +30,12 @@ namespace CosmicShore.UI
         /// </summary>
         protected virtual bool AllowGamepadBClose => closeOnGamepadB;
 
+        /// <summary>
+        /// Asked first when gamepad B is pressed on this open window: a screen of its own open inside it (the Voyage
+        /// window's Episodes screen) steps back and returns true, and the window stays.
+        /// </summary>
+        public System.Func<bool> BackInside { get; set; }
+
         [Header("Input Blocking")]
         [Tooltip("When true, a full-screen transparent raycast blocker is spawned behind the " +
                  "window content so UI beneath the modal (screen buttons, nav bar) cannot be " +
@@ -250,6 +256,8 @@ namespace CosmicShore.UI
             {
                 if (screenSwitcher != null && !screenSwitcher.ModalIsActive(ModalType))
                     return;
+
+                if (BackInside != null && BackInside()) return;
 
                 ModalWindowOut();
             }

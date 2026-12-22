@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12956e4cee85cc020bc13530ab5b9677, type: 3}
+  m_Name: UpcomingEpisodes
+  m_EditorClassIdentifier: 
+  show: 1
+  buttonLabel: Episodes
+  title: Episodes are on their way
+  nextEpisode: 
+  line: "New voyages, characters and pilots.\nComing soon."
+  backLabel: Back
+  backKey: B
+  sea: {fileID: 21300000, guid: 0f4d4b5a517f4f9cb1328387e197d211, type: 3}
+  ark: {fileID: 21300000, guid: e5ad535fdbab447c801b735c42a8a023, type: 3}
+  arriveSeconds: 2.8
+  arriveFrom: 0.12
+  drift: 16

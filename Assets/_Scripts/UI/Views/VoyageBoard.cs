@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
 using CosmicShore.ScriptableObjects;
@@ -216,6 +217,7 @@ namespace CosmicShore.UI
             board._brief = new VoyageBriefPage(board, board._kit, board._pages);
             board._ark = new VoyageArkPage(board, board._kit, board._rules, board._pages, party);
             board._crew = new VoyageCrewPopup(board, board._kit, board._pages);
+            board.BuildEpisodes();
             board.ShowPage(Page.Sea);
             return board;
         }
@@ -259,6 +261,77 @@ namespace CosmicShore.UI
 
         }
 
+        // ── Episodes (Frogma Rev 191 A, put here by Shombith 2026-12-22: "it should be inside a Voyages screen") ─────────
+
+        const float EpisodesWidth = 220f, EpisodesHeight = 44f;
+        VoyageEpisodesPage _episodes;
+        RectTransform _episodesDoor;
+        Button _episodesButton;
+        ModalWindowManager _window;
+        float _doorLaidFor = -1f;
+
+        /// <summary>True while the Episodes screen covers the window.</summary>
+        public bool EpisodesOpen => _episodes is { IsOpen: true };
+
+        /// <summary>The Episodes button on the quay and the screen it opens, over the whole window. Neither is built when
+        /// there is nothing to announce (<see cref="EpisodesRules.Shows"/>).</summary>
+        void BuildEpisodes()
+        {
+            var data = UpcomingEpisodesSO.Load();
+            if (!EpisodesRules.Shows(data, WebToybox.IsBuild)) return;
+            _window = GetComponentInParent<ModalWindowManager>(true);
+            var over = _window ? _window.transform as RectTransform : _root;
+            _episodes = new VoyageEpisodesPage(_kit, data, over, EpisodesClosed);
+            _episodesDoor = VoyageKit.Node("Episodes", _root);
+            _episodesDoor.sizeDelta = new Vector2(EpisodesWidth, EpisodesHeight);
+            _episodesButton = _kit.Quiet(_episodesDoor, null, data.ButtonLabel, OpenEpisodes, out var words);
+            if (words) words.fontSize = 15f;
+            if (!_window) return;
+            _window.BackInside = CloseEpisodes;
+            _window.OnModalClosed += WindowClosed;
+        }
+
+        /// <summary>Open the Episodes screen. Its Back, B, the window closing or a host's voyage takes it away.</summary>
+        public void OpenEpisodes()
+        {
+            if (_episodes == null || _episodes.IsOpen) return;
+            _sea.ExitFull(instant: true);
+            // LB / RB would slide the hub behind it.
+            HubShoulders.Claim(this);
+            _episodes.Open();
+        }
+
+        /// <summary>Close the Episodes screen; false when it was not open.</summary>
+        public bool CloseEpisodes()
+        {
+            if (!EpisodesOpen) return false;
+            _episodes.Close();
+            return true;
+        }
+
+        void WindowClosed() => CloseEpisodes();
+
+        void EpisodesClosed()
+        {
+            if (_page != Page.Voyage) HubShoulders.Release(this);
+            var events = UnityEngine.EventSystems.EventSystem.current;
+            if (events && _episodesButton && _episodesButton.isActiveAndEnabled)
+                events.SetSelectedGameObject(_episodesButton.gameObject);
+        }
+
+        // At the right of the steps, or at the window's foot where the steps fill their row.
+        void LayEpisodesDoor()
+        {
+            if (!_episodesDoor) return;
+            float width = _root.rect.width;
+            if (Mathf.Approximately(width, _doorLaidFor)) return;
+            _doorLaidFor = width;
+            bool beside = EpisodesRules.FitsBesideSteps(width);
+            var at = beside ? Vector2.one : new Vector2(0.5f, 0f);
+            _episodesDoor.anchorMin = _episodesDoor.anchorMax = _episodesDoor.pivot = at;
+            _episodesDoor.anchoredPosition = beside ? new Vector2(0f, -(HeaderHeight - EpisodesHeight) * 0.5f) : Vector2.zero;
+        }
+
         // ── Pages ────────────────────────────────────────────────────────────
 
         /// <summary>Show <paramref name="page"/>. The voyage and Ark pages need an open voyage.</summary>
@@ -268,6 +341,8 @@ namespace CosmicShore.UI
             if (page != Page.Sea && (Open == null || Open.Locked)) page = Page.Sea;
             bool changed = _page != page;
             _page = page;
+            if (changed) CloseEpisodes();
+            if (_episodesDoor) _episodesDoor.gameObject.SetActive(page == Page.Sea);
             if (page != Page.Sea) _sea.ExitFull(instant: true);
             // The voyage page borrows the live map (Frogma Rev 152 B); any other page gives it back to the table.
             if (page != Page.Voyage) _sea.Reclaim();
@@ -292,6 +367,7 @@ namespace CosmicShore.UI
         /// <summary>One step back: a picker open on the Ark page closes first.</summary>
         public void StepBack()
         {
+            if (CloseEpisodes()) return;
             if (CrewOpen)
             {
                 _crew.Close();
@@ -457,6 +533,13 @@ namespace CosmicShore.UI
         void Update()
         {
             float dt = Time.unscaledDeltaTime;
+            LayEpisodesDoor();
+            // Nothing behind the Episodes screen is seen.
+            if (EpisodesOpen)
+            {
+                _episodes.Tick(dt);
+                return;
+            }
             _crew.Tick(dt);
             if (_page == Page.Sea)
             {
@@ -518,6 +601,7 @@ namespace CosmicShore.UI
 
         void OnDisable()
         {
+            CloseEpisodes();
             // The window closed: a full-screen map comes home at once, and a picker closes.
             if (_sea != null) _sea.ExitFull(instant: true);
             if (_ark != null && _ark.PickerOpen) _ark.ClosePicker();
@@ -530,6 +614,10 @@ namespace CosmicShore.UI
             _sea?.Dispose();
             _ark?.Dispose();
             _crew?.Dispose();
+            _episodes?.Dispose();
+            if (!_window) return;
+            _window.OnModalClosed -= WindowClosed;
+            _window.BackInside = null;
         }
 
         internal void RaiseScreenChanged() => ScreenChanged?.Invoke();
