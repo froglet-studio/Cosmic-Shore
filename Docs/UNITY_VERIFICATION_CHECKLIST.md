@@ -32422,3 +32422,14 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## 🔴 Episodes card on Home and the Episodes window (2026-12-22, `claude/project-thread-5qtwny`, NOT RUN IN EDITOR)
+
+Shombith: show in the game that episodes are coming. Spec `Docs/UI/specs/episodes-window.md`.
+- [ ] Menu_Main, Home: a third card, "Episodes - Coming soon", stands under the quest chain. Hover it, and reach it with
+      the pad: it opens to two more lines and covers nothing (the friends orb, the hub row).
+- [ ] Press it with the mouse, with A and by touch. **Pass:** the Episodes window opens with the pilot picture on the
+      left, four rows and the token line on the right, no text cut. Close, B and reopening all work.
+- [ ] Game view at 390 x 844: the picture stands over the words, everything inside the window. Rotate while it is open.
+- [ ] An account holding tokens shows "You have n tokens ready."; one holding none shows no such line.
+- [ ] First-login guide running: the card does not open the window over the guide.
