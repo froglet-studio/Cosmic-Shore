@@ -63,58 +63,6 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
-def nautilus(w):
-    def tube(u, v):
-        a = u * TAU * 2.15
-        R = 455 * math.exp(0.066 * a)
-        r = 30 + 0.20 * (R - 380)
-        out = np.array([math.cos(a), 0, math.sin(a)])
-        q = v * TAU
-        return out * (R + r * math.cos(q)) + np.array([0, 1.25 * r * math.sin(q) + 60 * math.sin(a / 2), 0])
-    surface(w, tube, 170, 18, lambda i, j: T[(i // 10) % 3] if i % 10 else N, 3, skip=lambda i, j: j in (4, 5) and i % 10)
-
-
-def seafans(w):
-    def fan(p, d, side, L, wd, depth, dom):
-        w.rod([p, p + d * L], wd, wd * 0.7, 26, dom, fill=0.9)
-        if depth:
-            for m, k in ((-1, 0.86), (1, 0.80), (0, 0.7)):
-                a = 0.44 * m
-                fan(p + d * L * 1.04, W.unit(d * math.cos(a) + side * math.sin(a)), W.unit(side * math.cos(a) - d * math.sin(a)), L * k, wd * 0.72, depth - 1, dom)
-    for i, d in enumerate(W.fibonacci(12)):
-        s = W.tangent_pair(d)
-        fan(d * 430, d, s[0] * math.cos(i) + s[1] * math.sin(i), 150, 13, 4, T[i % 3])
-
-
-def whalefall(w):
-    n = 46
-    for i in range(n):
-        a = i / n * TAU * 0.84
-        f = math.sin(math.pi * min(1, (i + 4) / n)) ** 0.7
-        out = np.array([math.cos(a), 0.25 * math.sin(a * 2), math.sin(a)])
-        along = W.unit(np.array([-math.sin(a), 0.5 * math.cos(2 * a), math.cos(a)]))
-        up = np.cross(along, W.unit(out))
-        c = W.unit(out) * 960
-        w.add(c, W.frame(along, W.unit(out)), (54 * f + 12, 46 * f + 10, 58), N)
-        w.rod([c + W.unit(out) * 36, c + W.unit(out) * (60 + 90 * f)], 16, 8, 30, N)
-        if 6 < i < 34:
-            for m in (-1, 1):
-                rib = [c - W.unit(out) * (330 * f * (1 - math.cos(t))) * 0.62 + up * m * (40 + 300 * f * math.sin(t)) for t in np.linspace(0.05, 2.5, 22)]
-                w.rod(rib, 15, 9, 34, T[(i // 2) % 3], normal=W.unit(out), taper=lambda t: 1.2 - 0.7 * t)
-
-
-def orbweb(w):
-    for i, d in enumerate(OCTA + CUBE[:0]):
-        s = Seat(d * 800, W.unit(d + 0.5 * OCTA[(i + 1) % 6]), i)
-        for k in range(20):
-            a = k * TAU / 20
-            w.rod([s.polar(24, a), s.polar(330 + 30 * math.sin(3 * a), a)], 2, 2, 34, N)
-        pts = [s.polar(30 + 285 * t, t * TAU * 13, 26 * (t - 1) ** 2) for t in np.linspace(0, 1, 760)]
-        w.rod(pts, 4, 2.5, 21, T[i % 3])
-        for k in range(26):
-            t = w.rng.uniform(0.2, 1)
-            w.add(s.polar(30 + 285 * t, t * TAU * 13, 9), W.frame(s.z), (7, 7, 7), N, W.SHIELDED)
-
 
 def dandelion(w):
     for i, d in enumerate(W.fibonacci(9)):
@@ -412,10 +360,6 @@ def peacock(w):
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
-    "nautilus": ("Nautilus", "Fly the chambers of a shell wound twice round the core", "Coral Bloom, Lantern, Reed", "Ammon, Copepod, Flashburst school", "nothing"),
-    "seafans": ("Sea Fans", "Slalom between twelve branching fans", "Coral, Coral Bloom, Tendril", "Glasscud, Brittlestar, Ray", "Spanish dancer nudibranch (in the works)"),
-    "whalefall": ("Whale Fall", "Thread the ribs of a giant that feeds a whole cell", "BeardLichen, PixieCup, Physarum", "Worm Colony, Brittlestar, Shark", "bone worm garden, hagfish"),
-    "orbweb": ("Orb Webs", "Ride a spiral thread and take the dew", "Veil Lantern, Haircap", "Weaver, Dragonfly, Wisp", "moth that the webs catch"),
     "dandelion": ("Thistledown", "Burst through seed heads as big as a vessel's turn", "Spire, Rosette, Saxifrage", "Swift, Bee, Kite Tail flock", "drifting seed creature"),
     "radiolaria": ("Radiolaria", "Slip through a glass lattice to the shell inside it", "Spire, Star Moss, Lantern", "Spore, Glasscud, Copepod", "nothing"),
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),

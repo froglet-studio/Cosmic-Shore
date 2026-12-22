@@ -1720,6 +1720,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
+
+Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last
+four entries, after Medusae and Combwild.
+
+1. Test Runner, Edit Mode: run `SpawnableAuthoredWorldTests`. All six worlds load.
+2. **Nautilus**: fly in at the great mouth and on through the door in every wall. Say at which room the hull stops fitting.
+3. **Orb Webs**: skim a spiral from rim to hub, leave through the open sector, ride a line to the next web.
+4. **Sea Fans**: dive through a gap in a fan, then turn side on and slalom. A Spanish dancer swims among them.
+5. **Whale Fall**: in at the jaws, down the hall of ribs, out along the tail. The skull is hollow and open at the back.
+6. In each, wait two minutes: plants stand on the world and grow, every creature of the cast appears, the frame rate holds
+   in the densest place (a Nautilus room; a web's hub).
+
 ## 🔴 Cell kit: the Medusae and Combwild cells (Garrett, 2026-12-21)
 
 Made offline (`Tools/Build/cell_kit`, `Docs/ECOSYSTEM.md` "Cells made from a Python file"); never opened in Unity.
