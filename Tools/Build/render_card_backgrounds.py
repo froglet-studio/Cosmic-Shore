@@ -134,6 +134,7 @@ SOURCES = [
     f"{_AR}/Spearline/SpearlineSeals.cs",
     f"{_AR}/Spearline/SpearlineRuins.cs",
     f"{_AR}/Spearline/SpearlineGarden.cs",
+    f"{_AR}/Racing/RaceStartGrid.cs",
     f"{_AR}/Switchback/SwitchbackCourse.cs",
     f"{_AR}/Redline/RedlineCourse.cs",
     f"{_AR}/GrizzlyTime/GrizzlyTimeCourse.cs",
