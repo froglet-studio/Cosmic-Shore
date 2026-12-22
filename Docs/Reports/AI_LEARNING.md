@@ -1,74 +1,74 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-21 22:25 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-22 22:31 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
 **2 new flight(s)** since the last learn.
 
-## SkimRace
+## Joust
 
 New flights: Squirrel 1.
 
-- `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
+- `learn_drives_from_flights --write`: OK. nothing.
+- `learn_drives_from_flights --check`: OK. check: OK
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 28 | 4 | 40 s | 4 of 15 | 2026-12-16 22:27 |
-| Squirrel | I2 | 15 | 0 | - | 0 of 7 | 2026-11-17 02:02 |
-| Squirrel | I3 | 2 | 0 | - | 0 of 1 | 2026-12-10 09:19 |
-| Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
+| Squirrel | I1 | 2 | 0 | - | - | 2026-11-25 20:24 |
+| Squirrel | I2 | 1 | 0 | - | - | 2026-12-22 00:21 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-squirrel      88      0    0.0   180       1%     2%    0/88   0: 86
 ```
 
-## Slingshot
+## Riposte
 
-New flights: Stoat 1.
+New flights: Swordfish 1.
 
-- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
+- **Swordfish: measured, not written** - no measure for RampBoostAIPolicySO yet (its policy SwordfishAIBoostPolicy).
 
 The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Stoat | I1 | 47 | 16 | 48 s | 18 of 47 | 2026-12-13 01:41 |
-| Stoat | I2 | 22 | 1 | 75 s | 1 of 21 | 2026-12-13 22:08 |
-| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
-| Stoat | I4 | 58 | 1 | 281 s | 2 of 52 | 2026-12-21 13:21 |
+| Swordfish | I1 | 1 | 0 | - | - | 2026-12-22 00:37 |
 
 The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat        294     15   14.8   140       0%     1%  129/294  0: 89, 1: 39, 5: 28, 7: 22
 ```
 
 ## Files the learners changed
 
-- `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Joust.md`
 
-## What the sweep judged (2026-12-22)
+## What the sweep judged (2026-12-23)
 
-2 new races, both on `bleeding-edge`: Skim Race 1 (Squirrel, I1, shombith's ledger, flown 2026-12-16 on build
-`1988fd599f`) and Slingshot 1 (Stoat, I4, gradi's ledger, flown 2026-12-21 on build `47e46c1185`). No policy asset
-changed, so there was no number to keep or drop.
-- **Skim Race (Squirrel, report only):** the person finished 24 of 24 in 39.8 s, the fastest finished I1 race on
-  record, and Gold won. The build has the AI's last change (`3ed6ef212`). The three AI seats were Easy (the flight's
-  `rivalDifficulty` field says Medium, its `rivalDifficulties` say Easy): Bob, on the person's own team, shares the
-  winning time, and the two opposing seats ended 15 and 16 crystals short. Easy seats at I1 losing to a clean run is
-  the intended rung, so nothing to fix. This race replaces an AI-won race among the learner's "fastest 3 finished",
-  but one AI-won race (2026-12-11 15:24) is still there (the learner item below stays open).
-- **Slingshot (Stoat, report only, not judged: Yash, 2026-11-10):** a solo I4 run, 16 of 16 rings in 281 s, no AI
-  seats in the race.
-- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK.
+2 new flights, both from the `owner` ledger, flown 2026-12-22 on a `bleeding-edge` build (`064af1c440`). That commit is
+not on GitHub, so whether the build has the AIs' last change could not be checked. No policy asset changed, so there was
+no number to keep or drop, and neither AI is judged:
+- **Joust (Squirrel, I2, Legendary seats):** left after 114 s with no result. The stick was still in 90% of the samples
+  and the Squirrel flew straight out to 3220 u from the centre, so this was not a fought match. The two AI Squirrels
+  moved the whole time (109 and 92 u/s, never stopped) and followed to about 2800 u. **The learner still counted it as
+  finished**, which brings Joust to the 3 it needs; it wrote nothing only because there were too few boost ring moments.
+  See the first item below.
+- **Riposte (Swordfish, I1, Medium seats, report only):** left after 29 s with no result, too short to judge. Both AI
+  Swordfish kept moving (91 and 75 u/s) and used the ramp.
+- `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --mode Joust --check`: OK.
 
 ## Waiting on
 
+- **The learner counts abandoned matches as finished** (2026-12-23, Yash's learner): `completed()` in
+  `learn_drives_from_flights.py` counts a match without rings that was left after 60 s or more. Its docstring means that
+  only for flights before the recorder's 2026-10-24 fix, but the code has no date check. The recorder does write "race
+  over" with a result for matches that end since then, so the exception is no longer needed for new flights. Flights
+  since 2026-10-25 that it wrongly counts are in 18 modes (41 flights: Broadside 8, Jackstraw 8, Brood Rush 3, Joust 3, the rest 1 or 2 each). This explains at least part of the "finished" mismatch noted
+  below. The fix is the date check, then a relearn of those modes to see which written numbers move: a normal session,
+  since it touches many modes. Until then, **drop any first Joust number**: 2 of its 3 "finished" races were left early.
 - **The Skim Race learner learns from races the AI won** (2026-12-12): `learn_from_flights.py` `done_of` counts a Skim
   Race as finished when it ended "race over", so the race the AI won in 47.7 s (person 10 crystals left) is now one of
   the "fastest 3 finished" it measures. It is report only, so no policy moved; the fix is to require the person's own
@@ -156,3 +156,4 @@ changed, so there was no number to keep or drop.
 - **2026-12-22:** nothing new to wait on. Skim Race's rival table still reads 0 rings and 0 of 88 finished while an
   AI seat shared the win (the rival ring progress item above), and the flight's `rivalDifficulty` field said Medium
   for Easy seats: check that field in the same recorder fix.
+- **2026-12-23:** Riposte adds its first Swordfish race to the `RampBoostAIPolicySO` item (29 s, left early).
