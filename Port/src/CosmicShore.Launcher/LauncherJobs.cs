@@ -128,7 +128,10 @@ namespace CosmicShore.Launcher
             });
         }
 
-        void Step(string stage, float progress = -1) { Stage = stage; Progress = progress; }
+        void Step(string stage, float progress = -1) { Stage = stage; Progress = progress; _report?.Say(stage, progress); }
+
+        /// <summary>Where the warm start stands, for the host app that asked for it (null for every other job).</summary>
+        WarmProgress? _report;
 
         // ---------------------------------------------------------------- jobs
 
@@ -325,9 +328,35 @@ namespace CosmicShore.Launcher
                     // "Project -> path.dll" once per project; the player has ~8 in its graph.
                     if (line.Contains(" -> ")) { _projectsBuilt++; Step("Compiling the engine and the game", Math.Min(0.95f, _projectsBuilt / 8f)); }
                 });
-            if (r.ExitCode != 0) { Log.Add(LogKind.Error, "Build failed - the compiler messages above say why."); return false; }
+            if (r.ExitCode != 0)
+            {
+                Log.Add(LogKind.Error, "Build failed - the compiler messages above say why.");
+                FilesInUse = StillOpen(PlayerExeFor(cfg));
+                if (FilesInUse is { } open) Log.Add(LogKind.Error, open);
+                return false;
+            }
             try { File.WriteAllText(BuildStamp(cfg), BuiltFrom() ?? ""); } catch (IOException) { }
             return true;
+        }
+
+        /// <summary>After a failed build: the game that is still open from the very files the build replaces, in words, or
+        /// null when none is (Windows keeps a running program's files as they are, so the build cannot finish).</summary>
+        public string? FilesInUse { get; private set; }
+
+        static string? StillOpen(string exe)
+        {
+            if (!OperatingSystem.IsWindows()) return null;
+            foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe)))
+                using (p)
+                {
+                    try
+                    {
+                        if (string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase))
+                            return $"A game started at {p.StartTime:HH:mm} is still open ({Path.GetFileName(exe)}, process {p.Id}), so its files could not be replaced: close it, then update again.";
+                    }
+                    catch (Exception) { } // gone meanwhile, or not ours to read
+                }
+            return null;
         }
 
         string BuildStamp(string cfg) => Path.Combine(Path.GetDirectoryName(PlayerExeFor(cfg))!, ".amoebius-built-from");
@@ -443,6 +472,7 @@ namespace CosmicShore.Launcher
             try
             {
                 if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online, profile);
+                _report = WarmProgress.FromEnvironment();
                 Log.Add(LogKind.Info, latest
                     ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
                     : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
@@ -461,11 +491,15 @@ namespace CosmicShore.Launcher
 
         async Task<bool> FreshBuild(CancellationToken ct)
         {
+            _report?.Part(0f, 0.02f);
             if (!await EnsureTools(ct)) return false;
+            _report?.Part(0.02f, 0.25f);
             int pending = _ws.HasEngine ? _ws.PendingChanges() : 0;
             if (pending > 0) Log.Add(LogKind.Warn, $"The workspace has {pending} unsaved change{(pending == 1 ? "" : "s")}, so {_s.Branch} was not pulled: building it as it is.");
             else if (!await SyncStep(ct)) return false;
-            if (_s.Audio) await _ws.FetchNatives(Log, ct);
+            _report?.Part(0.25f, 0.3f);
+            if (_s.Audio) { Step("Audio library"); await _ws.FetchNatives(Log, ct); }
+            _report?.Part(0.3f, 1f);
             return await BuildPlayer(ct);
         }
 

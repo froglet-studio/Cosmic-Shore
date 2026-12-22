@@ -25,6 +25,47 @@ public class NewWindowTests
         Assert.Equal("18.5", b.Sets[0].Value);
     }
 
+    /// <summary>Opening Amoebius, or the Froglet Hub's Play button (<c>--page play</c>), gives the new window.</summary>
+    [Fact]
+    public void AmoebiusOpensOnTheNewWindow()
+    {
+        static LauncherApp.Args Args(string? page = null, string? shot = null, string? auto = null, int tour = -1, string? link = null) =>
+            new(shot, 0, page, false, auto, null, tour, null, link);
+        Assert.True(LauncherApp.OpensNewWindow(Args(), firstRun: false));
+        Assert.True(LauncherApp.OpensNewWindow(Args("play"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args("options"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args(), firstRun: true));
+        Assert.False(LauncherApp.OpensNewWindow(Args(shot: "a.png"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "update"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args(auto: "link", link: "amoebius://play/Joust"), firstRun: false));
+        Assert.False(LauncherApp.OpensNewWindow(Args(tour: 0), firstRun: false));
+    }
+
+    /// <summary>The bar a host app shows while the engine updates: whole JSON at every moment, over the whole job, never back.</summary>
+    [Fact]
+    public void AWarmStartSaysHowFarItIs()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"warm-{Guid.NewGuid():N}.json");
+        try
+        {
+            var report = new WarmProgress(file);
+            (string stage, double at) Read()
+            {
+                using var d = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+                return (d.RootElement.GetProperty("stage").GetString()!, d.RootElement.GetProperty("progress").GetDouble());
+            }
+            report.Part(0.02f, 0.25f);
+            report.Say("Syncing", 0.5f);
+            Assert.Equal(("Syncing", 0.135), Read());
+            report.Say("Checking out", 0f);          // a step that starts over does not take the bar back
+            Assert.Equal(("Checking out", 0.135), Read());
+            report.Part(0.3f, 1f);
+            report.Say("Compiling", -1);              // not known: the part's own start
+            Assert.Equal(("Compiling", 0.3), Read());
+        }
+        finally { File.Delete(file); }
+    }
+
     [Fact]
     public void AReplyWithoutTakesIsNone()
     {
