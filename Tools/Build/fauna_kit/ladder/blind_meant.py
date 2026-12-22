@@ -66,6 +66,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "rootvole": ("a mole or vole", ["mole", "vole"], ["rodent"]), "salp": ("a salp", ["salp"], ["tunicate", "jelly"]),
     "silkmoth": ("a silk moth", ["moth"], ["butterfly"]), "siphon": ("a siphonophore", ["siphonophore", "man o"], ["jellyfish"]),
     "siskin": ("a siskin (finch)", ["siskin", "finch"], ["bird"]), "skua": ("a skua", ["skua"], ["bird", "gull", "seabird"]),
+    "spanish_dancer": ("a Spanish dancer (sea slug)", ["spanish dancer", "nudibranch", "sea slug"], ["slug", "cuttlefish", "flatworm"]),
     "spore": ("a puffball or seed head", ["puffball", "dandelion", "seed head"], ["spore", "seed"]), "starling": ("a starling", ["starling"], ["bird"]),
     "stooper": ("a peregrine falcon", ["falcon", "peregrine"], ["bird"]), "swallow": ("a swallow", ["swallow"], ["swift", "bird"]),
     "swift": ("a swift", ["swift"], ["swallow", "bird"]), "teredo": ("a shipworm", ["shipworm", "teredo"], ["worm"]),

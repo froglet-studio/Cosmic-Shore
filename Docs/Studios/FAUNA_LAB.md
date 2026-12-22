@@ -58,6 +58,20 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 17 (2026-12-21): the Spanish dancer, made from the skills alone
+
+The test of whether the shapeshifters' craft is in the skills: one new creature made by following `/fauna-ladder`
+section 0 and the skills it points to. Spec `specs/spanish_dancer.py`, species `SpanishDancer`: a swimming sea slug, 15
+prisms, a frilled mantle with a travelling wave, two ringed horns, gill plumes, four element forms.
+
+- **Checks:** `fauna.py check` passes; mesh 4,609 vertices (bar 5,072); outline 0.409 from the nearest vessel (Ark; bar
+  0.406). **Two of the four forms are under that bar:** Time 0.404 (Scarab) and Mass 0.369 (Rhino).
+- **Blind naming:** two fresh judges, six bodies each; both said "sea slug (nudibranch)" first. Its word list in
+  `ladder/blind_meant.py` was added after they had answered.
+- **In Unity:** four prefabs and configs written by `unity_port.py`, a Spawn Matrix row, and a form the shapeshifters
+  can take. Not opened in Unity and not run in Amoebius.
+- **What it taught the skills:** `/fauna-maker` "Lessons from the Spanish dancer".
+
 ## Round 16 (2026-12-11): the fauna ladder (not in this lab yet)
 
 Nineteen new one-crystal bodies were made in the kit for the size ladder (one body for every prism count from 1 to

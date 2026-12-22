@@ -103,6 +103,9 @@ order; `check`; sheets at `hi`, `lo` and `hurt_to + 1`. 5. Motion; a moving shee
 rounds: each round write what a stranger would call the picture, and change the body until it is your animal.
 Bimodal rule: each choice is true science (stated with its source) or deliberately bonkers. Never "almost real".
 
+Before you call it done: is the head big enough, does any row of plates read as legs, is there ONE exaggerated
+signature, do long limbs cross in any view? (`brief_look.md`, section 1: these caught eight finished Kaiju.)
+
 ## Your files
 `ladder/parts/<species>_*.py`, `ladder/colonies/<species>.py`, `<work>/sheets/colony_<species>_*.png`, and a
 report of at most 25 lines: the three shapes, the wither order, each bar's number, the span in cells, the motion and

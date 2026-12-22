@@ -7,14 +7,15 @@
 
 A shapeshifter can be a fauna only when that fauna is a FORM: a body of the ladder (fauna_kit/ladder: every spec in
 fauna_kit/specs/ with 1 to 20 prisms, the shipped bodies, the larvae) or a colony member part, with a genome in the
-corpus (corpus.py). So keeping it current is five steps, and this runs them in order and stops at the first that fails:
+corpus (corpus.py). So keeping it current is six steps, and this runs them in order and stops at the first that fails:
 
   1  corpus.py fit      a genome for every form that has none, and again for every form whose BODY changed since its
                         genome was fitted (about ten minutes a body a core: the only slow step)
   2  corpus.py add      the new genomes, brought to the corpus's own correspondence; no older genome moves
   3  unity_export.py    the game's library (ShapeshifterLibrary.bytes): forms, seats, lines, paces, element sizes, colonies
-  4  author_shapeshifter_cell.py   the prefabs, the species a shapeshifter can be converted to, the cell and its ladder
-  5  shapeshifter_harness/run.sh   the game's C# decoder held to the lab's Python (eleven bars)
+  4  murmuration/fields.py  a mimic field for every colony that is new or reshaped, so a free swarm can take its shape
+  5  author_shapeshifter_cell.py   the prefabs, the species a shapeshifter can be converted to, the cell and its ladder
+  6  shapeshifter_harness/run.sh   the game's C# decoder held to the lab's Python (every bar, B1 up)
 
 WHAT "THE BODY CHANGED" MEANS. corpus/bodies.json keeps a fingerprint of the mesh each genome was fitted to. A form
 whose mesh no longer has that fingerprint was reshaped: its genome describes a body that is gone, and nothing else
@@ -50,6 +51,7 @@ BODIES = os.path.join(CORPUS.DIR, "bodies.json")
 LIFEFORMS = os.path.join(REPO, "Assets", "_SO_Assets", "Lifeforms")
 EXPORT = os.path.join(HERE, "unity_export.py")
 AUTHOR = os.path.join(BUILD, "author_shapeshifter_cell.py")
+FIELDS = os.path.join(HERE, "murmuration", "fields.py")
 HARNESS = os.path.join(BUILD, "shapeshifter_harness", "run.sh")
 PER_BODY_MINUTES = 10
 
@@ -170,7 +172,7 @@ def main(argv):
             problems.append("no fingerprint recorded: " + ", ".join(s["unrecorded"]))
         if s["uncovered"]:
             problems.append("game fauna a shapeshifter cannot be: " + ", ".join(s["uncovered"]))
-        for title, c in (("the game's library", [sys.executable, EXPORT, "--check"]), ("the prefabs and the cell", [sys.executable, AUTHOR, "--check"])):
+        for title, c in (("the game's library", [sys.executable, EXPORT, "--check"]), ("the mimic fields", [sys.executable, FIELDS, "--check"]), ("the prefabs and the cell", [sys.executable, AUTHOR, "--check"])):
             ok, last = check_of(c)
             print(f"  {title}: {last}")
             if not ok:
@@ -203,8 +205,9 @@ def main(argv):
             step("2 add", [sys.executable, os.path.join(HERE, "corpus.py"), "add"])
         record()
         step("3 the game's library", [sys.executable, EXPORT])
-        step("4 the prefabs, the species table and the cell", [sys.executable, AUTHOR])
-        step("5 the decoder against the lab", ["bash", HARNESS])
+        step("4 the mimic fields", [sys.executable, FIELDS, "build", "--stale"])
+        step("5 the prefabs, the species table and the cell", [sys.executable, AUTHOR])
+        step("6 the decoder against the lab", ["bash", HARNESS])
         ok = main([argv[0], "--check"]) == 0
         print("\nNext: the gates in /shapeshifter (section 'Before you commit'), then commit the corpus, the library and the assets together.")
         return 0 if ok else 1
