@@ -65,7 +65,7 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Amoebius particle trails: no overrun at 256 points, ribbon ratio, lingering trails, speed and inherit fixes (`claude/amoebius-particle-trail-fixes`, 2026-12-21, Yash) — ENGINE NOT BUILT, ENGINE TESTS NOT RUN, NOT PLAYED
+### 🔴 Amoebius particle trails: no overrun at 256 points, ribbon ratio, lingering trails, speed and inherit fixes (`claude/amoebius-particle-trail-fixes`, 2026-12-22, Yash) — ENGINE BUILT, PARTICLE TESTS PASS (15, the 7 new ones fail on the old code), NOT PLAYED
 
 **What landed.** `Port/src/CosmicShore.Engine/Rendering/ParticleSystem.cs` (Amoebius only; Unity is untouched). A
 per-particle trail at its 256-point cap wrote one past the end of its buffer, which threw inside the system's step
@@ -76,7 +76,7 @@ space. A pooled effect moved while inactive starts with no speed. Scrolling nois
 Found in the review of #2920 and Codex's review of #2981. Seven new `ParticleSystemTests`.
 
 **Verify (Yash plays as Beautiful_B).**
-- [ ] Engine tests: `dotnet test Port/tests/CosmicShore.Tests --filter ParticleSystemTests` passes (14 tests).
+- [x] Engine tests: `dotnet test Port/tests/CosmicShore.Tests --filter ParticleSystemTests` passes (15 tests, 2026-12-22).
 - [ ] In Amoebius on bleeding-edge, signed in as Beautiful_B, fly the Stoat for at least two minutes in a match with
   long-lived trails and the lens effects: no `IndexOutOfRangeException` from `ParticleSystem` in the log, and long
   trails keep following their particles the whole time.
