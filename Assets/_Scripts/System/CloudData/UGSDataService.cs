@@ -72,6 +72,15 @@ namespace CosmicShore.Core
         /// <summary>Whose data the repositories hold. Empty while it came from an offline start.</summary>
         string _loadedPlayerId = string.Empty;
 
+        /// <summary>True while a late sign-in is being settled against the cloud after an offline start.</summary>
+        bool _reconciling;
+
+        /// <summary>
+        /// The repositories hold the records of the player who is signed in now. False after a sign-in until that player's
+        /// load (or the reconcile after an offline start) has ended, even before <see cref="HandleSignedIn"/> has run.
+        /// </summary>
+        public bool HoldsSignedInPlayer => IsInitialized && !_reconciling && _loadedPlayerId == SignedInPlayerId();
+
         // Read-only accessors (for UI / query-only consumers)
         public ICloudDataReader<PlayerProfileData> Profile => _profile;
         public ICloudDataReader<ModeStatsCloudData> ModeStats => _modeStats;
@@ -206,25 +215,37 @@ namespace CosmicShore.Core
 
         /// <summary>
         /// Reconciles an offline-initialized session after a LATE sign-in (network recovered
-        /// and auth retried). Clean repositories re-load from the cloud (cloud wins);
-        /// repositories carrying unsaved offline progress are left alone - their debounced
-        /// save loop flushes them up now that the provider is available. Each reloaded
-        /// repository raises its own OnDataChanged, so live consumers refresh.
+        /// and auth retried). Clean repositories re-load from the cloud (cloud wins).
+        /// Repositories with unsaved offline changes ask the cloud too: a record that exists
+        /// there replaces the offline stand-in, and with none their debounced save loop uploads
+        /// them. The profile is always one of these (every session stamps it), and waiting for
+        /// that loop let the auth scene read the stand-in's "Pilot####" and ask an existing pilot
+        /// for a new name. Each settled repository raises its own OnDataChanged, so live
+        /// consumers refresh. <see cref="HoldsSignedInPlayer"/> is false until this ends.
         /// </summary>
         async Task ReloadFromCloudAfterLateSignInAsync(CancellationToken ct = default)
         {
+            _reconciling = true;
+            try { await ReconcileAllAsync(ct); }
+            finally { _reconciling = false; }
+        }
+
+        async Task ReconcileAllAsync(CancellationToken ct)
+        {
             _offlineInitialized = false;
             ClaimDeviceData();   // same player, or a first account on this device: records whose data this is from now on
-            CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] Late sign-in after offline init - reconciling clean repositories from cloud...");
+            CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] Late sign-in after offline init - reconciling repositories with the cloud...");
 
+            string playerId = _loadedPlayerId;
             var loads = new List<Task>();
             foreach (var repo in _allRepos)
-                if (!repo.IsDirty && repo is ICloudDataReloadable reloadable)
-                    loads.Add(reloadable.LoadAsync(ct));
+                if (repo is ICloudDataReloadable reloadable)
+                    loads.Add(reloadable.ReconcileAsync(ct));
 
             // SyncHangarToVessels() below touches SO_Vessel assets, so the continuation has to
             // be back on the main thread. Docs/THREADING.md.
             await Task.WhenAll(loads).AsMainThread();
+            if (playerId != _loadedPlayerId) return;   // another player signed in meanwhile and is loading
             SyncHangarToVessels();
             AttachDeviceStores();
         }

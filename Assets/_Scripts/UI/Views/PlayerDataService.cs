@@ -349,6 +349,21 @@ namespace CosmicShore.UI
             return true;
         }
 
+        /// <summary>
+        /// The profile is the signed-in player's own. False between a sign-in and the end of that player's load, while it
+        /// can still be the stand-in of an offline start.
+        /// </summary>
+        public bool HoldsSignedInProfile => IsInitialized && (_ugsDataService == null || _ugsDataService.HoldsSignedInPlayer);
+
+        /// <summary>
+        /// True when the signed-in player has not picked a name yet. False while that is not known (still loading, or the
+        /// cloud did not answer): a name asked for then would replace the one an existing pilot already has.
+        /// </summary>
+        public bool NeedsDisplayName =>
+            HoldsSignedInProfile
+            && _ugsDataService?.ProfileRepo is not { CloudAnswerPending: true }
+            && IsUnchosenDisplayName(CurrentProfile?.Identity?.DisplayName);
+
         int GetDefaultAvatarId()
         {
             if (profileIcons != null && profileIcons.ProfileIcons.Count > 0)

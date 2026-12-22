@@ -37,7 +37,14 @@ namespace CosmicShore.Core
         /// </summary>
         bool _recordIsNewer;
 
+        /// <summary>Counts <see cref="ForgetPlayer"/>. A cloud answer that was asked for before it moved belongs to the
+        /// last player and is dropped.</summary>
+        int _playerEpoch;
+
         protected T _data;
+
+        /// <summary>True while <see cref="Data"/> is a stand-in because the cloud has not given a definite answer.</summary>
+        public bool CloudAnswerPending => _cloudLoadFailed;
 
         public T Data => _data;
         public bool IsLoaded { get; private set; }
@@ -62,7 +69,9 @@ namespace CosmicShore.Core
 
         public async Task LoadAsync(CancellationToken ct = default)
         {
+            int epoch = _playerEpoch;
             var loadResult = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            if (epoch != _playerEpoch) return;   // another player signed in meanwhile; their own load fills this
             _cloudLoadFailed = loadResult.Status == CloudLoadStatus.Failed;
             var cloudData = loadResult.Data;
             if (cloudData != null)
@@ -94,6 +103,13 @@ namespace CosmicShore.Core
 
             IsLoaded = true;
             RaiseDataChanged();
+        }
+
+        /// <inheritdoc/>
+        public Task ReconcileAsync(CancellationToken ct = default)
+        {
+            if (!_dirty) return LoadAsync(ct);
+            return _cloudLoadFailed ? TryResolveFailedLoadAsync(ct) : Task.CompletedTask;
         }
 
         public void MarkDirty()
@@ -129,6 +145,13 @@ namespace CosmicShore.Core
                     case FailedLoadOutcome.StillBlocked: return false;
                     case FailedLoadOutcome.AdoptedCloud: return true;   // nothing left to upload
                 }
+
+                // Another caller may have settled it, with a newer build's record.
+                if (_recordIsNewer)
+                {
+                    NoticeNewerRecord();
+                    return true;
+                }
             }
 
             return await SaveMergingConflictAsync(ct);
@@ -142,10 +165,13 @@ namespace CosmicShore.Core
         /// </summary>
         async Task<bool> SaveMergingConflictAsync(CancellationToken ct)
         {
+            int epoch = _playerEpoch;
             var outcome = await _provider.TrySaveAsync(CloudKey, _data, ct);
+            if (epoch != _playerEpoch) return false;
             if (outcome != CloudSaveOutcome.Conflict) return outcome == CloudSaveOutcome.Saved;
 
             var fresh = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            if (epoch != _playerEpoch) return false;
             if (fresh.Status != CloudLoadStatus.Loaded)
                 return false;   // Missing clears the lock, Failed blocks nothing new: the next save decides
 
@@ -212,7 +238,12 @@ namespace CosmicShore.Core
             // Offline: nothing to ask. Stay quiet - the debounce loop calls this every few seconds.
             if (!_provider.IsAvailable) return FailedLoadOutcome.StillBlocked;
 
+            int epoch = _playerEpoch;
             var retry = await _provider.TryLoadAsync<T>(CloudKey, ct);
+            if (epoch != _playerEpoch) return FailedLoadOutcome.StillBlocked;   // the last player's answer
+            // The save loop and ReconcileAsync can both be asking: the first answer settled it, and adopting a second
+            // copy would drop what changed in between.
+            if (!_cloudLoadFailed) return FailedLoadOutcome.SafeToWrite;
             switch (retry.Status)
             {
                 case CloudLoadStatus.Missing:
@@ -254,6 +285,7 @@ namespace CosmicShore.Core
         /// <inheritdoc/>
         public void ForgetPlayer()
         {
+            _playerEpoch++;
             _dirty = false;
             _cloudLoadFailed = false;
             _recordIsNewer = false;
@@ -285,7 +317,9 @@ namespace CosmicShore.Core
                 while (_dirty)
                 {
                     _dirty = false;
+                    int epoch = _playerEpoch;
                     bool saved = await SaveAsync();
+                    if (epoch != _playerEpoch) continue;   // the last player's change; it must not mark this one's dirty
                     if (!saved)
                     {
                         // Provider already retried with backoff. Keep the data dirty so

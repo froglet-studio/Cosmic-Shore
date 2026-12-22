@@ -29849,6 +29849,8 @@ platform sign-in or an automatic run (`AuthenticationServiceFacade.BootSignsIn`)
 - [ ] Relaunch with a saved session: straight to the menu, no sign-in window.
 - [ ] No network, fresh install, and again with a saved session: the offline notice, then a playable menu; never stuck on the sign-in window.
 - [ ] Offline start, then the network comes back and the online lamp is pressed: with no account the sign-in window shows; signing in to an EXISTING username loads that pilot's own name, crystals and unlocks, with nothing from the offline session.
+- [ ] The same, on a slow connection: "Loading profile" holds and no name step shows for the existing pilot. With a NEW username the name step does show.
+- [ ] Delete the account while a save is failing and sign in with another username within 15 s: nothing of the old pilot is in the new one.
 - [ ] Delete the account in Settings: the sign-in window shows. Sign in with another username: none of the deleted pilot's data shows or is saved to it.
 - [ ] Slow profile load (throttle to 3G), new account: the name step still shows. It was skipped after 10 s.
 - [ ] A pilot named "Pilot Jane" is not asked for a name again on the next launch.

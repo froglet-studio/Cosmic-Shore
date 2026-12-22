@@ -341,10 +341,11 @@ namespace CosmicShore.Core
             }
 
             // 3. Nobody to sign in, and asking would strand the player: the sign-in window has no way past it without a
-            //    connection. Play offline when they chose to, when the device has no network, or when a saved session
-            //    is still there but could not be restored (UGS drops the token itself when it is the token that is bad).
+            //    connection. Play offline when they chose to, when the device has no network, or the first time a
+            //    saved session is still there but could not be restored. Coming back online after that asks: UGS drops the
+            //    token only when the token is invalid, so any other lasting refusal would keep the player offline for good.
             if (StartsOfflineWithoutSession(_offlineMode is { OfflinePreferred: true }, IsOffline,
-                                            _facade is { SessionTokenExists: true }))
+                                            _facade is { SessionTokenExists: true, SessionRestoreFailures: <= 1 }))
             {
                 CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] No session and no way to get one now. Starting offline.");
                 StartOffline();
@@ -640,8 +641,9 @@ namespace CosmicShore.Core
             // The profile wait below has its own timeout; the sign-in's safety timeout only backs it up from here.
             _safetyDeadline = Mathf.Max(_safetyDeadline, Time.realtimeSinceStartup + playerDataTimeout + 5f);
 
-            // Wait for PlayerDataService to initialize, with a timeout.
-            if (_playerDataService != null && !_playerDataService.IsInitialized)
+            // Wait for the signed-in player's own profile, with a timeout. After an offline start the service is already
+            // initialized, but with a stand-in, so IsInitialized alone does not say the profile is theirs.
+            if (_playerDataService != null && !_playerDataService.HoldsSignedInProfile)
             {
                 using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 timeoutCts.CancelAfter(TimeSpan.FromSeconds(playerDataTimeout));
@@ -649,12 +651,12 @@ namespace CosmicShore.Core
                 try
                 {
                     await UniTask.WaitUntil(
-                        () => _playerDataService.IsInitialized,
+                        () => _playerDataService.HoldsSignedInProfile,
                         cancellationToken: timeoutCts.Token);
                 }
                 catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                 {
-                    CSDebug.LogWarning("[AuthScene] PlayerDataService init timed out. Continuing anyway.");
+                    CSDebug.LogWarning("[AuthScene] The player's profile did not load in time. Continuing anyway.");
                 }
             }
 
@@ -669,15 +671,7 @@ namespace CosmicShore.Core
             }
         }
 
-        bool CheckIfUsernameNeeded()
-        {
-            if (_playerDataService == null || !_playerDataService.IsInitialized)
-                return false;
-
-            var profile = _playerDataService.CurrentProfile;
-            return profile == null
-                || PlayerDataService.IsUnchosenDisplayName(profile.Identity.DisplayName);
-        }
+        bool CheckIfUsernameNeeded() => _playerDataService != null && _playerDataService.NeedsDisplayName;
 
         // ──────────────────────────────────────────────
         //  Username Setup (button handler)

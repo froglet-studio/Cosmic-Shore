@@ -68,7 +68,7 @@ namespace CosmicShore.Tests
 
         class Repository : CloudDataRepository<Record>
         {
-            public Repository(ICloudSaveProvider provider) : base(provider) { }
+            public Repository(ICloudSaveProvider provider, float debounceSecs = 1.5f) : base(provider, debounceSecs) { }
             public override string CloudKey => "TEST_SIGN_IN_FLOW_RECORD";
         }
 
@@ -110,6 +110,99 @@ namespace CosmicShore.Tests
             repo.LoadAsync().GetAwaiter().GetResult();
             Assert.That(repo.Data.Unlocked, Is.Empty);
             Assert.That(cloud.Saves, Is.EqualTo(0));
+        }
+
+        /// <summary>A cloud with no connection until <see cref="Online"/>; it can hold its next answer back until the test
+        /// gives it.</summary>
+        class LateCloud : ICloudSaveProvider
+        {
+            public bool Online;
+            public Record Stored;
+            public TaskCompletionSource<bool> HoldLoad, HoldSave;
+            public bool IsAvailable => Online;
+            public async Task<CloudLoadResult<T>> TryLoadAsync<T>(string key, CancellationToken ct = default) where T : class, new()
+            {
+                if (!Online) return new CloudLoadResult<T>(CloudLoadStatus.Failed);
+                var answer = Stored as T;
+                if (HoldLoad != null) await HoldLoad.Task;
+                return new CloudLoadResult<T>(answer != null ? CloudLoadStatus.Loaded : CloudLoadStatus.Missing, answer);
+            }
+            public Task<T> LoadAsync<T>(string key, CancellationToken ct = default) where T : class, new() => Task.FromResult<T>(null);
+            public async Task<bool> SaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class =>
+                await TrySaveAsync(key, data, ct) == CloudSaveOutcome.Saved;
+            public async Task<CloudSaveOutcome> TrySaveAsync<T>(string key, T data, CancellationToken ct = default) where T : class
+            {
+                if (HoldSave != null) await HoldSave.Task;
+                return CloudSaveOutcome.Unavailable;
+            }
+            public Task<bool> DeleteAsync(string key, CancellationToken ct = default) => Task.FromResult(true);
+        }
+
+        static Repository StartedOffline(LateCloud cloud)
+        {
+            LocalCloudDataCache.Clear("TEST_SIGN_IN_FLOW_RECORD");
+            var repo = new Repository(cloud, 60f);
+            repo.LoadAsync().GetAwaiter().GetResult();
+            repo.Data.Unlocked.Add("stand-in");
+            repo.MarkDirty();
+            return repo;
+        }
+
+        [Test]
+        public void A_late_sign_in_replaces_the_offline_stand_in_at_once()
+        {
+            var cloud = new LateCloud { Stored = new Record { Unlocked = { "the pilot's own" } } };
+            var repo = StartedOffline(cloud);
+            Assert.That(repo.CloudAnswerPending, Is.True);
+
+            cloud.Online = true;
+            repo.ReconcileAsync().GetAwaiter().GetResult();
+
+            Assert.That(repo.Data.Unlocked, Is.EqualTo(new[] { "the pilot's own" }));
+            Assert.That(repo.CloudAnswerPending, Is.False);
+            Assert.That(repo.IsDirty, Is.False, "nothing of the stand-in is left to upload");
+        }
+
+        [Test]
+        public void A_late_sign_in_to_a_new_account_keeps_what_was_done_offline()
+        {
+            var cloud = new LateCloud();
+            var repo = StartedOffline(cloud);
+
+            cloud.Online = true;
+            repo.ReconcileAsync().GetAwaiter().GetResult();
+
+            Assert.That(repo.Data.Unlocked, Is.EqualTo(new[] { "stand-in" }));
+            Assert.That(repo.CloudAnswerPending, Is.False);
+            Assert.That(repo.IsDirty, Is.True, "the save loop still has to upload it");
+        }
+
+        [Test]
+        public void An_answer_meant_for_the_last_player_is_dropped()
+        {
+            var cloud = new LateCloud { Online = true, Stored = new Record { Unlocked = { "the last player's" } }, HoldLoad = new() };
+            var repo = new Repository(cloud);
+            var load = repo.LoadAsync();
+
+            repo.ForgetPlayer();
+            cloud.HoldLoad.SetResult(true);
+            Assert.That(load.IsCompleted, Is.True);
+            Assert.That(repo.Data.Unlocked, Is.Empty);
+            Assert.That(repo.IsLoaded, Is.False);
+        }
+
+        [Test]
+        public void A_save_that_failed_for_the_last_player_is_not_retried_for_the_next()
+        {
+            LocalCloudDataCache.Clear("TEST_SIGN_IN_FLOW_RECORD");
+            var cloud = new LateCloud { Online = true, HoldSave = new() };
+            var repo = new Repository(cloud, 0f);
+            repo.MarkDirty();
+            Assert.That(repo.IsDirty, Is.False, "the save is on its way");
+
+            repo.ForgetPlayer();
+            cloud.HoldSave.SetResult(true);
+            Assert.That(repo.IsDirty, Is.False);
         }
     }
 }

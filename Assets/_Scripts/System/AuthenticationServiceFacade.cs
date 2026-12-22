@@ -389,6 +389,10 @@ namespace CosmicShore.Core
                 PlatformSignIn.LinkInBackground(svc);
         }
 
+        /// <summary>How many times in a row this launch could not restore the saved session. UGS drops the saved token
+        /// only when the token itself is invalid; every other refusal keeps it and can repeat for good.</summary>
+        public int SessionRestoreFailures { get; private set; }
+
         /// <summary>
         /// Attempts to restore a cached session without showing UI.
         /// Returns true if the user is now signed in.
@@ -428,7 +432,9 @@ namespace CosmicShore.Core
             // throws - so there is no second AuthState.Failed to stamp here.
             await SharedSignInAsync();
 
-            return TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
+            bool signedIn = TryGetAuthService(out var afterSignIn) && afterSignIn.IsSignedIn;
+            SessionRestoreFailures = signedIn ? 0 : SessionRestoreFailures + 1;
+            return signedIn;
         }
 
         public void SignOut(bool clearSessionToken = false)
