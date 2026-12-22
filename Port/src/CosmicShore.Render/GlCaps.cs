@@ -51,8 +51,53 @@ namespace CosmicShore.Render
                 HalfFloatColorTarget = FloatColorTarget || Has("GL_EXT_color_buffer_half_float");
             }
             else TextureBuffer = FloatColorTarget = HalfFloatColorTarget = true;
+
+            // SystemInfo's graphics facts, as Unity reports them. The game's first-run settings
+            // (SettingsAutoDetector.CapabilityScore) score video memory, so a fixed stand-in picked a
+            // lower quality preset than Unity on the same PC: fewer cytoplasm shards, no HDR, a baked sky.
+            CosmicShore.Engine.SystemInfo.graphicsDeviceName = Renderer;
+            CosmicShore.Engine.SystemInfo.graphicsDeviceVendor = Str(gl.GetString(StringName.Vendor));
+            CosmicShore.Engine.SystemInfo.graphicsDeviceVersion = version;
+            int vram = VideoMemoryMb(gl);
+            if (vram > 0) CosmicShore.Engine.SystemInfo.graphicsMemorySize = vram;
+
             Console.WriteLine($"[gl] {version} — {Renderer}; texture buffers {(TextureBuffer ? "yes" : "no (2D fallback)")}, "
-                + $"HDR targets {(FloatColorTarget ? "float" : HalfFloatColorTarget ? "half-float" : "none (RGBA8)")}");
+                + $"HDR targets {(FloatColorTarget ? "float" : HalfFloatColorTarget ? "half-float" : "none (RGBA8)")}, "
+                + $"video memory {(vram > 0 ? vram + " MB" : "unknown (" + CosmicShore.Engine.SystemInfo.graphicsMemorySize + " MB assumed)")}");
+        }
+
+        const GetPName DedicatedVidmemNvx = (GetPName)0x9047;   // GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX, KB
+        const GetPName TextureFreeMemoryAti = (GetPName)0x87FC; // GL_TEXTURE_FREE_MEMORY_ATI, 4 ints, [0] = free KB
+
+        /// <summary>The card's dedicated video memory in MB, or 0 when this context cannot say.</summary>
+        static unsafe int VideoMemoryMb(GL gl)
+        {
+            if (IsEs) return 0;
+            if (Has("GL_NVX_gpu_memory_info"))
+            {
+                gl.GetInteger(DedicatedVidmemNvx, out int kb);
+                gl.GetError();
+                if (kb > 0) return kb / 1024;
+            }
+            if (Has("GL_ATI_meminfo"))
+            {
+                int* info = stackalloc int[4];
+                gl.GetInteger(TextureFreeMemoryAti, info);
+                gl.GetError();
+                if (info[0] > 0) return CardSizeMb(info[0] / 1024);
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// AMD's GL reports only FREE memory, a little under the card's size at start-up. Unity reports the
+        /// card's size, so round up to the next size cards ship with.
+        /// </summary>
+        public static int CardSizeMb(int freeMb)
+        {
+            ReadOnlySpan<int> gb = stackalloc int[] { 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 48 };
+            foreach (int g in gb) if (freeMb <= g * 1024) return g * 1024;
+            return freeMb;
         }
 
         public static bool Has(string extension) => s_extensions.Contains(extension);

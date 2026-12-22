@@ -51,13 +51,19 @@ namespace CosmicShore.Player
             list.Add(spec[(colon + 1)..].Trim());
         }
 
-        /// <summary>Ensures a keyboard/mouse/pad exist (headless has no window backend to add them).</summary>
+        /// <summary>
+        /// Ensures a keyboard and mouse exist (headless has no window backend to add them). The pad is added only when a
+        /// step first uses one (<see cref="Pad"/>): a Gamepad that is always there made every screen that asks
+        /// <c>Gamepad.current</c> show pad hints (LT, A, "Right stick to turn") on a PC with no pad, where Unity shows keys.
+        /// </summary>
         public void EnsureDevices()
         {
             _kb = Keyboard.current ?? InputSystem.AddDevice<Keyboard>();
             _mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
-            _pad = Gamepad.current ?? InputSystem.AddDevice<Gamepad>("ScriptPad");
         }
+
+        /// <summary>The pad a step drives: the player's own when one is plugged in, else a script pad added now.</summary>
+        Gamepad Pad => _pad ??= Gamepad.current ?? InputSystem.AddDevice<Gamepad>("ScriptPad");
 
         /// <summary>Runs the steps due this frame (call before the engine tick).</summary>
         public void BeforeTick(int frame)
@@ -126,7 +132,7 @@ namespace CosmicShore.Player
                     case "stick":
                     {
                         var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                        var stick = a[0].StartsWith("r", StringComparison.OrdinalIgnoreCase) ? _pad.rightStick : _pad.leftStick;
+                        var stick = a[0].StartsWith("r", StringComparison.OrdinalIgnoreCase) ? Pad.rightStick : Pad.leftStick;
                         var xy = a[1].Split(',');
                         var tilt = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
                         stick.SetRaw(tilt);
@@ -240,7 +246,7 @@ namespace CosmicShore.Player
 
         ButtonControl PadButton(string name)
         {
-            object cur = _pad;
+            object cur = Pad;
             foreach (var part in name.Split('.'))
                 cur = cur.GetType().GetProperty(part)?.GetValue(cur) ?? throw new ArgumentException($"no gamepad control '{name}'");
             return (ButtonControl)cur;

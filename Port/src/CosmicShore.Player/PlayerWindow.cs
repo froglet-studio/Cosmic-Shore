@@ -244,6 +244,7 @@ namespace CosmicShore.Player
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
+            PlayerAudio.Hush(HostWindow.Owner != 0 && _window is IWindow { IsVisible: false } && !EngineLink.Active);
             _boot.Tick(step);
             if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
@@ -261,15 +262,49 @@ namespace CosmicShore.Player
                     + $" | avg/30: {CosmicShore.Engine.GameLoop.Current?.TakePhaseReport(30)} | {GcReport()}");
             _inputBridge.AfterTick();
             if (HostIdle) System.Threading.Thread.Sleep(70);
+            else if (HostBooting) PaceBoot();
+        }
+
+        /// <summary>
+        /// A host's warm player booting behind the host's window, hidden, with nothing asked of it (Shombith, 2026-12-21:
+        /// "everything is very slow in the actual Atlas because the engine is starting"): the boot ticks at most 60 times
+        /// a second and draws a frame only every <see cref="BootDrawMs"/> ms, so it leaves the CPU and the GPU to the
+        /// host. A `play`, a screenshot or a shown window runs at full speed at once.
+        /// </summary>
+        bool HostBooting => HostHidden && !BootDone;
+
+        const double BootTickMs = 1000.0 / 60, BootDrawMs = 250;
+        long _bootTickAt, _bootDrawAt;
+
+        void PaceBoot()
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            double ms = (now - _bootTickAt) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            if (_bootTickAt != 0 && ms < BootTickMs) System.Threading.Thread.Sleep((int)(BootTickMs - ms));
+            _bootTickAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
+
+        /// <summary>While booting hidden, true for the frames that are drawn (one every <see cref="BootDrawMs"/> ms).</summary>
+        bool BootDrawDue()
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (_bootDrawAt != 0 && (now - _bootDrawAt) * 1000.0 / System.Diagnostics.Stopwatch.Frequency < BootDrawMs) return false;
+            _bootDrawAt = now;
+            return true;
         }
 
         /// <summary>
         /// A host's warm player (--owner) with its window hidden, booted and with nothing asked of it: it ticks a few
         /// times a second and draws nothing. A `play` on its way to a level, a screenshot and a shown window all run at full speed.
         /// </summary>
-        bool HostIdle => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
-                         && (ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames)   // the boot itself runs at full speed
-                         && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+        bool HostIdle => HostHidden && BootDone;
+
+        /// <summary>A host's warm player, hidden, with nothing asked of it: no `play` on its way, no screenshot wanted.</summary>
+        bool HostHidden => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
+                           && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+
+        /// <summary>The boot is over: the menu came, or it has had <see cref="BootFrames"/> frames (paced while hidden, HostBooting).</summary>
+        bool BootDone => ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames;
 
         const int BootFrames = 3600;
 
@@ -307,7 +342,7 @@ namespace CosmicShore.Player
             int w = vs?.w ?? winW, h = vs?.h ?? winH;
             Screen.width = w;
             Screen.height = h;
-            if (HostIdle) { _frameIndex++; return; }
+            if (HostIdle || (HostBooting && !BootDrawDue())) { _frameIndex++; return; }
             // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
             if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
             if (_frameIndex + 1 < RenderFrom && !_shots.ContainsKey(_frameIndex + 1) && !FrameRecorder.Wants(_frameIndex + 1) && Control is not { WantsFrame: true })

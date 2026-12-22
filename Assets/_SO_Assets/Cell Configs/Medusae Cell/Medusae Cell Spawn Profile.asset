@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Medusae Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 405a752fcb494200bdb5dd448f770726, type: 2}
+  - {fileID: 11400000, guid: 49651e553d191b8beebd75b3aafed3d8, type: 2}
+  - {fileID: 11400000, guid: 5fd11712720c4c0c93a484a43f054ce3, type: 2}
+  - {fileID: 11400000, guid: 1571feb7c1b271d9651b2d05fcb26a48, type: 2}
+  - {fileID: 11400000, guid: f8a22c88e591cce5d97bd8fdb65d026a, type: 2}
+  - {fileID: 11400000, guid: b81968ee0e485b09e3ed2d557e03f7f1, type: 2}
+  - {fileID: 11400000, guid: 606833285ae1a636aa84006b964f2f67, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e3fbe097223c81bc145294cdd31a60f5, type: 2}
+  - {fileID: 11400000, guid: c711ce0a19872f7ba9019df93937da19, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
+  - {fileID: 11400000, guid: 5d562a27745db55a73fe20f97eac1606, type: 2}
+  - {fileID: 11400000, guid: 72cff7c2060cedd5e30681376f48ec9e, type: 2}
+  - {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
