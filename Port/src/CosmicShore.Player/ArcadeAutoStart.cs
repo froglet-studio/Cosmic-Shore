@@ -31,7 +31,7 @@ namespace CosmicShore.Player
         /// <summary>True when this run was asked to start an arcade card (<c>--arcade MODE</c>).</summary>
         public static bool Wanted => !string.IsNullOrWhiteSpace(Mode);
 
-        const string MenuScene = "Menu_Main";
+        internal const string MenuScene = "Menu_Main";
         const int SettleFrames = 90, StartAfter = 45;   // let the menu finish building; let the card's modal open
         static int _menuSince = -1, _cardAt = -1;
         static bool _done, _configured, _held;

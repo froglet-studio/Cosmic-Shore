@@ -31,6 +31,11 @@ namespace CosmicShore.Launcher
         /// </summary>
         static bool StartDirect(string link) => StartDirect(link, out _);
 
+        /// <summary>The host app's window no longer exists: it was closed, or restarted, while its engine was being built.</summary>
+        static bool HostGone(long owner) => OperatingSystem.IsWindows() && owner != 0 && !IsWindow((IntPtr)owner);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+
         /// <summary><paramref name="inUse"/>: the build failed because a game is still open from the files it replaces.</summary>
         static bool StartDirect(string link, out bool inUse)
         {
@@ -47,7 +52,7 @@ namespace CosmicShore.Launcher
                 var jobs = new LauncherJobs(s, tools, ws);
                 // the warm engine builds first when it has to (no window); any other link opens the launcher for that
                 if (scene.Warm is not { } warm) return jobs.TryPlayDirect(scene.PlayerArgs());
-                bool started = jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null);
+                bool started = jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null, () => HostGone(warm.Owner));
                 inUse = !started && jobs.FilesInUse != null;
                 return started;
             }

@@ -465,19 +465,32 @@ namespace CosmicShore.Launcher
         /// <paramref name="latest"/> (the warm link's <c>update=1</c>, the Froglet Atlas's "Update to latest"; Shombith,
         /// 2026-12-20: test Cosmic Shore at the bleeding edge with the Atlas doing the work) pulls and builds even when
         /// the build is fresh, so the engine runs the branch's newest commit.
+        /// One build at a time: a Hub that was closed while its start still built, and opened again, asks twice; the
+        /// second waits for the first and starts what it built. <paramref name="hostGone"/> says the host has closed: its
+        /// engine is then not started (Shombith's PC, 2026-12-22: two engines booted at once, one for a Hub that had
+        /// closed, and both took two minutes).
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null, Func<bool>? hostGone = null)
         {
             bool ok = false;
             try
             {
-                if (!latest && DirectReady()) return ok = LaunchDirect(extraArgs, online, profile);
+                bool Launch()
+                {
+                    if (hostGone?.Invoke() != true) return LaunchDirect(extraArgs, online, profile);
+                    Log.Add(LogKind.Warn, "The app that asked for this engine has closed, so it was not started.");
+                    return false;
+                }
+                if (!latest && DirectReady()) return ok = Launch();
                 _report = WarmProgress.FromEnvironment();
+                using var turn = BuildTurn();
+                if (hostGone?.Invoke() == true) return ok = Launch();
+                if (!latest && DirectReady()) return ok = Launch(); // the build waited for was this one
                 Log.Add(LogKind.Info, latest
                     ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
                     : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
-                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && LaunchDirect(extraArgs, online, profile);
+                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && Launch();
                 return ok;
             }
             catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
@@ -487,6 +500,33 @@ namespace CosmicShore.Launcher
                 try { Directory.CreateDirectory(LauncherSettings.DataDir); File.WriteAllText(Path.Combine(LauncherSettings.DataDir, "warm.log"), Log.AllText()); }
                 catch (Exception) { } // the log is a help, never a reason to fail
             }
+        }
+
+        /// <summary>Waits until no other warm start is building this PC's workspace, and holds that turn until disposed.</summary>
+        IDisposable BuildTurn()
+        {
+            var mutex = new Mutex(false, "amoebius-warm-build");
+            try
+            {
+                if (!mutex.WaitOne(0))
+                {
+                    Step("Waiting for the build that is already running");
+                    Log.Add(LogKind.Info, "Another start is building already: waiting for it.");
+                    if (!mutex.WaitOne(TimeSpan.FromMinutes(40)))
+                    {
+                        mutex.Dispose();
+                        throw new TimeoutException("Another start has been building for 40 minutes.");
+                    }
+                }
+            }
+            catch (AbandonedMutexException) { } // the other one ended in the middle: the turn is ours
+            return new Turn(mutex);
+        }
+
+        /// <summary>Released on the thread that took it (BuildThenPlayDirect blocks on one thread throughout).</summary>
+        sealed class Turn(Mutex mutex) : IDisposable
+        {
+            public void Dispose() { mutex.ReleaseMutex(); mutex.Dispose(); }
         }
 
         async Task<bool> FreshBuild(CancellationToken ct)

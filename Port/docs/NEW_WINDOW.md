@@ -88,3 +88,13 @@ Checked on Linux under Xvfb with real clicks and keys (2026-12-20): all three la
 (software GL, 3 to 9 frames a second there), START pressed in the game through the window, Reel's two engines side by
 side, point and ask, Ctrl+1/2/3, keys reaching the engine's input file. Not yet run: on Windows, a real Claude request
 becoming a turn and its undo in the window (the turn store itself is unit-tested), and a Reel take applied by Claude.
+
+## How an engine starts quickly
+
+- `MetaIndex` (`Port/src/CosmicShore.Content`) keeps what a start needs from the project's metas in
+  `<temp>/amoebius-index/`, and opens only the metas whose time or size changed.
+- `ReadAhead` keeps the pictures and models the last boot used in the same folder, and reads them on up to four other
+  threads until the main menu loads. The loading thread still makes every texture and mesh, in its own order.
+- Both are only a help: delete the folder and the next start reads everything as before, and writes it again.
+- One warm start builds at a time (`LauncherJobs.BuildTurn`), and a warm start whose host window has closed starts no
+  engine.
