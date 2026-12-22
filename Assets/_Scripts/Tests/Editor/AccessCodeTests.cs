@@ -46,10 +46,14 @@ namespace CosmicShore.Tests
             Assert.IsTrue(Asks(refs: new[] { "refs/tags/internal/2026-12-18", "refs/remotes/origin/development" }));
 
         [Test]
-        public void DevelopmentBuilds_AndTheToybox_NeverAsk()
+        public void DevelopmentBuilds_Phones_AndTheToybox_NeverAsk()
         {
             Assert.IsFalse(Asks(given: "on", development: true, refs: "development"));
-            Assert.IsFalse(Asks(target: BuildTarget.WebGL, refs: "development"));
+            foreach (var target in new[] { BuildTarget.WebGL, BuildTarget.iOS, BuildTarget.Android })
+            {
+                Assert.IsFalse(Asks(target: target, refs: "development"));
+                Assert.IsFalse(Asks(given: "on", target: target));
+            }
         }
 
         [Test]

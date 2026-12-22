@@ -1,7 +1,7 @@
 # Access codes: who can start a release build from `development`
 
-Decided by Shombith, 2026-12-22: every release build that goes out from `development` asks for a code before the game
-starts. Each new player gets their own code, from Shombith or from the website store with the game. The Froglet team
+Decided by Shombith, 2026-12-22: every release PC build that goes out from `development` asks for a code before the
+game starts. Each new player gets their own code, from Shombith or from the website store with the game. The Froglet team
 uses one shared password, behind a key combination.
 
 ## What a player sees
@@ -32,16 +32,16 @@ store's private page and checked by the server, so it is not in the game or in t
 
 | Build | Asks |
 |---|---|
-| Release build of `development`, a `build/*` branch or a `testbuild/*` tag | yes |
-| Release build that cannot tell where it came from (no git, no ref given) | yes |
-| Release build of any other branch or tag (`master`, `bleeding-edge`, `v*`) | no |
-| Unity development build, the Editor, the browser Toybox | never |
+| PC release build of `development`, a `build/*` branch or a `testbuild/*` tag | yes |
+| PC release build that cannot tell where it came from (no git, no ref given) | yes |
+| PC release build of any other branch or tag (`master`, `bleeding-edge`, `v*`) | no |
+| iOS and Android builds, Unity development builds, the Editor, the browser Toybox | never |
 
 `-accessCode on|off` or `CS_ACCESS_CODE=on|off` overrides the first three rows. On a build server that checks out a bare
 commit, every branch and tag on that commit counts, so set `CS_ACCESS_CODE=off` on the target that builds `master`.
 
-This covers phone builds too. **Before an iOS or Android build with codes goes to a store**, give the reviewer a code,
-and check the store's rules on codes sold outside it.
+**Phones never ask** (Shombith, 2026-12-22), even with the override: phone testers come in through TestFlight or the Play
+test group, and the app stores restrict codes for things sold elsewhere.
 
 ## The server call
 

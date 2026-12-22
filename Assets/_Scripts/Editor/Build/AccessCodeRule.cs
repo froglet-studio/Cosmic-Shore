@@ -6,7 +6,7 @@ using UnityEditor.Build;
 namespace CosmicShore.Editor
 {
     /// <summary>
-    /// Whether a build asks for an access code (Shombith, 2026-12-22: every release build from <c>development</c>).
+    /// Whether a build asks for an access code (Shombith, 2026-12-22: every release PC build from <c>development</c>).
     /// Docs/LAUNCH/ACCESS_CODES.md.
     /// </summary>
     public static class AccessCodeRule
@@ -16,7 +16,8 @@ namespace CosmicShore.Editor
         /// the build. Otherwise a release player asks when it was built from <c>development</c>, or from a
         /// <c>build/*</c> branch or <c>testbuild/*</c> tag (both are copies of it). A build that cannot tell where it
         /// came from asks too: a code asked for by mistake costs a moment, a build let out by mistake cannot be called
-        /// back. Unity development builds and the browser Toybox never ask.
+        /// back. Unity development builds, phones and the browser Toybox never ask, whatever the setting: phone testers come
+        /// in through TestFlight or the Play test group, and the app stores restrict codes for things sold elsewhere.
         /// </summary>
         public static bool Asks(string explicitValue, bool developmentBuild, BuildTarget target, IReadOnlyCollection<string> sourceRefs)
         {
@@ -30,7 +31,7 @@ namespace CosmicShore.Editor
                     $"({BuildStampInputs.AccessCodeArg} / {BuildStampInputs.AccessCodeEnv})."),
             };
 
-            if (developmentBuild || target == BuildTarget.WebGL) return false;
+            if (developmentBuild || target is BuildTarget.WebGL or BuildTarget.iOS or BuildTarget.Android) return false;
             if (given.HasValue) return given.Value;
             if (sourceRefs == null || sourceRefs.Count == 0) return true;
             foreach (string sourceRef in sourceRefs)
