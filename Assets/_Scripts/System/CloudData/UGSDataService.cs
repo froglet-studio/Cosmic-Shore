@@ -65,6 +65,13 @@ namespace CosmicShore.Core
         public bool IsInitialized { get; private set; }
         public event Action OnInitialized;
 
+        /// <summary>Raised when a DIFFERENT player signed in to this running game, before their data loads.
+        /// <see cref="IsInitialized"/> is false again and <see cref="OnInitialized"/> follows.</summary>
+        public event Action OnPlayerChanging;
+
+        /// <summary>Whose data the repositories hold. Empty while it came from an offline start.</summary>
+        string _loadedPlayerId = string.Empty;
+
         // Read-only accessors (for UI / query-only consumers)
         public ICloudDataReader<PlayerProfileData> Profile => _profile;
         public ICloudDataReader<ModeStatsCloudData> ModeStats => _modeStats;
@@ -134,6 +141,8 @@ namespace CosmicShore.Core
             {
                 if (!IsInitialized)
                     await InitializeAsync();
+                else if (DeviceDataOwner.IsForeign(_offlineInitialized ? DeviceDataOwner.Read() : _loadedPlayerId, SignedInPlayerId()))
+                    await SwitchPlayerAsync();
                 else if (_offlineInitialized)
                     await ReloadFromCloudAfterLateSignInAsync();
             }
@@ -205,6 +214,7 @@ namespace CosmicShore.Core
         async Task ReloadFromCloudAfterLateSignInAsync(CancellationToken ct = default)
         {
             _offlineInitialized = false;
+            ClaimDeviceData();   // same player, or a first account on this device: records whose data this is from now on
             CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] Late sign-in after offline init - reconciling clean repositories from cloud...");
 
             var loads = new List<Task>();
@@ -226,19 +236,47 @@ namespace CosmicShore.Core
         /// </summary>
         void ClaimDeviceData()
         {
-            string playerId;
-            try { playerId = Unity.Services.Authentication.AuthenticationService.Instance?.PlayerId ?? string.Empty; }
-            catch (Exception) { playerId = string.Empty; }
+            string playerId = SignedInPlayerId();
             if (string.IsNullOrEmpty(playerId)) return;
+            _loadedPlayerId = playerId;
 
             if (DeviceDataOwner.IsForeign(DeviceDataOwner.Read(), playerId))
             {
                 CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] This device's saved data belongs to another player - dropping it before loading.");
-                LocalCloudDataCache.DeleteAll();
-                VoyageStore.ForgetDevice();
-                PaintingProgressStore.ForgetDevice();
+                ForgetDeviceData();
             }
             DeviceDataOwner.Write(playerId);
+        }
+
+        static string SignedInPlayerId()
+        {
+            try { return Unity.Services.Authentication.AuthenticationService.Instance?.PlayerId ?? string.Empty; }
+            catch (Exception) { return string.Empty; }
+        }
+
+        static void ForgetDeviceData()
+        {
+            LocalCloudDataCache.DeleteAll();
+            VoyageStore.ForgetDevice();
+            PaintingProgressStore.ForgetDevice();
+        }
+
+        /// <summary>
+        /// Another player signed in while the game was running (their old account was deleted, or they started offline on
+        /// someone else's device data). The repositories still hold the last player's records, and saving those would
+        /// write them into this player's account, so everything held is dropped and loaded again.
+        /// </summary>
+        async Task SwitchPlayerAsync(CancellationToken ct = default)
+        {
+            CSDebug.LogVerbose(CSLogChannel.CloudData, "[UGSDataService] A different player signed in - dropping the last player's data before loading.");
+            IsInitialized = false;
+            _offlineInitialized = false;
+            foreach (var repo in _allRepos)
+                repo.ForgetPlayer();
+            ForgetDeviceData();
+            ApplyStarterUnlocks();   // the last player's bought vessels; SyncHangarToVessels adds this player's own
+            OnPlayerChanging?.Invoke();
+            await InitializeAsync(ct);
         }
 
         /// <summary>
@@ -446,7 +484,7 @@ namespace CosmicShore.Core
                     vessel.Lock();
             }
 
-            CSDebug.Log("[UGSDataService] Backend gate closed — vessel unlocks normalized to the starter set (Squirrel only).");
+            CSDebug.Log("[UGSDataService] Vessel unlocks normalized to the starter set (Squirrel only).");
         }
     }
 }

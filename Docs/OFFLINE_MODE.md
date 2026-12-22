@@ -377,6 +377,13 @@ the boot chain (sign in → wait for the Relay host → load `Menu_Main` through
 network is still down, that same flow falls back to `OfflineModeService` exactly as at cold boot,
 so a failed retry lands the player back in a working offline menu instead of stranding them.
 
+**No session (2026-12-22).** The boot no longer creates a guest on its own
+(`AuthenticationServiceFacade.BootSignsIn`): with no saved session the sign-in window asks. The Authentication scene starts
+offline instead of asking when asking cannot work (`StartsOfflineWithoutSession`): offline chosen, no network, or a saved
+session that could not be restored. A second failed Play as guest does the same. If a DIFFERENT player signs in to a
+running game, `UGSDataService.SwitchPlayerAsync` drops everything held in memory before it loads, so one player's records are
+never saved into another's account.
+
 `AuthenticationServiceFacade.ResetForReconnect()` is the load-bearing detail: the pre-existing
 `ResetStartupState()` re-arms the startup guard but leaves `_successNotified` latched, so a
 *successful* reconnect would not re-raise `OnSignedIn` — the trunk that starts

@@ -72,6 +72,7 @@ namespace CosmicShore.UI
             if (ds != null)
             {
                 ds.OnInitialized -= HandleDataServiceReady;
+                ds.OnPlayerChanging -= HandlePlayerChanging;
                 if (ds.ProfileRepo != null)
                     ds.ProfileRepo.OnDataChanged -= HandleProfileRepoDataChanged;
             }
@@ -100,10 +101,25 @@ namespace CosmicShore.UI
                 return;
             }
 
+            _ugsDataService.OnPlayerChanging += HandlePlayerChanging;
             if (_ugsDataService.IsInitialized)
                 HandleDataServiceReady();
             else
                 _ugsDataService.OnInitialized += HandleDataServiceReady;
+        }
+
+        /// <summary>
+        /// Another player signed in to this running game (an account was deleted, or the player signed in with a username
+        /// after playing offline). Start from a fresh profile, so nothing of the last player's merges into this one's.
+        /// </summary>
+        void HandlePlayerChanging()
+        {
+            IsInitialized = false;
+            if (_ugsDataService.ProfileRepo != null)
+                _ugsDataService.ProfileRepo.OnDataChanged -= HandleProfileRepoDataChanged;
+            CreateLocalDefaultProfile(null);
+            _ugsDataService.OnInitialized -= HandleDataServiceReady;
+            _ugsDataService.OnInitialized += HandleDataServiceReady;
         }
 
         void HandleDataServiceReady()
@@ -310,10 +326,27 @@ namespace CosmicShore.UI
         bool GrantStartingElementalCrystals() =>
             CurrentProfile?.Economy != null && CurrentProfile.Economy.GrantStartingElementalCrystals(startingElementalCrystals);
 
+        const string DefaultNamePrefix = "Pilot";
+        const int DefaultNameDigits = 4;
+
         static string GenerateDefaultDisplayName()
         {
             int suffix = UnityEngine.Random.Range(1000, 10000);
-            return $"Pilot{suffix}";
+            return $"{DefaultNamePrefix}{suffix}";
+        }
+
+        /// <summary>
+        /// True for no name, or one <see cref="GenerateDefaultDisplayName"/> made ("Pilot" and four digits): the player
+        /// has not picked one yet. A name they picked that only starts with "Pilot" ("Pilot Jane") is theirs.
+        /// </summary>
+        public static bool IsUnchosenDisplayName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return true;
+            if (name.Length != DefaultNamePrefix.Length + DefaultNameDigits ||
+                !name.StartsWith(DefaultNamePrefix, StringComparison.Ordinal)) return false;
+            for (int i = DefaultNamePrefix.Length; i < name.Length; i++)
+                if (name[i] < '0' || name[i] > '9') return false;
+            return true;
         }
 
         int GetDefaultAvatarId()

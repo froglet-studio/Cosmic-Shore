@@ -22,6 +22,9 @@ namespace CosmicShore.Core
         bool IsDirty { get; }
         void MarkDirty();
         Task<bool> SaveAsync(CancellationToken ct = default);
+        /// <summary>Drops what is held in memory, unsaved changes included, because another player signed in. Touches
+        /// neither the cloud nor the local snapshot; the next load fills it.</summary>
+        void ForgetPlayer();
     }
 
     /// <summary>

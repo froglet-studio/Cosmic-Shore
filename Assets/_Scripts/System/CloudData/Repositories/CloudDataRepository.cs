@@ -251,6 +251,18 @@ namespace CosmicShore.Core
             RaiseDataChanged();
         }
 
+        /// <inheritdoc/>
+        public void ForgetPlayer()
+        {
+            _dirty = false;
+            _cloudLoadFailed = false;
+            _recordIsNewer = false;
+            _data = new T();
+            OnAfterLoad(_data);
+            HasPersistedData = false;
+            IsLoaded = false;
+        }
+
         /// <summary>
         /// Hook for derived classes to fix up null collections after deserialization.
         /// </summary>
