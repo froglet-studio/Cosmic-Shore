@@ -5,9 +5,10 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
+    python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
-A cell file states KEY, NAME, DESCRIPTION, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES; the guide is the /cell-maker
-skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
+A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES; the guide is the
+/cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
 
     <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
     SpawnableAuthored<NAME>.prefab  the environment, which names the layout
@@ -45,6 +46,7 @@ COMPONENT = 5270000000000103
 SITE_KINDS = 31
 MAX_PRISMS = 40000               # the heaviest worlds the game ships are 34-41k (Atlantis 68k)
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
+ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
 
 
@@ -63,6 +65,8 @@ def cells(keys=()):
         spec.loader.exec_module(m)
         if m.KEY != key:
             raise SystemExit(f"{path}: KEY is {m.KEY}, the file is {key}")
+        if any(not getattr(m, "ORIGIN", {}).get(k) for k in ORIGIN):
+            raise SystemExit(f"{path}: ORIGIN must state {', '.join(ORIGIN)} (/cell-maker section 3)")
         out.append(m)
     missing = set(keys) - {m.KEY for m in out}
     if missing:
@@ -317,6 +321,10 @@ def main(argv):
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only)
         print(grown)
         print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
+        return 0
+    if argv and argv[0] == "origins":
+        for m in cells(argv[1:]):
+            print(m.NAME + "".join(f"\n  {k:<6} {m.ORIGIN[k]}" for k in ORIGIN))
         return 0
     check = "--check" in argv
     if not check and (not argv or argv[0] != "write"):
