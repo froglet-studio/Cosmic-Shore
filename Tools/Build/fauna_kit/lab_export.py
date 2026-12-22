@@ -201,6 +201,9 @@ PREDATOR_PREY = ("starling", "comet", "mote", "pike", "gazelle", "wolf", "spore"
                  "hopper", "lurker", "ember", "cinder", "lark", "kestrel", "tern", "skua", "wisp", "heron",
                  "beetle", "wasp", "siskin", "osprey", "salp", "siphon", "daphne", "hydra", "copepod", "arrow")
 NEW_SPECIES = NEW_SPECIES + PREDATOR_PREY
+# Round 15 (2026-12-21): made for a cell that lacked it, by following the skills alone.
+CELL_FILLERS = ("spanish_dancer",)
+NEW_SPECIES = NEW_SPECIES + CELL_FILLERS
 
 
 def main(argv):

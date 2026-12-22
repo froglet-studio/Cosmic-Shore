@@ -285,6 +285,12 @@ MonoBehaviour:
   - Name: Kaiju
     ElementConfigs:
     - {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
+  - Name: Spanish Dancer
+    ElementConfigs:
+    - {fileID: 11400000, guid: fa8947f1a084f2ca20eae3b1710c9651, type: 2}
+    - {fileID: 11400000, guid: d7fadc2a5f7ac36a091ff96ef2615136, type: 2}
+    - {fileID: 11400000, guid: 569734a008ddd1bf78a0c414be290195, type: 2}
+    - {fileID: 11400000, guid: 402cb3b5d0cbad377f7db22919160dca, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -631,6 +637,8 @@ MonoBehaviour:
     Description: "A fauna that is always one body of the size ladder: it shifts form, loses a prism at a time when starving and grows one when it eats, merging and splitting with its kin."
   - Species: Kaiju
     Description: "A shapeshifter colony longer than three cells: one-crystal members orbiting a little cell with its own omni crystal. It circles the cell, then leaves."
+  - Species: Spanish Dancer
+    Description: "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, two ringed horns ahead, a flower of gills behind. Each element is its own body."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

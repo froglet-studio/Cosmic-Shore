@@ -1562,6 +1562,20 @@ body after the heart is provisioned (one line). Reference compile: 0 errors in c
 4. **A pooled body** that comes back as another element sheds the last one's armour (it did in the harness's
    Time and Space controls; not tested through the pool).
 
+### 🔴 The Spanish dancer (`SpanishDancer`), four element prefabs (`claude/shapeshifter-craft-skills`, 2026-12-21, Garrett) — NOT EDITOR-VERIFIED
+
+Made by `Tools/Build/fauna_kit/unity_port.py spanish_dancer`. Not opened in Unity and not run in Amoebius.
+**Where:** Cell Selector > Barren > Spawn Matrix > "Spanish Dancer".
+
+1. Each element draws as its own form (compare `Docs/Studios/FaunaLab.html`), with no missing mesh or pink material.
+2. The mantle's wave travels along the skirt, and the body answers its turns without wobbling.
+3. Under a Jewel Wasp, RT at a vessel whips the limbs and they return to rest.
+4. Mass and Time from a distance: the kit measures them close to the Rhino's and the Scarab's outline. Can you tell
+   them apart in play?
+5. Shapeshifters cell: a shapeshifter can take this form and convert to the species.
+6. The Atlas beetle (a Big colony of shapeshifters, 2026-12-22): when a crowd forms one, the swarm takes a three-horned
+   beetle's shape before it merges, and the merged body opens its shell and closes its horns without gaps at the joints.
+
 ### 🔴 Four more grown creatures in Unity: Plume, Lantern, Ammon, Nettle, each as four element prefabs (`cece/peaceful-babbage-tsg0kd`, 2026-11-21, Garrett) — NOT EDITOR-VERIFIED
 
 Made exactly as the Ray was (`Tools/Build/fauna_kit/unity_port.py <name>` from `specs/<name>.py`; the Ray's entry
