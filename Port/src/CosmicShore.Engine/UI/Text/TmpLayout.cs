@@ -98,40 +98,7 @@ namespace CosmicShore.Engine.UI
             Pass pass;
             if (text.enableAutoSizing)
             {
-                float minSize = text.fontSizeMin, maxSize = text.fontSizeMax;
-                float lo = minSize, hi = maxSize;
-                float maxAdj = Math.Max(0f, text.characterWidthAdjustment) / 100f;
-                size = maxSize;
-                int iterations = 0;
-                while (true)
-                {
-                    iterations++;
-                    pass = RunPass(elems, text, font, size, widthAdj, widthAvail, wrap, justified, resolver, trackForced: true);
-                    bool heightFail = pass.textHeight > heightAvail + 0.0001f;
-                    bool widthFail = pass.forcedCharBreak || (!wrap && pass.widthOverflow);
-                    if (iterations > 100) break;
-                    if (heightFail || widthFail)
-                    {
-                        // Compress character width first (TMP's charWidthMaxAdj), then shrink the font.
-                        if (widthFail && !heightFail && maxAdj > 0f && widthAdj < maxAdj - 1e-5f && pass.widestLine > 0f)
-                        {
-                            float need = 1f - (widthAvail - 0.0001f) / (pass.widestLine / (1f - widthAdj));
-                            widthAdj = Math.Min(maxAdj, Math.Max(widthAdj + 0.0001f, need));
-                            continue;
-                        }
-                        if (size <= minSize + 0.0001f) break;
-                        hi = size;
-                        float delta = Math.Max((size - lo) / 2f, 0.05f);
-                        size = Math.Max((int)((size - delta) * 20f + 0.5f) / 20f, minSize);
-                        continue;
-                    }
-                    if (size >= maxSize - 0.0001f || hi - lo <= 0.051f) break;
-                    lo = size;
-                    float up = Math.Max((hi - size) / 2f, 0.05f);
-                    float next = Math.Min((int)((size + up) * 20f + 0.5f) / 20f, maxSize);
-                    if (next >= hi - 0.0001f) break; // hi is known to fail
-                    size = next;
-                }
+                size = AutoSize(elems, text, font, widthAvail, heightAvail, wrap, justified, resolver, out widthAdj, out int iterations);
                 // make sure the chosen size is the last one that fit
                 pass = RunPass(elems, text, font, size, widthAdj, widthAvail, wrap, justified, resolver, trackForced: false);
                 result.autoSizeIterations = iterations;
@@ -321,10 +288,67 @@ namespace CosmicShore.Engine.UI
             result.quads.AddRange(glyphQuads);
             result.quads.AddRange(decorationQuads);
             result.textBounds = inkMin.x <= inkMax.x ? Rect.MinMaxRect(inkMin.x, inkMin.y, inkMax.x, inkMax.y) : new Rect(rect.x + rect.width * 0.5f, rect.y + rect.height * 0.5f, 0, 0);
-            result.preferredHeight = pass.textHeight + margin.y + margin.w;
-            var unwrapped = RunPass(elems, text, font, size, widthAdj, float.MaxValue, false, false, resolver, false);
+            // Preferred values as TMP measures them (TMP_Text.GetPreferredWidth / GetPreferredHeight): an auto-sized
+            // text is measured at fontSizeMax with no character-width compression, never at the size it shrank to in
+            // its current rect. A layout group sizing the text from its own shrunk width locked it at fontSizeMin.
+            float textHeight = pass.textHeight;
+            if (text.enableAutoSizing && (size < text.fontSizeMax - 0.0001f || widthAdj > 0f))
+            {
+                // Height: auto-sized against the width alone (unlimited height; a rect with no width yet, unlimited too).
+                float hWidth = widthAvail > 0f ? widthAvail : float.MaxValue;
+                float hSize = AutoSize(elems, text, font, hWidth, float.MaxValue, wrap, justified, resolver, out float hAdj, out _);
+                textHeight = RunPass(elems, text, font, hSize, hAdj, hWidth, wrap, justified, resolver, false).textHeight;
+            }
+            result.preferredHeight = textHeight + margin.y + margin.w;
+            float prefSize = text.enableAutoSizing ? text.fontSizeMax : size;
+            var unwrapped = RunPass(elems, text, font, prefSize, text.enableAutoSizing ? 0f : widthAdj, float.MaxValue, false, false, resolver, false);
             result.preferredWidth = unwrapped.widestLine + margin.x + margin.z;
             return result;
+        }
+
+        /// <summary>
+        /// TMP's auto-size: the largest size in [fontSizeMin, fontSizeMax] whose text fits the width and height (a
+        /// bisection), compressing character width (characterWidthAdjustment) before shrinking the font.
+        /// </summary>
+        static float AutoSize(List<Elem> elems, TMP_Text text, TMP_FontAsset font, float widthAvail, float heightAvail,
+            bool wrap, bool justified, ITmpFontResolver resolver, out float widthAdj, out int iterations)
+        {
+            float minSize = text.fontSizeMin, maxSize = text.fontSizeMax;
+            float lo = minSize, hi = maxSize;
+            float maxAdj = Math.Max(0f, text.characterWidthAdjustment) / 100f;
+            float size = maxSize;
+            widthAdj = 0f;
+            iterations = 0;
+            while (true)
+            {
+                iterations++;
+                var pass = RunPass(elems, text, font, size, widthAdj, widthAvail, wrap, justified, resolver, trackForced: true);
+                bool heightFail = pass.textHeight > heightAvail + 0.0001f;
+                bool widthFail = pass.forcedCharBreak || (!wrap && pass.widthOverflow);
+                if (iterations > 100) break;
+                if (heightFail || widthFail)
+                {
+                    // Compress character width first (TMP's charWidthMaxAdj), then shrink the font.
+                    if (widthFail && !heightFail && maxAdj > 0f && widthAdj < maxAdj - 1e-5f && pass.widestLine > 0f)
+                    {
+                        float need = 1f - (widthAvail - 0.0001f) / (pass.widestLine / (1f - widthAdj));
+                        widthAdj = Math.Min(maxAdj, Math.Max(widthAdj + 0.0001f, need));
+                        continue;
+                    }
+                    if (size <= minSize + 0.0001f) break;
+                    hi = size;
+                    float delta = Math.Max((size - lo) / 2f, 0.05f);
+                    size = Math.Max((int)((size - delta) * 20f + 0.5f) / 20f, minSize);
+                    continue;
+                }
+                if (size >= maxSize - 0.0001f || hi - lo <= 0.051f) break;
+                lo = size;
+                float up = Math.Max((hi - size) / 2f, 0.05f);
+                float next = Math.Min((int)((size + up) * 20f + 0.5f) / 20f, maxSize);
+                if (next >= hi - 0.0001f) break; // hi is known to fail
+                size = next;
+            }
+            return size;
         }
 
         static IEnumerable<int> LineIndices(Line line)

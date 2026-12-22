@@ -301,3 +301,115 @@ public class EngineUiLayoutTests : IDisposable
         AssertRect(0f, 0f, 200f, 80f, child);
     }
 }
+
+/// <summary>
+/// TMP's preferred values for an auto-sized text (TMP_Text.GetPreferredWidth / GetPreferredHeight): measured at
+/// fontSizeMax, never at the size the text shrank to in its current rect. Amoebius measured at the shrunk size, so a
+/// title in a layout group sized itself from its own shrunk width and stayed at fontSizeMin (the arcade card's title).
+/// </summary>
+public class TmpAutoSizePreferredTests : IDisposable
+{
+    readonly GameLoop loop = new(nameof(TmpAutoSizePreferredTests));
+
+    public void Dispose() => loop.Dispose();
+
+    /// <summary>A monospaced font: point size 10, every glyph advances 6 units, line height 12.</summary>
+    static TMP_FontAsset MonoFont()
+    {
+        var font = ScriptableObject.CreateInstance<TMP_FontAsset>();
+        font.name = "Mono";
+        font.faceInfo = new FaceInfo
+        {
+            pointSize = 10f, scale = 1f, unitsPerEM = 10, lineHeight = 12f, ascentLine = 8f, capLine = 7f,
+            meanLine = 5f, baseline = 0f, descentLine = -2f,
+        };
+        font.atlasWidth = 256; font.atlasHeight = 256; font.atlasPadding = 1;
+        for (uint c = 32; c < 127; c++)
+        {
+            font.glyphTable.Add(new Glyph { index = c, metrics = new GlyphMetrics(5f, 7f, 0.5f, 7f, 6f), glyphRect = new GlyphRect(0, 0, 5, 7) });
+            font.characterTable.Add(new TMP_Character { unicode = c, glyphIndex = c });
+        }
+        font.ReadFontAssetDefinition();
+        return font;
+    }
+
+    static TextMeshProUGUI AutoSized(RectTransform parent, string s)
+    {
+        var go = new GameObject("Title", typeof(RectTransform));
+        go.transform.SetParent(parent, worldPositionStays: false);
+        var t = go.AddComponent<TextMeshProUGUI>();
+        t.font = MonoFont();
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.enableAutoSizing = true;
+        t.fontSizeMin = 22f;
+        t.fontSizeMax = 36f;
+        t.fontSize = 36f;
+        t.text = s;
+        return t;
+    }
+
+    [Fact]
+    public void PreferredWidth_IsMeasuredAtFontSizeMax_WhateverTheRectShrankItTo()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        row.sizeDelta = new Vector2(1100f, 46f);
+        var title = AutoSized(row, "Skim Race");
+        var rt = title.rectTransform;
+        rt.sizeDelta = new Vector2(100f, 46f);                 // a narrow rect: the text auto-sizes down in it
+
+        float atMax = 9 * 6f * 36f / 10f;                      // nine glyphs at 36 pt
+        Assert.Equal(atMax, title.preferredWidth, 1);
+        Assert.Equal(atMax, title.GetPreferredValues().x, 1);
+    }
+
+    [Fact]
+    public void AutoSizedTitle_InAHorizontalGroup_GrowsToFontSizeMax()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        row.sizeDelta = new Vector2(1100f, 46f);
+        var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.childControlWidth = true;
+        h.childControlHeight = true;
+        h.childForceExpandWidth = false;
+        h.childForceExpandHeight = false;
+        var title = AutoSized(row, "Skim Race");
+        title.rectTransform.sizeDelta = new Vector2(100f, 46f);
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+
+        Assert.Equal(9 * 6f * 36f / 10f, title.rectTransform.rect.width, 1);
+    }
+
+    /// <summary>TMP's text setter marks the layout dirty: a title set after the first pass is re-sized by its group.</summary>
+    [Fact]
+    public void SettingTheText_ReSizesItInItsGroup_AtTheNextCanvasUpdate()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        row.sizeDelta = new Vector2(1100f, 46f);
+        var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.childControlWidth = true;
+        h.childForceExpandWidth = false;
+        var title = AutoSized(row, "Run");
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        Assert.Equal(3 * 6f * 3.6f, title.rectTransform.rect.width, 1);
+
+        title.text = "Skim Race";
+        loop.Tick(1f / 60f);
+
+        Assert.Equal(9 * 6f * 3.6f, title.rectTransform.rect.width, 1);
+    }
+
+    [Fact]
+    public void SettingTheSameText_LeavesTheLayoutAlone()
+    {
+        var row = (RectTransform)new GameObject("row", typeof(RectTransform)).transform;
+        var title = AutoSized(row, "Skim Race");
+        _ = title.preferredWidth;                      // laid out once
+        Assert.False(title.havePropertiesChanged);
+        title.text = "Skim Race";
+        Assert.False(title.havePropertiesChanged);
+        title.fontSizeMax = 40f;
+        Assert.True(title.havePropertiesChanged);
+    }
+}

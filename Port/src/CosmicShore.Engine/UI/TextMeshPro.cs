@@ -431,7 +431,7 @@ namespace CosmicShore.Engine.UI
         public virtual string text
         {
             get => m_text;
-            set { m_text = value ?? string.Empty; m_havePropertiesChanged = true; }
+            set { value ??= string.Empty; if (m_text == value) return; m_text = value; LayoutChanged(); }
         }
 
         /// <summary>Font color (TMP overrides Graphic.color to read/write m_fontColor).</summary>
@@ -444,7 +444,7 @@ namespace CosmicShore.Engine.UI
         public float fontSize
         {
             get => m_fontSize;
-            set { m_fontSize = value; if (!m_enableAutoSizing) m_fontSizeBase = value; }
+            set { if (m_fontSize == value) return; m_fontSize = value; if (!m_enableAutoSizing) m_fontSizeBase = value; LayoutChanged(); }
         }
 
         public float fontSizeBase => m_fontSizeBase;
@@ -460,13 +460,13 @@ namespace CosmicShore.Engine.UI
             }
         }
 
-        public HorizontalAlignmentOptions horizontalAlignment { get => m_HorizontalAlignment; set => m_HorizontalAlignment = value; }
-        public VerticalAlignmentOptions verticalAlignment { get => m_VerticalAlignment; set => m_VerticalAlignment = value; }
+        public HorizontalAlignmentOptions horizontalAlignment { get => m_HorizontalAlignment; set { if (m_HorizontalAlignment == value) return; m_HorizontalAlignment = value; SetVerticesDirty(); } }
+        public VerticalAlignmentOptions verticalAlignment { get => m_VerticalAlignment; set { if (m_VerticalAlignment == value) return; m_VerticalAlignment = value; SetVerticesDirty(); } }
 
         public TMP_FontAsset font
         {
             get => m_fontAsset;
-            set => m_fontAsset = value;
+            set { if (m_fontAsset == value) return; m_fontAsset = value; LayoutChanged(); }
         }
 
         /// <summary>The material the text renders with (falls back to the font's default material).</summary>
@@ -481,34 +481,39 @@ namespace CosmicShore.Engine.UI
         public ColorMode colorMode { get => m_colorMode; set => m_colorMode = value; }
         public VertexGradient colorGradient { get => m_fontColorGradient; set => m_fontColorGradient = value; }
         public bool overrideColorTags { get => m_overrideHtmlColors; set => m_overrideHtmlColors = value; }
-        public FontStyles fontStyle { get => m_fontStyle; set => m_fontStyle = value; }
+        public FontStyles fontStyle { get => m_fontStyle; set { if (m_fontStyle == value) return; m_fontStyle = value; LayoutChanged(); } }
         public int fontWeight { get => m_fontWeight; set => m_fontWeight = value; }
-        public bool enableAutoSizing { get => m_enableAutoSizing; set => m_enableAutoSizing = value; }
-        public float fontSizeMin { get => m_fontSizeMin; set => m_fontSizeMin = value; }
-        public float fontSizeMax { get => m_fontSizeMax; set => m_fontSizeMax = value; }
-        public float characterSpacing { get => m_characterSpacing; set => m_characterSpacing = value; }
+        public bool enableAutoSizing { get => m_enableAutoSizing; set { if (m_enableAutoSizing == value) return; m_enableAutoSizing = value; LayoutChanged(); } }
+        public float fontSizeMin { get => m_fontSizeMin; set { if (m_fontSizeMin == value) return; m_fontSizeMin = value; LayoutChanged(); } }
+        public float fontSizeMax { get => m_fontSizeMax; set { if (m_fontSizeMax == value) return; m_fontSizeMax = value; LayoutChanged(); } }
+        public float characterSpacing { get => m_characterSpacing; set { if (m_characterSpacing == value) return; m_characterSpacing = value; LayoutChanged(); } }
         public float characterHorizontalScale { get => m_characterHorizontalScale; set => m_characterHorizontalScale = value; }
-        public float wordSpacing { get => m_wordSpacing; set => m_wordSpacing = value; }
-        public float lineSpacing { get => m_lineSpacing; set => m_lineSpacing = value; }
+        public float wordSpacing { get => m_wordSpacing; set { if (m_wordSpacing == value) return; m_wordSpacing = value; LayoutChanged(); } }
+        public float lineSpacing { get => m_lineSpacing; set { if (m_lineSpacing == value) return; m_lineSpacing = value; LayoutChanged(); } }
         public float lineSpacingAdjustment { get => m_lineSpacingMax; set => m_lineSpacingMax = value; }
-        public float paragraphSpacing { get => m_paragraphSpacing; set => m_paragraphSpacing = value; }
-        public float characterWidthAdjustment { get => m_charWidthMaxAdj; set => m_charWidthMaxAdj = value; }
+        public float paragraphSpacing { get => m_paragraphSpacing; set { if (m_paragraphSpacing == value) return; m_paragraphSpacing = value; LayoutChanged(); } }
+        public float characterWidthAdjustment { get => m_charWidthMaxAdj; set { if (m_charWidthMaxAdj == value) return; m_charWidthMaxAdj = value; LayoutChanged(); } }
         public float wordWrappingRatios { get => m_wordWrappingRatios; set => m_wordWrappingRatios = value; }
-        public TextOverflowModes overflowMode { get => m_overflowMode; set => m_overflowMode = value; }
-        public Vector4 margin { get => m_margin; set => m_margin = value; }
-        public bool richText { get => m_isRichText; set => m_isRichText = value; }
+        public TextOverflowModes overflowMode { get => m_overflowMode; set { if (m_overflowMode == value) return; m_overflowMode = value; LayoutChanged(); } }
+        public Vector4 margin { get => m_margin; set { if (m_margin == value) return; m_margin = value; LayoutChanged(); } }
+        public bool richText { get => m_isRichText; set { if (m_isRichText == value) return; m_isRichText = value; LayoutChanged(); } }
         public bool parseCtrlCharacters { get => m_parseCtrlCharacters; set => m_parseCtrlCharacters = value; }
         public bool isOrthographic { get => m_isOrthographic; set => m_isOrthographic = value; }
         public bool isRightToLeftText { get => m_isRightToLeft; set => m_isRightToLeft = value; }
         public bool extraPadding { get => m_enableExtraPadding; set => m_enableExtraPadding = value; }
-        public int maxVisibleCharacters { get => m_maxVisibleCharacters; set => m_maxVisibleCharacters = value; }
-        public int maxVisibleWords { get => m_maxVisibleWords; set => m_maxVisibleWords = value; }
-        public int maxVisibleLines { get => m_maxVisibleLines; set => m_maxVisibleLines = value; }
+        public int maxVisibleCharacters { get => m_maxVisibleCharacters; set { if (m_maxVisibleCharacters == value) return; m_maxVisibleCharacters = value; SetVerticesDirty(); } }
+        public int maxVisibleWords { get => m_maxVisibleWords; set { if (m_maxVisibleWords == value) return; m_maxVisibleWords = value; SetVerticesDirty(); } }
+        public int maxVisibleLines { get => m_maxVisibleLines; set { if (m_maxVisibleLines == value) return; m_maxVisibleLines = value; SetVerticesDirty(); } }
 
         public TextWrappingModes textWrappingMode
         {
             get => m_TextWrappingMode;
-            set { m_TextWrappingMode = value; m_enableWordWrapping = value == TextWrappingModes.Normal || value == TextWrappingModes.PreserveWhitespace; }
+            set
+            {
+                if (m_TextWrappingMode == value) return;
+                m_TextWrappingMode = value; m_enableWordWrapping = value == TextWrappingModes.Normal || value == TextWrappingModes.PreserveWhitespace;
+                LayoutChanged();
+            }
         }
 
         /// <summary>Legacy TMP toggle; mapped onto <see cref="textWrappingMode"/>.</summary>

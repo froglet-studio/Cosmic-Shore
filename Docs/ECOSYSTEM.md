@@ -13966,3 +13966,25 @@ the library as a colony.
 No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
 rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
 simulation owns).
+
+## 72. Cells made from a Python file: the cell kit (Garrett, 2026-12-21)
+
+"Dozens of different cells as soon as we can make them. Go for quality first." A cell's world is now data.
+`Tools/Build/cell_kit/cells/<key>.py` states the world, the cast and the pictures to take; `cell.py write` makes the
+layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
+In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
+referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
+`cell_kit/lineup.py`.
+
+- **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
+  yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
+  416 to 1176 units. The clip test finds nothing in the shipped Garland and Hesperides bakes and finds a planted clash.
+- **A plant's size is the cell's** (`FloraVariantTuning.PlantScale`), its species is not: each plant config is the
+  canonical asset with only population, planting ground and plant size changed. Creatures are referenced, not copied.
+- **The ladder** is the /ecology section 7 rule, from the measured world, the fauna at their caps and the grown planting.
+- **Medusae**: six jellyfish on the octahedron's corners, each trailing its tentacles towards the next, in a skew
+  hexagon that closes. Open crowns make it one loop to thread. 10,970 prisms.
+- **Combwild**: four stands of three combs, one of each team, with a flying lane between and a waggle dance hanging
+  between every two stands. Two bee hives work it. 5,397 prisms.
+
+Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

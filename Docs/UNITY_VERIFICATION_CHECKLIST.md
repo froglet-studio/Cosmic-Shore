@@ -1728,6 +1728,21 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+
+## 🔴 Cell kit: the Medusae and Combwild cells (Garrett, 2026-12-21)
+
+Made offline (`Tools/Build/cell_kit`, `Docs/ECOSYSTEM.md` "Cells made from a Python file"); never opened in Unity.
+
+1. Test Runner, Edit Mode: run `SpawnableAuthoredWorldTests`. Both worlds load.
+2. Open Menu_Main, enter the Toy Box, open the Cell Selector. **Medusae** and **Combwild** are the last two entries and each
+   shows a scale model.
+3. Pick **Medusae**. Six jellyfish stand round the core. Fly in at one crown and out of the bell, follow its arms to the next
+   bell, and go all the way round. The tips of the tentacles hurt; the rest skims.
+4. Pick **Combwild**. Fly the lane between two combs, go through a comb's window, skim a waggle dance.
+5. In each, wait two minutes: plants stand on the comb caps, the stars and inside the bells, not in empty space; plants
+   grow; every creature of the cast appears; bees leave their hive in Combwild.
+6. Watch the frame rate inside a bell and between two combs. Swap to another cell and back: nothing is left behind.
+
 ## 🔴 B58: a bounced member stops advertising the dead party at once (2026-12-07, Yash, branch `claude/b58-bounce-publish-6cd7bf`, NOT COMPILED IN UNITY, NOT PLAYED)
 
 **What landed.** When the host drops (or our party session is gone server-side), the bounce publishes a party of one
