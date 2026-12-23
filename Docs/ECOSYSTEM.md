@@ -3885,7 +3885,7 @@ which is the starvation behaviour and therefore never a lost crystal.
   (`WormSegmentFauna.WitherHuskCoroutine`). A kaiju-scale skeleton would be a wall, and its capital
   segments carry **danger prisms** — leaving those standing would strew permanent hazards through
   the cell on every colony death. Revisit only with a decision about what happens to danger prisms
-  in a skeleton.
+  in a skeleton. (A shapeshifter giant does leave its body standing since 2026-12-23: section 26.11.)
 
 ### 26.7 Collider budget — the real cost, stated
 
@@ -4023,6 +4023,35 @@ ties. A lifeform whose limbs form no tree at all (every depth 0) sorts exactly a
 descendants and heart-outward never spends a child before its parent, both on a tree whose geometry
 folds back past the heart; the negative controls are the two retired distance sorts, each of which
 fails that tree. Nothing here was run in the Editor — see `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 26.11 A giant leaves its body standing (Garrett, 2026-12-23)
+
+> Asked "Let a giant's body stay standing when its crystals are taken?", with the stings withering or staying:
+> **"Yes, bodies stay, stingers too."**
+
+A shapeshifter colony (Big, Giant, Kaiju) is many members with one crystal each, and before this a jousted member was
+consumed and the rest closed ranks, so a hunted giant shrank to nothing and left nothing. Now
+(`ShapeshifterColony.Remains.cs`, `ShapeshifterMember.LetTheLimbGo` / `LayDown`):
+
+- **A joust takes a crystal, not a station.** The crystal goes to the pilot as before. The member's limb withers and its
+  prisms stay at their station, carried by the living body. The body does not close ranks round a jousted member.
+- **When the last crystal is taken the whole body is laid down** where it is: every prism in its place, a sting still a
+  sting, in the cell's mass for grazers and vessels (`Fauna.LeaveSkeleton`, the section 26.2 rule). Nothing times it out.
+- **Until then it is the giant's own tissue**: it moves with it, no grazer eats it, and it is not in the targeting grids.
+  Shooting its prisms away works as on the living.
+- **A body that must change shape lays its dead down first**: a member shot to pieces (the living close ranks, as
+  before), or the ecology breaking it apart. A giant carrying dead takes in no free shapeshifter, because its dead hold
+  their stations. A Kaiju that leaves its cell takes its dead with it.
+- **On the stream** there is no new word: the topology stops naming the member, in the jousted style, with the layout
+  unchanged, and a guest's copy carries it the same way. A guest who joins after a joust sees that station empty.
+
+**Colliders:** none are added; the body's prisms are already under the proximity collider LOD, and now they persist, as
+section 26.7 says of every skeleton. **Volume:** a Big or Giant inside its cell leaves mass that counts, so a cell full of
+dead giants climbs its phase ladder until something eats them. A Kaiju circles outside the membrane, where no cell's
+grazers reach: its body stands there until a vessel takes it apart. Watch that in play first.
+
+**Not changed:** the worm colony (its chain splits at a kill, so there is no body to hold; section 26.6), and swarms,
+which have no body prisms of their own. Never run in Unity: hand tests in `UNITY_VERIFICATION_CHECKLIST.md`.
 
 ---
 
@@ -13993,12 +14022,15 @@ referenced by its prefab rather than looked up). The process is the `/cell-maker
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
-game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for, none of
-it decided or built:
+game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
+decided and built):
 
-- **A colony's death leaves its body standing** (Medusae, Whale Fall). §26.2 does this for a one-body creature; a colony
-  comes apart into members. Open with it: what becomes of its danger prisms.
-- **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells; no creature spins.
-- **A plant with no last size** (Sea Fans), and **a creature that leaves its outgrown shell** (Nautilus).
+- **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
+- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 15 of the 20 concepts left in
+  `lineup.py`, the peacock included). This is the rule that carries most. The origins of all 24 drawn forms, agreed with
+  Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
+  21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.
+- **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.
+- **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
 
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

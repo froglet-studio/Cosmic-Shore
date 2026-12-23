@@ -60,11 +60,16 @@ something grown, something left. Look for the answer in this order and stop at t
 
 | Origin | What the game does today | Cells that lean on it |
 |---|---|---|
-| **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2. One-body creatures only: a colony comes apart into free members and leaves nothing | Medusae, Whale Fall |
+| **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something outgrown.** A swimmer leaves its old shell, tube or skin | Nothing yet | Nautilus |
 | **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
+
+**Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
+and the glass sponges among them. A plant here need not look like a plant: it is a form that grows outward from its
+crystal. Fallen fauna is for a body that plainly once swam or flew (Nautilus, Whale Fall, Moth Court, Kraken,
+Siphonophore), or whose stings are the point (Urchins). A form a creature would make is built by it (Orb Webs), and one
+that lives and divides is living fauna (Volvox).
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
 
@@ -78,8 +83,8 @@ Then write it in the cell's file, one sentence each. `cell.py` refuses a cell wi
 - *What is missing?* A dead drifter has no crystal, so its crown is an open hole, and that hole became the line to fly.
   An empty shell has no tentacles at its mouth. A web has one sector its maker left open, and that is the door.
 - *What is bone and what is flesh?* Only what stays goes in the world; what withers does not.
-- *What lives here because of it?* Cast the maker where it can still be alive (weavers in the webs, bees in the comb),
-  then what feeds on the remains, then what shelters in them.
+- *What lives here because of it?* Cast the maker where it can still be alive (bees in the comb, spiders in the webs),
+  then what feeds on the plant or the remains, then what shelters in them.
 - *Why this many, and why there?* Six drifters that followed one another died in that order, so the arms of one lead to
   the next. If no reason can be found for a placement, the placement is decoration: move it.
 

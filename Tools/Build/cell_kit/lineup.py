@@ -358,6 +358,13 @@ def peacock(w):
                         w.plate(tip + side * r * 0.75 * math.cos(b) + dirv * r * math.sin(b), s.y, dirv, (11, 2, 11), dom)
 
 
+# What each form could be (agreed with Garrett, 2026-12-23, by its number on the first picture of 24): fallen fauna are
+# 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and 21 Siphonophore; 4 Orb Webs is built by living
+# spiders; 8 Volvox is living fauna; the rest are living flora, 6 Radiolaria and 24 Peacock included.
+FALLEN_FAUNA = {"moths", "urchins", "kraken", "siphonophore"}
+LIVING_FAUNA = {"volvox"}
+# every other row still here is a living plant
+
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
     "dandelion": ("Thistledown", "Burst through seed heads as big as a vessel's turn", "Spire, Rosette, Saxifrage", "Swift, Bee, Kite Tail flock", "drifting seed creature"),

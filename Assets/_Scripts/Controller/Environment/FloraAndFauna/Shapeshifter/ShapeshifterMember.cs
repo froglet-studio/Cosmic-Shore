@@ -13,7 +13,9 @@ namespace CosmicShore.Gameplay
     ///
     /// <para>A colony is a population and a member is an individual in it (Docs/ECOSYSTEM.md §23.3): every member
     /// carries and drops its own elemental crystal, dies when its last prism does, and withers as a worm's segment
-    /// does. The colony places it; it never moves itself.</para>
+    /// does. The colony places it; it never moves itself. When its crystal is JOUSTED its prisms are not consumed: they
+    /// ride on at its station until the colony lays them down as a skeleton (<see cref="LayDown"/>,
+    /// Docs/ECOSYSTEM.md section 26.11).</para>
     ///
     /// <para>The body is built at run time from the library, as <see cref="ShapeshifterFauna"/>'s is. When a member
     /// changes part, a prism the new part has no seat for is freed into the cell as ordinary mass and a seat it has no
@@ -58,6 +60,9 @@ namespace CosmicShore.Gameplay
         bool _dead;
 
         public bool IsDead => _dead;
+
+        /// <summary>Its crystal was jousted out and its prisms still stand: carried by its colony, not yet laid down.</summary>
+        public bool IsCarried { get; private set; }
 
         /// <summary>The part it rests at or is leaving (an index into the library).</summary>
         public int Part => _body != null ? _body.Form : _part;
@@ -231,7 +236,7 @@ namespace CosmicShore.Gameplay
 
         public override void OnBodyPrismExploded(HealthPrism prism, string killerName)
         {
-            if (_dead) return;
+            if (_dead && !IsCarried) return;
             int index = IndexOfBodyPrism(prism);
             if (_body != null) _body.Remove(prism);
             if (!IsSimAuthority)
@@ -242,6 +247,14 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (Colony && index >= 0) Colony.MemberPrismLost(this, index, killerName);
+            if (IsCarried)
+            {
+                // it is dead already; once nothing of it stands there is nothing left to carry
+                if (HasLiveBodyPrisms) return;
+                if (Colony) Colony.ForgetCarried(this);
+                LayDown();
+                return;
+            }
             base.OnBodyPrismExploded(prism, killerName);
         }
 
@@ -257,13 +270,60 @@ namespace CosmicShore.Gameplay
         {
             if (_dead) return;
             _dead = true;
-            // the colony closes ranks while this husk is still in place
+            bool animates = isActiveAndEnabled && gameObject.activeInHierarchy;
+            if (animates && body && DeathStyle == LifeformDeathStyle.Jousted && HasLiveBodyPrisms) LetTheLimbGo();
+            // the colony closes ranks while this husk is still in place, or carries it when its crystal was taken
             if (Colony) Colony.HandleMemberDeath(this, killerName);
+            if (IsCarried)
+            {
+                if (!Colony || !Colony.Carries(this)) LayDown();
+                return;
+            }
+            if (_laidDown) return;
 
-            if (isActiveAndEnabled && gameObject.activeInHierarchy)
+            if (animates)
                 StartCoroutine(WitherHusk(killerName));
             else
                 Destroy(gameObject);      // teardown: nothing can animate while inactive
+        }
+
+        bool _laidDown;
+
+        /// <summary>Its crystal was taken: the limb withers and the prisms stay, off the spindle (which would take them
+        /// with it) and on this root, still this body's tissue until it is laid down.</summary>
+        void LetTheLimbGo()
+        {
+            IsCarried = true;
+            StopAllCoroutines();                        // a dead Mass body grows no shield back
+            body.IsolateForOrderedWither(transform);    // losing its prisms must not evaporate it out of turn
+            var prisms = BodyPrisms;
+            for (int i = 0; i < prisms.Length; i++)
+            {
+                var hp = prisms[i];
+                if (!hp || hp.destroyed) continue;
+                body.RemoveHealthBlock(hp);
+                hp.transform.SetParent(transform, true);
+                PrismSway.Clear(hp);
+            }
+            body.ForceWither();
+        }
+
+        /// <summary>The body it was part of has stopped, or has taken another shape: its prisms stay where they are as
+        /// the cell's mass, a sting still a sting, and the empty root goes once its limb has faded.</summary>
+        public void LayDown()
+        {
+            if (!IsCarried) return;
+            IsCarried = false;
+            _laidDown = true;
+            Colony = null;
+            LeaveSkeleton();
+            // it was filed where it was born and has swum since: file it where it lies, so grazers find it there
+            var prisms = BodyPrisms;
+            for (int i = 0; i < prisms.Length; i++)
+                if (prisms[i] && !prisms[i].destroyed && prisms[i].SpatialIndexId >= 0)
+                    PrismSpatialIndex.Instance?.NotifyCellChanged(prisms[i].SpatialIndexId);
+            if (isActiveAndEnabled && gameObject.activeInHierarchy) StartCoroutine(RemoveHusk());
+            else Destroy(gameObject);
         }
 
         IEnumerator WitherHusk(string killerName)
@@ -280,6 +340,11 @@ namespace CosmicShore.Gameplay
             // The spindle evaporates when its last prism has gone (or at once, when it had none left to lose);
             // a bounded wait, so a stalled fade never leaves a husk standing.
             if (body && !HasLiveBodyPrisms) body.ForceWither();
+            yield return RemoveHusk();
+        }
+
+        IEnumerator RemoveHusk()
+        {
             float deadline = Time.time + 5f;
             while (Time.time < deadline && GetComponentInChildren<Spindle>(true))
                 yield return null;

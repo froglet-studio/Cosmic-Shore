@@ -15,9 +15,9 @@ SEED = 73
 NAME = "Nautilus"
 DESCRIPTION = "One great shell winds round the core with its rooms laid open. Fly in at the mouth and through door after door as the rooms close in."
 ORIGIN = {
-    "maker": "a shelled swimmer that lays a wall behind itself each time it outgrows its room",
-    "today": "a joust leaves the body standing (ECOSYSTEM 26.2), and the Ammon already wears a coiled shell",
-    "needs": "a creature that keeps the mass it outgrows as shell, and lives long enough to wind round a core",
+    "maker": "a fallen giant (Garrett, 2026-12-23): a shelled swimmer whose crystals were all taken, its shell left standing",
+    "today": "a joust leaves a giant's whole body standing (ECOSYSTEM 26.11), and there is a Big nautilus to hunt",
+    "needs": "a nautilus of this size: the Big one has at most ten crystals",
 }
 TURNS = 1.30
 SMALL = 28.0                                     # the tube's radius at the heart

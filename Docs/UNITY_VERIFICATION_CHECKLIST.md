@@ -1732,6 +1732,22 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 26.11. Never run in Unity: no scene was played and no edit-mode test was run.
+
+1. Test Runner, Edit Mode: run `ShapeshifterTests`.
+2. Toy Box, Spawn Matrix or the Shifting Sea cell: find a Big colony (3 to 10 crystals). Joust one member's heart with a
+   faster vessel. The crystal comes to you, that member's skin fades, its prisms keep their place and go on swimming with
+   the body. The others do not close ranks.
+3. Take every crystal. The body stops and stands, whole, with its stings still dangerous. The omni heart of a Giant is freed.
+4. Leave it. Grazers come and eat it; nothing removes it by itself.
+5. On a second colony, joust one member, then shoot another member to pieces. The living close ranks and swim on; the
+   jousted member's prisms are left standing where they were.
+6. With a guest: the guest sees the same body carried and left standing.
+7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
+8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
 Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last
