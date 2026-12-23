@@ -14026,13 +14026,13 @@ game lacks; `cell.py origins` prints them. They are authored worlds until the ru
 decided and built):
 
 - **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
-- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 14 of the 19 concepts left in
+- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 12 of the 17 concepts left in
   `lineup.py`). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
   plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
   `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
   whole sphere), `rootStandoff` so neighbouring roots do not refuse each other's ground, and `terminalWhorlInPlane` so a
   fan's blooms face the way the fan does. `PlantScale` makes the garden plant the cell's subject. Species:
-  `Tools/Build/author_drawn_flora_assets.py`. Trials of the same rule drew a seed head (Ball) and an anemone (Cone). The origins of all 24 drawn forms, agreed with
+  `Tools/Build/author_drawn_flora_assets.py`. **Thistledown** (Ball) and **Anemone** (Cone) followed, each with its cell. The origins of all 24 drawn forms, agreed with
   Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
   21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.
 - **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.

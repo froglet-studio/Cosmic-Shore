@@ -64,18 +64,6 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
 
-def dandelion(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        c, r = d * (760 + 70 * math.sin(i * 2)), 120 + 40 * math.sin(i * 1.3)
-        ball(w, c, 24, 40, N)
-        for q in W.fibonacci(110):
-            w.rod([c + q * 34, c + q * r], 1.8, 1.8, 40, N, fill=0.95)
-            u, v = W.tangent_pair(q)
-            for k in range(6):
-                o = u * math.cos(k * TAU / 6) + v * math.sin(k * TAU / 6)
-                w.rod([c + q * (r + 3) + o * 3, c + q * (r + 22) + o * 21], 1.6, 1.6, 30, T[i % 3])
-
-
 def radiolaria(w):
     for i, d in enumerate(OCTA):
         c = d * 800
@@ -283,18 +271,6 @@ def kraken(w):
                 w.ring(pts[j] - n * 30 + side * m * 17 * (1.1 - j / 110), n, 11 * (1.15 - j / 110), 5, 5, 6, N)
 
 
-def anemones(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        s = Seat(d * 470, d, i)
-        w.rod([s.p(0, 0, -30), s.p(0, 0, 130)], 90, 90, 22, T[i % 3], normal=s.x)
-        for k in range(64):
-            r, a = 82 * math.sqrt((k + 0.5) / 64), k * W.GOLDEN
-            o = s.polar(1, a) - s.o
-            L = 190 + 120 * (r / 82)
-            pts = [s.polar(r, a, 140) + s.z * L * t * (1 - 0.35 * t * r / 82) + o * (r * 2.1 * t * t) + s.x * 26 * math.sin(t * 5 + i + k * 0.1) * t for t in np.linspace(0, 1, 12)]
-            w.rod(pts, 8, 8, 24, lambda j, n, i=i: N if j == n - 1 else T[i % 3], taper=lambda t: 1.1 - 0.4 * t if t < 0.92 else 1.8)
-
-
 def siphonophore(w):
     n = 150
     path = lambda t: (620 + 380 * t) * np.array([math.cos(t * TAU * 2.6) * math.cos(1.1 * math.sin(t * 9)), math.sin(1.1 * math.sin(t * 9)), math.sin(t * TAU * 2.6) * math.cos(1.1 * math.sin(t * 9))])
@@ -348,7 +324,6 @@ LIVING_FAUNA = {"volvox"}
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
-    "dandelion": ("Thistledown", "Burst through seed heads as big as a vessel's turn", "Spire, Rosette, Saxifrage", "Swift, Bee, Kite Tail flock", "drifting seed creature"),
     "radiolaria": ("Radiolaria", "Slip through a glass lattice to the shell inside it", "Spire, Star Moss, Lantern", "Spore, Glasscud, Copepod", "nothing"),
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "volvox": ("Volvox", "Dive into a living globe with its young inside", "Lantern, Pixie Cup", "Spore, Tadpole, Volvox colony", "nothing"),
@@ -363,7 +338,6 @@ LINEUP = {
     "snowflakes": ("Snowfall", "Pick a line through thirteen six-armed crystals", "Glacier Mouse, Map Lichen, Rock Jasmine", "Tern, Glasscud, Whale", "ice fish"),
     "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
     "kraken": ("Kraken", "Eight arms hold the core; run the suckers", "Giant Kelp, Coral", "Clawfish, Nettle, QuadFish", "octopus (built in the lab, not in the game)"),
-    "anemones": ("Anemones", "Push into the soft crowns to hide", "Coral Bloom, Tendril", "QuadFish, Brittlestar, Salp", "clownfish that lives in one crown"),
     "siphonophore": ("Siphonophore", "Chase one endless animal along its whole length", "Beard Lichen, Veil Lantern", "Lantern, Nettle, Glasscud", "nothing"),
     "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
     "frogspawn": ("Frogspawn", "Weave through clutches of eggs, each with something in it", "Reed, Watershed", "Tadpole, Heron, Dragonfly", "frog"),
