@@ -791,7 +791,20 @@ class Http(unittest.TestCase):
         self.assertEqual((status, out["accepted"]), (200, 1))
 
     def test_healthz_is_public(self):
-        self.assertEqual(self.call("GET", "/healthz")[:2], (200, {"ok": True}))
+        status, body = self.call("GET", "/healthz")[:2]
+        self.assertEqual((status, body["ok"], set(body)), (200, True, {"ok", "commit"}))
+        self.assertIsInstance(body["commit"], str)
+
+    def test_an_update_needs_an_admin_key_and_leaves_one_request(self):
+        where = os.path.join(self.dir, "update-requested")
+        self.app.config["update_request"] = where
+        self.assertEqual(self.call("POST", "/v1/update", {})[0], 401)
+        self.assertEqual(self.call("POST", "/v1/update", {}, key="read-key")[0], 401)
+        self.assertFalse(os.path.exists(where))
+        status, body = self.call("POST", "/v1/update", {}, key="admin-key")[:2]
+        self.assertEqual((status, body["queued"], body["already"]), (202, True, False))
+        self.assertEqual(json.load(open(where))["by"], "admin")
+        self.assertEqual(self.call("POST", "/v1/update", {}, key="admin-key")[1]["already"], True)
 
 
 DAY = 86400 * 1000
