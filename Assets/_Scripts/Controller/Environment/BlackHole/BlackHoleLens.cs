@@ -388,16 +388,6 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Keeps the depth texture on for EVERY enabled game camera while any lens is live, and
-        /// restores each camera's own setting when the last one goes. Every camera, not one: the
-        /// lens draws in whichever camera sees it. (While only <c>Camera.main</c> — the menu's — was
-        /// patched, the vessel camera in lava-lamp freestyle had no scene copy and painted the old
-        /// lens sphere black.) The colour the lens bends is <see cref="BlackHoleLensPass"/>'s
-        /// own after-transparents copy, so the opaque copy is no longer switched on. Owner-restores-
-        /// only: it never clears a value it did not set. Also tracks <see cref="LastScreenCamera"/>
-        /// for <see cref="ViewCamera"/>.
-        /// </summary>
-        /// <summary>
         /// The ONE owner of each camera's <c>requiresDepthOption</c> while any lens wants the depth texture. Two systems
         /// want it - <see cref="CameraSupport"/> (this lens, the Goby's vortex rings, the soliton tunnel) and
         /// <see cref="BlackHoleLensLite"/>'s per-camera <c>ColorSupport</c> - and while each saved and restored the field
@@ -431,6 +421,16 @@ namespace CosmicShore.Gameplay
             internal static void ResetOnLoad() => s_claims.Clear();
         }
 
+        /// <summary>
+        /// Keeps the depth texture on for EVERY enabled game camera while any lens is live, and
+        /// restores each camera's own setting when the last one goes. Every camera, not one: the
+        /// lens draws in whichever camera sees it. (While only <c>Camera.main</c> — the menu's — was
+        /// patched, the vessel camera in lava-lamp freestyle had no scene copy and painted the old
+        /// lens sphere black.) The colour the lens bends is <see cref="BlackHoleLensPass"/>'s
+        /// own after-transparents copy, so the opaque copy is no longer switched on. The depth itself
+        /// is a <see cref="DepthClaims"/> claim, so a camera the lens lite also needs keeps it until
+        /// both let go. Also tracks <see cref="LastScreenCamera"/> for <see cref="ViewCamera"/>.
+        /// </summary>
         internal static class CameraSupport
         {
             static int s_users;
