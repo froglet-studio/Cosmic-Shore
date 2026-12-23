@@ -122,6 +122,14 @@ namespace CosmicShore.Launcher
             _engB.Proc = _jobs.StartEngine(EngineArgs(_engB), profile);
         }
 
+        /// <summary>The window closes: its engines go with it. They are hidden, so nobody could close them afterwards. A
+        /// game PLAY opened in a window of its own stays (it has no link).</summary>
+        void CloseEngines()
+        {
+            if (_engA.Link != null) _jobs.StopGame();
+            StopEngineB();
+        }
+
         void StopEngineB()
         {
             try { if (_engB.Proc is { HasExited: false } p) p.Kill(entireProcessTree: true); } catch (InvalidOperationException) { }

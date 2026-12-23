@@ -159,6 +159,7 @@ FAUNA = [
     ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -323,6 +324,8 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
+                      "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
                "The smoothest swimmer here and quick to turn; it lunges. Each element is its own body.",
     "Ammon": "Twin coiled shells either side of its heart, like a ram's horns, with six stinging feelers between. "

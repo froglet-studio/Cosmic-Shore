@@ -50,7 +50,7 @@ python3 Tools/Build/footage_loop/loop.py next ROOT        # says exactly what to
 DECIDE, TRY (the best lever), WAITING (footage or a game change), or READY (every gate passes and the score is at
 least `pass_score`). The project's live loop is at `/mnt/project-files/footage-loop/` (`board.md` is the summary).
 
-Re-shoots: run the shoot request on Gbox through the trailer director (`TrailerShoot.cs` on the story branch; never
+Re-shoots: run the shoot request on Gbox through the trailer director (`Tools/Build/footage_loop/unity/TrailerShoot.cs`, a drop-in for a shoot worktree, with the staging scripts in `Tools/Build/footage_loop/gbox/`; never
 share a checkout or Unity project with another running instance), encode each take, drop takes `measure.py` calls
 mostly empty, then `loop.py add-footage ROOT clip.mp4 --exp EXP` and `loop.py recut ROOT --exp EXP`.
 

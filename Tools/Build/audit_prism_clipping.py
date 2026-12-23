@@ -82,6 +82,7 @@ NOT_AUDITED = {
     "SpawnableCrystal": "instantiates a crystal, lays no prisms",
     "SpawnableFlora": "plants a flora; plants are held by their own species gates",
     "SpawnableShapeSign": "instantiates a sign prefab, lays no prisms",
+    "SpawnableAuthoredWorld": "reads a layout file; Tools/Build/cell_kit/cell.py --check holds every one flush",
 }
 
 

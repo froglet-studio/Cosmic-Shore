@@ -13966,3 +13966,39 @@ the library as a colony.
 No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
 rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
 simulation owns).
+
+## 72. Cells made from a Python file: the cell kit (Garrett, 2026-12-21)
+
+"Dozens of different cells as soon as we can make them. Go for quality first." A cell's world is now data.
+`Tools/Build/cell_kit/cells/<key>.py` states the world, the cast and the pictures to take; `cell.py write` makes the
+layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
+In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
+referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
+`cell_kit/lineup.py`.
+
+- **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
+  yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
+  416 to 1176 units. The clip test finds nothing in the shipped Garland and Hesperides bakes and finds a planted clash.
+- **A plant's size is the cell's** (`FloraVariantTuning.PlantScale`), its species is not: each plant config is the
+  canonical asset with only population, planting ground and plant size changed. Creatures are referenced, not copied.
+- **The ladder** is the /ecology section 7 rule, from the measured world, the fauna at their caps and the grown planting.
+- **Medusae**: six jellyfish on the octahedron's corners, each trailing its tentacles towards the next, in a skew
+  hexagon that closes. Open crowns make it one loop to thread. 10,970 prisms.
+- **Combwild**: four stands of three combs, one of each team, with a flying lane between and a waggle dance hanging
+  between every two stands. Two bee hives work it. 5,397 prisms.
+- **Sea Fans** (2026-12-22): twelve fans grown by space colonisation, all square to one swirl round the core, two windows
+  in each. 5,349 prisms. **Nautilus**: one shell widening tenfold in 1.3 turns, two rooms in three open on one side, a
+  door through every wall. 8,128 prisms. **Whale Fall**: one skeleton curled round the core, 26 pairs of ribs to fly
+  down. 2,064 prisms. **Orb Webs**: six webs joined by twelve lines, each with one open sector. 7,588 prisms.
+
+**Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
+to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
+game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for, none of
+it decided or built:
+
+- **A colony's death leaves its body standing** (Medusae, Whale Fall). §26.2 does this for a one-body creature; a colony
+  comes apart into members. Open with it: what becomes of its danger prisms.
+- **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells; no creature spins.
+- **A plant with no last size** (Sea Fans), and **a creature that leaves its outgrown shell** (Nautilus).
+
+Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
