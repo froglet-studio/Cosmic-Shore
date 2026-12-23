@@ -137,6 +137,9 @@ multiplayer rule).
 | E5 | The kaiju circles; P2 kills a member | The colony closes ranks the same way on both screens |
 | E6 | Wildlife Liberation, the full roster at cap | Every species matches on both screens; NetDiag bandwidth recorded (the number S2 tunes against) |
 | E7 | Solo and offline | Behaviour identical to before |
+| E8 | (2026-12-24) The kaiju circles; P1 jousts a member off it; THEN P2 joins | P2 sees the jousted member riding the colony like P1 does, and its prisms vanish on both screens when P1 breaks them. Open bug (`BUGS.md`): expect P2 to be missing it |
+| E9 | (2026-12-24) A swarm swims near both; P2 (guest) shoots one member | Both screens lose one member and P2 sees no extra egg laid then a second member die. Open bug (`BUGS.md`): expect a brief extra egg and death on P2 only |
+| E10 | (2026-12-24) Solo or host, a cell with NO flora: a Big or Giant forms from kin and grazes | No `NullReferenceException` from `ShapeshifterFauna.ReportEaten`; the colony keeps posing while it grows (fixed `9086cbd2d9`) |
 
 ## 5. Hand-off notes (one per slice, newest last)
 

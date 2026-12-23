@@ -65,6 +65,26 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Bug hunt: black-hole depth owner, shapeshifter graze, Hangar stage moves (`claude/bughunt-1223`, 2026-12-24, Yash) — ROSLYN-COMPILED (changed lens files, player config; the new test against them), PYTHON GATES GREEN, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `BlackHoleLens.DepthClaims` is now the one owner of each camera's depth texture (the full lens's
+`CameraSupport` and the lens lite's `ColorSupport` used to undo each other); `ShapeshifterFauna.ReportEaten` no longer
+throws in a cell with no ecology; eleven Hangar abilities get their own stage move; a missing test `.meta`; four gates
+given reviewed exemptions. Docs: `BLACK_HOLE.md` §5.1, `Multiplayer/ECOLOGY_SYNC_PLAN.md` §4 E8-E10.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `BlackHoleLensLiteTests.DepthClaims_TheFirstToLetGoNeverUndoesTheOther` and
+   `HangarAbilityKindsTests` (its no-Passive fleet check was failing before) pass.
+2. A Goby fires vortex rings near a lens-lite black hole, then the rings end while the hole is still on screen: a
+   vessel in front of the hole stays unbent the whole time. Fly away from every hole: the frame debugger (or the camera's
+   Universal Additional Camera Data) shows Depth Texture back to its own setting, not left On.
+3. Hangar > Abilities: Goby Dart, Jacks Danger Share, Starling's four card picks, Swordfish Energize and Quickdraw each
+   play a move (not just a glow); Stoat Timed Slingshot and Manta Skim / Yawstery play a boost.
+4. A cell with no flora (or the shapeshifter library's ecology off): when kin merge into a Big or Giant and it grazes,
+   no `NullReferenceException` from `ReportEaten`, and the colony keeps posing while it grows (E10).
+
+---
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.
