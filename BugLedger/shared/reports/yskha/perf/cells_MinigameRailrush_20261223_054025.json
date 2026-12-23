@@ -1,0 +1,49 @@
+{
+    "scene": "MinigameRailrush",
+    "timestamp": "2026-12-23 05:40:25",
+    "label": "",
+    "secondsSinceSceneLoad": 106.38018,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 19,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Switchyard Cell Config 1",
+            "spawnProfile": "Switchyard Spawn Profile",
+            "configChoice": "IntensityWise",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "IntensityWiseLifeSpawner",
+            "phase": "Frenzy",
+            "liveVolume": 245303.86,
+            "liveEnvironmentVolume": 240554.92,
+            "livePrismCount": 3507,
+            "floraPlantingEnabled": false,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 160888,
+            "frenzyEnterVolume": 207288,
+            "frenzyExitVolume": 176194.81,
+            "frenzyEnterCount": 25911,
+            "frenzyExitCount": 22024,
+            "membraneRadius": 1200,
+            "expectedNucleusRadius": 0,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 0,
+            "controllingDomain": "Ruby",
+            "floraPopulationScale": 1,
+            "floraPrismScale": 1,
+            "faunaPopulationScale": 1,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 0,
+            "flora": [],
+            "fauna": []
+        }
+    ],
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
+}
