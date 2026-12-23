@@ -24,7 +24,7 @@ namespace CosmicShore.Core
         /// Schema version of the persisted snapshot. Bump it whenever a saved value needs a
         /// one-time fix-up, and handle that bump in <see cref="Migrate"/>.
         /// </summary>
-        const int SettingsVersion = 3;
+        const int SettingsVersion = 4;
 
         GraphicsSettingsData _data = new();
 
@@ -171,6 +171,40 @@ namespace CosmicShore.Core
             // hold exactly what that old auto-detect wrote, i.e. the player never touched them.
             if (version < 3)
                 ReseedUntouchedTierGraphics();
+
+            // v4: a GPU built into the CPU was seeded like a graphics card (1080p at 4x MSAA). Same rule as
+            // v3: only while the fields still hold exactly what that auto-detect wrote.
+            if (version < 4)
+                ReseedUntouchedIntegratedGpuGraphics();
+        }
+
+        /// <summary>
+        /// Moves a PC whose GPU is built into the CPU from the old auto-detected render scale, upscaler and AA to the
+        /// ones <see cref="SettingsAutoDetector.FitToPixels"/> gives it now. The preset stays, and a machine whose
+        /// player changed any of the four keeps all of them.
+        /// </summary>
+        void ReseedUntouchedIntegratedGpuGraphics()
+        {
+            if (!SettingsAutoDetector.IsIntegratedGpu(SystemInfo.graphicsDeviceName)) return;
+
+            // A tier with its own recommendation never used the heuristic, and a simulated tier must not
+            // rewrite this machine's saved graphics (see ReseedUntouchedTierGraphics).
+            var profile = PlatformProfile.Current;
+            if (profile && !profile.AutoDetect.UseCapabilityHeuristic) return;
+            if (PlatformProfile.TierOverride.HasValue) return;
+
+            var old = SettingsAutoDetector.RecommendByCapability(integratedGpu: false);
+            bool untouched = _data.QualityPreset == old.QualityPreset
+                             && _data.AntiAliasing == old.AntiAliasing
+                             && _data.RenderScalePercent == old.RenderScalePercent
+                             && _data.Upscaling == old.Upscaling;
+            if (!untouched) return;
+
+            SettingsAutoDetector.FitToPixels(_data, SettingsAutoDetector.NativePixelCount(), integratedGpu: true);
+
+            CSDebug.LogVerbose(CSLogChannel.Boot,
+                $"[Settings] Re-seeded graphics for the built-in GPU '{SystemInfo.graphicsDeviceName}': " +
+                $"{_data.QualityPreset}, {_data.RenderScalePercent}% {_data.Upscaling}, {_data.AntiAliasing}.");
         }
 
         /// <summary>
@@ -190,7 +224,7 @@ namespace CosmicShore.Core
             // migration stamps the settings version and never runs again.
             if (PlatformProfile.TierOverride.HasValue) return;
 
-            var old = SettingsAutoDetector.RecommendByCapability();
+            var old = SettingsAutoDetector.RecommendByCapability(integratedGpu: false);
             bool untouched = _data.QualityPreset == old.QualityPreset
                              && _data.AntiAliasing == old.AntiAliasing
                              && _data.RenderScalePercent == old.RenderScalePercent

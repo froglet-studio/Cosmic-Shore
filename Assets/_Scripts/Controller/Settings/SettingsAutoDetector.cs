@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using UnityEngine;
@@ -39,6 +40,14 @@ namespace CosmicShore.Core
         const long PixelBudgetHigh = 3_700_000;
         const long PixelBudgetVeryHigh = 5_500_000;
         const long PixelBudgetUltra = 8_300_000;
+
+        /// <summary>
+        /// Ceiling on any tier's budget when the GPU is built into the CPU. The capability score counts cores and
+        /// RAM, so a 12-thread laptop with no graphics card scores High and was told to draw 1080p at 4x MSAA: on a
+        /// Ryzen 5 7530U that is 31.4 ms of GPU for 4.0 ms of CPU in Skim Race (31 fps, bugledger/bidipta,
+        /// 2026-12-24). Same number as the low device tier's budget; 1080p lands at 79%.
+        /// </summary>
+        const long PixelBudgetIntegratedGpu = 1_300_000;
 
         /// <summary>Never drop render scale below this - past it the neon/prism edges fall apart.</summary>
         const int MinRenderScalePercent = 50;
@@ -105,6 +114,30 @@ namespace CosmicShore.Core
             QualityPresetSetting.VeryHigh => PixelBudgetVeryHigh,
             _ => PixelBudgetUltra,
         };
+
+        // Matched against the name with (R), (TM) and repeated spaces removed. Intel's cards are Arc A/B + three digits
+        // and Iris Xe MAX; every other Intel GPU is built in. AMD's built-in ones are "Radeon Graphics", "Radeon (RX)
+        // Vega <n> Graphics", "Radeon R2-R7 Graphics" and "Radeon 6xxM-8xxM"; its cards say RX, Pro or HD.
+        static readonly Regex IntelGpu = new(@"\bintel\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex IntelCard = new(@"\barc (pro )?[ab]\d{2,3}|\biris xe max\b",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex AmdBuiltIn = new(
+            @"\bradeon (graphics\b|(rx )?vega \d{1,2} (mobile )?graphics\b|r[2-7] graphics\b|[678]\d0m\b)",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// True when <paramref name="graphicsDeviceName"/> (<c>SystemInfo.graphicsDeviceName</c>) is a PC GPU built into
+        /// the CPU, which shares the CPU's memory: MSAA and full-resolution HDR cost it far more than a card. Judged by
+        /// name because Unity reports no such flag. An unknown name is taken for a card, so it changes nothing.
+        /// </summary>
+        public static bool IsIntegratedGpu(string graphicsDeviceName)
+        {
+            if (string.IsNullOrEmpty(graphicsDeviceName)) return false;
+            string name = Regex.Replace(graphicsDeviceName, @"\((r|tm)\)", " ", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            name = Regex.Replace(name, @"\s+", " ");
+            if (IntelGpu.IsMatch(name)) return !IntelCard.IsMatch(name);
+            return AmdBuiltIn.IsMatch(name);
+        }
 
         /// <summary>
         /// Render scale (percent) that brings <paramref name="nativePixels"/> down to the tier's
@@ -202,7 +235,11 @@ namespace CosmicShore.Core
         /// knobs. Every device's recommendation before tiers existed; still Desktop's and
         /// MobileHigh's (their profiles keep <c>useCapabilityHeuristic</c>).
         /// </summary>
-        public static GraphicsSettingsData RecommendByCapability()
+        public static GraphicsSettingsData RecommendByCapability() =>
+            RecommendByCapability(IsIntegratedGpu(SystemInfo.graphicsDeviceName));
+
+        /// <summary><see cref="RecommendByCapability()"/> for a GPU that is, or is not, built into the CPU.</summary>
+        public static GraphicsSettingsData RecommendByCapability(bool integratedGpu)
         {
             var d = new GraphicsSettingsData
             {
@@ -223,16 +260,28 @@ namespace CosmicShore.Core
             // Pixel budget: a high-DPI panel (any Retina Mac, any 4K monitor) renders far more
             // pixels than the capability score knows about. Scale down to the tier's budget and
             // pick an upscaler when we do, so the display still gets a full-resolution image.
-            long nativePixels = NativePixelCount();
-            d.RenderScalePercent = RecommendRenderScalePercent(d.QualityPreset, nativePixels);
-            d.Upscaling = d.RenderScalePercent < 100 ? UpscalingSetting.FSR : UpscalingSetting.Auto;
+            FitToPixels(d, NativePixelCount(), integratedGpu);
+            return d;
+        }
+
+        /// <summary>
+        /// Writes the render scale, upscaler and AA that fit <paramref name="nativePixels"/> into the budget of
+        /// <paramref name="d"/>'s preset. A built-in GPU gets a smaller budget, the plain upscaler and FXAA. Only how
+        /// finely the picture is drawn: the preset, and so everything that is IN the picture, is untouched.
+        /// </summary>
+        public static void FitToPixels(GraphicsSettingsData d, long nativePixels, bool integratedGpu)
+        {
+            long budget = PixelBudgetFor(d.QualityPreset);
+            if (integratedGpu) budget = System.Math.Min(budget, PixelBudgetIntegratedGpu);
+
+            d.RenderScalePercent = RecommendRenderScalePercent(budget, nativePixels, MinRenderScalePercent);
+            d.Upscaling = d.RenderScalePercent >= 100 ? UpscalingSetting.Auto
+                : integratedGpu ? UpscalingSetting.Linear : UpscalingSetting.FSR;
 
             // Match AA to what we will actually be resolving, not to the tier in the abstract.
             long scale = d.RenderScalePercent;
             long effectivePixels = nativePixels > 0 ? nativePixels * scale * scale / 10_000L : 0L;
-            d.AntiAliasing = RecommendAntiAliasing(d.QualityPreset, effectivePixels);
-
-            return d;
+            d.AntiAliasing = integratedGpu ? AntiAliasingSetting.FXAA : RecommendAntiAliasing(d.QualityPreset, effectivePixels);
         }
 
         /// <summary>CPU knobs scale with core count - the real lever on this engine.</summary>
