@@ -144,7 +144,7 @@ namespace CosmicShore.Player
                     }
                     case "--view-model" when i + 1 < args.Length: ModelViewer.Path = args[++i]; break;
                     case "--film-camera" when i + 1 < args.Length:
-                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front or game, with optional :key=value,..., got '{args[i]}'");
+                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front, arena or game, with optional :key=value,..., got '{args[i]}'");
                         break;
                     case "--ugs-relay-check":
                     {

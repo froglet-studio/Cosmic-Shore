@@ -43,6 +43,7 @@
     <!-- The online test log's format, shared with the launcher that sends it to Claude. -->
     <Compile Include="../Shared/NetTestLogFormat.cs" Link="Shared/NetTestLogFormat.cs" />
     <Compile Include="../Shared/ToyBoxPlan.cs" Link="Shared/ToyBoxPlan.cs" />
+    <Compile Include="../Shared/LevelFrame.cs" Link="Shared/LevelFrame.cs" />
   </ItemGroup>
 
   <!-- Same native-copy workaround as CosmicShore.Client (Silk's loader does not probe
