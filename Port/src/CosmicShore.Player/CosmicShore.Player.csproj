@@ -16,6 +16,12 @@
     <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
   </PropertyGroup>
 
+  <!-- Amoebius builds into a folder beside the usual one while a game runs from it (PlayerFolders.cs in the launcher). -->
+  <PropertyGroup Condition="'$(AmoebiusPlayerFolder)' != ''">
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin/$(Configuration)/$(AmoebiusPlayerFolder)/</OutputPath>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="../CosmicShore.Engine/CosmicShore.Engine.csproj" />
     <ProjectReference Include="../CosmicShore.Compat/CosmicShore.Compat.csproj" />

@@ -246,7 +246,7 @@ namespace CosmicShore.Player
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
             PlayerAudio.Hush(HostWindow.Owner != 0 && _window is IWindow { IsVisible: false } && !EngineLink.Active);
             _boot.Tick(step);
-            if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
+            if (_boot.QuitNow || HostProcess.Gone || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
             // One clock for every frame figure (session report, F3, the control port, the game's DiagnosticsHUD):
             // the frame the loop just completed, as FrameTimingManager measured it.
