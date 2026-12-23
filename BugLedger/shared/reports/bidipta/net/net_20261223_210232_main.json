@@ -1,0 +1,225 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "client 1 approved",
+  "user": "Bidipta",
+  "unityVersion": "6000.3.17f1",
+  "branch": "bleeding-edge",
+  "commit": "d5af87a426",
+  "playStartedUtc": "2026-12-23T21:02:32.0535328Z",
+  "playEndedUtc": "2026-12-23T21:23:24.6808951Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-23T21:03:17.6062672Z",
+    "durationSeconds": 1207.078857421875,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 71,
+        "lobbyReads": 126,
+        "retries": 0,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 1,
+        "presencePush": 12,
+        "lobbyReadsPerSecond": 0.10438423603773117
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.00005289999899105169,
+            "e": "testPurpose",
+            "detail": "performance"
+        },
+        {
+            "t": 13.751553535461426,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 13.754021644592286,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 13.756351470947266,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 18.852136611938478,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 18.992321014404298,
+            "e": "netConfig",
+            "detail": "hash=ed691156c2dbc684 prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 20.35837745666504,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 20.35856819152832,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 20.358646392822267,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 51.53156661987305,
+            "e": "onlineAdd",
+            "detail": "Lion 1/4 no join"
+        },
+        {
+            "t": 54.558658599853519,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 189.35848999023438,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 193.99996948242188,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 195.9171142578125,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 197.20693969726563,
+            "e": "clientApproved",
+            "detail": "1"
+        },
+        {
+            "t": 205.4956512451172,
+            "e": "onlineRow",
+            "detail": "Lion 2/4 ours"
+        },
+        {
+            "t": 226.65643310546876,
+            "e": "trailRelease",
+            "detail": "1614 still out when the cover ended, back in 0.2s"
+        },
+        {
+            "t": 241.2011260986328,
+            "e": "onlineRow",
+            "detail": "Lion 2/4 ours in match"
+        },
+        {
+            "t": 256.0215759277344,
+            "e": "readyGate",
+            "detail": "SkimRaceController: Lion pressed Ready"
+        },
+        {
+            "t": 956.3710327148438,
+            "e": "readyGate",
+            "detail": "SkimRaceController: Lion pressed Ready"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 0,
+    "warnings": 25,
+    "dropped": 0,
+    "lines": [
+      {"t": 40.359, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 41.861, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 41.978, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 42.07, "type": "log", "msg": "Reflex LogLevel set to Info"},
+      {"t": 42.073, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 42.081, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 42.084, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 42.448, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 44.776, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 44.862, "type": "warning", "msg": "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".", "at": "Unity.Services.Vivox.VivoxLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Runtime/SDK/Utils/VivoxLogger.cs:16)"},
+      {"t": 45.208, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 45.216, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 45.986, "type": "log", "msg": "Container Bootstrap (299339447) disposed"},
+      {"t": 45.993, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 46.724, "type": "log", "msg": "[UGSDataService] Backend gate closed — vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 54.114, "type": "log", "msg": "Container Authentication (-989083881) disposed"},
+      {"t": 54.708, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.71, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.71, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.712, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.712, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.713, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.716, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.717, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 54.718, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 56.644, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 58.7, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 62.704, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 62.708, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 2ms"},
+      {"t": 62.712, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 3ms"},
+      {"t": 62.712, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 62.714, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 1ms"},
+      {"t": 62.714, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 62.715, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 1ms"},
+      {"t": 62.715, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 62.716, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 1ms"},
+      {"t": 62.717, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 62.718, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 62.719, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 63.165, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 446ms waiting avg 8ms per response"},
+      {"t": 63.166, "type": "log", "msg": "QosJob: took 462ms to process 11 servers"},
+      {"t": 64.915, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 64.929, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 64.931, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 64.933, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 119.207, "type": "log", "msg": "[DiagnosticsHUD] capture S2-1min 15 → capture 'S2-1min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 134.687, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-1min_20261224_023446.json"},
+      {"t": 141.668, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 29.3 ms avg (p99 41.8, max 47.8), PlayerLoop 25.5 (max 44.4) - top self: Semaphore.WaitForSignal 8.41, BehaviourUpdate 1.28, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.88 - top alloc: Prism.Create.SpatialBind 3.2 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-1min_20261224_023453.json"},
+      {"t": 141.746, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 20, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 20 fauna 14 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261224_023453.json"},
+      {"t": 141.961, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-1min_20261224_023453.json — type 'capture copy' and paste it"},
+      {"t": 271.709, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SkimRace → MinigameSkimRace"},
+      {"t": 274.881, "type": "log", "msg": "Container Menu_Main (1096469204) disposed"},
+      {"t": 274.933, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 276.243, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2217)"},
+      {"t": 281.428, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 9.70s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261223_210713_bbeee3d6bec8.json"},
+      {"t": 309.751, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 310.032, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 343.817, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the vessel (Squirrel) is a TWO-stick hull — IsSingleStickControls is false, so it reads the dual-stick mix the mouse cannot drive without cross-talk. If this is a Sparrow, Serpent, Grizzly, Termite, Falcon, Shrike or Scarab, its VesselTransformer is not the SingleStick/Scarab one, or Initialize never ran on it. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 366.302, "type": "log", "msg": "[DiagnosticsHUD] capture SkimRace 15 → capture 'SkimRace': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 381.389, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_SkimRace_20261224_023853.json"},
+      {"t": 389.251, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 34.9 ms avg (p99 47.5, max 89.9), PlayerLoop 31.2 (max 85.9) - top self: Semaphore.WaitForSignal 16.83, WindowsVideoMedia.Convert 1.28, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 0.88 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 1.7 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_SkimRace_20261224_023901.json"},
+      {"t": 389.269, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 0, fauna objects 45 | cell 0 'Skim Race Cell Config' Calm spawner=RandomLifeSpawner flora 0 fauna 45 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261224_023901.json"},
+      {"t": 389.303, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_SkimRace_20261224_023901.json — type 'capture copy' and paste it"},
+      {"t": 784.731, "type": "warning", "msg": "[Theater] World recording reached its 250000 event cap; new prisms are no longer recorded this match.", "at": "CosmicShore.Utility.TheaterWorldRecorder:Room () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/Theater/TheaterWorldRecorder.cs:243)"},
+      {"t": 980.693, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 981.828, "type": "log", "msg": "Container MinigameSkimRace (-398590575) disposed"},
+      {"t": 981.9, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 984.213, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2217)"}
+    ]
+  }
+}
