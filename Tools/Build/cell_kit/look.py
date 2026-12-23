@@ -35,10 +35,15 @@ def rows(C, R, s, dom, kind):
     return np.column_stack([C, q, s, dom, kind]).round(4).tolist()
 
 
-def seat(life, at, up=None, fwd=None, spin=0.0, dom=W.BLUE, scale=1.0, wires=1.0):
-    """A plant (up = its axis) or a creature (fwd = its travel) placed in the world."""
+def seat(life, at, up=None, fwd=None, spin=0.0, dom=W.BLUE, scale=1.0, wires=1.0, fan=False):
+    """A plant (up = its axis) or a creature (fwd = its travel) placed in the world. A fan turns itself: it faces across
+    its axis (PhyllotacticFlora.AcrossAxis), so no spin is its own."""
     if fwd is not None:
         F = W.frame(fwd, up)
+    elif fan:
+        y = W.unit(up)
+        z = -W.unit(np.cross(y, [1.0, 0, 0] if abs(y[1]) > 0.95 else [0, 1.0, 0]))
+        F = np.column_stack([np.cross(y, z), y, z])
     else:
         a, b = W.tangent_pair(up)
         c, s = np.cos(spin), np.sin(spin)
@@ -79,8 +84,9 @@ def planted(w, flora, seed=3):
             if i in taken or not (kind & f.get("sites", 31)):
                 continue
             taken.add(i)
-            life = L.plant(f["species"], f["element"], seed=7 + n % 3)
-            out += seat(life, at, up=up, spin=rng.uniform(0, 6.28), dom=W.TEAMS[(n + len(grown)) % 3], scale=f.get("scale", 1.0))
+            life = L.plant(f["species"], f["element"], scale=f.get("scale", 1.0), seed=7 + n % 3)
+            out += seat(life, at, up=up, spin=rng.uniform(0, 6.28), dom=W.TEAMS[(n + len(grown)) % 3],
+                        fan=L.is_fan(f["species"]))
             n += 1
         grown.append((f["species"], f["element"], n))
     return out, grown

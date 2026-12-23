@@ -35,6 +35,7 @@ remembered:
 |---|---|---|
 | Branching, Cacti, Pine, Nerve, SecondaryNerve | `BranchingFlora` | `Branch` |
 | Arbor, Coral, Frond, Lantern, Reed, Rosette, Spire, Tendril | `PhyllotacticFlora` | `Branch` |
+| Peacock | `PhyllotacticFlora` with `shootLayout` Fan: shoots side by side in one plane, blooms flat in it (`Tools/Build/author_drawn_flora_assets.py`; Ball spreads shoots over a sphere) | `Branch` |
 | Gyroid | `AssembledFlora` (+`GyroidAssembler`) | `GyroidBranch` |
 | SchwarzP | `AssembledFlora` (+`SchwarzPAssembler`) | `AssemblyBranch` |
 | Quasicrystal | `AssembledFlora` (+`QuasicrystalAssembler`) | `QuasicrystalBranch` |

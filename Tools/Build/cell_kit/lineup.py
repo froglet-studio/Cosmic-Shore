@@ -339,25 +339,6 @@ def frogspawn(w):
             w.rod([curl.polar(24, a, 5 * a) for a in np.linspace(0, 4.4, 14)], 14, 12, 12, N, taper=lambda t: 1.3 - t)
 
 
-def peacock(w):
-    for i, d in enumerate(OCTA[:3] + [-(OCTA[0] + OCTA[1] + OCTA[2])]):
-        s = Seat(W.unit(d) * 470, W.unit(d), i * 1.1)
-        for k in range(17):
-            a = (k / 16 - 0.5) * 2.5
-            dirv = s.z * math.cos(a) + s.x * math.sin(a)
-            for ring, L in enumerate((610, 440, 280)):
-                if ring and k % 2 == ring % 2:
-                    continue
-                L = L * (0.72 + 0.28 * math.cos(a))
-                tip = s.o + dirv * L + s.y * (70 - 40 * ring)
-                w.rod([s.o + dirv * 60, tip - dirv * 34], 4, 4, 30, T[(i + ring) % 3])
-                side = W.unit(np.cross(dirv, s.y))
-                for r, n, dom in ((30, 12, T[(i + ring) % 3]), (17, 8, N), (6, 4, T[(i + ring + 1) % 3])):
-                    for q in range(n):
-                        b = q * TAU / n
-                        w.plate(tip + side * r * 0.75 * math.cos(b) + dirv * r * math.sin(b), s.y, dirv, (11, 2, 11), dom)
-
-
 # What each form could be (agreed with Garrett, 2026-12-23, by its number on the first picture of 24): fallen fauna are
 # 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and 21 Siphonophore; 4 Orb Webs is built by living
 # spiders; 8 Volvox is living fauna; the rest are living flora, 6 Radiolaria and 24 Peacock included.
@@ -386,7 +367,6 @@ LINEUP = {
     "siphonophore": ("Siphonophore", "Chase one endless animal along its whole length", "Beard Lichen, Veil Lantern", "Lantern, Nettle, Glasscud", "nothing"),
     "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
     "frogspawn": ("Frogspawn", "Weave through clutches of eggs, each with something in it", "Reed, Watershed", "Tadpole, Heron, Dragonfly", "frog"),
-    "peacock": ("Peacock", "Cross four fans of eyes, ring by ring", "Rosette, Frond", "Tern, Heron, Spindle Swifts flock", "bird of paradise"),
 }
 
 

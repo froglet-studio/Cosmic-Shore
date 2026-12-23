@@ -1733,6 +1733,18 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Peacock plant and cell (2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. The shipped growth code was run offline and lays the fan as drawn.
+
+1. Test Runner, Edit Mode: run `PhyllotacticShootLayoutTests`.
+2. Toy Box, Cell Selector, last entry: Peacock. Four seats, each growing three fans one behind the other. Watch one grow for
+   two minutes: stalks first, then a round eye at the end of each, all flat in one plane.
+3. The shortest fan of each seat is the Charge one: all of it is dangerous.
+4. Frame rate with every fan grown, and while threading the eyes. Is it too crowded, or too empty between the fans?
+5. Spawn Matrix: Peacock, all four elements, garden sized. An old plant (Rosette, Reed, Arbor) looks as it did.
+6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
+
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
 `Docs/ECOSYSTEM.md` section 26.11. Never run in Unity: no scene was played and no edit-mode test was run.
