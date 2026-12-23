@@ -140,8 +140,18 @@
     fill: An omni heart pays what an omni crystal already pays (the taker's vessel's own omni effect), and the Kaiju's
       departure is a clock a pilot can read (its circle widening on the cell's phase ring), so bringing a Kaiju down before
       it leaves is the cell's shared hunt.
+  - 'on': x
+    q: 'Since 2026-12-23 a hunted giant leaves its body (PR #3053, ECOSYSTEM.md section 26.11; Garrett: "bodies stay, stingers
+      too"). A joust takes one crystal and the body swims on carrying its dead, and when the last crystal goes the whole
+      body stands where it stopped. That makes a giant a hunt of several hearts with a landmark at the end, and this loop
+      stops at "Take it". Two things are open: what a pilot does with the standing body, and who clears it. Inside a cell
+      it is mass that counts, so several dead giants raise the cell''s phase until grazers eat them, but a Kaiju circles
+      outside the membrane, where no grazer reaches, so its body stands until a vessel takes it apart.'
+    fill: Add a last step, "The body stays", for giants only. It is a new place in the cell, ribs and stings to thread as
+      in Whale Fall, and a meal that draws grazers with hearts of their own, so one big hunt starts the next small ones.
+      A Kaiju's body, out where nothing eats it, is the one to watch first in play.
   src:
-  - Docs/ECOSYSTEM.md
+  - Docs/ECOSYSTEM.md (hearts; section 26.11, a giant leaves its body standing)
   - Assets/_Scripts/Controller/Environment/FloraAndFauna/LifeFormCrystal.cs
   - Docs/Studios/SHAPESHIFTERS.md section 13
   - Docs/Studios/FAUNA_LAB.md rounds 12 to 14
