@@ -4,6 +4,8 @@
   "landed_days": 14,
   "ignore_branches": [
     "bugledger",
+    "swimlanes-inbox",
+    "swimlanes-status",
     "compute",
     "compute-queue",
     "perf-status",
@@ -19,7 +21,8 @@
     "gh-pages"
   ],
   "non_occupants": {
-    "dbrutus": "an intern (Garrett, 2026-11-08): their branches never occupy a lane; a fix of theirs goes to the lane's occupant to apply"
+    "dbrutus": "an intern (Garrett, 2026-11-08): their branches never occupy a lane; a fix of theirs goes to the lane's occupant to apply",
+    "dependabot[bot]": "a bot: its version bumps are nobody's lane (2026-12-23)"
   },
   "ignore_subjects": "^(chore\\((ai-learn|compute|perf|launch-status|bug-ledger|bugledger)\\)|Merge |merge:? )",
   "vessels": {
