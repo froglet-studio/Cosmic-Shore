@@ -46,7 +46,11 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The live-prism budget this individual resolved to - the base reads it for
         /// the reproduction maturity gate (see <see cref="Flora.PrismBudget"/>).</summary>
-        protected override int PrismBudget => maxTotalSpawnedObjects;
+        protected override int PrismBudget => _formPrisms > 0 ? _formPrisms : maxTotalSpawnedObjects;
+        [Tooltip("On: the plant stops when every shoot has reached its full length, and from then on only grows back what " +
+                 "was eaten, where it was eaten. For a plant that is one figure (a fan, a feather, a snow crystal). " +
+                 "Off: it keeps sprouting new shoots from its limbs until the prism budget is spent.")]
+        [SerializeField] bool holdsForm;
         [Tooltip("Tips advanced per grow tick.")]
         [SerializeField, Min(1)] int growthsPerTick = 3;
         [Tooltip("Instantiations executed per frame. The tick DECIDES (and claims sites); the " +
@@ -93,7 +97,7 @@ namespace CosmicShore.Gameplay
                  "and a vine.")]
         [SerializeField, Range(0f, 1f)] float wander = 0.2f;
         [Tooltip("Half-angle of the cone the initial tips are seeded into, around the growth axis.")]
-        [SerializeField, Range(0f, 90f)] float spreadDegrees = 20f;
+        [SerializeField, Range(0f, 180f)] float spreadDegrees = 20f;
         [Tooltip("How the first shoots stand round the crystal. Cone: tilted off the axis by the spread, each turned " +
                  "the golden angle from the last. Fan: side by side in one plane, from -spread to +spread. Ball: evenly " +
                  "over a whole sphere, whatever the spread.")]
@@ -107,6 +111,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("Extra roll about the heading per node, in degrees, on top of the golden angle - " +
                  "a stem whose whorls corkscrew rather than stacking in register.")]
         [SerializeField, Range(-40f, 40f)] float spiralTwist;
+        [Tooltip("Degrees each step turns in the shoot's own plane by the time it reaches its tip. The turn grows with the " +
+                 "square of the depth, so a stem leaves the ground nearly straight and winds up at its end (a fern's " +
+                 "crozier). 0 = no curl; negative curls the other way.")]
+        [SerializeField, Range(-90f, 90f)] float curlDegrees;
 
         [Header("Form - branching")]
         [SerializeField, Min(0)] int branchStartDepth = 3;
@@ -124,6 +132,14 @@ namespace CosmicShore.Gameplay
         [Tooltip("Extra whorl radius at full depth, as a fraction of the base radius - a crown " +
                  "that opens as it climbs.")]
         [SerializeField, Range(0f, 3f)] float whorlFlare = 0.8f;
+        [Tooltip("Where a whorl's leaves stand. Spiral: round the stem at the golden angle. PairsAcross: in opposite pairs " +
+                 "square to the plane the shoot leans and curls in (a fern, a feather). PairsInPlane: in opposite pairs in " +
+                 "that plane (a snow crystal). A pair past the first stands at the ends of the pair before it, " +
+                 "whorlAlternateScale as long, so 4 leaves make two long barbs.")]
+        [SerializeField] LeafArrangement leafArrangement = LeafArrangement.Spiral;
+        [Tooltip("How far the whorls follow a vane's outline along the stem: short at the root, longest before the middle, " +
+                 "short at the tip. 0 = the outline whorlFlare gives, 1 = the full vane.")]
+        [SerializeField, Range(0f, 1f)] float whorlBelly;
         [Tooltip("Tilt of each whorl leaf toward the tip (+) or the root (-), in degrees. A flat " +
                  "wheel of leaves reads as a gear; a cupped one reads as a flower.")]
         [SerializeField, Range(-80f, 80f)] float leafPitchDegrees = 24f;
@@ -141,8 +157,16 @@ namespace CosmicShore.Gameplay
         // above any per-step drift so a genuine duplicate always is (the GyroidAssembler rule).
         const float ClaimRadiusFraction = 0.4f;
 
+        // A shoot with nowhere to go gives up after this many refused sites in a row, in a plant that holds its form and in
+        // every preview (which has no later in which a site could free). High, because the shoots of a crowded crown (the
+        // Anemone) are refused a hundred times over before they find their way out.
+        const int MaxRefusals = 200;
+
         /// <summary>How the first shoots stand round the crystal (the "Heading" group's shootLayout).</summary>
         public enum ShootLayout { Cone = 0, Fan = 1, Ball = 2 }
+
+        /// <summary>Where a whorl's leaves stand round the stem (the "whorl" group's leafArrangement).</summary>
+        public enum LeafArrangement { Spiral = 0, PairsAcross = 1, PairsInPlane = 2 }
 
         struct Tip
         {
@@ -150,6 +174,8 @@ namespace CosmicShore.Gameplay
             public Vector3 heading;
             public int depth;
             public float roll;              // golden-angle phase carried down the stem
+            public Vector3 face;            // square to the plane this shoot leans and curls in
+            public int refusals;            // sites refused in a row
         }
 
         struct SpawnOrder
@@ -166,6 +192,20 @@ namespace CosmicShore.Gameplay
         // A Frenzy hold can outlive a site claim; an order whose claim lapsed could overlap
         // another grower. Dropped at drain - the next tick simply re-decides it.
         const float MaxOrderAgeSeconds = PrismSpatialIndex.ReservationTtlSeconds - 1f;
+
+        /// <summary>One node of a finished figure's stem, kept only by a plant that <see cref="holdsForm"/>.</summary>
+        struct StemNode
+        {
+            public Tip tip;     // the shoot as it stood here, ready to grow on
+            public Tip from;    // the shoot this node grew from: the limb its leaves hang on
+            public bool ended;  // the shoot found no site past here, so the figure ends here
+        }
+
+        readonly Dictionary<GameObject, StemNode> _stem = new();
+        readonly List<GameObject> _stemScratch = new();
+        readonly HashSet<GameObject> _carriers = new();
+        int _formPrisms;        // how many prisms the finished figure held; 0 until it is finished
+        int _mendCursor;
 
         readonly List<Tip> _tips = new();
         readonly Queue<SpawnOrder> _pending = new();
@@ -236,6 +276,13 @@ namespace CosmicShore.Gameplay
             // active force brings the mass back down. Cell.FloraGrowingEnabled is the only gate.
             if (cell && !cell.FloraGrowingEnabled) return;
 
+            if (_tips.Count == 0 && holdsForm)
+            {
+                // A shoot between two nodes is waiting in the queue, not finished.
+                if (_pending.Count == 0) MendForm();
+                return;
+            }
+
             if (_tips.Count == 0)
             {
                 // Reawakening: every tip was grazed off or grew out. Re-sprout from survivors so
@@ -260,7 +307,7 @@ namespace CosmicShore.Gameplay
         {
             float len = segmentLength * Mathf.Pow(segmentTaper, tip.depth);
 
-            Vector3 heading = Vector3.Slerp(tip.heading, _axis, tropism * 0.3f);
+            Vector3 heading = Curl(Vector3.Slerp(tip.heading, _axis, tropism * 0.3f), tip.face, tip.depth + 1);
             if (wander > 0f) heading += Random.onUnitSphere * wander;
             // Gravity is not a tropism: it does not compete with the growth axis, it bends the
             // result. A frond climbs and arches over; a mast with droop 0 is unaffected.
@@ -279,6 +326,15 @@ namespace CosmicShore.Gameplay
                 // Site taken (a neighbour plant, or a sibling tip this same tick). Keep the tip
                 // alive with a nudged heading - next tick it tries elsewhere. Nothing is lost.
                 tip.heading = (heading + Random.onUnitSphere * 0.6f).normalized;
+                if (++tip.refusals >= MaxRefusals && holdsForm)
+                {
+                    if (_stem.TryGetValue(tip.gameObject, out var end))
+                    {
+                        end.ended = true;
+                        _stem[tip.gameObject] = end;
+                    }
+                    return;
+                }
                 Keep(tip);
                 return;
             }
@@ -299,8 +355,15 @@ namespace CosmicShore.Gameplay
             });
             QueueDrain();
 
-            // A whorl at this node - the leaf head. Terminal leaves (they never become tips),
-            // which is what bounds a mature plant's cost.
+            DecideLeaves(tip, pos, heading, nodeDepth);
+        }
+
+        /// <summary>
+        /// The leaves a node opens, if its depth opens any. Terminal leaves (they never become tips), which is what bounds
+        /// a mature plant's cost.
+        /// </summary>
+        void DecideLeaves(Tip tip, Vector3 pos, Vector3 heading, int nodeDepth)
+        {
             bool atTip = nodeDepth >= maxDepth;
             if (whorlLeaves > 0 && nodeDepth >= whorlStartDepth &&
                 (nodeDepth - whorlStartDepth) % whorlEvery == 0)
@@ -308,6 +371,53 @@ namespace CosmicShore.Gameplay
             // ...and the bloom at the end of the stalk, whatever the whorl cadence says.
             else if (whorlLeaves > 0 && atTip && terminalWhorlScale > 0f)
                 DecideWhorl(tip, pos, heading, nodeDepth, terminalWhorlScale, terminal: true);
+        }
+
+        bool Standing(GameObject limb) => limb && limb.transform.IsChildOf(transform);
+
+        /// <summary>
+        /// The whole life of a finished figure (<see cref="holdsForm"/>): while it holds all it had, nothing. When it has
+        /// been grazed, a bitten stem grows on from the bite, then a few nodes a tick re-open their leaves. A leaf that
+        /// still stands holds its site (<see cref="Claim"/>), so only the missing ones come back.
+        /// </summary>
+        void MendForm()
+        {
+            int live = healthTracker != null ? healthTracker.Count : 0;
+            if (live == 0 || (_formPrisms > 0 && live >= _formPrisms)) return;
+
+            _stemScratch.Clear();
+            _carriers.Clear();
+            foreach (var limb in _stem.Keys) _stemScratch.Add(limb);
+            for (int i = _stemScratch.Count - 1; i >= 0; i--)
+            {
+                var limb = _stemScratch[i];
+                if (Standing(limb))
+                {
+                    if (_stem[limb].from.gameObject) _carriers.Add(_stem[limb].from.gameObject);
+                    continue;
+                }
+                _stem.Remove(limb);
+                _stemScratch.RemoveAt(i);
+            }
+
+            foreach (var limb in _stemScratch)
+                if (!_stem[limb].ended && _stem[limb].tip.depth < maxDepth && !_carriers.Contains(limb)) Keep(_stem[limb].tip);
+            if (_tips.Count > 0) return;
+
+            if (_formPrisms == 0)
+            {
+                _formPrisms = live;     // every shoot is full length: this is the figure
+                return;
+            }
+
+            for (int i = 0; i < growthsPerTick && _stemScratch.Count > 0; i++)
+            {
+                _mendCursor = (_mendCursor + 1) % _stemScratch.Count;
+                var limb = _stemScratch[_mendCursor];
+                var node = _stem[limb];
+                if (node.tip.depth > 0)
+                    DecideLeaves(node.from, limb.transform.position, node.tip.heading, node.tip.depth);
+            }
         }
 
         /// <summary>
@@ -318,8 +428,7 @@ namespace CosmicShore.Gameplay
         void DecideWhorl(Tip tip, Vector3 node, Vector3 heading, int depth, float sizeScale, bool terminal = false)
         {
             if (terminal) heading = BloomFacing(heading, _axis);
-            float t = maxDepth > 0 ? Mathf.Clamp01(depth / (float)maxDepth) : 0f;
-            float radius = whorlRadius * (1f + whorlFlare * t) * sizeScale;
+            float radius = WhorlReach(depth) * sizeScale;
             Vector3 basis = Vector3.Cross(heading, Mathf.Abs(Vector3.Dot(heading, _axis)) > 0.95f
                 ? Vector3.right : _axis);
             if (basis.sqrMagnitude < 0.0001f) basis = Vector3.Cross(heading, Vector3.forward);
@@ -327,18 +436,8 @@ namespace CosmicShore.Gameplay
 
             for (int i = 0; i < whorlLeaves; i++)
             {
-                float angle = tip.roll + i * GoldenAngle;
-                Vector3 outward = Quaternion.AngleAxis(angle * Mathf.Rad2Deg, heading) * basis;
-
-                // Cup: tilt the leaf toward (or away from) the growing tip.
-                Vector3 hinge = Vector3.Cross(outward, heading);
-                if (hinge.sqrMagnitude > 0.0001f)
-                    outward = Quaternion.AngleAxis(-leafPitchDegrees, hinge.normalized) * outward;
-                outward.Normalize();
-
-                // Long/short alternation: a head with an inner and an outer rank, not one flat rim.
-                float reach = radius * ((i % 2 == 0) ? 1f : whorlAlternateScale);
-                var scale = LeafPrismScale(depth, reach);
+                Vector3 outward = LeafDirection(i, heading, basis, tip.face, tip.roll);
+                var scale = LeafPrismScale(depth, LeafReach(i, radius));
 
                 // Placed at HALF its own length out from the node, so the leaf runs from the
                 // stalk outward and is attached to the plant. Placing it AT the reach left every
@@ -347,7 +446,7 @@ namespace CosmicShore.Gameplay
                 // Claim on the leaf's CROSS-SECTION, not its length. A whorl is meant to be dense
                 // around one node - claiming a length-sized volume would have each leaf reject
                 // its own siblings and the head would come out with holes in it.
-                Vector3 pos = node + outward * (scale.z * 0.5f);
+                Vector3 pos = node + outward * (LeafStart(i, radius) + scale.z * 0.5f);
                 // A leaf cupped back onto the crystal is not grown (the heart's clearance, Docs/ECOSYSTEM.md §65).
                 if (IntrudesOnHeart(HeartTransform.position, pos, SpawnPoint.LookRotation(outward, heading), scale)) continue;
                 if (!Claim(pos, scale.x)) continue;
@@ -364,6 +463,57 @@ namespace CosmicShore.Gameplay
                 });
                 QueueDrain();
             }
+        }
+
+        // The leaf's seat, read by the live whorl and the preview alike.
+
+        /// <summary>The stem's turn in its own plane at this depth (<see cref="curlDegrees"/>).</summary>
+        Vector3 Curl(Vector3 heading, Vector3 face, int depth)
+        {
+            if (Mathf.Approximately(curlDegrees, 0f) || maxDepth <= 0) return heading;
+            float t = depth / (float)maxDepth;
+            return Quaternion.AngleAxis(curlDegrees * t * t, face) * heading;
+        }
+
+        /// <summary>How long this depth's leaves are: the flare, inside the vane's outline by <see cref="whorlBelly"/>.</summary>
+        float WhorlReach(int depth)
+        {
+            float t = maxDepth > 0 ? Mathf.Clamp01(depth / (float)maxDepth) : 0f;
+            float vane = Mathf.Sin(Mathf.PI * 0.95f * Mathf.Pow(t, 0.7f));
+            return whorlRadius * (1f + whorlFlare * t) * Mathf.Lerp(1f, vane, whorlBelly);
+        }
+
+        /// <summary>Which way leaf <paramref name="i"/> runs from the stem.</summary>
+        Vector3 LeafDirection(int i, Vector3 heading, Vector3 basis, Vector3 face, float roll)
+        {
+            Vector3 outward;
+            if (leafArrangement == LeafArrangement.Spiral)
+                outward = Quaternion.AngleAxis((roll + i * GoldenAngle) * Mathf.Rad2Deg, heading) * basis;
+            else
+                outward = (leafArrangement == LeafArrangement.PairsAcross ? face : Vector3.Cross(face, heading)) *
+                          (i % 2 == 0 ? 1f : -1f);
+
+            // Cup: tilt the leaf toward (or away from) the growing tip.
+            Vector3 hinge = Vector3.Cross(outward, heading);
+            if (hinge.sqrMagnitude > 0.0001f)
+                outward = Quaternion.AngleAxis(-leafPitchDegrees, hinge.normalized) * outward;
+            return outward.normalized;
+        }
+
+        /// <summary>Leaf <paramref name="i"/>'s length. A spiral alternates long and short - a head with an inner and an
+        /// outer rank, not one flat rim; in pairs, each pair is that much shorter than the one it stands on.</summary>
+        float LeafReach(int i, float radius) => leafArrangement == LeafArrangement.Spiral
+            ? radius * (i % 2 == 0 ? 1f : whorlAlternateScale)
+            : radius * Mathf.Pow(whorlAlternateScale, i / 2);
+
+        /// <summary>How far out from the stem leaf <paramref name="i"/> begins: at the stem, or where its pair's inner
+        /// leaf ends.</summary>
+        float LeafStart(int i, float radius)
+        {
+            float start = 0f;
+            if (leafArrangement != LeafArrangement.Spiral)
+                for (int inner = i - 2; inner >= 0; inner -= 2) start += LeafReach(inner, radius);
+            return start;
         }
 
         /// <summary>The root collar's prism from the base stem prism: half again as thick, its length kept.</summary>
@@ -544,13 +694,16 @@ namespace CosmicShore.Gameplay
 
             float nextRoll = order.parent.roll + GoldenAngle + spiralTwist * Mathf.Deg2Rad;
 
-            Keep(new Tip
+            var grown = new Tip
             {
                 gameObject = newSpindle.gameObject,
                 heading = order.heading,
                 depth = order.parent.depth + 1,
                 roll = nextRoll,
-            });
+                face = order.parent.face,
+            };
+            Keep(grown);
+            if (holdsForm) _stem[grown.gameObject] = new StemNode { tip = grown, from = order.parent };
 
             // Split: past the branch depth a node may fork, so the plant fills volume instead of
             // growing one wire. Bounded by maxTips.
@@ -567,6 +720,7 @@ namespace CosmicShore.Gameplay
                     heading = forked.normalized,
                     depth = order.parent.depth + 1,
                     roll = order.parent.roll + GoldenAngle * 0.5f,
+                    face = order.parent.face,
                 });
             }
         }
@@ -616,6 +770,16 @@ namespace CosmicShore.Gameplay
             root = heading * Mathf.Max(rootStandoff, HeartSeatDistance(collar));
         }
 
+        /// <summary>Square to the plane shoot <paramref name="i"/> leans in: the way a fan faces, or the line a cone's
+        /// (or a ball's) shoot is tilted about.</summary>
+        Vector3 ShootFace(int i, Vector3 axis)
+        {
+            Vector3 basis = AcrossAxis(axis);
+            if (shootLayout == ShootLayout.Fan) return basis;
+            Vector3 round = Quaternion.AngleAxis(i * GoldenAngle * Mathf.Rad2Deg, axis) * basis;
+            return shootLayout == ShootLayout.Cone ? round : Vector3.Cross(axis, round).normalized;
+        }
+
         /// <summary>Which way a root's collar lies: up the plant's axis in a cone, along its own shoot otherwise.</summary>
         Quaternion CollarFacing(Vector3 heading, Vector3 axis) => shootLayout == ShootLayout.Cone
             ? Quaternion.LookRotation(axis, AcrossAxis(axis))
@@ -662,7 +826,12 @@ namespace CosmicShore.Gameplay
                 AddHealthBlock(leaf);
                 leaf.Initialize("flora");
 
-                Keep(new Tip { gameObject = root.gameObject, heading = heading, depth = 0, roll = roll });
+                var shoot = new Tip
+                {
+                    gameObject = root.gameObject, heading = heading, depth = 0, roll = roll, face = ShootFace(i, _axis),
+                };
+                Keep(shoot);
+                if (holdsForm) _stem[shoot.gameObject] = new StemNode { tip = shoot };
             }
         }
 
@@ -698,6 +867,8 @@ namespace CosmicShore.Gameplay
                     // instantly discarded as over-depth, reseeding forever and never growing.
                     depth = Mathf.Clamp(whorlStartDepth - 1, 0, Mathf.Max(0, maxDepth - 2)),
                     roll = Random.value * Mathf.PI * 2f,
+                    // A limb is laid looking down its heading with the axis up, so its right is its shoot's face.
+                    face = shootLayout == ShootLayout.Fan ? AcrossAxis(_axis) : survivors[i].transform.right,
                 });
             }
         }
@@ -764,6 +935,8 @@ namespace CosmicShore.Gameplay
             public Vector3 Heading;
             public int Depth;
             public float Roll;
+            public Vector3 Face;
+            public int Refusals;
         }
 
         void SeedPreviewTips(Vector3 axis, List<PreviewTip> tips, List<Vector4> claims,
@@ -789,6 +962,7 @@ namespace CosmicShore.Gameplay
                         Heading = heading,
                         Depth = 0,
                         Roll = roll,
+                        Face = ShootFace(i, axis),
                     });
             }
         }
@@ -798,7 +972,7 @@ namespace CosmicShore.Gameplay
         {
             float len = segmentLength * Mathf.Pow(segmentTaper, tip.Depth);
 
-            Vector3 heading = Vector3.Slerp(tip.Heading, axis, tropism * 0.3f);
+            Vector3 heading = Curl(Vector3.Slerp(tip.Heading, axis, tropism * 0.3f), tip.Face, tip.Depth + 1);
             if (wander > 0f) heading += PreviewOnUnitSphere() * wander;
             if (gravityDroop > 0f) heading += Vector3.down * gravityDroop;
             if (heading.sqrMagnitude < 0.0001f) heading = axis;
@@ -810,7 +984,7 @@ namespace CosmicShore.Gameplay
                 !ClaimPreview(claims, pos, len))
             {
                 tip.Heading = (heading + PreviewOnUnitSphere() * 0.6f).normalized;
-                if (tips.Count < maxTips) tips.Add(tip);
+                if (++tip.Refusals < MaxRefusals && tips.Count < maxTips) tips.Add(tip);
                 return;
             }
 
@@ -820,9 +994,9 @@ namespace CosmicShore.Gameplay
             bool atTip = nodeDepth >= maxDepth;
             if (whorlLeaves > 0 && nodeDepth >= whorlStartDepth &&
                 (nodeDepth - whorlStartDepth) % whorlEvery == 0)
-                WhorlPreview(tip.Roll, pos, heading, axis, nodeDepth, 1f, claims, into, cap);
+                WhorlPreview(tip, pos, heading, axis, nodeDepth, 1f, claims, into, cap);
             else if (whorlLeaves > 0 && atTip && terminalWhorlScale > 0f)
-                WhorlPreview(tip.Roll, pos, BloomFacing(heading, axis), axis, nodeDepth, terminalWhorlScale, claims, into, cap);
+                WhorlPreview(tip, pos, BloomFacing(heading, axis), axis, nodeDepth, terminalWhorlScale, claims, into, cap);
 
             // The tip half of Execute. Immediate here - there is no drain without frames.
             if (tips.Count < maxTips)
@@ -832,6 +1006,7 @@ namespace CosmicShore.Gameplay
                     Heading = heading,
                     Depth = nodeDepth,
                     Roll = tip.Roll + GoldenAngle + spiralTwist * Mathf.Deg2Rad,
+                    Face = tip.Face,
                 });
 
             if (nodeDepth >= branchStartDepth && tips.Count < maxTips &&
@@ -847,15 +1022,15 @@ namespace CosmicShore.Gameplay
                     Heading = forked.normalized,
                     Depth = nodeDepth,
                     Roll = tip.Roll + GoldenAngle * 0.5f,
+                    Face = tip.Face,
                 });
             }
         }
 
-        void WhorlPreview(float tipRoll, Vector3 node, Vector3 heading, Vector3 axis, int depth,
+        void WhorlPreview(PreviewTip tip, Vector3 node, Vector3 heading, Vector3 axis, int depth,
             float sizeScale, List<Vector4> claims, List<SpawnPoint> into, int cap)
         {
-            float t = maxDepth > 0 ? Mathf.Clamp01(depth / (float)maxDepth) : 0f;
-            float radius = whorlRadius * (1f + whorlFlare * t) * sizeScale;
+            float radius = WhorlReach(depth) * sizeScale;
             Vector3 basis = Vector3.Cross(heading, Mathf.Abs(Vector3.Dot(heading, axis)) > 0.95f
                 ? Vector3.right : axis);
             if (basis.sqrMagnitude < 0.0001f) basis = Vector3.Cross(heading, Vector3.forward);
@@ -863,18 +1038,10 @@ namespace CosmicShore.Gameplay
 
             for (int i = 0; i < whorlLeaves && into.Count < cap; i++)
             {
-                float angle = tipRoll + i * GoldenAngle;
-                Vector3 outward = Quaternion.AngleAxis(angle * Mathf.Rad2Deg, heading) * basis;
+                Vector3 outward = LeafDirection(i, heading, basis, tip.Face, tip.Roll);
+                var scale = LeafPrismScale(depth, LeafReach(i, radius));
 
-                Vector3 hinge = Vector3.Cross(outward, heading);
-                if (hinge.sqrMagnitude > 0.0001f)
-                    outward = Quaternion.AngleAxis(-leafPitchDegrees, hinge.normalized) * outward;
-                outward.Normalize();
-
-                float reach = radius * ((i % 2 == 0) ? 1f : whorlAlternateScale);
-                var scale = LeafPrismScale(depth, reach);
-
-                Vector3 pos = node + outward * (scale.z * 0.5f);
+                Vector3 pos = node + outward * (LeafStart(i, radius) + scale.z * 0.5f);
                 if (IntrudesOnHeart(Vector3.zero, pos, SpawnPoint.LookRotation(outward, heading), scale)) continue;
                 if (!ClaimPreview(claims, pos, scale.x)) continue;
 

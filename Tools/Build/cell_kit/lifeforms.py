@@ -98,8 +98,10 @@ def is_phyllotactic(species):
 
 
 def is_fan(species):
+    """True for a plant with a flat face the game turns by its axis (a fan, a curl, leaves in pairs), so a picture must
+    turn it the same way and not at random."""
     prefab = by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", read(config(species, "Flora", "Time"))).group(1))
-    return bool(re.search(r"(?m)^  shootLayout: 1$", read(prefab)))
+    return bool(re.search(r"(?m)^  (shootLayout: 1|curlDegrees: -?[\d.]*[1-9].*|leafArrangement: [12])$", read(prefab)))
 
 
 def plant(species, element, scale=1.0, seed=7, budget=None):

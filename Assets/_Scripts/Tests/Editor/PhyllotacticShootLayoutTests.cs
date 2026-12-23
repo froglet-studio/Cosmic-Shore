@@ -45,6 +45,30 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ASnowflakeIsFlatAndItsArmsBranchAlike()
+        {
+            var laid = Grow("SnowflakeFlora");
+            Assert.Less(Thickness(laid), 0.01f);
+            Assert.AreEqual(0, laid.Count % 6, "one arm grew what another did not");
+        }
+
+        [Test]
+        public void AFernEndsInACoil()
+        {
+            // The stem climbs, turns over and comes back up inside its own coil: its height rises, falls and rises again.
+            var stem = Grow("FiddleheadFlora").FindAll(p => Mathf.Abs(p.Position.z) < 0.01f);
+            int turns = 0;
+            float was = 1f;
+            for (int i = 1; i < stem.Count; i++)
+            {
+                float climb = Mathf.Sign(stem[i].Position.y - stem[i - 1].Position.y);
+                if (!Mathf.Approximately(climb, was)) turns++;
+                was = climb;
+            }
+            Assert.GreaterOrEqual(turns, 2);
+        }
+
+        [Test]
         public void AConePlantStillStandsInTheRound() => Assert.Greater(Thickness(Grow("ArborFlora")), 1f);
     }
 }
