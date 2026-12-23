@@ -397,10 +397,45 @@ namespace CosmicShore.Gameplay
         /// only: it never clears a value it did not set. Also tracks <see cref="LastScreenCamera"/>
         /// for <see cref="ViewCamera"/>.
         /// </summary>
+        /// <summary>
+        /// The ONE owner of each camera's <c>requiresDepthOption</c> while any lens wants the depth texture. Two systems
+        /// want it - <see cref="CameraSupport"/> (this lens, the Goby's vortex rings, the soliton tunnel) and
+        /// <see cref="BlackHoleLensLite"/>'s per-camera <c>ColorSupport</c> - and while each saved and restored the field
+        /// on its own, whichever let go first undid the other: a vortex ring ending switched depth off under a live Lite
+        /// lens (which then bent what stood in front of the hole), and the Lite lens releasing later wrote the ring's
+        /// "On" back for the rest of the session. A claim is counted per camera: the first saves the camera's own
+        /// setting, the last puts it back.
+        /// </summary>
+        internal static class DepthClaims
+        {
+            static readonly Dictionary<Camera, (CameraOverrideOption original, int holders)> s_claims = new();
+
+            internal static void Claim(Camera cam, UniversalAdditionalCameraData data)
+            {
+                s_claims[cam] = s_claims.TryGetValue(cam, out var c)
+                    ? (c.original, c.holders + 1)
+                    : (data.requiresDepthOption, 1);
+                data.requiresDepthOption = CameraOverrideOption.On;
+            }
+
+            internal static void Release(Camera cam)
+            {
+                if (!s_claims.TryGetValue(cam, out var c)) return;
+                if (c.holders > 1) { s_claims[cam] = (c.original, c.holders - 1); return; }
+                s_claims.Remove(cam);
+                if (cam != null && cam.TryGetComponent<UniversalAdditionalCameraData>(out var data))
+                    data.requiresDepthOption = c.original;
+            }
+
+            /// <summary>Play-mode (re)entry: forget the previous session's cameras (they are gone).</summary>
+            internal static void ResetOnLoad() => s_claims.Clear();
+        }
+
         internal static class CameraSupport
         {
             static int s_users;
-            static readonly Dictionary<Camera, CameraOverrideOption> s_patched = new();
+            // the cameras this support holds a depth claim on (DepthClaims keeps their own settings)
+            static readonly HashSet<Camera> s_patched = new();
             static readonly List<Camera> s_stale = new();
             static Camera[] s_buffer = new Camera[8];
 
@@ -434,29 +469,27 @@ namespace CosmicShore.Gameplay
                 {
                     var cam = s_buffer[i];
                     s_buffer[i] = null;
-                    if (cam == null || cam.cameraType != CameraType.Game || s_patched.ContainsKey(cam)) continue;
+                    if (cam == null || cam.cameraType != CameraType.Game || s_patched.Contains(cam)) continue;
                     var data = cam.GetUniversalAdditionalCameraData();
                     if (data == null || data.renderType != CameraRenderType.Base) continue;
-                    s_patched[cam] = data.requiresDepthOption;
-                    data.requiresDepthOption = CameraOverrideOption.On;
+                    s_patched.Add(cam);
+                    DepthClaims.Claim(cam, data);
                 }
 
                 // Forget cameras that were destroyed (scene changes), so the set does not grow.
-                foreach (var cam in s_patched.Keys)
+                foreach (var cam in s_patched)
                     if (cam == null) s_stale.Add(cam);
-                foreach (var cam in s_stale) s_patched.Remove(cam);
+                foreach (var cam in s_stale)
+                {
+                    s_patched.Remove(cam);
+                    DepthClaims.Release(cam);
+                }
                 s_stale.Clear();
             }
 
             static void Restore()
             {
-                foreach (var kv in s_patched)
-                {
-                    if (kv.Key == null) continue;
-                    var data = kv.Key.GetUniversalAdditionalCameraData();
-                    if (data == null) continue;
-                    data.requiresDepthOption = kv.Value;
-                }
+                foreach (var cam in s_patched) DepthClaims.Release(cam);
                 s_patched.Clear();
             }
 
@@ -482,6 +515,7 @@ namespace CosmicShore.Gameplay
         static void ResetOnLoad()
         {
             CameraSupport.ResetOnLoad();
+            DepthClaims.ResetOnLoad();
             s_live.Clear();
             s_materialResolved = false;
             s_material = null;
