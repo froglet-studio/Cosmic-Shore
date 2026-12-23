@@ -32,7 +32,8 @@ namespace CosmicShore.Player
         public sealed class Shot
         {
             public Mode Mode = Mode.Game;
-            public float Back, Up, Side, Fov = 70f, Smooth = 0.35f, Speed = 12f, At, Hud, Scale = 1f;
+            /// <summary>1 keeps the HUD, 0 hides it; unset (-1), a film camera hides it and the game's camera keeps it.</summary>
+            public float Back, Up, Side, Fov = 70f, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f;
         }
 
         static Shot s_shot = new();
@@ -48,8 +49,12 @@ namespace CosmicShore.Player
 
         public static bool Active => s_shot.Mode != Mode.Game;
 
-        /// <summary>A film camera draws the game without its HUD (scores, chips, feed) unless the shot asks for it (hud=1).</summary>
-        public static bool HidesHud => Active && s_shot.Hud == 0f;
+        /// <summary>
+        /// A film camera draws the game without its HUD (scores, chips, feed) unless the shot asks for it (hud=1); the
+        /// game's own camera keeps it unless the shot asks to hide it (<c>game:hud=0</c>: the menu's Toy Box, filmed
+        /// through the game's camera with no menu over it).
+        /// </summary>
+        public static bool HidesHud => s_shot.Hud == 0f || (s_shot.Hud < 0f && Active);
 
         /// <summary>Reads <c>MODE[:key=value,...]</c>; false (and the camera unchanged) when the spec is not one.</summary>
         public static bool TryParse(string spec, out Shot shot)
