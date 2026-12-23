@@ -7,6 +7,7 @@
 # Read Docs/Onboarding/README.md before adding to it. In short:
 # - A concept has a description (what it is, what it does, how to use it), examples, and a test whose questions are
 #   GENERATED, so it never runs out of them (the Pythagorean theorem never runs out of triangles). Passing is 5 of 5.
+#   Every node is open from the first visit; a test is optional and locks nothing (Shombith, 2026-12-23).
 # - A fact is a statement that assumes its prerequisites. It has no test.
 # - `needs` lists what must be understood first: concepts or facts. It is the tree's edges.
 # - Every claim names its `src`: the doc or asset it was read from. Assets and code win over docs.
@@ -20,7 +21,25 @@
 # Tables come from the repo at build time (abilities, games, terms, tiers, prereqs: see the view generator) or are
 # written below under `tables`.
 
+# The rungs of the ladder, bottom first: one name (and a line on what it holds) for each row the `needs` edges make.
+# A row is one more than the deepest thing its concepts need, so adding a concept can add a row; the check then asks
+# for one more name here.
+rungs:
+  - {name: Accounts, is: "The GitHub and claude.ai accounts everything else is reached through."}
+  - {name: Install, is: "The Froglet Hub, Unity and the code on your PC, and who makes the game."}
+  - {name: First Play, is: "The game running in your own editor, Claude Code and the Atlas."}
+  - {name: What you fly, is: "Vessels and prisms, and how the studio lays out its work."}
+  - {name: Elements and domains, is: "The four elements, who owns a prism, skimming and the cells you fly in."}
+  - {name: Abilities and petals, is: "What each element does on a vessel, the petals it earns and the game cards."}
+  - {name: Games and life, is: "Crystals, intensity, the AI pilots, crews, and the flora and fauna of a cell."}
+  - {name: Trade and arenas, is: "Petals changing hands, the arena games and what the ecosystem conserves."}
+  - {name: The whole loop, is: "The elemental loop every vessel goes through, silence and PvP."}
+
 subjects:
+  - id: setup
+    name: Get set up
+    color: "#9fd648"
+    is: Accounts, the Froglet Hub, Unity and the code, so you can open the game and press Play.
   - id: studio
     name: How Froglet builds
     color: "#4fc1c6"
@@ -43,6 +62,20 @@ subjects:
     is: Cells, flora and fauna, the ecosystem every match is played in.
 
 tables:
+  setup:
+    - {step: accounts, tool: "a GitHub account in froglet-studio", why: "read and push Froglet's code"}
+    - {step: accounts, tool: "a claude.ai account in Froglet's organization", why: "open the team's projects, threads and artifacts"}
+    - {step: hub, tool: "the Froglet Hub", why: "have the Atlas, calls, the Claude Code desk and Amoebius in one app"}
+    - {step: hub, tool: "Amoebius", why: "run Cosmic Shore without opening Unity"}
+    - {step: unity, tool: "Unity 6000.3.17f1", why: "open, play and build the game"}
+    - {step: unity, tool: "Unity Hub", why: "install the right editor version and open projects"}
+    - {step: code, tool: "Git LFS", why: "download the game's big files"}
+    - {step: code, tool: "the bleeding-edge branch", why: "start new work from the team's latest code"}
+    - {step: claude, tool: "Claude Code", why: "make, check and ship a change with an AI teammate"}
+    - {step: claude, tool: "/ship", why: "review a finished branch and open its pull request"}
+  boot:
+    - {scene: Bootstrap, next: Authentication}
+    - {scene: Authentication, next: Menu_Main}
   domains:
     - {domain: Jade, n: 1}
     - {domain: Ruby, n: 2}
@@ -112,10 +145,132 @@ tables:
     - {kind: flora, does: "branches and spreads across a cell without moving"}
 
 concepts:
+  # ---------------------------------------------------------------------------------------------- Get set up
+  # The first rungs (Shombith, 2026-12-23: "The onboarding, the first thing should be how they install Unity and
+  # everything ... And then they go up above"). Read from the repo; check them when the setup changes.
+  - id: setup-accounts
+    name: Get your accounts
+    subject: setup
+    what: >-
+      A GitHub account that a Frog (Garrett, Caleb, Shombith or Yash) has added to froglet-studio, and a claude.ai
+      account in Froglet's organization.
+    does: >-
+      GitHub holds every Froglet repo; claude.ai holds the projects, threads and artifacts the team works in.
+    use: >-
+      Make a GitHub account at github.com/signup if you have none, send your GitHub name to a Frog and accept the
+      froglet-studio invite from your email. Sign in to claude.ai with your Froglet address.
+    examples:
+      - A new tester sends their GitHub name to Shombith, accepts the invite, and can now open the Cosmic-Shore repo.
+      - Without the claude.ai account in Froglet's organization, the team's project threads and artifacts stay hidden.
+    test:
+      - {type: pick, table: setup, where: {step: accounts}, ask: "What is {tool} for?", answer: why}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: Docs/TEAM.md
+
+  - id: setup-hub
+    name: Install the Froglet Hub
+    subject: setup
+    needs: [setup-accounts]
+    what: >-
+      Froglet's desktop app for the team: the Atlas, calls, the Claude Code desk and the Amoebius engine in one window.
+    does: >-
+      On its first start its Setup page installs what you need on Windows: Git, PowerShell 7, the .NET 10 SDK, Node,
+      Claude Code, the Claude app, Amoebius and Koto, and it clones Windrift and the website.
+    use: >-
+      Download Froglet-Hub-Setup.exe from www.froglet.games/hub/, run it, sign in with your Froglet account and let the
+      Setup page finish every install (the first time takes a while).
+    examples:
+      - With the Hub open, zooming into Cosmic Shore in the Atlas starts Amoebius, so a level plays inside its circle.
+      - The Hub's Setup page shows a row for each install, so you can see what is still missing.
+    test:
+      - {type: pick, table: setup, where: {step: hub}, ask: "What is {tool} for?", answer: why}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: Docs/claude/AMOEBIUS_AND_VESSEL_STUDIO.md
+
+  - id: setup-unity
+    name: Install Unity
+    subject: setup
+    needs: [setup-accounts]
+    what: >-
+      Unity is the engine Cosmic Shore is built and shipped in. The project is pinned to one editor version,
+      6000.3.17f1 (ProjectSettings/ProjectVersion.txt).
+    does: >-
+      Opens the project, imports its assets, runs the game in Play mode and builds it for phones and PC.
+    use: >-
+      Install Unity Hub from unity.com/download and sign in with a Unity ID. Under Installs, install editor 6000.3.17f1
+      exactly (from the Archive if it is not listed). Add Android or iOS build support only if you will build for phones.
+    examples:
+      - Opening the project in another editor version starts an upgrade of every asset; close it and use 6000.3.17f1.
+      - A tester who only plays in the editor needs no Android or iOS build support.
+    test:
+      - {type: pick, table: setup, where: {step: unity}, ask: "What is {tool} for?", answer: why}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: ProjectSettings/ProjectVersion.txt
+
+  - id: setup-code
+    name: Get the code
+    subject: setup
+    needs: [setup-accounts]
+    what: >-
+      The game lives in froglet-studio/Cosmic-Shore on GitHub. Its big files (models, textures, libraries) are kept
+      with Git LFS, and the team's working branch is bleeding-edge.
+    does: >-
+      Gives you the whole project on your PC, on the branch everyone builds from.
+    use: >-
+      Run `git lfs install` once, then `git clone https://github.com/froglet-studio/Cosmic-Shore` and
+      `git checkout bleeding-edge`. New work goes on a branch of its own and comes back through a pull request.
+    examples:
+      - Without `git lfs install` the clone holds small pointer files instead of the models, and the scenes open pink.
+      - A fix starts as a branch from bleeding-edge and returns as a pull request into it.
+    test:
+      - {type: pick, table: setup, where: {step: code}, ask: "What is {tool} for?", answer: why}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: .gitattributes
+
+  - id: setup-play
+    name: Open the game and press Play
+    subject: setup
+    needs: [setup-unity, setup-code]
+    what: >-
+      The first run of Cosmic Shore in your own editor.
+    does: >-
+      The game starts in the Bootstrap scene, signs in through Authentication, then opens the main menu (Menu_Main).
+    use: >-
+      In Unity Hub choose Add, then Add project from disk, and pick your Cosmic-Shore folder. Open it with 6000.3.17f1
+      and wait for the first import. Open Assets/_Scenes/Bootstrap.unity and press Play.
+    examples:
+      - Pressing Play in Menu_Main instead of Bootstrap skips the services the menu needs; start from Bootstrap.
+      - The first import of the project takes much longer than every later one.
+    test:
+      - {type: pick, table: boot, ask: "After the {scene} scene, which scene comes next?", answer: next}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: Assets/_Scenes/
+
+  - id: setup-claude
+    name: Work with Claude Code
+    subject: setup
+    needs: [setup-code, setup-hub]
+    what: >-
+      Claude Code is the AI teammate almost all of Froglet's work goes through. Each repo's CLAUDE.md holds the rules it
+      reads first, and its skills carry the team's ways of working.
+    does: >-
+      Reads the repo, makes the change on a branch, runs the checks and opens the pull request.
+    use: >-
+      Open Claude Code in your Cosmic-Shore folder, or the Hub's Claude Code desk. Start with /swimlanes to see what is
+      free to work on, and finish a branch with /ship.
+    examples:
+      - /swimlanes shows which vessels and systems someone is already working on, so two people do not collide.
+      - /ship reviews a finished branch, completes its docs and opens the pull request.
+    test:
+      - {type: pick, table: setup, where: {step: claude}, ask: "What is {tool} for?", answer: why}
+      - {type: pick, table: setup, ask: "Which do you need to {why}?", answer: tool}
+    src: CLAUDE.md
+
   # ---------------------------------------------------------------------------------------------- How Froglet builds
   - id: atlas
     name: The atlas
     subject: studio
+    needs: [setup-hub]
     what: >-
       The one page where everything Froglet is reached by zooming. It has many views (tabs); each view is a tree of
       nodes, a node that holds others is a container, and the card beside the map describes the node you picked.
@@ -139,17 +294,18 @@ concepts:
     subject: studio
     needs: [atlas]
     what: >-
-      This tab. Every concept and fact needed to understand Cosmic Shore is a node, and an arrow runs from each one to
-      what must be understood first. A concept has a description, examples, a test and the people who passed it; a fact
-      is only stated.
+      This tab. Every concept and fact needed to understand Cosmic Shore is a node on a ladder that climbs from getting
+      set up to the elemental loop. A line runs up from each one to what it unlocks. A concept has a description,
+      examples and a test; a fact is only stated.
     does: >-
       It gives anyone, new or not, a path through the whole game in the order it makes sense, and a record of what
-      each person has learned.
+      each person has learned. Everything is open from the start: a test never locks anything.
     use: >-
-      Start at the bottom row, which needs nothing. Read a concept's card, ask for more examples until it clicks,
-      then take its test. Five questions are drawn at random; all five right is a pass, and your profile keeps it.
+      Start on the bottom rung. Tap a concept to read it, ask for another example until it clicks, and try the quick
+      check (three questions, the answer shown after each). When you are ready, take the full test: five questions
+      drawn at random, all five right is a pass, and a tick marks it.
     examples:
-      - "\"Petals\" points down to \"Elements\": to understand a petal you first need to know what an element is."
+      - "\"Petals\" sits a rung above \"Elements\": to understand a petal you first need to know what an element is."
       - Failing a test costs nothing. Take it again and five new questions are drawn.
       - A fact such as "PvP is petals only" has no test; it assumes you know what a petal is.
     test:
@@ -216,6 +372,7 @@ concepts:
     kind: fact
     name: The core four
     subject: studio
+    needs: [setup-accounts]
     what: >-
       Cosmic Shore is made by Froglet Inc. of Grand Rapids, Michigan. It is built by Garrett, Caleb, Shombith and Yash
       (the core four, equal weight) with collaborators, almost all through Claude sessions. Shombith heads tooling; Caleb
@@ -259,6 +416,7 @@ concepts:
   - id: vessel
     name: Vessels
     subject: flight
+    needs: [setup-play]
     what: >-
       A ship class a player flies, such as the Squirrel, Sparrow or Manta. Each embodies a different genre of play, and
       its kit is four abilities, one for each element.
@@ -279,6 +437,7 @@ concepts:
   - id: prisms
     name: Prisms
     subject: flight
+    needs: [setup-play]
     what: >-
       The blocks the world is made of. Vessels lay them as trails, flora grow them, and every cell's environment is
       built of them.
