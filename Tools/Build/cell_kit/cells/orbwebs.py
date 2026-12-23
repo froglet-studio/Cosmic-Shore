@@ -15,9 +15,9 @@ SEED = 83
 NAME = "Orb Webs"
 DESCRIPTION = "Six great webs hang in one rigging. Skim a spiral from rim to hub, slip out through the open sector, and ride a line to the next web."
 ORIGIN = {
-    "maker": "spinners that lay thread between places that already stand",
+    "maker": "living spiders (Garrett, 2026-12-23): they spin the webs the way bees build comb",
     "today": "the Weaver swims but spins nothing; the bee hive (ECOSYSTEM 66) and the builder colonies do build in place",
-    "needs": "a Weaver that spins: mass it has eaten laid back as a web, thread by thread, as bees build comb",
+    "needs": "a spider that spins: mass it has eaten laid back as a web, thread by thread",
 }
 RADII = 24
 REACH = 330.0
