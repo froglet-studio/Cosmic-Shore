@@ -21,6 +21,8 @@ namespace CosmicShore.Player
     ///
     /// --verbose opens every CSDebug log channel (a development build's bring-up traces).
     /// --do scripts input (see <see cref="InputScript"/>); --shot captures extra frames.
+    /// --film-camera MODE[:key=value,...] films the local pilot's vessel with a trailer camera (see <see cref="FilmCamera"/>).
+    /// --unattended closes the first-run prompts unanswered and goes on to the menu (a film of the Toy Box).
     ///
     /// --headless ticks the engine with no window at a fixed 60 Hz for N frames (default
     /// 600) and prints a scene/log summary — the fast loop for chasing boot problems. --realtime (or
@@ -59,6 +61,7 @@ namespace CosmicShore.Player
         {
             // The diagnostics overlay (F3) shown from the start: --diag, or the launcher's SETTINGS > GAME switch.
             if (Environment.GetEnvironmentVariable("COSMIC_SHORE_DIAG") == "1") PlayerDiagnostics.StartVisible = true;
+            HostProcess.Watch();
             VideoDecoder.Install();   // video clips decoded by the ffmpeg on the PATH (the phone player installs none)
             string scene = null, screenshot = null;
             int frames = -1, width = 1600, height = 900;
@@ -140,6 +143,9 @@ namespace CosmicShore.Player
                         break;
                     }
                     case "--view-model" when i + 1 < args.Length: ModelViewer.Path = args[++i]; break;
+                    case "--film-camera" when i + 1 < args.Length:
+                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front or game, with optional :key=value,..., got '{args[i]}'");
+                        break;
                     case "--ugs-relay-check":
                     {
                         // --ugs-relay-check [REGION]: sign in two UGS players, allocate, join by code, connect through UGS
@@ -149,7 +155,8 @@ namespace CosmicShore.Player
                     }
                     case "--hidden": PlayerWindow.StartHidden = true; break;
                     case "--link" when i + 1 < args.Length: EngineLink.Base = args[++i]; break;
-                    case "--ai-pilot": AiSeat.On = true; break;   // an AI seat in a party match (AiSeat)
+                    case "--ai-pilot": AiSeat.On = true; break;
+                    case "--unattended": PlayerWindow.Unattended = true; break;   // a film of the menu: first-run prompts closed unanswered   // an AI seat in a party match (AiSeat)
                     case "--borderless": PlayerWindow.StartBorderless = true; break;
                     case "--owner" when i + 1 < args.Length: long.TryParse(args[++i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out HostWindow.Owner); break;
                     case "--control-port" when i + 1 < args.Length: int.TryParse(args[++i], out controlPort); break;

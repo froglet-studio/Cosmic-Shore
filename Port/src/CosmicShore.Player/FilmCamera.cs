@@ -1,0 +1,197 @@
+using System;
+using System.Globalization;
+using CosmicShore.Engine;
+
+namespace CosmicShore.Player
+{
+    /// <summary>
+    /// A film camera for trailers: <c>--film-camera MODE[:key=value,...]</c>, or <c>--do FRAME:camera MODE[:...]</c> to
+    /// change it mid-run. It frames the local pilot's vessel (the seat the Hub's Trailer Studio films) and leaves the
+    /// game's own camera alone: it moves the main camera just before the frame is drawn and puts it back before the next
+    /// tick, so the game's follow camera, its smoothing and everything that reads the camera behave exactly as they would.
+    ///
+    ///   follow   behind and above the vessel, smoothed, horizon kept level (the shot most of a short is made of)
+    ///   side     beside the vessel, a little ahead, moving with it: prisms that stand still slide past behind it
+    ///   orbit    circles the vessel slowly; with <c>timescale</c> it is the slow-motion shot of an ability firing
+    ///   wide     high above and far behind: the whole race and its trails, the vessel small in the middle
+    ///   front    ahead of the vessel looking back at it as it flies at the camera
+    ///   game     the game's own camera, untouched (the default; <c>off</c> is the same)
+    ///
+    /// Keys (distances in world units, angles in degrees): <c>back</c>, <c>up</c>, <c>side</c> (the offset from the
+    /// vessel), <c>fov</c> (the frame's side-to-side view), <c>smooth</c> (seconds the camera lags behind), <c>speed</c>
+    /// (orbit, degrees a second of real time, so it keeps turning at film speed in slow motion), <c>at</c> (orbit's
+    /// starting angle), <c>hud</c> (1 keeps the HUD, which a film camera hides), <c>scale</c> (every distance at once: the
+    /// defaults frame the Squirrel about a fifth of the frame wide; a hull twice its size takes scale=2).
+    /// On a tall frame (9:16) the game's vertical view leaves a thin slice side to side, so every mode except <c>game</c>
+    /// sets the view by its side-to-side angle (<c>fov</c>, 70 by default), as a wide screen sees it.
+    /// </summary>
+    public static class FilmCamera
+    {
+        public enum Mode { Game, Follow, Side, Orbit, Wide, Front }
+
+        public sealed class Shot
+        {
+            public Mode Mode = Mode.Game;
+            /// <summary>1 keeps the HUD, 0 hides it; unset (-1), a film camera hides it and the game's camera keeps it.</summary>
+            public float Back, Up, Side, Fov = 70f, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f;
+        }
+
+        static Shot s_shot = new();
+        static Camera s_cam;
+        static Vector3 s_savedPos;
+        static Quaternion s_savedRot;
+        static float s_savedFov;
+        static bool s_applied, s_placed;
+        static Vector3 s_off, s_vel, s_up = Vector3.up;
+        static float s_angle;
+        static Transform s_target;
+        static int s_nextFind;
+
+        public static bool Active => s_shot.Mode != Mode.Game;
+
+        /// <summary>
+        /// A film camera draws the game without its HUD (scores, chips, feed) unless the shot asks for it (hud=1); the
+        /// game's own camera keeps it unless the shot asks to hide it (<c>game:hud=0</c>: the menu's Toy Box, filmed
+        /// through the game's camera with no menu over it).
+        /// </summary>
+        public static bool HidesHud => s_shot.Hud == 0f || (s_shot.Hud < 0f && Active);
+
+        /// <summary>Reads <c>MODE[:key=value,...]</c>; false (and the camera unchanged) when the spec is not one.</summary>
+        public static bool TryParse(string spec, out Shot shot)
+        {
+            shot = null;
+            if (string.IsNullOrWhiteSpace(spec)) return false;
+            var parts = spec.Trim().Split(':', 2);
+            string name = parts[0].Trim().ToLowerInvariant();
+            var s = new Shot();
+            switch (name)
+            {
+                case "game": case "off": s.Mode = Mode.Game; break;
+                case "follow": s.Mode = Mode.Follow; s.Back = 6f; s.Up = 1.8f; break;
+                case "side": s.Mode = Mode.Side; s.Back = -1.5f; s.Up = 1f; s.Side = 7f; break;
+                case "orbit": s.Mode = Mode.Orbit; s.Back = 7f; s.Up = 2f; s.Speed = 20f; break;
+                case "wide": s.Mode = Mode.Wide; s.Back = 30f; s.Up = 14f; s.Smooth = 0.8f; break;
+                case "front": s.Mode = Mode.Front; s.Back = -9f; s.Up = 1.5f; break;
+                default: return false;
+            }
+            if (parts.Length > 1)
+                foreach (var kv in parts[1].Split(',', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var p = kv.Split('=', 2);
+                    if (p.Length != 2 || !float.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float v)) return false;
+                    switch (p[0].Trim().ToLowerInvariant())
+                    {
+                        case "back": s.Back = v; break;
+                        case "up": s.Up = v; break;
+                        case "side": s.Side = v; break;
+                        case "fov": s.Fov = Math.Clamp(v, 20f, 120f); break;
+                        case "smooth": s.Smooth = Math.Max(0f, v); break;
+                        case "speed": s.Speed = v; break;
+                        case "at": s.At = v; break;
+                        case "hud": s.Hud = v; break;
+                        case "scale": s.Scale = Math.Max(0.05f, v); break;
+                        default: return false;
+                    }
+                }
+            // scale: every distance at once, so a hull twice the Squirrel's size keeps the same framing with scale=2
+            s.Back *= s.Scale; s.Up *= s.Scale; s.Side *= s.Scale;
+            shot = s;
+            return true;
+        }
+
+        public static bool Set(string spec)
+        {
+            if (!TryParse(spec, out var shot)) return false;
+            s_shot = shot;
+            s_placed = false;   // a new shot starts where it belongs, never glides in from the last one
+            s_angle = shot.At;
+            Console.WriteLine($"[film-camera] {spec.Trim()}");
+            return true;
+        }
+
+        /// <summary>Before the game ticks: the main camera goes back to where the game left it.</summary>
+        public static void Restore()
+        {
+            if (!s_applied) return;
+            s_applied = false;
+            if (s_cam == null) return;
+            s_cam.transform.SetPositionAndRotation(s_savedPos, s_savedRot);
+            s_cam.fieldOfView = s_savedFov;
+        }
+
+        /// <summary>After the game ticks, before the frame is drawn: the film camera takes the main camera's place.</summary>
+        public static void Apply(int frame)
+        {
+            if (!Active || s_applied) return;   // drawn twice between ticks: it is already in place
+            var cam = Camera.main;
+            if (cam == null) return;
+            var target = Target(frame);
+            if (target == null) return;
+
+            float dt = Math.Max(Time.deltaTime, 0f), real = Math.Max(Time.unscaledDeltaTime, 0f);
+            Vector3 at = target.position, fwd = target.forward;
+            // The horizon: the vessel's up, followed slowly, so a roll of the vessel never rolls the picture.
+            s_up = s_placed ? Vector3.Slerp(s_up, target.up, 1f - MathF.Exp(-dt / 1.2f)).normalized : target.up;
+            Vector3 right = Vector3.Cross(s_up, fwd).normalized;
+            if (right.sqrMagnitude < 1e-6f) right = target.right;
+            Vector3 level = Vector3.Cross(right, s_up).normalized;   // forward, kept at right angles to the horizon
+
+            Vector3 want;
+            switch (s_shot.Mode)
+            {
+                case Mode.Orbit:
+                    s_angle += s_shot.Speed * real;
+                    var around = Quaternion.AngleAxis(s_angle, s_up) * (-level);
+                    want = at + around * s_shot.Back + s_up * s_shot.Up;
+                    break;
+                default:
+                    want = at - level * s_shot.Back + s_up * s_shot.Up + right * s_shot.Side;
+                    break;
+            }
+            // The offset from the vessel is what lags, never the position: a camera that chased the position of a
+            // vessel at 150 units a second would trail it by 50 more units and lose it among the trails.
+            if (!s_placed || s_shot.Smooth <= 0f) { s_off = want - at; s_vel = Vector3.zero; s_placed = true; }
+            else s_off = Vector3.SmoothDamp(s_off, want - at, ref s_vel, s_shot.Smooth, float.PositiveInfinity, dt);
+            var pos = at + s_off;
+
+            // Look a little ahead of the vessel, so it sits in the lower middle of the frame with its way ahead in view.
+            Vector3 look = at + level * (s_shot.Mode == Mode.Front ? 0f : s_shot.Back * 0.35f);
+            var dir = look - pos;
+            if (dir.sqrMagnitude < 1e-4f) return;
+
+            s_cam = cam;
+            s_savedPos = cam.transform.position;
+            s_savedRot = cam.transform.rotation;
+            s_savedFov = cam.fieldOfView;
+            s_applied = true;
+            cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(dir.normalized, s_up));
+            cam.fieldOfView = VerticalFov(s_shot.Fov, cam.aspect);
+        }
+
+        /// <summary>The vertical view that shows <paramref name="sideways"/> degrees side to side at this aspect.</summary>
+        public static float VerticalFov(float sideways, float aspect)
+        {
+            if (aspect <= 0f) return sideways;
+            float half = MathF.Atan(MathF.Tan(sideways * 0.5f * MathF.PI / 180f) / aspect);
+            return Math.Clamp(half * 2f * 180f / MathF.PI, 10f, 120f);
+        }
+
+        /// <summary>The local pilot's vessel (the Studio's filmed seat); looked for a few times a second.</summary>
+        static Transform Target(int frame)
+        {
+            if (s_target != null && s_target.gameObject.activeInHierarchy) return s_target;
+            if (frame < s_nextFind) return null;
+            s_nextFind = frame + 15;
+            foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+            {
+                var player = v.VesselStatus?.Player;
+                if (player == null || !player.IsLocalPilot) continue;
+                s_target = v.transform;
+                s_placed = false;
+                Console.WriteLine($"[film-camera] framing {v.name}");
+                return s_target;
+            }
+            return null;
+        }
+    }
+}

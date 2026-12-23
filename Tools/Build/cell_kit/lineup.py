@@ -64,18 +64,6 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
 
-def dandelion(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        c, r = d * (760 + 70 * math.sin(i * 2)), 120 + 40 * math.sin(i * 1.3)
-        ball(w, c, 24, 40, N)
-        for q in W.fibonacci(110):
-            w.rod([c + q * 34, c + q * r], 1.8, 1.8, 40, N, fill=0.95)
-            u, v = W.tangent_pair(q)
-            for k in range(6):
-                o = u * math.cos(k * TAU / 6) + v * math.sin(k * TAU / 6)
-                w.rod([c + q * (r + 3) + o * 3, c + q * (r + 22) + o * 21], 1.6, 1.6, 30, T[i % 3])
-
-
 def radiolaria(w):
     for i, d in enumerate(OCTA):
         c = d * 800
@@ -179,20 +167,6 @@ def moths(w):
         w.rod([s.p(0, -110, 0), s.p(0, 100, 0)], 26, 26, 24, N)
 
 
-def plumes(w):
-    for i, d in enumerate(W.fibonacci(10)):
-        s = Seat(d * 440, d, i * 2.4)
-        spine = [s.p(260 * math.sin(t * 2.2) * t, 60 * math.sin(3 * t + i), 640 * t * (1 - 0.18 * t)) for t in np.linspace(0, 1, 60)]
-        w.rod(spine, 9, 9, 24, N, taper=lambda t: 1.3 - t)
-        for k in range(4, 58):
-            along = W.unit(spine[k + 1] - spine[k - 1])
-            side = W.unit(np.cross(along, s.y))
-            L = 105 * math.sin(math.pi * (k / 60) ** 0.7) + 12
-            for m in (-1, 1):
-                b = [spine[k] + (side * m * q + along * 0.62 * q * (0.6 + q / 160)) for q in np.linspace(9, L, 6)]
-                w.rod(b, 6.5, 1.6, 26, T[i % 3] if (k // 5) % 4 else T[(i + 1) % 3], normal=s.y)
-
-
 def curtains(w):
     for i in range(6):
         d = OCTA[i]
@@ -212,36 +186,6 @@ def urchins(w):
         for k, q in enumerate(W.fibonacci(84)):
             L = r * (1.3 + 0.8 * (k % 3))
             w.rod([c + q * (r + 6), c + q * (r + L)], 4.5, 4.5, 34, T[i % 3] if k % 3 else N, W.DANGER if k % 3 == 2 else W.PLAIN, taper=lambda t: 1.5 - 1.1 * t)
-
-
-def fiddleheads(w):
-    for i, d in enumerate(W.fibonacci(12)):
-        s = Seat(d * 430, d, i * 1.9)
-        pts, h, p = [], math.pi / 2, np.array([0.0, 0.0])
-        for k in range(120):
-            pts.append(p.copy())
-            h -= 0.012 + 0.0000105 * k ** 2.35
-            p = p + np.array([math.cos(h), math.sin(h)]) * (8.6 - k * 0.045)
-        P = [s.p(x, 0, z) for x, z in pts]
-        w.rod(P, 20, 14, 13, T[i % 3], normal=s.y, taper=lambda t: 1.35 - t)
-        for k in range(24, 116, 3):
-            a = W.unit(P[k + 1] - P[k])
-            for m in (-1, 1):
-                w.rod([P[k] + s.y * m * 14, P[k] + s.y * m * (74 - k * 0.45) + a * 24], 9, 2, 20, N if k % 9 == 0 else T[i % 3], normal=np.cross(a, s.y))
-
-
-def snowflakes(w):
-    for i, d in enumerate(W.fibonacci(13)):
-        s, R = Seat(d * 800, W.unit(d + 0.6 * w.rng.normal(size=3)), i), 170 + 70 * math.sin(i * 2.7)
-        for k in range(6):
-            a = k * TAU / 6
-            w.rod([s.polar(16, a), s.polar(R, a)], 11, 6, 18, T[i % 3], normal=s.z)
-            for q in (0.36, 0.56, 0.76):
-                for m in (-1, 1):
-                    e, b = s.polar(R * q, a), a + m * TAU / 6
-                    o = s.polar(1, b) - s.o
-                    w.rod([e + o * 12, e + o * R * (0.95 - q) * 0.95], 8, 5, 15, N if q == 0.56 else T[i % 3], normal=s.z)
-        w.ring(s.o, s.z, R * 0.24, 9, 6, 6, N)
 
 
 def helix(w):
@@ -281,18 +225,6 @@ def kraken(w):
             side = W.unit(np.cross(pts[j + 1] - pts[j], n))
             for m in (-1, 1):
                 w.ring(pts[j] - n * 30 + side * m * 17 * (1.1 - j / 110), n, 11 * (1.15 - j / 110), 5, 5, 6, N)
-
-
-def anemones(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        s = Seat(d * 470, d, i)
-        w.rod([s.p(0, 0, -30), s.p(0, 0, 130)], 90, 90, 22, T[i % 3], normal=s.x)
-        for k in range(64):
-            r, a = 82 * math.sqrt((k + 0.5) / 64), k * W.GOLDEN
-            o = s.polar(1, a) - s.o
-            L = 190 + 120 * (r / 82)
-            pts = [s.polar(r, a, 140) + s.z * L * t * (1 - 0.35 * t * r / 82) + o * (r * 2.1 * t * t) + s.x * 26 * math.sin(t * 5 + i + k * 0.1) * t for t in np.linspace(0, 1, 12)]
-            w.rod(pts, 8, 8, 24, lambda j, n, i=i: N if j == n - 1 else T[i % 3], taper=lambda t: 1.1 - 0.4 * t if t < 0.92 else 1.8)
 
 
 def siphonophore(w):
@@ -339,28 +271,15 @@ def frogspawn(w):
             w.rod([curl.polar(24, a, 5 * a) for a in np.linspace(0, 4.4, 14)], 14, 12, 12, N, taper=lambda t: 1.3 - t)
 
 
-def peacock(w):
-    for i, d in enumerate(OCTA[:3] + [-(OCTA[0] + OCTA[1] + OCTA[2])]):
-        s = Seat(W.unit(d) * 470, W.unit(d), i * 1.1)
-        for k in range(17):
-            a = (k / 16 - 0.5) * 2.5
-            dirv = s.z * math.cos(a) + s.x * math.sin(a)
-            for ring, L in enumerate((610, 440, 280)):
-                if ring and k % 2 == ring % 2:
-                    continue
-                L = L * (0.72 + 0.28 * math.cos(a))
-                tip = s.o + dirv * L + s.y * (70 - 40 * ring)
-                w.rod([s.o + dirv * 60, tip - dirv * 34], 4, 4, 30, T[(i + ring) % 3])
-                side = W.unit(np.cross(dirv, s.y))
-                for r, n, dom in ((30, 12, T[(i + ring) % 3]), (17, 8, N), (6, 4, T[(i + ring + 1) % 3])):
-                    for q in range(n):
-                        b = q * TAU / n
-                        w.plate(tip + side * r * 0.75 * math.cos(b) + dirv * r * math.sin(b), s.y, dirv, (11, 2, 11), dom)
-
+# What each form could be (agreed with Garrett, 2026-12-23, by its number on the first picture of 24): fallen fauna are
+# 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and 21 Siphonophore; 4 Orb Webs is built by living
+# spiders; 8 Volvox is living fauna; the rest are living flora, 6 Radiolaria and 24 Peacock included.
+FALLEN_FAUNA = {"moths", "urchins", "kraken", "siphonophore"}
+LIVING_FAUNA = {"volvox"}
+# every other row still here is a living plant
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
-    "dandelion": ("Thistledown", "Burst through seed heads as big as a vessel's turn", "Spire, Rosette, Saxifrage", "Swift, Bee, Kite Tail flock", "drifting seed creature"),
     "radiolaria": ("Radiolaria", "Slip through a glass lattice to the shell inside it", "Spire, Star Moss, Lantern", "Spore, Glasscud, Copepod", "nothing"),
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "volvox": ("Volvox", "Dive into a living globe with its young inside", "Lantern, Pixie Cup", "Spore, Tadpole, Volvox colony", "nothing"),
@@ -368,18 +287,13 @@ LINEUP = {
     "lotus": ("Lotus", "Drop into an opening flower and out between its petals", "Reed, Frond, Rosette", "Dragonfly, Heron, Tadpole", "nothing"),
     "cones": ("Cones", "Follow the two spirals of scales the opposite ways", "Pine, Star Moss, Haircap", "Beetle, Swift, Rootvole", "crossbill bird"),
     "moths": ("Moth Court", "Skim the wings and cross the eyespots", "Veil Lantern, Frond", "Wisp, Weaver, Heron", "moth, caterpillar"),
-    "plumes": ("Plumes", "Surf the vane of a feather from quill to tip", "Haircap, Tendril", "Tern, Swift, Heron, Kite Tail flock", "nothing"),
     "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "urchins": ("Urchins", "The dangerous one, all needles and narrow gaps", "Cacti, Coral", "Brittlestar, Clawfish, Shark", "urchin that walks, sea otter hunter"),
-    "fiddleheads": ("Fiddleheads", "Wind into an uncurling fern and back out", "Frond, Rock Tripe, Moss Campion", "Beetle, Dragonfly, Rootvole", "nothing"),
-    "snowflakes": ("Snowfall", "Pick a line through thirteen six-armed crystals", "Glacier Mouse, Map Lichen, Rock Jasmine", "Tern, Glasscud, Whale", "ice fish"),
     "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
     "kraken": ("Kraken", "Eight arms hold the core; run the suckers", "Giant Kelp, Coral", "Clawfish, Nettle, QuadFish", "octopus (built in the lab, not in the game)"),
-    "anemones": ("Anemones", "Push into the soft crowns to hide", "Coral Bloom, Tendril", "QuadFish, Brittlestar, Salp", "clownfish that lives in one crown"),
     "siphonophore": ("Siphonophore", "Chase one endless animal along its whole length", "Beard Lichen, Veil Lantern", "Lantern, Nettle, Glasscud", "nothing"),
     "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
     "frogspawn": ("Frogspawn", "Weave through clutches of eggs, each with something in it", "Reed, Watershed", "Tadpole, Heron, Dragonfly", "frog"),
-    "peacock": ("Peacock", "Cross four fans of eyes, ring by ring", "Rosette, Frond", "Tern, Heron, Spindle Swifts flock", "bird of paradise"),
 }
 
 

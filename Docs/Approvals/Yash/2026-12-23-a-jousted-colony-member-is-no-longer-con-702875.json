@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-23-a-jousted-colony-member-is-no-longer-con-702875",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-23T05:41:00+00:00",
+  "area": "ecology sync: the shapeshifter colony's topology on a guest",
+  "summary": "A jousted colony member is no longer consumed: the colony carries its prisms until every crystal is taken, then leaves the body standing. ApplyTopology on a guest now carries it too and lays it down when the layout changes or names nobody. No wire change, no protocol change.",
+  "why": "Garrett, 2026-12-23: a giant's body stays standing when its crystals are taken, stings included (ECOSYSTEM 26.11)",
+  "branch": "claude/giant-skeletons",
+  "commit": "dffabdf31",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterColony.cs"
+  ]
+}

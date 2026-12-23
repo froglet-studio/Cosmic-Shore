@@ -98,3 +98,14 @@ becoming a turn and its undo in the window (the turn store itself is unit-tested
 - Both are only a help: delete the folder and the next start reads everything as before, and writes it again.
 - One warm start builds at a time (`LauncherJobs.BuildTurn`), and a warm start whose host window has closed starts no
   engine.
+
+## Several games and an update side by side
+
+- A build never writes into a folder a game runs from: it takes the first free one of `bin/Release/net10.0`,
+  `net10.0-2`, `-3` and `-4` (`PlayerFolders`), and `bin/Release/current.txt` names the newest. A tool that starts the
+  player itself reads that file; no file means `net10.0`.
+- A warm start beside another running game opens on the build that is there, and one whose build fails opens on the
+  last build.
+- A player started with `AMOEBIUS_HOST_PID` closes when that process ends, and is ended 15 s later if it is stuck
+  (`HostProcess`). Amoebius sets it for the hidden engines of its new window, and for the Hub's warm engine.
+- Hidden engines an older Amoebius window left running are closed before a warm build (`LeftGames`).

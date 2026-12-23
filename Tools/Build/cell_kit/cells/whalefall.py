@@ -16,8 +16,8 @@ NAME = "Whale Fall"
 DESCRIPTION = "A giant's skeleton is curled round the core. Race through its jaws, down the hall of ribs, and out along the tail."
 ORIGIN = {
     "maker": "a giant whose crystals were all taken at once, so its limbs withered and its hard mass stayed",
-    "today": "a joust leaves every body prism standing as food (ECOSYSTEM 26.2), for a creature with one body",
-    "needs": "the same death for a colony, which today comes apart into free members and leaves nothing",
+    "today": "a joust leaves every body prism standing as food (ECOSYSTEM 26.2), a giant's whole body too (26.11)",
+    "needs": "a giant that swims inside a cell with a skeleton to leave; the Big whale has at most ten crystals",
 }
 N = 74
 SPAN = 0.90 * math.tau

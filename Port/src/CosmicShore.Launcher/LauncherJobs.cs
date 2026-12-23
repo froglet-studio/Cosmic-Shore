@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -167,6 +168,7 @@ namespace CosmicShore.Launcher
         {
             if (!File.Exists(PlayerExe)) return null;
             var psi = PlayerStart(PlayerExe, args, audio: false, network: false, profile: profile);
+            psi.Environment[LeftGames.HostVariable] = Environment.ProcessId.ToString(CultureInfo.InvariantCulture);
             var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
             p.OutputDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
             p.ErrorDataReceived += (_, e) => { if (e.Data != null) Log.Add(LogKind.Output, "[B] " + e.Data); };
@@ -322,25 +324,41 @@ namespace CosmicShore.Launcher
             _projectsBuilt = 0;
             Step("Compiling the engine and the game", 0);
             string cfg = config ?? (_s.ReleaseBuild ? "Release" : "Debug");
-            var r = await ProcessRunner.Run(_tools.Dotnet!, new[] { "build", _ws.PlayerProject, "-c", cfg, "-nologo", "-v:minimal", "-clp:NoSummary" },
-                _ws.Dir, Log, ct, _tools.DotnetEnv(), line =>
-                {
-                    // "Project -> path.dll" once per project; the player has ~8 in its graph.
-                    if (line.Contains(" -> ")) { _projectsBuilt++; Step("Compiling the engine and the game", Math.Min(0.95f, _projectsBuilt / 8f)); }
-                });
-            if (r.ExitCode != 0)
+            string bin = PlayerBin(cfg);
+            FilesInUse = null;
+            foreach (var folder in PlayerFolders.Free(bin))
             {
-                Log.Add(LogKind.Error, "Build failed - the compiler messages above say why.");
-                FilesInUse = StillOpen(PlayerExeFor(cfg));
-                if (FilesInUse is { } open) Log.Add(LogKind.Error, open);
-                return false;
+                if (folder != PlayerFolders.First) Log.Add(LogKind.Info, $"A game is open from the last build and keeps its files: building into {folder} beside it.");
+                var args = new List<string> { "build", _ws.PlayerProject, "-c", cfg, "-nologo", "-v:minimal", "-clp:NoSummary" };
+                if (folder != PlayerFolders.First) args.Add("-p:AmoebiusPlayerFolder=" + folder);
+                var r = await ProcessRunner.Run(_tools.Dotnet!, args,
+                    _ws.Dir, Log, ct, _tools.DotnetEnv(), line =>
+                    {
+                        // "Project -> path.dll" once per project; the player has ~8 in its graph.
+                        if (line.Contains(" -> ")) { _projectsBuilt++; Step("Compiling the engine and the game", Math.Min(0.95f, _projectsBuilt / 8f)); }
+                    });
+                if (r.ExitCode == 0)
+                {
+                    PlayerFolders.Use(bin, folder);
+                    try { File.WriteAllText(BuildStamp(cfg), BuiltFrom() ?? ""); } catch (IOException) { }
+                    return true;
+                }
+                if (!PlayerFolders.InUse(Path.Combine(bin, folder)))
+                {
+                    Log.Add(LogKind.Error, "Build failed - the compiler messages above say why.");
+                    return false;
+                }
+                Log.Add(LogKind.Info, "A game was opened from that folder meanwhile: trying the next one.");
+                _projectsBuilt = 0;
             }
-            try { File.WriteAllText(BuildStamp(cfg), BuiltFrom() ?? ""); } catch (IOException) { }
-            return true;
+            // every folder has a game open: only then does somebody have to close one
+            FilesInUse = StillOpen(PlayerExeFor(cfg)) ?? "Other programs hold the files of every build of the game.";
+            Log.Add(LogKind.Error, FilesInUse);
+            return false;
         }
 
-        /// <summary>After a failed build: the game that is still open from the very files the build replaces, in words, or
-        /// null when none is (Windows keeps a running program's files as they are, so the build cannot finish).</summary>
+        /// <summary>After a build that found no folder to go to (<see cref="PlayerFolders"/>): a game that is still open, in
+        /// words, or null when that was not the reason.</summary>
         public string? FilesInUse { get; private set; }
 
         static string? StillOpen(string exe)
@@ -390,8 +408,11 @@ namespace CosmicShore.Launcher
 
         public string PlayerExe => PlayerExeFor(_s.ReleaseBuild ? "Release" : "Debug");
 
+        string PlayerBin(string config) => Path.Combine(_ws.Dir, "Port", "src", "CosmicShore.Player", "bin", config);
+
+        /// <summary>The newest build's player (<see cref="PlayerFolders"/>).</summary>
         public string PlayerExeFor(string config) =>
-            Path.Combine(_ws.Dir, "Port", "src", "CosmicShore.Player", "bin", config, "net10.0",
+            Path.Combine(PlayerBin(config), PlayerFolders.Current(PlayerBin(config)),
                 OperatingSystem.IsWindows() ? "CosmicShore.exe" : "CosmicShore");
 
         bool LaunchGame(bool audio)
@@ -407,6 +428,8 @@ namespace CosmicShore.Launcher
                 CreateNoWindow = true,
             };
             foreach (var a in PlayerArgs()) psi.ArgumentList.Add(a);
+            // the new window's own engine: hidden, so it must never outlive the window that shows it
+            if (_oneShotArgs?.Contains("--link") == true) psi.Environment[LeftGames.HostVariable] = Environment.ProcessId.ToString(CultureInfo.InvariantCulture);
             _oneShotArgs = null;
             foreach (var kv in _tools.DotnetEnv()) psi.Environment[kv.Key] = kv.Value;
             psi.Environment["COSMIC_SHORE_PROJECT"] = _ws.Dir;
@@ -468,13 +491,14 @@ namespace CosmicShore.Launcher
         /// One build at a time: a Hub that was closed while its start still built, and opened again, asks twice; the
         /// second waits for the first and starts what it built. <paramref name="hostGone"/> says the host has closed: its
         /// engine is then not started (Shombith's PC, 2026-12-22: two engines booted at once, one for a Hub that had
-        /// closed, and both took two minutes).
+        /// closed, and both took two minutes). <paramref name="hostPid"/> is its process: the engine ends with it.
         /// </summary>
-        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null, Func<bool>? hostGone = null)
+        public bool BuildThenPlayDirect(IReadOnlyList<string> extraArgs, bool online = false, bool latest = false, string? profile = null, Func<bool>? hostGone = null, int hostPid = 0)
         {
             bool ok = false;
             try
             {
+                _hostPid = hostPid;
                 bool Launch()
                 {
                     if (hostGone?.Invoke() != true) return LaunchDirect(extraArgs, online, profile);
@@ -486,12 +510,26 @@ namespace CosmicShore.Launcher
                 using var turn = BuildTurn();
                 if (hostGone?.Invoke() == true) return ok = Launch();
                 if (!latest && DirectReady()) return ok = Launch(); // the build waited for was this one
+                LeftGames.End(Log);
+                if (!latest && EngineBuilt() && PlayerFolders.InUse(Path.GetDirectoryName(PlayerExe)!))
+                {
+                    // a film or another game is running this build: moving the branch under it would change its files, so
+                    // the level opens on the build that is there, and a later start brings the newest
+                    Log.Add(LogKind.Info, "Another game is running, so this one starts from the build that is already here.");
+                    return ok = Launch();
+                }
                 Log.Add(LogKind.Info, latest
                     ? $"---- Warm engine: updating to the newest {_s.Branch} and building it ----"
                     : $"---- Warm engine: the build is not fresh, getting {_s.Branch} and building it ----");
                 using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(40));
-                ok = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult() && Launch();
-                return ok;
+                bool built = Task.Run(() => FreshBuild(cts.Token)).GetAwaiter().GetResult();
+                if (!built && EngineBuilt())
+                {
+                    // a level must still open after an update that failed (Shombith, 2026-12-22: every one refused)
+                    Log.Add(LogKind.Warn, "The newest version could not be built, so the last build starts instead.");
+                    built = true;
+                }
+                return ok = built && Launch();
             }
             catch (Exception ex) { Log.Add(LogKind.Error, ex.Message); return false; }
             finally
@@ -501,6 +539,9 @@ namespace CosmicShore.Launcher
                 catch (Exception) { } // the log is a help, never a reason to fail
             }
         }
+
+        /// <summary>The host app's process, which the warm engine ends with (0 = none).</summary>
+        int _hostPid;
 
         /// <summary>Waits until no other warm start is building this PC's workspace, and holds that turn until disposed.</summary>
         IDisposable BuildTurn()
@@ -555,6 +596,21 @@ namespace CosmicShore.Launcher
             return from != null && File.ReadAllText(stampFile).Trim() == from;
         }
 
+        /// <summary>There is a finished build of the player, of whatever commit.</summary>
+        bool EngineBuilt()
+        {
+            string cfg = _s.ReleaseBuild ? "Release" : "Debug";
+            return File.Exists(PlayerExeFor(cfg)) && File.Exists(BuildStamp(cfg));
+        }
+
+        /// <summary>The commit the player was built from; the workspace's own when that build had unsaved changes.</summary>
+        string? BuiltCommit()
+        {
+            try { if (File.ReadAllText(BuildStamp(_s.ReleaseBuild ? "Release" : "Debug")).Trim() is { Length: > 0 } sha) return sha; }
+            catch (IOException) { }
+            return _ws.HeadSha();
+        }
+
         /// <summary>Starts the built player with no launcher window: offline, as START does, or online, as START ONLINE
         /// does (a host app's warm engine that asked for it: the Froglet Hub's Play together). <paramref name="profile"/>
         /// replaces SETTINGS' profile (an AI seat's own, TestSceneLink.AiProfile).</summary>
@@ -577,12 +633,13 @@ namespace CosmicShore.Launcher
             if (online) { OnlineEnvironment(psi); NetLogEnvironment(psi, profile == null ? "hub" : "hub-ai"); }
             else psi.Environment["COSMIC_SHORE_NET"] = "off";
             if (_s.MobileRenderPath) psi.Environment["COSMIC_SHORE_GLES"] = "1";
+            if (_hostPid > 0) psi.Environment[LeftGames.HostVariable] = _hostPid.ToString(CultureInfo.InvariantCulture);
             if (profile != null) psi.Environment["COSMIC_SHORE_PROFILE"] = profile;
             else if (!string.IsNullOrWhiteSpace(_s.Profile)) psi.Environment["COSMIC_SHORE_PROFILE"] = _s.Profile.Trim();
             Directory.CreateDirectory(SessionsDir);
             psi.Environment["COSMIC_SHORE_SESSION_REPORT"] = Path.Combine(SessionsDir, $"session-{DateTime.Now:yyyyMMdd-HHmmss}{(profile != null ? "-" + profile : "")}.json");
             psi.Environment["COSMIC_SHORE_BRANCH"] = _s.Branch;
-            var head = _ws.HeadSha();
+            var head = BuiltCommit();
             if (!string.IsNullOrEmpty(head)) psi.Environment["COSMIC_SHORE_COMMIT"] = head.Length > 7 ? head[..7] : head;
             PruneSessions();
             using var game = Process.Start(psi);

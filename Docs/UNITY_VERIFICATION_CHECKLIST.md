@@ -1720,6 +1720,40 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Peacock plant and cell (2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. The shipped growth code was run offline and lays the fan as drawn.
+
+1. Test Runner, Edit Mode: run `PhyllotacticShootLayoutTests`.
+2. Toy Box, Cell Selector, last entry: Peacock. Four seats, each growing three fans one behind the other. Watch one grow for
+   two minutes: stalks first, then a round eye at the end of each, all flat in one plane.
+3. The shortest fan of each seat is the Charge one: all of it is dangerous.
+4. Frame rate with every fan grown, and while threading the eyes. Is it too crowded, or too empty between the fans?
+5. Spawn Matrix: Peacock, all four elements, garden sized. An old plant (Rosette, Reed, Arbor) looks as it did.
+6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
+7. Cell Selector: Thistledown and Anemones. Do the seed heads grow round, with the small dangerous
+   head in the middle? Do both crowns of an anemone grow from its mouth without choking each other? Frame rate as above.
+8. Cell Selector: Fiddleheads, Plumes and Snowfall, the last three entries. Do the feathers' barbs open in pairs, do the ferns
+   end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
+9. In any of these six cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all six draw.
+
+## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 26.11. Never run in Unity: no scene was played and no edit-mode test was run.
+
+1. Test Runner, Edit Mode: run `ShapeshifterTests`.
+2. Toy Box, Spawn Matrix or the Shifting Sea cell: find a Big colony (3 to 10 crystals). Joust one member's heart with a
+   faster vessel. The crystal comes to you, that member's skin fades, its prisms keep their place and go on swimming with
+   the body. The others do not close ranks.
+3. Take every crystal. The body stops and stands, whole, with its stings still dangerous. The omni heart of a Giant is freed.
+4. Leave it. Grazers come and eat it; nothing removes it by itself.
+5. On a second colony, joust one member, then shoot another member to pieces. The living close ranks and swim on; the
+   jousted member's prisms are left standing where they were.
+6. With a guest: the guest sees the same body carried and left standing.
+7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
+8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
 Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last
