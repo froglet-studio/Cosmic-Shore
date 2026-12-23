@@ -92,6 +92,17 @@ FORBIDDEN = (
 )
 
 CALL = re.compile(r"\.(" + "|".join(FORBIDDEN) + r")\s*\(")
+
+# Reviewed SELF-ONLY effects: a file in a victim-facing family whose forbidden call can only ever
+# land on the vessel that fired it. "family/file" -> (the guard line that makes it self-only, why).
+# The exemption holds only while that exact guard is in the file: delete or loosen the guard and the
+# call is reported again, so the carve-out cannot outlive the reason it was granted.
+SELF_ONLY = {
+    "Vessel Explosion Effects/VesselImpulseByExplosionEffectSO.cs": (
+        "if (impactee.SourceVessel == null || !ReferenceEquals(impactee.SourceVessel, victim))",
+        "the Grizzly's self-launch: only the shooter rides its own blast, steered by its own nose",
+    ),
+}
 # A doc comment or a `//` line is prose, not a call.
 PROSE = re.compile(r"^\s*(///|//|\*|/\*)")
 
@@ -120,6 +131,9 @@ def run(verbose=True):
             scanned += 1
             with open(os.path.join(d, name), encoding="utf-8") as fh:
                 text = fh.read()
+            guard = SELF_ONLY.get(f"{family}/{name}")
+            if guard and guard[0] in text:
+                continue
             for lineno, member in scan(text):
                 problems.append(
                     f"{EFFECTS}/{family}/{name}:{lineno}: calls {member} - A VESSEL MAY NOT MOVE "
