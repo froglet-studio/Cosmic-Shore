@@ -21,6 +21,7 @@ namespace CosmicShore.Player
     ///
     /// --verbose opens every CSDebug log channel (a development build's bring-up traces).
     /// --do scripts input (see <see cref="InputScript"/>); --shot captures extra frames.
+    /// --film-camera MODE[:key=value,...] films the local pilot's vessel with a trailer camera (see <see cref="FilmCamera"/>).
     ///
     /// --headless ticks the engine with no window at a fixed 60 Hz for N frames (default
     /// 600) and prints a scene/log summary — the fast loop for chasing boot problems. --realtime (or
@@ -141,6 +142,9 @@ namespace CosmicShore.Player
                         break;
                     }
                     case "--view-model" when i + 1 < args.Length: ModelViewer.Path = args[++i]; break;
+                    case "--film-camera" when i + 1 < args.Length:
+                        if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front or game, with optional :key=value,..., got '{args[i]}'");
+                        break;
                     case "--ugs-relay-check":
                     {
                         // --ugs-relay-check [REGION]: sign in two UGS players, allocate, join by code, connect through UGS
