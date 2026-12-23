@@ -83,6 +83,18 @@ Workflows in `.github/workflows/` (2026-10-29):
 
 Player builds themselves are still made by hand from the build profiles in `Assets/Settings/Build Profiles/`.
 
+### Shombith tests everything before it ships (Shombith, 2026-12-23)
+
+"I test everything. I just don't report it back to Claude." Shombith play-tests every build on Windows before letting
+it out, and does not answer the session that built it. So on Shombith's work:
+
+- Write what THIS SESSION ran and did not run ("not run by this session: Windows"). Never write "untested" or "not
+  tested": the session cannot know that.
+- A "not run" line in one of Shombith's PRs is a note from the session that wrote it. Never count it as evidence that
+  Shombith skipped testing, in a report, a QA backlog or a summary.
+- Do not ask Shombith to confirm that a build was tested.
+- The verify rule below is unchanged: sessions still run their own checks and never claim one that did not run.
+
 ### Unity CLI verification — the verify rule gates every C# commit (LOCKED rule)
 
 The repo carries **`com.unity.pipeline`** (`0.5.0-exp.1`, experimental) so a session can drive the

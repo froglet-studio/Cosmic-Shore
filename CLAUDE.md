@@ -125,6 +125,8 @@ plus `bash .claude/skills/ship/gates.sh`.** With an editor open, also use the `u
 `bash Tools/Build/verify_unity.sh --project <worktree>`. If neither real check ran, say so in the commit or PR and add
 an entry to `Docs/UNITY_VERIFICATION_CHECKLIST.md`. Never claim a verification that did not run. Never run `eval` in a
 loop against the open editor. Never weaken `UnityPipelineReleaseGuard`.
+**Shombith tests everything before it ships** (Shombith, 2026-12-23) and does not report each test back: write "not run by this
+session", never "untested", on his work (`Docs/claude/TESTING_AND_CI.md`).
 
 ## Editor Tooling (a locked convention: read `Docs/TOOLING.md` before adding any `[MenuItem]`)
 
