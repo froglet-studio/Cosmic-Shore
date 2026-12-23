@@ -29,8 +29,26 @@ namespace CosmicShore.Launcher
         /// link keeps the old behaviour (the launcher opens, pulls, builds and then plays). A refused link also
         /// goes to the launcher, which says why.
         /// </summary>
-        static bool StartDirect(string link)
+        static bool StartDirect(string link) => StartDirect(link, out _);
+
+        /// <summary>The host app's window no longer exists: it was closed, or restarted, while its engine was being built.</summary>
+        static bool HostGone(long owner) => OperatingSystem.IsWindows() && owner != 0 && !IsWindow((IntPtr)owner);
+
+        /// <summary>The process the host app's window belongs to (0 when it has none).</summary>
+        static int HostPid(long owner)
         {
+            if (!OperatingSystem.IsWindows() || owner == 0) return 0;
+            GetWindowThreadProcessId((IntPtr)owner, out uint pid);
+            return (int)pid;
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+        /// <summary><paramref name="inUse"/>: the build failed because a game is still open from the files it replaces.</summary>
+        static bool StartDirect(string link, out bool inUse)
+        {
+            inUse = false;
             try
             {
                 if (link.Contains("ui=1", StringComparison.Ordinal)) return false;
@@ -42,7 +60,10 @@ namespace CosmicShore.Launcher
                 var ws = new Workspace(s, tools);
                 var jobs = new LauncherJobs(s, tools, ws);
                 // the warm engine builds first when it has to (no window); any other link opens the launcher for that
-                return scene.Warm is { } warm ? jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null) : jobs.TryPlayDirect(scene.PlayerArgs());
+                if (scene.Warm is not { } warm) return jobs.TryPlayDirect(scene.PlayerArgs());
+                bool started = jobs.BuildThenPlayDirect(scene.PlayerArgs(), warm.Online, warm.Update, warm.Ai ? TestSceneLink.AiProfile : null, () => HostGone(warm.Owner), HostPid(warm.Owner));
+                inUse = !started && jobs.FilesInUse != null;
+                return started;
             }
             catch (Exception) { return false; }
         }
@@ -92,8 +113,8 @@ namespace CosmicShore.Launcher
                 }
             }
             if (installTo != null) return LauncherUpdater.FinishInstall(installTo, waitPid, updatedFrom); // no window: swap and relaunch
-            // A host app's warm engine starts with no window, building the branch first when it has to (3: it could not, or the link was refused).
-            if (link != null && TestSceneLink.IsWarm(link)) { Background(); return StartDirect(link) ? 0 : 3; }
+            // A host app's warm engine starts with no window, building the branch first when it has to (3: it could not, or the link was refused; 4: a game is still open from the files the build replaces).
+            if (link != null && TestSceneLink.IsWarm(link)) { Background(); return StartDirect(link, out bool inUse) ? 0 : inUse ? 4 : 3; }
             if (link != null && shot == null && StartDirect(link)) return 0; // a link whose game is already built: no launcher window
             if (shot != null && frames <= 0) frames = 90;
             CrashLog.Install();

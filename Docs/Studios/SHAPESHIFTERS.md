@@ -491,7 +491,7 @@ that lets me feel the full potential of everything we have done." What came in, 
 | piece | code | lab | bar |
 |---|---|---|---|
 | ragdoll chain turns (shapeshifter skins) | `ShapeshifterRagdoll`, `ShapeshifterBody.Turn` | vertex-turns bench drag chain | B20 |
-| mimic murmuration (a converging swarm schools as its colony, then merges) | `ShapeshifterMurmuration`, `ShapeshifterMimic`, baked bank `ShapeshifterMurmurationFields.bytes` (`fauna_kit/shapeshifter/murmuration/bake_fields.py`) | field-boids mimic page, school.js | B21, B22 |
+| mimic murmuration (a converging swarm schools as its colony, then merges) | `ShapeshifterMurmuration`, `ShapeshifterMimic`, baked bank `ShapeshifterMurmurationFields.bytes` (`fauna_kit/shapeshifter/murmuration/bake_fields.py`; `fields.py` builds, checks and trains one colony's field from the repo alone) | field-boids mimic page, school.js | B21, B22 |
 | ecology (graze, grow gate, split, merge, break to meet the cell's demand) | `ShapeshifterEcology`, `ShapeshifterFauna.TickEcology`, `ShapeshifterColony.BreakApart` | shapeshifter-eco eco.js | B23 |
 | learned turn field (grown fauna) | `FaunaTurnField`, `GrownLimbDriver`, `SpindleGrownSway.hlsl`, basis baked by `fauna_kit/unity_port.py` (`turn_field/basis.py`) | vertex-turns balanced field r1m8 | B24 |
 

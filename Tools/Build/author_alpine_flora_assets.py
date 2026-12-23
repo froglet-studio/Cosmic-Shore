@@ -55,7 +55,7 @@ ELEMENTS = ("Charge", "Mass", "Space", "Time")
 RANGES = {
     "segmentTaper": (0.6, 1.2), "depthTaper": (0.8, 1.1), "prismJitter": (0.0, 0.5),
     "whorlAlternateScale": (0.2, 1.0), "tropism": (0.0, 1.0), "wander": (0.0, 1.0),
-    "spreadDegrees": (0.0, 90.0), "gravityDroop": (0.0, 1.0), "spiralTwist": (-40.0, 40.0),
+    "spreadDegrees": (0.0, 180.0), "gravityDroop": (0.0, 1.0), "spiralTwist": (-40.0, 40.0),
     "branchChance": (0.0, 1.0), "branchAngle": (0.0, 90.0), "whorlFlare": (0.0, 3.0),
     "leafPitchDegrees": (-80.0, 80.0), "terminalWhorlScale": (0.0, 4.0),
 }
@@ -161,6 +161,10 @@ PARAM_ORDER = ("initialTips", "maxTips", "maxDepth", "maxTotalSpawnedObjects", "
                "spiralTwist", "branchStartDepth", "branchChance", "branchAngle", "whorlStartDepth",
                "whorlEvery", "whorlLeaves", "whorlRadius", "whorlFlare", "leafPitchDegrees",
                "terminalWhorlScale")
+# How the first shoots stand (PhyllotacticFlora.ShootLayout). The donor predates them, so a species that sets one gets
+# the lines added; every other prefab keeps the C# defaults (a cone) and its bytes.
+OPTIONAL = ("shootLayout", "rootStandoff", "terminalWhorlInPlane", "curlDegrees", "leafArrangement", "whorlBelly",
+            "holdsForm")
 
 
 def read(path):
@@ -285,7 +289,8 @@ def prefab_text(name, s):
         if len(pat.findall(text)) != 1:
             raise SystemExit(f"donor prefab: '{k}' is not on exactly one line - the donor moved")
         text = pat.sub(lambda m, v=fields[k]: m.group(1) + fmt(v), text)
-    return text
+    extra = "".join(f"\n  {k}: {fmt(s[k])}" for k in OPTIONAL if k in s)
+    return re.sub(r"^  terminalWhorlScale: .*$", lambda m: m.group(0) + extra, text, count=1, flags=re.M)
 
 
 def config_text(name, element, s, c, guid_fn=None):

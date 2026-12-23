@@ -102,6 +102,7 @@ namespace CosmicShore.Player
             System.Threading.SynchronizationContext.SetSynchronizationContext(Loop.SyncContext);
             Runtime = new ContentRuntime(root, new[] { GameAssembly, typeof(DG.Tweening.DOTween).Assembly });
             Runtime.Install();
+            if (firstScene == null && !NoScene) ReadAheadUntilTheMenu();
 
             if (NoScene)
             {
@@ -120,6 +121,23 @@ namespace CosmicShore.Player
             SceneManager.LoadScene(scene);
             RuntimeInitialize.Run(GameAssembly, RuntimeInitializeLoadType.AfterSceneLoad);
             Console.WriteLine($"[player] booted into '{scene}' in {sw.ElapsedMilliseconds} ms");
+        }
+
+        /// <summary>The pictures and models of an ordinary boot, up to the main menu, are read on the other cores.</summary>
+        void ReadAheadUntilTheMenu()
+        {
+            // two cores stay free: the loading thread's, and one for whatever the person is doing
+            int threads = Math.Clamp(Environment.ProcessorCount - 2, 0, 4);
+            if (threads == 0 || ReadAhead.Begin(Runtime.Db, threads) is not { } ahead) return;
+            Runtime.Db.Ahead = ahead;
+            SceneManager.sceneLoaded += SceneLoaded;
+            void SceneLoaded(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.name != ArcadeAutoStart.MenuScene) { ahead.Keep(); return; } // a boot stopped at sign-in still helps the next
+                SceneManager.sceneLoaded -= SceneLoaded;
+                Runtime.Db.Ahead = null;
+                ahead.Finish();
+            }
         }
 
         /// <summary>Boot content only: no RuntimeInitialize, no root scopes, no first scene (the model viewer).</summary>

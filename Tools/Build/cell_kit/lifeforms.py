@@ -29,6 +29,7 @@ for p in (BUILD, os.path.join(BUILD, "fauna_kit"), HERE):
 import world as W  # noqa: E402
 
 LIFEFORMS = os.path.join(REPO, "Assets/_SO_Assets/Lifeforms")
+AP_SOURCE = os.path.join(BUILD, "alpine_flora_preview.py")
 CACHE = os.path.join(tempfile.gettempdir(), "cell_kit_lifeforms")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 Life = namedtuple("Life", "pos R size kind wires")
@@ -96,6 +97,13 @@ def is_phyllotactic(species):
     return bool(prefab) and "initialTips:" in read(prefab)
 
 
+def is_fan(species):
+    """True for a plant with a flat face the game turns by its axis (a fan, a curl, leaves in pairs), so a picture must
+    turn it the same way and not at random."""
+    prefab = by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", read(config(species, "Flora", "Time"))).group(1))
+    return bool(re.search(r"(?m)^  (shootLayout: 1|curlDegrees: -?[\d.]*[1-9].*|leafArrangement: [12])$", read(prefab)))
+
+
 def plant(species, element, scale=1.0, seed=7, budget=None):
     path = config(species, "Flora", element)
     text = read(path)
@@ -116,15 +124,16 @@ def plant(species, element, scale=1.0, seed=7, budget=None):
             s["maxTotalSpawnedObjects"] = int(budget)
         m = re.search(r"LeafSize: \{x: ([-\d.]+), y: ([-\d.]+)", text)
         leaf = (float(m.group(1)), float(m.group(2))) if m and float(m.group(1)) > 0 else s["leafSize"][:2]
-        got = AP.grow(s, leaf, seed=seed, reach=AP.REACH[element])
+        ups = []
+        got = AP.grow(s, leaf, seed=seed, reach=AP.REACH[element], ups=ups, scale=scale)
         pos = np.array([g[0] for g in got])
-        R = np.array([W.frame(g[1], (0, 1, 0.01)) for g in got])
+        R = np.array([W.frame(g[1], u) for g, u in zip(got, ups)])
         size = np.array([g[2] for g in got])
         return pos, R, size
 
-    pos, R, size = _cached(f"plant {species} {element} {seed} {budget}", [path, prefab], make)
+    pos, R, size = _cached(f"plant {species} {element} {seed} {budget} {scale}", [path, prefab, AP_SOURCE], make)
     kind = np.full(len(pos), W.DANGER if element == "Charge" else W.SHIELDED if element == "Mass" else W.PLAIN)
-    return Life(pos * scale, R, size * scale, kind, None)
+    return Life(pos, R, size, kind, None)
 
 
 def creature(species, element, spec_key=None):

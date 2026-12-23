@@ -5,6 +5,10 @@ description: Make a NEW Cosmic Shore creature step by step, from "make a <animal
 
 # Fauna maker: a creature in seven steps, and its four elements
 
+**This skill makes a lawful body. For one of the shapeshifters' standard, start at `/fauna-ladder` section 0**: the
+whole path, with the blind tests and the look pass that decide whether it is good. A creature over 20 prisms is a colony
+and starts there too.
+
 You are making a HyperSea lifeform: a body of glowing wire grown round a crystal. Follow the steps in order. Do not
 skip the check in step 5; it tells you exactly what to fix.
 
@@ -310,6 +314,17 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 | the body looks like sticks | each limb needs 4+ points with the middle ones OFF the straight line; add a membrane or barbs |
 | the lab page errors after export | run `verify_lab.cjs` and read the first error; a limb listed before its parent is the usual cause |
 
+## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
+
+- **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
+  (`hem_line`), with the wave going out AND up so it ruffles in all three views. The 4-to-6 rule is for plain limbs.
+- **A point off a copy's own plane** (a ruffle that stands up) must turn with the copy or law L6 fails:
+  `K.polar(hypot(r, y), a + atan2(y, r), z)`.
+- **`"motion": pulse` is only for limbs that open and close from the axis.** `animate.py --metrics` printing `lock n/a`
+  means the body has no power stroke: leave `motion` out and let the wave carry it.
+- **`"species"` is one word** (`SpanishDancer`): it names every asset. The spaced name goes in the Spawn Matrix row.
+- Add the animal's word list to `ladder/blind_meant.py` BEFORE you ask a judge.
+
 ## Lessons from the ladder (2026-12-11: nineteen bodies made and reworked for `/fauna-ladder`)
 
 - **Is the name free?** `ls Tools/Build/fauna_kit/specs/<name>.py` before step 2. The kit has about ninety bodies and
@@ -362,11 +377,12 @@ python3 Tools/Build/fauna_kit/unity_port.py <name>           # write the assets 
 python3 Tools/Build/fauna_kit/unity_port.py <name> --check   # the assets are still what the spec makes
 ```
 
-Then add its row and one description to `Tools/Build/author_spawn_matrix_roster.py` (copy the Plume's), run it, and
-run the gates:
+Then add its row and one description to `Tools/Build/author_spawn_matrix_roster.py` (copy the Plume's), run it, give
+the new configs their slots in the ecology species catalog (append-only: merge `bleeding-edge` first), and run the gates:
 
 ```bash
 python3 Tools/Build/author_spawn_matrix_roster.py && python3 Tools/Build/author_spawn_matrix_roster.py --check
+python3 Tools/Build/author_ecology_species_catalog.py && python3 Tools/Build/author_ecology_species_catalog.py --check
 python3 Tools/Build/fauna_kit/unity_port.py --self-test
 python3 Tools/Build/check_network_prefab_hashes.py
 python3 Tools/Build/author_lifeform_heart_collection.py --check

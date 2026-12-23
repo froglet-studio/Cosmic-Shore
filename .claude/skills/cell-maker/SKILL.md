@@ -1,13 +1,23 @@
 ---
 name: cell-maker
-description: Make a NEW Cosmic Shore cell - a distinct world with its own form, plants and creatures - from an idea to a playable entry in the Toy Box Cell Selector, seen in pictures before Unity. Use on "/cell-maker", "make a new cell", "make a <thing> cell", "build <name> from the lineup", "more cells", "add a biome / world / environment", or to change how a cell-kit cell looks, is planted or is stocked. One Python file per cell, no new C#. For the ecology rules use /ecology, for a missing plant /flora, for a missing creature /fauna-maker.
+description: Make a NEW Cosmic Shore cell - a distinct world with its own form, plants and creatures - from an idea to a playable entry in the Toy Box Cell Selector, seen in pictures before Unity. Beauty first, then work backwards to how it could come to be. Use on "/cell-maker", "make a new cell", "make a <thing> cell", "build <name> from the lineup", "more cells", "add a biome / world / environment", or to change how a cell-kit cell looks, is planted or is stocked. One Python file per cell, no new C#. For the ecology rules use /ecology, for a missing plant /flora, for a missing creature /fauna-maker.
 ---
 
 # Cell maker
 
 A cell is a world a pilot recognises in one glance and wants to fly through in the next. Garrett's order: quality first,
-then breadth. Two cells were made to this bar and are the examples to open first: `medusae.py` and `combwild.py` in
-`Tools/Build/cell_kit/cells/`. Load `/ecology` before you start; its laws hold here and are not repeated.
+then breadth. The cells made to this bar are in `Tools/Build/cell_kit/cells/`; open `medusae.py` and `whalefall.py` first. Load `/ecology` before you start; its laws hold here and are not repeated.
+
+**The order of work is beauty first, then backwards** (Garrett, 2026-12-22): "starting with what looks beautiful and then
+working backwards from that to how it could come to be using the existing fundamentals or changing them or making new
+ones to accommodate a beautiful cell."
+
+1. **Beauty** (sections 1, 2 and 5). Make the picture. Do not let what the game can grow or build today shrink it.
+2. **Origin** (section 3). Only when the picture holds, ask what in this ecology would leave that behind.
+3. **Back to the picture.** The origin tells you what is still wrong with it; change the form until both are true.
+4. **Fundamentals.** What the origin needs and the game lacks is the list of what to build next.
+
+Working the other way round, from the rules to a shape, gives cells that are correct and look like each other.
 
 ## 1. Pick the idea
 
@@ -27,12 +37,12 @@ Nearly every cell shares one membrane, core and backdrop, so form, colour blocks
 ## 2. Write the world: `cells/<key>.py`
 
 It states `KEY` (the file's name), `NAME`, `DESCRIPTION` (one or two sentences a player reads: what to do there; no
-colon), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`. Copy `medusae.py`. The builder is `world.World`:
+colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`. Copy `medusae.py`. The builder is `world.World`:
 `rod` (a line of prisms), `ring`, `plate`, `add`, `sow`; `lineup.surface` lays panes over any f(u, v).
 
 - **Room**: prisms stand from 416 to 1176 units out. `add` drops what falls outside and counts it in `w.outside`; a
   subject that loses more than a few prisms is badly placed.
-- **Size**: 5,000 to 12,000 prisms. Spend them on length and silhouette. A vessel needs gaps of 100 units or more.
+- **Size**: 2,000 to 12,000 prisms. Spend them on length and silhouette. A vessel needs gaps of 100 units or more.
 - **Colour**: whole subjects or large parts in one team's colour, the neutral blue as the accent that explains the form
   (a stripe, a rim, a heart). Give each team the same parts so volumes match; the kit then thins the heavier team to
   equal. A thinning factor under 0.8 means the layout itself is unfair.
@@ -43,7 +53,63 @@ colon), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`. Copy `medusae.py
 - **Planting ground**: `w.sow(at, up, kind)` where a plant belongs, up being the way it grows: `BED` on a face, `WATER`
   hanging, `BASKET` inside, `CLIMB` for a centrepiece, `LEDGE` on a rim. Leave the plant's height free above each site.
 
-## 3. Cast it
+## 3. Work backwards: how did it come to be?
+
+Ask of every large part: **who or what laid this mass?** Mass here is never scenery. It is a body, something built,
+something grown, something left. Look for the answer in this order and stop at the first that holds:
+
+| Origin | What the game does today | Cells that lean on it |
+|---|---|---|
+| **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
+| **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall |
+| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
+
+**Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
+and the glass sponges among them. A plant here need not look like a plant: it is a form that grows outward from its
+crystal. Fallen fauna is for a body that plainly once swam or flew (Nautilus, Whale Fall, Moth Court, Kraken,
+Siphonophore), or whose stings are the point (Urchins). A form a creature would make is built by it (Orb Webs), and one
+that lives and divides is living fauna (Volvox).
+
+**Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`
+does; the world then holds only what lies under it. The steps:
+
+1. Add a row to `Tools/Build/author_drawn_flora_assets.py`. The form is where the shoots stand (`shootLayout`: 0 cone,
+   1 fan, 2 ball, with `rootStandoff` far enough out that neighbouring roots are 0.4 of a segment apart), how they rise
+   (`tropism`, `wander`) and what they end in (`terminalWhorlScale`, `terminalWhorlInPlane` for a fan; a negative
+   `leafPitchDegrees` opens a cup outward, and a tip leaf under 3.4 long is refused by its own stalk). Keep it garden
+   sized: a prism may be 7.4 units long at most. Leaves in pairs (`leafArrangement` 1 across the plane of the curl, 2 in it;
+   4 or 6 leaves make barbs two or three prisms long), `whorlBelly` for a vane's outline and `curlDegrees` for a coil make
+   feathers, ferns and crystals. Keep every segment over 2.4 long at the tip, or the small Mass form chokes on its own coil. The cell's `scale` (6 or 7) makes it the subject.
+2. Give `maxTotalSpawnedObjects` 1.6 times the prisms of the full form: Space gets 0.7 of it, and a plant that runs out
+   stops with bare stalks.
+3. Plant several of one species at one seat, in different elements and scales, on a site kind no other plant uses. Each
+   plant is one team's colour, so nesting them is how a living subject gets more than one.
+4. Add it to `author_spawn_matrix_roster.py`, then run `measure_flora_heart_clearance.py --check` (it needs .NET 10), which
+   grows it with the game's own code.
+
+Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
+
+- `ORIGIN["maker"]`: what made it, in the game's own terms.
+- `ORIGIN["today"]`: which rule already does this at some size, with its section. Read the code or section; do not guess.
+- `ORIGIN["needs"]`: the smallest change that would let the game make this cell by itself. Say it as a rule about all
+  creatures or plants, never as a special case for this cell.
+
+**Let the origin correct the picture.** It answers questions the picture leaves open:
+
+- *What is missing?* A dead drifter has no crystal, so its crown is an open hole, and that hole became the line to fly.
+  An empty shell has no tentacles at its mouth. A web has one sector its maker left open, and that is the door.
+- *What is bone and what is flesh?* Only what stays goes in the world; what withers does not.
+- *What lives here because of it?* Cast the maker where it can still be alive (bees in the comb, spiders in the webs),
+  then what feeds on the plant or the remains, then what shelters in them.
+- *Why this many, and why there?* Six drifters that followed one another died in that order, so the arms of one lead to
+  the next. If no reason can be found for a placement, the placement is decoration: move it.
+
+If nothing on the list fits, first extend a rule, then propose a new one. **A new or changed fundamental is Garrett's
+decision** and goes through `/ecology`; ship the authored cell meanwhile, as a world that already happened.
+`cell.py origins` prints every cell's three lines: where two cells need the same thing, build that first.
+
+## 4. Cast it
 
 Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Build/author_spawn_matrix_roster.py`.
 
@@ -57,7 +123,7 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 - **A gap** you find goes in the lineup row's last field and, when it is wanted now, to `/flora` or `/fauna-maker`. Ship the
   cell without it; add it when it has a config for each of its four elements.
 
-## 4. Look, and look again
+## 5. Look, and look again
 
 ```bash
 python3 Tools/Build/cell_kit/cell.py look <key>             # every shot, plants and creatures in place, and a sheet
@@ -74,9 +140,21 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 4. Plants and creatures can be seen from the flying line.
 5. It looks like none of the shipped worlds and none of the other cells made here.
 
+6. Its origin can be read from the picture, or at least nothing in the picture contradicts it.
+
+Lessons from the pictures so far:
+
+- **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
+  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
+- **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.
+- **Thin and many beats thick and few** for anything grown: twice the twigs at three quarters the width made the fans lace.
+- **Rotate the three colours along a repeat** (rib by rib, room by room) when a cell has one subject; give each subject
+  its own colour when it has several.
+- A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
+
 Most cells need three or four rounds. Show the person the pictures, not a description.
 
-## 5. Write it into the game
+## 6. Write it into the game
 
 ```bash
 python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, Cell Selector entry; prints the budget
@@ -92,7 +170,7 @@ Then run `/ship`. No Unity runs here, so say so, and give the person these hand 
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
 watch the frame rate in the densest place.
 
-## 6. Where a cell can be used
+## 7. Where a cell can be used
 
 | Place | How it gets there |
 |---|---|
