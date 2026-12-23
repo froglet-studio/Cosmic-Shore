@@ -518,6 +518,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e06249b331e28f7370f40bfb1efc5423, type: 2}
     - {fileID: 11400000, guid: 8561cde530da603665d04b362f5e6425, type: 2}
     - {fileID: 11400000, guid: b815467cbd098f635456b2bdf574a456, type: 2}
+  - Name: Peacock
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7875bd0de27c212c3864ea2ae50f471e, type: 2}
+    - {fileID: 11400000, guid: c1092c0bce8fc8c6aac6fed6c65f0e2e, type: 2}
+    - {fileID: 11400000, guid: 3b8b98a706daa41226bf0cad85a965c5, type: 2}
+    - {fileID: 11400000, guid: ad2528ee78c24a00ef683303ca3931fe, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -719,6 +725,8 @@ MonoBehaviour:
     Description: "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant."
   - Species: VeilLantern
     Description: "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant."
+  - Species: Peacock
+    Description: "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
