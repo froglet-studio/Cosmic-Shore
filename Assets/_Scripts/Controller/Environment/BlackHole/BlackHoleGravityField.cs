@@ -164,8 +164,8 @@ namespace CosmicShore.Gameplay
         /// rule) since the last reset (session total).</summary>
         public static int CollisionsTotal { get; private set; }
 
-        /// <summary>Bodies that ran into a prism with a shield on either side and bounced (nothing destroyed) since the
-        /// last reset (session total).</summary>
+        /// <summary>Bounces: contacts with a shield on either side, which destroy nothing. Two bodies that meet count once.
+        /// Since the last reset (session total).</summary>
         public static int BouncesTotal { get; private set; }
 
         /// <summary>Prisms carried through a dipole's throat since the last reset (session total).</summary>

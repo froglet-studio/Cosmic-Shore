@@ -65,14 +65,17 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
-### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — `PrismBounceTests` 14/14 UNDER DOTNET WITH A UNITY MATHS STAND-IN (putting the bug back fails the new one), REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — THE REAL `BlackHoleGravityField.Tick` RUN OUTSIDE UNITY WITH AND WITHOUT THE FIX (Amoebius's engine), `PrismBounceTests` 15/15 THERE, REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
-`BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met were bounced twice from the
-same step: closing at 60 u/s they parted at 132 instead of 36. Each pair is now resolved once per step
-(`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a).
-- [ ] EditMode: `PrismBounceTests` green in the Test Runner (two are new).
-- [ ] Stoat, a hole laid in a cluster of shielded prisms: they jostle and settle toward the hole; none is flung out
-      faster than it fell in. `BouncesTotal` counts a pair of bodies once.
+`BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met, a shield on either side, were
+bounced twice from the same step: they parted at 2.2 times their closing speed instead of 0.6. Each pair is now resolved
+once per step (`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a). At low Mass a hole therefore keeps more of the shielded
+prisms it pulls in; with none shielded nothing changes.
+- [ ] EditMode: `PrismBounceTests` green in the Test Runner (three are new).
+- [ ] Toybox, 60 fps: as the Squirrel, hold LT and drift through one spot several times (its drift trail is shielded). Switch
+      to the Stoat at Mass 0 and lay a hole in the tangle: most of the shielded prisms fall in, a few still shoot out. The
+      hole throws those itself, with or without this fix (a prism can cross the horizon between two capture tests).
+- [ ] The same hole in plain prisms looks exactly as before (they still destroy each other).
 
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 

@@ -203,6 +203,12 @@ steps down, and past every level the ordinary effect.
   broad phase when its centre is far from the path.
 - **A throat transit is a teleport, not a sweep** (`ApplyVerdicts` moves the body source-side after
   the contact pass) — it does not test the path it skips, as nothing physical crosses it.
+- **A fast bounce in the gravity field can miss.** The field reads the contact normal where the step ENDS, so two prisms
+  whose centres pass each other inside one step get no push and go through each other. For 2 u prisms at 60 fps that
+  starts above about 120 u/s of closing speed: half the pairs at 240 u/s, 35 of 40 at 960 (the real field, run outside
+  Unity, 2026-12-23). The Rhino plough and the Meerkat use the position at the contact.
+- **A bounce there changes velocities, not positions**, and a pair that starts a step touching is at rest (2), so shielded
+  prisms a strong pull presses together overlap for a few frames before the hole takes them.
 - **Per peer.** Both movers already run on every peer from local state (the plough as the ram did,
   the gravity field as the wormhole toll does), so two peers can disagree on a collision at the edge
   of a contact — the same stance as those systems' own verdicts.

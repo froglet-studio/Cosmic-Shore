@@ -85,6 +85,25 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void GravityField_AsksForEachPairOnce()
+        {
+            // The two tests above are the arithmetic; this is the field using it. Without these lines ApplyContacts bounces
+            // two bodies that meet once per report: they part at 2.2 times their closing speed, not 0.6.
+            string field = System.IO.File.ReadAllText("Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs");
+            int at = field.IndexOf("static void ApplyContacts(", System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(at, 0, "BlackHoleGravityField.ApplyContacts is gone");
+            string body = field.Substring(at, field.IndexOf("\n        }", at, System.StringComparison.Ordinal) - at);
+            int forget = body.IndexOf("_bouncedPairs.Clear();", System.StringComparison.Ordinal);
+            int loop = body.IndexOf("for (int c = 0; c < _contacts.Length; c++)", System.StringComparison.Ordinal);
+            int once = body.IndexOf("if (!_bouncedPairs.Add(PrismBounce.PairKey(_indexIds[i], contact.Slot))) continue;", System.StringComparison.Ordinal);
+            int bounce = body.IndexOf("Bounce(mover, struck, contact.Slot, velocity);", System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(forget, 0, "last step's pairs are forgotten, or a pair could only ever bounce once");
+            Assert.Greater(loop, forget, "forgotten once a step, not once a contact");
+            Assert.Greater(once, loop, "a pair already bounced this step is skipped");
+            Assert.Greater(bounce, once, "and it is skipped before the bounce, not after");
+        }
+
+        [Test]
         public void SeparatingPrisms_DoNotBounce()
         {
             Assert.AreEqual(Vector3.zero, PrismBounce.Impulse(new Vector3(-3f, 0f, 0f), Vector3.left, 0.6f, 1f));

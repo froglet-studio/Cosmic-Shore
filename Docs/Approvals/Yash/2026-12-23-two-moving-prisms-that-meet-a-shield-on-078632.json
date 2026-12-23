@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-23-two-moving-prisms-that-meet-a-shield-on-078632",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-23T06:05:22+00:00",
+  "area": "the black hole's prism field (Stoat)",
+  "summary": "Two moving prisms that meet, a shield on either side, now bounce once per step, not twice: each body reported the contact and both reports were applied, so they parted at 2.2 times their closing speed instead of 0.6.",
+  "why": "Restores the locked shield rule in Docs/PRISM_MOTION.md 1a; the restitution number is unchanged. What you will see: at low Mass a hole keeps more of the shielded prisms it pulls in, because they no longer spring apart at 2.2 times the speed they met at. Measured by running the real field code outside Unity (a one-off script, not in the repo; the Stoat's swing hole, 60 fps, 4 s, a dense ball of 180 prisms, 3 layouts), prisms that escaped before and now: Mass 0, all shielded 19% and 6%, half 8% and 4%, a quarter 3% and 1%; Mass 10, all shielded 40% and 37%, half 25% and 22%. With none shielded nothing changes. What still escapes is the hole's own doing, not a bounce: see the pull request's follow-ups. Does the hole's appetite for shielded mass still feel right to you?",
+  "branch": "cece/dreamy-knuth-tcqflb",
+  "commit": "7c5b5e96c",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleGravityField.cs",
+    "Assets/_Scripts/Controller/Prisms/PrismBounce.cs"
+  ]
+}
