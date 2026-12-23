@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-23-pr-3051-shombith-asked-an-engine-update-586e6e",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-23T05:22:43+00:00",
+  "area": "the Amoebius launcher (Port/src/CosmicShore.Launcher)",
+  "summary": "PR 3051 (Shombith asked: an engine update kept refusing while a hidden game was open). A warm build goes to a free folder beside a running game, a level opens on the build that is there when another game runs or a build fails, and closing the new window closes the hidden engines it started. Hidden engines that older windows left are ended before a warm build.",
+  "branch": "claude/project-thread-1kasbf",
+  "commit": "dffabdf31"
+}

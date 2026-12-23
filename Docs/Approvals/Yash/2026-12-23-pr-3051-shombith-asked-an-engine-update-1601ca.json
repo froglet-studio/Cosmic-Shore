@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-23-pr-3051-shombith-asked-an-engine-update-1601ca",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-23T05:22:43+00:00",
+  "area": "the Amoebius player (Port/src/CosmicShore.Player)",
+  "summary": "PR 3051 (Shombith asked: an engine update kept refusing while a hidden game was open). A player started with AMOEBIUS_HOST_PID now closes when that process ends, and is ended 15 s later if it is stuck; without the variable nothing changes. The launcher can build the player into net10.0-2 to -4 beside net10.0, and bin/Release/current.txt names the newest.",
+  "branch": "claude/project-thread-1kasbf",
+  "commit": "dffabdf31"
+}
