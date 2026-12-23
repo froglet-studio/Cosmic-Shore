@@ -64,7 +64,8 @@ GATES_PER_LAP = 8   # HeadlongCircuitSettings.ForIntensity's GateCount
 
 
 # The fun pass's toasts (ids reserved 400-409 for it; 403-409 spare) and its sound slots.
-FUN_TOASTS = (("SpearlineSealHeld", 400), ("SpearlineCleanStreak", 401), ("SpearlineArmourHint", 402))
+FUN_TOASTS = (("SpearlineSealHeld", 400), ("SpearlineCleanStreak", 401), ("SpearlineArmourHint", 402),
+              ("SpearlineFuelHint", 404))   # 404: the fuel hint (2026-12-21, the I1 fairness pass); 403 is Riposte's
 SOUND_SLOTS = ("sealOpenedEvent", "sealHeldEvent", "cleanStreakEvent")
 
 
@@ -148,6 +149,8 @@ htr.author(dict(
                    dict(domain_names=0)),
                   (400, "The seal held - cut a hole of your own, then come back through it", dict(domain_names=0)),
                   (401, "{0} seals cut clean", dict(domain_names=0)),
-                  (402, "Shields only crack - cross the bright face and swing into it", dict(domain_names=0))],
+                  (402, "Shields only crack - cross the bright face and swing into it", dict(domain_names=0)),
+                  (404, "Your ramp runs on what the bill cuts - swing it into the hedges beside the line",
+                   dict(domain_names=0))],
     extra_errors=_errors(),
 ))

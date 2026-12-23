@@ -219,6 +219,49 @@ move the seals, ruins and their golden counts, so they wait for Yash's call.
 - **A closed pass** is the gate race's own: the AI comes round to the same approach. The worn seal and its own cut
   bound it (the model's AIs never need more than 5 passes at a seal; Hard and Legendary race within 1% of the reader).
 
+## 3b. The intro rung's rivals (`SpearlineController.RivalsFuelOnlyAtSeals`; 2026-12-21, from Garrett's I1 fun card)
+
+**The card.** Garrett, 2026-12-19, I1 against two Legendary rivals: "fun no, rung hard, weakest Fairness" (the card's
+Fairness reads "soft-locked, unfair, or I could not finish"). `rung_bars.py`: 5 I1 races run to the end, 20% finished,
+against the intro bar's 90%.
+
+**The flight records** (`bugledger/owner`, the four races of 2026-12-19 at `cffe50cdfb`, read sample by sample):
+
+| Race | Rivals | You: s a gate, speed (median / p90) | Ramp tank (max) | Rivals' speed p90 | Result |
+|---|---|---|---|---|---|
+| 22:14 (the card's) | Legendary x2 | 5.0 s, 122 / 125 u/s | 0.004 | 284, 201 u/s | lost, 5 gates of 40 short |
+| 22:36 | Legendary x2 | 5.4 s, 120 / 125 u/s | 0.017 | 209, 191 u/s | lost, 4 gates short |
+| 22:41 | Easy x2 | 5.9 s, 119 / 124 u/s | 0.042 | 130, 146 u/s | won, 238 s |
+
+- No soft lock: the card's race split every gate in 4.3-5.9 s, and the five seals that held (22:36 and 22:41) cost
+  4.7-7.2 s each.
+- **The unfair moment is the tank.** The ramp runs only on what the bill cuts (`SwordfishRampBoostAction`: fuel slot
+  0, an empty tank caps the ramp at x2.5 = 125 u/s). Garrett held a trigger 0.1-1.3% of the race, so his tank never
+  filled and he flew the whole race at the fumes cap. The Legendary rivals fly 24-30 u off the line (median), inside the
+  I1 fuel hedges' band (22-34 u), take the hull's refuel detour into them and swing the hand at them: they climb to
+  about 280 u/s on the straights. The Easy rivals flew 79 u off the line, never fuelled, and lost to him.
+- Capped at 125 u/s on the paths they actually flew, the Legendary rivals of 22:14 and 22:36 would have needed about
+  204-246 s for the race they finished in 176-194 s; Garrett's own pace was 201-216 s for 40 gates. On the same tank
+  the race is his to win.
+- Garrett's ruling on I1 (PLAYBOOK step 2): "winning is relative to other players, and they will be slower too." The
+  garden's own measurement says the opposite happened: I1 was Legendary's fastest rung (141 s), because the I1 hedges
+  were help only an AI took.
+
+**The change (the AI only; the vessel, the seals and the garden are untouched).** On the intro rung the coach holds the
+AI's sword hand at rest everywhere but the seal stroke, and the hull's learned refuel detour stands down
+(`GateRaceController.AIRefuelsFor`, a new seam, true in every other mode and rung). A rival fuels where the hint tells
+every pilot to swing, at the seals, and races on the same tank a first-time pilot has. The fuel hedges stay: they are
+the pilot's, the reward for finding the swing. From I2 the hand and the detour are the AI's own again.
+
+**The word.** Nothing in the race said that the ramp runs on what the bill cuts. `SpearlineFuelHint` (toast 404,
+authored, local pilot only) is posted once a race, the first time the pilot flies a hedge leg with less than 5% in the
+tank (`fuelHintBelowTank`), on every rung.
+
+**What only Unity can tell.** The race times at I1 with the rivals on the seal fuel alone (the estimate above is from the
+recorded paths, not a race), whether a first-time pilot now finishes, and whether the hint lands at the right moment.
+Held by `SpearlineIntroRungTests` (3). Not flown in the editor: `Docs/UNITY_VERIFICATION_CHECKLIST.md` has the hand
+test.
+
 ## 4. Feedback (`SpearlineController.Feedback.cs`, local pilot only, nothing replicated)
 
 - **In the world:** the plain face of your next armoured seal is drawn lifted (`Prism.SetColorLift` 0.35) from 900 u,
@@ -226,7 +269,8 @@ move the seals, ruins and their golden counts, so they wait for Yash's call.
   fading over 0.6 s).
 - **Toasts** (`GameToastConfig_Spearline`, authored): the hint (171, reworded), `SpearlineSealHeld` (400, the first
   closed pass), `SpearlineCleanStreak` (401, a run of 3 / 6 / 12 first-pass seals), `SpearlineArmourHint` (402, the
-  first armoured seal), and the shared race beats. 403-409 are reserved and spare.
+  first armoured seal), `SpearlineFuelHint` (404, section 3b), and the shared race beats. 403 is Riposte's; 405-409
+  are spare.
 - **Sounds:** `sealOpenedEvent`, `sealHeldEvent`, `cleanStreakEvent`, shipped EMPTY; the base race's two slots.
 - The fun-pass fields (the AI's read, the feedback, the sounds) are not written into the scene: they ship at their C#
   defaults, as Redline's do.

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-21-on-spearline-i1-only-the-rivals-no-longe-89f92f",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-21T16:26:09+00:00",
+  "area": "Spearline's race garden and the Swordfish refuel genes",
+  "summary": "On Spearline I1 only, the rivals no longer cut the fuel hedges: the AI's sword hand rests off the seals and the hull's refuel detour stands down (new GateRaceController.AIRefuelsFor seam). The hedges stay, for the pilot; I2-I4 unchanged.",
+  "why": "Garrett's I1 fun card (2026-12-19, weakest Fairness): Legendary rivals fuelled from the hedges and ramped to about 280 u/s while he never swung and flew at the 125 u/s fumes cap, losing by 3-5 gates. His I1 ruling: the rivals should be slower too (SPEARLINE.md 3b).",
+  "branch": "claude/project-thread-eisxoj",
+  "lane": "spearline",
+  "commit": "47e46c118",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Racing/GateRaceController.cs",
+    "Assets/_Scripts/Controller/Arcade/Spearline/SpearlineController.Coach.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Swordfish"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}
