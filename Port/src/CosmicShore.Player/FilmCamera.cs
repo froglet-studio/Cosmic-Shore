@@ -1,6 +1,8 @@
 using System;
 using System.Globalization;
 using CosmicShore.Engine;
+using CosmicShore.ScriptableObjects;
+using CosmicShore.Utility;
 
 namespace CosmicShore.Player
 {
@@ -18,12 +20,16 @@ namespace CosmicShore.Player
     ///   game     the game's own camera, untouched (the default; <c>off</c> is the same)
     ///
     /// Keys (distances in world units, angles in degrees): <c>back</c>, <c>up</c>, <c>side</c> (the offset from the
-    /// vessel), <c>fov</c> (the frame's side-to-side view), <c>smooth</c> (seconds the camera lags behind), <c>speed</c>
+    /// vessel), <c>fov</c> (the frame's side-to-side view; the game's own lens when it is not given), <c>smooth</c> (seconds
+    /// the camera lags behind), <c>speed</c>
     /// (orbit, degrees a second of real time, so it keeps turning at film speed in slow motion), <c>at</c> (orbit's
     /// starting angle), <c>hud</c> (1 keeps the HUD, which a film camera hides), <c>scale</c> (every distance at once: the
-    /// defaults frame the Squirrel about a fifth of the frame wide; a hull twice its size takes scale=2).
-    /// On a tall frame (9:16) the game's vertical view leaves a thin slice side to side, so every mode except <c>game</c>
-    /// sets the view by its side-to-side angle (<c>fov</c>, 70 by default), as a wide screen sees it.
+    /// defaults frame the Squirrel about a fifth of the frame wide; a hull twice its size takes scale=2, the Rhino 8).
+    ///
+    /// The lens is the game's (Docs/SPEED_TUNNEL.md): its wide home view, where the Panini projection bends the edges of
+    /// the frame, narrowed by the law's push-in as the vessel speeds up. A narrow lens of its own hides both: at 70
+    /// degrees side to side Panini moves almost nothing. On a tall frame (9:16) the game's view is a thin slice side to
+    /// side, so the lens is never narrower than <see cref="MinSideways"/> before the push-in.
     /// </summary>
     public static class FilmCamera
     {
@@ -33,8 +39,11 @@ namespace CosmicShore.Player
         {
             public Mode Mode = Mode.Game;
             /// <summary>1 keeps the HUD, 0 hides it; unset (-1), a film camera hides it and the game's camera keeps it.</summary>
-            public float Back, Up, Side, Fov = 70f, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f;
+            public float Back, Up, Side, Fov, Smooth = 0.35f, Speed = 12f, At, Hud = -1f, Scale = 1f;
         }
+
+        /// <summary>The narrowest side-to-side view of a shot that names no <c>fov</c> (a tall frame), in degrees.</summary>
+        public const float MinSideways = 70f;
 
         static Shot s_shot = new();
         static Camera s_cam;
@@ -70,7 +79,7 @@ namespace CosmicShore.Player
                 case "follow": s.Mode = Mode.Follow; s.Back = 6f; s.Up = 1.8f; break;
                 case "side": s.Mode = Mode.Side; s.Back = -1.5f; s.Up = 1f; s.Side = 7f; break;
                 case "orbit": s.Mode = Mode.Orbit; s.Back = 7f; s.Up = 2f; s.Speed = 20f; break;
-                case "wide": s.Mode = Mode.Wide; s.Back = 30f; s.Up = 14f; s.Smooth = 0.8f; break;
+                case "wide": s.Mode = Mode.Wide; s.Back = 20f; s.Up = 9f; s.Smooth = 0.8f; break;
                 case "front": s.Mode = Mode.Front; s.Back = -9f; s.Up = 1.5f; break;
                 default: return false;
             }
@@ -165,7 +174,28 @@ namespace CosmicShore.Player
             s_savedFov = cam.fieldOfView;
             s_applied = true;
             cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(dir.normalized, s_up));
-            cam.fieldOfView = VerticalFov(s_shot.Fov, cam.aspect);
+            float home = HomeFov(s_savedFov);
+            float lens = VerticalFov(s_shot.Fov > 0f ? s_shot.Fov : Sideways(home, cam.aspect), cam.aspect);
+            cam.fieldOfView = PushIn(lens, home, VesselSpeedTunnel.IsActive ? VesselSpeedTunnel.Effect01 : 0f, VesselSpeedTunnel.Config);
+        }
+
+        /// <summary>The game's view at rest: while the speed law narrows the camera, what it narrows from.</summary>
+        static float HomeFov(float live) =>
+            VesselSpeedTunnel.IsActive && VesselSpeedTunnel.HomeFieldOfView > 0f ? VesselSpeedTunnel.HomeFieldOfView : live;
+
+        /// <summary>The side-to-side view of the game's lens at this aspect, never under <see cref="MinSideways"/>.</summary>
+        public static float Sideways(float home, float aspect) =>
+            Math.Max(MinSideways, 2f * MathF.Atan(MathF.Tan(home * 0.5f * Mathf.Deg2Rad) * aspect) * Mathf.Rad2Deg);
+
+        /// <summary>
+        /// The speed law's push-in on a film lens: the picture is magnified by as much as the law magnifies the game's own
+        /// view at this speed (degrees do not carry over: 25 degrees off a narrow lens is a far stronger zoom).
+        /// </summary>
+        public static float PushIn(float lens, float home, float effect01, SpeedTunnelConfigSO law)
+        {
+            if (effect01 <= 0f || home <= 0f) return lens;
+            float k = MathF.Tan(law.FovFor(home, effect01) * 0.5f * Mathf.Deg2Rad) / MathF.Tan(home * 0.5f * Mathf.Deg2Rad);
+            return 2f * MathF.Atan(MathF.Tan(lens * 0.5f * Mathf.Deg2Rad) * k) * Mathf.Rad2Deg;
         }
 
         /// <summary>The vertical view that shows <paramref name="sideways"/> degrees side to side at this aspect.</summary>
