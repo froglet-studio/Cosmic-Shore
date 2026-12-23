@@ -190,6 +190,8 @@ FLORA = [
     # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
     # untested, also in the Untested Lifeforms cell
     *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
+    # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), also in the Peacock cell
+    ("Peacock", lifeform_set("Peacock")),
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -365,6 +367,7 @@ DESCRIPTIONS = {
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
     "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
     "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
+    "Peacock": "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "

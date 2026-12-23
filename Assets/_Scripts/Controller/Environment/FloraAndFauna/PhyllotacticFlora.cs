@@ -94,6 +94,13 @@ namespace CosmicShore.Gameplay
         [SerializeField, Range(0f, 1f)] float wander = 0.2f;
         [Tooltip("Half-angle of the cone the initial tips are seeded into, around the growth axis.")]
         [SerializeField, Range(0f, 90f)] float spreadDegrees = 20f;
+        [Tooltip("How the first shoots stand round the crystal. Cone: tilted off the axis by the spread, each turned " +
+                 "the golden angle from the last. Fan: side by side in one plane, from -spread to +spread. Ball: evenly " +
+                 "over a whole sphere, whatever the spread.")]
+        [SerializeField] ShootLayout shootLayout = ShootLayout.Cone;
+        [Tooltip("Fan and Ball only: how far from the crystal each root stands, along its own heading, on a bare stalk. " +
+                 "Far enough apart that neighbouring roots do not refuse each other's ground.")]
+        [SerializeField, Min(0f)] float rootStandoff;
         [Tooltip("Constant downward bias added to every heading step (world -Y). Turns a mast " +
                  "into an arching frond or a weeping form; 0 for anything that should stand up.")]
         [SerializeField, Range(0f, 1f)] float gravityDroop;
@@ -123,6 +130,9 @@ namespace CosmicShore.Gameplay
         [Tooltip("A tip that reaches maxDepth opens one final whorl at this size multiple - the " +
                  "bloom at the end of the stalk. 0 = no terminal head.")]
         [SerializeField, Range(0f, 4f)] float terminalWhorlScale = 1.7f;
+        [Tooltip("Fan only: the bloom at the end of each stalk lies flat in the fan's plane, facing the way the fan " +
+                 "faces (a peacock's eye), instead of standing round the stalk.")]
+        [SerializeField] bool terminalWhorlInPlane;
 
         /// <summary>The phyllotaxis constant - the same golden angle the authored canopies use.</summary>
         const float GoldenAngle = 2.39996323f;
@@ -130,6 +140,9 @@ namespace CosmicShore.Gameplay
         // Site claim radius: below half a segment so a legitimate next site is never blocked,
         // above any per-step drift so a genuine duplicate always is (the GyroidAssembler rule).
         const float ClaimRadiusFraction = 0.4f;
+
+        /// <summary>How the first shoots stand round the crystal (the "Heading" group's shootLayout).</summary>
+        public enum ShootLayout { Cone = 0, Fan = 1, Ball = 2 }
 
         struct Tip
         {
@@ -187,6 +200,7 @@ namespace CosmicShore.Gameplay
                 _plantScale = tuning.PlantScale;
                 segmentLength *= _plantScale;
                 whorlRadius *= _plantScale;
+                rootStandoff *= _plantScale;
             }
             // Cell density scalar, applied AFTER the absolute so it scales whatever budget won.
             // Round half UP explicitly: Mathf.RoundToInt is banker's rounding, which would turn
@@ -293,7 +307,7 @@ namespace CosmicShore.Gameplay
                 DecideWhorl(tip, pos, heading, nodeDepth, 1f);
             // ...and the bloom at the end of the stalk, whatever the whorl cadence says.
             else if (whorlLeaves > 0 && atTip && terminalWhorlScale > 0f)
-                DecideWhorl(tip, pos, heading, nodeDepth, terminalWhorlScale);
+                DecideWhorl(tip, pos, heading, nodeDepth, terminalWhorlScale, terminal: true);
         }
 
         /// <summary>
@@ -301,8 +315,9 @@ namespace CosmicShore.Gameplay
         /// by <see cref="leafPitchDegrees"/> and alternating long/short. The flat wheel this
         /// replaces read as a gear; the cup and the alternation are what make it read as a head.
         /// </summary>
-        void DecideWhorl(Tip tip, Vector3 node, Vector3 heading, int depth, float sizeScale)
+        void DecideWhorl(Tip tip, Vector3 node, Vector3 heading, int depth, float sizeScale, bool terminal = false)
         {
+            if (terminal) heading = BloomFacing(heading, _axis);
             float t = maxDepth > 0 ? Mathf.Clamp01(depth / (float)maxDepth) : 0f;
             float radius = whorlRadius * (1f + whorlFlare * t) * sizeScale;
             Vector3 basis = Vector3.Cross(heading, Mathf.Abs(Vector3.Dot(heading, _axis)) > 0.95f
@@ -472,6 +487,7 @@ namespace CosmicShore.Gameplay
 
             segmentLength *= reach;
             whorlRadius *= reach;
+            rootStandoff *= reach;
         }
 
         // The scale the next AddHealthBlock should apply. Flora.AddHealthBlock stamps every prism
@@ -563,32 +579,69 @@ namespace CosmicShore.Gameplay
 
         // ── Seeding / reawakening ─────────────────────────────────────────────
 
+        /// <summary>A direction square to the growth axis: where the cone starts turning, and the way a fan faces.</summary>
+        static Vector3 AcrossAxis(Vector3 axis) =>
+            Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.95f ? Vector3.right : Vector3.up).normalized;
+
+        /// <summary>
+        /// The one statement of where shoot <paramref name="i"/> starts: its heading, and its root's place from the
+        /// crystal. The live plant (<see cref="SeedTips"/>) and the preview both read it.
+        /// </summary>
+        void SeatShoot(int i, Vector3 axis, Vector3 collar, out Vector3 heading, out Vector3 root)
+        {
+            Vector3 basis = AcrossAxis(axis);
+            if (shootLayout == ShootLayout.Cone)
+            {
+                // Fan the initial tips around the axis at the golden angle so a multi-tip clump never sends two
+                // shoots the same way, and stand each root apart on the ground: a clump wants a footprint.
+                Vector3 tilt = Quaternion.AngleAxis(i * GoldenAngle * Mathf.Rad2Deg, axis) * basis;
+                heading = (Quaternion.AngleAxis(spreadDegrees, tilt) * axis).normalized;
+                root = axis * HeartSeatDistance(collar) +
+                       (initialTips > 1 ? tilt * (segmentLength * 0.28f) : Vector3.zero);
+                return;
+            }
+
+            if (shootLayout == ShootLayout.Fan)
+            {
+                float across = initialTips > 1 ? i / (initialTips - 1f) * 2f - 1f : 0f;
+                heading = (Quaternion.AngleAxis(across * spreadDegrees, basis) * axis).normalized;
+            }
+            else
+            {
+                float up = 1f - 2f * (i + 0.5f) / initialTips;      // equal areas of the sphere, golden angle round it
+                Vector3 round = Quaternion.AngleAxis(i * GoldenAngle * Mathf.Rad2Deg, axis) * basis;
+                heading = (axis * up + round * Mathf.Sqrt(Mathf.Max(0f, 1f - up * up))).normalized;
+            }
+            // Each collar lies along its own shoot, so the heart's clearance is measured along that shoot.
+            root = heading * Mathf.Max(rootStandoff, HeartSeatDistance(collar));
+        }
+
+        /// <summary>Which way a root's collar lies: up the plant's axis in a cone, along its own shoot otherwise.</summary>
+        Quaternion CollarFacing(Vector3 heading, Vector3 axis) => shootLayout == ShootLayout.Cone
+            ? Quaternion.LookRotation(axis, AcrossAxis(axis))
+            : SpawnPoint.LookRotation(heading, AcrossAxis(axis));
+
+        /// <summary>The direction a stalk's last whorl opens round: the stalk, or the way the fan faces.</summary>
+        Vector3 BloomFacing(Vector3 heading, Vector3 axis) =>
+            terminalWhorlInPlane && shootLayout == ShootLayout.Fan ? AcrossAxis(axis) : heading;
+
         void SeedTips()
         {
-            Vector3 basis = Vector3.Cross(_axis, Mathf.Abs(_axis.y) > 0.95f ? Vector3.right : Vector3.up)
-                .normalized;
-
             for (int i = 0; i < initialTips; i++)
             {
-                // Fan the initial tips around the axis at the golden angle so a multi-tip clump
-                // never sends two shoots the same way...
                 float roll = i * GoldenAngle;
-                Vector3 tilt = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, _axis) * basis;
-                Vector3 heading = Quaternion.AngleAxis(spreadDegrees, tilt) * _axis;
 
                 // The root collar: shorter than a segment but half again as thick - a plant sits
                 // on a base, it does not sprout from a twig.
                 var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
 
-                // ...and stand each root apart on the ground. Seeding every root at the planting
-                // point stacked five reed stalks in exactly one spot; a clump wants a footprint.
                 // THE HEART SEAT (Docs/ECOSYSTEM.md §65): the collar used to be centred ON the crystal,
-                // which every species' collar swallowed. It now stands up the axis by the heart's
+                // which every species' collar swallowed. It now stands off it by the heart's
                 // clearance (HeartSeatDistance), on a stalk limb grown from the heart, so the plant
                 // still grows outward from its crystal and every limb keeps its path to it.
                 Vector3 heart = HeartTransform.position;
-                Vector3 root0 = heart + _axis * HeartSeatDistance(collar) +
-                                (initialTips > 1 ? tilt * (segmentLength * 0.28f) : Vector3.zero);
+                SeatShoot(i, _axis, collar, out Vector3 heading, out Vector3 root0);
+                root0 += heart;
 
                 var stalk = AddSpindle();
                 stalk.transform.position = heart;
@@ -602,13 +655,14 @@ namespace CosmicShore.Gameplay
                 var leaf = EnvironmentPrismPool.Get(healthPrism, root0, transform.rotation);
                 leaf.transform.SetParent(root.transform, false);
                 leaf.transform.localPosition = Vector3.zero;
+                if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
                 leaf.LifeForm = this;
                 leaf.ChangeTeam(domain);
                 _pendingPrismScale = collar;
                 AddHealthBlock(leaf);
                 leaf.Initialize("flora");
 
-                Keep(new Tip { gameObject = root.gameObject, heading = heading.normalized, depth = 0, roll = roll });
+                Keep(new Tip { gameObject = root.gameObject, heading = heading, depth = 0, roll = roll });
             }
         }
 
@@ -715,30 +769,24 @@ namespace CosmicShore.Gameplay
         void SeedPreviewTips(Vector3 axis, List<PreviewTip> tips, List<Vector4> claims,
             List<SpawnPoint> into, int cap)
         {
-            Vector3 basis = Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.95f ? Vector3.right : Vector3.up)
-                .normalized;
-
             for (int i = 0; i < initialTips && into.Count < cap; i++)
             {
                 float roll = i * GoldenAngle;
-                Vector3 tilt = Quaternion.AngleAxis(roll * Mathf.Rad2Deg, axis) * basis;
-                Vector3 heading = Quaternion.AngleAxis(spreadDegrees, tilt) * axis;
 
-                // The live seat (SeedTips): the heart is the plant's origin, the collar stands up the axis.
+                // The live seat (SeedTips): the heart is the plant's origin.
                 var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
-                Vector3 root = axis * HeartSeatDistance(collar) +
-                               (initialTips > 1 ? tilt * (segmentLength * 0.28f) : Vector3.zero);
+                SeatShoot(i, axis, collar, out Vector3 heading, out Vector3 root);
 
                 // The live collar wears the plant's rotation, whose forward IS the growth axis
                 // (Initialize looks the plant down _axis) - so here it is the axis, never identity.
-                into.Add(new SpawnPoint(root, Quaternion.LookRotation(axis, basis), collar));
+                into.Add(new SpawnPoint(root, CollarFacing(heading, axis), collar));
                 ClaimPreview(claims, root, segmentLength);
 
                 if (tips.Count < maxTips)
                     tips.Add(new PreviewTip
                     {
                         Position = root,
-                        Heading = heading.normalized,
+                        Heading = heading,
                         Depth = 0,
                         Roll = roll,
                     });
@@ -774,7 +822,7 @@ namespace CosmicShore.Gameplay
                 (nodeDepth - whorlStartDepth) % whorlEvery == 0)
                 WhorlPreview(tip.Roll, pos, heading, axis, nodeDepth, 1f, claims, into, cap);
             else if (whorlLeaves > 0 && atTip && terminalWhorlScale > 0f)
-                WhorlPreview(tip.Roll, pos, heading, axis, nodeDepth, terminalWhorlScale, claims, into, cap);
+                WhorlPreview(tip.Roll, pos, BloomFacing(heading, axis), axis, nodeDepth, terminalWhorlScale, claims, into, cap);
 
             // The tip half of Execute. Immediate here - there is no drain without frames.
             if (tips.Count < maxTips)

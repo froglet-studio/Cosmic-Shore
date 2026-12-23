@@ -47,7 +47,7 @@ HARNESS = HERE / "flora_heart_harness"
 ARMOUR_CS = ROOT / "Assets/_Scripts/Utility/DataContainers/ElementalArmour.cs"
 GATED = ("PhyllotacticFlora", "BranchingFlora")
 REPORTED = ("NestedGyroidFlora",)
-SPECIES = ("Arbor", "Coral", "Frond", "Lantern", "Reed", "Rosette", "Spire", "Tendril",
+SPECIES = ("Arbor", "Coral", "Frond", "Lantern", "Peacock", "Reed", "Rosette", "Spire", "Tendril",
            "Branching", "Cacti", "Nerve", "Pine", "Nested Gyroid")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 BUDGET, SEED = 5000, 1
