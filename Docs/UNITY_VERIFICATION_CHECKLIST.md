@@ -72,9 +72,10 @@ bounced twice from the same step: they parted at 2.2 times their closing speed i
 once per step (`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a). At low Mass a hole therefore keeps more of the shielded
 prisms it pulls in; with none shielded nothing changes.
 - [ ] EditMode: `PrismBounceTests` green in the Test Runner (three are new).
-- [ ] Toybox, 60 fps: as the Squirrel, hold LT and drift through one spot several times (its drift trail is shielded). Switch
-      to the Stoat at Mass 0 and lay a hole in the tangle: most of the shielded prisms fall in, a few still shoot out. The
-      hole throws those itself, with or without this fix (a prism can cross the horizon between two capture tests).
+- [ ] Settings: frame cap 120, VSync off (the FPS counter must read above 90). Toybox: as the Squirrel, hold LT and drift
+      through one spot about six times (its drift trail is shielded). Switch to the Stoat at Mass 0 and lay a hole in the
+      tangle: nearly all of it falls in. Run outside Unity, 3 to 16 of about 216 prisms flew back out; with the old bounce
+      52 to 100 did. At 60 fps and below the hole throws many out by itself (`Docs/BLACK_HOLE.md` §8), so this says little there.
 - [ ] The same hole in plain prisms looks exactly as before (they still destroy each other).
 
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
