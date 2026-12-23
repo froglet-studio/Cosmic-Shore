@@ -52,7 +52,33 @@ SPECIES = {
         stemScale=(0.42, 0.42, 0.92), leafScale=(0.5, 0.5, 0.62), depthTaper=0.97, prismJitter=0.05,
         tropism=0.35, wander=0.03, spreadDegrees=62, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
         whorlAlternateScale=1.0, terminalWhorlScale=1.0, leafSize=(3.0, 3.0, 1.0), growPeriod=0.8)),
+    "Quill": ("one feather: a bare quill, then a vane of paired barbs that swells and closes to a point, the whole "
+              "feather bowing back at its tip", sp(
+        initialTips=1, maxTips=1, maxDepth=36, maxTotalSpawnedObjects=400, segmentLength=3.6, segmentTaper=0.995,
+        stemScale=(0.55, 0.55, 0.98), leafScale=(0.2, 1.15, 0.96), depthTaper=0.985, prismJitter=0.04,
+        tropism=0.0, wander=0.0, spreadDegrees=0, curlDegrees=5.0, leafArrangement=1, whorlBelly=1.0,
+        whorlStartDepth=5, whorlEvery=1, whorlLeaves=6, whorlRadius=6.4, leafPitchDegrees=-38, whorlAlternateScale=0.88,
+        leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Fiddlehead": ("a young fern: one thick stem that leaves the ground straight and winds up into a crozier, with pairs "
+                   "of small leaves standing out either side of the coil", sp(
+        initialTips=1, maxTips=1, maxDepth=38, maxTotalSpawnedObjects=300, segmentLength=4.4, segmentTaper=0.988,
+        stemScale=(0.9, 0.6, 0.96), leafScale=(0.5, 0.3, 0.95), depthTaper=0.978, prismJitter=0.04,
+        tropism=0.0, wander=0.0, spreadDegrees=0, curlDegrees=44.0, leafArrangement=1, whorlBelly=0.8,
+        whorlStartDepth=7, whorlEvery=1, whorlLeaves=4, whorlRadius=6.8, leafPitchDegrees=-24, whorlAlternateScale=0.6,
+        leafSize=(3.4, 3.4, 1.0), growPeriod=0.7)),
+    "Snowflake": ("a six-armed crystal, flat: every arm carries the same side branches at sixty degrees, longest near its "
+                  "middle", sp(
+        initialTips=6, maxTips=6, maxDepth=11, maxTotalSpawnedObjects=420, segmentLength=4.0,
+        stemScale=(0.7, 0.4, 0.98), leafScale=(0.35, 0.55, 0.96), depthTaper=0.97, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=150, shootLayout=1, rootStandoff=5.0, leafArrangement=2, whorlBelly=0.9,
+        whorlStartDepth=2, whorlEvery=2, whorlLeaves=4, whorlRadius=7.2, leafPitchDegrees=-30, whorlAlternateScale=0.75,
+        leafSize=(2.6, 2.6, 1.0), growPeriod=0.8)),
 }
+
+
+# Each of these is one figure, so each stops when it is finished and only grows back what was eaten.
+for _line, _s in SPECIES.values():
+    _s["holdsForm"] = 1
 
 
 def guid(name):

@@ -167,20 +167,6 @@ def moths(w):
         w.rod([s.p(0, -110, 0), s.p(0, 100, 0)], 26, 26, 24, N)
 
 
-def plumes(w):
-    for i, d in enumerate(W.fibonacci(10)):
-        s = Seat(d * 440, d, i * 2.4)
-        spine = [s.p(260 * math.sin(t * 2.2) * t, 60 * math.sin(3 * t + i), 640 * t * (1 - 0.18 * t)) for t in np.linspace(0, 1, 60)]
-        w.rod(spine, 9, 9, 24, N, taper=lambda t: 1.3 - t)
-        for k in range(4, 58):
-            along = W.unit(spine[k + 1] - spine[k - 1])
-            side = W.unit(np.cross(along, s.y))
-            L = 105 * math.sin(math.pi * (k / 60) ** 0.7) + 12
-            for m in (-1, 1):
-                b = [spine[k] + (side * m * q + along * 0.62 * q * (0.6 + q / 160)) for q in np.linspace(9, L, 6)]
-                w.rod(b, 6.5, 1.6, 26, T[i % 3] if (k // 5) % 4 else T[(i + 1) % 3], normal=s.y)
-
-
 def curtains(w):
     for i in range(6):
         d = OCTA[i]
@@ -200,36 +186,6 @@ def urchins(w):
         for k, q in enumerate(W.fibonacci(84)):
             L = r * (1.3 + 0.8 * (k % 3))
             w.rod([c + q * (r + 6), c + q * (r + L)], 4.5, 4.5, 34, T[i % 3] if k % 3 else N, W.DANGER if k % 3 == 2 else W.PLAIN, taper=lambda t: 1.5 - 1.1 * t)
-
-
-def fiddleheads(w):
-    for i, d in enumerate(W.fibonacci(12)):
-        s = Seat(d * 430, d, i * 1.9)
-        pts, h, p = [], math.pi / 2, np.array([0.0, 0.0])
-        for k in range(120):
-            pts.append(p.copy())
-            h -= 0.012 + 0.0000105 * k ** 2.35
-            p = p + np.array([math.cos(h), math.sin(h)]) * (8.6 - k * 0.045)
-        P = [s.p(x, 0, z) for x, z in pts]
-        w.rod(P, 20, 14, 13, T[i % 3], normal=s.y, taper=lambda t: 1.35 - t)
-        for k in range(24, 116, 3):
-            a = W.unit(P[k + 1] - P[k])
-            for m in (-1, 1):
-                w.rod([P[k] + s.y * m * 14, P[k] + s.y * m * (74 - k * 0.45) + a * 24], 9, 2, 20, N if k % 9 == 0 else T[i % 3], normal=np.cross(a, s.y))
-
-
-def snowflakes(w):
-    for i, d in enumerate(W.fibonacci(13)):
-        s, R = Seat(d * 800, W.unit(d + 0.6 * w.rng.normal(size=3)), i), 170 + 70 * math.sin(i * 2.7)
-        for k in range(6):
-            a = k * TAU / 6
-            w.rod([s.polar(16, a), s.polar(R, a)], 11, 6, 18, T[i % 3], normal=s.z)
-            for q in (0.36, 0.56, 0.76):
-                for m in (-1, 1):
-                    e, b = s.polar(R * q, a), a + m * TAU / 6
-                    o = s.polar(1, b) - s.o
-                    w.rod([e + o * 12, e + o * R * (0.95 - q) * 0.95], 8, 5, 15, N if q == 0.56 else T[i % 3], normal=s.z)
-        w.ring(s.o, s.z, R * 0.24, 9, 6, 6, N)
 
 
 def helix(w):
@@ -331,11 +287,8 @@ LINEUP = {
     "lotus": ("Lotus", "Drop into an opening flower and out between its petals", "Reed, Frond, Rosette", "Dragonfly, Heron, Tadpole", "nothing"),
     "cones": ("Cones", "Follow the two spirals of scales the opposite ways", "Pine, Star Moss, Haircap", "Beetle, Swift, Rootvole", "crossbill bird"),
     "moths": ("Moth Court", "Skim the wings and cross the eyespots", "Veil Lantern, Frond", "Wisp, Weaver, Heron", "moth, caterpillar"),
-    "plumes": ("Plumes", "Surf the vane of a feather from quill to tip", "Haircap, Tendril", "Tern, Swift, Heron, Kite Tail flock", "nothing"),
     "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "urchins": ("Urchins", "The dangerous one, all needles and narrow gaps", "Cacti, Coral", "Brittlestar, Clawfish, Shark", "urchin that walks, sea otter hunter"),
-    "fiddleheads": ("Fiddleheads", "Wind into an uncurling fern and back out", "Frond, Rock Tripe, Moss Campion", "Beetle, Dragonfly, Rootvole", "nothing"),
-    "snowflakes": ("Snowfall", "Pick a line through thirteen six-armed crystals", "Glacier Mouse, Map Lichen, Rock Jasmine", "Tern, Glasscud, Whale", "ice fish"),
     "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
     "kraken": ("Kraken", "Eight arms hold the core; run the suckers", "Giant Kelp, Coral", "Clawfish, Nettle, QuadFish", "octopus (built in the lab, not in the game)"),
     "siphonophore": ("Siphonophore", "Chase one endless animal along its whole length", "Beard Lichen, Veil Lantern", "Lantern, Nettle, Glasscud", "nothing"),

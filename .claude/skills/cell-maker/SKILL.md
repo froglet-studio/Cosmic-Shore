@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -78,7 +78,9 @@ does; the world then holds only what lies under it. The steps:
    1 fan, 2 ball, with `rootStandoff` far enough out that neighbouring roots are 0.4 of a segment apart), how they rise
    (`tropism`, `wander`) and what they end in (`terminalWhorlScale`, `terminalWhorlInPlane` for a fan; a negative
    `leafPitchDegrees` opens a cup outward, and a tip leaf under 3.4 long is refused by its own stalk). Keep it garden
-   sized: a prism may be 7.4 units long at most. The cell's `scale` (6 or 7) makes it the subject.
+   sized: a prism may be 7.4 units long at most. Leaves in pairs (`leafArrangement` 1 across the plane of the curl, 2 in it;
+   4 or 6 leaves make barbs two or three prisms long), `whorlBelly` for a vane's outline and `curlDegrees` for a coil make
+   feathers, ferns and crystals. Keep every segment over 2.4 long at the tip, or the small Mass form chokes on its own coil. The cell's `scale` (6 or 7) makes it the subject.
 2. Give `maxTotalSpawnedObjects` 1.6 times the prisms of the full form: Space gets 0.7 of it, and a plant that runs out
    stops with bare stalks.
 3. Plant several of one species at one seat, in different elements and scales, on a site kind no other plant uses. Each

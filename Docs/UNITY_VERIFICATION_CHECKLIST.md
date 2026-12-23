@@ -1731,8 +1731,12 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 4. Frame rate with every fan grown, and while threading the eyes. Is it too crowded, or too empty between the fans?
 5. Spawn Matrix: Peacock, all four elements, garden sized. An old plant (Rosette, Reed, Arbor) looks as it did.
 6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
-7. Cell Selector: Thistledown and Anemones, the last two entries. Do the seed heads grow round, with the small dangerous
+7. Cell Selector: Thistledown and Anemones. Do the seed heads grow round, with the small dangerous
    head in the middle? Do both crowns of an anemone grow from its mouth without choking each other? Frame rate as above.
+8. Cell Selector: Fiddleheads, Plumes and Snowfall, the last three entries. Do the feathers' barbs open in pairs, do the ferns
+   end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
+9. In any of these six cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all six draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 

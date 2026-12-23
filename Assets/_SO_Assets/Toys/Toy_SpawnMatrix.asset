@@ -536,6 +536,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6aa1fd372e1ce57af6d42d24812b88f, type: 2}
     - {fileID: 11400000, guid: 65eaa05172e2cddac81739e2d28a8a58, type: 2}
     - {fileID: 11400000, guid: cdc119006245ed9b6759f02c4a9e1302, type: 2}
+  - Name: Quill
+    ElementConfigs:
+    - {fileID: 11400000, guid: e2c26dc3b9f820063e43d9170c71c8b0, type: 2}
+    - {fileID: 11400000, guid: 7f05f2ab56cfca73c35628301b8b3f30, type: 2}
+    - {fileID: 11400000, guid: 2f19946f446785608cc1501544eca87c, type: 2}
+    - {fileID: 11400000, guid: d06fbf0eeddf9a5c22347bdbcbda0edf, type: 2}
+  - Name: Fiddlehead
+    ElementConfigs:
+    - {fileID: 11400000, guid: f11632b96c19ae74c01001eeb7560bf5, type: 2}
+    - {fileID: 11400000, guid: f39421b9880d06287aac4bbd739bf026, type: 2}
+    - {fileID: 11400000, guid: 9a70064ee13efdea7d72b87b72701751, type: 2}
+    - {fileID: 11400000, guid: 8b93061dc530be7a0b136587e17af449, type: 2}
+  - Name: Snowflake
+    ElementConfigs:
+    - {fileID: 11400000, guid: e372e33e2e0be77d5e5eaae00e7235c2, type: 2}
+    - {fileID: 11400000, guid: 303187c52be2b64b1abcc14ef12fd2ee, type: 2}
+    - {fileID: 11400000, guid: 2549580e18a643fac2f84b00b5004e94, type: 2}
+    - {fileID: 11400000, guid: 891d9a94855feb3928f34dfe534dd6b9, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -743,6 +761,12 @@ MonoBehaviour:
     Description: "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant."
   - Species: Anemone
     Description: "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant."
+  - Species: Quill
+    Description: "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant."
+  - Species: Fiddlehead
+    Description: "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant."
+  - Species: Snowflake
+    Description: "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
