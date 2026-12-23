@@ -1090,7 +1090,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, transform.position);
+            if (audio) audio.PlayVesselSFXEvent(reference, transform.position, _status);
         }
 
         // A vessel swap or despawn drops the squeeze and collapses the hole.

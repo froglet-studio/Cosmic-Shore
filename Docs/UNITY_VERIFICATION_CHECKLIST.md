@@ -32483,3 +32483,14 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## 🔴 Slingshot sound: rivals' abilities and pile-ups (2026-12-23, NOT RUN IN EDITOR)
+
+Every AI Stoat's warp and fling (2D placeholders) played on the player's hull at full volume, and a hull through a wall
+started one impact per prism in one frame. Checked outside Unity: the shipped banks rendered through FMOD 2.03.13 with
+a synthetic race's timings, and `OneShotFrameGateTests` (4) on NUnit. The game itself was not played.
+- [ ] EditMode: `OneShotFrameGateTests` and `ProjectileFireCostTests` green in the Test Runner.
+- [ ] Slingshot, Stoat, AI rivals: your own warp and fling are heard; a rival's across the course are not.
+- [ ] Fly through a ruin at I4: impacts are heard, with no crackle or distortion.
+- [ ] Lay a hole beside your own trail: the prisms it eats are heard as a steady break-up, not a wall of noise.
+- [ ] Another mode (Sparrow full-auto, a blast in a forest): shots and breaks still sound full.
