@@ -268,6 +268,20 @@ namespace CosmicShore.Tests
             Assert.IsEmpty(member.GetComponentsInChildren<HealthPrism>(true), "a member's prisms are made at run time from its part");
         }
 
+        /// <summary>A jousted member's limb withers (its spindle's object is destroyed) while its prisms ride on at its root
+        /// (Docs/ECOSYSTEM.md section 26.11), so the spindle must be an object of its own under the root.</summary>
+        [Test]
+        public void AMembersLimbCanWitherAwayFromTheBodyItLeaves()
+        {
+            var colony = OnPrefab<ShapeshifterColony>(ColonyPrefabPath);
+            var member = new SerializedObject(colony).FindProperty("memberPrefab").objectReferenceValue as ShapeshifterMember;
+            Assert.IsNotNull(member, "no member prefab");
+            var limb = new SerializedObject(member).FindProperty("body").objectReferenceValue as Spindle;
+            Assert.IsNotNull(limb, "a member's body is a spindle");
+            Assert.AreNotSame(member.gameObject, limb.gameObject, "the limb is the member's root: its wither would take the prisms with it");
+            Assert.IsTrue(limb.transform.IsChildOf(member.transform));
+        }
+
         [Test]
         public void EverySpeciesAShapeshifterCanBecomeIsARealOne()
         {

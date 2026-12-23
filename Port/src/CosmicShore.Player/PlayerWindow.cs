@@ -222,6 +222,7 @@ namespace CosmicShore.Player
             // cannot run away the simulation. FrameTimingManager measures the real frame in both kinds of run.
             float step = Scripted ? 1f / 60f : (float)dt;
             if (EngineLink.Active) EngineLink.ApplyInput(_inputBridge);
+            FilmCamera.Restore();   // the game's camera is back where the game left it before anything reads it
             _inputBridge.BeforeTick();
             BeforeTick?.Invoke(step);
             _script.BeforeTick(_frameIndex);
@@ -246,7 +247,7 @@ namespace CosmicShore.Player
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
             PlayerAudio.Hush(HostWindow.Owner != 0 && _window is IWindow { IsVisible: false } && !EngineLink.Active);
             _boot.Tick(step);
-            if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
+            if (_boot.QuitNow || HostProcess.Gone || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
             // One clock for every frame figure (session report, F3, the control port, the game's DiagnosticsHUD):
             // the frame the loop just completed, as FrameTimingManager measured it.
@@ -342,6 +343,7 @@ namespace CosmicShore.Player
             int w = vs?.w ?? winW, h = vs?.h ?? winH;
             Screen.width = w;
             Screen.height = h;
+            FilmCamera.Apply(_frameIndex);
             if (HostIdle || (HostBooting && !BootDrawDue())) { _frameIndex++; return; }
             // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
             if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
@@ -374,7 +376,7 @@ namespace CosmicShore.Player
             _gl.ClearStencil(0);
             _gl.Clear(ClearBufferMask.DepthBufferBit | ClearBufferMask.StencilBufferBit);
 
-            _ui.Render(w, h);
+            if (!FilmCamera.HidesHud) _ui.Render(w, h);   // a trailer shot is the game, not its HUD
             _gpu?.Begin(6);
             RenderCpuSplit.Begin(RenderCpuSplit.Present);
             if (vs != null)

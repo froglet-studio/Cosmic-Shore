@@ -39,7 +39,9 @@ namespace CosmicShore.Gameplay
     /// that count: the member whose station that layout no longer has changes into the dead member's part and swims to
     /// its place. Below its tier the colony becomes the smaller colony the ladder names (a dragon hurt below 30
     /// crystals is a kraken, then a siphonophore, then a whale), every member changing part as it goes. It dies when
-    /// its last member does. Nothing is added: a colony only ever closes ranks.</para>
+    /// its last member does. Nothing is added: a colony only ever closes ranks. A member whose crystal was JOUSTED is the
+    /// exception: the body carries its prisms at their station and is left standing whole once every crystal is taken
+    /// (ShapeshifterColony.Remains.cs).</para>
     ///
     /// <para>Colliders: a member's prisms are ordinary body prisms, so the platform's proximity collider LOD
     /// (<c>PrismColliderLodManager</c>) keeps only those near a vessel or a shot live; a kaiju of 1,500 prisms costs
@@ -594,6 +596,7 @@ namespace CosmicShore.Gameplay
                 }
                 slot.Member.SyncBodyPrismsToIndex();
             }
+            PoseCarried(colony);
             if (_triggerAt >= 0f) RippleTrigger();
 
             // (a puppet whose last member is gone waits for the host's word on the anchor: it grows no heart back)
@@ -741,6 +744,7 @@ namespace CosmicShore.Gameplay
             int at = _slots.FindIndex(s => s.Member == member);
             if (at < 0) return;
             _lastDeathStyle = (byte)member.DeathStyleForReplication;
+            if (member.IsCarried && _born) _dead.Add(_slots[at]);
             _slots.RemoveAt(at);
             // A puppet: the host decided this death and closes ranks; its topology moves the rest (ApplyTopology).
             if (!IsSimAuthority) return;
@@ -757,7 +761,8 @@ namespace CosmicShore.Gameplay
                 Die(killerName);
                 return;
             }
-            CloseRanks();
+            if (member.IsCarried) PublishTopology();    // its crystal was taken: the body keeps its shape and carries it
+            else CloseRanks();
         }
 
         readonly List<int> _open = new();
@@ -781,6 +786,7 @@ namespace CosmicShore.Gameplay
         {
             _closeRanksOwed = false;
             _goneUnborn.Clear();
+            LayDownTheDead();       // the body is about to take another shape: its dead stay where they are
             int crystals = _slots.Count;
             int now;
             if (_recipes != null)
@@ -906,6 +912,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < _slots.Count; i++)
                 if (_slots[i].Member) _slots[i].Member.Depart();
             _slots.Clear();
+            TakeTheDeadAlong();
             StopAllCoroutines();
             Destroy(gameObject);
         }
@@ -1071,13 +1078,17 @@ namespace CosmicShore.Gameplay
             {
                 var slot = _slots[i];
                 if (System.Array.IndexOf(state.Members, slot.Id) >= 0) continue;
-                _slots.RemoveAt(i);
-                if (!slot.Member || slot.Member.IsDead) continue;
-                if (state.Left != null && System.Array.IndexOf(state.Left, slot.Id) >= 0) slot.Member.Depart();
-                else slot.Member.ApplyReplicatedDeath((LifeformDeathStyle)state.DeathStyle);
+                if (slot.Member && !slot.Member.IsDead)
+                {
+                    if (state.Left != null && System.Array.IndexOf(state.Left, slot.Id) >= 0) slot.Member.Depart();
+                    else slot.Member.ApplyReplicatedDeath((LifeformDeathStyle)state.DeathStyle);   // HandleMemberDeath takes its slot
+                }
+                _slots.Remove(slot);
             }
 
             bool reshaped = state.Colony != _colony || state.Members.Length != _layoutCount;
+            // the host's body took another shape, or nobody lives in it: it laid its dead down
+            if (reshaped || System.Array.TrueForAll(state.Members, id => id == KaijuTopologyState.NoMember)) LayDownTheDead();
             // before a member is born or moved: its crystal is its station's in THIS colony (BearMember reads _colony)
             _colony = state.Colony;
             _layoutCount = state.Members.Length;
@@ -1171,7 +1182,7 @@ namespace CosmicShore.Gameplay
         public override void ApplyReplicatedBodyPrismLoss(int prismIndex, string killerName)
         {
             ColonyMemberPrism.Unpack(prismIndex, out int id, out int prism);
-            var slot = _slots.Find(s => s.Id == id);
+            var slot = _slots.Find(s => s.Id == id) ?? _dead.Find(s => s.Id == id);
             if (slot != null && slot.Member) slot.Member.ApplyColonyPrismLoss(prism, killerName);
         }
 
@@ -1179,8 +1190,11 @@ namespace CosmicShore.Gameplay
         {
             // A puppet's members cannot outlive it: nothing else would ever decide what becomes of them.
             if (!IsSimAuthority)
+            {
                 for (int i = 0; i < _slots.Count; i++)
                     if (_slots[i].Member) Destroy(_slots[i].Member.gameObject);
+                TakeTheDeadAlong();
+            }
             base.OnDestroy();
         }
 
@@ -1207,10 +1221,12 @@ namespace CosmicShore.Gameplay
             return seconds;
         }
 
-        /// <summary>Every member has gone its own way (each through its own sealed death, dropping its own heart). Only
-        /// the anchor is left: remove it. It has no crystal by design.</summary>
+        /// <summary>Every member has gone its own way (each through its own sealed death, dropping its own heart). The
+        /// body it carries (every crystal jousted out) is left standing, and the anchor, which has no crystal by design,
+        /// is removed.</summary>
         protected override void OnDeath(string killerName = "")
         {
+            LayDownTheDead();
             FreeColonyHeart();
             StopAllCoroutines();
             Destroy(gameObject);
@@ -1253,6 +1269,7 @@ namespace CosmicShore.Gameplay
         public bool BreakApart()
         {
             if (!_born || _departing || !s_merged.Contains(this)) return false;
+            LayDownTheDead();
             for (int i = _slots.Count - 1; i >= 0; i--) GoFree(_slots[i]);
             _slots.Clear();
             // every guest's copy lets its freed members go (the topology's Left) before the colony is gone (S4), as the
@@ -1286,7 +1303,8 @@ namespace CosmicShore.Gameplay
             // at the body's middle: its centre when that is inside the body, else its middle member (a long body)
             var c = Vector3.zero;
             for (int i = 0; i < _slots.Count; i++) c += _slots[i].Member.transform.position;
-            c /= _slots.Count;
+            for (int i = 0; i < _dead.Count; i++) c += _dead[i].Member.transform.position;     // the whole body, dead stations too
+            c /= _slots.Count + _dead.Count;
             float nearestSq = float.MaxValue;
             for (int i = 0; i < _slots.Count; i++) nearestSq = Mathf.Min(nearestSq, (_slots[i].Member.transform.position - c).sqrMagnitude);
             float within = 2f * shapes.SeedCellRadius + 100f;
@@ -1337,6 +1355,7 @@ namespace CosmicShore.Gameplay
 
         void TryAbsorb(ShapeshifterLibrary.Colony colony)
         {
+            if (_dead.Count > 0) return;     // its dead hold their stations: it cannot take another shape and keep them
             int c = _slots.Count;
             if (c >= colony.Hi || !_recipes.Has(_colony, c) || !_recipes.Has(_colony, c + 1)) return;
             var now = _recipes.Recipe(_colony, c);
