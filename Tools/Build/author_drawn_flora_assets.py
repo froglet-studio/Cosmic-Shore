@@ -29,6 +29,7 @@ import author_alpine_flora_assets as alpine  # noqa: E402
 REPO = alpine.REPO
 sp = alpine.sp
 
+# leafPitchDegrees: positive leans a whorl back toward the root (a skirt), negative opens it outward (a cup).
 # species -> (one line: which feature of the drawing the parameters carry, parameters)
 SPECIES = {
     "Peacock": ("a fan of eyed feathers in one plane: fifteen bare straight stalks side by side, each ending in one "
@@ -38,6 +39,19 @@ SPECIES = {
         tropism=0.0, wander=0.0, spreadDegrees=78, shootLayout=1, rootStandoff=11.0, terminalWhorlInPlane=1,
         whorlLeaves=14, whorlRadius=7.0, leafPitchDegrees=0, whorlAlternateScale=1.0, terminalWhorlScale=1.0,
         leafSize=(2.4, 2.4, 1.0), growPeriod=0.9)),
+    "Thistledown": ("a ball of seeds on hair-fine stalks: forty-four shoots spread evenly over a whole sphere, each "
+                    "ending in a cup of seven bristles that opens outward", sp(
+        initialTips=44, maxTips=44, maxDepth=6, maxTotalSpawnedObjects=960, segmentLength=4.0,
+        stemScale=(0.2, 0.2, 0.95), leafScale=(0.35, 0.25, 1.0), depthTaper=1.0, prismJitter=0.05,
+        tropism=0.0, wander=0.0, spreadDegrees=0, shootLayout=2, rootStandoff=7.0,
+        whorlLeaves=7, whorlRadius=5.0, leafPitchDegrees=-48, whorlAlternateScale=1.0, terminalWhorlScale=1.0,
+        leafSize=(2.0, 2.0, 1.0), growPeriod=0.6)),
+    "Anemone": ("a crown of tentacles round an open mouth: thirty thick shoots leaning out all round, each curling back "
+                "up and ending in a small open star", sp(
+        initialTips=30, maxTips=30, maxDepth=9, maxTotalSpawnedObjects=640, segmentLength=4.0,
+        stemScale=(0.42, 0.42, 0.92), leafScale=(0.5, 0.5, 0.62), depthTaper=0.97, prismJitter=0.05,
+        tropism=0.35, wander=0.03, spreadDegrees=62, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
+        whorlAlternateScale=1.0, terminalWhorlScale=1.0, leafSize=(3.0, 3.0, 1.0), growPeriod=0.8)),
 }
 
 

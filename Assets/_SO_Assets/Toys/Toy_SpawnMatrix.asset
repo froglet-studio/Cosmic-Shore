@@ -524,6 +524,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c1092c0bce8fc8c6aac6fed6c65f0e2e, type: 2}
     - {fileID: 11400000, guid: 3b8b98a706daa41226bf0cad85a965c5, type: 2}
     - {fileID: 11400000, guid: ad2528ee78c24a00ef683303ca3931fe, type: 2}
+  - Name: Thistledown
+    ElementConfigs:
+    - {fileID: 11400000, guid: 46a366e32b3c4db543c7a412e6833d5c, type: 2}
+    - {fileID: 11400000, guid: e822b9b57ce6b26fec6d7bd476411516, type: 2}
+    - {fileID: 11400000, guid: 77e6f539009ed631ca23d1684d48329f, type: 2}
+    - {fileID: 11400000, guid: 919a678aa5ff330acac8cb524aad9124, type: 2}
+  - Name: Anemone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 496bc5406c8df7fce69ddceeb2eb7a79, type: 2}
+    - {fileID: 11400000, guid: d6aa1fd372e1ce57af6d42d24812b88f, type: 2}
+    - {fileID: 11400000, guid: 65eaa05172e2cddac81739e2d28a8a58, type: 2}
+    - {fileID: 11400000, guid: cdc119006245ed9b6759f02c4a9e1302, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -727,6 +739,10 @@ MonoBehaviour:
     Description: "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant."
   - Species: Peacock
     Description: "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant."
+  - Species: Thistledown
+    Description: "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant."
+  - Species: Anemone
+    Description: "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
