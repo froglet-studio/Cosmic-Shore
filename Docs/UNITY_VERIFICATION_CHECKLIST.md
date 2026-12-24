@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Clay Army and The Great Cellar (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clay Army**: down a trench at shoulder height, between the spears. Do the soldiers read as soldiers from the side and from above?
+2. **The Great Cellar**: straight through an open barrel on the wall, then a smaller one on the floor. Is there room for a big vessel in both?
+
 ## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
