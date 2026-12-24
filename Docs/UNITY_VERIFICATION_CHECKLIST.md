@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Four more cave cells, fourth batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Winding Stairs**: down the well of a tower between the rails, out at an arch, along a bridge. Do the bridges line up with the arches?
+2. **Shell Grotto**: circle a room close to its wall. Can you tell a fan, a snail, a star and a sand dollar apart at speed?
+3. **Crystal Giants**: roll round one crystal from foot to roof. Is the way between two of them always wide enough?
+4. **Lace Rock**: down a pit, through a window into the next. Do the bands of colour help you or hide the edges?
+
 ## 🔴 Seven more cave cells, third batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
