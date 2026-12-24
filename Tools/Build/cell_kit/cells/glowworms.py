@@ -110,14 +110,14 @@ def build(w):
             w.add(d * (z + 8), W.frame(d, u), (30, 30, 30), c)   # the drop at the end
             n += 1
     w.part = "roof"                                            # dark rock, so that only the worms shine
-    D = seats(2700)
+    D = seats(2500)
     H = roof(D)
     X = swell(D)
     for d, h, x in zip(D, H, X):
         u, v = W.tangent_pair(d)
         rib = abs(math.sin(CURTAINS * x))
         down = W.unit(sum(e * float(swell(W.unit(d + 0.02 * e))[0] - x) for e in (u, v)) + 1e-9 * u)
-        w.plate(d * (h + 16), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE)
+        w.plate(d * min(h + 16, 1126), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE)
     w.part = "river"                                           # quiet water: long blue strokes that run with the bends
     for k in range(-5, 6):
         for j in range(0, 900, 6):

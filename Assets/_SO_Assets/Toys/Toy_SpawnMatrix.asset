@@ -2006,6 +2006,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0f2fcef04ebd5057900865a9b1a68bb0, type: 2}
     - {fileID: 11400000, guid: 18a2a916bb77cfa93dc4bb594f6597f8, type: 2}
     - {fileID: 11400000, guid: aff78cb4332282eda6c58cdc848aacc7, type: 2}
+  - Name: WindPine
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2ec04773e73ff62fc9cb8f1bc93ba0d9, type: 2}
+    - {fileID: 11400000, guid: 67b2b965778faa8d3713e9e8df8f123c, type: 2}
+    - {fileID: 11400000, guid: 41ece6408a4b9279feaf31e54096d512, type: 2}
+    - {fileID: 11400000, guid: 7f9f38a2ab8cf78d0eaa054087a41850, type: 2}
+  - Name: Saguaro
+    ElementConfigs:
+    - {fileID: 11400000, guid: a66b967c0456c04275045f156ac26c42, type: 2}
+    - {fileID: 11400000, guid: fc1d2a3267b39531382fd4cb3b74d011, type: 2}
+    - {fileID: 11400000, guid: 93bc83de4b706374e90f137c35001514, type: 2}
+    - {fileID: 11400000, guid: a4ff7120959b153936a2c738fb53a492, type: 2}
+  - Name: SpiralAloe
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3554f362ddc81ad5d240d00f1f875638, type: 2}
+    - {fileID: 11400000, guid: d990996ee66e766998ca1cf4311c2f30, type: 2}
+    - {fileID: 11400000, guid: 4df40a17da0abb8c2b5afe418e09ba10, type: 2}
+    - {fileID: 11400000, guid: e5099be04f62a084cd6e74d3d0e882fc, type: 2}
+  - Name: Banana
+    ElementConfigs:
+    - {fileID: 11400000, guid: b6e0c08ece96aa58fee786fd592ece23, type: 2}
+    - {fileID: 11400000, guid: 94087d2de2830fb3f0d445d3c92013c9, type: 2}
+    - {fileID: 11400000, guid: 67654931ef5838a53bdaa8fa6c382837, type: 2}
+    - {fileID: 11400000, guid: 6f89678f4cdae189a2212efe217e13ec, type: 2}
+  - Name: Grapevine
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8ef05027aa5f6bb5e463b73faa0c195c, type: 2}
+    - {fileID: 11400000, guid: 2aeb75686b951af7495c9e69972b18d3, type: 2}
+    - {fileID: 11400000, guid: 520ea0aa507708aa3ddbec924f298b91, type: 2}
+    - {fileID: 11400000, guid: 47e6ff6dca7e8d42b98e60118a3af56e, type: 2}
+  - Name: Halimeda
+    ElementConfigs:
+    - {fileID: 11400000, guid: d43e701eccaf796fc34ab2b3d0f07a60, type: 2}
+    - {fileID: 11400000, guid: 5c3b753a7adc3893d8b5a17100bf4bd8, type: 2}
+    - {fileID: 11400000, guid: 3dcfcf641a981ebb15ea146ce634092e, type: 2}
+    - {fileID: 11400000, guid: 4441c3ee41134b6e39493585eb15ecb7, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2707,6 +2743,18 @@ MonoBehaviour:
     Description: "Tall narrow flames that do not flicker, with one slow twist from foot to tip. You can find your way home by them. Each element is its own plant."
   - Species: Fritillary
     Description: "Square-shouldered bells that hang their heads, chequered dark and pale like a board. It is your move. Each element is its own plant."
+  - Species: WindPine
+    Description: "A bent trunk and flat clouds of needles, every one of them gone downwind. The wind has stopped. Nobody has told the tree. Each element is its own plant."
+  - Species: Saguaro
+    Description: "Tall pleated columns with their arms up and a wreath of flowers on every top. It took them a hundred years to raise the first arm. Each element is its own plant."
+  - Species: SpiralAloe
+    Description: "Five arms of fat pointed leaves that turn about the crystal. Look down the middle and see which way it is going. Each element is its own plant."
+  - Species: Banana
+    Description: "Great paddles torn to ribbons, and one heavy bunch on a rope with its bud still shut. The rain sounds different under here. Each element is its own plant."
+  - Species: Grapevine
+    Description: "Two twisted trunks that lean together into an arch, leaves above and clusters below. Whatever it climbed has gone. Each element is its own plant."
+  - Species: Halimeda
+    Description: "Chains of round coins, each one standing on the rim of the last. When it lets them go, they make the beach. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -94,16 +94,16 @@ def body(w):
             if door(a, zz) or window(a, zz):
                 continue
             x, y = wall(a + math.pi / n, zz) - wall(a - math.pi / n, zz), wall(a, zz + dz / 2) - wall(a, zz - dz / 2)
-            f = a / math.tau * VEINS + 0.5                       # it fills in stages: one colour to a stage, meeting in pointed tips between the veins
-            dip = abs(f % 1 - 0.5) * 150
-            turn = (zz > 150 + dip) + (zz > -330 + dip) + (zz > -700 + dip)
+            f = a / math.tau * VEINS + 0.5                       # foot, belly and throat: one colour each, meeting in low pointed tips between the veins
+            dip = abs(f % 1 - 0.5) * 60
+            turn = int(zz > 130 + dip) + int(zz > -300 + dip)
             dom = W.BLUE if j % 11 == 5 and k % 3 == 1 else W.TEAMS[turn % 3]
             w.plate(wall(a, zz), np.cross(x, y), x, (np.linalg.norm(y) * 0.84, 4, np.linalg.norm(x) * 0.84), dom)
         z += dz
         j += 1
     w.part = "frame"
     for b, y in DOORS:                                           # a torn door has a healed rim
-        ring = [wall(b + 124 * math.cos(q) / radius(y), y + 124 * math.sin(q), 5) for q in np.linspace(0, math.tau, 40, endpoint=False)]
+        ring = [wall(b + 124 * math.cos(q) / radius(y), y + 124 * math.sin(q), 12) for q in np.linspace(0, math.tau, 40, endpoint=False)]
         w.rod(ring, 12, 9, 26, W.BLUE, closed=True, normal=wall(b, y) - AXIS * y)
 
 

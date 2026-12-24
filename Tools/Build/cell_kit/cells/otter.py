@@ -85,7 +85,7 @@ def otter(w):
         for k in range(5):
             a = (k - 2) * 0.30
             g = go * math.cos(a) + np.cross(up, go) * math.sin(a)
-            w.rod([B.over(up, g, t, 482 + 26 * math.sin(math.pi * min(1, t / 0.36))) for t in np.linspace(0.02, 0.33, 6)], 36, 27, 32, PALE, normal=W.unit, taper=lambda t: 1.1 - 0.4 * t)
+            w.rod([B.over(up, g, t, 482 + 26 * math.sin(math.pi * min(1, t / 0.36))) for t in np.linspace(0.10, 0.36, 6)], 34, 24, 30, PALE, normal=W.unit, taper=lambda t: 1.1 - 0.4 * t)
         w.part = "foot"                                  # the big webbed hind feet, sticking up out of the water
         hip = BODY.at(0.13, m * 1.7, -20)
         heel = arc(-176, 800, m * 380)

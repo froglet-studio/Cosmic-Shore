@@ -107,7 +107,7 @@ def lids(w):
                 back = W.unit(U * side - W.unit(p) * (U @ W.unit(p)) * side)
                 fold = 1 - abs(2 * s - 1) ** 3
                 c = W.unit(p + back * (44 * row * fold)) * (1040 + 22 * math.sin(row * 1.25))
-                w.plate(flat(c), W.unit(c) + back * 0.35 * math.cos(row * 1.25), q, (43 * (0.35 + 0.65 * fold), 13, np.linalg.norm(q) * 50 / n * 0.86),
+                w.plate(flat(c), W.unit(c) + back * 0.35 * math.cos(row * 1.25), q, (36 * (0.35 + 0.65 * fold), 13, np.linalg.norm(q) * 50 / n * 0.80),
                         W.BLUE if row == 0 else W.TEAMS[0 if top else 1])
         w.part = "lash"
         n = 31 if top else 23

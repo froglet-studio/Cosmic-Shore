@@ -16,8 +16,8 @@ KEY = "weavernests"
 SEED = 17
 NAME = "Weaver Nests"
 DESCRIPTION = "Twelve woven nests hang from one thorny bough, from the first knot to the finished home. Fly up a sleeve into a round chamber, circle the eggs, and slip out between the strands."
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Feather", "streams"),
-         "sky": "River"}
+PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Feather", "streams"),
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "a colony of living weaver birds, each nest one bird's work, some still being woven",
     "today": "bees lay comb cell by cell (ECOSYSTEM 66) and builder colonies lay walls to a plan (BUILDERS_AND_THIEVES 2)",
@@ -25,7 +25,8 @@ ORIGIN = {
 }
 STAGES = (4, 1, 3, 2, 4, 0, 2, 4, 1, 3, 0, 4)          # 0 a ring, 1 a bowl, 2 half a globe, 3 a globe, 4 a home with a sleeve and eggs
 HANG = 1092.0
-HIGH, WIDE = 385.0, 172.0
+HIGH, WIDE = 515.0, 236.0
+BIG = WIDE / 172.0                                       # the doorway and the sleeve were drawn on a nest this much smaller
 WEAVERS = (1, 2, 3, 5, 6, 8, 9, 10)                       # the nests somebody is still at
 SPOTS = W.fibonacci(12)
 ORDER = G.tour(SPOTS)
@@ -54,7 +55,7 @@ def door(t, a):
 
 def weave(w, n, i, stage):
     """Two families of strands wound against each other; where they cross, one is over and the next time under."""
-    own, two = W.TEAMS[i % 3], W.BLUE                 # one nest, one colour: in two teams the weave blurred to grey
+    own = two = W.TEAMS[i % 3]                          # one nest, one colour, both ways: a pale second family made it a ghost
     K, turn = 14, 3.0
     top = {0: 0.10, 1: 0.34, 2: 0.66, 3: 0.985, 4: 0.985}[stage]
     for m in (1, -1):
@@ -65,14 +66,14 @@ def weave(w, n, i, stage):
 
             def lay(run=run):
                 if len(run) > 3:
-                    w.rod(run, 13, 3, 33, own if m > 0 else two, normal=lambda p: p - n.p(0, 0, n.cord + HIGH * 0.6))
+                    w.rod(run, 25, 4, 40, own if m > 0 else two, normal=lambda p: p - n.p(0, 0, n.cord + HIGH * 0.6))
                 run.clear()
             for t in np.linspace(0.02, end, max(6, int(96 * end))):
                 a = a0 + m * turn * t
                 if stage > 1 and door(t, a):
                     lay()
                     continue
-                run.append(n.wall(t, a, m * 5.4 * math.cos(math.pi * 2 * turn * t * K / math.tau)))
+                run.append(n.wall(t, a, m * 6.5 * math.cos(math.pi * 2 * turn * t * K / math.tau)))
             if stage in (1, 2) and len(run) > 3:                        # a loose end, not tucked in yet
                 go = W.unit(run[-1] - run[-3])
                 out = W.unit(run[-1] - n.p(0, 0, n.cord + HIGH * end))
@@ -85,22 +86,22 @@ def ring_door(w, n, i, stage):
     """The ring the bird stood in while it wove, a rope of three; it became the doorway."""
     c = n.wall(0.67, 0.0)
     if stage == 0:
-        c = n.p(0, 0, n.cord + 150)
+        c = n.p(0, 0, n.cord + 165)
     for s in range(3):
         pts = []
         for q in np.linspace(0, math.tau, 60, endpoint=False):
             e = 5.5 * np.array([math.cos(9 * q + s * math.tau / 3), math.sin(9 * q + s * math.tau / 3)])
-            r = 76 + e[0]
-            pts.append(c + n.y * r * math.cos(q) * 0.98 + n.z * r * 0.86 * math.sin(q) + n.x * e[1])
-        w.rod(pts, 5.5, 4, 17, W.BLUE if s else W.TEAMS[(i + 2) % 3], closed=True, normal=n.x)
+            r = 76 * BIG + e[0] * 1.7
+            pts.append(c + n.y * r * math.cos(q) * 0.98 + n.z * r * 0.86 * math.sin(q) + n.x * e[1] * 1.7)
+        w.rod(pts, 10, 8, 22, W.BLUE if s else W.TEAMS[(i + 2) % 3], closed=True, normal=n.x)
     if stage == 0:
         for m in (-1, 1):                                        # the first two straps up to the bough
-            w.rod([n.p(0, m * (6 + 66 * q ** 0.8), n.cord + (92 + 20 * q) * q) for q in np.linspace(0, 1, 9)], 7, 5, 19, W.TEAMS[i % 3], normal=n.x)
+            w.rod([n.p(0, m * (6 + 92 * q ** 0.8), n.cord + (76 + 20 * q) * q) for q in np.linspace(0, 1, 9)], 7, 5, 19, W.TEAMS[i % 3], normal=n.x)
 
 
 def sleeve(w, n, i):
     own, two = W.TEAMS[i % 3], W.BLUE
-    P = np.array([n.p(WIDE * 0.97 + 74 * math.sin(q * 1.9), 0, n.cord + HIGH * 0.67 + 150 * q ** 1.5) for q in np.linspace(0, 1, 40)])
+    P = np.array([n.p(WIDE * 0.97 + 90 * math.sin(q * 1.9), 0, n.cord + HIGH * 0.67 + 150 * q ** 1.5) for q in np.linspace(0, 1, 40)])
     Z = W.unit(np.gradient(P, axis=0))
     K = 9
     for m in (1, -1):
@@ -109,28 +110,28 @@ def sleeve(w, n, i):
             for j, q in enumerate(np.linspace(0, 1, 40)):
                 a = k * math.tau / K + m * q * 2.3
                 x = np.cross(n.y, Z[j])
-                r = 62 + 8 * q * q + m * 5 * math.cos(math.pi * 2 * 2.3 * q * K / math.tau)
+                r = 84 + 10 * q * q + m * 6 * math.cos(math.pi * 2 * 2.3 * q * K / math.tau)
                 line.append(P[j] + (x * math.cos(a) + n.y * math.sin(a)) * r)
-            w.rod(line[3:], 10, 3, 32, own if m > 0 else two, normal=lambda p: p - P[int(np.argmin(np.linalg.norm(P - p, axis=1)))])
-    w.ring(P[-1] + Z[-1] * 6, Z[-1], 71, 8, 6, 26, W.BLUE)
-    w.sow(P[-1] + n.x * 76, n.x, W.LEDGE)
+            w.rod(line[3:], 17, 4, 34, own, normal=lambda p: p - P[int(np.argmin(np.linalg.norm(P - p, axis=1)))])
+    w.ring(P[-1] + Z[-1] * 6, Z[-1], 95, 12, 9, 26, W.BLUE)
+    w.sow(P[-1] + n.x * 102, n.x, W.LEDGE)
 
 
 def eggs(w, n, i):
     for k in range(3):
         a = k * math.tau / 3 + i
-        c = n.p(34 * math.cos(a), 34 * math.sin(a), n.cord + HIGH * 0.80)
+        c = n.p(48 * math.cos(a), 48 * math.sin(a), n.cord + HIGH * 0.80)
         up = W.unit(n.x * math.cos(a) * 0.3 + n.y * math.sin(a) * 0.3 - n.z)
         x, y = W.tangent_pair(up)
         for b in range(1, 6):
             th = math.pi * b / 6
-            r = 17 * math.sin(th)
-            m = max(4, int(r * 0.52))
+            r = 26 * math.sin(th)
+            m = max(4, int(r * 0.36))
             for j in range(m):
                 q = (j + 0.5 * (b % 2)) * math.tau / m
                 o = x * math.cos(q) + y * math.sin(q)
-                w.plate(c + o * r + up * 25 * math.cos(th), W.unit(o * math.sin(th) + up * 0.6 * math.cos(th)), np.cross(up, o),
-                        (8.6, 3, math.tau * r / m * 0.8), W.BLUE if b != 3 else W.TEAMS[(i + 2) % 3])
+                w.plate(c + o * r + up * 38 * math.cos(th), W.unit(o * math.sin(th) + up * 0.6 * math.cos(th)), np.cross(up, o),
+                        (13, 4, math.tau * r / m * 0.8), W.BLUE if b != 3 else W.TEAMS[(i + 2) % 3])
 
 
 def bird(w, n, i, stage):
@@ -238,7 +239,6 @@ def build(w):
             b = q * 1.7
             w.plate(e * (424 + 4 * (q % 3)), e, t1 * math.cos(b) + t2 * math.sin(b), (5, 3, 21), W.TEAMS[(i + q % 2) % 3])
     bough(w)
-    B.first(w, "bird")
 
 
 def at(i, x, y, z, to, fov):
@@ -248,9 +248,9 @@ def at(i, x, y, z, to, fov):
 
 SHOTS = {
     "whole": {"azimuth": 34, "elevation": 20, "radius": 1040, "distance": 0.94, "centreOrigin": True, "fov": 48},
-    "home": at(0, 470, 360, 330, (40, 0, 330), 66),
-    "inside": at(4, -100, -50, 230, (130, 20, 390), 98),
-    "weaver": at(3, 430, 420, 330, (90, 120, 260), 66),
+    "home": at(0, 620, 420, 380, (40, 0, 360), 70),
+    "inside": at(4, -130, -70, 270, (170, 20, 440), 98),
+    "weaver": at(3, 560, 520, 400, (110, 150, 320), 66),
 }
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.6},
