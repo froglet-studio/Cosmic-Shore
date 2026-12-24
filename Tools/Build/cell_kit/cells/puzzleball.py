@@ -123,7 +123,7 @@ def eye(at, to, fov=84):
 _u, _v = W.tangent_pair(AXIS)
 _d = doors(0.0)[3]
 SHOTS = {
-    "whole": {"azimuth": 24, "elevation": 22, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": -147, "elevation": -25, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
     "road": eye(AXIS * 1168 + _u * 70, AXIS * 400 - _u * 30, 92),
     "between": eye(W.unit(_d + 0.45 * _v) * 985, W.unit(_d * 0.6 - _v) * 960, 96),
     "deep": eye(W.unit(_u + 0.2 * AXIS) * 745, W.unit(_v + 0.4 * _u) * 700, 96),

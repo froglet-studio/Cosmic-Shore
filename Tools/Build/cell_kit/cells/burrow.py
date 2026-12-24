@@ -135,7 +135,7 @@ def eye(at, to, fov=84):
 
 _k = len(PATH) // 2 - (len(PATH) // 2) % 15 + 2
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 145, "elevation": -29, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "tunnel": eye(PATH[_k], PATH[_k + 7], 92),
     "window": eye(PATH[_k + 20] + W.unit(PATH[_k + 20]) * 40, PATH[_k + 20] * 0.4 + GO[_k] * 60, 92),
     "hollow": eye(_x * 760, -_y * 700 + AXIS * 260, 92),
@@ -149,5 +149,5 @@ FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 1.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Beetle", "Time"), ("Beetle", "Space"), ("Rootvole", "Mass"), ("Wisp", "Charge"), ("Copepod", "Mass"), ("Glasscud", "Time"))]
+    ("Beetle", "Time"), ("Beetle", "Space"), ("Rootvole", "Mass"), ("StarMole", "Time"), ("StarMole", "Space"), ("Wisp", "Charge"), ("Copepod", "Mass"), ("Glasscud", "Time"))]
 HIVES = []

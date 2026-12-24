@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lace Rock Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lace Rock
+  Description: Sandstone the wind has eaten until only the walls between the pits are left. Every pit is a winding tunnel to the core, and most have a window into the next. The old beds run through all of them in bands of colour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff4355638b74cf8aeb4674f47f387655, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f19f6f81bf771a1f78ed9fd3525834fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 18500
+    RestlessExit: 18300
+    FrenzyEnter: 37200
+    FrenzyExit: 36600
+    RestlessEnterVolume: 157308200
+    RestlessExitVolume: 157305000
+    FrenzyEnterVolume: 157381600
+    FrenzyExitVolume: 157372000

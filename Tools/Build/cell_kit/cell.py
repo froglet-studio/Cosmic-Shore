@@ -2,6 +2,7 @@
 """
 The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
 
+    python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
@@ -481,6 +482,41 @@ def taken(m):
     return ""
 
 
+def names():
+    """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
+    four cells were made twice in a day by people who looked at the trunk alone."""
+    import subprocess
+    here = "Tools/Build/cell_kit/cells"
+
+    def out(*args):
+        r = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
+        return r.stdout
+
+    def show(ref, path):
+        text = out("git", "show", f"{ref}:{path}")
+        name = re.search(r'(?m)^NAME = ["\'](.+?)["\']', text)
+        about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
+        return f"  {name.group(1) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
+
+    out("git", "fetch", "-q", "origin", "bleeding-edge")
+    trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
+    print(f"bleeding-edge, {len(trunk)} cells")
+    print("\n".join(sorted(show("origin/bleeding-edge", p) for p in trunk)))
+    repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
+    pulls = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100", "--jq", '.[]|"\\(.number) \\(.title)"')
+    for line in pulls.splitlines():
+        number, title = line.split(" ", 1)
+        ref = f"refs/cells/pr{number}"
+        out("git", "fetch", "-q", "origin", f"+pull/{number}/head:{ref}")
+        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
+        if new:
+            print(f"#{number} {title}")
+            print("\n".join(sorted(show(ref, p) for p in new)))
+    return 0
+
+
 def list_waiting():
     """Write every waiting cell into the shared lists, and take its marker away."""
     import subprocess
@@ -500,6 +536,8 @@ def list_waiting():
 def main(argv):
     if argv == ["list"]:
         return list_waiting()
+    if argv == ["names"]:
+        return names()
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "atlas":
