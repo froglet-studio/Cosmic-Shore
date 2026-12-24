@@ -441,6 +441,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}
     - {fileID: 11400000, guid: 0b3d7932083d4674b67a6e5952223de1, type: 2}
     - {fileID: 11400000, guid: d1c93e09237e9d777ead22f95a418e30, type: 2}
+  - Name: Crocodile
+    ElementConfigs:
+    - {fileID: 11400000, guid: 31afd5a1305385b395a096be6df97a5c, type: 2}
+    - {fileID: 11400000, guid: bdcd6ea24409a0849e61ff0876594c8b, type: 2}
+    - {fileID: 11400000, guid: 30163c1bfb10206845a8fce4c51a5ac9, type: 2}
+    - {fileID: 11400000, guid: d9f2363543f7b37d6cb1887133152075, type: 2}
+  - Name: Crayfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 76ed250c3a89e7494a72723ac069dc39, type: 2}
+    - {fileID: 11400000, guid: 35a5a2ff010ae24a1208b188db4b6a5f, type: 2}
+    - {fileID: 11400000, guid: f53f57e8ce938e6abe9bb99f011a3b10, type: 2}
+    - {fileID: 11400000, guid: 55c5f0e4895dcab524b62becdbbfbdee, type: 2}
+  - Name: Koi
+    ElementConfigs:
+    - {fileID: 11400000, guid: 359bb4aa4092fd5a98270269c22f5993, type: 2}
+    - {fileID: 11400000, guid: b02e6cec6e1758913e26cd1feaa33e59, type: 2}
+    - {fileID: 11400000, guid: 85a1ef3cb11b604ec55cd5d4ae653613, type: 2}
+    - {fileID: 11400000, guid: e8e40703b0140df807ce92326dd44900, type: 2}
+  - Name: WeaverBird
+    ElementConfigs:
+    - {fileID: 11400000, guid: dd6f2115b6a018b2b500a9e28ceb7040, type: 2}
+    - {fileID: 11400000, guid: 9b2a15c5939f4c654e3be96e8b720b78, type: 2}
+    - {fileID: 11400000, guid: 92bc2b3e23b07eb524cb0631d41b91ac, type: 2}
+    - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}
+  - Name: FanWorm
+    ElementConfigs:
+    - {fileID: 11400000, guid: e76f0b40d4176391716fc5cdf0138edc, type: 2}
+    - {fileID: 11400000, guid: 570eac963f872af3b091ef4d9ce32b07, type: 2}
+    - {fileID: 11400000, guid: fd4f0f6bf82837b46cf4a31781cc7c70, type: 2}
+    - {fileID: 11400000, guid: d682805fbf5f7edb2de09351fa973522, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1143,6 +1173,16 @@ MonoBehaviour:
     Description: "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning."
   - Species: Turtle
     Description: "A sea turtle in flight: a shell domed on both sides and two long flippers that beat together. Slow, steady and far."
+  - Species: Crocodile
+    Description: "A long toothed snout, a back of broad plates and more tail than anything else. It is in no hurry."
+  - Species: Crayfish
+    Description: "Two great pincers with a jointed body behind them, long feelers, and a fan it can snap to be gone."
+  - Species: Koi
+    Description: "A smooth fish in long silk, with patches of colour down its back. It turns slowly and is meant to be seen from above."
+  - Species: WeaverBird
+    Description: "A small stout bird towing the nest it is still weaving. It will show it to anyone."
+  - Species: FanWorm
+    Description: "A wheel of feathers round the crystal and a ringed tube behind. It opens slowly and shuts all at once."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

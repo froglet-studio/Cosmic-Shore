@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -347,6 +347,11 @@ DESCRIPTIONS = {
     "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
     "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
     "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Crocodile": "A long toothed snout, a back of broad plates and more tail than anything else. It is in no hurry.",
+    "Crayfish": "Two great pincers with a jointed body behind them, long feelers, and a fan it can snap to be gone.",
+    "Koi": "A smooth fish in long silk, with patches of colour down its back. It turns slowly and is meant to be seen from above.",
+    "WeaverBird": "A small stout bird towing the nest it is still weaving. It will show it to anyone.",
+    "FanWorm": "A wheel of feathers round the crystal and a ringed tube behind. It opens slowly and shuts all at once.",
     "PeacockSpider": "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances.",
     "Hummingbird": "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop.",
     "Hornet": "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning.",
