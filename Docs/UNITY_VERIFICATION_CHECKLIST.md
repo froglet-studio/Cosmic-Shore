@@ -2065,6 +2065,16 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
+## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
+
+Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
+in the list yet, run `python3 Tools/Build/cell_kit/cell.py list` in your own tree.
+
+1. **Glasswing**: fly along a dragonfly's back, then out through the open panes of a wing. Can you see which panes are open before you reach them?
+2. **Metamorphosis**: skim the paved court, climb the wall as the slabs turn into birds, and leave with the flock. Then dive down inside the spout.
+   Does each step of the change read at flying speed?
+3. Stay two minutes in Metamorphosis. In our engine the creatures had eaten a hole through the wall of birds after 90 seconds. Does it still look good?
+
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
 Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last

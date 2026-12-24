@@ -243,7 +243,7 @@ rich with it in one day. What worked:
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
   (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
-  wingbeat (Wingbeat). Add yours.
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -291,6 +291,11 @@ Lessons from the pictures so far:
 - **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
   cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
   flat star by its own thickness for the same reason.
+- **One thing turning into another** (Metamorphosis): paving slabs, birds locked edge to edge, a flock. Give every slab the same bent line on
+  its four sides, turned over, and bend it a little more each row: the slabs fit at every step. Once a piece is free of its neighbours, let it go
+  on to its true shape; a shape that must tile is only ever half an animal. Then bring the end back to the start, and the cell is a cycle.
+- **Lines before faces.** `settle` cuts whichever prism came later, so lay joints, leads and rims first and trim the faces to stop short of them.
+- **`detail.panes` with `facet(..., fill=False)`** cuts any outline into cells that meet edge to edge and leaves some open: wings, leaded glass.
 - **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
   near part, a hand behind its arm, or it reads as a fan.
 - **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
