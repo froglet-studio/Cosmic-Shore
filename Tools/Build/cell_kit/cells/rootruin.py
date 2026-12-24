@@ -123,9 +123,9 @@ def build(w):
         n = 2 + j % 5
         for z in range(n):
             T.stem(w, [c * (T.FLOOR + 12 + 34 * z), c * (T.FLOOR + 12 + 34 * (z + 0.93))], lambda t: 17, 6, 40, dom, thick=9, spin=z * 0.3)
-        w.plate(c * (T.FLOOR + 17 + 34 * n), c, o, (42, 9, 42), dom)
+        w.plate(c * (T.FLOOR + 19 + 34 * n), c, o, (42, 9, 42), dom)
         for z in range(j % 3):
-            p = T.ground(c, o, 74 + 42 * z, 24)
+            p = T.ground(c, o, 74 + 42 * z, 28)
             T.stem(w, [p - o * 17, p + o * 17], lambda t: 17, 6, 40, dom, thick=9, spin=z)
 
 

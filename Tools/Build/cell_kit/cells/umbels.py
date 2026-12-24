@@ -14,7 +14,7 @@ import wood as T
 KEY = "umbels"
 SEED = 613
 NAME = "Hogweed"
-DESCRIPTION = "Fluted stems that burst at the top into struts, and each strut into a burst of its own, holding up roofs of flowers. Some have curled shut into cages: fly in between the ribs."
+DESCRIPTION = "Fluted stems that burst at the top into struts, and each strut into a burst of its own, holding up roofs of flowers. Some have curled shut into cages, so fly in between the ribs."
 ORIGIN = {
     "maker": "living plants that grow taller than a house in one summer and are dead by the next",
     "today": "a plant's head is the same shape all its life",

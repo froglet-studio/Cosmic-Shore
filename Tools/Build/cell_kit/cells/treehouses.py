@@ -13,7 +13,7 @@ import wood as T
 KEY = "treehouses"
 SEED = 641
 NAME = "Treehouses"
-DESCRIPTION = "A village that never touches the ground: round houses built round great trunks, with winding stairs, sagging bridges and lamps under the eaves. Fly in at a window and out by the door."
+DESCRIPTION = "A village that never touches the ground. Round houses built round great trunks, with winding stairs, sagging bridges and lamps under the eaves. Fly in at a window and out by the door."
 ORIGIN = {
     "maker": "people who liked the trees enough to move in with them",
     "today": "a pilot builds walls, and never a room",

@@ -118,7 +118,7 @@ def build(w):
             o = T.round_about(d, j * 0.05)
             w.part = "silt"
             for z in (-1, 0, 1):
-                w.plate(T.ground(d, o, 34 * z, 5 + 3 * (z == 0)), d, o, (15, 6, 30), W.TEAMS[(j // 2) % 3])
+                w.plate(T.ground(d, o, 34 * z, 13 + 3 * (z == 0)), d, o, (15, 6, 30), W.TEAMS[(j // 2) % 3])
 
 
 F = T.spread(N, 619, jitter=0.4)
@@ -142,4 +142,4 @@ FLORA = [
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("PeacockSpider", "Charge"), ("PeacockSpider", "Mass"), ("Harvestman", "Space"), ("Harvestman", "Time"), ("Crane", "Space"), ("WaterStrider", "Time"), ("Lacewing", "Time"))]
-HIVES = [("Silkmoth", "Time")]
+HIVES = []

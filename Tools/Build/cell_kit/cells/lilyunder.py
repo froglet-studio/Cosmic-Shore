@@ -14,7 +14,7 @@ import wood as T
 KEY = "lilyunder"
 SEED = 631
 NAME = "Under the Lilies"
-DESCRIPTION = "The roof of a pond from below: lily pads wide enough to land on, ribbed underneath like vaults and hung on long curved ropes. Weave the ropes, or run along the ribs."
+DESCRIPTION = "The roof of a pond from below. Lily pads wide enough to land on, ribbed underneath like vaults and hung on long curved ropes. Weave the ropes, or run along the ribs."
 ORIGIN = {
     "maker": "living water lilies, which build a floor for the air and a ceiling for the water",
     "today": "every surface in the sea has two sides alike",
@@ -147,4 +147,4 @@ FLORA = [
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Koi", "Mass"), ("Koi", "Time"), ("Tadpole", "Time"), ("Turtle", "Mass"), ("WaterStrider", "Space"), ("Crayfish", "Charge"), ("Copepod", "Space"))]
-HIVES = [("Spore", "Time")]
+HIVES = []
