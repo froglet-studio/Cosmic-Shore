@@ -490,10 +490,23 @@ def upsert(toy, key, name, row):
     return toy[:start] + section + toy[end:]
 
 
+def add_drawn_plants():
+    """A plant drawn as a figure (Tools/Build/*_figures.py) that no row above names gets its row here, with the third entry of
+    its own SPECIES row as the player's description. A new plant so touches no shared list, and two branches do not collide."""
+    import flora_figure
+    named = {n for n, _paths in FLORA}
+    for n, row in flora_figure.drawings().items():
+        if n not in named:
+            FLORA.append((n, lifeform_set(n)))
+        if n not in DESCRIPTIONS and len(row) > 2:
+            DESCRIPTIONS[n] = row[2]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
+    add_drawn_plants()
 
     # Bench-only configs first: the rows below resolve their guids from the metas on disk.
     drifted = []

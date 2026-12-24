@@ -107,7 +107,9 @@ in `Tools/Build/subject_figures.py` (`FigureFlora`, ECOSYSTEM 73) and add nothin
    sites makes a ring of curtains. Without it every plant is turned at random, and a picture that looks right is luck.
 4. `pace` under 1 for a long thin form: it lays one ring a tick, and forty rings at five seconds is a long wait.
 5. Pass `foot=` when the lowest point is not where it stands, or the plant is lifted by its own droop.
-6. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
+6. **A new plant touches no shared list.** Put it in a `*_figures.py` (yours, or a new one): its row in `SPECIES` is `(drawing, one line,
+   "what the player reads in the Spawn Matrix")`. The asset writer, the Spawn Matrix and the heart check find it by themselves.
+7. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
    write those directions into the cell file as numbers, then count crossings between plants and with the world's own prisms.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
@@ -171,9 +173,52 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 5. It looks like none of the shipped worlds and none of the other cells made here.
 
 6. Its origin can be read from the picture, or at least nothing in the picture contradicts it.
+7. **It is rich to fly, measured:** `python3 Tools/Build/cell_kit/richness.py <key>`. The picture from outside flatters a cell: twelve
+   big things round a ball fill it, and a pilot between them sees the void. This flies 240 places and looks along the way.
+
+   | | What it says | Good | The best |
+   |---|---|---|---|
+   | view | how much of the middle view holds something within 600 units | 15 | 25 or more |
+   | bare | views that are nearly empty | 25 | 10 or fewer |
+   | three | views with something near, in the middle and far, which is what depth is | 40 | 45 or more |
+   | close | prisms that pass within 90 units of the wing | 4 | 10 or more |
+
+   When it was first run (2026-12-24) the middle cell of 35 had view 14, bare 28, three 20 and close 0. Brain Coral, Rose, Gill Hall and
+   Medusae came out best. What moves the numbers is the setting: ground on the core that belongs to this cell alone, something
+   between the big things, and something small along the line to fly. Adding more of the subject moves them little. These are
+   a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
+8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
+
+**The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
+rich with it in one day. What worked:
+
+- **Ask what the subject would lie in, drop, or leave behind,** and draw that. A whale lies in rippled ooze with bone worms on it. A
+  shell lies on scallops, and its last air leaves in strings. Spiders keep a tangle, funnels, young webs and wrapped prey. A thistle
+  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell.
+- **Never give two cells the same ground.** It is what a pilot sees most of.
+- **Quiet ground, loud subject.** The first ooze was in the teams' colours and swallowed the skeleton. Four ridges in five became the neutral
+  blue and the bones came forward. The other way works when the ground IS the pattern: Peacock's teardrops nest all three colours.
+- **Grounds taken so far:** rippled ooze (Whale Fall), scallops (Nautilus), silk funnels (Orb Webs), combed grass (Thistledown), needle litter
+  (Cones), nested teardrops (Peacock), barnacles and sea stars (Anemones), fern hearts and fallen fronds (Fiddleheads), a coat of small
+  feathers (Plumes), beads on a string (Double Helix), coral rubble and feather stars (Sea Fans), cracked sea ice (Curtains), a meadow (Combwild), rings
+  on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
+  rosettes (Diatoms). Add yours.
+- **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
+  same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
+- **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
+  vessel, and grain that passes the wing.
+- **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
+- Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
+  an error. `richness.py` prints how many were refused.
+- Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
 
+- **One great subject that holds the core beats six copies round it** (Pearl, World Turtle, Pitcher). When copies leave the space empty, use
+  fewer and join them with one long line to fly.
+- **Many small things with a shared grain are the richest of all.** Bait Ball scores view 28, bare 0, three 71.
+- **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
+- **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
 - **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
   thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
 - **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.
@@ -196,6 +241,17 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
 
+**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
+catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+
+```bash
+python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
+python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
+```
+
+It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
+few cells and merge it as soon as it is green: a branch that waits meets every other branch.
+
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
 watch the frame rate in the densest place.
@@ -204,9 +260,12 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector | `write` appends it to Menu_Main's `Cell.CellConfigs`. Nothing else to do |
-| Arkway corridor | Reads the same list when `ArkwaySettingsSO.cellPool` is empty; otherwise add the cell config to the pool |
-| Voyages | A location in the voyage content names a `CellConfigDataSO`. Satellite cells may build thinned |
-| Arcade, arena | The mode's scene names its cell configs, one per intensity. A mode with its own track needs that track clear of the world, so start from the mode's skill (`/arcadegame`, `/arenagame`) |
+| Toy Box, Cell Selector, Arkway | `write` appends it to Menu_Main's `Cell.CellConfigs` |
+| Voyages | `write` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Arena, arcade | `write` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
+
+Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
+- Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.
+- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance.
 
 Unreleased story stays out of the repository: a cell's name and description say what is seen and done, nothing more.
