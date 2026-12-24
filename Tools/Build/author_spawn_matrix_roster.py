@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -372,6 +372,9 @@ DESCRIPTIONS = {
     "Rhamphorhynchus": "A long-tailed glider on two scalloped sails, with a kite at the end of its tail to steer by.",
     "Tardigrade": "A plump barrel of soft plates on eight stubby limbs, each with its own little claws. It has survived worse.",
     "Horsefly": "Nearly all lens, on a stout blunt pod with two clear wings held flat. It sits perfectly still, and then it is somewhere else.",
+    "Firefish": "A small stout fish in the middle of a burst of quills. It hangs perfectly still, because nothing has ever made it move.",
+    "Manis": "A walking pine cone, scaled from its brow to the end of its tail, with two digging claws and a tongue like a loose thread.",
+    "Gorgon": "Five arms that fork and fork until the ends are lace. It opens like a bowl and closes on whatever drifts in.",
     "BoneSnake": "A long skull, a string of beads and more ribs than it can count, going about its business without the rest of the snake.",
     "Phage": "A faceted lantern on six jointed stilts, with a needle underneath. Small, exact and not on your side.",
     "Vorticella": "A bell with a beating fringe on a long coiled spring. Come too close and the spring snaps shut.",
