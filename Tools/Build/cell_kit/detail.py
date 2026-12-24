@@ -109,3 +109,101 @@ def falls(w, room, rng, strands, lay, low=470.0, high=1130.0, apart=34.0, sway=2
             p = d * h + (u * math.cos(r + k * 0.55) + v * math.sin(r + k * 0.8)) * sway
             if low <= h <= high and room.free(p, gap):
                 lay(p, d, k, i)
+
+
+def facet(w, corners, dom, lane=16.0, thick=3.6, gap=1.6, longest=52.0, inset=2.5, along=None, border=0.0, fill=True):
+    """A flat, convex face laid in strips, for anything folded, cut or built of planes. The strips lie along `along` (the longest
+    edge by default) and stop `inset` short of every edge, so two faces that share a crease do not clip. `dom` is a team, or a function
+    of (lane, piece); lane -1 is the border. A `border` this wide runs along every edge: without one a slanting edge is a staircase; `fill=False` leaves only it, an open window. Big faces of one colour are what still reads from across the cell."""
+    P = np.asarray(corners, float)
+    turn = np.roll(P, -1, 0) - P
+    n = np.cross(P[1] - P[0], P[-1] - P[0])
+    if np.linalg.norm(n) < 1e-6:
+        return
+    n = W.unit(n)
+    x = turn[np.linalg.norm(turn, axis=1).argmax()] if along is None else np.asarray(along, float)
+    x = W.unit(x - n * (x @ n))
+    y = np.cross(n, x)
+    o = P.mean(0)
+    Q = np.c_[(P - o) @ x, (P - o) @ y]
+    E = np.roll(Q, -1, 0) - Q
+    N = np.c_[-E[:, 1], E[:, 0]] / np.maximum(np.linalg.norm(E, axis=1), 1e-9)[:, None]     # into the face, for corners in turn
+    lim = (N * Q).sum(1) + inset
+
+    def lay(at, way, size, i, j):
+        w.plate(o + x * at[0] + y * at[1], n, x * way[0] + y * way[1], size, dom(i, j) if callable(dom) else dom)
+
+    if border:
+        k = len(Q)
+        inner = lim + border / 2
+        ring = [np.linalg.solve(N[[i - 1, i]], inner[[i - 1, i]]) for i in range(k)]        # corners of the border's middle line
+        for i in range(k):
+            a, b = ring[i], ring[(i + 1) % k]
+            way = b - a
+            long = np.linalg.norm(way)
+            if way @ E[i] <= 0 or long < border * 2:
+                continue
+            way = way / long
+            a, long = a + way * (border * 0.8 + gap), long - 1.6 * border - 2 * gap         # the corners stay open, so two borders never clip
+            m = max(1, math.ceil(long / longest))
+            for j in range(m):
+                if long / m - gap > 2:
+                    lay(a + way * (j + 0.5) * long / m, way, (border, thick, long / m - gap), -1, j)
+        lim = lim + border + gap
+        inset = inset + border + gap
+
+    if not fill:
+        return
+
+    def span(v):
+        """The x range inside every edge at height v."""
+        lo, hi = -np.inf, np.inf
+        for (a, b), c in zip(N, lim):
+            r = c - b * v
+            if abs(a) < 1e-9:
+                if r > 0:
+                    return 0, 0
+            elif a > 0:
+                lo = max(lo, r / a)
+            else:
+                hi = min(hi, r / a)
+        return lo, hi
+
+    low, high = Q[:, 1].min() + inset, Q[:, 1].max() - inset
+    lanes = max(1, round((high - low) / lane))
+    step = (high - low) / lanes
+    for i in range(lanes):
+        v0, v1 = low + i * step + gap / 2, low + (i + 1) * step - gap / 2
+        a, b = span(v0), span(v1)
+        lo, hi = max(a[0], b[0]), min(a[1], b[1])
+        if hi - lo < 5 or v1 - v0 < 1.5:
+            continue
+        m = max(1, math.ceil((hi - lo) / longest))
+        long = (hi - lo) / m
+        for j in range(m):
+            lay((lo + (j + 0.5) * long, (v0 + v1) / 2), (1, 0), (v1 - v0, thick, long - gap), i, j)
+
+
+def panes(points, outline, near=16):
+    """The outline (a convex polygon in the plane, corners in turn) shared out among the points: each gets the part nearer to it than to any
+    other. Convex pieces that meet along whole edges, as the cells of a wing do, ready for `facet`."""
+    P, O = np.asarray(points, float), np.asarray(outline, float)
+    out = []
+    for i, p in enumerate(P):
+        poly = O
+        for j in np.argsort(((P - p) ** 2).sum(1))[1:near + 1]:
+            n = P[j] - p
+            c = n @ (P[j] + p) / 2
+            d = c - poly @ n
+            keep = []
+            for k in range(len(poly)):
+                a, b, da, db = poly[k], poly[(k + 1) % len(poly)], d[k], d[(k + 1) % len(poly)]
+                if da >= 0:
+                    keep.append(a)
+                if (da >= 0) != (db >= 0):
+                    keep.append(a + (b - a) * da / (da - db))
+            poly = np.array(keep)
+            if len(poly) < 3:
+                break
+        out.append(poly)
+    return out
