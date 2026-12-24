@@ -64,20 +64,6 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
 
-def radiolaria(w):
-    for i, d in enumerate(OCTA):
-        c = d * 800
-        for r, n, dom in ((215, 260, T[i % 3]), (118, 100, N)):
-            P = W.fibonacci(n)
-            for a in range(n):
-                near = np.argsort(((P - P[a]) ** 2).sum(1))[1:4]
-                for b in near:
-                    if a < b or a not in np.argsort(((P - P[b]) ** 2).sum(1))[1:4]:
-                        w.rod([c + P[a] * r, c + P[b] * r], 6, 5, 60, dom, fill=0.86)
-        for q in W.fibonacci(20):
-            w.rod([c + q * 70, c + q * 330], 9, 9, 40, N if i % 2 else T[i % 3], taper=lambda t: 1.4 - 1.1 * t)
-
-
 def diatoms(w):
     for i, d in enumerate(W.fibonacci(14)):
         s = Seat(d * 800, W.unit(w.rng.normal(size=3)), i)
@@ -121,33 +107,6 @@ def gillhall(w):
                 if r < R - 8 and (k % 2 == 0 or r > 95):
                     w.plate(s.polar(r, a, 178), W.unit(np.cross(s.z, s.polar(1, a) - s.o)), s.polar(1, a) - s.o, (26, 1.5, 30), N if k % 2 else dom)
         w.rod([s.p(0, 0, z) for z in (-190, 160)], 40, 40, 24, dom, normal=s.x)
-
-
-def lotus(w):
-    for i, d in enumerate(OCTA):
-        s = Seat(d * 640, d, i * 0.4)
-        for ring, (n, L, tilt) in enumerate(((6, 150, 0.45), (9, 215, 0.85), (12, 270, 1.2))):
-            for k in range(n):
-                a = (k + ring * 0.5) * TAU / n
-                o, side = s.polar(1, a) - s.o, np.cross(s.z, s.polar(1, a) - s.o)
-                def petal(u, v, o=o, side=side, L=L, tilt=tilt):
-                    t = tilt * (0.35 + 0.65 * v)
-                    b = (u - 0.5) * 2
-                    wide = L * 0.33 * math.sin(math.pi * (0.08 + 0.92 * v) ** 0.8)
-                    return s.o + o * (28 + L * v * math.sin(t)) + s.z * (L * v * math.cos(t) + 18 * b * b) + side * b * wide
-                surface(w, petal, 4, 8, T[i % 3] if ring else N, 2)
-        ball(w, s.o + s.z * 50, 30, 30, N)
-
-
-def cones(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        s = Seat(d * 800, W.unit(np.cross(d, W.fibonacci(9)[(i + 3) % 9])), i)
-        for k in range(210):
-            t = (k + 1) / 211
-            r = 118 * math.sin(math.pi * t ** 0.8) + 12
-            a = k * W.GOLDEN
-            o = s.polar(1, a) - s.o
-            w.plate(s.polar(r, a, (t - 0.5) * 420), W.unit(o + s.z * 0.8), W.unit(o - s.z * 0.55), (34 * (0.5 + r / 160), 5, 44 * (0.4 + r / 160)), T[i % 3] if k % 8 else N)
 
 
 def moths(w):
@@ -280,12 +239,9 @@ LIVING_FAUNA = {"volvox"}
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
-    "radiolaria": ("Radiolaria", "Slip through a glass lattice to the shell inside it", "Spire, Star Moss, Lantern", "Spore, Glasscud, Copepod", "nothing"),
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "volvox": ("Volvox", "Dive into a living globe with its young inside", "Lantern, Pixie Cup", "Spore, Tadpole, Volvox colony", "nothing"),
     "gillhall": ("Gill Hall", "Race the gills on the underside of great caps", "Reindeer Lichen, Pixie Cup", "Beetle, Rootvole, Wisp", "glowing fungi (14 designed, none in the game)"),
-    "lotus": ("Lotus", "Drop into an opening flower and out between its petals", "Reed, Frond, Rosette", "Dragonfly, Heron, Tadpole", "nothing"),
-    "cones": ("Cones", "Follow the two spirals of scales the opposite ways", "Pine, Star Moss, Haircap", "Beetle, Swift, Rootvole", "crossbill bird"),
     "moths": ("Moth Court", "Skim the wings and cross the eyespots", "Veil Lantern, Frond", "Wisp, Weaver, Heron", "moth, caterpillar"),
     "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "urchins": ("Urchins", "The dangerous one, all needles and narrow gaps", "Cacti, Coral", "Brittlestar, Clawfish, Shark", "urchin that walks, sea otter hunter"),

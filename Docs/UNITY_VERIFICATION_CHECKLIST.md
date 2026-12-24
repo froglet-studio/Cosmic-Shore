@@ -1733,10 +1733,12 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
 7. Cell Selector: Thistledown and Anemones. Do the seed heads grow round, with the small dangerous
    head in the middle? Do both crowns of an anemone grow from its mouth without choking each other? Frame rate as above.
-8. Cell Selector: Fiddleheads, Plumes and Snowfall, the last three entries. Do the feathers' barbs open in pairs, do the ferns
+8. Cell Selector: Fiddleheads, Plumes and Snowfall. Do the feathers' barbs open in pairs, do the ferns
    end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
-9. In any of these six cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
-   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all six draw.
+9. Cell Selector: Lotus, Cones and Radiolaria. Can a vessel drop into a lotus and leave between two petals? Do a cone's scales
+   run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
+10. In any of these nine cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all nine draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 

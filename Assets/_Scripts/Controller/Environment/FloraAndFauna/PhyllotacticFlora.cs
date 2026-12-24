@@ -105,6 +105,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("Not for a Cone: how far from the crystal each root stands, along its own heading, on a bare stalk. " +
                  "Far enough apart that neighbouring roots do not refuse each other's ground.")]
         [SerializeField, Min(0f)] float rootStandoff;
+
+        [Tooltip("Ball and Dome only: how much longer than wide the body the roots stand on is, along the growth axis. " +
+                 "1 = round, 2 = a pine cone, under 1 = a cushion.")]
+        [SerializeField, Range(0.25f, 4f)] float layoutStretch = 1f;
         [Tooltip("Constant downward bias added to every heading step (world -Y). Turns a mast " +
                  "into an arching frond or a weeping form; 0 for anything that should stand up.")]
         [SerializeField, Range(0f, 1f)] float gravityDroop;
@@ -829,6 +833,7 @@ namespace CosmicShore.Gameplay
             }
             // Each collar lies along its own shoot, so the heart's clearance is measured along that shoot.
             root = heading * Mathf.Max(rootStandoff, HeartSeatDistance(collar));
+            if (shootLayout != ShootLayout.Fan) root += axis * (Vector3.Dot(root, axis) * (layoutStretch - 1f));
         }
 
         /// <summary>Square to the plane shoot <paramref name="i"/> leans in: the way a fan faces, or the line any

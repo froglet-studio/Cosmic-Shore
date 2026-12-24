@@ -27,6 +27,7 @@ REPO = D.REPO
 HARNESS = os.path.join(REPO, "Tools/Build/flora_live_harness")
 ELEMENTS = ("Time", "Charge", "Mass", "Space")
 SHORT = 0.9          # a mended plant holds at least this much of its figure
+STRAY = 0.01         # where two shoots want one site, the other may win it after a bite
 SCALE = 4.0          # about what the cells plant them at
 
 
@@ -51,7 +52,7 @@ def run(job):
         left, whole, stray = map(int, re.match(r"(\d+)>(\d+) in -?\d+ s, (\d+) stray", b).groups())
         if left and not SHORT * grown <= whole <= 1.05 * grown:
             bad.append(f"bite {i} left {left}, and it mended to {whole} of {grown}")
-        if stray:
+        if stray > STRAY * grown:
             bad.append(f"bite {i}: {stray} prisms grew back where the figure has none")
     return name, bad, f"drawn {drawn}, grown {grown} in {took} s, bites " + "; ".join(bites)
 

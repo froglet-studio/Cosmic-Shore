@@ -107,6 +107,7 @@ def grow(s, leaf, seed=7, reach=1.0, ups=None, scale=1.0):
             up = 1 - (1 - rim) * (i + 0.5) / n
             heading = lies = norm(axis * up + tilt * math.sqrt(max(0.0, 1 - up * up)))
             root = heading * max(stand, 3.0)
+            root = root + axis * np.dot(root, axis) * (s.get("layoutStretch", 1.0) - 1)
         prisms.append((root, lies, stem_scale(0, seg * 0.55), "stem"))
         ups.append(basis)
         face = basis if layout == FAN else tilt if layout == CONE else norm(np.cross(axis, tilt))    # ShootFace
