@@ -14177,6 +14177,24 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Water carried, water thrown, and two castles** (2026-12-24), six cells:
+
+- **Aqueducts**: three lines of arches on arches, each at its own height, so where two cross the taller strides over. Two are broken and the
+  water falls there.
+- **Comets**: every tail points away from the core, whichever way its comet is going: straight threads, and a broad sheet that lags behind.
+- **Mainboard**: chips on legs, coils to fly through, and copper tracks side by side that turn by half a corner together.
+- **Balloon Fiesta**: thirteen balloons, each open at the mouth and at the crown, over a quilt of fields.
+- **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
+- **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
+
+**Sails, telescopes, keys, horses and trains** (2026-12-24), five cells:
+
+- **Full Sail**: nine tall ships on one long swell, every sail bellied by the same wind.
+- **Observatories**: eight domes slit open to the sky, each with a telescope to fly down, and what it watches drawn above it.
+- **Carriage Return**: the inside of a typewriter, with rows of keys, a fan of type bars and a ribbon between two spools.
+- **Carousel**: five carousels under striped roofs. Every horse is the same horse a little further on in its stride.
+- **Grand Junction**: four railways round one world, each at its own height, with two trains on each and two great station halls.
+
 **Cards, wrecks, chess and books** (2026-12-24), six cells:
 
 - **House of Cards**: card houses five storeys high with a way through every tent, and packs springing in arcs from one to the next.
@@ -14347,6 +14365,16 @@ And three more:
 
 What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
 what brushes against it.
+
+And three more:
+
+- **Two Long Necks**: two giraffes have wound their necks round the core and each other, and their heads meet at the top.
+- **Hatching**: a crocodile comes out of its egg, still wound round the core inside. The rest of the clutch lies round about in the nest.
+- **The Berry**: a toucan holds the core in its bill, one half arched over it and one under.
+
+Small living penguins now stand in Midwinter, and small living owls fly in Without a Sound.
+
+What they ask of the game: creatures that lock together and let go, eggs that open from the inside, and fruit that a creature carries off.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.

@@ -131,7 +131,7 @@ def build(w):
         o = float(off_river(d)[0])
         if o > 0.2:
             g = 12 + 20 * min(1, (o - 0.2) / 0.3)
-            w.plate(d * (434 + g * 0.2), W.unit(d + 0.3 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (g, g * 0.6, g * 1.2), W.BLUE)
+            w.plate(d * (440 + g * 0.5), W.unit(d + 0.3 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (g, g * 0.6, g * 1.2), W.BLUE)
     banks = [d for d in W.fibonacci(420) if 0.17 < off_river(d)[0]]
     for k in Q.spaced(np.array(banks) * 440, 105):
         d = banks[k]
@@ -152,13 +152,14 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 16, "sites": W.WATER, "scale": 2.0},
-    {"species": "GlowThreads", "element": "Space", "count": 10, "cap": 14, "sites": W.WATER, "scale": 1.6},
+    {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 13, "sites": W.WATER, "scale": 2.0},
+    {"species": "GlowThreads", "element": "Space", "count": 7, "cap": 11, "sites": W.WATER, "scale": 1.6},
     {"species": "LanternCap", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.6},
     {"species": "GhostBells", "element": "Mass", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.3},
     {"species": "StarMoss", "element": "Space", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.6},
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
+    {"species": "FallFern", "element": "Mass", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"), ("Firefly", "Mass"))]
+    ("Wisp", "Space"), ("CaveFish", "Space"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"), ("Firefly", "Mass"))]
 HIVES = []
