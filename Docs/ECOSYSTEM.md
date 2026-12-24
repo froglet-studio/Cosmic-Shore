@@ -14026,8 +14026,7 @@ game lacks; `cell.py origins` prints them. They are authored worlds until the ru
 decided and built):
 
 - **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
-- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and all 3 of the concepts left in
-  `lineup.py`). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
+- **A plant that grows into a form the size of a cell's subject** (sixteen of the first 24 cells). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
   plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
   `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
   whole sphere), `rootStandoff` so neighbouring roots do not refuse each other's ground, and `terminalWhorlInPlane` so a
@@ -14043,7 +14042,9 @@ decided and built):
   against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
   one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
   which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
-  dial.
+  dial. The forms a stem and a leaf cannot make are `FigureFlora`'s (section 73): **VenusBasket, TwinHelix and Aurora** (cells
+  Glass Sponge, Double Helix, Curtains) and **SeaFan**, which brought half of Sea Fans to life. With them every one of the
+  first 24 concepts is a cell, and every living subject in them grows.
 - **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
   with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
   of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
@@ -14109,6 +14110,9 @@ rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a fo
 - **One drawing serves four elements**, because none of the changes can make two prisms meet. Time is the drawing. Charge is
   the drawing, all danger. Mass is the box x0.64 on sites x1.92, which is exactly what its shield reaches. Space is sites x2
   with prisms twice as long and thinner at the same volume, so it out-spans Mass.
+- **A form with a front says so** (`FloraFigure.Faces`, a flag in the table; `Figure.faces` in the drawing): it stands with its
+  local z level, square to its axis, as a fan of `PhyllotacticFlora` does. Every other figure is turned at random. That is
+  how a cell lays curtains along a ring. A long thin form has many rings, so its drawing may also set `pace`.
 - **The crystal is the light inside**: under the cap, in the throat, in the middle of the cage. Each drawing leaves it at least
   6.5 u, which is what the Mass crystal's swing needs after the spread. `Plant` lifts the plant by the crystal's height, so
   a planting site is still where the foot stands.
@@ -14126,6 +14130,12 @@ Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the cor
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
 world; what each asks of the game is in its `ORIGIN`.
+
+**Subjects of a cell** (`Tools/Build/subject_figures.py`, drawn at a fifth of the size they are planted): **VenusBasket** (687
+prisms, a woven basket with its crystal in the foot; cell Glass Sponge), **TwinHelix** (284, climbs and leans over to ride the
+core's curve; cell Double Helix) and **Aurora** (361, a folded curtain with a gate at its crystal; cell Curtains)
+and **SeaFan** (502, a lace fan; six of the twelve in Sea Fans are alive now, and the old six between them are skeleton).
+`check_flora_live_growth.py VenusBasket TwinHelix Aurora SeaFan` grows, bites and mends them whole in all four elements.
 
 Held offline: the growth code grew, rested and mended all forty plants (ten species, four elements) after three
 bites each. Not run in Unity: the hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

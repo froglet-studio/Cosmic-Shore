@@ -18,6 +18,7 @@ namespace CosmicShore.Gameplay
     {
         const uint Magic = 0x47494646;   // "FFIG"
         const ushort Version = 1;
+        const ushort FacesFlag = 1;
         const int HeaderBytes = 16;
         const int SiteBytes = 48;
 
@@ -34,6 +35,10 @@ namespace CosmicShore.Gameplay
         /// <summary>How far the crystal stands above the ground the plant is rooted in.</summary>
         public readonly float HeartHeight;
 
+        /// <summary>True for a form with a front: it stands with its local z level and square to its axis, as a fan of
+        /// <see cref="PhyllotacticFlora"/> does, and not turned at random. A cell can then lay a curtain along a ring.</summary>
+        public readonly bool Faces;
+
         public int Count => Positions.Length;
 
         static readonly Dictionary<int, FloraFigure> Loaded = new();
@@ -41,7 +46,7 @@ namespace CosmicShore.Gameplay
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => Loaded.Clear();
 
-        FloraFigure(int count, float heartHeight)
+        FloraFigure(int count, float heartHeight, bool faces)
         {
             Positions = new Vector3[count];
             Rotations = new Quaternion[count];
@@ -49,6 +54,7 @@ namespace CosmicShore.Gameplay
             Parents = new int[count];
             Wave = new int[count];
             HeartHeight = heartHeight;
+            Faces = faces;
         }
 
         /// <summary>The figure an asset holds, read once and shared by every plant of the species. Null for a missing
@@ -72,7 +78,8 @@ namespace CosmicShore.Gameplay
             int count = BitConverter.ToInt32(data, 8);
             if (count <= 0 || data.Length != HeaderBytes + (long)count * SiteBytes) return false;
 
-            var read = new FloraFigure(count, BitConverter.ToSingle(data, 12));
+            var read = new FloraFigure(count, BitConverter.ToSingle(data, 12),
+                (BitConverter.ToUInt16(data, 6) & FacesFlag) != 0);
             for (int i = 0; i < count; i++)
             {
                 int at = HeaderBytes + i * SiteBytes;

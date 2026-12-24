@@ -692,6 +692,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a66ca1fa543b3e8295c082189cff2a1c, type: 2}
     - {fileID: 11400000, guid: 96417c27d72cbd767b2f8fb9cc762653, type: 2}
     - {fileID: 11400000, guid: a05cad279dc0ba3d5bf1874d93ac675d, type: 2}
+  - Name: VenusBasket
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9ed856b516ede09bbeffbb8d40b262b4, type: 2}
+    - {fileID: 11400000, guid: 84b195b5db983fa9390e104203b13beb, type: 2}
+    - {fileID: 11400000, guid: 18c8ad2aae271951b126666b49a3d0c1, type: 2}
+    - {fileID: 11400000, guid: a1a50529f2bea2772bb841a91341c099, type: 2}
+  - Name: TwinHelix
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2c43c2efd81cec27836f4043d8d312b7, type: 2}
+    - {fileID: 11400000, guid: a944bb13ff0eb3a340d20238c7030116, type: 2}
+    - {fileID: 11400000, guid: 4d1aa8ac99dd28f41087d32b76a390a8, type: 2}
+    - {fileID: 11400000, guid: 62594aef72cd88d1528ed0a537ba5a0a, type: 2}
+  - Name: Aurora
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4c818024f980c8e845c03efaa257fec3, type: 2}
+    - {fileID: 11400000, guid: 4068ec5c087d806c7e3204f114a9597d, type: 2}
+    - {fileID: 11400000, guid: 2b38ddb233bc0b8f48bb6f482a57fd5d, type: 2}
+    - {fileID: 11400000, guid: 929af86b4aaf6db966cbe10e5d3677fd, type: 2}
+  - Name: SeaFan
+    ElementConfigs:
+    - {fileID: 11400000, guid: d4c301c63d1580ad3e36a673dbc2420c, type: 2}
+    - {fileID: 11400000, guid: f248cbaade621ccaf071e8c38ccbec30, type: 2}
+    - {fileID: 11400000, guid: 87b743da900759c87b97483df7f71911, type: 2}
+    - {fileID: 11400000, guid: 42f8ef965d3ce22c4d2dd599923599b3, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -955,6 +979,14 @@ MonoBehaviour:
     Description: "A garden rose: petals a golden angle apart, cupped round the light with their lips rolled back, on a thorned stem with two leaves. Each element is its own plant."
   - Species: BrainCoral
     Description: "A brain coral: a dome of walls that wind and never cross, lit from inside. Each element is its own plant."
+  - Species: VenusBasket
+    Description: "A glass sponge: a woven basket you can dive into, ledges winding up its outside, its crystal in the foot. Each element is its own plant."
+  - Species: TwinHelix
+    Description: "Two strands wound round one line with a rung at every step; it climbs, then leans over. Each element is its own plant."
+  - Species: Aurora
+    Description: "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant."
+  - Species: SeaFan
+    Description: "A lace fan: thick limbs dividing into twigs in one plane, spread square to the current, with two windows in it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
