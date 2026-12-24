@@ -100,8 +100,8 @@ def fans(w):
                 w.sow(at(0.62) * 1.02, W.unit(at(0.62)), W.LEDGE)
         w.part = "web"
         for k in range(14):
-            web = 0.50 - 0.10 * (k % 2)
-            n = 13
+            web = 0.40 - 0.08 * (k % 2)
+            n = 11
             for j in range(1, n):
                 t = 0.02 + web * (j + 0.5) / n
                 dt = web * 0.5 / n
