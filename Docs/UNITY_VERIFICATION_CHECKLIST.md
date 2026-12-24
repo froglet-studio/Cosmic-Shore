@@ -1801,8 +1801,6 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 
 ## 🔴 Two Koi and Giant Clams (2026-12-24)
 
-## 🔴 Two Koi and Giant Clams (2026-12-24)
-
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
 
 1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
