@@ -164,7 +164,7 @@ PARAM_ORDER = ("initialTips", "maxTips", "maxDepth", "maxTotalSpawnedObjects", "
 # How the first shoots stand (PhyllotacticFlora.ShootLayout). The donor predates them, so a species that sets one gets
 # the lines added; every other prefab keeps the C# defaults (a cone) and its bytes.
 OPTIONAL = ("shootLayout", "rootStandoff", "terminalWhorlInPlane", "curlDegrees", "leafArrangement", "whorlBelly",
-            "holdsForm")
+            "holdsForm", "layoutStretch")
 
 
 def read(path):

@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -75,18 +75,23 @@ that lives and divides is living fauna (Volvox).
 does; the world then holds only what lies under it. The steps:
 
 1. Add a row to `Tools/Build/author_drawn_flora_assets.py`. The form is where the shoots stand (`shootLayout`: 0 cone,
-   1 fan, 2 ball, with `rootStandoff` far enough out that neighbouring roots are 0.4 of a segment apart), how they rise
+   1 fan, 2 ball, 3 dome, `layoutStretch` for a body longer than wide, with `rootStandoff` far enough out that neighbouring roots are 0.4 of a segment apart), how they rise
    (`tropism`, `wander`) and what they end in (`terminalWhorlScale`, `terminalWhorlInPlane` for a fan; a negative
    `leafPitchDegrees` opens a cup outward, and a tip leaf under 3.4 long is refused by its own stalk). Keep it garden
    sized: a prism may be 7.4 units long at most. Leaves in pairs (`leafArrangement` 1 across the plane of the curl, 2 in it;
    4 or 6 leaves make barbs two or three prisms long), `whorlBelly` for a vane's outline and `curlDegrees` for a coil make
-   feathers, ferns and crystals. Keep every segment over 2.4 long at the tip, or the small Mass form chokes on its own coil. The cell's `scale` (6 or 7) makes it the subject.
+   feathers, ferns, petals and crystals. A blade (petal, scale, feather) is a pair of leaves thin in x and near a
+   segment in y (`leafScale` 0.16, 1.15); a leaf wide in x claims so much ground that its own stalk refuses it. A flat star
+   of leaves where a stalk passes makes a globe of struts. Keep every segment over 2.4 long at the tip, or the small Mass form chokes on its own coil. The cell's `scale` (6 or 7) makes it the subject.
 2. Give `maxTotalSpawnedObjects` 1.6 times the prisms of the full form: Space gets 0.7 of it, and a plant that runs out
    stops with bare stalks.
 3. Plant several of one species at one seat, in different elements and scales, on a site kind no other plant uses. Each
    plant is one team's colour, so nesting them is how a living subject gets more than one.
 4. Add it to `author_spawn_matrix_roster.py`, then run `measure_flora_heart_clearance.py --check` (it needs .NET 10), which
-   grows it with the game's own code.
+   grows it with the game's own code, and `check_flora_live_growth.py <species>`, which lets it live: grow, rest, be bitten
+   and mend. A picture shows a plant only at the moment its shoots stop.
+5. Plant the big ones as Time. Space thins a leaf's blade and Mass is armoured (an octahedron three times the box), so a
+   form made of blades reads as a fern or a haystack in them. A form made of struts is best as Space.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
 
@@ -115,11 +120,14 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 
 - **Plants**: 7 or 8 species, each with a job (a carpet, a hanging fringe, a centrepiece, tall marks on the rim), in
   mixed elements. Mass plants are armoured and Charge plants are all danger, so Time and Space must feed the grazers.
+- **One row for each species and element.** A cell's plant config is named by the two, so a second row with the same pair
+  overwrites the first. For three sizes of one plant, use three elements.
 - **`scale` matters more than count.** Shipped plants are 15 to 100 units tall beside a world 2,400 across: at their own
   size most vanish. `lifeforms.plant(species, element)` gives the true size; aim for 60 to 150 units where a pilot passes.
   Only phyllotactic plants take a scale (`write` refuses others).
 - **Creatures**: 6 to 8 species that belong to the subject. Their configs are referenced, never copied, so they start
-  at 4 and stop at 8. Mix sizes and ways of moving. Bees come from a hive, a plant: list it in `HIVES`.
+  at 4 and stop at 8. Mix sizes and ways of moving. The five oldest (Tadpole, Clawfish, QuadFish, Shark, Brittlestar)
+  have one body for all four elements and are drawn from their prefabs. Bees come from a hive, a plant: list it in `HIVES`.
 - **A gap** you find goes in the lineup row's last field and, when it is wanted now, to `/flora` or `/fauna-maker`. Ship the
   cell without it; add it when it has a config for each of its four elements.
 

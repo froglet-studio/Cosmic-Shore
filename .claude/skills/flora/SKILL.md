@@ -35,7 +35,7 @@ remembered:
 |---|---|---|
 | Branching, Cacti, Pine, Nerve, SecondaryNerve | `BranchingFlora` | `Branch` |
 | Arbor, Coral, Frond, Lantern, Reed, Rosette, Spire, Tendril | `PhyllotacticFlora` | `Branch` |
-| Peacock, Thistledown, Anemone, Quill, Fiddlehead, Snowflake | `PhyllotacticFlora` with `shootLayout` Fan (shoots side by side in one plane, blooms flat in it), Ball (over a whole sphere) and Cone; leaves in pairs (`leafArrangement`), a coiling stem (`curlDegrees`), and `holdsForm`: one figure, finished, regrowing only what was eaten (`Tools/Build/author_drawn_flora_assets.py`) | `Branch` |
+| Peacock, Thistledown, Anemone, Quill, Fiddlehead, Snowflake, Lotus, Conifer, Radiolarian, Diatom, Navicula, Frogspawn | `PhyllotacticFlora` with `shootLayout` Fan (shoots side by side in one plane, blooms flat in it), Ball (over a whole sphere), Dome (over its cap; `layoutStretch` makes either longer than wide) and Cone; leaves in pairs (`leafArrangement`), a coiling stem (`curlDegrees`), and `holdsForm`: one figure, finished, regrowing only what was eaten (`Tools/Build/author_drawn_flora_assets.py`; watch one grow, be bitten and mend with `Tools/Build/check_flora_live_growth.py`) | `Branch` |
 | Gyroid | `AssembledFlora` (+`GyroidAssembler`) | `GyroidBranch` |
 | SchwarzP | `AssembledFlora` (+`SchwarzPAssembler`) | `AssemblyBranch` |
 | Quasicrystal | `AssembledFlora` (+`QuasicrystalAssembler`) | `QuasicrystalBranch` |
