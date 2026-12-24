@@ -140,7 +140,7 @@ def build(w):
         for z in range(26):                                     # and a puddle at the foot, where the slowest ones are
             a, r = z * 2.39996, 92 + 15 * math.sqrt(z) * (1 + 0.2 * math.sin(3 * z * 2.39996))
             g = T.round_about(d, a)
-            w.plate(T.ground(d, g, r, 6), d, g, (27, 6, 23), gold)
+            w.plate(T.ground(d, g, r, 11), d, g, (27, 6, 23), gold)
         g = T.round_about(d, i * 1.1 + 2)
         catch(w, T.ground(d, g, 142, 46), d, 84, "ant" if i % 2 else "beetle", T.after(gold, 1 + i % 2), i)
         for z in range(3):

@@ -169,8 +169,8 @@ PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Splinter", "st
 FLORA = [
     {"species": "Foxglove", "element": "Charge", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
     {"species": "FallFern", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
-    {"species": "Haircap", "element": "Mass", "count": 10, "cap": 15, "sites": W.LEDGE, "scale": 1.0},
-    {"species": "ShelfStair", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},
+    {"species": "Haircap", "element": "Mass", "count": 7, "cap": 9, "sites": W.LEDGE, "scale": 1.0},
+    {"species": "ShelfStair", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Wolf", "Time"), ("Hare", "Time"), ("Hare", "Space"), ("Beaver", "Mass"), ("Stag", "Charge"), ("Owl", "Time"), ("Beetle", "Mass"))]

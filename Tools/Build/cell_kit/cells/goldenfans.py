@@ -95,7 +95,7 @@ def build(w):
         if max(float(c @ f) for f in feet) > math.cos(0.20):
             continue
         g = T.round_about(c, j * 2.4)
-        fan(w, c * (T.FLOOR + 14) - g * 40, g, c, 118, W.TEAMS[j % 3], j, spread=1.9, stalk=0, cup=0.02)
+        fan(w, c * (T.FLOOR + 25) - g * 40, g, c, 118, W.TEAMS[j % 3], j, spread=1.9, stalk=0, cup=0.02)
 
 
 F = T.spread(N, 661, jitter=0.3)
