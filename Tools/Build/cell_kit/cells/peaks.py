@@ -85,7 +85,7 @@ def contours(w):
                 room = 0.80 * STEP * r / max(np.linalg.norm(slope(c)), 1e-9)     # the way out to the next line
                 top = nearest(c)
                 own = W.TEAMS[top % 3]
-                dom = W.TEAMS[(top + 1) % 3] if heavy else own
+                dom = W.BLUE if heavy else own                   # a mountain has one colour, its heavy lines are pale
                 if level > 0.80 * SUMMITS[top][1]:                       # snow
                     dom = W.BLUE if k % 2 else own
                 w.plate(c * r, c, g, (max(6, min(room, 30 if heavy else 18)), (10 if heavy else 6), l * r * 0.86), dom)
@@ -111,7 +111,7 @@ def shade(w):
         run = STEP * (LOW + mid) / steep
         go = W.unit(d2 * STEP - out * run)
         top = nearest(d)
-        w.plate(d2 * (LOW + mid), np.cross(go, np.cross(d2, out)), go, (8, 4, 0.62 * math.hypot(STEP, run)), W.TEAMS[(top + 2) % 3] if i % 4 else W.BLUE)
+        w.plate(d2 * (LOW + mid), np.cross(go, np.cross(d2, out)), go, (8, 4, 0.62 * math.hypot(STEP, run)), W.TEAMS[top % 3] if i % 4 else W.BLUE)
 
 
 def rivers(w):

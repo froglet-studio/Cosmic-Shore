@@ -1832,6 +1832,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1671e5f9e100adba22fcf35e7fd3e0a7, type: 2}
     - {fileID: 11400000, guid: c9e26f8f3709998eed47ccae7abe0dfe, type: 2}
     - {fileID: 11400000, guid: f0f8aa96fa4e44a469c908afd2d82c29, type: 2}
+  - Name: Lithops
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6889a758d3ee82125a2d42bc5817a97d, type: 2}
+    - {fileID: 11400000, guid: a769352c70958193aa75dcaae4e5189a, type: 2}
+    - {fileID: 11400000, guid: d5dc75f7257a9af19c34006fd0a6fccc, type: 2}
+    - {fileID: 11400000, guid: b977cc62c1f9fef66b22e6a931e69583, type: 2}
+  - Name: MermaidCup
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5972bfbe99f06a7d8002a19bfa5108f0, type: 2}
+    - {fileID: 11400000, guid: 9ab844056ae3eaaccd4a86e9afb34cbf, type: 2}
+    - {fileID: 11400000, guid: c4923f8b6a91ecf1d4a2a5750f128878, type: 2}
+    - {fileID: 11400000, guid: b62e932393df0002fbee06f9854afb6c, type: 2}
+  - Name: Sunflower
+    ElementConfigs:
+    - {fileID: 11400000, guid: e7a84d0ab844e077f71994597d72abbd, type: 2}
+    - {fileID: 11400000, guid: e65e7c57939f4e29d4845ac3ad7d3d06, type: 2}
+    - {fileID: 11400000, guid: 2542903ae696d678900605877483a057, type: 2}
+    - {fileID: 11400000, guid: e58f6d70138696087a1454118c9e281d, type: 2}
+  - Name: Thistle
+    ElementConfigs:
+    - {fileID: 11400000, guid: c9350e635e1372091a125ab8cdf2b3f1, type: 2}
+    - {fileID: 11400000, guid: 098978e2ac5251b56ebd93e6b6835927, type: 2}
+    - {fileID: 11400000, guid: 870b471a7737ab22f0febb9c975fcbf3, type: 2}
+    - {fileID: 11400000, guid: aa6cd568014b9bc7e05b6ad7d5e1ce36, type: 2}
+  - Name: Iris
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7cad3790683bf85c86bc36960005fe8e, type: 2}
+    - {fileID: 11400000, guid: d6b50216b22da052008adab039c3c42b, type: 2}
+    - {fileID: 11400000, guid: 3ad34347be708604e15bfd337858cadd, type: 2}
+    - {fileID: 11400000, guid: 7c9a246b7cba4a4dadd3d6823842813e, type: 2}
+  - Name: Cycad
+    ElementConfigs:
+    - {fileID: 11400000, guid: bdd6abbe2a086af93365cc05110c49e7, type: 2}
+    - {fileID: 11400000, guid: a3f9feffac49d35574e02188e0394441, type: 2}
+    - {fileID: 11400000, guid: f3578b6f7c7fd7e8a16184b8fea4627b, type: 2}
+    - {fileID: 11400000, guid: 8694b8d565cf646ac51659b9f913b7c5, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2475,6 +2511,18 @@ MonoBehaviour:
     Description: "Two arching sprays of flat round faces, and they all look the same way. Whatever they are looking at is behind you. Each element is its own plant."
   - Species: Ginkgo
     Description: "A small upright tree covered in fans, each with a notch in the middle. It drops them all on the same day. Each element is its own plant."
+  - Species: Lithops
+    Description: "Pairs of flat pebbles pressed together on dry ground. Then one of them flowers. Each element is its own plant."
+  - Species: MermaidCup
+    Description: "Thin stems in still water, each with one shallow ribbed cup on it, held up as if to be filled. Each element is its own plant."
+  - Species: Sunflower
+    Description: "A great wheel of seeds, wound in spirals, inside a double ring of petals. They all face the same way, and it is not at you. Each element is its own plant."
+  - Species: Thistle
+    Description: "Balls of scales and spines, and out of the top of each one a brush as soft as down. Go for the brush. Each element is its own plant."
+  - Species: Iris
+    Description: "Three petals that stand and lean together, three that fall like tongues, and a line of light to show the way in. Each element is its own plant."
+  - Species: Cycad
+    Description: "A short scaled barrel, a crown of stiff feathers and one great cone standing in the middle. It has not changed because it has not needed to. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
