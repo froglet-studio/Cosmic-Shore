@@ -212,6 +212,11 @@ namespace CosmicShore.Utility
                     foreach (var config in definition.PreviewCellsByIntensity)
                         if (config && config.name == recordedName) return config;
                 if (definition.PreviewCell && definition.PreviewCell.name == recordedName) return definition.PreviewCell;
+                // A match played in a picked world (WorldLibrarySO) recorded that world's name.
+                var library = WorldLibrarySO.Load();
+                var world = WorldLibrarySO.FindWorld(recordedName);
+                if (world != null)
+                    return library.ConfigFor(library.ModeFor(definition.Mode), world, definition.ResolveCell(intensity));
             }
             return definition.ResolveCell(intensity);
         }
