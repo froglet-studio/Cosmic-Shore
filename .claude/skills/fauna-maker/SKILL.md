@@ -423,6 +423,15 @@ named in at least one round):
   them forward made the owl a rotifer to both readers; laid flat, all six birds were named by both (sure 3 to 5).
 - **Horns say which animal.** The same body was a bighorn ram with horns curling round the ears, and an antelope with the horns laid back over the neck. A dog needs a waist: with
   a wide ruff running into wide hips the wolf was "a hyena" (sure 2); a narrow neck and hips made it a wolf to both (sure 3).
+- **Draw a four-limbed beast as a hide spread on the floor.** Muzzle forward, two lamps and a nose on the face, lobes at its sides, each limb one CLOSED outline that is slim at the
+  wrist and broad at the paw, three claws. The lion was named by both on the first drawing (sure 5). The wolf, whose limbs were single wires and whose face was blank, was
+  "a deer" to one reader until it was redrawn this way (then wolf, wolf, sure 4). The lamps and the nose cost under a hundred vertices and do most of it.
+  `_kit.pawed(name, root, shares, joints, a, widths, claws, reach)` draws such a limb from its joints (claws=0 is a hoof). Giraffe, raccoon, beaver, rhino and anteater were all
+  drawn with it in one sitting and all five were named by both readers at the first try (sure 4 or 5). Spend the wire on ONE thing no other beast has: patches, a mask and rings, a
+  scaled paddle, a horn on the line of travel, a tube and hooks.
+- **A bristled Charge form goes over the mesh bar first.** `bare` every small loop (lamps, nose, lobes, toes, scales): barbs on them are never seen and cost up to 900 vertices.
+- **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
+- **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.
 - **A pike, a deer or a fish with matching fins is already two-fold from the side.** Look for the view of the real animal that mirrors by itself before changing the animal.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
