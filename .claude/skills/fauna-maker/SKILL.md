@@ -371,6 +371,33 @@ seven at the first try and the eighth after it changed animals.
 
 **Sixteen more** (2026-12-24: the lab's own shelf, a `horsefly`, a `bonesnake`, a redrawn `marlin`):
 
+**Eight more** (2026-12-24: `firefish`, `manis`, `gorgon`, `mantid`, `peafowl`, `fennec`, `cobra`, `scarab`; both judges named all eight):
+- **Look at the file before you write it.** A lab name may be another animal: `mantis.py` is the mantis shrimp. `head -5 specs/<name>.py` first.
+- **Overlap is a row of closed points, never one web.** The pangolin's scales vanished while each row was webbed to the next. Give each scale its own two
+  limbs that meet in a tip, webbed to each other only, and the notches between them name the animal.
+- **Put the health prisms where the animal is already marked**: a block in each eye of the peacock's train, one in each ring of the cobra's hood.
+- **Over the mesh bar in Mass at "lightened x2.6"? Longer steps no longer help; count limbs.** One loop in place of two half rings took ten limbs off the
+  peacock and passed. On the basket star a twig that curls on as one of its own two ends saved twenty.
+- **What a form adds counts as a limb of its parent.** A third child on one limb turns a `lunge` body into a `whip`: hang it from a limb with no children.
+- **A thing the animal carries may be half the picture.** The scarab is its ball. Give the ball its own middle limb, and the sting a limb after that.
+- **Ask the judges for the one thing that most weakens the likeness**, even when they are sure. Both gave the same three answers here (the mantis's head too big,
+  the cobra too short, the peacock's crest like feelers), and each was one edit.
+
+**Three more** (`featherstar`, `moloch`, `seaspider`; both judges named all three, the thorny devil as "horned lizard" by one):
+- **A feather is a vane, not a zigzag.** Fringes drawn as zigzag lines read as torn string. One smooth limb down each side of the plume and ONE web from
+  edge to edge (the plume lies down its middle) reads as a feather and costs half of two webs. `K.web` needs `across` of 2 or more.
+- **A thorn is short and stout**: at least half as wide at the root as it is long. Long thin ones were "extra legs" and "feelers" to both judges.
+- **A knee needs two points close together**, or the line rounds it into an arch and the limb looks soft.
+
+**The three surest so far** (`centipede`, `trilobite`, `stagbeetle`: both judges, 5 of 5 sure, second draft). What they share:
+- **Animals flat by nature, seen from above, are the kit's best subjects**: the N = 2 mirror IS their symmetry. Look there first (beetles, crabs, bugs,
+  rays, lizards) before an animal that needs a profile.
+- **Every named part is a closed, webbed shape**: jaw, shield, wing case, rib field. A lone spar reads as a feeler whatever its girth. The beetle's jaws
+  went from twisted wire to jaws with a second, toothed line inside the first and a web between.
+- **A row of ribs gets a notched hem behind it**, one limb webbed to the middle lobe, or it reads as a row of limbs.
+- **Something long in front? Slide the body back and let the heart ride in the gap.** The law allows a quarter of the body ahead of the heart; the
+  beetle's heart sits between its jaws (`SET`).
+
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
   were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
 - **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
