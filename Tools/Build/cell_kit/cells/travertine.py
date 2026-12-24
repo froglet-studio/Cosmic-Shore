@@ -189,7 +189,7 @@ def ride(k, a, ua, sa, b, ub, sb, fov=80):
 SHOTS = {
     "whole": {"azimuth": 40, "elevation": 24, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
     "down": ride(0, 0.10, 120, 60, 0.6, 0, 0),
-    "up": ride(1, 0.92, 70, -190, 0.35, 0, 0, 84),
+    "up": ride(1, 0.80, 95, 60, 0.42, 20, 0, 84),
     "under": ride(2, 0.62, -110, 150, 0.35, 0, 0, 84),
     "skim": ride(3, 0.44, 46, 20, 0.72, -10, 0, 84),
 }
