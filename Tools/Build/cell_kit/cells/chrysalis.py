@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import bodies as B
 import ground as G
 import world as W
 
@@ -219,6 +220,7 @@ def build(w):
         wing(w, m)
     feelers(w)
     within(w)
+    B.plots(w, W.WATER, 8, air=(960, 1090))
 
 
 SHOTS = {

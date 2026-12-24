@@ -251,6 +251,9 @@ def build(w):
         legs(w, b)
     bark(w)
     leaves(w)
+    B.plots(w, W.BED, 10, ('bark',), apart=95)
+    B.plots(w, W.CLIMB, 8, ('bark',), apart=95)
+    B.plots(w, W.LEDGE, 8, ('case', 'collar'), apart=95)
 
 
 SHOTS = {

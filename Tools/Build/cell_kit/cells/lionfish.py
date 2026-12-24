@@ -215,6 +215,8 @@ def build(w):
     fans(w)
     reef(w)
     shoal(w)
+    B.plots(w, W.CLIMB, 12, ('whorl',), apart=95)
+    B.plots(w, W.BASKET, 4, air=(560, 700))
 
 
 SHOTS = {

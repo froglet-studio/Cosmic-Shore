@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import bodies as B
 import world as W
 
 KEY = "spiralworms"
@@ -123,6 +124,8 @@ def build(w):
         worm(w, d, k, tall, wide)
     bubbles(w)
     coral(w, seats)
+    B.plots(w, W.BED, 6, ('cup',), apart=95)
+    B.plots(w, W.CLIMB, 8, ('cup',), apart=95)
 
 
 _d = W.fibonacci(WORMS)[7]

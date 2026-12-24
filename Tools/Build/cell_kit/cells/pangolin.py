@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import bodies as B
 import room
 import world as W
 
@@ -248,6 +249,7 @@ def build(w):
     supper(w)
     breath(w)
     room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
+    B.plots(w, W.LEDGE, 6, ('scale',), apart=95)
 
 
 def _at(s, f, out):

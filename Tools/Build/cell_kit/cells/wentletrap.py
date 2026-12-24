@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import bodies as B
 import room
 import world as W
 
@@ -141,6 +142,7 @@ def build(w):
     wreck(w)
     sand(w)
     room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
+    B.plots(w, W.CLIMB, 6, ('ripple', 'small'), apart=95)
 
 
 def ride(s, ahead, off=0.0, fov=88):

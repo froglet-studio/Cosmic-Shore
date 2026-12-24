@@ -88,3 +88,30 @@ class Body:
                 y = self.at(min(1, s + ds), f) - self.at(max(0, s - ds), f)
                 w.plate(self.at(s, f), np.cross(x, y), y, (np.linalg.norm(x) * fill, thick, np.linalg.norm(y) * fill),
                         dom(s, f, i, k) if callable(dom) else dom)
+
+
+def plots(w, kind, count, parts=None, apart=130.0, air=None):
+    """`count` more planting sites, well apart: on the outward faces of the prisms of `parts`, or in open air between the two
+    radii `air`. Call it last. A plant needs as many sites as its `count`, and grows best with as many as its `cap`."""
+    have = [np.asarray(s[0], float) for s in w.sites]
+    C = np.array(w.c)
+    if air:
+        cand = [(d * (air[0] + (air[1] - air[0]) * ((k * 0.618) % 1)), d) for k, d in enumerate(W.fibonacci(400))]
+        cand = [(p, d) for p, d in cand if ((C - p) ** 2).sum(1).min() > 70.0 ** 2]
+    else:
+        cand = []
+        for i, tag in enumerate(w.tag):
+            if tag in parts:
+                n = np.asarray(w.R[i])[:, 1]
+                n = n if n @ C[i] > 0 else -n
+                cand.append((C[i] + n * (w.s[i][1] / 2 + 8), n))
+    laid = 0
+    for k in np.random.default_rng(len(C)).permutation(len(cand)):
+        p, n = cand[k]
+        if laid == count:
+            break
+        if all(((p - q) ** 2).sum() > apart * apart for q in have):
+            w.sow(p, n, kind)
+            have.append(p)
+            laid += 1
+    return laid

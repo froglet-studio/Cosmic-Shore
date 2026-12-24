@@ -170,6 +170,8 @@ def build(w):
     combs(w)
     dollars(w)
     drilled(w)
+    B.plots(w, W.BASKET, 6, air=(900, 1080))
+    B.plots(w, W.WATER, 4, air=(900, 1080))
 
 
 SHOTS = {

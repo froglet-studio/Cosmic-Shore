@@ -217,6 +217,8 @@ def build(w):
         bird(w, b)
         wake(w, b)
     pollen(w)
+    B.plots(w, W.BED, 12, ('leaf',), apart=95)
+    B.plots(w, W.CLIMB, 6, ('leaf',), apart=95)
 
 
 _b = Bird(0)
