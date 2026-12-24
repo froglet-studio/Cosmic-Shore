@@ -4,6 +4,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
 
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
+    python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
@@ -27,12 +28,16 @@ and offers the cell everywhere a cell can be played:
 """
 from __future__ import annotations
 
+import contextlib
 import glob
 import hashlib
 import importlib.util
+import io
+import multiprocessing
 import os
 import re
 import sys
+import traceback
 
 import numpy as np
 
@@ -341,18 +346,92 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
+    print(f"  wrote {len(files)} files")
+    return True
+
+
+def enlist(m):
+    """Offer the cell in the scenes that lack it. Every cell writes the same scenes, so this is never done by two at once."""
     for name in unlisted(m):
         scene = os.path.join(REPO, name)
         with open(scene, encoding="utf-8", newline="") as fh:
             text = fh.read()
         with open(scene, "w", encoding="utf-8", newline="") as fh:
             fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
-        print(f"  listed in {name}")
-    print(f"  wrote {len(files)} files")
-    return True
+        print(f"  {m.NAME}: listed in {name}")
+
+
+def alone(job):
+    """run() of one cell in a process of its own: (passed, what it had to say)."""
+    key, check = job
+    words = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(words):
+            ok = run(cells([key])[0], check)
+    except (Exception, SystemExit) as e:             # one broken cell is reported by name; the others still finish
+        ok = False
+        words.write(f"\n{key}\n  FAIL {type(e).__name__}: {e}\n{'' if isinstance(e, SystemExit) else traceback.format_exc()}")
+    return ok, words.getvalue()
+
+
+@contextlib.contextmanager
+def workers(jobs):
+    """A pool with a process for every processor, or for every job when there are fewer. Yields its imap: results in order."""
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):    # read by numpy as each process starts
+        os.environ.setdefault(name, "1")
+    here = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+    with multiprocessing.get_context("spawn").Pool(max(1, min(jobs, here))) as pool:
+        yield pool.imap
+
+
+def run_all(made, check):
+    """Every cell, as many at a time as there are processors. What they print comes out in the cells' own order."""
+    jobs = [(m.KEY, check) for m in made]
+    ok = []
+    with workers(len(jobs)) as each:
+        for passed, words in each(alone, jobs):
+            print(words, end="", flush=True)
+            ok.append(passed)
+    if not check:
+        for m, passed in zip(made, ok):
+            if passed:
+                enlist(m)
+    return ok
+
+
+def dressed(m, names):
+    """The cell's PARTS with some of them changed: names is any of a nucleus, a membrane and a sky, joined by a comma or a plus."""
+    parts = dict(getattr(m, "PARTS", {}))
+    tables = {"nucleus": cell_parts.NU.NUCLEI, "membrane": cell_parts.MB.MEMBRANES, "sky": cell_parts.SK.SKIES}
+    for name in filter(None, re.split(r"[,+]", names)):
+        slot = next((k for k, table in tables.items() if name in table), None)
+        if slot is None:
+            raise SystemExit(f"{name!r} is no nucleus, membrane or sky (cell_parts.py list)")
+        parts[slot] = name
+    return parts
+
+
+def try_on(argv):
+    """The cell as it is, then in each set of parts asked for. `shot=<name>` picks the shot; the first of SHOTS by default."""
+    import look
+    m = cells(argv[:1])[0]
+    shot = next((a[5:] for a in argv[1:] if a.startswith("shot=")), next(iter(m.SHOTS)))
+    ways = [""] + [a for a in argv[1:] if not a.startswith("shot=")]
+    w, _fit = build(m)
+    own = dict(getattr(m, "PARTS", {}))
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "try")
+    paths = []
+    for i, way in enumerate(ways):
+        m.PARTS = own
+        m.PARTS = dressed(m, way)
+        paths += look.shoot(w, {f"{i}": m.SHOTS[shot]}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0]
+    print(look.sheet(paths, os.path.join(out, f"{m.KEY}_ways.png"), 2, labels=["as it is"] + ways[1:], width=900))
+    return 0
 
 
 def main(argv):
+    if argv and argv[0] == "try":
+        return try_on(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]
@@ -372,7 +451,7 @@ def main(argv):
         print(__doc__)
         return 2
     keys = [a for a in argv if a not in ("--check", "write")]
-    ok = [run(m, check) for m in cells(keys)]
+    ok = run_all(cells(keys), check)
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
         print("\nWorld library")
