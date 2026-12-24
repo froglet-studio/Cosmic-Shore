@@ -67,7 +67,7 @@ def stack(w, d, k, dom):
     for i in range(16):                                         # leafy scales at the foot, where the farm began
         o = T.round_about(d, i * 2.39996)
         x = 30 + 11 * math.sqrt(i) * 1.9
-        w.plate(T.ground(d, o, x, 10), W.unit(d - o * 0.55), o, (30, 5, 34), dom)
+        w.plate(T.ground(d, o, x, 18), W.unit(d - o * 0.55), o, (30, 5, 34), dom)
 
 
 def knob(w, c, d, r, dom):

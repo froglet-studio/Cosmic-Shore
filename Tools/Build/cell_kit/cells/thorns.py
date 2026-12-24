@@ -68,7 +68,7 @@ def tree(w, d, k, dom):
                 sp = W.unit(np.cross(h, s))
                 for q in (-1, 1):
                     v = W.unit(sp * q + s * z * 0.75 + h * 0.1)
-                    spine(w, e + v * (30 if fat else 6), v, 66 + 26 * rng.random(), arms, h)
+                    spine(w, e + v * (30 if fat else 6), v, 66 + 26 * rng.random(), wood, h)
                 if fat:
                     gall(w, e, h, 34, arms, i + j)
                 if j % 2 == 0 and n:
@@ -98,7 +98,7 @@ def tree(w, d, k, dom):
     for j in range(3):                                          # fallen spines, and ground to plant
         o = T.round_about(d, j * math.tau / 3 + k + 0.6)
         b = T.ground(d, o, 150, 5)
-        spine(w, b, np.cross(d, o), 84, arms, W.unit(b))
+        spine(w, b + W.unit(b) * 12, np.cross(d, o), 84, wood, W.unit(b))
         b = T.ground(d, o, 200, 2)
         w.sow(b, b, W.BED)
 
@@ -130,7 +130,7 @@ SHOTS = {
     "spines": {"pos": (D0 * 800 + O0 * 210).tolist(), "target": (D0 * 790 - O0 * 40).tolist(), "fov": 90},
     "roof": {"pos": (D0 * 1130 + O0 * 260).tolist(), "target": (D0 * 780).tolist(), "fov": 86},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "River"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Protea", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.9},
     {"species": "Groundsel", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

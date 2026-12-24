@@ -110,7 +110,7 @@ def build(w):
                 continue
             for q in (-2, -1, 1, 2):
                 c = W.unit(d * T.FLOOR + s * q * 24)
-                w.plate(c * (T.FLOOR + (3 if abs(q) == 1 else 7)), c, go, (20, 6, 24), (A, B)[n] if abs(q) == 2 or (i + q) % 4 else W.BLUE)
+                w.plate(c * (T.FLOOR + (8 if abs(q) == 1 else 13)), c, go, (20, 6, 24), (A, B)[n] if abs(q) == 2 or (i + q) % 4 else W.BLUE)
     for c in CROSS:                                             # a finger post at each crossing
         w.part = "post"
         w.rod([c * (T.FLOOR + 4 + 190 * t) for t in np.linspace(0, 1, 6)], 13, 13, 36, C, normal=U1 + AX)

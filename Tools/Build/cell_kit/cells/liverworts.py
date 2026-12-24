@@ -44,7 +44,7 @@ def road(w, d, k, dom):
             for z in (-1, 1):
                 for r in range(2):
                     x = 13 + 23 * r
-                    w.plate(q * (T.FLOOR + 5 + 7 * r) + s * z * x + g * (10 if r else 0), W.unit(q - s * z * 0.30), g, (21, 6, 35), W.BLUE if (len(taken) * 2 + r + (z > 0)) % 23 == 0 else dom)
+                    w.plate(q * (T.FLOOR + 14 + 7 * r) + s * z * x + g * (10 if r else 0), W.unit(q - s * z * 0.30), g, (21, 6, 35), W.BLUE if (len(taken) * 2 + r + (z > 0)) % 23 == 0 else dom)
             c = q
         else:
             if n < 2:
@@ -96,7 +96,7 @@ def parasol(w, d, foot, h, R, kind, dom, k):
 def cup(w, q, g, dom, k):
     """A splash cup, toothed, with its discs ready inside."""
     w.part = "cup"
-    c = q * (T.FLOOR + 16)
+    c = q * (T.FLOOR + 24)
     for i in range(10):
         o = T.round_about(q, i * math.tau / 10)
         for j in range(2):
