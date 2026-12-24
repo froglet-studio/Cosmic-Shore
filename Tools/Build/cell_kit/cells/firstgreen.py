@@ -141,7 +141,7 @@ SHOTS = {
     "whole": {"azimuth": 30, "elevation": 20, "radius": 1000, "distance": 0.80, "centreOrigin": True, "fov": 48},
     "hoop": {"pos": (D0 * 590 + np.cross(D0, O0) * 340).tolist(), "target": (D0 * 610).tolist(), "fov": 84},
     "leaves": {"pos": (D1 * 1090 + S1 * 60 + O0 * 210).tolist(), "target": (D1 * 900).tolist(), "fov": 86},
-    "floor": {"pos": (W.unit(D0 + O0 * 0.55) * 560).tolist(), "target": (W.unit(D0 - O0 * 0.2) * 600).tolist(), "fov": 92},
+    "floor": {"pos": (W.unit(D0 + np.cross(D0, O0) * 0.36) * 640).tolist(), "target": (W.unit(D0 - O0 * 0.2) * 600).tolist(), "fov": 92},
 }
 PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Pappus", "even"), "sky": "Hearth"}
 FLORA = [
@@ -153,5 +153,5 @@ FLORA = [
     {"species": "Rosette", "element": "Charge", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.9},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Ant", "Time"), ("Ant", "Mass"), ("Beetle", "Space"), ("Hummingbird", "Time"), ("Silkmoth", "Charge"), ("Rootvole", "Time"), ("TreeFrog", "Time"))]
+    ("Ant", "Time"), ("Ant", "Mass"), ("Beetle", "Space"), ("Hummingbird", "Time"), ("LeafInsect", "Charge"), ("Rootvole", "Time"), ("TreeFrog", "Time"))]
 HIVES = [("Bee Hive", "Mass")]
