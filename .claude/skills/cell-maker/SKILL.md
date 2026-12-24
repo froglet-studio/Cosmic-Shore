@@ -351,6 +351,8 @@ Lessons from the pictures so far:
 - **Read the "refused: part n of m" lines of every `write`.** Each one is a hole. Thirty-four parts had gone missing this way, eleven of them whole:
   Bracket Wood had no crowns and the great bat hung from nothing. A part that loses over a quarter now fails the cell; if the ball is meant to
   slice it, name it in `CUT`. A flat tile fits from about 424 up, a leaning one needs half its length more.
+- **Never stand a post on the line the pilot flies.** Rows read as rows once the poles stand in the rows and the alleys are empty, with one team to a row.
+- **When walls close all the way round, call `room.open_starts(w)` last.** `write` says "no ring has room" if you forget; it costs a dozen prisms.
 - **A broad leaf with holes is one grid of cells with cells left out.** Strips along its ribs overlap, shrink and read as loose chips.
 - **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
 - **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
