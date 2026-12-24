@@ -21,8 +21,8 @@ ORIGIN = {
     "needs": "a colony whose shell is left standing when it is gone",
 }
 #        where, heading, roll, length, how much is left of the planking, broken in two?
-SHIPS = [((0.1, 1.0, 0.15), 0.3, 0.30, 600, 1.0, False), ((0.88, -0.35, 0.33), 1.5, -0.50, 560, 0.72, True), ((-0.75, -0.25, 0.62), 2.4, 0.16, 580, 0.0, False),
-         ((-0.10, -0.42, -0.90), 0.8, 0.42, 590, 0.84, True)]
+SHIPS = [((0.1, 1.0, 0.15), 0.3, 0.30, 600, 1.15, False), ((0.88, -0.35, 0.33), 1.5, -0.50, 560, 0.66, True), ((-0.75, -0.25, 0.62), 2.4, 0.16, 580, 0.0, False),
+         ((-0.10, -0.42, -0.90), 0.8, 0.42, 590, 0.95, True)]
 
 
 SIZE = 1.36                                                      # a ship as a pilot sees it, against one as it was drawn
@@ -98,8 +98,8 @@ def hull(w, i):
                 for k in range(n - 1):
                     t = (ts[k] + ts[k + 1]) / 2
                     c, p0, p1 = skin(t, v, s), skin(ts[k], v, s), skin(ts[k + 1], v, s)
-                    lost = 0.5 + 0.9 * gone(W.unit(c)[None])[0] + 0.55 * (v - 0.35)
-                    if lost > 0.30 + 0.85 * left or (broken and abs(t + 0.06) < 0.10):
+                    ragged = 0.16 * gone(W.unit(c)[None])[0] + 0.10 * math.sin(2.3 * k + s)
+                    if v > left + ragged or (broken and abs(t + 0.06) < 0.09):    # planks go from the rail down
                         continue
                     if r in (3, 5) and k % 3 == 1 and abs(t) < 0.8:
                         continue                                 # a gun port
@@ -237,10 +237,10 @@ def by(i, x, y, z, tx, ty, tz, fov=86):
 
 SHOTS = {
     "whole": {"azimuth": 30, "elevation": 26, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
-    "ship": by(0, 260, 400, 250, -10, 0, 110),
+    "ship": by(0, 170, 250, 190, -20, 0, 80),
     "gundeck": by(0, -190, 0, 62, 200, 0, 70, 92),
-    "ribs": by(2, 400, 60, 120, 0, 0, 90),
-    "broken": by(3, 40, -330, 220, -40, 0, 90),
+    "ribs": by(2, 215, 0, 95, -100, 0, 60, 92),
+    "broken": by(3, 60, -260, 150, -30, 0, 70),
 }
 PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Nursery"}
 FLORA = [
