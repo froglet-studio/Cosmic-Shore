@@ -1754,7 +1754,7 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 Six more cave cells, third batch (2026-12-24)
+## 🔴 Seven more cave cells, third batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
 
@@ -1764,6 +1764,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **Belfry**: in at a crown past the clapper's crossbar, out under the lip. Does the bar catch a wing?
 5. **Inner Ear**: up one side of the shelf, round the tip, down the other side. Do the hairs feel fair?
 6. **String Halls**: in at a wide mouth, through the waist. Do the strings read as strings at speed, or as noise?
+7. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
 
 ## 🔴 Eight more cave cells (2026-12-24)
 
