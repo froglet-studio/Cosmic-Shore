@@ -245,6 +245,14 @@ def lip(w, field, r, width, height, step, dom=W.BLUE, turns=5, fill=0.84, face=N
             w.rod(p, width, height, step, dom, normal=face or W.unit, fill=fill)
 
 
+def lane(starts, clear=84):
+    """True for a point in the way of the pilots who start at `starts`, [(pilots, radius, turn)]: arenas.py wants every
+    count of pilots to have a clear run, and a folded wall may have to be opened for one. `clear` is from the middle of a pane."""
+    import arenas
+    T = np.concatenate([arenas.track(arenas.turned(arenas.formation(n), t), r) for n, r, t in starts])
+    return lambda p, *_: bool((((T - p) ** 2).sum(1) < clear * clear).any())
+
+
 def spaced(P, gap, want=None, taken=()):
     """Indices of points at least `gap` apart, in the order given; `taken` are places already used."""
     out, have = [], [np.asarray(p, float) for p in taken]

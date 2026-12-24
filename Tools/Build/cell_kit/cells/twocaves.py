@@ -1,7 +1,8 @@
-"""One wall that folds through the whole cell and parts it into two caves that wind round each other and never meet.
+"""One wall that folds through the whole cell and parts it into two caves that wind round each other.
 
 The wall is a gyroid. Its three colours lie one inside another, so a pilot always knows how deep
 a passage has gone. A string of lamps lights one cave from end to end; the other has none, and things that like the dark.
+They meet only at a few windows worn through the wall, which are also what gives nine pilots room to start.
 """
 import math
 
@@ -13,7 +14,7 @@ import world as W
 KEY = "twocaves"
 SEED = 41
 NAME = "Two Caves"
-DESCRIPTION = "Two caves, one wall between them, and no door from one to the other. Follow the lamps through the first. The second has none. The colour of the wall tells how deep you are."
+DESCRIPTION = "Two caves wind round each other with one wall between them. Follow the lamps through the first. The second has none. In a few places the wall has worn through. Its colour tells how deep you are."
 ORIGIN = {
     "maker": "a living plant: a Gyroid that was never eaten, one sheet folding on until it filled the cell",
     "today": "the Gyroid species tiles this very surface from its crystal outward (AssembledFlora, Docs/ECOSYSTEM.md); here it is laid by the world, forty times the size",
@@ -22,6 +23,8 @@ ORIGIN = {
 PERIOD = 800.0
 _t = W.frame([0.41, 0.77, 0.49], [0.8, -0.2, 0.55])          # turned, so that no tunnel lies along an axis of the cell
 SHIFT = np.array([0.9, 2.1, 0.4])
+# Where each count of pilots starts, chosen to open the fewest panes: 77 of 9,314, in 18 windows
+STARTS = ((9, 600, 165), (8, 1020, 210), (7, 1040, 210), (6, 900, 225), (5, 600, 345), (4, 880, 0), (3, 700, 45), (2, 680, 165), (1, 700, 0))
 
 
 def gyroid(P):
@@ -52,6 +55,7 @@ def build(w):
         Q.lip(w, gyroid, r, 13, 13, 34)
     lit, roads = net(1)
     dark, _ = net(-1)
+    worn = Q.lane(STARTS)
     w.part = "lamp"
     for p in lit:
         w.add(p, W.frame(p), (11, 11, 11), W.BLUE, W.SHIELDED)
@@ -60,13 +64,13 @@ def build(w):
     for i, j in roads:
         a, b = lit[i], lit[j]
         go = W.unit(b - a)
-        w.rod([a + go * 34, b - go * 34], 5, 5, 34, W.BLUE, fill=0.5)
+        for s in np.arange(51, np.linalg.norm(b - a) - 50, 34):
+            if not worn(a + go * s):
+                w.add(a + go * s, W.frame(go), (5, 5, 17), W.BLUE)
     w.part = "wall"
-    Q.lay(w, q, 5, lambda p, n: way(p), 0.88)
-    P, N = q["pos"], q["normal"]                              # the normal points into the lit cave
-    flat = np.argsort(np.abs(gyroid(P + N * 60) + gyroid(P - N * 60)))
+    Q.lay(w, q, 5, lambda p, n: way(p), 0.88, skip=worn)
+    P, N = (q[k][[not worn(p) for p in q["pos"]]] for k in ("pos", "normal"))    # the normal points into the lit cave
     order = w.rng.permutation(len(P))
-    used = []
     for side, kinds in ((1, (W.BED, W.LEDGE)), (-1, (W.BASKET, W.WATER))):
         for k, i in enumerate(Q.spaced(P[order], 150, 44)):
             i = order[i]

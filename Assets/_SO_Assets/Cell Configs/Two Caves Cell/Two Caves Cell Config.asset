@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Two Caves Cell Config
   m_EditorClassIdentifier:
   CellName: Two Caves
-  Description: Two caves, one wall between them, and no door from one to the other. Follow the lamps through the first. The second has none. The colour of the wall tells how deep you are.
+  Description: Two caves wind round each other with one wall between them. Follow the lamps through the first. The second has none. In a few places the wall has worn through. Its colour tells how deep you are.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -27,11 +27,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 22500
-    RestlessExit: 22300
-    FrenzyEnter: 46300
-    FrenzyExit: 45700
-    RestlessEnterVolume: 73648200
-    RestlessExitVolume: 73645000
-    FrenzyEnterVolume: 74543600
-    FrenzyExitVolume: 74534000
+    RestlessEnter: 22400
+    RestlessExit: 22200
+    FrenzyEnter: 46200
+    FrenzyExit: 45600
+    RestlessEnterVolume: 73487200
+    RestlessExitVolume: 73484000
+    FrenzyEnterVolume: 74383600
+    FrenzyExitVolume: 74374000

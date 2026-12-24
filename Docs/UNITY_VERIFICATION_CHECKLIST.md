@@ -1733,6 +1733,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Five cave cells (2026-12-24)
+
+Never opened in Unity; drawn offline with the shipped numbers. Menu_Main, Toy Box, Cell Selector: Dripstone, Columns, Formicary, Two Caves, Moulin.
+
+1. Each builds, and a vessel can enter from the rim without touching a wall: the fallen roof (Dripstone), a well in the ceiling (Columns), a
+   crater (Formicary, the narrowest at about 95 units), a mouth (Two Caves), a funnel (Moulin).
+2. Inside: does the camera stay with the vessel in a passage, or do wall prisms stand between them? This is the first set of cells with a roof.
+3. Two Caves: follow the lamps. Colour goes gold, violet, teal from the rim inwards. Creatures do not pile up against a wall.
+4. Moulin: fall down a well at speed and level out in the hall. Is there room to turn?
+5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest place (Dripstone, between two columns).
+
 ## 🔴 Nine wild plants: dunes, forests, caves, vents (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
@@ -1741,6 +1752,17 @@ Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, Ca
 1. Each opens from its crystal outward, stops, and mends after a bite.
 2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
 3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
+
+Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
+
+1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket. With a gamepad, the stick reaches both arrows and a sky-blue bar shows under the focused one.
+2. **Broadside in Medusae**, four seats with AI. Everybody starts clear of the jellyfish, facing the core, the crystals float in the core, plants and creatures grow, and the match ends normally. Play again returns to Medusae.
+3. **Broadside, Surprise me**, twice. A world is drawn each time. Then `Home arena`: the Boneyard as always.
+4. **Brood Rush in Nautilus.** The shell stands, no plants grow, the 30 s brood clock runs and a held nucleus scores.
+5. **Two machines, Dog Fight in Orb Webs.** Guest and host stand in the same world and see each other in the same places.
+6. **A voyage to Keeper's Rest or The Lattice Pens.** The destination is Medusae or Combwild, drawn whole and not as scattered prisms. Watch the frame rate as the cell streams in, on a phone too.
+7. **A replay** of the match in step 2 stands Medusae.
 
 ## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
 
@@ -32333,7 +32355,7 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-24, claude/showcase-cell-8) No hitch at the first swarm of a session: the murmuration bank (about 13 MB unpacked) is read on a worker thread when the first shapeshifter is born, not on the main thread at the first converge. Profiler: no ~frame-long `Bank.Parse` spike on the main thread when the first crowd gathers.
 - [ ] (2026-12-24, claude/showcase-cell-8) With more than 10 shapeshifters near the camera, every one bends through its turns, taking turns with the others (each about every few frames), instead of the same 10 bending and the rest swimming stiff.
 - [ ] (2026-12-24, for the ecology model) While watching Shifting Sea, note roughly how often a free shapeshifter takes a mouthful of the meadow (mouthfuls per minute for one body you follow) next to a merged Big or Giant that is still growing (it takes one prism a second). The ecology model needs this ratio; it cannot be read from code.
-- [ ] (2026-12-24, optional A/B) Tick `ecologyTuned20261224` on `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset` and play Shifting Sea again: the ecology model predicts more merges (about 23 vs 17 a run) and Kaiju about 2.5x as often, with the meadow held nearer its target. Untick to go back. Which feels better is your call.
+- [ ] (2026-12-24, now the default) Shifting Sea runs the re-tuned shapeshifter ecology (`ecologyTuned20261224` on, on `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset`): more merges and Kaiju than before, meadow held nearer its target. To compare with the old controller, untick it.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
 
 ## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
