@@ -2098,6 +2098,17 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sails, telescopes, keys, horses and trains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Full Sail**: cut between two masts, then skim the hollow of a sail.
+2. **Observatories**: fly down a telescope from the open end. Is there room to turn under the dome?
+3. **Carriage Return**: follow the ribbon from one spool to the other.
+4. **Carousel**: join the outer ring of horses. Is there room between the poles at speed?
+5. **Grand Junction**: fly the length of a station hall, then in through the open end of a carriage.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
