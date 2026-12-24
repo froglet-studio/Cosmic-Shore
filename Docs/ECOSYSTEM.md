@@ -14026,7 +14026,7 @@ game lacks; `cell.py origins` prints them. They are authored worlds until the ru
 decided and built):
 
 - **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
-- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 6 of the 11 concepts left in
+- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 4 of the 9 concepts left in
   `lineup.py`). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
   plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
   `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
@@ -14042,7 +14042,8 @@ decided and built):
   could not show, because the preview stops when the shoots do. A finished figure's reproduction maturity is measured
   against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
   one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
-  which makes the body the roots stand on longer than wide.
+  which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
+  dial.
 - **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
   with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
   of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
@@ -14050,6 +14051,8 @@ decided and built):
   limb from the pool is a new node, whatever it was before. A stem prism eaten from a limb that its children hold up is
   laid again. A figure is finished when a whole round over its nodes adds nothing, because a birth that waits too long in
   the queue is dropped. A mending tick passes over many whole nodes, so a bite closes in seconds, not minutes.
+  A shoot eaten to the ground starts again at the crystal, for as long as any other prism of the plant still stands; the
+  last prism eaten still frees the crystal, as for every plant.
 - **The origins of all 24 drawn forms**, agreed with
   Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
   21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.

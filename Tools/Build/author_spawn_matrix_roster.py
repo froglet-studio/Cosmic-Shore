@@ -197,7 +197,7 @@ FLORA = [
     # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
     # cell it is the subject of
     *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake",
-                                             "Lotus", "Conifer", "Radiolarian")],
+                                             "Lotus", "Conifer", "Radiolarian", "Diatom", "Navicula", "Frogspawn")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -388,6 +388,9 @@ DESCRIPTIONS = {
     "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
     "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
     "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
+    "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
+    "Navicula": "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant.",
+    "Frogspawn": "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant.",
     "Radiolarian": "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",

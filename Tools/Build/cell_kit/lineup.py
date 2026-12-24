@@ -64,28 +64,6 @@ def ball(w, c, r, n, dom, size=None, kind=W.PLAIN, thick=3):
 # ── the sketches ─────────────────────────────────────────────────────────────────────────────
 
 
-def diatoms(w):
-    for i, d in enumerate(W.fibonacci(14)):
-        s = Seat(d * 800, W.unit(w.rng.normal(size=3)), i)
-        dom = T[i % 3]
-        if i % 3 == 0:                                      # the pill box
-            for z in (-28, 28):
-                for r in range(30, 180, 24):
-                    n = max(6, int(r * TAU / 26))
-                    for k in range(n):
-                        w.plate(s.polar(r, k * TAU / n, z), s.z, s.polar(1, k * TAU / n) - s.o, (17, 3, 17), dom if r % 48 else N)
-            w.ring(s.o, s.z, 186, 50, 5, 44, dom)
-        elif i % 3 == 1:                                    # the star
-            for k in range(6):
-                a = k * TAU / 6
-                w.rod([s.polar(20, a), s.polar(200, a)], 26, 12, 17, lambda j, n, q=dom: N if j % 4 == 0 else q, normal=s.z)
-        else:                                               # the boat
-            for t in np.linspace(-1, 1, 34):
-                h = 62 * (1 - t * t) ** 0.7
-                w.rod([s.p(t * 210, -h - 3), s.p(t * 210, h + 3)], 7, 9, 18, dom, normal=s.z)
-            w.rod([s.p(-222, 0, 12), s.p(222, 0, 12)], 9, 5, 18, N, normal=s.z)
-
-
 def gillhall(w):
     for i, d in enumerate(W.fibonacci(8)):
         s = Seat(d * 640, d, i)
@@ -147,16 +125,6 @@ def sponge(w):
             w.ring(s.p(0, 0, H * t) + s.x * bend(t), s.z, rad(t) - 8, 4, 4, 22, T[i % 3])
 
 
-def frogspawn(w):
-    for i, d in enumerate(W.fibonacci(6)):
-        c = d * 790
-        for k, q in enumerate(W.fibonacci(16)):
-            e = c + q * 150 + w.rng.normal(size=3) * 16
-            ball(w, e, 58, 80, T[i % 3], 10, thick=2)
-            curl = Seat(e, w.rng.normal(size=3))
-            w.rod([curl.polar(24, a, 5 * a) for a in np.linspace(0, 4.4, 14)], 14, 12, 12, N, taper=lambda t: 1.3 - t)
-
-
 # What each form could be (agreed with Garrett, 2026-12-23, by its number on the first picture of 24): fallen fauna are
 # 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and 21 Siphonophore; 4 Orb Webs is built by living
 # spiders; 8 Volvox is living fauna; the rest are living flora, 6 Radiolaria and 24 Peacock included.
@@ -164,12 +132,10 @@ def frogspawn(w):
 
 # key: (name, what a pilot does there, plants the game has, creatures the game has, what is missing)
 LINEUP = {
-    "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "gillhall": ("Gill Hall", "Race the gills on the underside of great caps", "Reindeer Lichen, Pixie Cup", "Beetle, Rootvole, Wisp", "glowing fungi (14 designed, none in the game)"),
     "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
     "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
-    "frogspawn": ("Frogspawn", "Weave through clutches of eggs, each with something in it", "Reed, Watershed", "Tadpole, Heron, Dragonfly", "frog"),
 }
 
 

@@ -142,12 +142,15 @@ def creature(species, element, spec_key=None):
     path = config(species, "Fauna", element)
     scale = (number(read(path), "BaseBodyScale", 1.0) or 1.0) if os.path.exists(path) else 1.0
     src = os.path.join(BUILD, "fauna_kit/specs", key + ".py")
+    shipped = not os.path.exists(src)           # the oldest creatures are transcribed from their prefabs, one body for all four elements
+    if shipped:
+        src = os.path.join(BUILD, "fauna_kit/specs/shipped", key + ".py")
 
     def make():
         import body as BODY
         import celestial as C
         import elements as EL
-        made = BODY.from_spec(EL.form(C.load(key), element))
+        made = BODY.from_spec(C.load("shipped/" + key) if shipped else EL.form(C.load(key), element))
         pos = np.array([p["at"] for p in made["prisms"]], float)
         q = np.array([p["q"] for p in made["prisms"]], float)
         size = np.array([p["size"] for p in made["prisms"]], float)

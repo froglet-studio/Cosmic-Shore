@@ -602,6 +602,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a4e8b4b8d373efd6dc71b163ca0749cb, type: 2}
     - {fileID: 11400000, guid: c5f6513d13c98ffc4ef3d2f0e451e357, type: 2}
     - {fileID: 11400000, guid: 5958ee5212d298da90e34e4a682fa628, type: 2}
+  - Name: Diatom
+    ElementConfigs:
+    - {fileID: 11400000, guid: 976d9c304cf24f7836b2fc26b6c8103c, type: 2}
+    - {fileID: 11400000, guid: 00fc562658393dbc290f040c30682e06, type: 2}
+    - {fileID: 11400000, guid: 0edf86123ef724d0c0555a1bd97694a7, type: 2}
+    - {fileID: 11400000, guid: fde8d8dafb4f560576b3d6513791c39e, type: 2}
+  - Name: Navicula
+    ElementConfigs:
+    - {fileID: 11400000, guid: 148628bdceb56f7f3b7a6568e217f84b, type: 2}
+    - {fileID: 11400000, guid: 3273da37c20a4a9acc5c94de19806f0f, type: 2}
+    - {fileID: 11400000, guid: 3739b775b0249b960966affb45979499, type: 2}
+    - {fileID: 11400000, guid: d78983f451b56ae2e72cc011ee49b18c, type: 2}
+  - Name: Frogspawn
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0cefc348be06e666c8dcf18075966eb8, type: 2}
+    - {fileID: 11400000, guid: 4b728373a794107b917cbfc4279b15ee, type: 2}
+    - {fileID: 11400000, guid: 2c831305110060df3a3aa4059102d23c, type: 2}
+    - {fileID: 11400000, guid: 93366d7af12ef6a6305a5b8a9ba418f5, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -835,6 +853,12 @@ MonoBehaviour:
     Description: "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant."
   - Species: Radiolarian
     Description: "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant."
+  - Species: Diatom
+    Description: "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant."
+  - Species: Navicula
+    Description: "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant."
+  - Species: Frogspawn
+    Description: "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
