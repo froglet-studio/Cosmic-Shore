@@ -191,5 +191,5 @@ FLORA = [
     {"species": "Snowflake", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Albatross", "Space"), ("Albatross", "Time"), ("Isopod", "Mass"), ("Copepod", "Time"), ("Glasscud", "Charge"), ("FeatherStar", "Space"))]
+    ("Albatross", "Space"), ("Albatross", "Time"), ("Penguin", "Mass"), ("Penguin", "Time"), ("Glasscud", "Charge"), ("FeatherStar", "Space"))]
 HIVES = []
