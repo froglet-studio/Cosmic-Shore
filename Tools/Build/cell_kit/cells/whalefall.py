@@ -51,7 +51,7 @@ def body(w):
         t = i / (N - 1)
         c, out, along, across = spine(t)
         f = size(t)
-        dom = W.TEAMS[i % 3]
+        dom, cage = W.TEAMS[0], W.TEAMS[2 if i < 14 else 1]     # the backbone one colour, the hall of ribs two: gold in front, violet behind
         w.part = "vertebra"
         gap = np.linalg.norm(spine(min(1, t + 0.5 / N))[0] - spine(max(0, t - 0.5 / N))[0])
         w.add(c, W.frame(along, out), (40 * f + 6, 36 * f + 6, gap * 0.66), W.BLUE)
@@ -75,7 +75,7 @@ def body(w):
                 for q in np.linspace(0, 1, 26):
                     a = 0.30 + 2.42 * q
                     pts.append(c - out * (L * 0.62 * (1 - math.cos(a)) - 6) + across * m * (30 * f + 0.80 * L * math.sin(a)) + along * 0.34 * L * q)
-                w.rod(pts, 19, 8, 25, dom, normal=lambda p, c=c, o=out, L=L: W.unit(p - (c - o * L * 0.6)), taper=lambda q: 1.15 - 0.72 * q)
+                w.rod(pts, 19, 8, 25, cage, normal=lambda p, c=c, o=out, L=L: W.unit(p - (c - o * L * 0.6)), taper=lambda q: 1.15 - 0.72 * q)
                 if i % 3 == 0:
                     w.sow(pts[9] + W.unit(pts[9] - (c - out * L * 0.6)) * 14, W.unit(pts[9] - (c - out * L * 0.6)), W.BED)
                 if i % 3 == 1:
@@ -96,14 +96,14 @@ def skull(w):
         wide = 150 * math.sin(math.pi * (0.22 + 0.70 * v)) ** 0.8
         return p(wide * math.sin(a), 0.78 * wide * math.cos(a) - 30, 26 + 250 * v)
     socket = lambda i, j: math.hypot((min(i, 15 - i) - 1.8) / 1.7, (j - 6.5) / 2.0) < 1
-    surface(w, dome, 16, 15, lambda i, j: W.BLUE if 1 <= math.hypot((min(i, 15 - i) - 1.8) / 1.7, (j - 6.5) / 2.0) < 1.75 else W.TEAMS[(j // 5) % 3],
+    surface(w, dome, 16, 15, lambda i, j: W.BLUE if 1 <= math.hypot((min(i, 15 - i) - 1.8) / 1.7, (j - 6.5) / 2.0) < 1.75 else W.TEAMS[0],
             4, 0.86, skip=socket)
     w.part = "jaw"
     for m in (-1, 1):
         upper = [p(m * (128 * (1 - s) ** 0.6 + 7), 2 - 34 * s + 52 * math.sin(s * math.pi), 215 + 260 * s) for s in np.linspace(0, 1, 24)]
         lower = [p(m * (165 * (1 - s) ** 0.55 + 8), -112 - 58 * math.sin(s * 2.0), 20 + 440 * s) for s in np.linspace(0, 1, 32)]
-        w.rod(upper, 22, 14, 19, lambda k, n: W.TEAMS[k * 3 // n], normal=out, taper=lambda q: 1.15 - 0.6 * q)
-        w.rod(lower, 24, 13, 20, lambda k, n: W.TEAMS[k * 3 // n], normal=across, taper=lambda q: 1.15 - 0.6 * q)
+        w.rod(upper, 22, 14, 19, W.TEAMS[0], normal=out, taper=lambda q: 1.15 - 0.6 * q)
+        w.rod(lower, 24, 13, 20, W.TEAMS[0], normal=across, taper=lambda q: 1.15 - 0.6 * q)
         w.part = "baleen"
         for s in np.linspace(0.06, 0.90, 24):
             top = p(m * (128 * (1 - s) ** 0.6 + 7), -14 - 34 * s + 52 * math.sin(s * math.pi), 215 + 260 * s)
@@ -124,7 +124,7 @@ def hand(w, m):
         d = W.unit(ax * math.cos(a) + ay * math.sin(a))
         L = (205, 250, 205, 130)[k]
         pts = [root + ax * 84 + d * L * q + ay * 26 * q * q + ay * (k - 1.5) * 13 for q in np.linspace(0, 1, 12)]
-        w.rod(pts, 16, 10, 31, W.TEAMS[k % 3], normal=out, taper=lambda q: 1.15 - 0.55 * q, fill=0.8)
+        w.rod(pts, 16, 10, 31, W.TEAMS[2], normal=out, taper=lambda q: 1.15 - 0.55 * q, fill=0.8)
 
 
 def ooze(w):

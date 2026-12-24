@@ -266,6 +266,8 @@ def build(w):
     current(w)
     bars(w)
     pads(w)
+    water, green, rock = W.TEAMS
+    detail.paint(w, bed=water, stream=water, pool=water, fall=water, current=water, beach=green, pad=green, bar=green, cliff=rock, spring=rock)
 
 
 def ride(q, x, h, q2, x2, h2, fov=84):
