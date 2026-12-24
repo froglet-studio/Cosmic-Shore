@@ -210,6 +210,7 @@ namespace CosmicShore.Gameplay
             _pendingInit = false;
 
             _condensing.Clear();
+            ForgetCycle();   // a slot freed in the field this one replaces may lie past the end of the new one
             _morphedShards = 0;
             _dyingLimbs = 0;
 
@@ -418,7 +419,7 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        /// <summary>A recorded field replaces this one: no shard is settled, drawn in or spent any more.</summary>
+        /// <summary>A new or recorded field replaces this one: no shard is settled, drawn in or spent any more.</summary>
         void ForgetCycle()
         {
             FreeMorphedShards -= _settledMorphed.Count;

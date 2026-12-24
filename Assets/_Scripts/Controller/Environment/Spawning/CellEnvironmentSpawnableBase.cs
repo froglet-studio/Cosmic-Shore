@@ -187,6 +187,10 @@ namespace CosmicShore.Gameplay
             return new[] { new SpawnTrailData(points, false, domain) };
         }
 
+        /// <summary>True for a world that is laid whole beside live play (a voyage's cells, the mode preview) as long as it
+        /// is no heavier than the worlds thinned there (<see cref="PrismLayDecimation.StrideFor"/>).</summary>
+        protected virtual bool ThinsOnlyToBudget => false;
+
         protected override void SpawnLeafObjects(SpawnTrailData[] trailData, GameObject container)
         {
             if (prism == null || _cachedLays == null) return;
@@ -196,7 +200,9 @@ namespace CosmicShore.Gameplay
             // at full density in the mode preview. Outside a decimation scope this returns
             // _cachedLays untouched; inside one it hands the builder a strided copy, leaving the
             // cached list whole for the miniature builder and the planting model.
-            var lays = PrismLayDecimation.Apply(_cachedLays);
+            var lays = ThinsOnlyToBudget
+                ? PrismLayDecimation.ApplyWithinBudget(_cachedLays)
+                : PrismLayDecimation.Apply(_cachedLays);
 
             // DECLARED VOLUME, not the container's 1D default. Every authored world that keeps
             // this base lay puts its whole structure (shells, plates, ribs, burrs - tens of

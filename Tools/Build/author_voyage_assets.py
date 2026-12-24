@@ -27,6 +27,8 @@ Usage:
     python3 Tools/Build/author_voyage_assets.py --self-test # negative controls
 """
 import copy
+import functools
+import glob
 import hashlib
 import json
 import os
@@ -40,6 +42,7 @@ from author_pilot_assets import (  # noqa: E402  (shared YAML and enum helpers)
 from author_callsign_assets import CALLSIGNS  # noqa: E402
 
 SPEC = "Docs/Voyages/voyage_slice.json"
+VOYAGE_SCENE = "Assets/_Scenes/Voyage.unity"
 PILOT_SPEC = "Docs/Pilots/pilots_and_artifacts.json"
 OUT_DIR = "Assets/Resources/Voyages"
 OUT = OUT_DIR + "/VoyageContent.asset"
@@ -255,6 +258,22 @@ def enums():
 
 # ── Validation ───────────────────────────────────────────────────────────────
 
+@functools.lru_cache(maxsize=1)
+def sea_worlds():
+    """The names (CellName) of the cells the voyage scene lists, which are the worlds a location may name."""
+    paths = {}
+    for meta in glob.glob(os.path.join(ROOT, "Assets/_SO_Assets/Cell Configs/**/*.asset.meta"), recursive=True):
+        with open(meta, encoding="utf-8") as fh:
+            paths[re.search(r"guid: (\w{32})", fh.read()).group(1)] = meta[:-5]
+    names = set()
+    for g in re.findall(r"CellConfigs\.Array\.data\[\d+\]'\n *value: *\n *objectReference: \{fileID: \d+, guid: (\w{32})",
+                        read(VOYAGE_SCENE).replace("\r\n", "\n")):
+        if g in paths:
+            with open(paths[g], encoding="utf-8") as fh:
+                names.add(re.search(r"(?m)^  CellName: *(.*?)\s*$", fh.read()).group(1))
+    return names
+
+
 def validate(spec):
     """Problems an author must fix, one per line (the C# VoyageContent.Validate checks the structural ones at runtime)."""
     errors = []
@@ -290,6 +309,8 @@ def validate(spec):
                 errors.append(f"{l['id']}: galaxy z {g[2]} is outside the disk (500 ly either side of the midplane)")
             elif (g[0] ** 2 + g[1] ** 2) ** 0.5 < 80:
                 errors.append(f"{l['id']}: galaxy position is inside the Heart's closed well")
+        if l.get("world") and l["world"] not in sea_worlds():
+            errors.append(f"{l['id']}: {VOYAGE_SCENE} lists no cell named {l['world']}")
         if l["experience"] in SEALED:
             if l.get("vaults", 0) < 1 or not l.get("finds"):
                 errors.append(f"{l['id']}: a vault field or hoard needs vaults and finds")
@@ -664,7 +685,7 @@ def to_model(spec):
         loc = {"Id": l["id"], "Name": l["name"], "Blurb": l.get("blurb", ""), "Experience": e["exp"][l["experience"]],
                "Home": e["domains"][l.get("home", "Blue")], "ChartX": x, "ChartY": y, "ChartZ": z}
         loc.update(galaxy(l))
-        loc.update({"Cell": l["cell"], "Vaults": l.get("vaults", 0), "Finds": list(l.get("finds", [])),
+        loc.update({"Cell": l["cell"], "WorldName": l.get("world", ""), "Vaults": l.get("vaults", 0), "Finds": list(l.get("finds", [])),
                     "HoldSeconds": l.get("hold", 60), "RestPressure": l.get("restPressure", 0),
                     "RestBloom": l.get("restBloom", 0), "Uncharted": bool(l.get("uncharted", False)),
                     "RestockDays": l.get("restockDays", 0)})
@@ -936,6 +957,7 @@ def self_test():
         "a missing sea name": lambda s: s["hud"].pop("SeaReef"),
         "a hud key that is no field": lambda s: s["hud"].update(NoSuchLine="x"),
         "a lane profile of the wrong length": lambda s: s["lanes"][0].update(profile=[1.0, 1.0, 1.0]),
+        "a world the voyage scene does not list": lambda s: s["locations"][3].update(world="Atlantis Two"),
         "a rest pressure past 3": lambda s: s["locations"][3].update(restPressure=4),
         "an uncharted port": lambda s: s["locations"][3].update(uncharted=True),
         "an uncharted place no lane reaches from charted water": lambda s: [ln.update(cells=1) for ln in s["lanes"] if False] or s["lanes"].append({"from": uncharted(s)["id"], "to": "loc.harbour.jade", "cells": 1}) or [s["lanes"].remove(ln) for ln in list(s["lanes"]) if uncharted(s)["id"] in (ln["from"], ln["to"]) and not s["locations"][0]["id"] in (ln["from"], ln["to"])] and uncharted(s).update(dummy=1) if False else s["locations"].append({"id": "loc.lost", "name": "Lost", "experience": "Lair", "chart": [0, 0, 0], "galaxy": [2000, 2000, 0], "cell": 0, "uncharted": True, "blurb": "x"}),

@@ -5,11 +5,13 @@ comb is a waved, lobed sheet of open six-sided cells, deep at its heart and shal
 through; a window is left at the heart to thread, honey stands round it (a shielded prism is an octahedron: a drop), and
 the comb's shoulder is capped. Between each two stands hangs a waggle dance: the figure of eight a bee walks to tell the
 nest where the flowers are, as a closed line to skim. The flowers grow from the capped cells and along the rims.
+Below the nest is the meadow it was made from, flower by flower, and the air between is full of pollen.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "combwild"
@@ -134,6 +136,61 @@ def dance(w, at, along, dom, size=150.0):
         w.sow(dome(0, m * size * 0.55) - at * 6, -at, W.CLIMB)
 
 
+def blossom(w, d, lean, size, petals, dom, heart, tall):
+    """A meadow flower on its stalk: petals of two plates that open like a dish, round a small raised heart."""
+    up = W.unit(d + lean * 0.32)
+    c = d * (431 + tall) + lean * tall * 0.2
+    w.part = "stalk"
+    w.rod([d * 430, d * (430 + tall * 0.55) + lean * tall * 0.03, c - up * 3], 3.6, 3.6, max(9.0, tall / 3), W.BLUE)
+    u, v = W.tangent_pair(up)
+    w.part = "petal"
+    for k in range(petals):
+        a = k * math.tau / petals + size
+        o = u * math.cos(a) + v * math.sin(a)
+        wide = size * math.tau / petals
+        if size > 22:
+            w.plate(c + o * size * 0.52 + up * size * 0.05, W.unit(up - o * 0.22), W.unit(o + up * 0.22), (wide * 0.46, 2.4, size * 0.46), dom)
+        w.plate(c + o * size * 0.94 + up * size * 0.22, W.unit(up - o * 0.55), W.unit(o + up * 0.55), (wide * 0.62, 2.4, size * 0.40), dom)
+    w.part = "heart"
+    for k in range(3):
+        a = k * math.tau / 3
+        o = u * math.cos(a) + v * math.sin(a)
+        w.plate(c + o * size * 0.13 + up * size * 0.14, W.unit(o + up), W.unit(up - o), (size * 0.2, 2.6, size * 0.24), heart)
+
+
+def pollen(w, at, size, dom, rng):
+    """A grain: twelve spines round a ball of six plates."""
+    x = W.unit(rng.normal(size=3))
+    y = W.unit(np.cross(x, rng.normal(size=3)))
+    z = np.cross(x, y)
+    w.part = "pollen"
+    for a, b in ((x, y), (y, z), (z, x)):
+        for m in (-1, 1):
+            w.plate(at + a * m * size * 0.5, a, b, (size * 0.62, 3, size * 0.62), dom)
+            w.add(at + W.unit(a * m + b * 0.9) * size * 1.02, W.frame(W.unit(a * m + b * 0.9)), (3, 3, size * 0.42), W.BLUE)
+
+
+def meadow(w, rng):
+    room = D.Room(w)
+    breeze, kind = D.wander(14, 1.3), D.wander(27, 1.9)
+    for k, d in enumerate(D.scatter(rng, 300, 0.100, tries=12000)):
+        t = int(3 * (0.5 + 0.499 * kind(d)[1]))
+        size, petals = ((25, 5), (31, 7), (27, 6))[t]
+        size *= 0.75 + 0.6 * rng.random()
+        tall = 16 + 46 * rng.random() ** 2
+        if room.free(d * (436 + tall), size + 6, 26):
+            blossom(w, d, breeze(d), size, petals, W.TEAMS[t] if k % 4 == 0 else W.BLUE, W.TEAMS[(t + 1) % 3] if k % 4 == 0 else W.TEAMS[t], tall)
+    room.see()
+    n = 0
+    for _ in range(700):
+        p = W.unit(rng.normal(size=3)) * rng.uniform(530, 1130)
+        size = 9 + 13 * rng.random() ** 2
+        if n < 66 and room.free(p, size * 1.4 + 14):
+            pollen(w, p, size, W.TEAMS[n % 3], rng)
+            room.see()
+            n += 1
+
+
 def build(w):
     for i, at in enumerate(TETRA):
         u, v = W.tangent_pair(at)
@@ -149,6 +206,7 @@ def build(w):
             along = W.unit(np.cross(at, TETRA[i] - TETRA[j]) + 0.5 * W.unit(TETRA[i] - TETRA[j]))
             dance(w, at, along, W.TEAMS[n % 3])
             n += 1
+    meadow(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
@@ -157,6 +215,7 @@ SHOTS = {
     "lane": {"pos": [980, -960, -300], "target": [460, -430, -520], "fov": 66},
     "dance": {"pos": [1110, 90, 330], "target": [760, 0, 0], "fov": 70},
     "near": {"pos": [560, 870, 250], "target": [430, 480, 520], "fov": 74},
+    "meadow": {"pos": [-380, 60, 400], "target": [-420, 40, -300], "fov": 84},
     "lane_in": {"pos": [350, 700, 760], "target": [560, 330, 420], "fov": 84},
 }
 

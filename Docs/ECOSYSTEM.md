@@ -14020,14 +14020,26 @@ referenced by its prefab rather than looked up). The process is the `/cell-maker
   door through every wall. 8,128 prisms. **Whale Fall**: one skeleton curled round the core, 26 pairs of ribs to fly
   down. 2,064 prisms. **Orb Webs**: six webs joined by twelve lines, each with one open sector. 7,588 prisms.
 
+**The setting pass** (Garrett, 2026-12-24: "I want them intricate"). `richness.py` flies 240 places and measures what a pilot sees;
+over the first 35 cells the middle view was 14 per cent full and nothing passed the wing. Each cell is given the ground its subject
+would lie in and a middle size between the big things (`detail.py`). The first six: Whale Fall (rippled ooze, loose bones, bone
+worms, marine snow), Nautilus (now a horn that widens 25 fold with flames on a pale shell; scallops, turret shells, bubbles), Orb Webs (funnels,
+young webs, wrapped prey, a tangle), Thistledown (grass combed by the wind, buds, lost seeds), Cones (young pines, litter, beards of
+lichen) and Peacock (nested teardrops, crests, down). The next six: Anemones (barnacles feeding, sea stars, young jellies), Fiddleheads (the
+heart-shaped first life of a fern, fallen fronds, sprung spore cases), Plumes (a coat of small feathers, moulted ones in the air), Double
+Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral rubble, feather stars standing and swimming) and Curtains
+(sea ice cracked into floes, corkscrews of light down the field lines, ice needles). The last seven: Combwild (the meadow the nest was made from, pollen), Lotus (rings on
+the water from every stalk, duckweed, fallen petals), Glass Sponge (a felt of glass thread), Snowfall (frost ferns that branch until they
+meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadpoles in schools), Radiolaria (ooze of helmets, wheels and
+splints) and Diatoms (the core set with mirrored rosettes). Every world stays under 11,000 prisms, so a voyage can lay it whole.
+
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
 game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
 decided and built):
 
 - **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
-- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and all 3 of the concepts left in
-  `lineup.py`). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
+- **A plant that grows into a form the size of a cell's subject** (sixteen of the first 24 cells). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
   plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
   `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
   whole sphere), `rootStandoff` so neighbouring roots do not refuse each other's ground, and `terminalWhorlInPlane` so a
@@ -14043,7 +14055,9 @@ decided and built):
   against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
   one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
   which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
-  dial.
+  dial. The forms a stem and a leaf cannot make are `FigureFlora`'s (section 73): **VenusBasket, TwinHelix and Aurora** (cells
+  Glass Sponge, Double Helix, Curtains) and **SeaFan**, which brought half of Sea Fans to life. With them every one of the
+  first 24 concepts is a cell, and every living subject in them grows.
 - **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
   with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
   of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
@@ -14084,6 +14098,18 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
 The last two are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
 BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
 
+**The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
+(level lines over a ball, wind lines, even dealing along a line):
+
+- **Dunes**: fifteen crescents marching round the core on one wind, and a star dune with four ridges at each still pole. A
+  dark crawl under the sheet of ripples. 8,699 prisms.
+- **Great Wave**: six waves, each smooth at one end, a barrel in the middle and foam at the other, so one flight along the
+  crest sees a wave's whole life. 9,594 prisms.
+- **Dust Devils**: eight hollow funnels between the sand and the sky, each turning against its neighbours. The lines on the
+  sand and overhead are the wind those eight make together. 9,224 prisms.
+- **Arches**: fins of one banded stone worn through by windows, with pillars and balanced rocks beside them. The bands are
+  level right through the cell, so one colour can be followed all the way round. 9,703 prisms.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
@@ -14109,6 +14135,9 @@ rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a fo
 - **One drawing serves four elements**, because none of the changes can make two prisms meet. Time is the drawing. Charge is
   the drawing, all danger. Mass is the box x0.64 on sites x1.92, which is exactly what its shield reaches. Space is sites x2
   with prisms twice as long and thinner at the same volume, so it out-spans Mass.
+- **A form with a front says so** (`FloraFigure.Faces`, a flag in the table; `Figure.faces` in the drawing): it stands with its
+  local z level, square to its axis, as a fan of `PhyllotacticFlora` does. Every other figure is turned at random. That is
+  how a cell lays curtains along a ring. A long thin form has many rings, so its drawing may also set `pace`.
 - **The crystal is the light inside**: under the cap, in the throat, in the middle of the cage. Each drawing leaves it at least
   6.5 u, which is what the Mass crystal's swing needs after the spread. `Plant` lifts the plant by the crystal's height, so
   a planting site is still where the foot stands.
@@ -14126,6 +14155,12 @@ Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the cor
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
 world; what each asks of the game is in its `ORIGIN`.
+
+**Subjects of a cell** (`Tools/Build/subject_figures.py`, drawn at a fifth of the size they are planted): **VenusBasket** (687
+prisms, a woven basket with its crystal in the foot; cell Glass Sponge), **TwinHelix** (284, climbs and leans over to ride the
+core's curve; cell Double Helix) and **Aurora** (361, a folded curtain with a gate at its crystal; cell Curtains)
+and **SeaFan** (502, a lace fan; six of the twelve in Sea Fans are alive now, and the old six between them are skeleton).
+`check_flora_live_growth.py VenusBasket TwinHelix Aurora SeaFan` grows, bites and mends them whole in all four elements.
 
 Held offline: the growth code grew, rested and mended all forty plants (ten species, four elements) after three
 bites each. Not run in Unity: the hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

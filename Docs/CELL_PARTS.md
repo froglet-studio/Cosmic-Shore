@@ -67,12 +67,12 @@ in each, and the emptiest place still gets some.
    (`fingerprint`), its contour lines, a surface from any field (`nets`).
 2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is
    inside out, one over its triangle budget, or a nucleus nobody can see into.
-3. Put it on a cell and fly it: `fly.py "<Cell name>"` plays the real game through Amoebius, no Unity needed.
+3. Put it on a cell and see it in the real game, which Amoebius plays without Unity (`/cell-maker`, "See it in the real game").
 
 ## What the pictures taught
 
 - **Judge colour in the game, form in the kit.** The kit's pictures have no bloom or grading. Three colourings that looked right
-  there came out as pale blobs in the game; `fly.py` settled it in one look. Dark faces with a bright rim read best.
+  there came out as pale blobs in the game; one look at the real game settled it. Dark faces with a bright rim read best.
 - **A wall is a backdrop.** With bright edges it drowned the plants in front of it. Dark bodies with the deep blue at the rim put
   the world in front again.
 - **Solid beats see-through.** Drawn at the old cage's tenth opacity, a nucleus made of many parts is fog.

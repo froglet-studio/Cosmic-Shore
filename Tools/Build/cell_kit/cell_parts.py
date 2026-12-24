@@ -46,7 +46,8 @@ LAVENDER = (0.32514533, 0.3480816, 0.754717, 0.4117647)              # the share
 BLUE = (0, 0.023529412, 0.7490196, 0.4117647)                        # trace knows them, so every colour set repaints them
 NAVY = (0.0733298857, 0.079784937, 0.164468809, 0.411764711)
 BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spindles' bright
-# face, edge, rim: a dark body with a bright edge, as the fleet is; the wall's edge is the deep blue, so it stays behind
+# face, edge, rim, chosen in the real game. The nucleus's face is the bright blue because NucleusControlTint paints
+# the holder's colour there; a wall is dark with the blue only at its rim, so it stays behind the world
 PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (NAVY, NAVY, BLUE), "Shard": (NAVY, BRIGHT, BRIGHT)}
 
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
