@@ -186,5 +186,5 @@ FLORA = [
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Ray", "Time"), ("Ray", "Space"), ("Tadpole", "Charge"), ("Tadpole", "Mass"), ("Wisp", "Time"), ("Turtle", "Mass"))]
+    ("Ray", "Time"), ("Ray", "Space"), ("Tadpole", "Charge"), ("Eel", "Mass"), ("Eel", "Charge"), ("Wisp", "Time"), ("Turtle", "Mass"))]
 HIVES = []
