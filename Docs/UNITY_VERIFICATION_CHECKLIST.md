@@ -65,6 +65,18 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+`Docs/CELL_PARTS.md` says what each part is.
+
+- [ ] EditMode: `CellPartsTests` green in the Test Runner.
+- [ ] Toy Box, Cell Selector: Snowfall (geode, crystal teeth), Combwild (radiolarian, honeycomb), Thistledown (dandelion clock, leaves), Lotus (bud, roots). The nucleus, the wall and the motes are drawn, and nothing is magenta.
+- [ ] In Combwild and Thistledown the wall moves (a slow lean; gusts through the leaves).
+- [ ] Hold the nucleus: it takes your domain's colour, and you can see through it well enough to fly and lay prisms inside.
+- [ ] The motes still point at the crystal after it moves, in Lotus (strands) as in any other cell.
+- [ ] Frame rate in Snowfall and Lotus against Glass Sponge (shared parts), on a PC and a phone. The walls are the thing to suspect.
+- [ ] A cell without parts (Whale Fall) looks exactly as before: same dust, same wall.
+
 ### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — THE REAL `BlackHoleGravityField.Tick` RUN OUTSIDE UNITY WITH AND WITHOUT THE FIX (Amoebius's engine), `PrismBounceTests` 15/15 THERE, REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 `BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met, a shield on either side, were
@@ -1733,6 +1745,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
+Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower, Clover, Ocotillo, Horsetail, AirPlant, Sundew.
+
+1. Each opens from its crystal outward, stops, and mends after a bite.
+2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
+3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
+
 ## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
@@ -1865,6 +1887,8 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
 13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
+14. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
+    along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 

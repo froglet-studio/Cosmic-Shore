@@ -149,6 +149,11 @@ namespace CardArt
         /// <summary>A see-through fresnel shell drawn analytically (the cell membrane).</summary>
         public void Shell(V3 c, double r, V3 colour, double strength) => Shells.Add((c, r, colour, strength));
 
+        /// <summary>See-through solids as the cell's own parts draw them (the nucleus's glass, a membrane's pieces, the
+        /// shards): front faces only, painted by how squarely each faces the camera, blended back to front over the
+        /// solid world without hiding each other; alpha 1 is opaque and hides what is behind it. Nine floats a triangle, wound so cross(b - a, c - a) looks out.</summary>
+        public readonly List<(float[] tris, V3 square, V3 edge, V3 dark, double alpha)> Glass = new();
+
         public IReadOnlyList<Tri> Tris => _tris;
     }
 
@@ -294,6 +299,8 @@ namespace CardArt
                 }
             }
 
+            if (scene.Glass.Count > 0) DrawGlass(scene, cam, look, col, depth, W, H, fogDist);
+
             if (look.CellRadius > 0 && look.WallStrength > 0) Wall(col, depth, cam, look, W, H, ss);
             if (look.CellRadius > 0 && look.Dust > 0) DustMotes(col, depth, cam, look, W, H, ss, fogDist);
 
@@ -356,6 +363,61 @@ namespace CardArt
             return outBytes;
         }
 
+
+        static void DrawGlass(Scene scene, Camera cam, Look look, V3[] col, double[] depth, int W, int H, double fogDist)
+        {
+            var order = new List<(double far, int g, int i)>();
+            for (int g = 0; g < scene.Glass.Count; g++)
+            {
+                var t = scene.Glass[g].tris;
+                for (int i = 0; i + 8 < t.Length; i += 9)
+                {
+                    var a = new V3(t[i], t[i + 1], t[i + 2]);
+                    var b = new V3(t[i + 3], t[i + 4], t[i + 5]);
+                    var c = new V3(t[i + 6], t[i + 7], t[i + 8]);
+                    if (V3.Dot(V3.Cross(b - a, c - a), cam.Pos - a) <= 0) continue;
+                    double far = V3.Dot((a + b + c) * (1.0 / 3.0) - cam.Pos, cam.Fwd);
+                    if (far > 0) order.Add((far, g, i));
+                }
+            }
+            order.Sort((x, y) => (scene.Glass[x.g].alpha >= 1) != (scene.Glass[y.g].alpha >= 1) ? (scene.Glass[x.g].alpha >= 1 ? -1 : 1) : x.far != y.far ? y.far.CompareTo(x.far) : x.g != y.g ? x.g.CompareTo(y.g) : x.i.CompareTo(y.i));
+            double fx = W / (2.0 * cam.TanHalfFov * cam.Aspect), fy = H / (2.0 * cam.TanHalfFov);
+            foreach (var (_, g, i) in order)
+            {
+                var (t, square, edge, dark, alpha) = scene.Glass[g];
+                var a = new V3(t[i], t[i + 1], t[i + 2]);
+                var b = new V3(t[i + 3], t[i + 4], t[i + 5]);
+                var c = new V3(t[i + 6], t[i + 7], t[i + 8]);
+                var A = ToCam(a, cam); var B = ToCam(b, cam); var C = ToCam(c, cam);
+                if (A.z < 0.05 || B.z < 0.05 || C.z < 0.05) continue;
+                double ax = W * 0.5 + A.x / A.z * fx, ay = H * 0.5 - A.y / A.z * fy;
+                double bx = W * 0.5 + B.x / B.z * fx, by = H * 0.5 - B.y / B.z * fy;
+                double cx = W * 0.5 + C.x / C.z * fx, cy = H * 0.5 - C.y / C.z * fy;
+                double area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+                if (Math.Abs(area) < 1e-9) continue;
+                int minX = Math.Max(0, (int)Math.Floor(Math.Min(ax, Math.Min(bx, cx))));
+                int maxX = Math.Min(W - 1, (int)Math.Ceiling(Math.Max(ax, Math.Max(bx, cx))));
+                int minY = Math.Max(0, (int)Math.Floor(Math.Min(ay, Math.Min(by, cy))));
+                int maxY = Math.Min(H - 1, (int)Math.Ceiling(Math.Max(ay, Math.Max(by, cy))));
+                double ndv = V3.Dot(V3.Cross(b - a, c - a).Norm, (cam.Pos - (a + b + c) * (1.0 / 3.0)).Norm);
+                var paint = V3.Lerp(V3.Lerp(edge, square, ndv), dark, Math.Pow(1 - ndv, 1.91));
+                for (int py = minY; py <= maxY; py++)
+                    for (int px = minX; px <= maxX; px++)
+                    {
+                        double sx = px + 0.5, sy = py + 0.5;
+                        double w0 = ((bx - sx) * (cy - sy) - (by - sy) * (cx - sx)) / area;
+                        double w1 = ((cx - sx) * (ay - sy) - (cy - sy) * (ax - sx)) / area;
+                        double w2 = 1 - w0 - w1;
+                        if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+                        double z = 1 / (w0 / A.z + w1 / B.z + w2 / C.z);
+                        int idx = py * W + px;
+                        if (z >= depth[idx]) continue;
+                        if (alpha >= 1) depth[idx] = z;
+                        double fade = alpha * (1 - look.FogStrength * (1 - Math.Exp(-z / fogDist)));
+                        col[idx] = V3.Lerp(col[idx], paint, fade);
+                    }
+            }
+        }
 
         // ── the cell wall: a Voronoi net on the membrane sphere ─────────────────────────────────
         // Seeds are a jittered Fibonacci sphere (seeded), each pixel's ray meets the wall where it leaves the

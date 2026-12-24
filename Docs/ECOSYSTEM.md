@@ -14036,6 +14036,14 @@ splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fa
 and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
 Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
+**A scaled plant stands at the size it was drawn** (2026-12-24). `HealthPrism.Initialize` files a prism with its plant a second time,
+after `Prism.ResetState` has closed the scale window the first filing opened. `PhyllotacticFlora` had stated the prism's own size only once,
+so the second filing stamped the plain leaf cross-section over it: a Peacock stood at 4% of its drawn mass, as specks along its lines. Now
+`FileAtSize` states it for both, for every config that states a `PlantScale` (1 included). `check_flora_live_growth.py` compares the standing
+mass with the drawn mass. The Tandava cell's reef states scales too, so its plants also grow to full size there. **Still open, not changed:**
+a plant with no `PlantScale` keeps the chip look its gardens and volume ladders were judged on, and `MandelbulbFlora` and `NestedGyroidFlora`
+state each size once in the same way.
+
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
 game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
@@ -14211,6 +14219,18 @@ web, which are a way of standing plants together and became a cell.
 
 Two more, drawn in `bloom_figures.py` (2026-12-24): **Rose** (489 prisms, a cupped bloom on a thorned stem) and **BrainCoral** (543, a
 dome of winding walls). The same growth check passed for both on all four elements.
+
+**Plants of the dunes, forests, caves and vents** (`Tools/Build/wild_figures.py`, 2026-12-24), asked for by the threads that build
+those cells: **Marram** (532 prisms, dune grass laid over by the wind), **Welwitschia** (570, two leaves torn to ribbons),
+**TubeWorm** (821, plumed vent worms), **LeafSpray** (81, a bough's end: what a crown is made of, so it is kept small),
+**Ivy** (366, a creeper), and three that HANG: **Wisteria** (629), **Willow** (667) and **GlowThreads** (658); and **CaveFlower** (635, a
+gypsum flower). A hanging plant is drawn growing along +y like any other, and a cell sows it with `up` pointing down. A plant's
+turn about its `up` is random, so Ivy is a mat that reads the same any way round, bowed to hug a trunk 140 u across at scale 1
+(the trunk's width goes up with the plant's scale). All 36 forms grow, rest and mend in the live-growth check. Not run in Unity.
+
+**Plants for the gaps between the giants** (`Tools/Build/ground_figures.py`, 2026-12-24): Clover and Sundew are ground cover, Ocotillo and
+Horsetail stand between the ground and a giant, and AirPlant grows on every side of its crystal, so it needs no ground at all and can
+hang anywhere along the line to fly.
 
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
