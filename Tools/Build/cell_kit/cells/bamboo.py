@@ -127,5 +127,5 @@ FLORA = [
     {"species": "LeafSpray", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 0.8},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Dragonfly", "Time"), ("Swift", "Time"), ("Swift", "Mass"), ("Glasscud", "Space"), ("Silkmoth", "Charge"), ("Heron", "Time"))]
+    ("Gecko", "Time"), ("Swift", "Time"), ("Swift", "Mass"), ("Glasscud", "Space"), ("Silkmoth", "Charge"), ("Heron", "Time"))]
 HIVES = [("Bee Hive", "Time")]

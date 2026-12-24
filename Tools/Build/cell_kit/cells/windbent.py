@@ -124,5 +124,5 @@ FLORA = [
     {"species": "Saxifrage", "element": "Charge", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Tern", "Time"), ("Tern", "Space"), ("Tern", "Charge"), ("Swift", "Time"), ("Glasscud", "Mass"), ("Plowsnout", "Time"))]
+    ("Tern", "Time"), ("Tern", "Space"), ("Tern", "Charge"), ("Stag", "Mass"), ("BarnOwl", "Time"), ("Plowsnout", "Time"))]
 HIVES = []

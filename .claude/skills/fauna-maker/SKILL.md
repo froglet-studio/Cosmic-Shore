@@ -314,6 +314,45 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 | the body looks like sticks | each limb needs 4+ points with the middle ones OFF the straight line; add a membrane or barbs |
 | the lab page errors after export | run `verify_lab.cjs` and read the first error; a limb listed before its parent is the usual cause |
 
+## Lessons from the dune, forest and cave eight (2026-12-24: eight bodies in one sitting, all named by two strangers)
+
+`specs/flittermouse.py`, `barnowl.py`, `ant.py`, `deathstalker.py`, `olm.py`, `sidewinder.py`, `tumbleweed.py`, `stag.py`. Six were
+named by both readers at the first try, the other two after one redraw. Read the nearest one before you start.
+
+- **Draw the icon flat, then LIFT it.** Everything in one plane is what gets a body named, and it is also a line seen from two
+  sides out of three. Keep the plan, and bend the limbs off it: `K.lifted(r, a, z, h)` with `K.arch(r, reach, up, down)` for
+  a jointed limb (up to a knee, down to a foot), a V or an arched wing for a flyer, antlers one way and limbs the other. The view
+  from above does not change. It also raised the outline number of nearly every form at no cost to the animal.
+- **Give a flat trunk a keel**: `K.keel(k, a, parent, outline, depth)` is its outline turned a quarter; weave it to the two flanks
+  with four webs and the trunk is a solid with two limbs more.
+- **Write the four forms as a table**: `K.form(limbs, N, feeling, grow=[(kind, limb, share, (out, along, off the plane), length)],
+  struts=[...], thorns=[...])`, kinds `stream`, `blade`, `prop`, `thread`. Rules that made all four differ first or second time: Time streams off
+  the hindmost tip; Charge is ONE blade 25 to 45 u long, OFF the plane; Mass is props and struts IN the plane, so it grows wider; Space
+  is two threads, 30 to 50 u, to opposite sides. Charge and Mass were each other's twin whenever both stood on the same side.
+- **Look at `"body_scale"` before you port.** Mass grows until every shield clears the crystal, so ONE prism seated close to the
+  crystal sets the size of two forms: a diamond 7 u behind it made the sidewinder's Mass 8.7 times its size and its Space 14 times.
+  Nothing fails. Seat the first prism 12 u or more from the crystal and Mass stays under 1.5.
+- **The crystal leads and prisms trail it, so shift the WHOLE plan back** (a `P` with `z - 8`) and let the lead be wire: ears,
+  jaws, pincers, a muzzle. Do that in the first draft; all eight first drafts broke law L1 the same way.
+- **A tangle still needs a law.** Six equal twigs made a flower, and both readers said jellyfish. Five twigs, no two bent the same
+  way, turned round three times, made a tumbleweed (`tumbleweed.arc`). For anything wild: few copies, many different limbs in each.
+- **Crowding hides a signature.** The olm's gills sat beside its front limbs and it was a platypus. Gills alone at the neck, limbs
+  moved well down a longer body, and it was "axolotl, salamander" to both.
+- **Double the sway you first think of.** `animate.py` showed the bat and the stag almost still at 7 u and 4.5 u; 14 and 9 read.
+- **A long body straight in the sheet is not straight in the game.** The snake's loops are its `sway`; judge it in the film.
+- **Trim before you decorate**: `section=2, step=2.6` on every long limb took the bat from 5,332 vertices to 3,380 with no change to the eye.
+
+**Eight more the same day** (`treefrog`, `gecko`, `sugarglider`, `harvestman`, `jerboa`, `frilledlizard`, `whipspider`, `toucan`): two strangers named
+seven at the first try and the eighth after it changed animals.
+
+- **When both readers agree on another animal, consider BEING it.** The fennec was "long-eared jerboa" to both, and a jerboa suits a dune as well.
+  Its limbs and tail were redrawn to match and both named it, sure. Write the new word list before the new readers look.
+- **One exaggerated part names a body**: pads on every toe, a sail, feelers three times the length, a bill as big as the bird. Draw that first, at
+  twice the size you think, and let the rest stay plain.
+- **Charge is what breaks the mesh bar**, because it puts sparks on every limb. Over by a few hundred: name the small limbs in `bare=[...]` (toes, every
+  second rib), then `step=5` on straight spars. Over by more: join many short limbs into one (a scalloped hem is ONE limb of thirteen points).
+- **A limb must start ON its parent**: root a fan at `K.along(host, share)[0]`, or within 1 u of the core. L2 is the law most first drafts broke here.
+
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
 
 - **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
@@ -367,7 +406,7 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)
 
-Only do this when a person asks. **`references/RAY.md` is one creature taken the whole way, with what went wrong at
+Only do this when a person asks. (2026-12-24: eight went in with `--dry`, the write, the two lists and a sync; nothing else was needed.) **`references/RAY.md` is one creature taken the whole way, with what went wrong at
 each step: read it first.** A creature goes to Unity only with its own four forms (step 6.5) and
 `elements.py --check <name>` passing. It needs NO new code and NO `"unity"` block: three commands.
 

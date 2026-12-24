@@ -130,5 +130,5 @@ FLORA = [
     {"species": "Trumpet", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Silkmoth", "Time"), ("Swift", "Space"), ("Swift", "Charge"), ("Tern", "Time"), ("Beetle", "Mass"), ("Rootvole", "Time"), ("Wisp", "Space"))]
+    ("Stag", "Mass"), ("Stag", "Time"), ("BarnOwl", "Space"), ("Silkmoth", "Time"), ("Swift", "Charge"), ("Rootvole", "Time"))]
 HIVES = [("Bee Hive", "Space")]
