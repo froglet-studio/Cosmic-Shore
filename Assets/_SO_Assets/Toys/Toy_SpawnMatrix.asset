@@ -1100,6 +1100,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e34b2ee78a59a80adeb74b9345adcb0e, type: 2}
     - {fileID: 11400000, guid: d8bc215b0503df017311311c0fd37e3e, type: 2}
     - {fileID: 11400000, guid: 82ba485ecd7ca479796ebff312200b34, type: 2}
+  - Name: FrostFlower
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4ddd493c97a30e8d08e9417959cbf5e3, type: 2}
+    - {fileID: 11400000, guid: 6ba1f11429f8e47db9c3da68c375c10d, type: 2}
+    - {fileID: 11400000, guid: 1cb8ef451fd8a6cbde44fd2a351f4c2e, type: 2}
+    - {fileID: 11400000, guid: 3e9c68492bafa51bb06a0b11ae23df9c, type: 2}
+  - Name: Edelweiss
+    ElementConfigs:
+    - {fileID: 11400000, guid: d89d3ea82da7ad111d789b3600e9dc6e, type: 2}
+    - {fileID: 11400000, guid: 9f5a4c883f73e3877310b9c77e5c0027, type: 2}
+    - {fileID: 11400000, guid: d16542a94ad59461183ad6e43bbd4587, type: 2}
+    - {fileID: 11400000, guid: b0ef59b866541d3716c6d8cf46f24308, type: 2}
+  - Name: CottonGrass
+    ElementConfigs:
+    - {fileID: 11400000, guid: 33b3dab244d10680ae46b580e62ab621, type: 2}
+    - {fileID: 11400000, guid: 114cc7527607e4f6414fc197931e1233, type: 2}
+    - {fileID: 11400000, guid: fd209eb3b59f041c0d22be1c7c0f1107, type: 2}
+    - {fileID: 11400000, guid: 6e531b86308c08d72346297a09d0bdf0, type: 2}
+  - Name: Gentian
+    ElementConfigs:
+    - {fileID: 11400000, guid: e793dd279638d71faa4e0ae10fe67081, type: 2}
+    - {fileID: 11400000, guid: 110e8a5d06f33749c6b1a04fde6a5311, type: 2}
+    - {fileID: 11400000, guid: 88a6c329e1a269896ecc15151ea56c01, type: 2}
+    - {fileID: 11400000, guid: fe30b01f338f81f586169bc5aa9f63ac, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -1499,6 +1523,14 @@ MonoBehaviour:
     Description: "Forked trunks wrapped in their own dead leaves against the cold, each arm ending in one tight cabbage of stiff blades. Each element is its own plant."
   - Species: Foxglove
     Description: "One tall spire hung on one side with open bells, large below and only buds at the top, over a rosette of broad leaves. Each element is its own plant."
+  - Species: FrostFlower
+    Description: "Feathers of ice that sprang up in a ring from new ice, every barb dead straight. Do not breathe on it. Each element is its own plant."
+  - Species: Edelweiss
+    Description: "A flat many-pointed star of felted leaves round a cushion of small heads, as far up as anything grows. Each element is its own plant."
+  - Species: CottonGrass
+    Description: "Thin stems all bent by the same wind, each flying one soft tuft like a flag. Each element is its own plant."
+  - Species: Gentian
+    Description: "A tight clump of deep pleated trumpets, all looking up, with a fringe between their points. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -1763,6 +1763,7 @@ Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, 
 Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
 
 1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
+2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
