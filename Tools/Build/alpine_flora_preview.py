@@ -50,7 +50,7 @@ def on_sphere(rng):
             return p / np.linalg.norm(p) * rng.random() ** (1 / 3)
 
 
-CONE, FAN, BALL = 0, 1, 2          # PhyllotacticFlora.ShootLayout
+CONE, FAN, BALL, DOME = 0, 1, 2, 3          # PhyllotacticFlora.ShootLayout
 
 
 SPIRAL, ACROSS, IN_PLANE = 0, 1, 2  # PhyllotacticFlora.LeafArrangement
@@ -103,9 +103,11 @@ def grow(s, leaf, seed=7, reach=1.0, ups=None, scale=1.0):
             heading = lies = norm(rot(axis, basis, ((i / (n - 1) * 2 - 1) if n > 1 else 0) * s["spreadDegrees"]))
             root = heading * max(stand, 3.0)
         else:
-            up = 1 - 2 * (i + 0.5) / n
+            rim = math.cos(math.radians(s["spreadDegrees"])) if layout == DOME else -1.0
+            up = 1 - (1 - rim) * (i + 0.5) / n
             heading = lies = norm(axis * up + tilt * math.sqrt(max(0.0, 1 - up * up)))
             root = heading * max(stand, 3.0)
+            root = root + axis * np.dot(root, axis) * (s.get("layoutStretch", 1.0) - 1)
         prisms.append((root, lies, stem_scale(0, seg * 0.55), "stem"))
         ups.append(basis)
         face = basis if layout == FAN else tilt if layout == CONE else norm(np.cross(axis, tilt))    # ShootFace
@@ -130,8 +132,10 @@ def grow(s, leaf, seed=7, reach=1.0, ups=None, scale=1.0):
         h = norm(h) if np.dot(h, h) > 1e-4 else axis
         pos = tip["pos"] + h * length
         if not claim(pos, length):
+            if s.get("holdsForm"):              # a figure's shoot waits, and nothing here would free the site
+                continue
             tip["heading"] = norm(h + on_sphere(rng) * 0.6)
-            tip["refused"] = tip.get("refused", 0) + 1          # PhyllotacticFlora.MaxRefusals
+            tip["refused"] = tip.get("refused", 0) + 1          # PhyllotacticFlora.PreviewRefusals
             if tip["refused"] < 200 and len(tips) < s["maxTips"]:
                 tips.append(tip)
             continue

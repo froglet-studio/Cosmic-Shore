@@ -26,6 +26,7 @@ MonoBehaviour:
   ecology: 1
   ecologyTarget: 0.5
   ecologyStepsPerSecond: 20
+  ecologyTuned20261224: 0
   spaceStrandWidth: 0.6
   recipes: {fileID: 4900000, guid: f7e9e2622a3b07747e5cb5636b5e4ce7, type: 3}
   colonyConfig: {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
@@ -84,6 +85,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 011ffd46824660f5ead56c0c3a0f3dee, type: 2}
     Space: {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
     Time: {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - Form: Diadem
+    Charge: {fileID: 11400000, guid: e8ad0a277302b11a79fc6ccf72dfd0cc, type: 2}
+    Mass: {fileID: 11400000, guid: 249b982438f92c3d8e5c6af64df01caa, type: 2}
+    Space: {fileID: 11400000, guid: 6ff0e5f66753b670b1b7c3a175268001, type: 2}
+    Time: {fileID: 11400000, guid: 1c392fa9520a8e329a92d9085f76c2a6, type: 2}
   - Form: Dragonfly
     Charge: {fileID: 11400000, guid: 2c9c790b4e1de6e032e6080358b3d118, type: 2}
     Mass: {fileID: 11400000, guid: 2ba2ffd540245f159395a454d810e9ba, type: 2}
@@ -109,6 +115,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 3392780b79c3d0da6a618d38ece987c2, type: 2}
     Space: {fileID: 11400000, guid: e3fbe097223c81bc145294cdd31a60f5, type: 2}
     Time: {fileID: 11400000, guid: 457bcaee5d2173e130aca9fc2a3ad75b, type: 2}
+  - Form: Octopus
+    Charge: {fileID: 11400000, guid: 69ebd6defeab2051e997ba99342d5acf, type: 2}
+    Mass: {fileID: 11400000, guid: f7404f645f552ecd8268bcd5f617c10b, type: 2}
+    Space: {fileID: 11400000, guid: 01e68b93dd37b294f72f596784253345, type: 2}
+    Time: {fileID: 11400000, guid: 2856498fd0452b6d6514580bfa751a8b, type: 2}
   - Form: Plowsnout
     Charge: {fileID: 11400000, guid: 002880365dcd46f51579bb06747abfb0, type: 2}
     Mass: {fileID: 11400000, guid: c79ccbcd8217197cf3dcc23faf38537e, type: 2}
@@ -134,6 +145,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 9fb1926fde68fc5515017796b97b0620, type: 2}
     Space: {fileID: 11400000, guid: 1d70e37bb57a3ecc4d5785a2259e5c3d, type: 2}
     Time: {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - Form: Silkmoth
+    Charge: {fileID: 11400000, guid: 69c96a9dba9053558eae3a7b6847a33e, type: 2}
+    Mass: {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+    Space: {fileID: 11400000, guid: b629653eb21cec345dce7e9c0a4ff814, type: 2}
+    Time: {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
   - Form: SpanishDancer
     Charge: {fileID: 11400000, guid: fa8947f1a084f2ca20eae3b1710c9651, type: 2}
     Mass: {fileID: 11400000, guid: d7fadc2a5f7ac36a091ff96ef2615136, type: 2}
