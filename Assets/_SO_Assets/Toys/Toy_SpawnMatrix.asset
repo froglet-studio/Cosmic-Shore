@@ -561,6 +561,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6a4394f11c3611af15256a4d346c7336, type: 2}
     - {fileID: 11400000, guid: d2605ac1e8d5da839bb54ca14c7efaed, type: 2}
     - {fileID: 11400000, guid: 29942dc60b50e69100dd859e11caeec0, type: 2}
+  - Name: Mola
+    ElementConfigs:
+    - {fileID: 11400000, guid: 22d9748768114a56eb4f3a0723b73e7f, type: 2}
+    - {fileID: 11400000, guid: 57d3a1e2a20c8b492c5ddd5820d346a7, type: 2}
+    - {fileID: 11400000, guid: 68e397ec7116ea7723dd3802950f5163, type: 2}
+    - {fileID: 11400000, guid: b57a594c4c762cf3eb976bdfd8e047b9, type: 2}
+  - Name: Crab
+    ElementConfigs:
+    - {fileID: 11400000, guid: d29f98346e9ff6d0abe6f2fc4e908631, type: 2}
+    - {fileID: 11400000, guid: 3e9dae4f6cdeda863e369bf6af023b11, type: 2}
+    - {fileID: 11400000, guid: 4be0096d7a850f7fd30d868a709a6503, type: 2}
+    - {fileID: 11400000, guid: d18b6bcbec5f7068b77d411c650fc3d8, type: 2}
+  - Name: Rhamphorhynchus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0a52a55b6628e4218f93a3d9a6deb4f7, type: 2}
+    - {fileID: 11400000, guid: ce170f55f5787f0a4071cee4847ea0a5, type: 2}
+    - {fileID: 11400000, guid: 942a34c16e0692f087dcfdd35d9f7c74, type: 2}
+    - {fileID: 11400000, guid: 240626452fd67561e88a6463d9d8760f, type: 2}
+  - Name: Tardigrade
+    ElementConfigs:
+    - {fileID: 11400000, guid: 857bbc00e980a044731c5e2380843474, type: 2}
+    - {fileID: 11400000, guid: 12e85ab028ecadc4b2303a57cbd20816, type: 2}
+    - {fileID: 11400000, guid: 4e98e6f3c1eec766ecec8d4cbaebfaac, type: 2}
+    - {fileID: 11400000, guid: a1635c17b61633c25c821ab50d08baa3, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1375,6 +1399,14 @@ MonoBehaviour:
     Description: "A broad flat face between two ferny crowns, four small paddles and a tail like a leaf. Nothing worries it."
   - Species: Eurypterid
     Description: "An old sea hunter in plated armour, with two swimming oars, two pincers and a spike for a tail."
+  - Species: Mola
+    Description: "A great round disc of a fish that forgot to have a tail. It rows along on two tall fins and is in no hurry."
+  - Species: Crab
+    Description: "A wide plated shell, a fan of thin striding limbs and two heavy claws held out in front."
+  - Species: Rhamphorhynchus
+    Description: "A long-tailed glider on two scalloped sails, with a kite at the end of its tail to steer by."
+  - Species: Tardigrade
+    Description: "A plump barrel of soft plates on eight stubby limbs, each with its own little claws. It has survived worse."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

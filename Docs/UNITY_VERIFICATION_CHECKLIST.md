@@ -1773,6 +1773,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
 2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
 3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
