@@ -33062,3 +33062,15 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py
 - [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
       a gap in the leaves into the light.
 - [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.
+
+## 🔴 Twelve forests, Espaliers to Under the Garden (2026-12-24, `claude/forest-cells-9`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{espaliers,growthrings,cloudpruned,kapok,leafhairs,sundews,palmgates,meadow,leaffall,
+tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Growth Rings: the narrowest lane between two walls can be flown at speed, and the burnt scar is a way in.
+- [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
+- [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
+- [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
