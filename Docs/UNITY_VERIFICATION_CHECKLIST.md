@@ -1813,6 +1813,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Acorn**: look from one side first. Does it read as a squirrel? Then climb the tail and come down between the ears.
+2. **Held Breath**: in at the mouth, once round the core, out by a gill. Is the mouth wide enough for a wide vessel?
+3. **Twenty-Two Fingers**: go round the ring of fingers in front, then behind it. Can you get between two fingers at speed?
+
 ## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
