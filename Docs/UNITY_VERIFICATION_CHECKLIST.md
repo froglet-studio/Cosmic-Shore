@@ -1987,6 +1987,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
+
+Drawn in `Tools/Build/sign_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Blowball**: are the globes round from every side, and do the drifting seeds stay with the plant when it is bitten at the stalk?
+2. **PaperLantern**: can you see the berry inside the lowest bag of each cane?
+3. **SpiderLily**, **Fritillary**: do the rolled ribbons and the chequers survive at fifty units?
+4. **Gunnera** (888 prisms in Time): fly under the leaves. Is there room, and do the ribs show from below?
+5. **Cypress**: plant a row on a skyline. Does each read as one flame, with no gaps through it?
+
 ## 🔴 Six graceful plants: Palm, Calla, BleedingHeart, Staghorn, Barley, Magnolia (2026-12-24)
 
 Drawn in `Tools/Build/grace_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
