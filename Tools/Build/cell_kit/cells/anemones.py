@@ -169,7 +169,7 @@ SHOTS = {
     "reef": {"pos": [120, 330, 720], "target": [430, 250, 330], "fov": 80},
 }
 FLORA = [
-    {"species": "Anemone", "element": "Space", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.0},
+    {"species": "Anemone", "element": "Space", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.0, "pace": 0.5},
     {"species": "Anemone", "element": "Charge", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 3.6},
     {"species": "Coral", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.1},
     {"species": "Rosette", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.2},

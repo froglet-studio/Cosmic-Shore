@@ -206,7 +206,13 @@ It plays the game's own code in Amoebius, offline, and takes about a minute a ce
   be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
 - **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
 - **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
-- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does.
+- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
+  slowest: Thistledown's seed heads, the subject of their cell, took five and a half minutes. Put `"pace": 0.25` on the plant to grow it
+  in a quarter of the time in this cell only. Aim for a subject that stands in about a minute and a half.
+- **A living plant can stand at the wrong size and no count will say so.** The game sized every scaled stem-and-leaf plant as chips, at 4% of
+  its drawn mass, for as long as these cells existed. After adding or changing a plant run `python3 Tools/Build/check_flora_live_growth.py
+  <species>`: it now compares the mass that stands with the mass drawn. A plant in a cell states its scale, 1 included; without one it keeps the
+  old garden look, chips and all.
 
 **The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
 rich with it in one day. What worked:

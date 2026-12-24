@@ -180,7 +180,7 @@ SHOTS = {
     "skim": {"pos": [560, 330, -220], "target": [330, -260, -330], "fov": 84},
 }
 FLORA = [
-    {"species": "Peacock", "element": "Space", "count": 4, "cap": 4, "sites": W.WATER, "scale": 6.6},
+    {"species": "Peacock", "element": "Space", "count": 4, "cap": 4, "sites": W.WATER, "scale": 6.6, "pace": 0.5},
     {"species": "Peacock", "element": "Time", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 6.4},
     {"species": "Peacock", "element": "Charge", "count": 4, "cap": 4, "sites": W.CLIMB, "scale": 4.4},
     {"species": "Rosette", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.3},

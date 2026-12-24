@@ -1733,6 +1733,56 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
+Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower, Clover, Ocotillo, Horsetail, AirPlant, Sundew.
+
+1. Each opens from its crystal outward, stops, and mends after a bite.
+2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
+3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
+
+## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Passion Flower**: the ring between the crown and the anthers, then down a corkscrew tendril. Do the stripes read as rings?
+2. **Basket Star**: in between two arms, round inside the net, out by a gap in the curls.
+3. **Under the Wing**: in by a gap between two feathers, out at the breast. Is it too dark or too tight inside?
+4. **Ant Bridge**: thread the triangles. Do the chains read as ants at speed? The soldiers' jaws hurt.
+5. **Manta Cyclone**: climb the spiral in the line of rays. Is there room between their wings?
+
+## 🔴 The Lunge, Trilobite, Sunflower, Centipede and Seahorse (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Lunge**: in with the herring, along the baleen, out at the corner of the jaw. Can you find the way out?
+2. **Trilobite**: in between two ribs, once round the hall past the legs, out under the chin.
+3. **Sunflower**: skim a spiral arm from the middle out, slip between two petals, then up the hollow stem by a gap in its wall.
+4. **Centipede**: the arcade beneath her from tail to head. Is it wide enough? The two fangs hurt.
+5. **Seahorse**: down through the coil, up his back, under his snout.
+
+## 🔴 Lantern Husk, Pearl, Bait Ball, Phages and Pitcher (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lantern Husk**: in at a torn hole, once round between the lace and the core, out at another. Do the holes read as holes?
+2. **Pearl**: in over the lip, down the hollow of one of the two cords behind the core, out past the gills.
+3. **Bait Ball**: join the turn, then follow a sailfish down its hollow. The pink bills hurt. Frame rate in the thick of the shoal.
+4. **Phages**: fly along the ladder for a lap, then through an open face of a head. Is there room beside the coil?
+5. **Pitcher**: drop in over the lip (the pink teeth under it hurt), through a gap in the pool, out by a torn door.
+
+## 🔴 World Turtle, Weaver Nests, Egg Ribbon, Slime Mould and Contrails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **World Turtle**: drop through one of the eight open scutes, circle the hall between shell and core, leave past the neck.
+2. **Weaver Nests**: up a sleeve, round the chamber, out again. The white thorns on the bough hurt. Frame rate beside a home.
+3. **Egg Ribbon**: follow the hall from one pole to the other. Do the tears read as doors?
+4. **Slime Mould**: enter a chamber and fly an artery to where it narrows. Is it wide enough?
+5. **Contrails**: fly the middle of the braid for a whole lap, through the six boost cones.
+
 ## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
 
 Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
@@ -1756,6 +1806,20 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
+## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes**: run a street between two crescents, skim up a back, drop off the brink into the lee. Does the back read as sand
+   you can skim? Go down a drain to the crawl under the ripples and find the way out.
+2. **Great Wave**: ride one barrel from the smooth end to the foam. Is it wide enough at full speed, and do the claws of the
+   lip look as if they are falling?
+3. **Dust Devils**: climb the eye of a funnel and leave by its top. Is the small kind wide enough? Follow the lines overhead to
+   the next one.
+4. **Arches**: thread the arches in a row, then slip between a fin and its balanced rocks. Do the windows show from far enough
+   away to aim for?
+5. Frame rate in each with the plants grown.
 
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 
@@ -1800,6 +1864,8 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
 13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
+14. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
+    along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
