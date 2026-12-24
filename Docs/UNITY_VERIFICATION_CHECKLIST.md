@@ -1754,6 +1754,14 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Two Koi, Giant Clams and A Thousand Cranes (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
+2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
+3. **A Thousand Cranes**: follow a string from the ground outward, then over the great crane's back. Do the small ones read as birds?
+
 ## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

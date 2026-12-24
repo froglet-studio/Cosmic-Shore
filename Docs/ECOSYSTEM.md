@@ -14255,6 +14255,14 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, a creature that changes team band by
 band, and a crystal that bursts and lights its neighbours.
 
+**Koi, clams and paper** (2026-12-24):
+- **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
+- **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
+- **A Thousand Cranes**: a great folded crane spread over the core, three half its size, and strings of small ones that grow as they go.
+
+What they ask of the game: a pair of creatures that stays a pair, a shell that shuts slowly when something is inside it, and a trail
+that folds along a crease.
+
 **The Great Eye, and three crowds** (2026-12-24):
 - **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have
   ducked: a bare patch the shape of its shadow.
