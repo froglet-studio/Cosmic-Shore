@@ -161,6 +161,18 @@ namespace CosmicShore.Engine
         public void SetTriangles(List<int> triangles, int submesh, bool calculateBounds, int baseVertex = 0)
             => SetTriangles(triangles.ToArray(), submesh, calculateBounds, baseVertex);
 
+        /// <summary>Unity's ranged form: <paramref name="trianglesLength"/> indices from <paramref name="trianglesStart"/>.</summary>
+        public void SetTriangles(int[] triangles, int trianglesStart, int trianglesLength, int submesh, bool calculateBounds = true, int baseVertex = 0)
+        {
+            var slice = new int[Math.Max(0, trianglesLength)];
+            if (triangles != null && trianglesLength > 0) Array.Copy(triangles, trianglesStart, slice, 0, trianglesLength);
+            SetTriangles(slice, submesh, calculateBounds, baseVertex);
+        }
+
+        /// <summary>Unity's ranged form over a list.</summary>
+        public void SetTriangles(List<int> triangles, int trianglesStart, int trianglesLength, int submesh, bool calculateBounds = true, int baseVertex = 0)
+            => SetTriangles(triangles.GetRange(trianglesStart, Math.Max(0, trianglesLength)).ToArray(), submesh, calculateBounds, baseVertex);
+
         public void SetIndices(int[] indices, MeshTopology topology, int submesh, bool calculateBounds = true, int baseVertex = 0)
         {
             _topology[submesh] = topology;

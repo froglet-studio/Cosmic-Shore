@@ -15,14 +15,22 @@ namespace CosmicShore.UI
         {
             if (!panel) return;
             if (panel.SeatCard) panel.SeatCard.OnDomainPicked += HandleSeatDomainPicked;
-            if (panel.SeatCard && panel.SeatCard.Crew) panel.SeatCard.Crew.OnSeatPressed += HandleCrewSeatPressed;
+            if (panel.SeatCard && panel.SeatCard.Crew)
+            {
+                panel.SeatCard.Crew.OnSeatPressed += HandleCrewSeatPressed;
+                panel.SeatCard.Crew.OnInvitePressed += HandleCrewInvitePressed;
+            }
         }
 
         void UnwireSeatCard(ArcadeLaunchPanel panel)
         {
             if (!panel) return;
             if (panel.SeatCard) panel.SeatCard.OnDomainPicked -= HandleSeatDomainPicked;
-            if (panel.SeatCard && panel.SeatCard.Crew) panel.SeatCard.Crew.OnSeatPressed -= HandleCrewSeatPressed;
+            if (panel.SeatCard && panel.SeatCard.Crew)
+            {
+                panel.SeatCard.Crew.OnSeatPressed -= HandleCrewSeatPressed;
+                panel.SeatCard.Crew.OnInvitePressed -= HandleCrewInvitePressed;
+            }
         }
 
         /// <summary>The picked seat's place in <see cref="_lineupSeats"/>: the selected AI's, else your own; -1 when
@@ -84,7 +92,7 @@ namespace CosmicShore.UI
             if (picked < 0) return;
             var seat = _lineupSeats[picked];
             if (!seat.CanChangeTeam || seat.Domain == domain) return;
-            if (System.Array.IndexOf(TeamOrder, domain) >= TeamsOnCard) return;
+            if (!CardSeatsTeam(domain)) return;
 
             if (seat.Kind == ConfigureSeatLineup.SeatKind.Human) HandleDomainSelected(domain);
             else MoveAiToDomain(seat.AiOrdinal, domain);

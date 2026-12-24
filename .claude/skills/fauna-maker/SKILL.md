@@ -5,6 +5,10 @@ description: Make a NEW Cosmic Shore creature step by step, from "make a <animal
 
 # Fauna maker: a creature in seven steps, and its four elements
 
+**This skill makes a lawful body. For one of the shapeshifters' standard, start at `/fauna-ladder` section 0**: the
+whole path, with the blind tests and the look pass that decide whether it is good. A creature over 20 prisms is a colony
+and starts there too.
+
 You are making a HyperSea lifeform: a body of glowing wire grown round a crystal. Follow the steps in order. Do not
 skip the check in step 5; it tells you exactly what to fix.
 
@@ -295,6 +299,9 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 - Run before committing: `celestial.py --all`, `spindle.py --budget --check`, `elements.py --check`,
   `recreate.py --check`, `lab_export.py --check` (all under `Tools/Build/fauna_kit/`), then `python3 Tools/Build/approvals.py check --me <person>`.
 - Say plainly: it is a lab proposal, nothing is in Unity, and whether it is beautiful is the person's to judge.
+- **Make it a form the shapeshifters can take: `/shapeshifter-sync`** (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`,
+  about ten minutes for one body). A body with 1 to 20 prisms that is not synced is silently missing from the game's
+  shapeshifters, and `sync.py --check` fails until it is. Run it again whenever you reshape the body.
 
 ## When something goes wrong
 
@@ -306,6 +313,57 @@ and NOT enough to ship: a creature that goes to Unity has its own anatomy for al
 | the mesh is OVER | on the heaviest limbs: `section=2`, then a larger `step`, then fewer barbs |
 | the body looks like sticks | each limb needs 4+ points with the middle ones OFF the straight line; add a membrane or barbs |
 | the lab page errors after export | run `verify_lab.cjs` and read the first error; a limb listed before its parent is the usual cause |
+
+## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
+
+- **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
+  (`hem_line`), with the wave going out AND up so it ruffles in all three views. The 4-to-6 rule is for plain limbs.
+- **A point off a copy's own plane** (a ruffle that stands up) must turn with the copy or law L6 fails:
+  `K.polar(hypot(r, y), a + atan2(y, r), z)`.
+- **`"motion": pulse` is only for limbs that open and close from the axis.** `animate.py --metrics` printing `lock n/a`
+  means the body has no power stroke: leave `motion` out and let the wave carry it.
+- **`"species"` is one word** (`SpanishDancer`): it names every asset. The spaced name goes in the Spawn Matrix row.
+- Add the animal's word list to `ladder/blind_meant.py` BEFORE you ask a judge.
+
+## Lessons from the ladder (2026-12-11: nineteen bodies made and reworked for `/fauna-ladder`)
+
+- **Is the name free?** `ls Tools/Build/fauna_kit/specs/<name>.py` before step 2. The kit has about ninety bodies and
+  on 2026-12-11 a second "pterosaur" was started over the first. `fauna.py new` refuses an existing name: never work round it.
+- **The sheet draws limbs now.** Until 2026-12-11 `fauna.py sheet` drew only membranes and prisms (a grown limb is
+  edges, and it drew triangles), so every maker judged a body it could not see. Fixed in `dossier.sheet`. For four
+  views, or one element form: `python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png [--form Charge]`.
+- **The outline number is a guard against twins, not a target.** `elements.py --silhouette <name>` takes about 10
+  seconds: run it on the first ROUGH body to see who you resemble. Under about 0.40 against a kept body means change
+  the PLAN. Do not search shape numbers to raise it: makers who did passed the bar and lost the animal. And check the
+  bar is the game's: a checkout without the vessel hull models prints 0.522 where the game's is 0.406
+  (`/fauna-ladder` section 3, step 4; `ladder/outline.py` measures with the hulls). If the true animal cannot clear
+  the bar, keep the animal and report the number: accepting it is the person's (`silhouette.ACCEPTED`).
+- **The sting shapes the forms.** Nothing may reach behind the sting, so a Time or Space form cannot trail behind
+  the body: fling what it adds sideways or forward.
+- **`"lead"` is a quarter of the length at most,** so a head, mantle or bell ahead of the crystal is short and the
+  body also runs behind the crystal. Plan the proportions with that in hand.
+- **Leave the Mass form room.** A base body over about 3,700 vertices puts Mass at the bar with rings spaced x1.5.
+  Spend vertices on the two or three shapes a child would draw; use `step=2.0` on long straight limbs.
+- **Surface reads, lines do not.** The bodies a stranger could name had woven mantles, cages, veined membranes and
+  barbed plumes. But keep the big shapes bold: detail never rescues an outline.
+- **Every prism on a lifeform is a health prism (law L4, Garrett 2026-12-13)**, in a plain or a danger state; a sting
+  counts. No count is required, so a 2- or 3-prism body lives in `specs/` (`/fauna-ladder` section 4).
+- **Prove it reads:** you cannot judge your own body. `ladder/blind.py` makes an unlabelled picture of every body
+  and `blind.py score` scores fresh readers' guesses by a stated rule (`/fauna-ladder` section 7). On 2026-12-11
+  fresh readers named six of sixteen bodies their makers could all name; each miss was reworked from what the reader
+  CALLED it, proportions first (`/fauna-ladder` `references/brief_refine.md`). A second test with two readers a
+  picture named ten of nineteen by both and missed four by both. Use two readers: one reader's answer moved an
+  unchanged body by a verdict.
+- **Ask whether the PLAN hides the animal before reworking detail.** Named after a rework: a seahorse drawn as one
+  true profile that the half turn doubles (it had been a three-tailed pinwheel), a pterosaur whose wings lie level
+  in one view. Two more were named by both readers only in round 6, each by one change of plan:
+  - **Put the whole icon in ONE plane.** The hammerhead's hammer lay in one plane and its tail in the other, so no
+    view showed a hammerhead ("flying fish", "tuna"). With hammer, pectorals and tail in one plane, and the hammer
+    thin front to back with a neck behind it (a deep one read as a tail fluke), both readers said hammerhead.
+  - **One closed body; a mouth is a wedge cut into its front.** An anglerfish drawn as two mirrored lobes that met
+    only at the tail was a moth to both readers: the gap between the halves read as the gap between wings. One solid
+    disc with a short wedge mouth, a few thick fangs, a ring for an eye and one plain lamp was an anglerfish to both.
+  Every body readers named outright shows its whole icon in a single view; none needed two views put together.
 
 ## Into Unity (all five grown creatures are in: Ray, Plume, Lantern, Ammon, Nettle)
 
@@ -319,17 +377,21 @@ python3 Tools/Build/fauna_kit/unity_port.py <name>           # write the assets 
 python3 Tools/Build/fauna_kit/unity_port.py <name> --check   # the assets are still what the spec makes
 ```
 
-Then add its row and one description to `Tools/Build/author_spawn_matrix_roster.py` (copy the Plume's), run it, and
-run the gates:
+Then add its row and one description to `Tools/Build/author_spawn_matrix_roster.py` (copy the Plume's), run it, give
+the new configs their slots in the ecology species catalog (append-only: merge `bleeding-edge` first), and run the gates:
 
 ```bash
 python3 Tools/Build/author_spawn_matrix_roster.py && python3 Tools/Build/author_spawn_matrix_roster.py --check
+python3 Tools/Build/author_ecology_species_catalog.py && python3 Tools/Build/author_ecology_species_catalog.py --check
 python3 Tools/Build/fauna_kit/unity_port.py --self-test
 python3 Tools/Build/check_network_prefab_hashes.py
 python3 Tools/Build/author_lifeform_heart_collection.py --check
 python3 Tools/Build/verify_fauna_heart_seat.py
 python3 Tools/Build/colour_trace.py --check
 ```
+
+**After the port, run `/shapeshifter-sync` again**: once the species has its four configs it joins the table of
+species a shapeshifter can be CONVERTED to, and a game fauna that is not a shapeshifter form fails `sync.py --check`.
 
 **What the tool writes**, so you can say it to a person: ONE PREFAB FOR EACH ELEMENT (the Time form keeps the
 creature's name; the others are `<Species>Charge`, `<Species>Mass`, `<Species>Space`), each with its own meshes and

@@ -59,6 +59,8 @@ namespace CosmicShore.Gameplay
         float _viewStartedAt;
         Vector3 _heldForward, _heldUp;
         Vector2 _reticle;
+        Vector2 _reticleVelocity;
+        bool _pointerAims;
         CustomCameraController _cam;
         float _camBlendBefore;
         float _restoreBlendAt = float.PositiveInfinity;
@@ -128,7 +130,12 @@ namespace CosmicShore.Gameplay
                 ? StoatSlingMath.StoneScale(slingConfig.MassPetals(_status), slingConfig.StoneScaleAtZero, slingConfig.StoneScalePerPetal,
                     slingConfig.StoneScaleMin, slingConfig.StoneScaleMax)
                 : _config.PrismScale;
-            var prism = StoatStone.Lay(_status, at, hull ? hull.rotation : Quaternion.identity, scale, SeedWallActionSO.ShieldMode.SuperShield);
+            // It is always super-shielded, so the stone rule's size takes the super stone's own scale (the hole's Mass 5 stone does too).
+            if (_config.PrismUsesStoneScale && slingConfig) scale *= slingConfig.SuperStoneScale;
+            // The stone's base size from the sling; a hull with no sling falls back to its trail prism.
+            Vector3 baseScale = slingConfig ? slingConfig.StoneBaseScale : _status.VesselPrismController.TrailBaseScale;
+            var prism = StoatStone.Lay(_status, at, hull ? hull.rotation : Quaternion.identity, baseScale, scale,
+                SeedWallActionSO.ShieldMode.SuperShield);
             CSDebug.LogVerbose(CSLogChannel.BlackHole, prism ? $"[Stoat] lookout: prism laid x{scale:F1}" : "[Stoat] lookout: the prism spawn was refused");
         }
 
@@ -145,6 +152,8 @@ namespace CosmicShore.Gameplay
             s_localView = this;
             _viewStartedAt = Time.time;
             _reticle = Vector2.zero;
+            _reticleVelocity = Vector2.zero;
+            _pointerAims = false;
             _hadPick = false;
             var camT = _cam.Camera.transform;
             _heldForward = camT.forward;
@@ -275,9 +284,9 @@ namespace CosmicShore.Gameplay
             var cam = _cam.Camera;
             var camT = cam.transform;
             float tanHalf = Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad), aspect = cam.aspect;
-            bool bitePressed = ReadPilot(aspect);
             Vector3 eye = camT.position;
             Quaternion look = camT.rotation;
+            bool bitePressed = ReadPilot(aspect, eye, look, tanHalf);
             Vector3 aim = StoatOmniHuntMath.ReticleDirection(_reticle, look, tanHalf);
 
             // Everything the hunt offers on screen, then the one under the reticle (the latch's aim is the second pass).
@@ -306,7 +315,7 @@ namespace CosmicShore.Gameplay
         /// aiming stick moves the reticle, a pointer that moves or touches places it, and LT (Left Shift on a keyboard, a
         /// click, the end of a touch) is the bite. Returns true on the frame the bite is pressed.
         /// </summary>
-        bool ReadPilot(float aspect)
+        bool ReadPilot(float aspect, Vector3 eye, Quaternion look, float tanHalf)
         {
             Vector2 stick = Vector2.zero;
             bool bite = false;
@@ -325,7 +334,7 @@ namespace CosmicShore.Gameplay
                 if (keys.upArrowKey.isPressed) stick.y += 1f;
                 bite |= keys.leftShiftKey.wasPressedThisFrame;
             }
-            _reticle = StoatOmniHuntMath.StepReticle(_reticle, stick, _config.ReticleSpeed, Time.unscaledDeltaTime, aspect, _config.ReticleMargin);
+            StepReticle(stick, aspect, eye, look, tanHalf);
 
             var touch = Touchscreen.current;
             bool touching = touch != null && touch.primaryTouch.press.isPressed;
@@ -342,9 +351,54 @@ namespace CosmicShore.Gameplay
             return bite;
         }
 
-        void PlaceReticle(Vector2 pixel, float aspect) =>
+        void PlaceReticle(Vector2 pixel, float aspect)
+        {
             _reticle = StoatOmniHuntMath.ClampReticle(StoatOmniHuntMath.PixelToReticle(pixel, Screen.width, Screen.height),
                 aspect, _config.ReticleMargin);
+            _reticleVelocity = Vector2.zero;
+            _pointerAims = true;   // a pointer points by itself: the aim help would pull the reticle off it
+        }
+
+        /// <summary>
+        /// The stick's (or the arrow keys') move of the reticle: a dead zone, a curve so a small tilt is slow, a speed that
+        /// eases in and out, and the aim help. Near the nearest allowed prey on screen (last frame's marks, placed where
+        /// they are on screen now) the reticle slows; with the stick at rest or pushed toward that prey it eases onto it
+        /// and follows it; pushed across or away it is let go.
+        /// </summary>
+        void StepReticle(Vector2 stick, float aspect, Vector3 eye, Quaternion look, float tanHalf)
+        {
+            float dt = Time.unscaledDeltaTime;
+            Vector2 wanted = StoatOmniHuntMath.ReticleVelocity(stick, _config.AimDeadZone, _config.AimCurve, _config.ReticleSpeed);
+            if (wanted.sqrMagnitude > 0f) _pointerAims = false;
+
+            bool near = false;
+            Vector2 prey = default;
+            float hold = 0f, share = 1f;
+            if (_config.AimAssist && !_pointerAims)
+            {
+                float best = _config.AssistRadius;
+                for (int i = 0; i < _marks.Count; i++)
+                {
+                    if (!StoatOmniHuntMath.WorldToReticle(eye, look, tanHalf, _marks[i].Point, out var at)) continue;
+                    float distance = (at - _reticle).magnitude;
+                    if (distance > best) continue;
+                    best = distance;
+                    prey = at;
+                    near = true;
+                }
+                if (near)
+                {
+                    hold = StoatOmniHuntMath.AssistHold(prey - _reticle, wanted, _config.AssistRadius);
+                    share = StoatOmniHuntMath.AssistSpeedShare(best, _config.AssistRadius, _config.AssistSlow, hold);
+                }
+            }
+
+            _reticleVelocity = StoatOmniHuntMath.SmoothVelocity(_reticleVelocity, wanted * share, dt, _config.ReticleSmoothSeconds);
+            _reticle = StoatOmniHuntMath.MoveReticle(_reticle, _reticleVelocity, dt, aspect, _config.ReticleMargin);
+            if (near)
+                _reticle = StoatOmniHuntMath.ClampReticle(
+                    StoatOmniHuntMath.AssistPull(_reticle, prey, hold, dt, _config.AssistEaseSeconds), aspect, _config.ReticleMargin);
+        }
 
         // ------------------------------------------------------------------ an AI Stoat's one bite
 

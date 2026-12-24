@@ -24,9 +24,9 @@ namespace CosmicShore.Launcher
     /// </summary>
     public sealed partial class LauncherApp
     {
-        enum Page { Play, Build, Project, Chat, Options, Console, Tracks, Board, Git, Editor, Time, Studios }
+        enum Page { Play, Build, Project, Chat, Options, Console, Tracks, Board, Git, Editor, Time, Studios, Focus }
 
-        public sealed record Args(string? Screenshot, int Frames, string? Page, bool Offline, string? Auto = null, string? UpdatedFrom = null, int Tour = -1, string? ClonePathArg = null);
+        public sealed record Args(string? Screenshot, int Frames, string? Page, bool Offline, string? Auto = null, string? UpdatedFrom = null, int Tour = -1, string? ClonePathArg = null, string? Link = null);
 
         readonly Args _args;
         readonly LauncherSettings _s;
@@ -87,6 +87,11 @@ namespace CosmicShore.Launcher
             if (args.Tour >= 0) _tour = args.Tour;
             var pageArg = args.Page?.Split(':');
             if (pageArg != null && Enum.TryParse<Page>(pageArg[0], true, out var p)) _page = p;
+            if (OpensNewWindow(args, LauncherSettings.FirstRun)) _page = Page.Focus;
+            if (_page == Page.Focus) _focusAtStart = true;   // --page focus: opened once the window is up
+            // --page focus:theater|duet|reel opens the new window on that layout (docs screenshots)
+            if (_page == Page.Focus && pageArg is { Length: > 1 } && Array.FindIndex(LayoutNames, n => n.Equals(pageArg[1], StringComparison.OrdinalIgnoreCase)) is var lay and >= 0)
+                _s.AmoebiusLayout = lay;
             if (pageArg is { Length: > 1 } && int.TryParse(pageArg[1], out var tab)) { _projTab = tab; _edTab = tab; }
             if (pageArg is { Length: > 2 }) _edOpen = string.Join(":", pageArg.Skip(2)); // --page editor:1:Assets/x.asset opens that file (docs screenshots)
             if (pageArg is { Length: > 1 } && pageArg[1] == "usage") _usageOpen = true; // --page chat:usage (docs screenshots)
@@ -95,7 +100,22 @@ namespace CosmicShore.Launcher
             else if (pageArg is { Length: > 1 }) { _open.Clear(); _open.Add(pageArg[1].ToUpperInvariant()); } // --page options:claude
             if (LauncherSettings.FirstRun) DetectExistingClone();
             for (int i = 0; i < _stars.Length; i++) _stars[i] = NewStar(randomDepth: true);
+            // amoebius:// links (test scenes on the Froglet Atlas) open this launcher; only an installed Amoebius.exe
+            // registers itself, never a `dotnet run` host or a scripted docs run.
+            var exe = Environment.ProcessPath;
+            if (args.Screenshot == null && exe != null && Path.GetFileNameWithoutExtension(exe).Equals("Amoebius", StringComparison.OrdinalIgnoreCase))
+                Task.Run(() => TestSceneLink.Register(exe));
         }
+
+        /// <summary>
+        /// Amoebius opens on the new window (Theater, Duet, Reel), also when a host asks for PLAY: the Froglet Hub's Play
+        /// button does, and opened the old launcher with its rail on the left (Shombith, 2026-12-22). The classic pages
+        /// stay one click away there (All pages) and still open for: another page by name, a link or a scripted run
+        /// (their progress is on PLAY), docs screenshots, and the first start on a PC, where the workspace is chosen.
+        /// </summary>
+        public static bool OpensNewWindow(Args args, bool firstRun) =>
+            (args.Page == null || args.Page.Equals("play", StringComparison.OrdinalIgnoreCase)) &&
+            args is { Screenshot: null, Auto: null, Link: null } && args.Tour < 0 && !firstRun;
 
         /// <summary>A tester who already has the repo should not download it a second time.</summary>
         void DetectExistingClone()
@@ -130,7 +150,7 @@ namespace CosmicShore.Launcher
             _window.Load += OnLoad;
             _window.Render += OnRender;
             _window.FramebufferResize += s => _gl?.Viewport(s);
-            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); _s.Save(); _imgui?.Dispose(); };
+            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); CloseEngines(); _s.Save(); _imgui?.Dispose(); };
             _window.Run();
             _window.Dispose();
         }
@@ -239,6 +259,12 @@ namespace CosmicShore.Launcher
                 switch (_args.Auto)
                 {
                     case "play": _jobs.Play(); break;
+                    case "link":
+                        // amoebius://play/MODE?i=&p=&seed=&scene= (TestSceneLink): PLAY with that arcade mode opened.
+                        var scene = TestSceneLink.Parse(_args.Link ?? "", out var why);
+                        if (scene == null) _jobs.Log.Add(LogKind.Error, "Test scene link refused: " + why);
+                        else { _jobs.Log.Add(LogKind.Info, "Test scene " + scene.Label + ": fly it, then sign it off on the atlas."); _jobs.Play(scene.PlayerArgs()); }
+                        break;
                     case "play-online": _jobs.Play(online: true); break;
                     case "update": _jobs.Update(); break;
                     case "android": _jobs.BuildPhone(ios: false); break;
@@ -299,6 +325,24 @@ namespace CosmicShore.Launcher
             ImGui.SetNextWindowSize(size);
             ImGui.Begin("##root", ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoBringToFrontOnFocus |
                 ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoScrollWithMouse);
+            if (_focusAtStart && _toolsScanned) { _focusAtStart = false; EnterFocus(); }
+            if (_page == Page.Focus && _focusAtStart)
+            {
+                // git and .NET are being found: the new window's own ground, never the old rail for a moment
+                ImGui.GetWindowDrawList().AddRectFilled(Vector2.Zero, size, Membrane.U(Membrane.Ink));
+                ImGui.End();
+                return;
+            }
+            if (_page == Page.Focus)
+            {
+                // FOCUS is the whole window: the prompt and the live game, no rail, title or status bar.
+                DrawFocus(size);
+                ImGui.End();
+                DrawUpdateUi(size, dt);
+                DrawNotifications(size, dt);
+                WatchJobs();
+                return;
+            }
             DrawRail(size);
             DrawTitleBar(size);
             var contentA = new Vector2(RailW + 44, TitleH + 22);
@@ -420,6 +464,7 @@ namespace CosmicShore.Launcher
                 (Page.Build, "BUILD", Neon.IconPhone),
                 (Page.Project, "PROJECT", Neon.IconSliders),
                 (Page.Chat, "AGENT", Neon.IconChat),
+                (Page.Focus, "FOCUS", Neon.IconPlay),
                 (Page.Git, "GIT", IconBranch),
                 (Page.Editor, "EDITOR", IconCube),
                 (Page.Studios, "VESSEL\nSTUDIO", IconStudio),
@@ -429,7 +474,7 @@ namespace CosmicShore.Launcher
                 (Page.Options, "SETTINGS", Neon.IconGear),
                 (Page.Console, "CONSOLE", Neon.IconTerminal),
             };
-            const float itemH = 56, step = 58; // 12 pages fit an 800 px window
+            const float itemH = 52, step = 54; // 13 pages fit an 800 px window
             float y = mb.Y + 18;
             // The selection glides between items rather than jumping.
             if (_railY < 0) _railY = _railTarget;
@@ -444,7 +489,7 @@ namespace CosmicShore.Launcher
             {
                 var a = new Vector2(8, y); var b = new Vector2(RailW - 8, y + itemH);
                 ImGui.SetCursorScreenPos(a);
-                if (ImGui.InvisibleButton("nav" + it.name, b - a)) _page = it.page;
+                if (ImGui.InvisibleButton("nav" + it.name, b - a)) { if (it.page == Page.Focus) EnterFocus(); else _page = it.page; }
                 _railRects[it.page] = (a, b);
                 bool hov = ImGui.IsItemHovered(), on = _page == it.page;
                 if (hov) ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);

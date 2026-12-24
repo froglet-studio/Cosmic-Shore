@@ -53,6 +53,13 @@ characters at most); `ArcadeGameBrief.detailLine`, `hullLine`, `elementLine`, `a
 "This Maelstrom deals"; `MaelstromPoolListView.summaryFormat` ("{dealt} of {total} games, drawn at random");
 "A different game every round."; `winTargetLine` ("First domain to {points} points wins"); the hub's "Next round",
 "You fly", "Element"; `hubCaption` ("The round starts as soon as every pilot is ready. No timer.").
+While the party is held (at least one pilot ready, at least one not) the caption reads `hubWaitingOn`
+("Waiting on: {names}", names joined by `hubWaitingOnSeparator`), from the replicated ready flags; an optional
+`WaitingOnText` line takes it instead when the scene has one (2026-12-11, round.party hole: no timer, so name who holds it).
+After a pilot has been ready for `MaelstromDataSO.StartWithoutThemSeconds` (60 s) while someone is not, the HOST
+alone sees `hubStartWithout` ("Start without them"): the scene's `startWithoutButton`, or a copy of the Ready button
+made beside it (above it when nothing lays the row out). Pressing it launches the round; the AI flies each unready
+pilot's seat for that game (2026-12-11, round.party hole: the host decides, no timer).
 
 ## Icons
 

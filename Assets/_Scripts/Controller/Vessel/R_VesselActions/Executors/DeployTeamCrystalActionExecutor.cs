@@ -15,8 +15,10 @@ namespace CosmicShore.Gameplay
     /// This is the Dolphin's own ammunition supply: the crystal it seeds is the crystal it later
     /// flies into to release Echo Obliteration, so the seeding rate IS the blast's tempo.
     ///
-    /// Element → parameter: <b>MASS</b> owns this ability. Its multiplier divides the recharge, and
-    /// its level-5 upgrade changes WHAT is planted — see <see cref="CurrentCrystalPrefab"/>. Below
+    /// Element → parameter: <b>MASS</b> owns this ability and sets HOW MANY crystals each seeding
+    /// plants (<see cref="CrystalsThisCycle"/>: 1 at rest, 2 at level 10); <b>TIME</b> divides the
+    /// recharge (moved off Mass 2026-12-11, canon finding:tempo-leaks - a rate is Time's verb).
+    /// Mass's level-5 upgrade changes WHAT is planted — see <see cref="CurrentCrystalPrefab"/>. Below
     /// the upgrade the seed is an ordinary OMNI crystal standing in open space that any pilot can
     /// take; at Mass 5 it becomes a TEAM crystal only this domain can collect. The HUD reads
     /// <see cref="CooldownRemaining01"/> for the recharge fill and edge-detects
@@ -60,6 +62,10 @@ namespace CosmicShore.Gameplay
         float _activeCooldown;
         bool _clockStarted;
 
+        // The fractional part of Mass's crystals-per-seeding, carried to the next cycle so 1.5
+        // reads as three crystals every two cycles rather than rounding away.
+        float _yieldCarry;
+
         /// <summary>Monotonic count of seedings performed, for HUD edge detection.</summary>
         public int SeedCount { get; private set; }
 
@@ -86,6 +92,7 @@ namespace CosmicShore.Gameplay
             _so = null;
             _clockStarted = false;
             _activeCooldown = 0f;
+            _yieldCarry = 0f;
             SeedCount = 0;
             _live.Clear();
         }
@@ -155,9 +162,15 @@ namespace CosmicShore.Gameplay
 
             if (Time.time < _nextSeedTime) return;
 
-            // One crystal per cycle at every level. The Mass upgrade changes WHAT is planted, never
-            // how many - the yield is the recharge's job and the recharge alone.
-            SeedOne(so);
+            // Time decides how often a cycle comes round; Mass decides how many crystals it plants
+            // (canon finding:tempo-leaks, 2026-12-11). The live cap still holds mid-cycle: a cycle
+            // that would cross it plants up to the cap and no further.
+            int count = CrystalsThisCycle(so);
+            for (int i = 0; i < count; i++)
+            {
+                if (so.MaxLiveSeeded > 0 && _live.Count >= so.MaxLiveSeeded) break;
+                SeedOne(so);
+            }
 
             SeedCount++;
             StartClock(so);
@@ -286,12 +299,27 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Seconds between seedings right now. Element → parameter (Mass → how soon the next
-        /// crystal arrives): anchored at exactly 1x at the resting level, so the authored cooldown
+        /// Crystals this cycle plants. Element → parameter (MASS → substance: more crystals per
+        /// seeding): 1 at the resting level, <see cref="DeployTeamCrystalActionSO.CrystalsPerSeedAtFullMass"/>
+        /// at level 10, never fewer than 1. The fraction carries between cycles.
+        /// </summary>
+        int CrystalsThisCycle(DeployTeamCrystalActionSO so)
+        {
+            float yield = ElementalScaling.Multiplier(_status, Element.Mass,
+                so.CrystalsPerSeedAtFullMass, 1f);
+            _yieldCarry += yield;
+            int whole = Mathf.Max(1, Mathf.FloorToInt(_yieldCarry));
+            _yieldCarry = Mathf.Max(0f, _yieldCarry - whole);
+            return whole;
+        }
+
+        /// <summary>
+        /// Seconds between seedings right now. Element → parameter (TIME → how soon the next
+        /// crystal arrives; moved off Mass 2026-12-11): anchored at exactly 1x at the resting level, so the authored cooldown
         /// is what a fresh pilot feels, and floored by MinCooldown so it never becomes free.
         ///
         /// Scaled from the SO's OWN authored multiplier rather than the map's generic one, so the
-        /// recharge is driven by exactly one number and a future consumer of the map's generic Mass
+        /// recharge is driven by exactly one number and a future consumer of the map's generic Time
         /// multiplier cannot silently start moving it too.
         /// </summary>
         float CurrentCooldown()
@@ -299,8 +327,8 @@ namespace CosmicShore.Gameplay
             var so = ResolveSo();
             if (!so) return 0f;
 
-            float mult = ElementalScaling.Multiplier(_status, Element.Mass,
-                so.CooldownMultiplierAtFullMass, so.MinCooldownMultiplier);
+            float mult = ElementalScaling.Multiplier(_status, Element.Time,
+                so.CooldownMultiplierAtFullTime, so.MinCooldownMultiplier);
             return Mathf.Max(so.MinCooldown, so.Cooldown * mult);
         }
 

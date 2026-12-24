@@ -340,6 +340,43 @@ void PrismSway_float(vec3 PositionOS, float Clock, vec3 SpanX, vec3 SpanY, vec3 
 }
 
 // ---------------------------------------------------------------------------------------------
+// Assets/_Graphics/Materials/Graphs/SpindleGrownSway.hlsl (4f9b67f57b5756decf996335ef94260e)
+// A grown body's wave (TEXCOORD1/2 hold each vertex's sine and cosine parts), the turn's lag bend,
+// the outside-of-the-turn stroke and the aileron twist; Strength 0 is an exact no-op. Then the learned
+// turn (TEXCOORD3/4 hold each vertex's eight basis numbers, _GrownTurnA0..11 the field's 6 x 8 weights):
+// TurnLength 0 switches it off exactly.
+// ---------------------------------------------------------------------------------------------
+void SpindleGrownSway_float(vec3 PositionOS, vec3 SwaySin, vec3 SwayCos, float Clock, float Phase, float Strength,
+                            float Frequency, float BendX, float BendY, float BendZ, float StrokeX, float StrokeY,
+                            float Twist, vec4 TurnPhiA, vec4 TurnPhiB, float TurnLength, vec4 TurnCentre,
+                            vec4 TurnA0, vec4 TurnA1, vec4 TurnA2, vec4 TurnA3, vec4 TurnA4, vec4 TurnA5,
+                            vec4 TurnA6, vec4 TurnA7, vec4 TurnA8, vec4 TurnA9, vec4 TurnA10, vec4 TurnA11,
+                            out vec3 Out)
+{
+  float t = Clock * Frequency + Phase;
+  vec3 p = PositionOS;
+  vec3 wave = (SwaySin * sin(t) + SwayCos * cos(t)) * max(0.0, 1.0 + StrokeX * p.x + StrokeY * p.y);
+  vec3 lag = cross(vec3(BendX, BendY, BendZ), p) * length(p);
+  vec3 aileron = cross(vec3(Twist * p.x, 0.0, 0.0), p);
+  Out = p + Strength * (wave + lag + aileron);
+  if (TurnLength > 0.0)
+  {
+    vec3 q = (p - TurnCentre.xyz) / TurnLength;
+    vec3 w = vec3(dot(TurnA0, TurnPhiA) + dot(TurnA1, TurnPhiB),
+                  dot(TurnA2, TurnPhiA) + dot(TurnA3, TurnPhiB),
+                  dot(TurnA4, TurnPhiA) + dot(TurnA5, TurnPhiB));
+    vec3 d = vec3(dot(TurnA6, TurnPhiA) + dot(TurnA7, TurnPhiB),
+                  dot(TurnA8, TurnPhiA) + dot(TurnA9, TurnPhiB),
+                  dot(TurnA10, TurnPhiA) + dot(TurnA11, TurnPhiB));
+    float th = sqrt(dot(w, w) + 1e-12);
+    vec3 k = w / th;
+    float co = cos(th), si = sin(th);
+    vec3 r = q * co + cross(k, q) * si + k * (dot(k, q) * (1.0 - co));
+    Out += TurnLength * (r - q + d);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
 // Assets/_Graphics/Materials/Graphs/CrystalMorph.hlsl (5b3d90c14f7a4e6ea0d5c2183be97f41)
 // ---------------------------------------------------------------------------------------------
 float sgCrystalMorphEase(vec4 Target, float Clock, vec3 Morph)

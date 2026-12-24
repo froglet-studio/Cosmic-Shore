@@ -55,7 +55,7 @@ ELEMENTS = ("Charge", "Mass", "Space", "Time")
 RANGES = {
     "segmentTaper": (0.6, 1.2), "depthTaper": (0.8, 1.1), "prismJitter": (0.0, 0.5),
     "whorlAlternateScale": (0.2, 1.0), "tropism": (0.0, 1.0), "wander": (0.0, 1.0),
-    "spreadDegrees": (0.0, 90.0), "gravityDroop": (0.0, 1.0), "spiralTwist": (-40.0, 40.0),
+    "spreadDegrees": (0.0, 180.0), "gravityDroop": (0.0, 1.0), "spiralTwist": (-40.0, 40.0),
     "branchChance": (0.0, 1.0), "branchAngle": (0.0, 90.0), "whorlFlare": (0.0, 3.0),
     "leafPitchDegrees": (-80.0, 80.0), "terminalWhorlScale": (0.0, 4.0),
 }
@@ -161,6 +161,10 @@ PARAM_ORDER = ("initialTips", "maxTips", "maxDepth", "maxTotalSpawnedObjects", "
                "spiralTwist", "branchStartDepth", "branchChance", "branchAngle", "whorlStartDepth",
                "whorlEvery", "whorlLeaves", "whorlRadius", "whorlFlare", "leafPitchDegrees",
                "terminalWhorlScale")
+# How the first shoots stand (PhyllotacticFlora.ShootLayout). The donor predates them, so a species that sets one gets
+# the lines added; every other prefab keeps the C# defaults (a cone) and its bytes.
+OPTIONAL = ("shootLayout", "rootStandoff", "terminalWhorlInPlane", "curlDegrees", "leafArrangement", "whorlBelly",
+            "holdsForm", "layoutStretch")
 
 
 def read(path):
@@ -195,9 +199,11 @@ def max_leaf_length(s):
     return longest
 
 
-def validate():
+def validate(species=None, guid_fn=None):
+    """Range, ceiling and ownership checks. author_lab_flora_assets.py runs them on its own table and guid."""
+    species, guid_fn = species or SPECIES, guid_fn or guid
     problems = []
-    for name, (_, s) in SPECIES.items():
+    for name, (_, s) in species.items():
         for k in PARAM_ORDER:
             if k not in s:
                 problems.append(f"{name}: no {k}")
@@ -215,7 +221,7 @@ def validate():
         if stem > PRISM_CEILING / MAX_REACH:
             problems.append(f"{name}: a stem prism is {stem:.1f} u, over the ceiling with the reach")
         if os.path.exists(os.path.join(PREFABS, f"{name}Flora.prefab")) and \
-                guid(f"{name}Flora.prefab") not in read(os.path.join(PREFABS, f"{name}Flora.prefab.meta")):
+                guid_fn(f"{name}Flora.prefab") not in read(os.path.join(PREFABS, f"{name}Flora.prefab.meta")):
             problems.append(f"{name}Flora.prefab exists and is not this tool's")
     return problems
 
@@ -283,18 +289,20 @@ def prefab_text(name, s):
         if len(pat.findall(text)) != 1:
             raise SystemExit(f"donor prefab: '{k}' is not on exactly one line - the donor moved")
         text = pat.sub(lambda m, v=fields[k]: m.group(1) + fmt(v), text)
-    return text
+    extra = "".join(f"\n  {k}: {fmt(s[k])}" for k in OPTIONAL if k in s)
+    return re.sub(r"^  terminalWhorlScale: .*$", lambda m: m.group(0) + extra, text, count=1, flags=re.M)
 
 
-def config_text(name, element, s, c):
+def config_text(name, element, s, c, guid_fn=None):
     """The donor's own config for this element with the species' prefab, leaf, tempo and budget."""
+    guid_fn = guid_fn or guid
     text = donor_config(element)
     ce = c[element]
     lf = (round(s["leafSize"][0] * ce["leaf"][0], 3), round(s["leafSize"][1] * ce["leaf"][1], 3), s["leafSize"][2])
     budget = int(s["maxTotalSpawnedObjects"] * ce["budget"])
     subs = {
         r"^  m_Name: .*$": f"  m_Name: {name} Flora {element}",
-        r"^  FloraPrefab: .*$": f"  FloraPrefab: {{fileID: {PHYLLOTACTIC_FILEID}, guid: {guid(name + 'Flora.prefab')}, type: 3}}",
+        r"^  FloraPrefab: .*$": f"  FloraPrefab: {{fileID: {PHYLLOTACTIC_FILEID}, guid: {guid_fn(name + 'Flora.prefab')}, type: 3}}",
         r"^  GrowthPerOffspring: .*$": f"  GrowthPerOffspring: {max(1, round(budget * ce['quota']))}",
         r"^    LeafSize: .*$": "    LeafSize: " + fmt(lf),
         r"^    GrowPeriod: .*$": f"    GrowPeriod: {round(s['growPeriod'] * ce['grow'], 3):g}",
@@ -328,18 +336,19 @@ NativeFormatImporter:
 """
 
 
-def emit():
-    """path -> text, every file this tool owns."""
+def emit(species=None, guid_fn=None):
+    """path -> text, every file this tool owns (or, given a table and guid, every file that table's tool owns)."""
+    species, guid_fn = species or SPECIES, guid_fn or guid
     c = element_contract()
     out = {}
-    for name, (_, s) in SPECIES.items():
+    for name, (_, s) in species.items():
         p = os.path.join(PREFABS, f"{name}Flora.prefab")
         out[p] = prefab_text(name, s)
-        out[p + ".meta"] = PREFAB_META % guid(f"{name}Flora.prefab")
+        out[p + ".meta"] = PREFAB_META % guid_fn(f"{name}Flora.prefab")
         for e in ELEMENTS:
             a = os.path.join(LIFEFORMS, f"{name} Flora {e}.asset")
-            out[a] = config_text(name, e, s, c)
-            out[a + ".meta"] = ASSET_META % guid(f"{name} Flora {e}.asset")
+            out[a] = config_text(name, e, s, c, guid_fn)
+            out[a + ".meta"] = ASSET_META % guid_fn(f"{name} Flora {e}.asset")
     return out
 
 

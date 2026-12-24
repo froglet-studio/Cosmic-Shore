@@ -311,7 +311,7 @@ button reaches the shared bindings in the table above.
 |---|---|---|
 | Dig In card / Rush card | `Button1Action` (A) / `Button2Action` (B) | Dig In, Rush |
 | Weapon Systems card | `Button4Action` (Y) | cycle weapon |
-| Charged Cannon card (held) | `Button3Action` (X) | nothing: X is unbound (every weapon is on the triggers), so the touch profile drops this card |
+| Trigger Bombs card | `Button3Action` (X) | nothing: X is unbound (every weapon is on the triggers), so the touch profile shows it as display only |
 | **Bomb** buttons, two (held, primary) | `LeftStickAction` (LT) / `RightStickAction` (RT) | the left and right bomb; they follow the weapon like the triggers (claws, scope / fire) |
 
 A bomb button's press and release are the trigger's, so the whole cycle runs from it: press arms,
@@ -320,6 +320,24 @@ trigger depth (`Left/RightTriggerAnalog` stay 0), so `ConsumePressure` reads eve
 **every phone bomb is full size** — the desktop's rule. When the pool cannot buy a full bomb,
 `AffordableSize` shrinks it to what the ammo buys, as it does for a full pull on a pad. A size dialled
 by pressure has no phone equivalent.
+
+**2026-12-15, "grizzly has no icons and doesn't work on mobile" (Garrett).** Until this date every card and both
+bomb buttons were deaf to touch. The Grizzly was the one hull whose HUD (`GrizzlyHUD`) was itself a root Canvas, and
+`AbilityLockupView.Awake` adds its touch `GraphicRaycaster` only together with the nested Canvas it adds to a HUD that
+has none - so the Grizzly got neither, and no pointer event reached `AbilityCardPress` or `TouchButtonView`. The safe
+area could not wrap it either (`SafeAreaLayer.Wrap` needs a canvas ABOVE the HUD root), and `NormaliseHudRoot`
+stretched the canvas itself instead of a HUD inside one. Fixed twice over: `Grizzly.prefab` now carries the HUD under a
+`ShipHUDContainer` canvas exactly as `Dolphin.prefab` does (the Canvas and CanvasScaler moved up, unchanged), and the
+lockup ensures the raycaster on its own (`VesselHudCanvasTests`). The Space card's art is the trigger bombs now
+(`Grizzly_TriggerBombs.png`, the old `Grizzly_ChargedCannon.png` renamed with its guid kept).
+
+## The omni crystal: Resupply (2026-12-15)
+
+An omni crystal fills **Energy** (index 0: the rushes and the dig-in's tank) and **Ammo** (index 1: the bomb rack) to
+the top, with the crystal haptic (`GrizzlyEnergyRefillByCrystalEffect`, `GrizzlyAmmoRefillByCrystalEffect`,
+`VesselHapticsByCrystalEffect` in `GrizzlyImpactorDataContainer.vesselCrystalEffects`). Before this the list held one
+entry pointing at a deleted asset, so a Grizzly's omni crystal did nothing. The omni card shows `Grizzly_Resupply.png`
+(a bomb and a plus); the configure window reads "refills its energy and its bombs" (`omniAbilityLabel`).
 
 ## Multiplayer
 
@@ -344,6 +362,22 @@ thrown forward, away from its bomb, and never leaves one hanging. Triggers alter
 0.6 s; every step goes through the replicated press/release, so every peer runs the same bomb.
 Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb-jump too.
 `aiFireStickBand = 0` turns it off.
+
+**The launch is aimed (2026-12-15, Garrett: "it is far behind in the regatta").** The launch is a straight
+throw away from the bomb that the hull cannot steer, and the drive used to blow every bomb once it was behind,
+wherever the nose pointed: alone on the Regatta judge's calibration course it took 250 s (Squirrel 60 s), its
+nose 30-60 degrees off the next ring most of the time. Now it blows a frozen bomb once the line from the bomb
+through the hull points within **25 degrees** of the next ring (`aiLaunchAimDegrees`, against
+`AIPilot.ObjectivePosition`; at least `aiLaunchMinSeparation` 6 u from the bomb), or as the hull is about to leave
+the blast; and it fires no bomb while that ring is closer than **100 u** (`aiLaunchMinRange`). Judge, 4 fresh
+seeds alone: **250 -> 180 s**. Grizzly Time (2 seeds, Legendary): I1 80 -> 72, I2 68 -> 65, I3 95 -> 85, I4 74 -> 86 s.
+`aiLaunchAimDegrees = 180` restores the old drive.
+
+**Longer launches were measured and are slower** (same judge, 3 seeds each): a 600 u/s ceiling (twice the
+distance) took 308-392 s unaimed and did not finish in 400 s aimed; 2 s launches did not finish; 1.5 s took
+279 s and 400-450 u/s 182-203 s, against 168 s at today's 300 u/s x 1 s. The rings are about 250 u apart, so a
+throw that goes further carries the hull past the ring and it must turn back at its 60 u/s cruise. A further
+launch only pays in a race if it can be steered, which Garrett declined on 2026-11-25 (see the top).
 
 ## Files
 
@@ -379,6 +413,7 @@ Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb
 | `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 4.5 / 300 / 1 / 0.5 | The launch away from the bomb |
 | `fallbackDangerColor` / `sideHueShift` | (1, 0.072, 0.105) / 0.045 | Danger shade per trigger |
 | `aiFireStickBand` / `aiFreezeDistance` / `aiDetonateBehindDistance` / `aiFireIntervalSeconds` | 0.35 / 18 / 10 / 0.6 | Autopilot |
+| `aiLaunchAimDegrees` / `aiLaunchMinSeparation` / `aiLaunchMinRange` | 25 / 6 / 100 | Autopilot: aimed launch (180 = unaimed) |
 | `fireEvent` / `detonateEvent` | empty | FMOD — ship silent until audio authors them (LOCKED convention) |
 
 `GrizzlyBomb.prefab` → `GrizzlyBombVisual` (authored by the generator — edit there, re-run):
@@ -451,9 +486,17 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
   its authored scale. Zeroing `_Spread` in the core's property block would make the table's sizes
   true, at the cost of shrinking every bomb — a look decision, not made here.
 
-- **No element scales the trigger bombs** — the four elements are spoken for (Space = cannon, Mass
-  = weapon systems, Charge = Dig In, Time = Rush). Candidates for design: Space on blast scale,
-  Time on ammo regen.
+- **Two elements scale the trigger bombs (2026-12-11, canon findings empty-scalings and tempo-leaks).**
+  **Space** (this card) is the throw's reach: `throwReach` multiplies `projectileSpeed`, x1 at rest
+  (180 u/s) to x1.35 at Space 10 (243 u/s, under the 250 the design owner called too fast on
+  2026-10-16); it moved here from the retired charged cannon's explosion size. **Charge** (the Dig In
+  card) is the bombardment: `dugInBlast` widens the blast of a bomb fired while dug in, x1 to x1.5.
+  Both read the owner's level (`EvaluateAsOwner`) so every peer flies and sizes the same bomb. Blast
+  width stays Charge's (the fleet's reading, `Docs/Canon/grammar.yaml`), not Space's.
+- **Space 5 (Safe Detonation) is still gated on the retired cannon** (`GrizzlyChargedShotActionExecutor`).
+  It was not moved: the bombs already spare the pilot's own domain at every level
+  (`AffectSelfOverride = false`), so on the bombs the upgrade would grant nothing. A new Space 5 for
+  the bombs is a design call (an open slot), not made here.
 - **No per-trigger HUD pips** beyond the Ammo bar. `OnBombStateChanged` / `OnBombFired` /
   `OnBombDetonated` are the hooks — a hanging bomb is a good candidate for one (it is easy to
   forget which trigger has a bomb out).

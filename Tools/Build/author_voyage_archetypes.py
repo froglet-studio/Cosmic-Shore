@@ -78,6 +78,13 @@ ASKS = [
     ("job.hunt.kaiju", [("Pumper", "Lays the long trail it chases off her hull."),
                         ("Sapper", "Wears its body down plate by plate."),
                         ("Nuke", "Breaks it when it turns to fight.")]),
+    # Shombith 2026-12-08: The Lamplighter at Lastlight, one lore and two paths (Frogma Rev 180 A, Docs/Voyages/LAMPLIGHTER.md).
+    ("job.wreck.mend", [("Pumper", "Gathers her spilled hold fastest."),
+                        ("Harraser", "Keeps the Dark's hunters off the gatherers."),
+                        ("Sapper", "Clears the Dark's mass off her spilled crystals.")]),
+    ("job.wreck.strip", [("Nuke", "Breaks her plates in one blow."),
+                         ("Sapper", "Wears her shielded plates down."),
+                         ("Harraser", "Silences what comes for the Lamp's carrier.")]),
 ]
 
 # The first line-up a player sails with (VoyageToyDefinitionSO.FirstLineUp; Shombith, 2026-11-29).

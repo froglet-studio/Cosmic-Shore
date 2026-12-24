@@ -530,6 +530,20 @@ namespace CosmicShore.UI
             return Mathf.Clamp01(surfaceWidth / surfaceHeight / textureAspect);
         }
 
+        /// <summary>
+        /// The part of <see cref="LiveTexture"/> the surface shows (viewport 0..1), two texels wider on each side for the
+        /// filter. A texture made wider for the tray (<see cref="textureWidthScale"/>) is about 1.6 times the width at rest.
+        /// </summary>
+        public Rect VisibleView
+        {
+            get
+            {
+                if (!surface || !_renderTexture) return new Rect(0f, 0f, 1f, 1f);
+                float half = Mathf.Min(0.5f, surface.uvRect.width / 2f + 2f / _renderTexture.width);
+                return new Rect(0.5f - half, 0f, half * 2f, 1f);
+            }
+        }
+
         /// <summary>The surface's height in real screen pixels, clamped to the authored ceiling.</summary>
         int MeasuredRenderHeight()
         {

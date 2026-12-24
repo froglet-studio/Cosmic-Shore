@@ -223,6 +223,17 @@ namespace CosmicShore.Launcher
 
         static readonly Regex Pointer = new(@"^version https://git-lfs\.github\.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n?$");
 
+        /// <summary>True when the audio library <see cref="FetchNatives"/> fetches is already in place (a start with
+        /// no launcher window keeps audio on only then; it never downloads).</summary>
+        public bool NativesReady()
+        {
+            (string rid, string lib)? plat =
+                OperatingSystem.IsWindows() ? ("win-x64", "fmodstudio.dll")
+                : OperatingSystem.IsLinux() ? ("linux-x64", "libfmodstudio.so")
+                : null;
+            return plat is { } p && File.Exists(Path.Combine(Dir, "Port", ".native", p.rid, p.lib));
+        }
+
         /// <summary>
         /// The engine plays FMOD audio through the vendor's native library, which the repository
         /// stores in Git LFS. This fetches just that library (Port/.native/&lt;platform&gt;) the same
@@ -246,8 +257,7 @@ namespace CosmicShore.Launcher
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             if (!m.Success)
             {
-                File.Copy(source, dest, overwrite: true);
-                return true;
+                return PutLibrary(source, dest, log);
             }
             string oid = m.Groups[1].Value;
             long size = long.Parse(m.Groups[2].Value);
@@ -294,6 +304,27 @@ namespace CosmicShore.Launcher
             {
                 log.Add(LogKind.Warn, $"Could not fetch the FMOD library ({ex.Message}); the game will run silent.");
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// Copies the library into place when it is not there already. A player that is still open holds the file on
+        /// Windows: the copy threw, which stopped a whole update of the Hub's warm engine (Shombith, 2026-12-22), though
+        /// the very same library was already in place. One that cannot be replaced now is used as it is.
+        /// </summary>
+        public static bool PutLibrary(string source, string dest, LogBuffer log)
+        {
+            try
+            {
+                if (File.Exists(dest) && new FileInfo(dest).Length == new FileInfo(source).Length && Sha256(dest) == Sha256(source)) return true;
+                File.Copy(source, dest, overwrite: true);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                bool have = File.Exists(dest);
+                log.Add(LogKind.Warn, $"The FMOD audio library could not be replaced ({ex.Message}); {(have ? "the one in place is used" : "the game will run silent")}.");
+                return have;
             }
         }
 

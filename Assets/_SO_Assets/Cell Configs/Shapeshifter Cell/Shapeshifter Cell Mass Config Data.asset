@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c778cfbe4dfc4c5c8401e40c17802311, type: 3}
+  m_Name: Shapeshifter Cell Mass Config Data
+  m_EditorClassIdentifier:
+  FaunaPrefab: {fileID: 4652232322436628206, guid: b81d6a3444f6397bd034d969b3998b0d, type: 3}
+  InitialSpawnCount: 6
+  PopulationSize: 1
+  SpawnProbability: 1
+  NetworkSynced: 1
+  FeedsPerOffspring: 0
+  OffspringPerBirth: 1
+  ReproductionCooldownSeconds: 10
+  MaxLivePopulation: 12
+  Element: 2
+  Variant:
+    Enabled: 1

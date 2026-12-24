@@ -183,7 +183,7 @@ never fold it into a fix for something else.
   empty slot in a serialized array — was the only candidate, and no amount of guessing about
   the callee was needed. (2) Before trusting the deepest frame, check whether Mono is
   **inlining frames away**: find a known one-line delegating method in the *same log*
-  (`ShardToggleActionSO.StartAction`, an expression-bodied `=> exec?.Toggle(...)`). If its
+  (it was `ShardToggleActionSO.StartAction` here, an expression-bodied `=> exec?.Toggle(...)`, since deleted). If its
   frame is present, small calls are not being elided, so the deepest frame really is where
   the throw happened and the callee is exonerated. Skip this and you will go read six effect
   implementations looking for a null that was in the array all along.
@@ -889,7 +889,7 @@ never fold it into a fix for something else.
   wrong submesh", where the material order and `_domainMaterialSlot` were swapped together.)
 - **`using System;` + `using UnityEngine;` is CS0104 on `Object`, `Random` and `Debug`, and this
   repo's convention is a `using` ALIAS, not per-site qualification** (`using Object =
-  UnityEngine.Object;` — see `InterfaceReference.cs`, `AOERadialBlocks.cs`, `CSDebug.cs`). A
+  UnityEngine.Object;` — see `ScriptableEvent.cs`, `AOERadialBlocks.cs`, `CSDebug.cs`). A
   naive detector cries wolf on all of them: make it alias-aware (skip a file with
   `^using <Name>\s*=`) or it reports 65 hits where there are two. The alias also covers the
   *next* bare use, which per-site qualification does not.

@@ -10,13 +10,14 @@ namespace CosmicShore.Engine.Rendering
     //
     // A game script enqueues a ScriptableRenderPass on a camera's renderer in beginCameraRendering
     // and records its work in RecordRenderGraph. The port's renderer draws every camera itself and
-    // has no render graph: an enqueued pass is kept on the renderer (ScriptableRenderer.QueuedPasses,
-    // cleared when the camera starts) for a backend to read, and RecordRenderGraph is never called,
-    // so the pass's drawing does not happen. A CommandBuffer records its commands and
-    // Graphics.ExecuteCommandBuffer hands it to ExecuteCommandBufferHook, which no backend installs
-    // yet. Both are stated gaps (docs/ROADMAP.md), the way texture arrays are. So an effect that lives
-    // only in such a pass (the black hole's lens, which draws in its own LightMode with one
-    // DrawProcedural) is not drawn in Amoebius until the renderer gains a pass-injection point.
+    // runs no URP: an enqueued pass is kept on the renderer (ScriptableRenderer.QueuedPasses, cleared
+    // when the camera starts). After the camera's transparents Amoebius's renderer calls each queued
+    // pass's RecordRenderGraph with a RenderGraph that records its raster passes, then runs them
+    // (RenderGraphPasses in CosmicShore.Render): copies, full-screen DrawProcedural through the
+    // game's own pass shader (ScreenPassShaders), globals after a pass. Not yet: DrawMesh and
+    // DrawRendererList inside a pass, and passes after post-processing.
+    // Graphics.ExecuteCommandBuffer still hands a buffer to ExecuteCommandBufferHook, which no
+    // backend installs.
     // ─────────────────────────────────────────────────────────────────────────
 
     /// <summary>A shader pass's LightMode tag value.</summary>
@@ -280,7 +281,7 @@ namespace CosmicShore.Engine.Rendering
 
         public void ConfigureInput(ScriptableRenderPassInput passInput) => input = passInput;
 
-        /// <summary>Records the pass's work into the frame's render graph (never called by the port; see the file header).</summary>
+        /// <summary>Records the pass's work into the frame's render graph (Amoebius runs it after the transparents; see the file header).</summary>
         public virtual void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData) { }
     }
 
@@ -533,22 +534,61 @@ namespace CosmicShore.Engine.Rendering.RenderGraphModule
     }
 
     /// <summary>
-    /// The frame's render graph. The port's renderer does not execute one (see ScriptableRenderPasses.cs):
-    /// this records what a pass declares, so a pass's RecordRenderGraph runs to completion when called.
+    /// The frame's render graph. A pass's RecordRenderGraph declares raster passes here; Amoebius's renderer then
+    /// runs them in order (<see cref="Passes"/>): it binds each pass's colour attachment, calls its render function
+    /// with a fresh command buffer, replays the commands, then sets the textures the pass publishes as globals.
+    /// Textures the graph creates are real <see cref="RenderTexture"/>s the renderer backs with GPU textures; the
+    /// camera's colour and depth come in through <see cref="ImportCamera"/>.
     /// </summary>
     public class RenderGraph
     {
         int _nextTexture = 1;
         readonly Dictionary<int, TextureDesc> _descs = new();
+        readonly List<RecordedPass> _passes = new();
+
+        /// <summary>One declared raster pass, as the renderer runs it.</summary>
+        public sealed class RecordedPass
+        {
+            public string Name;
+            public TextureHandle Color, Depth;
+            public readonly List<(TextureHandle Texture, int PropertyId)> GlobalsAfter = new();
+            internal Action<RasterGraphContext> Run;
+            /// <summary>Calls the pass's render function with <paramref name="cmd"/>.</summary>
+            public void Execute(RasterCommandBuffer cmd) => Run?.Invoke(new RasterGraphContext { cmd = cmd });
+        }
 
         public string name { get; }
         public RenderGraph(string name = "RenderGraph") => this.name = name;
+
+        /// <summary>The raster passes declared so far, in order.</summary>
+        public IReadOnlyList<RecordedPass> Passes => _passes;
+
+        /// <summary>Amoebius: the camera's colour and depth as graph textures (what UniversalResourceData hands a pass).</summary>
+        public (TextureHandle Color, TextureHandle Depth) ImportCamera(RenderTexture color, RenderTexture depth)
+        {
+            var c = Import(color, "_CameraColor");
+            var d = Import(depth, "_CameraDepthTexture");
+            return (c, d);
+        }
+
+        TextureHandle Import(RenderTexture rt, string label)
+        {
+            int id = _nextTexture++;
+            _descs[id] = new TextureDesc(rt?.width ?? 1, rt?.height ?? 1) { name = label };
+            return new TextureHandle(id, new RTHandle { name = label, rt = rt, nameID = new RenderTargetIdentifier(rt) });
+        }
+
+        /// <summary>The texture behind a handle (a created one, or an imported camera target).</summary>
+        public static RenderTexture TextureOf(TextureHandle handle) => handle.Target?.rt;
 
         public TextureHandle CreateTexture(TextureDesc desc)
         {
             int id = _nextTexture++;
             _descs[id] = desc;
-            return new TextureHandle(id, new RTHandle { name = desc.name });
+            var rt = new RenderTexture(Math.Max(1, desc.width), Math.Max(1, desc.height), 0) { name = desc.name ?? "RenderGraphTexture" };
+            rt.filterMode = desc.filterMode;
+            rt.wrapMode = desc.wrapMode;
+            return new TextureHandle(id, new RTHandle { name = desc.name, rt = rt, nameID = new RenderTargetIdentifier(rt) });
         }
 
         public TextureHandle CreateTexture(TextureHandle texture) => CreateTexture(GetTextureDesc(texture));
@@ -563,20 +603,29 @@ namespace CosmicShore.Engine.Rendering.RenderGraphModule
             where PassData : class, new()
         {
             passData = new PassData();
-            return new RasterBuilder();
+            var pass = new RecordedPass { Name = passName };
+            _passes.Add(pass);
+            return new RasterBuilder<PassData>(pass, passData);
         }
 
-        sealed class RasterBuilder : IRasterRenderGraphBuilder
+        sealed class RasterBuilder<TData> : IRasterRenderGraphBuilder where TData : class, new()
         {
+            readonly RecordedPass _pass;
+            readonly TData _data;
+            public RasterBuilder(RecordedPass pass, TData data) { _pass = pass; _data = data; }
             public TextureHandle UseTexture(in TextureHandle input, AccessFlags flags = AccessFlags.Read) => input;
             public void UseRendererList(in RendererListHandle input) { }
             public void UseAllGlobalTextures(bool enable) { }
-            public void SetRenderAttachment(TextureHandle tex, int index, AccessFlags flags = AccessFlags.Write) { }
-            public void SetRenderAttachmentDepth(TextureHandle tex, AccessFlags flags = AccessFlags.Write) { }
-            public void SetGlobalTextureAfterPass(in TextureHandle input, int propertyId) { }
+            public void SetRenderAttachment(TextureHandle tex, int index, AccessFlags flags = AccessFlags.Write) { if (index == 0) _pass.Color = tex; }
+            public void SetRenderAttachmentDepth(TextureHandle tex, AccessFlags flags = AccessFlags.Write) => _pass.Depth = tex;
+            public void SetGlobalTextureAfterPass(in TextureHandle input, int propertyId) => _pass.GlobalsAfter.Add((input, propertyId));
             public void AllowPassCulling(bool value) { }
             public void AllowGlobalStateModification(bool value) { }
-            public void SetRenderFunc<PassData>(BaseRenderFunc<PassData, RasterGraphContext> renderFunc) where PassData : class, new() { }
+            public void SetRenderFunc<PassData>(BaseRenderFunc<PassData, RasterGraphContext> renderFunc) where PassData : class, new()
+            {
+                var data = _data as PassData;
+                _pass.Run = renderFunc == null ? null : ctx => renderFunc(data, ctx);
+            }
             public void Dispose() { }
         }
     }

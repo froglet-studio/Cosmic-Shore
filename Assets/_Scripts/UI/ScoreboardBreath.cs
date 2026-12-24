@@ -105,7 +105,8 @@ namespace CosmicShore.UI
             if (progression) highest = Mathf.Min(highest, progression.GetMaxUnlockedIntensity(gameData.GameMode));
 
             var crossing = CrossingFor(config, gameData);
-            bool crossingOpen = crossing && (!progression || progression.IsGameModeUnlocked(crossing.Mode));
+            bool crossingOpen = crossing && (!progression || progression.IsGameModeUnlocked(crossing.Mode)) &&
+                                CanField(gameData, crossing);
             var job = DailyJob?.Invoke() ?? default;
 
             var step = BreathRules.Choose(won, intensity, highest, crossingOpen, RoundsThisSitting,
@@ -162,12 +163,82 @@ namespace CosmicShore.UI
             return card && card.ArenaRules ? card : null;
         }
 
+        /// <summary>
+        /// Whether the roster of the match just played can field <paramref name="card"/>. False only for a card that
+        /// cannot end with one team (<see cref="ArcadeGameConfigureModal.NeedsTwoTeams"/>), a roster with no AI (none
+        /// played, none the card's opening seat count adds) and every human on one team: no AI can change sides and
+        /// nothing in the launch data says which human would, so the button does not offer that crossing
+        /// (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, section 6). A roster whose humans it cannot see is not held back.
+        /// </summary>
+        internal static bool CanField(GameDataSO gameData, SO_ArcadeGame card)
+        {
+            if (!ArcadeGameConfigureModal.NeedsTwoTeams(card.Mode) || gameData.SelectedPlayerCount == null) return true;
+            int seats = gameData.SelectedPlayerCount.Value;
+            int humans = Mathf.Max(0, seats - gameData.RequestedAIBackfillCount);
+            if (Mathf.Max(seats, card.MinPlayersAllowed) > humans) return true;
+
+            Domains? team = null;
+            foreach (var player in gameData.Players)
+            {
+                if (player is not Player human || !human || human.NetIsAI.Value) continue;
+                if (team.HasValue && human.NetDomain.Value != team.Value) return true;
+                team = human.NetDomain.Value;
+            }
+            return !team.HasValue;
+        }
+
+        /// <summary>
+        /// The roster of the match just played is still the launch data, and it launches the next card. A card it is
+        /// too small for gets what that card itself opens with: at least its opening seat count
+        /// (<see cref="SO_ArcadeGame.MinPlayersAllowed"/>; the seats added are AI the spawn balances) on at least its
+        /// fewest teams. A solo round crossing to Broadside launched one pilot alone in a mode that cannot end with
+        /// one team (found by ArcadeLaunchFidelityMatrixTests, BreathButton_FromEveryCard...). Never fewer seats or
+        /// teams than were played.
+        /// </summary>
+        internal static void SeatAtLeastTheCardsOpening(GameDataSO gameData, SO_ArcadeGame card)
+        {
+            if (gameData.SelectedPlayerCount == null) return;
+            int seats = gameData.SelectedPlayerCount.Value;
+            int humans = Mathf.Max(0, seats - gameData.RequestedAIBackfillCount);
+            if (seats < card.MinPlayersAllowed) gameData.ConfigurePlayerCounts(card.MinPlayersAllowed, humans);
+            if (gameData.RequestedDomainCount < card.MinDomainsAllowed) gameData.RequestedDomainCount = card.MinDomainsAllowed;
+            if (ArcadeGameConfigureModal.NeedsTwoTeams(card.Mode)) SpreadOneTeamRoster(gameData);
+        }
+
+        /// <summary>
+        /// A roster with every pilot and every placed AI on one team cannot end a mode that needs two: its last AI
+        /// flies for another team, as the Maelstrom does for a one-team field
+        /// (<c>MaelstromController.SpreadOneTeamField</c>). An AI nobody placed is balanced by the spawn and needs
+        /// nothing; a roster with no AI at all is left as it is.
+        /// </summary>
+        static void SpreadOneTeamRoster(GameDataSO gameData)
+        {
+            int ai = gameData.RequestedAIBackfillCount;
+            if (ai <= 0 || gameData.RequestedAIDomains.Count < ai) return;
+
+            var only = gameData.RequestedAIDomains[0];
+            for (int i = 0; i < ai; i++)
+                if (gameData.RequestedAIDomains[i] != only || only == Domains.Blue) return;
+            foreach (var player in gameData.Players)
+                if (player is Player human && human && !human.NetIsAI.Value && human.NetDomain.Value != only) return;
+
+            for (int team = 0; team < GameDataSO.ActiveDomains.Length; team++)
+            {
+                if (GameDataSO.ActiveDomains[team] == only) continue;
+                gameData.RequestedAIDomains[ai - 1] = GameDataSO.ActiveDomains[team];
+                gameData.RequestedDomainCount = Mathf.Max(gameData.RequestedDomainCount, team + 1);
+                return;
+            }
+        }
+
         /// <summary>Launch <paramref name="card"/> at <paramref name="intensity"/> from the game scene, the way the
         /// Maelstrom launches its next game: intensity first, then the card's identity, then the load.</summary>
         static void Launch(GameDataSO gameData, SO_ArcadeGame card, int intensity)
         {
             if (gameData.SelectedIntensity != null) gameData.SelectedIntensity.Value = intensity;
+            bool crossing = gameData.GameMode != card.Mode;   // the next rung replays the match just played as it was
             gameData.SyncFromArcadeGame(card);
+            if (crossing) SeatAtLeastTheCardsOpening(gameData, card);
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch, $"[Breath] {card.DisplayName} at intensity {intensity}.");
             gameData.InvokeGameLaunch();
         }

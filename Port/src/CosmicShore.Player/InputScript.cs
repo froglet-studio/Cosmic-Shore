@@ -20,8 +20,17 @@ namespace CosmicShore.Player
     ///   key NAME       tap a key (Input System Key name: Enter, Escape, Tab, UpArrow…)
     ///   hold NAME N    hold a key for N frames
     ///   pad BUTTON     tap a gamepad button (buttonSouth, startButton, dpad.up…)
+    ///   padhold BUTTON N [V]  hold a gamepad button or trigger for N frames, pressed V deep (0-1, default 1)
+    ///   stick SIDE X,Y N      hold the left or right gamepad stick at X,Y (each -1..1, y up) for N frames
     ///   scroll X,Y N   turn the mouse wheel N notches at a point (negative: towards the user)
     ///   drag X,Y X,Y F press at the first point, move to the second over F frames, release
+    ///   camera MODE[:k=v,...]  the film camera from now on (FilmCamera: follow, side, orbit, wide, front, rise, arena, game)
+    ///   toybox QUERY           sets up the menu's Toy Box as an amoebius://toybox link asks (vessel=Squirrel&mass=5&cell=Lotus)
+    ///   levels ELEMENT=N ...    the local pilot's element levels, 0 to 15 (a level 5 upgrade, in a match)
+    ///   bring omni|rival N [S]  the nearest omni crystal, or rival vessel, N units ahead of the local pilot's nose, S to its right
+    ///   straight pilot|rival N [V]  its AI holds the heading it has for N frames, at V units a second or more
+    ///   ability NAME [N]       the local pilot's vessel fires an ability (rt, lt, a, b, x, y, rb, lb) and holds it N
+    ///                          frames (default 45), straight to its actions: the AI pilot flying it keeps flying
     /// </summary>
     public sealed class InputScript
     {
@@ -30,6 +39,12 @@ namespace CosmicShore.Player
         Keyboard _kb;
         Mouse _mouse;
         Gamepad _pad;
+
+        /// <summary>
+        /// The sticks and triggers a script is holding now. A connected real pad is polled every frame and
+        /// would write its rest value over them, so the poll leaves these alone until the hold ends.
+        /// </summary>
+        internal static readonly HashSet<object> ScriptHeld = new();
 
         public bool IsEmpty => _steps.Count == 0;
         public int LastFrame => _steps.Count == 0 ? 0 : _steps.Keys.Max() + 4;
@@ -43,13 +58,19 @@ namespace CosmicShore.Player
             list.Add(spec[(colon + 1)..].Trim());
         }
 
-        /// <summary>Ensures a keyboard/mouse/pad exist (headless has no window backend to add them).</summary>
+        /// <summary>
+        /// Ensures a keyboard and mouse exist (headless has no window backend to add them). The pad is added only when a
+        /// step first uses one (<see cref="Pad"/>): a Gamepad that is always there made every screen that asks
+        /// <c>Gamepad.current</c> show pad hints (LT, A, "Right stick to turn") on a PC with no pad, where Unity shows keys.
+        /// </summary>
         public void EnsureDevices()
         {
             _kb = Keyboard.current ?? InputSystem.AddDevice<Keyboard>();
             _mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
-            _pad = Gamepad.current ?? InputSystem.AddDevice<Gamepad>("ScriptPad");
         }
+
+        /// <summary>The pad a step drives: the player's own when one is plugged in, else a script pad added now.</summary>
+        Gamepad Pad => _pad ??= Gamepad.current ?? InputSystem.AddDevice<Gamepad>("ScriptPad");
 
         /// <summary>Runs the steps due this frame (call before the engine tick).</summary>
         public void BeforeTick(int frame)
@@ -104,6 +125,28 @@ namespace CosmicShore.Player
                     case "pad":
                         Tap(PadButton(arg), frame, 2);
                         break;
+                    case "padhold":
+                    {
+                        // A trigger the game reads as held (the Stoat's swing), at a squeeze depth.
+                        var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        var button = PadButton(a[0]);
+                        float depth = a.Length > 2 ? float.Parse(a[2], CultureInfo.InvariantCulture) : 1f;
+                        button.SetRaw(depth);
+                        ScriptHeld.Add(button);
+                        _releases.Add((frame + Math.Max(1, int.Parse(a[1], CultureInfo.InvariantCulture)), () => { ScriptHeld.Remove(button); button.SetRaw(false); }));
+                        break;
+                    }
+                    case "stick":
+                    {
+                        var a = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        var stick = a[0].StartsWith("r", StringComparison.OrdinalIgnoreCase) ? Pad.rightStick : Pad.leftStick;
+                        var xy = a[1].Split(',');
+                        var tilt = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
+                        stick.SetRaw(tilt);
+                        ScriptHeld.Add(stick);
+                        _releases.Add((frame + Math.Max(1, int.Parse(a[2], CultureInfo.InvariantCulture)), () => { ScriptHeld.Remove(stick); stick.SetRaw(Vector2.zero); }));
+                        break;
+                    }
                     case "scroll":
                     {
                         // One frame of wheel at the point, in the units the window reports (a notch is 120).
@@ -167,6 +210,7 @@ namespace CosmicShore.Player
                     case "timescale": Time.timeScale = float.Parse(arg.Trim(), CultureInfo.InvariantCulture); Console.WriteLine($"[input] timeScale {Time.timeScale}"); break;
                     case "lookat": Inspector.LookAt(float.Parse(arg.Trim(), CultureInfo.InvariantCulture)); break;
                     case "vessels": Inspector.Vessels(); break;
+                    case "autopilot": Inspector.Autopilot(arg.Trim()); break;
                     case "party": Inspector.Party(arg.Trim()); break;
                     // netsim SPEC: the network simulator (docs/MULTIPLAYER.md §6.2), e.g. "4g", "latency=80", "down", "off".
                     case "netsim": Console.WriteLine(CosmicShore.Engine.Networking.NetSimulator.Apply(arg)); break;
@@ -189,6 +233,19 @@ namespace CosmicShore.Player
                         break;
                     case "markers": MarkerReport.Run(arg); break;
                     case "console": Inspector.HudCommand(arg.Trim()); break;
+                    case "camera":
+                        if (!FilmCamera.Set(arg)) Console.WriteLine($"[input] camera expects follow, side, orbit, wide, front, rise, arena or game, with optional :key=value,..., got '{arg}'");
+                        break;
+                    // toybox QUERY: the menu's Toy Box, set up as the control port's own toybox does it (ToyBoxRun), on a known frame
+                    case "toybox":
+                        if (!ToyBoxRun.Begin(arg.Trim())) Console.WriteLine($"[input] toybox did not start with '{arg}'");
+                        break;
+                    case "levels": Inspector.Levels(arg); break;
+                    case "bring": Inspector.Bring(arg); break;
+                    case "straight":
+                        if (Inspector.Straight(arg, out int straight) is { } release) _releases.Add((frame + straight, release));
+                        break;
+                    case "ability": Ability(arg, frame); break;
                     case "eval":
                         // eval Type.StaticMember[.member…] — read a static chain, this frame.
                         Inspector.PrintStatic(arg);
@@ -200,15 +257,51 @@ namespace CosmicShore.Player
             }
         }
 
+        /// <summary>
+        /// Presses an ability on the local pilot's vessel the way the AI pilots do (its action handler), not through a
+        /// device: a device press counts as the person's input and ends the idle autopilot that flies a filmed match.
+        /// </summary>
+        void Ability(string arg, int frame)
+        {
+            var p = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            int frames = p.Length > 1 && int.TryParse(p[1], out int n) ? Math.Max(1, n) : 45;
+            CosmicShore.Data.InputEvents? ev = (p.Length > 0 ? p[0].ToLowerInvariant() : "") switch
+            {
+                "rt" => CosmicShore.Data.InputEvents.RightStickAction,
+                "lt" => CosmicShore.Data.InputEvents.LeftStickAction,
+                "x" => CosmicShore.Data.InputEvents.Button1Action,
+                "a" => CosmicShore.Data.InputEvents.Button2Action,
+                "b" => CosmicShore.Data.InputEvents.Button3Action,
+                "y" => CosmicShore.Data.InputEvents.Button4Action,
+                "rb" => CosmicShore.Data.InputEvents.PayloadAction,
+                "lb" => CosmicShore.Data.InputEvents.LeftShoulderAction,
+                _ => null,
+            };
+            if (ev == null) { Console.WriteLine($"[input] ability expects rt, lt, a, b, x, y, rb or lb, got '{arg}'"); return; }
+            foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+            {
+                var status = v.VesselStatus;
+                if (status?.Player == null || !status.Player.IsLocalPilot || status.ActionHandler == null) continue;
+                var handler = status.ActionHandler;
+                var e = ev.Value;
+                handler.PerformShipControllerActions(e);
+                _releases.Add((frame + frames, () => { if (handler) handler.StopShipControllerActions(e); }));
+                Console.WriteLine($"[input] {v.name} fires {e} for {frames} frames");
+                return;
+            }
+            Console.WriteLine("[input] ability: no local pilot's vessel yet");
+        }
+
         void Tap(ButtonControl c, int frame, int frames)
         {
             c.SetRaw(true);
-            _releases.Add((frame + Math.Max(1, frames), () => c.SetRaw(false)));
+            ScriptHeld.Add(c);   // a tapped trigger must outlive the real pad's poll (it reads 0 at rest)
+            _releases.Add((frame + Math.Max(1, frames), () => { ScriptHeld.Remove(c); c.SetRaw(false); }));
         }
 
         ButtonControl PadButton(string name)
         {
-            object cur = _pad;
+            object cur = Pad;
             foreach (var part in name.Split('.'))
                 cur = cur.GetType().GetProperty(part)?.GetValue(cur) ?? throw new ArgumentException($"no gamepad control '{name}'");
             return (ButtonControl)cur;

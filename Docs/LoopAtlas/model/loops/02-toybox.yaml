@@ -90,11 +90,10 @@
   - n: Swap again
   drivers: [find, joy]
   now:
-    s: built
-    note: Every new vessel is done when it can be flown from the Vessel Changer.
-  prop:
-    s: change
-    note: After a few minutes in a hull you do not own, offer its Time game at I1.
+    s: part
+    note: 'Every new vessel is done when it can be flown from the Vessel Changer. Since 2026-12-11 (PR 2821): after 120
+      s in a hull picked in the Vessel Changer, leaving flight offers that hull''s Time game at I1, once per hull per run;
+      the not-owned condition is not built. Not flown.'
   src:
   - Docs/ToySystem/ARCHITECTURE.md (Vessel Changer, Domain Changer, Element Charger)
 - id: toy.matrix
@@ -118,9 +117,11 @@
   prop:
     s: change
     note: 'Since 2026-11-22 the matrix spawns five grown creatures (Ray, Plume, Lantern, Ammon, Nettle), each in four element
-      forms with a body of its own (PR #2327, Tools/Build/author_spawn_matrix_roster.py). Let ''play in what you made''
-      include riding one: offer the Jewel Wasp beside a spawned creature, so the matrix becomes the free version of the
-      Wasp''s possession kit and the four forms are something a player feels, not only sees.'
+      forms (PR #2327). Since 2026-12-13 a Jewel Wasp that stings a dragon or kraken member takes the whole kaiju colony,
+      and a ridden kaiju attacks and boosts for its rider (PR #2906, fauna motion round 2), while Large, Giant and Kaiju
+      colonies now form from shapeshifter swarms by recipe (PR #2908, SHAPESHIFTERS.md section 13). Let ''play in what you
+      made'' include riding the biggest thing you made: the matrix offers a shapeshifter cell and the Jewel Wasp together,
+      so a player can watch a swarm converge into a kaiju and then ride it, the free version of the Wasp''s possession kit.'
 - id: toy.paint
   parent: toybox
   at: 2

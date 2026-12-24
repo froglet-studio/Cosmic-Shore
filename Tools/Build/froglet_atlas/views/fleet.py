@@ -45,7 +45,8 @@ def build(ctx):
                        "element": {"label": "Element"}, "pilot": {"label": "Pilot", "color": "#f39a4f"},
                        "sense": {"label": "AI sense", "color": "#6c8cff"}, "group": {"label": "Group"},
                        "artifact": {"label": "Artifact", "color": "#e478c0"}},
-                status={"S": "#5bd38a", "A": "#4fc1c6", "B": "#f7c948", "C": "#e8452c", "missing": "#e8452c"},
+                status={"S": "#5bd38a", "A": "#4fc1c6", "B": "#f7c948", "C": "#e8452c", "missing": "#e8452c",
+                        "done": "#5bd38a", "redo": "#e8452c", "doing": "#f7c948", "built": "#4fc1c6", "nogame": "#9aa7b8"},
                 rels={"games": "Games", "combos": "Combos", "code": "Code", "docs": "Docs", "abilities": "Abilities",
                       "flies": "Combos it leans into", "loops": "Loop"},
                 src=["Assets/Resources/ElementalAbilityMaps/", "Docs/FleetCodex/abilities.json",
@@ -56,7 +57,37 @@ def build(ctx):
         m = re.search(r"^  DisplayName: (.+)$", p.read_text(errors="replace"), re.M)
         if m:
             name_key[m.group(1).strip()] = p.stem.replace("ArcadeGame", "")
-    v.add("fleet/vessels", "group", "Vessels", "fleet", d="Every hull class, grouped by what it does to space.")
+    # vessels group by where they stand in the elemental loop (the top priority, CLAUDE.md) on its current element:
+    # the board elemental_loop.py prints, read the same way; without it they fall back to their lean
+    loop_state, loop_el = {}, None
+    try:
+        import sys
+        sys.path.insert(0, str(ctx.repo / "Tools/Build"))
+        import elemental_loop
+        board = elemental_loop.build(root=str(ctx.repo))
+        loop_el = board["data"].get("element_order", ["Time"])[0]
+        for row in board["rows"]:
+            st = {s: x[0] for s, x in row["steps"][loop_el].items()}
+            loop_state[row["vessel"]] = st
+    except Exception:  # the board is optional here
+        loop_state = {}
+    LOOP_GROUP = [("done", "fun signed off", "Step 1 (fun) is signed off; on to the I1-I4 ladder and the AI."),
+                  ("redo", "sent back to fun", "Step 5 or a playtest sent step 1 back: make the game kit fun again."),
+                  ("doing", "being made fun", "Someone is on step 1 now."),
+                  ("built", "built, waiting for a fun sign-off", "The game kit exists; nobody has signed off that it is fun."),
+                  ("todo", "not started", "Step 1 has not started."),
+                  ("nogame", "no game yet", "No arcade game seats this vessel for the element yet: step 0, the kit.")]
+    v.add("fleet/vessels", "group", "Vessels", "fleet",
+          d=(f"Every hull class, grouped by where it stands in the elemental loop on {loop_el} (the top priority: "
+             "Docs/ElementalLoop/PLAYBOOK.md, `python3 Tools/Build/elemental_loop.py`)." if loop_state else
+             "Every hull class, grouped by what it does to space."),
+          form="rows" if loop_state else None)
+    if loop_state:
+        for key, words, about in LOOP_GROUP:
+            n = sum(1 for st in loop_state.values() if st.get("1") == key)
+            if n:
+                v.bucket("fleet/vessels", f"loop/{key}", f"{loop_el}: {words}", d=about, st=key,
+                         hl=f"{n} vessel{'s' if n > 1 else ''}")
     v.add("fleet/elements", "group", "Elements", "fleet",
           d="The four elements (and the omni crystal): what each one means on every hull.")
     for el in ELEMENTS:
@@ -67,7 +98,9 @@ def build(ctx):
     for vessel in M["fleetOrder"]:
         F = M["fleet"][vessel]
         lean = F.get("lean") or "unsorted"
-        grp = v.bucket("fleet/vessels", f"lean/{lean}", lean.capitalize() + "s" if lean != "unsorted" else "Unsorted")
+        lst = loop_state.get(vessel) or loop_state.get(vessel.replace(" ", ""))
+        grp = (f"bucket:fleet/loop/{lst.get('1')}" if lst and f"bucket:fleet/loop/{lst.get('1')}" in v.records else
+               v.bucket("fleet/vessels", f"lean/{lean}", lean.capitalize() + "s" if lean != "unsorted" else "Unsorted"))
         mp = ctx.read(f"Assets/Resources/ElementalAbilityMaps/{vessel}.asset", "")
         amap = ability_map(mp) if mp else {}
         tier = tiers.get(vessel, {}) if isinstance(tiers.get(vessel), dict) else {}
@@ -76,6 +109,8 @@ def build(ctx):
         facts = [["Lean", lean], ["Why", F.get("leanWhy", "")],
                  ["Missing", F.get("missing") or "—"], ["Excused", ", ".join(F.get("excused", [])) or "—"],
                  ["Arenas", ", ".join(F.get("arenas", []))]]
+        if lst:
+            facts.insert(0, [f"Loop on {loop_el}", " · ".join(f"{w} {lst.get(k, '?')}" for k, w in (("1", "fun"), ("2", "ladder"), ("3", "AI")))])
         for el in ("Time", "Charge", "Mass", "Space"):
             if tier.get(el):
                 facts.append([f"{el} rating", f"{tier[el]} ({tier.get('_by', '')} {tier.get('_date', '')})".strip()])

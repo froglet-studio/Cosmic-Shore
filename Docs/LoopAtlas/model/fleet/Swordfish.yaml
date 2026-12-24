@@ -1,14 +1,24 @@
 # Loop Atlas model: vessel Swordfish. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Swordfish
+identity:
+  playerPitch: All sword. Your triggers swing a blade that cuts every prism it touches; hold both to light it, and a lit blade
+    lays afterimages of itself. Run flat out and the ramp winds you up to the fastest top speed in the fleet.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
-    ability: Ramp Spool
-    does: Fly at full throttle in a straight line and the Swordfish winds up steadily toward a very high top speed. Turning
-      bleeds it off. Its hull breaks the prisms it rams, and ramming costs it no speed.
-    trigger: Passive - fly flat out and straight
-    scales: More Time winds you up to top speed faster; the top speed itself stays the same.
-    source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SWORDFISH.md
+    ability: Quickdraw
+    does: 'Time is how fast the sword works: how long you hold to light it, how long it cools before you can light it again,
+      and how soon you can swing again after a swipe.'
+    trigger: Passive - always on
+    scales: More Time shortens the hold to light the sword (1 s at rest, 0.4 s at Time 10), its cooldown (5 s to 2 s) and
+      each swipe's recovery (0.35 s to 0.14 s).
+    source: Assets/Resources/ElementalAbilityMaps/Swordfish.asset
     arch: passive
     t: [2, 15]
   Charge:
@@ -112,9 +122,9 @@ combos:
 - in: x
   name: The palisade
   t: [10, 30]
-  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). 2026-11-27: Palisade re-judged with
-    its arena (07ada7c6b, PALISADE.md): afterimages are 88-91% of what stands for four Legendary Swordfish AIs on every
-    rung, so this combo is already how the Mass game is won.'
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). 2026-11-27: Palisade re-judged with its
+    arena (07ada7c6b, PALISADE.md): afterimages are 88-91% of what stands for four Legendary Swordfish AIs on every rung,
+    so this combo is already how the Mass game is won.'
   is: 'Light the sword by the nucleus and swing as it goes out: the afterimages are walls.'
   chain:
   - - Charge

@@ -78,6 +78,10 @@ namespace CosmicShore.Gameplay
         private Vector3 desiredDirection;
         private Quaternion desiredRotation;
 
+        // LightFaunaDataSO.steeringSmoothingSeconds: the steering the body actually swims and faces, low-passed
+        Vector3 _steer;
+        bool _steerLive;
+
         // True once death has begun the wither animation. Freezes movement/behavior so the
         // husk withers in place instead of drifting, and makes the death path idempotent.
         bool _withering;
@@ -177,6 +181,7 @@ namespace CosmicShore.Gameplay
         public override void Initialize(Cell cell)
         {
             base.Initialize(cell); // record the explicit host cell (multi-cell correctness)
+            _steerLive = false;
 
             if (!data)
             {
@@ -294,16 +299,8 @@ namespace CosmicShore.Gameplay
             // deferred heart (an interrupted wither must not swallow the crystal). Idempotent.
             ReleaseHeart();
 
-            // A REPLICATED creature is removed by its owner: the server despawns after a grace
-            // that covers clients whose wither started ~RTT later, and a client does nothing at
-            // all (destroying a replicated NetworkObject locally is an NGO error). Unnetworked
-            // fauna fall straight through to the legacy removal below.
-            if (DespawnOrDestroy())
-            {
-                if (LightFaunaManager) LightFaunaManager.Deregister(this);
-                return;
-            }
-
+            // Every peer removes its own husk after its own wither, a streamed creature included:
+            // it carries no NetworkObject, so there is no despawn to wait for (FaunaPopulationSync).
             if (LightFaunaManager)
                 LightFaunaManager.RemoveFauna(this);
             else
@@ -897,6 +894,9 @@ namespace CosmicShore.Gameplay
             (_feedTarget && !_feedTarget.destroyed &&
              (_feedTarget.transform.position - transform.position).sqrMagnitude <= _consumeRadiusSqr);
 
+        /// <summary>True while feeding owns movement (a species' own swim holds steady through it).</summary>
+        protected bool FeedingEngaged => IsFeedingEngaged;
+
         /// <summary>
         /// Same edibility rule the old inline consume used: HealthPrisms must belong to a
         /// LifeForm (fauna bodies carry none — herbivores never eat creatures), and the
@@ -1256,18 +1256,40 @@ namespace CosmicShore.Gameplay
         void Update()
         {
             using var __pm = s_pmUpdate.Auto();
-            // A puppet's pose belongs to its server-authoritative NetworkTransform: integrating
-            // a local velocity on top would fight the replicated stream. The MOVERS CONTRACT
-            // still applies on every peer though — the body prisms are registered, moving mass,
-            // so their index entries must follow the replicated transform or this peer's AOE
-            // and fauna senses would target the spawn point forever.
+            // A puppet's pose belongs to its cell's stream (FaunaPopulationSync interpolates it in,
+            // earlier in the frame): integrating a local velocity on top would fight it. The MOVERS
+            // CONTRACT still applies on every peer though — the body prisms are registered, moving
+            // mass, so their index entries must follow the replicated pose or this peer's AOE and
+            // fauna senses would target the spawn point forever.
             if (!IsSimAuthority)
             {
                 NotifyBodyPrismsMoved();
                 return;
             }
 
-            transform.position += currentVelocity * Time.deltaTime;
+            // A species may swim its own way between flock ticks (SwimThisFrame: the shapeshifters' school by size). The
+            // tick's velocity stays its intent; the rider, the leash and the wither keep the motion as it was.
+            Vector3 swim = currentVelocity;
+            // A murmuration species (MurmurationDataSO: Spindle Swifts, Kite Tail, Hourglass Swarm, Flashburst) flies
+            // its flock's rule instead; feeding, a rider, a leash and the wither keep the motion as it was, and a hungry
+            // member leaves the flock to forage on the tick's steering, then rejoins fed.
+            if (data is MurmurationDataSO flockData && !_withering && !IsPossessed && Leash == null && !IsFeedingEngaged &&
+                FlockStomachShare > flockData.ForageBelow &&
+                MurmurationFlock.TrySwim(this, flockData, cell ? cell.transform.position : Vector3.zero, currentVelocity,
+                                         Time.deltaTime, out swim))
+            {
+                currentVelocity = swim;
+                if (swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, out var flockHeading, this))
+                    desiredRotation = flockHeading;
+            }
+            else if (!_withering && data && !IsPossessed && Leash == null &&
+                SwimThisFrame(currentVelocity, Time.deltaTime, out swim) &&
+                !IsFeedingEngaged && swim.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(swim, SwimUp(swim), out var heading, this))
+                desiredRotation = heading;
+
+            swim = SmoothSteering(swim, flockData: data is MurmurationDataSO);
+
+            transform.position += swim * Time.deltaTime;
             // Movers contract: the body prisms are registered mass - keep their
             // stored index positions tracking the swimming creature.
             NotifyBodyPrismsMoved();
@@ -1295,6 +1317,53 @@ namespace CosmicShore.Gameplay
             var t = Mathf.Clamp(Time.deltaTime * lerpSpeed, 0f, 0.99f);
 
             transform.rotation = Quaternion.Lerp(transform.rotation, desiredRotation, t);
+        }
+
+        /// <summary>
+        /// Optional steering smoothing (<see cref="LightFaunaDataSO.steeringSmoothingSeconds"/>, 0 = off, today's
+        /// behaviour). A school or flock tick sets the velocity in steps and nudges; the body swims and faces a low-passed
+        /// copy of it, so its path and heading stay one smooth line and the learned turn field (GrownLimbDriver) bends
+        /// the body for real turns instead of shivering with every nudge. Bench (vertex-turns REPORT Part 5, 9 unseen
+        /// bodies, jostled swimming, balanced field): 0.2 s cuts the field's wobble 44% and its slip 29%. A rider, a
+        /// leash, feeding and murmuration species are left exactly as they were. Heading follows the smoothed steering
+        /// only while nothing else (a meal, the hunt's aim) is choosing it.
+        /// </summary>
+        Vector3 SmoothSteering(Vector3 swim, bool flockData)
+        {
+            float tau = data ? data.steeringSmoothingSeconds : 0f;
+            if (tau <= 0f || _withering || IsPossessed || Leash != null || flockData)
+            {
+                _steerLive = false;
+                return swim;
+            }
+            if (!_steerLive) { _steer = swim; _steerLive = true; }
+            _steer = Vector3.Lerp(_steer, swim, 1f - Mathf.Exp(-Time.deltaTime / tau));
+            if (!IsFeedingEngaged && _steer.sqrMagnitude > 1e-4f && SafeLookRotation.TryGet(_steer, out var heading, this))
+                desiredRotation = heading;
+            return _steer;
+        }
+
+        /// <summary>How full the stomach is, 0..1 (1 for a creature that never starves): a murmuration member emptier
+        /// than its flock's <see cref="MurmurationDataSO.ForageBelow"/> leaves the flock to forage.</summary>
+        float FlockStomachShare => starvationSeconds > 0f
+            ? Mathf.Clamp01(StomachVolume / (stomachCapacity > 0f ? stomachCapacity : CellPhaseThresholds.NominalPrismVolume))
+            : 1f;
+
+        /// <summary>The up a creature swimming its own way (<see cref="SwimThisFrame"/>) faces with along
+        /// <paramref name="swim"/>: the world's, unless a species rolls (a shapeshifter in a mimic lies along the shape's
+        /// surface).</summary>
+        protected virtual Vector3 SwimUp(Vector3 swim) => Vector3.up;
+
+        /// <summary>
+        /// A species' own swimming between flock ticks: given the tick's velocity (its <paramref name="intent"/>: goal,
+        /// meal and the push of prisms), the velocity it moves at this frame. True when it swims its own way (it then
+        /// faces where it swims); false, the default, keeps the tick's velocity. Not called while possessed, leashed or
+        /// withering. The shapeshifters school by size here (<see cref="ShapeshifterFauna"/>).
+        /// </summary>
+        protected virtual bool SwimThisFrame(Vector3 intent, float dt, out Vector3 velocity)
+        {
+            velocity = intent;
+            return false;
         }
 
         static bool IsFinite(Vector3 v) =>

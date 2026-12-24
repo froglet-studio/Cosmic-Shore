@@ -1,5 +1,13 @@
 # CLAUDE.md — Cosmic Shore / Froglet Inc.
 
+## Froglet's first rule: the canon of the HyperSea is Froglet's (LOCKED, Garrett, 2026-12-12; outranks everything)
+
+Code is open (MIT, publicly readable, only the team writes). Fan works are welcome and fans must never fear trouble.
+The one thing Froglet owns and controls is the canon: the HyperSea's story, world, characters, names and marks. Never
+put canon under an open license (no Creative Commons, no CC0, no MIT on lore); nothing becomes canon except through the
+final gate (`Docs/Canon/STAGE_GATES.md`); unreleased canon stays out of public repos. Full text:
+[`Docs/Canon/OWNERSHIP.md`](Docs/Canon/OWNERSHIP.md). When a change would break it, stop and ask Garrett.
+
 ## Prime Directive
 
 You are expected to work autonomously and persistently. Complete the entire task before stopping. Do not pause to ask for confirmation, approval, or clarification unless you are genuinely blocked on ambiguous requirements. If you encounter an error, debug and fix it yourself — attempt at least 3 different approaches before reporting the issue. Do not checkpoint, summarize progress, or ask "should I continue?" mid-task. Continue until all steps are done or you hit a hard wall.
@@ -95,6 +103,7 @@ Each rule's full text, its owner's words and why are in `Docs/claude/LOCKED_RULE
   AIs train in each vessel's own minigames, never in Regatta.
 - AI training serves one plan (LOCKED, Garrett, 2026-11-02): read `Docs/AI_SYSTEM/AI_PLAN.md`; every AI commit says
   `Plan step: <id>`. Froglet Compute is PAUSED (Shombith, 2026-11-06): queue no job, send no run.
+- Only a party game breaks the rules of the HyperSea (LOCKED, Garrett, 2026-12-19); a stress test that fails fixes the system, never adds an exception.
 - A game mode never changes the vessel (LOCKED, Shombith, 2026-10-31): a mode changes track, environment and AI only.
 - Performance never changes the design (LOCKED, Yash, 2026-11-27): fewer prisms, trails, creatures or effects needs a
   person's yes and `Design-approved-by:` in the commit; run `python3 Tools/Build/check_perf_design.py`.

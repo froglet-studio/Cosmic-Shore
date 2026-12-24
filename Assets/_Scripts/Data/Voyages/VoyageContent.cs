@@ -307,6 +307,10 @@ namespace CosmicShore.Data
         public float GalaxyX, GalaxyY, GalaxyZ;
         /// <summary>The location's own world: an index into the content asset's cell pool.</summary>
         public int Cell;
+        /// <summary>The location's own world by name (<c>CellConfigDataSO.CellName</c>), which wins over
+        /// <see cref="Cell"/> so that a place keeps its world as the pool grows. Empty, or a name the pool does not
+        /// have, leaves the index in charge.</summary>
+        public string WorldName = string.Empty;
         /// <summary>Vault shells standing on each visit (vault fields and hoards).</summary>
         public int Vaults;
         /// <summary>The artifact ids this location's vaults can hold.</summary>
@@ -488,6 +492,12 @@ namespace CosmicShore.Data
         public string Line;
         /// <summary>The rival crew a Bounty voyage hunts (<see cref="RivalCrew.Id"/>), or empty.</summary>
         public string Rival;
+        /// <summary>The other path of the same lore (Frogma Rev 180 A, The Lamplighter at Lastlight): one card on the
+        /// quay, and the briefing picks which of the two sails. Empty for a voyage with one path.</summary>
+        public string Fork;
+        /// <summary>A fork's button words ("Mend her") and what that path means, under it.</summary>
+        public string Path;
+        public string PathLine;
     }
 
     /// <summary>What an outcome writes into the galaxy's news and state (VOYAGES.md §6.3, DEPTH.md §2): the chain.</summary>

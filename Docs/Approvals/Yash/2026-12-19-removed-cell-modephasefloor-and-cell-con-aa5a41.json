@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-removed-cell-modephasefloor-and-cell-con-aa5a41",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-19T22:04:40+00:00",
+  "area": "Cell phase ladder",
+  "summary": "Removed Cell.ModePhaseFloor and Cell.ContainmentIntruderFrenzy (nothing set either; Cleave no longer used them) and collapsed CellPhaseRules.Compute to one whole-cell measure. Garrett 2026-12-19: only a party game breaks the rules of the HyperSea.",
+  "branch": "claude/frenzy-no-exceptions-1797717429",
+  "commit": "aca110ced"
+}

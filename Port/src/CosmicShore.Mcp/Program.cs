@@ -21,11 +21,14 @@ namespace CosmicShore.Mcp
     public static class Program
     {
         static readonly JsonSerializerOptions Json = new() { WriteIndented = false };
-        static Tools s_tools = null!;
+        static Tools? s_tools;
 
         public static async Task<int> Main(string[] args)
         {
             var repo = Repo.Find(args.SkipWhile(a => a != "--repo").Skip(1).FirstOrDefault());
+            // --outside-ok: registered for every folder (the Froglet Hub adds it once, for the Claude app docked in the
+            // Hub), it serves no tools outside a Cosmic Shore checkout instead of failing there
+            if (repo == null && args.Contains("--outside-ok")) return await Serve();
             if (repo == null) { Console.Error.WriteLine("amoebius-mcp: no Cosmic Shore checkout found (run it inside one, or pass --repo DIR)"); return 1; }
             // One amoebius_bisect candidate (git bisect run calls this): the exit code is the verdict.
             int step = Array.IndexOf(args, "--bisect-step");
@@ -48,6 +51,11 @@ namespace CosmicShore.Mcp
                 finally { s_tools.Dispose(); }
             }
             Console.Error.WriteLine($"amoebius-mcp: serving {repo}");
+            return await Serve();
+        }
+
+        static async Task<int> Serve()
+        {
             var stdout = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
             using var stdin = new StreamReader(Console.OpenStandardInput(), Encoding.UTF8);
             try
@@ -62,7 +70,7 @@ namespace CosmicShore.Mcp
                     if (reply != null) stdout.WriteLine(reply.ToJsonString(Json));
                 }
             }
-            finally { s_tools.Dispose(); }
+            finally { s_tools?.Dispose(); }
             return 0;
         }
 
@@ -80,19 +88,20 @@ namespace CosmicShore.Mcp
                         ["protocolVersion"] = p["protocolVersion"]?.GetValue<string>() ?? "2025-06-18",
                         ["capabilities"] = new JsonObject { ["tools"] = new JsonObject() },
                         ["serverInfo"] = new JsonObject { ["name"] = "amoebius", ["version"] = "0.1.0" },
-                        ["instructions"] = Tools.Instructions,
+                        ["instructions"] = s_tools == null ? "Not in a Cosmic Shore checkout: Amoebius has no tools here."
+                            : s_tools.WithHub ? Tools.Instructions + Tools.HubWords : Tools.Instructions,
                     });
                 case "ping":
                     return Result(id, new JsonObject());
                 case "tools/list":
-                    return Result(id, new JsonObject { ["tools"] = Tools.List() });
+                    return Result(id, new JsonObject { ["tools"] = s_tools == null ? new JsonArray() : Tools.List() });
                 case "tools/call":
                 {
                     string name = p["name"]?.GetValue<string>() ?? "";
                     var a = p["arguments"] as JsonObject ?? new JsonObject();
                     JsonArray content;
                     bool isError = false;
-                    try { content = await s_tools.Call(name, a); }
+                    try { content = s_tools == null ? throw new ToolException("Not in a Cosmic Shore checkout.") : await s_tools.Call(name, a); }
                     catch (Exception e)
                     {
                         isError = true;

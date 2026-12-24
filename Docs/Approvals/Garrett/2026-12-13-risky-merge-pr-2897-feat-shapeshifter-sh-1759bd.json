@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-13-risky-merge-pr-2897-feat-shapeshifter-sh-1759bd",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-13T03:23:09+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2897 (feat(shapeshifter): shift a third as often, school by size, stop big bodies shoving) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/shapeshifter-schools",
+  "pr": 2897,
+  "commit": "335720ad0",
+  "paths": [
+    ".claude/skills/shapeshifter/SKILL.md",
+    "Assets/_Prefabs/FloraAndFauna/Shapeshifter.prefab",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/LightFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterLibrary.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterSchool.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterSchool.cs.meta",
+    "Docs/ECOSYSTEM.md",
+    "Docs/Studios/SHAPESHIFTERS.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Tools/Build/author_shapeshifter_cell.py",
+    "Tools/Build/shapeshifter_harness/Program.cs",
+    "Tools/Build/shapeshifter_harness/run.sh"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}

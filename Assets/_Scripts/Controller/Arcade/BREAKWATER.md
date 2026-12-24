@@ -1508,7 +1508,7 @@ found (they grow back only once every hull has left, so a barrier near the pads 
 
 **A domain's progress is its LEAD RUNNER, not its sum.** Every pilot flies the same course, so
 summing teammates would give a two-pilot domain twice the course, cross the target at half the
-stations, and beat a one-pilot domain that had actually flown further. `SwitchbackScoringRuleSO`
+stations, and beat a one-pilot domain that had actually flown further. `GateRaceScoringRuleSO`
 already overrides `DomainValue` to `ScoringMetrics.BestByDomain`, and because that override is on
 the ONE seam every domain reader goes through, the end condition, the "remaining" readout, the
 placement order, the winner resolution and the HUD's own domain boxes all move together.
@@ -1899,7 +1899,7 @@ Run this in order:
   path where the thing it was waiting for never happens.**
 
 - ~~**The reused scoring rule says "Gates", not "Stations".**~~ **FIXED.**
-  `SwitchbackScoringRuleSO` hardcoded `"{n} Gates Left"`, `"{n} Gates"` and `"GATES LEFT"`, so a
+  `GateRaceScoringRuleSO` (then `SwitchbackScoringRuleSO`, since renamed) hardcoded `"{n} Gates Left"`, `"{n} Gates"` and `"GATES LEFT"`, so a
   Breakwater scoreboard would have said *gates* about a course of *stations*. It now carries a
   serialized **`unitNoun`** and `BreakwaterScoringRule.asset` authors `Station`.
   **The fallback lives in CODE, not in the field initializer, and that is the load-bearing part:**

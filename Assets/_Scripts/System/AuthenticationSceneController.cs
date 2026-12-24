@@ -894,6 +894,18 @@ namespace CosmicShore.Core
         }
 #endif
 
+        /// <summary>
+        /// For a run with nobody at the keyboard (the mode smoke test, the real-play fidelity run): when the boot is
+        /// parked on the username step, go to the menu without claiming a name, as the scene's safety timeout does for
+        /// a boot that hangs. Returns whether it was parked there. Never called by the game itself.
+        /// </summary>
+        public bool SkipUsernameStepUnattended()
+        {
+            if (!_awaitingPlayerInput) return false;
+            NavigateToMainMenu();
+            return true;
+        }
+
         void NavigateToMainMenu()
         {
             if (_navigated) return;

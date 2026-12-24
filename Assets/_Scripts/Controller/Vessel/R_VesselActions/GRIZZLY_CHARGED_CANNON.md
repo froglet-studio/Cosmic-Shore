@@ -69,8 +69,9 @@ nor robbed. `VesselImpulseByExplosionEffectSO` (the same container) is self-laun
 
 ## Space element
 
-- Quantitative: explosion Min/MaxScale × `ElementalScaling.Multiplier(status,
-  Space, 2.5, 0.5)`.
+- Quantitative: none since 2026-12-11. The cannon has had no button since the bombs took the
+  triggers, so its Space scaling (explosion size x0.5..x2.5) moved to the trigger bombs' throw
+  (`GrizzlyTriggerBombConfigSO.throwReach`, GRIZZLY_TRIGGER_BOMBS.md).
 - Level 5 — "Safe Detonation": same-domain vessels are spared by the impulse
   effect and direct damage spares own-domain prisms — but the SHOOTER is always
   hit, so friendly-fire-off never kills self-launch.

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-12-a-new-fauna-class-the-shapeshifter-and-a-9eec80",
+  "to": "Andrew",
+  "by": "Garrett",
+  "date": "2026-12-12T18:02:54+00:00",
+  "area": "the Ecology lane (fauna and cells)",
+  "summary": "A new fauna class, the shapeshifter, and a new Shapeshifters cell in the Cell Selector, land beside the ecology lane; Fauna.cs gains one empty OnFed hook called from NotifyFed, and no existing creature, cell or config changes.",
+  "why": "Garrett asked for the shapeshifter class in the game with a cell that is all shapeshifters and one kaiju. It is additive: new files, one Menu_Main list entry, one virtual hook.",
+  "branch": "claude/fauna-members-motion-1796966753",
+  "pr": 2853,
+  "commit": "7b5e867db",
+  "paths": [
+    "Assets/_SO_Assets/Cell Configs/Shapeshifter Cell",
+    "Assets/_Scenes/Menu_Main.unity",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Fauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter",
+    "Docs/ECOSYSTEM.md"
+  ]
+}

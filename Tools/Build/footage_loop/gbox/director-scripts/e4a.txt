@@ -1,0 +1,22 @@
+colorset photic
+eseed 12
+escort 4 Rhino,Sparrow,Manta intro
+hud off
+shields off
+gamevol 0.5 1
+colorset photic
+sky _CellOverlayStrength 0
+fov 50
+arkcam -170,90,-440 0,0,-180
+record e020-b2-launch-c 480
+estatus
+waitescort intro x 60
+escortlocal
+hud off
+shields off
+fov 40
+arkcam 60,140,1300 0,0,0 40,110,900 480
+record e020-b1-bow-approach 480
+estatus
+leave
+status

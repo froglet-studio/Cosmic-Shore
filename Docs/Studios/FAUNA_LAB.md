@@ -58,6 +58,61 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 19 (2026-12-24): the Diadem, and two lab bodies into Unity
+
+For the Moth Court, Kraken and Urchins cells. **The Diadem** (`specs/diadem.py`) is a sea urchin: 40 needles in five rows, 16 prisms, a
+long sting it whips. Two blind judges both named it "sea urchin" first. Forms (outline distance to the nearest other body,
+bar 0.406): base 0.438, Time 0.445 (sprinter), Charge 0.415 (crown of thorns), Mass 0.423 (pencil urchin), Space 0.416
+(feeler). One judge noted that the long red-tipped tail does not fit an urchin: that is the law's one stinger. **Silkmoth** and
+**Octopus** were in the lab already and went to Unity through `unity_port.py`; the same judges named them moth and octopus.
+None has been seen in Unity.
+
+**The great Volvox** (`ladder/colonies/great_volvox.py`), a Giant of 20 to 30 crystals: 24 wall cells, a new part
+(`parts/great_volvox_cell.py`), round 6 daughters, rolling slowly.
+
+## Round 18 (2026-12-22): the Atlas beetle, the same test for a colony
+
+A Big colony (3 to 10 crystals, leads with Charge and Jade) made from `/fauna-ladder` section 6 and `brief_colony.md`:
+`ladder/colonies/atlas_beetle.py`, seven parts. Three long horns ahead of a broad shield, a split domed shell, six legs.
+
+- **Checks:** every colony bar and part bar passes; the roster is still balanced (`recipes.py check`).
+- **Blind naming, two fresh judges a round, among other colonies.** Round 1 (side horns bent 32 degrees): both named a
+  horned beetle, and both said the side horns looked like arms. Round 2 (19 degrees): one "atlas beetle", one "weevil",
+  because the feelers sat halfway up the middle horn. Round 3 (11 degrees, feelers back on the skull): both a horned beetle
+  first, but not sure (2 and 1 of 3): three horns of one length still make them hesitate.
+- **At 2 crystals** (shield and head) both said "weevil": a beetle, not this one.
+- **In the game's library:** a form a crowd can swarm into and merge into; every harness bar passes. Not opened in Unity.
+- **What it taught the skills:** `blind.py --colonies` (it could not draw a colony before), four lessons in
+  `brief_colony.md`, and a step `sync.py` skipped (`choose_reference.py`, without which bar B25 fails on any new colony).
+
+## Round 17 (2026-12-21): the Spanish dancer, made from the skills alone
+
+The test of whether the shapeshifters' craft is in the skills: one new creature made by following `/fauna-ladder`
+section 0 and the skills it points to. Spec `specs/spanish_dancer.py`, species `SpanishDancer`: a swimming sea slug, 15
+prisms, a frilled mantle with a travelling wave, two ringed horns, gill plumes, four element forms.
+
+- **Checks:** `fauna.py check` passes; mesh 4,609 vertices (bar 5,072); outline 0.409 from the nearest vessel (Ark; bar
+  0.406). **Two of the four forms are under that bar:** Time 0.404 (Scarab) and Mass 0.369 (Rhino).
+- **Blind naming:** two fresh judges, six bodies each; both said "sea slug (nudibranch)" first. Its word list in
+  `ladder/blind_meant.py` was added after they had answered.
+- **In Unity:** four prefabs and configs written by `unity_port.py`, a Spawn Matrix row, and a form the shapeshifters
+  can take. Not opened in Unity and not run in Amoebius.
+- **What it taught the skills:** `/fauna-maker` "Lessons from the Spanish dancer".
+
+## Round 16 (2026-12-11): the fauna ladder (not in this lab yet)
+
+Nineteen new one-crystal bodies were made in the kit for the size ladder (one body for every prism count from 1 to
+20), with colonies above them: `Docs/Studios/FAUNA_LADDER.md`, `/fauna-ladder`. **None of them is in this lab:**
+`lab_export.py` and its `NEW_SPECIES` are unchanged and `lab_export.py --check` reads current. Adding them is the
+owner's decision (that document, section 6, item 7). Three things this lab should know:
+- **The outline bar in a sparse checkout is wrong.** Without the vessel hull models `elements.py --silhouette` prints
+  0.522; with them the bar is 0.406, this document's "bar 0.41". `ladder/outline.py` measures every body against
+  every body with the hulls read from git.
+- **A blind naming test exists** (`ladder/blind.py`): fresh readers named 13% of this lab's 79 bodies outright from
+  an unlabelled four-view picture, under a rule we wrote. The table is in that document, section 2.
+- `fauna.py sheet` now draws a grown limb's edges (`dossier.py`, 2 lines); until then a sheet showed membranes and
+  prisms only.
+
 ## Round 15 (2026-12-09): twelve creatures into Unity, and the grazers' own forms
 
 Garrett, 2026-12-09: "complete a full batch ... including all four of their elements, then get all 12 new flora and 12

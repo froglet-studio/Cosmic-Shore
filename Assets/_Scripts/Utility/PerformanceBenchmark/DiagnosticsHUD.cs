@@ -67,6 +67,25 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         }
 #endif
 
+        /// <summary>How often the overlay redraws its rows, in seconds: a publisher need not build its rows faster.</summary>
+        public const float StatsRefreshSeconds = 0.25f;
+
+        /// <summary>
+        /// Whether the overlay is up and drawing its stat sections (not switched off, hidden with F7 or minimized).
+        /// A publisher whose rows cost work to build checks this first and builds nothing while it is false.
+        /// </summary>
+        public static bool StatsShown
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return _instance != null && _instance._visible && !_instance._minimized;
+#else
+                return false;
+#endif
+            }
+        }
+
         /// <summary>Adds or updates one row under a titled section of the diagnostics overlay.</summary>
         public static void SetStat(string section, string label, string value)
         {
@@ -831,7 +850,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                     _rawGpuMs, RInt(_drawCalls), RInt(_batches), RInt(_setPass), RLong(_gcAlloc) / 1024.0);
 
             _refreshTimer += Time.unscaledDeltaTime;
-            if (_refreshTimer >= 0.25f)
+            if (_refreshTimer >= StatsRefreshSeconds)
             {
                 _refreshTimer = 0f;
                 _displayMs = _smoothedMs;

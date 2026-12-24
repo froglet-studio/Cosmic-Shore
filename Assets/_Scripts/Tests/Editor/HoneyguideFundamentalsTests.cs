@@ -8,7 +8,8 @@ namespace CosmicShore.Tests
 {
     /// <summary>
     /// The Honeyguide's vessel pass (2026-11-13, Crew/HONEYGUIDE.md "Element scaling and level 5"): Charge scales Flit's
-    /// strike radius, Mass the hive's reach, Space Peck's burst, Time the Slip's speed, and the three open level-5 slots are
+    /// strike radius, Mass the hive's reach and (2026-12-11) its comb's size, Space Peck's burst, Time the Slip's speed and
+    /// (2026-12-11) how soon the next hive comes, and the three open level-5 slots are
     /// filled: Relentless (Charge), Hive Chain (Mass), Slipstream (Time). Lab numbers stay the base.
     /// </summary>
     public class HoneyguideFundamentalsTests
@@ -27,6 +28,7 @@ namespace CosmicShore.Tests
 
         [TestCase("flitStrikeScale", Element.Charge, 2f)]
         [TestCase("hiveReachScale", Element.Mass, 2f)]
+        [TestCase("combSizeScale", Element.Mass, 1.5f)]
         [TestCase("peckBurstScale", Element.Space, 2f)]
         [TestCase("slipSpeedScale", Element.Time, 1.5f)]
         public void EveryElementScalesOneNumber(string field, Element element, float atFull)
@@ -44,12 +46,22 @@ namespace CosmicShore.Tests
         public void EveryUpgradeIsGatedOnItsElement(string field, Element element) =>
             Assert.AreEqual(element, (Element)Raw(Config(), field));
 
+        /// <summary>Canon finding:tempo-leaks (2026-12-11): the hive's cadence moved from Mass to Time with its number kept.
+        /// The read itself (<c>HoneyguideCrew.MassHive.cs</c>) names <c>Element.Time</c>.</summary>
+        [Test]
+        public void TheHiveCadenceKeepsItsNumberOnTime()
+        {
+            Assert.AreEqual(0.1f, Config().HiveTimeLevelGain, 1e-5f);
+            Assert.AreEqual(45f, Config().MassHiveSeconds, 1e-5f);
+        }
+
         [Test]
         public void OffAVesselEveryNumberIsTheLabsOwn()
         {
             var c = Config();
             Assert.AreEqual(c.FlitStrikeRadius, c.FlitStrikeRadiusFor(null), 1e-5f);
             Assert.AreEqual(c.HiveReach, c.HiveReachFor(null), 1e-5f);
+            Assert.AreEqual(1f, c.CombSizeFor(null), 1e-5f);
             Assert.AreEqual(c.PeckBurst, c.PeckBurstFor(null));
             Assert.AreEqual(c.ZipSpeed, c.ZipSpeedFor(null), 1e-5f);
             Assert.IsFalse(c.RelentlessActive(null));

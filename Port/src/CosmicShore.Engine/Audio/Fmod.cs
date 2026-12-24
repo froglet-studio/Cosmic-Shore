@@ -414,8 +414,10 @@ namespace CosmicShore.Engine.Audio.Fmod
         public static bool HaveAllBanksLoaded => true;
         public static bool HasBankLoaded(string bankName) => true;
         public static bool IsMuted { get; private set; }
-        public static void MuteAllEvents(bool muted) { IsMuted = muted; FmodBackend.Current?.SetBus("bus:/", 1f, muted, false); }
-        public static void PauseAllEvents(bool paused) { FmodBackend.Current?.SetBus("bus:/", 1f, IsMuted, paused); }
+        /// <summary>Mutes the master bus, keeping the volume, mute and pause the game set on it (as FMOD's own does).</summary>
+        public static void MuteAllEvents(bool muted) { IsMuted = muted; var m = Master(); FmodBackend.Current?.SetBus("bus:/", m.Volume, m.Mute || muted, m.Paused); }
+        public static void PauseAllEvents(bool paused) { var m = Master(); FmodBackend.Current?.SetBus("bus:/", m.Volume, m.Mute || IsMuted, paused); }
+        static BusState Master() => Buses.TryGetValue("bus:/", out var s) ? s : new BusState { Path = "bus:/" };
         public static void LoadBank(string bankName, bool loadSamples = false) { }
         public static void UnloadBank(string bankName) { }
         public static void WaitForAllSampleLoading() { }
@@ -497,6 +499,7 @@ namespace CosmicShore.Engine.Audio.Fmod
             s_descriptionCallbacks.Clear();
             Buses.Clear();
             Vcas.Clear();
+            IsMuted = false;
             StudioSystem.Globals.Clear();
             StartedInstances.Clear();
             StartedByPath.Clear();

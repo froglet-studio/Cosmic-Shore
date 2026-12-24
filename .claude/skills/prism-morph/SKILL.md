@@ -667,6 +667,21 @@ the machinery already supports, not an approved roster; do not build one because
   engages. Note the ownership interaction in §4.2 — a shielding prism is exactly the case where
   the override slot changes hands.
 
+**Not a member, but the cheapest shape change of all: put BOTH shapes in one mesh and reuse a
+stamp that already exists** (the quiet shield drop, `Docs/PRISM_ANIMATION.md` §4.8.3, 2026-12-11;
+built, not yet seen in the editor). Before reaching for a new node, a bank or a wirer, ask whether
+the change is "shape A closes while shape B opens, once". If an existing one-shot stamp already
+moves each vertex between its POSITION and a per-vertex point in a UV channel (the shield morph:
+face centroid in TEXCOORD1), then a mesh that holds A as authored and B with those two streams
+EXCHANGED makes that one stamp do both halves, with no graph, HLSL or property change:
+`PrismFoldMesh` is the settled shield plus the prism's box stored centre-in-POSITION,
+corner-in-TEXCOORD1. What it costs: a shared mesh per source mesh, two swaps of the entity's mesh
+(each must be invisible: unstamped the mesh must BE shape A, and held at t = 1 it must BE the mesh
+the entity returns to), one scheduled settle, and a fallback wherever stamps do not hold
+(`PrismRenderService.UsesMeshRendererStamps`: a property-block stamp clears itself at t = 1).
+Prove both end states from the shipped mesh source in a stand-in harness before asking for an
+editor look.
+
 **Three family-wide rules to carry into any of them:**
 
 1. **One node, many map kinds** — prefer extending the existing morph node with a map kind over

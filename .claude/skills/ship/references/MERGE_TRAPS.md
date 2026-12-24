@@ -298,7 +298,7 @@ Read the index when the trial merge (`ship_triage.py`) reports conflicts, when a
   policy, and "the AI quietly never ramps" in play. After taking a side on any `AA` `.meta`,
   `git grep` the losing guid across `Assets/` and repoint every hit. Two quicker tells that the
   other copy is the one to keep: its doc comment names your branch as a source, or a
-  `Docs/TEAM_TASKS.md` row already flags the duplicate.
+  hand-off note on the swim lanes board (`/swimlanes`) already flags the duplicate.
 - **[T26] "Pick one wholesale" is right when the two fixes have the same BLAST RADIUS, and wrong when
   they do not — ask about scope before you discard either.** The collision above assumes two
   implementations of one fix. The other shape is two fixes at different ALTITUDES, and there

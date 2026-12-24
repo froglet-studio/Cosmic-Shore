@@ -74,8 +74,8 @@ namespace CosmicShore.UI
         [SerializeField] Image switchFarIcon;
         [Tooltip("The ball's wake (Scarab_SwitchWake), white.")]
         [SerializeField] Image switchWakeIcon;
-        [Tooltip("The ball (Scarab_SwitchBall), white, point-anchored at its own centre: scaled by 1 / switchScale so " +
-                 "the ring's growth with Mass reads as the ball shrinking inside it (SetSwitchScale).")]
+        [Tooltip("The ball (Scarab_SwitchBall), white, point-anchored at its own centre. SetSwitchScale can shrink it " +
+                 "inside a grown ring; since 2026-12-11 Mass grows the dais, not the ring, so the controller holds it at 1.")]
         [SerializeField] Image switchBallIcon;
         [Tooltip("The ring's near arc (Scarab_SwitchNear), in the pilot's domain colour, drawn over the ball.")]
         [SerializeField] Image switchNearIcon;
@@ -212,7 +212,9 @@ namespace CosmicShore.UI
             PaintSwitch(switchNearIcon, domain, _switchAlpha);
         }
 
-        /// <summary>The live Mass ring scale (switchScale): the ball part shrinks inside the ring.</summary>
+        /// <summary>A ring scale for the card: the ball part shrinks inside the ring. Held at 1 since 2026-12-11, when Mass
+        /// moved from the ring's mouth to the payout dais (canon finding:scarab-swapped); a Mass state for the dais is an
+        /// icon follow-up.</summary>
         public void SetSwitchScale(float ringScale)
         {
             if (switchBallIcon) switchBallIcon.rectTransform.localScale = Vector3.one * SwitchBallScale(ringScale);

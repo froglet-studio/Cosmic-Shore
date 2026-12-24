@@ -1,4 +1,5 @@
 using UnityEngine;
+using CosmicShore.Utility;
 using CosmicShore.Utility.PerformanceBenchmark;
 
 namespace CosmicShore.Gameplay
@@ -12,9 +13,16 @@ namespace CosmicShore.Gameplay
     /// ahead of it or behind.
     ///
     /// <para>Editor and development builds only (pattern 1 of <c>Docs/CONDITIONAL_COMPILATION.md</c>: the type exists
-    /// everywhere, its body does not). It spawns itself after the first scene loads, draws nothing of its own (the
-    /// HUD's one-surface rule) and costs nothing while the HUD is hidden beyond a few reads a frame. The HUD console
-    /// command <c>trail off</c> / <c>trail on</c> removes or restores the section.</para>
+    /// everywhere, its body does not). It spawns itself after the first scene loads and draws nothing of its own (the
+    /// HUD's one-surface rule). It looks for the local vessel at most once a second, found or not, and builds its
+    /// rows only while the HUD draws them, at the HUD's own refresh rate; the lay and hull-contact records keep
+    /// counting in between. The HUD console command <c>trail off</c> / <c>trail on</c> removes or restores the
+    /// section.</para>
+    ///
+    /// <para>2026-12-12 perf hunt: the old local-vessel lookup was a <c>FindObjectsByType</c> scene search that cost
+    /// 48-68 ms each time (the worst frame of every S2 capture, once a second), and while no local pilot was found
+    /// (any autopilot or menu scene) its <c>|| !_vessel</c> rescan ran it every frame: 24-53 ms a frame in S2 and
+    /// Menu_Main captures on three machines. The lookup now reads <c>GameDataSO.LocalPlayer</c>.</para>
     /// </summary>
     public sealed class TrailDiagnostics : MonoBehaviour
     {
@@ -28,6 +36,7 @@ namespace CosmicShore.Gameplay
 
         bool _enabled = true;
         float _rescanAt;
+        float _publishAt;
         VesselStatus _vessel;
         VesselPrismController _prisms;
         DriftTrailActionExecutor _driftTrail;
@@ -81,11 +90,17 @@ namespace CosmicShore.Gameplay
         {
             if (!_enabled) return;
 
-            if (Time.unscaledTime >= _rescanAt || !_vessel)
+            // Once a second whether or not a vessel was found: with no local pilot (autopilot, the menu) a per-frame
+            // rescan is a whole-scene search every frame.
+            if (Time.unscaledTime >= _rescanAt)
             {
                 _rescanAt = Time.unscaledTime + VesselRescanSeconds;
                 Rebind(FindLocalVessel());
             }
+
+            // The rows are drawn only while the HUD shows them, and redrawn every StatsRefreshSeconds.
+            if (!DiagnosticsHUD.StatsShown || Time.unscaledTime < _publishAt) return;
+            _publishAt = Time.unscaledTime + DiagnosticsHUD.StatsRefreshSeconds;
 
             if (!_vessel || _vessel.Player == null)
             {
@@ -125,7 +140,7 @@ namespace CosmicShore.Gameplay
             DiagnosticsHUD.SetStat(Section, "lay",
                 $"wl {_prisms.Wavelength:0.0}  spacing {_prisms.LaySpacing:0.0}  gap {_prisms.Gap:0.0}  " +
                 $"scale x{_prisms.XScaler:0.00} y{_prisms.YScaler:0.00} z{_prisms.ZScaler:0.00}" +
-                $"{(_prisms.PenUp ? "  PEN UP" : "")}{(_prisms.TierHeld ? "  TIER HOLD" : "")}" +
+                $"{(_prisms.PenUp ? "  PEN UP" : "")}{(_prisms.TierHeld ? "  TIER HOLD" : "")}{(_prisms.FrenzyHoldsTrail ? "  FRENZY HOLD" : "")}" +
                 $"  drift keeps nose clear {(_prisms.DriftKeepsNoseClear ? "ON" : "OFF")}");
             DiagnosticsHUD.SetStat(Section, "last gap",
                 $"rail A {Show(_gapA, _hasA)}  rail B {Show(_gapB, _hasB)}  min/2s {Show(_shownMinGap, true)}");
@@ -202,15 +217,24 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        // The local pilot comes from the game's own handle (GameDataSO.LocalPlayer), not a scene search: the old
+        // FindObjectsByType<VesselStatus> sweep cost 48-68 ms each time it ran (the worst frame of every S2 capture).
+        static GameDataSO s_gameData;
+
         static VesselStatus FindLocalVessel()
         {
-            foreach (var status in FindObjectsByType<VesselStatus>(FindObjectsSortMode.None))
+            if (!s_gameData)
             {
-                if (!status || status.Player == null) continue;
-                IVesselStatus iv = status;
-                if (iv.IsLocalUser && !iv.AutoPilotEnabled) return status;
+                var found = Resources.FindObjectsOfTypeAll<GameDataSO>();
+                s_gameData = found.Length > 0 ? found[0] : null;
+                if (!s_gameData) return null;
             }
-            return null;
+
+            var vessel = s_gameData.LocalPlayer?.Vessel;
+            if (vessel is not Object alive || !alive) return null; // destroyed mid-swap
+            if (vessel.VesselStatus is not VesselStatus status || !status || status.Player == null) return null;
+            IVesselStatus iv = status;
+            return iv.IsLocalUser && !iv.AutoPilotEnabled ? status : null;
         }
 
         void Rebind(VesselStatus vessel)

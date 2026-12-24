@@ -153,8 +153,9 @@ namespace CosmicShore.ScriptableObjects
                  "A person's holes only: an autopilot's keep their trained turn.")]
         [SerializeField, Range(0f, 1f)] float tiltTurnShare = 1f;
 
-        [Tooltip("Camera: up on the stick is up on the screen, even while the hull banks. Hull: the hull's own right and up.")]
-        [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Camera;
+        [Tooltip("Hull: stick up is the hull's up and stick right its right, around the nose, at any heading. " +
+                 "Camera: the camera's right and up, which mirror whenever the camera is not behind the hull.")]
+        [SerializeField] StoatSlingMath.AimFrame aimFrame = StoatSlingMath.AimFrame.Hull;
 
         [Tooltip("The squeeze a hole turns you by once the trigger is let go before it catches (a TAP places it): 0.5 = half " +
                  "way between swingMinDegrees and swingMaxDegrees, or the tilt's own share (tiltTurnShare) if that is more. " +
@@ -220,9 +221,11 @@ namespace CosmicShore.ScriptableObjects
 
         [Header("Mass - the hole eats, the stone stays (Yash, 2026-12-10; Docs/Stoat/MASS_PLAN.md)")]
         [Tooltip("Every this many prisms the placed holes swallow, the Stoat gains one whole petal of feedElement, straight " +
-                 "into its flower - no crystal. The count carries from hole to hole. 0 = off. Granted only on the machine " +
-                 "that simulates the hull; levels travel to the other peers from there.")]
-        [SerializeField, Range(0, 100)] int prismsPerFeedLevel = 10;
+                 "into its flower - no crystal. The count carries from hole to hole. 0 = off, and 0 SHIPS (Yash and Caleb, " +
+                 "2026-12-19: a hole dropped in a dense patch levelled Mass up for free; Mass comes from Mass crystals, as on " +
+                 "every other hull). Granted only on the machine that simulates the hull; levels travel to the other peers " +
+                 "from there.")]
+        [SerializeField, Range(0, 100)] int prismsPerFeedLevel;
         [Tooltip("The element the feed pays. Mass: a fed hole makes the next hole heavier (holePull).")]
         [SerializeField] Element feedElement = Element.Mass;
         [Tooltip("Off (Yash, 2026-12-10): only rival and neutral prisms feed; a hole in your own trail pays nothing. " +
@@ -232,14 +235,25 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] bool stoneEnabled = true;
         [Tooltip("A hole that fed on fewer prisms than this leaves nothing, so empty swings leave no litter.")]
         [SerializeField, Range(0, 50)] int stoneMinSwallowed = 3;
-        [Tooltip("The stone's size at Mass 0, x the hull's trail prism (VesselPrismController.TrailBaseScale).")]
-        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1.5f;
+        [Tooltip("The stone's base size, before the Mass rule below multiplies it. 20 x 0.75 x 5.5 is the Stoat's old " +
+                 "two-rail trail slab, which the stone was sized from until the Stoat laid one trail (Caleb, 2026-12-14); " +
+                 "kept so the stones did not change size with the trail.")]
+        [SerializeField] Vector3 stoneBaseScale = new(20f, 0.75f, 5.5f);
+        [Tooltip("The stone's size at Mass 0, x the stone's base size. The scale is uniform on all three axes, so the " +
+                 "stone's VOLUME (what the volume books score) goes with its cube: x2 here is x8 the mass.")]
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleAtZero = 1f;
         [Tooltip("Added to the stone's size for each Mass petal the Stoat has when the hole dies (linear).")]
-        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.5f;
+        [SerializeField, Range(0f, 2f)] float stoneScalePerPetal = 0.1f;
         [Tooltip("The smallest stone, x the trail prism.")]
-        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 1f;
-        [Tooltip("The largest stone, x the trail prism.")]
-        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 8f;
+        [SerializeField, Range(0.1f, 10f)] float stoneScaleMin = 0.5f;
+        [Tooltip("The largest stone, x the stone's base size. 2.5 (Yash, 2026-12-19, after the Brood Rush judge: 1.2, 1/102 of " +
+                 "the volume, left the Stoat the weakest builder; 2.5 is 1/11 of the volume the 5.6 before it gave and " +
+                 "puts a Mass 10 Stoat near the field's level).")]
+        [SerializeField, Range(1f, 20f)] float stoneScaleMax = 2.5f;
+        [Tooltip("A SUPER-shielded stone's size, x the size the rule above gives (Yash, 2026-12-12: \"those super shielded " +
+                 "prisms are so big, they need to be reduced by 60%\"). The Mass 5 Neutron Star's stone and the omni crystal's " +
+                 "super prism; a plain shielded stone is not scaled. Applied after the clamp, so it may go under stoneScaleMin. 1 = the same size.")]
+        [SerializeField, Range(0.1f, 2f)] float superStoneScale = 0.45f;
         [Tooltip("Seconds a stone lives. 0 (Yash, 2026-12-10): it lives as a trail prism does.")]
         [SerializeField, Min(0f)] float stoneLifetime;
         [Tooltip("MASS level 5, Neutron Star (Yash, 2026-12-10; Docs/Stoat/MASS_L5_PLAN.md): the stone is laid SUPER-shielded " +
@@ -268,7 +282,8 @@ namespace CosmicShore.ScriptableObjects
                  "by 30 percent\"): flying at a hole placed with the right stick at rest, the hull speeds up to this much more " +
                  "than a laid hole's warp by the time it reaches the hole (0.3 = 30% more), and keeps that as it is thrown " +
                  "straight on, fading over momentumSeconds. Scaled by how straight the hole was aimed, so a hole at full " +
-                 "tilt gets none and the bent swings fly as before. 0 = off.")]
+                 "tilt gets none and the bent swings fly as before. 0 = off. 0.72 since 2026-12-12 (Yash: 10% faster again than " +
+                 "0.56), about 116 u/s at the hole: faster than a turning swing.")]
         [SerializeField, Range(0f, 1f)] float straightPassBonus = 0f;
 
         [Tooltip("While the swing turns the hull, it flies this much faster than the swing's warp alone (0.15 = 15% more).")]
@@ -303,6 +318,33 @@ namespace CosmicShore.ScriptableObjects
                  "down\"): lift the swing above or below its plane and aim the exit arrow. The trigger still sets how far the hole " +
                  "turns you, up to 180 degrees. 1 = off.")]
         [SerializeField, Range(1f, 4f)] float swingSteerGain = 2f;
+
+        [Header("The left stick corrects a swing (Yash, 2026-12-12)")]
+        [Tooltip("A full push of the left stick AGAINST the swing's turn takes this share of the hole's turn away: the hole lets " +
+                 "go that much sooner (\"if we are rotating leftwards using a blackhole, and we feel we will rotate too much, we " +
+                 "can push our left-thumbstick towards right side\"). The stick's own turn (swingSteerGain) is on top. 0 = off.")]
+        [SerializeField, Range(0f, 1f)] float swingCorrectCut = 0f;
+        [Tooltip("After the hole lets go the turn dies away over swingEaseSeconds; a full push against it takes this share of " +
+                 "that time away, so the hull stops turning sooner (Yash, 2026-12-12: \"I can't stop earlier\"). 0 = off.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectTailCut = 0f;
+        [Tooltip("The correction's times (swingCorrectEaseSeconds, the cut tail) are for a swing turning at this many degrees a " +
+                 "second; a faster swing gets them shorter and a slower one longer, so a counter-push stops the hull within the " +
+                 "same ANGLE at any turn speed (Yash, 2026-12-12: \"we need to be able to redirect correctly during any turn " +
+                 "speeds\"). Lower = every swing stops in fewer degrees. 0 = off: the times as written.")]
+        [SerializeField, Range(0f, 360f)] float swingCorrectReferenceRate = 0f;
+        [Tooltip("A full push against the turn also takes this share of the swing's own turn rate away at once, so the stick's " +
+                 "pull on the heading grows with the swing's speed. 0 = off.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectRateCut = 0f;
+        [Tooltip("A full push WITH the swing's turn adds this share to the hole's turn.")]
+        [SerializeField, Range(0f, 0.5f)] float swingCorrectAdd = 0f;
+        [Tooltip("The correction follows the stick over this many seconds, so a jab of the thumb never ends a swing in one " +
+                 "frame. Longer is softer and slower to answer.")]
+        [SerializeField, Range(0f, 1f)] float swingCorrectEaseSeconds = 0.18f;
+        [Tooltip("The stick's push along the swing's turn under this does not correct it.")]
+        [SerializeField, Range(0f, 0.9f)] float swingCorrectDeadZone = 0.1f;
+        [Tooltip("The shape of the correction past the dead zone. The stick it reads is already eased (a half push reads 0.29), " +
+                 "so under 1 gives a half push a fair share; 1 = as the stick reads; over 1 = only a hard push corrects.")]
+        [SerializeField, Range(0.3f, 3f)] float swingCorrectCurve = 1f;
 
         [Header("Autopilot swing")]
         [Tooltip("An autopilot presses when its target is at least this many degrees off the nose, to the side it wants to " +
@@ -395,6 +437,8 @@ namespace CosmicShore.ScriptableObjects
         public float StoneScalePerPetal => stoneScalePerPetal;
         public float StoneScaleMin => stoneScaleMin;
         public float StoneScaleMax => stoneScaleMax;
+        public Vector3 StoneBaseScale => stoneBaseScale;
+        public float SuperStoneScale => Mathf.Clamp(superStoneScale, 0.1f, 2f);
         public float StoneLifetime => Mathf.Max(0f, stoneLifetime);
 
         /// <summary>The Stoat's Mass petals now, as every peer reads them (the replicated count): the stone's size.</summary>
@@ -429,6 +473,14 @@ namespace CosmicShore.ScriptableObjects
         public float FlickTravelRate => Mathf.Clamp(flickTravelRate, 0.5f, 20f);
         public float FlickEaseSeconds => Mathf.Clamp(flickEaseSeconds, 0.02f, 1f);
         public float SwingSteerGain => Mathf.Clamp(swingSteerGain, 1f, 4f);
+        public float SwingCorrectCut => Mathf.Clamp01(swingCorrectCut);
+        public float SwingCorrectTailCut => Mathf.Clamp(swingCorrectTailCut, 0f, 0.9f);
+        public float SwingCorrectReferenceRate => Mathf.Clamp(swingCorrectReferenceRate, 0f, 360f);
+        public float SwingCorrectRateCut => Mathf.Clamp(swingCorrectRateCut, 0f, 0.9f);
+        public float SwingCorrectAdd => Mathf.Clamp(swingCorrectAdd, 0f, 0.5f);
+        public float SwingCorrectEaseSeconds => Mathf.Clamp01(swingCorrectEaseSeconds);
+        public float SwingCorrectDeadZone => Mathf.Clamp(swingCorrectDeadZone, 0f, 0.9f);
+        public float SwingCorrectCurve => Mathf.Clamp(swingCorrectCurve, 0.3f, 3f);
         public float AiSlingMinTurnDegrees => Mathf.Clamp(aiSlingMinTurnDegrees, 0f, 180f);
         public float AiSlingIntervalSeconds => Mathf.Clamp(aiSlingIntervalSeconds, 0.5f, 20f);
         public float AiSlingMinDistance => Mathf.Max(0f, aiSlingMinDistance);

@@ -26,11 +26,12 @@
   now:
     s: part
     note: 'V1 is built as the slice and D1 deepens it on the device: the living galaxy, rival crews by the same rules, work
-      verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail
-      starts fresh from home (Shombith, 2026-11-25, commit db10caf70). The networked Ark, rival Arks in the world and
-      meeting other squads are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves
-      only at the dock, where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot
-      can ask to join (Docs/Voyages/CREW_MORALE.md).'
+      verbs, sagas, standing. Run once in Unity by Garrett. No voyage is kept for later: leaving ends it, and Set sail starts
+      fresh from home (Shombith, 2026-11-25, commit db10caf70). Since 2026-12-11 (PR #2857, in the 0.4.0 test round) three
+      squads can race the Ark Race, each for its own Ark, on one host''s session (Docs/Voyages/ARK_RACE.md, "Three squads",
+      step 1 of 4; not run in Unity). Strikes on another squad''s Ark, rival people in the world and meetings outside the
+      race are not built. Since 2026-11-30 (PR #2474, not run in Unity) the crew has morale: it moves only at the dock,
+      where a Restless pilot sent on a job they were Reluctant about leaves, and an impressed pilot can ask to join (Docs/Voyages/CREW_MORALE.md).'
   plan:
     note: 'V2 to V4: squads meet on arrival, placed by galactic traffic control so the meeting makes sense to both sides''
       missions. 3 to 6 legs, 20 to 40 minutes.'
@@ -47,21 +48,43 @@
     q: 'A voyage is 20 to 40 minutes and leaving abandons it, so a player whose sittings are six minutes (the commuter in
       Docs/LoopAtlas/personas/journeys.yaml) never finishes one. Docking where the player left is off for now: Shombith,
       2026-11-25, "for now there is no saving, if they leave they leave. Set sail restarts the level" (commit db10caf70).'
-    fill: Until saving returns, the port board always offers one job that fits a six-minute sitting (one cell out and
-      the way home at 2x), so a short sitting still ends at a dock with its find; the Crystal Run stays the longer job.
+    fill: Until saving returns, the port board always offers one job that fits a six-minute sitting (one cell out and the
+      way home at 2x), so a short sitting still ends at a dock with its find; the Crystal Run stays the longer job.
   - 'on': np
     q: The plan says a voyage is 3 to 6 legs and 20 to 40 minutes, but the one job the board offers since 2026-11-21 is
-      the Crystal Run (commit 00373d12f), and its 4-cell run takes about 8 minutes to its stop and 3 more home (commit
-      9addc48ee, the way home at 2x). Is the Crystal Run the short job by design, or the first leg of the longer voyage?
+      the Crystal Run (commit 00373d12f), and its 4-cell run takes about 8 minutes to its stop and 3 more home (commit 9addc48ee,
+      the way home at 2x). Is the Crystal Run the short job by design, or the first leg of the longer voyage?
     fill: The Crystal Run stays the short job (about 11 minutes, one sitting on a phone) and is the first leg the longer
       voyages chain, so a 20 to 40 minute voyage is 2 to 4 runs with a port between them.
   - 'on': npx
+    q: 'Since 2026-12-11 (PR #2857, Update 0.4) the Lamplighter at Lastlight is the first job that forks on what the crew
+      believes: mend her for 8 or strip her Lamp for 20, and a won strip moves a Merchant pilot -4 and a Pirate +2 (Docs/Voyages/LAMPLIGHTER.md
+      section 4). The port phase says pilots drum up jobs for their factions, but nothing says whether the player sees who
+      will be hurt before choosing, or whether a fork like this is the shape every job family should take.'
+    fill: 'Make the fork a phase of Port, "Choose what the job costs your crew": every job family offers a lawful and a
+      lawless path, and the briefing shows each pilot''s mood on the open path (CrewMoraleStore.PreviewConscience already
+      does) before Set sail, so morale is a stake the player picks, not only an outcome at the dock.'
+  - 'on': npx
     q: Crew morale moves only at the dock, and whether quitting a voyage counts as failing it (-1, on top of a Reluctant
-      send's -2) is still open (Docs/Voyages/CREW_MORALE.md, open decisions). Leaving ends a voyage today, so a player
-      whose sittings end mid-voyage would lose pilots for leaving, not for how they flew.
-    fill: Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a
-      harbour, or a lost Ark, moves it.
-  src: [Docs/Voyages/VOYAGES.md, Docs/Voyages/DEPTH.md, Docs/Voyages/HANDOFF.md, Docs/Voyages/CREW_MORALE.md]
+      send's -2) is still open (Docs/Voyages/CREW_MORALE.md, open decisions). Leaving ends a voyage today, so a player whose
+      sittings end mid-voyage would lose pilots for leaving, not for how they flew.
+    fill: Leaving is not failing. A voyage the player leaves settles no morale at all; only a voyage that ends at a harbour,
+      or a lost Ark, moves it.
+  - 'on': np
+    q: 'Garrett''s progression design (Docs/PROGRESSION_REWARDS.md section 3, 2026-12-16) makes each domain a loop of its
+      own: a Jade voyage pays credibility, which raises rank in Jade and opens better Jade work, and is lost on tempting
+      voyages; a Ruby voyage pays notoriety, which earns better-trusted jobs and is lost on getting caught; a Gold voyage pays
+      the most crystals, whose holding is the crew''s wealth, spent and risked on richer Gold missions and on faction shares.
+      The model has one voyage loop and no standing in it, so none of the three can be drawn, measured or timed.'
+    fill: 'Add three child loops under voyages (Jade standing, Ruby standing, Gold wealth), each with its earn, rise, spend
+      or lose, and better-voyage phases taken from section 3 and Docs/ECONOMY_MAP.yaml''s flows; notoriety is live today
+      (Docs/Voyages/DEPTH.md section 6), so the Ruby loop starts at Current part and the other two at Planned.'
+  src:
+  - Docs/PROGRESSION_REWARDS.md
+  - Docs/Voyages/VOYAGES.md
+  - Docs/Voyages/DEPTH.md
+  - Docs/Voyages/HANDOFF.md
+  - Docs/Voyages/CREW_MORALE.md
 - id: voy.port
   parent: voyages
   at: 0
@@ -80,19 +103,19 @@
   now:
     s: built
     note: 'Jobs for all 16 faction types in nine work verbs; pay follows the course and the standing. Every voyage sails
-      at the difficulty its pilot recommends and nobody changes it (Shombith, 2026-11-29, PR #2476). Fly with squad
-      sails at once with the Ark''s active squad, skipping the seat picker (PR #2469). Any owned hull can now sit in an
-      AI seat, flying its own arcade or Mass-Space mind to suit the job (Docs/Voyages/BEGINNER_AI.md).'
+      at the difficulty its pilot recommends and nobody changes it (Shombith, 2026-11-29, PR #2476). Fly with squad sails
+      at once with the Ark''s active squad, skipping the seat picker (PR #2469). Any owned hull can now sit in an AI seat,
+      flying its own arcade or Mass-Space mind to suit the job (Docs/Voyages/BEGINNER_AI.md).'
   holes:
   - 'on': np
-    q: Crew morale promises a warning and a seat forecast before a pilot is sent on a job they would leave over, but
-      Fly with squad skips the seat picker, where that forecast was to live, so one press can cost a pilot at the dock
-      with nothing said first.
+    q: Crew morale promises a warning and a seat forecast before a pilot is sent on a job they would leave over, but Fly
+      with squad skips the seat picker, where that forecast was to live, so one press can cost a pilot at the dock with
+      nothing said first.
     fill: The Fly with button carries the forecast itself (a Restless pilot who is Reluctant about this job is named on
       it) and asks once before it sails.
   - 'on': np
-    q: The difficulty is fixed at the job pilot's recommendation, and nothing on the board ties that recommendation to
-      the squad's own level, so a new player's only way to an easier voyage is to find an easier job.
+    q: The difficulty is fixed at the job pilot's recommendation, and nothing on the board ties that recommendation to the
+      squad's own level, so a new player's only way to an easier voyage is to find an easier job.
     fill: The port board always offers at least one job recommended at or below the squad's last finished difficulty.
   src:
   - Docs/Voyages/VOYAGES.md section 6.2
@@ -124,8 +147,8 @@
   holes:
   - 'on': n
     q: The leg's Now says wingmates fly escort roles and cites ARK_ESCORT.md, but since 2026-11-30 the Ark Race replaced
-      The Tollmoor Crossing's escort (commit 9c7664dda, Docs/Voyages/ARK_RACE.md), and its legs are hoops on a route
-      that swaps each leg. Is the escort still a leg the board offers, or is the race's leg now the one a player flies?
+      The Tollmoor Crossing's escort (commit 9c7664dda, Docs/Voyages/ARK_RACE.md), and its legs are hoops on a route that
+      swaps each leg. Is the escort still a leg the board offers, or is the race's leg now the one a player flies?
     fill: Both are legs. A leg is the lane between two cells; the job chooses what it asks (escort the Ark, race it through
       hoops, run crystals), so the leg's Now lists each job's version and cites both docs.
   src:
@@ -201,13 +224,24 @@
   - 'on': n
     q: Whether 'take the cell, the Ark regrows, move on' is the built loop or the intended one needs one editor run to confirm.
   - 'on': nx
-    q: Since 2026-12-01 a Frenzy in a voyage cell starts when any one domain reaches the cell's Frenzy volume, the squad's
-      own included, and no Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy
-      and fauna rules', PR 2489). So cultivators who grow their own volume too far stop their own Ark regrowing. Is that
-      tension meant to be part of 'the Ark regrows', and how does a player learn it?
-    fill: It is meant. The cultivator's job in a voyage becomes holding the domain's wedge just short of the centre of the
-      volume indicator; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens
-      names the cause.
+    q: No Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy and fauna rules',
+      PR 2489). Since 2026-12-18 one Frenzy rule serves every cell (d7a648aac, Garrett's design yes) - the voyage's Frenzy
+      reads the whole cell instead of the largest domain, the Ark's own hull no longer counts, and it ends at 85% of the
+      entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator
+      who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant
+      to be part of 'the Ark regrows', and how does a player learn it?
+    fill: It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the
+      volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the
+      nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause.
+  - 'on': nx
+    q: 'Since 2026-12-19 a locked rule says only a party game breaks the rules of the HyperSea (Docs/claude/LOCKED_RULES.md,
+      PR #3007), and Docs/ECOSYSTEM.md now names the voyage harbour''s MissionCellRules overlay (fauna every 120 s, no Ark
+      regrowth in a Frenzy, laid over every cell by VoyageHarbour through Cell.SetModeRules) as the next exception under
+      review. The step "The Ark regrows" leans on that overlay: if it goes, what stops an Ark healing in a Frenzy?'
+    fill: 'Derive it instead of laying it on: an Ark heals from its held nucleus, and a nucleus in a Frenzy cell is
+      contested by every creature and rival, so it is not held while the cell is in Frenzy. Then the no-heal rule falls
+      out of what a held nucleus means in every cell, the harbour overlay keeps only what is truly ecology (or goes),
+      and MissionFrenzyRulesTests checks the derived rule.'
   src:
   - Garrett's brief, 2026-11-18
   - Docs/Voyages/ARK_ESCORT.md
@@ -259,6 +293,13 @@
     note: V2 and V3. One squad hosts, one joins, in a managed peer-to-peer instance.
   src:
   - Docs/Voyages/VOYAGES.md sections 6 and 7
+  prop:
+    s: change
+    note: 'Grow the meeting from the Ark Race. Since 2026-12-11 (PR #2857, Update 0.4) three real squads race one host''s
+      session, each for its own Ark, with a Rivals feed and a podium (Docs/Voyages/ARK_RACE.md, Three squads, step 1). That
+      is the first meeting the game has, and its open steps 2 to 4 (strikes shared between machines, crystals by seeded
+      id, crew-vessel seats in the lobby, the next race with the same squads) are the plan''s ''one squad hosts, one joins''
+      already in motion. Make the race V2''s first meeting, then add a raid and a truce on the same session.'
 - id: voy.home
   parent: voyages
   at: 4

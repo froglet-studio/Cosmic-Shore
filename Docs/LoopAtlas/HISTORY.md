@@ -33,6 +33,14 @@ and pass `--git-dir` to that clone. Everything it writes is ignored by git: `his
 line counts, so a rebuild takes about a minute) and `history-out/` (`history.json`, `lenses.json`, `facts.json`).
 The nightly `history-atlas.yml` workflow builds it and keeps the output as a workflow artifact.
 
+**The committed snapshot.** So the People and Time views, and every "Worked on" and "Who worked on it" list, build on
+a shallow clone, in CI and on the froglet.games port, `python3 Tools/Build/froglet_atlas fetch-history` (on a full
+clone; fetches the PRs, then builds in memory) writes a compact summary of the same build to
+`Docs/LoopAtlas/views-in/history/` (under 2 MB, committed; the daily steward refreshes it). It keeps every person,
+pull request, swim lane, loop, area and month / week / day, the folder lenses, per-file effort split by person, and
+the commit cards of the last 14 days. The atlas reads, in order: `history-out/`, a live build when the clone is full
+and holds the PR cache, the snapshot, a live build without PRs (`views/_history.py`).
+
 ## Who: one person and one mode per commit
 
 Most commits are written by Claude, so a commit's git author rarely names the person who drove it. Each commit is

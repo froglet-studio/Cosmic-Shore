@@ -134,7 +134,7 @@ static class Program
                     "redline" => HeadlongCircuit.Generate(seed, Apply(RedlineCourse.ForIntensity(intensity), layer)),
                     "grizzlytime" => HeadlongCircuit.Generate(seed, Apply(GrizzlyTimeCourse.ForIntensity(intensity), layer)),
                     "slingshot" => HeadlongCircuit.Generate(seed, Apply(SlingshotCourse.ForIntensity(intensity), layer)),
-                    "threshertime" => HeadlongCircuit.Generate(seed, Apply(ThresherTimeCourse.ForIntensity(intensity), layer)),
+                    "threshertime" => ThresherTimeCourse.Build(seed, intensity),   // the clump lap since 2026-12-09
                     "wrasserun" => HeadlongCircuit.Generate(seed, Apply(WrasseRunCourse.ForIntensity(intensity), layer)),
                     "scarabrally" => SwitchbackCourse.Generate(seed, Apply(ScarabRallyCourse.ForIntensity(intensity), layer)),
                     "serpenttime" => HeadlongCircuit.Generate(seed, Apply(SerpentTimeCourse.ForIntensity(intensity), layer)),
@@ -248,6 +248,16 @@ static class Program
                     scene.Ring(ToV(st.Position), ToV(st.Axis), st.PortRadius, st.PortRadius * 0.05, gm, 48, 6);
                 }
                 return n;
+            }
+            case "treeline":
+            {
+                var pieces = new List<TreelineGrove.Piece>();
+                TreelineGrove.Lay(layer.GetProperty("intensity").GetInt32(), (float)layer.GetProperty("nucleus").GetDouble(),
+                                  (float)layer.GetProperty("membrane").GetDouble(), pieces);
+                foreach (var p in pieces)
+                    AddPrism(scene, new SpawnPoint(p.Position, p.Rotation, TreelineGrove.PrismScale),
+                             pal.For(Domains.Blue, p.Shielded ? PrismKind.Shielded : PrismKind.Plain));
+                return pieces.Count;
             }
             case "box":
             {

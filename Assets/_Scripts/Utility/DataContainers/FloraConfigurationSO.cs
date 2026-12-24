@@ -19,12 +19,17 @@ namespace CosmicShore.Utility
                  "GROWTH stays LOCAL and is expected to differ per peer: a plant's shape is " +
                  "emergent from the local spatial index (it reserves against this peer's own " +
                  "occupancy, trails included), so a shared seed could not make the shapes match " +
-                 "and is deliberately not attempted. Off = today's fully client-local forest.\n\n" +
-                 "The prefab must also carry NetworkObject-free replication through the CELL's " +
-                 "FloraNetworkSync (the Cell holds the slot list; flora carry no NetworkObject of " +
-                 "their own), and the cell must have that component; without it this flag is " +
-                 "inert, so a half-wired species degrades to local, never to broken.")]
-        public bool NetworkSynced = false;
+                 "and is deliberately not attempted.\n\n" +
+                 "ON BY DEFAULT since 2026-12-12 (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S3): every " +
+                 "flora family passes the replication audit (Docs/ECOSYSTEM_NETWORK_SYNC.md §4), so a " +
+                 "config that says nothing replicates. Turn it OFF only with a reason written in " +
+                 "Tools/Build/author_flora_sync_assets.py's OPT_OUT table, whose --check fails on an " +
+                 "unexplained off.\n\n" +
+                 "Replication rides the CELL's FloraNetworkSync (flora carry no NetworkObject of their " +
+                 "own). Every networked scene's Cell carries one; a party CLIENT plants none of a synced " +
+                 "species itself (CellLifeSpawnerBase's client gate), so a networked cell without it " +
+                 "would leave a guest's forest bare.")]
+        public bool NetworkSynced = true;
         [MinMax(0f, 1f)]
         public float SpawnProbability;
         public int InitialSpawnCount;
@@ -340,6 +345,29 @@ namespace CosmicShore.Utility
                  "reach, so its seat is fitted until those clear the heart's full swing - authored by " +
                  "Tools/Build/fit_quasicrystal_strut_sizes.py (Docs/ECOSYSTEM.md 65). -1 = keep prefab.")]
         public float HeartSeatInset = -1f;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config wears the STAR SHIELDS (Docs/ECOSYSTEM.md 37.12) " +
+                 "whether or not the global switch in Resources/QuasicrystalStarShieldConfig is on. The founder stamps it " +
+                 "on the colony's lattice, so every daughter has it too. Off = follow the global switch.")]
+        public bool QuasicrystalStarShields = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config re-tiles under the PHASON DRIFT " +
+                 "(Docs/ECOSYSTEM.md 37.13) whether or not the global switch in Resources/QuasicrystalPhasonDriftConfig " +
+                 "is on. Stamped on the colony's lattice by the founder. Off = follow the global switch.")]
+        public bool QuasicrystalPhasonDrift = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config BREATHES BY ITS CAGES (Docs/ECOSYSTEM.md 37.17). " +
+                 "Its plants hop struts across dodecahedra and back, and a strut wears the element's state while a cage " +
+                 "it is on is complete (Mass: thin rhombohedra, shield; Charge: icosahedra, danger; Space: dodecahedra, " +
+                 "shield; Time: triacontahedra, danger). The element's own armour laws are off for such a colony, and it " +
+                 "takes no part in the star shields or the phason drift. Stamped on the colony's lattice by the founder.")]
+        public bool QuasicrystalCageBreath = false;
+
+        [Tooltip("QUASICRYSTAL only: a colony founded from this config buds its NEAREST open heart first, so it fills in " +
+                 "from its founder as one solid crystal (Docs/ECOSYSTEM.md 37.17). Same hearts, same spacing; off is the " +
+                 "shipped order, a draw among every open heart, which leaves the large cages of Charge and Time open " +
+                 "for a long while.")]
+        public bool QuasicrystalPackedBirths = false;
 
         [Tooltip("PHYLLOTACTIC species only: scales the WHOLE plant uniformly - every segment, every whorl " +
                  "and every prism's cross-section - so its shape and prism count are identical and its volume is " +

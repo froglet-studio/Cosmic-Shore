@@ -59,6 +59,7 @@ namespace CosmicShore.Content.Shaders
             // URP RenderFace: Front = 2, Back = 1, Both = 0, the same numbers as the cull mode.
             prog.Cull = t.RenderFace == 2 ? 2 : t.RenderFace == 1 ? 1 : 0;
             prog.ZWrite = t.ZWriteControl switch { 1 => 1, 2 => 0, _ => -1 };
+            prog.ZTest = t.ZTestMode is >= 1 and <= 8 ? t.ZTestMode : 4;
             if (graph.Keywords.Count > 0) prog.Approximations.Add($"Keywords: {string.Join(", ", graph.Keywords)} compiled with every keyword off");
 
             var unit = new Unit(this, prog);

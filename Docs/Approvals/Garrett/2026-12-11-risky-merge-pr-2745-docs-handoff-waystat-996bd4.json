@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-11-risky-merge-pr-2745-docs-handoff-waystat-996bd4",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-11T06:01:42+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2745 (docs(handoff): Waystation and Thresher Time open, sync 20 page actions) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Voyages map",
+  "branch": "claude/cross-cell-time-clumps",
+  "pr": 2745,
+  "commit": "1ad49ef68",
+  "paths": [
+    "Docs/Approvals/Caleb/2026-11-10-the-ftue-lane-s-ask-them-first-note-now-808309.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-12-the-swim-lanes-board-now-opens-with-a-lo-576856.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-17-approvals-py-entries-can-carry-risky-mer-07cf90.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-18-every-stale-card-re-rendered-by-cardart-dc71df.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-20-a-manta-decoy-is-now-built-from-the-exec-e552c3.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-20-a-new-non-locked-section-code-is-designe-da9c98.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-20-froglet-tasks-the-team-tasks-skill-team-5ae8f1.20261211T040732Z.reply.json",
+    "Docs/Approvals/Caleb/2026-11-25-pr-2331-the-manta-s-trailvolume-now-scal-3e4de0.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-10-glasshouse-gamemodes-88-the-angler-s-mas-dc93aa.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-10-the-generator-emitted-every-hull-time-ra-517ed6.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-11-lanes-now-cover-games-automatic-from-the-d2ca1d.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-11-lantern-towers-from-i2-a-share-of-down-h-faa7ea.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-11-redline-round-5-2026-11-11-with-soar-now-c30fa6.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-12-ship-now-runs-trunk-doctor-py-gate-befor-d4f9c9.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-12-the-voyage-window-s-four-tabs-are-redraw-79f8da.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-13-ship-s-1272-line-skill-md-is-now-a-559-l-e290f0.20261211T040732Z.reply.json",
+    "Docs/Approvals/Garrett/2026-11-13-the-voyages-tab-is-rebuilt-as-two-screen-4188aa.20261211T040732Z.reply.json",
+    "Docs/Approvals/Shombith/2026-11-10-the-manta-s-charge-moved-off-the-bloom-s-2271ba.20261211T040732Z.reply.json",
+    "Docs/Approvals/Shombith/2026-11-11-lantern-towers-on-top-of-the-drop-tower-97b3e0.20261211T040732Z.reply.json",
+    "Docs/Handoffs/H-20261113-voyages-399835.20261113T162718.seen.json",
+    "Docs/Handoffs/H-20261211-threshertime-501199.json",
+    "Docs/Handoffs/H-20261211-waystation-412d5a.json"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Voyages map"
+    }
+  ]
+}

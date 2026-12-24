@@ -27,6 +27,8 @@ Usage:
     python3 Tools/Build/author_voyage_assets.py --self-test # negative controls
 """
 import copy
+import functools
+import glob
 import hashlib
 import json
 import os
@@ -40,6 +42,7 @@ from author_pilot_assets import (  # noqa: E402  (shared YAML and enum helpers)
 from author_callsign_assets import CALLSIGNS  # noqa: E402
 
 SPEC = "Docs/Voyages/voyage_slice.json"
+VOYAGE_SCENE = "Assets/_Scenes/Voyage.unity"
 PILOT_SPEC = "Docs/Pilots/pilots_and_artifacts.json"
 OUT_DIR = "Assets/Resources/Voyages"
 OUT = OUT_DIR + "/VoyageContent.asset"
@@ -130,6 +133,11 @@ LINES_FIELDS += [
 # Ark Race round 5 (Shombith 2026-12-03): the boost, the pass calls, the finish card and the race end board.
 LINES_FIELDS += [
     "ToastRaceBoost", "ToastRaceBoostSub", "RaceBoostIn", "RaceBoostOn", "ToastRacePassYou", "ToastRaceYouPass", "ToastRacePass", "ToastRacePassSub", "RacePlace1", "RacePlace2", "RacePlace3", "RacePlaceOut", "RaceFinishKicker", "RaceFinishTitle", "RaceFinishLine", "RaceEndKicker", "RaceEndTitleWon", "RaceEndTitle", "RaceEndTitleOut", "RaceEndBanked", "RaceEndBankedOut", "RaceEndIn", "RaceEndInYou", "RaceEndOut", "RaceEndSailing", "RaceEndCrew", "RaceEndCollected", "RaceEndYou", "RaceEndWingmate", "RaceEndAi", "RaceEndFriend", "RaceEndTop", "RaceEndBest",
+]
+
+# The Lamplighter at Lastlight (Docs/Voyages/LAMPLIGHTER.md; Shombith 2026-12-08, Frogma Rev 180 A, HUD A).
+LINES_FIELDS += [
+    "ToastLampMet", "ToastLampMetMend", "ToastLampMetStrip", "ToastLampElement", "ToastLampElementSub", "ToastLampRelit", "ToastLampRelitSub", "ToastLampBroke", "ToastLampBrokeSub", "ToastLampTaken", "ToastLampTakenSub", "ToastLampDropped", "ToastLampDroppedSub", "ToastLampBanked", "ToastLampBankedSub", "ToastLampLost", "ToastLampLostSub", "ObjectiveLampGoal", "ObjectiveLampReach", "ObjectiveLampMend", "ObjectiveLampMendCarried", "ObjectiveLampStrip", "ObjectiveLampLoose", "ObjectiveLampCarried", "ObjectiveLampCarriedYou", "ObjectiveLampFigure", "ScoreLampMendTitle", "ScoreLampStripTitle", "ScoreLampLostTitle", "ScoreLampStats", "ScoreLampLamp", "ScoreLampMood", "ScoreLampMove", "ScoreLampLeaves", "BriefForkHead", "BriefForkMood", "BriefForkMove",
 ]
 
 # Crystal Run's job keys (JobTemplate in VoyageContent.cs): an always-offered job counted from the moment the Ark sails.
@@ -250,6 +258,22 @@ def enums():
 
 # ── Validation ───────────────────────────────────────────────────────────────
 
+@functools.lru_cache(maxsize=1)
+def sea_worlds():
+    """The names (CellName) of the cells the voyage scene lists, which are the worlds a location may name."""
+    paths = {}
+    for meta in glob.glob(os.path.join(ROOT, "Assets/_SO_Assets/Cell Configs/**/*.asset.meta"), recursive=True):
+        with open(meta, encoding="utf-8") as fh:
+            paths[re.search(r"guid: (\w{32})", fh.read()).group(1)] = meta[:-5]
+    names = set()
+    for g in re.findall(r"CellConfigs\.Array\.data\[\d+\]'\n *value: *\n *objectReference: \{fileID: \d+, guid: (\w{32})",
+                        read(VOYAGE_SCENE).replace("\r\n", "\n")):
+        if g in paths:
+            with open(paths[g], encoding="utf-8") as fh:
+                names.add(re.search(r"(?m)^  CellName: *(.*?)\s*$", fh.read()).group(1))
+    return names
+
+
 def validate(spec):
     """Problems an author must fix, one per line (the C# VoyageContent.Validate checks the structural ones at runtime)."""
     errors = []
@@ -285,6 +309,8 @@ def validate(spec):
                 errors.append(f"{l['id']}: galaxy z {g[2]} is outside the disk (500 ly either side of the midplane)")
             elif (g[0] ** 2 + g[1] ** 2) ** 0.5 < 80:
                 errors.append(f"{l['id']}: galaxy position is inside the Heart's closed well")
+        if l.get("world") and l["world"] not in sea_worlds():
+            errors.append(f"{l['id']}: {VOYAGE_SCENE} lists no cell named {l['world']}")
         if l["experience"] in SEALED:
             if l.get("vaults", 0) < 1 or not l.get("finds"):
                 errors.append(f"{l['id']}: a vault field or hoard needs vaults and finds")
@@ -617,6 +643,22 @@ def validate(spec):
         for k in ("say", "lore"):
             if not t.get(k, "").strip():
                 errors.append(f"voyage type {ty}: no {k}")
+    # A fork (Frogma Rev 180 A): two named voyages of one lore, one card, the briefing picks the path. Each names the
+    # other, both go to the same place under the same name, and each has its path's button words.
+    by_id = {v.get("id"): v for v in spec.get("voyages", [])}
+    for v in spec.get("voyages", []):
+        fork = v.get("fork", "")
+        if not fork:
+            continue
+        other = by_id.get(fork)
+        if other is None or other is v:
+            errors.append(f"voyage {v.get('id')}: fork {fork!r} is no other voyage")
+        elif other.get("fork") != v.get("id"):
+            errors.append(f"voyage {v.get('id')}: fork {fork} does not fork back")
+        elif other.get("to") != v.get("to") or other.get("name") != v.get("name"):
+            errors.append(f"voyage {v.get('id')}: fork {fork} goes elsewhere or by another name")
+        if not v.get("path", "").strip() or not v.get("pathLine", "").strip():
+            errors.append(f"voyage {v.get('id')}: a fork needs its path and pathLine")
     for v in spec.get("voyages", []):
         if v.get("type") not in typed:
             errors.append(f"voyage {v.get('id')}: its type {v.get('type')} has no giver")
@@ -643,7 +685,7 @@ def to_model(spec):
         loc = {"Id": l["id"], "Name": l["name"], "Blurb": l.get("blurb", ""), "Experience": e["exp"][l["experience"]],
                "Home": e["domains"][l.get("home", "Blue")], "ChartX": x, "ChartY": y, "ChartZ": z}
         loc.update(galaxy(l))
-        loc.update({"Cell": l["cell"], "Vaults": l.get("vaults", 0), "Finds": list(l.get("finds", [])),
+        loc.update({"Cell": l["cell"], "WorldName": l.get("world", ""), "Vaults": l.get("vaults", 0), "Finds": list(l.get("finds", [])),
                     "HoldSeconds": l.get("hold", 60), "RestPressure": l.get("restPressure", 0),
                     "RestBloom": l.get("restBloom", 0), "Uncharted": bool(l.get("uncharted", False)),
                     "RestockDays": l.get("restockDays", 0)})
@@ -730,7 +772,8 @@ def to_model(spec):
     # The named voyages (Milestone 2, Docs/Voyages/MILESTONE_2.md section 2).
     m["Voyages"] = [{"Id": v["id"], "Type": v["type"], "Name": v["name"], "From": v.get("from", ""), "To": v["to"],
                      "Difficulty": int(v.get("difficulty", 2)), "Cells": int(v.get("cells", 1)), "Line": v.get("line", ""),
-                     "Rival": v.get("rival", "")}
+                     "Rival": v.get("rival", ""), "Fork": v.get("fork", ""), "Path": v.get("path", ""),
+                     "PathLine": v.get("pathLine", "")}
                     for v in spec.get("voyages", [])]
     return m
 
@@ -914,6 +957,7 @@ def self_test():
         "a missing sea name": lambda s: s["hud"].pop("SeaReef"),
         "a hud key that is no field": lambda s: s["hud"].update(NoSuchLine="x"),
         "a lane profile of the wrong length": lambda s: s["lanes"][0].update(profile=[1.0, 1.0, 1.0]),
+        "a world the voyage scene does not list": lambda s: s["locations"][3].update(world="Atlantis Two"),
         "a rest pressure past 3": lambda s: s["locations"][3].update(restPressure=4),
         "an uncharted port": lambda s: s["locations"][3].update(uncharted=True),
         "an uncharted place no lane reaches from charted water": lambda s: [ln.update(cells=1) for ln in s["lanes"] if False] or s["lanes"].append({"from": uncharted(s)["id"], "to": "loc.harbour.jade", "cells": 1}) or [s["lanes"].remove(ln) for ln in list(s["lanes"]) if uncharted(s)["id"] in (ln["from"], ln["to"]) and not s["locations"][0]["id"] in (ln["from"], ln["to"])] and uncharted(s).update(dummy=1) if False else s["locations"].append({"id": "loc.lost", "name": "Lost", "experience": "Lair", "chart": [0, 0, 0], "galaxy": [2000, 2000, 0], "cell": 0, "uncharted": True, "blurb": "x"}),
@@ -936,6 +980,8 @@ def self_test():
         "a voyage at difficulty 10": lambda s: s["voyages"][0].update(difficulty=10),
         "a voyage of an unknown type": lambda s: s["voyages"][0].update(type="job.nope"),
         "a voyage to nowhere": lambda s: s["voyages"][0].update(to="loc.nowhere"),
+        "a fork that does not fork back": lambda s: next(v for v in s["voyages"] if v.get("fork")).update(
+            fork=next(v["id"] for v in s["voyages"] if not v.get("fork") and v["type"] != "escort")),
         "an escort from nowhere": lambda s: next(v for v in s["voyages"] if v["type"] == "escort").update(**{"from": ""}),
         "a rival with an unknown temper": lambda s: s["rivals"][0].update(temper="Sleepy"),
         "a saga chapter whose job is another type's work": lambda s: s["sagas"][0]["chapters"][0].update(job="job.courier.dispatch"),

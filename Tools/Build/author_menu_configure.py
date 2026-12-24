@@ -1294,6 +1294,7 @@ CREW_KINDS = ("arcade",)
 CREW_H, CREW_SPOTS = 144, 4                          # the picture is CREW_H square; four seats (the Orca's)
 CREW_FACE, CREW_ROW_GAP, CREW_LIST_GAP = 28, 4, 14
 CREW_ROW_H = (CREW_H - (CREW_SPOTS - 1) * CREW_ROW_GAP) // CREW_SPOTS
+CREW_INVITE_W, CREW_INVITE_H = 52, 16                # the Invite pill under an empty seat's face (arc.social)
 ORCA_SQUAD_ART = K.meta_guid("Assets/_Graphics/CardImages/Orca_large.png")   # placeholder until a card binds a hull
 
 
@@ -1676,6 +1677,15 @@ def g_crew(cfg, y):
         badge.add("cg", 225, canvas_group(False))
         image_node(badge, f"{key}/Ai/Plate", "Plate", STRETCH, "SurfaceVeryDark", K.kit_sprite("kit_pill_line1"), sliced=True)
         label(badge.child(N(f"{key}/Ai/Word", "Word", STRETCH)), "AI", "Label", "NeutralLightest", align="center")
+        # The atlas's arc.social proposal (2026-12-09, "a crew vessel's empty seat is the invite"): a pill under an empty
+        # seat's face that opens the party panel's friends list. Its word is the stage's authored `invite` field, so the
+        # label ships empty (like a row's Verb); hidden at rest and shown only on a seat a friend could take.
+        inv = spot.child(N(f"{key}/Invite", "Invite", R((0.5, 0), None, (0, -2), (CREW_INVITE_W, CREW_INVITE_H), (0.5, 1))))
+        inv.add("cg", 225, canvas_group(False))
+        image_node(inv, f"{key}/Invite/Plate", "Plate", STRETCH, "Selection", K.kit_sprite("kit_pill_line1"), sliced=True,
+                   raycast=True)
+        label(inv.child(N(f"{key}/Invite/Word", "Word", STRETCH)), "", "Label", "TextLight", align="center")
+        inv.add("audio", 114, A.menu_audio(2)).add("button", 114, tint_button(f"{key}/Invite/Plate", normal=1))
         spot.add("audio", 114, A.menu_audio(2)).add("button", 114, tint_button(f"{key}/Ring", normal=1))
     list_x = CREW_H + CREW_LIST_GAP
     list_w = G_INNER - list_x
@@ -1708,7 +1718,10 @@ def g_crew(cfg, y):
             f"    Button: {ref(ctx.c(f'CrewStage/Spot{i}', 'button'))}\n"
             f"    Ring: {ref(ctx.c(f'CrewStage/Spot{i}/Ring', 'img'))}\n"
             f"    Face: {ref(ctx.c(f'CrewStage/Spot{i}/Face', 'img'))}\n"
-            f"    AiBadge: {ref(ctx.c(f'CrewStage/Spot{i}/Ai', 'cg'))}\n" for i in range(CREW_SPOTS))
+            f"    AiBadge: {ref(ctx.c(f'CrewStage/Spot{i}/Ai', 'cg'))}\n"
+            f"    Invite: {ref(ctx.c(f'CrewStage/Spot{i}/Invite', 'button'))}\n"
+            f"    InviteGroup: {ref(ctx.c(f'CrewStage/Spot{i}/Invite', 'cg'))}\n"
+            f"    InviteWord: {ref(ctx.c(f'CrewStage/Spot{i}/Invite/Word', 'tmp'))}\n" for i in range(CREW_SPOTS))
         + "  rows:\n" + "".join(
             f"  - Group: {ref(ctx.c(f'CrewStage/Row{i}', 'cg'))}\n"
             f"    Button: {ref(ctx.c(f'CrewStage/Row{i}', 'button'))}\n"
@@ -1717,7 +1730,7 @@ def g_crew(cfg, y):
             f"    Element: {ref(ctx.c(f'CrewStage/Row{i}/Element', 'tmp'))}\n"
             f"    Occupant: {ref(ctx.c(f'CrewStage/Row{i}/Occupant', 'tmp'))}\n"
             f"    Verb: {ref(ctx.c(f'CrewStage/Row{i}/Verb', 'tmp'))}\n" for i in range(CREW_SPOTS))
-        + "  aiName: AI\n  yourSeat: Your seat\n  sitHere: Sit here\n  taken: Taken\n"
+        + "  aiName: AI\n  yourSeat: Your seat\n  sitHere: Sit here\n  taken: Taken\n  invite: Invite\n"
         + f"  colorSet: {K.ref(11400000, COLOR_SET, 2)}\n"
         f"  theme: {K.ref(11400000, K.THEME, 2)}\n"))
     return stage
@@ -3145,6 +3158,8 @@ def validate_g(text, body, V, kind, view):
     assert order[0] > order[1], f"{view}: Difficulty must sit above Domain, as the board draws them"
     assert f"aiProfiles: {{fileID: 11400000, guid: {AI_PROFILES}" in lineup, f"{view}: the AI seats have no portraits"
     words = " ".join(re.findall(r"^  m_text: (.*)$", text, re.M)).lower()
+    # The general INVITE A FRIEND button stays gone. A crew hull's empty seat carries its own Invite (the atlas's arc.social
+    # proposal, 2026-12-09); its word is ConfigureCrewStage's authored `invite` field, never a label's m_text, so this holds.
     assert "invite" not in words, f"{view}: an invite control is back (Shombith: remove the invite a friend button)"
     assert "hold" not in words, f"{view}: START holds again (Shombith: remove the hold to launch, START is enough)"
     _, start = comp_doc(text, V("Start/Button#button"))
@@ -3171,7 +3186,12 @@ def validate_crew(text, card, V, kind, view):
     assert stage.count("  - Rect: ") == CREW_SPOTS and stage.count("  - Group: ") == CREW_SPOTS, \
         f"{view}: the crew stage needs {CREW_SPOTS} faces and {CREW_SPOTS} rows"
     assert "{fileID: 0}" not in stage.split("  hullImage:")[1].split("  aiName:")[0], f"{view}: a part of the crew stage is unwired"
-    for word in ("aiName: AI", "yourSeat: Your seat", "sitHere: Sit here", "taken: Taken"):
+    assert stage.count("    Invite: ") == CREW_SPOTS and stage.count("    InviteWord: ") == CREW_SPOTS, \
+        f"{view}: every seat face needs its Invite pill (the arc.social proposal: an empty seat is the invite)"
+    for i in range(CREW_SPOTS):
+        assert "  m_Alpha: 0\n" in A.doc_of(text, V(f"CrewStage/Spot{i}/Invite#cg"))[1], \
+            f"{view}: seat {i}'s Invite shows at rest (it is for an empty seat only)"
+    for word in ("aiName: AI", "yourSeat: Your seat", "sitHere: Sit here", "taken: Taken", "invite: Invite"):
         assert f"  {word}\n" in stage, f"{view}: the crew stage's word '{word}' is not authored"
     assert "  m_Alpha: 0\n" in A.doc_of(text, V("CrewStage#cg"))[1], f"{view}: the crew stage shows at rest (it is for crew hulls only)"
     y = lambda k: float(re.search(r"m_AnchoredPosition: \{x: [-\d.]+, y: ([-\d.]+)\}", A.doc_of(text, V(f"{k}#rt"))[1]).group(1))

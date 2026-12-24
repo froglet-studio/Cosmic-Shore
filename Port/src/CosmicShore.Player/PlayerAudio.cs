@@ -75,6 +75,21 @@ namespace CosmicShore.Player
             return backend;
         }
 
+        static bool s_hushed;
+
+        /// <summary>
+        /// A host's warm player (--owner, the Froglet Hub) waits hidden in the main menu, whose living sea, vessels and
+        /// creatures sound all the time: nobody sees it, so nobody hears it. Muted while its window is hidden (and no
+        /// --link host draws its frames), heard again the moment a level is shown. Called every tick; acts on a change.
+        /// </summary>
+        public static void Hush(bool hush)
+        {
+            if (hush == s_hushed) return;
+            s_hushed = hush;
+            RuntimeManager.MuteAllEvents(hush);
+            Console.WriteLine(hush ? "[fmod] hidden: muted until a level is shown" : "[fmod] shown: sound on");
+        }
+
         public static void Stop(FmodNativeBackend backend)
         {
             if (backend == null) return;

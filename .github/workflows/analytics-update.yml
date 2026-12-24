@@ -1,0 +1,62 @@
+# Analytics update (Shombith, 2026-12-23: "I don't want terminal ... analytics can also be updated through actions").
+# Asks the Froglet Analytics VM to run its self-update now, then waits until /healthz shows the new code. The VM
+# does the update itself, as root, and restarts only if the server's own tests pass on the new code
+# (Tools/Analytics/server/self-update.sh). This job holds no SSH key: it sends one admin-key request.
+#
+# Runs on a merge into bleeding-edge that changes the server, the console or the event schema (the code the VM
+# follows), and by hand: Actions > Analytics update > Run workflow. Free: Cosmic-Shore is public.
+# Needs the repository secret ANALYTICS_ADMIN_KEY (a key from admin_keys in the VM's config.json).
+name: Analytics update
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bleeding-edge]
+    paths:
+      - Tools/Analytics/server/**
+      - Tools/Analytics/console/**
+      - Docs/Analytics/EVENT_SCHEMA.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analytics-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SERVER: https://analytics.130-210-34-146.sslip.io
+      KEY: ${{ secrets.ANALYTICS_ADMIN_KEY }}
+    steps:
+      - name: Ask the VM to update
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Add the repository secret ANALYTICS_ADMIN_KEY (an admin key of the Analytics server)."
+            exit 1
+          fi
+          commit() { curl -fsS "$SERVER/healthz" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || true; }
+          before="$(commit)"
+          want="$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/bleeding-edge | cut -f1)"
+          echo "running: ${before:-unknown}   bleeding-edge: $want"
+          code="$(curl -sS -o reply.json -w '%{http_code}' -X POST "$SERVER/v1/update" \
+                  -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{}')"
+          cat reply.json; echo
+          if [ "$code" != "202" ]; then
+            echo "::error::The server answered HTTP $code. A server older than this workflow has no /v1/update yet:"
+            echo "::error::it gets it at its nightly update (04:20 UTC), or now with: sudo froglet-analytics-update"
+            exit 1
+          fi
+          if [ "$before" = "$want" ]; then echo "Already on the newest code."; exit 0; fi
+          for i in $(seq 1 40); do
+            sleep 15
+            now="$(commit)"
+            [ -z "$now" ] && { echo "the server is restarting..."; continue; }
+            if [ "$now" != "$before" ]; then echo "Updated: ${before:0:9} -> ${now:0:9}"; exit 0; fi
+          done
+          echo "::error::Still on ${before:0:9} after 10 minutes. The new code most likely failed the server's own tests,"
+          echo "::error::so the VM kept the running code (the Analytics server README, Updates, says where it logs why)."
+          exit 1

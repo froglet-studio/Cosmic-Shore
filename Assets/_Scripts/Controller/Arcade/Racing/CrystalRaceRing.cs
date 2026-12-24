@@ -120,6 +120,11 @@ namespace CosmicShore.Gameplay
         public static float MouthRadiusFor(float intensityOneRadius, float intensityFourFraction, int intensity) =>
             intensityOneRadius * Mathf.Lerp(1f, intensityFourFraction, (Mathf.Clamp(intensity, 1, 4) - 1) / 3f);
 
+        /// <summary>This ring's authored mouth radius at <paramref name="intensity"/>. Read off the PREFAB by Skim
+        /// Race's ring placement (<see cref="SkimRaceHoops"/>), before any ring stands.</summary>
+        public float MouthRadiusAt(int intensity) =>
+            MouthRadiusFor(intensityOneMouthRadius, intensityFourMouthFraction, intensity);
+
         /// <summary>The ring currently standing for this crystal, or null before it is raised.</summary>
         public RaceGateRing Ring => _ring;
 
@@ -310,7 +315,7 @@ namespace CosmicShore.Gameplay
             // is one frame long rather than the whole latch window.
             bool latched = Time.time - _reportedAt < reportRetrySeconds;
 
-            float maxStep = maxPlausibleSpeed * Time.deltaTime * 2f + 5f;
+            float maxStep = RingStepGuard.MaxStep(maxPlausibleSpeed);
             float maxStepSqr = maxStep * maxStep;
 
             var players = gameData.Players;
@@ -343,7 +348,7 @@ namespace CosmicShore.Gameplay
 
                 Vector3 cur = t.position;
                 // Sampled every frame, ahead of every skip below, so the probe's next segment is one frame long.
-                bool probeFlew = sample.Probe.Advance(vessel, maxStepSqr, out var probePrev, out var probeCur);
+                int probesFlew = sample.Probe.Advance(vessel, maxStepSqr);
                 int teleports = TeleportCountOf(vessel);
                 if (!sample.HasLastPosition || teleports != sample.TeleportCount)
                 {
@@ -365,7 +370,9 @@ namespace CosmicShore.Gameplay
                 // The crystal's own domain rule. A pilot it would refuse threads nothing.
                 if (impactor && !impactor.AcceptsDomain(collector.OwnDomain)) continue;
 
-                if (!_ring.CrossedMouth(prev, cur) && !(probeFlew && _ring.CrossedMouth(probePrev, probeCur))) continue;
+                if (!_ring.CrossedMouth(prev, cur)
+                    && !(probesFlew > 0 && sample.Probe.AnyCrossed(_ring, static (ring, a, b) => ring.CrossedMouth(a, b))))
+                    continue;
 
                 _reportedAt = Time.time;
                 latched = true;

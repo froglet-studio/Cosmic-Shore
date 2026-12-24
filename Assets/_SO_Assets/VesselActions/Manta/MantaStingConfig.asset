@@ -24,7 +24,7 @@ MonoBehaviour:
     Value: 1
     Min: 1
     Max: 1.5
-    element: 1
+    element: 4
     UseFloor: 1
     Floor: 0.5
   plantSpeedMargin: 0
@@ -32,6 +32,14 @@ MonoBehaviour:
   - {fileID: 3479271500403630839, guid: 457e8bc651da151132eb1c90adb8b3bb, type: 3}
   bloomMaterial: {fileID: 0}
   fuseBlastScale: 70
+  blastScale:
+    Enabled: 1
+    Value: 1
+    Min: 1
+    Max: 1.5
+    element: 1
+    UseFloor: 1
+    Floor: 0.5
   kabloomBlastScale: 140
   omniScalePerExtraBomb: 0.35
   omniScaleMultiplierMax: 3

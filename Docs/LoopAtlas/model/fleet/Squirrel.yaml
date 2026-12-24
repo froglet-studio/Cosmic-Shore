@@ -1,13 +1,22 @@
 # Loop Atlas model: vessel Squirrel. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Squirrel
+identity:
+  playerPitch: Get in your flow and stay there. Hard decisions are for other classes. You’re here to bounce around and ride your
+    speed tubes, leaving a wake of creation and destruction.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Skimming
     does: Every prism you skim past gives you boost energy, and that energy is your speed. Keep threading close to mass
       to stay fast.
     trigger: Passive - skim prisms
-    scales: More Time gives more boost energy for each prism you skim.
+    scales: More Time gives more boost energy for each prism you skim, and shortens the cooldown between Boost Rings.
     source: Docs/ElementalAbilitySystem/FLEET_MAPS.md
     arch: passive
     t: [2, 15]
@@ -26,7 +35,7 @@ verbs:
     does: Drops a ring of danger prisms ahead of you to fly through the middle of. Grazing it boosts you, but it slams any
       vessel that hits it, yours included. Twenty-second cooldown.
     trigger: Tap
-    scales: More Mass shortens the cooldown between rings.
+    scales: More Mass lays more danger prisms in each ring, 8 at rest and 12 at Mass 10.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SQUIRREL_TUBE.md
     arch: tap
     t: [2, 20]

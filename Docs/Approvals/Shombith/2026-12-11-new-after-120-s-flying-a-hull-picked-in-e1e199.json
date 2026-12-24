@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-11-new-after-120-s-flying-a-hull-picked-in-e1e199",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-11T10:38:16+00:00",
+  "area": "Toybox and menu UI (Vessel Changer, invite popup)",
+  "summary": "New: after ~120 s flying a hull picked in the Vessel Changer, leaving flight shows one small card (a runtime copy of the party invite popup) offering that hull's Time game at I1; Accept opens its launch panel. ToyboxController adds ToyCrossingOffer; PartyInviteNotificationPanel gains internal read-only accessors.",
+  "why": "Loop Atlas toy.changers / hole toybox 0; Garrett 2026-12-11 overnight build",
+  "branch": "claude/atlas-toy-offers",
+  "commit": "1831fb1da",
+  "paths": [
+    "Assets/_Scripts/Controller/Toys/ToyboxController.cs",
+    "Assets/_Scripts/Controller/Toys/VesselChangerToy.cs",
+    "Assets/_Scripts/UI/Screens/PartyInviteNotificationPanel.cs",
+    "Assets/_Scripts/UI/ToyCrossingOffer.cs"
+  ]
+}

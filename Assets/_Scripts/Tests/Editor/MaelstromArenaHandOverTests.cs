@@ -91,7 +91,9 @@ namespace CosmicShore.Tests
             string entry = Body(Read(CellSceneExitPath), "public bool RetireWorldIntoPoolForSceneExit(");
             Assert.IsTrue(entry.Contains("_swapping || _retiringForSceneExit"),
                 "a world still being laid cannot be handed over");
-            string swap = Body(cell, "public bool RequestCellSwap(");
+            // The guards live in the unrouted swap every peer runs (RequestCellSwap routes a guest of a
+            // host-decided cell to the host first, Cell.ConfigReplication.cs).
+            string swap = Body(cell, "bool BeginLocalSwap(");
             Assert.IsTrue(swap.Contains("_retiringForSceneExit"),
                 "a swap started mid hand-over would lay into a world that is being parked");
         }

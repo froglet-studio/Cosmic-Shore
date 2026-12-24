@@ -124,6 +124,8 @@ BODY_MATERIAL = "54e78ce17120fe641904833c11bc1210"   # BlueBaseVesselMaterial  (
 ACCENT_MATERIAL = "539a8c65974bf0b48aae77d83884c13b" # GreenAccentVesselMaterial (slot 1, repainted to the domain)
 # Asset guids (from the .asset.meta files).
 SLING_CONFIG = "e79a09360967428cb727002bd123383a"
+# The chase camera's three distances (Docs/Stoat/CONTROLS_PLAN.md decision 18, Yash 2026-12-12): hand-tuned, not generated.
+CHASE_CAMERA_CONFIG = "c459d359dc354a3f8789404d04d20b42"
 SLING_LEFT = "5c382e0def5b45d7b1230d75e8be082b"   # still authored; bound to nothing since the neck latch took LT (2026-12-10)
 # The neck latch (Charge, LT; R_VesselActions/STOAT_LATCH.md, Yash 2026-12-10). It took the ripple executor's slot on
 # the prefab (RIPPLE_EXECUTOR_ID): the ripple is retired from the kit, its files stay until the swing stops naming them.
@@ -245,6 +247,7 @@ def executor_blocks(prism_controller_id: str) -> str:
         "  m_Name: \n"
         "  m_EditorClassIdentifier: \n"
         f"  config: {{fileID: 11400000, guid: {SLING_CONFIG}, type: 2}}\n"
+        f"  chaseCamera: {{fileID: 11400000, guid: {CHASE_CAMERA_CONFIG}, type: 2}}\n"
         f"--- !u!114 &{STOP_EXECUTOR_ID}\n"
         "MonoBehaviour:\n"
         "  m_ObjectHideFlags: 0\n"
@@ -1706,11 +1709,12 @@ def check(files: "dict[str, str]") -> "list[str]":
                 errors.append(f"{rel_map}: the level-5 '{label}' is not declared")
     # Mass: the hole eats, the stone stays, and Mass 5 super-shields it (Docs/Stoat/MASS_PLAN.md, MASS_L5_PLAN.md).
     sling_cfg = files.get(os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT), "")
-    for row in ("prismsPerFeedLevel: 10", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
-                "stoneScaleAtZero: 1.5", "stoneScalePerPetal: 0.305", "stoneScaleMin: 1", "stoneScaleMax: 5.6", "stoneLifetime: 0",
+    for row in ("prismsPerFeedLevel: 0", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
+                "stoneScaleAtZero: 1", "stoneScalePerPetal: 0.1", "stoneScaleMin: 0.5", "stoneScaleMax: 2.5", "superStoneScale: 0.45",
+                "stoneLifetime: 0",
                 "massUpgradeSuperStone: 1"):
         if sling_cfg and f"  {row}\n" not in sling_cfg:
-            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10)")
+            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10; rebalanced 2026-12-19, Docs/Stoat/MASS_PLAN.md)")
     if "massUpgradeShieldsLaunchTrail" in sling_cfg:
         errors.append("StoatSlingConfig.asset: the retired Armoured Wake row (massUpgradeShieldsLaunchTrail) is back")
     seeded = seeded_assets()
@@ -1826,7 +1830,7 @@ def self_test() -> int:
     sling_rel = os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT)
     fires("Mass 5 super stone switched off", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace(
         "  massUpgradeSuperStone: 1\n", "  massUpgradeSuperStone: 0\n", 1)))
-    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.305\n", "", 1)))
+    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.1\n", "", 1)))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
     fires("latch executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))

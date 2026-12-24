@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-13-second-round-one-behaviour-change-in-the-0f3ac5",
+  "to": "dbrutus",
+  "by": "Yash",
+  "date": "2026-12-13T12:45:33+00:00",
+  "area": "the match's AI spawner (ServerPlayerVesselInitializerWithAI), which prototype-level also edits",
+  "summary": "Second round: one behaviour change in the AI hull seating - on an arena card, a draw for an AI nobody picked for now leaves the hulls picked for the AI seats still to come (an earlier seat's random draw could take a later seat's picked hull, which then flew another). Also a Maelstrom dealt seat's domain is read through a small static (DealtDomain), no behaviour change.",
+  "why": "Found by the launch fidelity matrix (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, section 5, row 9).",
+  "branch": "claude/arcade-fidelity-s2-matrix",
+  "pr": 2973,
+  "lane": "netcode",
+  "commit": "eddae78c5",
+  "paths": [
+    "Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializerWithAI.cs"
+  ]
+}

@@ -83,6 +83,7 @@ FACE = {
     "Tapir": "a Malayan tapir's long face, a short drooping prehensile trunk, a black head with white-rimmed ears",
     "Jellyfish": "a translucent jellyfish bell for a head, softly glowing lilac and pale blue, with fine frilled oral arms hanging at the jaw",
     "Badger": "a European badger's wedge-shaped face, a bold white head with two black stripes running over the eyes, a black nose",
+    "Raccoon": "a raccoon's pointed grey face, a bold black mask across the eyes edged in white, white brows and muzzle, a black nose",
     "Chameleon": "a veiled chameleon's narrow wedge-shaped face, a wide thin-lipped mouth, a tall bony casque rising from the back of the skull, bright green granular skin with turquoise and yellow bands",
     "Owl": "a great horned owl's flat round facial disc of barred brown and cream feathers, a small hooked dark beak, a white throat bib",
     "Seahorse": "a seahorse's face, a long tubular snout, a bony ridged brow, armoured coral-orange plates",
@@ -193,6 +194,7 @@ FACE_EARS = {
     "Tiger": "two rounded tiger ears, black on the backs with a white spot",
     "Cheetah": "two small rounded cheetah ears",
     "Badger": "two small round black badger ears tipped with white",
+    "Raccoon": "two rounded grey raccoon ears rimmed in white",
 }
 # A face with no ears says so, and stops saying so under a crown that brings ears (a fuzz of every pair composed a
 # mole's "no visible ears" beside a fennec's two enormous ones): the words face_of cuts from FACE[a] then.
@@ -216,6 +218,8 @@ KEEPS = {
 # LIMB_TELL adds another piece of the body. A narwhal's tusk on the brow reads as a unicorn's horn.
 # ---------------------------------------------------------------------------------------------------------------
 CROWN = {
+    "Tree frog": ("skin", "other", True, "the smooth wet-looking leaf-green skin of a red-eyed tree frog over the whole top of the head, with the frog's blue-and-yellow barred flank pattern running back along each side of the crown above the ears"),
+    "Swallowtail": ("wings", "other", False, "two slender black swallowtail butterfly antennae with clubbed tips rising from the brow"),
     "Axolotl": ("gills", "other", False, "three feathery crimson axolotl gill fronds fanning out from each side of the head"),
     "Heron": ("plumes", "other", True, "a grey heron's crown, smooth white feathers on top of the head between two broad black stripes that run back from above each eye and meet at the nape in two thin black plumes, no longer than the head, lying flat down the back of the neck"),
     "Otter": ("fur", "other", True, "a sea otter's sleek head fur, dense chocolate brown and slicked back as if wet, with a fan of long stiff white whiskers at each cheek"),
@@ -361,6 +365,7 @@ SECOND = {
     "Eagle": ("wings", "dark brown eagle wings folded high behind both shoulders"),
     "Red panda": ("tail", "a thick red panda tail ringed russet and cream, curled over one shoulder"),
     "Crocodile": ("tail", "a heavy crocodile tail with a double row of ridged scutes, curled around one shoulder"),
+    "Swallowtail": ("wings", "two great swallowtail butterfly wings, pale yellow barred and veined with black, a row of blue spots and one orange eyespot near each long trailing tail, folded upright behind both shoulders"),
     "Hawk": ("fan", "barred hawk wings folded behind both shoulders, and a red-tailed hawk's tail feathers, rust-red with a dark band near the tips, fanned behind the back where a tail grows, their tips showing behind one shoulder and no higher than the jaw"),
     "Tiger": ("tail", "a thick tiger tail ringed in orange and black, curled over one shoulder"),
     "Mantis shrimp": ("tail", "a mantis shrimp's fanned tail plates in electric blue, green and red, raised behind one shoulder"),
@@ -399,6 +404,7 @@ LIMB = {
     "Otter": "a sea otter's small dark webbed paw with nimble fingers",
     "Opossum": "an opossum's pink hand with five slender bare fingers",
     "Badger": "a badger's broad dark forepaw, the palm toward the viewer, with five toes and one long pale digging claw on each toe",
+    "Raccoon": "a raccoon's small black hand with five long nimble fingers",
     "Mouse": "a mouse's small forepaw grown to the size of a person's hand, covered in short white fur to the "
              "fingertips and bare pink only at the pads, its four fingers and its thumb each ending in a small pale "
              "claw",
@@ -440,6 +446,8 @@ BLEND = {
 
 # MARK: the second animal's coat, which covers everything behind the face (the composer says where).
 MARK = {
+    "Tree frog": "smooth damp leaf-green tree frog skin, a pale cream throat, and blue-and-yellow barred bands along the sides of the neck",
+    "Swallowtail": "a fine velvety pile of pale yellow swallowtail butterfly scales, banded with black",
     "Cordyceps": "a skin of pale cream fungal threads, felted and fine, with small orange cordyceps buds breaking through along the neck",
     "Ratel": "coarse jet-black honey badger fur under a broad silver-white mantle, loose thick skin",
     "Axolotl": "smooth pale-pink axolotl skin with tiny gold flecks",

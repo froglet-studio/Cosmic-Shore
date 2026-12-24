@@ -125,6 +125,22 @@ add(f"{EFFECTS}/Projectile Prism Effects/ProjectileChainFirePrismEffect.asset",
     "ProjectileChainFirePrismEffect", "ProjectileChainFirePrismEffectSO",
     "  requireDomainChange: 1\n")
 
+# --- the energy meter (rework rw-urchin-1xe8jv): steals and hits fill it, an omni crystal
+# spends it on the volley (UrchinSnipeActionExecutor holds the meter and fires it).
+add(f"{EFFECTS}/Projectile Prism Effects/UrchinEnergyByStealPrismEffect.asset",
+    "UrchinEnergyByStealPrismEffect", "UrchinEnergyByStealPrismEffectSO", "")
+
+add(f"{EFFECTS}/Vessel Projectile Effects/UrchinEnergyByVesselHitEffect.asset",
+    "UrchinEnergyByVesselHitEffect", "UrchinEnergyByVesselHitEffectSO", "")
+
+add(f"{EFFECTS}/Vessel Crystal Effects/UrchinEnergyVolleyByCrystalEffect.asset",
+    "UrchinEnergyVolleyByCrystalEffect", "UrchinEnergyVolleyByCrystalEffectSO", "")
+
+# --- Turncoat (Space level 5): a spike that touches an omni crystal holds it for the team.
+add(f"{EFFECTS}/Projectile Crystal Effects/UrchinTurncoatByProjectileCrystalEffect.asset",
+    "UrchinTurncoatByProjectileCrystalEffect", "UrchinTurncoatByProjectileCrystalEffectSO",
+    "  seconds: 10\n")
+
 # --- the spike's own impact container ----------------------------------------
 # projectileEndEffects is NOT optional: MoveProjectileAsync deliberately does not call
 # ReturnToFactory, so a spike that expires without hitting anything would leak its pool
@@ -140,13 +156,17 @@ add(f"{EFFECTS}/Effect Containers/Projectile Containers/UrchinSpikeProjectileImp
     "UrchinSpikeProjectileImpactContainer", "ProjectileImpactorDataContainerSO",
     "  projectileShipEffects:\n"
     f"  - {aref('VesselCombatHitBySpike')}\n"
+    f"  - {nref('UrchinEnergyByVesselHitEffect')}\n"
     "  projectilePrismEffects:\n"
     f"  - {nref('ProjectileEmbedPrismEffect')}\n"
     f"  - {nref('ProjectileStealPrismEffect')}\n"
+    f"  - {nref('UrchinEnergyByStealPrismEffect')}\n"   # after the steal: it reads the new owner
     f"  - {nref('ProjectileChainFirePrismEffect')}\n"
     "  projectileMineEffects: []\n"
     "  projectileEndEffects:\n"
-    f"  - {aref('DetonateSparrowProjectileEndEffect')}\n")
+    f"  - {aref('DetonateSparrowProjectileEndEffect')}\n"
+    "  projectileCrystalEffects:\n"
+    f"  - {nref('UrchinTurncoatByProjectileCrystalEffect')}\n")
 
 # --- the vessel's own impact container ---------------------------------------
 # VesselDamagePrismEffect is safe to list here ONLY because VesselDamagePrismEffectSO
@@ -161,8 +181,9 @@ add(f"{EFFECTS}/Effect Containers/VesselContainers/UrchinImpactorDataContainer.a
     f"  - {aref('VesselElementalDebuffByDangerPrismEffect')}\n"
     "  vesselCrystalEffects:\n"
     f"  - {aref('VesselHapticsByCrystalEffect')}\n"
-    # the omnicrystal ability, "reloads its spikes" (2026-11-17, #2194): ammo slot 0 set to full
-    f"  - {aref('UrchinVesselChangeResourceByCrystalEffect')}\n")
+    # the omnicrystal ability since rework rw-urchin-1xe8jv: the energy volley (it was
+    # "reloads its spikes", #2194, retired with the Urchin's ammo)
+    f"  - {nref('UrchinEnergyVolleyByCrystalEffect')}\n")
 
 # --- the three ability assets -------------------------------------------------
 # CHARGE: the one spike weapon, both shots. TAP = the aimed shotgun (ConcentricRings, ammo);
@@ -183,7 +204,7 @@ add(f"{ACTIONS}/UrchinSpikeAction.asset", "UrchinSpikeAction", "UrchinSpikeActio
     "    Value: 1\n"
     "    Min: 1\n"
     "    Max: 2.5\n"
-    "    element: 1\n"            # Element.Charge
+    "    element: 3\n"            # Element.Space: reach is Space's since rework rw-urchin-1xe8jv
     "    UseFloor: 1\n"
     "    Floor: 0.5\n"
     "  firingPattern: 2\n"          # ConcentricRings - the shotgun
@@ -194,6 +215,7 @@ add(f"{ACTIONS}/UrchinSpikeAction.asset", "UrchinSpikeAction", "UrchinSpikeActio
     "  coneHalfAngleDegrees: 9\n"
     "  centerSpike: 1\n"
     "  chargeEnabled: 1\n"
+    "  burstOnly: 1\n"           # rework rw-urchin-1xe8jv: Y is a burst only (URCHIN_REWORK.md 4)
     "  minChargeSeconds: 0.35\n"
     "  maxChargeSeconds: 2.5\n"
     "  chargedSpikesAtMin: 6\n"
@@ -235,9 +257,25 @@ add(f"{ACTIONS}/UrchinTrackAction.asset", "UrchinTrackAction", "UrchinTrackActio
     "  leadSeconds: 0.35\n"
     "  spawnPerFrame: 8\n"
     "  cooldown: 20\n"
-    "  lengthMultiplierAtFullSpace: 2\n"
-    "  minLengthMultiplier: 0.5\n"
-    "  upgradeExtraLength: 100\n")
+    "  lengthMultiplierAtFullSpace: 1\n"
+    "  minLengthMultiplier: 1\n"
+    "  upgradeExtraLength: 0\n")
+
+# SPACE (rework rw-urchin-1xe8jv): Snipe, riding only. A long spike at 120 u/s for 3 s (360 u
+# at Space 0, scaled by the spike asset's Space reach curve); a charged shot chains with
+# Burst's Charge counts. The scope probes every 0.1 s and lights its target.
+add(f"{ACTIONS}/UrchinSnipeAction.asset", "UrchinSnipeAction", "UrchinSnipeActionSO",
+    f"  spikeCurves: {{fileID: 11400000, guid: {guid_for('UrchinSpikeAction')}, type: 2}}\n"
+    "  projectileSpeed: 120\n"
+    "  projectileTime: 3\n"
+    "  projectileScale: 1\n"
+    "  cooldownSeconds: 0.5\n"
+    "  minChargeSeconds: 0.35\n"
+    "  maxChargeSeconds: 2.5\n"
+    "  scopeProbeSeconds: 0.1\n"
+    "  scopeProbeRadius: 2\n"
+    "  scopeLift: 0.6\n"
+    "  scopeFadeSeconds: 0.12\n")
 
 # TIME: detach + ghost.
 add(f"{ACTIONS}/UrchinSlipAction.asset", "UrchinSlipAction", "UrchinSlipActionSO",

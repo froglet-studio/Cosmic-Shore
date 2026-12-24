@@ -41,6 +41,7 @@ section between the card's header and the Difficulty row. Controller: `ArcadeGam
 | your seat | picked plate on the row, white ring on the face | Selection plate, TextLight ring |
 | an AI seat you can take | "Sit here", row and face interactable | Selection verb |
 | a friend's seat | "Taken", not interactable | NeutralLightest |
+| an empty seat a friend could take (arc.social, 2026-12-11) | the face's **Invite** pill (Selection plate, TextLight word, under the face); the row reads "Invite" when a press cannot seat you there; either press closes the card and puts focus on the party panel's friends list | Selection |
 | ready or weekly-locked | nothing interactable | as the other rows |
 
 ## Text
@@ -118,8 +119,11 @@ None (the board has none beyond the shared hover).
 - **Q2.** The rider's own hull. Board: one hull per crew. Meanwhile: the rider's own hull still spawns and flies on its
   AI (the existing ride behaviour), so a 4-person Orca crew leaves three AI hulls in the match.
 - **Q3.** Arena. Board: drawn on the Arcade card only. Meanwhile: Arcade only; the Arena card has no room.
-- **Q4.** Other crew hulls (Wrasse, Goby, Honeyguide). Board: the Orca only. Meanwhile: only the Orca has seat anchors;
-  other hulls show no stage until their `CrewSeats` are authored.
+- **Q4.** Other crew hulls (Wrasse, Goby, Honeyguide). Board: the Orca only. Built 2026-12-11 (the atlas's arc.social
+  proposal): each has its two seats in `CrewSeats`, hull first as its crew numbers them (`ICrewStations`: seat 0 the hull,
+  seat 1 the rider) - Grouper + Wrasse, Goby + Pistol, Honeyguide + Ratel - anchored on its `<Hull>_large.png` (the
+  hull's cockpit; the Wrasse on the tail it flies off, the Pistol under the fins, the Ratel on the Dynamo's hex). Their
+  element words are empty: both seats of a two-seat crew play all four elements, so no single word is true.
 - **Q5.** Role glyphs. Board: a glyph per seat. Meanwhile: the element word.
 - **Q6.** Board colours with no token. Board: #0B1033, #758FFB, #96ACFC, #B9C9FA, #C9CDEA and the translucent washes, the
   drawn hull and its shading. Meanwhile: the real hull art is used and every UI colour is a token above.
@@ -130,7 +134,8 @@ None (the board has none beyond the shared hover).
 |---|---|---|---|
 | crew rules | `Assets/_Scripts/Controller/Multiplayer/LobbyCrew.cs`, test `Assets/_Scripts/Tests/Editor/LobbyCrewTests.cs` | code | - |
 | the pick on the person, applied in a match | `Player.LobbyCrew.cs` (new partial), `Player.cs` (partial, a rider may change seats on the hull they ride), `CrewStations.cs` (own-hull gunner seat at spawn) | code | every mode that seats a crew |
-| seat data | `SO_Vessel.CrewSeats`, `SO_Class_Orca.asset` | data | - |
+| seat data | `SO_Vessel.CrewSeats`, `SO_Class_Orca.asset`, `SO_Class_Wrasse.asset`, `SO_Class_Goby.asset`, `SO_Class_Honeyguide.asset` | data | - |
+| the empty seat's Invite (arc.social) | `ConfigureCrewStage.Spot.Invite*` + `invite` word, `ArcadeGameConfigureModal.CrewSeats.cs` (`CanInviteTo`, `OpenFriendsListForSeat`), `FriendsListPanel.RequestOpen` | code + generator | the party panel's friends list |
 | the stage view | `ConfigureCrewStage.cs`, `ConfigureSeatCard.cs` | code | - |
 | wiring | `ArcadeGameConfigureModal.CrewSeats.cs`, `.SeatCard.cs`, `.SeatLineup.cs`, `.cs` | code | - |
 | the stage's objects | `Tools/Build/author_menu_configure.py` -> `ConfigureView.prefab` (+ null fields on the Arena and Maelstrom views) | generator | Menu_Main (configure window) |

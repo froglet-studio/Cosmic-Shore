@@ -254,7 +254,7 @@ namespace CosmicShore.UI
             // The crystals aboard against the goal, what you carry beside them (no count on an escort: its score is the hull).
             bool count = o.Goal is not (VoyageObjective.Kind.Escort or VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty
                                         or VoyageObjective.Kind.Heist or VoyageObjective.Kind.Leviathan
-                                        or VoyageObjective.Kind.ArkRace)
+                                        or VoyageObjective.Kind.ArkRace or VoyageObjective.Kind.Lamplighter)
                          && o.Target > 0;
             _countGroup.gameObject.SetActive(count);
             var countInk = good ? Lime : _kit.Light;
@@ -371,7 +371,7 @@ namespace CosmicShore.UI
                 ? TemplateText.Fill(lines.ObjectiveEscortKicker, "difficulty", o.Difficulty.ToString())
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
-                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace =>
+                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace or VoyageObjective.Kind.Lamplighter =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -389,6 +389,7 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Heist => TemplateText.Fill(lines.ObjectiveHeistGoal, "ark", o.RivalArk, "to", o.To),
             VoyageObjective.Kind.Leviathan => TemplateText.Fill(lines.ObjectiveLeviathanGoal, "kaiju", o.Kaiju, "to", o.To),
             VoyageObjective.Kind.ArkRace => TemplateText.Fill(lines.ObjectiveRaceGoal, "to", o.To),
+            VoyageObjective.Kind.Lamplighter => TemplateText.Fill(lines.ObjectiveLampGoal, "to", o.To),
             _ => string.Empty,
         };
 
@@ -401,7 +402,7 @@ namespace CosmicShore.UI
                 ? lines.ObjectiveStripEscort
                 : TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             VoyageObjective.Kind.CoreHold or VoyageObjective.Kind.Bounty or VoyageObjective.Kind.Heist
-                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace =>
+                or VoyageObjective.Kind.Leviathan or VoyageObjective.Kind.ArkRace or VoyageObjective.Kind.Lamplighter =>
                 TemplateText.Fill(lines.ObjectiveVoyageKicker, "name", o.Name),
             _ => string.Empty,
         };
@@ -423,6 +424,8 @@ namespace CosmicShore.UI
             VoyageObjective.Kind.Heist when o.RivalMet => lines.ObjectiveHeistFigureOut,
             VoyageObjective.Kind.ArkRace when o.RacePlace > 0 => TemplateText.Fill(lines.ObjectiveRaceFigure,
                 "place", o.RacePlace.ToString(), "arks", o.RaceArks.ToString()),
+            VoyageObjective.Kind.Lamplighter when o.RivalMet && !LampDecided(o) =>
+                TemplateText.Fill(lines.ObjectiveLampFigure, "time", VoyageHudColors.Clock(o.LampLeft)),
             VoyageObjective.Kind.Leviathan when o.KaijuOut =>
                 TemplateText.Fill(lines.ObjectiveLeviathanFigure, "share", Percent(o.KaijuLuredShare)),
             _ => TemplateText.Fill(lines.ObjectiveStripHull, "hull", Percent(o.Hull)),
@@ -482,6 +485,8 @@ namespace CosmicShore.UI
                 return HeistLine(lines, o);
             if (o.Goal == VoyageObjective.Kind.Leviathan)
                 return LeviathanLine(lines, o);
+            if (o.Goal == VoyageObjective.Kind.Lamplighter && o.Assault != ArkAssaultPhase.Active)
+                return LampLine(lines, o);
             if (o.Goal == VoyageObjective.Kind.ArkRace && (o.Assault != ArkAssaultPhase.Active || o.RaceThreat))
                 return (o.RaceLine ?? string.Empty, o.RaceThreat);
             if (o.Goal == VoyageObjective.Kind.SailingHome && o.Assault != ArkAssaultPhase.Active)
@@ -524,6 +529,31 @@ namespace CosmicShore.UI
                     "time", VoyageHudColors.Clock(Mathf.Ceil(o.RivalOpenSeconds))), false);
             return (TemplateText.Fill(lines.ObjectiveBountyArk, "ark", o.RivalArk, "count", o.RivalSilenced.ToString(),
                 "total", o.RivalEscorts.ToString(), "time", time), late);
+        }
+
+        static bool LampDecided(in VoyageObjective o) =>
+            o.Lamp is VoyageLamplighter.Phase.Relit or VoyageLamplighter.Phase.Banked or VoyageLamplighter.Phase.Lost;
+
+        /// <summary>The Lamplighter's strip line (Frogma Rev 180 HUD A: the wreck keeps the score in the world, the strip
+        /// keeps one line): her to reach; a mend's banked count or what you carry; a strip's hull against her break line,
+        /// then her Lamp loose (a threat) or carried. Her clock turns it red in its last thirty seconds.</summary>
+        public static (string line, bool threat) LampLine(VoyageLines lines, in VoyageObjective o)
+        {
+            if (!o.RivalMet) return (TemplateText.Fill(lines.ObjectiveLampReach, "to", o.To), false);
+            bool late = o.LampLeft <= 30f && !LampDecided(o);
+            if (o.LampPath == LampPath.Mend)
+                return o.LampCarried > 0
+                    ? (TemplateText.Fill(lines.ObjectiveLampMendCarried, "carried", o.LampCarried.ToString()), late)
+                    : (TemplateText.Fill(lines.ObjectiveLampMend, "banked", o.LampBanked.ToString(),
+                        "goal", o.LampGoal.ToString()), late);
+            return o.Lamp switch
+            {
+                VoyageLamplighter.Phase.Carried when o.CarrierIsYou => (lines.ObjectiveLampCarriedYou, late),
+                VoyageLamplighter.Phase.Carried => (TemplateText.Fill(lines.ObjectiveLampCarried, "name", o.Carrier), late),
+                VoyageLamplighter.Phase.Broken => (lines.ObjectiveLampLoose, true),
+                _ => (TemplateText.Fill(lines.ObjectiveLampStrip, "hull", Percent(o.LampHull),
+                    "breakAt", Percent(o.LampBreakAt)), late),
+            };
         }
 
         /// <summary>The Heist's strip line: the rival Ark to reach; then her heart in her (her clock, red in its last
@@ -756,6 +786,8 @@ namespace CosmicShore.UI
                     : b.RaceOut ? _lines.ScoreRaceOutTitle
                     : string.IsNullOrEmpty(b.RaceWinner) ? _lines.ScoreRaceNoneTitle
                     : TemplateText.Fill(_lines.ScoreRaceLostTitle, "ark", b.RaceWinner),
+                VoyageScoreboard.Kind.Lamplighter => !b.Succeeded ? _lines.ScoreLampLostTitle
+                    : b.LampPath == LampPath.Strip ? _lines.ScoreLampStripTitle : _lines.ScoreLampMendTitle,
                 _ => _lines.ScoreLostTitle,
             };
             string stats = b.Board switch
@@ -785,6 +817,8 @@ namespace CosmicShore.UI
                     "share", Mathf.RoundToInt(b.Lured * 100f).ToString(), "time", time),
                 VoyageScoreboard.Kind.ArkRace => TemplateText.Fill(_lines.ScoreRaceStats, "name", b.Name,
                     "standings", b.RaceStandings, "time", time),
+                VoyageScoreboard.Kind.Lamplighter => TemplateText.Fill(_lines.ScoreLampStats, "name", b.Name,
+                    "path", b.LampPathName, "banked", b.LampBanked.ToString(), "time", time),
                 _ => string.Empty,
             };
             _kit.Text(head, 60, _kit.Light, TextAlignmentOptions.Center).text = title;
@@ -814,7 +848,24 @@ namespace CosmicShore.UI
                 }
             }
             if (!string.IsNullOrEmpty(stats)) _kit.Text(head, 17, _kit.Sub, TextAlignmentOptions.Center).text = stats;
+            // The Dock end board (Frogma Rev 180): what the Lamplighter did to the crew's mood, by their houses.
+            string moods = LampMoods(b);
+            if (!string.IsNullOrEmpty(moods)) _kit.Text(head, 17, _kit.Light, TextAlignmentOptions.Center).text = moods;
         }
+
+        /// <summary>The Lamplighter's mood line: each pilot it moves, gains first; one who reaches 0 leaves. Empty on any
+        /// other board, or when it moves nobody.</summary>
+        string LampMoods(VoyageScoreboard b)
+        {
+            if (b.Board != VoyageScoreboard.Kind.Lamplighter || b.LampMoods.Count == 0) return string.Empty;
+            var parts = new System.Collections.Generic.List<string>(b.LampMoods.Count);
+            foreach (var m in b.LampMoods)
+                parts.Add(m.Leaves ? TemplateText.Fill(_lines.ScoreLampLeaves, "name", m.Name)
+                    : TemplateText.Fill(_lines.ScoreLampMove, "name", m.Name, "delta", Signed(m.Delta)));
+            return TemplateText.Fill(_lines.ScoreLampMood, "moves", string.Join("   ", parts));
+        }
+
+        static string Signed(int n) => n > 0 ? "+" + n : n.ToString();
 
         void Seats(RectTransform frame, VoyageScoreboard b)
         {
@@ -880,11 +931,14 @@ namespace CosmicShore.UI
             VoyageHudColors.SetBreach(breach, b.Breach);
 
             if (b.Pay > 0 || b.Board is VoyageScoreboard.Kind.CrystalRun or VoyageScoreboard.Kind.Escort or VoyageScoreboard.Kind.CoreHold
-                    or VoyageScoreboard.Kind.Bounty or VoyageScoreboard.Kind.Heist or VoyageScoreboard.Kind.Leviathan)
+                    or VoyageScoreboard.Kind.Bounty or VoyageScoreboard.Kind.Heist or VoyageScoreboard.Kind.Leviathan
+                    or VoyageScoreboard.Kind.Lamplighter)
                 Tile(tiles, b.Board == VoyageScoreboard.Kind.Escort
                         ? TemplateText.Fill(_lines.ScoreEscortPay, "difficulty", b.Difficulty.ToString())
                         : _lines.ScorePay,
                     TemplateText.Fill(_lines.ScoreRewardValue, "count", b.Pay.ToString()), VoyageHudColors.Gold);
+            if (b.Board == VoyageScoreboard.Kind.Lamplighter && b.Lamp && !string.IsNullOrEmpty(_lines.ScoreLampLamp))
+                Tile(tiles, _lines.ScoreRewards, _lines.ScoreLampLamp, VoyageHudColors.Gold);
             if (b.Board == VoyageScoreboard.Kind.Escort && b.CrystalTotal > 0)
                 Tile(tiles, _lines.ScoreStolen, TemplateText.Fill(_lines.ScoreRewardValue, "count", b.CrystalTotal.ToString()),
                     VoyageHudColors.Gold);

@@ -28,5 +28,18 @@ namespace CosmicShore.Gameplay
         public float Progress;
         /// <summary>The route she sails now, worded ("Kaiju water"), or where she lies ("At the line").</summary>
         public string Route;
+        /// <summary>How many people race for her (Shombith, 2026-12-08: three squads racing their own Arks; Frogma Rev 181
+        /// HUD C); the rest of her crew is AI.</summary>
+        public int People;
+    }
+
+    /// <summary>One line of the Ark Race's rival feed (Frogma Rev 181 HUD C, picked 2026-12-08): what another Ark did,
+    /// worded by the run, in her domain's colour (from the worn colour set); a threat to your Ark reads in the threat
+    /// colour.</summary>
+    public struct VoyageRaceCall
+    {
+        public string Line;
+        public Color Color;
+        public bool Threat;
     }
 }

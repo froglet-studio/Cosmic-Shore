@@ -570,7 +570,10 @@ number is a field there):
 **How it is wired.**
 - `GraphicsCuts` (`_Scripts/System/Platform/`) is the one reader: it merges the device tier's cuts
   (`PlatformProfile.Current`) with the preset's. A flag is on if either asks, and a cap is the tighter
-  of the two, so a preset never undoes a MobileLow cut. `CapsuleMembrane`, `SnowChanger`, `WormholeView`,
+  of the two, so a preset never undoes a MobileLow cut. One exception, the other way: a tier with
+  `keepHdr` (only `PlatformProfile_Web`, 2026-12-11) keeps HDR through a preset's HDR cut. The browser
+  starts on Low for CPU reasons, and Low's HDR cut is for a phone's tile memory, so HDR crystal cores and
+  emissives were clamping to 1 before bloom on the website. `CapsuleMembrane`, `SnowChanger`, `WormholeView`,
   `PlatformRenderApplier` and `GraphicsSettingsApplier` read it instead of the profile.
 - **Cytoplasm shards are thinned, never removed.** They point at the cell's crystal (Garrett, 2026-10-21),
   so `cytoplasmDensity` (on the tier profiles and the preset rows) is a fraction, with a floor of
@@ -609,6 +612,10 @@ number is a field there):
 **Known limits.**
 - Picking a preset ABOVE Low does not put AA or render scale back. The player sets them, or presses
   Auto-Detect. High+ rows write nothing, so desktop players who pick High keep their settings exactly.
+- PC GPUs built into the CPU (`SettingsAutoDetector.IsIntegratedGpu`, 2026-12-23) keep their preset, so its content,
+  but are drawn at a 1.3 M pixel budget (79% at 1080p, Linear) with FXAA instead of full resolution at 4x MSAA.
+  Settings v4 moves a machine whose graphics were never changed by hand. They still draw High's procedural sky; the
+  baked one (Medium) stops its drift, so whether they should start on Medium is Garrett's call.
 - First-run auto-detect is unchanged: MobileLow still recommends Very Low with **4x MSAA** (Garrett's
   Round 8: with HDR off it fits tile memory), and the render cuts of Very Low apply on top. Only a hand
   pick of Very Low or Low writes AA Off. Which one a MobileLow phone should start on is Garrett's call.

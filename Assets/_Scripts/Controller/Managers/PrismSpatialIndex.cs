@@ -1599,6 +1599,10 @@ namespace CosmicShore.Gameplay
 
         #region Cell density view
 
+        /// <summary>The cell a registered slot is bound to (its volume membership), or null. Quiet on a bad slot.</summary>
+        public Cell BoundCell(int index) =>
+            _cells != null && index >= 0 && index < _cells.Length ? _cells[index] : null;
+
         /// <summary>
         /// Files the prism into the per-domain density grids of the cell that
         /// spatially contains it - the COARSE view of this same registration
@@ -2385,7 +2389,9 @@ namespace CosmicShore.Gameplay
             _shell[index] = new PrismShellData
             {
                 Rotation = t.rotation,
-                Center = t.TransformPoint(centerLocal),
+                // A gliding prism's shell rides with its picture, for the vessels this view serves; its
+                // position in the index stays at the destination (Prism.ContactGlide.cs).
+                Center = t.TransformPoint(centerLocal) + prism.ContactGlideOffset,
                 SemiAxes = semi,
                 BoundRadius = bound,
                 Kind = kind,

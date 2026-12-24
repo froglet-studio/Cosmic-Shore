@@ -32,7 +32,9 @@ namespace CosmicShore.Gameplay
     /// auto-start and no 3-2-1. All three fields below ship at 0, which is "off"; a value above 0
     /// brings that clock back (the auto-start and the all-ready delay are one deadline, readying
     /// up SNAPS it in to <see cref="allReadySeconds"/>). The cost is stated: a pilot who never
-    /// readies holds the party in the hub.</para>
+    /// readies holds the party in the hub - until a pilot has waited
+    /// <see cref="MaelstromDataSO.StartWithoutThemSeconds"/>, when the HOST may press "Start without them"
+    /// (<see cref="StartWithoutThem"/>): the AI flies each unready pilot's seat for that game only.</para>
     ///
     /// <para>Only ever active in <see cref="MaelstromPhase.Lobby"/> (the opening lobby and the
     /// between-round hub). It stays idle on the summary/stats screen, which shares the scene.</para>
@@ -69,6 +71,7 @@ namespace CosmicShore.Gameplay
         bool _armed;      // server: deadline set for this hub visit
         bool _started;    // server: the countdown reached zero and the launch began (one-shot)
         bool _launchHeld; // server: zero reached, BeginNextRound waits on the arena hand-over
+        float _firstReadyAt = -1f;   // server: unscaled time the first pilot readied this hub visit (-1 = none yet)
         float _launchHoldDeadline;   // unscaled time at which a held launch goes anyway
 
         readonly List<IPlayer> _humans = new();
@@ -154,6 +157,61 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>
+        /// Host only: may the host start the round now WITHOUT the pilots who have not readied? True once a pilot has
+        /// been ready for <see cref="MaelstromDataSO.StartWithoutThemSeconds"/> while somebody still is not (atlas hole
+        /// round.party 1). Nothing starts by itself: the host decides (no timer between rounds, Shombith 2026-12-02).
+        /// </summary>
+        public bool CanStartWithoutThem
+        {
+            get
+            {
+                if (!IsHost || !IsCountingDown || _started || !_armed || _firstReadyAt < 0f) return false;
+                float wait = tournamentData != null ? tournamentData.StartWithoutThemSeconds : 0f;
+                return OffersStartWithoutThem(ReadyCount, TotalPlayers, Time.unscaledTime - _firstReadyAt, wait);
+            }
+        }
+
+        /// <summary>
+        /// Is "Start without them" offered? Someone is ready, someone is not, and the first ready press is
+        /// <paramref name="waitSeconds"/> old. 0 seconds = never offered.
+        /// </summary>
+        internal static bool OffersStartWithoutThem(int ready, int total, float sinceFirstReady, float waitSeconds) =>
+            waitSeconds > 0f && ready > 0 && ready < total && sinceFirstReady >= waitSeconds;
+
+        /// <summary>
+        /// Host only: launch the round now. The host counts as ready (they chose to start); every other human pilot
+        /// not yet ready is a STAND-IN for this game: <see cref="Player.SetMaelstromStandInServer"/> replicates it, and
+        /// on that pilot's own machine <see cref="MaelstromStandInPilot"/> hands their hull to the AI once the round
+        /// runs. They stay in the party, and the flag clears with the next scene load, so they are back in their seat
+        /// for the next game. The launch itself is the ordinary one (the deadline set to now), so the hub's bots, the
+        /// arena hand-over and the load run exactly as when everyone readies.
+        /// </summary>
+        public bool StartWithoutThem()
+        {
+            if (!CanStartWithoutThem) return false;
+            var nm = NetworkManager.Singleton;
+            if (nm == null) return false;
+
+            var host = LocalPlayer();
+            if (host != null && !host.IsMaelstromReady) host.SetMaelstromReady(true);
+
+            RefreshHumans();
+            int standIns = 0;
+            for (int i = 0; i < _humans.Count; i++)
+            {
+                if (_humans[i] is not Player p || p.IsMaelstromReady || ReferenceEquals(p, host)) continue;
+                p.SetMaelstromStandInServer();
+                standIns++;
+            }
+
+            _authoritative.StartServerTime = nm.ServerTime.Time;
+            NetSessionRecorder.Mark("maelstromStartWithout", standIns.ToString());
+            CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
+                $"[MaelstromLobby] The host started without {standIns} pilot(s); the AI flies their seats this round.");
+            return true;
+        }
+
         // ── Local input ──────────────────────────────────────────────────────────
 
         public void ToggleLocalReady() => SetLocalReady(!LocalReady);
@@ -207,6 +265,7 @@ namespace CosmicShore.Gameplay
                 ClearReadyFlags();
             }
 
+            if (_firstReadyAt < 0f && ReadyCount > 0) _firstReadyAt = Time.unscaledTime;
             MaybeSnapToAllReady(nm);
             PublishTicket();
 
@@ -515,6 +574,7 @@ namespace CosmicShore.Gameplay
             _armed = false;
             _started = false;
             _launchHeld = false;
+            _firstReadyAt = -1f;
             _authoritative = MaelstromRoundTicket.None;
             Ticket = MaelstromRoundTicket.None;
 

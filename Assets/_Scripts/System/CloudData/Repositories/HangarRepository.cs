@@ -21,7 +21,10 @@ namespace CosmicShore.Core
 
             foreach (var record in data.Vessels.Values)
                 if (record != null)
+                {
                     record.Counters ??= new Dictionary<string, int>();
+                    record.Petals ??= new List<string>();
+                }
         }
     }
 }

@@ -274,13 +274,15 @@ trio, and the traps).
   unauthored `RenderedObject` from its own children, skipping anything under a `Prism` or a
   `Crystal` — *when a serialized reference cannot be authored headlessly, ask whether it needs
   to be authored at all*. `Docs/ECOSYSTEM.md §46`.
-- **A DYING LIMB BECOMES A CYTOPLASM SHARD** (Garrett, 2026-10-21). Every spindle that withers
-  or dies may leave a new shard in its cell's `SnowChanger` field (every fifth limb,
-  `limbsPerMorphedShard`; Garrett toned it down by a factor 5 the same day), condensing on the limb's own
-  fade clock (`Spindle.MorphIntoShard` -> `SnowChanger.AddMorphedShard`), so an ordered wither
-  stays ordered and nothing pops. Shards carry no mass and no collider. `maxMorphedShards` is a
-  performance backstop: past it a limb only evaporates, and a shard is never culled to make
-  room. `Docs/ECOSYSTEM.md §63`.
+- **A DYING LIMB BECOMES A CYTOPLASM SHARD, AND A GROWING LIMB DRAWS ONE BACK IN** (Garrett, 2026-10-21;
+  cycle 2026-12-11). Every spindle that withers or dies leaves a new shard in its cell's `SnowChanger` field
+  (`limbsPerMorphedShard` 1; it was 5 from 2026-10-21 until the cycle), condensing on the limb's own fade clock
+  (`Spindle.MorphIntoShard` -> `SnowChanger.AddMorphedShard`), so an ordered wither stays ordered and nothing pops.
+  A growing spindle draws the nearest settled limb shard into itself on its own condense clock
+  (`Spindle.DrawShardFromField` -> `SnowChanger.TakeMorphedShard`). Growth never waits on a shard, and only limb
+  shards cycle: the field's own shards are never taken. Shards carry no mass and no collider. `maxMorphedShards`
+  is a performance backstop on the limb shards still in the field: past it a limb only evaporates, and a shard is
+  never culled to make room (taking one into a growing limb is not a cull). `Docs/ECOSYSTEM.md §63`.
 - **Volume is the spine.** Phase, dominant domain, prey, HUD all key off per-domain **VOLUME**
   (`Cell.LiveVolume`), not prism count. Count is a rare frenzy/perf backstop only.
   **Node control is the NUCLEUS**: in a cell with a nucleus, `DominantDomain` reads only the

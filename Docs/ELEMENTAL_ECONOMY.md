@@ -109,7 +109,7 @@ Measured, so nobody re-derives it:
   (Regatta), and `VesselController.ApplyStartingElements` deliberately leaves a hull with no row
   at rest rather than writing zeros over it.
 - **The only base-level GAIN in the game is collecting an ELEMENTAL crystal** (apart from the
-  Stoat's feed and the toy, below).
+  toy, below; the Stoat's feed ships off since 2026-12-19).
   `SkimmerAdjustElementLevelByCrystalEffect` is the single live asset of its type, and it is
   carried by `Resources/ElementalCrystalSet` (so every lifeform heart, and every ejected petal,
   pays it back on pickup) and by the Wanderway toy. `VesselIncrementLevelByCrystalEffect` and
@@ -134,6 +134,9 @@ Measured, so nobody re-derives it:
   petals (×1.5 to ×6.5 a trail prism), shielded; at Mass 5 (Neutron Star) super-shielded, so it is permanent held
   volume no rival can remove short of a sanctioned break. That is an arena-balance effect (net control of space),
   queued for Garrett.
+  **2026-12-19 (Yash and Caleb's Brood Rush playtests, `Docs/Stoat/MASS_PLAN.md` last section): the feed ships OFF**
+  (`prismsPerFeedLevel` 0). A hole dropped in a dense patch levelled Mass up for free; the Stoat's Mass now comes from
+  Mass crystals, as on every other hull. The stones were cut to about 1/11 of their volume the same day.
 - **An OMNI crystal grants no levels at all.** It runs the vessel's `vesselCrystalEffects`, and on
   the Sparrow that is `SparrowVesselWardByCrystalEffect` (8 s, warding **every** source) plus
   haptics. Its skimmer container is empty. So in a mode whose only pickups are omni crystals, the
@@ -308,7 +311,9 @@ The two gaps were not the same kind of gap, and that mattered:
 ⚠ **The Serpent's magnitude is a placeholder, not a price.** `vesselStripPerElement` (0.1 = one
 petal) is authored on `SniperShotAction.asset` rather than derived from Broadside's price table,
 because this hull has no priced anti-vessel class yet — *what a sniper round is worth* is part of
-the per-vessel Charge pass. Playtest it.
+the per-vessel Charge pass. Playtest it. Since 2026-12-11 the Serpent's Charge scales it (`stripMultiplierAtFullCharge`,
+×1 → ×2: two petals of every element per pilot at Charge 10), read at the shooter's live Charge where the strip is
+decided.
 
 ## 6. The consequence that will surprise you in playtest
 

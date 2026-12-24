@@ -2,6 +2,14 @@
 
 CLAUDE.md lists each rule in one line; this is each rule's full text, its owner's words and why.
 
+## The canon of the HyperSea is Froglet's (LOCKED rule, Garrett, 2026-12-12; Froglet's first rule)
+
+This rule outranks every other rule in this file and in every Froglet repository. Its full text, Garrett's words and
+what it means in practice are in [`Docs/Canon/OWNERSHIP.md`](../Canon/OWNERSHIP.md); it is `law:canon-is-froglets`,
+the first law in `Docs/Canon/laws.yaml`. In short: code is MIT and open to all; fan works are welcome and their makers
+never need to fear trouble; the HyperSea's story, world, characters, names and marks are Froglet's alone, never under
+an open license, and become canon only through the final gate (`Docs/Canon/STAGE_GATES.md`).
+
 ## AI learning is automatic (LOCKED rule, Yash, 2026-10-26)
 
 "I don't wanna click any commands or anything. Never." Every race played in the editor is recorded and sent on its own
@@ -41,6 +49,20 @@ is the console's **New run** (`compute.py request` from a terminal), and the con
 (https://130-210-34-146.sslip.io/#plan; the raw doc at `/ai_plan.md`) shows each step and the searches serving it.
 Run something by hand only to prove an evaluator before queueing it (`/compute-job` §4). The hourly AI learning sweep
 (`ai_learn.py`) stays as it is.
+
+## Only a party game breaks the rules of the HyperSea (LOCKED rule, Garrett, 2026-12-19)
+
+"A high level rule is that the only thing which can break the rules of the hypersea is a party game, which is a specific
+type of non-elemental arcade game." Every cell, vessel and creature plays by one set of rules in every elemental arcade
+game, arena game, voyage, mission and freestyle; cells differ only in their ecology. A Party game (`ModeGenre.IsParty`,
+Docs/ArcadeRestructure/PLAN.md) may break them, and says so on its card (`PARTY RULES: ...`).
+
+Garrett's companion rule the same week: "consistency is good, exceptions are bad. the moments where we collide with the
+fundamentals and pull the perceived need for exceptions should be the moment we consider broadening our solution space
+instead. ... the response to failing a stress test is to fix the system, not bolt on new problems and call them
+solutions." When a case seems to need an exception, find the flaw in the fundamentals and fix that. The first case was
+Frenzy: escort-voyage cells sat in Frenzy forever on a hand-typed count line, and the fix is one derived load measure for
+every cell, not per-cell or per-mode overrides.
 
 ## A game mode never changes the vessel (LOCKED rule, Shombith, 2026-10-31)
 

@@ -21,6 +21,10 @@ arcade_mode_lib.shared_fills: a mode generator's write and --check agree with th
     python3 Tools/Build/author_charge_wildlife.py --check    # fail if the tree differs from the table
     python3 Tools/Build/author_charge_wildlife.py --self-test
     python3 Tools/Build/author_charge_wildlife.py --report   # kills a team needs to win on wildlife alone, per game
+
+Also checked (sys.petals hole 1, 2026-12-11): every Charge card that scores on petals a rival HOLDS (a paced contact
+take, or a rule on ScoringMetric.PetalsTaken) names a regrowing crystal bank in petal_sources, whose settings asset
+lays a crystal on every rung - at I1 nobody holds a petal, so without one the card cannot score.
 """
 import json
 import os
@@ -184,6 +188,89 @@ def errors_in(t):
     return errs
 
 
+# ── sys.petals hole 1: every petal-taking Charge card has a petal source ─────────────────────────────────────────────
+
+SCRIPTS = ROOT / "Assets/_Scripts"
+EFFECT_ROOTS = (ROOT / "Assets/_SO_Assets", ROOT / "Assets/Resources")
+PETALS_TAKEN_METRIC = 13   # ScoringMetric.PetalsTaken
+_PACED = re.compile(r"\bclass\s+\w+\s*:[^{]*\bIPacedContactPetalTake\b")
+_SCRIPT_REF = re.compile(r"^  m_Script: \{fileID: 11500000, guid: ([0-9a-f]{32}), type: 3\}$", re.M)
+
+
+def paced_take_assets():
+    """Every asset whose script implements IPacedContactPetalTake: a contact take that admits nothing (no score, no
+    silence) from a hull holding no petals (VesselCombatHitBySkimmerEffectSO.ExecutePaced)."""
+    guids = set()
+    for cs in SCRIPTS.rglob("*.cs"):
+        if "/Tests/" in cs.as_posix() or "IPacedContactPetalTake" not in (src := cs.read_text(encoding="utf-8", errors="replace")):
+            continue
+        if _PACED.search(src):
+            meta = cs.with_name(cs.name + ".meta")
+            m = re.search(r"^guid: ([0-9a-f]{32})$", meta.read_text(encoding="utf-8"), re.M) if meta.exists() else None
+            if m:
+                guids.add(m.group(1))
+    found = set()
+    for root in EFFECT_ROOTS:
+        for a in root.rglob("*.asset"):
+            head = a.read_text(encoding="utf-8", errors="replace")[:2000]
+            m = _SCRIPT_REF.search(head)
+            if m and m.group(1) in guids:
+                found.add(a.relative_to(ROOT).as_posix())
+    return found
+
+
+def charge_cards():
+    """Every Charge card's asset name (game_cards: the card's elements, from ModeGenre)."""
+    import game_cards
+    return sorted(c["asset"] for c in game_cards.unique(game_cards.cards()) if "Charge" in c["elements"])
+
+
+def petal_source_errors(t, takes=None, cards=None):
+    """A Charge card that scores on petals a rival HOLDS must lay a regrowing bank of elemental crystals, or at I1
+    (every hull at rest, no petals) it has nothing to score on. Returns errors; empty when every such card has one."""
+    errs = []
+    sources = {k: v for k, v in t.get("petal_sources", {}).items() if not k.startswith("_")}
+    takes = paced_take_assets() if takes is None else takes
+    cards = charge_cards() if cards is None else cards
+    known = set(t["games"]) | set(t.get("not_covered", {}))
+    for card in cards:
+        if card not in known:
+            errs.append(f"{card}: a Charge card in neither games nor not_covered - weigh it for the standard")
+    named = {p for row in sources.values() for p in row.get("takes", [])}
+    for take in sorted(takes - named):
+        errs.append(f"{take} takes only petals a rival holds (IPacedContactPetalTake), and no petal_sources row names "
+                    f"it: give its Charge card a crystal bank (Dustup's recipe) and a row here")
+    for card in cards:
+        rule = ROOT / RULES / f"{card}ScoringRule.asset"
+        if rule.exists() and re.search(rf"^  metric: {PETALS_TAKEN_METRIC}$", rule.read_text(encoding="utf-8"), re.M) \
+                and card not in sources:
+            errs.append(f"{card}: scores ScoringMetric.PetalsTaken but has no petal_sources row (no petal at I1)")
+    for card, row in sources.items():
+        if card not in cards:
+            errs.append(f"petal_sources.{card}: not a Charge card")
+        for take in row.get("takes", []):
+            if take not in takes:
+                errs.append(f"petal_sources.{card}: {take} is not a paced petal take (moved or renamed?)")
+        rungs, regrow = row.get("by_rung", []), row.get("regrow_seconds", 0)
+        if len(rungs) != 4 or rungs[0] < 1 or any(n < 1 for n in rungs):
+            errs.append(f"petal_sources.{card}: the bank needs a crystal on all four rungs, I1 first")
+        if regrow <= 0:
+            errs.append(f"petal_sources.{card}: a bank that never grows back runs dry mid-match")
+        bank = ROOT / row.get("bank", "")
+        if not bank.is_file():
+            errs.append(f"petal_sources.{card}: no bank settings asset {row.get('bank')}")
+            continue
+        text = bank.read_text(encoding="utf-8")
+        m = re.search(r"^  elementalCrystalCountByIntensity:\n((?:  - \d+\n)+)", text, re.M)
+        laid = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else None
+        if laid != rungs:
+            errs.append(f"petal_sources.{card}: {row['bank']} lays {laid}, the table says {rungs}")
+        m = re.search(r"^  crystalRegrowSeconds: ([\d.]+)$", text, re.M)
+        if not m or float(m.group(1)) != float(regrow):
+            errs.append(f"petal_sources.{card}: {row['bank']} regrows in {m and m.group(1)} s, the table says {regrow}")
+    return errs
+
+
 def report():
     """Kills a team needs to reach each game's target on wildlife alone, at the shipped targets (I1 column)."""
     t = table()
@@ -220,6 +307,16 @@ def self_test():
     assert any("QuadFish" in e for e in errors_in(quad)), "a QuadFish-only roster passed"
     assert fill("Assets/_SO_Assets/Scoring Rules/RegattaScoringRule.asset", rule) == rule, "an unlisted rule changed"
     assert not errors_in(table()), errors_in(table())
+    dust = "Assets/_SO_Assets/Effects/Vessel Skimmer Effects/ButterflyScaleDustDebuffBySkimmerEffect.asset"
+    cards = sorted(set(table()["games"]) | set(table()["not_covered"]))
+    assert not petal_source_errors(table(), {dust}, cards), petal_source_errors(table(), {dust}, cards)
+    unnamed = petal_source_errors(table(), {dust, "Assets/_SO_Assets/Effects/NewTake.asset"}, cards)
+    assert any("NewTake" in e for e in unnamed), "a paced take with no petal source passed"
+    dry = dict(table(), petal_sources={"Dustup": dict(table()["petal_sources"]["Dustup"], by_rung=[0, 12, 8, 6])})
+    assert any("all four rungs" in e for e in petal_source_errors(dry, {dust}, cards)), "a bank empty at I1 passed"
+    never = dict(table(), petal_sources={"Dustup": dict(table()["petal_sources"]["Dustup"], regrow_seconds=0)})
+    assert any("never grows back" in e for e in petal_source_errors(never, {dust}, cards)), "a bank that never regrows passed"
+    assert any("neither games" in e for e in petal_source_errors(table(), {dust}, cards + ["Newcard"])), "an unweighed card passed"
     print("self-test: OK")
 
 
@@ -230,7 +327,7 @@ def main():
     if "--report" in sys.argv:
         report()
         return
-    errs = errors_in(table())
+    errs = errors_in(table()) + petal_source_errors(table())
     if errs:
         print("VALIDATION FAILED:")
         for e in errs:

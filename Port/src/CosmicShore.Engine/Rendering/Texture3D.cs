@@ -23,9 +23,8 @@ namespace CosmicShore.Engine
     /// <see cref="Texture2D"/> - tightly packed RGBA32, x fastest, then y (bottom-up), then z - so it can be read back
     /// and tested. Formats other than 8-bit RGBA are stored as RGBA32 too.
     ///
-    /// PLACEHOLDER: the renderer does not upload volume textures yet, so a shader that samples one (the colour grade's
-    /// <c>ColorGrade.cginc</c>) sees nothing bound. The game only switches that path on when a non-Photic colour set is
-    /// worn, so Photic, the default, draws exactly as before.
+    /// The renderer uploads it as a GL 3D texture (<c>TextureCache.Get3D</c>); the colour grade's tables
+    /// (<c>ColorGrade.cginc</c>, <c>ColorGradeGlsl</c>) are the one use.
     /// </summary>
     public class Texture3D : Texture
     {

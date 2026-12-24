@@ -1,0 +1,18 @@
+{
+  "id": "H-20261211-ecology-d006f1",
+  "kind": "open",
+  "lane": "ecology",
+  "laneName": "Ecology: cells, flora and fauna",
+  "laneKind": "system",
+  "by": "Garrett",
+  "on": "2026-12-11T08:43:14+00:00",
+  "branch": "cece/upbeat-fermat-ex7sws",
+  "pr": 2755,
+  "note": "Quasicrystal star shields, phason drift, the Quasicrystal Lab cell and folding shield drops are merged (PR 2755) but have not been opened in Unity. Next: the hand tests in Docs/UNITY_VERIFICATION_CHECKLIST.md (entries: Quiet shield drop, Quasicrystal star shields, Quasicrystal phason drift, Quasicrystal Lab cell), then a profiler pass before raising maxChangesPerSecond above 12. The breathing crystal from the browser model is not in the game yet.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

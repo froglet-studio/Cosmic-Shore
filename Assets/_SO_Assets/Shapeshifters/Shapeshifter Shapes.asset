@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9fc0deaef5732d66a28e464b45db940, type: 3}
+  m_Name: Shapeshifter Shapes
+  m_EditorClassIdentifier:
+  library: {fileID: 4900000, guid: b4b759f16bd25ffb3c521fd8403b069e, type: 3}
+  prism: {fileID: 6313579230210663873, guid: 1488a2ac58b2b4c43b14f84206bd9195, type: 3}
+  decodesAFrame: 8
+  ragdollTurns: 1
+  ragdollStiffness: 0.5
+  bendsAFrame: 10
+  bendReach: 700
+  murmurationFields: {fileID: 4900000, guid: 627760f7f5cd43c74422f390d5469fb2, type: 3}
+  mimicMurmuration: 1
+  mimicStepsPerSecond: 20
+  mimicSeconds: 16
+  ecology: 1
+  ecologyTarget: 0.5
+  ecologyStepsPerSecond: 20
+  ecologyTuned20261224: 1
+  spaceStrandWidth: 0.6
+  recipes: {fileID: 4900000, guid: f7e9e2622a3b07747e5cb5636b5e4ce7, type: 3}
+  colonyConfig: {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
+  freeConfigs:
+  - {fileID: 11400000, guid: 5a0f26f33d66d06ddf24fcb53c329541, type: 2}
+  - {fileID: 11400000, guid: c8702e4d63c8030480b3a90df4e0c6a9, type: 2}
+  - {fileID: 11400000, guid: 70a29dcc2275420d2831b0c0ac10133c, type: 2}
+  - {fileID: 11400000, guid: c9431673c0b20bbbcf0e174d870da46d, type: 2}
+  omniCrystal: {fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}
+  seedMembrane: {fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}
+  seedNucleus: {fileID: 7555898194514117247, guid: a5417c1d3b5798f2864e48d67a393d44, type: 3}
+  seedCellRadius: 120
+  species:
+  - Form: Tadpole
+    Charge: {fileID: 11400000, guid: ede43cd3ab5943c58c646065c1f57a1f, type: 2}
+    Mass: {fileID: 11400000, guid: 28c9a96388684fa0b3b10b9dbea56c70, type: 2}
+    Space: {fileID: 11400000, guid: 72fa98519b534214b89e9c29c44b89da, type: 2}
+    Time: {fileID: 11400000, guid: 62a30981533145a5b66304c04e7c50e0, type: 2}
+  - Form: Clawfish
+    Charge: {fileID: 11400000, guid: 9a71c56e49ff4ee493c70be766f1b335, type: 2}
+    Mass: {fileID: 11400000, guid: d6d14731fd184959b837ab47e378f813, type: 2}
+    Space: {fileID: 11400000, guid: 0e87f3117e7141a7b5bce66b0385a2d0, type: 2}
+    Time: {fileID: 11400000, guid: c7ff7791587d4467ba9fbe88358b2119, type: 2}
+  - Form: QuadFish
+    Charge: {fileID: 11400000, guid: 4053ff006892420d8ca5efa51365570c, type: 2}
+    Mass: {fileID: 11400000, guid: 5697aa8685514f2ca9b9de9638fce1a1, type: 2}
+    Space: {fileID: 11400000, guid: 3107bcc776d54a74b110b883f10fba61, type: 2}
+    Time: {fileID: 11400000, guid: 414bce89d4dc495f87bbccfb02e5b847, type: 2}
+  - Form: Shark
+    Charge: {fileID: 11400000, guid: 58835b82ea284255855af2649ef185a5, type: 2}
+    Mass: {fileID: 11400000, guid: a690f25bf21e486ba0e500563b90f1ea, type: 2}
+    Space: {fileID: 11400000, guid: eaf56c14345740849f35fc84467059e9, type: 2}
+    Time: {fileID: 11400000, guid: 78ce842bb8554d748af1e96abf430137, type: 2}
+  - Form: Brittlestar
+    Charge: {fileID: 11400000, guid: 503de8d514bf4001a067b76f07c246c5, type: 2}
+    Mass: {fileID: 11400000, guid: 26691ece54c94157aba5b832451ec2a2, type: 2}
+    Space: {fileID: 11400000, guid: eb3b0459459a4ee0b1212c181ce80a11, type: 2}
+    Time: {fileID: 11400000, guid: 135c28565d034815adaadd2e66233711, type: 2}
+  - Form: Ammon
+    Charge: {fileID: 11400000, guid: 9b5f61b99db0311701fa088e440f90ad, type: 2}
+    Mass: {fileID: 11400000, guid: 0ece654edee9a838a53e64ca953e6108, type: 2}
+    Space: {fileID: 11400000, guid: 4b01e4591b96ae99a02b215738f914cf, type: 2}
+    Time: {fileID: 11400000, guid: 282f5e5b7a8c2ec3b9d8ddd8f728c049, type: 2}
+  - Form: Bee
+    Charge: {fileID: 11400000, guid: 3835f7fe16bd8628035f8ac5c3d97633, type: 2}
+    Mass: {fileID: 11400000, guid: bf8b71ceef5d5c2d72b5f91153cefb04, type: 2}
+    Space: {fileID: 11400000, guid: d178ed24d3b1f5225cd670822633f7b7, type: 2}
+    Time: {fileID: 11400000, guid: e9cd5e24a37dca338302c40167224d61, type: 2}
+  - Form: Beetle
+    Charge: {fileID: 11400000, guid: 8c7ed57ef72ccc4cef52118e79f4d5d3, type: 2}
+    Mass: {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+    Space: {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}
+    Time: {fileID: 11400000, guid: cc391491649a39662023c4ef3bb51aac, type: 2}
+  - Form: Copepod
+    Charge: {fileID: 11400000, guid: 43e7cf9ba7ec2650d66570f9cd70ffdf, type: 2}
+    Mass: {fileID: 11400000, guid: 011ffd46824660f5ead56c0c3a0f3dee, type: 2}
+    Space: {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+    Time: {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - Form: Diadem
+    Charge: {fileID: 11400000, guid: e8ad0a277302b11a79fc6ccf72dfd0cc, type: 2}
+    Mass: {fileID: 11400000, guid: 249b982438f92c3d8e5c6af64df01caa, type: 2}
+    Space: {fileID: 11400000, guid: 6ff0e5f66753b670b1b7c3a175268001, type: 2}
+    Time: {fileID: 11400000, guid: 1c392fa9520a8e329a92d9085f76c2a6, type: 2}
+  - Form: Dragonfly
+    Charge: {fileID: 11400000, guid: 2c9c790b4e1de6e032e6080358b3d118, type: 2}
+    Mass: {fileID: 11400000, guid: 2ba2ffd540245f159395a454d810e9ba, type: 2}
+    Space: {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+    Time: {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - Form: Glasscud
+    Charge: {fileID: 11400000, guid: 030766e042a7a02a9341d29e183e8a60, type: 2}
+    Mass: {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
+    Space: {fileID: 11400000, guid: 4bca66c600292dc6eb0cc78117e52b93, type: 2}
+    Time: {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - Form: Heron
+    Charge: {fileID: 11400000, guid: 228a0275c05ac9ade4d48c613facd0d4, type: 2}
+    Mass: {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}
+    Space: {fileID: 11400000, guid: dc0a40aa3e7e6e7bedea994e0e127268, type: 2}
+    Time: {fileID: 11400000, guid: 790dcee38f153a64b9a04eae883fb5a0, type: 2}
+  - Form: Lantern
+    Charge: {fileID: 11400000, guid: 247f736a426917b0b95c5aaab4705302, type: 2}
+    Mass: {fileID: 11400000, guid: 7668c5936b39a7629f43e67407e2168b, type: 2}
+    Space: {fileID: 11400000, guid: 01148409160f4bb92a8c002454db5659, type: 2}
+    Time: {fileID: 11400000, guid: c711ce0a19872f7ba9019df93937da19, type: 2}
+  - Form: Nettle
+    Charge: {fileID: 11400000, guid: d514808ba271bf2723499662f11607d5, type: 2}
+    Mass: {fileID: 11400000, guid: 3392780b79c3d0da6a618d38ece987c2, type: 2}
+    Space: {fileID: 11400000, guid: e3fbe097223c81bc145294cdd31a60f5, type: 2}
+    Time: {fileID: 11400000, guid: 457bcaee5d2173e130aca9fc2a3ad75b, type: 2}
+  - Form: Octopus
+    Charge: {fileID: 11400000, guid: 69ebd6defeab2051e997ba99342d5acf, type: 2}
+    Mass: {fileID: 11400000, guid: f7404f645f552ecd8268bcd5f617c10b, type: 2}
+    Space: {fileID: 11400000, guid: 01e68b93dd37b294f72f596784253345, type: 2}
+    Time: {fileID: 11400000, guid: 2856498fd0452b6d6514580bfa751a8b, type: 2}
+  - Form: Plowsnout
+    Charge: {fileID: 11400000, guid: 002880365dcd46f51579bb06747abfb0, type: 2}
+    Mass: {fileID: 11400000, guid: c79ccbcd8217197cf3dcc23faf38537e, type: 2}
+    Space: {fileID: 11400000, guid: dc736efcb4ea64451564a5561b11fcad, type: 2}
+    Time: {fileID: 11400000, guid: d823da6d8feab0a5543d23f293da64b5, type: 2}
+  - Form: Plume
+    Charge: {fileID: 11400000, guid: d2b563b7b4e7fea20507ab4dbd89f937, type: 2}
+    Mass: {fileID: 11400000, guid: 5d562a27745db55a73fe20f97eac1606, type: 2}
+    Space: {fileID: 11400000, guid: 08ae3c9031cef752a918e7fa81c593c5, type: 2}
+    Time: {fileID: 11400000, guid: 2d79b73212b14538f57ae3dae1e0beb6, type: 2}
+  - Form: Ray
+    Charge: {fileID: 11400000, guid: 1243a8c0942c8abaf753cc507bdcd81e, type: 2}
+    Mass: {fileID: 11400000, guid: 7bab02eb972d9e8285139dff817a1ccf, type: 2}
+    Space: {fileID: 11400000, guid: 72cff7c2060cedd5e30681376f48ec9e, type: 2}
+    Time: {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}
+  - Form: Rootvole
+    Charge: {fileID: 11400000, guid: ce5bc32c706d187c9b1e44a8c7b7cb9f, type: 2}
+    Mass: {fileID: 11400000, guid: 1b98a4aa7249d09a45f895c2431fac9f, type: 2}
+    Space: {fileID: 11400000, guid: eccd0f5a386669e89d1258b315527b8f, type: 2}
+    Time: {fileID: 11400000, guid: 355728831d162d7117aa4bdf96c61bd4, type: 2}
+  - Form: Salp
+    Charge: {fileID: 11400000, guid: 81a4eb22e649a5dafbc94690f775c928, type: 2}
+    Mass: {fileID: 11400000, guid: 9fb1926fde68fc5515017796b97b0620, type: 2}
+    Space: {fileID: 11400000, guid: 1d70e37bb57a3ecc4d5785a2259e5c3d, type: 2}
+    Time: {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - Form: Silkmoth
+    Charge: {fileID: 11400000, guid: 69c96a9dba9053558eae3a7b6847a33e, type: 2}
+    Mass: {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+    Space: {fileID: 11400000, guid: b629653eb21cec345dce7e9c0a4ff814, type: 2}
+    Time: {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
+  - Form: SpanishDancer
+    Charge: {fileID: 11400000, guid: fa8947f1a084f2ca20eae3b1710c9651, type: 2}
+    Mass: {fileID: 11400000, guid: d7fadc2a5f7ac36a091ff96ef2615136, type: 2}
+    Space: {fileID: 11400000, guid: 569734a008ddd1bf78a0c414be290195, type: 2}
+    Time: {fileID: 11400000, guid: 402cb3b5d0cbad377f7db22919160dca, type: 2}
+  - Form: Spore
+    Charge: {fileID: 11400000, guid: 9d8c4f665b1662b38e8262723020b2e0, type: 2}
+    Mass: {fileID: 11400000, guid: 1e0240c4d0d24a2f2628aed9bf95f96f, type: 2}
+    Space: {fileID: 11400000, guid: d4b4de97e432051301d5e0b2a4f379f9, type: 2}
+    Time: {fileID: 11400000, guid: 99dbb302fee3606ae0d3e96e5b77f218, type: 2}
+  - Form: Swift
+    Charge: {fileID: 11400000, guid: 4c28e04e27f1ddd7f7e4e3c3cefbf823, type: 2}
+    Mass: {fileID: 11400000, guid: 9b88530c37c3407873d9bd66f0d2d115, type: 2}
+    Space: {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
+    Time: {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - Form: Tern
+    Charge: {fileID: 11400000, guid: 586418f64c3fce72fd3cd12f15807fa7, type: 2}
+    Mass: {fileID: 11400000, guid: 17fb0fcc69883cad7b8b53d40f8baf4d, type: 2}
+    Space: {fileID: 11400000, guid: 4f08610c6faddd72ade20e60cf99ac3a, type: 2}
+    Time: {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - Form: Weaver
+    Charge: {fileID: 11400000, guid: e90f47d6fb742ea4dfc490cd0ede8f77, type: 2}
+    Mass: {fileID: 11400000, guid: 4949c86af630d6f97273bf5b136ed17f, type: 2}
+    Space: {fileID: 11400000, guid: 7627c54b6a49a6218367af390f948475, type: 2}
+    Time: {fileID: 11400000, guid: bd6e69cf5dc6f9afd4a9d074ff789405, type: 2}
+  - Form: Wisp
+    Charge: {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
+    Mass: {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+    Space: {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}
+    Time: {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}

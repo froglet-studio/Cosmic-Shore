@@ -76,6 +76,9 @@ namespace CosmicShore.Content
             Audio.MixerImporter.Register(Assets, new Audio.MixerImporter(Db));
             Assets.Importers[typeof(TextAsset)] = LoadTextAsset;
             Assets.Importers[typeof(CosmicShore.Engine.Video.VideoClip)] = LoadVideoClip;
+            // A script's Shader field (the Ark's still and pass shaders, swarm and colony member shaders): without this
+            // importer every one loaded as null, and the code behind it took its no-shader path.
+            Assets.Importers[typeof(Shader)] = r => MaterialImporter.LoadShaderReference(r, Db);
             ChainImporter(typeof(Mesh), r => r.Guid == AssetLoader.BuiltinDefaultGuid ? BuiltinMeshes.ForFileId(r.FileId) : null);
             ChainImporter(typeof(Material), r => r.Guid == AssetLoader.BuiltinExtraGuid ? BuiltinMaterials.ForFileId(r.FileId) : null);
             ShaderProperties = new Shaders.ShaderPropertyCatalog(Db);
@@ -84,6 +87,7 @@ namespace CosmicShore.Content
             Shader.SourceInfoCatalog = ShaderProperties.SourceInfo;
             ShaderGraphs = new Shaders.ShaderGraphCatalog(Db);
             Shader.GraphCompiler = ShaderGraphs.For;
+            Shader.ScreenPassCompiler = ShaderGraphs.ScreenPass;
             Shader.TextureByGuid = guid => Assets.Load<Texture>(new ObjRef(2800000, guid, 3));
         }
 

@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: SniperShotAction
   m_EditorClassIdentifier: 
   cooldownSeconds: 12
-  cooldownMultiplierAtFullCharge: 0.45
+  cooldownMultiplierAtFullTime: 0.45
   rangeUnits: 3000
   coneHalfAngleDegrees: 1.5
   minPathRadius: 6
   pierceCount: 0
   vesselStripPerElement: 0.1
+  stripMultiplierAtFullCharge: 2
   vesselEjectSpeed: 45
   hitClass: 2
   onCombatHitLanded: {fileID: 11400000, guid: 45fb43a0cddb5cc3cc4dc448df994152, type: 2}

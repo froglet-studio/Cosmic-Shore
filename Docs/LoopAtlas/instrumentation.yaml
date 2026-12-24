@@ -6,6 +6,8 @@
 #
 # A loop's own `measure` (model/loops/*.yaml) wins for that loop; this file adds the events the game ALREADY sends.
 # Edit by hand: it records what is true of the instrumentation, so any session may fix a link it has checked.
+# What is NOT sent yet (the Proposed layer: an event for every blind spot, with its code moment) is in
+# instrumentation-plan.yaml; when an event from there is built, move it here.
 
 # event -> {loops: [loop ids], group: the family the data view files it under, note: what it counts}
 events:

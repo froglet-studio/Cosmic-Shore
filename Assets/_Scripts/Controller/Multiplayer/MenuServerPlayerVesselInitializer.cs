@@ -156,7 +156,12 @@ namespace CosmicShore.Gameplay
             // The voyage scene runs this initializer too: there every person flies the Ark's one domain, the host's pick
             // (VoyageLobbyLink.ArkDomain; Shombith, 2026-11-21), so the vessels and the Ark, which wears its pilot's
             // vessel's domain, agree.
-            var domain = InVoyageScene() ? VoyageLobbyLink.ArkDomain : menuVesselDomain;
+            // The Ark Race gives each person their squad's Ark's domain instead (VoyageLobbyLink.SquadOf; Shombith,
+            // 2026-12-08: "3 squads controlling separate arks").
+            var domain = InVoyageScene() ? VoyageLobbyLink.SquadOf(player.OwnerClientId) : menuVesselDomain;
+            // The match is over: the domains its launch held are history (GameDataSO.LaunchDomains), and this
+            // reset must not read as a pilot moved off them.
+            if (gameData) gameData.LaunchDomains.Clear();
             if (!player.NetIsAI.Value && player.NetDomain.Value != domain)
                 player.NetDomain.Value = domain;
 

@@ -37,10 +37,11 @@ def build(ctx):
                 kinds={"loop": {"label": "Loop"}, "place": {"label": "Place"}, "hub": {"label": "Sitting"},
                        "fleet": {"label": "Fleet"}, "vessel": {"label": "Vessel"}, "verb": {"label": "Verb"},
                        "combo": {"label": "Combo"}, "hole": {"label": "Hole", "color": "#e8452c"},
-                       "build": {"label": "Build order", "color": "#f7c948"}, "phase": {"label": "Phase"}},
+                       "build": {"label": "Build order", "color": "#f7c948"}, "phase": {"label": "Phase"},
+                       "role": {"label": "Role", "color": "#a978f2"}, "kit": {"label": "Kit", "form": "orbit"}},
                 status={"signed": "#5bd38a", "built": "#4fc1c6", "part": "#f7c948", "dark": "#e8452c",
                         "queued": "#f7c948", "building": "#58b4f0"},
-                rels={"code": "Code", "feeds": "Feeds", "fedBy": "Fed by", "measures": "Measured by",
+                rels={"code": "Code", "journeys": "Player journeys", "games": "Game cards that play it", "decidedBy": "Decided by", "feeds": "Feeds", "fedBy": "Fed by", "measures": "Measured by",
                       "docs": "Source docs", "train": "Trains", "trainedBy": "Trained by", "cross": "Crosses to"},
                 src=["Docs/LoopAtlas/model.json"], color="#4fc1c6")
     nodes = {n["id"]: n for n in M["nodes"]}
@@ -55,7 +56,7 @@ def build(ctx):
             facts.append(["Passes per parent", f"{n['reps']} {n.get('repsOf', '')}".strip()])
         if n.get("drivers"):
             facts.append(["Drivers", ", ".join(n["drivers"])])
-        for lay, word in (("now", "Now"), ("plan", "Planned"), ("prop", "Proposed")):
+        for lay, word in (("now", "Current"), ("plan", "Planned"), ("prop", "Proposed")):
             if n.get(lay):
                 facts.append([word, f"{n[lay].get('s', '')}: {n[lay].get('note', '')}".strip(": ")])
         body = "\n".join(f"{i + 1}. {p['n']}" + (f" — {p['d']}" if p.get("d") else "")
@@ -73,6 +74,23 @@ def build(ctx):
                 docs.append(fa.file_id(path))
         if docs:
             v.records[rid].setdefault("r", {})["docs"] = docs
+        # the classic loop map's shape (page: form orbit with steps): the steps of one pass go round the loop's rim,
+        # each faster loop hangs off the step it happens in (`at`), the core loop sits in the middle, and the pass count
+        # rides on the circle as a badge
+        lp = {"tier": n["tier"], "term": tiers.get(n["tier"], {}).get("term", "")}
+        if n.get("phases"):
+            lp["ph"] = [p["n"] for p in n["phases"]]
+            if any(p.get("d") for p in n["phases"]):
+                lp["pd"] = [p.get("d", "") for p in n["phases"]]
+        if n.get("at") is not None:
+            lp["at"] = n["at"]
+        if n.get("core"):
+            lp["core"] = True
+        if n.get("reps"):
+            lp["reps"] = str(n["reps"]).replace("-", "–")
+        if n.get("drivers"):
+            lp["dv"] = n["drivers"]
+        v.records[rid]["loop"] = lp
         if n.get("measure"):
             ev = n["measure"].get("event")
             if ev:
@@ -81,6 +99,33 @@ def build(ctx):
         n = nodes[nid]
         if n.get("parent"):
             v.place(f"L:{nid}", f"L:{n['parent']}")
+    # a round's role and, inside it, the kit of the vessel the reader picks (the page fills `alias` with it), as the
+    # classic map drew them: Round > its role (the kit's job in this game, with its own steps) > the vessel's kit
+    roles = M.get("roles", {})
+    for nid in order:
+        n = nodes[nid]
+        kk = n.get("kit")
+        if not kk or kk not in roles:
+            continue
+        ro = roles[kk]
+        lead = ["Mass", "Space"] if n.get("element") == "Mass-Space" else [n["element"]] if n.get("element") else []
+        role_id = f"L:{nid}/role"
+        v.add(role_id, "role", ro["name"], f"L:{nid}", d=ro.get("is"), ly=layer_of(n),
+              f=[["One pass", fmt_span(ro.get("t"))], ["Passes", f"{ro.get('reps') or '?'} {ro.get('repsOf', '')}".strip()],
+                 ["Drivers", ", ".join(ro.get("drivers", []))]],
+              m={"tier": 3, "tmin": ro["t"][0], "tmax": ro["t"][1]} if ro.get("t") else {"tier": 3},
+              src="Docs/ElementalLoop/PLAYBOOK.md section 1")
+        v.records[role_id]["loop"] = {k: val for k, val in {
+            "ph": [p["n"] for p in ro.get("phases", [])], "core": True, "tier": 3, "term": "Role",
+            "reps": str(ro["reps"]).replace("-", "–") if ro.get("reps") else None, "dv": ro.get("drivers", []),
+            "lead": lead}.items() if val not in (None, [])}
+        hole_list = [] if kk == "free" else (M.get("roleHoles", []) if kk in ("ms", "cell") else M.get("roleHoles", [])[:1])
+        for i, h in enumerate(hole_list):
+            v.add(f"{role_id}#hole{i}", "hole", h["q"][:80], role_id, d=h["q"], ly="x",
+                  f=[["On layers", h.get("on", "")], ["Proposed fill", h.get("fill", "—")]], st="open")
+        v.add(f"L:{nid}/kit", "kit", "Kit", role_id, d=M.get("kit", {}).get("is"),
+              f=[["Lead", ", ".join(lead) or "—"]], m={"tier": 2})
+        v.records[f"L:{nid}/kit"]["loop"] = {"alias": "L:vessel/{V}", "core": True, "tier": 2, "term": "Kit", "lead": lead}
     # holes and build orders
     for nid in order:
         n = nodes[nid]
@@ -118,6 +163,11 @@ def build(ctx):
             v.add(aid, "verb", vb.get("ability", el), vid, x=[f"A:{vessel}/{el}"], d=vb.get("does"),
                   f=[["Element", el], ["Trigger", vb.get("trigger", "")], ["Scales", vb.get("scales", "")]],
                   tg=[el, vessel], m={"tier": 1})
+            # one use of the verb, as steps on its rim: the hand-written pass, or else the archetype's (Proposed)
+            hand, arch = vb.get("hand") or {}, M.get("archetypes", {}).get(vb.get("arch") or "", {})
+            ph = hand.get("phases") or arch.get("phases") or []
+            if ph:
+                v.records[aid]["loop"] = {"ph": list(ph), "tier": 1, "term": "Verb", "dv": M.get("elementDrivers", {}).get(el, [])}
             src = vb.get("source")
             if src and ctx.exists(src):
                 v.records[aid].setdefault("r", {})["docs"] = [fa.file_id(src)]
@@ -125,7 +175,7 @@ def build(ctx):
         def add_combo(c, parent, path):
             cid = f"L:combo/{vessel}/{path}"
             gene = c.get("gene") or {}
-            facts = [["Chain", " → ".join(f"{s[0]}: {s[1]}" for s in c.get("chain", []))],
+            facts = [["Chain", " → ".join(f"{s[0]}: {s[1]}" if s[0] else s[1] for s in c.get("chain", []))],
                      ["Feel", c.get("feel", "")], ["Drivers", ", ".join(c.get("drivers", []))]]
             if gene:
                 facts += [["Gene genome", gene.get("genome", "")], ["Cue", ", ".join(gene.get("cue", []))],
@@ -136,6 +186,18 @@ def build(ctx):
                   tg=[vessel] + [s[0] for s in c.get("chain", [])])
             if gene.get("sight"):
                 v.records[cid].setdefault("r", {})["pilots"] = [f"pilot:{gene['sight']}"]
+            # the chain as steps on the combo's rim, each coloured by the element it spends (`pe`), and the AI gene
+            # it is (VIEWS.md 5.11): what wakes it, when it is done, the dials the gene search tunes
+            ch = c.get("chain", [])
+            if ch:
+                lp = {"ph": [x[1] for x in ch], "pe": [x[0] for x in ch], "tier": 2, "term": "Combo",
+                      "dv": c.get("drivers", [])}
+                if gene:
+                    lp["gene"] = {k: val for k, val in {"g": gene.get("genome", ""), "cue": gene.get("cue", []),
+                                                        "done": gene.get("done", ""),
+                                                        "dials": [[d[0], d[1], d[2], d[3], d[4]] for d in gene.get("dials", [])]}.items()
+                                  if val not in (None, "", [])}
+                v.records[cid]["loop"] = lp
             for j, s in enumerate(c.get("sub", []) or []):
                 add_combo(s, cid, f"{path}/{fa.slug(s['name'])}")
         for c in F.get("combos", []):
@@ -152,4 +214,128 @@ def build(ctx):
     v.lens_add("loop-holes", "Open holes", holes, unit="holes", src="Docs/LoopAtlas/model.json")
     v.lens_add("loop-proposals", "Proposals touching", touched, unit="proposals", src="model/proposals.yaml")
     v.lens = "loop-holes"
+    # what the Loops view's clock strip and panes need: the tier ladder and the drivers, on the root
+    root = v.records["L:era"]
+    root.setdefault("loop", {})["tiers"] = [{"i": t["id"], "term": t["term"], "t": t["span"], "is": t.get("is", ""),
+                                             "ask": t.get("ask", "")} for t in M["tiers"]]
+    # the classic Board, for the bar's Board pane: every proposal and where it stands, and the loops it touches
+    root["loop"]["board"] = [{k: val for k, val in {"id": f"I:{pr['id']}", "n": f"{pr['id']} {pr.get('title', '')}".strip(),
+                                                    "d": pr.get("what", ""), "s": pr.get("stage") or "proposed",
+                                                    "on": [f"L:{t}" for t in pr.get("touches", []) if f"L:{t}" in v.records]}.items()
+                              if val not in (None, "", [])} for pr in M.get("proposals", [])]
+    journeys(ctx, v, root)
+    code_links(ctx, v, M)
+    root["loop"]["vessels"] = [[V, M["fleet"][V].get("label", V)] for V in M["fleetOrder"]]
+    root["loop"]["vessel"] = M.get("defaultVessel") or M["fleetOrder"][0]
+    root["loop"]["drivers"] = [{"id": d["id"], "name": d["name"], "is": d.get("is", "")} for d in M["drivers"]] \
+        if isinstance(M["drivers"][0], dict) else []
     return v
+
+
+LAYER_WORD = {"now": "today", "prop": "with the proposals", "plan": "planned"}
+
+
+def journeys(ctx, v, root):
+    """The six personas walked through the loops (Docs/LoopAtlas/personas/journeys.json, built by loop_journeys.py), for
+    the bar's Journeys pane, which plays a walk on the map: root `loop.jn` holds each persona and, per layer, its steps as
+    [loop index into `loop.jl`, day, minute, seconds, how it moved (index into `loop.jv`), note, hole] and its fate. Each
+    loop a persona passes through also says so in its facts and links the persona (`journeys`)."""
+    J = ctx.json("Docs/LoopAtlas/personas/journeys.json", {})
+    if not J.get("personas"):
+        return
+    jl, at, vias, per = [], {}, [], {}
+    out = []
+    for p in J["personas"]:
+        pid = f"persona:{p['id']}"
+        lays = {}
+        for lay, data in (p.get("layers") or {}).items():
+            steps = []
+            for s in data.get("steps", []):
+                lid = f"L:{s.get('loop')}"
+                if lid not in v.records:
+                    continue
+                if lid not in at:
+                    at[lid] = len(jl)
+                    jl.append(lid)
+                via = s.get("via")
+                if via and via not in vias:
+                    vias.append(via)
+                note = " ".join(str(s.get("note") or "").split())
+                steps.append([at[lid], s.get("day", 0), s.get("minute", 0), s.get("dur_s") or 0,
+                              vias.index(via) if via else -1, note[:180] or 0, s.get("hole") or 0])
+                k = (lid, pid, lay)
+                c = per.setdefault(k, [0, s.get("day", 0), 0])
+                c[0] += 1
+                c[2] += 1 if s.get("hole") else 0
+            fate = data.get("fate") or {}
+            gone = fate.get("day") is not None
+            if gone and steps:  # the loop the persona was in when they left
+                k = (jl[steps[-1][0]], pid, lay)
+                per[k].append(fate["day"])
+            lays[lay] = {"s": steps, "fate": [fate.get("day"), fate.get("why", "")]}
+        out.append({"id": pid, "n": p["name"], "who": p.get("who", ""), "dv": p.get("drivers", []),
+                    "dev": p.get("device", ""), "L": lays})
+    root["loop"]["jn"] = out
+    root["loop"]["jl"] = jl
+    root["loop"]["jv"] = vias
+    names = {p["id"]: p["n"].split(",")[0] for p in out}
+    by_loop = {}
+    for (lid, pid, lay), c in per.items():
+        by_loop.setdefault(lid, []).append((pid, lay, c))
+    for lid, rows in by_loop.items():
+        r = v.records[lid]
+        bits = []
+        for pid, lay, c in sorted(rows, key=lambda x: (x[1] != "now", -x[2][0])):
+            t = f"{names[pid]} {LAYER_WORD.get(lay, lay)}: {c[0]} step{'s' if c[0] != 1 else ''} from day {c[1]}"
+            if c[2]:
+                t += f", {c[2]} hole{'s' if c[2] != 1 else ''} hit"
+            if len(c) > 3:
+                t += f", leaves here on day {c[3]}"
+            bits.append(t)
+        r.setdefault("f", []).append(["Player journeys", "; ".join(bits)])
+        r.setdefault("r", {})["journeys"] = sorted({pid for pid, _, _ in rows})
+
+
+def code_links(ctx, v, M):
+    """A loop's code, as the Code Atlas links it (Docs/LoopAtlas/code/links.yaml, plus the repo paths a loop cites):
+    `code` holds file and folder ids (f:, d:), so the panel's Code list opens the Code view at that file."""
+    import fnmatch
+    import subprocess
+    links = ctx.yaml("Docs/LoopAtlas/code/links.yaml", {}) if hasattr(ctx, "yaml") else {}
+    if not links:
+        try:
+            import yaml
+            links = yaml.safe_load((fa.REPO / "Docs/LoopAtlas/code/links.yaml").read_text()) or {}
+        except Exception:  # noqa: BLE001  no links, no code lists
+            links = {}
+    try:
+        files = subprocess.run(["git", "ls-files", "Assets", "Port", "Tools"], cwd=fa.REPO, capture_output=True,
+                               text=True, check=True).stdout.split()
+    except Exception:  # noqa: BLE001
+        files = []
+    dirs = sorted({f.rsplit("/", i)[0] for f in files for i in range(1, f.count("/") + 1)})
+    have = set(files) | set(dirs)
+    CODE_EXT = (".cs", ".unity", ".prefab", ".asset", ".shader", ".shadergraph", ".compute", ".py", ".ts")
+    for n in M["nodes"]:
+        rid = f"L:{n['id']}"
+        if rid not in v.records:
+            continue
+        ids = []
+        for pat in links.get(n["id"]) or []:
+            kind, path = pat[:2], pat[2:]
+            if kind not in ("f:", "d:"):
+                ids.append(pat)
+                continue
+            if any(ch in path for ch in "*?["):
+                pool = files if kind == "f:" else dirs
+                ids += [kind + x for x in fnmatch.filter(pool, path) if not x.endswith(".meta")][:60]
+            elif path in have:
+                ids.append(("d:" if path in dirs and path not in files else "f:") + path)
+        for s in n.get("src", []):
+            path = s.split(" (")[0].split("#")[0].strip()
+            if path.endswith(CODE_EXT) and path in have:
+                ids.append("f:" + path)
+        ids = list(dict.fromkeys(ids))[:40]
+        if ids:
+            have_code = v.records[rid].setdefault("r", {}).setdefault("code", [])
+            have_code[:0] = [i for i in ids if i not in have_code]

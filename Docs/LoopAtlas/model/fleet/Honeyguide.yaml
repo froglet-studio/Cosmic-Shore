@@ -1,13 +1,23 @@
 # Loop Atlas model: vessel Honeyguide. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Honeyguide
+identity:
+  playerPitch: 'Two seats, one hull, like the honeyguide bird and the honey badger it leads. The Honeyguide flies the hull and
+    rides trails: touch a trail of a domain the battery holds, nose along it, and slip to its end. The Ratel plays the Dynamo,
+    a hex puzzle: every pattern made charges the battery and fires its own card. D-pad left or right swaps seats; the AI
+    takes the empty one.'
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Slip
     does: Touch a trail of a colour your battery holds with your nose along it and zip along it to its end. It spends that
       colour's charge, which the Ratel earns by making patterns.
     trigger: Passive - nose along a trail
-    scales: The map names no Time scaling for the slip itself.
+    scales: More Time makes the slip faster and the next hive come sooner.
     source: Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md
     arch: passive
     t: [2, 15]
@@ -25,7 +35,7 @@ verbs:
     does: Every so often a hive appears somewhere in the cell, marked by a turning hex frame. Fly into it and the Ratel's
       board becomes a hive puzzle that pays out prisms and charges.
     trigger: Passive - fly into a hive
-    scales: More Mass makes new hives appear sooner.
+    scales: More Mass lays a bigger hive, its prisms up to 1.5 times the size at Mass 10, that opens from further away.
     source: Assets/_Scripts/Controller/Vessel/Crew/HONEYGUIDE.md
     arch: passive
     t: [2, 15]

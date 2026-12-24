@@ -1,6 +1,7 @@
 using CosmicShore.Data;
 using CosmicShore.ScriptableObjects;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CosmicShore.Gameplay
 {
@@ -13,13 +14,15 @@ namespace CosmicShore.Gameplay
     /// <c>SniperScopeActionExecutor.IsScoped</c>: scoped fires the rifle, unscoped still cloaks.
     /// Neither ability has to know about the other's wiring — each asks the scope.</para>
     ///
-    /// <para><b>Element → parameter: CHARGE sets the RECOVERY</b> — how long the pilot waits
-    /// between shots. Charge is threat/energy fleet-wide, and on a weapon whose per-shot effect is
-    /// already absolute (everything in the cone, whatever its armour) the only honest axis left is
-    /// how often you get to use it. The shot rides the SPACE card with the cloak (the same trigger,
-    /// scoped) and the scope is the CHARGE card (Garrett, 2026-10-30); Charge 5 is the scope's
-    /// Hunter's Sight afterimages (<see cref="ScopeAfterimages"/>). The old Pierce is retired:
-    /// armour is a target from the start.</para>
+    /// <para><b>Element → parameter: CHARGE sets the STRIKE</b> — how many petals the round knocks
+    /// out of each opposing pilot it crosses (<see cref="StripMultiplierAtFullCharge"/> on
+    /// <see cref="VesselStripPerElement"/>). <b>TIME sets the RECOVERY</b> — how long the pilot waits
+    /// between shots (<see cref="CooldownMultiplierAtFullTime"/>, the same 12 s → 5.4 s Charge
+    /// carried until 2026-12-11; a wait is a rate, Time's verb: Canon finding:tempo-leaks). The shot
+    /// rides the SPACE card with the cloak (the same trigger, scoped) and the scope is the CHARGE card
+    /// (Garrett, 2026-10-30); Charge 5 is the scope's Hunter's Sight afterimages
+    /// (<see cref="ScopeAfterimages"/>). The old Pierce is retired: armour is a target from the
+    /// start.</para>
     ///
     /// <para><b>Why this is allowed to break a super-shield.</b> Super-shielded mass is invulnerable
     /// to <c>Prism.Damage</c> outright; the ONE sanctioned teardown is to drop the shields first
@@ -33,16 +36,18 @@ namespace CosmicShore.Gameplay
     [CreateAssetMenu(fileName = "SniperShotAction", menuName = "ScriptableObjects/Vessel Actions/Sniper Shot")]
     public class SniperShotActionSO : ShipActionSO
     {
-        [Header("Cooldown")]
-        [Tooltip("Seconds between shots at the resting Charge level. This is the whole cost of " +
+        [Header("Cooldown (TIME)")]
+        [Tooltip("Seconds between shots at the resting Time level. This is the whole cost of " +
                  "the ability - the shot spends no resource and needs no ammunition, so the wait " +
                  "IS the balance.")]
         [SerializeField, Min(0.5f)] private float cooldownSeconds = 12f;
 
-        [Tooltip("Multiplier on the cooldown at Charge level 10. BELOW 1 shortens the wait; at " +
-                 "the resting level the authored value above is used exactly, per the " +
-                 "anchored-at-1 elemental contract.")]
-        [SerializeField, Range(0.1f, 1f)] private float cooldownMultiplierAtFullCharge = 0.45f;
+        [Tooltip("TIME → the recovery: multiplier on the cooldown at Time level 10. BELOW 1 shortens " +
+                 "the wait; at the resting level the authored value above is used exactly, per the " +
+                 "anchored-at-1 elemental contract. Charge carried this until 2026-12-11 (a wait is a " +
+                 "rate, Time's verb: Canon finding:tempo-leaks); the numbers did not change.")]
+        [FormerlySerializedAs("cooldownMultiplierAtFullCharge")]
+        [SerializeField, Range(0.1f, 1f)] private float cooldownMultiplierAtFullTime = 0.45f;
 
         [Header("Ballistics")]
         [Tooltip("How far the round reaches, in world units. A hitscan, so this is the whole of " +
@@ -78,6 +83,13 @@ namespace CosmicShore.Gameplay
                  "the per-vessel Charge pass, and this number is a deliberate placeholder sized so " +
                  "a twelve-second rifle is felt without being a one-shot reset. PLAYTEST IT.")]
         [SerializeField, Min(0f)] private float vesselStripPerElement = 0.1f;
+
+        [Tooltip("CHARGE → the strike: multiplier on vesselStripPerElement at Charge level 10 (x1 at " +
+                 "rest, extrapolated through the bands, floored at x0.5). 2 = two petals of every " +
+                 "element per pilot the round crosses at Charge 10. Read at the SHOOTER's live Charge " +
+                 "on the one machine that decides the strip (ElementalTransfer.IsDecidedHere), so no " +
+                 "other peer has to agree with it. Petals only: PvP takes petals, never health.")]
+        [SerializeField, Range(1f, 4f)] private float stripMultiplierAtFullCharge = 2f;
 
         [Tooltip("How fast the stripped crystals leave the victim's hull. A hitscan round has no " +
                  "velocity of its own - it arrives the instant it is fired - so unlike every other " +
@@ -136,12 +148,32 @@ namespace CosmicShore.Gameplay
         [SerializeField, Min(0f)] private float shakeDuration = 0.18f;
 
         public float CooldownSeconds => cooldownSeconds;
-        public float CooldownMultiplierAtFullCharge => cooldownMultiplierAtFullCharge;
+        public float CooldownMultiplierAtFullTime => cooldownMultiplierAtFullTime;
         public float RangeUnits => rangeUnits;
         public float ConeHalfAngleDegrees => coneHalfAngleDegrees;
         public float MinPathRadius => minPathRadius;
         public int PierceCount => pierceCount;
         public float VesselStripPerElement => vesselStripPerElement;
+        public float StripMultiplierAtFullCharge => stripMultiplierAtFullCharge;
+
+        /// <summary>Floor on the Charge strike multiplier, so a drained Charge keeps half the resting bite.</summary>
+        public const float MinStripMultiplier = 0.5f;
+
+        /// <summary>
+        /// CHARGE → the normalized levels stripped from EACH element of one opposing pilot, at a
+        /// normalized Charge level (0 at rest, 1 at Charge 10): the pure form, for tests and the docs.
+        /// </summary>
+        public float StripPerElementAtLevel(float chargeLevel01) =>
+            vesselStripPerElement * ElementalScaling.MultiplierAt(chargeLevel01, stripMultiplierAtFullCharge,
+                                                                  MinStripMultiplier);
+
+        /// <summary>
+        /// TIME → seconds between shots at a normalized Time level (0 at rest, 1 at Time 10), floored at
+        /// the authored multiplier so an overcharged Time cannot drive it toward zero: the pure form.
+        /// </summary>
+        public float CooldownSecondsAtLevel(float timeLevel01) =>
+            cooldownSeconds * ElementalScaling.MultiplierAt(timeLevel01, cooldownMultiplierAtFullTime,
+                                                            cooldownMultiplierAtFullTime);
         public float VesselEjectSpeed => vesselEjectSpeed;
         public CombatHitClass HitClass => hitClass;
         public ScriptableEventCombatHitStats OnCombatHitLanded => onCombatHitLanded;

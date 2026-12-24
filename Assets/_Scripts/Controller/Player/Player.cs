@@ -139,6 +139,11 @@ namespace CosmicShore.Gameplay
         public NetworkVariable<MaelstromRosterTicket> NetMaelstromRoster =
             new(MaelstromRosterTicket.None, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+        /// <summary>The Maelstrom host started this round without this pilot: the AI flies their seat for this one game
+        /// (MaelstromStandInPilot). Server-write; set in the hub, kept by the round's PrepareForNewScene, cleared by the next.</summary>
+        public NetworkVariable<bool> NetMaelstromStandIn = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        bool _standInSurvivesNextLoad; // server: the next PrepareForNewScene keeps NetMaelstromStandIn
+
         /// <summary>
         /// The hull this player has CLAIMED in an arena lobby (<c>SO_ArcadeGame.ArenaRules</c>:
         /// every hull is flown by one pilot). <see cref="VesselClassType.Random"/> = no claim.
@@ -678,6 +683,16 @@ namespace CosmicShore.Gameplay
         {
             if (!IsServer || !IsSpawned) return;
             if (!NetMaelstromRound.Value.Equals(ticket)) NetMaelstromRound.Value = ticket;
+        }
+
+        public bool IsMaelstromStandIn => IsSpawned && NetMaelstromStandIn.Value;
+
+        /// <summary>Server-only: the round about to load starts without this pilot (<see cref="NetMaelstromStandIn"/>).</summary>
+        public void SetMaelstromStandInServer()
+        {
+            if (!IsServer || !IsSpawned) return;
+            NetMaelstromStandIn.Value = true;
+            _standInSurvivesNextLoad = true;
         }
 
         /// <summary>Server-only write of <see cref="NetMaelstromRoster"/>. No-op off the server.</summary>
@@ -1408,6 +1423,8 @@ namespace CosmicShore.Gameplay
                 // reads it again it is a stale answer to a question about the NEXT round.
                 NetMaelstromReady.Value = false;
                 NetMaelstromRound.Value = MaelstromRoundTicket.None;
+                if (_standInSurvivesNextLoad) _standInSurvivesNextLoad = false; // a stand-in lasts ONE round
+                else NetMaelstromStandIn.Value = false;
                 NetArenaHullClaim.Value = VesselClassType.Random;
                 // The lobby crew pick survives (it is the next match's seating); only its use in this scene is new.
                 _crewApplied = false;
@@ -1502,9 +1519,31 @@ namespace CosmicShore.Gameplay
         void ToggleInputIdle(bool toggle) =>
             InputController?.SetIdle(toggle);
         
+        /// <summary>
+        /// SERVER: a human moved off the domain they pressed Start on (<see cref="GameDataSO.LaunchDomains"/>) is the
+        /// defect of a pilot reaching a match on a domain the panel never showed them on (Yash, 2026-12-13, Slingshot:
+        /// shown on Ruby, flew Gold). The server runs this inside the write, so the stack names the writer. Once per
+        /// pilot per launch, and only from Start until the turn runs; the spawn seats them back where they launched
+        /// either way.
+        /// </summary>
+        void ReportMoveOffLaunchDomain(Domains newValue)
+        {
+            // A human is a client's PLAYER OBJECT. A bot shares the host's client id and is written its domain before
+            // its NetIsAI flag, so only the player-object test keeps a bot's first domain from reading as the host's move.
+            // Only before the turn runs: once the match is under way a domain change is the mode's own (a toy that
+            // recolours its pilot), not the launch losing the pick.
+            if (!IsServer || !NetworkObject || !NetworkObject.IsPlayerObject || IsInitializedAsAI || NetIsAI.Value ||
+                gameData == null || gameData.IsTurnRunning) return;
+            var launch = gameData.LaunchDomains;
+            if (!launch.Disagrees(OwnerClientId, newValue, out var held) || !launch.ShouldReport(OwnerClientId)) return;
+            CSDebug.LogError($"[ArcadeLaunch] {NetName.Value} pressed Start on {held} and was moved to {newValue} by:\n" +
+                             System.Environment.StackTrace);
+        }
+
         void OnNetDomainChanged(Domains previousValue, Domains newValue)
         {
             Domain = newValue;
+            ReportMoveOffLaunchDomain(newValue);
 
             // RoundStats.Domain is a LOCAL mirror derived from Player.NetDomain - the single
             // authoritative networked domain source (RoundStats.n_Domain is retired). Update it on
@@ -1532,6 +1571,10 @@ namespace CosmicShore.Gameplay
         // Every Player spawned on this machine, for the namesake check. GameDataSO.Players is not used: it is
         // cleared on scene transitions and refilled one player at a time, so it can miss a namesake.
         static readonly List<Player> s_spawnedPlayers = new();
+
+        /// <summary>Every Player spawned on this machine (may hold a destroyed entry until the next prune: check it).
+        /// Read this instead of searching the scene for players.</summary>
+        public static IReadOnlyList<Player> Spawned => s_spawnedPlayers;
         static readonly List<(ulong networkObjectId, string displayName)> s_namesakeScratch = new();
 
         /// <summary>

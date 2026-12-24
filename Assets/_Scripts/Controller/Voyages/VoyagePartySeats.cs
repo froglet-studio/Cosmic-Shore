@@ -132,6 +132,7 @@ namespace CosmicShore.Gameplay
                     PilotId = seat.Slot.PilotId ?? string.Empty,
                     ArtifactId = seat.Slot.ArtifactId ?? string.Empty,
                     PilotName = seat.PilotName ?? string.Empty,
+                    Squad = (int)VoyageLobbyLink.SquadOf(id),
                 });
             }
             list.Sort((a, b) => a.ClientId.CompareTo(b.ClientId));

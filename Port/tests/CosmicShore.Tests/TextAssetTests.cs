@@ -51,5 +51,27 @@ public class TextAssetTests
         Assert.Equal(new FileInfo(Path.Combine(ContentYamlTests.ProjectRoot, "Assets/_SO_Assets/Swarm Fauna/Plans/SwarmPlan_charge.json")).Length, plan.dataSize);
     }
 
+    /// <summary>
+    /// A script's Shader field loads the shader it names, as in Unity. Without a Shader importer every such field was
+    /// null in Amoebius: the Ark's CONVERTER drew no room behind the combine (stillShader), room changes were cuts
+    /// (passShader), and the swarm members lost their instanced shader.
+    /// </summary>
+    [Fact]
+    public void AShaderField_LoadsTheShaderItNames()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        using var loop = new GameLoop("ShaderFieldTests");
+        var runtime = new ContentRuntime(ContentYamlTests.ProjectRoot, new[] { typeof(GameObject).Assembly });
+        // ArkBackdropConfig.asset stillShader: URP's own Unlit (a package shader, no file in the project).
+        var unlit = runtime.Assets.Load<Shader>(new ObjRef(4800000, "650dd9526735d5b46b79224bc6e94025", 3));
+        Assert.NotNull(unlit);
+        Assert.Equal("Universal Render Pipeline/Unlit", unlit.name);
+        // ArkBackdropConfig.asset passShader and SwarmFaunaConfig.asset MemberShader: project .shader files.
+        Assert.Equal("CosmicShore/UI/ArkPass", runtime.Assets.Load<Shader>(new ObjRef(4800000, "6d5c7870a5e35568b99cba9ddb28b2e1", 3))?.name);
+        Assert.Equal("CosmicShore/SwarmMemberInstanced", runtime.Assets.Load<Shader>(new ObjRef(4800000, "887013231f4a269178623abc40fc1a02", 3))?.name);
+        // A reference that is not a shader (the Ark's converter still, a texture) stays null.
+        Assert.Null(runtime.Assets.Load<Shader>(new ObjRef(2800000, "f571f728e213581b93925143bded2084", 3)));
+    }
+
     static byte[] Concat(byte[] a, byte[] b) { var r = new byte[a.Length + b.Length]; a.CopyTo(r, 0); b.CopyTo(r, a.Length); return r; }
 }

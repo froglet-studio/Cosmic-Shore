@@ -107,6 +107,19 @@ namespace CosmicShore.Tests
                 "an autopilot that waits until its bomb is outside the blast is never launched by it");
         }
 
+        [Test]
+        public void AutopilotAimsItsLaunchAtTheRing()
+        {
+            // Regatta judge, 2026-12-15: the unaimed drive threw the hull off line (250 s alone, 4 seeds); aiming the
+            // throw within 25 degrees of the next ring and holding fire inside 100 u made it 180 s. Longer or harder
+            // throws were slower still (they overshoot rings about 250 u apart and cannot be steered).
+            Assert.Less(_cfg.AiLaunchAimDegrees, 180f, "180 is the old unaimed drive");
+            Assert.Greater(_cfg.AiLaunchAimDegrees, 0f, "a 0 degree cone never lines up, so every launch waits for the blast's edge");
+            Assert.Less(_cfg.AiLaunchMinSeparation, _cfg.MaxBlastScale * 0.5f * 0.85f,
+                "an aimed launch must be able to line up before the hull leaves its own blast");
+            Assert.GreaterOrEqual(_cfg.AiLaunchMinRange, 0f);
+        }
+
         // ── Small before, big after (design ask, 2026-10-08) ──
 
         [Test]
@@ -185,6 +198,31 @@ namespace CosmicShore.Tests
             Assert.Greater(_cfg.SelfLaunchSeconds, 0f);
             Assert.GreaterOrEqual(_cfg.SelfLaunchEdgeStrength, 0f, "a negative edge strength would pull you INTO the bomb");
             Assert.LessOrEqual(_cfg.SelfLaunchEdgeStrength, 1f, "the edge of a blast must not throw harder than its heart");
+        }
+
+        [Test]
+        public void TheBlastCatchesAHullThatFlewThroughItDuringTheLastFrame()
+        {
+            // A blast of radius 30 at the origin; the hull was 40 u short of it at the frame before last and is 40 u
+            // past it now - outside at both ends, straight through it in between (a low frame rate at speed).
+            Vector3 bomb = Vector3.zero, from = new Vector3(0f, 0f, -40f), now = new Vector3(0f, 0f, 40f);
+            Assert.Greater(Vector3.Distance(now, bomb), 30f, "a point test misses it");
+            Assert.AreEqual(0f, GrizzlyTriggerBombExecutor.ClosestApproach(bomb, from, now), 1e-4f);
+        }
+
+        [Test]
+        public void ThePathTestIsThePointTestForAHullStandingStill()
+        {
+            var at = new Vector3(3f, 4f, 0f);
+            Assert.AreEqual(5f, GrizzlyTriggerBombExecutor.ClosestApproach(Vector3.zero, at, at), 1e-4f);
+        }
+
+        [Test]
+        public void AHullFlyingPastTheBlastIsNotCaught()
+        {
+            // A pass 50 u to the side of the bomb comes no closer than 50 u.
+            Assert.AreEqual(50f, GrizzlyTriggerBombExecutor.ClosestApproach(Vector3.zero,
+                new Vector3(50f, 0f, -100f), new Vector3(50f, 0f, 100f)), 1e-4f);
         }
     }
 

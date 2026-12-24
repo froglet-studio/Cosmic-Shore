@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd39078d0f74d21a9b3e9f96cf412a7, type: 3}
+  m_Name: ToyCrossingConfig
+  m_EditorClassIdentifier:
+  secondsInHull: 120
+  offerIntensity: 1
+  showSeconds: 10
+  arcadeGames: {fileID: 11400000, guid: 402ca7eefc2aeb64baaa140c43312bcd, type: 2}
+  timeGames:
+  - Hull: 17
+    TimeGame: 75
+  - Hull: 16
+    TimeGame: 74
+  - Hull: 2
+    TimeGame: 45
+  - Hull: 18
+    TimeGame: 81
+  - Hull: 5
+    TimeGame: 63
+  - Hull: 23
+    TimeGame: 82
+  - Hull: 22
+    TimeGame: 80
+  - Hull: 31
+    TimeGame: 71
+  - Hull: 1
+    TimeGame: 53
+  - Hull: 28
+    TimeGame: 65
+  - Hull: 20
+    TimeGame: 83
+  - Hull: 3
+    TimeGame: 49
+  - Hull: 12
+    TimeGame: 72
+  - Hull: 7
+    TimeGame: 73
+  - Hull: 10
+    TimeGame: 79
+  - Hull: 11
+    TimeGame: 50
+  - Hull: 6
+    TimeGame: 33
+  - Hull: 15
+    TimeGame: 64
+  - Hull: 30
+    TimeGame: 96
+  - Hull: 14
+    TimeGame: 66
+  - Hull: 29
+    TimeGame: 58
+  - Hull: 4
+    TimeGame: 51
+  - Hull: 19
+    TimeGame: 68
+  offerLine: Race the {hull}'s Time game
+  detailLine: '{game} at Intensity {intensity}'
