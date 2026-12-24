@@ -221,6 +221,13 @@ def shipped_starts(text, m):
     return [(float(a), float(b)) for a, b in re.findall(r"- \{x: ([-\d.]+), y: ([-\d.]+)\}", block)]
 
 
+def room_at(job):
+    """The least room any pilot has at each of a cell's shipped starts."""
+    layout, ring = job
+    room = Room(layout)
+    return [min(room.distance(p) for p in track(turned(formation(n), t), r)) for n, (r, t) in enumerate(ring, 1)]
+
+
 def check():
     """The shipped library against the shipped layouts: every number re-measured exactly, nothing searched again."""
     text = read_library()
@@ -234,11 +241,9 @@ def check():
             bad.append(f"{m.NAME}: not in {LIBRARY} with starts for 1 to {PILOTS} pilots (cell.py write {m.KEY})")
             continue
         rows.append((m, layout, ring))
-        room = Room(layout)
-        for n, (r, t) in enumerate(ring, 1):
-            least = min(room.distance(p) for p in track(turned(formation(n), t), r))
-            if least < CLEAR:
-                bad.append(f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism")
+    with cell.workers(len(rows)) as each:
+        for (m, _layout, _ring), spare in zip(rows, each(room_at, [(layout, ring) for _m, layout, ring in rows])):
+            bad += [f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism" for n, least in enumerate(spare, 1) if least < CLEAR]
     if not bad and asset(rows, text) != text:
         bad.append(f"{LIBRARY} differs from what arenas.py writes")
     return bad
@@ -247,10 +252,18 @@ def check():
 def write(keys=None):
     """Author the library. `keys`: search again for these cells only and keep the others' starts."""
     old = read_library()
-    rows = []
+    rows, found = [], {}
     for m, layout in layouts():
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
-        ring = ring if ring and len(ring) == PILOTS else starts(layout)
+        found[m.KEY] = ring if ring and len(ring) == PILOTS else None
+        rows.append((m, layout))
+    search = [(m.KEY, layout) for m, layout in rows if found[m.KEY] is None]
+    if search:
+        with cell.workers(len(search)) as each:
+            found.update(zip((k for k, _layout in search), each(starts, [layout for _k, layout in search])))
+    rows, made = [], rows
+    for m, layout in made:
+        ring = found[m.KEY]
         if None in ring:
             print(f"  FAIL {m.NAME}: no ring has room for {ring.index(None) + 1} pilots")
             return False

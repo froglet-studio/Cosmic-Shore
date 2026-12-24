@@ -282,13 +282,13 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 FLORA = [
-    {"species": "Anemone", "element": "Time", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.2},
-    {"species": "Marram", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
-    {"species": "Frond", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.5},
-    {"species": "Haircap", "element": "Space", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "GiantPad", "element": "Mass", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.0},
+    {"species": "Papyrus", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.0},
+    {"species": "Cattail", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
+    {"species": "TravellersPalm", "element": "Time", "count": 5, "cap": 7, "sites": W.BASKET, "scale": 1.0},
     {"species": "BeardLichen", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.6},
 ]
-FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Dragonfly", "Time"), ("Swift", "Charge"), ("Ray", "Mass"), ("Copepod", "Space"), ("Tern", "Time"), ("Salp", "Space"))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Crocodile", "Mass", 3), ("Koi", "Time", 6), ("Platypus", "Charge", 3), ("WaterStrider", "Space", 5), ("Crayfish", "Mass", 4), ("Sawfish", "Charge", 3), ("Dragonfly", "Time", 4))]
 HIVES = []

@@ -186,6 +186,7 @@ SHOTS = {
     "room": eye(fly(1050, 760), fly(1120, 700), 88),
     "rim": eye(fly(700, 1290), fly(790, 900), 74),
 }
+PARTS = {"nucleus": "Meander", "cytoplasm": ("Grain", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.4},
     {"species": "Rosette", "element": "Time", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 1.6},

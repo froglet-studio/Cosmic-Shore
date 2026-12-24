@@ -210,8 +210,8 @@ FLORA = [
     {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.8},
     {"species": "SeaFan", "element": "Space", "count": 5, "cap": 7, "sites": W.BASKET, "scale": 0.8},
     {"species": "Lotus", "element": "Mass", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.6},
-    {"species": "Frond", "element": "Time", "count": 12, "cap": 16, "sites": W.CLIMB, "scale": 0.6},
+    {"species": "TableCoral", "element": "Mass", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Ray", "Mass"), ("Salp", "Space"), ("Copepod", "Space"), ("Tern", "Time"), ("Glasscud", "Mass"), ("Swift", "Charge"))]
+    ("Ray", "Mass"), ("Salp", "Space"), ("Copepod", "Space"), ("Tern", "Time"), ("Glasscud", "Mass"), ("FanWorm", "Time"), ("Sawfish", "Charge"))]
 HIVES = []
