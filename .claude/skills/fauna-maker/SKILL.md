@@ -383,6 +383,12 @@ seven at the first try and the eighth after it changed animals.
 - **Ask the judges for the one thing that most weakens the likeness**, even when they are sure. Both gave the same three answers here (the mantis's head too big,
   the cobra too short, the peacock's crest like feelers), and each was one edit.
 
+**Three more** (`featherstar`, `moloch`, `seaspider`; both judges named all three, the thorny devil as "horned lizard" by one):
+- **A feather is a vane, not a zigzag.** Fringes drawn as zigzag lines read as torn string. One smooth limb down each side of the plume and ONE web from
+  edge to edge (the plume lies down its middle) reads as a feather and costs half of two webs. `K.web` needs `across` of 2 or more.
+- **A thorn is short and stout**: at least half as wide at the root as it is long. Long thin ones were "extra legs" and "feelers" to both judges.
+- **A knee needs two points close together**, or the line rounds it into an arch and the limb looks soft.
+
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
   were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
 - **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
