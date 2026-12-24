@@ -78,12 +78,13 @@ def tree(w, d, k, rng):
         w.rod(L, 10, 8, 20, dom, normal=W.unit, taper=lambda t: 1.2 - 0.8 * t)
         if j % 2:
             w.rod([over(c) for c in L], 13, 7, 30, far, normal=W.unit, fill=0.8, taper=lambda t: 1.2 - 0.8 * t)
-    b = T.ground(d, a, 116, 2)
-    w.sow(b, b, W.BED)
+    foot = T.ground(d, a, 116, 2)
+    w.sow(foot, foot, W.BED)
     c = over(T.ground(d, b, 110, 4))
     w.sow(c, -c, W.WATER)
-    c = p(0.55)
-    w.sow(c + b * 0 + T.round_about(d, k) * (r + 6), W.unit(T.round_about(d, k) + d * 0.3), W.CLIMB)
+    for z in (0.42, 0.62):
+        o = T.round_about(d, k + 9 * z)
+        w.sow(p(z) + o * (r + 9), W.unit(o + d * 0.3), W.CLIMB)
 
 
 def water(w):

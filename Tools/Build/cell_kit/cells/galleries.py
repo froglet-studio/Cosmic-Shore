@@ -140,7 +140,7 @@ SHOTS = {
 FLORA = [
     {"species": "LanternCap", "element": "Time", "count": 18, "cap": 26, "sites": W.LEDGE, "scale": 1.4},
     {"species": "ShelfStair", "element": "Time", "count": 12, "cap": 18, "sites": W.LEDGE, "scale": 1.0},
-    {"species": "MapLichen", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.6},
+    {"species": "MapLichen", "element": "Time", "count": 14, "cap": 26, "sites": W.BED, "scale": 1.6},
     {"species": "GlowThreads", "element": "Time", "count": 14, "cap": 20, "sites": W.CLIMB, "scale": 1.1},
     {"species": "StarMoss", "element": "Space", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.6},
     {"species": "Saxifrage", "element": "Charge", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.2},

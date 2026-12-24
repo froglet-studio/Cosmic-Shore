@@ -132,7 +132,7 @@ SHOTS = {
 FLORA = [
     {"species": "Morel", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.5},
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 28, "sites": W.BED, "scale": 1.3},
-    {"species": "PixieCup", "element": "Time", "count": 14, "cap": 22, "sites": W.LEDGE, "scale": 1.5},
+    {"species": "PixieCup", "element": "Time", "count": 12, "cap": 22, "sites": W.LEDGE, "scale": 1.5},
     {"species": "Thistledown", "element": "Space", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
     {"species": "ShelfStair", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Saxifrage", "element": "Charge", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.4},
