@@ -60,7 +60,7 @@ def cables(w):
             rows = 6
             tube = B.Body(cable(k), lambda s, a=a, b_=b_: 80 - 24 * abs(2 * (s - a) / (b_ - a) - 1) ** 5)
             w.part = "barrel"
-            tube.lay(w, rows, 52, lambda s, f, r, q, i=i: W.BLUE if r in (0, 5) else W.TEAMS[(k + (1 if i % 4 == 3 else 0)) % 3], thick=8, first=a, last=b_,
+            tube.lay(w, rows, 52, lambda s, f, r, q, i=i: W.BLUE if r in (0, 5) else W.TEAMS[1 + (i + k) % 2], thick=8, first=a, last=b_,
                      skip=lambda s, f, r, q: abs(abs(f) - 1.2) < 0.26 and r in (2, 3))
             mid = body.frame((a + b_) / 2)
             if i % 2 == 0:
@@ -193,6 +193,8 @@ def build(w):
     arms(w)
     ground(w)
     helpers(w)
+    a, b, c = W.TEAMS
+    D.paint(w, skin=a, arm=a, thorn=a, cable=a, star=c, finger=b, bulb=c, message=b)      # the cell is one colour, what it sends out two
     B.plots(w, W.WATER, 9, air=(700, 1090))
     room.open_starts(w)
 

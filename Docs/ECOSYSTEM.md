@@ -14177,6 +14177,19 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Gorge, crystals and a day out** (2026-12-24), nine cells:
+
+- **The Gorge**: one river cut down through six hundred units of beds. Each bed keeps its colour all the way round, so depth can be read.
+- **Hopper Crystals**: every face of every block is a square stair going down, and the colour changes with the depth of the step.
+- **Kite Day**: one wind, twelve lines, and diamonds, box kites, soft wings and ribbed dragons on them, all facing into it.
+- **Eight Lights**: banded towers on a rolling night sea, each with two hollow beams that widen as they go.
+- **Switchback**: one closed coaster track with six loops, trestles wherever nothing is in their way, three great wheels and striped tents.
+- **The Great Organ**: seven fronts of pipes, the widest open from mouth to top, over eleven rings of keys.
+- **Three Downs**: landings on the squares of one colour of a board in three dimensions, joined corner to corner by stairs. A face has the
+  colour of the axis it looks along, so each colour is the floor for one of three downs.
+- **Mills and Tulips**: fourteen mills facing one wind over fields in strips, tulips as tall as their doors, and skeins of geese.
+- **Hanging Balance**: twelve mobiles, each arm hung from the point where its loads balance, over nine standing sculptures.
+
 **Glass, fire, ice and rope** (2026-12-24):
 
 - **Rose Windows**: twelve great windows on the faces of a round hall, from five petals to sixteen. Each floor tile takes the colour of
@@ -14288,6 +14301,41 @@ a spider that hunts on foot and carries its young, and a bird that hovers and le
 
 What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
 creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
+
+**Four more great subjects** (2026-12-24):
+- **One Side**: one broad band with three half turns in it, so its two faces are one and its rims are one line; ants march the whole of it.
+- **Great Heart**: the core beats in a chamber walled by two sheets of crossed muscle, with a hung valve, a pocket valve, the arch
+  above and frilled ears.
+- **The Chameleon**: it holds a bough round the core, tail in a flat coil, and its tongue runs a third of the way round the cell.
+  Colour goes by part (hide, bough, foliage), which is what makes the animal stand out of its tree.
+- **Long Legs**: a crowd of wading birds stands on the core, so their legs make a forest and their bodies a roof.
+
+What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
+band by band.
+
+**The core put to use** (2026-12-24):
+- **The Call**: the core is the blown-out throat of a giant tree frog, its call goes out ahead of it in rings, and small frogs answer.
+- **The Roller**: a scarab has the core for its ball, wound in straw, and steers by a river of stars overhead.
+- **The Wheel**: two dragonflies joined into a heart round the core, with small pairs in hearts of their own.
+
+What they ask of the game: a call that every creature of one kind turns toward and answers, a core that can be pushed, and two of a
+kind that find each other before there is a brood.
+
+**Koi and clams** (2026-12-24):
+- **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
+- **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
+
+What they ask of the game: a pair of creatures that stays a pair, and a shell that shuts slowly when something is inside it.
+
+**The Great Eye, and three crowds** (2026-12-24):
+- **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have
+  ducked: a bare patch the shape of its shadow.
+- **The Long Walk**: elephants in one line, trunk to tail, winding round the core from the leader down to the smallest calf.
+- **The Great Eye**: the core is the pupil of an open eye, with an iris of folded fibres on two levels, lids, lashes and a nerve.
+- **Barnacles**: ribbed craters crowd the core, half of them open with their feathered legs out, with goose barnacles between.
+
+What they ask of the game: a rooted lifeform that ducks when a vessel comes near and rises behind it, a herd with a leader that
+closes up when one is lost, and something great that turns to face whoever holds the most of the cell.
 
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 

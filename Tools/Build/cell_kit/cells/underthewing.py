@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "underthewing"
@@ -147,6 +148,8 @@ def build(w):
     nest(w)
     egg(w)
     down(w)
+    a, b, c = W.TEAMS
+    D.paint(w, flight=b, covert=c, scale=a, arm=a, nest=a, down=a)      # long feathers, short feathers, and what they shelter
 
 
 SHOTS = {

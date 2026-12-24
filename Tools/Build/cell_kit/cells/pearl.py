@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from lineup import surface
 
@@ -202,6 +203,8 @@ def build(w):
         w.plate(c, HINGE, N * (1 if k % 2 else -1) + OUT * 0.2, (30, 12, 74), W.BLUE if k % 2 else W.TEAMS[k // 2 % 3])
         if k % 2:
             w.plate(c - OUT * 46, OUT, HINGE, (52, 9, 54), W.TEAMS[k // 2 % 3])
+    a, b, c = W.TEAMS                                            # one colour to each valve, and one to what lives between them
+    D.paint(w, shell=lambda at, _i: b if at @ N > 0 else a, scale=lambda at, _i: b if at @ N > 0 else a, mantle=c, muscle=c, gill=c, hinge=c, nacre=c)
     for d in W.fibonacci(40):                                    # what grows on the pearl itself
         if d @ OUT > -0.2:
             w.sow(d * 424, d, (W.CLIMB, W.BED, W.BED)[len(w.sites) % 3])

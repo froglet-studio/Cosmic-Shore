@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 
@@ -186,6 +187,10 @@ def build(w):
     tail(w)
     legs(w)
     burrow(w)
+    a, b, c = W.TEAMS
+    # three lobes give it its name: the middle one is gold from chin to tail
+    lobes = lambda side: lambda at, _i: c if abs(math.asin(max(-1.0, min(1.0, float(W.unit(at) @ SIDE))))) < 0.325 else side
+    D.paint(w, head=lobes(a), segment=lobes(b), tail=lobes(a), rib=c, horn=c, wart=c, eye=b, leg=a, gill=a, track=a, feeler=b)
 
 
 SHOTS = {

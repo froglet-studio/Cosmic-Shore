@@ -69,9 +69,8 @@ def skin(w):
             if c < -0.60:                               # belly scutes lie square and pale
                 w.plate(P[i] + o * r, face, along, (22 * min(1, r / 70), 3, 20), W.BLUE)
                 continue
-            band = (i // 8) % 3
             saddle = abs(((i % 16) / 16 - 0.5) * 2) + 0.9 * abs(math.sin(a)) < 0.95 and c > 0       # the pattern on the back
-            dom = W.TEAMS[(band + 1) % 3] if saddle else W.TEAMS[band]
+            dom = W.TEAMS[2] if saddle else W.TEAMS[1] if c > 0.15 else W.TEAMS[0]        # purple back, gold saddles, cyan flanks
             w.plate(P[i] + o * r, face, along + np.cross(face, along), (18.5, 3, 18.5), dom)
         if r > 60 and i % 6 == 2:
             w.sow(P[i] + up * (r + 9), up, W.LEDGE)
