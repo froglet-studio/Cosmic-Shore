@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Cell skies and the second set of cell parts (`claude/cell-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] EditMode: `CellPartsTests` green (`EverySkyIsTheGamesOwnSkyInItsOwnColours` is new).
+- [ ] Toy Box, Cell Selector: Snowfall (many stars), Combwild (a warm heart on one side), Thistledown (a wide torn galaxy), Lotus (lit water). Then any cell without a sky: the usual sky is back.
+- [ ] Leave the Toy Box from Lotus for a game and come back: each scene has its own sky, not Lotus's.
+- [ ] In Lotus, put on another colour set: the sky changes with it, and changes back.
+- [ ] Settings: Low preset in Lotus draws the baked sky; High brings Lotus's sky back.
+- [ ] Frame rate in Snowfall (more stars) and Thistledown (a wide band) against a cell with the usual sky, on a PC and a phone.
+
 ### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 `Docs/CELL_PARTS.md` says what each part is.

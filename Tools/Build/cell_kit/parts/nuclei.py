@@ -10,6 +10,7 @@ import numpy as np
 
 import world as W
 from . import mesh as M
+from .membranes import thicket, tree
 
 
 def net(points, tris, width, depth, radius=1.0, sides=4, pinch=1.0, bow=0.0):
@@ -277,5 +278,152 @@ def meander():
     return M.smooth(M.nets(solid, -1.07, 1.07, 0.066), 4)
 
 
+def basalt():
+    """A causeway bent into a ball: six-sided columns standing outward, broken at steps, whole faces of them gone."""
+    p = M.relaxed(210, 14, rounds=25)
+    corners, edges = M.dual(M.hull(p), p)
+    cell = {}
+    for i, j, a, b in edges:
+        for s in (a, b):
+            cell.setdefault(s, set()).update((i, j))
+    tall = thicket(p, 41)
+    out = []
+    for s, ring in cell.items():
+        if tall[s] < 0.32:
+            continue
+        c = corners[sorted(ring)]
+        x, y = W.tangent_pair(p[s])
+        c = c[np.argsort(np.arctan2(c @ y, c @ x))]
+        c = p[s] + (c - p[s]) * 0.90
+        top = 0.80 + 0.20 * min(1.0, round(tall[s] * 5) / 5)
+        crown = c * top
+        solid = M.skin([c * 0.58, crown * 0.975, crown.mean(0) + (crown - crown.mean(0)) * 0.84])
+        out.append(solid if M.volume(solid - solid.mean((0, 1))) > 0 else solid[:, ::-1])
+    return M.join(*out)
+
+
+def knot():
+    """One rope tied in itself and pulled into a ball: it never ends and never touches."""
+    t = np.arange(420) * 2 * math.pi / 420
+    c = np.column_stack([np.cos(3 * t + 0.7), np.cos(4 * t + 0.2), np.cos(7 * t)])
+    m = np.abs(c).max(1, keepdims=True)
+    c = c / np.linalg.norm(c, axis=1, keepdims=True) * m * 0.93
+    c = W.resample(np.vstack([c, c[:1]]), 0.045)[:-1]
+    out = []
+    for k in range(3):                                         # three strands laid together, twisting as they go
+        n = len(c)
+        T = W.unit(np.roll(c, -1, 0) - np.roll(c, 1, 0))
+        X = W.unit(np.cross(T, c + 1e-6))
+        Y = np.cross(T, X)
+        a = 2 * math.pi * (np.arange(n) * round(n / 16) / n + k / 3)
+        out.append(M.tube(c + 0.036 * (np.cos(a)[:, None] * X + np.sin(a)[:, None] * Y), 0.062, sides=4, closed=True, up=lambda q: q))
+    return M.join(*out)
+
+
+def armillary():
+    """Rings within rings, each hung on two pivots from the one outside it and tipped its own way."""
+    out = []
+    F = np.eye(3)
+    r = 0.985
+    for k, tip in enumerate((0.0, 1.0, 1.25, 0.9, 1.3)):
+        c, s = math.cos(tip), math.sin(tip)
+        F = F @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]])   # tip about the pivots it hangs from
+        a = np.arange(48) * 2 * math.pi / 48
+        circle = np.column_stack([np.cos(a), np.sin(a), 0 * a]) * r
+        out.append(M.place(M.tube(circle, 0.135, 0.045, up=lambda q: q, closed=True), F))
+        for b in a[::4]:                                       # the marks round its rim
+            d = np.array([math.cos(b), math.sin(b), 0])
+            out.append(M.place(M.strut(d * (r - 0.052), d * (r - 0.012), 0.022, 0.07, up=(0, 0, 1)), F))
+        F = F @ np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])   # the next hangs a quarter turn round
+        inner = r - 0.155
+        if k < 4:
+            for e in (1, -1):
+                out.append(M.place(M.spike((e * (r - 0.01), 0, 0), (e * (inner - 0.03), 0, 0), 0.045, 6, shoulder=0.6), F))
+        r = inner
+    return M.join(*out)
+
+
+def shattered():
+    """A shell the moment after it broke: the pieces of one side still nearly fit, the other side is on its way out."""
+    rng = np.random.default_rng(33)
+    blow = W.unit(np.array([0.5, 0.45, 0.74]))
+    out = []
+    for n, R, thick in ((64, 0.80, 0.055), (30, 0.42, 0.045)):
+        p = M.relaxed(n, n, rounds=6, jitter=0.9)
+        corners, edges = M.dual(M.hull(p), p)
+        cell = {}
+        for i, j, a, b in edges:
+            for s in (a, b):
+                cell.setdefault(s, set()).update((i, j))
+        for s, ring in cell.items():
+            c = corners[sorted(ring)]
+            side = float(p[s] @ blow)
+            gone = max(0.0, side * 0.5 + 0.5) ** 1.8
+            if rng.random() < 0.27 + 0.42 * gone:
+                continue
+            x, y = W.tangent_pair(p[s])
+            c = c[np.argsort(np.arctan2(c @ y, c @ x))]
+            c = c.mean(0) + (c - c.mean(0)) * (0.965 - 0.20 * gone)
+            hub = c.mean(0)
+            v = np.vstack([c * (R + thick / 2), W.unit(hub) * (R + thick / 2), c * (R - thick / 2), W.unit(hub) * (R - thick / 2)])
+            k = len(c)
+            tri = []
+            for i in range(k):
+                j = (i + 1) % k
+                tri += [(i, j, k), (k + 1 + j, k + 1 + i, 2 * k + 1), (j, i, k + 1 + i), (j, k + 1 + i, k + 1 + j)]
+            solid = v[np.array(tri)]
+            m = hub * R
+            q = rng.normal(size=3) * 0.75 * gone
+            ang = np.linalg.norm(q) + 1e-9
+            u = q / ang
+            K = np.array([[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]])
+            Q = np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
+            solid = (solid - m) @ Q.T + m + p[s] * 0.30 * gone
+            out.append(solid if M.volume(solid - solid.mean((0, 1))) > 0 else solid[:, ::-1])
+    return M.join(*out)
+
+
+def rootball():
+    """What a strangler leaves when its tree has rotted away: roots that forked, met and held, round nothing."""
+    p = M.relaxed(330, 51, rounds=6, jitter=1.0)
+    crown = [int((p @ W.unit(np.array(q))).argmax()) for q in ((0.2, 1, 0.1), (-0.3, 0.9, 0.3), (0.1, 0.9, -0.45))]
+    came, load = tree(p, crown, 51, stray=1.3)
+    out = []
+    kids = np.flatnonzero((came >= 0) & ((load > 1) | (np.arange(len(p)) % 3 == 0)))
+    w = 0.021 * load ** 0.40
+    for i in kids:
+        j = came[i]
+        a, b = p[j] * (0.985 - w[i] / 2), p[i] * (0.985 - w[i] / 2)
+        mid = (a + b) / 2 * 1.012
+        out.append(M.tube([a - (b - a) * 0.10, mid, b + (b - a) * 0.06], w[i], w[i] * 1.15, up=mid, sides=5, taper=lambda t: 1.08 - 0.2 * t))
+    for k, i in enumerate(np.argsort(-load)[3:60:12]):          # a few that went through the middle
+        a, b = p[i] * 0.95, W.unit(-p[i] + 0.7 * p[(i * 7 + 3) % len(p)]) * 0.95
+        c = np.array([a * (1 - t) + b * t + 0.16 * math.sin(math.pi * t) * W.unit(np.cross(a, b) + 1e-6) * (-1) ** k for t in np.linspace(0, 1, 11)])
+        out.append(M.tube(c, 0.055, sides=5, taper=lambda t: 1.1 - 0.7 * math.sin(math.pi * t) ** 0.7 * 0.6))
+    return M.join(*out)
+
+
+def cone():
+    """A pine cone, dry and open: scales on their spirals, every one bent back from a hollow core."""
+    n = 68
+    out = []
+    for i in range(n):
+        y = 1 - 2 * (i + 0.8) / (n + 0.6)
+        a = i * math.pi * (3 - math.sqrt(5))
+        d = np.array([math.cos(a) * math.sqrt(1 - y * y), y, math.sin(a) * math.sqrt(1 - y * y)])
+        e = np.array([0, 1.0, 0]) - d * y
+        up = W.unit(e) if np.linalg.norm(e) > 0.05 else W.tangent_pair(d)[0]
+        side = np.cross(up, d)
+        big = 0.72 + 0.28 * math.sqrt(1 - y * y)
+
+        def scale(s, q, d=d, up=up, side=side, big=big):
+            w = 0.128 * big * (0.35 + 0.65 * math.sin(math.pi * 0.62 * s) ** 1.2)
+            return d * (0.52 + 0.44 * s) + side * q * w + up * big * (0.20 * s * s - 0.02 - 0.03 * abs(q))
+        x = M.sheet(scale, (0, 0.4, 0.75, 1), (-1, 0, 1), lambda s, q: 0.018 + 0.045 * s * (1 - abs(q)) + 0.02 * s)
+        out.append(x if M.volume(x - x.mean((0, 1))) > 0 else x[:, ::-1])
+    return M.join(*out)
+
+
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
-          "Chromatin": chromatin, "DesertRose": desertrose, "Peel": peel, "Meander": meander}
+          "Chromatin": chromatin, "DesertRose": desertrose, "Peel": peel, "Meander": meander,
+          "Basalt": basalt, "Knot": knot, "Armillary": armillary, "Shattered": shattered, "Rootball": rootball, "Cone": cone}
