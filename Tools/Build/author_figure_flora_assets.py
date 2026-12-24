@@ -29,9 +29,6 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import author_alpine_flora_assets as alpine  # noqa: E402
 import flora_figure  # noqa: E402
-import bloom_figures  # noqa: E402
-import fungi_figures  # noqa: E402
-import subject_figures  # noqa: E402
 
 REPO = alpine.REPO
 SCRIPTS = "Assets/_Scripts/Controller/Environment/FloraAndFauna"
@@ -40,8 +37,8 @@ DONOR_SCRIPT = "bcdd7421354c7d0d46befa924daa94b6"      # PhyllotacticFlora.cs.me
 GROW_PERIOD = 5.0          # seconds a ring; the element's tempo scales it
 SPAWNS_PER_FRAME = 3
 
-# species -> (drawing, one line)
-SPECIES = {**fungi_figures.SPECIES, **bloom_figures.SPECIES, **subject_figures.SPECIES}
+# species -> (drawing, one line[, the player's description])
+SPECIES = flora_figure.drawings()
 
 SCRIPT_META = """fileFormatVersion: 2
 guid: %s
@@ -156,7 +153,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    figures = {n: draw() for n, (draw, _line) in SPECIES.items()}
+    figures = {n: row[0]() for n, row in SPECIES.items()}
     bad = [f"{n}: {p}" for n, f in figures.items() for p in f.problems()]
     print(f"figure flora: {len(figures)} FigureFlora species, donor RosetteFlora.prefab")
     for n, f in figures.items():

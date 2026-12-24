@@ -107,7 +107,9 @@ in `Tools/Build/subject_figures.py` (`FigureFlora`, ECOSYSTEM 73) and add nothin
    sites makes a ring of curtains. Without it every plant is turned at random, and a picture that looks right is luck.
 4. `pace` under 1 for a long thin form: it lays one ring a tick, and forty rings at five seconds is a long wait.
 5. Pass `foot=` when the lowest point is not where it stands, or the plant is lifted by its own droop.
-6. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
+6. **A new plant touches no shared list.** Put it in a `*_figures.py` (yours, or a new one): its row in `SPECIES` is `(drawing, one line,
+   "what the player reads in the Spawn Matrix")`. The asset writer, the Spawn Matrix and the heart check find it by themselves.
+7. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
    write those directions into the cell file as numbers, then count crossings between plants and with the world's own prisms.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
@@ -195,6 +197,17 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
+
+**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
+catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+
+```bash
+python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
+python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
+```
+
+It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
+few cells and merge it as soon as it is green: a branch that waits meets every other branch.
 
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
