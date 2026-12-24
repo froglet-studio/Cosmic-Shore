@@ -1,5 +1,5 @@
-"""Giant clams, thrown open to the light. Each shell is five deep folds meeting in a zigzag lip, and out of it spills the mantle, a
-soft broad border in its own colour with eyes all along its edge.
+"""Giant clams, thrown open to the light. Each shell is five deep folds meeting in a zigzag lip, and out of it spills the mantle, one
+soft sheet that comes up out of the shell, over the lip and down outside in waves.
 
 You fly into them. A gape is wide enough for a vessel, the hall inside is deeper than it looks, and there is a pearl at the bottom
 of the largest.
@@ -16,8 +16,8 @@ import world as W
 KEY = "giantclams"
 SEED = 102
 NAME = "Giant Clams"
-DESCRIPTION = "Great folded shells gape open all over the core, each with a glowing lip. Drop into one, round the pearl, and be out again before it remembers to shut."
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+DESCRIPTION = "Great folded shells gape open all over the core, each spilling a soft bright mantle. Drop into one, round the pearl, and be out again before it remembers to shut."
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living garden: each one farms the light in its own lip and has grown for as long as the core has shone",
     "today": "a plant opens once and stays open",
@@ -35,9 +35,9 @@ class Clam:
         self.n = np.cross(d, self.b)
         self.base = d * (436 + size * 0.06)
 
-    def p(self, m, x, t, out=0.0):
+    def p(self, m, x, t, out=0.0, crisp=1.0):
         S = self.size
-        fold = math.cos(2.5 * math.tau * x)
+        fold = crisp * math.cos(2.5 * math.tau * x)
         rise = S * 1.12 * t * (1 - 0.42 * abs(x) ** 2.4) + S * 0.085 * fold * t * t * -1
         away = S * (0.62 * math.sin(math.pi * 0.62 * t) * (1 - 0.45 * x * x) + self.gape * t * t) + S * 0.095 * fold * t * m
         long = S * 0.92 * x * (0.42 + 0.58 * math.sin(math.pi * 0.5 * min(1, t * 1.25)))
@@ -66,36 +66,25 @@ def clam(w, c, team, soft, pearl):
                 if np.linalg.norm(q) < 452:
                     q = W.unit(q) * 452
                 nn, al, wide, tall = c.frame(m, x, t)
-                w.plate(q, nn, al, (wide * 2 / cols * 0.97 * 0.86, 11, tall / rows * 0.88), W.BLUE if i == rows - 1 else team)
-        if S > 105:                                          # flutes: scoops of shell standing off the folds
-            w.part = "scute"
-            for f in (-0.8, -0.4, 0.0, 0.4, 0.8):
-                for i in range(1, rows - 1, 2):
-                    t = (i + 0.6) / rows
-                    nn, al, wide, _t = c.frame(m, f, t)
-                    w.plate(c.p(m, f, t) + nn * m * m * 17 + al * 9, W.unit(nn - al * 0.8), al + nn * 0.8, (S * 0.15 * (0.5 + t), 7, S * 0.12), team)
-            w.part = "shell"
-        # the mantle: smooth broad bands that follow the lip's own folds, one lying out over it and one down inside
-        w.part = "mantle"
-        n = max(10, int(S * 3.0 / 30))
-        for layer in ((0, 1) if S > 105 else (0,)):
-            wide = S * (0.17 if layer == 0 else 0.13)
-            m_ = 5 * max(2, int(round(S * 2.6 / 5 / (30 if S > 105 else 22))))
-            for k in range(m_):
-                x = ((k + 0.5) / m_ * 2 - 1) * 0.97
-                nn, al, _a, _c = c.frame(m, x, 0.96)
-                run = c.p(m, x + 0.01, 1) - c.p(m, x - 0.01, 1)
-                if layer == 0:                               # over the lip, turned outward like a cuff
-                    q, face = c.p(m, x, 1.0) + al * S * 0.05 + nn * S * 0.05, al + nn * 0.35
-                else:
-                    q, face = c.p(m, x, 0.86) - nn * S * 0.055, -nn
-                w.plate(q, face, np.cross(face, run), (np.linalg.norm(run) * 100 * 0.97 / m_ * 0.92, 9, wide), soft)
-        if S > 105:
-            w.part = "eye"
-            for k in range(2, n, 7):
-                x = ((k + 0.5) / n * 2 - 1) * 0.94
-                q = c.p(m, x, 0.985) - c.n * m * S * 0.10 + c.d * (S * 0.055 + 24)
-                w.add(q, W.frame(c.d, c.b), (9, 9, 9), W.TEAMS[(W.TEAMS.index(soft) + 1) % 3])
+                w.plate(q, nn, al, (wide * 2 / cols * 0.97 * 0.86, 7, tall / rows * 0.88), W.BLUE if i == rows - 1 else team)
+        w.part = "mantle"                                    # one soft sheet: up out of the shell, over the lip and down outside in waves
+        big = S > 105
+        across, along = (4, max(20, int(S * 2.5 / 31))) if big else (2, 11)
+        reach = S * (0.44 if big else 0.34)
+
+        def sheet(x, v):
+            end = c.p(m, x, 1.0, crisp=0.0)                  # the folds die away as it leaves the lip, and slow waves take over
+            o = W.unit(end - c.p(m, x * 0.6, 0.55, crisp=0.0))
+            q = W.unit(c.n * m + c.b * x * 0.9)
+            wave = 0.13 * S * v * math.sin(2.5 * math.pi * x + 0.9 * m)
+            return c.p(m, x, 0.95, crisp=(1 - v) ** 2) + (o * math.sin(1.5 * v) * 0.45 + q * v * 0.85) * reach + c.d * (wave - 0.10 * S * v * v)
+        for a in range(across):
+            for k in range(along):
+                v, x = (a + 0.5) / across, ((k + 0.5) / along * 2 - 1) * 0.98
+                g = sheet(x + 0.01, v) - sheet(x - 0.01, v)
+                o = sheet(x, min(1, v + 0.02)) - sheet(x, max(0, v - 0.02))
+                w.plate(sheet(x, v), np.cross(g, o), o, (np.linalg.norm(g) * 98 / along * 0.90, 13, np.linalg.norm(o) / (min(1, v + 0.02) - max(0, v - 0.02)) / across * 0.90),
+                        W.BLUE if big and a == across - 1 and k % 4 == 1 else soft)
     if pearl:
         w.part = "pearl"
         o = c.base + c.d * S * 0.40
@@ -110,7 +99,7 @@ def clam(w, c, team, soft, pearl):
 def beds(w):
     rng = np.random.default_rng(SEED)
     spots = []
-    for want, size in ((7, 325), (11, 205), (18, 118), (30, 64)):
+    for want, size in ((7, 325), (10, 205), (12, 118), (12, 70)):
         got = 0
         for _ in range(9000):
             d = W.unit(rng.normal(size=3))
@@ -125,7 +114,7 @@ def beds(w):
         u, v = W.tangent_pair(d)
         g = flow(d)
         c = Clam(d, math.atan2(g @ v, g @ u) + rng.normal(0, 0.35), size * rng.uniform(0.92, 1.04), 0.16 if k % 3 else 0.30)
-        clam(w, c, W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], size > 300 and k % 2 == 0)
+        clam(w, c, W.TEAMS[0], W.TEAMS[1 + (k % 2)], size > 300 and k % 2 == 0)
     return spots
 
 
@@ -136,12 +125,12 @@ def rubble(w, spots):
     foot = np.array([d for d, _a, _s in spots])
     size = np.array([s for _d, _a, s in spots])
     n = 0
-    for d in D.scatter(rng, 260, 0.088, ok=lambda d: (np.arccos(np.clip(foot @ d, -1, 1)) * 440 > size * 0.52 + 24).all(), tries=9000):
+    for d in D.scatter(rng, 150, 0.115, ok=lambda d: (np.arccos(np.clip(foot @ d, -1, 1)) * 440 > size * 0.52 + 24).all(), tries=9000):
         u, v = W.tangent_pair(d)
         a = rng.uniform(0, math.tau)
         g = u * math.cos(a) + v * math.sin(a)
         s = np.cross(d, g)
-        t = W.TEAMS[int(3 + 2.2 * math.sin(4 * d[0] - 3 * d[1])) % 3]
+        t = W.TEAMS[1 + (d[0] + 0.6 * d[1] > 0)]
         w.add(W.unit(d * 440 - g * 9) * 437, W.frame(g, d), (12, 11, 27), t)
         for m in (-1, 1):
             f = W.unit(g + s * m * 0.7 + d * 0.35)

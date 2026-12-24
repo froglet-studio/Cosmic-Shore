@@ -416,6 +416,14 @@ named in at least one round):
 - **A wider wing can be the wrong animal.** The lacewing, broadened because a judge called its wings narrow, became a moth to both. Judge again after a fix like that.
 - **Two separate limbs that should be one body need the same width where they meet.** Both ending on the axis is a wasp's waist.
 - **On an N of 5, point every sting straight behind** (`axis` 0, 0, -1): tilted ones differ by a hair and only one counts as the trailing end.
+- **A wing beats ACROSS the body, never along itself.** A body from `K.angles(2)` lies flat in y and z, so its wings, fins and oars need `sway` `"dir": [1, 0, 0]`. With
+  `[0, 1, 0]` they slide in and out of the body: seventeen species had it before anyone looked at a film, because every still sheet looks right. A long body that
+  slithers or swims is the other way round: `[0, 1, 0]` bends it side to side. `fauna.py check` now prints LOOK for it. Film one stroke of every new flyer.
+- **For a bird, turn the giveaway flat to the span.** The barn owl's face, the puffin's bill and cheeks and the egret's tucked neck are drawn in the plane of the wings. Facing
+  them forward made the owl a rotifer to both readers; laid flat, all six birds were named by both (sure 3 to 5).
+- **Horns say which animal.** The same body was a bighorn ram with horns curling round the ears, and an antelope with the horns laid back over the neck. A dog needs a waist: with
+  a wide ruff running into wide hips the wolf was "a hyena" (sure 2); a narrow neck and hips made it a wolf to both (sure 3).
+- **A pike, a deer or a fish with matching fins is already two-fold from the side.** Look for the view of the real animal that mirrors by itself before changing the animal.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten

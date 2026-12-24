@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -59,7 +60,7 @@ def raceme(w, at, down, L, dom, turn):
             a = turn + i * math.tau / 3 + j * 1.05
             o = u * math.cos(a) + v * math.sin(a)
             g = W.unit(o + down * 0.55)
-            w.plate(at + down * (10 + L * t) + o * 9.5 * f * (t < 0.8), W.unit(o - down * 0.6), g, (15 * f, 2.6, 15 * f), W.BLUE if t > 0.8 or (i + j) % 7 == 0 else dom)
+            w.plate(at + down * (10 + L * t) + o * 10.5 * f * (t < 0.8), W.unit(o - down * 0.6), g, (17 * f, 4, 17 * f), W.BLUE if t > 0.8 or (i + j) % 7 == 0 else dom)
 
 
 def build(w):
@@ -76,7 +77,7 @@ def build(w):
             twist = 17 * x * 3 + m * math.pi
             P.append(wall(s, a + 0.115 * math.sin(twist), TUBE + 6 + 13 * math.cos(twist)))
         n = len(P)
-        w.rod(P, 15 - 4 * m, 11 - 3 * m, 29, lambda k, tot, v=v: W.BLUE if v % 2 and k % 9 < 2 else tint(k / tot * LONG), normal=W.unit, closed=True, fill=0.92)
+        w.rod(P, 16 - 4 * m, 5 - m, 29, lambda k, tot, v=v: W.BLUE if v % 2 and k % 9 < 2 else tint(k / tot * LONG), normal=W.unit, closed=True, fill=0.92)
         del n
     w.part = "hoop"
     hoops = int(LONG / 96)
@@ -121,6 +122,7 @@ def build(w):
             a = math.pi + (0.55 if k % 4 else -0.55)
             raceme(w, wall(s, a, TUBE + 30), down, 150 + 40 * math.sin(k * 1.9), tint(s + 500), k)
         if k % 2:                                                 # feathered leaves lie outside, on the roof
+            w.part = "leaf"
             a = 0.95 * math.sin(k * 1.7)
             p = wall(s, a, TUBE + 32)
             o = W.unit(p - c)
@@ -131,7 +133,7 @@ def build(w):
             for j in range(5):
                 for m in (-1, 1):
                     f = W.unit(h * m + g * 0.35 - o * 0.25)
-                    w.plate(rib(0.14 + 0.18 * j) + f * 24, W.unit(o + h * m * 0.3), f, (15, 2.2, 38 - 3 * j), tint(s) if j % 3 else W.BLUE)
+                    w.plate(rib(0.14 + 0.18 * j) + f * 24, W.unit(o + h * m * 0.3), f, (20, 4, 46 - 3 * j), tint(s) if j % 3 else W.BLUE)
         w.part = "petal"                                          # what has dropped lies in a road on the core, right under it
         foot = W.unit(c)
         for i in range(9):
@@ -142,16 +144,17 @@ def build(w):
         if k % 5 == 0:
             p = wall(s, 0.3, TUBE + 38)
             w.sow(p, W.unit(p - c), W.LEDGE)
+    detail.paint(w, vine=W.TEAMS[2], foot=W.TEAMS[2], blossom=W.TEAMS[1], petal=W.TEAMS[1], leaf=W.TEAMS[0], hoop=W.TEAMS[0])
 
 
 C0, G0, U0, S0 = way(900.0)
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 24, "radius": 1130, "distance": 0.78, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 34, "elevation": 24, "radius": 1130, "distance": 1.02, "centreOrigin": True, "fov": 92},
     "inside": {"pos": (C0 - U0 * 34).tolist(), "target": (way(1160)[0]).tolist(), "fov": 96},
     "beside": {"pos": (C0 + S0 * 420 - U0 * 60).tolist(), "target": (way(1000)[0]).tolist(), "fov": 74},
     "roof": {"pos": (C0 + U0 * 290 - G0 * 200).tolist(), "target": (way(1200)[0]).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Petal", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Wisteria", "element": "Time", "count": 20, "cap": 24, "sites": W.WATER, "scale": 1.3},
     {"species": "Wisteria", "element": "Space", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},

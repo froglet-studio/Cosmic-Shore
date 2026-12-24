@@ -72,7 +72,7 @@ def basin(w, at, size, own, water, phase, open_to):
         walls.append((mid, face, go, long))
     w.part = "wall"
     for mid, face, go, long in walls:
-        w.plate(mid - up * deep * 0.5 - face * deep * 0.23, W.unit(face - up * 0.42), go, (deep * 0.98, 6, long * 0.86), own)
+        w.plate(mid - up * deep * 0.5 - face * deep * 0.23, W.unit(face - up * 0.42), go, (deep * 0.98, 4, long * 0.86), own)
     w.part = "water"
     for near, far, m, team in ((0.50, 0.78, lobes * 2, water), (0.16, 0.44, lobes, W.BLUE)):
         for i in range(m):
@@ -85,7 +85,7 @@ def basin(w, at, size, own, water, phase, open_to):
     for i in range(0, n, 2):                                    # stone drips from the foot of the wall, longest under the middle of a lobe
         run = size * (0.16 + 0.26 * abs(math.sin(i * 1.9 + phase * 5)))
         p = at + ways[i] * out[i] * 0.62 - up * (deep * 0.94 + 8)
-        w.plate(p - up * run / 2, ways[i], up, (13, 9, run), own)
+        w.plate(p - up * run / 2, ways[i], up, (13, 6, run), own)
 
 
 def pour(w, a, b, wide, water, strands=5):
@@ -130,7 +130,7 @@ def floor(w):
     edge = near[:, 1] - near[:, 0]
     feet = np.array([stair(k, 0.95) for k in range(len(STAIRS))])
     for level, (width, thick, lift) in ((0.034, (26, 8, 14)), (0.13, (15, 5, 0)), (0.20, (15, 5, -3))):
-        w.part = "pool"
+        w.part = "rim" if level < 0.05 else "pool"
         for run in land.lines(edge, level):
             if land.span(run) < 0.25:
                 continue
@@ -174,6 +174,8 @@ def build(w):
             t = (i + 0.5) / LEVELS
             p = stair(k, t) * height(t)
             w.sow(p - W.unit(p) * (0.5 * girth(t)), -W.unit(p), W.LEDGE)
+    stone, still, wet = W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]
+    detail.paint(w, wall=stone, drip=stone, water=wet, pour=wet, pool=wet, rim=still, steam=still)
 
 
 def on(k, t, up, side=0.0):
@@ -187,13 +189,13 @@ def ride(k, a, ua, sa, b, ub, sb, fov=80):
 
 
 SHOTS = {
-    "whole": {"azimuth": 40, "elevation": 24, "radius": 980, "distance": 0.95, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 40, "elevation": 24, "radius": 980, "distance": 1.18, "centreOrigin": True, "fov": 88},
     "down": ride(0, 0.10, 120, 60, 0.6, 0, 0),
     "up": ride(1, 0.80, 95, 60, 0.42, 20, 0, 84),
     "under": ride(2, 0.62, -110, 150, 0.35, 0, 0, 84),
     "skim": ride(3, 0.44, 46, 20, 0.72, -10, 0, 84),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "Lotus", "element": "Mass", "count": 9, "cap": 13, "sites": W.WATER, "scale": 0.6},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},
