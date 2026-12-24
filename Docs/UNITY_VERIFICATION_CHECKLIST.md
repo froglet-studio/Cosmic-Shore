@@ -1733,6 +1733,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 World Turtle, Weaver Nests, Egg Ribbon, Slime Mould and Contrails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **World Turtle**: drop through one of the eight open scutes, circle the hall between shell and core, leave past the neck.
+2. **Weaver Nests**: up a sleeve, round the chamber, out again. The white thorns on the bough hurt. Frame rate beside a home.
+3. **Egg Ribbon**: follow the hall from one pole to the other. Do the tears read as doors?
+4. **Slime Mould**: enter a chamber and fly an artery to where it narrows. Is it wide enough?
+5. **Contrails**: fly the middle of the braid for a whole lap, through the six boost cones.
+
 ## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
 
 `Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.

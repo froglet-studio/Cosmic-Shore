@@ -14081,7 +14081,17 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
 - **Brain Coral**: folded walls right round the core, canyons between, doors through the walls and open mouths in the floor. 8,433 prisms.
 - **Rose**: one bloom of fifteen petals with the core in its heart. 7,941 prisms.
 
-The last two are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
+**Its second five**, each redesigned as one great subject (2026-12-24):
+
+- **World Turtle**: the core floats inside the shell. Scutes laid as growth rings, eight of them open wells; the hall beneath,
+  bowed struts, flippers, a garden on the back and eleven young. 7,577 prisms.
+- **Weaver Nests**: twelve nests on one thorned bough, from a first ring to a home with eggs, every strand over one and under
+  the next. 10,396 prisms.
+- **Egg Ribbon**: one ruffled ribbon in a spiral from pole to pole, eggs in its skin, a hall between its turns. 5,381 prisms.
+- **Slime Mould**: nine chambers joined by hollow arteries that thin to threads, after the shortest routes to its food. 10,449 prisms.
+- **Contrails**: three trails braided round a trefoil knot, with stolen lengths, boost cones and bursts. 7,467 prisms.
+
+Brain Coral and Rose are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
 BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
 
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
