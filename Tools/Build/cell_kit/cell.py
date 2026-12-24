@@ -316,6 +316,15 @@ def same(path, want):
                 for p, q in zip(a["sites"], b["sites"])))
 
 
+def refusals(w):
+    """One line naming the parts that lost prisms because a corner reached past the core's or the wall's limit, or ''."""
+    if not w.refused:
+        return ""
+    laid = {p: w.tag.count(p) for p in w.refused}
+    return "  refused: " + ", ".join(f"{p} {n:,} of {n + laid[p]:,}" for p, n in sorted(w.refused.items(), key=lambda t: -t[1])) + (
+        f" (every corner must lie {w.inner:.0f} to {w.outer:.0f} from the middle)")
+
+
 def report(m, w, fit, flora, fauna, Lad):
     v = w.by_domain()
     print(f"\n{m.NAME}: {len(w.c):,} prisms, volume {w.volume():,.0f} ({', '.join(f'{v[t]:,.0f}' for t in W.TEAMS)}, neutral "
@@ -323,6 +332,8 @@ def report(m, w, fit, flora, fauna, Lad):
     for kind, rows in (("flora", flora), ("fauna", fauna)):
         for n, cap, prisms, vol in rows:
             print(f"  {kind}  {n:<24} up to {cap:>3} x {prisms:>4} prisms, {vol:>8,.0f} volume a body")
+    if w.refused:
+        print(refusals(w))
     hearts = hearts_of(m, flora, fauna)
     print(f"  colliders: {hearts} hearts always on; at most {w.crowd()} of the world's prisms within {SS.LOD_RADIUS:.0f} u of a "
           f"vessel. Budget {SS.COLLIDER_BUDGET}.")
@@ -569,6 +580,8 @@ def main(argv):
         import look
         m = cells(argv[1:2])[0]
         w, _fit = build(m)
+        if w.refused:
+            print(refusals(w))
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
