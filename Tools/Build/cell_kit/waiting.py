@@ -1,16 +1,42 @@
-"""Cells that are in the project but not yet in the lists every cell shares.
+"""Cells and species that are in the project but not yet in the lists every branch shares.
 
 Four generated files hold a line for every cell: Menu_Main and Voyage (the cell list), WorldLibrary.asset and
 EcologySpeciesCatalog.asset. Two branches that each add a cell always conflicted there, so each had to be rebuilt after the
 other landed. A new cell now leaves them alone and drops a marker of its own, waiting/<key>, holding its asset folder. Two such
 branches share no file. `cell.py list` writes every waiting cell into the lists and removes the markers.
 
+A new plant or creature waits the same way, for the species catalog alone: `author_ecology_species_catalog.py --wait` drops
+waiting/species/<species>, holding the start of its configs' paths. Until it is listed a guest's Spawn Matrix releases it on
+the guest's own machine only (EcologyToyRelay), as it does any species the catalog cannot name.
+
 The checks accept a missing line only for a cell with a marker. No numpy here: the species catalog's generator reads it too."""
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 FOLDER = "Tools/Build/cell_kit/waiting"
+
+
+def species(root=REPO):
+    """{marker: the path every config of a waiting species starts with}."""
+    d = os.path.join(root, FOLDER, "species")
+    out = {}
+    for name in sorted(os.listdir(d)) if os.path.isdir(d) else ():
+        with open(os.path.join(d, name), encoding="utf-8") as fh:
+            out[name] = fh.read().rstrip("\n")
+    return out
+
+
+def add_species(path, root=REPO):
+    """Mark the species of the config at `path` as waiting: "Lion Fauna Time.asset" waits with all of "Lion Fauna "."""
+    m = re.match(r"(.*/([^/]+?) (Fauna|Flora) )[^/]*$", path)
+    prefix, name = (m.group(1), f"{m.group(2)} {m.group(3)}") if m else (path, os.path.basename(path)[:-len(".asset")])
+    name = name.replace(" ", "-")
+    os.makedirs(os.path.join(root, FOLDER, "species"), exist_ok=True)
+    with open(os.path.join(root, FOLDER, "species", name), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(prefix + "\n")
+    return name
 
 
 def folders(root=REPO):
@@ -18,7 +44,7 @@ def folders(root=REPO):
     d = os.path.join(root, FOLDER)
     out = {}
     for key in sorted(os.listdir(d)) if os.path.isdir(d) else ():
-        if key != "README.md":
+        if key != "species":
             with open(os.path.join(d, key), encoding="utf-8") as fh:
                 out[key] = fh.read().strip()
     return out
