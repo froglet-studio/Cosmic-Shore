@@ -20,30 +20,19 @@ import argparse, json, math, os, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "Port/tools"), str(pathlib.Path(__file__).resolve().parent)]
 import amoebius_markers_run as game  # noqa: E402  (its Player drives the control port)
+import sky_look  # noqa: E402
 
 
 HIGH = {"gfx.Preset": 3, "gfx.BasePreset": 3, "gfx.Adaptive": 0}     # a slow software renderer would drop to Low by itself
 PREFS = pathlib.Path.home() / ".local/share/CosmicShore-cellflight/prefs.json"
 LOOKS = pathlib.Path(os.environ.get("CELL_LOOK_DIR", "/tmp/cell_looks"))
 ASPECT = 16 / 9
-INSIDE = 1120
 
 
 def film(shot):
     """The film camera that stands where a SHOTS entry of a cell file does."""
-    fov = shot.get("fov", 48)
-    if "pos" in shot:
-        a, b = shot["pos"], shot["target"]
-    else:
-        az, el = math.radians(shot["azimuth"]), math.radians(shot["elevation"])
-        far = shot.get("radius", 1000) / math.sin(math.radians(fov) / 2) * shot.get("distance", 1.0)
-        a = [far * math.cos(el) * math.sin(az), far * math.sin(el), far * math.cos(el) * math.cos(az)]
-        b = [0, 0, 0]
-    # The wall stands at 1,200 and is no longer glass: a camera beyond it sees the wall and not the cell, so it comes inside and looks wider.
-    away = math.sqrt(sum(x * x for x in a))
-    if away > INSIDE:
-        fov = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * away / INSIDE))
-        a = [x * INSIDE / away for x in a]
+    cam = sky_look.stand(shot)
+    a, b, fov = cam["pos"], cam["target"], cam["fov"]
     sideways = min(125, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
     return "camera cell:" + ",".join(f"{k}={v:.2f}" for k, v in zip(("x", "y", "z", "tx", "ty", "tz", "fov"), (*a, *b, sideways)))
 

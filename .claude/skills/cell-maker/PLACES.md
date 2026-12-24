@@ -16,6 +16,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Test the start rings before you polish.** `arenas.starts` needs clear rings for 1 to 9 pilots, and a full cell may have none.
   `room.open_starts(w)` opens them by removing the fewest prisms, and stops if that would take more than 3% (in the trunk once the lineup
   thread's fifth set lands).
+- **Draw a form as unbroken strands that follow its own flow.** The same tiles scattered read as confetti. Few large forms beat many
+  small ones. Keep a band narrower than the radius of its bend.
+- **Start check early**, not last. If one team size has no clear start, turn the whole world a little before you cut anything.
 - **Put the team colour where the eye must go.** Neutral blue is the backdrop's own colour: the blue tops of the smoke in Black Smokers vanished
   in the game, and a team colour on top brought them back.
 
@@ -44,19 +47,28 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Billows** (cloud, smoke, foam): overlapping domes drawn as rings, without the panes that fall inside a neighbour, coloured by which way they face.
 - Failed: closed shells (stacked pots), waves as rings of latitude, smoke as stacked rings (spinning tops), smooth branching bolts (tree roots;
   sharp corners made them lightning).
+- **Spirals and tides**: a true simulation came out as a hairball. Lay lines straight from point to point, then turn the space round each
+  point (`land.wind`, in the trunk once the fourth landscape set lands): clean spirals that never cross.
+- **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
 
 ## The core, the wall, the air and the sky
 
 Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,
-what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. Judge their colour in the real game, never in `look`.
+what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. `look` shows all four as the game does.
 
-- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through. `fly.py` shows it, `look` does not.
+- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through.
 - A wall of thick pieces in the subject's own colour buries it: Curtains lost its purple curtains against a wall of crystal teeth. Thick walls
   (Fangs, Scales, Ripples) go behind bold, separate subjects; lacy subjects want an open wall (Veins, Wicker, Cilia, Roots).
+- **Never dress a cell in its subject's own shape.** Peacock's fans were lost beside a spiky seed-head core and came back beside plain rings;
+  Diatoms were lost against a six-sided wall; Thistledown's seed heads were lost against leaves. The exception is a wall the subject
+  itself builds: Combwild is a nest, so its wall is comb.
+- A pale or fine subject wants a dark sky (Starfield, Abyss). Lotus only showed its flowers once the clouds of Murk were gone.
 - The core is now the brightest thing in the view. Put the subject beside it or across it, so that it shows as a shape against the light.
 
 ## Before you merge
 
 A cell branch that is green alone can break `cell.py --check` once another branch is in. Run `merge_trunk.py`, then `cell.py --check` on
-the merged tree, just before merging. One cell merge at a time.
+the merged tree, just before merging. One cell merge at a time. With 81 cells `merge_trunk.py` takes about 7 minutes: give it 10. If it is
+cut off after the lists are written, the merge is still staged, so run only the checks that are left.
+Rebuild the player (`dotnet build Port/src/CosmicShore.Player -c Release`) after a merge, or `fly.py` films only the ship's own camera.
