@@ -210,6 +210,11 @@ def flora_config(m, f):
     t = put("MaxLivePopulation", f["cap"], t, "PopulationSize")
     t = put("PreferredSites", f["sites"], t, "OffspringSpread")
     t = put("PlantScale", f"{f.get('scale', 1.0):g}", t, "Enabled", "    ")
+    if "pace" in f:                              # this cell's share of the species' own time to stand; the element's law still applies on top
+        own = re.search(r"(?m)^    GrowPeriod: ([\d.]+)$", t)
+        if not own or not 0.1 <= f["pace"] <= 2:
+            raise SystemExit(f"{f['species']} {f['element']}: a pace is 0.1 to 2, of a species that states its own GrowPeriod")
+        t = put("GrowPeriod", f"{float(own.group(1)) * f['pace']:.3g}", t, "LeafSize", "    ")
     if not re.search(r"(?m)^    Enabled: 1$", t):
         raise SystemExit(f"{f['species']} {f['element']}: its variant block is off, so PlantScale would not be read")
     return name, t
