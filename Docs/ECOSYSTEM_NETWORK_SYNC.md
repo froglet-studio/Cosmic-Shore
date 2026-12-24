@@ -158,7 +158,9 @@ body scale and the variant tuning, so a client that re-rolled its own would buil
 index. `Tools/Build/author_ecology_species_catalog.py` generates it append-only: new configs are
 appended, nothing is reordered, and a deleted config keeps its slot. `--check` is a ship gate and fails
 on a missing config, a hand edit, or a slot that changed against the committed catalog. Run the script
-whenever a config is added. This is what lets a creature from outside the profile (a toy release, a
+whenever a config is added; on a branch with new species run it with `--wait`, which leaves the file
+alone and drops a marker, so two branches never meet in it (`cell_kit/cell.py list` appends the waiting
+ones, and until then a guest releases them locally). This is what lets a creature from outside the profile (a toy release, a
 swapped lava-lamp cell) replicate. The palette index is still carried, because with `SpreadElements` the
 tuning comes from a palette SIBLING.
 
