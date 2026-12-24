@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Two more cave cells, fifth batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Kaleidoscope**: in at a star, down to the core, then look back up. Is the pattern a delight, or does it make you lose your way?
+2. **Old Workings**: ride the rails right round one gallery, then drop down a shaft into another. Do the posts leave room to turn?
+
 ## 🔴 Four more cave cells, fourth batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
