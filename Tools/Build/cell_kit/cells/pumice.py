@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "pumice"
@@ -133,6 +134,7 @@ def build(w):
         up = -N[i]
         kind = W.WATER if up @ W.unit(P[i]) < -0.5 else W.BED if up @ W.unit(P[i]) > 0.35 else (W.LEDGE, W.BASKET)[k % 2]
         w.sow(P[i] + up * 5, up, kind)
+    room.open_starts(w)                                        # the walls go all the way round: leave windows for the start
 
 
 def eye(at, to, fov=84):

@@ -2017,6 +2017,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
+
+Drawn in `Tools/Build/sign_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Blowball**: are the globes round from every side, and do the drifting seeds stay with the plant when it is bitten at the stalk?
+2. **PaperLantern**: can you see the berry inside the lowest bag of each cane?
+3. **SpiderLily**, **Fritillary**: do the rolled ribbons and the chequers survive at fifty units?
+4. **Gunnera** (888 prisms in Time): fly under the leaves. Is there room, and do the ribs show from below?
+5. **Cypress**: plant a row on a skyline. Does each read as one flame, with no gaps through it?
+
 ## 🔴 Six graceful plants: Palm, Calla, BleedingHeart, Staghorn, Barley, Magnolia (2026-12-24)
 
 Drawn in `Tools/Build/grace_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
@@ -2143,6 +2153,13 @@ Never run in Unity. Toy Box, Cell Selector.
 5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
 6. **Geyser Field**: climb the inside of a tall geyser to its crown.
 7. Frame rate in each with the plants grown.
+
+## 🔴 Desert life in Dunes and The Gorge (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** and **The Gorge**: do the new animals walk the ground and not float over it?
+2. **Dunes**: do the Joshua trees and prickly pears stand on the sand?
 
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
@@ -2341,6 +2358,18 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector. The kit used to measure a long prism as a ball and refuse it near the core
+or the wall, so about thirty cells stood without some of their floors, walls or crowns. They are laid now.
+
+1. **Wing Dust**: fly the street beneath one row of scales, then come up between two. Is there room for a large vessel?
+2. **Bracket Wood**, **Plumes**, **The Bat**: do the crowns, the highest feathers and the bough stop short of the wall?
+3. **Palm Gates**, **Box Work**, **Glow Worms**, **Garden Eels**, **Bramble**: each now lays a little over 11,000 prisms. Does the frame rate hold?
+4. **Lace Rock** and **Marble Run** are recoloured: rock in thick beds, one colour to a run. Can you tell the parts apart at speed?
+5. **The Pull**: fly up the middle of the resting fibre and down the middle of the tight one. Are the round doors in the walls wide enough? Do the rooms feel closer?
+6. **Labyrinth**, **Paper Nest**, **Pumice**, **Formicary**: their walls close all the way round again, so each has windows cut for the start. Start a game with nine pilots: is everyone clear?
 
 ## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
 
@@ -33252,6 +33281,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Poppy Heads to Stone Forest (2026-12-24, `claude/forest-cells-13`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{poppyheads,amber,goldenfans,barley,cobralilies,windthrow,slipperorchids,stoneforest}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Poppy Heads: in at a window under the lid. Amber: into a drop and round what is caught in it.
+- [ ] Cobra Lilies: up by the mouth and down the pipe. Slipper Orchids: in at the pouch's mouth and out by the heel.
+- [ ] Barley: through a mouse nest, and between bowed ears. Golden Fans: down between the falling leaves.
+- [ ] Windthrow: through the spokes of a root plate. Stone Forest: a broken log from end to end, drum after drum.
+- [ ] Poppy Heads and Amber in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
 
 ## 🔴 Eight forests, Hogweed to Walking Palms (2026-12-24, `claude/forest-cells-12`, NOT RUN IN EDITOR)
 
