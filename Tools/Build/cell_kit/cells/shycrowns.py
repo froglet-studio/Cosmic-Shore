@@ -150,6 +150,7 @@ SHOTS = {
     "hall": {"pos": (W.unit(TREES[12] + TREES[9] * .8) * 740).tolist(), "target": (W.unit(TREES[13] + TREES[12]) * 640).tolist(), "fov": 84},
     "up": {"pos": (W.unit(TREES[5] + TREES[8]) * 560).tolist(), "target": (W.unit(TREES[5] * 1.3 + TREES[8]) * 1100).tolist(), "fov": 86},
 }
+PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 30, "cap": 40, "sites": W.BED, "scale": 1.6},
     {"species": "Rosette", "element": "Space", "count": 20, "cap": 30, "sites": W.CLIMB, "scale": 1.5},
@@ -160,5 +161,5 @@ FLORA = [
     {"species": "LanternCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Silkmoth", "Time"), ("Silkmoth", "Space"), ("Swift", "Time"), ("Beetle", "Mass"), ("Weaver", "Space"), ("Wisp", "Charge"))]
+    ("SugarGlider", "Time"), ("Toucan", "Space"), ("Silkmoth", "Space"), ("Swift", "Time"), ("Beetle", "Mass"), ("Wisp", "Charge"))]
 HIVES = [("Bee Hive", "Time")]

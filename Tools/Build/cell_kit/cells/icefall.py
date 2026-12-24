@@ -87,7 +87,7 @@ def fall(w, at, high, low, spacing, seed):
             fat = (1.0 - 0.30 * math.sin(math.pi * t) if lands else 1.05 - 0.85 * t) * (1.0 + 0.10 * math.sin(3 * i + 2 * p))
             c = d * (high - 22 - (long - 14) * t) + out * (13 + 5 * math.sin(2.1 * i) * t + (14 * t ** 4 if lands else 0))
             w.plate(c, out, c, (L * 0.80 * fat * (c @ d) / high, 13 * fat, long / pieces * 0.88),
-                    W.BLUE if white or (p == pieces - 1 and not lands) or (i + 2 * p) % 7 == 0 else own)
+                    W.BLUE if white or (p == pieces - 1 and not lands) else own)
         if i % 2 == 0:                                                  # a row of thin ones behind
             tall = 30 + 46 * abs(math.sin(1.7 * i))
             c = d * (high - 10 - tall / 2) - out * 24
@@ -96,7 +96,7 @@ def fall(w, at, high, low, spacing, seed):
             w.part = "cone"
             for m in (-1, 1):
                 c = d * (low + 14) + out * (32 + 8 * math.sin(i)) + go * m * 8
-                w.plate(c, out + 0.9 * d, d - 0.7 * out, (13, 8, 34), own if m > 0 else W.BLUE)
+                w.plate(c, out + 0.9 * d, d - 0.7 * out, (13, 8, 34), own)
         if i % 9 == 5:
             w.sow(d * (high - 8) - out * 46, -d, W.WATER)
         if i % 13 == 7:
@@ -117,9 +117,9 @@ def roof(w):
             lift = 42 * min(1.0, j / 9) + 13 * near * split + 10 * math.sin(9 * float(grain(d)))
             lean = W.unit(d + near * (0.16 * split * go + 0.20 * math.sin(1.9 * i + j) * out))
             block = 7 + 20 * near * abs(math.sin(1.1 * i + 2.0 * j))
-            band = float(field_of(d)) + 0.10 * math.sin(2.0 * i)
+            band = float(field_of(d))
             w.part = "roof"
-            w.plate(d * (ROOF + lift), lean, go, (39, block, L * 0.86), W.BLUE if j % 4 == 1 or (3 * i + j) % 11 == 0 else W.TEAMS[0 if band < -0.42 else 1 if band < 0.42 else 2])
+            w.plate(d * (ROOF + lift), lean, go, (39, block, L * 0.86), W.BLUE if j % 4 == 1 else W.TEAMS[0 if band < -0.42 else 1 if band < 0.42 else 2])
             if (3 * i + 5 * j) % 23 == 0:
                 w.sow(d * (ROOF + lift + block / 2 + 4), d, W.BED if j > 4 else W.BASKET)
             if (2 * i + 3 * j) % 7 == 0:                                 # what hangs from it into the hall below
@@ -207,7 +207,7 @@ SHOTS = {
     "lower": view(0.55, 330, 560, 0.60, 90, 600, 84),
     "shaft": {"pos": (SHAFTS[0] * 985).tolist(), "target": (SHAFTS[0] * 450).tolist(), "fov": 88, "up": [0, 1, 0]},
 }
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Splinter", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "GlacierMouse", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.4},
