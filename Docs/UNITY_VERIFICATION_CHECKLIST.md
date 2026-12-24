@@ -2098,6 +2098,16 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dragon Festival**: fly the length of the dragon from the inside. Is it wide enough at full speed?
+2. **Multiball**: ride a wire ramp all the way round. Do the hoops leave room?
+3. **Tea for Giants**: in at a teapot's lid, out through the spout. Does the spout let the vessel through?
+4. **Snow Globes**: in between two ribs of glass and out the other side.
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Sails, telescopes, keys, horses and trains". Never run in Unity. Toy Box, Cell Selector.
