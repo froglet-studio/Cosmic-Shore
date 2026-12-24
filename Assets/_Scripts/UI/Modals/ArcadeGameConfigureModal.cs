@@ -434,6 +434,10 @@ namespace CosmicShore.UI
             _weeklyChallengeObjective = challenge.ObjectiveText;
 
             OpenFor(selectedGame);
+
+            // Spent here even when nothing was opened. A party guest's tap returns from OpenFor before
+            // SetSelectedGame, and an arm left standing pinned the next ordinary card this machine hosted.
+            _pendingWeeklyChallenge = false;
         }
 
         /// <summary>
@@ -2748,6 +2752,7 @@ namespace CosmicShore.UI
                 arcadeConfigSyncManager.NotifyConfigClosed();
 
             _isClientMode = false;
+            _weeklyChallengeLocked = false;   // the challenge's terms end with its card
 
             // Clear stale state so the modal never reopens showing a
             // previously-selected game (e.g. after returning from a game scene).
@@ -3186,6 +3191,7 @@ namespace CosmicShore.UI
 
             _isClientMode = true;
             _launching = false;
+            _weeklyChallengeLocked = false;   // this machine's own challenge, never the host's: a guest only mirrors
             // A generation this guest has never drawn is a NEW lobby: the one moment its own
             // remembered domain should be re-picked. A re-draw of the same lobby (the guest
             // tapping the card to get back in) must not override a pick made since.
@@ -3226,6 +3232,7 @@ namespace CosmicShore.UI
 
             BuildAvailableShips(game);
             InitializeGameMetaView(game);
+            ApplyWeeklyChallengePresentation();   // undresses a panel this guest last opened as a challenge
             ApplyAIDifficultyPresentation();
             InitializeConfigControls(game);
             RefreshSwitchbackSeedPicker();

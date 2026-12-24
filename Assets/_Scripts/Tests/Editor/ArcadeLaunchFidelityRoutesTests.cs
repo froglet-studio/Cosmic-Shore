@@ -87,6 +87,77 @@ namespace CosmicShore.Tests
             return failure;
         }
 
+        /// <summary>
+        /// The challenge's lock ends with the challenge. An ordinary card lets the host move the intensity and their
+        /// domain whatever came before it: a challenge closed with the X, or a challenge card tapped as a party guest
+        /// (that tap opens nothing, and its arm used to pin the next card this machine hosted).
+        /// </summary>
+        [Test]
+        public void WeeklyChallenge_TheLockNeverReachesAnOrdinaryCard()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.SkimRace);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            AssertHostCanChangeTerms("a card opened first");
+            _rig.Close();
+
+            _rig.OpenWeeklyChallenge(card, 1, Domains.Jade);
+            Assert.IsTrue(_rig.Modal.IsWeeklyChallengeSession, "the challenge's own card is locked");
+            _rig.Close();
+            Assert.IsFalse(_rig.Modal.IsWeeklyChallengeSession, "closing the challenge ends its lock");
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            AssertHostCanChangeTerms("a card opened after the challenge");
+            _rig.Close();
+
+            _rig.AsPartyGuest(() => _rig.OpenWeeklyChallenge(card, 1, Domains.Jade));
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            AssertHostCanChangeTerms("a card opened after tapping the challenge as a guest");
+            _rig.Close();
+        }
+
+        void AssertHostCanChangeTerms(string when)
+        {
+            Assert.IsFalse(_rig.Modal.IsWeeklyChallengeSession, when + ": not the weekly challenge");
+            Assert.IsTrue(_rig.PressIntensity(2), when + ": intensity 2 is offered");
+            _rig.TapSeatCardTeam(Domains.Gold);
+            var shown = _rig.Shown();
+            Assert.AreEqual(2, shown.intensity, when + ": the host's intensity");
+            Assert.AreEqual(Domains.Gold, shown.humans[0].domain, when + ": the host's domain");
+        }
+
+        /// <summary>A guest drawn into a host's lobby carries nothing of a challenge it opened itself earlier.</summary>
+        [Test]
+        public void WeeklyChallenge_AGuestDoesNotCarryItsOwnEarlierLockIntoAHostsLobby()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.SkimRace);
+            _rig.OpenWeeklyChallenge(card, 1, Domains.Jade);
+            _rig.HostOpensOnThisGuest(card, 2);
+            Assert.IsFalse(_rig.Modal.IsWeeklyChallengeSession);
+            _rig.TapSeatCardTeam(Domains.Gold);
+            Assert.AreEqual(Domains.Gold, _rig.Shown().humans[0].domain);
+        }
+
+        /// <summary>The seat card shows the lock: the teams not flown are dimmed and the authored line says why, and
+        /// both go again on an ordinary card.</summary>
+        [Test]
+        public void WeeklyChallenge_TheSeatCardShowsTheTeamIsSet()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.SkimRace);
+            _rig.OpenWeeklyChallenge(card, 1, Domains.Jade);
+            Assert.AreEqual(1f, _rig.SeatCardTeamAlpha(Domains.Jade), 0.001f, "the team flown stays lit");
+            Assert.Less(_rig.SeatCardTeamAlpha(Domains.Ruby), 0.9f);
+            Assert.Less(_rig.SeatCardTeamAlpha(Domains.Gold), 0.9f);
+            var said = _rig.SeatCardRole;
+            _rig.Close();
+
+            _rig.Open(card);
+            Assert.AreEqual(1f, _rig.SeatCardTeamAlpha(Domains.Gold), 0.001f);
+            Assert.AreNotEqual(said, _rig.SeatCardRole, "the challenge's line goes with the challenge");
+            _rig.Close();
+        }
+
         // ── A squad taken in ────────────────────────────────────────────────
 
         /// <summary>A squad taken in from the Ark puts the pilot on the squad's domain, on the panel and in the match;

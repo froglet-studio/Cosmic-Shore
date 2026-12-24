@@ -230,7 +230,7 @@ fact:
 | **Briefing** | the card's description + rotating tips | **the objective** — *"Score 20 combat points in 1:30"* |
 | **Objective box** | the mode's win condition + a live counter | **hidden** |
 | **Add AI** | host may seat bots | **gone** — the seat count is the card's minimum, so there is no seat to take |
-| **Intensity / Domain tiles** | pickable | **pinned and dimmed**, because the choice is already made |
+| **Intensity / Domain tiles** | pickable | **pinned and dimmed**, because the choice is already made. On the seat card the teams not flown are dimmed and the role line reads `ConfigureSeatCard.setByChallengeLine` |
 | **Preview** | tap to fly it | **live but look-only** — the arena still plays under AI |
 
 **What is NOT pinned is the mode's end conditions** (above). The controls are locked because the
@@ -255,6 +255,15 @@ Every one of these is **undressed again** when the next ordinary card opens: the
 scene object, so an override applied here has to be handed back. `SetAddAIAvailable` is passed
 `!weekly` rather than only switched off, for exactly that reason — a version that only turned it off
 takes Add AI away from every card after it.
+
+**The lock ends with the challenge's card, on every route** (2026-12-24). Closing the card clears it, a guest drawn
+into a host's lobby clears it, and `OpenForWeeklyChallenge` spends its own arm. Before that, a party GUEST who tapped
+the challenge left the arm standing (their tap returns before `SetSelectedGame`), and the next ordinary card that
+machine hosted opened as the challenge: header, domain and intensity pinned. Held by `WeeklyChallenge_TheLockNeverReachesAnOrdinaryCard`
+and `WeeklyChallenge_AGuestDoesNotCarryItsOwnEarlierLockIntoAHostsLobby`.
+
+**A guest in the host's challenge lobby is not held to its terms**: they may pick any domain and are not told it is a
+challenge. Whether they should be is an open design question.
 
 ### Rollover is a period-key comparison, never a timer
 

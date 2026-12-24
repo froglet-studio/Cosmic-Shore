@@ -399,6 +399,29 @@ namespace CosmicShore.Tests
             Frame();
         }
 
+        /// <summary>Run <paramref name="press"/> while this machine is a client of somebody else's party.</summary>
+        public void AsPartyGuest(Action press)
+        {
+            // Through reflection: only the runner's engine lets a test change which side of the network it is on.
+            var isServer = typeof(NetworkManager).GetProperty("IsServer");
+            isServer.SetValue(_network, false);
+            try { press(); }
+            finally { isServer.SetValue(_network, true); }
+        }
+
+        /// <summary>The host's open reaching this machine as a guest (<c>HandleConfigOpenedOnClient</c>).</summary>
+        public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity)
+        {
+            Call(Modal, "HandleConfigOpenedOnClient", (int)card.Mode, intensity, Mathf.Max(1, card.MinPlayersAllowed),
+                 card.MaxSeats, 2);
+            Frame();
+        }
+
+        public float SeatCardTeamAlpha(Domains domain) =>
+            Panel.SeatCard.DomainButton(domain).GetComponentInParent<CanvasGroup>().alpha;
+
+        public string SeatCardRole => ((TMPro.TMP_Text)Get(Panel.SeatCard, "roleText")).text;
+
         /// <summary>The Vessels row's arrows on an arena card: Pick, Random, Draft, Squad.</summary>
         public VesselSelectionMode StepVesselSelection(int direction)
         {
