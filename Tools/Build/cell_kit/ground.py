@@ -91,6 +91,12 @@ def maze(seed, fineness, waves=30, turns=5):
 
     def field(d):
         return np.cos(np.asarray(d) @ K.T + phase).sum(-1) / math.sqrt(waves / 2)
+    return zero_lines(field, turns), field
+
+
+def zero_lines(field, turns=5):
+    """Closed runs of directions on the unit sphere where field(directions) passes through nought, such as the rim a
+    shape leaves on a shell (give it `lambda d: shape(d * r)`). turns 5 follows a line in steps of about 0.03 radians."""
     g = (1 + 5 ** 0.5) / 2
     V = [W.unit(np.array(v, float)) for v in ((-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1))]
     F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
@@ -130,7 +136,7 @@ def maze(seed, fineness, waves=30, turns=5):
             run.append(at[k])
             k = next((q for q in link[k] if q not in seen), None)
         runs.append(np.array(run + run[:1]))
-    return runs, field
+    return runs
 
 
 def smooth(points, n):

@@ -1754,6 +1754,18 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Twelve cave cells (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
+Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto, Boxwork, Fan Vault, Paper Nest.
+
+1. Each builds, and a vessel can enter from the rim without touching a wall: the fallen roof (Dripstone), a well (Columns, Moulin, Formicary), a mouth
+   (Two Caves, Glow-worm Grotto), a broken bubble (Pumice), the open rim (Narrows), a crack (Geode), a round door (Boxwork), between scales (Paper Nest).
+2. Inside: does the camera stay with the vessel in a passage, or do wall prisms stand between them? These are the first cells with a roof.
+3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
+4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
+5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
