@@ -18,6 +18,7 @@ public class RendererMaterialSlotTests
     [Fact]
     public void ACopiedSlotArray_BelongsToTheCopyAlone()
     {
+        using var loop = new GameLoop();
         Material solid = NewMaterial("solid"), seeThrough = NewMaterial("see-through");
         var crystal = NewRenderer(solid);
         var effect = NewRenderer();
@@ -35,6 +36,7 @@ public class RendererMaterialSlotTests
     [Fact]
     public void SettingOneMaterial_LeavesTheArrayItCameFromAlone()
     {
+        using var loop = new GameLoop();
         Material a = NewMaterial("a"), b = NewMaterial("b");
         var given = new[] { a, a };
         Renderer first = NewRenderer(given), second = NewRenderer(given);
@@ -50,6 +52,7 @@ public class RendererMaterialSlotTests
     [Fact]
     public void ANullArray_ClearsTheSlots()
     {
+        using var loop = new GameLoop();
         var r = NewRenderer(NewMaterial("a"));
         r.sharedMaterials = null;
         Assert.Empty(r.sharedMaterials);
