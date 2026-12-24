@@ -1,7 +1,7 @@
 """Horse chestnuts the week they fall: green husks bristling on their stalks, splitting in three round one shining seed.
 
 Three boughs wind round the sky and everything hangs down from them, the husks at every stage: shut, cracked, gaping,
-empty. Below lie the ones that landed. A seed has one pale patch, where it was joined to its mother, and no two have it
+wide open. Below lie the ones that landed. A seed has one pale patch, where it was joined to its mother, and no two have it
 the same way up.
 """
 import math
@@ -108,19 +108,19 @@ def build(w):
                 g = W.unit(s * (1 if z else -1) + go * 0.4 * math.sin(i) - d * 0.15)
                 q = p + g * 96 - d * 26
                 w.part = "stalk"
-                w.rod([p + g * 26, p + g * 62 - d * 8, q], 7, 7, 34, green, normal=d)
-                hand(w, q, W.unit(g - d * 0.35), W.unit(d + g * 0.35), 128 + 18 * math.sin(i * 2 + z), green, i + z)
+                w.rod([p + g * 26, p + g * 62 - d * 8, q], 7, 7, 34, wood, normal=d)
+                hand(w, q, W.unit(g - d * 0.35), W.unit(d + g * 0.35), 128 + 18 * math.sin(i * 2 + z), wood, i + z)
             L = 120 + 210 * ((i * 0.618 + b * 0.31) % 1)        # and what hangs
             R = 76 + 17 * math.sin(i * 2.3 + b)
-            gape = (0.0, 0.32, 0.62, 0.95)[(i + b) % 4]
+            gape = (0.55, 0.0, 0.85, 0.35)[(i + b) % 4]
             a = p - d * 24
             e = a - d * L + go * 22 * math.sin(i)
             w.part = "stalk"
             w.rod([a + (e - a) * t + go * 12 * math.sin(3 * t) for t in np.linspace(0, 1, 7)], 10, 10, 32, wood, normal=go)
             c = e - d * (R + 3)
             husk(w, c, d, R, gape, green, n)
-            if 0 < gape < 0.9:
-                seed(w, c - d * (6 + 26 * gape), R * 0.62, d, teams[(b + 2) % 3], n)
+            if gape:
+                seed(w, c - d * (8 + 44 * gape), R * 0.70, d, teams[(b + 2) % 3], n)
             if i % 3 == 1:
                 w.sow(p - d * 34 + go * 40, -d, W.LEDGE)
             n += 1
@@ -143,7 +143,7 @@ SHOTS = {
     "whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48},
     "bough": {"pos": (D0 * 800 - G0 * 330 + S0 * 120).tolist(), "target": (D0 * 870 + G0 * 60).tolist(), "fov": 92},
     "husk": {"pos": (D0 * 640 + S0 * 300).tolist(), "target": (D0 * 800).tolist(), "fov": 86},
-    "floor": {"pos": (D0 * 560 - G0 * 200).tolist(), "target": (D0 * 440 + G0 * 220).tolist(), "fov": 92},
+    "floor": {"pos": (D0 * 600 - G0 * 120 + S0 * 160).tolist(), "target": (D0 * 440 + G0 * 220).tolist(), "fov": 92},
 }
 PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Burr", "even"), "sky": "Abyss"}
 FLORA = [

@@ -72,12 +72,12 @@ def hazel(w, d, k, dom):
             if np.linalg.norm(c) > 1108:
                 c = W.unit(c) * 1108
             g = q * (1 if j % 2 else -1)
-            b = c + g * (46 + 14 * math.sin(j + i)) + W.unit(c) * 9
+            b = c + g * (84 + 24 * math.sin(j * 2 + i)) + W.unit(c) * 9
             w.part = "twig"
             w.rod([c + g * 8, (c + b) / 2 + d * 6, b], 8, 8, 30, wood, normal=d)
-            L = min(np.linalg.norm(b) - 505, 240 + 150 * ((count * 0.618 + k * 0.3) % 1))
+            L = min(np.linalg.norm(b) - 505, 270 + 160 * ((count * 0.618 + k * 0.3) % 1))
             if L > 110:
-                tassel(w, b - W.unit(b) * 38, L, 40 + 9 * ((count * 0.38) % 1), dom, count)
+                tassel(w, b - W.unit(b) * 38, L, 29 + 6 * ((count * 0.38) % 1), dom, count)
             if (i + j) % 3 == 0:                                # the other flower: a bud with a tuft of red threads
                 e = c - g * 26 + W.unit(c) * 16
                 u = W.unit(e)
@@ -110,7 +110,7 @@ O0 = W.unit(WIND - D0 * np.dot(WIND, D0))
 SHOTS = {
     "whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48},
     "lane": {"pos": (W.unit(D0 - O0 * 0.5) * 700).tolist(), "target": (D0 * 790).tolist(), "fov": 92},
-    "up": {"pos": (D0 * 560).tolist(), "target": (D0 * 940 + O0 * 40).tolist(), "fov": 94},
+    "up": {"pos": (STOOLS[0] * 560 + O0 * 190).tolist(), "target": (STOOLS[0] * 940 + O0 * 210).tolist(), "fov": 94},
     "over": {"pos": (W.unit(D0 + O0 * 0.3) * 1150).tolist(), "target": (D0 * 700 - O0 * 60).tolist(), "fov": 86},
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Nursery"}
