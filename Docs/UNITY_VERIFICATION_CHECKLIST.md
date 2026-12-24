@@ -33253,6 +33253,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eight forests, Poppy Heads to Stone Forest (2026-12-24, `claude/forest-cells-13`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{poppyheads,amber,goldenfans,barley,cobralilies,windthrow,slipperorchids,stoneforest}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Poppy Heads: in at a window under the lid. Amber: into a drop and round what is caught in it.
+- [ ] Cobra Lilies: up by the mouth and down the pipe. Slipper Orchids: in at the pouch's mouth and out by the heel.
+- [ ] Barley: through a mouse nest, and between bowed ears. Golden Fans: down between the falling leaves.
+- [ ] Windthrow: through the spokes of a root plate. Stone Forest: a broken log from end to end, drum after drum.
+- [ ] Poppy Heads and Amber in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
+
 ## 🔴 Eight forests, Hogweed to Walking Palms (2026-12-24, `claude/forest-cells-12`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{umbels,rootruin,acorngranary,windowleaves,silktrees,lilyunder,treehouses,walkingpalms}.py`.
