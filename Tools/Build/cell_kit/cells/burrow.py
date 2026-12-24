@@ -140,7 +140,7 @@ SHOTS = {
     "window": eye(PATH[_k + 20] + W.unit(PATH[_k + 20]) * 40, PATH[_k + 20] * 0.4 + GO[_k] * 60, 92),
     "hollow": eye(_x * 760, -_y * 700 + AXIS * 260, 92),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Grain", "clumps")}
+PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Grain", "clumps"), "sky": "Tissue"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.6},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},

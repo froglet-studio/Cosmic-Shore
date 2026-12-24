@@ -132,7 +132,7 @@ SHOTS = {
     "room": eye(place(_m, -0.7) * 740, place(_m + 0.05, 0.5) * 860, 96),
     "torn": eye(place(_m - 0.12, 0.1) * 700, place(_m + 0.9, 0.55) * 760, 96),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Samara", "clumps")}
+PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Samara", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "GhostBells", "element": "Space", "count": 7, "cap": 9, "sites": W.BASKET, "scale": 0.8},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},

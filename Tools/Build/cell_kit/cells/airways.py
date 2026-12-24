@@ -188,7 +188,7 @@ SHOTS = {
     "fork": eye(TUBES[14][0][8], TUBES[15][0][6] * 0.5 + TUBES[18][0][6] * 0.5, 96),
     "sacs": eye(_S[8], _S[int(np.argsort(np.linalg.norm(_S - _S[8], axis=1))[1])], 96),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Spore", "streams")}
+PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 1.1},
     {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 1.3},

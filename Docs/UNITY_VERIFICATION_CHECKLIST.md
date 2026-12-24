@@ -1754,6 +1754,20 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Eight more cave cells (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Airways**: in between two ribs, down a windpipe, a side at each fork. Is the last branch, about 116 across, wide enough?
+2. **Long Burrow**: a whole coil at speed. Does the camera stay with the vessel? Cut across the hollow through a window.
+3. **Labyrinth**: follow violet to gold to teal to a shaft down. Do the colours read as a clue? Is a doorway (148 across) wide enough?
+4. **Firefalls**: into the crater, down a tunnel, out over the fall. The river stays under the vessel all the way.
+5. **Stepwells**: through a doorway from one well to the next. Do the thin stairs catch a wing?
+6. **Cenotes**: dive beside the roots, level out over the water, through an arch.
+7. **Puzzle Ball**: straight down the road where the doors line up, then between two shells.
+8. **Pomegranate**: in at a split, through a torn place in a skin.
+9. Each wears its own core, wall, motes and sky (`PARTS`). With 4, 6, 8 or 9 pilots some start close to the core in Labyrinth and Puzzle Ball: is that fair?
+
 ## 🔴 Twelve cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
