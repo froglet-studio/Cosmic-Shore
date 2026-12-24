@@ -338,6 +338,14 @@ Lessons from the pictures so far:
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+  Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
+  moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
+- **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
+  gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
+- **Read the "refused: part n of m" lines of every `write`.** They are usually ground pieces under 416, and each leaves a hole.
+- **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
+- **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
 - **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
@@ -363,6 +371,9 @@ voyage lists in two scenes, the world library, the species catalog) and drops a 
 branches then share no file: neither has to rebuild when the other lands, and `git merge` is enough to take the trunk in. `write`
 refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` first.
 
+New plants and creatures wait the same way: `python3 Tools/Build/author_ecology_species_catalog.py --wait` drops a marker per species
+in `cell_kit/waiting/species/` and leaves the species catalog as the trunk has it. Only the listing below writes that file.
+
 A waiting cell is in the project and in no menu. Once cells have landed, ONE small pull request lists them all:
 
 ```bash
@@ -374,8 +385,8 @@ python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
 Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
 plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
 
-**A new species still writes shared lists** (the species catalog, the Spawn Matrix). For such a branch, and for one that listed its cells
-the old way, never resolve those lists by hand:
+**A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
+a branch, and for one that listed its cells the old way, never resolve a list by hand:
 
 ```bash
 python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
