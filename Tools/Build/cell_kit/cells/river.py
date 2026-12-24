@@ -280,7 +280,7 @@ SHOTS = {
     "fall": ride(0.24, 3.6 * low(LONG * 0.235), -40, 0.235, low(LONG * 0.235), -120, 86),
     "stream": ride(0.33, -2.6 * low(LONG * 0.33), 200, 0.352, 0.0, 20, 80),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Anemone", "element": "Time", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.2},
     {"species": "Marram", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
