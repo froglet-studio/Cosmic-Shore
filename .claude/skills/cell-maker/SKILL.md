@@ -189,6 +189,24 @@ Do not run two at once: they share a build folder. Pass only when all of these a
    a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
 8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
 
+### See it in the real game (the pictures above flatter every cell)
+
+```bash
+dotnet build Port/src/CosmicShore.Player -c Release      # once, a minute or two; again after C# changes
+python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, beside look's pictures
+python3 Tools/Build/cell_kit/fly.py <key> --grow 150     # the plants after two and a half minutes
+```
+
+It plays the game's own code in Amoebius, offline, and takes about a minute a cell. Run one at a time. What it showed the first time:
+
+- **A prism is only itself close by.** The prism shader (`DistanceSpreadAndColors`) darkens the bright edge and pushes the faces apart with
+  distance, fully at the root of the materials' `_SqrDistance`: 316 units while that is 100,000. Past it a prism is a dark swollen block, so
+  gaps of a few units close and a tiled skin becomes one plain surface. A cell is 1,200 in radius: most of what you see is past it. **Say what must
+  be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
+- **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
+- **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
+- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does.
+
 **The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
 rich with it in one day. What worked:
 
@@ -204,7 +222,8 @@ rich with it in one day. What worked:
   feathers (Plumes), beads on a string (Double Helix), coral rubble and feather stars (Sea Fans), cracked sea ice (Curtains), a meadow (Combwild), rings
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
-  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae). Add yours.
+  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
+  (Trumpets), stinkhorn eggs (Lantern Cages). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -212,6 +231,13 @@ rich with it in one day. What worked:
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. `richness.py` prints how many were refused.
+- **One field for the whole cell** (from 22 forests, 2026-12-24): a swell or a wind that every plant and the ground obey makes one place of
+  many parts. Grow a crown toward goal points and let the twigs carried set the thickness (`wood.py`, once it lands); a drawn crown looks drawn.
+- **Turn it round.** Roots at the rim, holes in the bark as the lanes, a reflection above a water surface.
+- **What failed:** jittered nets (broken blocks), fat smooth trunks, cloud laid in rows (hoops; `fibonacci` points tilted by the slope read as
+  cloud), leaves that curl toward their axis (they close into buds).
+- **Two traps.** A thick rod on the core needs a radius of 419 plus half its diagonal. If a plant's size and team both come from `k % 3` the
+  teams come out uneven: take the size from `(k // 3) % 3`.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
