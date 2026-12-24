@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 
@@ -14,7 +15,7 @@ KEY = "pitcher"
 SEED = 61
 NAME = "Pitcher"
 DESCRIPTION = "The core has fallen into a giant pitcher plant. Drop in over the ribbed lip, dodge the hairs in the throat, circle the belly, and find one of the clear windows to get out."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Dust", "streams"),
+PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Dust", "streams"),
          "sky": "Hearth"}
 ORIGIN = {
     "maker": "a pitcher plant that grew up round the core and took it for a meal",
@@ -93,10 +94,10 @@ def body(w):
             if door(a, zz) or window(a, zz):
                 continue
             x, y = wall(a + math.pi / n, zz) - wall(a - math.pi / n, zz), wall(a, zz + dz / 2) - wall(a, zz - dz / 2)
-            f = a / math.tau * VEINS + 0.5                       # one colour between two veins, changing hands at pointed tips
+            f = a / math.tau * VEINS + 0.5                       # it fills in stages: one colour to a stage, meeting in pointed tips between the veins
             dip = abs(f % 1 - 0.5) * 150
             turn = (zz > 150 + dip) + (zz > -330 + dip) + (zz > -700 + dip)
-            dom = W.BLUE if j % 11 == 5 and k % 3 == 1 else W.TEAMS[(int(f) + turn) % 3]
+            dom = W.BLUE if j % 11 == 5 and k % 3 == 1 else W.TEAMS[turn % 3]
             w.plate(wall(a, zz), np.cross(x, y), x, (np.linalg.norm(y) * 0.84, 4, np.linalg.norm(x) * 0.84), dom)
         z += dz
         j += 1
@@ -219,6 +220,8 @@ def build(w):
         w.sow(wall(a + 0.3, z, 12), o, W.BED)
     for k, d in enumerate(W.fibonacci(26)):
         w.sow(d * 424, d, W.CLIMB if k % 2 else W.BASKET)
+    C = W.TEAMS[2]
+    D.paint(w, vein=W.BLUE, lip=C, lid=W.TEAMS[0], pool=W.TEAMS[1], stem=C, gland=C)
 
 
 SHOTS = {

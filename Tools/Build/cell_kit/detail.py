@@ -207,3 +207,16 @@ def panes(points, outline, near=16):
                 break
         out.append(poly)
     return out
+
+
+def paint(w, **parts):
+    """Repaint a finished world by kind of thing: `paint(w, scale=A, belly=B)` gives every prism of a part one team and leaves its pale
+    lines (BLUE) as they are. A value can be a function of (where, index). Call it last in `build`. An animal striped in all three teams
+    vanishes among its own surroundings; in one colour with pale lines it is known from across the cell."""
+    for name in parts:
+        if name not in set(w.tag):
+            raise KeyError(f"no part called {name}; there are {sorted(set(w.tag))}")
+    for i, tag in enumerate(w.tag):
+        if tag in parts and w.dom[i] != W.BLUE:
+            to = parts[tag]
+            w.dom[i] = to(w.c[i], i) if callable(to) else to
