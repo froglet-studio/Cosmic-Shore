@@ -46,12 +46,12 @@ for k, a in enumerate(K.angles(N)):
                                  sway={"dir": [0, 0, 1], "amp": 2.2, "waves": 0.2, "phase": -0.9 * j}))
     dome = K.grown(f"Dome{k}", "Core", [Q(0.8, -5.0), Q(9.0, -16.0), Q(12.4, -34.0), Q(9.0, -52.0), Q(0.8, -LONG + 0.5)], girth=(0.8, 0.5), design="rib", section=2, step=4.0, sway=FLEX)
     limbs.append(dome)
-    out = K.grown(f"Oar{k}", "Core", [P(0.8, -LONG + 4.0), P(9.0, -LONG - 2.0), P(15.6, -LONG - 10.0), P(13.0, -LONG - 20.0)], girth=(1.0, 0.5), design="rib", section=2, step=3.6, sway=FLEX)
-    inner = K.grown(f"Tab{k}", "Core", [P(0.6, -LONG + 0.6), P(3.4, -LONG - 7.0), P(5.0, -LONG - 14.0), P(5.6, -LONG - 21.0)], girth=(0.7, 0.4), design="rib", section=2, step=4.4, sway=FLEX)
+    out = K.grown(f"Oar{k}", "Core", [P(0.8, -LONG + 4.0), P(10.0, -LONG - 1.0), P(16.0, -LONG - 8.0), P(12.6, -LONG - 17.0)], girth=(1.0, 0.5), design="rib", section=2, step=3.6, sway=FLEX)
+    inner = K.grown(f"Tab{k}", "Core", [P(0.6, -LONG + 0.6), P(5.4, -LONG - 5.0), P(7.4, -LONG - 12.0), P(5.0, -LONG - 20.0)], girth=(0.7, 0.4), design="rib", section=2, step=4.4, sway=FLEX)
     limbs += [out, inner]
     membranes.append(K.web(out, inner, 3))
     prisms += K.plates(out, (0.66,), (0.6, 2.4, 5.0))
-membranes += [K.web("Face0", "Face1", 3)]
+membranes += [K.web("Face0", "Face1", 3), K.web("Tab0", "Tab1", 3)]
 prisms += K.plates(core, tuple(0.17 + 0.112 * j for j in range(PLATES)), (0.7, 6.0, 5.2))
 prisms.append(K.sting(pith, -LONG - 27.6, 6.0))
 HEMS = [f"Hem{{k}}_{j}" for j in range(PLATES)]

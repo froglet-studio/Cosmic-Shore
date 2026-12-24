@@ -23,7 +23,7 @@ for k, a in enumerate(K.angles(N)):
     Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z)
     U = lambda r, z, h=0.18, a=a: K.lifted(r, a, z, h * r)
     face = K.grown(f"Face{k}", None, [P(1.2, -2.6), P(8.4, -9.0), P(9.4, -3.0), P(6.6, 4.0), P(5.4, 9.0), P(0.4, 11.4)], girth=(1.0, 0.7), design="rib", section=2, step=2.8)
-    lobe = K.grown(f"Lobe{k}", f"Face{k}", [K.along(face, 0.42)[0], P(13.0, -2.0), P(14.6, -6.0), P(11.4, -9.4), P(8.6, -8.0)], girth=(0.8, 0.6), design="rib", section=2, step=2.6)
+    lobe = K.grown(f"Lobe{k}", f"Face{k}", [K.along(face, 0.42)[0], P(14.0, -0.6), P(18.0, -4.6), P(15.4, -10.0), P(9.0, -9.4)], girth=(0.8, 0.6), design="rib", section=2, step=2.6)
     side = K.grown(f"Side{k}", None, [P(1.2, -2.6), P(8.0, -10.0), P(13.6, -20.0), P(17.0, -34.0), P(13.6, -48.0), P(2.0, -LONG)], girth=(1.0, 0.7), design="rib", section=2, step=3.2)
     keel = K.grown(f"Keel{k}", None, [Q(1.0, -2.6), Q(6.4, -11.0), Q(12.0, -24.0), Q(12.0, -40.0), Q(1.6, -LONG)], girth=(0.8, 0.4), design="rib", section=2, step=4.0)
     limbs += [face, lobe, side, keel]
@@ -39,9 +39,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(quill)
         if j % 2 == 1:
             prisms += K.plates(quill, (0.52,), (0.6, 1.6, 5.0))
-    for j, (z0, pts) in enumerate(((-13.0, ((17.0, -10.0), (21.0, -4.0), (19.0, 2.0))), (-46.0, ((16.0, -58.0), (17.0, -68.0), (22.0, -73.0))))):
-        limbs.append(K.grown(f"Stride{k}_{j}", "Core", [P(0.8, z0)] + [U(*q) for q in pts], girth=(2.0, 0.9), design="spar", section=2, step=3.4, sway={"dir": [0, 0, 1], "amp": 2.0, "waves": 0.2, "phase": 2.8 * j}))
-membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Keel0", 3), K.web("Keel0", "Side1", 3), K.web("Side1", "Keel1", 3), K.web("Keel1", "Side0", 3)]
+    for j, (z0, pts) in enumerate(((-16.0, ((17.0, -17.0), (24.0, -13.0), (27.0, -6.0))), (-46.0, ((16.0, -58.0), (17.0, -68.0), (22.0, -73.0))))):
+        limbs.append(K.grown(f"Stride{k}_{j}", "Core", [P(0.8, z0)] + [U(*q) for q in pts], girth=(3.0, 1.6), design="spar", section=2, step=3.6, sway={"dir": [0, 0, 1], "amp": 2.0, "waves": 0.2, "phase": 2.8 * j}))
+membranes += [K.web("Face0", "Lobe0", 2), K.web("Face1", "Lobe1", 2), K.web("Face0", "Face1", 3), K.web("Side0", "Keel0", 3), K.web("Keel0", "Side1", 3), K.web("Side1", "Keel1", 3), K.web("Keel1", "Side0", 3)]
 prisms += K.plates(core, (0.24, 0.44, 0.64, 0.84), (0.7, 5.0, 5.4))
 for k in range(N):
     prisms += K.plates(K.find(limbs, f"Stride{k}_1"), (0.62,), (0.6, 2.2, 4.0))

@@ -28,16 +28,16 @@ def wide(t):
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z)
-    face = K.grown(f"Face{k}", None, [P(1.2, -2.6), P(8.6, -14.0), P(12.0, -9.0), P(8.4, -3.0), P(4.6, 1.6)], girth=(1.0, 0.7), design="rib", section=2, step=2.8)
+    face = K.grown(f"Face{k}", None, [P(1.2, -2.6), P(8.6, -14.0), P(12.0, -9.0), P(8.4, -3.0), P(4.6, 1.6), P(0.5, 3.4)], girth=(1.0, 0.7), design="rib", section=2, step=2.8)
     lens = K.grown(f"Lens{k}", f"Face{k}", [K.along(face, 0.42)[0], P(13.6, -12.0), P(16.0, -8.6), P(14.0, -5.0), P(10.0, -5.4)], girth=(1.4, 0.9), design="rib", section=2, step=2.6)
     limbs += [face, lens]
     membranes.append(K.web(face, lens, 2))
     prisms += K.plates(lens, (0.45,), (0.7, 2.6, 3.8))
     for j in range(3):                                                                           # the arms: short, held together in a point, tips turned out
-        r = 1.6 + 2.2 * j
-        limbs.append(K.grown(f"Reach{k}_{j}", f"Face{k}", [K.along(face, 0.98 - 0.10 * j)[0], P(r + 1.6, 7.0 - 0.6 * j), P(r + 0.6, 15.0 - 1.4 * j), P(r + 2.6 + 0.9 * j, 21.5 - 2.4 * j)], girth=(1.5, 0.2), design="spar", section=2, step=3.2,
+        r = 0.4 + 1.9 * j
+        limbs.append(K.grown(f"Reach{k}_{j}", f"Face{k}", [K.along(face, 0.97 - 0.08 * j)[0], P(r + 1.6, 7.0 - 0.6 * j), P(r + 0.6, 15.0 - 1.4 * j), P(r + 2.6 + 0.9 * j, 21.5 - 2.4 * j)], girth=(1.5, 0.2), design="spar", section=2, step=3.2,
                              sway={"dir": "radial", "amp": 1.2, "waves": 0.4, "phase": 0.6 * j}))
-    club = K.grown(f"Cast{k}", f"Face{k}", [K.along(face, 0.70)[0], P(17.0, 2.0), P(20.6, 11.0), P(17.6, 21.0)], girth=(0.7, 1.6), design="spar", section=2, step=3.4, sway={"dir": "radial", "amp": 1.8, "waves": 0.4})
+    club = K.grown(f"Cast{k}", f"Face{k}", [K.along(face, 0.56)[0], P(17.0, 1.0), P(20.6, 11.0), P(17.6, 21.0)], girth=(0.7, 1.6), design="spar", section=2, step=3.4, sway={"dir": "radial", "amp": 1.8, "waves": 0.4})
     limbs.append(club)
     collar = -15.0
     edge = K.grown(f"Edge{k}", "Core", [P(0.8, collar)] + [P(wide(t), collar - (LONG - 15.6) * t) for t in (0.02, 0.18, 0.36, 0.54, 0.72, 0.88, 1.0)], girth=(1.0, 0.5), design="rib", section=2, step=3.4)
@@ -52,7 +52,8 @@ for k, a in enumerate(K.angles(N)):
     limbs += [edge, hem, keel, bone]
     membranes += [K.web(edge, hem, 3), K.web(edge, bone, 3)]
     prisms += K.plates(edge, (0.36, 0.56, 0.76), (0.6, 2.6, 5.2))
-    prisms += K.plates(club, (0.08,), (0.6, 2.0, 3.6))
+    prisms += K.plates(club, (0.07,), (0.6, 2.0, 3.6))
+membranes += [K.web("Face0", "Face1", 3), K.web("Stripe0", "Stripe1", 3)]
 prisms += K.plates(core, (0.28, 0.42, 0.56, 0.70, 0.84), (0.7, 5.0, 5.4))
 prisms.append(K.sting(pith, -LONG - 16.6, 6.0))
 FORMS = {

@@ -705,6 +705,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a342908594fba788870775b213c2904c, type: 2}
     - {fileID: 11400000, guid: 9345bb2908d5951f65822f1303ad4784, type: 2}
     - {fileID: 11400000, guid: 41d93accbd8173f13f5fde71eb9681c5, type: 2}
+  - Name: Cuttlefish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 43ea23d59cbfc75e9ec3de9e54663aeb, type: 2}
+    - {fileID: 11400000, guid: 327e22b51745d9552563e31a5864d0b0, type: 2}
+    - {fileID: 11400000, guid: e988730c0903dc26e86081c4587cea80, type: 2}
+    - {fileID: 11400000, guid: fb2ec3adcdea7215c91f7a9b05247f03, type: 2}
+  - Name: Isopod
+    ElementConfigs:
+    - {fileID: 11400000, guid: 95813d56e98e31c3f38cfc63b13030a9, type: 2}
+    - {fileID: 11400000, guid: 560834d463850323edf1dc0c635913fd, type: 2}
+    - {fileID: 11400000, guid: ac5bbd345425e415874bbfd9485c1c70, type: 2}
+    - {fileID: 11400000, guid: af853e67f4ab2d16a50a74fb797a391c, type: 2}
+  - Name: Porcupine
+    ElementConfigs:
+    - {fileID: 11400000, guid: f48f67f7e8479e6254d29bac84a94550, type: 2}
+    - {fileID: 11400000, guid: 406edb28bcc3878ed47e5fa19d501b5d, type: 2}
+    - {fileID: 11400000, guid: 60662c75a4462c0c7edd1c4851965eb5, type: 2}
+    - {fileID: 11400000, guid: 4778bd0aa6d07a9d5e9b4871f9319d10, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1615,6 +1633,12 @@ MonoBehaviour:
     Description: "A hood like an open hand, and a long smooth argument behind it."
   - Species: Scarab
     Description: "A round armoured beetle with a rake for a brow, rolling the whole world along behind it."
+  - Species: Cuttlefish
+    Description: "A soft oval with a frill that never stops, and a face made of arms. It is deciding what to look like."
+  - Species: Isopod
+    Description: "A row of plates that walks. Touch it and it is a ball. Leave it alone and it is a row of plates that walks."
+  - Species: Porcupine
+    Description: "A small mild face at the front of an enormous opinion."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
