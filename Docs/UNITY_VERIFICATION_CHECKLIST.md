@@ -33155,3 +33155,15 @@ tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Uni
 - [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
 - [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
 - [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
+
+## 🔴 Eight forests, Pixie Cups to The Avenue (2026-12-24, `claude/forest-cells-10`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pixiecups,liverworts,pollengrove,thorns,umbrellaleaves,twoleaves,mistletoe,avenue}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Avenue: both roads can be raced once round under the boughs, and both crossings are open.
+- [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
+- [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
+      are thinned there. Check that they still read.
