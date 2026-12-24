@@ -45,6 +45,7 @@ CLASS_AUDIT = {
     "MandelbulbFlora": "pass - grows along the replicated site up (all four Mandelbulb species)",
     "AssembledFlora": "pass - lattice colonies (gyroid, Schwarz P, quasicrystal) rebuild as founders on a client; "
                       "their seams are local growth",
+    "FigureFlora": "pass - stands in the replicated pose, its lift off the ground and its turn included",
     "BorromeanFlora": "pass - stands in the replicated face (was a random face per peer)",
     "NestedGyroidFlora": "pass - founds its frame at the replicated attitude",
     "BreathingCrystalFlora": "pass - stands in the replicated pose, identity included",

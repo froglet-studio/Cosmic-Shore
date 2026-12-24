@@ -249,6 +249,16 @@ static class Program
                 }
                 return n;
             }
+            case "treeline":
+            {
+                var pieces = new List<TreelineGrove.Piece>();
+                TreelineGrove.Lay(layer.GetProperty("intensity").GetInt32(), (float)layer.GetProperty("nucleus").GetDouble(),
+                                  (float)layer.GetProperty("membrane").GetDouble(), pieces);
+                foreach (var p in pieces)
+                    AddPrism(scene, new SpawnPoint(p.Position, p.Rotation, TreelineGrove.PrismScale),
+                             pal.For(Domains.Blue, p.Shielded ? PrismKind.Shielded : PrismKind.Plain));
+                return pieces.Count;
+            }
             case "box":
             {
                 var c = Vec(layer, "c"); var ax = Vec(layer, "ax"); var ay = Vec(layer, "ay"); var az = Vec(layer, "az");

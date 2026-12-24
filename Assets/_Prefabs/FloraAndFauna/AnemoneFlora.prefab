@@ -74,7 +74,7 @@ MonoBehaviour:
   prismJitter: 0.05
   whorlAlternateScale: 1
   tropism: 0.35
-  wander: 0.03
+  wander: 0
   spreadDegrees: 62
   gravityDroop: 0
   spiralTwist: 0
@@ -88,6 +88,8 @@ MonoBehaviour:
   whorlFlare: 0
   leafPitchDegrees: -50
   terminalWhorlScale: 1
+  shootLayout: 3
+  rootStandoff: 9
   holdsForm: 1
 --- !u!1001 &5588088495769702632
 PrefabInstance:
