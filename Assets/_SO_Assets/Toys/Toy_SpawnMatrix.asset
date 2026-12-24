@@ -525,6 +525,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 58d0d6a7ec6dd29243ba94a4c01beede, type: 2}
     - {fileID: 11400000, guid: b52c48a0db4c4326066a0bc3b9685171, type: 2}
     - {fileID: 11400000, guid: 3ec1778b15df07a136e7138828f6ad34, type: 2}
+  - Name: Seahorse
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7f954156230516d51f9744ff5c578463, type: 2}
+    - {fileID: 11400000, guid: c4934ecb1ebb4173a3ebbf361726f038, type: 2}
+    - {fileID: 11400000, guid: 9c5df5c713206599817063dd0cd56c6d, type: 2}
+    - {fileID: 11400000, guid: cfd12593c5a59a8767dd75d09bdc148a, type: 2}
+  - Name: Anglerfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8ceebcf9f0f0b910463accb9236a1d46, type: 2}
+    - {fileID: 11400000, guid: 0eb97ce99125fa059c77487871dbfb04, type: 2}
+    - {fileID: 11400000, guid: 2734ec84e038688c39d7ebde50b6eddc, type: 2}
+    - {fileID: 11400000, guid: 329faaaeeb3796547618145dd6133fb9, type: 2}
+  - Name: Hammerhead
+    ElementConfigs:
+    - {fileID: 11400000, guid: fc2ec6fbfacfe4cab8b8ad470c93a895, type: 2}
+    - {fileID: 11400000, guid: cbfd9766f4b5b55fb562e4a0d8f7cdcf, type: 2}
+    - {fileID: 11400000, guid: 037c03036c2042276fda378bbd98338a, type: 2}
+    - {fileID: 11400000, guid: b454a36cb43f6bc9860f483de00ba94d, type: 2}
+  - Name: Squid
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3a845a3a0563025ebf63a06ca4424977, type: 2}
+    - {fileID: 11400000, guid: 0a51f5ace9e77753578ffe3bc6ece54a, type: 2}
+    - {fileID: 11400000, guid: 357294896aeb78c0311609af4f7db7db, type: 2}
+    - {fileID: 11400000, guid: 03883d7d774f3d27f365bb24c496a685, type: 2}
+  - Name: Axolotl
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6c5f16b5966d808ce5e3db5acc14c4b0, type: 2}
+    - {fileID: 11400000, guid: 1e265511886bce11cfc0a630abbb70a5, type: 2}
+    - {fileID: 11400000, guid: 0980451d014b26df35d2c84279ef00b8, type: 2}
+    - {fileID: 11400000, guid: 41048780fc781a0394dde314d1e0af8d, type: 2}
+  - Name: Eurypterid
+    ElementConfigs:
+    - {fileID: 11400000, guid: 234153bf4cc8c9b6552c5178654213df, type: 2}
+    - {fileID: 11400000, guid: 6a4394f11c3611af15256a4d346c7336, type: 2}
+    - {fileID: 11400000, guid: d2605ac1e8d5da839bb54ca14c7efaed, type: 2}
+    - {fileID: 11400000, guid: 29942dc60b50e69100dd859e11caeec0, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1327,6 +1363,18 @@ MonoBehaviour:
     Description: "Two long tusks under a brush of whiskers, and a great deal of walrus behind them."
   - Species: Narwhal
     Description: "A long woven whale with one spiral tusk held level ahead of it like a lance."
+  - Species: Seahorse
+    Description: "Two ringed riders joined at the crystal, each with a long snout and a tail wound up like a spring."
+  - Species: Anglerfish
+    Description: "Mostly mouth, with a ring of fangs and two lamps held out in front on stalks. The light is not for you."
+  - Species: Hammerhead
+    Description: "A long hunter behind a wide flat hammer. It sweeps the bar from side to side before it commits."
+  - Species: Squid
+    Description: "An arrowhead that flies backwards, arms bunched behind it and two long clubs trailing on threads."
+  - Species: Axolotl
+    Description: "A broad flat face between two ferny crowns, four small paddles and a tail like a leaf. Nothing worries it."
+  - Species: Eurypterid
+    Description: "An old sea hunter in plated armour, with two swimming oars, two pincers and a spike for a tail."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
