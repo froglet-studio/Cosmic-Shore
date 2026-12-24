@@ -43,7 +43,7 @@ for k, a in enumerate(K.angles(N)):
     mid = K.grown(f"Mid{k}", "Core", [P(1.4, -9.0), P(12.0, -9.5), P(24.0, -10.0), P(34.0, -12.5), P(41.0, -16.0)], girth=(0.5, 0.15), design="vein", section=2, step=2.8, sway=dict(STROKE, phase=0.3))
     hem = K.grown(f"Hem{k}", "Core", [P(1.2, -15.5), P(10.0, -20.0), P(21.0, -22.5), P(31.0, -22.5), P(38.0, -22.0)], girth=(0.5, 0.15), design="rachis", section=2, step=2.8, sway=dict(STROKE, phase=0.6),
                    barbs={"count": 11, "length": [2.6, 3.4], "angle": 78.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.25})
-    slot = K.grown(f"Slot{k}", f"Lead{k}", [K.along(lead, 0.8)[0], P(40.0, -1.5), P(46.0, -1.0), P(52.0, -4.0)], girth=(0.4, 0.1), design="rachis", sway=dict(STROKE, amp=8.0),
+    slot = K.grown(f"Slot{k}", f"Lead{k}", [K.along(lead, 0.8)[0], P(41.0, -7.0), P(47.0, -11.0), P(51.0, -17.0)], girth=(0.4, 0.1), design="rachis", sway=dict(STROKE, amp=8.0),
                     barbs={"count": 7, "length": [2.0, 1.4], "angle": 45.0, "sides": 2, "flutter": 0.2})
     fan = K.grown(f"Fan{k}", "Core", [P(0.6, -18.5), P(5.0, -24.0), P(11.0, -29.0), P(16.0, -32.0)], girth=(0.5, 0.15), design="spar", sway={"dir": [1, 0, 0], "amp": 1.5, "waves": 0.4})
     fan_in = K.grown(f"FanIn{k}", "Core", [P(0.3, -19.5), P(1.8, -25.0), P(4.4, -30.5), P(6.0, -34.0)], girth=(0.3, 0.1), design="vein", sway={"dir": [1, 0, 0], "amp": 1.5, "waves": 0.4})

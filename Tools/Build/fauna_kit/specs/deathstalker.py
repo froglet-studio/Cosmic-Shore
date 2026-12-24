@@ -31,10 +31,10 @@ for k, a in enumerate(K.angles(N)):
     arm = K.grown(f"Arm{k}", "Core", [C(1.2, 0.6), C(10.0, 0.8), C(18.0, 0.2), C(21.0, 5.0)], girth=(1.0, 0.8), design="spar", sway={"dir": "radial", "amp": 1.6, "waves": 0.3})
     palm = C(21.0, 5.0)
     close = {"dir": "radial", "amp": 2.0, "waves": 0.35, "pow": 1.2}
-    fixed = K.grown(f"Fixed{k}", f"Arm{k}", [palm, C(26.0, 7.4), C(28.2, 13.0), C(25.6, 18.6), C(21.0, 21.6)], girth=(1.1, 0.15), design="spar", section=2, step=2.4, sway=close)
-    moved = K.grown(f"Moved{k}", f"Arm{k}", [palm, C(17.8, 9.0), C(17.6, 13.6), C(19.0, 17.6), C(20.0, 20.4)], girth=(0.9, 0.15), design="spar", section=2, step=2.4, sway=dict(close, amp=1.2, phase=math.pi),
+    fixed = K.grown(f"Fixed{k}", f"Arm{k}", [palm, C(27.0, 7.0), C(31.0, 12.6), C(30.0, 19.0), C(25.0, 21.8)], girth=(1.1, 0.15), design="spar", section=2, step=2.4, sway=close)
+    moved = K.grown(f"Moved{k}", f"Arm{k}", [palm, C(17.0, 8.0), C(14.6, 13.0), C(16.0, 18.0), C(20.0, 20.6)], girth=(0.9, 0.15), design="spar", section=2, step=2.4, sway=dict(close, amp=1.2, phase=math.pi),
                     barbs={"count": 6, "length": [1.0, 0.7], "angle": 80.0, "sides": 1, "dir": K.polar(1.0, a, 0.0), "flutter": 0.0})
-    heel = K.grown(f"Heel{k}", f"Arm{k}", [palm, C(22.6, 9.4), C(22.8, 12.2)], girth=(0.4, 0.2), design="vein")
+    heel = K.grown(f"Heel{k}", f"Arm{k}", [palm, C(22.4, 7.6), C(22.6, 9.6)], girth=(0.4, 0.2), design="vein")
     limbs += [plate, spine, arm, fixed, moved, heel]
     membranes += [K.web(fixed, heel, 4), K.web(heel, moved, 4)]
     for j, (z0, knee, foot) in enumerate((((-4.0), (13.0, -1.5), (28.0, -5.0)), ((-8.0), (15.0, -8.5), (33.0, -17.0)), ((-12.5), (15.0, -16.0), (32.0, -29.0)), ((-17.0), (13.0, -23.0), (27.0, -41.0)))):

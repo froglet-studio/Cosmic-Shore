@@ -27,7 +27,7 @@ for k, a in enumerate(K.angles(N)):
     B = lambda r, z, a=a: K.polar(r, a, z - 8.0)          # chest, loins and legs, behind a neck
     L = lambda r, z, a=a: K.lifted(r, a, z - 8.0, 16.0 * (max(0.0, r - 7.0) / 26.0) ** 1.2)      # his limbs reach one way,
     C = lambda r, z, a=a: K.lifted(r, a, z - 10.5, -13.0 * (r / 33.0) ** 1.3)         # the crown: swept back, then forward
-    beam = K.grown(f"Beam{k}", "Core", [C(1.0, 6.4), C(7.0, 0.0), C(17.0, -3.4), C(27.0, 0.0), C(33.0, 7.0), C(33.0, 16.0)], girth=(1.3, 0.3), design="spar", step=2.0, sway=STILL)
+    beam = K.grown(f"Beam{k}", "Core", [C(1.0, 8.2), C(7.0, 2.0), C(17.0, -3.4), C(27.0, 0.0), C(33.0, 7.0), C(33.0, 16.0)], girth=(1.3, 0.3), design="spar", step=2.0, sway=STILL)
     limbs.append(beam)
     for j, (t, reach, lean) in enumerate(((0.16, 9.0, 1.5), (0.33, 12.5, 1.0), (0.50, 14.0, -0.5), (0.68, 12.0, -3.0), (0.82, 9.0, -5.5))):
         p = K.along(beam, t)[0]
