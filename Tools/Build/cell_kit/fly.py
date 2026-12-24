@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Fly cells in the REAL game, with no Unity: Amoebius (Port/) boots the game's own code under xvfb, the Toy Box swaps
+the world in, and pictures are taken as the vessel flies. `cell.py look` draws the prisms and stops there; this shows the
+membrane, the shards, the lighting, the plants as they GROW and the creatures as they MOVE.
+
+    dotnet build Port/src/CosmicShore.Player -c Release      # once, and again after C# changes (a few minutes)
+    python3 Tools/Build/cell_kit/fly.py medusae plumes       # one boot, one cell after another, from each cell's own SHOTS
+    python3 Tools/Build/cell_kit/fly.py medusae --grow 60    # give the plants a minute to grow first
+
+Pictures: <out>/<key>_<shot>.png and <key>_game.png: the game on the right, `cell.py look`'s picture of the same shot on
+the left when there is one. Offline and silent (COSMIC_SHORE_NET=off), on a throwaway profile, at the High preset. Run
+ONE at a time: two copies ran a 16 GB machine out of memory. It is not Unity (no Burst, another renderer), so it says
+nothing about frame rate on a real machine."""
+import argparse, json, math, os, pathlib, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "Port/tools"), str(pathlib.Path(__file__).resolve().parent)]
+import amoebius_markers_run as game  # noqa: E402  (its Player drives the control port)
+
+
+HIGH = {"gfx.Preset": 3, "gfx.BasePreset": 3, "gfx.Adaptive": 0}     # a slow software renderer would drop to Low by itself
+PREFS = pathlib.Path.home() / ".local/share/CosmicShore-cellflight/prefs.json"
+LOOKS = pathlib.Path(os.environ.get("CELL_LOOK_DIR", "/tmp/cell_looks"))
+ASPECT = 16 / 9
+
+
+def film(shot):
+    """The film camera that stands where a SHOTS entry of a cell file does."""
+    fov = shot.get("fov", 48)
+    if "pos" in shot:
+        a, b = shot["pos"], shot["target"]
+    else:
+        az, el = math.radians(shot["azimuth"]), math.radians(shot["elevation"])
+        far = shot.get("radius", 1000) / math.sin(math.radians(fov) / 2) * shot.get("distance", 1.0)
+        a = [far * math.cos(el) * math.sin(az), far * math.sin(el), far * math.cos(el) * math.cos(az)]
+        b = [0, 0, 0]
+    sideways = min(120, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
+    return "camera cell:" + ",".join(f"{k}={v:.2f}" for k, v in zip(("x", "y", "z", "tx", "ty", "tz", "fov"), (*a, *b, sideways)))
+
+
+def sheet(key, shots, out, width=960):
+    from PIL import Image
+    h = round(width / ASPECT)
+    page = Image.new("RGB", (width * 2, h * len(shots)))
+    for i, (name, path) in enumerate(shots):
+        for x, p in ((0, LOOKS / f"{key}_{name}.png"), (width, path)):
+            if p.exists():
+                page.paste(Image.open(p).convert("RGB").resize((width, h)), (x, h * i))
+    page.save(out)
+
+
+def set_up(p, query, tries=120):
+    """Ask the Toy Box for a world and wait until it is flying. Returns what it could not do, or ''."""
+    print(p.cmd("toybox", query).get("output", "").strip())
+    for _ in range(tries):
+        p.wait(30)
+        s = p.cmd("state")
+        phase = str(s.get("toybox", ""))
+        if any(w in phase for w in ("flying", "stopped")):
+            return s.get("toyboxNotes", "") if phase == "flying" else f"{phase}: {s.get('toyboxNotes')}"
+    return f"never started flying: {p.cmd('state')}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("keys", nargs="+", help="cell keys, as in cell_kit/cells/<key>.py")
+    ap.add_argument("--vessel", default="Sparrow")
+    ap.add_argument("--grow", type=float, default=20, help="seconds of game time before the first picture")
+    ap.add_argument("--out", default="/tmp/cell_flights")
+    ap.add_argument("--port", type=int, default=47833)
+    a = ap.parse_args()
+    import cell
+    out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    exe = ROOT / "Port/src/CosmicShore.Player/bin/Release/net10.0/CosmicShore"
+    if not exe.exists():
+        sys.exit("build the player first: dotnet build Port/src/CosmicShore.Player -c Release")
+    env = dict(os.environ, COSMIC_SHORE_PROFILE="cellflight", COSMIC_SHORE_NET="off", COSMIC_SHORE_AUDIO="off")
+    PREFS.parent.mkdir(parents=True, exist_ok=True)
+    PREFS.write_text(json.dumps({**(json.loads(PREFS.read_text()) if PREFS.exists() else {}), **HIGH}))
+    log = open(out / "game.log", "w")
+    proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
+                             "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
+    p = game.Player(a.port)
+    try:
+        p.wait_scene({"Authentication", "Menu_Main"}, 240)
+        game.first_run_prompts(p)
+        p.wait_scene({"Menu_Main"}, 240)
+        p.wait(60)
+        for key in a.keys:
+            m = cell.cells([key])[0]
+            bad = set_up(p, f"vessel={a.vessel}&cell={m.NAME}")
+            if bad:
+                print(f"{key}: {bad}"); continue
+            p.wait(int(a.grow * 60))
+            shots = []
+            for name, shot in m.SHOTS.items():
+                path = out / f"{key}_{name}.png"
+                p.do(film(shot))
+                p.wait(4)
+                p.cmd("screenshot", str(path))
+                shots.append((name, path))
+            p.do("camera game")
+            sheet(key, shots, out / f"{key}_game.png")
+            print(f"{key}: {out / f'{key}_game.png'}", flush=True)
+    finally:
+        try:
+            p.cmd("quit", timeout=10)
+        except Exception:
+            pass
+        try:
+            proc.wait(30)
+        except subprocess.TimeoutExpired:
+            proc.terminate()
+
+
+if __name__ == "__main__":
+    main()
