@@ -32526,3 +32526,26 @@ run offline: every species grew whole, stayed still when finished and mended aft
 7. Spawn Matrix: the ten fungi, all four elements, garden sized. Mass wears its shields without them overlapping, Charge is all
    danger, Space is wide and thin. Thumbnails draw.
 8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.
+
+## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
+
+Before (Bidipta's PC, Ryzen 5 7530U with built-in Radeon, 1080p, High, commit d5af87a426, `bugledger/bidipta`): Skim
+Race 31.4 fps, GPU 31.4 ms, CPU busy 4.0 ms, with the live match recorder running; Menu_Main 38.3 fps, GPU 25.7 ms.
+No "after" number exists yet. Verified outside Unity only.
+- [ ] On a PC with built-in graphics whose graphics settings were never changed by hand: press Play. **Pass:** Settings
+      shows render scale 79% (at 1080p), FXAA, and the same quality preset as before.
+- [ ] Same PC, Skim Race for a minute, then `diag`. **Pass:** `avgGpuMs` is well under 31.4 and no
+      `VideoMediaEncoder.AddVideoFrame` row is in the `prof`. Record both numbers in `Docs/PERFORMANCE_OPTIMIZATION.md`.
+- [ ] Judge the picture on that PC: prism edges and text stay readable (the UI is drawn at full resolution).
+- [ ] On a PC with a graphics card: render scale and AA are what they were.
+- [ ] Toy Box: open a toy, close it, fly. **Pass:** the Hierarchy has no model under `ToyPreviewStage`, and the
+      Profiler shows no `ToyPreviewCamera.LateUpdate` render. Open the same toy and another one: each shows its model.
+- [ ] With an upload server and key set and a graphics card: a match is still filmed live (RECORDING THIS MATCH).
+- [ ] `HiddenWorldCrop`, frame rate: menu, Arcade > Skim Race (Bidipta's PC: 60 fps in the lava lamp, 30-35 here).
+      **Pass:** clearly closer to the lava lamp's number. Write both down.
+- [ ] Same window, picture: the world behind the top bar is the same size and place as before the window opened (it
+      must not jump, stretch or shimmer), and nothing but the window shows below the bar.
+- [ ] Close the window (Back, B, and START into a match), and press FLY then stop. **Pass:** the whole lava lamp is back
+      from the first frame of the close; no black or frozen area.
+- [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
+- [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
