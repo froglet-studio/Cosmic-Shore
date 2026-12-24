@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 
@@ -14,8 +15,8 @@ KEY = "phages"
 SEED = 19
 NAME = "Phages"
 DESCRIPTION = "Six phages have landed on the core and are pouring their thread into it. Weave between their legs, spiral up a sprung tail, and dive through the open faces of the head to see the coil inside."
-PARTS = {"nucleus": "Chromatin", "membrane": "Honeycomb", "cytoplasm": ("Spore", "clumps"),
-         "sky": "Tissue"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Spore", "clumps"),
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "six living phages that landed on the core to turn it into more of themselves",
     "today": "a parasite rides or grazes a host (the fauna's feeding rules) and a swarm grows by eating; nothing feeds on the core",
@@ -71,22 +72,15 @@ def head(w, f):
         if o @ f.z > -0.9:
             w.plate(v + o * 8, W.tangent_pair(o)[0], o, (13, 13, 22), two)
     w.part = "face"
-    m = 4
     for k, t in enumerate(FACES):
         if k in OPEN:
             continue
         A, B, C = V[t[0]], V[t[1]], V[t[2]]
         n = W.unit(np.cross(B - A, C - A))
         n = n if n @ ((A + B + C) / 3 - c) > 0 else -n
-        for i in range(m):                                       # capsomers: a small three-armed boss on each lattice point
-            for j in range(m - i):
-                q = np.array([i + 0.62, j + 0.62, m - 1 - i - j + 0.62]) / (m + 0.86)
-                g = A * q[0] + B * q[1] + C * q[2]
-                for h, corner in enumerate((A, B, C)):
-                    go = corner - g
-                    go = W.unit(go - n * float(go @ n))
-                    w.plate(g + go * 9.4 + n * (2.0 if (i + j) % 2 else -1.0), n + go * 0.28, go, (10.5, 3, 15.5), own if (i + j + k) % 3 else two)
-
+        mid = (A + B + C) / 3
+        T = [mid + (v - mid) * 0.90 for v in ((A, B, C) if np.cross(B - A, C - A) @ n > 0 else (A, C, B))]
+        D.facet(w, T, own, lane=21, thick=4, border=13, longest=34)
 
 def spool(w, f):
     """The thread in the head: a double helix wound in four rings one over another, then down the tail to the shore."""
@@ -118,7 +112,7 @@ def helix(w, f, line, r, step):
         a = k * 0.78
         o = x[k] * math.cos(a) + y[k] * math.sin(a)
         for m in (-1, 1):
-            w.plate(P[k] + o * m * r, o, W.unit(Z[k] + np.cross(Z[k], o) * m * r * 0.78 / step), (5.5, 3.5, step * 0.86), W.TEAMS[(f.own + (2 if m > 0 else 1)) % 3])
+            w.plate(P[k] + o * m * r, o, W.unit(Z[k] + np.cross(Z[k], o) * m * r * 0.78 / step), (5.5, 3.5, step * 0.86), W.TEAMS[(f.own + 1) % 3])
         if k % 2 == 0:
             w.plate(P[k], Z[k], o, (3, 2.4, 2 * r - 7), W.BLUE)
 
@@ -160,7 +154,7 @@ def legs(w, f):
         knee = f.z * (f.base + 150 + 14 * (k % 2)) + o * 182
         d = W.unit(f.z + o * 0.70)
         foot = d * 424
-        dom = W.TEAMS[(f.own + (k % 2)) % 3]
+        dom = W.TEAMS[f.own]
         for a0, a1, n in ((hip, knee, 1), (knee, foot, 2)):
             go = a1 - a0
             for m in (-1, 1):                                    # each length is two thin rails, crossed between
@@ -186,14 +180,14 @@ def build(w):
             q = f.polar(1, k * math.tau / 3, 0)
             w.sow(f.z * (f.head - R * 0.2) + q * R * 1.12, q, W.WATER)
     w.part = "gate"                                              # the core's own small gates stand between them, waiting to be fooled
-    for d in W.fibonacci(230):
+    for g, d in enumerate(W.fibonacci(230)):
         if (np.array(STAND) @ d).max() > 0.955:
             continue
         u, v = W.tangent_pair(d)
         for q in range(3):
             a = q * math.tau / 3 + d[0] * 9
             o = u * math.cos(a) + v * math.sin(a)
-            w.plate(d * 435 + o * 8, o, d + o * 0.45, (7, 3.5, 26), W.TEAMS[q])
+            w.plate(d * 435 + o * 8, o, d + o * 0.45, (7, 3.5, 26), W.BLUE if g % 3 else W.TEAMS[g // 3 % 3])
     torn(w)
 
 
@@ -218,9 +212,9 @@ def torn(w):
         gap = (k // 9) % 5 == 4                                  # here and there the two sides have come apart
         for m in (-1, 1):
             r = 44 + (16 if gap else 0)
-            w.plate(P[k] + o * m * r, o, Z[k] + np.cross(Z[k], o) * m * r * 0.30 / 25, (15, 6, 25), W.TEAMS[(k // 24 + (1 if m > 0 else 0)) % 3])
+            w.plate(P[k] + o * m * r, o, Z[k] + np.cross(Z[k], o) * m * r * 0.30 / 25, (15, 6, 25), W.TEAMS[k // 48 % 3])
             if not gap:
-                w.plate(P[k] + o * m * 19, Z[k], o, (7, 5, 30), W.BLUE if (k * 7 + m) % 3 else W.TEAMS[(k // 24 + 2) % 3])
+                w.plate(P[k] + o * m * 19, Z[k], o, (7, 5, 30), W.BLUE)
             elif k % 2:
                 w.plate(P[k] + o * m * 44, Z[k], o, (7, 5, 18), W.BLUE)
         if k % 16 == 8:
