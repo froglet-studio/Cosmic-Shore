@@ -1,4 +1,4 @@
-# Cell parts: a nucleus, a membrane and a cytoplasm of a cell's own
+# Cell parts: a nucleus, a membrane, a cytoplasm and a sky of a cell's own
 
 Asked for by Garrett, 2026-12-24: "Make new flora and fauna, cell nuclei and cell membranes and cytoplasm (shards). Make new
 assets to make cells express as much diversity as we can while making each cell a unique and wonderful experience."
@@ -7,7 +7,7 @@ A kit cell (`Tools/Build/cell_kit/cells/<key>.py`) wears them with one optional 
 shared one, and a cell without the line is unchanged.
 
 ```python
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams")}
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
 ```
 
 `cell.py look` then draws the real parts, and `cell.py write` points the cell's config at their prefabs. Nothing else to do.
@@ -28,6 +28,12 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | DesertRose | clusters of thin gypsum blades | dunes, badlands |
 | Peel | two ribbons of rind | fruit, bark, contrails |
 | Meander | a brain coral's ridges | reefs, canyons, dunes |
+| Basalt | six-sided columns standing outward, whole faces gone | caves, canyons, vents |
+| Knot | one three-stranded rope tied in itself | serpents, nests, vines |
+| Armillary | rings within rings, each hung from the last | machines, orbits, helices |
+| Shattered | a shell the moment after it broke | eggs, storms, waves |
+| Rootball | a strangler's roots round a tree that is gone | forests, mangroves |
+| Cone | a pine cone, dry and open | conifers, seeds |
 
 | Membrane | What it is | Moves | Good for |
 |---|---|---|---|
@@ -41,10 +47,34 @@ PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "st
 | Veins | a dragonfly's wing | still | wings, leaves, cracked ground |
 | Cilia | a coat of hairs | waves of lean run through it | tide pools, microbes |
 | Roots | roots that fork until they hold the wall | still | forests, river deltas |
+| Columns | basalt columns broken off at steps | still | caves, vents |
+| Strata | a canyon's ledges, one above another | still | canyons, arches, dunes |
+| Shoal | thousands of small fish on one current | tails beat, a roll crosses the shoal | open water, reefs |
+| Kelp | long stalks with floats and blades | sways down each stalk | kelp forests, tide pools |
+| Mudflat | dried plates curled at the rim | still | dry lakes, shed skins |
+| Plumage | the inside of a wing | feathers lift as air passes | birds, nests, peacocks |
 
-Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, and `Dust` for the shared one.
+Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr, and
+`Dust` for the shared one.
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
 in each, and the emptiest place still gets some.
+
+| Sky | What it is | Good for |
+|---|---|---|
+| Abyss | nearly nothing out there | deep sea, vents, caves |
+| Nursery | clouds as big as the sky | jellies, spawn, open water |
+| Starfield | many small stars, a faint band | snow, deserts at night |
+| River | a galaxy from inside, wide and torn, straight across | dunes, canyons, meadows |
+| Lattice | the net alone, its cells very large | glass, diatoms |
+| Tissue | the net, very fine | microbes, colonies |
+| Hearth | the galaxy's heart, near and warm; light comes from one side | hives, nests, forests |
+| Spiral | another galaxy, seen whole | sponges, still worlds |
+| Murk | lit water, deeper on one side | reefs, ponds, kelp |
+
+The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
+game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. Only the scene's own cell sets it, never
+a satellite (a world on a voyage's route, a preview). A tier that draws the baked sky (web, low phones) keeps the baked one.
+The kit's pictures do not draw it; look in the real game.
 
 ## Rules a part may not change
 
@@ -56,6 +86,8 @@ in each, and the emptiest place still gets some.
   signature and stops a low quality tier from trimming the pieces. It is not a count.
 - **A mote's +z points at the crystal**, which is how a pilot finds it (`SnowChanger.ShardLaw`). Draw a front, and draw it at the
   size it has at the wall; `shards.mesh` takes the stretch back out.
+- **A sky keeps every colour** of the shared one, or a colour set would not repaint it. Keep `_StarBaseProb` low and
+  `_GalacticWidth` under 0.15: they decide what a sky costs.
 - **No up**, as everywhere in a cell. A nucleus whose nature is one body (Bud, Peel) may have an axis.
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
@@ -77,5 +109,8 @@ in each, and the emptiest place still gets some.
   through, with bare sky left between its clusters, it puts the world in front again.
 - **Solid beats see-through.** Drawn at the old cage's tenth opacity, a nucleus made of many parts is fog.
 - **Facets carry a shape, smooth skin hides it**, but the saw teeth a grid leaves must be eased out first (`mesh.smooth`).
+- **One field for the whole wall.** `thicket` says where it is thick and where it opens, `current` which way things lie. A wall
+  that obeys both reads as one place (Kelp, Shoal, Plumage); pieces turned at random read as confetti.
+- **A wall must open.** One with no holes is a lid: the sky, the nebulae and the sense of depth go with it.
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
 - **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.
