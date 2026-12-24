@@ -1754,6 +1754,20 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Eight more cave cells (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Airways**: in between two ribs, down a windpipe, a side at each fork. Is the last branch, about 116 across, wide enough?
+2. **Long Burrow**: a whole coil at speed. Does the camera stay with the vessel? Cut across the hollow through a window.
+3. **Labyrinth**: follow violet to gold to teal to a shaft down. Do the colours read as a clue? Is a doorway (148 across) wide enough?
+4. **Firefalls**: into the crater, down a tunnel, out over the fall. The river stays under the vessel all the way.
+5. **Stepwells**: through a doorway from one well to the next. Do the thin stairs catch a wing?
+6. **Cenotes**: dive beside the roots, level out over the water, through an arch.
+7. **Puzzle Ball**: straight down the road where the doors line up, then between two shells.
+8. **Pomegranate**: in at a split, through a torn place in a skin.
+9. Each wears its own core, wall, motes and sky (`PARTS`). With 4, 6, 8 or 9 pilots some start close to the core in Labyrinth and Puzzle Ball: is that fair?
+
 ## 🔴 Twenty creatures of the dunes, forests and caves (2026-12-24)
 
 Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each: Flittermouse, BarnOwl, Ant, Olm, Stag,
@@ -1767,6 +1781,18 @@ Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, 
 6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
 7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
 
+## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
+
+1. **WeaverBird**: the nest swings behind the bird and its winding strands stay on the globe. **Koi**: the long fins arrive late, and do not tear.
+2. **FanWorm**: the crown opens and folds. It swims with its tube; it is not rooted. The Charge and Mass forms are close to the vertex bar.
+3. **Crocodile**: only the tail swings, the snout stays still. **Crayfish**: the pincers gape and the long feelers do not cross the crystal.
+4. **WaterStrider**: the rings stay at the ends of its oars as it rows. **Platypus**: the paddles row by turns. **Sawfish**: only the tail bends.
+5. **StarMole**: the hands dig by turns and the star keeps moving. **LeafInsect**: the whole leaf rocks. **Armadillo**: the bands stay clear of one another.
+6. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
+7. **TreeFern**, **TableCoral**, **Groundsel**, **Foxglove** (`crown_figures.py`): each opens from its crystal and stops. Is there room to fly between the coral's tables?
+
 ## 🔴 Twelve cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
@@ -1778,7 +1804,6 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
-
 
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
@@ -1956,6 +1981,13 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. With a guest: the guest sees the same body carried and left standing.
 7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
 8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
+## 🔴 Cell kit: nine reworked cells (Garrett, 2026-12-24)
+
+1. **Nautilus** has a new shell, five times wider at the mouth than at the heart. Fly in and keep going: does the hull fit every door, and
+   does the shell fill the cell without crowding it?
+2. **Double Helix**: the loose rungs are now short twisted lengths. Can you still tell the great twists from them?
+3. Cones, Glass Sponge, Fiddleheads, Siphonophore, Combwild, Trumpets and Orb Webs only changed wall, core or sky: does the subject lead?
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
@@ -3444,7 +3476,6 @@ clean 0.5 of the mouth, redhot 0.8 of full Soar, redline 1362 u/s; flare 1.6x / 
 
 ---
 
-
 ## 🔴 Live flags: remote kill switches and the update-required screen (2026-11-06, Shombith, NOT RUN IN EDITOR)
 `LaunchFlags` / `LaunchFlagsService` (the `launch-flags` Cloud Code script read once after sign-in through `UgsRequestPolicy`, saved in PlayerPrefs `LaunchFlags.Json` / `LaunchFlags.FetchedAtUnix`), each server gate's `IsActive` (compiled `Enabled` AND not killed), `UpdateNoticeOverlay`, `Resources/LaunchFlagsConfig.asset`. Why: `Docs/LAUNCH/LIVE_FLAGS.md`; READINESS.md §10 #6 (second half) and #11. Affects: Yash's Cloud Code.
 Verified: `node Tools/UGS/CloudCode/launch-flags.test.cjs` 14 passed, with three negative controls (bad semver, kill-switch typo, unknown mode) failing as they should; every other UGS script test passes; `unity_refcompile` (player) RESULT OK. Not compiled or run in a Unity editor; `LaunchFlagsTests` (EditMode) has not run. Nothing deployed to UGS.
@@ -3548,7 +3579,6 @@ reaper laps a wheel in its plane, climbs the axle and dives down it. Offline: `-
     dives along the axle. Watch whether it ever gets stuck at the axle point.
 
 ---
-
 
 ## 🔴 In-app account deletion: Settings > Account > Delete account (2026-11-06, Shombith, NOT RUN IN EDITOR)
 
@@ -20306,7 +20336,6 @@ sprite-swapping the missile icon — but confirm no ammo readout was actually in
 `InputDeviceIconSetSwitcher` (they are standalone prefabs, not variants of `VesselHUDPrefab`).
 Authoring one on each is the real fix and is the open follow-up.
 
-
 ## 🔴 Ability Lockup — fleet control chips + row frame — NOT EDITOR-VERIFIED
 
 **Chips are DRAWN by the lockup now**, from `Resources/ControlGlyphSet`, derived per card as
@@ -21536,7 +21565,6 @@ counts, same effects fire), the logging and conditional-compilation gates.
 2. Temporarily make one effect SO throw (or use an unwired slot): expect ONE red console line naming the effect and
    the impactor, and the rest of that contact's effects still running - the same as before.
 
-
 ## 🔴 2026-10-16 — Menu rev 3, Home (`claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
 No editor in the session. Checked offline: `unity_refcompile` (no project errors), the logging / conditional / using
@@ -21692,7 +21720,6 @@ What ran instead of `/verify-unity`: `unity_refcompile --config editor` (0 error
 5. Grizzly Charge (or any mode with a Grizzly): Scene view off, then check the capture's `cameras` line lists only the
    player camera (no `PipCamera`); the Grizzly and Dolphin hull parts still lean and bank as before.
 6. Any mode: the turn still ends when its end condition is met (TurnMonitorController loop replaced LINQ Any).
-
 
 ## 🔴 2026-10-17 — Garrett's perf items, done by Yash's session: AOE pool + morph build, instanced snow, Charge half-rate (unverified: no Unity CLI in the session)
 
@@ -22298,7 +22325,6 @@ collapsed in every mode). `/verify-unity` was not run. Checked offline:
    - the stats show;
    - Play again / Main menu are on screen and work (mouse and pad).
 3. **Another mode** (a gate race or Skim Race) shows the same full board.
-
 
 ## 🔴 2026-10-17 — Rev 7: the sky-blue glowing selection (`claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
@@ -23220,7 +23246,6 @@ of `/verify-unity`: `unity_refcompile` player RESULT OK, editor 0 errors in chan
 4. Switchback I4: an AI that misses a mouth turns straight back instead of flying away.
 5. Any crystal mode or Dog Fight with AI Sparrows: their rocket still fires on its timer.
 
-
 ## Rev 13: four tabs, profile from the pilot, Voyage, brighter sea (2026-10-25, `claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
 No Unity editor in the cloud session; `/verify-unity` could not run. Proven offline: refcompile player config clean,
@@ -24038,8 +24063,6 @@ forks as drift, as it already did before this change (two generators write those
 7. Tandava Severing: cut the Great Serpent through its middle. **Pass:** the piece crawls off as the Severed; the
    Ten-Headed Serpent rolled up at a plant is never parted without a cut (`SeverLink` 32.7).
 
-
-
 ## 🔴 2026-10-27 — Mass creatures grown to hold their crystal's swing (`cece/keen-feynman-unrdda`) - NOT EDITOR-VERIFIED
 
 No Unity editor in the session (`/verify-unity` could not run). `LightFauna.cs` compiles in Amoebius's `CosmicShore.Live`
@@ -24460,7 +24483,6 @@ were compiled and run offline over 400 seeds. Nothing has been opened in Unity.
 5. Run the edit-mode tests `ScarabRallyCourseTests`, `SerpentTimeCourseTests`, `BrittleStarTimeCourseTests`,
    `ModeGenreTests` and `EnumIntegrityTests`.
 
-
 ## 🔴 2026-10-27 — The Port: faction messages (Vivox) and the weekly leaderboard (unverified: no Unity editor in the session)
 
 `Docs/MENU_REDESIGN_B.md` section 90; the Rev 27 boards. **First:** switch Vivox on for the project (`Tools/UGS/README.md`,
@@ -24669,7 +24691,6 @@ Design: `Docs/Pilots/ARTIFACTS.md` §4. The reference compile has no errors in t
 7. Quit and re-enter Play. **Pass:** the levels are kept (device) and the crystals are what the profile saved.
 8. Reset Every Artifact Track. **Pass:** every level reads 0 again.
 
-
 ## 🔴 2026-10-27 — Each vessel its own pilot and artifact; no artifacts in arena (unverified: no Unity editor in the session)
 
 **Files:** `SavedSquad.cs` (`KeepCardsOwn`, `FillPilots`), `SquadsPage.cs` (no empty pilot chip; a picked pilot swaps,
@@ -24709,7 +24730,6 @@ nothing here was compiled.
    (the layout re-runs once the card has a size).
 6. If the fill line sits off the rocket's tail or nose, change `bayRocketTail01` / `bayRocketNose01` on the HUD
    prefab's `SparrowHUDView`.
-
 
 ## Rhino Charge card: the katana that follows the sword (2026-10-28) - NOT EDITOR-VERIFIED
 
@@ -25074,7 +25094,6 @@ squirrel". This undoes 622e271ca's swap; the 2026-10-28 Meerkat entry above is s
 5. Vessel Changer toy -> Meerkat, then back to Squirrel. **Pass:** both swaps work; the Meerkat still forms tunnels.
 6. `LavalampWormholeLab.unity` still flies the Meerkat.
 
-
 ## 🔴 2026-10-29 — Analytics events fired twice: stale subscriptions torn down on lazy-singleton re-construction (unverified: no Unity editor in the session)
 
 **PR:** #1639. **Files:** `System/Instrumentation/AnalyticsServiceFacade.cs`, `System/ApplicationStateMachine.cs`,
@@ -25325,7 +25344,6 @@ compile (player and editor) and the gates pass; the Amoebius edit-mode suite has
    errors, and no prism from the old world is left floating where it was.
 3. Swap to the same cell twice in a row (the reset). **Pass:** both complete; the second swap is not refused.
 
-
 ## Flight recordings name the Switchback fun type (2026-10-29) - NOT EDITOR-VERIFIED
 
 **Updated 2026-10-29:** Switchback is Blast Run only, so every Switchback flight records `"funType":"BlastRun"`, and the
@@ -25457,7 +25475,6 @@ session); reference compile (player and editor) and the gates pass.
    `ArgumentNullException ... Parameter name: key` from `MiniGameHUD.ResolveAIAvatarSprite`; the domain panels still
    draw every teammate's icon.
 2. Note whether the rejoiner logs `Double initialization not allowed!` (B47) and whether its name shows on the others.
-
 
 ## Lantern Run (75): the Angler's Time race - two mass clusters a leg, paint, throw, dash (`claude/intelligent-lovelace-ynskrg`, 2026-11-01) - NOT EDITOR-VERIFIED
 
@@ -25828,7 +25845,6 @@ the entry above; that entry's steps 1, 5 and 7 still hold. Compiled with `unity_
 5. **Check the words fit:** the 88-point name for the longest set name, and four pigment pairs on one row.
 6. **Readable and level (126.1):** the name, pigments and rail sit on a dark band; the cell shows dimmed behind the
    page; RECORD and COLOUR SETS sit level with the LB / RB keycaps.
-
 
 ## 🟡 Portrait menus (`claude/ui-portrait`, 2026-11-06) — COMPILED (unity_refcompile), NOT RUN IN EDITOR
 
@@ -26658,7 +26674,6 @@ editor: 0 errors in project code). No Unity editor ran. Compare against Frogma's
 8. **Look:** no part overflows its column at 1920x1080 or at the phone's aspect. The text is the game's face, and the
    labels are Chakra Petch in capitals.
 
-
 ## 🔴 Flatline, the Brittle Star's charge game (GameModes 84) (2026-11-09, re-laid as an open scattered field 2026-11-10, Shombith, NOT RUN IN EDITOR)
 
 Branch `claude/great-rubin-rur3xs`. Everything is generated by `Tools/Build/author_flatline_assets.py` (`--check`):
@@ -26710,7 +26725,6 @@ rail and are always free).
 5. **Look for anything left behind** (a panel still navy on a bronze theme): it is a colour that is not a theme token, or
    a view that paints only when its data changes. Note the screen and object.
 6. **Settings > General > COLOUR SETS** opens the Profile on Contrast, in the right rail.
-
 
 ## 🔴 Waystation's Lantern Towers, the Tiger Moth's Time game (2026-11-11, Yash, NOT COMPILED BY UNITY, NOT RUN IN EDITOR)
 
@@ -29179,7 +29193,6 @@ Not opened in the editor: built in a cloud session (unity_refcompile: 0 errors i
 - [ ] Locked card: the lock and LOCKED read in the middle of the picture.
 - [ ] Card pictures: the cell's pane wall and the dust read at grid size, no blue wash (`Docs/MENU_REDESIGN_B.md` 222.1).
 
-
 ## Spearline: the Swordfish's Time AI on I1-I4 (2026-11-23, elemental loop step 3, Plan step: time-arcade)
 
 Not opened in the editor. Measured in Amoebius headless only (`time_ladder_judge.py --mode Spearline --hull Swordfish`,
@@ -29267,7 +29280,6 @@ in the changed files; `RetentionPayTests` were not run.
 - [ ] Fresh account: win the Scurry quest's intensity-2 goal (rank first at I2): the quest is ready to claim at once.
       Playing I3 later still opens I4 on its goal.
 - [ ] Run the edit-mode tests: `RetentionPayTests` passes, and the progression tests still pass.
-
 
 ## The breath between rounds (P5, 2026-11-21)
 
@@ -29919,7 +29931,6 @@ Refcompile: 0 errors in the changed files (the run's 29 pre-existing errors are 
 - [ ] Hangar: the line over each vessel's name reads its role, its archetypes primary first, then Owned / Locked (Squirrel: CULTIVATOR · PUMPER / HARRASER · OWNED). A vessel the board leaves out still reads VESSEL · OWNED.
 - [ ] Run the edit-mode tests `VesselArchetypesTests`.
 
-
 ## Voyages UI, Rev 146 A "Seat asks", and the live map in the small chart (2026-11-26)
 
 🔴 unverified in Unity: built from code and checked in Amoebius with screenshots beside the Frogma boards
@@ -30135,7 +30146,6 @@ against the real code (the two new ones fail on the old code), and a flight simu
 - [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
 - [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
 - [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
-
 
 ## Voyages pick screens, Rev 149: Vessels, Pilots and Every archetype (2026-11-29, claude/project-thread-h7g5q8)
 
@@ -30605,7 +30615,6 @@ Intended to keep the same game while doing less work. Tests on the final commit:
 - [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
-
 ## 2026-12-04 HangarUpgradeStore.GetLevel adoption loop (E-7ce2c75c91)
 - [ ] Not compiled (the sweep's cloud box has no .NET runtime for `unity_refcompile`). Open Menu_Main with a legacy `hangar.upgrade.*` PlayerPrefs level above 5 and check the Arcade grid draws without a StackOverflow.
 
@@ -30958,7 +30967,6 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] The rounded sprites: a 34-tall pill and a 46-tall tile are clean capsules (no stretched corners); the selection light on the picked difficulty reads on the round plate.
 - [ ] Gamepad: left / right and up / down reach the seats, the tiles and the difficulty choices, each showing focus.
 - [ ] Phone upright: the card widens and the lineup takes the width.
-
 
 ## Scoreboard: one Play again, and the toast feed's lines aligned (2026-12-02, Shombith's thread)
 
@@ -31448,7 +31456,6 @@ changed files. Needs a party of at least two machines; three for every squad.
 - [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
 - [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
 
-
 ## The Lamplighter at Lastlight (2026-12-08, claude/project-thread-8nt104)
 
 Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files. The new EditMode
@@ -31585,7 +31592,6 @@ approved the offline side by side (`/mnt/project-files/world-look/crystal-captur
 5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
 6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
 
-
 ## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
 
 Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
@@ -31683,7 +31689,6 @@ Not run in the editor. What ran is in the PR body.
 - [ ] Mass falls to 4: the next stone is plainly shielded again, and the super stones already laid stay super.
 - [ ] At Mass 5 the trail laid after a swing is NOT shielded any more (Armoured Wake is retired).
 - [ ] The Hangar's Stoat ability row: the Mass upgrade reads "Neutron Star" with its description.
-
 
 ## 🔴 Stoat Neck Latch and Big Game (2026-12-10, branch claude/stoat-latch-build)
 

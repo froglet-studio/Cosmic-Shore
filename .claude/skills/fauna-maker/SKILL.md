@@ -353,6 +353,16 @@ seven at the first try and the eighth after it changed animals.
   second rib), then `step=5` on straight spars. Over by more: join many short limbs into one (a scalloped hem is ONE limb of thirteen points).
 - **A limb must start ON its parent**: root a fan at `K.along(host, share)[0]`, or within 1 u of the core. L2 is the law most first drafts broke here.
 
+**Five more** (`crocodile`, `crayfish`, `koi`, `weaverbird`, `fanworm`): four were named or nearly named by both readers at the first try.
+
+- **Small parts at the nose vote for "insect".** The koi was "cicada, beetle" to both readers: two pairs of whiskers read as feelers, a gap
+  between head and body as a neck, and wide side fins as open wing cases. Without the whiskers, with ONE unbroken outline from nose to tail and
+  the biggest fin at the tail, it was a fish to both.
+- **Let the animal carry its work.** The weaver bird tows its nest. A small brown bird has no outline of its own; bird and nest together were
+  "weaver bird" to both readers. Look for the thing the animal makes, holds or lives in.
+- **A towed thing hangs from its own cord** (`Cord` from the core, the nest and the last tail both children of it): the sting must ride a limb with no children (law L5).
+- **A ring of long feelers in front** leaves no lead for what a form grows on them: hang Time's ribbons and Space's threads from the collar and the tube.
+
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
 
 - **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
