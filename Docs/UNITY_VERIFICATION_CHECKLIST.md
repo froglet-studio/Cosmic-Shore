@@ -33957,6 +33957,16 @@ platform sign-in or an automatic run (`AuthenticationServiceFacade.BootSignsIn`)
 - [ ] Launch with no network, connect, sign in with a username: it works without a restart.
 - [ ] Settings > Account: Save, then Cancel: the row goes back to "Not saved to a username", not "Did not link".
 
+## Offline play before the first sign-in (2026-12-26, Ys-work)
+
+A voyage flown offline on a device nobody had signed in on replaced the galaxy of the pilot who then signed in there
+(`RoamingRule.AwaitsFirstMeeting`, `VoyageStore`). `OfflineFirstMeetingTests` (10 cases) passes on Amoebius and five fail
+without the fix. None of this has run in Unity. Needs an account that already has a galaxy, a finished painting and a favourite.
+- [ ] Fresh install, no network: finish a voyage, paint a few strokes and favourite a game. Connect, press the online lamp and sign in to that account: its own galaxy shows, its paintings keep their counts beside the new strokes, and both favourites show.
+- [ ] The same, but quit after the offline voyage and sign in on the next launch: the same result.
+- [ ] The same with a NEW username: the offline voyage is kept, and a second device on that account shows it.
+- [ ] A device already signed in to the account: go offline, fly a voyage, come back online: the new voyage is kept.
+
 ## The vanilla squad sails every voyage (2026-11-29, claude/project-thread-qh5lme)
 
 Shombith's redesign around the vanilla six (Squirrel, Sparrow, Dolphin, Thresher, Tiger Moth, Swordfish): owned from the

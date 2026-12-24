@@ -10,7 +10,8 @@ namespace CosmicShore.Core
     /// embark starts at home with nothing aboard (<see cref="VoyageRules.Embark"/>).
     ///
     /// <para>A plain copy roams with the account (VOYAGE_STATE, <see cref="AttachCloud"/>, Backend Codex step 11) on
-    /// <see cref="RoamingRule"/>: the newer galaxy wins, and at a first meeting this device keeps its own.</para>
+    /// <see cref="RoamingRule"/>: the newer galaxy wins, and at a first meeting the account's does. A galaxy is one
+    /// story and cannot be merged, so one flown before the pilot signed in is kept only by an account without one.</para>
     /// </summary>
     public static class VoyageStore
     {
@@ -35,8 +36,13 @@ namespace CosmicShore.Core
             var cloud = repo.Data;
             string localJson = PlayerPrefs.GetString(Key, string.Empty);
             long localTicks = RoamingRule.ReadTicks(TicksKey);
+            if (RoamingRule.AwaitsFirstMeeting(localTicks, CloudAnswered)) return;
 
-            switch (RoamingRule.Decide(cloud.ModifiedUtcTicks, localTicks, !string.IsNullOrEmpty(localJson)))
+            var direction = RoamingRule.Decide(cloud.ModifiedUtcTicks, localTicks, !string.IsNullOrEmpty(localJson));
+            if (direction == RoamingRule.Direction.FirstMeeting)
+                direction = string.IsNullOrEmpty(cloud.StateJson) ? RoamingRule.Direction.PushLocal : RoamingRule.Direction.TakeCloud;
+
+            switch (direction)
             {
                 case RoamingRule.Direction.TakeCloud:
                     if (string.IsNullOrEmpty(cloud.StateJson)) break;
@@ -45,7 +51,6 @@ namespace CosmicShore.Core
                     RoamingRule.WriteTicks(TicksKey, cloud.ModifiedUtcTicks);
                     CSDebug.LogVerbose(CSLogChannel.CloudData, "[Voyage] Galaxy taken from the account.");
                     break;
-                case RoamingRule.Direction.FirstMeeting:
                 case RoamingRule.Direction.PushLocal:
                     PushToCloud(localJson, localTicks == 0 ? RoamingRule.Stamp(TicksKey) : localTicks);
                     break;
@@ -61,6 +66,16 @@ namespace CosmicShore.Core
             PlayerPrefs.DeleteKey(Key);
             PlayerPrefs.DeleteKey(TicksKey);
             PlayerPrefs.Save();
+        }
+
+        /// <summary>The cloud has said what the signed-in account holds.</summary>
+        static bool CloudAnswered => s_repo is { CloudAnswerPending: false };
+
+        /// <summary>Stamps the change just saved and sends it, or neither before this device has met an account.</summary>
+        static void StampAndPush(string json)
+        {
+            if (RoamingRule.AwaitsFirstMeeting(RoamingRule.ReadTicks(TicksKey), CloudAnswered)) return;
+            PushToCloud(json, RoamingRule.Stamp(TicksKey));
         }
 
         static void PushToCloud(string json, long ticks)
@@ -97,7 +112,7 @@ namespace CosmicShore.Core
             var json = JsonUtility.ToJson(state);
             PlayerPrefs.SetString(Key, json);
             PlayerPrefs.Save();
-            PushToCloud(json, RoamingRule.Stamp(TicksKey));
+            StampAndPush(json);
         }
 
         /// <summary>Forget the galaxy (dev tooling): the next voyage starts from the content's seed news.</summary>
@@ -106,7 +121,7 @@ namespace CosmicShore.Core
             _state = null;
             PlayerPrefs.DeleteKey(Key);
             PlayerPrefs.Save();
-            PushToCloud(string.Empty, RoamingRule.Stamp(TicksKey));   // or the account's copy brings it back
+            StampAndPush(string.Empty);   // or the account's copy brings it back
         }
     }
 }
