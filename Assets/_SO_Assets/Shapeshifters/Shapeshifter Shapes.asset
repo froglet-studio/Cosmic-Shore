@@ -115,16 +115,36 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 1441701cf3134f294b9bab6aa8427577, type: 2}
     Space: {fileID: 11400000, guid: 2f14f72d5bde369f10569db40ed41401, type: 2}
     Time: {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}
+  - Form: FrilledLizard
+    Charge: {fileID: 11400000, guid: 53e9327b0461f4149bc721082ebeefe2, type: 2}
+    Mass: {fileID: 11400000, guid: 8e88f7aef3689ee77c18c47aa2919897, type: 2}
+    Space: {fileID: 11400000, guid: c92b1b3c11929cd1e69231948c07a389, type: 2}
+    Time: {fileID: 11400000, guid: d59e9684370023cd06b6cce4c6af9937, type: 2}
+  - Form: Gecko
+    Charge: {fileID: 11400000, guid: 832f0914848b0fd5535476b5e8272336, type: 2}
+    Mass: {fileID: 11400000, guid: 18647c80e96b63aeefd3ae19cf2a5374, type: 2}
+    Space: {fileID: 11400000, guid: cab27979c16a528dfe00020da31f8c32, type: 2}
+    Time: {fileID: 11400000, guid: 49fbf1eb4d0accb653a1e427ca7628c0, type: 2}
   - Form: Glasscud
     Charge: {fileID: 11400000, guid: 030766e042a7a02a9341d29e183e8a60, type: 2}
     Mass: {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
     Space: {fileID: 11400000, guid: 4bca66c600292dc6eb0cc78117e52b93, type: 2}
     Time: {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - Form: Harvestman
+    Charge: {fileID: 11400000, guid: 7c117cd544a0e9f9e9774b20c025ee59, type: 2}
+    Mass: {fileID: 11400000, guid: 0b4cd8190725eccd609e0f9361761cc2, type: 2}
+    Space: {fileID: 11400000, guid: 9757106488c5d4895baefead6832b6d5, type: 2}
+    Time: {fileID: 11400000, guid: 7d13c50de05152ff6da32b564177efe9, type: 2}
   - Form: Heron
     Charge: {fileID: 11400000, guid: 228a0275c05ac9ade4d48c613facd0d4, type: 2}
     Mass: {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}
     Space: {fileID: 11400000, guid: dc0a40aa3e7e6e7bedea994e0e127268, type: 2}
     Time: {fileID: 11400000, guid: 790dcee38f153a64b9a04eae883fb5a0, type: 2}
+  - Form: Jerboa
+    Charge: {fileID: 11400000, guid: 305c80f2420ad633e1e60fe1e82d8971, type: 2}
+    Mass: {fileID: 11400000, guid: 3475fcaad83bf23f78c1f6030c8c5f8f, type: 2}
+    Space: {fileID: 11400000, guid: d95b6e203f904b00f048368d675e2349, type: 2}
+    Time: {fileID: 11400000, guid: f3b8c18ec8daf07a52a5a3ce6b26076a, type: 2}
   - Form: Lantern
     Charge: {fileID: 11400000, guid: 247f736a426917b0b95c5aaab4705302, type: 2}
     Mass: {fileID: 11400000, guid: 7668c5936b39a7629f43e67407e2168b, type: 2}
@@ -195,6 +215,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: f2f15870c554867dfe2adcad1b4e55b9, type: 2}
     Space: {fileID: 11400000, guid: 6a39bba8a34877fa4f8524036902a655, type: 2}
     Time: {fileID: 11400000, guid: a4c619068c323fa4d11423660b40b8fc, type: 2}
+  - Form: SugarGlider
+    Charge: {fileID: 11400000, guid: 13501dc4a113ecf42647a1bf3a2842c0, type: 2}
+    Mass: {fileID: 11400000, guid: 408aff371f661277c5e3845bb0f32216, type: 2}
+    Space: {fileID: 11400000, guid: a2ddc7e8cb27dc3676dff4d2cebeeb58, type: 2}
+    Time: {fileID: 11400000, guid: fa4d76632e7407a05d3ce6d54008adcb, type: 2}
   - Form: Swift
     Charge: {fileID: 11400000, guid: 4c28e04e27f1ddd7f7e4e3c3cefbf823, type: 2}
     Mass: {fileID: 11400000, guid: 9b88530c37c3407873d9bd66f0d2d115, type: 2}
@@ -205,6 +230,16 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 17fb0fcc69883cad7b8b53d40f8baf4d, type: 2}
     Space: {fileID: 11400000, guid: 4f08610c6faddd72ade20e60cf99ac3a, type: 2}
     Time: {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - Form: Toucan
+    Charge: {fileID: 11400000, guid: 228cfc03083f1001c14d38827dbd1c1b, type: 2}
+    Mass: {fileID: 11400000, guid: 34612b4f2a09c5bfa95746cf5c244953, type: 2}
+    Space: {fileID: 11400000, guid: 2619f489ef3258de19fc34543ae145de, type: 2}
+    Time: {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - Form: TreeFrog
+    Charge: {fileID: 11400000, guid: 9129c6ec808bceeccaba3fc5bd891996, type: 2}
+    Mass: {fileID: 11400000, guid: 6422a61853f1f54f179308c613145f1c, type: 2}
+    Space: {fileID: 11400000, guid: bf0fb2aac91747b70d1774de67fefa51, type: 2}
+    Time: {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
   - Form: Tumbleweed
     Charge: {fileID: 11400000, guid: 92e54c0cedd981b534c555cf1f3223d1, type: 2}
     Mass: {fileID: 11400000, guid: fb16b9d1536f2bae28282b8f475011a6, type: 2}
@@ -215,6 +250,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 4949c86af630d6f97273bf5b136ed17f, type: 2}
     Space: {fileID: 11400000, guid: 7627c54b6a49a6218367af390f948475, type: 2}
     Time: {fileID: 11400000, guid: bd6e69cf5dc6f9afd4a9d074ff789405, type: 2}
+  - Form: WhipSpider
+    Charge: {fileID: 11400000, guid: 6a0dc6cb79c974be39babcbb6af58eb6, type: 2}
+    Mass: {fileID: 11400000, guid: ad0270b2135a9763f9b9b44f146cb1bc, type: 2}
+    Space: {fileID: 11400000, guid: 570a8bd6599cf0bd7decd09dc1ce7e33, type: 2}
+    Time: {fileID: 11400000, guid: 3c63285644136c12e76450ace8c89b4e, type: 2}
   - Form: Wisp
     Charge: {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
     Mass: {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
