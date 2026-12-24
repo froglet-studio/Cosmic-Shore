@@ -516,7 +516,7 @@ DESCRIPTIONS = {
     "Beetle": "An armoured grazer shut inside two great ridged shells. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
     "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
     "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
-    "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
+    "Tern": "A light white grazer of the open water: narrow swept wings, a dark cap, a dagger of a bill and a tail drawn out into two streamers. Untested: each element is its own body.",
     "Swift": "The sprinter of a murmuration: a short cigar of light with three crescent blades and a forked tail. Untested.",
     "Dragonfly": "A tandem-winged darter: four glassy vanes across a bright hub and a long straight tail. It hangs, then dashes. Untested.",
     "Spindle Swifts": "A flock of swifts in twin whirlpools spinning against each other, trading birds through the waist. Release several.",
