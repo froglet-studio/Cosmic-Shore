@@ -1920,6 +1920,16 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Rose Windows**: fly out through an open light of a window and in by the next. Can you see the windows lying on the floor?
+2. **Fireworks**: follow a rising trail into the heart of a burst and out along a spark. Is there room in the falling hair of a willow?
+3. **Pack Ice**: skim the floes, then drop through a crack. Do penguins and walruses keep clear of the ice, and is there room below?
+4. **Rope Bridges**: fly along a bridge between its ropes, then under the next. Are the ropes wide enough apart?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Resonance, Paperfold, The Loom, Clockwork, Topple and Marble Run (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Sound, paper, cloth and clockwork". Never run in Unity. Toy Box, Cell Selector.

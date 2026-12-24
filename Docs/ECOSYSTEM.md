@@ -14176,6 +14176,15 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Glass, fire, ice and rope** (2026-12-24):
+
+- **Rose Windows**: twelve great windows on the faces of a round hall, from five petals to sixteen. Each floor tile takes the colour of
+  the glass that light would have crossed to reach it, so every window is there twice.
+- **Fireworks**: eighteen bursts of six kinds, held still, each with the trail it rose on. Sparks slow down and fall as they go out.
+- **Pack Ice**: floes cut from one sheet, so facing edges still fit, with ridges and keels where they were driven together and hanging
+  ice, brine tubes and slanted light underneath. Penguin, Walrus, Narwhal, Squid, FrostFlower and CottonGrass live there.
+- **Rope Bridges**: 22 spires joined by hanging bridges and strings of pennants over walled fields, with Edelweiss, Gentian and Groundsel.
+
 **Sound, paper, cloth and clockwork** (2026-12-24), six cells of things that look made, each with one clear way of working:
 
 - **Resonance**: a held sound drawn as one skin that swells and dips in five-fold order, in lines of equal height, with pale ridges
