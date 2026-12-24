@@ -14031,7 +14031,10 @@ Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral 
 (sea ice cracked into floes, corkscrews of light down the field lines, ice needles). The last seven: Combwild (the meadow the nest was made from, pollen), Lotus (rings on
 the water from every stalk, duckweed, fallen petals), Glass Sponge (a felt of glass thread), Snowfall (frost ferns that branch until they
 meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadpoles in schools), Radiolaria (ooze of helmets, wheels and
-splints) and Diatoms (the core set with mirrored rosettes). Every world stays under 11,000 prisms, so a voyage can lay it whole.
+splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fallen giants: Moth Court (bark, cocoons open at the top), Volvox
+(green threads and desmids), Urchins (sand dollars on edge in the current, shed spines), Kraken (curls of ink over a midden of clams)
+and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
+Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
@@ -14080,7 +14083,7 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
   living Luna Moth circles outside. 8,400 prisms.
 - **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
   outside. 9,829 prisms.
-- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 15,099 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 10,955 prisms.
 - **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
   inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
 - **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
