@@ -35,6 +35,12 @@ def ones(n):
     return np.ones((n, 3))
 
 
+def thicket(d, seed):
+    """A slow swell over the ball, about -1 to 1: where a wall is thick and where it opens."""
+    rng = np.random.default_rng(seed)
+    return sum(np.sin(d @ k + p) for k, p in zip(W.unit(rng.normal(size=(5, 3))) * 5.5, rng.uniform(0, 6.28, 5))) / 1.6
+
+
 def honeycomb():
     """Open six-sided cells, wall to wall, twelve of them five-sided as any ball of hexagons must have."""
     v, t = M.icosphere(3)
@@ -123,6 +129,7 @@ def canopy():
     """Leaves with light between them: sprays of seven, no two turned alike, stirring in gusts that cross the cell."""
     d = M.relaxed(980, 8, rounds=8, jitter=0.9)
     rng = np.random.default_rng(8)
+    d = d[thicket(d, 8) + 0.25 * rng.normal(size=len(d)) > -0.2]          # boughs, and clearings the sky shows through
 
     def leaf(length, width):
         f = lambda s, q: [q * width / 2 * math.sin(math.pi * (0.04 + 0.92 * s)) ** 0.8, s * length, -9 * abs(q) + 10 * s * s]
@@ -150,7 +157,7 @@ def fangs():
     heart = M.relaxed(46, 6)
     near = np.sort(np.linalg.norm(d[:, None] - heart[None], axis=2), axis=1)[:, 0]
     long_ = np.exp(-(near / 0.19) ** 2)
-    size = 0.42 + 1.75 * long_ * rng.uniform(0.5, 1.0, len(d)) + 0.2 * rng.random(len(d))
+    size = 0.24 + 1.9 * long_ * rng.uniform(0.5, 1.0, len(d)) + 0.12 * rng.random(len(d))    # bare sky between clusters
     lean = rng.normal(size=(len(d), 3)) * 0.13
     R = spun(seated(W.unit(d + lean)), rng.uniform(0, 6.28, len(d)))
     piece = M.spike((0, 0, 48), (0, 0, -100), 27, sides=6, shoulder=0.52)

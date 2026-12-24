@@ -57,7 +57,7 @@ in each, and the emptiest place still gets some.
 - **A mote's +z points at the crystal**, which is how a pilot finds it (`SnowChanger.ShardLaw`). Draw a front, and draw it at the
   size it has at the wall; `shards.mesh` takes the stretch back out.
 - **No up**, as everywhere in a cell. A nucleus whose nature is one body (Bud, Peel) may have an axis.
-- **Colours** are the shared cage's and the spindles', to the digit, so every colour set repaints them. The nucleus keeps its face
+- **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.
 
 ## Add one
@@ -73,8 +73,8 @@ in each, and the emptiest place still gets some.
 
 - **Judge colour in the game, form in the kit.** The kit's pictures have no bloom or grading. Three colourings that looked right
   there came out as pale blobs in the game; one look at the real game settled it. Dark faces with a bright rim read best.
-- **A wall is a backdrop.** With bright edges it drowned the plants in front of it. Dark bodies with the deep blue at the rim put
-  the world in front again.
+- **A wall is a backdrop.** It fills the view behind everything, so with the cage's own blues it crowded the world out. Dark all
+  through, with bare sky left between its clusters, it puts the world in front again.
 - **Solid beats see-through.** Drawn at the old cage's tenth opacity, a nucleus made of many parts is fog.
 - **Facets carry a shape, smooth skin hides it**, but the saw teeth a grid leaves must be eased out first (`mesh.smooth`).
 - **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
