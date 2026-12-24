@@ -1765,6 +1765,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 1. **WeaverBird**: the nest swings behind the bird and its winding strands stay on the globe. **Koi**: the long fins arrive late, and do not tear.
 2. **FanWorm**: the crown opens and folds. It swims with its tube; it is not rooted. The Charge and Mass forms are close to the vertex bar.
 3. **Crocodile**: only the tail swings, the snout stays still. **Crayfish**: the pincers gape and the long feelers do not cross the crystal.
+4. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
 
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
