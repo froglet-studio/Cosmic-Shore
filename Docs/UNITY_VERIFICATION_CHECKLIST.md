@@ -1823,6 +1823,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Crown, Into the Wind and The Lamp (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Crown**: thread the tines on one side from the face up to the top. Are the webs seen in time to dodge them?
+2. **Into the Wind**: fly out along a lock of the mane. From in front, is it a lion before you are told so?
+3. **The Lamp**: in between two teeth, round the inside of the mouth and out. Is there room between the teeth and the core?
+
 ## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

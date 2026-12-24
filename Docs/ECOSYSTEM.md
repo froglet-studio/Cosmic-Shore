@@ -14387,6 +14387,14 @@ And three whose subject is bent round the core as a shell, so it is seen from in
 
 What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
 
+And three more:
+
+- **The Crown**: a stag carries the core in his antlers, velvet hanging off them in strips and webs strung between the tines.
+- **Into the Wind**: a lion looks at you round the core. His face is a shell behind it and his mane blows out to the walls.
+- **The Lamp**: an anglerfish uses the core for her light. Her open mouth is a bowl round it, with teeth as long as towers.
+
+What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
