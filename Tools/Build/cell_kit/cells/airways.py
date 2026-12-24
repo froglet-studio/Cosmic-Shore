@@ -176,6 +176,7 @@ def build(w):
     for k, j in enumerate(Q.spaced(P[order_], 135, 150)):
         p, n, sac = seats[order_[j]]
         w.sow(p + n * 5, n, (W.BED, W.LEDGE)[k % 2] if sac else (W.BASKET, W.CLIMB)[k % 2])
+    Q.first(w, "door")
 
 
 def eye(at, to, fov=84):

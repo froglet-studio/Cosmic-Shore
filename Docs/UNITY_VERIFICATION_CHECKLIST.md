@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Four caves with their edges back; moths and swifts (2026-12-24)
+
+Never opened in Unity; Cenotes, Airways and Crystal Giants flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Cenotes** and **Airways**: a pale rim now shows wherever one room opens into the next. **The Great Cellar**: coloured strips run along the vault's ribs. **Crystal Giants**: solid small crystals stand round each foot.
+2. **Silkmoths** in Last Train, House Lights and the Painted Cave, **swifts** in Cenotes: do they fly there, and do they suit the place? Nobody has seen them in these cells yet.
+
 ## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
 
 Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.

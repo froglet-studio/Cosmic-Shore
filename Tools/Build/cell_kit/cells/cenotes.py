@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import quilt as Q
 import world as W
 
 KEY = "cenotes"
@@ -117,6 +118,7 @@ def build(w):
         w.plate(x * (FLOOR + 5 * math.cos(a / 46 * math.pi)), W.unit(x + o * 0.13 * math.sin(a / 46 * math.pi)), o, (47, 7, 47), W.BLUE if wave == 0 else LOWER)
         if a < 60 or 210 < a < 250:
             w.sow(x * (FLOOR + 6), x, (W.BED, W.LEDGE)[int(a) % 2])
+    Q.first(w, "arch")
 
 
 def eye(at, to, fov=84):
@@ -143,5 +145,5 @@ FLORA = [
     {"species": "FallFern", "element": "Space", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.9},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("CaveFish", "Time"), ("Olm", "Space"), ("Glasscud", "Charge"), ("Wisp", "Mass"), ("Flittermouse", "Time"))]
+    ("CaveFish", "Time"), ("Olm", "Space"), ("Glasscud", "Charge"), ("Wisp", "Mass"), ("Swift", "Time"))]
 HIVES = []

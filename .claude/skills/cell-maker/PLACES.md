@@ -41,6 +41,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Make the famous thing hollow and let the pilot through it: a carriage open at both ends, a barrel, a crown.
 - **A flat cut-out must face the traffic.** Hung facing the core it is seen edge-on by everyone flying round it; turn it along the way they fly.
 - **A crowd of one animal**: one colour to each animal, wings and all. Two colours to a bat turned a flock into confetti past 300 units.
+- **Lay the thin telling part first.** Where two prisms clip, the later one goes, so rims and ribs laid after their wall vanish: Cenotes kept
+  169 of 758 edge pieces. `Q.first(w, "rim")` at the end of `build` puts a part ahead of the rest. Make a small crystal one solid prism:
+  plates on a thing under 30 wide clip each other away.
 - **Read the `refused:` line of `cell.py write`.** It still says OK. Five caves had lost a floor, a rim or a roof that way: 691 of 691 pieces in one.
 - Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
 - Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane

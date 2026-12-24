@@ -150,9 +150,9 @@ def build(w):
         for run in runs + [run]:
             if len(run) < 6:
                 continue
-            w.rod([c * 1062 for c in run], 46, 44, 62, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
+            w.rod([c * 1062 for c in run], 46, 44, 96, W.BLUE, normal=lambda p: -W.unit(p), fill=0.93)
             for e in (-1, 1):
-                w.rod([c * 1040 + side * e * 14 for c in run], 13, 14, 52, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
+                w.rod([c * 1030 + side * e * 14 for c in run], 13, 14, 88, W.TEAMS[k % 3], normal=lambda p: -W.unit(p), fill=0.92)
     w.part = "band"
     for lat in (1.27, 0.68, -0.68, -1.27):
         n = int(round(math.tau * math.cos(lat) * 1060 / 60))
@@ -180,15 +180,15 @@ def build(w):
             d = W.unit(m * math.cos(a) + (u * math.cos(f) + v * math.sin(f)) * math.sin(a))
             w.plate(d * WALL, d, np.cross(d, m), (30, 32, 43), W.BLUE)
     w.part = "rock"                                            # plain dark courses, so that what stands before them shows
-    rows = 44
+    rows = 42
     for a in range(rows):
         lat = -math.pi / 2 + math.pi * (a + 0.5) / rows
-        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 84)))
+        n = max(3, int(round(math.tau * math.cos(lat) * WALL / 94)))
         for b in range(n):
             d = at(lat, math.tau * (b + 0.5 * (a % 2)) / n)
             if any(angle(d, m) < r + 0.05 for m, r in MOUTHS):
                 continue
-            w.plate(d * (WALL + 15), d, W.unit(np.cross(AXIS, d)), (71, 9, math.tau * math.cos(lat) * WALL / n * 0.94), W.BLUE)
+            w.plate(d * (WALL + 13), d, W.unit(np.cross(AXIS, d)), (74, 9, math.tau * math.cos(lat) * WALL / n * 0.94), W.BLUE)
     w.part = "floor"                                           # flagstones, worn in a path from cask to cask, and puddles under the taps
     for d in W.fibonacci(950):
         a = np.arccos(np.clip(CASKS @ d, -1, 1))
@@ -205,6 +205,7 @@ def build(w):
             c = at(lat, math.tau * (k + 0.03) / RIBS)
             if all(angle(c, m) > a + 0.1 for m, a in MOUTHS):
                 w.sow(c * 1030, -c, W.WATER)
+    Q.first(w, "barrel", "rib")
     Q.open_lane(w, STARTS, 100)
 
 
