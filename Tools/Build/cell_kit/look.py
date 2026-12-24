@@ -74,7 +74,7 @@ def planted(w, flora, seed=3):
     out = []
     grown = []
     for f in flora:
-        if not L.is_phyllotactic(f["species"]):
+        if not L.scalable(f["species"]):
             continue
         n = 0
         for i in order:
@@ -85,6 +85,7 @@ def planted(w, flora, seed=3):
                 continue
             taken.add(i)
             life = L.plant(f["species"], f["element"], scale=f.get("scale", 1.0), seed=7 + n % 3)
+            at = at + W.unit(up) * L.foot(f["species"], f["element"], f.get("scale", 1.0))
             out += seat(life, at, up=up, spin=rng.uniform(0, 6.28), dom=W.TEAMS[(n + len(grown)) % 3],
                         fan=L.is_fan(f["species"]))
             n += 1

@@ -95,18 +95,6 @@ def volvox(w):
             ball(w, c + q * 128, 22, 14, N)
 
 
-def gillhall(w):
-    for i, d in enumerate(W.fibonacci(8)):
-        s = Seat(d * 640, d, i)
-        R, dom = 190 + 50 * math.sin(i * 1.9), T[i % 3]
-        dome = lambda u, v: s.polar(R * math.sin(1.5 * v + 0.05), u * TAU, 180 + 0.62 * R * math.cos(1.5 * v))
-        surface(w, dome, 40, 9, lambda a, b: N if (a * 7 + b * 3) % 11 == 0 else dom, 4)
-        for k in range(48):
-            a = k * TAU / 48
-            for r in (60, 95, 130, 165, 200):
-                if r < R - 8 and (k % 2 == 0 or r > 95):
-                    w.plate(s.polar(r, a, 178), W.unit(np.cross(s.z, s.polar(1, a) - s.o)), s.polar(1, a) - s.o, (26, 1.5, 30), N if k % 2 else dom)
-        w.rod([s.p(0, 0, z) for z in (-190, 160)], 40, 40, 24, dom, normal=s.x)
 
 
 def moths(w):
@@ -241,7 +229,6 @@ LIVING_FAUNA = {"volvox"}
 LINEUP = {
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "volvox": ("Volvox", "Dive into a living globe with its young inside", "Lantern, Pixie Cup", "Spore, Tadpole, Volvox colony", "nothing"),
-    "gillhall": ("Gill Hall", "Race the gills on the underside of great caps", "Reindeer Lichen, Pixie Cup", "Beetle, Rootvole, Wisp", "glowing fungi (14 designed, none in the game)"),
     "moths": ("Moth Court", "Skim the wings and cross the eyespots", "Veil Lantern, Frond", "Wisp, Weaver, Heron", "moth, caterpillar"),
     "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "urchins": ("Urchins", "The dangerous one, all needles and narrow gaps", "Cacti, Coral", "Brittlestar, Clawfish, Shark", "urchin that walks, sea otter hunter"),

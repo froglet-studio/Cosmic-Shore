@@ -5,8 +5,9 @@ needs. Read from the assets; nothing here is typed from memory.
     plant("Reed", "Time", scale=2)   -> Life(pos, R, size, kind, wires=None)   axis up = +y, root at the origin
     creature("Nettle", "Space")      -> Life(...)                              travels along +z, heart at the origin
 
-Phyllotactic plants only (the Hesperides eight, the alpine twelve, the lab two): the lattice, Mandelbulb and Borromean
-families have growers of their own; `other_plant` stands a simple globe of the right span in for them and says so.
+Plants whose size a cell may set (`scalable`): the phyllotactic ones, grown here by their rule, and the figure plants
+(FigureFlora: the fungi), read from the very table the game grows. The lattice, Mandelbulb and Borromean families have
+growers of their own and are not drawn.
 """
 from __future__ import annotations
 
@@ -97,6 +98,53 @@ def is_phyllotactic(species):
     return bool(prefab) and "initialTips:" in read(prefab)
 
 
+def prefab_of(species, element="Time"):
+    return by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", read(config(species, "Flora", element))).group(1))
+
+
+def figure_table(species):
+    """The .bytes a figure plant grows, or None for any other plant."""
+    prefab = prefab_of(species)
+    m = re.search(r"(?m)^  figure: \{fileID: 4900000, guid: (\w+)", read(prefab)) if prefab else None
+    if not m:
+        return None
+    path = os.path.join(LIFEFORMS, "Figures", f"{species}.bytes")
+    if guid_of(path) != m.group(1):
+        raise SystemExit(f"{species}: its prefab grows a table other than {path}")
+    return path
+
+
+def scalable(species):
+    """True for a plant that reads PlantScale, so a cell may set its size."""
+    return is_phyllotactic(species) or figure_table(species) is not None
+
+
+def foot(species, element, scale=1.0):
+    """How far above its planting site a plant's crystal stands (FigureFlora.Plant); its Life is drawn round the crystal."""
+    path = figure_table(species)
+    if not path:
+        return 0.0
+    import flora_figure as FF
+    with open(path, "rb") as fh:
+        up = FF.decode(fh.read())["foot"]
+    return float(FF.element(element, np.array([[0, up, 0]]), np.ones((1, 3)))[0][0, 1]) * scale
+
+
+def figure(species, element, scale):
+    import flora_figure as FF
+    with open(figure_table(species), "rb") as fh:
+        t = FF.decode(fh.read())
+    pos, size = FF.element(element, t["pos"], t["size"])
+    x, y, z, w = t["quat"].T
+    R = np.stack([np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], 1),
+                  np.stack([2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], 1),
+                  np.stack([2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)], 1)], 1)
+    pos = pos * scale
+    roots = np.where(t["parent"][:, None] >= 0, pos[np.maximum(t["parent"], 0)], 0)
+    kind = np.full(len(pos), W.DANGER if element == "Charge" else W.SHIELDED if element == "Mass" else W.PLAIN)
+    return Life(pos, R, size * scale, kind, (roots, pos))
+
+
 def is_fan(species):
     """True for a plant with a flat face the game turns by its axis (a fan, a curl, leaves in pairs), so a picture must
     turn it the same way and not at random."""
@@ -105,6 +153,8 @@ def is_fan(species):
 
 
 def plant(species, element, scale=1.0, seed=7, budget=None):
+    if figure_table(species):
+        return figure(species, element, scale)
     path = config(species, "Flora", element)
     text = read(path)
     prefab = by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", text).group(1))
