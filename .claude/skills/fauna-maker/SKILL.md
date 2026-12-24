@@ -371,6 +371,18 @@ seven at the first try and the eighth after it changed animals.
 
 **Sixteen more** (2026-12-24: the lab's own shelf, a `horsefly`, a `bonesnake`, a redrawn `marlin`):
 
+**Eight more** (2026-12-24: `firefish`, `manis`, `gorgon`, `mantid`, `peafowl`, `fennec`, `cobra`, `scarab`; both judges named all eight):
+- **Look at the file before you write it.** A lab name may be another animal: `mantis.py` is the mantis shrimp. `head -5 specs/<name>.py` first.
+- **Overlap is a row of closed points, never one web.** The pangolin's scales vanished while each row was webbed to the next. Give each scale its own two
+  limbs that meet in a tip, webbed to each other only, and the notches between them name the animal.
+- **Put the health prisms where the animal is already marked**: a block in each eye of the peacock's train, one in each ring of the cobra's hood.
+- **Over the mesh bar in Mass at "lightened x2.6"? Longer steps no longer help; count limbs.** One loop in place of two half rings took ten limbs off the
+  peacock and passed. On the basket star a twig that curls on as one of its own two ends saved twenty.
+- **What a form adds counts as a limb of its parent.** A third child on one limb turns a `lunge` body into a `whip`: hang it from a limb with no children.
+- **A thing the animal carries may be half the picture.** The scarab is its ball. Give the ball its own middle limb, and the sting a limb after that.
+- **Ask the judges for the one thing that most weakens the likeness**, even when they are sure. Both gave the same three answers here (the mantis's head too big,
+  the cobra too short, the peacock's crest like feelers), and each was one edit.
+
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
   were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
 - **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
