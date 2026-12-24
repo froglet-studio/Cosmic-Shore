@@ -14034,7 +14034,7 @@ meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadp
 splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fallen giants: Moth Court (bark, cocoons open at the top), Volvox
 (green threads and desmids), Urchins (sand dollars on edge in the current, shed spines), Kraken (curls of ink over a midden of clams)
 and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
-Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Every world stays under 11,000 prisms, so a voyage can lay it whole.
+Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Medusae stands over a nursery of polyps budding young, Trumpets over spore prints, Lantern Cages over eggs at every age. Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
 **A scaled plant stands at the size it was drawn** (2026-12-24). `HealthPrism.Initialize` files a prism with its plant a second time,
 after `Prism.ResetState` has closed the scale window the first filing opened. `PhyllotacticFlora` had stated the prism's own size only once,
@@ -14043,6 +14043,12 @@ so the second filing stamped the plain leaf cross-section over it: a Peacock sto
 mass with the drawn mass. The Tandava cell's reef states scales too, so its plants also grow to full size there. **Still open, not changed:**
 a plant with no `PlantScale` keeps the chip look its gardens and volume ladders were judged on, and `MandelbulbFlora` and `NestedGyroidFlora`
 state each size once in the same way.
+
+**A subject stands soon, and wears its own parts** (2026-12-24). `"pace"` on a plant in a cell file is that cell's share of the
+species' own `GrowPeriod` (0.1 to 2); the element's law still applies on top. Thistledown, Anemones, Radiolaria and Peacock set it for
+the Space plant that is their subject, which took 141 to 335 seconds to stand and now takes 72 to 84. Twenty-five of the showcase cells
+name a nucleus, a membrane and motes (`Docs/CELL_PARTS.md`) from their subject's own life: cilia round the jellyfish, wicker round the webs,
+sand ripples over the whale.
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
@@ -14141,6 +14147,20 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
   that lean over and stream away round the core on one current. About 9,500 prisms.
 - **Icefall**: half the core is roofed with ice, and the roof's edge is one frozen waterfall that winds right round the world
   like the seam of a ball, falling to a ledge and then to a banded glacier. The gallery behind it never ends. About 8,850 prisms.
+
+**Weather, a star and a map** (2026-12-24):
+
+- **Hurricane**: six hollow rainbands on lines that cross every meridian at one angle, so they wind from a wide eye to a narrow one
+  at the far pole. The cloud tops stop at 958, under the sky pilots start in. 9,625 prisms.
+- **Solar Flare**: three arcades of loops, each three tunnels one inside another, the low loops slanted and the high ones square;
+  three ropes flung between dark spots; the floor is threads laid along the field. One third to a team. 10,433 prisms.
+- **Skylands**: nine islands over the pits they came out of, each pair one coastline drawn twice, with falls that drop all the way
+  back, vines between them, and ploughed fields below. 8,703 prisms.
+- **Contour Peaks**: a range drawn only in lines of equal height (`land.lines`), with rivers, beacons and shading strokes. Each
+  line is as wide as the slope leaves room for, so steep ground stays clean. 7,030 prisms.
+
+The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
+Ocotillo grow in Dunes and Arches.
 
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this

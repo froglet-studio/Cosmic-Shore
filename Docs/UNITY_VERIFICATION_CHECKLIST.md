@@ -1874,6 +1874,18 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hurricane**: drop down the great eye, take a lane between two bands all the way to the far eye. Then fly inside a band. Is the
+   lane wide enough at full speed?
+2. **Solar Flare**: race the length of an arcade in each of its three tunnels, then climb a rope from spot to spot, inside it.
+3. **Skylands**: go over an island's edge beside its waterfall and up again underneath. Do the fields read as fields from the islands?
+4. **Contour Peaks**: dive in at a summit and out through the side. Do the lines still read as a mountain close up?
+5. Dunes, Great Wave, Dust Devils and Arches again: each should now have its own nucleus, wall, motes and sky.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Splash, Lightning Glass, Black Smokers and Icefall (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Four more landscapes". Never run in Unity. Toy Box, Cell Selector.
@@ -1937,13 +1949,15 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
 12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
    Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms, Moth Court, Volvox, Urchins,
-   Kraken, Siphonophore, Bracket Wood, Fairy Rings. Each has two to ten times the prisms it had.
+   Kraken, Siphonophore, Bracket Wood, Fairy Rings, Medusae, Trumpets, Lantern Cages. Each has two to ten times the prisms it had.
    Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
    subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
 13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
 14. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
     along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
+15. Pace and parts (2026-12-24). In Thistledown, Anemones, Radiolaria and Peacock the big plants stand within a minute and a half. Twenty-five
+    showcase cells have a core, a wall and motes of their own: is the core bright without drowning the subject, and is any wall too heavy?
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
