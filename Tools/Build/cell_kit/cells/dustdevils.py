@@ -130,8 +130,8 @@ def build(w):
         funnel(w, Devil(k))
     stir(w, SAND, np.linspace(-2.6, 2.6, 23), 38, (10, 3.5), "sand", 150)
     stir(w, SKY, np.linspace(-2.0, 2.0, 12), 56, (15, 4), "sky", 305)
-    stir(w, 640, np.linspace(-1.9, 1.9, 9), 58, (8, 4), "dust", 175, 0.46)          # and the grit it carries between
-    stir(w, 850, np.linspace(-1.7, 1.7, 8), 74, (9, 4), "dust", 250, 0.42)
+    stir(w, 612, np.linspace(-1.9, 1.9, 9), 58, (8, 4), "dust", 175, 0.46)          # and the grit it carries between
+    stir(w, 872, np.linspace(-1.7, 1.7, 8), 74, (9, 4), "dust", 250, 0.42)
 
 
 def ride(k, t, a, out, t2, a2, out2, fov=80):

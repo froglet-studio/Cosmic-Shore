@@ -14031,7 +14031,10 @@ Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral 
 (sea ice cracked into floes, corkscrews of light down the field lines, ice needles). The last seven: Combwild (the meadow the nest was made from, pollen), Lotus (rings on
 the water from every stalk, duckweed, fallen petals), Glass Sponge (a felt of glass thread), Snowfall (frost ferns that branch until they
 meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadpoles in schools), Radiolaria (ooze of helmets, wheels and
-splints) and Diatoms (the core set with mirrored rosettes). Every world stays under 11,000 prisms, so a voyage can lay it whole.
+splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fallen giants: Moth Court (bark, cocoons open at the top), Volvox
+(green threads and desmids), Urchins (sand dollars on edge in the current, shed spines), Kraken (curls of ink over a midden of clams)
+and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
+Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
@@ -14080,7 +14083,7 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
   living Luna Moth circles outside. 8,400 prisms.
 - **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
   outside. 9,829 prisms.
-- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 15,099 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 10,955 prisms.
 - **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
   inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
 - **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
@@ -14095,7 +14098,17 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
 - **Brain Coral**: folded walls right round the core, canyons between, doors through the walls and open mouths in the floor. 8,433 prisms.
 - **Rose**: one bloom of fifteen petals with the core in its heart. 7,941 prisms.
 
-The last two are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
+**Its second five**, each redesigned as one great subject (2026-12-24):
+
+- **World Turtle**: the core floats inside the shell. Scutes laid as growth rings, eight of them open wells; the hall beneath,
+  bowed struts, flippers, a garden on the back and eleven young. 7,577 prisms.
+- **Weaver Nests**: twelve nests on one thorned bough, from a first ring to a home with eggs, every strand over one and under
+  the next. 10,396 prisms.
+- **Egg Ribbon**: one ruffled ribbon in a spiral from pole to pole, eggs in its skin, a hall between its turns. 5,381 prisms.
+- **Slime Mould**: nine chambers joined by hollow arteries that thin to threads, after the shortest routes to its food. 10,449 prisms.
+- **Contrails**: three trails braided round a trefoil knot, with stolen lengths, boost cones and bursts. 7,467 prisms.
+
+Brain Coral and Rose are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
 BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
 
 **The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
@@ -14119,6 +14132,43 @@ replaced by the population rule, into the lowest free seat. **A known cost:** a 
 others swim (section 26.11), so they pass through its body until it is eaten or broken.
 
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
+
+**The third five of the second lineup** (2026-12-24), again one subject round the core rather than several copies:
+- **Lantern Husk**: the core is the fruit in a husk of nine ribs, side veins and a honeycomb of fine veins, with six torn
+  holes. 10,827 prisms.
+- **Pearl**: one giant clam, open; the core is its pearl. Rows of fluted scales, a patterned mantle, gills, two cords you
+  can fly down, and terraces of nacre on the core. 9,053 prisms.
+- **Bait Ball**: about three thousand fish turning as one, and four sailfish, each in the hollow it has opened. 10,783 prisms.
+- **Phages**: six on the core with the thread spooled in their open heads, and the core's own thread, torn loose, as a
+  closed ladder that winds through all eight corners between them. 10,514 prisms.
+- **Pitcher**: the core lies in the belly of one jug, behind clear windows, with a rippling pool round it. 6,841 prisms.
+
+What they ask of the game: a creature that coats what it holds; one that counts as one but is drawn as a thousand; one
+that spends its mass on the core to raise young; a plant whose skin withers before its veins; a plant that is a room.
+
+**The fourth five** (2026-12-24), filled out by the cockpit measure (`richness.py`) as well as by eye:
+- **The Lunge** (from the sketch Bubble Net): a whale's mouth closed round the core, pleated pouch below, baleen down both
+  sides, herring bursting out and the spiral of bubbles still rising. 9,376 prisms.
+- **Trilobite**: rolled up round the core, thirteen hinged segments, feathered legs in the round hall inside, and its own
+  track ploughed round the core. 6,784 prisms.
+- **Sunflower**: the core is the seed head; twenty-one spiral arms, forty-two petals, a hollow stem. 7,117 prisms.
+- **Centipede**: two turns round the core on 122 legs, an arcade beneath her, eggs held halfway, dead leaves about her.
+  8,737 prisms.
+- **Seahorse**: his tail wound round the core, his head bowed over it, his young drifting through the eelgrass. 8,427 prisms.
+
+What they ask of the game: a hunter that pens its prey in light prisms, a creature that rolls up when hurt, a plant that
+takes the core for its heart, a long creature that walks and guards a clutch, and one that anchors itself by its tail.
+
+**Five beyond the lineup** (2026-12-24):
+- **Passion Flower**: a hundred and seventy filaments striped in rings round the core, a column of anthers and stigmas
+  overhead, corkscrew tendrils behind.
+- **Basket Star**: five arms that fork five times into curls, closed round the core; one open room inside.
+- **Under the Wing**: the core as an egg in a woven nest, two wings of forty flight feathers and three ranks of coverts over it.
+- **Ant Bridge**: chains of linked ants along the thirty edges of an icosahedron, soldiers at the knots, leaf carriers below.
+- **Manta Cyclone**: thirty-six mantas feeding in a rising spiral, plankton combed into thirty streams.
+
+What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
+small creatures that link into a chain that heals, and a flock that settles into a ring round food.
 
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
