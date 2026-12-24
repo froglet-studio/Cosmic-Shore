@@ -78,6 +78,10 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "deathstalker": ("a scorpion", ["scorpion"], ["crab", "lobster"]), "olm": ("an olm or salamander", ["olm", "salamander", "newt", "axolotl"], ["lizard", "tadpole", "amphibian"]),
     "sidewinder": ("a horned snake", ["snake", "viper", "rattlesnake", "cobra", "serpent"], ["worm", "eel", "dragon"]),
     "tumbleweed": ("a tumbleweed", ["tumbleweed"], ["bush", "bramble", "nest", "twigs", "branches"]), "stag": ("a stag", ["stag", "deer", "elk", "moose", "reindeer"], ["antler"]),
+    # ---- four more for the forests and caves, written 2026-12-24 before any judge saw them
+    "treefrog": ("a tree frog", ["frog"], ["toad", "amphibian"]), "gecko": ("a gecko", ["gecko"], ["lizard", "salamander", "newt"]),
+    "sugarglider": ("a sugar glider", ["sugar glider", "flying squirrel"], ["squirrel", "glider", "possum", "bat"]),
+    "harvestman": ("a harvestman", ["harvestman", "daddy long", "spider"], ["insect", "mosquito", "crab"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
     # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
