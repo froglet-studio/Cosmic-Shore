@@ -1944,6 +1944,13 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 19. Seven old lab sketches redrawn as whole animals and new to the game: Cicada, Lacewing, Swallow, Flyingfish, Pterosaur, Albatross, Grasshopper. Ride each from the Spawn Matrix in all four elements: the wings are one skin with no torn webs, the wing tips move last, and in Charge the front edge of the wings carries the danger prisms. The Albatross is 164 units across: check that it turns inside a small cell without its wings passing through the wall. The Grasshopper is not the Locust that swarms in the substrate cells; both should be in the list.
 20. **Elephant**, **Triceratops**, **Ankylosaur**: do the elephant's ears fan as one round sail each, does the triceratops's frill read as one shield from the front, and does the club swing while the ankylosaur's body stays still?
 21. **Crane** (redrawn), **Stingray**, **Starfish**: do the crane's open fingers bend last, does the ripple run round the ray's edge from front to back, and do the star's five arms curl one after another?
+22. Plants **Acacia**, **MonkeyPuzzle**, **Poppy**, **TubeSponge**: spawn each in all four elements. Does the acacia read as a flat-topped tree from far off, and can you fly down a sponge's tube?
+23. Hanging plants **RootCurtain**, **MossBeard**, **FallFern**: sow each on a roof with up pointing down. Do they fall away from the roof, does the root curtain read as a doorway from about 200 units, and does the sway look right hanging?
+24. **CaveFish** (new) and **BarnOwl** (redrawn, same nineteen prisms): ride each in four elements. Do the ribs show through the cave fish's skin, and from ahead, edge on, is the owl still an owl?
+25. Four old lab sketches redrawn and new to the game: **Gull**, **Egret**, **Puffin**, **Mayfly**. Ride each in four elements. Do the wings beat up and down, and do the mayfly's three hairs trail the turn?
+26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
+27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
+28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
