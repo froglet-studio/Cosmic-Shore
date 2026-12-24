@@ -3,11 +3,13 @@
 Each is a flattened shell of plates in five double rows, open at the mouth and at the crown, so the largest can be
 threaded from pole to pole; and round it the spines, that lengthen toward the shell's waist. Three kinds take turns: one all long needles,
 one with a few heavy clubs, and one close-set and short whose shell is broken open. Every spine's last third is a sting.
+Their small flat cousins, the sand dollars, stand on edge in the current over the whole core, and shed spines turn in the water.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from lineup import Seat
 
@@ -96,14 +98,55 @@ def urchin(w, i, d, kind, R, far):
             w.sow(p, -n, W.BASKET)
 
 
+def dollar(w, d, go, size, dom):
+    """A sand dollar standing on edge, a third of it in the sand: a rim, and the flower of five petals on its face."""
+    face = W.unit(go + d * 0.55)                            # it leans back from the current
+    up = W.unit(d - face * float(d @ face))
+    side = np.cross(up, face)
+    c = d * 434 + up * size * 0.42
+    w.part = "dollar"
+    for k in range(11):
+        a = k * math.tau / 11
+        o = up * math.cos(a) + side * math.sin(a)
+        if o @ up > -0.75:
+            w.plate(c + o * size * 0.86, W.unit(face + o * 0.3), np.cross(face, o), (size * 0.26, 3.4, size * 0.40), W.BLUE)
+    for k in range(5):
+        a = k * math.tau / 5
+        o = up * math.cos(a) + side * math.sin(a)
+        for m in (-1, 1):
+            w.plate(c + o * size * 0.36 + np.cross(face, o) * m * size * 0.085 + face * 2, face, W.unit(o + np.cross(face, o) * m * 0.16), (size * 0.11, 3, size * 0.44), dom)
+
+
+def bed(w, rng):
+    room = D.Room(w)
+    current = D.wander(19, 1.1)
+    for k, d in enumerate(D.scatter(rng, 104, 0.182, tries=9000)):
+        size = 30 + 24 * rng.random()
+        if room.free(d * (436 + size * 0.5), size * 0.7, 20):
+            dollar(w, d, current(d), size, W.TEAMS[k % 3])
+    room.see()
+    n = 0
+    for _ in range(900):
+        p = W.unit(rng.normal(size=3)) * rng.uniform(500, 1120)
+        L = 34 + 50 * rng.random() ** 1.5
+        if n < 90 and room.free(p, L * 0.6 + 8):
+            go = W.unit(rng.normal(size=3))
+            w.part = "shed"
+            w.rod([p - go * L * 0.5, p + go * L * 0.5], 5, 5, L / 3, W.TEAMS[n % 3] if n % 2 else W.BLUE, taper=lambda t: 1.4 - 1.0 * t)
+            room.see()
+            n += 1
+
+
 def build(w):
     for i, (d, (kind, R, far)) in enumerate(zip(W.fibonacci(11), FIELD)):
         urchin(w, i, d, kind, R, far)
+    bed(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
     "whole": {"azimuth": 34, "elevation": 20, "radius": 1050, "distance": 0.96, "centreOrigin": True, "fov": 48},
     "near": {"azimuth": 70, "elevation": -12, "radius": 1050, "distance": 0.62, "centreOrigin": True, "fov": 60},
+    "bed": {"pos": [430, 320, 120], "target": [60, 400, -230], "fov": 84},
     "gaps": {"pos": [330, 330, 980], "target": [430, 120, 100], "fov": 74},
     "broken": {"pos": [458, 80, 128], "target": [627, 425, -182], "fov": 58},
 }
