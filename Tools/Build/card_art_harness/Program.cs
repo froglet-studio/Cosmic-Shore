@@ -73,7 +73,7 @@ static class Program
                 Console.Error.WriteLine($"[cardart] {name}: a generator reported an error - refusing to photograph it");
                 return 1;
             }
-            if (scene.TriangleCount == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
+            if (scene.TriangleCount == 0 && scene.Glass.Count == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
 
             int w = card.GetProperty("width").GetInt32(), h = card.GetProperty("height").GetInt32();
             int ss = card.TryGetProperty("supersample", out var sse) ? sse.GetInt32() : 3;
@@ -292,6 +292,15 @@ static class Program
                 scene.Cone(Vec(layer, "apex"), Vec(layer, "axis"), layer.GetProperty("length").GetDouble(),
                     layer.GetProperty("halfAngle").GetDouble(), MaterialFrom(layer, pal));
                 return 0;
+            case "glass":
+            {
+                // A see-through solid (a cell's own part): a file of little-endian floats, nine a triangle.
+                var raw = System.IO.File.ReadAllBytes(layer.GetProperty("file").GetString());
+                var tris = new float[raw.Length / 4];
+                Buffer.BlockCopy(raw, 0, tris, 0, tris.Length * 4);
+                scene.Glass.Add((tris, Vec(layer, "square"), Vec(layer, "edge"), Vec(layer, "dark"), layer.GetProperty("alpha").GetDouble()));
+                return tris.Length / 9;
+            }
             case "shell":
                 scene.Shell(Vec(layer, "c"), layer.GetProperty("r").GetDouble(), Vec(layer, "color"), layer.GetProperty("strength").GetDouble());
                 return 0;
@@ -782,7 +791,7 @@ static class Program
         if (c.TryGetProperty("centreOrigin", out var co) && co.GetBoolean()) centre = new V3(0, 0, 0);
         if (c.TryGetProperty("target", out var te)) centre = Vec(te);
         if (c.TryGetProperty("pos", out var pe))
-            return new CardArt.Camera(Vec(pe), centre, new V3(0, 1, 0), fov, aspect);
+            return new CardArt.Camera(Vec(pe), centre, c.TryGetProperty("up", out var ue) ? Vec(ue) : new V3(0, 1, 0), fov, aspect);
         double radius = c.TryGetProperty("radius", out var re) ? re.GetDouble() : sampleRadius;
         double az = c.GetProperty("azimuth").GetDouble() * Math.PI / 180, el = c.GetProperty("elevation").GetDouble() * Math.PI / 180;
         double k = c.TryGetProperty("distance", out var de) ? de.GetDouble() : 1.0;

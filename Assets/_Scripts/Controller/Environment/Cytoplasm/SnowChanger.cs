@@ -52,6 +52,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("Approximate spacing between shards - lower values produce more shards")]
         [SerializeField] int shardDistance = 100;
 
+        [Tooltip("How the shards are strewn: evenly, or gathered into strands, shells or puffs. The count is the same " +
+                 "in every layout and no part of the cell is left empty.")]
+        [SerializeField] CytoplasmLayout layout = CytoplasmLayout.Even;
+
         [Header("Optional Fields")]
         [SerializeField] bool lookAt;
 
@@ -231,19 +235,15 @@ namespace CosmicShore.Gameplay
             // zero - the shards point at the crystal, so they are how a pilot finds it.
             // Docs/PLATFORM_UNIFICATION.md §3.6, §3.10.
             int shardCount = Mathf.Max(1, Mathf.RoundToInt(sphereVolume / cellVolume * GraphicsCuts.CytoplasmDensity));
-            float outerR3 = outerR * outerR * outerR;
 
             _instanced = TryBeginInstanced(shardCount, outerR);
             if (!_instanced) shards = new List<GameObject>(shardCount);
             for (int i = 0; i < shardCount; i++)
             {
-                float r = Mathf.Pow(Random.Range(0f, outerR3), 1f / 3f);
-                float cosTheta = Random.Range(-1f, 1f);
-                float sinTheta = Mathf.Sqrt(1f - cosTheta * cosTheta);
-                float phi = Random.Range(0f, 2f * Mathf.PI);
+                Vector3 place = origin + CytoplasmLayouts.Place(layout, outerR);
                 if (_instanced)
                 {
-                    _shardPos[i] = origin + new Vector3(r * sinTheta * Mathf.Cos(phi), r * sinTheta * Mathf.Sin(phi), r * cosTheta);
+                    _shardPos[i] = place;
                     _shardRot[i] = snow.transform.rotation;
                     _shardScale[i] = Vector3.one * nodeScaler;
                     WriteMatrix(i);
@@ -253,10 +253,7 @@ namespace CosmicShore.Gameplay
 
                 GameObject tempSnow = Instantiate(snow, transform, true);
                 tempSnow.transform.localScale = Vector3.one * nodeScaler;
-                tempSnow.transform.position = origin + new Vector3(
-                    r * sinTheta * Mathf.Cos(phi),
-                    r * sinTheta * Mathf.Sin(phi),
-                    r * cosTheta);
+                tempSnow.transform.position = place;
 
                 shards.Add(tempSnow);
                 if (_tintMaterial) AssignTint(tempSnow);

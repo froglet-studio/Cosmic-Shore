@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-cells-can-wear-their-own-nucleus-membran-96102b",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T15:46:26+00:00",
+  "area": "Cell environment: SnowChanger, CapsuleMembrane",
+  "summary": "Cells can wear their own nucleus, membrane and motes. SnowChanger gains a layout (Even draws exactly as before) and CapsuleMembrane takes per-piece sizes and colours the two-tone wall; four cells use them. Merged beside your PR 3065; no lifeform, spawn or phase value changes.",
+  "why": "Garrett asked for new nuclei, membranes and cytoplasm so each cell is its own place, and chose to merge all cell work while 3065 is open",
+  "branch": "claude/cell-parts",
+  "commit": "ad9a9712f",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cytoplasm/SnowChanger.cs",
+    "Assets/_Scripts/Game/Environment/CapsuleMembrane.cs",
+    "Tools/Build/cell_kit/cell_parts.py"
+  ]
+}

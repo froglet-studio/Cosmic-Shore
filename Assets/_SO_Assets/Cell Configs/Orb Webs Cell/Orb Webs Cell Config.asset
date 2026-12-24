@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Orb Webs Cell Config
   m_EditorClassIdentifier:
   CellName: Orb Webs
-  Description: Six great webs hang in one rigging. Skim a spiral from rim to hub, slip out through the open sector, and ride a line to the next web.
+  Description: Six great webs hang in one rigging. Skim a spiral from rim to hub, slip out through the open sector, and ride a line to the next web, or dive down a funnel to the tangle on the core.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -27,11 +27,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 12100
-    RestlessExit: 11900
-    FrenzyEnter: 21700
-    FrenzyExit: 21100
-    RestlessEnterVolume: 2178200
-    RestlessExitVolume: 2175000
-    FrenzyEnterVolume: 2622600
-    FrenzyExitVolume: 2613000
+    RestlessEnter: 15200
+    RestlessExit: 15000
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 2640200
+    RestlessExitVolume: 2637000
+    FrenzyEnterVolume: 3084600
+    FrenzyExitVolume: 3075000

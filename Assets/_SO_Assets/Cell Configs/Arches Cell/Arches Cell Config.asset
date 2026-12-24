@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Arches Cell Config
+  m_EditorClassIdentifier:
+  CellName: Arches
+  Description: Fins of banded stone, worn through by the wind. Thread the arches one after another, slip between a fin and the balanced rocks beside it, and follow one band of colour right round the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a, type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64a3e9d19594fdadc0401b157e0be734, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d941331aad84755df20dd11951386fd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16300
+    RestlessExit: 16100
+    FrenzyEnter: 30200
+    FrenzyExit: 29600
+    RestlessEnterVolume: 34709200
+    RestlessExitVolume: 34706000
+    FrenzyEnterVolume: 34918600
+    FrenzyExitVolume: 34909000
