@@ -1754,6 +1754,37 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Linked Rings**: follow one ring all the way round. Does it bring you back, and can you tell it from its neighbours?
+2. **Serpent Knot**: the hall of ribs for a whole lap, ending at the skull. The long fangs hurt; do they look it?
+3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
+4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
+5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lionfish**: slalom the fin rays, then under to the shoal. The tall back spines hurt; do they look it?
+2. **Venus Comb**: up the aisle between two combs, in at the mouth, once round the core inside the shell.
+3. **Stag Beetles**: through the window between the jaws, then under one belly between the legs.
+4. **Huntsman**: weave the eight legs, then look up from beneath. Do the eight eyes read?
+5. **Hummingbirds**: between the strokes of one wing, then through the rings of air. Does the wing read as moving?
+
+## 🔴 Wentletrap, Spiral Worms, Chrysalis and Pangolin (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Wentletrap**: in at the mouth and up the inside to the top. Is the last turn too tight?
+2. **Spiral Worms**: down one plume from tip to foot, up the next. Do the plumes read as spirals, or as trees?
+3. **Chrysalis**: in at the split, round between case and core. Can you see the way out?
+4. **Pangolin**: along the back under the raised scales, then the hollow by the belly. The claws hurt.
+5. In Broadside with nine seats, pick Wentletrap or Pangolin as the World: every pilot starts in clear air.
+
+
 ## 🔴 Eight more cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.

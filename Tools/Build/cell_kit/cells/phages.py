@@ -14,6 +14,8 @@ KEY = "phages"
 SEED = 19
 NAME = "Phages"
 DESCRIPTION = "Six phages have landed on the core and are pouring their thread into it. Weave between their legs, spiral up a sprung tail, and dive through the open faces of the head to see the coil inside."
+PARTS = {"nucleus": "Chromatin", "membrane": "Honeycomb", "cytoplasm": ("Spore", "clumps"),
+         "sky": "Tissue"}
 ORIGIN = {
     "maker": "six living phages that landed on the core to turn it into more of themselves",
     "today": "a parasite rides or grazes a host (the fauna's feeding rules) and a swarm grows by eating; nothing feeds on the core",

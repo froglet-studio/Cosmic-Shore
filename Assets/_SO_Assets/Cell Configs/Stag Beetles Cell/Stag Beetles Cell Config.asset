@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Stag Beetles Cell Config
+  m_EditorClassIdentifier:
+  CellName: Stag Beetles
+  Description: Two armoured giants are wrestling for the core and neither will let go. Shoot the window between their locked jaws, then run the hall of legs under one belly and out beneath an open wing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e893ea7c2adca594911e371c463bb370, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 045e3c604d7723cd85f5b9318a4cbeca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03b4d75766f548ef44c9b5927d948933, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13200
+    RestlessExit: 13000
+    FrenzyEnter: 26600
+    FrenzyExit: 26000
+    RestlessEnterVolume: 26870200
+    RestlessExitVolume: 26867000
+    FrenzyEnterVolume: 26945600
+    FrenzyExitVolume: 26936000
