@@ -196,3 +196,20 @@ def share(weights):
 def after(dom, n=1):
     """The team `n` on from this one."""
     return W.TEAMS[(W.TEAMS.index(dom) + n) % 3]
+
+
+def sheet(w, f, us, vs, dom, skip=None, thick=5.0, fill=0.93):
+    """Any surface as one grid of cells, so nothing overlaps: `f(u, v)` a point of it, `us` and `vs` the grid lines, `v`
+    the way the prisms run. `skip(i, j)` leaves a cell out (a window, a tear, a door); `dom` may be a function of (i, j)."""
+    P = [[np.asarray(f(u, v), float) for v in vs] for u in us]
+    for i in range(len(us) - 1):
+        for j in range(len(vs) - 1):
+            if skip and skip(i, j):
+                continue
+            a, b, c, d = P[i][j], P[i][j + 1], P[i + 1][j], P[i + 1][j + 1]
+            h, g = (b + d - a - c) / 2, (c + d - a - b) / 2
+            n = np.cross(h, g)
+            if np.linalg.norm(n) < 40 or np.linalg.norm(h) < 6:
+                continue
+            h1 = W.unit(h)
+            w.plate((a + b + c + d) / 4, W.unit(n), h, (np.linalg.norm(g - h1 * (g @ h1)) * fill, thick, np.linalg.norm(h) * 0.95), dom(i, j) if callable(dom) else dom)
