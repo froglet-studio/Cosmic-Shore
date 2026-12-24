@@ -1,4 +1,4 @@
-# Cell parts: a nucleus, a membrane and a cytoplasm of a cell's own
+# Cell parts: a nucleus, a membrane, a cytoplasm and a sky of a cell's own
 
 Asked for by Garrett, 2026-12-24: "Make new flora and fauna, cell nuclei and cell membranes and cytoplasm (shards). Make new
 assets to make cells express as much diversity as we can while making each cell a unique and wonderful experience."
@@ -7,7 +7,7 @@ A kit cell (`Tools/Build/cell_kit/cells/<key>.py`) wears them with one optional 
 shared one, and a cell without the line is unchanged.
 
 ```python
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams")}
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
 ```
 
 `cell.py look` then draws the real parts, and `cell.py write` points the cell's config at their prefabs. Nothing else to do.
@@ -59,6 +59,23 @@ Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Rin
 Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
 in each, and the emptiest place still gets some.
 
+| Sky | What it is | Good for |
+|---|---|---|
+| Abyss | nearly nothing out there | deep sea, vents, caves |
+| Nursery | clouds as big as the sky | jellies, spawn, open water |
+| Starfield | many small stars, a faint band | snow, deserts at night |
+| River | a galaxy from inside, wide and torn, straight across | dunes, canyons, meadows |
+| Lattice | the net alone, its cells very large | glass, diatoms |
+| Tissue | the net, very fine | microbes, colonies |
+| Hearth | the galaxy's heart, near and warm; light comes from one side | hives, nests, forests |
+| Spiral | another galaxy, seen whole | sponges, still worlds |
+| Murk | lit water, deeper on one side | reefs, ponds, kelp |
+
+The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
+game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. Only the scene's own cell sets it, never
+a satellite (a world on a voyage's route, a preview). A tier that draws the baked sky (web, low phones) keeps the baked one.
+The kit's pictures do not draw it; look in the real game.
+
 ## Rules a part may not change
 
 - **The nucleus is the control zone.** `Cell` reads its radius from the renderer's bounds, so every nucleus mesh has bounds of
@@ -69,6 +86,8 @@ in each, and the emptiest place still gets some.
   signature and stops a low quality tier from trimming the pieces. It is not a count.
 - **A mote's +z points at the crystal**, which is how a pilot finds it (`SnowChanger.ShardLaw`). Draw a front, and draw it at the
   size it has at the wall; `shards.mesh` takes the stretch back out.
+- **A sky keeps every colour** of the shared one, or a colour set would not repaint it. Keep `_StarBaseProb` low and
+  `_GalacticWidth` under 0.15: they decide what a sky costs.
 - **No up**, as everywhere in a cell. A nucleus whose nature is one body (Bud, Peel) may have an axis.
 - **Colours** are ones the game already draws with, to the digit, so every colour set repaints them. The nucleus keeps its face
   colour bright because `NucleusControlTint` paints the holder's colour there.

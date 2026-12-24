@@ -98,5 +98,26 @@ namespace CosmicShore.Tests
                 Random.state = state;
             }
         }
+
+        [Test]
+        public void EverySkyIsTheGamesOwnSkyInItsOwnColours()
+        {
+            var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            Assert.IsNotNull(shared);
+            int seen = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Graphics/Skyboxes/CellParts" }))
+            {
+                var sky = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+                Assert.AreSame(shared.shader, sky.shader, sky.name);
+                for (int i = 0; i < shared.shader.GetPropertyCount(); i++)
+                {
+                    if (shared.shader.GetPropertyType(i) != UnityEngine.Rendering.ShaderPropertyType.Color) continue;
+                    int id = shared.shader.GetPropertyNameId(i);
+                    Assert.AreEqual(shared.GetColor(id), sky.GetColor(id), $"{sky.name} {shared.shader.GetPropertyName(i)}");
+                }
+                seen++;
+            }
+            Assert.GreaterOrEqual(seen, 9);
+        }
     }
 }
