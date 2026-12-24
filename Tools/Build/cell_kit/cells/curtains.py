@@ -154,6 +154,7 @@ SHOTS = {
     "ice": {"pos": [520, 60, 120], "target": [330, 60, -420], "fov": 84},
     "line": {"pos": [900, 60, -420], "target": [500, 420, 200], "fov": 76},
 }
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Aurora", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
     {"species": "Frond", "element": "Space", "count": 7, "cap": 11, "sites": W.CLIMB, "scale": 1.6},
