@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Bone Beds**: fly through a rib cage from end to end, then follow the footprints round the core. Can you tell the sea lizards, fish, ferns and ammonites apart at speed?
+2. **Stone Sleepers**: in at a doorway, round a lotus pillar, then right up to a face. Do the faces look peaceful from every side?
+
 ## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
