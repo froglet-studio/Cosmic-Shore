@@ -14187,6 +14187,13 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**Dragons, pinball, tea and snow** (2026-12-24), four cells:
+
+- **Dragon Festival**: seven hollow pagodas, and a paper dragon that winds between them all and can be flown from the inside.
+- **Multiball**: a pinball table round the whole ball, with bumpers, flippers, three wire ramps and every ball in play.
+- **Tea for Giants**: four teapots pouring at once, the tea hung in the air on its way to the cup, and four cakes with a slice gone.
+- **Snow Globes**: five globes just shaken, each with a small world inside and glass that is only its hoops and ribs.
+
 **Sails, telescopes, keys, horses and trains** (2026-12-24), five cells:
 
 - **Full Sail**: nine tall ships on one long swell, every sail bellied by the same wind.
