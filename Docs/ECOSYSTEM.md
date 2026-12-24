@@ -14104,6 +14104,19 @@ others swim (section 26.11), so they pass through its body until it is eaten or 
 
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
 
+**The third five of the second lineup** (2026-12-24), again one subject round the core rather than several copies:
+- **Lantern Husk**: the core is the fruit in a husk of nine ribs, side veins and a honeycomb of fine veins, with six torn
+  holes. 10,827 prisms.
+- **Pearl**: one giant clam, open; the core is its pearl. Rows of fluted scales, a patterned mantle, gills, two cords you
+  can fly down, and terraces of nacre on the core. 9,053 prisms.
+- **Bait Ball**: about three thousand fish turning as one, and four sailfish, each in the hollow it has opened. 10,783 prisms.
+- **Phages**: six on the core with the thread spooled in their open heads, and the core's own thread, torn loose, as a
+  closed ladder that winds through all eight corners between them. 10,514 prisms.
+- **Pitcher**: the core lies in the belly of one jug, behind clear windows, with a rippling pool round it. 6,841 prisms.
+
+What they ask of the game: a creature that coats what it holds; one that counts as one but is drawn as a thousand; one
+that spends its mass on the core to raise young; a plant whose skin withers before its veins; a plant that is a room.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf

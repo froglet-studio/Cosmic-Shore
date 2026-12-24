@@ -168,30 +168,6 @@ def spiralworms(w):
                 a += 17 / max(R, 24)
 
 
-def clams(w):
-    for i, d in enumerate(OCTA):
-        s = Seat(d * 690, d, (.4, .9, 1.7, .2, .6, 2.6)[i])
-        R, dom, two = 330, T[i % 3], T[(i + 1) % 3]
-        for m in (-1, 1):
-            tilt = .78
-            zed = W.unit(s.z * math.cos(tilt) + s.y * m * math.sin(tilt))    # the valve's own up
-            out = W.unit(s.y * m * math.cos(tilt) - s.z * math.sin(tilt))    # its bulge
-            def valve(u, v, zed=zed, out=out, lift=0.0, m=m):
-                a = (2 * u - 1) * 1.38
-                fl = math.cos(a * 9.2)
-                r = R * (.10 + .90 * v) * (1 - .10 * abs(a)) * (1 + .075 * fl * v)
-                b = 120 * math.sin(math.pi * v ** .75) * math.cos(a * .8) + 30 * fl * v
-                return s.p(0, 0, -150) + s.x * r * math.sin(a) + zed * r * math.cos(a) + out * (b + lift)
-            surface(w, valve, 44, 11, lambda a, b, dom=dom, two=two: N if b % 4 == 3 else dom, 6, .86)
-            lip = [valve(u, 1.0, lift=-14) + out * -10 for u in np.linspace(.01, .99, 150)]
-            w.rod(lip, 22, 10, 15, lambda k, n, two=two: two if k % 3 else N, normal=zed)
-            lip = [valve(u, .90, lift=-30) for u in np.linspace(.03, .97, 130)]
-            w.rod(lip, 24, 6, 15, two, normal=out)
-        c = s.p(0, 0, 40)
-        for k, q in enumerate(W.fibonacci(130)):
-            w.plate(c + q * 72, q, W.tangent_pair(q)[0], (16, 6, 16), N)
-
-
 def wentletraps(w):
     for i, d in enumerate(W.fibonacci(6)):
         s = Seat(d * 790, W.unit(np.cross(d, W.fibonacci(6)[(i + 2) % 6]) + .15 * d), i)
@@ -216,75 +192,6 @@ def wentletraps(w):
                     a = j * TAU / m
                     o = x * math.cos(a) + y * math.sin(a)
                     w.plate(p2 + o * r2 * .93, o, z, (2 * r2 * math.sin(math.pi / m) * .7, 3, gap * .55), two)
-
-
-def phages(w):
-    g = (1 + 5 ** .5) / 2
-    V = np.array([W.unit(v) for v in [(0, a, b * g) for a in (-1, 1) for b in (-1, 1)] + [(a, b * g, 0) for a in (-1, 1) for b in (-1, 1)] + [(a * g, 0, b) for a in (-1, 1) for b in (-1, 1)]])
-    e = min(np.linalg.norm(V[0] - V[k]) for k in range(1, 12)) * 1.01
-    F = [(a, b, c) for a in range(12) for b in range(a) for c in range(b) if max(np.linalg.norm(V[a] - V[b]), np.linalg.norm(V[b] - V[c]), np.linalg.norm(V[a] - V[c])) < e]
-    E = [(a, b) for a in range(12) for b in range(a) if np.linalg.norm(V[a] - V[b]) < e]
-    for i, d in enumerate(W.fibonacci(7)):
-        s = Seat(d * 420, d, i)
-        dom, two = T[i % 3], T[(i + 1) % 3]
-        # turn the head so that a corner looks out along the axis
-        F0 = W.frame(V[0])
-        turn = np.column_stack([s.x, s.y, s.z]) @ F0.T
-        X = V @ turn.T
-        R, c = 168, s.p(0, 0, 505)
-        for a, b in E:
-            w.rod([c + X[a] * R, c + X[b] * R], 13, 11, 25, N, normal=W.unit(X[a] + X[b]))
-        for a, b, k in F:
-            m = 5
-            for p in range(m):
-                for q in range(m - p):
-                    for up in ((1, 1), (2, 2)):
-                        u, v = (p + up[0] / 3) / m, (q + up[1] / 3) / m
-                        if u + v > .97 or (up[0] == 2 and p + q > m - 2):
-                            continue
-                        n = W.unit(X[a] + X[b] + X[k])
-                        w.plate(c + (X[a] * (1 - u - v) + X[b] * u + X[k] * v) * R * .985, n, X[b] - X[a], (17, 4, 17), dom)
-        w.ring(s.p(0, 0, 330), s.z, 42, 12, 10, 12, N)
-        for k in range(16):                                 # the sheath, a six-started screw
-            w.ring(s.p(0, 0, 130 + k * 12), s.z, 34, 9.5, 11, 9, two if k % 2 else dom)
-        for r in (20, 42, 62):
-            w.ring(s.p(0, 0, 112), s.z, r, 14, 12, 6 if r < 30 else 12, N)
-        for k in range(6):
-            a = k * TAU / 6
-            hip, knee, foot = s.polar(66, a, 112), s.polar(250, a, 262), s.polar(345, a, 62)
-            w.rod([hip, knee], 13, 11, 28, two, taper=lambda t: 1.2 - .3 * t)
-            w.rod([knee, foot], 10, 9, 28, lambda j, n, two=two: N if j == n - 1 else two, taper=lambda t: 1.1 - .5 * t)
-            w.rod([s.polar(58, a + .5, 104), s.polar(70, a + .5, 40)], 9, 9, 20, N, W.DANGER)
-
-
-def baitball(w):
-    ax = W.unit([.25, 1, .18])
-    for k, d in enumerate(W.fibonacci(5200)):
-        lon, lat = math.atan2(d[2], d[0]), math.asin(np.dot(d, ax))
-        s = math.sin(3 * lon + 4.5 * lat)
-        if abs(lat) > 1.22 or s < -.62:                     # open at both ends, and parted by three lanes
-            continue
-        lay = k % 3
-        r = (560 + 95 * lay + 70 * s) * (1 + .10 * math.cos(lat * 2))
-        z = W.unit(np.cross(ax, d) + (.45 - .22 * lay) * W.unit(ax - d * np.dot(ax, d)) + .06 * math.sin(k * 2.4) * d)
-        lane = int(((3 * lon + 4.5 * lat + .9) / TAU) % 3)
-        c = d * r
-        side = W.unit(np.cross(d, z))
-        w.plate(c, side, z, (13, 6, 27), T[lane])
-        w.plate(c - z * 21, side, z, (8, 3, 11), N if lay else T[lane])
-    for i in range(4):                                      # the hunters, bill first
-        a = i * TAU / 4 + .4
-        c = 960 * W.unit(np.array([math.cos(a), .45 * math.sin(a * 2 + 1), math.sin(a)]))
-        z = W.unit(np.cross(ax, W.unit(c)) - .30 * W.unit(c))
-        up = W.unit(W.unit(c) - z * np.dot(W.unit(c), z))
-        P = [c + z * q for q in np.linspace(-190, 170, 50)]
-        loft(w, P, 6 + 46 * np.sin(np.linspace(.12, 2.95, 50)) ** .8, lambda a, k, m, n: N, step=18, pane=18, ref=up, squash=.6)
-        w.rod([c + z * 175, c + z * 320], 8, 8, 24, N, W.DANGER)
-        for q in range(16):
-            b = c + z * (120 - q * 17) + up * (18 + 30 * math.sin(.3 + q / 6))
-            w.rod([b, b + up * (125 * math.sin(math.pi * (q + 2) / 18)) - z * 26], 14, 3, 24, T[i % 3], normal=np.cross(up, z))
-        for m in (-1, 1):
-            w.rod([c - z * 190, c - z * 265 + up * m * 105], 19, 5, 26, T[i % 3], taper=lambda t: 1.3 - .9 * t)
 
 
 # ── built and laid by living hands ───────────────────────────────────────────────────────────
@@ -347,31 +254,6 @@ def sunflowers(w):
                 surface(w, ray, 2, 6, dom, 3)
 
 
-def pitchers(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        s = Seat(d * 505, W.unit(d + .22 * w.rng.normal(size=3)), i * 1.3)
-        dom, two, H = T[i % 3], T[(i + 1) % 3], 420 + 50 * math.sin(i * 2)
-        prof = smooth([(0, 26), (.10, 62), (.26, 98), (.42, 104), (.58, 84), (.72, 76), (.88, 92), (1, 120)], 60)
-        P = np.array([s.p(70 * (1 - t) ** 2.4 - 0, 0, H * t) for t in prof[:, 0]])
-        loft(w, P, prof[:, 1], lambda a, k, m, n, dom=dom, two=two: two if (k * 5 + a * 3) % 11 < 2 or a > m - 3 else dom, step=22, pane=23, ref=s.y,
-             skip=lambda a, k, m, n: 2 <= a <= 6 and k < n * .24)
-        for k in range(46):                                 # the ribbed lip
-            a = k * TAU / 46
-            c = s.polar(127, a, H + 10 + 26 * math.cos(a))
-            o = s.polar(1, a) - s.o
-            for q in (-1.0, -.15, .7, 1.5):
-                e = o * math.cos(q) * 20 + s.z * math.sin(q) * 20
-                w.plate(c + e, W.unit(e), np.cross(W.unit(e), s.polar(1, a + math.pi / 2) - s.o), (12, 5, 15), N if k % 2 else two)
-        def lid(u, v):
-            a = (u - .5) * 2.0
-            r = 235 * v
-            return s.p(-120, 0, H + 62) + (s.x * .84 + s.z * .54) * r * math.cos(a) * 1.05 + s.y * r * math.sin(a) * .86 + W.unit(s.z * .84 - s.x * .54) * (30 * math.sin(v * 2.6) - 22 * a * a * v)
-        surface(w, lid, 9, 8, lambda a, b, dom=dom: N if a == 4 else dom, 5, skip=lambda a, b: b < 1)
-        w.rod([s.p(-112, 0, H - 8), s.p(-140, 0, H + 34), s.p(-92, 0, H + 80)], 44, 14, 24, dom, normal=s.x)
-        c = smooth([s.p(70, 0, 0), s.p(120, 0, -40), s.p(200, 20, 0), s.p(225, 40, 110), s.p(170, 60, 190)], 60)
-        w.rod(c, 14, 14, 20, two, taper=lambda t: 1.2 - .6 * t)
-
-
 def flytraps(w):
     for i, d in enumerate(W.fibonacci(8)):
         s = Seat(d * 735, d, i * 1.2)
@@ -400,34 +282,6 @@ def flytraps(w):
         w.rod(stem, 34, 16, 24, dom, normal=s.y)
         for m in (-1, 1):
             surface(w, lambda u, v, m=m: d * 440 + s.x * m * (14 + 170 * v) + d * (110 * v - 60 * v * v) + s.y * (u - .5) * 92 * math.sin(math.pi * (.15 + .85 * v)), 3, 7, dom, 4)
-
-
-def husks(w):
-    for i, d in enumerate(W.fibonacci(8)):
-        s = Seat(d * 1010, -d, i)
-        dom, two, H, K = T[i % 3], T[(i + 1) % 3], 400, 10
-        def at(t, a):
-            r = 178 * math.sin(math.pi * min(1, .04 + .93 * t ** .78)) ** .72
-            return s.polar(r * (1 + .10 * math.cos(a * 5)), a, H * t - 60)
-        for k in range(K):
-            a = k * TAU / K
-            w.rod([at(t, a) for t in np.linspace(0, 1, 46)], 12 if k % 2 == 0 else 7, 8, 21, dom, normal=lambda p: p - s.p(0, 0, 120))
-        n = 210                                             # the lace between the ribs
-        pts = []
-        for j in range(n):
-            t = .07 + .86 * (j + .5) / n
-            pts.append((t, j * W.GOLDEN))
-        X = np.array([at(t, a) for t, a in pts])
-        D = np.linalg.norm(X[:, None] - X[None], axis=2)
-        for a in range(n):
-            for b in np.argsort(D[a])[1:7]:
-                if a < b and not np.any(np.maximum(D[a], D[b]) < D[a, b] * .99):
-                    if D[a, b] < 75:
-                        w.rod([X[a], X[b]], 3.6, 3.6, 30, N if (a + b) % 4 == 0 else dom, normal=lambda p: p - s.p(0, 0, 120))
-        c = s.p(0, 0, 120)
-        for q in W.fibonacci(170):
-            w.plate(c + q * 82, q, W.tangent_pair(q)[0], (15.5, 7, 15.5), two)
-        w.rod(smooth([s.p(0, 0, -60), s.p(20, 0, -110), s.p(60, 10, -150)], 14), 14, 14, 20, N)
 
 
 def stiltroots(w):
@@ -476,13 +330,8 @@ NEAR = {
     "trilobites": by(OCTA[2], 800, 700, 380, 160, 58),
     "centipede": ride(back_line, .27, .10, 330, 72),
     "wentletraps": by(W.fibonacci(6)[2], 790, 640, 380, 120, 66),
-    "clams": by(OCTA[2], 690, 560, 240, 260),
-    "phages": by(W.fibonacci(7)[3], 700, 200, 620, 260),
     "spiralworms": by(W.fibonacci(9)[4], 860, 250, 420, 200),
-    "baitball": by(OCTA[2], 700, 300, 500, 200),
     "bubblenet": by(OCTA[2], 760, 300, 200, 100),
-    "pitchers": by(W.fibonacci(9)[4], 900, 330, 240, 160),
-    "husks": by(W.fibonacci(8)[3], 790, 100, 420, 170),
     "flytraps": by(W.fibonacci(8)[4], 830, 330, 300, 200),
     "stiltroots": by(OCTA[2], 620, 0, 420, 140),
     "sunflowers": by(W.fibonacci(7)[3], 830, 420, 260, 140),
@@ -500,13 +349,8 @@ LINEUP = {
     "trilobites": ("Trilobites", "Shed by living fauna: they grew, split their shells and swam on", "Slip in between the ribs and fly the hollow under the shell", "Star Moss, Map Lichen, Rock Tripe", "Beetle, Copepod, Plowsnout", "a trilobite, and a creature that sheds its shell as it grows"),
     "centipede": ("Centipede", "Living fauna: one animal, wrapped almost twice round the core", "Race the long back, or slalom the wave running down its legs", "Haircap, Reindeer Lichen, Frond", "Beetle, Weaver, Rootvole", "the centipede (the worm colony is the nearest thing in the game)"),
     "wentletraps": ("Wentletraps", "Fallen fauna: empty shells, only the ribs still whole", "Corkscrew down a spiral stair of ribs", "Coral, Star Moss, Lantern", "Ammon, Copepod, Brittlestar", "a sea snail"),
-    "clams": ("Giant Clams", "Living fauna: each pearl is the crystal that keeps it alive", "Dive between the lips, round the pearl and out", "Coral, Anemone, Reed", "Clawfish, Ray, Salp", "a giant clam that closes when a vessel comes near"),
-    "phages": ("Phages", "Living fauna: landed on the core on six legs each", "Weave the legs, then circle the crystal heads", "Quasicrystal, Spire, Lantern", "Spore, Wisp, Nettle", "a phage (in the lab, not in the game)"),
     "spiralworms": ("Spiral Worms", "Living fauna: they never leave their tubes, and only the crowns show", "Spin down the coloured spiral of each crown", "Coral, Anemone, Reed", "Clawfish, Copepod, Shark", "a rooted worm that snaps into its tube when passed"),
-    "baitball": ("Bait Ball", "Living fauna: thousands of small fish turning as one, with sailfish outside", "Join the current, or cut the shoal open", "Giant Kelp, Reed, Beard Lichen", "Shark, Tern, Whale", "a sailfish, and a small shoaling fish (the minnow is in the lab, not in the game)"),
     "bubblenet": ("Bubble Net", "Built by living fauna: whales blew three rising spirals to herd their food", "Climb a spiral as the bubbles swell from beads to rooms", "Giant Kelp, Veil Lantern, Lantern", "Whale, Tern, Copepod", "whales that blow bubbles"),
-    "pitchers": ("Pitchers", "Living flora: nine jugs, each with a window torn in its side", "Drop in at the ribbed lip and leave by the window", "Frond, Haircap, Lantern", "Bee, Wisp, Dragonfly", "a pitcher plant that swallows what lands in it"),
-    "husks": ("Lantern Husks", "Living flora: the husk has withered to lace and the fruit hangs on inside", "Slip through the lace and orbit the fruit", "Beard Lichen, Veil Lantern, Tendril", "Wisp, Bee, Lantern", "a plant that keeps its veins when its skin withers"),
     "flytraps": ("Flytraps", "Living flora: every lash round the mouth is a sting", "Dare the open jaws and clear the lashes", "Cacti, Moss Campion, Haircap", "Bee, Wisp, Beetle", "a trap that shuts"),
     "stiltroots": ("Stilt Roots", "Living flora: six trees that stand clear of the core on their own roots", "Run the arcade of arches under every tree", "Reed, Beard Lichen, Coral", "Heron, Tadpole, Rootvole", "a plant that grows roots down from above"),
     "sunflowers": ("Sunflowers", "Living flora: seven heads, their seeds packed in crossing spirals", "Orbit the petals, or trace one spiral of seeds inward", "Rosette, Moss Campion, Frond", "Bee, Swift, Dragonfly", "a flower head that turns"),

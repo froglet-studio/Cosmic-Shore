@@ -1733,6 +1733,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Lantern Husk, Pearl, Bait Ball, Phages and Pitcher (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lantern Husk**: in at a torn hole, once round between the lace and the core, out at another. Do the holes read as holes?
+2. **Pearl**: in over the lip, down the hollow of one of the two cords behind the core, out past the gills.
+3. **Bait Ball**: join the turn, then follow a sailfish down its hollow. The pink bills hurt. Frame rate in the thick of the shoal.
+4. **Phages**: fly along the ladder for a lap, then through an open face of a head. Is there room beside the coil?
+5. **Pitcher**: drop in over the lip (the pink teeth under it hurt), through a gap in the pool, out by a torn door.
+
 ## 🔴 World Turtle, Weaver Nests, Egg Ribbon, Slime Mould and Contrails (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
