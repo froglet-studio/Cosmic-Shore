@@ -321,6 +321,54 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 249b982438f92c3d8e5c6af64df01caa, type: 2}
     - {fileID: 11400000, guid: 6ff0e5f66753b670b1b7c3a175268001, type: 2}
     - {fileID: 11400000, guid: 1c392fa9520a8e329a92d9085f76c2a6, type: 2}
+  - Name: Flittermouse
+    ElementConfigs:
+    - {fileID: 11400000, guid: 811e5116cfe0c0a90c57966f8a80c41e, type: 2}
+    - {fileID: 11400000, guid: 1441701cf3134f294b9bab6aa8427577, type: 2}
+    - {fileID: 11400000, guid: 2f14f72d5bde369f10569db40ed41401, type: 2}
+    - {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}
+  - Name: BarnOwl
+    ElementConfigs:
+    - {fileID: 11400000, guid: f365467c1a78caaf43ba6d9e8494d87e, type: 2}
+    - {fileID: 11400000, guid: 36d013178b76eaafc19a621706afdbe9, type: 2}
+    - {fileID: 11400000, guid: f65cd04039d05d2dda8ebfcc63e7386c, type: 2}
+    - {fileID: 11400000, guid: e6ec358946af996746db843ca0cc96bd, type: 2}
+  - Name: Ant
+    ElementConfigs:
+    - {fileID: 11400000, guid: 87f80a40f7d91d15dbbea288bee2221f, type: 2}
+    - {fileID: 11400000, guid: c0ec701e5007f832e9f0ecdea9e8a84e, type: 2}
+    - {fileID: 11400000, guid: cd389f684390af18a8d58a5dffd120d2, type: 2}
+    - {fileID: 11400000, guid: e2fb01cef47273f4755429140cce4ab1, type: 2}
+  - Name: Olm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5fd3aba07924f30857c622fd80aa3b57, type: 2}
+    - {fileID: 11400000, guid: c1abf581c228d53ca9fb64a72a544b3b, type: 2}
+    - {fileID: 11400000, guid: 0b604da9be9c2e4dd6a01707313f899f, type: 2}
+    - {fileID: 11400000, guid: 6b8dc4943a22bd970b239a8cdc7c21ea, type: 2}
+  - Name: Stag
+    ElementConfigs:
+    - {fileID: 11400000, guid: 092a95d4254c91fb0157ee2c8275bee2, type: 2}
+    - {fileID: 11400000, guid: f2f15870c554867dfe2adcad1b4e55b9, type: 2}
+    - {fileID: 11400000, guid: 6a39bba8a34877fa4f8524036902a655, type: 2}
+    - {fileID: 11400000, guid: a4c619068c323fa4d11423660b40b8fc, type: 2}
+  - Name: Sidewinder
+    ElementConfigs:
+    - {fileID: 11400000, guid: 08cb16884cfc8b3f0697188b4fcfd6c2, type: 2}
+    - {fileID: 11400000, guid: 0d863873be88388a6031f45d8c01fd7e, type: 2}
+    - {fileID: 11400000, guid: 311ac07fd8b50314e8442e6e1f3e344b, type: 2}
+    - {fileID: 11400000, guid: c069f71f9d2dc171d547253c7d189967, type: 2}
+  - Name: Tumbleweed
+    ElementConfigs:
+    - {fileID: 11400000, guid: 92e54c0cedd981b534c555cf1f3223d1, type: 2}
+    - {fileID: 11400000, guid: fb16b9d1536f2bae28282b8f475011a6, type: 2}
+    - {fileID: 11400000, guid: b542b188a990995317b63c0d8c37e5bc, type: 2}
+    - {fileID: 11400000, guid: c85ae1bb33644c8ca1d2e58437bc1c38, type: 2}
+  - Name: Deathstalker
+    ElementConfigs:
+    - {fileID: 11400000, guid: e8b95090ccf384373d569ba4147a25e3, type: 2}
+    - {fileID: 11400000, guid: 98b252d9d3c90463dea95e7fb144e989, type: 2}
+    - {fileID: 11400000, guid: 5ee21371e2d779af0dfce4ee17e7f1be, type: 2}
+    - {fileID: 11400000, guid: 9c55b86cb93bda978e0b9e8fe4cd4663, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -905,6 +953,22 @@ MonoBehaviour:
     Description: "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body."
   - Species: Diadem
     Description: "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body."
+  - Species: Flittermouse
+    Description: "A bat with ears as long as its body and scalloped wings on long fingers. It hears all round and turns on a coin."
+  - Species: BarnOwl
+    Description: "Two huge round eyes between two broad soft wings. Slow, silent, and it sees far ahead."
+  - Species: Ant
+    Description: "Three beads on a thread: open jaws, bent feelers, six quick limbs and a great striped bulb. Best in a crowd."
+  - Species: Olm
+    Description: "A pale blind cave salamander: feathered gills, tiny limbs, and a body that goes on and on. Slow and sure."
+  - Species: Stag
+    Description: "A deer in full leap, wearing a crown wider than he is long. He gathers, throws himself forward and hangs there."
+  - Species: Sidewinder
+    Description: "A horned viper that throws itself along in loops, a diamond-backed body behind an arrow of a head, and a rattle."
+  - Species: Tumbleweed
+    Description: "An open ball of thorny twigs with a light caught in it, that never stops rolling. Harmless until you meet its sting."
+  - Species: Deathstalker
+    Description: "A scorpion seen from above: two great pincers held wide, eight limbs, a tail of beads and its needle."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

@@ -164,6 +164,8 @@ FAUNA = [
     ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
     # the creatures of the Moth Court, Kraken and Urchins cells (2026-12-24)
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
+    # the dunes, forests and caves (2026-12-24): each element is its own body
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -344,6 +346,14 @@ DESCRIPTIONS = {
     "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
     "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
     "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Flittermouse": "A bat with ears as long as its body and scalloped wings on long fingers. It hears all round and turns on a coin.",
+    "BarnOwl": "Two huge round eyes between two broad soft wings. Slow, silent, and it sees far ahead.",
+    "Ant": "Three beads on a thread: open jaws, bent feelers, six quick limbs and a great striped bulb. Best in a crowd.",
+    "Olm": "A pale blind cave salamander: feathered gills, tiny limbs, and a body that goes on and on. Slow and sure.",
+    "Stag": "A deer in full leap, wearing a crown wider than he is long. He gathers, throws himself forward and hangs there.",
+    "Sidewinder": "A horned viper that throws itself along in loops, a diamond-backed body behind an arrow of a head, and a rattle.",
+    "Tumbleweed": "An open ball of thorny twigs with a light caught in it, that never stops rolling. Harmless until you meet its sting.",
+    "Deathstalker": "A scorpion seen from above: two great pincers held wide, eight limbs, a tail of beads and its needle.",
     "Octopus": "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body.",
     "Diadem": "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body.",
     "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
