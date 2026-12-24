@@ -14025,7 +14025,10 @@ over the first 35 cells the middle view was 14 per cent full and nothing passed 
 would lie in and a middle size between the big things (`detail.py`). The first six: Whale Fall (rippled ooze, loose bones, bone
 worms, marine snow), Nautilus (now a horn that widens 25 fold with flames on a pale shell; scallops, turret shells, bubbles), Orb Webs (funnels,
 young webs, wrapped prey, a tangle), Thistledown (grass combed by the wind, buds, lost seeds), Cones (young pines, litter, beards of
-lichen) and Peacock (nested teardrops, crests, down). Every world stays under 11,000 prisms, so a voyage can lay it whole.
+lichen) and Peacock (nested teardrops, crests, down). The next six: Anemones (barnacles feeding, sea stars, young jellies), Fiddleheads (the
+heart-shaped first life of a fern, fallen fronds, sprung spore cases), Plumes (a coat of small feathers, moulted ones in the air), Double
+Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral rubble, feather stars standing and swimming) and Curtains
+(sea ice cracked into floes, corkscrews of light down the field lines, ice needles). Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the

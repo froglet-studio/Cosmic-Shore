@@ -198,6 +198,11 @@ rich with it in one day. What worked:
 - **Never give two cells the same ground.** It is what a pilot sees most of.
 - **Quiet ground, loud subject.** The first ooze was in the teams' colours and swallowed the skeleton. Four ridges in five became the neutral
   blue and the bones came forward. The other way works when the ground IS the pattern: Peacock's teardrops nest all three colours.
+- **Grounds taken so far:** rippled ooze (Whale Fall), scallops (Nautilus), silk funnels (Orb Webs), combed grass (Thistledown), needle litter
+  (Cones), nested teardrops (Peacock), barnacles and sea stars (Anemones), fern hearts and fallen fronds (Fiddleheads), a coat of small
+  feathers (Plumes), beads on a string (Double Helix), coral rubble and feather stars (Sea Fans), cracked sea ice (Curtains). Add yours.
+- **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
+  same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
   vessel, and grain that passes the wing.
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
@@ -207,6 +212,11 @@ rich with it in one day. What worked:
 
 Lessons from the pictures so far:
 
+- **One great subject that holds the core beats six copies round it** (Pearl, World Turtle, Pitcher). When copies leave the space empty, use
+  fewer and join them with one long line to fly.
+- **Many small things with a shared grain are the richest of all.** Bait Ball scores view 28, bare 0, three 71.
+- **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
+- **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
 - **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
   thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
 - **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.

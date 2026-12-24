@@ -2,11 +2,13 @@
 
 The twists are plants (TwinHelix, Tools/Build/subject_figures.py). The world is how such thread is kept: nine drums on
 an outer necklace, the thread wound nearly twice round each and hanging slack to the next. The drums are open tubes.
+Under them the core is wrapped in the same thread packed for the night, bead after bead, and loose rungs drift between.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "helix"
@@ -42,6 +44,58 @@ def drum(w, c, axis, dom, other, R=74.0, H=112.0):
     return p[0], p[-1]
 
 
+def bead(w, d, go, dom, other, r=18.0):
+    """The drum again, a tenth the size: six staves lying on the ground, and one turn and a half of thread."""
+    side = np.cross(d, go)
+    c = d * (434 + r)
+    w.part = "bead"
+    for k in range(6):
+        o = d * math.cos(k * math.tau / 6) + go * math.sin(k * math.tau / 6)
+        w.add(c + o * r * 0.62, W.frame(side, o), (r * 0.66, 3.4, r * 1.5), dom if k % 2 else other)
+    w.part = "wrap"
+    w.rod([c + (d * math.cos(a) + go * math.sin(a)) * (r + 4) + side * r * (a / 9.4 - 0.5) for a in np.linspace(0, 9.4, 16)], 5.5, 3, 19, W.BLUE,
+          normal=lambda q, c=c: q - c)
+
+
+def rung(w, at, axis, along, size, a, b):
+    """A loose rung: two plates that fit each other, each with its bit of rail."""
+    w.part = "rung"
+    for m, dom in ((-1, a), (1, b)):
+        w.plate(at + along * m * size * 0.30, axis, along, (size * 0.34, 2.8, size * 0.46), dom)
+        w.add(at + along * m * size * 0.66, W.frame(W.unit(np.cross(axis, along) + axis * 0.5 * m), along), (4, 4, size * 0.62), W.BLUE)
+
+
+def packed(w, rng):
+    room = D.Room(w)
+    lines = D.streams(D.wander(21, 1.5), 0.168, step=0.029, longest=64, shortest=12, seed=6)
+    for i, line in enumerate(lines):
+        w.part = "string"
+        hold = 0
+        for k in range(len(line) - 1):
+            d = line[k]
+            if not room.free(d * 446, 12, 26):
+                continue
+            go = W.unit(line[k + 1] - d)
+            if k % 4 == 1:
+                bead(w, d, go, W.TEAMS[(i + hold) % 3], W.TEAMS[(i + hold) % 3] if k % 8 == 1 else W.BLUE)
+                hold += 1
+            elif k % 4 == 3:
+                w.part = "string"
+                w.rod([line[k - 1] * 441, line[k] * 436, line[k + 1] * 441], 5, 4, 12, W.BLUE, normal=d)
+    room.see()
+    n = 0
+    for _ in range(900):
+        d = W.unit(rng.normal(size=3))
+        size = 24 + 26 * rng.random() ** 1.5
+        p = d * rng.uniform(540, 1130)
+        if n < 280 and room.free(p, size * 0.8 + 12):
+            axis = W.unit(rng.normal(size=3))
+            along = W.unit(np.cross(axis, rng.normal(size=3)))
+            rung(w, p, axis, along, size, W.TEAMS[n % 3], W.TEAMS[(n + 1 + n // 3 % 2) % 3])
+            room.see()
+            n += 1
+
+
 def build(w):
     n, spots = 9, []
     for i in range(n):
@@ -65,11 +119,13 @@ def build(w):
         if max(d @ f for f in FEET) < 0.93:
             w.sow(d * 420, d, W.BED if k % 2 else W.CLIMB)
             k += 1
+    packed(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
     "whole": {"azimuth": 24, "elevation": 18, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
     "strand": {"pos": [860, 640, 60], "target": [120, 560, 330], "fov": 72},
+    "ground": {"pos": [300, 80, 480], "target": [-120, -40, 440], "fov": 84},
     "drum": {"pos": [720, 120, 420], "target": [0, 260, 560], "fov": 78},
     "over": {"azimuth": 70, "elevation": 60, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
 }
