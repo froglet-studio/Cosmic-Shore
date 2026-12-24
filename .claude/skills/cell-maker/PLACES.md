@@ -28,6 +28,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Lay the wall in rows that follow the thing itself (a lava tube's flow lines, a burrow's turns), worked out exactly. `quilt.py` is for walls
   that have no rows of their own.
 - Neutral blue works as an outline round windows and mouths when what lies on the other side is a team colour.
+- **A picture on a wall works, and it carries.** The Painted Cave draws beasts 800 units long as a raised outline in one team, the
+  back filled in and the belly left bare, on a wall of plain blue courses. They stay readable at any distance in the real game.
+- **Things everybody knows the shape of** (a goblet, a crown, a sword, a key) read at a glance where a rock form needs a second look.
+- A cave that looks jumbled usually changes colour on every small piece. Make the pieces two or three times bigger, give the
+  wall one colour, and let only one kind of thing carry the rest (Geode, Glow-worm Grotto).
+- Stripes over a quilted wall (folded marble) broke into loose slabs in three tries: the rows cannot follow the stripe and the
+  curve of a tunnel at once.
 - What hangs or stands in a cave differs in colour from the wall behind it, or it is not there.
 - Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
 - Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane

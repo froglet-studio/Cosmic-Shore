@@ -1754,6 +1754,14 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Painted Cave**: fly low over the floor and look up, then climb through a scaffold. Can you name each beast at speed?
+2. **The Hoard**: through a crown, through a ring, into a goblet and out. Is each one wide enough for a big vessel?
+3. **Geode, Moulin, Glow-worm Grotto, Paper Nest**: bigger pieces and one colour to a wall. Are they easier to read than before, and is anything you liked gone?
+
 ## 🔴 Two more cave cells, fifth batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.

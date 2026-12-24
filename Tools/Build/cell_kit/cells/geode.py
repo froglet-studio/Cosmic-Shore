@@ -80,13 +80,14 @@ def build(w):
     rng = np.random.default_rng(SEED)
     B = beams(rng)
     w.part = "beam"
+    B.sort(key=lambda b: -b[2] * np.linalg.norm(b[1] - b[0]))
     for k, (p, q, half) in enumerate(B):
         go = W.unit(q - p)
         L = np.linalg.norm(q - p)
         whole = L < 1500                                       # the longest broke off part way and end in a point
         end = L if whole else L * 0.62
         u, v = W.tangent_pair(go)
-        c = W.TEAMS[k % 3]
+        c = W.TEAMS[(0, 1, 2, 2, 1, 0)[k % 6]]
         n = int((end - 30) / 74)
         for f in range(6):
             a = math.tau * f / 6
@@ -110,7 +111,14 @@ def build(w):
                 pts.append(D[i] * (RIND + 22 - band * 19))
             w.rod(pts, 17, 11, 34, (W.BLUE, W.TEAMS[0], W.BLUE, W.TEAMS[1], W.BLUE, W.TEAMS[2])[band], closed=True, normal=lambda m, c=c: W.unit(c - W.unit(m) * (c @ W.unit(m))), fill=0.88)
     F, h = W.unit(rng.normal(size=(7, 3))) * 3.2, rng.uniform(0, 6, 7)
-    zone = lambda d: int(np.argmax([math.sin(0.62 * F[k] @ d + h[k]) for k in (0, 1, 2)]))      # each stretch of wall is one colour
+    C = W.fibonacci(12)                                        # each stretch of wall is one colour, and the colours share it evenly
+    wall = [d for d in W.fibonacci(560) if edge(d)[0] > 0.075]
+    near = lambda d: int(np.argmax(C @ W.unit(d + 0.10 * np.sin(5 * d[[1, 2, 0]]))))
+    many, share, team = np.bincount([near(d) for d in wall], minlength=len(C)), [0, 0, 0], {}
+    for k in np.argsort(-many):
+        team[k] = int(np.argmin([share[t] + 0.35 * many.max() * sum(team.get(j) == t for j in np.argsort(-(C @ C[k]))[1:4]) for t in range(3)]))
+        share[team[k]] += many[k]
+    zone = lambda d: team[near(d)]
     w.part = "rind"
     for d in W.fibonacci(2300):
         if edge(d)[0] > 0.045:
@@ -151,7 +159,7 @@ def eye(at, to, fov=84):
 _c = CRACKS[0][0]
 _u, _v = W.tangent_pair(_c)
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 33, "elevation": 29, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "crack": eye(_c * 1500 + _u * 300, _c * 300, 62),
     "hall": eye(W.unit(_c + _u * 0.9) * 800, W.unit(_v - _c * 0.3) * 800, 90),
     "teeth": eye(W.unit(-_c + _u * 0.4) * 720, W.unit(-_c - _u * 0.5 + _v * 0.3) * 1100, 90),
