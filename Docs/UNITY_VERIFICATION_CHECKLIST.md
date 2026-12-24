@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Cell skies and the second set of cell parts (`claude/cell-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] EditMode: `CellPartsTests` green (`EverySkyIsTheGamesOwnSkyInItsOwnColours` is new).
+- [ ] Toy Box, Cell Selector: Snowfall (many stars), Combwild (a warm heart on one side), Thistledown (a wide torn galaxy), Lotus (lit water). Then any cell without a sky: the usual sky is back.
+- [ ] Leave the Toy Box from Lotus for a game and come back: each scene has its own sky, not Lotus's.
+- [ ] In Lotus, put on another colour set: the sky changes with it, and changes back.
+- [ ] Settings: Low preset in Lotus draws the baked sky; High brings Lotus's sky back.
+- [ ] Frame rate in Snowfall (more stars) and Thistledown (a wide band) against a cell with the usual sky, on a PC and a phone.
+
 ### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 `Docs/CELL_PARTS.md` says what each part is.
@@ -32671,3 +32680,17 @@ No "after" number exists yet. Verified outside Unity only.
       from the first frame of the close; no black or frozen area.
 - [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
 - [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
+
+## 🔴 The first six forest cells (2026-12-24, `claude/forest-cells-1`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shycrowns,strangler,scaletrees,redwoods,dragonsblood,mangrove}.py`. Judged from
+offline pictures.
+
+- [ ] Toy Box, Cell Selector: each of Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees and Mangrove Creek
+      builds, and nothing stands inside the core or outside the membrane.
+- [ ] Shy Crowns: the gaps between the crowns are wide enough to fly at speed, and the blue edge leaves mark them.
+- [ ] Strangler Figs: up the hollow of a tower and out through a window; along a root bridge to the next tower.
+- [ ] Hollow Redwoods: in one door of a trunk and out the other (the mushrooms inside leave room); through a fallen log.
+- [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
+- [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
+- [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.

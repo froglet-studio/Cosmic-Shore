@@ -250,6 +250,7 @@ def cell_config(m, Lad):
         f"  MembranePrefab: {{fileID: {a[0]}, guid: {a[1]}, type: 3}}\n"
         f"  NucleusPrefab: {{fileID: {n[0]}, guid: {n[1]}, type: 3}}\n"
         f"  CytoplasmPrefab: {{fileID: {c[0]}, guid: {c[1]}, type: 3}}\n"
+        + ("  Sky: {fileID: %d, guid: %s, type: 2}\n" % worn["sky"] if "sky" in worn else "") +
         f"  CellModifiers:\n  - {{fileID: {mod[0]}, guid: {mod[1]}, type: 3}}\n"
         f"  SpawnProfile: {{fileID: 11400000, guid: {guid(m.KEY, f'{m.NAME} Cell Spawn Profile')}, type: 2}}\n"
         f"  EnvironmentPrefab: {{fileID: {COMPONENT}, guid: {guid(m.KEY, 'prefab')}, type: 3}}\n"

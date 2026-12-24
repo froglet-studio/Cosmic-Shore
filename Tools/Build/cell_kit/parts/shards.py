@@ -100,8 +100,51 @@ def ring():
     return M.join(hoop, *(M.spike((2.3 * math.cos(b), 2.3 * math.sin(b), -2.3), (0, 0, 5.6), 0.16, 3) for b in a[::3]))
 
 
+def petal():
+    """One petal, cupped, with a notch in its rim."""
+    f = lambda s, q: [q * 2.9 * math.sin(math.pi * (0.06 + 0.62 * s)) ** 1.1, 1.1 * q * q * (1 - 0.3 * s) + 1.3 * s * s, 4.4 - 8.6 * s + 0.9 * s * (1 - abs(q))]
+    return outward(M.sheet(f, (0, 0.35, 0.7, 1), (-1, 0, 1), 0.16))
+
+
+def feather():
+    """Down: a quill, and a vane that has split."""
+    vane = lambda a, b, w: M.sheet(lambda s, q: [q * w * math.sin(math.pi * (0.1 + 0.8 * s)), 0.35 * abs(q) + 0.9 * (a + (b - a) * s) ** 2 / 25,
+                                                 a + (b - a) * s - 1.3 * abs(q)], (0, 0.5, 1), (-1, 0, 1), 0.14)
+    return M.join(M.spike((0, 0, -4.5), (0, 0, 6.6), 0.2, 3), outward(vane(2.8, -1.2, 1.5)), outward(vane(-1.6, -5.8, 1.7)))
+
+
+def minnow():
+    ring = lambda z, h, w: np.array([[w, 0, z], [0, h, z], [-w, 0, z], [0, -h * 0.85, z]])
+    body = M.skin([ring(-3.4, 0.28, 0.14), ring(0.2, 1.45, 0.62), ring(3.2, 1.05, 0.55), ring(5.4, 0.2, 0.15)])
+    tail = M.skin([ring(-5.9, 1.55, 0.08), ring(-3.2, 0.2, 0.12)])
+    return M.join(outward(body), outward(tail))
+
+
+def drop():
+    """A drop drawn out by its fall."""
+    rings = [M.loop(5, r, turn=0.3) + np.array([0, 0, z]) for z, r in ((-6.5, 0.08), (-1.5, 0.55), (2.2, 1.2), (3.7, 1.0), (4.6, 0.35))]
+    return outward(M.skin(rings))
+
+
+def ash():
+    """A curl of burnt paper."""
+    f = lambda s, q: [2.3 * math.sin(2.6 * (s - 0.5)) * (1 + 0.2 * q), 2.3 * math.cos(2.6 * (s - 0.5)) - 1.6 + 0.4 * q * s, q * (3.1 - 1.2 * abs(s - 0.4)) + 1.4 * s]
+    return outward(M.sheet(f, (0, 0.33, 0.66, 1), (-1, 0.1, 1), 0.16))
+
+
+def burr():
+    """A seed that wants to be carried: a long body and hooked spines."""
+    out = [M.spike((0, 0, -2.6), (0, 0, 4.6), 0.95, 5, shoulder=0.45)]
+    for i in range(9):
+        a, z = i * 2.4, -2.0 + 0.55 * i
+        d = np.array([math.cos(a), math.sin(a), 0])
+        out.append(M.spike(d * 0.5 + (0, 0, z), d * 2.7 + (0, 0, z - 1.0), 0.2, 3))
+    return M.join(*out)
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
-          "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring}
+          "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
+          "Drop": drop, "Ash": ash, "Burr": burr}
 
 
 def mesh(name):
