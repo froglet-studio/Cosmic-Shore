@@ -1737,8 +1737,10 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
    end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
 9. Cell Selector: Lotus, Cones and Radiolaria. Can a vessel drop into a lotus and leave between two petals? Do a cone's scales
    run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
-10. In any of these nine cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
-   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all nine draw.
+10. Cell Selector: Diatoms and Frogspawn. Do the great discs stand flat, and does a vessel fit down the filaments of barrels? Is
+   there something curled in every egg, and can you see it from outside?
+11. In any of these eleven cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all twelve draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
