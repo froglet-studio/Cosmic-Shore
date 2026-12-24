@@ -242,12 +242,16 @@ rich with it in one day. What worked:
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
-  (Trumpets), stinkhorn eggs (Lantern Cages). Add yours.
+  (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
   vessel, and grain that passes the wing.
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
+- **The cell's own creatures eat it, the thickest place first.** In a calm cell every grazer heads for the densest mass that is not its own
+  colour, so a herd opens one hole at a time. Twenty-four grazers took a sixth of Stringwork in five minutes, one whole stretch of tunnel
+  within two (measured in Amoebius). That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
+  as well as at the first second, and see that the cell still reads with a hole in its thickest part: a line repeated eight times does.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `richness.py` prints how
   many were refused.
@@ -280,6 +284,13 @@ Lessons from the pictures so far:
 - **Thin and many beats thick and few** for anything grown: twice the twigs at three quarters the width made the fans lace.
 - **Rotate the three colours along a repeat** (rib by rib, room by room) when a cell has one subject; give each subject
   its own colour when it has several.
+- **Flat faces are the best buy there is.** `detail.facet` fills any flat, convex face. Give it a `border`: without one every slanting edge is
+  a staircase, and the same crane went from scrap to folded paper with that one change. Twelve folded sheets cost 3,500 prisms and read from
+  across the cell. A face seen only edge-on vanishes, so open thin parts (a neck, a tail) into a V. Colour a creased ground by its peaks.
+- **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
+  cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
+  flat star by its own thickness for the same reason.
+- **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.
