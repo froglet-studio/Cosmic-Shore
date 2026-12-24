@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Strangler Figs Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7e9549fc8c887d0eb8db73eee9cd6d80, type: 2}
+  - {fileID: 11400000, guid: 352ad06d9c0370576ea1e39180b6d064, type: 2}
+  - {fileID: 11400000, guid: 3e17a7c91789fc9dc6775742f6e45de4, type: 2}
+  - {fileID: 11400000, guid: 1401107512391d6d8a4c34306d9f255b, type: 2}
+  - {fileID: 11400000, guid: 575de39d2e527226a4a667465496e135, type: 2}
+  - {fileID: 11400000, guid: 2f8da818d9e974038217f99181cf13d1, type: 2}
+  - {fileID: 11400000, guid: 090f551c15fc0509f4b835b8cd1a2cb9, type: 2}
+  - {fileID: 11400000, guid: df546f685cd039cd3acf25aeb9c8bb7d, type: 2}
+  - {fileID: 11400000, guid: a5377585e015e312364b61e697b9c41b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
+  - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
+  - {fileID: 11400000, guid: cc391491649a39662023c4ef3bb51aac, type: 2}
+  - {fileID: 11400000, guid: 7627c54b6a49a6218367af390f948475, type: 2}
+  - {fileID: 11400000, guid: 2c9c790b4e1de6e032e6080358b3d118, type: 2}
+  - {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}
+  - {fileID: 11400000, guid: 1b98a4aa7249d09a45f895c2431fac9f, type: 2}

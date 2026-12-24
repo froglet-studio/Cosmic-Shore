@@ -32680,3 +32680,17 @@ No "after" number exists yet. Verified outside Unity only.
       from the first frame of the close; no black or frozen area.
 - [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
 - [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
+
+## 🔴 The first six forest cells (2026-12-24, `claude/forest-cells-1`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shycrowns,strangler,scaletrees,redwoods,dragonsblood,mangrove}.py`. Judged from
+offline pictures.
+
+- [ ] Toy Box, Cell Selector: each of Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees and Mangrove Creek
+      builds, and nothing stands inside the core or outside the membrane.
+- [ ] Shy Crowns: the gaps between the crowns are wide enough to fly at speed, and the blue edge leaves mark them.
+- [ ] Strangler Figs: up the hollow of a tower and out through a window; along a root bridge to the next tower.
+- [ ] Hollow Redwoods: in one door of a trunk and out the other (the mushrooms inside leave room); through a fallen log.
+- [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
+- [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
+- [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.
