@@ -1754,38 +1754,12 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 The Call, The Roller and The Wheel (2026-12-24)
+## 🔴 Two more cave cells, fifth batch (2026-12-24)
 
-`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
 
-1. **The Call**: look at the frog from the front, then ride out through the rings. Do the small frogs read as frogs?
-2. **The Roller**: under the belly between the six legs, then up between the wing cases. Does the river of stars read as a band?
-3. **The Wheel**: look at it from in front first. Does it read as a heart? Then through the missing panes of a wing.
-
-## 🔴 Two Koi and Giant Clams (2026-12-24)
-
-`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
-
-1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
-2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
-
-## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
-
-`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
-
-1. **Garden Eels**: flat out through the eels, then find the ray's shadow. Can you read which way the current runs?
-2. **The Long Walk**: from the last calf to the leader between the legs, then back along the line of their backs.
-3. **The Great Eye**: look at it from in front first. Then skim the iris and go through a gap to the veins behind.
-4. **Barnacles**: dive into an open crater and out through the feathers. Is the well wide enough to turn round in?
-
-## 🔴 One Side, Great Heart, The Chameleon and Long Legs (2026-12-24)
-
-`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
-
-1. **One Side**: follow the band for two laps without crossing its rim. Do you come back on the other face?
-2. **Great Heart**: in through the cords of one valve, once round the chamber, out by the other valve and over the arch.
-3. **The Chameleon**: along the tongue to the fly, then round the coil of the tail. Does it read as an animal from outside?
-4. **Long Legs**: weave the legs near the core, then come up between the bodies. Is there room for a wide vessel?
+1. **Kaleidoscope**: in at a star, down to the core, then look back up. Is the pattern a delight, or does it make you lose your way?
+2. **Old Workings**: ride the rails right round one gallery, then drop down a shaft into another. Do the posts leave room to turn?
 
 ## 🔴 Four more cave cells, fourth batch (2026-12-24)
 
@@ -1816,6 +1790,41 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 The Call, The Roller and The Wheel (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Call**: look at the frog from the front, then ride out through the rings. Do the small frogs read as frogs?
+2. **The Roller**: under the belly between the six legs, then up between the wing cases. Does the river of stars read as a band?
+3. **The Wheel**: look at it from in front first. Does it read as a heart? Then through the missing panes of a wing.
+
+## 🔴 Two Koi and Giant Clams (2026-12-24)
+
+## 🔴 Two Koi and Giant Clams (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
+2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
+
+## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Garden Eels**: flat out through the eels, then find the ray's shadow. Can you read which way the current runs?
+2. **The Long Walk**: from the last calf to the leader between the legs, then back along the line of their backs.
+3. **The Great Eye**: look at it from in front first. Then skim the iris and go through a gap to the veins behind.
+4. **Barnacles**: dive into an open crater and out through the feathers. Is the well wide enough to turn round in?
+
+## 🔴 One Side, Great Heart, The Chameleon and Long Legs (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Side**: follow the band for two laps without crossing its rim. Do you come back on the other face?
+2. **Great Heart**: in through the cords of one valve, once round the chamber, out by the other valve and over the arch.
+3. **The Chameleon**: along the tongue to the fly, then round the coil of the tail. Does it read as an animal from outside?
+4. **Long Legs**: weave the legs near the core, then come up between the bodies. Is there room for a wide vessel?
 
 ## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
 
@@ -1878,6 +1887,13 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
 8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
 9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
+10. **Mantid** (the praying mantis), **Peafowl** (the peacock), **Fennec**, **Cobra**, **Scarab**: does the peacock's train shiver without its eyes parting from their feathers, does the cobra's hood stay level while its body waves, and does the scarab's ball stay round between its hind limbs?
+11. **PricklyPear**, **TitanArum**, **SeaLily**, **JoshuaTree** (`stark_figures.py`): each opens from its crystal and stops. Does the titan arum's skirt look closed from above, and does the sea lily's crown stay fine rather than turning to dark blocks past 300 units?
+12. **Cuttlefish**, **Isopod**, **Porcupine**: does the wave run smoothly down the cuttlefish's frill, do the isopod's plates stay overlapped as it turns, and do the porcupine's quills keep apart when it moves?
+13. **FeatherStar**, **Moloch**, **SeaSpider**: do the feather star's two sets of plumes beat by turns, do the thorny devil's thorns read as thorns up close, and do the sea spider's stilts tread one after another?
+14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
+15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
+16. **Anomalocaris**, **Plesiosaur**, **Draco** (the flying lizard): does one wave run down the anomalocaris's flaps, do the plesiosaur's back oars beat after the front pair, and do the flying lizard's sails stay whole between the ribs?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -32964,3 +32980,37 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,bao
 - [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
 - [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
 - [ ] Air Plants: along a chain of plants, through the open middle of each burst.
+
+## 🔴 Weeping Willows, Sapwood, Moss Giants, Hedge Maze, Traveller's Fans (2026-12-24, `claude/forest-cells-6`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{willows,sapwood,mosses,hedgemaze,travellers}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the five builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Weeping Willows: in through the gap in a curtain, round the trunk, out through the gap opposite.
+- [ ] Sapwood: a whole pipe from end to end at speed; the widest hull fits the narrowest pipe.
+- [ ] Moss Giants: in between the teeth of an urn and out through the split in its side.
+- [ ] Hedge Maze: every lane can be flown, and a pilot who is lost can pop over the hedge and see the spires.
+- [ ] Traveller's Fans: down the row, the fans open and close; the gaps between two leaf stalks take a hull.
+
+## 🔴 Birch Scrolls, Logjam, Twisted Junipers, Hoarfrost (2026-12-24, `claude/forest-cells-7`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birchbark,logjam,deadwood,hoarfrost}.py`. Flown in Amoebius with `fly.py`, never
+in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Birch Scrolls: in along the open edge of a scroll and out of its end. Logjam: through a hollow log from end to end.
+- [ ] Twisted Junipers: in at the roots, up inside the open strands and out among the antlers.
+- [ ] Hoarfrost: from the lee the trees are bare forks, from windward they are all plumes.
+
+## 🔴 Spruce Towers, First Green, Banyan Court (2026-12-24, `claude/forest-cells-8`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
+      a gap in the leaves into the light.
+- [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.
