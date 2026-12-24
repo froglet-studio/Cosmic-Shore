@@ -27,7 +27,7 @@ for k, a in enumerate(K.angles(N)):
     side = K.grown(f"Side{k}", None, [P(1.2, -2.6), P(3.8, -9.0), P(5.6, -18.0), P(6.4, -34.0), P(4.6, -50.0), P(3.0, -LONG - 4.0), P(0.8, -LONG - 20.0)], girth=(0.9, 0.5), design="rib", section=2, step=4.0)
     flag = K.grown(f"Flag{k}", "Core", [Q(0.8, -4.0), Q(7.0, -5.0), Q(12.0, -9.0), Q(4.0, -12.0), Q(0.8, -14.0)], girth=(0.8, 0.5), design="rib", section=2, step=3.2)
     limbs += [face, side, flag]
-    flex = lambda j: {"dir": [0, 1, 0], "amp": 3.0, "waves": 0.2, "phase": -0.3 * j}
+    flex = lambda j: {"dir": [1, 0, 0], "amp": 3.0, "waves": 0.2, "phase": -0.3 * j}
     TIPS = ((38.0, -13.0), (45.0, -24.0), (44.0, -37.0), (36.0, -49.0), (23.0, -57.0))
     for j, (r, z) in enumerate(TIPS):                                                            # the ribs, bowed back
         z0 = -17.0 - 6.6 * j
