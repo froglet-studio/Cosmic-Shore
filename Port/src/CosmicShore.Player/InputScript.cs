@@ -26,6 +26,9 @@ namespace CosmicShore.Player
     ///   drag X,Y X,Y F press at the first point, move to the second over F frames, release
     ///   camera MODE[:k=v,...]  the film camera from now on (FilmCamera: follow, side, orbit, wide, front, rise, arena, game)
     ///   toybox QUERY           sets up the menu's Toy Box as an amoebius://toybox link asks (vessel=Squirrel&mass=5&cell=Lotus)
+    ///   levels ELEMENT=N ...    the local pilot's element levels, 0 to 15 (a level 5 upgrade, in a match)
+    ///   bring omni|rival N [S]  the nearest omni crystal, or rival vessel, N units ahead of the local pilot's nose, S to its right
+    ///   straight pilot|rival N [V]  its AI holds the heading it has for N frames, at V units a second or more
     ///   ability NAME [N]       the local pilot's vessel fires an ability (rt, lt, a, b, x, y, rb, lb) and holds it N
     ///                          frames (default 45), straight to its actions: the AI pilot flying it keeps flying
     /// </summary>
@@ -236,6 +239,11 @@ namespace CosmicShore.Player
                     // toybox QUERY: the menu's Toy Box, set up as the control port's own toybox does it (ToyBoxRun), on a known frame
                     case "toybox":
                         if (!ToyBoxRun.Begin(arg.Trim())) Console.WriteLine($"[input] toybox did not start with '{arg}'");
+                        break;
+                    case "levels": Inspector.Levels(arg); break;
+                    case "bring": Inspector.Bring(arg); break;
+                    case "straight":
+                        if (Inspector.Straight(arg, out int straight) is { } release) _releases.Add((frame + straight, release));
                         break;
                     case "ability": Ability(arg, frame); break;
                     case "eval":
