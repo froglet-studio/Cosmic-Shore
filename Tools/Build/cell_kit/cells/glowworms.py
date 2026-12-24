@@ -160,5 +160,5 @@ FLORA = [
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Salp", "Mass"), ("Glasscud", "Time"), ("Nettle", "Space"))]
+    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"))]
 HIVES = []

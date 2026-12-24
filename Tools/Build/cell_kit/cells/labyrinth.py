@@ -175,5 +175,5 @@ FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Beetle", "Mass"), ("Beetle", "Charge"), ("Rootvole", "Time"), ("Wisp", "Space"), ("Glasscud", "Mass"))]
+    ("Harvestman", "Mass"), ("WhipSpider", "Charge"), ("Rootvole", "Time"), ("Wisp", "Space"), ("Glasscud", "Mass"))]
 HIVES = []

@@ -73,6 +73,18 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "swift": ("a swift", ["swift"], ["swallow", "bird"]), "teredo": ("a shipworm", ["shipworm", "teredo"], ["worm"]),
     "tern": ("a tern", ["tern"], ["gull", "seabird", "bird"]), "wasp": ("a wasp", ["wasp", "hornet"], ["bee", "insect", "mosquito"]),
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
+    # ---- the dune, forest and cave creatures, written 2026-12-24 before any judge saw them
+    "flittermouse": ("a bat", ["bat"], ["vampire"]), "barnowl": ("an owl", ["owl"], ["bird"]), "ant": ("an ant", ["ant", "termite"], ["insect", "beetle", "spider"]),
+    "deathstalker": ("a scorpion", ["scorpion"], ["crab", "lobster"]), "olm": ("an olm or salamander", ["olm", "salamander", "newt", "axolotl"], ["lizard", "tadpole", "amphibian"]),
+    "sidewinder": ("a horned snake", ["snake", "viper", "rattlesnake", "cobra", "serpent"], ["worm", "eel", "dragon"]),
+    "tumbleweed": ("a tumbleweed", ["tumbleweed"], ["bush", "bramble", "nest", "twigs", "branches"]), "stag": ("a stag", ["stag", "deer", "elk", "moose", "reindeer"], ["antler"]),
+    # ---- four more for the forests and caves, written 2026-12-24 before any judge saw them
+    "treefrog": ("a tree frog", ["frog"], ["toad", "amphibian"]), "gecko": ("a gecko", ["gecko"], ["lizard", "salamander", "newt"]),
+    "sugarglider": ("a sugar glider", ["sugar glider", "flying squirrel"], ["squirrel", "glider", "possum", "bat"]),
+    "harvestman": ("a harvestman", ["harvestman", "daddy long", "spider"], ["insect", "mosquito", "crab"]),
+    "peacockspider": ("a peacock spider", ["peacock spider", "jumping spider", "spider"], ["crab", "peacock", "insect"]),
+    "jerboa": ("a jerboa", ["jerboa", "kangaroo rat", "kangaroo mouse"], ["mouse", "rat", "rodent", "hare", "rabbit", "kangaroo"]), "frilledlizard": ("a frilled lizard", ["frilled", "frill-neck", "lizard"], ["dragon", "dinosaur"]),
+    "whipspider": ("a whip spider", ["whip spider", "amblypyg", "tailless whip", "spider"], ["scorpion", "insect", "crab"]), "toucan": ("a toucan", ["toucan", "hornbill"], ["bird"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
     # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
