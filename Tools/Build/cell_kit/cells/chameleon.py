@@ -1,7 +1,8 @@
 """A chameleon has the core between its knees. It holds a bough that goes right round, its tail wound in a flat spiral, and it has
 just fired: the tongue runs a third of the way round the cell to a dragonfly that has not noticed yet.
 
-Its bands are the whole point. Each is one team wide, bordered in blue, and they run on over the legs and the coil of the tail.
+Colour goes by part, so the animal stands out of its tree: the hide is one team with a few broad bands of another, the bough and
+its bark are the second team, and everything that grows or flies out is the third.
 """
 import math
 
@@ -51,19 +52,19 @@ def torso(w):
 
     def dom(s, f, i, k):
         x = band(s + 0.030 * math.cos(2 * f)) + 30
-        return W.BLUE if x % 1 < 0.16 else W.TEAMS[int(x) % 3]
+        return W.BLUE if x % 2 < 0.2 else W.TEAMS[2 if x % 4 < 1.1 else 0]
     TORSO.lay(w, 34, 40, dom, thick=8, stagger=1.0, skip=lambda s, f, i, k: abs(f) > 2.72 and 0.14 < s < 0.86 and i % 6 < 4)
     w.part = "crest"
     for k in range(44):
         s = (k + 0.5) / 44
         c, z, o, b = TORSO.frame(s)
         h = 26 + 20 * math.sin(math.pi * s)
-        w.plate(TORSO.at(s, 0, h * 0.62), b, o - z * 0.5, (19, 7, h), W.TEAMS[int(band(s) + 31) % 3])
+        w.plate(TORSO.at(s, 0, h * 0.62), b, o - z * 0.5, (19, 7, h), W.TEAMS[2])
     w.part = "rib"
     for k in range(9):                                       # ribs inside, seen through the open belly
         s = 0.18 + 0.075 * k
         for m in (-1, 1):
-            w.rod([TORSO.at(s, m * f, -17) for f in np.linspace(0.3, 2.5, 9)], 9, 8, 33, W.TEAMS[(k + 1) % 3], normal=lambda p: p)
+            w.rod([TORSO.at(s, m * f, -17) for f in np.linspace(0.3, 2.5, 9)], 9, 8, 33, W.TEAMS[1], normal=lambda p: p)
 
 
 def tail(w):
@@ -85,7 +86,7 @@ def tail(w):
     body = B.Body(path, [(0, 46), (0.15, 38), (0.5, 27), (0.8, 19), (1, 9)], back=n)
     w.part = "tail"
     rows = int(body.length(400) / 27)
-    body.lay(w, rows, 24, lambda s, f, i, k: W.BLUE if i % 9 == 8 else W.TEAMS[(i // 9 + 1) % 3], thick=6)
+    body.lay(w, rows, 24, lambda s, f, i, k: W.BLUE if i % 12 == 11 else W.TEAMS[2 if i % 24 < 5 else 0], thick=6)
     w.sow(centre + n * 70, n, W.BASKET)
     w.sow(centre - n * 70, -n, W.BASKET)
 
@@ -109,20 +110,20 @@ def head(w):
                 continue
             p = g(f, wide * math.sin(a), up + tall * math.cos(a))
             q = b * math.sin(a) / wide + o * math.cos(a) / tall
-            w.plate(p, q, z, (math.pi * (wide + tall) / n * 0.84, 8, 29), W.BLUE if i == 4 else W.TEAMS[(i // 2 + (abs(math.sin(a)) > 0.75)) % 3])
+            w.plate(p, q, z, (math.pi * (wide + tall) / n * 0.84, 8, 29), W.BLUE if i == 4 else W.TEAMS[0])
     w.part = "casque"                                        # the helmet: a tall ridge swept back
     for i in range(7):
         for j in range(4 - abs(i - 2) // 2):
-            w.plate(g(80 - 28 * i, 0, 110 + 27 * j - 5 * (i - 2) ** 2 * 0.6), b, o - z * 0.7, (24, 8, 26), W.BLUE if j == 0 else W.TEAMS[(i // 3) % 3])
+            w.plate(g(80 - 28 * i, 0, 110 + 27 * j - 5 * (i - 2) ** 2 * 0.6), b, o - z * 0.7, (24, 8, 26), W.BLUE if j == 0 else W.TEAMS[2])
     w.part = "jaw"
     for m in (-1, 1):
-        w.rod([g(26, 58 * m, -56), g(80, 56 * m, -86), g(140, 36 * m, -104), g(184, 10 * m, -112)], 30, 11, 31, W.TEAMS[2], normal=o)
+        w.rod([g(26, 58 * m, -56), g(80, 56 * m, -86), g(140, 36 * m, -104), g(184, 10 * m, -112)], 30, 11, 31, W.TEAMS[0], normal=o)
     w.part = "turret"                                        # each eye a cone of rings, looking its own way
     for m in (-1, 1):
         look = W.unit(b * m + (z * 0.55 if m > 0 else -z * 0.35 + o * 0.5))
         e = g(92, 66 * m, 26)
         for q, r in enumerate((45, 38, 30, 21)):
-            w.ring(e + look * (4 + 15 * q), look, r, 13, 9, 15 - 2 * q, W.BLUE if q == 3 else W.TEAMS[(q + (m > 0)) % 3], face="out")
+            w.ring(e + look * (4 + 15 * q), look, r, 13, 9, 15 - 2 * q, W.BLUE if q == 3 else W.TEAMS[1 if q % 2 else 2], face="out")
         w.add(e + look * 62, W.frame(look, o), (17, 17, 11), W.TEAMS[0])
     # the tongue: out of the mouth, round the cell, to the fly
     start = g(120, 0, -34)
@@ -173,10 +174,12 @@ def bough_at(t):
 def bough(w):
     body = B.Body(lambda s: bough_at(s % 1), lambda s: 44 + 7 * math.sin(math.tau * 5 * s))
     w.part = "bough"
-    body.lay(w, 74, 36, lambda s, f, i, k: W.TEAMS[(int(s * 9) + (k % 5 == 0)) % 3], thick=8, stagger=0.5, skip=lambda s, f, i, k: (i * 7 + k * 3) % 23 == 0 or np.linalg.norm(body.at(s, f)) < 441)
+    body.lay(w, 74, 36, lambda s, f, i, k: W.BLUE if k % 5 == 0 else W.TEAMS[1], thick=8, stagger=0.5, skip=lambda s, f, i, k: (i * 7 + k * 3) % 23 == 0 or np.linalg.norm(body.at(s, f)) < 441)
     rng = np.random.default_rng(SEED)
-    for k in range(30):                                      # leaves on forked stems, in whorls
+    for k in range(30):                                      # leaves on forked stems, in whorls, none where the animal stands
         t = (k + 0.5) / 30
+        if (t + 0.17) % 1 < 0.32:
+            continue
         c, z, o, b = body.frame(t)
         a = k * 2.4
         out = W.unit(o * math.cos(a) + b * math.sin(a) + 0.35 * o)
@@ -185,7 +188,7 @@ def bough(w):
         L = rng.uniform(120, 210)
         P = B.bezier([c + out * 48, c + out * (60 + L * 0.5), c + out * (50 + L * 0.8) + z * 60, c + out * (40 + L) + z * 130], 9)
         w.part = "twig"
-        w.rod(P, 10, 9, 28, W.TEAMS[k % 3], normal=z)
+        w.rod(P, 10, 9, 28, W.TEAMS[1], normal=z)
         w.part = "leaf"
         for i in range(2, 9, 2):
             for m in (-1, 1):
@@ -194,7 +197,7 @@ def bough(w):
                 s = W.unit(np.cross(n, g) * m + g * 0.7)
                 q = P[i] + s * 12
                 for e, (wide, at_) in enumerate(((21, 14), (32, 42), (19, 69))):
-                    w.plate(q + s * at_ + n * 3 * e, n, s, (wide, 5, 25), W.BLUE if e == 0 else W.TEAMS[(k + (e == 2)) % 3])
+                    w.plate(q + s * at_ + n * 3 * e, n, s, (wide, 5, 25), W.BLUE if e == 0 else W.TEAMS[2])
         if k % 3 == 0:
             w.sow(c + o * 62 + b * 20, o, W.LEDGE)
     return body
@@ -211,7 +214,7 @@ def legs(w):
             P = B.bezier([hip, knee, knee, foot], 40)
             path = lambda t, P=P: P[min(39, int(t * 39))] + (P[min(39, int(t * 39) + 1)] - P[min(39, int(t * 39))]) * ((t * 39) % 1)
             leg = B.Body(path, [(0, 36), (0.4, 27), (0.8, 21), (1, 25)])
-            leg.lay(w, 11, 24, lambda q, f, i, k: W.BLUE if i % 4 == 3 else W.TEAMS[(i // 4 + (s > 0.5)) % 3], thick=7)
+            leg.lay(w, 11, 24, lambda q, f, i, k: W.BLUE if i % 4 == 3 else W.TEAMS[0], thick=7)
             for t in (-1, 1):                                # two bundles of toes, shut on the bough
                 for q in range(3):
                     z = W.unit(bough_at((a / math.tau + 0.004) % 1) - bough_at((a / math.tau) % 1))
@@ -219,7 +222,7 @@ def legs(w):
                     o = W.unit(c)
                     b = np.cross(z, o) * m
                     P2 = [c + z * t * (24 + 13 * q) + (o * math.cos(f) + b * math.sin(f)) * 62 for f in np.linspace(1.0, 2.3 if t > 0 else -0.6, 5)]
-                    w.rod(P2, 11, 11, 24, W.TEAMS[(q + (t > 0)) % 3], normal=lambda p, c=c: p - c)
+                    w.rod(P2, 11, 11, 24, W.TEAMS[0], normal=lambda p, c=c: p - c)
 
 
 def ground(w):
@@ -228,7 +231,7 @@ def ground(w):
     w.part = "bark"
     for k, line in enumerate(D.streams(lambda d: W.unit(field(d) - d * (field(d) @ d)), 0.105, step=0.035, longest=20, shortest=5, seed=9)):
         mid = line[len(line) // 2]
-        dom = W.TEAMS[int((math.atan2(mid @ F, mid @ TOP) / math.tau + 0.5) * 6 + (mid @ S > 0)) % 3]
+        dom = W.TEAMS[1 if k % 4 else 2]
         w.rod(line * 441, 32, 7, 29, lambda i, n: W.BLUE if i == 0 else dom, normal=W.unit, taper=lambda t: 0.35 + 0.8 * math.sin(math.pi * min(1, max(0, t))))
         if k % 2 == 0:
             q = W.unit(line[-1] + (line[-1] - line[-2]) * 0.8)
@@ -243,7 +246,7 @@ def vines(w):
         a0, side = k * 2.4, W.unit(rng.normal(size=3))
         x, y = W.tangent_pair(side)
         P = [W.unit(x * math.cos(a0 + 2.3 * t) + y * math.sin(a0 + 2.3 * t) + side * (0.45 * math.sin(4 * t + k))) * (860 + 170 * math.sin(3.1 * t + 1.3 * k)) for t in np.linspace(0, 1, 60)]
-        t = W.TEAMS[k % 3]
+        t = W.TEAMS[1 if k % 2 else 2]
         w.part = "vine"
         for i in range(0, 58, 2):
             c, g = (P[i] + P[i + 2]) / 2, P[i + 2] - P[i]
@@ -261,7 +264,7 @@ def vines(w):
                     continue
                 for e, (wide, at_) in enumerate(((25, 22), (30, 54), (17, 84))):
                     for h in (-1, 1):
-                        w.plate(q + s * at_ + b * h * wide * 0.52, W.unit(n - b * h * 0.45), s, (wide * 0.9, 5, 27), W.BLUE if e == 2 and h > 0 else W.TEAMS[(k + i // 6 % 2) % 3])
+                        w.plate(q + s * at_ + b * h * wide * 0.52, W.unit(n - b * h * 0.45), s, (wide * 0.9, 5, 27), W.BLUE if e == 2 and h > 0 else W.TEAMS[(0, 2, 2)[(k + i // 6) % 3]])
 
 
 def swarm(w):

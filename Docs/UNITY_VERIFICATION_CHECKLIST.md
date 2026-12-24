@@ -1754,6 +1754,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 One Side, Great Heart, The Chameleon, The Display and Long Legs (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Side**: follow the band for two laps without crossing its rim. Do you come back on the other face?
+2. **Great Heart**: in through the cords of one valve, once round the chamber, out by the other valve and over the arch.
+3. **The Chameleon**: along the tongue to the fly, then round the coil of the tail. Does it read as an animal from outside?
+4. **The Display**: out along one long arm from the core and through the ring. Is it too busy at speed?
+5. **Long Legs**: weave the legs near the core, then come up between the bodies. Is there room for a wide vessel?
+
 ## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

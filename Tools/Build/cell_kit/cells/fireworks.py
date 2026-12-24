@@ -57,7 +57,7 @@ def great(w):
     for k, d in enumerate(W.fibonacci(96)):
         if k % 3 == 0:
             continue
-        t = W.TEAMS[int((math.atan2(three[1] @ d, three[0] @ d) / math.tau + 0.5) * 9) % 3]
+        t = W.TEAMS[int((math.atan2(three[1] @ d, three[0] @ d) / math.tau + 0.5) * 12) % 3]
         long = k % 3 == 1
         P = []
         for s in np.linspace(0, 1, 40):
@@ -203,7 +203,7 @@ def build(w):
 
 _x, _y = W.tangent_pair(TURN)
 SHOTS = {
-    "whole": {"pos": (TURN * 1500 + _x * 1200).tolist(), "target": [0, 0, 0], "fov": 62},
+    "whole": {"pos": (TURN * 1650 - _x * 700 - _y * 750).tolist(), "target": [0, 0, 0], "fov": 62},
     "among": {"pos": (_x * 800 + _y * 200 + TURN * 120).tolist(), "target": (_x * 500 + _y * 850).tolist(), "fov": 90},
     "arms": {"pos": (-_x * 620 + TURN * 260).tolist(), "target": (-_x * 700 - _y * 600 + TURN * 200).tolist(), "fov": 92},
     "low": {"pos": (_y * 540 - TURN * 200).tolist(), "target": (_y * 420 - TURN * 700 + _x * 200).tolist(), "fov": 92},

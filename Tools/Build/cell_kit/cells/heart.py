@@ -66,7 +66,7 @@ def pipes(w):
     P = [a * 575, a * 760, a * 1010 + _U * 40, UP * 1085 - _U * 90 + _V * 60, UP * 930 - _U * 420 + _V * 420, UP * 420 - _U * 420 + _V * 860, -UP * 260 - _U * 260 + _V * 1000, -UP * 640 - _U * 60 + _V * 840]
     curve = B.bezier(P, 200)
     arch = lambda s: curve[min(199, max(0, int(s * 199)))] * (1 - (s * 199) % 1) + curve[min(199, int(s * 199) + 1)] * ((s * 199) % 1)
-    body = tube(w, arch, lambda s: 104 - 30 * s + 22 * math.exp(-((s - 0.045) / 0.04) ** 2), "aorta", 42, 2)
+    body = tube(w, arch, lambda s: 104 - 30 * s + 22 * math.exp(-((s - 0.045) / 0.04) ** 2), "aorta", 42, 0)
     for k, s in enumerate((0.36, 0.42, 0.48)):               # three branches off the top of the arch
         c, z, o, b = body.frame(s)
         Q = [c + o * 80, c + o * 130 + b * 20 * (k - 1), c + o * 190 + b * 60 * (k - 1)]

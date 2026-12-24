@@ -185,7 +185,7 @@ def build(w):
 _d = W.unit(np.array([0.5, 0.5, 0.7]))
 _a, _b = W.tangent_pair(_d)
 SHOTS = {
-    "whole": {"pos": (_d * 1900).tolist(), "target": [0, 0, 0], "fov": 62},
+    "whole": {"pos": (W.unit(_d + _a * 0.35) * 1950).tolist(), "target": [0, 0, 0], "fov": 62},
     "legs": {"pos": (_d * 560).tolist(), "target": (W.unit(_d + _a * 0.9) * 590).tolist(), "fov": 92},
     "roof": {"pos": (_d * 1010).tolist(), "target": (W.unit(_d + _a * 0.7) * 760).tolist(), "fov": 86},
     "one": {"pos": (W.unit(W.fibonacci(34)[16] + 0.35 * W.tangent_pair(W.fibonacci(34)[16])[0]) * 1060).tolist(), "target": (W.fibonacci(34)[16] * 740).tolist(), "fov": 72},

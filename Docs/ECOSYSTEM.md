@@ -14243,6 +14243,18 @@ a spider that hunts on foot and carries its young, and a bird that hovers and le
 What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
 creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
 
+**Five more great subjects** (2026-12-24):
+- **One Side**: one broad band with a half turn in it, so its two faces are one and its rims are one line; ants march the whole of it.
+- **Great Heart**: the core beats in a chamber walled by two sheets of crossed muscle, with a hung valve, a pocket valve, the arch
+  above and frilled ears.
+- **The Chameleon**: it holds a bough round the core, tail in a flat coil, and its tongue runs a third of the way round the cell.
+  Colour goes by part (hide, bough, foliage), which is what makes the animal stand out of its tree.
+- **The Display**: one great shell burst and two dozen others of six kinds, all stopped at their brightest and curling one way.
+- **Long Legs**: a crowd of wading birds stands on the core, so their legs make a forest and their bodies a roof.
+
+What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, a creature that changes team band by
+band, and a crystal that bursts and lights its neighbours.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
