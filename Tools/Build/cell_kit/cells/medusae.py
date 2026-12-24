@@ -4,11 +4,13 @@ The six stand on the octahedron's corners and each trails its tentacles down the
 of the one behind it: +x, -y, +z, -x, +y, -z, a skew hexagon that closes. Every bell is open at the crown, so a pilot
 can thread all six and ride the tentacles between them: one loop round the cell with no up anywhere on it.
 Eight ephyrae (a jellyfish's young, an eight-armed star) stand on the cube's corners, and the plants grow there.
+The core is their nursery: polyps stand all over it, each a stalk that pinches itself into a stack of saucers, the top one ready to go.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "medusae"
@@ -90,7 +92,7 @@ def medusa(w, at, back, dom):
         phi = 2 * math.pi * i / (RIBS * 10)
         dip = abs(math.sin(phi * RIBS / 2))
         skirt.append(on(1, phi, 9) + back * (14 + 22 * dip))
-    w.rod(skirt, 9, 3, 13, dom, normal=lambda p: W.unit(p - c), closed=True, fill=0.82)
+    w.rod(skirt, 9, 3, 17, dom, normal=lambda p: W.unit(p - c), closed=True, fill=0.82)
     # the four-leaved clover a moon jelly carries under its crown
     w.part = "clover"
     for k in range(4):
@@ -105,20 +107,20 @@ def medusa(w, at, back, dom):
     w.part = "arm"
     for k in range(4):
         phi = math.pi / 2 * k
-        n = 82
+        n = 64
         for i in range(n):
-            s = 20 + i * 8.0
+            s = 20 + i * 10.25
             f = 1 - 0.72 * (i / n) ** 1.3
             swing = 34 * math.sin(s / 105 + k * 1.6) * (i / n)
             r = 30 + 22 * (i / n)
             q = phi + s / 300
             at_s = lambda s: arc(at, back, s - 0.30 * BELL, math.sin(q) * r + swing, math.cos(q) * r)
             p, a = at_s(s), W.unit(at_s(s + 4) - at_s(s - 4))
-            tw = i * 0.17 + k
+            tw = i * 0.215 + k
             e1, e2 = W.tangent_pair(a)
             wide = e1 * math.cos(tw) + e2 * math.sin(tw)
-            ruffle = 1 + 0.28 * math.sin(i * 0.9)
-            w.plate(p, np.cross(a, wide), a, (30 * f * ruffle, 1.8, 6.6), dom if i % 7 else accent)
+            ruffle = 1 + 0.28 * math.sin(i * 1.15)
+            w.plate(p, np.cross(a, wide), a, (30 * f * ruffle, 1.8, 8.6), dom if i % 7 else accent)
     # the tentacles: long skimmable lines that breathe out behind the bell, the last of each a sting
     w.part = "tentacle"
     for k in range(RIBS):
@@ -131,7 +133,7 @@ def medusa(w, at, back, dom):
             wave = 24 * s * math.sin(s * 9.5 - k * 0.79)
             q = phi + 0.55 * s
             pts.append(arc(at, back, along, math.sin(q) * (spread + wave), math.cos(q) * (spread + wave)))
-        w.rod(pts, 4.6, 3.0, 19, lambda i, n, d=dom: d, lambda i, n: W.DANGER if i > n * 0.93 else W.PLAIN,
+        w.rod(pts, 4.6, 3.0, 25, lambda i, n, d=dom: d, lambda i, n: W.DANGER if i > n * 0.93 else W.PLAIN,
               normal=lambda p: W.unit(p), fill=0.80, taper=lambda t: 1.25 - 0.7 * t)
 
 
@@ -156,6 +158,35 @@ def ephyra(w, at, dom, radius=105.0):
     w.sow(c + at * 8, at, W.CLIMB)
 
 
+def polyp(w, d, lean, size, dom, turn):
+    """A polyp budding young: a stalk and a stack of saucers, wider toward the top, whose rims are cut in eight like the ephyrae."""
+    up = W.unit(d + lean * 0.30)
+    u, v = W.tangent_pair(up)
+    foot = d * 430
+    w.part = "polyp"
+    w.rod([foot, foot + up * size * 0.52], 6, 6, size * 0.18, W.BLUE, taper=lambda t: 1.4 - 0.6 * t)
+    for j in range(4):
+        c, r = foot + up * size * (0.56 + 0.20 * j), size * (0.17 + 0.055 * j)
+        n = 8 if j == 3 else 6
+        for k in range(n):
+            a = turn + (k + 0.5 * (j % 2)) * math.tau / n
+            o = u * math.cos(a) + v * math.sin(a)
+            tilt = 0.45 if j < 3 else 0.9
+            w.plate(c + o * r, W.unit(up - o * tilt), W.unit(o + up * tilt), (r * math.tau / n * 0.62, 2.8, size * (0.15 if j < 3 else 0.26)), W.BLUE if j == 1 else dom)
+
+
+def nursery(w, rng):
+    room = D.Room(w)
+    sway = D.wander(61, 1.3)
+    near = D.wander(7, 2.2)
+    n = 0
+    for d in D.scatter(rng, 150, 0.20):
+        size = 66 + 40 * rng.random() + 16 * (near(d)[0] > 0.3)
+        if n < 48 and room.free(d * 470, size * 0.42, 60) and room.free(d * (430 + size), size * 0.4, 60):
+            polyp(w, d, sway(d), size, W.TEAMS[n % 3], n)
+            n += 1
+
+
 def build(w):
     for i, (at, dom) in enumerate(PROCESSION):
         behind = PROCESSION[(i + 1) % 6][0]
@@ -166,6 +197,7 @@ def build(w):
             for c in (-1, 1):
                 ephyra(w, W.unit([a, b, c]), W.TEAMS[k % 3] if k < 6 else W.BLUE)
                 k += 1
+    nursery(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
