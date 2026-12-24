@@ -1030,6 +1030,6 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public Pose SpawnPose(ModePreviewDefinitionSO definition, int seat = 0)
             => definition.ResolveSpawnPose(Origin, Cell ? Cell.ExpectedNucleusWorldRadius : 0f, seat,
-                                           Intensity);
+                                           Intensity, WorldLibrarySO.FindWorld(Cell && Cell.Config ? Cell.Config.name : null));
     }
 }

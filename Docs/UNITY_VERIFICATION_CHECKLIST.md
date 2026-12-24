@@ -1763,6 +1763,18 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 4. **Slime Mould**: enter a chamber and fly an artery to where it narrows. Is it wide enough?
 5. **Contrails**: fly the middle of the braid for a whole lap, through the six boost cones.
 
+## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
+
+Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
+
+1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket. With a gamepad, the stick reaches both arrows and a sky-blue bar shows under the focused one.
+2. **Broadside in Medusae**, four seats with AI. Everybody starts clear of the jellyfish, facing the core, the crystals float in the core, plants and creatures grow, and the match ends normally. Play again returns to Medusae.
+3. **Broadside, Surprise me**, twice. A world is drawn each time. Then `Home arena`: the Boneyard as always.
+4. **Brood Rush in Nautilus.** The shell stands, no plants grow, the 30 s brood clock runs and a held nucleus scores.
+5. **Two machines, Dog Fight in Orb Webs.** Guest and host stand in the same world and see each other in the same places.
+6. **A voyage to Keeper's Rest or The Lattice Pens.** The destination is Medusae or Combwild, drawn whole and not as scattered prisms. Watch the frame rate as the cell streams in, on a phone too.
+7. **A replay** of the match in step 2 stands Medusae.
+
 ## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
 
 `Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.

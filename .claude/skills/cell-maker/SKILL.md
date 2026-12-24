@@ -107,7 +107,9 @@ in `Tools/Build/subject_figures.py` (`FigureFlora`, ECOSYSTEM 73) and add nothin
    sites makes a ring of curtains. Without it every plant is turned at random, and a picture that looks right is luck.
 4. `pace` under 1 for a long thin form: it lays one ring a tick, and forty rings at five seconds is a long wait.
 5. Pass `foot=` when the lowest point is not where it stands, or the plant is lifted by its own droop.
-6. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
+6. **A new plant touches no shared list.** Put it in a `*_figures.py` (yours, or a new one): its row in `SPECIES` is `(drawing, one line,
+   "what the player reads in the Spawn Matrix")`. The asset writer, the Spawn Matrix and the heart check find it by themselves.
+7. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
    write those directions into the cell file as numbers, then count crossings between plants and with the world's own prisms.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
@@ -171,6 +173,20 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 5. It looks like none of the shipped worlds and none of the other cells made here.
 
 6. Its origin can be read from the picture, or at least nothing in the picture contradicts it.
+7. **It is rich to fly, measured:** `python3 Tools/Build/cell_kit/richness.py <key>`. The picture from outside flatters a cell: twelve
+   big things round a ball fill it, and a pilot between them sees the void. This flies 240 places and looks along the way.
+
+   | | What it says | Aim for |
+   |---|---|---|
+   | view | how much of the middle view holds something within 600 units | 25 or more |
+   | bare | views that are nearly empty | 10 or fewer |
+   | three | views with something near, in the middle and far, which is what depth is | 45 or more |
+   | close | prisms that pass within 90 units of the wing | 3 or more |
+
+   When it was first run (2026-12-24) the middle cell of 35 had view 14, bare 28, three 20 and close 0. Brain Coral, Rose, Gill Hall and
+   Medusae came out best. What moves the numbers is the setting: ground on the core that belongs to this cell alone, something
+   between the big things, and something small along the line to fly. Adding more of the subject moves them little. The aim
+   is a floor for a finished cell and not a score: a cell that is all line may stay under `view` if `three` and `close` hold.
 
 Lessons from the pictures so far:
 
@@ -196,6 +212,17 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
 
+**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
+catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+
+```bash
+python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
+python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
+```
+
+It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
+few cells and merge it as soon as it is green: a branch that waits meets every other branch.
+
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
 watch the frame rate in the densest place.
@@ -204,9 +231,12 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector | `write` appends it to Menu_Main's `Cell.CellConfigs`. Nothing else to do |
-| Arkway corridor | Reads the same list when `ArkwaySettingsSO.cellPool` is empty; otherwise add the cell config to the pool |
-| Voyages | A location in the voyage content names a `CellConfigDataSO`. Satellite cells may build thinned |
-| Arcade, arena | The mode's scene names its cell configs, one per intensity. A mode with its own track needs that track clear of the world, so start from the mode's skill (`/arcadegame`, `/arenagame`) |
+| Toy Box, Cell Selector, Arkway | `write` appends it to Menu_Main's `Cell.CellConfigs` |
+| Voyages | `write` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Arena, arcade | `write` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
+
+Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
+- Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.
+- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance.
 
 Unreleased story stays out of the repository: a cell's name and description say what is seen and done, nothing more.
