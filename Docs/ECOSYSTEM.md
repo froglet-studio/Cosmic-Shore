@@ -14311,6 +14311,9 @@ wide enough to fly between) and Rafflesia (a dark floor). 221 to 489 prisms. The
 **Plants that are one crown on one stem** (`Tools/Build/crown_figures.py`, 2026-12-24): TreeFern (wet forest), TableCoral (a reef: fly between its tables),
 Groundsel (high cold ground) and Foxglove (a clearing). 350 to 541 prisms.
 
+**Plants of ice and high cold ground** (`Tools/Build/cold_figures.py`, 2026-12-24): FrostFlower (new ice), CottonGrass (all bent by one wind), Edelweiss and Gentian
+(rock). 336 to 543 prisms. They go with the Penguin, Walrus and Narwhal.
+
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
