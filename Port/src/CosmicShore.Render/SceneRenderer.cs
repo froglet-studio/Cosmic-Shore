@@ -428,8 +428,9 @@ in vec3 vNoise;
 flat in vec2 vPhase;
 uniform vec4 uSliceP0, uSliceP1, uSliceP2, uSliceP3;
 uniform vec4 uSliceHot;       // _CutHotColor
+uniform vec3 uArk[12];        // the Ark hull's hull, panel, steel and dark colours, then its two light directions
 uniform int uPrismGraph;
-uniform int uFamily;          // 0 unlit, 1 lit, 2 fresnel pair, 3 snow, 4 cage, 5 voronoi cells, 6 crystal, 7 crackle, 8 slice, 9 built-in
+uniform int uFamily;          // 0 unlit, 1 lit, 2 fresnel pair, 3 snow, 4 cage, 5 voronoi cells, 6 crystal, 7 crackle, 8 slice, 9 built-in, 10 Ark hull
 uniform vec4 uParam;          // family-specific
 uniform vec4 uParam2;         // family-specific (9: camera fade near, inverse fade distance, alpha clip, fade flags)
 uniform vec3 uCamFwd;
@@ -798,7 +799,37 @@ vec4 builtinColor(vec4 tex){
   if (uParam.w > 0.5) albedo.a = 1.0;
   return albedo;
 }
+// ArkRoundHull.shader, translated: the vertex colour says what a face is (red = kind / 4) and its panel tone (green);
+// uParam: brightness, the glow knee and ceiling. The trim's face and rim are the domain's (vDark, vBright).
+vec4 arkHull(vec3 N, vec3 V){
+  vec3 n = dot(N, V) < 0.0 ? -N : N;
+  float f = 1.0 - abs(dot(n, V)), f4 = f * f * f * f;
+  vec3 K = normalize(uArk[10]), F = normalize(uArk[11]);
+  float lam = max(0.0, dot(n, K)), fil = max(0.0, dot(n, F));
+  float light = 0.16 + 0.1 * n.y + 0.85 * lam + 0.25 * fil;
+  float sp = pow(max(0.0, dot(n, normalize(K + V))), 36.0);
+  int kind = uVertexColor == 1 ? int(floor(vColor.r * 4.0 + 0.5)) : 0;
+  float tone = uVertexColor == 1 ? vColor.g : 1.0;
+  vec3 c;
+  if (kind == 0) c = mix(uArk[0], uArk[1], 0.2) * light * tone + uArk[1] * (0.55 * f4 + 0.35 * sp);
+  else if (kind == 1) c = mix(uArk[2], uArk[3], 0.3) * light * tone + uArk[3] * 0.5 * f4 + uArk[4] * sp;
+  else if (kind == 2) c = mix(uArk[6], uArk[7], 0.5) * (0.12 + lam + 0.2 * fil) * tone + uArk[8] * 0.4 * f4 + 0.4 * sp;
+  else if (kind == 3) c = uArk[9] * (0.5 + 0.4 * lam);
+  else c = vDark.rgb * (0.35 + 0.9 * lam + 0.25 * fil) * tone + vBright.rgb * 0.9 * f4;
+  c = max(c * uParam.x, 0.0);
+  c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); // SRGBToLinear
+  float peak = max(c.r, max(c.g, c.b));
+  if (peak > uParam.y) {
+    float span = max(uParam.z - uParam.y, 1e-3);
+    c *= (uParam.y + span * (1.0 - exp(-(peak - uParam.y) / span))) / peak;
+  }
+  return vec4(c, 1.0);
+}
 void main(){
+  if (uFamily == 10) {
+    vec2 occ = occlusionFade(vWorld, 1.0, 1.0);
+    if (occ.x < occ.y) discard;
+  }
   if (uPrismGraph != 0) {
     // BlockGraph: corridor(material alpha). ExplodingBlockGraph: the erosion wipe feeds the
     // corridor (debris dissolves flush to the ship: no nose clearance, it has no collider).
@@ -853,6 +884,8 @@ void main(){
     col = vec4(mix(over, vBright.rgb, t), 1.0 - t);
   } else if (uFamily == 9) {
     col = builtinColor(tex);
+  } else if (uFamily == 10) {
+    col = arkHull(N, V);
   } else if (uFamily == 1) {
     // URP Lit, metallic workflow (UrpLitGlsl). uParam: metallic, smoothness, specular highlights, environment reflections.
     vec4 base = vDark * tex;
@@ -862,7 +895,7 @@ void main(){
     col.rgb += uEmission;
   }
   if (uVesselVision == 1) col.rgb = vesselVision(col.rgb, vWorld, vNormal, vBright, vOrigin, vObj);
-  if (uVertexColor == 1 && uFamily != 9 && uFamily != 1) col *= vColor; // URP Lit ignores a mesh's vertex colours
+  if (uVertexColor == 1 && uFamily != 9 && uFamily != 10 && uFamily != 1) col *= vColor; // URP Lit ignores a mesh's vertex colours
   if (col.a < uCutoff) discard;
   if (uFog.x > 0.5) {
     float d = length(uCamPos - vWorld);
@@ -920,6 +953,8 @@ void main(){
             public ExtProp[] Layout;        // which properties the block carries (prism clock, or the slice stamps)
             public Vector4 SliceP0, SliceP1, SliceP2, SliceP3; // PrismSlice material constants
             public Color SliceHot;
+            /// <summary>Family 10's uArk: ten colours, then the key and fill light directions.</summary>
+            public float[] Ark;
             public GraphProgramCache.Entry Graph; // a compiled Shader Graph draws this material (null = the scene program)
             public int AlphaMode;                 // compiled graph: 0 alpha, 1 premultiply, 2 additive, 3 multiply
             public bool GraphAlphaClip;           // compiled graph: clip against the graph's AlphaClipThreshold
@@ -1904,6 +1939,13 @@ void main(){
             return st;
         }
 
+        /// <summary>ArkRoundHull.shader's properties in uArk's order.</summary>
+        static readonly string[] ArkNames =
+        {
+            "_HullFace", "_HullRim", "_PanelFace", "_PanelRim", "_PanelSheen",
+            "_MetalFace", "_MetalRim", "_MetalSheen", "_MetalEdge", "_DarkFace", "_KeyDir", "_FillDir",
+        };
+
         MatState Classify(Material m)
         {
             var st = new MatState { Revision = m.Revision, FresPow = 4f, TexST = new Vector4(1, 1, 0, 0), Cull = 2, Queue = m.renderQueue, Alpha = 1f, Route = "family" };
@@ -1959,6 +2001,17 @@ void main(){
             {
                 st.Family = 6; st.DarkId = IdDull; st.BrightId = IdBrightCrystal;
             }
+            else if (family == MaterialFamilies.Kind.ArkHull)
+            {
+                st.Family = 10; st.DarkId = Shader.PropertyToID("_TrimFace"); st.BrightId = Shader.PropertyToID("_TrimRim");
+                st.Param = new Vector4(m.GetFloat("_Brightness"), m.GetFloat("_GlowKnee"), m.GetFloat("_GlowCeiling"), 0f);
+                st.Ark = new float[ArkNames.Length * 3];
+                for (int i = 0; i < ArkNames.Length; i++)
+                {
+                    var v = ArkNames[i].EndsWith("Dir", StringComparison.Ordinal) ? m.GetVector(ArkNames[i]) : m.GetShaderVector(Shader.PropertyToID(ArkNames[i]));
+                    (st.Ark[i * 3], st.Ark[i * 3 + 1], st.Ark[i * 3 + 2]) = (v.x, v.y, v.z);
+                }
+            }
             else if (family == MaterialFamilies.Kind.Vessel)
             {
                 st.Family = 0; st.DarkId = st.BrightId = IdColor2;
@@ -1998,7 +2051,7 @@ void main(){
                 MaterialFamilies.WarnUntranslated(m.shader, st.Family == 1 ? "Lit (base colour x texture, N.L)" : "Unlit (base colour x texture)", why);
             }
             if (st.Graph == null && family is not (MaterialFamilies.Kind.None or MaterialFamilies.Kind.BlockGraph or MaterialFamilies.Kind.ExplodingBlockGraph
-                    or MaterialFamilies.Kind.PrismSlice or MaterialFamilies.Kind.Forcefield))
+                    or MaterialFamilies.Kind.PrismSlice or MaterialFamilies.Kind.Forcefield or MaterialFamilies.Kind.ArkHull))
                 st.Route = "family-fallback";
 
             // The GPU's values: a plain colour property linearised, an HDR one as stored (ColorSpaceRules).
@@ -2042,6 +2095,7 @@ void main(){
                 st.Transparent = true; st.Src = BlendingFactor.One; st.Dst = BlendingFactor.One;
                 st.ZWrite = false; st.Cull = 0; st.Cutoff = -1f;
             }
+            if (st.Family == 10) st.Cull = 0; // hand-written: Cull Off, lit from the side you see
             if (st.Builtin != BuiltinShader.None) ApplyBuiltinState(m, st);
             if (st.Graph != null) ApplyGraphState(m, st);
             else if (family == MaterialFamilies.Kind.None && st.Route == "family") st.Route = "heuristic"; // matched by its property names, not its guid
@@ -2325,6 +2379,8 @@ void main(){
                 _program.Set("uSliceP3", st.SliceP3.x, st.SliceP3.y, st.SliceP3.z, st.SliceP3.w);
                 _program.Set("uSliceHot", st.SliceHot.r, st.SliceHot.g, st.SliceHot.b, st.SliceHot.a);
             }
+            if (st.Family == 10)
+                fixed (float* p = st.Ark) _gl.Uniform3(_program.Loc("uArk"), (uint)(st.Ark.Length / 3), p);
             SetSkinUniforms(first, entry, _program);
             _program.Set("uFamily", st.Family);
             _program.Set("uPrismGraph", st.PrismGraph);
