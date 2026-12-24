@@ -32,13 +32,14 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_primitive_meshes as PM  # noqa: E402
 import world as W  # noqa: E402
-from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH  # noqa: E402
+from parts import membranes as MB, mesh as M, nuclei as NU, shards as SH, skies as SK  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MESHES = "Assets/_Models/CellParts"
 MATERIALS = "Assets/_Graphics/Materials/CellParts"
 PREFABS = "Assets/_Prefabs/Environment/CellParts"
 MOTION = "Assets/_SO_Assets/Cell Data/CellParts"
+SKYBOXES = "Assets/_Graphics/Skyboxes/CellParts"
 NUCLEUS_RADIUS = 391.911                      # what the shared nucleus measures; the control zone
 FRAMES, LOOP = 24, 12                         # a wall's baked motion: keys in a loop, seconds (the game blends between keys)
 
@@ -80,6 +81,23 @@ ABOUT = {
     "Pappus": "a dandelion's seed", "Snowflake": "a six-armed flake", "Grain": "a pinch of blown sand",
     "Spore": "a studded ball", "Barb": "an arrowhead with three swept fins", "Helix": "a corkscrew tendril",
     "Ring": "a hoop on three lines, drawn along by its nose",
+    "Basalt": "six-sided columns standing outward, whole faces of them gone",
+    "Knot": "one three-stranded rope tied in itself",
+    "Armillary": "rings within rings, each hung from the one outside it",
+    "Shattered": "a shell the moment after it broke",
+    "Rootball": "a strangler's roots round a tree that is gone",
+    "Cone": "a pine cone, dry and open",
+    "Columns": "basalt columns shoulder to shoulder, broken at steps",
+    "Strata": "a canyon's ledges, each following the one above",
+    "Shoal": "thousands of small fish on one current",
+    "Kelp": "long stalks laid over by a current, swaying",
+    "Mudflat": "cracked plates of dried mud, curled at the rim",
+    "Plumage": "the inside of a wing, feathers lifting in the air",
+    "Petal": "a cupped petal", "Feather": "a piece of down", "Minnow": "a small fish", "Drop": "a falling drop",
+    "Ash": "a curl of burnt paper", "Burr": "a hooked seed",
+    "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
+    "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
+    "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
 }
 
 SCRIPTS = {"membrane": "ff4ad87cf2ae84a48a72dfbaf3ee9269", "motion": "86d9220aab7e4f5ba434905d014dbec3",
@@ -106,13 +124,13 @@ def cytoplasm(choice):
 def chosen(m):
     """A cell's PARTS, checked: {"nucleus": name, "membrane": name, "cytoplasm": (mote, layout)}, only what it names."""
     parts = dict(getattr(m, "PARTS", {}))
-    for k, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES)):
+    for k, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("sky", SK.SKIES)):
         if k in parts and parts[k] not in table:
             raise SystemExit(f"{m.KEY}: PARTS {k} {parts[k]!r} is not one of {', '.join(table)}")
     if "cytoplasm" in parts:
         parts["cytoplasm"] = cytoplasm(parts["cytoplasm"])
-    if set(parts) - {"nucleus", "membrane", "cytoplasm"}:
-        raise SystemExit(f"{m.KEY}: PARTS may name a nucleus, a membrane and a cytoplasm, not {sorted(parts)}")
+    if set(parts) - {"nucleus", "membrane", "cytoplasm", "sky"}:
+        raise SystemExit(f"{m.KEY}: PARTS may name a nucleus, a membrane, a cytoplasm and a sky, not {sorted(parts)}")
     return parts
 
 
@@ -123,6 +141,8 @@ def refs(m):
         out["nucleus"] = (IDS["go"], guid(f"Nucleus {p['nucleus']}"))
     if "membrane" in p:
         out["membrane"] = (IDS["go"], guid(f"Membrane {p['membrane']}"))
+    if "sky" in p:
+        out["sky"] = (2100000, guid(f"Sky {p['sky']}"))
     if "cytoplasm" in p:
         out["cytoplasm"] = (IDS["a"], guid("Cytoplasm %s %s" % p["cytoplasm"]))
     return out
@@ -307,8 +327,11 @@ def emit():
         main = {".mat": "2100000", ".asset": "4300000" if folder == MESHES else "11400000"}.get(ext)
         head = meta.format(guid=guid(name))
         out[f"{folder}/{name}{ext}.meta"] = head.replace("mainObjectFileID: 0", f"mainObjectFileID: {main}") if main else head
-    for folder in (MESHES, MATERIALS, PREFABS, MOTION):
+    for folder in (MESHES, MATERIALS, PREFABS, MOTION, SKYBOXES):
         out[folder + ".meta"] = PM.FOLDER_META.format(guid=guid("folder " + folder))
+    shared = template("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat")
+    for name, sky in SK.SKIES.items():
+        add(SKYBOXES, f"Sky {name}", ".mat", SK.material(shared, name, sky))
     for kind in PAINT:
         add(MATERIALS, f"CellPart{kind}", ".mat", material(kind))
     for name in NU.NUCLEI:
@@ -415,7 +438,9 @@ def look(names, folder):
             if n in NU.NUCLEI:
                 L, cams = layers({"nucleus": n}, d), (([620, 420, 900], [0, 0, 0], 44), ([260, 190, 420], [-60, -20, 0], 62))
             elif n in MB.MEMBRANES:
-                L, cams = layers({"membrane": n}, d), (([1500, 1100, 2300], [0, 0, 0], 50), ([120, 60, -500], [0, 100, 1200], 75))
+                # a wall alone is lit as a nucleus is, or its own dark paint would hide the form
+                L = [{**x, **paint("Nucleus")} for x in layers({"membrane": n}, d)]
+                cams = (([1500, 1100, 2300], [0, 0, 0], 50), ([120, 60, -500], [0, 100, 1200], 75))
             else:
                 path = os.path.join(d, "one.f32")
                 (SH.mesh(n) * SH.FAR).astype("<f4").tofile(path)
@@ -435,7 +460,7 @@ def look(names, folder):
 
 def main(argv):
     if argv[:1] == ["list"]:
-        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS)):
+        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
             print(title + "".join(f"\n  {n:<12} {ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
         return 0
@@ -458,7 +483,7 @@ def main(argv):
             with open(full, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         print(f"wrote {len(files)} files, {sum(map(len, files.values())) / 1e6:.1f} MB")
-    print(f"{'FAIL' if bad else 'OK'} - {len(NU.NUCLEI)} nuclei, {len(MB.MEMBRANES)} membranes, {len(SH.SHARDS)} motes")
+    print(f"{'FAIL' if bad else 'OK'} - {len(NU.NUCLEI)} nuclei, {len(MB.MEMBRANES)} membranes, {len(SH.SHARDS)} motes, {len(SK.SKIES)} skies")
     return 1 if bad else 0
 
 

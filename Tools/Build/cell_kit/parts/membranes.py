@@ -5,6 +5,7 @@ loop as phase goes 0..1, or None for the shared slow breath. A piece's local z l
 wall. The wall has no collider and its radius, 1,200, is a rule of the game: only its look is made here."""
 from __future__ import annotations
 
+import heapq
 import math
 
 import numpy as np
@@ -233,18 +234,14 @@ def cilia():
     return piece, d * (RADIUS + 12), R, ones(len(d)), turn
 
 
-def roots():
-    """Roots, or a river seen from above: twelve trunks that fork and fork until the whole wall is held."""
-    n = 1900
-    p = M.relaxed(n, 9, rounds=5, jitter=1.0)
-    tris = M.hull(p)
-    nb = M.neighbours(tris, n)
-    rng = np.random.default_rng(9)
-    seed = [int((p @ c).argmax()) for c in M.icosphere(0)[0]]
-    import heapq
+def tree(p, seeds, seed, stray=1.6):
+    """Shortest wandering ways over a point set from a few starts: (parent of each point, the load each carries)."""
+    n = len(p)
+    nb = M.neighbours(M.hull(p), n)
+    rng = np.random.default_rng(seed)
     far, came = np.full(n, np.inf), np.full(n, -1)
-    heap = [(0.0, s) for s in seed]
-    far[seed] = 0
+    heap = [(0.0, s) for s in seeds]
+    far[seeds] = 0
     order = []
     done = np.zeros(n, bool)
     while heap:
@@ -254,7 +251,7 @@ def roots():
         done[i] = True
         order.append(i)
         for j in nb[i]:
-            y = x + np.linalg.norm(p[i] - p[j]) ** 1.6 * rng.uniform(0.6, 1.4)
+            y = x + np.linalg.norm(p[i] - p[j]) ** stray * rng.uniform(0.6, 1.4)
             if y < far[j]:
                 far[j], came[j] = y, i
                 heapq.heappush(heap, (y, j))
@@ -262,7 +259,14 @@ def roots():
     for i in order[::-1]:
         if came[i] >= 0:
             load[came[i]] += load[i]
-    kids = np.array([i for i in range(n) if came[i] >= 0])
+    return came, load
+
+
+def roots():
+    """Roots, or a river seen from above: twelve trunks that fork and fork until the whole wall is held."""
+    p = M.relaxed(1900, 9, rounds=5, jitter=1.0)
+    came, load = tree(p, [int((p @ c).argmax()) for c in M.icosphere(0)[0]], 9)
+    kids = np.flatnonzero(came >= 0)
     ends = np.stack([p[came[kids]], p[kids]], 1) * RADIUS
     w = 5.0 * load[kids] ** 0.43
     ends += W.unit(ends) * (-0.35 * w)[:, None, None]          # a thick root stands further in
@@ -271,8 +275,150 @@ def roots():
     return GEM, at, R, size, lambda phase: np.zeros((len(at), 3))
 
 
+def current(d, seed):
+    """A current over the ball that neither gathers nor thins: the swell of `thicket`, turned a quarter."""
+    e = 1e-3
+    slope = np.column_stack([(thicket(W.unit(d + e * a), seed) - thicket(W.unit(d - e * a), seed)) / (2 * e) for a in np.eye(3)])
+    return np.cross(d, slope)
+
+
+def columns():
+    """Basalt: six-sided columns shoulder to shoulder, broken off at steps, with the sky where a face has fallen."""
+    v, t = M.icosphere(4)
+    nb = M.neighbours(t, len(v))
+    near = np.array([np.linalg.norm(v[x] - v[i], axis=1).mean() for i, x in enumerate(nb)])
+    R = seated(v, np.array([v[x[0]] - v[i] for i, x in enumerate(nb)]))
+    rng = np.random.default_rng(6)
+    tall = thicket(v, 6) + 0.10 * rng.normal(size=len(v))
+    keep = tall > 0.14
+    step = np.round(tall * 5) / 5                     # they break at the same joints
+    ring = lambda r, z: M.loop(6, r) + np.array([0, 0, z])
+    piece = M.skin([ring(0.80, -1.0), ring(1.0, -0.94), ring(1.0, 0.0)])
+    piece = piece if M.volume(piece) > 0 else piece[:, ::-1]
+    wide = near * RADIUS / 2 / math.cos(math.pi / 6) * 0.93
+    long_ = 24 + 125 * np.clip(step, 0, 1.0) + 7 * rng.random(len(v))
+    size = np.column_stack([wide, wide, long_])
+    return piece, (v * (RADIUS + 22))[keep], R[keep], size[keep], lambda phase: np.zeros((int(keep.sum()), 3))
+
+
+def strata():
+    """A canyon's walls all round: ledge under ledge, each following the one above it and standing further in."""
+    v, t, u = M.fingerprint(5, 3.1, 12, steps=420)
+    levels = np.linspace(-0.12, 0.86, 8)
+    at, along, size, rise = [], [], [], []
+    for k, level in enumerate(levels):
+        for line in M.contour(v, t, u, level):
+            p = W.resample(line * RADIUS, 74)
+            if len(p) < 4:
+                continue
+            for a, b in zip(p, p[1:]):
+                at.append((a + b) / 2)
+                along.append(b - a)
+                size.append([1.0 + 0.55 * (k % 3 == 0), np.linalg.norm(b - a) / 74, 0.8 + 0.5 * (k % 2)])
+                rise.append(16 * k)
+    ledge = [(-9, 10), (-9, -4), (3, -12), (13, -9), (13, 10)]
+    piece = M.skin([np.array([[x, y, z] for x, z in ledge]) for y in (-39, 39)])
+    piece = piece if M.volume(piece) > 0 else piece[:, ::-1]
+    d = W.unit(np.array(at))
+    return piece, d * (RADIUS + 60 - np.array(rise))[:, None], seated(d, np.array(along)), np.array(size), lambda phase: np.zeros((len(d), 3))
+
+
+def shoal():
+    """A shoal that goes round the whole cell: thousands of small fish on one current, and turns that flash through it."""
+    d = M.relaxed(3000, 15, rounds=3, jitter=1.0)
+    rng = np.random.default_rng(15)
+    d = d[thicket(d, 15) + 0.22 * rng.normal(size=len(d)) > -0.05]
+    n = len(d)
+    girth = lambda y: (3 + 15 * math.sin(math.pi * min(1, (y + 40) / 84)) ** 0.8)
+    rings = [np.array([[0, y, -girth(y)], [-0.45 * girth(y), y, 0], [0, y, 0.85 * girth(y)], [0.45 * girth(y), y, 0]]) for y in (-34, -8, 20, 40)]
+    body = M.skin(rings)
+    body = body if M.volume(body) > 0 else body[:, ::-1]
+    tail = M.skin([np.array([[x * w, y, z] for x, z in ((0, -h), (-1, 0), (0, h), (1, 0))]) for y, h, w in ((-56, 17, 0.8), (-31, 3, 1.6))])
+    tail = tail if M.volume(tail) > 0 else tail[:, ::-1]
+    R = seated(d, current(d, 15) + 0.05 * rng.normal(size=(n, 3)))
+    size = np.repeat(rng.uniform(0.55, 1.0, (n, 1)), 3, 1)
+    own = rng.uniform(0, 0.8, n)
+    way = W.unit(np.array([0.3, -0.8, 0.52]))
+
+    def turn(phase):                                           # each beats its tail; a roll crosses the shoal
+        a = 2 * math.pi * phase - (d @ way) * 5
+        return np.column_stack([np.zeros(n), 0.95 * np.maximum(0, np.sin(a)) ** 3, 0.13 * np.sin(2 * math.pi * 4 * phase + own * 8)])
+    return M.join(body, tail), d * (RADIUS + rng.uniform(-45, 45, (n, 1))), R, size, turn
+
+
+def kelp():
+    """Kelp laid over by a current: long stalks, a float and two blades at every joint, all swaying down their length."""
+    step = 92.0
+    starts = M.relaxed(150, 23, rounds=8, jitter=0.9)
+    at, along, reach, stalk = [], [], [], []
+    for k, p in enumerate(starts):
+        q, line = p.copy(), [p]
+        for _ in range(9):
+            q = W.unit(q + W.unit(current(q[None], 23)[0]) * step / RADIUS)
+            line.append(q)
+        for j, (a, b) in enumerate(zip(line, line[1:])):
+            at.append((a + b) / 2)
+            along.append(b - a)
+            reach.append(1.12 - 0.075 * j)
+            stalk.append(k * 1.7 - j * 0.55)
+    blade = lambda side: M.sheet(lambda s, q: [side * (6 + 60 * s) + q * 4 * s, 18 + 92 * s + q * 15 * math.sin(math.pi * (0.08 + 0.88 * s)),
+                                               -10 * s * s - 3 * abs(q)], (0, 0.35, 0.7, 1), (-1, 0, 1), 3.0)
+    blades = [b if M.volume(b) > 0 else b[:, ::-1] for b in (blade(1), blade(-1))]
+    ball = M.icosphere(0)[0][M.icosphere(0)[1]] * 8.5 + np.array([0, 16, -5])
+    piece = M.join(M.strut((0, -50, 0), (0, 50, 0), 6, sides=3, up=(0, 0, 1)), ball, *blades)
+    d = W.unit(np.array(at))
+    stalk = np.array(stalk)
+
+    def turn(phase):
+        a = 2 * math.pi * phase + stalk
+        return np.column_stack([0.10 * np.sin(a), 0.26 * np.sin(a + 1), 0.11 * np.sin(a)])
+    r = np.array(reach)[:, None]
+    return piece, d * RADIUS, seated(d, np.array(along)), np.hstack([r, np.ones_like(r), r]), turn
+
+
+def mudflat():
+    """A dried lake: plates that shrank apart and curled up at the rim, and holes where they have blown away."""
+    d = M.relaxed(1150, 19, rounds=9, jitter=0.95)
+    rng = np.random.default_rng(19)
+    r = np.linalg.norm(d[:, None] - d[None], axis=2) + np.eye(len(d)) * 9
+    near = np.sort(r, axis=1)[:, :5].mean(1)
+    keep = thicket(d, 19) + 0.12 * rng.normal(size=len(d)) > -0.05
+    k = 7
+    rough = np.array([1, 0.9, 1.04, 0.95, 1.08, 0.92, 1.0])[:, None]
+    ring = lambda f, z: M.loop(k, 1.0) * np.where(rough, rough, 1) * f + np.array([0, 0, z])
+    piece = M.skin([ring(0.55, 0.05), ring(0.86, -0.02), ring(1.0, -0.20), ring(1.02, -0.13), ring(0.88, 0.12), ring(0.55, 0.20)][::-1])
+    piece = piece if M.volume(piece) > 0 else piece[:, ::-1]
+    wide = near * RADIUS * 0.58
+    R = spun(seated(d + 0.05 * rng.normal(size=d.shape)), rng.uniform(0, 6.28, len(d)))
+    size = np.column_stack([wide * rng.uniform(0.85, 1.1, len(d)), wide * rng.uniform(0.85, 1.1, len(d)), wide * rng.uniform(0.7, 1.5, len(d))])
+    return piece, d[keep] * RADIUS, R[keep], size[keep], lambda phase: np.zeros((int(keep.sum()), 3))
+
+
+def plumage():
+    """The inside of a wing: feathers laid along one sweep, lifting where the air gets under them."""
+    d = M.relaxed(1300, 27, rounds=8, jitter=0.7)
+    rng = np.random.default_rng(27)
+    d = d[thicket(d, 27) + 0.12 * rng.normal(size=len(d)) > -0.30]
+    n = len(d)
+
+    def vane(s, q):
+        w = 27 * math.sin(math.pi * (0.10 + 0.84 * s)) ** 0.7
+        return [q * w, -80 + 160 * s - 22 * abs(q), -6 * (1 - abs(q)) - 26 * s * s]
+    piece = M.sheet(vane, (0, 0.3, 0.6, 0.85, 1), (-1, 0, 1), 2.6)
+    piece = M.join(piece if M.volume(piece) > 0 else piece[:, ::-1], M.strut((0, -112, 2), (0, -70, -5), 5, sides=3, up=(0, 0, 1)))
+    R = seated(d, current(d, 27) + 0.10 * rng.normal(size=(n, 3)))
+    size = np.repeat(rng.uniform(0.72, 1.12, (n, 1)), 3, 1)
+    way = W.unit(np.array([0.62, 0.35, -0.7]))
+
+    def turn(phase):
+        a = 2 * math.pi * phase - (d @ way) * 7
+        return np.column_stack([-0.20 - 0.22 * np.maximum(0, np.sin(a)) ** 2, 0.10 * np.cos(a), np.zeros(n)])
+    return piece, d * RADIUS, R, size, turn
+
+
 MEMBRANES = {"Honeycomb": honeycomb, "Scales": scales, "Wicker": wicker, "Ripples": ripples, "Canopy": canopy, "Fangs": fangs,
-             "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots}
+             "Foam": foam, "Veins": veins, "Cilia": cilia, "Roots": roots, "Columns": columns, "Strata": strata,
+             "Shoal": shoal, "Kelp": kelp, "Mudflat": mudflat, "Plumage": plumage}
 
 
 def breath(n, d, phase, amount=0.10):
