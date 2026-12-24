@@ -77,6 +77,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "flittermouse": ("a bat", ["bat"], ["vampire"]), "barnowl": ("an owl", ["owl"], ["bird"]), "ant": ("an ant", ["ant", "termite"], ["insect", "beetle", "spider"]),
     "manis": ("a pangolin", ["pangolin"], ["armadillo", "pine cone", "anteater"]),
     "gorgon": ("a basket star", ["basket star", "brittle star", "gorgonocephalus"], ["starfish", "sea star", "feather star", "crinoid"]),
+    "mantid": ("a praying mantis", ["mantis", "mantid"], ["stick insect", "grasshopper", "mantis shrimp"]),
     "firefish": ("a lionfish", ["lionfish", "scorpionfish"], ["fish", "pufferfish"]),
     "horsefly": ("a horsefly", ["fly"], ["bee", "wasp", "cicada", "moth"]),
     "bonesnake": ("a snake's skeleton", ["snake"], ["eel", "worm", "centipede"]),
