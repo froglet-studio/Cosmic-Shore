@@ -1912,6 +1912,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
 28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
 29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
+30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
