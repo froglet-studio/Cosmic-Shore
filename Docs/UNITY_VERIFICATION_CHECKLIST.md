@@ -1812,6 +1812,14 @@ Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, 
 6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
 7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
 
+## 🔴 Penguin, Walrus and Narwhal (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
+
+1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
+2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
+3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
 Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
@@ -32795,3 +32803,16 @@ offline pictures.
 - [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
 - [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
 - [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.
+
+## 🔴 The second six forest cells (2026-12-24, `claude/forest-cells-3`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leaflitter,wisteria,aspens,treeferns,bamboo,windbent}.py`. Flown in Amoebius
+with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Leaf Skeletons, Wisteria Walk, Falling Aspens, Fern Wheels, Bamboo Path and Windbent builds
+      with its own sky, core, wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Wisteria Walk: fly the tunnel a whole lap with the blossom hanging in; it leaves room for the widest hull.
+- [ ] Bamboo Path: the path is clear from pole to pole, and the joints of the stems give the speed.
+- [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
+- [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
+- [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.
