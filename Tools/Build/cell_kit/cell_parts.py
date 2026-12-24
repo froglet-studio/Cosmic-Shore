@@ -80,6 +80,20 @@ ABOUT = {
     "Pappus": "a dandelion's seed", "Snowflake": "a six-armed flake", "Grain": "a pinch of blown sand",
     "Spore": "a studded ball", "Barb": "an arrowhead with three swept fins", "Helix": "a corkscrew tendril",
     "Ring": "a hoop on three lines, drawn along by its nose",
+    "Basalt": "six-sided columns standing outward, whole faces of them gone",
+    "Knot": "one three-stranded rope tied in itself",
+    "Armillary": "rings within rings, each hung from the one outside it",
+    "Shattered": "a shell the moment after it broke",
+    "Rootball": "a strangler's roots round a tree that is gone",
+    "Cone": "a pine cone, dry and open",
+    "Columns": "basalt columns shoulder to shoulder, broken at steps",
+    "Strata": "a canyon's ledges, each following the one above",
+    "Shoal": "thousands of small fish on one current",
+    "Kelp": "long stalks laid over by a current, swaying",
+    "Mudflat": "cracked plates of dried mud, curled at the rim",
+    "Plumage": "the inside of a wing, feathers lifting in the air",
+    "Petal": "a cupped petal", "Feather": "a piece of down", "Minnow": "a small fish", "Drop": "a falling drop",
+    "Ash": "a curl of burnt paper", "Burr": "a hooked seed",
 }
 
 SCRIPTS = {"membrane": "ff4ad87cf2ae84a48a72dfbaf3ee9269", "motion": "86d9220aab7e4f5ba434905d014dbec3",
@@ -415,7 +429,9 @@ def look(names, folder):
             if n in NU.NUCLEI:
                 L, cams = layers({"nucleus": n}, d), (([620, 420, 900], [0, 0, 0], 44), ([260, 190, 420], [-60, -20, 0], 62))
             elif n in MB.MEMBRANES:
-                L, cams = layers({"membrane": n}, d), (([1500, 1100, 2300], [0, 0, 0], 50), ([120, 60, -500], [0, 100, 1200], 75))
+                # a wall alone is lit as a nucleus is, or its own dark paint would hide the form
+                L = [{**x, **paint("Nucleus")} for x in layers({"membrane": n}, d)]
+                cams = (([1500, 1100, 2300], [0, 0, 0], 50), ([120, 60, -500], [0, 100, 1200], 75))
             else:
                 path = os.path.join(d, "one.f32")
                 (SH.mesh(n) * SH.FAR).astype("<f4").tofile(path)
