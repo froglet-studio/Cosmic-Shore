@@ -1733,6 +1733,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Passion Flower**: the ring between the crown and the anthers, then down a corkscrew tendril. Do the stripes read as rings?
+2. **Basket Star**: in between two arms, round inside the net, out by a gap in the curls.
+3. **Under the Wing**: in by a gap between two feathers, out at the breast. Is it too dark or too tight inside?
+4. **Ant Bridge**: thread the triangles. Do the chains read as ants at speed? The soldiers' jaws hurt.
+5. **Manta Cyclone**: climb the spiral in the line of rays. Is there room between their wings?
+
 ## 🔴 The Lunge, Trilobite, Sunflower, Centipede and Seahorse (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

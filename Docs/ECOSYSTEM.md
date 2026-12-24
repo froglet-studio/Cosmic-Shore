@@ -14144,6 +14144,17 @@ that spends its mass on the core to raise young; a plant whose skin withers befo
 What they ask of the game: a hunter that pens its prey in light prisms, a creature that rolls up when hurt, a plant that
 takes the core for its heart, a long creature that walks and guards a clutch, and one that anchors itself by its tail.
 
+**Five beyond the lineup** (2026-12-24):
+- **Passion Flower**: a hundred and seventy filaments striped in rings round the core, a column of anthers and stigmas
+  overhead, corkscrew tendrils behind.
+- **Basket Star**: five arms that fork five times into curls, closed round the core; one open room inside.
+- **Under the Wing**: the core as an egg in a woven nest, two wings of forty flight feathers and three ranks of coverts over it.
+- **Ant Bridge**: chains of linked ants along the thirty edges of an icosahedron, soldiers at the knots, leaf carriers below.
+- **Manta Cyclone**: thirty-six mantas feeding in a rising spiral, plankton combed into thirty streams.
+
+What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
+small creatures that link into a chain that heals, and a flock that settles into a ring round food.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
