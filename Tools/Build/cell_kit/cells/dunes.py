@@ -1,43 +1,67 @@
-"""A desert blown right round the core: crescent dunes on the march, and a star dune at each place the winds meet.
+"""A sea of sand blown right round the core: nine great ridges that run from pole to pole, and crescents on the march between them.
 
-One wind circles the core. It drives fifteen crescents, horns first, each a team's colour with its lee in blue shade;
-at the wind's two still poles the sand piles up from every side into a star with four ridges. Smoke of sand blows off
-the brinks. A pilot runs the street between two crescents, climbs a back, drops off the brink and rides the hollow of
-the lee; under the sheet of ripples there is a dark crawl to the core.
+One wind circles the core. Every ridge climbs slowly on the side the wind comes from, in long ripples that follow its brink, and drops
+steeply on the other, combed straight down where the sand has slid. The brinks swing from side to side, rise into summits and sink into
+passes, and at the wind's two still poles all nine wind together into a star. A pilot runs a street between two ridges, skims up a back
+in the ripples, drops off the brink through the smoke, or dives through a pit where sand drains to the core.
 """
-import functools
 import math
 
 import numpy as np
 
-import land
 import world as W
 
 KEY = "dunes"
 SEED = 83
 NAME = "Dunes"
-DESCRIPTION = "A desert blown right round the core. Run the streets between crescent dunes, skim up a back and drop off the brink, or climb the four ridges of a star where the winds meet."
+DESCRIPTION = "A sea of sand blown right round the core. Run the streets between great ridges, skim up a back and drop off the brink through blowing sand, or climb to a pole where every ridge meets in a star."
 ORIGIN = {
     "maker": "small builders that carry loose prisms downwind and set each one in the lee of the last, so heaps rise, slump and march",
     "today": "builder colonies carry loose prisms home and lay them into walls round a nest (BUILDERS_AND_THIEVES 2.4, 3)",
     "needs": "a builder with no nest, that lays what it carries wherever another prism shelters the spot, and takes from the side that has no shelter",
 }
-FLOOR = 650.0
-PIT = 100.0                       # a pit's mouth, across half
+FLOOR = 560.0                     # the streets between the ridges
+PIT = 92.0                        # a pit's mouth, across half
 TALL = 0.54                       # a crescent's height, as a share of its reach
 AXIS = W.unit([0.25, 0.9, 0.35])
-STARS = (AXIS, -AXIS)
+U, V = W.tangent_pair(AXIS)
+RIDGES = 9
+BRINK = 0.70                      # where across a ridge its brink stands, 0 to 1 downwind
+END = 1.50                        # how near the poles the ridges are drawn
+
+
+def spot(p, b):
+    """The direction at p ridges round the world and b up it: the ridges swing together, and wind up towards the poles."""
+    q = math.tau * p / RIDGES
+    a = q + 0.17 * math.sin(3.1 * b + 2 * q) + 0.075 * math.sin(6.7 * b - 3 * q) + 1.15 * math.copysign((abs(b) / (math.pi / 2)) ** 3.5, b)
+    return AXIS * math.sin(b) + (U * math.cos(a) + V * math.sin(a)) * math.cos(b)
+
+
+def height(p, b):
+    k, t = math.floor(p) % RIDGES, p % 1
+    tall = (165 + 85 * math.sin(2.6 * b + 2.2 * k) + 26 * math.sin(6.1 * b + k)) * math.cos(b) ** 0.55
+    rise = 0.5 - 0.5 * math.cos(math.pi * (t / BRINK) ** 0.95) if t < BRINK else (1 - (t - BRINK) / (1 - BRINK)) ** 1.25
+    return FLOOR + 300 * (abs(b) / (math.pi / 2)) ** 7 + tall * rise
+
+
+def sand(p, b):
+    return spot(p, b) * height(p, b)
+
+
+def lie(p, b):
+    c = sand(p, b)
+    n = W.unit(np.cross(sand(p + 0.012, b) - c, sand(p, b + 0.006) - c))
+    return c, n if n @ c > 0 else -n
 
 
 def wind(d):
-    """The way the wind blows at a direction: round the axis, wandering a little to either side."""
+    """The way the wind blows: round the axis, across every ridge."""
     d = np.asarray(d)
-    v = np.cross(AXIS, d) + 0.30 * math.sin(3 * math.atan2(d @ W.tangent_pair(AXIS)[0], d @ W.tangent_pair(AXIS)[1])) * (AXIS - d * (AXIS @ d))
-    return W.unit(v - d * (v @ d))
+    return W.unit(np.cross(AXIS, d))
 
 
 class Place:
-    """Flat ground round a direction, laid on the sphere: at(x, y, h) is x units downwind, y across, h above the floor."""
+    """Flat ground round a direction, laid on the sphere: at(x, y, h) is x units downwind, y across, h above the streets."""
 
     def __init__(self, d, x):
         self.d, self.x = W.unit(d), W.unit(x - W.unit(d) * (W.unit(d) @ x))
@@ -128,123 +152,68 @@ def dune(w, d, s, dom, smoke):
         w.sow(q, W.unit(q), W.BED)
 
 
-def star(w, d, s):
-    """Four winding ridges from one summit, each flank a team's colour or shade."""
-    p = Place(d, W.tangent_pair(d)[0])
-    H = 0.72 * s
-    arms = 4
-
-    def ridge(q, k):
-        a = k * math.tau / arms + 0.75 * math.sin(2.6 * q) * (1 if k % 2 else 0.8)
-        return a, s * 1.45 * q * (1 + 0.12 * (k % 2)), H * (1 - q) ** 1.25
-
-    def flank(k, m):
-        def f(u, v):                               # u down from the ridge, v out along it
-            a, r, h = ridge(v, k)
-            b, _r, _h = ridge(v, k + m)
-            mid = (a + (b if m > 0 else b)) / 2 if m > 0 else (a + b) / 2
-            if k + m < 0 or k + m >= arms or True:
-                b = ridge(v, (k + m) % arms)[0] + (math.tau if k + m >= arms else -math.tau if k + m < 0 else 0)
-                mid = (a + b) / 2
-            t = a + (mid - a) * u
-            rr = r * (1 - 0.30 * math.sin(u * math.pi / 2) * (0.4 + v))
-            return p.at(rr * math.cos(t), rr * math.sin(t), h * (1 - u) ** 1.2 + 1)
-        return f
-    w.part = "crest"
-    for k in range(arms):
-        pts = []
-        for q in np.linspace(0.03, 0.99, 60):
-            a, r, h = ridge(q, k)
-            pts.append(p.at(r * math.cos(a), r * math.sin(a), h + 6))
-        w.rod(pts, 12, 6, 28, W.BLUE, normal=W.unit)
-    w.part = "back"
-    for k in range(arms):
-        for m in (-1, 1):
-            f = flank(k, m)
-            shade = m > 0
-            cols = round(1.45 * s / (17 if shade else 40))
-            for j in range(cols):
-                v = (j + 0.6) / cols
-                run = np.linalg.norm(f(1, v) - f(0, v))
-                rows = max(1, round(run / (44 if shade else 25)))
-                for i in range(rows):
-                    pane(w, f, (i + 0.55) / rows * 0.96, v, 0.45 / rows, 0.5 / cols, 9 if shade else 15, 3, "u" if shade else "v",
-                         W.BLUE if shade and (i + j // 3) % 4 else W.TEAMS[(k + (d @ AXIS < 0)) % 3])
+PITS = [spot(k + 0.02, b) for k, b in ((0, 0.42), (1, -0.55), (3, 0.10), (4, 0.72), (6, -0.25), (7, 0.55))]
+MARCH = [(k + 0.04, b, s) for k, b, s in ((0, -0.35, 74), (1, 0.25, 82), (2, -0.10, 88), (2, 0.55, 66), (3, -0.62, 72), (4, -0.05, 84), (5, 0.35, 88),
+                                           (5, -0.42, 78), (6, 0.52, 74), (7, -0.12, 86), (8, 0.22, 88), (8, -0.52, 74))]
 
 
-def buried(q, seats):
-    """True where a dune lies over the floor."""
-    for i, (d, s) in enumerate(seats):
-        c = float(q @ d)
-        if c < math.cos(1.7 * s / FLOOR):
+def open_ground(c, far=16.0):
+    """False over a pit."""
+    d = W.unit(c)
+    return all(math.acos(min(1.0, float(d @ q))) * FLOOR > PIT + far for q in PITS)
+
+
+def ridges(w):
+    lanes = 14
+    for k in range(RIDGES):
+        own, shade = W.TEAMS[k % 3], W.TEAMS[(k + 2) % 3]
+        w.part = "back"
+        for i in range(lanes):                                  # the long ripples of the back: fewer of them where the ridges close in
+            t = BRINK * (i + 0.55) / lanes
+            least = (0.0, 0.56, 0.30, 0.56)[(i + 2) % 4]
+            step = 48 / FLOOR
+            for j, b in enumerate(np.arange(-END, END, step)):
+                if math.cos(b) < least or (math.cos(b) < 0.10 and i % 4):
+                    continue
+                c, n = lie(k + t, b)
+                if height(k + t, b) < FLOOR + 30 and not open_ground(c):
+                    continue
+                go = sand(k + t, b + step / 2) - sand(k + t, b - step / 2)
+                pitch = np.linalg.norm(sand(k + t + BRINK / lanes / 2, b) - sand(k + t - BRINK / lanes / 2, b)) * (1 if math.cos(b) > 0.56 else 2 if math.cos(b) > 0.30 else 4)
+                lean = W.unit(n + 0.30 * np.cross(go / np.linalg.norm(go), n) * (1 if i % 2 else -1))
+                w.plate(c, lean, go, (min(27, pitch * 0.74), 5, np.linalg.norm(go) * 0.90), own)
+                if (i * 5 + j * 3 + k) % 29 == 0:
+                    w.sow(c + n * 5, n, W.BED if i < 5 else W.LEDGE)
+        w.part = "slide"
+        b = -END
+        while b < END:                                          # the steep side, combed downhill
+            wide = 25.0
+            for row in range(3):
+                t0, t1 = (BRINK + 0.012 + (0.96 - BRINK) * (row + e) / 3 for e in (0.04, 0.96))
+                p, q = sand(k + t0, b), sand(k + t1, b)
+                _c, n = lie(k + (t0 + t1) / 2, b)
+                if row < 2 or open_ground(q):
+                    w.plate((p + q) / 2, n, q - p, (wide * 0.72, 4, np.linalg.norm(q - p) * 0.94), shade)
+            b += wide / height(k + BRINK, b)
+        w.part = "brink"
+        pts = [sand(k + BRINK, b) for b in np.linspace(-END, END, 260)]
+        w.rod([q + W.unit(q) * 6 for q in pts], 15, 9, 33, W.BLUE, normal=W.unit)
+        smoke(w, k, own)
+
+
+def smoke(w, k, dom):
+    """Sand blown off the summits: long streaks that lift and thin out downwind."""
+    w.part = "smoke"
+    for j, b in enumerate(np.linspace(-1.05, 1.05, 34)):
+        top = height(k + BRINK, b)
+        if top < FLOOR + 185:
             continue
-        p = Place(d, wind(d)) if i > 1 else None
-        far = math.acos(min(1.0, c)) * FLOOR
-        if p is None:
-            if far < 1.08 * s:
-                return True
-            continue
-        t = W.unit(q - d * c) * far
-        x, v = float(t @ p.x), float(t @ p.y) / s
-        if abs(v) < 1:
-            brink, toe, tall = outline(s)
-            if toe(v) - 14 < x < brink(v) + 0.7 * tall(v) + 16:
-                return True
-    return False
-
-
-def floor(w, seats, holes):
-    """The open sand: ripples across the wind, forking as the ground widens, each a line of short bars."""
-    w.part = "floor"
-    u, v = W.tangent_pair(AXIS)
-    stray = land.noise(SEED, 5.0)
-    M = 96
-    for i in range(M):
-        half = next(k for k in range(1, 9) if i % 2 ** k or k == 8) - 1       # how often the lines have halved where this one ends
-        least = 0.62 / 2 ** half
-        lat = np.arange(-math.pi / 2, math.pi / 2, 50.0 / FLOOR)
-        for j, b in enumerate(lat):
-            if math.cos(b) < least:
-                continue
-            def at(b):
-                d = AXIS * math.sin(b) + (u * math.cos(i * math.tau / M) + v * math.sin(i * math.tau / M)) * math.cos(b)
-                a = i * math.tau / M + 0.16 * stray(d) + 0.05 * math.sin(9 * b + i * 0.4)
-                return AXIS * math.sin(b) + (u * math.cos(a) + v * math.sin(a)) * math.cos(b)
-            q, go = at(b), at(b + 0.02)
-            if buried(q, seats) or any(math.acos(min(1.0, float(q @ h))) * FLOOR < PIT + 14 for h in holes):
-                continue
-            w.plate(q * FLOOR, W.unit(q + wind(q) * 0.25), go - q, (11, 3.5, 43), W.BLUE)
-            if (i * 7 + j * 3) % 17 == 0:
-                w.sow(q * (FLOOR + 4), q, W.BED if j % 2 else W.CLIMB)
-
-
-@functools.lru_cache(1)
-def seats():
-    """[(direction, reach)] of every dune, the two stars first: the big ones first, each as near its neighbours as it fits."""
-    out = [(d, 300.0) for d in STARS]
-    pool = W.unit(np.random.default_rng(SEED).normal(size=(6000, 3)))
-    for s in [265.0] * 5 + [180.0] * 5 + [110.0] * 6:
-        gap = np.min([np.arccos(np.clip(pool @ q, -1, 1)) * FLOOR - 1.12 * (t + s) for q, t in out], axis=0)
-        gap[gap < 0] = np.inf
-        if np.isfinite(gap.min()):
-            out.append((pool[int(gap.argmin())], s))
-    return out
-
-
-@functools.lru_cache(1)
-def pits():
-    """Where the sand runs out through the floor: the openest ground, six times over."""
-    out, at = [], seats()
-    pool = W.fibonacci(3000)
-    for _ in range(6):
-        room = np.array([min([math.acos(np.clip(q @ d, -1, 1)) * FLOOR - 1.35 * s for d, s in at] +
-                             [math.acos(np.clip(q @ h, -1, 1)) * FLOOR - 420 for h in out]) for q in pool])
-        ok = np.array([not any(buried(W.unit(q * FLOOR + PIT * (a * x + b * y)), at) for x, y in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))
-                               for a, b in [W.tangent_pair(q)]) for q in pool[np.argsort(-room)[:300]]])
-        best = np.argsort(-room)[:300][ok]
-        if len(best):
-            out.append(pool[best[0]])
-    return out
+        q = sand(k + BRINK, b)
+        g, up = wind(q / top), q / top
+        for i in range(6):
+            far = 30 + 36 * i + 5 * i * i
+            at = q + g * far + up * (14 + 0.30 * far + 13 * math.sin(i * 0.9 + j * 1.3)) + np.cross(g, up) * 8 * math.sin(i + j)
+            w.plate(at, up, g + up * 0.3, (6 - 0.6 * i, 3, 27 - 2 * i), dom if (j + i) % 3 else W.BLUE)
 
 
 def pit(w, d, k):
@@ -265,48 +234,40 @@ def pit(w, d, k):
 
 
 def build(w):
-    at = seats()
-    for d in STARS:
-        star(w, d, 300.0)
-    for k, d in enumerate(pits()):
+    ridges(w)
+    for k, d in enumerate(PITS):
         pit(w, d, k)
-    floor(w, at, pits())
-    for d, s in at[2:]:
-        v = w.by_domain()
-        dune(w, d, s, min(W.TEAMS, key=lambda t: v[t]), s > 150)        # each new dune goes to the team with the least sand
+    for i, (p, b, s) in enumerate(MARCH):
+        dune(w, spot(p, b), s, W.TEAMS[(int(p) + 2) % 3], False)
+
+
+def view(p, b, up, q, c, up2, fov=84):
+    a = sand(p, b)
+    a = a + W.unit(a) * up
+    t = sand(q, c)
+    return {"pos": a.tolist(), "target": (t + W.unit(t) * up2).tolist(), "fov": fov, "up": W.unit(a).tolist()}
 
 
 def over(k):
     """Above a pit, looking down its throat at the core."""
-    d = pits()[k]
+    d = PITS[k]
     u, _v = W.tangent_pair(d)
-    return {"pos": (d * 860 + u * 170).tolist(), "target": (d * 560).tolist(), "fov": 66, "up": u.tolist()}
-
-
-def view(k, x, y, h, tx, ty, th, fov=78):
-    """From one place by dune k to another, in the dune's own ground."""
-    p = Place(seats()[k][0], wind(seats()[k][0]))
-    s = seats()[k][1]
-    return {"pos": p.at(x * s, y * s, h * s).tolist(), "target": p.at(tx * s, ty * s, th * s).tolist(), "fov": fov, "up": p.d.tolist()}
+    return {"pos": (d * 780 + u * 150).tolist(), "target": (d * 500).tolist(), "fov": 74, "up": u.tolist()}
 
 
 SHOTS = {
     "whole": {"azimuth": 34, "elevation": 20, "radius": 900, "distance": 0.90, "centreOrigin": True, "fov": 48},
     "star": {"azimuth": 34, "elevation": 65, "radius": 900, "distance": 0.80, "centreOrigin": True, "fov": 48},
-    "lee": view(2, 1.75, 0.35, 0.42, -0.2, -0.05, 0.22, 84),
-    "pit": over(4),
-    "back": view(3, -2.1, -0.5, 0.75, 0.2, 0.2, 0.3),
+    "street": view(2.02, -0.62, 170, 2.06, 0.10, 60, 88),
+    "brink": view(4.50, -0.42, 95, 4.72, 0.20, 10, 90),
+    "pit": over(2),
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Grain", "streams"), "sky": "River"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Cilia", "cytoplasm": ("Grain", "streams"), "sky": "River"}
 FLORA = [
-    {"species": "Frond", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},
-    {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.CLIMB, "scale": 2.2},
-    {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 3.4},
-    {"species": "Earthstar", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.6},
-    {"species": "CenturyPlant", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.0},
-    {"species": "Marram", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 1.0},
-    {"species": "Welwitschia", "element": "Time", "count": 8, "cap": 11, "sites": W.BED, "scale": 1.0},
+    {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "RockJasmine", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 2.2},
+    {"species": "CenturyPlant", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.8},
+    {"species": "Welwitschia", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Sidewinder", "Time"), ("Jerboa", "Mass"), ("Plowsnout", "Space"), ("Swift", "Time"), ("Glasscud", "Space"), ("Dragonfly", "Charge"))]

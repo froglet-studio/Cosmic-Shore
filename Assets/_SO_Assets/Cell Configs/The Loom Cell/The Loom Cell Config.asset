@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Loom Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Loom
+  Description: Three great cloths still being woven. Skim along the finished weave, then fly between the parted threads where the shuttle runs, out over the beam and on to the next cloth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11b8c42211e496451aa85d2bb82c551f, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6413631c616370d91bcfabf5aa18ba1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1aa0b498d07c029f922ba56ecfd82b5e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 21510200
+    RestlessExitVolume: 21507000
+    FrenzyEnterVolume: 21588600
+    FrenzyExitVolume: 21579000
