@@ -1961,6 +1961,9 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
 27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
 28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
+29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
+30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
+31. **Giraffe, Raccoon, Beaver, Rhino, Anteater**: ride each. Do the limbs step in turn, does the beaver's tail rise and fall as one blade, and can you tell the giraffe's patches from the hull of a ship at a hundred units?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2274,6 +2277,7 @@ Never opened in Unity. Toy Box, Cell Selector:
 2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
 3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
 4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
 
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
