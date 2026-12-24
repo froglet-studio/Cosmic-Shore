@@ -253,7 +253,9 @@ SHOTS = {
     "under": by(1, 2.0, 1.7, -250, 2.0, 0.0, -60, 84),
     "fields": by(4, 4.0, 1.7, -190, 4.0, 0.1, -330, 88),
 }
+PARTS = {"nucleus": "Rootball", "membrane": "Canopy", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
 FLORA = [
+    {"species": "AirPlant", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Frond", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.9},
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 2.6},

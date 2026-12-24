@@ -14142,6 +14142,20 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 - **Icefall**: half the core is roofed with ice, and the roof's edge is one frozen waterfall that winds right round the world
   like the seam of a ball, falling to a ledge and then to a banded glacier. The gallery behind it never ends. About 8,850 prisms.
 
+**Weather, a star and a map** (2026-12-24):
+
+- **Hurricane**: six hollow rainbands on lines that cross every meridian at one angle, so they wind from a wide eye to a narrow one
+  at the far pole. The cloud tops stop at 958, under the sky pilots start in. 9,625 prisms.
+- **Solar Flare**: three arcades of loops, each three tunnels one inside another, the low loops slanted and the high ones square;
+  three ropes flung between dark spots; the floor is threads laid along the field. One third to a team. 10,433 prisms.
+- **Skylands**: nine islands over the pits they came out of, each pair one coastline drawn twice, with falls that drop all the way
+  back, vines between them, and ploughed fields below. 8,703 prisms.
+- **Contour Peaks**: a range drawn only in lines of equal height (`land.lines`), with rivers, beacons and shading strokes. Each
+  line is as wide as the slope leaves room for, so steep ground stays clean. 7,030 prisms.
+
+The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
+Ocotillo grow in Dunes and Arches.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated

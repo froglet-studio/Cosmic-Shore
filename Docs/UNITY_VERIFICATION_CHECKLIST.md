@@ -1828,6 +1828,18 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hurricane**: drop down the great eye, take a lane between two bands all the way to the far eye. Then fly inside a band. Is the
+   lane wide enough at full speed?
+2. **Solar Flare**: race the length of an arcade in each of its three tunnels, then climb a rope from spot to spot, inside it.
+3. **Skylands**: go over an island's edge beside its waterfall and up again underneath. Do the fields read as fields from the islands?
+4. **Contour Peaks**: dive in at a summit and out through the side. Do the lines still read as a mountain close up?
+5. Dunes, Great Wave, Dust Devils and Arches again: each should now have its own nucleus, wall, motes and sky.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Splash, Lightning Glass, Black Smokers and Icefall (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Four more landscapes". Never run in Unity. Toy Box, Cell Selector.

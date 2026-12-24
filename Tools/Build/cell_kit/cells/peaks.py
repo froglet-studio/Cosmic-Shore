@@ -207,6 +207,7 @@ SHOTS = {
     "valley": view([-0.75, -0.05, 0.62], 150, [-0.3, 0.05, 0.95], 120, 84),
     "pass": view([0.55, 0.05, 0.75], 170, [0.9, 0.45, 0.35], 150, 84),
 }
+PARTS = {"nucleus": "Radiolarian", "membrane": "Strata", "cytoplasm": ("Snowflake", "layers"), "sky": "Starfield"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 2.6},
     {"species": "Llareta", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

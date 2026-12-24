@@ -181,6 +181,7 @@ SHOTS = {
     "band": see(1.55, turn(1.55), 668, 1.80, turn(1.80), 715, 96),
     "far": see(2.2, lane(2.2), 1120, 3.0, lane(2.6), 640, 80),
 }
+PARTS = {"nucleus": "Armillary", "membrane": "Plumage", "cytoplasm": ("Drop", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Frond", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.5},
     {"species": "BeardLichen", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 0.5},
