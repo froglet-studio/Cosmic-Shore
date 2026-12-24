@@ -164,6 +164,7 @@ class World:
         self.part = "world"
         self.outside = 0
         self.refused = {}                                      # {part: prisms that did not fit between core and wall}
+        self.crushed = {}                                      # part: how many of its prisms `settle` took out for clipping
 
     # ── laying ──
     def add(self, at, R, size, dom=BLUE, kind=PLAIN):
@@ -256,6 +257,8 @@ class World:
             else:
                 gone = set(losers.tolist())
                 removed += len(gone)
+                for i in gone:
+                    self.crushed[self.tag[i]] = self.crushed.get(self.tag[i], 0) + 1
                 keep = [i for i in range(len(self.c)) if i not in gone]
                 for name in ("c", "R", "s", "dom", "kind", "tag"):
                     col = getattr(self, name)
