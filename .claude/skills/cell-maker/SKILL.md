@@ -338,6 +338,11 @@ Lessons from the pictures so far:
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **A hollow animal is two cells in one**: the core sits inside the coat or the skin, and the opening is centred on the core so it shows from the
+  front. Close a muzzle with `bodies.py`'s `lay` over its last quarter; `tufts` leaves a hole at the tip.
+- **Judge a face alone before the whole**: only the animal built, from about 1,000 units, a 38 degree lens. Six faces in a row were wrong the first
+  time, and the wide views hid it. Turn a head along the wall or over the shoulder, never at the wall: the camera has no room to step back.
+- **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
 - **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
   Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
