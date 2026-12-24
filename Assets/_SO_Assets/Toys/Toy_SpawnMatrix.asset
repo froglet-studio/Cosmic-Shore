@@ -417,6 +417,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 34612b4f2a09c5bfa95746cf5c244953, type: 2}
     - {fileID: 11400000, guid: 2619f489ef3258de19fc34543ae145de, type: 2}
     - {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - Name: PeacockSpider
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1807ef0fb40cda35d9176af14a08a691, type: 2}
+    - {fileID: 11400000, guid: b9df0b02ae869b3d4c58eea1201f3ae9, type: 2}
+    - {fileID: 11400000, guid: 7f4a26fa8091cdffa3ca7c10762a001e, type: 2}
+    - {fileID: 11400000, guid: d20da3afebb77a5c9393b6a6e11daf5f, type: 2}
+  - Name: Hummingbird
+    ElementConfigs:
+    - {fileID: 11400000, guid: bb9ea7596c3838beb0d119c07cb42a47, type: 2}
+    - {fileID: 11400000, guid: d1380691f5a809b1f7d6ee76aeb3094a, type: 2}
+    - {fileID: 11400000, guid: 07cd7bdd16f0c62ccbef3f7237dfa518, type: 2}
+    - {fileID: 11400000, guid: ae10d3dfbcae9564d8a3aecac132d050, type: 2}
+  - Name: Hornet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 990ec2ff7ca9408f2d6cf274f207b81c, type: 2}
+    - {fileID: 11400000, guid: 640490eebca61c17babfd14d9a462388, type: 2}
+    - {fileID: 11400000, guid: 320b836dc68cfcde5fb992767c42043d, type: 2}
+    - {fileID: 11400000, guid: ca92d4ec764fce91f68cba45406ceb95, type: 2}
+  - Name: Turtle
+    ElementConfigs:
+    - {fileID: 11400000, guid: f590b2da922463b114a9fd0ba5dccf2c, type: 2}
+    - {fileID: 11400000, guid: 7d66562c963dad484cd3c13d46b27a19, type: 2}
+    - {fileID: 11400000, guid: 0b3d7932083d4674b67a6e5952223de1, type: 2}
+    - {fileID: 11400000, guid: d1c93e09237e9d777ead22f95a418e30, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1033,6 +1057,14 @@ MonoBehaviour:
     Description: "A flat shield, two spined arms folded like a gate, and feelers three times its length. It touches you before you see it."
   - Species: Toucan
     Description: "A bill almost as big as the bird that follows it, short round wings and a long square tail. Flap, flap, dip."
+  - Species: PeacockSpider
+    Description: "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances."
+  - Species: Hummingbird
+    Description: "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop."
+  - Species: Hornet
+    Description: "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning."
+  - Species: Turtle
+    Description: "A sea turtle in flight: a shell domed on both sides and two long flippers that beat together. Slow, steady and far."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

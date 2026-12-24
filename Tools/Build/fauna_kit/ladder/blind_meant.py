@@ -82,6 +82,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "treefrog": ("a tree frog", ["frog"], ["toad", "amphibian"]), "gecko": ("a gecko", ["gecko"], ["lizard", "salamander", "newt"]),
     "sugarglider": ("a sugar glider", ["sugar glider", "flying squirrel"], ["squirrel", "glider", "possum", "bat"]),
     "harvestman": ("a harvestman", ["harvestman", "daddy long", "spider"], ["insect", "mosquito", "crab"]),
+    "peacockspider": ("a peacock spider", ["peacock spider", "jumping spider", "spider"], ["crab", "peacock", "insect"]),
     "jerboa": ("a jerboa", ["jerboa", "kangaroo rat", "kangaroo mouse"], ["mouse", "rat", "rodent", "hare", "rabbit", "kangaroo"]), "frilledlizard": ("a frilled lizard", ["frilled", "frill-neck", "lizard"], ["dragon", "dinosaur"]),
     "whipspider": ("a whip spider", ["whip spider", "amblypyg", "tailless whip", "spider"], ["scorpion", "insect", "crab"]), "toucan": ("a toucan", ["toucan", "hornbill"], ["bird"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),

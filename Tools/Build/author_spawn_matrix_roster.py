@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -347,6 +347,10 @@ DESCRIPTIONS = {
     "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
     "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
     "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "PeacockSpider": "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances.",
+    "Hummingbird": "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop.",
+    "Hornet": "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning.",
+    "Turtle": "A sea turtle in flight: a shell domed on both sides and two long flippers that beat together. Slow, steady and far.",
     "TreeFrog": "A tree frog with a round pad on every toe and long hind limbs folded under it. It gathers, kicks and hangs in the air.",
     "Gecko": "A gecko flat on a wall: four hands with every toe spread and a fat banded tail. Every side is up.",
     "SugarGlider": "A small face, a square sail of skin from wrist to ankle, and a plume of a tail. All glide.",
