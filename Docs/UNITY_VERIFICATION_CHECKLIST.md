@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Cell skies and the second set of cell parts (`claude/cell-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] EditMode: `CellPartsTests` green (`EverySkyIsTheGamesOwnSkyInItsOwnColours` is new).
+- [ ] Toy Box, Cell Selector: Snowfall (many stars), Combwild (a warm heart on one side), Thistledown (a wide torn galaxy), Lotus (lit water). Then any cell without a sky: the usual sky is back.
+- [ ] Leave the Toy Box from Lotus for a game and come back: each scene has its own sky, not Lotus's.
+- [ ] In Lotus, put on another colour set: the sky changes with it, and changes back.
+- [ ] Settings: Low preset in Lotus draws the baked sky; High brings Lotus's sky back.
+- [ ] Frame rate in Snowfall (more stars) and Thistledown (a wide band) against a cell with the usual sky, on a PC and a phone.
+
 ### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 `Docs/CELL_PARTS.md` says what each part is.
@@ -1830,6 +1839,17 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
+## 🔴 Splash, Lightning Glass, Black Smokers and Icefall (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Four more landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Splash**: follow the rain from the falling drop round to the beads. Can you tell the order of the six from the cockpit? Go in
+   at a tear in the dome and out by another.
+2. **Lightning Glass**: dive down the inside of a great bolt. Are the corners fair at full speed? Follow a leaping spark across.
+3. **Black Smokers**: in at a chimney's breach, up the flue and on along the inside of the smoke. Is the bend at the top open enough?
+4. **Icefall**: fly the gallery behind the falls for a whole lap, upper and lower. Then drop through a melt shaft.
+5. Frame rate in each with the plants grown, Icefall above all.
 
 ## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
 
