@@ -189,6 +189,28 @@ Do not run two at once: they share a build folder. Pass only when all of these a
    a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
 8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
 
+### See it in the real game (the pictures above flatter every cell)
+
+```bash
+dotnet build Port/src/CosmicShore.Player -c Release      # once, a minute or two; again after C# changes
+python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, beside look's pictures
+python3 Tools/Build/cell_kit/fly.py <key> --grow 150     # the plants after two and a half minutes
+```
+
+It plays the game's own code in Amoebius, offline, and takes about a minute a cell. Run one at a time. What it showed the first time:
+
+- **A prism is only itself close by.** The prism shader (`DistanceSpreadAndColors`) darkens the bright edge and pushes the faces apart with
+  distance, fully at the root of the materials' `_SqrDistance`: 316 units while that is 100,000. Past it a prism is a dark swollen block, so
+  gaps of a few units close and a tiled skin becomes one plain surface. A cell is 1,200 in radius: most of what you see is past it. **Say what must
+  be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
+- **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
+- **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
+- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does.
+- **A living plant can stand at the wrong size and no count will say so.** The game sized every scaled stem-and-leaf plant as chips, at 4% of
+  its drawn mass, for as long as these cells existed. After adding or changing a plant run `python3 Tools/Build/check_flora_live_growth.py
+  <species>`: it now compares the mass that stands with the mass drawn. A plant in a cell states its scale, 1 included; without one it keeps the
+  old garden look, chips and all.
+
 **The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
 rich with it in one day. What worked:
 

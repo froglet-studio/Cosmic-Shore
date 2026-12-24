@@ -1848,6 +1848,8 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
    between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
 12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
+13. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
+    along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
    Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms, Moth Court, Volvox, Urchins,
    Kraken, Siphonophore, Bracket Wood, Fairy Rings. Each has two to ten times the prisms it had.
    Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
