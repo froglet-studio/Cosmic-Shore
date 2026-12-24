@@ -1806,6 +1806,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Raft**: look from above one side first. Does it read as an otter on its back? Then go under the paws along the belly.
+2. **Lights Out**: in where the wings nearly meet, once round behind the skin, out under the hem. Is the gap wide enough?
+3. **Not a Flower**: look at it from in front, then fly between the toothed arms. Can you tell the small mantises from the blooms?
+
 ## 🔴 Fast Asleep, The Swan and Next in Line; Contrails and Basket Star redrawn (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
@@ -2223,6 +2231,8 @@ Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (afte
 1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
 2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
 3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+4. **The Bloodstream**: one lap inside the artery through the three valves. Is the gap in a valve wide enough for a large vessel?
+5. **Spirogyra**: one lap inside a tube. The ribbon must read as one spiral, and the eggs as banded balls.
 
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 

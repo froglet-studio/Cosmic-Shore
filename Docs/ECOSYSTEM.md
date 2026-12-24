@@ -14313,6 +14313,14 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
 band by band.
 
+**Held on to** (2026-12-24):
+- **The Raft**: an otter floats on its back with the core in its paws, rolled in kelp, and the rest of the raft floats in pairs, paw in paw.
+- **Lights Out**: a bat hangs asleep with its wings wrapped round the core, and the colony hangs round about, wrapped the same way.
+- **Not a Flower**: an orchid mantis stands on its flower with the core between its toothed arms. One bloom in three round it is a mantis too.
+
+What they ask of the game: two creatures that hold on to each other, night and day in a cell, and a creature that looks like a plant
+until something comes close.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
