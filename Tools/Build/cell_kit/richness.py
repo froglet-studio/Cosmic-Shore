@@ -63,6 +63,8 @@ def measure(pos, size, parts):
 
 def of_cell(m):
     w, _fit = cell.build(m)
+    if w.outside:
+        print(f"{m.NAME}: {w.outside} prisms were refused, inside the core's 416 or outside the membrane's 1176")
     plants, _grown = look.planted(w, m.FLORA)
     P, S = np.array(w.c), np.array(w.s)
     if plants:

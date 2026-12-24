@@ -131,3 +131,39 @@ def maze(seed, fineness, waves=30, turns=5):
             k = next((q for q in link[k] if q not in seen), None)
         runs.append(np.array(run + run[:1]))
     return runs, field
+
+
+def smooth(points, n):
+    """n rows along a Catmull-Rom curve through `points` (rows of any width: a radius may ride along as a column)."""
+    p = np.asarray(points, float)
+    p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    t = np.linspace(0, len(p) - 3 - 1e-9, n)
+    i = t.astype(int)
+    f = (t - i)[:, None]
+    a, b, c, d = p[i], p[i + 1], p[i + 2], p[i + 3]
+    return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3)
+
+
+def loft(w, path, radius, dom, step=22, pane=22, thick=3, ref=None, squash=1.0, skip=None, count=None, fill=0.86, twist=0.0):
+    """Rings of panes along a path. `radius` is a list the length of the path. dom and skip take (ring, k, rings, count)."""
+    p = np.asarray(path, float)
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    m = max(2, int(round(d[-1] / step)))
+    at = np.linspace(0, d[-1], m + 1)
+    q = np.column_stack([np.interp(at, d, p[:, i]) for i in range(3)])
+    r = np.interp((at[1:] + at[:-1]) / 2, d, np.asarray(radius, float))
+    ref = np.array([0.13, 0.9, 0.41]) if ref is None else W.unit(ref)
+    for i in range(m):
+        z = W.unit(q[i + 1] - q[i])
+        x = W.unit(np.cross(z, ref))
+        y = np.cross(z, x)
+        n = count or max(5, int(round(math.tau * r[i] / pane)))
+        for k in range(n):
+            if skip and skip(i, k, m, n):
+                continue
+            a = (k + 0.5 + twist * i) * math.tau / n
+            o = x * math.cos(a) * squash + y * math.sin(a)
+            slope = (r[min(m - 1, i + 1)] - r[max(0, i - 1)]) / (2 * step)
+            w.plate((q[i] + q[i + 1]) / 2 + o * r[i], W.unit(o - z * slope), W.unit(z + o * slope),
+                    (2 * r[i] * math.sin(math.pi / n) * fill, thick, step * fill),
+                    dom(i, k, m, n) if callable(dom) else dom)
