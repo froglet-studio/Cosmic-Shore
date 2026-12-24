@@ -15,6 +15,8 @@ KEY = "worldturtle"
 SEED = 41
 NAME = "World Turtle"
 DESCRIPTION = "A turtle carries the core inside its shell and a garden on its back. Drop through a well in the shell, circle the hidden hall below, and come out past its neck."
+PARTS = {"nucleus": "Basalt", "membrane": "Scales", "cytoplasm": ("Spore", "layers"),
+         "sky": "Spiral"}
 ORIGIN = {
     "maker": "one living giant that grew its shell round the core and has carried it ever since",
     "today": "giants circle outside a cell (ShapeshifterColony) and their bodies are mass; plants root only on what stands still",
@@ -230,5 +232,5 @@ FLORA = [
     {"species": "Trumpet", "element": "Time", "count": 6, "cap": 8, "sites": W.BASKET, "scale": 1.2},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Time"), ("Dragonfly", "Time"), ("Glasscud", "Mass"), ("Copepod", "Space"), ("Beetle", "Time"), ("Ray", "Charge"))]
+    ("Swift", "Time"), ("Turtle", "Time"), ("Glasscud", "Mass"), ("Copepod", "Space"), ("Beetle", "Time"), ("Ray", "Charge"))]
 HIVES = []

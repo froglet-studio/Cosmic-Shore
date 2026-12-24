@@ -1754,6 +1754,37 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Linked Rings**: follow one ring all the way round. Does it bring you back, and can you tell it from its neighbours?
+2. **Serpent Knot**: the hall of ribs for a whole lap, ending at the skull. The long fangs hurt; do they look it?
+3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
+4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
+5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lionfish**: slalom the fin rays, then under to the shoal. The tall back spines hurt; do they look it?
+2. **Venus Comb**: up the aisle between two combs, in at the mouth, once round the core inside the shell.
+3. **Stag Beetles**: through the window between the jaws, then under one belly between the legs.
+4. **Huntsman**: weave the eight legs, then look up from beneath. Do the eight eyes read?
+5. **Hummingbirds**: between the strokes of one wing, then through the rings of air. Does the wing read as moving?
+
+## 🔴 Wentletrap, Spiral Worms, Chrysalis and Pangolin (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Wentletrap**: in at the mouth and up the inside to the top. Is the last turn too tight?
+2. **Spiral Worms**: down one plume from tip to foot, up the next. Do the plumes read as spirals, or as trees?
+3. **Chrysalis**: in at the split, round between case and core. Can you see the way out?
+4. **Pangolin**: along the back under the raised scales, then the hollow by the belly. The claws hurt.
+5. In Broadside with nine seats, pick Wentletrap or Pangolin as the World: every pilot starts in clear air.
+
+
 ## 🔴 Eight more cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1780,6 +1811,14 @@ Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, 
 5. Six Ants at once: does the frame rate hold? The Mass forms are close to the vertex bar.
 6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
 7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
+
+## 🔴 Penguin, Walrus and Narwhal (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
+
+1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
+2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
+3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -1880,6 +1919,27 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
+## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eruption**: dive through the crater into the hall, and leave by one of the three open gullies. Climb between the cloud's domes.
+2. **Raked Garden**: follow the band for two laps and check that you come back to where you began. Fly a round gate.
+3. **Atoll**: go in through a pass, down the blue hole, and out between the fins. Is the hall wide enough to turn in?
+4. **Mirror Flat**: fly one rainbow all the way round, through the plain twice. Does the lower world read as a reflection?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Riverrun, Travertine, Shepherd Moons and Tidal Tails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water, stairs, rings and spirals". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Riverrun**: follow the river all the way round to where you began. Is there room to turn in every bend? Climb a side stream.
+2. **Travertine**: skim a staircase from the top basin to the floor, then come back up behind the curtains of water.
+3. **Shepherd Moons**: race an outer ring as a road, over the wave beside a moon, and cross inward through the gaps.
+4. **Tidal Tails**: leave one heart along an arm and stay on it over the bridge into the next heart.
+5. Dunes, Dust Devils and Arches: the desert creatures and plants are there and at a sensible size.
+6. Frame rate in each with the plants grown.
 
 ## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
 
@@ -32760,3 +32820,16 @@ offline pictures.
 - [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
 - [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
 - [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.
+
+## 🔴 The second six forest cells (2026-12-24, `claude/forest-cells-3`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leaflitter,wisteria,aspens,treeferns,bamboo,windbent}.py`. Flown in Amoebius
+with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Leaf Skeletons, Wisteria Walk, Falling Aspens, Fern Wheels, Bamboo Path and Windbent builds
+      with its own sky, core, wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Wisteria Walk: fly the tunnel a whole lap with the blossom hanging in; it leaves room for the widest hull.
+- [ ] Bamboo Path: the path is clear from pole to pole, and the joints of the stems give the speed.
+- [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
+- [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
+- [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.

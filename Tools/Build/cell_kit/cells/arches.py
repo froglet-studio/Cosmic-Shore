@@ -170,11 +170,11 @@ FLORA = [
     {"species": "Coral", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.3},
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 2.6},
     {"species": "Llareta", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.4},
-    {"species": "Conifer", "element": "Space", "count": 6, "cap": 8, "sites": W.LEDGE, "scale": 1.6},
+    {"species": "DragonTree", "element": "Space", "count": 5, "cap": 7, "sites": W.LEDGE, "scale": 1.0},
     {"species": "MapLichen", "element": "Mass", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 0.7},
     {"species": "Tendril", "element": "Time", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.6},
     {"species": "BeardLichen", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Space"), ("Tern", "Time"), ("Glasscud", "Mass"), ("Beetle", "Time"), ("Rootvole", "Charge"), ("Silkmoth", "Time"))]
+    ("Swift", "Space"), ("Tern", "Time"), ("Glasscud", "Mass"), ("FrilledLizard", "Time"), ("Deathstalker", "Charge"), ("Silkmoth", "Time"))]
 HIVES = []

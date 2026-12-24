@@ -19,90 +19,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world as W  # noqa: E402
 from ground import smooth  # noqa: E402
-from lineup import B, J, N, OCTA, T, TAU, Seat, ball, surface  # noqa: E402
-
-
-
-# ── shapes the first lineup did not need ─────────────────────────────────────────────────────
-
-
-def frames(path):
-    """Unit tangents of a polyline."""
-    p = np.asarray(path, float)
-    return W.unit(np.gradient(p, axis=0))
-
-
-# ── bodies: fallen or living ─────────────────────────────────────────────────────────────────
-
-
-def back_line(t):
-    a = t * TAU * 1.86
-    return (690 + 190 * t + 40 * math.sin(a * 3)) * W.unit(np.array([math.cos(a), .95 * math.sin(a * .5 + .4) * math.cos(a * 1.07), math.sin(a)]))
-
-
-def spiralworms(w):
-    for i, d in enumerate(W.fibonacci(9)):
-        s = Seat(d * 560, d, i * .8)
-        ball(w, s.o - s.z * 30, 70, 70, N, thick=5)
-        for m in (-1, 1):
-            q = Seat(s.p(m * 62, 0, 36), W.unit(s.z + s.x * m * .30), i)
-            w.ring(q.p(0, 0, 14), q.z, 24, 14, 6, 9, N)
-            H, dom, two = 400 + 60 * math.sin(i * 2.3 + m), T[i % 3], T[(i + (1 if m > 0 else 2)) % 3]
-            w.rod([q.p(0, 0, 10), q.p(0, 0, H)], 13, 13, 24, N, taper=lambda t: 1.2 - .7 * t)
-            turns, k, a = 5.5, 0, 0.0
-            while a < turns * TAU:
-                t = a / (turns * TAU)
-                R = 138 * (1 - t) ** .85 + 10
-                z = 46 + (H - 46) * t
-                o = q.polar(1, a) - q.o
-                side = np.cross(q.z, o)
-                lean = W.unit(o + q.z * .42)
-                nn = W.unit(np.cross(lean, side))
-                col = dom if int(a / TAU) % 2 == 0 else two
-                w.plate(q.o + q.z * z + lean * R * .40, nn, lean, (9, 3, R * .46), col)
-                w.plate(q.o + q.z * z + lean * R * .80, nn, lean, (13, 3, R * .30), col)
-                w.plate(q.o + q.z * z + lean * (R * .98 + 7), nn, lean, (9, 4, 9), N)
-                a += 17 / max(R, 24)
-
-
-def wentletraps(w):
-    for i, d in enumerate(W.fibonacci(6)):
-        s = Seat(d * 790, W.unit(np.cross(d, W.fibonacci(6)[(i + 2) % 6]) + .15 * d), i)
-        dom, two, turns, H = T[i % 3], T[(i + 1) % 3], 6.0, 760
-        ribs = 92
-        def c(t):
-            g = (1 - t) ** 1.0
-            rho = 118 * g + 6
-            return s.polar(rho, t * turns * TAU, H * (1 - (1 - t) ** 1.55) - H / 2 + 20), 102 * g + 7
-        for k in range(ribs):
-            t = k / ribs
-            p, r = c(t)
-            z = W.unit(c(t + .002)[0] - c(t - .002)[0])
-            n = max(7, int(r / 6.0))
-            w.ring(p, z, r, 13 * (.45 + .55 * (1 - t)), 14 * (.5 + .5 * (1 - t)), n, N if k % 2 else dom)
-            p2, r2 = c(t + .5 / ribs)
-            if k % 2 == 0 and r2 > 14:
-                m = max(6, int(r2 / 8))
-                x, y = W.tangent_pair(z)
-                gap = np.linalg.norm(c(t + 1 / ribs)[0] - p)
-                for j in range(m):
-                    a = j * TAU / m
-                    o = x * math.cos(a) + y * math.sin(a)
-                    w.plate(p2 + o * r2 * .93, o, z, (2 * r2 * math.sin(math.pi / m) * .7, 3, gap * .55), two)
-
-
-# ── built and laid by living hands ───────────────────────────────────────────────────────────
-
-
-# ── what a vessel left ───────────────────────────────────────────────────────────────────────
-
-
-def flight(i, t):
-    a = t * TAU
-    tilt = i * TAU / 3
-    lat = .62 * math.sin(3 * a + tilt) + .22 * math.sin(5 * a)
-    r = 800 + 175 * math.sin(4 * a + tilt * 2) + 60 * math.sin(7 * a)
-    return r * np.array([math.cos(lat) * math.cos(2 * a + tilt), math.sin(lat), math.cos(lat) * math.sin(2 * a + tilt)])
+from lineup import N, OCTA, T, TAU, Seat, surface  # noqa: E402
 
 
 # ── living growth ────────────────────────────────────────────────────────────────────────────
@@ -180,8 +97,6 @@ def ride(path, t, ahead, lift=0.0, fov=74):
 
 
 NEAR = {
-    "wentletraps": by(W.fibonacci(6)[2], 790, 640, 380, 120, 66),
-    "spiralworms": by(W.fibonacci(9)[4], 860, 250, 420, 200),
     "flytraps": by(W.fibonacci(8)[4], 830, 330, 300, 200),
     "stiltroots": by(OCTA[2], 620, 0, 420, 140),
 }
@@ -194,8 +109,6 @@ def cameras(key):
 # key: (name, what made it, what a pilot does there, plants the game has, creatures the game has, what is missing)
 # Living and fallen follow the split Garrett agreed for the first lineup (2026-12-23); nobody has picked from this one yet.
 LINEUP = {
-    "wentletraps": ("Wentletraps", "Fallen fauna: empty shells, only the ribs still whole", "Corkscrew down a spiral stair of ribs", "Coral, Star Moss, Lantern", "Ammon, Copepod, Brittlestar", "a sea snail"),
-    "spiralworms": ("Spiral Worms", "Living fauna: they never leave their tubes, and only the crowns show", "Spin down the coloured spiral of each crown", "Coral, Anemone, Reed", "Clawfish, Copepod, Shark", "a rooted worm that snaps into its tube when passed"),
     "flytraps": ("Flytraps", "Living flora: every lash round the mouth is a sting", "Dare the open jaws and clear the lashes", "Cacti, Moss Campion, Haircap", "Bee, Wisp, Beetle", "a trap that shuts"),
     "stiltroots": ("Stilt Roots", "Living flora: six trees that stand clear of the core on their own roots", "Run the arcade of arches under every tree", "Reed, Beard Lichen, Coral", "Heron, Tadpole, Rootvole", "a plant that grows roots down from above"),
 }
