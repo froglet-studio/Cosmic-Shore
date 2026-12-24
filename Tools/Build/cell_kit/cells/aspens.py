@@ -1,7 +1,7 @@
-"""One aspen: thirty six pale trunks that are a single plant, rooted in the rim, its crowns turned in toward the light.
+"""One aspen: thirty six trunks that are a single plant, rooted in the rim, its crowns turned in toward the light.
 
 An aspen wood is one root with many stems. Here the root is a net along the membrane and the stems grow inward, so a
-pilot flies between white columns that close in, with the sky underfoot. It is autumn. Every tree lets its leaves go in a
+pilot flies between bare columns that close in, with the sky underfoot. It is autumn. Every tree lets its leaves go in a
 turning column that falls all the way to the core, and they lie there in drifts.
 """
 import math
@@ -14,7 +14,7 @@ import wood as T
 KEY = "aspens"
 SEED = 91
 NAME = "Falling Aspens"
-DESCRIPTION = "Thirty six white trunks grow inward from one root around the rim, and their leaves fall to the core in turning columns. Ride a column down, then weave back up between the trunks."
+DESCRIPTION = "Thirty six trunks grow inward from one root around the rim, and their leaves fall to the core in turning columns. Ride a column down, then weave back up between the trunks."
 ORIGIN = {
     "maker": "one living plant that sent up stem after stem from a single root, dropping its leaves as the light goes",
     "today": "flora seed new plants near old ones, each on its own crystal; a grazed leaf is gone at once and nothing falls",
@@ -31,11 +31,12 @@ def stem_at(d, k):
 
 
 def tree(w, d, k, dom, rng):
+    wood = W.TEAMS[(k + 1) % 3]                                      # the trunk is never the colour of its own leaves
     p = stem_at(d, k)
     path = [p(t) for t in np.linspace(0, 1, 26)]
     eye = lambda row, i: (row * 5 + i * 3 + k) % 13 == 0
     w.part = "trunk"
-    T.stem(w, path, lambda t: 17 * (1 - 0.66 * t) + 16 * math.exp(-t / 0.05), 6, 37, lambda row, i: dom if eye(row, i) else W.BLUE, thick=4.5, twist=0.3, stagger=0.0, fill=0.92, long=0.95)
+    T.stem(w, path, lambda t: 17 * (1 - 0.66 * t) + 16 * math.exp(-t / 0.05), 6, 37, lambda row, i: W.BLUE if eye(row, i) else wood, thick=4.5, twist=0.3, stagger=0.0, fill=0.92, long=0.95)
     w.part = "twig"
     n = 22
     for j in range(n):
@@ -47,7 +48,7 @@ def tree(w, d, k, dom, rng):
         g = W.unit(o + go * 0.75)
         r = 17 * (1 - 0.66 * t) + 5
         tip = c + g * (r + L)
-        w.rod([c + g * r, c + g * (r + L * 0.55), tip + go * 5], 4.2, 4.2, max(18, L / 2), W.BLUE, taper=lambda x: 1.2 - 0.5 * x)
+        w.rod([c + g * r, c + g * (r + L * 0.55), tip + go * 5], 4.2, 4.2, max(18, L / 2), wood, taper=lambda x: 1.2 - 0.5 * x)
         for i in range(4):
             q = T.round_about(g, i * 1.7 + j)
             at = tip - g * (0.34 * L * i) + W.unit(q + g * 0.4) * 17

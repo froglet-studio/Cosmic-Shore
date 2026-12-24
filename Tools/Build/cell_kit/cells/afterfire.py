@@ -1,7 +1,8 @@
 """The spring after a fire: a hundred year wood standing dead and pale, and the ground under it all in flower.
 
 What burns is the soft of a tree, so what stands is shells: open down one side, broken at the top, some with an ember
-still in the heart. The dead wood is kept colourless and every colour in the cell belongs to what has come up since.
+still in the heart. Each shell is one colour from end to end, so it stands out
+from far off, and the flowers at its foot are never the same one.
 """
 import math
 
@@ -13,7 +14,7 @@ import wood as T
 KEY = "afterfire"
 SEED = 141
 NAME = "After the Fire"
-DESCRIPTION = "A burnt forest stands hollow and pale over a floor of new flowers. Climb inside the open trunks, but mind the embers that still glow at their hearts."
+DESCRIPTION = "A burnt forest stands hollow over a floor of new flowers. Climb inside the open trunks, but mind the embers that still glow at their hearts."
 ORIGIN = {
     "maker": "a fire that ate the soft of a forest and left the shells, and plants whose seed waits in the ground for that",
     "today": "a withered flora leaves its braids as spent mass; seeds land near a parent and never wait for a change",
@@ -24,6 +25,7 @@ LOGS = T.spread(13, 15, jitter=0.4)
 
 
 def snag(w, d, k, rng):
+    dead = W.TEAMS[k % 3]
     H = (560, 380, 620, 450, 300)[k % 5]
     r = 17 + H * 0.040
     split = k % 3 == 1                                             # lightning went down this one: open from end to end
@@ -41,7 +43,7 @@ def snag(w, d, k, rng):
             return True
         return off < wide or t > jag[i] or (row * 3 + i * 7 + k) % 19 == 0
     w.part = "shell"
-    T.stem(w, path, lambda t: r * (1 - 0.56 * t + 0.75 * math.exp(-t / 0.06)), n, 38, lambda row, i: W.TEAMS[k % 3] if (row * 2 + i * 5 + k) % 17 == 0 else W.BLUE, thick=6, twist=0.9, stagger=0.5, skip=skip, fill=0.90)
+    T.stem(w, path, lambda t: r * (1 - 0.56 * t + 0.75 * math.exp(-t / 0.06)), n, 38, lambda row, i: W.BLUE if (row * 2 + i * 5 + k) % 13 == 0 else dead, thick=6, twist=0.9, stagger=0.5, skip=skip, fill=0.90)
     w.part = "stub"
     for j in range(7):
         t = 0.34 + 0.09 * j
@@ -50,17 +52,17 @@ def snag(w, d, k, rng):
         g = W.unit(o + d * (0.05 + 0.3 * (j % 2)))
         L = (118 - 9 * j) * (0.65 + 0.35 * math.sin(j * 2 + k))
         m = c + g * (r * (1 - 0.56 * t) + 4)
-        w.rod([m + g * L * x - d * 24 * x * x for x in np.linspace(0, 1, 5)], 8, 7, 22, W.BLUE, taper=lambda x: 1.2 - 0.8 * x)
+        w.rod([m + g * L * x - d * 24 * x * x for x in np.linspace(0, 1, 5)], 9, 8, 22, dead, taper=lambda x: 1.2 - 0.8 * x)
     if k % 2 == 0:                                                # the heart still burns
         w.part = "ember"
         for j in range(7):
             c = p(0.07 + 0.035 * j)
             o = T.round_about(d, j * 2.4)
-            w.plate(c + o * r * 0.34, o, W.unit(d + o * 0.3), (6, 5, 15), W.TEAMS[k % 3], W.DANGER)
+            w.plate(c + o * r * 0.34, o, W.unit(d + o * 0.3), (6, 5, 15), dead, W.DANGER)
     w.part = "root"
     for j in range(7):
         o = T.round_about(d, j * math.tau / 7 + k)
-        w.rod([T.ground(d, W.unit(o + np.cross(d, o) * 0.2 * math.sin(5 * t + j)), r * 1.6 + 92 * t, 3 + 25 * (1 - t) ** 2) for t in np.linspace(0, 1, 6)], 11, 8, 21, W.BLUE, normal=W.unit, taper=lambda t: 1.2 - 0.8 * t)
+        w.rod([T.ground(d, W.unit(o + np.cross(d, o) * 0.2 * math.sin(5 * t + j)), r * 1.6 + 92 * t, 3 + 25 * (1 - t) ** 2) for t in np.linspace(0, 1, 6)], 12, 9, 21, dead, normal=W.unit, taper=lambda t: 1.2 - 0.8 * t)
     o = T.round_about(d, burn)
     w.sow(p(0.52) - o * (r + 6), W.unit(d * 0.4 - o), W.CLIMB)
 
@@ -73,12 +75,12 @@ def log(w, d, k):
     path = [T.ground(d, o, L * (t - 0.5), r + 6) for t in np.linspace(0, 1, 16)]
     skip = lambda t, a, row, i: (i == (row // 3 + k) % 8) or (i + 2 * row + k) % 11 == 0
     w.part = "log"
-    T.stem(w, path, lambda t: r * (1.1 - 0.3 * t), 8, 36, lambda row, i: W.BLUE, thick=5.5, skip=skip, fill=0.9)
+    T.stem(w, path, lambda t: r * (1.1 - 0.3 * t), 8, 36, lambda row, i: W.TEAMS[k % 3], thick=5.5, skip=skip, fill=0.9)
     w.part = "root"
     c, g = path[0], W.unit(path[0] - path[1])
     for j in range(9):
         q = T.round_about(g, j * math.tau / 9)
-        w.rod([c + q * (r * 0.8 + 62 * t) + g * (12 + 16 * t * t) for t in (0, 0.33, 0.66, 1)], 8, 7, 20, W.BLUE, taper=lambda t: 1.2 - 0.8 * t)
+        w.rod([c + q * (r * 0.8 + 62 * t) + g * (12 + 16 * t * t) for t in (0, 0.33, 0.66, 1)], 8, 7, 20, W.TEAMS[k % 3], taper=lambda t: 1.2 - 0.8 * t)
     m = path[8]
     w.sow(m + W.unit(m) * (r + 7), W.unit(m), W.LEDGE)
 
@@ -108,7 +110,7 @@ def build(w):
     w.part = "fireweed"
     n = 0
     for k, d in enumerate(T.spread(72, 25, jitter=0.9)):            # it comes up in drifts, tallest in the middle
-        dom = W.TEAMS[k % 3]
+        dom = W.TEAMS[(int(np.argmax(SNAGS @ d)) + 1 + k % 2) % 3]
         for j in range(3):
             o = T.round_about(d, j * 2.2 + k)
             foot = T.ground(d, o, 5 + 38 * j, 2)

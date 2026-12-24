@@ -107,6 +107,7 @@ def cloud(w):
     """Rollers in rows: each row a lip curling over, thick where the roll is high, nothing where it is low."""
     w.part = "cloud"
     lift = lambda d: CLOUD + 34 * roll(d)
+    bank = lambda d: W.TEAMS[(int(np.argmax(TREES @ d)) + 2) % 3]      # never the colour of the tree under it
     for i, d in enumerate(W.fibonacci(4300)):
         h = roll(d)
         if h < 0.05 or any(np.dot(d, TREES[k]) > 0.972 for k in HOLES):
@@ -117,9 +118,9 @@ def cloud(w):
         f = W.unit(d - slope * 2.2)
         go = np.cross(d, W.unit(slope))
         size = min(1.0, 0.42 + 0.42 * h)
-        w.plate(d * lift(d), f, go, (44 * size, 4 + 7 * size, 50 * size), W.BLUE if i % 9 else W.TEAMS[int(np.argmax(TREES @ d)) % 3])
+        w.plate(d * lift(d), f, go, (44 * size, 4 + 7 * size, 50 * size), bank(d) if h > 0.35 or i % 2 else W.BLUE)
         if h > 1.25 and i % 2:                                      # the tops pile up
-            w.plate(d * (lift(d) + 24), W.unit(d + slope), go, (26, 9, 30), W.BLUE)
+            w.plate(d * (lift(d) + 24), W.unit(d + slope), go, (26, 9, 30), W.BLUE if i % 4 == 1 else bank(d))
 
 
 def build(w):
