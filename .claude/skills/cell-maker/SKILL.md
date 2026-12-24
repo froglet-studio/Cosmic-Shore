@@ -231,9 +231,12 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector | `write` appends it to Menu_Main's `Cell.CellConfigs`. Nothing else to do |
-| Arkway corridor | Reads the same list when `ArkwaySettingsSO.cellPool` is empty; otherwise add the cell config to the pool |
-| Voyages | A location in the voyage content names a `CellConfigDataSO`. Satellite cells may build thinned |
-| Arcade, arena | The mode's scene names its cell configs, one per intensity. A mode with its own track needs that track clear of the world, so start from the mode's skill (`/arcadegame`, `/arenagame`) |
+| Toy Box, Cell Selector, Arkway | `write` appends it to Menu_Main's `Cell.CellConfigs` |
+| Voyages | `write` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Arena, arcade | `write` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
+
+Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
+- Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.
+- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance.
 
 Unreleased story stays out of the repository: a cell's name and description say what is seen and done, nothing more.
