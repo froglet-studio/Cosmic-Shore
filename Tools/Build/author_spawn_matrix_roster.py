@@ -201,6 +201,8 @@ FLORA = [
     # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
     *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
                                      "GhostBells", "ShelfStair", "Earthstar")],
+    # the small of two cells (Tools/Build/bloom_figures.py, 2026-12-24), each also in its cell
+    *[(n, lifeform_set(n)) for n in ("Rose", "BrainCoral")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -389,6 +391,8 @@ DESCRIPTIONS = {
     "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
     "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
     "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
+    "Rose": "A garden rose: petals a golden angle apart, cupped round the light with their lips rolled back, on a thorned stem with two leaves. Each element is its own plant.",
+    "BrainCoral": "A brain coral: a dome of walls that wind and never cross, lit from inside. Each element is its own plant.",
     "LanternCap": "A glowing mushroom: a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring. Each element is its own plant.",
     "GreatCap": "The great glowing mushroom of Gill Hall: a broad scaled dome over three rings of gills, on a tall fluted stem with a skirt. Each element is its own plant.",
     "LatticeCage": "A basket stinkhorn: a round open cage of thick ridged bars with its crystal hanging in the middle. Each element is its own plant.",
