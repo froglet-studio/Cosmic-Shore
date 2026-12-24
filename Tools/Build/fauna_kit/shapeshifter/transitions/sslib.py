@@ -23,8 +23,8 @@ def load(path):
         c = dict(key=s(), name=s()); c['tier'], c['lo'], c['hi'], c['hurt_to'], c['becomes'] = rd('4Bb'); c['frequency'], c['squeeze'], c['roll'] = rd('3f')
         nr = rd('H'); c['records'] = []
         for _ in range(nr):
-            rid, form = rd('Hh'); p = list(rd('3f')); q = list(rd('4f')); sc = rd('f'); a = list(rd('3f')); lag, tilt = rd('2f'); hinge = list(rd('3f'))
-            c['records'].append(dict(id=rid, form=form, p=p, q=q, s=sc, a=a, lag=lag, tilt=tilt, hinge=hinge))
+            rid, form = rd('Hh'); p = list(rd('3f')); q = list(rd('4f')); sc = rd('f'); a = list(rd('3f')); lag, tilt = rd('2f'); hinge = list(rd('3f')); tilt_lag = rd('f') if L['version'] >= 4 else lag
+            c['records'].append(dict(id=rid, form=form, p=p, q=q, s=sc, a=a, lag=lag, tilt=tilt, hinge=hinge, tilt_lag=tilt_lag))
         c['layouts'] = {}
         for k in range(c['hurt_to'], c['hi'] + 1):
             n = rd('B'); c['layouts'][k] = list(rd(f'{n}H')) if n > 1 else [rd('H')] if n else []

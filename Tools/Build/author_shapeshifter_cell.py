@@ -182,7 +182,7 @@ def library():
     if b[:4] != b"SSL1":
         raise SystemExit(f"{LIBRARY}: not a shapeshifter library (run fauna_kit/shapeshifter/unity_export.py)")
     at[0] = 4
-    take("H")
+    version = take("H")
     strands, _cp, _rings, _trunk = take("4B")
     at[0] += strands * 2                    # sides, parent
     take("3f")
@@ -222,6 +222,8 @@ def library():
             take("3f")
             take("2f")
             take("3f")
+            if version >= 4:
+                take("f")                   # the tilt's own phase (library version 4)
             records.append(dict(form=form, p=p, s=s))
         layouts = {}
         for c in range(hurt_to, hi + 1):

@@ -74,6 +74,12 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
     # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
+    "colony:pterosaur": ("a pterosaur", ["pterosaur", "pterodactyl", "pteranodon"], ["bird", "dragon", "bat"]),
+    "colony:sunfish": ("an ocean sunfish", ["sunfish", "mola"], ["fish", "angelfish"]),
+    "colony:cuttlefish": ("a cuttlefish", ["cuttlefish"], ["squid", "octopus", "cephalopod"]),
+    "colony:plesiosaur": ("a plesiosaur", ["plesiosaur", "loch ness", "nessie", "elasmosaurus"], ["dinosaur", "turtle", "reptile"]),
+    "colony:manta": ("a manta ray", ["manta"], ["ray", "stingray", "devil ray"]),
+    "colony:octopus": ("an octopus", ["octopus"], ["squid", "cephalopod", "kraken"]),
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
     "colony:horseshoe_crab": ("a horseshoe crab", ["horseshoe crab"], ["trilobite", "stingray", "ray"]),
     "colony:nautilus": ("a nautilus", ["nautilus", "ammonite"], ["snail", "shell", "squid"]),

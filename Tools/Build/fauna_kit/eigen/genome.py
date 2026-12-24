@@ -41,6 +41,11 @@ BRIDGE = RINGS // (NC - 3)                  # rings before a rooted strand's sec
 NEG_W = float(os.environ.get("NEG_W", 3.0))   # weight of the negative-space term (faces must lie on the body)
 FURN_W = float(os.environ.get("FURN_W", 3.0))   # weight of the furniture term (no skin inside a prism or the crystal)
 FURN_TOL = 0.005          # depth (of the body's length) past which a point counts as inside
+NRM_W = float(os.environ.get("NRM_W", 0.3))    # late weight of the face-normal term (faces turned like the body's surface)
+OVL_SLIDE = os.environ.get("OVL_SLIDE", "1") == "1"   # the overlap term moves ribbons apart in their plane only
+COV_W = float(os.environ.get("COV_W", 1.0))    # weight of body surface -> skin (coverage: no part of the body left bare)
+WIDE_W = float(os.environ.get("WIDE_W", 0.0))  # reward for broad ribbons (with OVL_W: tile, do not thin)
+OVL_W = float(os.environ.get("OVL_W", 0.0))    # weight of the ribbon-overlap term (two flat ribbons in one plane, partly overlapping)
 WMAX = 0.03               # widest a strand may be, of the body's length (the shipped wires are thin)
 
 
@@ -117,6 +122,39 @@ class Template:
         n = torch_cross(b - a, c - a)
         area = snorm(n)[:, 0]
         return (a + b + c) / 3, n / area[:, None], area
+
+
+def ribbon_overlap(V, per_ring=False):
+    """Share of live ribbon rings that lie on ANOTHER ribbon flat in the same plane (Garrett 12-19: ribbons drawing an edge
+    in two places; the game shows the second ribbon's edge inside the first and the coplanar pair shimmers). The smooth
+    twin of the showcase thread's measure (showcase-cell/ribbons/code/ana2.py): for ring i and every ring j of another
+    ribbon, overlap = (1 - in-plane gap / (w_i + w_j))+ x exp(-(out-of-plane gap / (0.25 w_i))^2) x |n_i . n_j|^4.
+    V (NVERT, 3) torch, ribbons first. Returns a scalar in [0, 1] (or the per-ring share with per_ring)."""
+    import torch
+    rib = V[:NR * RINGS * 2].reshape(NR, RINGS, 2, 3)
+    c = rib.mean(2)
+    a = rib[:, :, 0] - rib[:, :, 1]
+    w = snorm(a)[..., 0] / 2
+    d = torch.cat([c[:, 1:2] - c[:, 0:1], c[:, 2:] - c[:, :-2], c[:, -1:] - c[:, -2:-1]], 1)
+    n = torch.cross(d, a, dim=-1)
+    n = n / snorm(n)
+    C, Nn, W = c.reshape(-1, 3), n.reshape(-1, 3), w.reshape(-1)
+    sid = torch.arange(NR).repeat_interleave(RINGS)
+    span = (V.max(0).values - V.min(0).values).norm()
+    live = torch.sigmoid((W - 0.003 * span) / (0.001 * span + 1e-9))
+    D = C[:, None] - C[None]
+    oop = (D * Nn[None]).sum(-1).abs()
+    inp = ((D ** 2).sum(-1) - oop ** 2).clamp_min(0).add(1e-10).sqrt()
+    par = (Nn[:, None] * Nn[None]).sum(-1).abs() ** 4
+    near = torch.exp(-(oop / (0.25 * W[:, None] + 1e-9)) ** 2) * par
+    if OVL_SLIDE:                                                       # resolve by sliding apart in the plane, not by
+        near = near.detach()                                            # turning a ribbon edge-on or lifting it off
+    ov = torch.relu(1 - inp / (W[:, None] + W[None] + 1e-9)) * near
+    ov = ov * (sid[:, None] != sid[None]) * live[None]
+    ring = 1 - torch.exp(-3 * ov.sum(1))
+    if per_ring:
+        return ring, live
+    return (ring * live).sum() / (live.sum() + 1e-9)
 
 
 def snorm(x):
@@ -366,13 +404,15 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False, furn=None):
         seg = snorm(P_[:, 1:] - P_[:, :-1])[..., 0]
         even = ((seg - seg.mean(1, keepdim=True)) ** 2).mean() * 50
         smooth = ((ctrl[:, 2:] - 2 * ctrl[:, 1:-1] + ctrl[:, :-2]) ** 2).sum(-1).mean() * 2
-        wn = 0.05 if it < iters // 2 else 0.3
+        wn = 0.05 if it < iters // 2 else NRM_W
         e5 = 0.0
         if FT is not None:                                             # FURNITURE: no skin inside a prism or the crystal
             import furniture as FU
             dz = FU.depth_torch(Fc, FT)
             e5 = (dz * Fa).sum() / (Fa.sum() + 1e-9) * 20 + FU.depth_torch(V, FT).mean() * 20
-        loss = e1 + e2 + 0.5 * e3 + NEG_W * e4 + FURN_W * e5 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
+        e7 = -(w[:NR].mean() / WMAX) if WIDE_W > 0 else 0.0            # ribbons stay broad: an overlap is solved by tiling, not by thinning
+        e6 = ribbon_overlap(V) if OVL_W > 0 else 0.0                   # no two ribbons flat in one plane, half on each other
+        loss = e1 + COV_W * e2 + 0.5 * e3 + NEG_W * e4 + FURN_W * e5 + OVL_W * e6 + WIDE_W * e7 + wn * nrm + even + smooth + 0.02 * (roll[:, 1:] - roll[:, :-1]).pow(2).mean()
         opt.zero_grad()
         if not torch.isfinite(loss):
             continue
@@ -396,7 +436,8 @@ def fit(v, t, seed=0, iters=700, n=3000, log=False, furn=None):
                "surface_to_mesh": float(mn.mean()) * 100,
                "body_verts": float(torch.cdist(Vt, V).min(1).values.mean()) * 100,
                "normal_deg": float(torch.rad2deg(torch.arccos((Fn[ix] * Ntt).sum(-1).abs().clamp(0, 1))).mean()),
-               "negative_space_pct": negative_space(Fc, Fa, fw, Pt)}
+               "negative_space_pct": negative_space(Fc, Fa, fw, Pt),
+               "ribbon_overlap_pct": float(ribbon_overlap(V)) * 100}
         if FT is not None:
             import furniture as FU
             a = Fa * (fw > 0.5)

@@ -22,7 +22,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public sealed class ShapeshifterLibrary
     {
-        public const int Version = 3;
+        public const int Version = 4;
 
         /// <summary>Where one prism of a form sits, in the form's root space.</summary>
         public struct PrismSeat
@@ -100,8 +100,9 @@ namespace CosmicShore.Gameplay
             public float S;
             /// <summary>Motion: the crystal swings by A sin(2 pi x), x = frequency * t - Lag.</summary>
             public float Ax, Ay, Az, Lag;
-            /// <summary>Motion: it tilts by Tilt cos(2 pi x) radians about H (a unit axis in the colony's frame).</summary>
-            public float Tilt, Hx, Hy, Hz;
+            /// <summary>Motion: it tilts by Tilt cos(2 pi y) radians about H (a unit axis in the colony's frame),
+            /// y = frequency * t - TiltLag (TiltLag is Lag unless the colony gives the tilt its own phase).</summary>
+            public float Tilt, Hx, Hy, Hz, TiltLag;
         }
 
         /// <summary>A serpent's S at one crystal count: x(z) = Ax sin(2 pi z / Wave + PhaseX) toward the orbit's centre and
@@ -306,7 +307,7 @@ namespace CosmicShore.Gameplay
                     s.Qx = F32(); s.Qy = F32(); s.Qz = F32(); s.Qw = F32();
                     s.S = F32();
                     s.Ax = F32(); s.Ay = F32(); s.Az = F32(); s.Lag = F32();
-                    s.Tilt = F32(); s.Hx = F32(); s.Hy = F32(); s.Hz = F32();
+                    s.Tilt = F32(); s.Hx = F32(); s.Hy = F32(); s.Hz = F32(); s.TiltLag = F32();
                     c.Records[r] = s;
                 }
                 c.Layouts = new int[c.Hi - c.HurtTo + 1][];
