@@ -1791,6 +1791,31 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Two Koi and Giant Clams (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
+2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
+
+## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Garden Eels**: flat out through the eels, then find the ray's shadow. Can you read which way the current runs?
+2. **The Long Walk**: from the last calf to the leader between the legs, then back along the line of their backs.
+3. **The Great Eye**: look at it from in front first. Then skim the iris and go through a gap to the veins behind.
+4. **Barnacles**: dive into an open crater and out through the feathers. Is the well wide enough to turn round in?
+
+## 🔴 One Side, Great Heart, The Chameleon and Long Legs (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Side**: follow the band for two laps without crossing its rim. Do you come back on the other face?
+2. **Great Heart**: in through the cords of one valve, once round the chamber, out by the other valve and over the arch.
+3. **The Chameleon**: along the tongue to the fly, then round the coil of the tail. Does it read as an animal from outside?
+4. **Long Legs**: weave the legs near the core, then come up between the bodies. Is there room for a wide vessel?
+
 ## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

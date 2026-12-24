@@ -14289,6 +14289,33 @@ a spider that hunts on foot and carries its young, and a bird that hovers and le
 What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
 creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
 
+**Four more great subjects** (2026-12-24):
+- **One Side**: one broad band with three half turns in it, so its two faces are one and its rims are one line; ants march the whole of it.
+- **Great Heart**: the core beats in a chamber walled by two sheets of crossed muscle, with a hung valve, a pocket valve, the arch
+  above and frilled ears.
+- **The Chameleon**: it holds a bough round the core, tail in a flat coil, and its tongue runs a third of the way round the cell.
+  Colour goes by part (hide, bough, foliage), which is what makes the animal stand out of its tree.
+- **Long Legs**: a crowd of wading birds stands on the core, so their legs make a forest and their bodies a roof.
+
+What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
+band by band.
+
+**Koi and clams** (2026-12-24):
+- **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
+- **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
+
+What they ask of the game: a pair of creatures that stays a pair, and a shell that shuts slowly when something is inside it.
+
+**The Great Eye, and three crowds** (2026-12-24):
+- **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have
+  ducked: a bare patch the shape of its shadow.
+- **The Long Walk**: elephants in one line, trunk to tail, winding round the core from the leader down to the smallest calf.
+- **The Great Eye**: the core is the pupil of an open eye, with an iris of folded fibres on two levels, lids, lashes and a nerve.
+- **Barnacles**: ribbed craters crowd the core, half of them open with their feathered legs out, with goose barnacles between.
+
+What they ask of the game: a rooted lifeform that ducks when a vessel comes near and rises behind it, a herd with a leader that
+closes up when one is lost, and something great that turns to face whoever holds the most of the cell.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
