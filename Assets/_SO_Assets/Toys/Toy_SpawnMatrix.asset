@@ -837,6 +837,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 115400f5c87ea3771f1077d7ef8edcb9, type: 2}
     - {fileID: 11400000, guid: edfa7f1a49106f557a6a1cbd3127c04d, type: 2}
     - {fileID: 11400000, guid: eefa0f18a8c03b053d4a0990173ca175, type: 2}
+  - Name: Elephant
+    ElementConfigs:
+    - {fileID: 11400000, guid: f9dc327e8dc6667aee643f879f7abea2, type: 2}
+    - {fileID: 11400000, guid: 32a16e683925d07736c4351e7f12abdd, type: 2}
+    - {fileID: 11400000, guid: 0735060dcc211380d5317f95312ca0f6, type: 2}
+    - {fileID: 11400000, guid: 7c91c68a9a60db8d364fed502a1f4ed0, type: 2}
+  - Name: Triceratops
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1e1d37da923e7b9ebcaad14c157215b7, type: 2}
+    - {fileID: 11400000, guid: 2cd6fc9ded3d44301bfaed8bfe7302e8, type: 2}
+    - {fileID: 11400000, guid: 49f67a6afe40bcf45141588e92b61e35, type: 2}
+    - {fileID: 11400000, guid: 52a41eceb7b807f249b2a3b40484e80f, type: 2}
+  - Name: Ankylosaur
+    ElementConfigs:
+    - {fileID: 11400000, guid: ff3d9ea93cd675a12e5aa2aca75fb268, type: 2}
+    - {fileID: 11400000, guid: f2571c5bc6cfb45c294ef5a0db9f3fd0, type: 2}
+    - {fileID: 11400000, guid: 8ef5dbf8867c6b0ca0616aedbb3d96c3, type: 2}
+    - {fileID: 11400000, guid: 029e9caefe3ad9c516f27ca0b2ed69f7, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1815,6 +1833,12 @@ MonoBehaviour:
     Description: "A stout body between two endless narrow wings. It can go a week without beating them."
   - Species: Grasshopper
     Description: "Narrow wings before, pleated fans behind, and two levers folded to spring. It eats, it listens, it is gone."
+  - Species: Elephant
+    Description: "Two great veined sails, two curves of ivory and a hose that finds the way. The calm of something enormous walking past."
+  - Species: Triceratops
+    Description: "Three spears set in a scalloped shield as wide as its body. It turns to face you, and then it comes."
+  - Species: Ankylosaur
+    Description: "A wide studded oval with spikes down each side and a club behind. Nothing has ever hurried it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
