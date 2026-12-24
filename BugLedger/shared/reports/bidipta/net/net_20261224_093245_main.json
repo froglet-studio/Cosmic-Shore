@@ -1,0 +1,419 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "client 1 approved",
+  "user": "Bidipta",
+  "unityVersion": "6000.3.17f1",
+  "branch": "claude/lucid-darwin-g7f77w",
+  "commit": "e44d1386bb",
+  "playStartedUtc": "2026-12-24T09:32:45.8873878Z",
+  "playEndedUtc": "2026-12-24T10:47:48.9668760Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-24T09:33:04.1070060Z",
+    "durationSeconds": 4484.72998046875,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 187,
+        "lobbyReads": 345,
+        "retries": 0,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 5,
+        "fatal": 0,
+        "presenceForceReset": 1,
+        "offlineFallback": 0,
+        "partyRosterPush": 2,
+        "presencePush": 13,
+        "lobbyReadsPerSecond": 0.07692770659923554
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 1,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.00007949999417178333,
+            "e": "testPurpose",
+            "detail": "performance"
+        },
+        {
+            "t": 28.319305419921876,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 28.32340431213379,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 28.325946807861329,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 33.541595458984378,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 33.695533752441409,
+            "e": "netConfig",
+            "detail": "hash=ed691156c2dbc684 prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 35.81138610839844,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 35.811527252197269,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 35.81157302856445,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 367.9063415527344,
+            "e": "onlineAdd",
+            "detail": "Lion 1/4 no join"
+        },
+        {
+            "t": 372.8771667480469,
+            "e": "onlineRow",
+            "detail": "Lion 1/4"
+        },
+        {
+            "t": 418.1318054199219,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 432.2440490722656,
+            "e": "partyAdd",
+            "detail": "Lion"
+        },
+        {
+            "t": 434.0935363769531,
+            "e": "party",
+            "detail": "Inviting->InParty"
+        },
+        {
+            "t": 435.4750061035156,
+            "e": "clientApproved",
+            "detail": "1"
+        },
+        {
+            "t": 443.4440002441406,
+            "e": "onlineRow",
+            "detail": "Lion 2/4 ours"
+        },
+        {
+            "t": 690.0761108398438,
+            "e": "trailRelease",
+            "detail": "16811 still out when the cover ended, back in 1.1s"
+        },
+        {
+            "t": 699.5185546875,
+            "e": "onlineRow",
+            "detail": "Lion 2/4 ours in match"
+        },
+        {
+            "t": 710.0994873046875,
+            "e": "readyGate",
+            "detail": "SkimRaceController: Lion pressed Ready"
+        },
+        {
+            "t": 1104.0042724609375,
+            "e": "readyGate",
+            "detail": "SkimRaceController: Lion pressed Ready"
+        },
+        {
+            "t": 1465.9844970703125,
+            "e": "clientLeft",
+            "detail": "1"
+        },
+        {
+            "t": 1465.9873046875,
+            "e": "leaverToAI",
+            "detail": "Lion"
+        },
+        {
+            "t": 1470.4276123046875,
+            "e": "partyRemove",
+            "detail": "Lion"
+        },
+        {
+            "t": 1472.278564453125,
+            "e": "onlineRemove",
+            "detail": "Lion"
+        },
+        {
+            "t": 3890.895751953125,
+            "e": "stall",
+            "detail": "1848.9s in MinigameSkimRace"
+        },
+        {
+            "t": 3890.91162109375,
+            "e": "stallContext",
+            "detail": "focused no; Unity reserved 5783 MB, managed 1832 MB, of 15711 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 3891.447509765625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 1849165 ms"
+        },
+        {
+            "t": 3891.450439453125,
+            "e": "lobbySocketLost",
+            "detail": "telling the lobby service we are still here"
+        },
+        {
+            "t": 3892.481201171875,
+            "e": "relayDrop",
+            "detail": "after a 1848.9 s freeze 1.6 s earlier"
+        },
+        {
+            "t": 3892.49169921875,
+            "e": "advertiseSolo",
+            "detail": "bounce"
+        },
+        {
+            "t": 3892.495361328125,
+            "e": "bounce",
+            "detail": "Connection lost"
+        },
+        {
+            "t": 3896.102783203125,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 3898.423583984375,
+            "e": "lobbyReconnect",
+            "detail": "presence refused Gone (1/3)"
+        },
+        {
+            "t": 3903.361083984375,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 3903.423828125,
+            "e": "netConfig",
+            "detail": "hash=ed691156c2dbc684 prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 3904.6875,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 3904.6875,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 3904.687744140625,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 3918.156005859375,
+            "e": "party",
+            "detail": "InParty->Reconnecting"
+        },
+        {
+            "t": 3920.58154296875,
+            "e": "party",
+            "detail": "Reconnecting->InParty"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 48,
+    "warnings": 45,
+    "dropped": 0,
+    "lines": [
+      {"t": 14.222, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 14.827, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 14.909, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 14.965, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 14.97, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 14.974, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 17.333, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 17.393, "type": "warning", "msg": "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".", "at": "Unity.Services.Vivox.VivoxLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Runtime/SDK/Utils/VivoxLogger.cs:16)"},
+      {"t": 17.7, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 17.701, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 17.709, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 18.637, "type": "log", "msg": "Container Bootstrap (299339447) disposed"},
+      {"t": 18.646, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 19.229, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 19.478, "type": "log", "msg": "[UGSDataService] Backend gate closed — vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 41.014, "type": "log", "msg": "Container Authentication (1837574650) disposed"},
+      {"t": 41.681, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.681, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.682, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.683, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.684, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.684, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.689, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.689, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 41.691, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 43.839, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 45.769, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 50.047, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 50.051, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 50.054, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 3ms"},
+      {"t": 50.055, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 50.057, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 3ms"},
+      {"t": 50.057, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 50.059, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 3ms"},
+      {"t": 50.06, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 50.061, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 2ms"},
+      {"t": 50.062, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 50.063, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 50.064, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 50.431, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 367ms waiting avg 7ms per response"},
+      {"t": 50.432, "type": "log", "msg": "QosJob: took 385ms to process 11 servers"},
+      {"t": 52.666, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 52.683, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 52.686, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 52.688, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 106.202, "type": "log", "msg": "[DiagnosticsHUD] capture S2-1min 15 → capture 'S2-1min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 121.604, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-1min_20261224_150447.json"},
+      {"t": 129.722, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 34.2 ms avg (p99 50.7, max 51.9), PlayerLoop 30.5 (max 47.8) - top self: KitRectMask2D.Clip 6.22, ClipperRegistry.Cull 5.15, BehaviourUpdate 1.27 - top alloc: Assembly-CSharp.dll!CosmicShore.Gameplay::FloraGrowthPump.LateUpdate() [Invoke] 3.3 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-1min_20261224_150455.json"},
+      {"t": 129.803, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 21, fauna objects 10 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 21 fauna 10 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261224_150455.json"},
+      {"t": 130.025, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-1min_20261224_150455.json — type 'capture copy' and paste it"},
+      {"t": 286.25, "type": "log", "msg": "[DiagnosticsHUD] capture S2-4min 15 → capture 'S2-4min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 301.339, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-4min_20261224_150747.json"},
+      {"t": 309.618, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 35.6 ms avg (p99 50.7, max 56.4), PlayerLoop 31.7 (max 50.9) - top self: KitRectMask2D.Clip 6.30, ClipperRegistry.Cull 5.62, BehaviourUpdate 1.33 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-4min_20261224_150755.json"},
+      {"t": 309.726, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 21, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 21 fauna 14 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261224_150755.json"},
+      {"t": 309.818, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-4min_20261224_150755.json — type 'capture copy' and paste it"},
+      {"t": 526.075, "type": "log", "msg": "[DiagnosticsHUD] capture S2 15 → capture 'S2': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 541.197, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2_20261224_151147.json"},
+      {"t": 550.563, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 38.6 ms avg (p99 93.2, max 137.4), PlayerLoop 34.2 (max 91.9) - top self: KitRectMask2D.Clip 6.13, ClipperRegistry.Cull 5.46, BehaviourUpdate 1.39 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2_20261224_151156.json"},
+      {"t": 550.732, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 21, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 21 fauna 14 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261224_151156.json"},
+      {"t": 550.861, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2_20261224_151156.json — type 'capture copy' and paste it"},
+      {"t": 706.755, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SkimRace → MinigameSkimRace"},
+      {"t": 711.584, "type": "log", "msg": "Container Menu_Main (-1784447234) disposed"},
+      {"t": 711.645, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 713.151, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2217)"},
+      {"t": 718.41, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 11.64s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261224_094444_c9f0c519d5f9.json"},
+      {"t": 740.272, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 741.086, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:813)"},
+      {"t": 803.234, "type": "log", "msg": "[DiagnosticsHUD] capture SkimRace 15 → capture 'SkimRace': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 818.315, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_SkimRace_20261224_151624.json"},
+      {"t": 822.83, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 18.3 ms avg (p99 29.9, max 31.5), PlayerLoop 12.9 (max 23.5) - top self: Semaphore.WaitForSignal 3.34, Profiler.FlushMemoryCounters 0.77, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 0.60 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 1.1 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_SkimRace_20261224_151628.json"},
+      {"t": 822.852, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 0, fauna objects 46 | cell 0 'Skim Race Cell Config' Calm spawner=RandomLifeSpawner flora 0 fauna 46 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261224_151628.json"},
+      {"t": 822.907, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_SkimRace_20261224_151628.json — type 'capture copy' and paste it"},
+      {"t": 1067.577, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 1068.288, "type": "log", "msg": "Container MinigameSkimRace (100372546) disposed"},
+      {"t": 1068.351, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 1069.867, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2217)"},
+      {"t": 1482.039, "type": "error", "msg": "System.Exception: HTTP/1.1 403 Forbidden", "at": "Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:140)"},
+      {"t": 3909.139, "type": "warning", "msg": "[Net] The game froze for 1848.9 s in MinigameSkimRace while online. Unity Relay drops a connection after about 10 s without traffic, so this session may end with 'player timed out due to inactivity' (Docs/PartySystem/BUGS.md B36).", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:165)"},
+      {"t": 3909.387, "type": "log", "msg": "[Wire - ws#]: [24-12-2026 16:07:55] FATAL <>c__DisplayClass169_0.<startReceiving>b__2:2577\n\n  Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.\n  "},
+      {"t": 3909.668, "type": "warning", "msg": "[Net] What held that frozen frame: PlayerLoop 1849165 ms", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:123)"},
+      {"t": 3909.672, "type": "warning", "msg": "[LobbySocketRecovery] The lobby websocket failed. Telling the lobby service we are still here so it does not remove us from the party in 120 s.", "at": "CosmicShore.Gameplay.LobbySocketRecovery:NoteFault (single) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/LobbySocketRecovery.cs:120)"},
+      {"t": 3909.704, "type": "exception", "msg": "WebSocketInvalidStateException: WebSocket is not in open state.", "at": "Unity.Services.Wire.Internal.WebSocket.Send (System.Byte[] data) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/WebSocket.cs:597)"},
+      {"t": 3910.383, "type": "exception", "msg": "WebSocketInvalidStateException: WebSocket is not in open state.", "at": "Unity.Services.Wire.Internal.WebSocket.Send (System.Byte[] data) (at ./Library/PackageCache/com.unity.services.wire@af86088a4eac/Runtime/WebSocket.cs:597)"},
+      {"t": 3910.653, "type": "error", "msg": "DTLS handshake failed at step 12 (SERVER_CHANGE_CIPHER_SPEC). Closing connection.", "at": "Unity.Jobs.JobHandle:Complete ()"},
+      {"t": 3910.657, "type": "error", "msg": "Failed to establish connection with the Relay server.", "at": "Unity.Jobs.JobHandle:Complete ()"},
+      {"t": 3910.688, "type": "error", "msg": "Transport failure! Relay allocation needs to be recreated, and NetworkManager restarted. Use NetworkManager.OnTransportFailure to be notified of such events programmatically.", "at": "Unity.Netcode.Transports.UTP.UnityTransport:OnEarlyUpdate () (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Transports/UTP/UnityTransport.cs:1187)"},
+      {"t": 3910.695, "type": "error", "msg": "[Netcode] Host is shutting down due to network transport failure of UnityTransport!", "at": "Unity.Netcode.Logging.ContextualLogger:Log (UnityEngine.LogType,Unity.Netcode.Logging.Context) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Logging/ContextualLogger.cs:153)"},
+      {"t": 3910.699, "type": "warning", "msg": "[Net] Transport failure - bouncing to solo menu.", "at": "CosmicShore.Gameplay.MultiplayerSetup/<OnTransportFailure>d__41:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs:680)"},
+      {"t": 3910.715, "type": "warning", "msg": "[PartyInviteController] Bouncing to solo menu: Connection lost", "at": "CosmicShore.Gameplay.PartyInviteController/<BounceToSoloMenuAsync>d__49:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:983)"},
+      {"t": 3910.799, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 3911.191, "type": "warning", "msg": "[HostConnectionService] Refresh error (SessionException): SessionException: [Error: SessionNotFound] [Message: lobby not found]", "at": "CosmicShore.Gameplay.HostConnectionService/<RefreshAsync>d__150:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1866)"},
+      {"t": 3911.963, "type": "log", "msg": "Container MinigameSkimRace (2104036774) disposed"},
+      {"t": 3912.527, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.528, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.528, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.529, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.53, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.531, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.535, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.536, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 3912.537, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 3913.011, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3915.238, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.SetPresenceAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3916.636, "type": "warning", "msg": "[LobbyPropertyWriter] ClearJoinedParty error (SessionException): SessionException: [Error: SessionNotFound] [Message: lobby not found]", "at": "CosmicShore.Gameplay.LobbyPropertyWriter/<WriteAsync>d__12:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/Services/LobbyPropertyWriter.cs:135)"},
+      {"t": 3917.08, "type": "warning", "msg": "[HostConnectionService] PublishPartyState error: lobby not found", "at": "CosmicShore.Gameplay.HostConnectionService/<PublishPartyStateIfChangedAsync>d__187:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:2978)"},
+      {"t": 3917.437, "type": "warning", "msg": "[HostConnectionService] PublishPartyState error: lobby not found", "at": "CosmicShore.Gameplay.HostConnectionService/<PublishPartyStateIfChangedAsync>d__187:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:2978)"},
+      {"t": 3920.178, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 3920.178, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 0ms"},
+      {"t": 3920.18, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 3ms"},
+      {"t": 3920.181, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 3920.184, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 4ms"},
+      {"t": 3920.184, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 3920.188, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 3ms"},
+      {"t": 3920.188, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 3920.189, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 1ms"},
+      {"t": 3920.189, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 3920.192, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 3ms"},
+      {"t": 3920.192, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 3920.553, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 360ms waiting avg 7ms per response"},
+      {"t": 3920.554, "type": "log", "msg": "QosJob: took 376ms to process 11 servers"},
+      {"t": 3923.261, "type": "warning", "msg": "[HostConnectionService] PublishPartyState error: lobby not found", "at": "CosmicShore.Gameplay.HostConnectionService/<PublishPartyStateIfChangedAsync>d__187:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:2978)"},
+      {"t": 3928.034, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3936.373, "type": "warning", "msg": "[HostConnectionService] Refresh error (SessionException): SessionException: [Error: SessionNotFound] [Message: lobby not found]", "at": "CosmicShore.Gameplay.HostConnectionService/<RefreshAsync>d__150:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1866)"},
+      {"t": 3936.375, "type": "warning", "msg": "[HostConnectionService] Presence lobby is gone - rejoining at once", "at": "CosmicShore.Gameplay.HostConnectionService/<RefreshAsync>d__150:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1890)"},
+      {"t": 3943.043, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3958.064, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3973.081, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 3988.093, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4003.115, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4018.123, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4033.153, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4048.158, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4063.175, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4078.199, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4093.22, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4108.25, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4123.28, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4138.307, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4153.315, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4168.339, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4183.356, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4198.364, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4213.386, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4228.419, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4243.432, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4258.457, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4273.478, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4288.485, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4303.514, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4318.527, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4333.553, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4348.567, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4363.588, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4378.593, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4393.606, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4408.635, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4423.669, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4438.677, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4453.685, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4468.697, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4483.714, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"},
+      {"t": 4498.723, "type": "exception", "msg": "InvalidOperationException: Unable to call FriendsService.ForceRelationshipsRefreshAsync because the Friends Service is not initialized. FriendsService.InitializeAsync must be called first.", "at": "Unity.Services.Friends.WrappedFriendsService.ValidateInitialized (System.String memberName) (at ./Library/PackageCache/com.unity.services.friends@830abe5a687c/Runtime/SDK/WrappedFriendsService.cs:381)"}
+    ]
+  }
+}
