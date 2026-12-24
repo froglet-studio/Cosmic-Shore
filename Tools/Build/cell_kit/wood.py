@@ -181,3 +181,18 @@ def sapling(w, foot, height, dom, whorls=4, spread_=46, lean=None, accent=W.BLUE
             w.plate(at(t) + g * (5 + L * 0.25), d, g, (3.6, 2.6, L * 0.46), dom)
             h = W.unit(g - d * 0.25)
             w.plate(at(t) + g * L * 0.52 + h * L * 0.34, d, h, (L * 0.36, 2.4, L * 0.62), accent if (i + j) % 6 == 0 else dom)
+
+
+def share(weights):
+    """A team for each body, the heaviest first, always to the team that has least: no body's size goes with its colour."""
+    have, out = dict.fromkeys(W.TEAMS, 0.0), [0] * len(weights)
+    for k in sorted(range(len(weights)), key=lambda k: -weights[k]):
+        t = min(W.TEAMS, key=have.get)
+        have[t] += weights[k]
+        out[k] = t
+    return out
+
+
+def after(dom, n=1):
+    """The team `n` on from this one."""
+    return W.TEAMS[(W.TEAMS.index(dom) + n) % 3]

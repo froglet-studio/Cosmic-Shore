@@ -69,7 +69,7 @@ def build(w):
                     continue
                 age = int((math.hypot(X - cx, Y - cy) + 0.35 * wave) / 112)
                 edge = s > R + wave - CELL * 0.9
-                w.plate(p, AXIS, _y, (CELL * 0.90, 9, CELL * 0.80), W.BLUE if edge else W.TEAMS[(age + lv) % 3])
+                w.plate(p, AXIS, _y, (CELL * 0.90, 9, CELL * 0.80), W.BLUE if edge or age % 3 == 2 else W.TEAMS[lv % 3])
                 if not edge and (a * 7 + b * 13 + lv) % 23 == 0:
                     seats.append((p, 1 if (a + b) % 2 else -1))
         if hole is not None:

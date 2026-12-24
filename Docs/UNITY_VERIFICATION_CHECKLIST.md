@@ -1754,6 +1754,14 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Painted Cave**: fly low over the floor and look up, then climb through a scaffold. Can you name each beast at speed?
+2. **The Hoard**: through a crown, through a ring, into a goblet and out. Is each one wide enough for a big vessel?
+3. **Geode, Moulin, Glow-worm Grotto, Paper Nest**: bigger pieces and one colour to a wall. Are they easier to read than before, and is anything you liked gone?
+
 ## 🔴 Beetle and Twin Harrier redrawn (2026-12-24, not opened in Unity)
 
 - [ ] Spawn Matrix, Beetle in each of the four elements: a ground beetle seen from above, with ridged shells, a shield, six limbs and two feelers. The shells part a little and close without a tear along the seam. Its plates are the same nine, the same sizes.
@@ -1797,6 +1805,24 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Raft**: look from above one side first. Does it read as an otter on its back? Then go under the paws along the belly.
+2. **Lights Out**: in where the wings nearly meet, once round behind the skin, out under the hem. Is the gap wide enough?
+3. **Not a Flower**: look at it from in front, then fly between the toothed arms. Can you tell the small mantises from the blooms?
+
+## 🔴 Fast Asleep, The Swan and Next in Line; Contrails and Basket Star redrawn (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Fast Asleep**: look down from over the pole first. Does it read as a fox? Then fly between the brush and the chin.
+2. **The Swan**: up the neck from in front, then into the cup of the wings. Can a wide vessel get in between two feathers?
+3. **Next in Line**: find the end of the queue and follow it to the giant. Do they read as crabs, and in order of size?
+4. **Contrails**: down the middle of the braid. Can you tell the three trails apart at speed?
+5. **Basket Star**: in between two arms, once round inside, out through the curls.
 
 ## 🔴 The Call, The Roller and The Wheel (2026-12-24)
 
@@ -2204,6 +2230,16 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
+
+Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (after the next listing):
+
+1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
+2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
+3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+4. **The Bloodstream**: one lap inside the artery through the three valves. Is the gap in a valve wide enough for a large vessel?
+5. **Spirogyra**: one lap inside a tube. The ribbon must read as one spiral, and the eggs as banded balls.
 
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 
@@ -33056,3 +33092,15 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py
 - [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
       a gap in the leaves into the light.
 - [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.
+
+## 🔴 Twelve forests, Espaliers to Under the Garden (2026-12-24, `claude/forest-cells-9`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{espaliers,growthrings,cloudpruned,kapok,leafhairs,sundews,palmgates,meadow,leaffall,
+tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Growth Rings: the narrowest lane between two walls can be flown at speed, and the burnt scar is a way in.
+- [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
+- [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
+- [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
