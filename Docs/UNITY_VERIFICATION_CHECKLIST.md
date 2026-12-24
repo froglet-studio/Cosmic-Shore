@@ -2268,6 +2268,7 @@ Never opened in Unity. Toy Box, Cell Selector:
 3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
 4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
 5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
+6. **Fireworks**, **Icefall**, **Moth Court**, **Mirror Flat**, **Riverrun**, **Whale Fall**, **Contour Peaks** and **Old Workings**: one colour to a burst, a kind of thing, a mountain or a gallery. Can you name what you are looking at from across the cell?
 
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
