@@ -311,6 +311,8 @@ namespace CosmicShore.Gameplay
                     UpdateExitTransition(target, dt);
                     break;
             }
+
+            HiddenWorldCrop.Apply(_cam, _state == MenuCameraState.Menu && !_inspecting);
         }
 
 #if UNITY_EDITOR
