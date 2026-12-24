@@ -338,6 +338,7 @@ watch the frame rate in the densest place.
 
 Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
 - Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.
-- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance.
+- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance. For a world
+  walled all round, `room.open_starts(w)` as the last line of `build` takes out the fewest prisms that will do (`room.py`).
 
 Unreleased story stays out of the repository: a cell's name and description say what is seen and done, nothing more.

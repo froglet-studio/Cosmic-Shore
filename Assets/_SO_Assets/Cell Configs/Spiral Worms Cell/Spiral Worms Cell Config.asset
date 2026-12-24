@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Spiral Worms Cell Config
+  m_EditorClassIdentifier:
+  CellName: Spiral Worms
+  Description: Pairs of feathered spirals rise from the coral like a bright winter wood. Corkscrew down a plume from its tip to its foot, cross the coral, and climb the next.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9efce1dbfd665559aab7daf44f937fa6, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab2d5d7d994967db8920b1051f307cc2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9290c5d0f7a7ca3715ec692c9d123c0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 19700
+    RestlessExit: 19500
+    FrenzyEnter: 38200
+    FrenzyExit: 37600
+    RestlessEnterVolume: 17919200
+    RestlessExitVolume: 17916000
+    FrenzyEnterVolume: 17996600
+    FrenzyExitVolume: 17987000
