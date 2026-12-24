@@ -132,7 +132,7 @@ FLORA = [
     {"species": "Ivy", "element": "Time", "count": 14, "cap": 20, "sites": W.CLIMB, "scale": 0.7},
     {"species": "AirPlant", "element": "Space", "count": 12, "cap": 16, "sites": W.CLIMB, "scale": 0.7},
     {"species": "BirdOfParadise", "element": "Charge", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 0.8},
-    {"species": "Willow", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.5},
+    {"species": "JugVine", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("WeaverBird", "Time"), ("WeaverBird", "Space"), ("LeafInsect", "Time"), ("LeafInsect", "Mass"), ("Toucan", "Time"), ("Gecko", "Charge"), ("Flittermouse", "Time"))]

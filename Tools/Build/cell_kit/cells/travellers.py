@@ -110,7 +110,7 @@ PARTS = {"nucleus": "Armillary", "membrane": "Canopy", "cytoplasm": ("Feather", 
 FLORA = [
     {"species": "BirdOfParadise", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.0},
     {"species": "Monstera", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
-    {"species": "Protea", "element": "Mass", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
+    {"species": "Heliconia", "element": "Mass", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "AirPlant", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Lotus", "element": "Space", "count": 8, "cap": 10, "sites": W.WATER, "scale": 0.8},
     {"species": "Saxifrage", "element": "Charge", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},

@@ -109,12 +109,12 @@ SHOTS = {
 PARTS = {"nucleus": "Rootball", "membrane": "Kelp", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 10, "cap": 14, "sites": W.WATER, "scale": 0.9},
-    {"species": "Horsetail", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},
+    {"species": "Cattail", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},
     {"species": "Clover", "element": "Mass", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},
     {"species": "GhostBells", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.2},
     {"species": "Ivy", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 0.8},
     {"species": "GlowThreads", "element": "Space", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 0.8},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Heron", "Time"), ("Heron", "Mass"), ("Dragonfly", "Time"), ("Dragonfly", "Space"), ("TreeFrog", "Charge"), ("Tadpole", "Time"), ("Silkmoth", "Space"))]
+    ("Heron", "Time"), ("Heron", "Mass"), ("Dragonfly", "Time"), ("Dragonfly", "Space"), ("TreeFrog", "Charge"), ("Tadpole", "Time"), ("Firefly", "Time"))]
 HIVES = [("Bee Hive", "Time")]

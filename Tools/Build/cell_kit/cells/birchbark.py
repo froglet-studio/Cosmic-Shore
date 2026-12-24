@@ -115,5 +115,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Stag", "Time"), ("Stag", "Space"), ("BarnOwl", "Mass"), ("Silkmoth", "Time"), ("Beetle", "Charge"), ("Rootvole", "Time"))]
+    ("Stag", "Time"), ("Stag", "Space"), ("BarnOwl", "Mass"), ("Firefly", "Time"), ("Beetle", "Charge"), ("Rootvole", "Time"))]
 HIVES = [("Bee Hive", "Time")]

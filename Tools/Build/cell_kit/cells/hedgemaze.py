@@ -175,9 +175,9 @@ FLORA = [
     {"species": "Rose", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.6},
     {"species": "Peacock", "element": "Time", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Clover", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.0},
-    {"species": "LanternCap", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
+    {"species": "Foxglove", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.8},
     {"species": "Wisteria", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Hummingbird", "Time"), ("Hummingbird", "Mass"), ("Beetle", "Space"), ("Silkmoth", "Time"), ("Swift", "Charge"), ("Rootvole", "Time"), ("Gecko", "Time"))]
+    ("Hummingbird", "Time"), ("Hummingbird", "Mass"), ("Beetle", "Space"), ("Butterfly", "Time"), ("Swift", "Charge"), ("Rootvole", "Time"), ("Gecko", "Time"))]
 HIVES = [("Bee Hive", "Mass")]

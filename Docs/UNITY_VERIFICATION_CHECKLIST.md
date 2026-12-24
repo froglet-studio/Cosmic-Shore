@@ -32887,3 +32887,13 @@ in Unity.
 - [ ] Birch Scrolls: in along the open edge of a scroll and out of its end. Logjam: through a hollow log from end to end.
 - [ ] Twisted Junipers: in at the roots, up inside the open strands and out among the antlers.
 - [ ] Hoarfrost: from the lee the trees are bare forks, from windward they are all plumes.
+
+## 🔴 Spruce Towers, First Green, Banyan Court (2026-12-24, `claude/forest-cells-8`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
+      a gap in the leaves into the light.
+- [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.

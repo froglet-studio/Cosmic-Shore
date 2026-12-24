@@ -116,8 +116,8 @@ SHOTS = {
 PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Snowflake", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 0.7},
-    {"species": "GlacierMouse", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
-    {"species": "ReindeerLichen", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
+    {"species": "FrostFlower", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
+    {"species": "CottonGrass", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
     {"species": "MapLichen", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 0.8},
     {"species": "GhostBells", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
 ]
