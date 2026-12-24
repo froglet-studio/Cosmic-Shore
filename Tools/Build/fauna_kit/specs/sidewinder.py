@@ -31,7 +31,7 @@ limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     cheek = K.grown(f"Cheek{k}", None, [P(1.0, -2.6), P(8.4, -7.0), P(10.6, -1.6), P(7.0, 7.0), P(3.6, 13.4), P(0.2, 15.0)], girth=(0.7, 0.4), design="rib", step=1.8)
-    horn = K.grown(f"Horn{k}", f"Cheek{k}", [K.along(cheek, 0.5)[0], K.lifted(12.6, a, 0.6, 1.5), K.lifted(14.6, a, -3.6, 4.0), K.lifted(15.6, a, -9.0, 7.0)], girth=(1.0, 0.1), design="spar")
+    horn = K.grown(f"Horn{k}", f"Cheek{k}", [K.along(cheek, 0.5)[0], K.lifted(11.6, a, 0.4, 3.0), K.lifted(12.8, a, -2.2, 6.4), K.lifted(13.2, a, -6.2, 10.6)], girth=(1.0, 0.1), design="spar")
     fang = K.grown(f"Tongue{k}", None, [P(0.3, 0.6), P(0.5, 9.0), P(0.5, 15.6), P(1.2, 18.2), P(3.2, 20.8)], girth=(0.3, 0.1), design="whip", sway={"dir": "radial", "amp": 0.8, "waves": 0.5})      # one forked tongue
     side = K.grown(f"Side{k}", "Core", [P(0.8, -4.0)] + [P(3.4 + 1.5 * math.sin(math.pi * (0.10 + 0.9 * t)) + (0.9 if i % 2 else -0.9), -4.0 - 72.0 * t) for i, t in enumerate([j / 14 for j in range(1, 14)])] + [P(0.9, -LONG + 0.6)],
                    girth=(0.45, 0.25), design="spar", strands=2, step=2.4, sway=ride(-2.0, -LONG))

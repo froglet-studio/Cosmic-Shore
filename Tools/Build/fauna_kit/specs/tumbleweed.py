@@ -49,7 +49,7 @@ for k, a in enumerate(K.angles(N)):
         twig = K.grown(f"Twig{k}{j}", "Core", arc(z0, go, about, far, a), girth=(0.8, 0.2), design="spar", section=2, step=4.2, sway=dict(ROLL, phase=0.5 * j),
                        barbs={"count": 9, "length": [6.5, 3.5], "angle": 42.0, "sides": 2, "flutter": 0.25, "from": 0.25, "to": 1.0})
         limbs.append(twig)
-        prisms += K.plates(twig, ((0.62, 0.86), (0.55,), (0.55,), (0.55,), (0.8,))[j], (0.6, 1.2, 4.0))
+        prisms += K.plates(twig, ((0.74, 0.93), (0.55,), (0.55,), (0.55,), (0.8,))[j], (0.6, 1.2, 4.0))
 prisms.append(K.sting(tail, -54.0, 4.5))
 FORMS = {
     "Time": K.form(limbs, N, "the open road: seed ribbons fly from every twig.",

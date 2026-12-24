@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N = 2
-STROKE = {"dir": [1, 0, 0], "amp": 6.0, "waves": 0.3, "pow": 1.7}
+STROKE = {"dir": [1, 0, 0], "amp": 11.0, "waves": 0.25, "pow": 1.7}
 
 
 def off(r, y, a, z):

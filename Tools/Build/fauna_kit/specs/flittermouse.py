@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N = 2
-FLAP = {"dir": [1, 0, 0], "amp": 7.0, "waves": 0.35, "pow": 1.5}
+FLAP = {"dir": [1, 0, 0], "amp": 14.0, "waves": 0.3, "pow": 1.5}
 
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -9.0], [0, 0, -16.0], [0, 0, -23.0]], girth=(2.3, 0.7), design="core")
 tail = K.grown("Tail", "Core", [[0, 0, -23.0], [0, 0, -30.0], [0, 0, -36.0]], girth=(0.4, 0.1), design="whip", sway={"dir": [1, 0, 0], "amp": 1.2, "waves": 0.6})
@@ -25,7 +25,7 @@ limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.lifted(r, a, z - 8.4, K.arch(max(0.0, r - 4.0), 41.0, 17.0, 7.0))          # the wings hang behind the light, because their prisms must
     E = lambda r, z, a=a: K.polar(r, a, z - 3.6)          # the ears stand over it
-    arm = K.grown(f"Arm{k}", "Core", [P(1.2, -3.0), P(7.0, 1.2), P(14.0, 1.4), P(20.0, 4.6)], girth=(1.0, 0.5), design="spar", step=2.2, sway=dict(FLAP, amp=3.0))
+    arm = K.grown(f"Arm{k}", "Core", [P(1.2, -3.0), P(7.0, 1.2), P(14.0, 1.4), P(20.0, 4.6)], girth=(1.0, 0.5), design="spar", step=2.2, sway=dict(FLAP, amp=5.0))
     wrist = P(20.0, 4.6)
     rib = lambda tag, pts, girth, late, design="spar": K.grown(f"{tag}{k}", f"Arm{k}", pts, girth=girth, design=design, section=2, step=2.6, sway=dict(FLAP, phase=late))
     first = rib("First", [wrist, P(30.0, 4.4), P(39.0, -1.0), P(45.0, -11.0)], (0.5, 0.12), 0.0)

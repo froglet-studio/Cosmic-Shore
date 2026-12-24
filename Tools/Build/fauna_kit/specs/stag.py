@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N = 2
-LEAP = {"dir": [0, 0, 1], "amp": 4.5, "waves": 0.3, "pow": 1.3}
+LEAP = {"dir": [0, 0, 1], "amp": 9.0, "waves": 0.3, "pow": 1.3}
 STILL = {"dir": [1, 0, 0], "amp": 0.8, "waves": 0.3}
 
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -18.0], [0, 0, -36.0], [0, 0, -52.0]], girth=(1.5, 0.7), design="core")
