@@ -3,7 +3,11 @@
 Garrett's goal for the showcase cells (2026-12-21): dozens of them, usable in voyages, arena, arcade and toybox. This is
 how a cell made with the cell kit (`/cell-maker`) gets into all four, and what decides whether a mode can take one.
 
-**Status 2026-12-24: written and checked outside Unity. No kit cell has been opened in Unity yet, in any mode.**
+**Status 2026-12-24: played in Amoebius, not yet opened in Unity.** The launch panel's line was clicked and Broadside
+loaded in all twelve worlds with pilots starting clear; Brood Rush ran in Nautilus; a voyage to Lastlight passed Plumes
+in open sea and stood Thistledown whole (3,918 prisms). The voyage needed a temporary patch: Amoebius copies a live cell's
+private fields when it clones it (Unity does not), so there a voyage's cells believe they are already built and lay no
+scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHierarchy`) and is still open.
 
 ## What a new cell has to do
 

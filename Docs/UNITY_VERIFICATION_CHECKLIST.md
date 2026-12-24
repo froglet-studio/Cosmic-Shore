@@ -1722,7 +1722,7 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 
 ## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
 
-Compiled by the reference compile only; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
+Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
 
 1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket.
 2. **Broadside in Medusae**, four seats with AI. Everybody starts clear of the jellyfish, facing the core, the crystals float in the core, plants and creatures grow, and the match ends normally. Play again returns to Medusae.
