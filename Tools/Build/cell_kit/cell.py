@@ -7,6 +7,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
+    python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
@@ -21,7 +22,8 @@ and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); t
     <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
-and offers the cell everywhere a cell can be played:
+A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
+branches never conflict. `list` offers every waiting cell everywhere a cell can be played:
 
     Menu_Main's Cell.CellConfigs    the Toy Box's Cell Selector and the Arkway
     Voyage's Cell.CellConfigs       the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
@@ -49,6 +51,7 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
 
@@ -334,7 +337,10 @@ def run(m, check):
     files = emit(m, w, Lad)
     if check:
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
-        bad += [f"{s} does not list the cell" for s in unlisted(m)]
+        if m.KEY in waiting.folders():
+            print("  waiting to be listed (cell.py list)")
+        else:
+            bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
     if len(w.c) > WHOLE:
@@ -351,9 +357,9 @@ def run(m, check):
     return True
 
 
-def enlist(m):
+def enlist(m, scenes=SCENES):
     """Offer the cell in the scenes that lack it. Every cell writes the same scenes, so this is never done by two at once."""
-    for name in unlisted(m):
+    for name in (s for s in unlisted(m) if s in scenes):
         scene = os.path.join(REPO, name)
         with open(scene, encoding="utf-8", newline="") as fh:
             text = fh.read()
@@ -395,8 +401,9 @@ def run_all(made, check):
             ok.append(passed)
     if not check:
         for m, passed in zip(made, ok):
-            if passed:
-                enlist(m)
+            if passed and unlisted(m):
+                waiting.add(m.KEY, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell")
+                print(f"  {m.NAME}: waiting to be listed. Commit its marker; the shared lists stay as they are")
     return ok
 
 
@@ -455,7 +462,42 @@ def atlas(keys):
     return 0
 
 
+def taken(m):
+    """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
+    import subprocess
+    def git(*args):
+        return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
+    here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
+    path = f"{here}/{m.KEY}.py"
+    base = git("merge-base", "HEAD", trunk).strip()
+    if git("ls-tree", trunk, path) and base and not git("ls-tree", base, path):
+        return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
+    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+        _ref, other, text = line.split(":", 2)
+        if other != path and text.split("=", 1)[1].strip().strip("'\"").lower() == m.NAME.lower():
+            return f"bleeding-edge's {other} is already called {m.NAME}"
+    return ""
+
+
+def list_waiting():
+    """Write every waiting cell into the shared lists, and take its marker away."""
+    import subprocess
+    import arenas
+    keys = list(waiting.folders())
+    if not keys:
+        print("no cell is waiting to be listed")
+        return 0
+    for m in cells(keys):
+        enlist(m)
+        waiting.remove(m.KEY)
+    if not arenas.write(keys):
+        return 1
+    return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
+
+
 def main(argv):
+    if argv == ["list"]:
+        return list_waiting()
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "atlas":
@@ -479,6 +521,11 @@ def main(argv):
         print(__doc__)
         return 2
     keys = [a for a in argv if a not in ("--check", "write")]
+    if not check:
+        clash = [f"  FAIL {m.NAME}: {why}" for m in cells(keys) for why in (taken(m),) if why]
+        if clash:
+            print("\n".join(clash))
+            return 1
     ok = run_all(cells(keys), check)
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
