@@ -4,6 +4,7 @@
     lines(values, at)              the lines where `values` (one per point of the ball) equals `at`, as runs of directions
     Waves(seed, fineness, spread)  a train of waves that rolls over the sphere: phase, strength, and lines of one phase
     noise(seed, fineness)          a smooth random field of about -1 to 1
+    ferns(roots, goals, step, near) branching figures that share the sphere out between them, as lightning and frost do
     deal(runs, length)             a team for every point of a set of runs, changing hands every `length` radians
 """
 import functools
@@ -120,3 +121,50 @@ def even(run, n):
     p = W.resample(run, span(run) / max(n, 1))
     go = np.diff(p, axis=0)
     return W.unit(p[1:] + p[:-1]), W.unit(go), np.linalg.norm(go, axis=1)
+
+
+def ferns(roots, goals, step, near, stop=400):
+    """Ferns that spread over the sphere from each root until every goal is reached or another fern has it: the figure
+    lightning, frost and rivers draw. `goals` are directions to reach, `step` how far a fern grows at a time and `near`
+    how close counts as reached, in radians. Returns (points, parent of each point or -1, root of each, load), where the
+    load is how many tips hang from a point, so a branch can be as wide as what it carries."""
+    P = [W.unit(r) for r in roots]
+    parent, root = [-1] * len(P), list(range(len(P)))
+    left = np.asarray(goals)
+    tried = set()
+    for _ in range(stop):
+        N = np.array(P)
+        dots = left @ N.T
+        best = dots.argmax(1)
+        keep = dots[np.arange(len(left)), best] < math.cos(near)
+        left, best = left[keep], best[keep]
+        grew = False
+        for n in np.unique(best):
+            pull = left[best == n]
+            go = W.unit(pull - N[n] * (pull @ N[n])[:, None]).sum(0)
+            go = go - N[n] * (go @ N[n])
+            if np.linalg.norm(go) < 1e-6:
+                go = pull[0] - N[n] * (pull[0] @ N[n])
+            new = W.unit(N[n] + W.unit(go) * math.tan(step))
+            key = (int(n), tuple(np.round(new, 4)))
+            if key in tried:                                    # pulled evenly from two sides: take the nearer one alone
+                q = pull[(pull @ N[n]).argmax()]
+                new = W.unit(N[n] + W.unit(q - N[n] * (q @ N[n])) * math.tan(step))
+                key = (int(n), tuple(np.round(new, 4)))
+                if key in tried:
+                    continue
+            tried.add(key)
+            P.append(new)
+            parent.append(int(n))
+            root.append(root[n])
+            grew = True
+        if not grew or not len(left):
+            break
+    load = np.zeros(len(P))
+    has = np.zeros(len(P), bool)
+    has[[p for p in parent if p >= 0]] = True
+    load[~has] = 1
+    for i in range(len(P) - 1, -1, -1):
+        if parent[i] >= 0:
+            load[parent[i]] += load[i]
+    return np.array(P), parent, root, load
