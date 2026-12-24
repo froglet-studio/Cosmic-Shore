@@ -117,7 +117,7 @@ SHOTS = {
     "under": {"pos": (W.unit(D0 + G0 * 0.8) * 560).tolist(), "target": (W.unit(D0 - G0 * 0.5) * 640).tolist(), "fov": 92},
     "over": {"pos": (W.unit(D0 + G0 * 0.3) * 1090).tolist(), "target": (D0 * 640 - G0 * 120).tolist(), "fov": 82},
 }
-PARTS = {"nucleus": "Knot", "membrane": "Strata", "cytoplasm": ("Splinter", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Knot", "membrane": "Roots", "cytoplasm": ("Splinter", "streams"), "sky": "River"}
 FLORA = [
     {"species": "ShelfStair", "element": "Time", "count": 12, "cap": 16, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Time", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.0},
