@@ -160,15 +160,15 @@ def litter(w, rng):
     room = D.Room(w)
     w.part = "litter"
     k = 0
-    for d in D.scatter(rng, 190, 0.17):
-        size = rng.uniform(26, 50)
+    for d in D.scatter(rng, 210, 0.16):
+        size = rng.choice([30.0, 44.0, 66.0], p=[0.35, 0.4, 0.25])
         tilt = W.unit(d + W.unit(rng.normal(size=3)) * 0.16)
-        at = d * (430 + size * 0.24)
+        at = d * (430 + size * 0.22)
         if not room.free(at, size * 0.55, 8):
             continue
         u = field(d)
         u = W.unit(u - tilt * (u @ tilt))
-        scrap(w, at, tilt, u, size, 3 + int(size > 38) * 2, W.TEAMS[int((field(d) @ np.array([1.0, 0.4, 0.2]) + 2) * 2.2) % 3], rng)
+        scrap(w, at, tilt, u, size, {30.0: 3, 44.0: 5, 66.0: 9}[float(size)], W.TEAMS[int((field(d) @ np.array([1.0, 0.4, 0.2]) + 2) * 2.2) % 3], rng)
         k += 1
         if k % 9 == 0:
             w.sow(d * 428, d, W.BED)
@@ -202,7 +202,7 @@ def build(w):
 _n = lambda v: [float(round(x)) for x in v]
 _a = FLIES[0]
 SHOTS = {
-    "whole": {"azimuth": 60, "elevation": 34, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 74},
+    "whole": {"pos": _n(_a.p(420, 1040, -420)), "target": _n(_a.p(20, 520, 40)), "fov": 88},
     "face": {"pos": _n(_a.p(170, UP0 + 130, 520)), "target": _n(_a.p(-20, UP0 - 10, 60)), "fov": 80},
     "wing": {"pos": _n(_a.p(620, UP0 + 330, 300)), "target": _n(_a.p(380, UP0 + 40, -40)), "fov": 82},
     "under": {"pos": _n(_a.p(640, UP0 - 110, 220)), "target": _n(_a.p(180, UP0 + 60, -60)), "fov": 86},
