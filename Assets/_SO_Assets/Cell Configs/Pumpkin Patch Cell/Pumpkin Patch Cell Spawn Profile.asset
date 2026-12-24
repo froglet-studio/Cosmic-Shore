@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Pumpkin Patch Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6316c6ea6004d2348c769f950834f512, type: 2}
+  - {fileID: 11400000, guid: 4f28121d4ffa47b02645254232d1d112, type: 2}
+  - {fileID: 11400000, guid: 14d6ad40948f7ebcdff06e233f218227, type: 2}
+  - {fileID: 11400000, guid: ce4f184a938b777cef6585133230fdf2, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 355728831d162d7117aa4bdf96c61bd4, type: 2}
+  - {fileID: 11400000, guid: 1b98a4aa7249d09a45f895c2431fac9f, type: 2}
+  - {fileID: 11400000, guid: ebbf216d43356daef05f1104a5fdf7c8, type: 2}
+  - {fileID: 11400000, guid: 5caa3a7ed7768778ffaa70b9683844f8, type: 2}
+  - {fileID: 11400000, guid: 42fdd7b6d2f9eb297913b61675933aa1, type: 2}
+  - {fileID: 11400000, guid: 811e5116cfe0c0a90c57966f8a80c41e, type: 2}
+  - {fileID: 11400000, guid: d2da71421487a30bba3108d4efd4038c, type: 2}
