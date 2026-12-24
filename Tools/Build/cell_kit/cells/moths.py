@@ -3,11 +3,13 @@
 They stand on the octahedron's corners, each turned a little further round than the last, as moths circle a lamp. Each
 has two fore wings and two tailed hind wings of panes that run out along the veins, an open eyespot in every wing to fly
 through, a furred body and two feathered antennae. The sting at the end of the body still stings.
+The core is barked like the tree they hatched on, and the cocoons they left are still fixed to it, each open at the top.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from lineup import OCTA, Seat
 
@@ -134,14 +136,59 @@ def moth(w, i):
         w.sow(s.p(0, -30 - 19.5 * k, -36), -d, W.WATER)
 
 
+def cocoon(w, d, lean, size, dom):
+    """A woven husk: rings of slats that lean one way then the other, narrow at both ends, the top one torn into points."""
+    z = W.unit(d + lean * 0.55)
+    u, v = W.tangent_pair(z)
+    foot = d * 432
+    w.part = "cocoon"
+    for j in range(7):
+        t = (j + 0.5) / 7
+        r = size * 0.36 * math.sin(math.pi * (0.12 + 0.72 * t)) ** 0.8
+        n = 9
+        for k in range(n):
+            a = (k + 0.5 * (j % 2)) * math.tau / n
+            o = u * math.cos(a) + v * math.sin(a)
+            swing = np.cross(z, o) * (0.5 if j % 2 else -0.5)
+            if j == 6:
+                w.plate(foot + z * size * (0.96 + 0.05 * (k % 2)) + o * r * 1.25, W.unit(o - z * 0.5), W.unit(z + o * 0.6), (r * 0.34, 2.4, size * 0.20), W.BLUE)
+            else:
+                w.plate(foot + z * size * t + o * r, o, W.unit(z + swing), (r * math.tau / n * 0.50, 2.8, size * 0.150), W.BLUE if j in (0, 3) else dom)
+
+
+def bark(w, rng):
+    """Long plates that run up the trunk, staggered, with the cracks between them; and the cocoons."""
+    grain = D.wander(41, 1.0, lean=W.unit(np.array([0.3, 1.0, 0.2])))
+    for i, line in enumerate(D.streams(grain, 0.100, step=0.036, longest=74, shortest=6, seed=9)):
+        k = int(rng.integers(0, 3))
+        while k + 2 < len(line):
+            m = min(int(rng.integers(4, 11)), len(line) - 1 - k)
+            wide = 25 + 12 * rng.random()
+            dom = W.TEAMS[i % 3] if (i + k) % 7 == 0 else W.BLUE
+            w.part = "bark"
+            for s in (-1, 1):                               # the two faces of a ridge, bent to the trunk
+                face = [q * 439 + s * wide * 0.27 * W.unit(np.cross(q, line[k + m] - line[k])) for q in line[k:k + m + (s > 0)]]
+                if len(face) > 1:
+                    w.rod(face, wide * 0.50, 4, 40, dom, normal=lambda q, s=s, t=line[k + m] - line[k]: W.unit(W.unit(q) + s * 0.42 * W.unit(np.cross(q, t))), fill=0.96)
+            k += m + 1
+    room = D.Room(w)
+    n = 0
+    for d in D.scatter(rng, 60, 0.36):
+        if n < 17 and room.free(d * 510, 48, 60):
+            cocoon(w, d, grain(d), 104 + 34 * rng.random(), W.TEAMS[n % 3])
+            n += 1
+
+
 def build(w):
     for i in range(6):
         moth(w, i)
+    bark(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
     "whole": {"azimuth": 34, "elevation": 22, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "front": {"pos": [1650, 120, 260], "target": [800, 0, 0], "fov": 52},
+    "bark": {"pos": [360, 330, 340], "target": [-40, 400, -60], "fov": 84},
     "wing": {"pos": [1080, -330, 420], "target": [820, 60, -60], "fov": 74},
     "eye": {"pos": [1020, 420, 420], "target": [900, 180, 60], "fov": 78},
 }

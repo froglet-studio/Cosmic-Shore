@@ -2,12 +2,14 @@
 
 The trunks and their shelves are plants (ShelfStair, Tools/Build/fungi_figures.py), one grown on the head of another, so
 a whole flight is two crystals high. The world laid here is what was there before the fungus: the flared roots, the
-broken crowns, and the fallen boughs between the trunks with their bark peeling open.
+broken crowns, and the fallen boughs between the trunks with their bark peeling open. The core is bare wood under it all,
+engraved by beetles: one long gallery each, and the tunnels of her young running out from both sides of it. Spores and leaves fall.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from ground import FLOOR, neighbours
 
@@ -81,6 +83,65 @@ def bough(w, a, b, dom, k):
             w.sow(at * (FLOOR + 2), at, W.BED)
 
 
+def gallery(w, room, d, go, size, dom):
+    """A bark beetle's engraving: the mother's straight tunnel, and her young's, that fan out and widen as they grew."""
+    side = np.cross(d, go)
+    spot = lambda x, y: W.unit(d * FLOOR + go * x + side * y)
+    w.part = "gallery"
+    mid = [spot(x, 0) * 433 for x in np.linspace(-size * 0.55, size * 0.55, 8)]
+    if all(room.free(p, 8, 16) for p in mid):
+        w.rod(mid, 9, 4, size / 5, dom, normal=W.unit)
+    for k in range(11):
+        x = (k - 5) / 5
+        for m in (-1, 1):
+            L = size * (0.62 - 0.20 * x * x + 0.07 * math.sin(k * 2.7 + m))
+            path = [spot(size * (0.52 * x + 0.52 * x * t * t * 0.8), m * (9 + L * t)) * 432 for t in np.linspace(0, 1, 5)]
+            for j in range(4):
+                p, q = path[j], path[j + 1]
+                if room.free((p + q) / 2, 6, 14):
+                    w.plate((p + q) / 2, W.unit(p), q - p, (3.4 + 1.5 * j, 3, np.linalg.norm(q - p) * 0.84), W.BLUE if j < 3 else dom)
+
+
+def leaf(w, at, up, go, size, dom):
+    """A lobed leaf coming down: a stalk, and three blades of two panes that spread from it."""
+    side = np.cross(up, go)
+    w.part = "leaf"
+    w.rod([at - go * size * 0.62, at - go * size * 0.05], 3, 3, size * 0.3, W.BLUE)
+    for m in (-1, 0, 1):
+        o = W.unit(go + side * m * 1.15 + up * 0.2)
+        long = size * (1.0 if m == 0 else 0.8)
+        for x, wide in ((0.30, 0.34), (0.74, 0.24)):
+            w.plate(at + o * long * x, W.unit(up - o * 0.2), o, (size * wide, 2.6, long * 0.40), dom)
+
+
+def floor(w, rng):
+    room = D.Room(w)
+    grain = D.wander(37, 1.1)
+    n = 0
+    for d in D.scatter(rng, 90, 0.27):
+        if room.free(d * 440, 14, 14):
+            gallery(w, room, d, grain(d), 78 + 34 * rng.random(), W.TEAMS[n % 3])
+            n += 1
+    room.see()
+    n = 0
+    for _ in range(900):
+        d = W.unit(rng.normal(size=3))
+        size = 26 + 24 * rng.random()
+        p = d * rng.uniform(500, 1110)
+        if any(np.linalg.norm(p - t * (p @ t)) < 190 and p @ t > 0 for t in TRUNKS):      # the stairs' own air
+            continue
+        if n < 130 and room.free(p, size + 12):
+            up = W.unit(d + 0.8 * rng.normal(size=3))
+            leaf(w, p, up, W.tangent_pair(up)[n % 2], size, W.TEAMS[n % 3])
+            room.see()
+            n += 1
+
+    def spore(at, d, k, i):
+        w.part = "spore"
+        w.plate(at, W.unit(d + 0.5 * np.cross(d, W.unit(at + 1.0))), d, (6, 3, 9), W.TEAMS[i % 3] if k % 3 == 0 else W.BLUE)
+    D.falls(w, room, rng, 90, spore, apart=30.0)
+
+
 def build(w):
     for i, d in enumerate(TRUNKS):
         roots(w, d, W.TEAMS[i % 3], i * 0.6)
@@ -89,6 +150,7 @@ def build(w):
         w.sow(d * (FIRST + FLIGHT), d, W.CLIMB)
     for k, (i, j) in enumerate(neighbours(TRUNKS, 3)):
         bough(w, TRUNKS[i], TRUNKS[j], W.TEAMS[k % 3], k)
+    floor(w, np.random.default_rng(SEED))
 
 
 C0 = TRUNKS[7]
