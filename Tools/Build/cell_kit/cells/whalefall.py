@@ -213,6 +213,7 @@ SHOTS = {
     "hall": {"pos": [-766, 304, -132], "target": [-293, 133, 737], "fov": 84},
     "side": {"pos": [-1337, -392, 430], "target": [-688, 298, 498], "fov": 66},
 }
+PARTS = {"nucleus": "Gyroid", "membrane": "Ripples", "cytoplasm": ("Dust", "layers")}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 14, "cap": 20, "sites": W.LEDGE, "scale": 1.5},
     {"species": "PixieCup", "element": "Mass", "count": 12, "cap": 18, "sites": W.LEDGE, "scale": 1.8},

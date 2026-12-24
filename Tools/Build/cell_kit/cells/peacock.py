@@ -179,6 +179,7 @@ SHOTS = {
     "eyes": {"pos": [640, 900, 260], "target": [330, 420, 420], "fov": 74},
     "skim": {"pos": [560, 330, -220], "target": [330, -260, -330], "fov": 84},
 }
+PARTS = {"nucleus": "SeedHead", "membrane": "Scales", "cytoplasm": ("Barb", "streams")}
 FLORA = [
     {"species": "Peacock", "element": "Space", "count": 4, "cap": 4, "sites": W.WATER, "scale": 6.6, "pace": 0.5},
     {"species": "Peacock", "element": "Time", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 6.4},
