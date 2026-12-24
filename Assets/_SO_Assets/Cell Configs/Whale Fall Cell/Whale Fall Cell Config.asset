@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Whale Fall Cell Config
   m_EditorClassIdentifier:
   CellName: Whale Fall
-  Description: A giant's skeleton is curled round the core. Race through its jaws, down the hall of ribs, and out along the tail.
+  Description: A giant's skeleton is curled round the core. Race through its jaws, down the hall of ribs, and out along the tail over the rippled ooze.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -27,11 +27,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 7800
-    RestlessExit: 7600
-    FrenzyEnter: 19500
-    FrenzyExit: 18900
-    RestlessEnterVolume: 6983200
-    RestlessExitVolume: 6980000
-    FrenzyEnterVolume: 7389600
-    FrenzyExitVolume: 7380000
+    RestlessEnter: 14200
+    RestlessExit: 14000
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 8453200
+    RestlessExitVolume: 8450000
+    FrenzyEnterVolume: 8858600
+    FrenzyExitVolume: 8849000

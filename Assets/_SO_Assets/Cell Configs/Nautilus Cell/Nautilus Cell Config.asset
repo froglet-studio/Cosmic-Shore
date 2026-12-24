@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Nautilus Cell Config
   m_EditorClassIdentifier:
   CellName: Nautilus
-  Description: One great shell winds round the core with its rooms laid open. Fly in at the mouth and through door after door as the rooms close in.
+  Description: One great shell winds round the core with its rooms laid open. Fly in at the mouth and through door after door as the rooms close in, or skim the bed of scallops below it.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -27,11 +27,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 13500
-    RestlessExit: 13300
-    FrenzyEnter: 24700
-    FrenzyExit: 24100
-    RestlessEnterVolume: 6692200
-    RestlessExitVolume: 6689000
-    FrenzyEnterVolume: 6854600
-    FrenzyExitVolume: 6845000
+    RestlessEnter: 16300
+    RestlessExit: 16100
+    FrenzyEnter: 27500
+    FrenzyExit: 26900
+    RestlessEnterVolume: 6193200
+    RestlessExitVolume: 6190000
+    FrenzyEnterVolume: 6356600
+    FrenzyExitVolume: 6347000
