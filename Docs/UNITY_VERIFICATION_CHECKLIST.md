@@ -1733,6 +1733,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lionfish**: slalom the fin rays, then under to the shoal. The tall back spines hurt; do they look it?
+2. **Venus Comb**: up the aisle between two combs, in at the mouth, once round the core inside the shell.
+3. **Stag Beetles**: through the window between the jaws, then under one belly between the legs.
+4. **Huntsman**: weave the eight legs, then look up from beneath. Do the eight eyes read?
+5. **Hummingbirds**: between the strokes of one wing, then through the rings of air. Does the wing read as moving?
+
 ## 🔴 Paper Nest, Wentletrap, Spiral Worms, Chrysalis and Pangolin (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

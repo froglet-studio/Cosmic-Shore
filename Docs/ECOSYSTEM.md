@@ -14166,6 +14166,17 @@ small creatures that link into a chain that heals, and a flock that settles into
 What they ask of the game: a hive that lays and mends an outer wall, a creature that adds to its own shell, a rooted worm
 that snaps into its tube, a creature that waits in a shell and comes out as another, and a giant that sleeps curled up.
 
+**Hunters, fighters and hoverers** (2026-12-24):
+- **Lionfish**: a banded hunter arched over the core, thirty fin rays spread round it, a shoal of glass fish penned beneath. The
+  dorsal spines are danger prisms.
+- **Venus Comb**: a spired shell with the core in its last whorl, three combs of spines down its length, sand dollars on the floor.
+- **Stag Beetles**: two beetles with their jaws locked above the core, one with its wings thrown open, oak leaves falling.
+- **Huntsman**: a spider on eight hollow banded legs over the core, young on her back, an egg sac beneath, peeling bark below.
+- **Hummingbirds**: four birds hovering at one vine, each wing drawn at five moments of its beat, rings of air under them.
+
+What they ask of the game: a hunter that pens prey with its fins, a shell that grows in stages, rivals that wrestle for a place,
+a spider that hunts on foot and carries its young, and a bird that hovers and leaves rings of air that push.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
