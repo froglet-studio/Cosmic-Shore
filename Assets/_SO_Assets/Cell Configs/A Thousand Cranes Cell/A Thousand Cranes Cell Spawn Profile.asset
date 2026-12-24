@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: A Thousand Cranes Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: bff2109e6306a3daad17e8f4d61d03c3, type: 2}
+  - {fileID: 11400000, guid: c529071203baa915a819759e906e1090, type: 2}
+  - {fileID: 11400000, guid: 9f440a097e2e8ef56fd0b7fbfaaea475, type: 2}
+  - {fileID: 11400000, guid: b54170989965d1684afec22b0285b75a, type: 2}
+  - {fileID: 11400000, guid: 8d8b2a42f04d6d54415a2f4d594c2f8c, type: 2}
+  - {fileID: 11400000, guid: e9b68b72ced5a800898c63e280f5d9ec, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - {fileID: 11400000, guid: 9b88530c37c3407873d9bd66f0d2d115, type: 2}
+  - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+  - {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
+  - {fileID: 11400000, guid: bb9ea7596c3838beb0d119c07cb42a47, type: 2}
+  - {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}

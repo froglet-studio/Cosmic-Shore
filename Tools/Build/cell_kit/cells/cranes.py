@@ -177,5 +177,5 @@ FLORA = [
     {"species": "Thistledown", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Time"), ("Swift", "Mass"), ("Dragonfly", "Space"), ("Moth", "Time"), ("Hummingbird", "Charge"), ("Wisp", "Time"))]
+    ("Swift", "Time"), ("Swift", "Mass"), ("Dragonfly", "Space"), ("Silkmoth", "Time"), ("Hummingbird", "Charge"), ("Wisp", "Time"))]
 HIVES = []
