@@ -53,7 +53,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "hydra": ("a Hydra polyp", ["hydra", "polyp"], ["anemone"]), "kestrel": ("a kestrel", ["kestrel", "falcon"], ["bird", "swallow"]),
     "krill": ("krill", ["krill", "shrimp"], ["prawn", "crustacean"]), "lacewing": ("a lacewing", ["lacewing"], ["insect", "fly"]),
     "lantern": ("a comb jelly", ["comb jelly", "ctenophore"], ["jellyfish"]), "lark": ("a skylark", ["lark"], ["bird"]),
-    "locust": ("a locust", ["locust", "grasshopper"], ["insect"]), "lurker": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
+    "grasshopper": ("a grasshopper", ["grasshopper", "locust"], ["cricket", "insect"]), "locust": ("a locust", ["locust", "grasshopper"], ["insect"]), "lurker": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
     "manta": ("a manta ray", ["manta", "ray"], ["kite"]), "mantis": ("a mantis shrimp", ["mantis"], ["shrimp", "lobster"]),
     "marlin": ("a marlin", ["marlin", "swordfish", "sailfish"], ["fish"]), "mayfly": ("a mayfly", ["mayfly"], ["insect", "moth"]),
     "medusa": ("a jellyfish", ["jellyfish", "medusa"], []), "midge": ("a midge", ["midge", "gnat", "mosquito"], ["insect", "fly"]),
