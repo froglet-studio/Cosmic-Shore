@@ -33,7 +33,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(K.grown(f"Hoop{k}_{j}", "Core", [Q(0.8, z), Q(9.6, z), K.polar(0.62 * r, a + math.pi / 4, z), P(r, z), K.polar(0.62 * r, a - math.pi / 4, z), Q(-9.6, z)], girth=(0.7, 0.7), design="rib", section=2, step=4.6))
     prisms += K.plates(side, (0.62,), (0.6, 3.0, 6.0))
     for j, (z0, reach, back) in enumerate(((-55.0, 54.0, 30.0), (-85.0, 47.0, 30.0))):
-        beat = {"dir": [0, 1, 0], "amp": 8.0, "waves": 0.25, "phase": math.pi * j}
+        beat = {"dir": [1, 0, 0], "amp": 8.0, "waves": 0.25, "phase": math.pi * j}
         root = 15.0 if j == 0 else 13.0
         tip = U(root + 0.80 * reach, z0 - back - 8.0)
         lead = K.grown(f"Oar{k}_{j}", "Core", [P(0.8, z0), P(root, z0 - 1.0), U(root + 0.36 * reach, z0 - 0.20 * back), U(root + 0.66 * reach, z0 - 0.62 * back), tip], girth=(2.0, 0.4), design="rib", section=2, step=4.2, sway=beat)

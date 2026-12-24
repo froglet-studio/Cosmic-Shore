@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG, SET = 2, 52.0, 12.0                                                                   # SET: how far the body hangs behind the heart, which rides in the beak
-BEAT = {"dir": [0, 1, 0], "amp": 6.0, "waves": 0.35, "pow": 1.3}
+BEAT = {"dir": [1, 0, 0], "amp": 9.0, "waves": 0.35, "pow": 1.3}
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -18.0], [0, 0, -36.0], [0, 0, -LONG]], girth=(1.6, 0.8), design="core", step=3.0)
 tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 7.0], [0, 0, -LONG - 15.0]], girth=(0.8, 0.12), design="spar", step=3.0)
 limbs, membranes, prisms = [], [], []

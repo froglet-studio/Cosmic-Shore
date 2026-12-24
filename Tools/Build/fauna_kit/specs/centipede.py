@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG, SEGMENTS = 2, 104.0, 12
-FLEX = {"dir": [1, 0, 0], "amp": 7.0, "waves": 0.9, "pow": 1.4}
+FLEX = {"dir": [0, 1, 0], "amp": 7.0, "waves": 0.9, "pow": 1.4}
 core = K.grown("Core", None, [[0, 0, -1.6]] + [[0, 0, -LONG * t] for t in (0.25, 0.5, 0.75, 1.0)], girth=(1.8, 1.0), design="core", step=4.4, sway=FLEX)
 pith = K.grown("Pith", "Core", [[0, 0, -LONG], [0, 0, -LONG - 12.0], [0, 0, -LONG - 24.0]], girth=(0.8, 0.15), design="spar", step=4.4, sway=FLEX)
 limbs, membranes, prisms = [], [], []

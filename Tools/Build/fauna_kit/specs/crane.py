@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG, SET = 2, 43.0, 9.0                                                                     # SET: how far the body hangs behind the heart, which rides in the long front
-ROW = {"dir": [0, 1, 0], "amp": 6.0, "waves": 0.35, "pow": 1.5}
+ROW = {"dir": [1, 0, 0], "amp": 10.0, "waves": 0.35, "pow": 1.5}
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -15.0], [0, 0, -29.0], [0, 0, -LONG]], girth=(1.4, 0.8), design="core", step=3.0)
 limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):

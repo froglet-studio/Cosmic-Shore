@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG = 2, 44.0
-SCULL = {"dir": [1, 0, 0], "amp": 3.4, "waves": 0.4, "pow": 1.8}
+SCULL = {"dir": [0, 1, 0], "amp": 3.4, "waves": 0.4, "pow": 1.8}
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -14.0], [0, 0, -29.0], [0, 0, -LONG]], girth=(1.6, 0.8), design="core", step=3.0, sway=SCULL)
 limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):

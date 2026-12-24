@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG = 2, 52.0
-SCULL = {"dir": [1, 0, 0], "amp": 4.6, "waves": 0.7, "pow": 1.6}
+SCULL = {"dir": [0, 1, 0], "amp": 4.6, "waves": 0.7, "pow": 1.6}
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -17.0], [0, 0, -34.0], [0, 0, -LONG]], girth=(1.7, 0.8), design="core", step=3.2, sway=SCULL)
 tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 9.0], [0, 0, -LONG - 17.0]], girth=(0.6, 0.12), design="spar", step=3.0, sway=SCULL)
 limbs, membranes, prisms = [], [], []
@@ -32,7 +32,7 @@ for k, a in enumerate(K.angles(N)):
     for j in range(6):                                                                           # the ribs, bare from spine to flank
         z = -14.4 - 5.4 * j
         limbs.append(K.grown(f"Bone{k}_{j}", "Core", [[0, 0, z], P(0.5 * (9.0 - 0.95 * j), z - 0.6), K.along(side, 0.30 + 0.105 * j)[0]], girth=(1.1, 0.5), design="rib", section=2, step=2.4, sway=SCULL))
-    beat = {"dir": [0, 1, 0], "amp": 2.6, "waves": 0.3, "phase": 0.6}
+    beat = {"dir": [1, 0, 0], "amp": 3.4, "waves": 0.3, "phase": 0.6}
     for s, (z0, rays) in enumerate(((-11.0, ((20.0, -10.0), (24.0, -15.0), (24.0, -21.0), (20.0, -26.0), (14.0, -28.0))), (-32.0, ((12.0, -36.0), (12.6, -41.0), (8.6, -44.6))))):
         for j, (r, z) in enumerate(rays):
             root = P(0.6, z0 - 0.8 * j)

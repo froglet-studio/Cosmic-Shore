@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG = 2, 44.0
-BEAT = {"dir": [0, 1, 0], "amp": 4.4, "waves": 0.25, "pow": 1.3}
+BEAT = {"dir": [1, 0, 0], "amp": 6.0, "waves": 0.25, "pow": 1.3}
 LATE = dict(BEAT, phase=math.pi * 0.5)
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -15.0], [0, 0, -30.0], [0, 0, -LONG]], girth=(1.4, 0.7), design="core", step=3.2)
 tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 5.0], [0, 0, -LONG - 9.0]], girth=(0.6, 0.12), design="spar", step=2.8)

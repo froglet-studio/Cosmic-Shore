@@ -18,7 +18,7 @@ N, LONG = 2, 48.0
 core = K.grown("Core", None, [[0, 0, -1.6]] + [[0, 0, -LONG * t] for t in (0.3, 0.65, 1.0)], girth=(2.0, 1.0), design="core", step=3.2)
 pith = K.grown("Pith", "Core", [[0, 0, -LONG], [0, 0, -LONG - 12.0], [0, 0, -LONG - 26.0]], girth=(0.8, 0.15), design="spar", step=4.0)
 limbs, membranes, prisms = [], [], []
-BEAT = {"dir": [0, 1, 0], "amp": 9.0, "waves": 0.25}
+BEAT = {"dir": [1, 0, 0], "amp": 9.0, "waves": 0.25}
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z)

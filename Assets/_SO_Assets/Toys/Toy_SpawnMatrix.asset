@@ -879,6 +879,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 58a2126ba0ca1d14ef49bd07240a0121, type: 2}
     - {fileID: 11400000, guid: 1ad59dfdcc1e063ea00be195d89bab76, type: 2}
     - {fileID: 11400000, guid: 8ca3d789fcfde2dbdabaefeda48c4c3f, type: 2}
+  - Name: Gull
+    ElementConfigs:
+    - {fileID: 11400000, guid: fc262f2fcd4b462731011bf0ca5c5d98, type: 2}
+    - {fileID: 11400000, guid: 1d9fce44eda4d1a2fcd73862c4d4cd10, type: 2}
+    - {fileID: 11400000, guid: 034eea55df65515ae6f29b9d400eeee4, type: 2}
+    - {fileID: 11400000, guid: 7424c842141151b8c144ecbe19a0b5a0, type: 2}
+  - Name: Egret
+    ElementConfigs:
+    - {fileID: 11400000, guid: a212a400aba278254d2394d5f9683a99, type: 2}
+    - {fileID: 11400000, guid: 740887ea12698a36b2e120a87a90ef65, type: 2}
+    - {fileID: 11400000, guid: e842f3386601f882a8f324eb42dde08d, type: 2}
+    - {fileID: 11400000, guid: e2ccb2936e4a9f7ee4aa54ed268c5abc, type: 2}
+  - Name: Puffin
+    ElementConfigs:
+    - {fileID: 11400000, guid: 97cf10a73ecce987344a2b0f0810b549, type: 2}
+    - {fileID: 11400000, guid: 8d4b8e8c805b8a8125889cfbf43d7421, type: 2}
+    - {fileID: 11400000, guid: 387f25cf478e43b7aa9e8e2d219cb407, type: 2}
+    - {fileID: 11400000, guid: 1a15db64f45781fadd47356fcaedccfd, type: 2}
+  - Name: Mayfly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6542e880a6daed29a8a98d269116e2c4, type: 2}
+    - {fileID: 11400000, guid: 43bd8f675268c09226d7f5629ad000b7, type: 2}
+    - {fileID: 11400000, guid: 6f1f93c5c014280036d37df38997858a, type: 2}
+    - {fileID: 11400000, guid: 921eecce75de3caad8cb9f8d0782e0d8, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1913,6 +1937,14 @@ MonoBehaviour:
     Description: "Five broad arms that curl one after another. Slow, but nothing has ever shaken it off."
   - Species: CaveFish
     Description: "No sight, and no need of it. Long feelers ahead, wide walking fins, and ribs that show through its skin."
+  - Species: Gull
+    Description: "A long narrow span bent into an M, with dark bars at the tips. It hangs on the wind and circles, and it wants what you have."
+  - Species: Egret
+    Description: "A dagger of a bill, broad bowed wings and two long shanks trailing behind. Slow, patient, and longer in reach than it looks."
+  - Species: Puffin
+    Description: "A keg with a great striped bill and wings much too small for it. It whirrs in a straight line and will not be pushed."
+  - Species: Mayfly
+    Description: "Two tall glassy sails and three hairs longer than all the rest of it. It has one evening and it spends it dancing."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

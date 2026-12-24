@@ -1860,6 +1860,8 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 22. Plants **Acacia**, **MonkeyPuzzle**, **Poppy**, **TubeSponge**: spawn each in all four elements. Does the acacia read as a flat-topped tree from far off, and can you fly down a sponge's tube?
 23. Hanging plants **RootCurtain**, **MossBeard**, **FallFern**: sow each on a roof with up pointing down. Do they fall away from the roof, does the root curtain read as a doorway from about 200 units, and does the sway look right hanging?
 24. **CaveFish** (new) and **BarnOwl** (redrawn, same nineteen prisms): ride each in four elements. Do the ribs show through the cave fish's skin, and from ahead, edge on, is the owl still an owl?
+25. Four old lab sketches redrawn and new to the game: **Gull**, **Egret**, **Puffin**, **Mayfly**. Ride each in four elements. Do the wings beat up and down, and do the mayfly's three hairs trail the turn?
+26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
