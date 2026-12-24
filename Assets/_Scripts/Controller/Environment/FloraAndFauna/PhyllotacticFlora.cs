@@ -216,6 +216,7 @@ namespace CosmicShore.Gameplay
         readonly HashSet<GameObject> _carriers = new();
         int _formPrisms;        // how many prisms the finished figure held; 0 until it is finished
         int _mendCursor;
+        GameObject[] _roots;    // each shoot's root limb
         int _roundPrisms = -1;  // finishing the figure: the prisms standing when this round over its nodes began,
         int _roundLeft;         // and the nodes the round still has to visit
 
@@ -391,7 +392,8 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The whole life of a finished figure (<see cref="holdsForm"/>): while it holds all it had, nothing. When it has
-        /// been grazed, a bitten stem grows on from the bite, then a few nodes a tick are made whole: the stem prism if it is
+        /// been grazed, a bitten stem grows on from the bite, a shoot eaten to
+        /// the ground starts again at the crystal, then a few nodes a tick are made whole: the stem prism if it is
         /// gone, and the leaves. A leaf that still stands holds its site (<see cref="Claim"/>), so only the missing ones
         /// come back.
         /// </summary>
@@ -417,7 +419,7 @@ namespace CosmicShore.Gameplay
 
             foreach (var limb in _stemScratch)
                 if (!_stem[limb].ended && _stem[limb].tip.depth < maxDepth && !_carriers.Contains(limb)) Keep(_stem[limb].tip);
-            if (_tips.Count > 0) return;
+            if (_tips.Count > 0 || ReseedLostRoot()) return;
 
             if (_formPrisms == 0)
             {
@@ -857,48 +859,68 @@ namespace CosmicShore.Gameplay
 
         void SeedTips()
         {
-            for (int i = 0; i < initialTips; i++)
+            if (holdsForm) _roots = new GameObject[initialTips];
+            for (int i = 0; i < initialTips; i++) SeedShoot(i);
+        }
+
+        /// <summary>Starts shoot <paramref name="i"/> at the crystal: a bare stalk limb, the root on its end, and a tip.</summary>
+        void SeedShoot(int i)
+        {
+            float roll = i * GoldenAngle;
+
+            // The root collar: shorter than a segment but half again as thick - a plant sits
+            // on a base, it does not sprout from a twig.
+            var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
+
+            // THE HEART SEAT (Docs/ECOSYSTEM.md §65): the collar used to be centred ON the crystal,
+            // which every species' collar swallowed. It now stands off it by the heart's
+            // clearance (HeartSeatDistance), on a stalk limb grown from the heart, so the plant
+            // still grows outward from its crystal and every limb keeps its path to it.
+            Vector3 heart = HeartTransform.position;
+            SeatShoot(i, _axis, collar, out Vector3 heading, out Vector3 root0);
+            root0 += heart;
+
+            var stalk = AddSpindle();
+            stalk.transform.position = heart;
+            SafeLookRotation.TrySet(stalk.transform, root0 - heart, stalk);
+            StretchFreshLimb(stalk, (root0 - heart).magnitude);
+
+            var root = AddSpindle();
+            root.transform.position = root0;
+            root.AttachToParent(stalk);
+
+            var leaf = EnvironmentPrismPool.Get(healthPrism, root0, transform.rotation);
+            leaf.transform.SetParent(root.transform, false);
+            leaf.transform.localPosition = Vector3.zero;
+            if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
+            leaf.LifeForm = this;
+            leaf.ChangeTeam(domain);
+            _pendingPrismScale = collar;
+            AddHealthBlock(leaf);
+            leaf.Initialize("flora");
+
+            var shoot = new Tip
             {
-                float roll = i * GoldenAngle;
+                gameObject = root.gameObject, heading = heading, depth = 0, roll = roll, face = ShootFace(i, _axis),
+            };
+            Keep(shoot);
+            if (!holdsForm) return;
+            _stem[shoot.gameObject] = new StemNode { tip = shoot, prism = leaf };
+            _roots[i] = shoot.gameObject;
+        }
 
-                // The root collar: shorter than a segment but half again as thick - a plant sits
-                // on a base, it does not sprout from a twig.
-                var collar = CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f));
-
-                // THE HEART SEAT (Docs/ECOSYSTEM.md §65): the collar used to be centred ON the crystal,
-                // which every species' collar swallowed. It now stands off it by the heart's
-                // clearance (HeartSeatDistance), on a stalk limb grown from the heart, so the plant
-                // still grows outward from its crystal and every limb keeps its path to it.
-                Vector3 heart = HeartTransform.position;
-                SeatShoot(i, _axis, collar, out Vector3 heading, out Vector3 root0);
-                root0 += heart;
-
-                var stalk = AddSpindle();
-                stalk.transform.position = heart;
-                SafeLookRotation.TrySet(stalk.transform, root0 - heart, stalk);
-                StretchFreshLimb(stalk, (root0 - heart).magnitude);
-
-                var root = AddSpindle();
-                root.transform.position = root0;
-                root.AttachToParent(stalk);
-
-                var leaf = EnvironmentPrismPool.Get(healthPrism, root0, transform.rotation);
-                leaf.transform.SetParent(root.transform, false);
-                leaf.transform.localPosition = Vector3.zero;
-                if (shootLayout != ShootLayout.Cone) leaf.transform.rotation = CollarFacing(heading, _axis);
-                leaf.LifeForm = this;
-                leaf.ChangeTeam(domain);
-                _pendingPrismScale = collar;
-                AddHealthBlock(leaf);
-                leaf.Initialize("flora");
-
-                var shoot = new Tip
-                {
-                    gameObject = root.gameObject, heading = heading, depth = 0, roll = roll, face = ShootFace(i, _axis),
-                };
-                Keep(shoot);
-                if (holdsForm) _stem[shoot.gameObject] = new StemNode { tip = shoot, prism = leaf };
+        /// <summary>A figure's shoot that was eaten to the ground starts again from the crystal, one a tick.</summary>
+        bool ReseedLostRoot()
+        {
+            for (int i = 0; i < _roots.Length; i++)
+            {
+                if (Standing(_roots[i])) continue;
+                SeatShoot(i, _axis, CollarScale(StemPrismScale(0, segmentLength * 0.55f, 1f)), out _, out Vector3 root);
+                if (!Claim(HeartTransform.position + root, 0f)) continue;
+                SeedShoot(i);
+                return true;
             }
+            return false;
         }
 
         /// <summary>
