@@ -797,7 +797,7 @@ namespace CosmicShore.Gameplay
         // ── Seeding / reawakening ─────────────────────────────────────────────
 
         /// <summary>A direction square to the growth axis: where the cone starts turning, and the way a fan faces.</summary>
-        static Vector3 AcrossAxis(Vector3 axis) =>
+        internal static Vector3 AcrossAxis(Vector3 axis) =>
             Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.95f ? Vector3.right : Vector3.up).normalized;
 
         /// <summary>
