@@ -17,7 +17,7 @@ KEY = "horsefly"
 SEED = 77
 NAME = "The Horsefly"
 DESCRIPTION = "Two striped eyes the size of worlds, and you are inside the head behind them. Shoot out through one cell of an eye, race along a stripe, and dive back in through another. The blades below still cut."
-PARTS = {"nucleus": "SeedHead", "membrane": "Cilia", "cytoplasm": ("Burr", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Burr", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living fly big enough to land on a cell; this is only its moulted face",
     "today": "small fliers are born and starve (Bee, Dragonfly); none is ever large enough to look back at a pilot",
