@@ -149,7 +149,7 @@ def eye(at_, to, fov=84):
 
 _x = MEETS[4][2]
 SHOTS = {
-    "whole": {"azimuth": 24, "elevation": 22, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": -91, "elevation": -9, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
     "road": eye(at(0, 0.02)[0], at(0, 0.42)[0], 92),
     "window": eye(at(1, math.tau * 0.045)[0], at(1, math.tau * 0.16)[0] * 0.93, 94),
     "inside": eye(POLES[2] * 700, W.unit(POLES[2] * 0.2 + POLES[4]) * 760, 96),
