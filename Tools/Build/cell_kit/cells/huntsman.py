@@ -48,11 +48,11 @@ def body(w):
     w.part = "abdomen"
 
     def mark(s, f, i, k):
-        """Broad chevrons down the middle, pale-edged; plain sides; a hooped belly."""
+        """Three broad chevrons down the middle; plain sides; a hooped belly."""
         g = abs(f)
-        v = ((s - 0.45) / 0.55 * 4.5 + g * 1.1) % 1
+        v = ((s - 0.45) / 0.55 * 3.0 + g * 0.55) % 1
         if g < 1.25:
-            return W.BLUE if v < 0.18 else W.TEAMS[0] if v < 0.62 else W.TEAMS[2]
+            return W.TEAMS[0] if v < 0.55 else W.TEAMS[2]
         return W.TEAMS[1] if g < 2.3 else W.TEAMS[2] if i % 6 else W.BLUE
     SHE.lay(w, 31, 38, mark, 6, first=0.455, last=0.985)
     w.part = "spinneret"
