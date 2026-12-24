@@ -31,6 +31,7 @@ import author_alpine_flora_assets as alpine  # noqa: E402
 import flora_figure  # noqa: E402
 import bloom_figures  # noqa: E402
 import fungi_figures  # noqa: E402
+import subject_figures  # noqa: E402
 
 REPO = alpine.REPO
 SCRIPTS = "Assets/_Scripts/Controller/Environment/FloraAndFauna"
@@ -40,7 +41,7 @@ GROW_PERIOD = 5.0          # seconds a ring; the element's tempo scales it
 SPAWNS_PER_FRAME = 3
 
 # species -> (drawing, one line)
-SPECIES = {**fungi_figures.SPECIES, **bloom_figures.SPECIES}
+SPECIES = {**fungi_figures.SPECIES, **bloom_figures.SPECIES, **subject_figures.SPECIES}
 
 SCRIPT_META = """fileFormatVersion: 2
 guid: %s
@@ -82,9 +83,9 @@ def config_guid(name, element):
     return guid(f"{name} Flora {element}.asset")
 
 
-def prefab_text(name):
+def prefab_text(name, f):
     shell = next(iter(alpine.SPECIES.values()))[1]         # its growth fields are the ones cut out below
-    text = alpine.prefab_text(name, dict(shell, leafSize=(2.0, 1.0, 4.0), growPeriod=GROW_PERIOD))
+    text = alpine.prefab_text(name, dict(shell, leafSize=(2.0, 1.0, 4.0), growPeriod=GROW_PERIOD * f.pace))
     text = text.replace(f"guid: {DONOR_SCRIPT}, type: 3", f"guid: {guid('FigureFlora.cs')}, type: 3", 1)
     fields = (f"  figure: {{fileID: 4900000, guid: {guid(name + '.bytes')}, type: 3}}\n"
               f"  maxTotalSpawnedObjects: 10000\n  maxSpawnsPerFrame: {SPAWNS_PER_FRAME}\n")
@@ -106,7 +107,7 @@ def config_text(name, element, f, contract):
         r"^  OffspringSpread: .*$": f"  OffspringSpread: {round(across * 1.4)}",      # clear of its parent
         # zero keeps the prefab's: the figure owns every size
         r"^    LeafSize: .*$": "    LeafSize: {x: 0, y: 0, z: 0}",
-        r"^    GrowPeriod: .*$": f"    GrowPeriod: {round(GROW_PERIOD * c['grow'], 3):g}",
+        r"^    GrowPeriod: .*$": f"    GrowPeriod: {round(GROW_PERIOD * f.pace * c['grow'], 3):g}",
         r"^    MaxTotalSpawnedObjects: .*$": f"    MaxTotalSpawnedObjects: {count}",
         r"^    PlantRadiusCellFraction: .*$": "    PlantRadiusCellFraction: 0.6",
     }
@@ -127,7 +128,7 @@ def emit(figures):
         out[t] = flora_figure.encode(f)
         out[t + ".meta"] = BYTES_META % guid(f"{name}.bytes")
         p = os.path.join(alpine.PREFABS, f"{name}Flora.prefab")
-        out[p] = prefab_text(name)
+        out[p] = prefab_text(name, f)
         out[p + ".meta"] = alpine.PREFAB_META % guid(f"{name}Flora.prefab")
         for e in alpine.ELEMENTS:
             a = os.path.join(alpine.LIFEFORMS, f"{name} Flora {e}.asset")

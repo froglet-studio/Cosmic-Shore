@@ -21,7 +21,7 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
-`Tools/Build/cell_kit/lineup.py` and `lineup_next.py` hold concepts that are drawn but not built, each with what a pilot does there, the
+`Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
 - **One subject.** A living thing or something it makes, at a size nobody has met it. "Six jellyfish in procession", not
@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets, Glass Sponge, Double Helix, Curtains |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -96,6 +96,19 @@ does; the world then holds only what lies under it. The steps:
    and mend. A picture shows a plant only at the moment its shoots stop.
 5. Plant the big ones as Time. Space thins a leaf's blade and Mass is armoured (an octahedron three times the box), so a
    form made of blades reads as a fern or a haystack in them. A form made of struts is best as Space.
+
+**When shoots and leaves cannot make it** (a woven basket, a twist with rungs, a curtain), draw it prism by prism as a figure
+in `Tools/Build/subject_figures.py` (`FigureFlora`, ECOSYSTEM 73) and add nothing in C#:
+
+1. Sketch it in cell units as chains that start at the crystal, and look at it from the side and from above before anything
+   else. A form that hugs the ground must bend with the core: 424 out from the middle.
+2. Leave 33 units round the crystal (6.6 as drawn). Use the hole: a gate in a curtain, the foot of a basket.
+3. `faces = True` when the form has a front or leans one way. It then stands with that way level and pointing east, so a ring of
+   sites makes a ring of curtains. Without it every plant is turned at random, and a picture that looks right is luck.
+4. `pace` under 1 for a long thin form: it lays one ring a tick, and forty rings at five seconds is a long wait.
+5. Pass `foot=` when the lowest point is not where it stands, or the plant is lifted by its own droop.
+6. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
+   write those directions into the cell file as numbers, then count crossings between plants and with the world's own prisms.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
 

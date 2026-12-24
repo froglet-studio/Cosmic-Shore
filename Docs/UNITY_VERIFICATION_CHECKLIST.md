@@ -1790,8 +1790,11 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
 10. Cell Selector: Diatoms and Frogspawn. Do the great discs stand flat, and does a vessel fit down the filaments of barrels? Is
    there something curled in every egg, and can you see it from outside?
-11. In any of these eleven cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
-   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all twelve draw.
+11. Cell Selector: Glass Sponge, Double Helix, Curtains and Sea Fans. Do the curtains stand along a ring round each pole, side on
+   to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
+   between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
+12. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
