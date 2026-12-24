@@ -150,7 +150,7 @@ SHOTS = {
     "gaps": {"pos": [330, 330, 980], "target": [430, 120, 100], "fov": 74},
     "broken": {"pos": [458, 80, 128], "target": [627, 425, -182], "fov": 58},
 }
-PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Splinter", "clumps")}
+PARTS = {"nucleus": "DesertRose", "membrane": "Ripples", "cytoplasm": ("Splinter", "clumps"), "sky": "Murk"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.1},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 16, "sites": W.BED, "scale": 0.9},

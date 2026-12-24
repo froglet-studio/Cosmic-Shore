@@ -26,6 +26,7 @@ HIGH = {"gfx.Preset": 3, "gfx.BasePreset": 3, "gfx.Adaptive": 0}     # a slow so
 PREFS = pathlib.Path.home() / ".local/share/CosmicShore-cellflight/prefs.json"
 LOOKS = pathlib.Path(os.environ.get("CELL_LOOK_DIR", "/tmp/cell_looks"))
 ASPECT = 16 / 9
+INSIDE = 1120
 
 
 def film(shot):
@@ -38,7 +39,12 @@ def film(shot):
         far = shot.get("radius", 1000) / math.sin(math.radians(fov) / 2) * shot.get("distance", 1.0)
         a = [far * math.cos(el) * math.sin(az), far * math.sin(el), far * math.cos(el) * math.cos(az)]
         b = [0, 0, 0]
-    sideways = min(120, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
+    # The wall stands at 1,200 and is no longer glass: a camera beyond it sees the wall and not the cell, so it comes inside and looks wider.
+    away = math.sqrt(sum(x * x for x in a))
+    if away > INSIDE:
+        fov = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * away / INSIDE))
+        a = [x * INSIDE / away for x in a]
+    sideways = min(125, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
     return "camera cell:" + ",".join(f"{k}={v:.2f}" for k, v in zip(("x", "y", "z", "tx", "ty", "tz", "fov"), (*a, *b, sideways)))
 
 

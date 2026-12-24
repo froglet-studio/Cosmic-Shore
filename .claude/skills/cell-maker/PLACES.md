@@ -46,11 +46,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   sharp corners made them lightning).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
 
-## The core, the wall and the air
+## The core, the wall, the air and the sky
 
 Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,
 what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. Judge their colour in the real game, never in `look`.
 
+- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through. `fly.py` shows it, `look` does not.
 - A wall of thick pieces in the subject's own colour buries it: Curtains lost its purple curtains against a wall of crystal teeth. Thick walls
   (Fangs, Scales, Ripples) go behind bold, separate subjects; lacy subjects want an open wall (Veins, Wicker, Cilia, Roots).
 - The core is now the brightest thing in the view. Put the subject beside it or across it, so that it shows as a shape against the light.

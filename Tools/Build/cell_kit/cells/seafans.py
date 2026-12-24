@@ -190,7 +190,7 @@ SHOTS = {
     "shore": {"pos": [90, 500, 330], "target": [-300, 400, 60], "fov": 84},
     "near": {"pos": [700, 210, 640], "target": [420, 420, 330], "fov": 72},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Ripples", "cytoplasm": ("Barb", "streams")}
+PARTS = {"nucleus": "Meander", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
     {"species": "Coral", "element": "Time", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.5},
