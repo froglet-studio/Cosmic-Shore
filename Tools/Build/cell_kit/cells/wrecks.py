@@ -116,8 +116,7 @@ def hull(w, i):
                 for q in (-1, 0, 1):
                     c = (L + Rr) / 2 + (Rr - L) * q * 0.30
                     w.plate(c, np.cross(p1 - p0, Rr - L), p1 - p0, (np.linalg.norm(Rr - L) * 0.27, 5, np.linalg.norm(p1 - p0) * 0.93), W.TEAMS[(i + 2) % 3])
-                if k % 5 == 2:
-                    w.sow((L + Rr) / 2, W.unit(np.cross(p1 - p0, Rr - L)), (W.CLIMB, W.LEDGE)[k % 2])
+                w.sow((L + Rr) / 2, W.unit(np.cross(p1 - p0, Rr - L)), (W.CLIMB, W.LEDGE)[k % 2])
         w.part = "gun"
         for r in (3, 5):
             v = 0.06 + 0.94 * (r + 0.5) / rows
@@ -246,10 +245,10 @@ PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "str
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 11, "cap": 15, "sites": W.BED, "scale": 1.4},
     {"species": "Anemone", "element": "Charge", "count": 7, "cap": 10, "sites": W.CLIMB, "scale": 0.6},
-    {"species": "TableCoral", "element": "Space", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.7},
+    {"species": "SeaPen", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.4},
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 7, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Koi", "Time", 5), ("Ray", "Mass", 4), ("Copepod", "Space", 5), ("Glasscud", "Space", 4), ("Squid", "Charge", 3))]
+    ("Koi", "Time", 5), ("Ray", "Mass", 4), ("Isopod", "Mass", 4), ("SeaSpider", "Space", 3), ("Cuttlefish", "Charge", 4), ("Glasscud", "Space", 3))]
 HIVES = []
