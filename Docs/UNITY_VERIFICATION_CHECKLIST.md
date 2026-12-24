@@ -1909,6 +1909,11 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
 15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
 16. **Anomalocaris**, **Plesiosaur**, **Draco** (the flying lizard): does one wave run down the anomalocaris's flaps, do the plesiosaur's back oars beat after the front pair, and do the flying lizard's sails stay whole between the ribs?
+17. **Glaucus** (blue dragon), **HorseshoeCrab**, **Ladybird**: do the slug's fans open one pair after another, does the crab's hinge bend without the shield tearing, and do the ladybird's wings beat while its spotted shells hold still?
+18. **FrilledLizard** (redrawn): from in front the ruff is one whole scalloped disc. Is there a seam at top or bottom, and does the ruff hide too much of the crystal?
+19. Seven old lab sketches redrawn as whole animals and new to the game: Cicada, Lacewing, Swallow, Flyingfish, Pterosaur, Albatross, Grasshopper. Ride each from the Spawn Matrix in all four elements: the wings are one skin with no torn webs, the wing tips move last, and in Charge the front edge of the wings carries the danger prisms. The Albatross is 164 units across: check that it turns inside a small cell without its wings passing through the wall. The Grasshopper is not the Locust that swarms in the substrate cells; both should be in the list.
+20. **Elephant**, **Triceratops**, **Ankylosaur**: do the elephant's ears fan as one round sail each, does the triceratops's frill read as one shield from the front, and does the club swing while the ankylosaur's body stays still?
+21. **Crane** (redrawn), **Stingray**, **Starfish**: do the crane's open fingers bend last, does the ripple run round the ray's edge from front to back, and do the star's five arms curl one after another?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
