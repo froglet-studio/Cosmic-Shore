@@ -79,7 +79,7 @@ def shell(w):
     while a < end:
         _c, _o, R = centre(a)
         room = int(a / end * ROOMS)
-        around = int(min(60, 7 + 0.24 * radius(room * end / ROOMS))) // 2 * 2
+        around = int(min(48, 7 + 0.19 * radius(room * end / ROOMS))) // 2 * 2
         da = 0.86 * math.tau * radius(a) / around / R
         frac = a / end * ROOMS - room
         dom = colour[room]
@@ -158,7 +158,7 @@ def ammonite(w, d, dom, spin):
         r = R * 0.29
         c = s.polar(R, a)
         along = W.unit(s.polar(R * 1.03, a + 0.2) - c)
-        n = 6 if k > 24 else 4
+        n = 5 if k > 34 else 4
         for i in range(n):
             q = i * math.tau / n
             o = W.unit(c - s.o) * math.cos(q) + s.z * math.sin(q)
@@ -172,7 +172,7 @@ def ammonite(w, d, dom, spin):
 def scallops(w, rng):
     """The bed: scallops lying open on the core, each a fan of ribs with a scalloped edge, of every size."""
     room = D.Room(w)
-    for n, d in enumerate(D.scatter(rng, 150, 0.150)):
+    for n, d in enumerate(D.scatter(rng, 100, 0.185)):
         r = rng.uniform(24, 58)
         if not room.free(d * 436, 0.8 * r):
             continue
@@ -222,7 +222,7 @@ def turrets(w, rng):
         w.sow(s.p(0, 0, H + 22), axis, W.CLIMB)
         room.see()
         n += 1
-        if n == 22:
+        if n == 16:
             break
 
 
@@ -230,19 +230,19 @@ def bubbles(w, rng):
     """Air from the opened rooms, in strings that widen as they rise; a bubble is two crossed rings of panes."""
     room = D.Room(w)
     w.part = "bubble"
-    for i in range(46):
+    for i in range(17):
         a = rng.uniform(0.25, 1.0) * TURNS * math.tau
         c, out, R = centre(a)
         way = W.unit(TILT * (1 if i % 5 else -1) + out * rng.uniform(-0.5, 0.7))
         p = c + way * radius(a) * 1.35
-        for k in range(int(rng.integers(5, 11))):
+        for k in range(int(rng.integers(5, 10))):
             g = 5 + 1.7 * k * rng.uniform(0.7, 1.2)
             p = p + W.unit(way + 0.35 * rng.normal(size=3)) * (34 + 2.2 * g)
             if not (460 < np.linalg.norm(p) < 1140 and room.free(p, g + 8)):
                 continue
             ax = W.unit(rng.normal(size=3))
             for b in (ax, W.tangent_pair(ax)[0]) if g > 10 else (ax,):
-                w.ring(p, b, g if b is ax else g * 0.72, 3.2 if g < 12 else 4.6, 1.6, 7 if g < 12 else 9, W.TEAMS[i % 3] if k % 3 == 0 else W.BLUE)
+                w.ring(p, b, g if b is ax else g * 0.72, 3.2 if g < 12 else 4.6, 1.6, 6 if g < 12 else 8, W.TEAMS[i % 3] if k % 3 == 0 else W.BLUE)
 
 
 def build(w):

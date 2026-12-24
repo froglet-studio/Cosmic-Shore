@@ -176,17 +176,34 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 7. **It is rich to fly, measured:** `python3 Tools/Build/cell_kit/richness.py <key>`. The picture from outside flatters a cell: twelve
    big things round a ball fill it, and a pilot between them sees the void. This flies 240 places and looks along the way.
 
-   | | What it says | Aim for |
-   |---|---|---|
-   | view | how much of the middle view holds something within 600 units | 25 or more |
-   | bare | views that are nearly empty | 10 or fewer |
-   | three | views with something near, in the middle and far, which is what depth is | 45 or more |
-   | close | prisms that pass within 90 units of the wing | 3 or more |
+   | | What it says | Good | The best |
+   |---|---|---|---|
+   | view | how much of the middle view holds something within 600 units | 15 | 25 or more |
+   | bare | views that are nearly empty | 25 | 10 or fewer |
+   | three | views with something near, in the middle and far, which is what depth is | 40 | 45 or more |
+   | close | prisms that pass within 90 units of the wing | 4 | 10 or more |
 
    When it was first run (2026-12-24) the middle cell of 35 had view 14, bare 28, three 20 and close 0. Brain Coral, Rose, Gill Hall and
    Medusae came out best. What moves the numbers is the setting: ground on the core that belongs to this cell alone, something
-   between the big things, and something small along the line to fly. Adding more of the subject moves them little. The aim
-   is a floor for a finished cell and not a score: a cell that is all line may stay under `view` if `three` and `close` hold.
+   between the big things, and something small along the line to fly. Adding more of the subject moves them little. These are
+   a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
+8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
+
+**The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
+rich with it in one day. What worked:
+
+- **Ask what the subject would lie in, drop, or leave behind,** and draw that. A whale lies in rippled ooze with bone worms on it. A
+  shell lies on scallops, and its last air leaves in strings. Spiders keep a tangle, funnels, young webs and wrapped prey. A thistle
+  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell.
+- **Never give two cells the same ground.** It is what a pilot sees most of.
+- **Quiet ground, loud subject.** The first ooze was in the teams' colours and swallowed the skeleton. Four ridges in five became the neutral
+  blue and the bones came forward. The other way works when the ground IS the pattern: Peacock's teardrops nest all three colours.
+- **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
+  vessel, and grain that passes the wing.
+- **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
+- Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
+  an error. `richness.py` prints how many were refused.
+- Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
 

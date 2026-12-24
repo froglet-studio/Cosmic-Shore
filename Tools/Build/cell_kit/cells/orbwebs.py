@@ -24,7 +24,7 @@ ORIGIN = {
 }
 RADII = 24
 REACH = 330.0
-TURNS = 13
+TURNS = 11
 DOOR = 3                 # radii gaps left open
 
 
@@ -45,7 +45,7 @@ def web(w, i, d, dom):
         w.ring(s.p(0, 0, sag(r) - 5), s.z, r, 4, 3, int(r * 0.62), W.BLUE)
     w.part = "spiral"
     pts = []
-    n = TURNS * 72
+    n = TURNS * 48
     for k in range(n + 1):
         t = k / n
         a = t * TURNS * math.tau
@@ -59,7 +59,7 @@ def web(w, i, d, dom):
             continue
         L = np.linalg.norm(q - p)
         w.plate((p + q) / 2, s.z, q - p, (5.2, 2.6, L * 0.86), dom)
-        if (k * 7 + i * 5) % 41 == 0:
+        if (k * 7 + i * 5) % 27 == 0:
             w.part = "dew"
             w.add((p + q) / 2 + s.z * 15, W.frame(s.z), (7, 7, 7), W.BLUE, W.SHIELDED)
             w.part = "spiral"
@@ -84,11 +84,11 @@ def funnel(w, i, d, dom):
     w.part = "funnel"
     for k in range(n):
         a = k * math.tau / n
-        w.rod([s.polar(r(z), a + 0.5 * z / H, z) + s.x * lean(z) for z in np.linspace(0, H * (0.93 + 0.07 * math.sin(k * 2.3)), 15)], 3.2, 2.6, 34,
+        w.rod([s.polar(r(z), a + 0.5 * z / H, z) + s.x * lean(z) for z in np.linspace(0, H * (0.93 + 0.07 * math.sin(k * 2.3)), 15)], 3.2, 2.6, 44,
               dom if k % 2 else W.BLUE, normal=lambda p: W.unit(p - s.o - s.z * ((p - s.o) @ s.z)))
     for g in range(7):
         z = H * ((g + 0.55) / 7.4) ** 0.8
-        m = 16 if g < 4 else 32
+        m = 16 if g < 4 else 24
         for k in range(m):
             if (k + g * 3) % 11 == 5:
                 continue                                 # torn
@@ -102,7 +102,7 @@ def funnel(w, i, d, dom):
 
 def tangle(w, rng):
     """The oldest silk: threads strung anyhow over the core from peg to peg, some low and some lifted, with knots where they meet."""
-    pegs = D.scatter(rng, 210, 0.125, ok=lambda d: max(d @ c for c in CUBE) < 0.994)
+    pegs = D.scatter(rng, 175, 0.138, ok=lambda d: max(d @ c for c in CUBE) < 0.994)
     high = 428 + 58 * rng.random(len(pegs)) ** 2.2
     w.part = "tangle"
     for n, (i, j) in enumerate(neighbours(pegs, 3)):
@@ -190,7 +190,7 @@ def build(w):
         funnel(w, i, d, W.TEAMS[i % 3])
     w.part = "bundle"
     for i, line in enumerate(lines):
-        for j in (9, 22, 37, 50):
+        for j in (14, 45):
             bundle(w, line[j] - W.unit(line[j]) * 6, W.unit(line[j]), W.TEAMS[(i + j) % 3], 10 + 5 * rng.random())
     k = 0
     for i, line in enumerate(lines):
