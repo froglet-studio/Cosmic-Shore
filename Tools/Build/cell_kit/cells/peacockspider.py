@@ -115,7 +115,7 @@ def spider(w):
         w.part = "jaw"
         w.rod([face + X * m * 52 + Y * (-50 - 110 * t) + Z * (18 + 30 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 5)], 76, 34, 34, FLAME, normal=Z, taper=lambda t: 1.1 - 0.4 * t)
         w.part = "palp"                                  # held up in front of the face, pale and feathered
-        P = B.path([face + X * m * 170 - Y * 90, face + X * m * 250 - Y * 180 + Z * 110, face + X * m * 170 - Y * 90 + Z * 210, face + X * m * 110 - Y * 190 + Z * 190], 40)
+        P = B.path([face + X * m * 170 - Y * 60, face + X * m * 280 - Y * 60 + Z * 90, face + X * m * 210 + Y * 60 + Z * 210, face + X * m * 120 - Y * 20 + Z * 190], 40)
         B.tufts(w, B.Body(P, [(0, 26), (0.6, 34), (1, 24)], back=Y), 9, 28, LIME, along=1, out=0.3, long=1.5, seed=3)
 
 
