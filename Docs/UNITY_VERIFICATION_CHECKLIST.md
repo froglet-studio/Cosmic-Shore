@@ -1840,6 +1840,12 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
 2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
 3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
+5. **Horsefly**, **BoneSnake**: does the fly hold nearly still between moves, and do the snake's ribs ride its wave without parting from the spine?
+6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Samara**, **Umbrel**, **Butterfly**, **Marlin** (older lab bodies; the marlin is redrawn): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
+7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
+8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
+9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

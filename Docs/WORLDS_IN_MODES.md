@@ -11,7 +11,7 @@ scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHiera
 
 ## What a new cell has to do
 
-Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` offers the cell in every place below, and `cell.py --check`
+Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell and `cell.py list` offers it in every place below, and `cell.py --check`
 fails if one of them lost it.
 
 | Place | Where it is listed | Who chooses it |

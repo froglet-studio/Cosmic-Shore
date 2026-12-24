@@ -5,7 +5,11 @@ Merge bleeding-edge into a cell branch and rebuild the lists every cell and life
     python3 Tools/Build/cell_kit/merge_trunk.py            # fetch, merge, rebuild, check; leaves the merge staged
     python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # only rebuild and check (after you resolved the rest by hand)
 
-Two branches that each add a cell always meet in the same few files (GENERATED below), and always in the same way: both
+A branch that only adds cells no longer needs this: its cells are WAITING (waiting.py) and share no file with another branch, so
+a plain `git merge` does. Use it for new species, and for a branch that listed its cells before 2026-12-24: that branch's cells
+come out of this waiting.
+
+Two branches that each write the lists meet in the same few files (GENERATED below), and always in the same way: both
 appended. Those files are written by scripts, so the answer is never to edit them. This takes the trunk's side, because the
 trunk's order is already in people's hands (the species catalog's index is a network id), and runs the scripts again, which
 append this branch's part. Any other conflict is yours: it is listed, and nothing is rebuilt until it is resolved.
