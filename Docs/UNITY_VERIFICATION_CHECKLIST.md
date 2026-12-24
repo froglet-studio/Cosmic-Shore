@@ -1798,6 +1798,16 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Fast Asleep, The Swan and Next in Line; Contrails and Basket Star redrawn (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Fast Asleep**: look down from over the pole first. Does it read as a fox? Then fly between the brush and the chin.
+2. **The Swan**: up the neck from in front, then into the cup of the wings. Can a wide vessel get in between two feathers?
+3. **Next in Line**: find the end of the queue and follow it to the giant. Do they read as crabs, and in order of size?
+4. **Contrails**: down the middle of the braid. Can you tell the three trails apart at speed?
+5. **Basket Star**: in between two arms, once round inside, out through the curls.
+
 ## 🔴 The Call, The Roller and The Wheel (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
