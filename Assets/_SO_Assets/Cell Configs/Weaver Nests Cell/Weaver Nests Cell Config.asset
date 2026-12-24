@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Weaver Nests Cell Config
+  m_EditorClassIdentifier:
+  CellName: Weaver Nests
+  Description: Twelve woven nests hang from one thorny bough, from the first knot to the finished home. Fly up a sleeve into a round chamber, circle the eggs, and slip out between the strands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a, type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51966e3121fd77a947d1d284217254d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7674fb551c307a146462e5de8d4e93a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14400
+    RestlessExit: 14200
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 6667200
+    RestlessExitVolume: 6664000
+    FrenzyEnterVolume: 6758600
+    FrenzyExitVolume: 6749000
