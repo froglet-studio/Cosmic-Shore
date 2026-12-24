@@ -22,7 +22,7 @@ ORIGIN = {
     "needs": "a cell that turns, and drags its loose mass with it: fastest at the waist, still at the poles",
 }
 SEA = 440.0
-AXIS = W.unit([0.42, 1.0, 0.30])
+AXIS = W.unit([0.3357, 0.9135, 0.2297])                              # leaning 24 degrees: the bands then leave clear starts for 1 to 9 pilots
 U, V = W.tangent_pair(AXIS)
 BANDS, PITCH = 6, 1.75                                               # how far a band turns for every fold nearer the eye
 NEAR, FAR = 0.62, math.pi - 0.42                                     # where the bands leave the two eyewalls
@@ -79,12 +79,12 @@ def band(w, k):
         go = at(lat(q + 0.004), turn(lat(q + 0.004)) + math.tau * k / BANDS, 1.0) - d
         side = W.unit(np.cross(d, go))
         end = min(1, 4 * q / s[-1] + 0.35, 4 * (1 - q / s[-1]) + 0.3)
-        high = (255 + 120 * float(tower(d))) * end
+        high = (205 + 125 * float(tower(d))) * end
         th = x * 0.60 * math.pi
         roll = 0.128 * end * (1 + 0.11 * float(puff(d)))
         p = d * math.cos(roll * math.sin(th)) + side * math.sin(roll * math.sin(th))
         lift = 720 + high * math.cos(th) + 24 * float(puff(p))
-        return W.unit(p) * min(lift, 1140)
+        return W.unit(p) * (lift if lift < 900 else 900 + 58 * math.tanh((lift - 900) / 58))     # tops level off under the sky pilots start in
 
     rows = 11
     step = 0.058
@@ -99,7 +99,7 @@ def band(w, k):
                 continue
             wide = np.linalg.norm(f(q, x + 0.05) - f(q, x - 0.05)) / 0.1 / (rows // 2)
             long = np.linalg.norm(f(q + 0.01, x) - f(q - 0.01, x)) / 0.02 * step
-            crown = np.linalg.norm(c) > 985
+            crown = np.linalg.norm(c) > 922
             w.part = "band"
             lay(w, f, q, x, 0.01, 0.03, wide * 0.82, long * 0.86, W.BLUE if abs(x) > 0.95 else other if crown else own)
             if (i * 5 + j * 3) % 41 == 0:
@@ -145,9 +145,9 @@ def outflow(w):
     """High thin cloud, thrown off the top of the eyewall and turning the other way."""
     w.part = "cirrus"
     for i in range(27):
-        a0, L = math.tau * i / 27, 0.42 + 0.30 * abs(math.sin(i * 1.9))
-        path = [at(0.50 + L * t, a0 + 0.9 * t * t, 1105 + 34 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 12)]
-        w.rod(path, 17, 4, 40, W.TEAMS[i % 3] if i % 2 else W.BLUE, normal=lambda c: c, taper=lambda t: 1.1 - 0.85 * t, fill=0.74)
+        a0, L = math.tau * i / 27, 0.20 + 0.16 * abs(math.sin(i * 1.9))
+        path = [at(0.50 + L * t, a0 + 0.75 * t * t, 1105 + 34 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 12)]
+        w.rod(path, 17, 4, 34, W.TEAMS[i % 3] if i % 2 else W.BLUE, normal=lambda c: c, taper=lambda t: 1.1 - 0.85 * t, fill=0.74)
 
 
 def build(w):
@@ -161,7 +161,7 @@ def build(w):
     w.part = "gyre"
     for sense, lat in ((1, 0.20), (-1, 0.11)):                          # what still turns in the calm of each eye
         for i in range(3):
-            path = [at((lat if sense > 0 else math.pi - lat) * 1.0, math.tau * (i / 3 + 1.35 * t), 500 + 480 * t) for t in np.linspace(0, 1, 60)]
+            path = [at((lat if sense > 0 else math.pi - lat) * 1.0, math.tau * (i / 3 + 1.35 * t), 500 + 420 * t) for t in np.linspace(0, 1, 60)]
             w.rod(path, 11, 6, 32, lambda k, n, i=i: W.TEAMS[i] if k % 4 else W.BLUE, normal=lambda c: W.unit(c - AXIS * (c @ AXIS)), taper=lambda t: 0.7 + 0.8 * t, fill=0.7)
 
 
@@ -175,10 +175,10 @@ def lane(lat):
 
 
 SHOTS = {
-    "whole": {"azimuth": 40, "elevation": 48, "radius": 980, "distance": 1.22, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 40, "elevation": 44, "radius": 980, "distance": 1.05, "centreOrigin": True, "fov": 48},
     "eye": {"pos": at(0.30, 0.5, 1160).tolist(), "target": at(0.1, 3.4, 560).tolist(), "fov": 84, "up": AXIS.tolist()},
-    "lane": see(1.02, lane(1.02), 860, 1.42, lane(1.42), 740, 84),
-    "band": see(1.55, turn(1.55), 700, 1.78, turn(1.78), 760, 90),
+    "lane": see(1.02, lane(1.02), 900, 1.42, lane(1.42), 720, 84),
+    "band": see(1.55, turn(1.55), 668, 1.80, turn(1.80), 715, 96),
     "far": see(2.2, lane(2.2), 1120, 3.0, lane(2.6), 640, 80),
 }
 FLORA = [
