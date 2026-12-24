@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Spruce Towers Cell Config
+  m_EditorClassIdentifier:
+  CellName: Spruce Towers
+  Description: Fourteen spruces stand in storeys of drooping boughs. Bank round a trunk between two storeys, drop a floor, and slalom from tower to tower through the fringes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0fd4f71b0298dd57a4c32c05dac61e7a, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 866d3ba3311086c1c4180fa3f21ecc96, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5d8f6dedd0606f8603b36f8ae18945f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 22100
+    RestlessExit: 21900
+    FrenzyEnter: 40400
+    FrenzyExit: 39800
+    RestlessEnterVolume: 9473200
+    RestlessExitVolume: 9470000
+    FrenzyEnterVolume: 9542600
+    FrenzyExitVolume: 9533000
