@@ -1544,6 +1544,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 383d2f4f20e831fd10968ddc4c729070, type: 2}
     - {fileID: 11400000, guid: ab77368824201753fcbda6571b1040d4, type: 2}
     - {fileID: 11400000, guid: 666f94f9a285ba00580aa6cc4d91ff10, type: 2}
+  - Name: Acacia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 46b301c32876f9a78d0c9a0e314bf697, type: 2}
+    - {fileID: 11400000, guid: baf7c2b8d5c2346d688e91437f559ea4, type: 2}
+    - {fileID: 11400000, guid: 59f89637233db2a989ed6961b95b7f00, type: 2}
+    - {fileID: 11400000, guid: 513887794454e2dbb23c7b0566f7fd97, type: 2}
+  - Name: MonkeyPuzzle
+    ElementConfigs:
+    - {fileID: 11400000, guid: 01f6ab11bec659de82f542cd8574fe55, type: 2}
+    - {fileID: 11400000, guid: f5b72ee86e5cbc0b30abf5faafd83531, type: 2}
+    - {fileID: 11400000, guid: 6a2fb7628fe413e788583ae001f2823c, type: 2}
+    - {fileID: 11400000, guid: 0fc892eb8f1b4e592ef77776c59edf35, type: 2}
+  - Name: Poppy
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3cb3b5ee15d564aabcdfc636ad3e08e4, type: 2}
+    - {fileID: 11400000, guid: 3c2cd75263204f22a50fcec05239f6f2, type: 2}
+    - {fileID: 11400000, guid: d2d003e41299c69967ee7bfed61ff432, type: 2}
+    - {fileID: 11400000, guid: de8dd1e384bf3453d5f395ce7bdeb4b5, type: 2}
+  - Name: TubeSponge
+    ElementConfigs:
+    - {fileID: 11400000, guid: ecce8ae2c7a647a92f6266002eef8041, type: 2}
+    - {fileID: 11400000, guid: aae00fe2d76e012d37db45ebd490a265, type: 2}
+    - {fileID: 11400000, guid: 4066dbc3beabb6b3c72380246715ce65, type: 2}
+    - {fileID: 11400000, guid: c77314c84c9d723201cc553cddfe1b1f, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2091,6 +2115,14 @@ MonoBehaviour:
     Description: "A short trunk that spreads into flat, forking antlers, every palm of them held out to the light. Each element is its own plant."
   - Species: StranglerFig
     Description: "A net of roots round a tree that is no longer there. The gaps are wide enough to look through. Each element is its own plant."
+  - Species: Acacia
+    Description: "A trunk that opens like a hand and holds up one flat roof of leaves. The only shade for a long way, and everything knows it. Each element is its own plant."
+  - Species: MonkeyPuzzle
+    Description: "A bare mast with a dome of scaly ropes at the top, drooping, then turning up at the ends. It was here before there was anything to puzzle. Each element is its own plant."
+  - Species: Poppy
+    Description: "Open bowls at three heights, one bud still hanging its head, one seed pot already wearing its crown. A whole summer at once. Each element is its own plant."
+  - Species: TubeSponge
+    Description: "A crowd of tall hollow pipes, each a different height, each with an open lip. If the water moved through them you would hear a chord. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
