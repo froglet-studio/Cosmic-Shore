@@ -199,3 +199,36 @@ def lifted(r, a, z, h):
 def arch(r, reach, up, down):
     """How high a jointed limb stands at r of its `reach`: up to a knee about halfway, then down to its foot."""
     return up * math.sin(math.pi * min(1.0, r / reach)) - down * (r / reach) ** 2
+
+
+def pawed(name, root, shares, joints, a, widths=(1.8, 1.1, 2.4), claws=3, reach=2.6, lift=0.1, girth=(1.1, 0.8), step=2.2, sway=None):
+    """A limb of a beast spread flat like a hide: ONE closed outline round a line of `joints` (r, z), broad where it leaves `root`, slim at the wrist and broad
+    again at the paw. It leaves `root` at shares[0] and comes back at shares[1]. `widths` are half widths at the root, the wrist and the paw; `claws` run
+    `reach` past the paw (0 for a hoof). Returns the outline first, then the claws, each a child of it. Named by both blind readers on the lion and the wolf."""
+    start = rz(along(root, shares[0])[0])
+    line = [start] + [tuple(j) for j in joints]
+    n = len(line) - 1
+    left, right = [], []
+    for i in range(1, n + 1):
+        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, n)]
+        d = math.hypot(r1 - r0, z1 - z0) or 1.0
+        nr, nz = -(z1 - z0) / d, (r1 - r0) / d
+        t = i / (n - 1) if n > 1 else 1.0
+        w = widths[0] + (widths[1] - widths[0]) * min(1.0, t) if i < n else widths[2]
+        left.append((line[i][0] + nr * w, line[i][1] + nz * w))
+        right.append((line[i][0] - nr * w, line[i][1] - nz * w))
+    d = math.hypot(line[n][0] - line[n - 1][0], line[n][1] - line[n - 1][1]) or 1.0
+    ur, uz = (line[n][0] - line[n - 1][0]) / d, (line[n][1] - line[n - 1][1]) / d
+    tip = (line[n][0] + ur * widths[2], line[n][1] + uz * widths[2])
+    U = lambda q: lifted(q[0], a, q[1], lift * q[0])
+    ring = [along(root, shares[0])[0]] + [U(q) for q in left] + [U(tip)] + [U(q) for q in reversed(right)] + [along(root, shares[1])[0]]
+    limb = grown(name, root["name"], ring, girth=girth, design="rib", section=2, step=step, sway=sway)
+    out = [limb]
+    for j in range(claws):
+        m = (j - (claws - 1) / 2) / max(1.0, (claws - 1) / 2) if claws > 1 else 0.0
+        base = (tip[0] - (0.25 * abs(m)) * ur * widths[2] - m * uz * widths[2] * 0.7, tip[1] - (0.25 * abs(m)) * uz * widths[2] + m * ur * widths[2] * 0.7)
+        want = U(base)
+        t = min((s / 200 for s in range(201)), key=lambda s: math.dist(along(limb, s)[0], want))
+        end = (base[0] + ur * reach - m * uz * 0.8, base[1] + uz * reach + m * ur * 0.8)
+        out.append(grown(f"{name}Claw_{j}", name, [along(limb, t)[0], U(end)], girth=(0.6, 0.1), design="spar", section=2, step=1.8, sway=sway))
+    return out
