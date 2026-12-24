@@ -82,7 +82,7 @@ def tube(w, b):
                     continue
                 w.part = "tube"
                 line = k % 3
-                w.plate(mid + out * r, out, go, (wide * 0.84, 5, run / rows * 0.88), W.BLUE if line == 0 else b.other if k == 4 else b.own)
+                w.plate(mid + out * r, out, go, (wide * 0.84, 5, run / rows * 0.88), W.BLUE if k == 0 else b.own)
                 if line == 1 and (i + j + k) % 9 == 2:
                     w.sow(mid + out * (r + 9), out, W.CLIMB if j % 2 else W.LEDGE)
         if i:
@@ -130,7 +130,7 @@ def forks(w, b):
         mid, go, u, v, r = b.rings[int((0.2 + 0.7 * j / 5) * len(b.rings))]
         a = j * W.GOLDEN + b.k
         out = u * math.cos(a) + v * math.sin(a)
-        branch(w, b.rng, mid + out * (r + 9), W.unit(out - 0.7 * W.unit(mid)), 210 * big, 14 * big, b.other if j % 2 else b.own, 1)
+        branch(w, b.rng, mid + out * (r + 9), W.unit(out - 0.7 * W.unit(mid)), 210 * big, 14 * big, b.own, 1)
 
 
 def leaps(w, bolts):
@@ -180,7 +180,7 @@ def spread(w, part, bolts, roots, r, spacing, step, cone, width, most):
         L = np.linalg.norm(q - p)
         if min(L, np.linalg.norm(p - roots[root[i]] * (r + lift))) < 6:
             continue
-        w.plate((p + q) / 2, P[i], q - p, (fat, fat * 0.6, L * 0.86), W.BLUE if load[i] < 2.5 else b.own)
+        w.plate((p + q) / 2, P[i], q - p, (fat, fat * 0.6, L * 0.86), W.BLUE if load[i] < 1.5 else b.own)
         if load[i] == 1 and i % 9 == 0:
             w.sow(q + sign * P[i] * 8, sign * P[i], W.BED if sign > 0 else W.WATER)
         if load[i] == 6 and i % 2 == 0 and sign > 0:
@@ -230,7 +230,7 @@ SHOTS = {
     "inside": look(1, 0.72, 0, 0, 0.45, 92),
     "ferns": look(0, 0.18, 330, 2.2, 0.0, 84),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Barb", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Barb", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "Spire", "element": "Charge", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.0},
