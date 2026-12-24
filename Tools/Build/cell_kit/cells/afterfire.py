@@ -1,13 +1,14 @@
 """The spring after a fire: a hundred year wood standing dead and pale, and the ground under it all in flower.
 
 What burns is the soft of a tree, so what stands is shells: open down one side, broken at the top, some with an ember
-still in the heart. Each shell is one colour from end to end, so it stands out
-from far off, and the flowers at its foot are never the same one.
+still in the heart. The standing dead are all gold, the fallen all
+blue, and what flowers is violet, so new growth is told from old at any distance.
 """
 import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -43,7 +44,7 @@ def snag(w, d, k, rng):
             return True
         return off < wide or t > jag[i] or (row * 3 + i * 7 + k) % 19 == 0
     w.part = "shell"
-    T.stem(w, path, lambda t: r * (1 - 0.56 * t + 0.75 * math.exp(-t / 0.06)), n, 38, lambda row, i: W.BLUE if (row * 2 + i * 5 + k) % 13 == 0 else dead, thick=6, twist=0.9, stagger=0.5, skip=skip, fill=0.90)
+    T.stem(w, path, lambda t: r * (1 - 0.56 * t + 0.75 * math.exp(-t / 0.06)), n, 38, lambda row, i: W.BLUE if (row * 2 + i * 5 + k) % 13 == 0 else dead, thick=4, twist=0.9, stagger=0.5, skip=skip, fill=0.90)
     w.part = "stub"
     for j in range(7):
         t = 0.34 + 0.09 * j
@@ -72,11 +73,11 @@ def log(w, d, k):
     o = T.round_about(d, k * 2.1)
     L = 330 + 60 * math.sin(k)
     r = 30
-    path = [T.ground(d, o, L * (t - 0.5), r + 6) for t in np.linspace(0, 1, 16)]
+    path = [T.ground(d, o, L * (t - 0.5), r + 13) for t in np.linspace(0, 1, 16)]
     skip = lambda t, a, row, i: (i == (row // 3 + k) % 8) or (i + 2 * row + k) % 11 == 0
     w.part = "log"
-    T.stem(w, path, lambda t: r * (1.1 - 0.3 * t), 8, 36, lambda row, i: W.TEAMS[k % 3], thick=5.5, skip=skip, fill=0.9)
-    w.part = "root"
+    T.stem(w, path, lambda t: r * (1.1 - 0.3 * t), 8, 36, lambda row, i: W.TEAMS[k % 3], thick=6, skip=skip, fill=0.9)
+    w.part = "plate"
     c, g = path[0], W.unit(path[0] - path[1])
     for j in range(9):
         q = T.round_about(g, j * math.tau / 9)
@@ -119,6 +120,7 @@ def build(w):
         if k % 2 == 0:
             b = T.ground(d, T.round_about(d, k + 3.6), 62, 2)
             w.sow(b, b, W.BED)
+    detail.paint(w, shell=W.TEAMS[2], stub=W.TEAMS[2], root=W.TEAMS[2], ember=W.TEAMS[2], log=W.TEAMS[0], plate=W.TEAMS[0], fireweed=W.TEAMS[1])
 
 
 A = SNAGS[4]
@@ -126,12 +128,12 @@ UA, VA = W.tangent_pair(A)
 B = SNAGS[2]
 UB = T.round_about(B, 2 * 1.3 + 0.14)
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1130, "distance": 0.82, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 34, "elevation": 20, "radius": 1130, "distance": 1.02, "centreOrigin": True, "fov": 88},
     "shell": {"pos": (B * 560 + UB * 170).tolist(), "target": (B * 610).tolist(), "fov": 84},
     "flowers": {"pos": (W.unit(A + UA * 0.5) * 505).tolist(), "target": (W.unit(A + VA * .3) * 540).tolist(), "fov": 88},
     "over": {"pos": (W.unit(A + UA * .5 + VA * .3) * 900).tolist(), "target": (A * 560).tolist(), "fov": 80},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Morel", "element": "Time", "count": 18, "cap": 26, "sites": W.BED, "scale": 1.5},
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 28, "sites": W.BED, "scale": 1.3},
