@@ -84,6 +84,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "harvestman": ("a harvestman", ["harvestman", "daddy long", "spider"], ["insect", "mosquito", "crab"]),
     "crocodile": ("a crocodile", ["crocodile", "alligator", "caiman", "gharial"], ["lizard", "monitor"]), "koi": ("a koi", ["koi", "goldfish", "betta", "carp"], ["fish"]),
     "crayfish": ("a crayfish", ["crayfish", "crawfish", "lobster"], ["shrimp", "prawn", "scorpion", "crab"]),
+    "weaverbird": ("a weaver bird towing its nest", ["weaver", "bird", "finch", "sparrow"], ["owl", "bat", "insect"]),
+    "fanworm": ("a feather duster worm", ["fan worm", "tube worm", "feather duster", "christmas tree worm", "tubeworm", "sabellid"], ["anemone", "hydra", "polyp", "worm"]),
     "peacockspider": ("a peacock spider", ["peacock spider", "jumping spider", "spider"], ["crab", "peacock", "insect"]),
     "jerboa": ("a jerboa", ["jerboa", "kangaroo rat", "kangaroo mouse"], ["mouse", "rat", "rodent", "hare", "rabbit", "kangaroo"]), "frilledlizard": ("a frilled lizard", ["frilled", "frill-neck", "lizard"], ["dragon", "dinosaur"]),
     "whipspider": ("a whip spider", ["whip spider", "amblypyg", "tailless whip", "spider"], ["scorpion", "insect", "crab"]), "toucan": ("a toucan", ["toucan", "hornbill"], ["bird"]),
