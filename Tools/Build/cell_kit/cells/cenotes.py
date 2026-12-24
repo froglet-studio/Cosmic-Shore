@@ -5,7 +5,6 @@ import math
 
 import numpy as np
 
-import quilt as Q
 import world as W
 
 KEY = "cenotes"

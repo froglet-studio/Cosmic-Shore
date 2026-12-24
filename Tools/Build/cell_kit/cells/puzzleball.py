@@ -45,7 +45,7 @@ def boss(w, x, R, colour):
         w.plate(x * R + o * a * 1.45, x, o, (a * 1.05, 11, a * 1.5), colour)
 
 
-STARTS = ((3, 800, 30), (4, 1060, 60), (5, 1020, 30), (6, 1060, 180), (7, 1020, 240), (8, 1080, 225), (9, 1080, 225))    # room for the bigger fields, for a few panes
+STARTS = ((3, 800, 30), (5, 1020, 30), (7, 1020, 240))      # room between the shells for these fields, for a few panes
 
 
 def build(w):

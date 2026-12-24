@@ -6,7 +6,6 @@ import math
 import numpy as np
 from scipy.spatial import SphericalVoronoi
 
-import quilt as Q
 import world as W
 
 KEY = "labyrinth"
@@ -20,7 +19,6 @@ ORIGIN = {
 }
 LOW, HIGH = (476.0, 672.0), (716.0, 1000.0)                    # the foot and the top of the walls on each storey
 DOOR = 74.0
-STARTS = ((3, 1120, 105), (4, 1120, 0), (6, 1120, 120), (8, 1120, 0), (9, 1120, 330))    # room for the bigger fields, for a few stones
 
 
 def rooms(n, turn):
@@ -148,7 +146,6 @@ def build(w):
         w.plate(c * 460, c, W.tangent_pair(c)[0], (68, 8, 68), (W.JADE, W.GOLD, W.RUBY)[int(np.argmax(Cl @ c)) % 3])
         if i % 4 == 0:
             w.sow(c * 466, c, (W.BED, W.LEDGE)[i // 4 % 2])
-    Q.open_lane(w, STARTS)
 
 
 def eye(at, to, fov=84):
