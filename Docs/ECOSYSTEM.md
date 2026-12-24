@@ -14166,6 +14166,10 @@ turn about its `up` is random, so Ivy is a mat that reads the same any way round
 Horsetail stand between the ground and a giant, and AirPlant grows on every side of its crystal, so it needs no ground at all and can
 hang anywhere along the line to fly.
 
+**Plants that read from far away** (`Tools/Build/bold_figures.py`, 2026-12-24): DragonTree, Protea, Monstera and BirdOfParadise are 265 to 479
+prisms each, a third of what the plants above spend, in few, large, plain shapes. Past about 300 units fine detail closes up, so the
+outline comes first and the detail after.
+
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the

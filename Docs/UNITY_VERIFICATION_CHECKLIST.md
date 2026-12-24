@@ -1742,6 +1742,7 @@ Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, Ca
 2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
 3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
 4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
+5. DragonTree, Protea, Monstera and BirdOfParadise (`bold_figures.py`) are meant to read from 300 units and more: do they?
 
 ## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
 
