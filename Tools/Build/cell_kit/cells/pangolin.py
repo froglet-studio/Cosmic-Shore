@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import room
 import world as W
 
 KEY = "pangolin"
@@ -246,6 +247,7 @@ def build(w):
     head(w)
     supper(w)
     breath(w)
+    room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
 
 
 def _at(s, f, out):

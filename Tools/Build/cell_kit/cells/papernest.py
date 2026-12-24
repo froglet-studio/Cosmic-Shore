@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import room
 import world as W
 
 KEY = "papernest"
@@ -163,6 +164,7 @@ def build(w):
     envelope(w)
     hornets(w)
     ground(w)
+    room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
 
 
 SHOTS = {

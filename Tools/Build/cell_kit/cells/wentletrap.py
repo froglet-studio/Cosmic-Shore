@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import room
 import world as W
 
 KEY = "wentletrap"
@@ -139,6 +140,7 @@ def build(w):
     shell(w)
     wreck(w)
     sand(w)
+    room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
 
 
 def ride(s, ahead, off=0.0, fov=88):
