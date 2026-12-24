@@ -62,7 +62,9 @@ Harvest and the rest).
 
 These modes stand pilots on a ring 700 units out, which in a kit world can run through the scenery. For 1 to 9 pilots
 `arenas.py` turns the ring, and moves it in or out only if turning is not enough, until every pilot has 36 units of room
-round them and along the first 120 units ahead. The result is stored with the world and re-measured by `--check`.
+round them and along the first 120 units ahead. The result is stored with the world and re-measured by `--check`. The
+ring may come in to 400, just outside the nucleus: Rose is packed with petals from 452 outwards, so most of its matches
+start in the open heart of the bloom.
 
 ## To test in Unity
 

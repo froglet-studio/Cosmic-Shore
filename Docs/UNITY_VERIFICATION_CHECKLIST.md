@@ -65,6 +65,19 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — THE REAL `BlackHoleGravityField.Tick` RUN OUTSIDE UNITY WITH AND WITHOUT THE FIX (Amoebius's engine), `PrismBounceTests` 15/15 THERE, REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+`BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met, a shield on either side, were
+bounced twice from the same step: they parted at 2.2 times their closing speed instead of 0.6. Each pair is now resolved
+once per step (`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a). At low Mass a hole therefore keeps more of the shielded
+prisms it pulls in; with none shielded nothing changes.
+- [ ] EditMode: `PrismBounceTests` green in the Test Runner (three are new).
+- [ ] Settings: frame cap 120, VSync off (the FPS counter must read above 90). Toybox: as the Squirrel, hold LT and drift
+      through one spot about six times (its drift trail is shielded). Switch to the Stoat at Mass 0 and lay a hole in the
+      tangle: nearly all of it falls in. Run outside Unity, 3 to 16 of about 216 prisms flew back out; with the old bounce
+      52 to 100 did. At 60 fps and below the hole throws many out by itself (`Docs/BLACK_HOLE.md` §8), so this says little there.
+- [ ] The same hole in plain prisms looks exactly as before (they still destroy each other).
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.
@@ -1731,6 +1744,18 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 5. **Two machines, Dog Fight in Orb Webs.** Guest and host stand in the same world and see each other in the same places.
 6. **A voyage to Keeper's Rest or The Lattice Pens.** The destination is Medusae or Combwild, drawn whole and not as scattered prisms. Watch the frame rate as the cell streams in, on a phone too.
 7. **A replay** of the match in step 2 stands Medusae.
+
+## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
+
+`Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Shed Skin**: fly in at the open mouth and ride to the tail. Is the tunnel wide enough at speed? Leave by a tear in the belly.
+2. **Jaws**: thread all twelve. The pink front teeth hurt, the pale row behind them does not. Is the smallest pair fair?
+3. **Puffer Circles**: skim a ridge from rim to heart, then follow the furrow to the next ring.
+4. **Brain Coral**: race a canyon, go through a door in a wall, and drop down a polyp's mouth to the core. Can you find the way out?
+5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
+6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
+7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 

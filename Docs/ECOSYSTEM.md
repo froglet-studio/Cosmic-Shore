@@ -14003,7 +14003,7 @@ simulation owns).
 layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
 In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
 referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
-`cell_kit/lineup.py`.
+`cell_kit/lineup.py` and `cell_kit/lineup_next.py`.
 
 - **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
   yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
@@ -14072,6 +14072,18 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
 - **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
   8,692 prisms, and 534 more in each globe.
 
+**The second lineup's first five** (2026-12-24):
+
+- **Shed Skin**: a serpent's whole skin wound round the core, a tunnel of scales with the mask of the head on its end and four
+  tears in the belly. 6,361 prisms.
+- **Jaws**: twelve open pairs of jaws along one winding lane, each bigger than the last; the front teeth sting. 5,688 prisms.
+- **Puffer Circles**: six ridged rings a small fish ploughed, with a furrow leading from each to the next. 7,800 prisms.
+- **Brain Coral**: folded walls right round the core, canyons between, doors through the walls and open mouths in the floor. 8,433 prisms.
+- **Rose**: one bloom of fifteen petals with the core in its heart. 7,941 prisms.
+
+The last two are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
+BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
@@ -14106,6 +14118,9 @@ rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a fo
 Species: LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar (176 to
 516 prisms, 30 to 85 u across). Not drawn: coral spire (the Coral plant is one), jelly ear, and fairy ring and mycelium
 web, which are a way of standing plants together and became a cell.
+
+Two more, drawn in `bloom_figures.py` (2026-12-24): **Rose** (489 prisms, a cupped bloom on a thorned stem) and **BrainCoral** (543, a
+dome of winding walls). The same growth check passed for both on all four elements.
 
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two

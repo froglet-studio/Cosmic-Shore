@@ -59,7 +59,9 @@ displaced, so they do not run the rule. They are valid TARGETS of it.
    - **The gravity field:** the body's velocity rebounds off the contact normal (from the struck prism's centre to
      the mover's). Against another body the impulse is shared equally, equal and opposite, so momentum is kept;
      against a prism that is not a body, the mover takes all of it and the other keeps still
-     (`BlackHoleGravityField.Bounce`, `BouncesTotal`).
+     (`BlackHoleGravityField.Bounce`, `BouncesTotal`). Two bodies that meet each report the contact, so each pair is
+     resolved once per step (`PrismBounce.PairKey`, 2026-12-21; before, both reports were applied and a pair parted at
+     2.2 times its closing speed instead of 0.6).
    - **The Rhino plough:** the thrown prism stops at the contact and the rest of the throw rebounds off it, mirrored
      and shortened by the restitution (`PrismBounce.Rebound`). A second prism in the way of the rebound stops it
      there: a bounce again, or both go if neither of that pair is shielded.
@@ -201,6 +203,12 @@ steps down, and past every level the ordinary effect.
   broad phase when its centre is far from the path.
 - **A throat transit is a teleport, not a sweep** (`ApplyVerdicts` moves the body source-side after
   the contact pass) — it does not test the path it skips, as nothing physical crosses it.
+- **A fast bounce in the gravity field can miss.** The field reads the contact normal where the step ENDS, so two prisms
+  whose centres pass each other inside one step get no push and go through each other. It starts once a pair closes by
+  more than about one prism width a step (measured 2026-12-23, #3055). The Rhino plough and the Meerkat use the position
+  at the contact.
+- **A bounce there changes velocities, not positions**, and a pair that starts a step touching is at rest (2), so shielded
+  prisms a strong pull presses together overlap for a few frames before the hole takes them.
 - **Per peer.** Both movers already run on every peer from local state (the plough as the ram did,
   the gravity field as the wormhole toll does), so two peers can disagree on a collision at the edge
   of a contact — the same stance as those systems' own verdicts.

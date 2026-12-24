@@ -79,3 +79,55 @@ def cord(w, a, b, dom, k, clear=90.0):
         else:
             at = W.unit(root + out * 96)
             w.sow(at * (FLOOR + 2), at, W.LEDGE)
+
+
+def maze(seed, fineness, waves=30, turns=5):
+    """The winding ridge lines of a brain coral on the unit sphere: the lines where a sum of random waves is nought.
+    Returns (closed runs of directions, field), the field being above nought on one side of every ridge and below it on
+    the other, so its peaks and pits are the middles of the valleys. Valleys are about 3.1 / fineness radians wide."""
+    rng = np.random.default_rng(seed)
+    K = W.unit(rng.normal(size=(waves, 3))) * fineness
+    phase = rng.uniform(0, math.tau, waves)
+
+    def field(d):
+        return np.cos(np.asarray(d) @ K.T + phase).sum(-1) / math.sqrt(waves / 2)
+    g = (1 + 5 ** 0.5) / 2
+    V = [W.unit(np.array(v, float)) for v in ((-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1))]
+    F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8),
+         (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+    for _ in range(turns):
+        mid, finer = {}, []
+
+        def half(a, b):
+            k = (min(a, b), max(a, b))
+            if k not in mid:
+                V.append(W.unit(V[a] + V[b]))
+                mid[k] = len(V) - 1
+            return mid[k]
+        for a, b, c in F:
+            x, y, z = half(a, b), half(b, c), half(c, a)
+            finer += [(a, x, z), (b, y, x), (c, z, y), (x, y, z)]
+        F = finer
+    f = field(np.array(V))
+    at, link = {}, {}
+    for t in F:
+        cut = []
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            if (f[a] > 0) != (f[b] > 0):
+                k = (min(a, b), max(a, b))
+                at[k] = W.unit(V[k[0]] + (V[k[1]] - V[k[0]]) * f[k[0]] / (f[k[0]] - f[k[1]]))
+                cut.append(k)
+        if len(cut) == 2:
+            link.setdefault(cut[0], []).append(cut[1])
+            link.setdefault(cut[1], []).append(cut[0])
+    seen, runs = set(), []
+    for start in link:
+        if start in seen:
+            continue
+        run, k = [], start
+        while k is not None:
+            seen.add(k)
+            run.append(at[k])
+            k = next((q for q in link[k] if q not in seen), None)
+        runs.append(np.array(run + run[:1]))
+    return runs, field

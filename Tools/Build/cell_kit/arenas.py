@@ -42,7 +42,7 @@ MODES = (
 
 PILOTS = 9
 HOME = 700.0                                   # the ring the listed modes use in their own arenas
-RADII = np.arange(480.0, 1121.0, 20.0)
+RADII = np.arange(400.0, 1121.0, 20.0)         # from just outside the nucleus (world.py, 392) to just inside the membrane
 TURNS = np.arange(0.0, 360.0, 15.0)
 CLEAR = 36.0                                   # room round a pilot: a hull is under 10 units across
 RUN = 120.0                                    # and this far ahead, about two seconds at cruise
