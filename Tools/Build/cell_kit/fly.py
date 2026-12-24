@@ -7,6 +7,10 @@ membrane, the shards, the lighting, the plants as they GROW and the creatures as
     python3 Tools/Build/cell_kit/fly.py medusae plumes       # one boot, one cell after another, from each cell's own SHOTS
     python3 Tools/Build/cell_kit/fly.py medusae --grow 60    # give the plants a minute to grow first
 
+It also prints a census: how many plants of each species stand, and how many prisms each has grown. A picture can miss a plant.
+Growth has 3 ms of each frame (FloraGrowthPump), and this machine gets less done in it than a player's: a cell of sixty plants took over
+two minutes here to grow what a check on a plant alone does in one. Give it --grow 200 before calling a plant slow.
+
 Pictures: <out>/<key>_<shot>.png and <key>_game.png: the game on the right, `cell.py look`'s picture of the same shot on
 the left when there is one. Offline and silent (COSMIC_SHORE_NET=off), on a throwaway profile, at the High preset. Run
 ONE at a time: two copies ran a 16 GB machine out of memory. It is not Unity (no Burst, another renderer), so it says
@@ -61,6 +65,21 @@ def set_up(p, query, tries=120):
     return f"never started flying: {p.cmd('state')}"
 
 
+def census(p, m):
+    """What really stands: plants of each species against the number the cell asked for, and the prisms on each."""
+    rows = []
+    for species in dict.fromkeys(f["species"] for f in m.FLORA):
+        asked = sum(f["count"] for f in m.FLORA if f["species"] == species)
+        out = "\n".join(p.cmd("get", f"{species}Flora(Clone) {kind} HealthBlockCount").get("output", "")
+                        for kind in ("PhyllotacticFlora", "FigureFlora"))
+        prisms = sorted((int(float(x.rsplit("=", 1)[1])) for x in out.splitlines() if "=" in x), reverse=True)
+        rows.append(f"  {species:<14} {len(prisms):>3} of {asked:<3} stand, prisms {' '.join(map(str, prisms))}")
+    for what in ("FloraGrowingEnabled", "LiveVolume"):
+        out = p.cmd("get", f"Cell Cell {what}").get("output", "").strip().splitlines()
+        rows.append(f"  {what} {' '.join(x.rsplit('=', 1)[-1].strip() for x in out)}")
+    return "\n".join(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("keys", nargs="+", help="cell keys, as in cell_kit/cells/<key>.py")
@@ -92,6 +111,7 @@ def main():
             if bad:
                 print(f"{key}: {bad}"); continue
             p.wait(int(a.grow * 60))
+            print(f"{m.NAME}, after {a.grow:g} s:\n{census(p, m)}", flush=True)
             shots = []
             for name, shot in m.SHOTS.items():
                 path = out / f"{key}_{name}.png"
