@@ -371,8 +371,8 @@ python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
 Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
 plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
 
-**A new species still writes shared lists** (the species catalog, the Spawn Matrix). For such a branch, and for one that listed its cells
-the old way, never resolve those lists by hand:
+**A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
+a branch, and for one that listed its cells the old way, never resolve a list by hand:
 
 ```bash
 python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
