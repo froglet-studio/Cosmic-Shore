@@ -1828,6 +1828,9 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 10. **Mantid** (the praying mantis), **Peafowl** (the peacock), **Fennec**, **Cobra**, **Scarab**: does the peacock's train shiver without its eyes parting from their feathers, does the cobra's hood stay level while its body waves, and does the scarab's ball stay round between its hind limbs?
 11. **PricklyPear**, **TitanArum**, **SeaLily**, **JoshuaTree** (`stark_figures.py`): each opens from its crystal and stops. Does the titan arum's skirt look closed from above, and does the sea lily's crown stay fine rather than turning to dark blocks past 300 units?
 12. **Cuttlefish**, **Isopod**, **Porcupine**: does the wave run smoothly down the cuttlefish's frill, do the isopod's plates stay overlapped as it turns, and do the porcupine's quills keep apart when it moves?
+13. **FeatherStar**, **Moloch**, **SeaSpider**: do the feather star's two sets of plumes beat by turns, do the thorny devil's thorns read as thorns up close, and do the sea spider's stilts tread one after another?
+14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
+15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

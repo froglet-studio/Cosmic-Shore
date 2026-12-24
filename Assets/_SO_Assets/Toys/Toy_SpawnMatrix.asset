@@ -1406,6 +1406,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3813a9c1d577a712031a0de87dacd2de, type: 2}
     - {fileID: 11400000, guid: 6daa1725c61b74d7d8427d66427ad9b6, type: 2}
     - {fileID: 11400000, guid: 62ecd1a12b1422bd17aee0b3ddae2620, type: 2}
+  - Name: Allium
+    ElementConfigs:
+    - {fileID: 11400000, guid: a2ee90919cc39afd2131a802bcaff238, type: 2}
+    - {fileID: 11400000, guid: 468eb0386aceb27b405033e8a30efeed, type: 2}
+    - {fileID: 11400000, guid: e6ff3776ca5cee5fdbb73741ffb8fd6a, type: 2}
+    - {fileID: 11400000, guid: b312ff8a4e23f942e7793910498356ec, type: 2}
+  - Name: SeaPen
+    ElementConfigs:
+    - {fileID: 11400000, guid: 05bb51ca78499789da481d0401c863d4, type: 2}
+    - {fileID: 11400000, guid: 3dbc6225edd20aee26cecebea427b7ad, type: 2}
+    - {fileID: 11400000, guid: dacb726982216d9d72ef7b20890330f4, type: 2}
+    - {fileID: 11400000, guid: f06ffcba1228d626dbb4e2e02b4c613b, type: 2}
+  - Name: Elkhorn
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7f8a6192f5a1a716c030d6ecaa8fbb5b, type: 2}
+    - {fileID: 11400000, guid: 8b97d3ed5834131d9ba621729fde9ddc, type: 2}
+    - {fileID: 11400000, guid: d2f81e93a4941e0327caee2f2c4ac9bf, type: 2}
+    - {fileID: 11400000, guid: e0eb63405f82ac0ea84d3df154fa5468, type: 2}
+  - Name: StranglerFig
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0054f4f5e704f801074b5d8f95314ee7, type: 2}
+    - {fileID: 11400000, guid: 383d2f4f20e831fd10968ddc4c729070, type: 2}
+    - {fileID: 11400000, guid: ab77368824201753fcbda6571b1040d4, type: 2}
+    - {fileID: 11400000, guid: 666f94f9a285ba00580aa6cc4d91ff10, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -1907,6 +1931,14 @@ MonoBehaviour:
     Description: "A jointed stalk and a crown of ten feathered arms, open like a hand that is waiting to be given something. Each element is its own plant."
   - Species: JoshuaTree
     Description: "Shaggy crooked limbs that fork as if each had argued with the last, every one ending in a burst of daggers. Each element is its own plant."
+  - Species: Allium
+    Description: "A bare stem and a perfect globe of stars, each on its own spoke. From far off it is one thing. From inside it is all of them. Each element is its own plant."
+  - Species: SeaPen
+    Description: "One bent quill with frilled leaves up both sides, standing in the floor as if somebody meant to come back and finish the letter. Each element is its own plant."
+  - Species: Elkhorn
+    Description: "A short trunk that spreads into flat, forking antlers, every palm of them held out to the light. Each element is its own plant."
+  - Species: StranglerFig
+    Description: "A net of roots round a tree that is no longer there. The gaps are wide enough to look through. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -659,6 +659,14 @@ Each of these was wrong in the first picture and right after the change named.
   blown one way, were cotton grass. One shared direction (the wind) ties separate stems into one plant.
 * **A tapering point is one line of plates**, each narrower than the last on the same axis. The gentian's points came apart while each plate had its own angle.
 * **A flat subject is allowed to be flat.** The traveller's palm is one fan with nearly nothing edge-on, and that is what names it. Cup the leaves off the plane a little.
+* **A globe is spokes, not a surface.** The allium came right first time: even points on a ball (`polar(sqrt(1-y*y), i * GOLDEN)`), one thin spoke to each, and
+  three crossed blades for a star. The gaps make it round; a skin of plates would have made it a lump.
+* **A net is two families of lines winding opposite ways**, one a little further out than the other. The strangler fig's roots at half a turn each stood like
+  a fence; at nearly two radians each they crossed and read as a net.
+* **Three thin fingers on a square palm are a hand**, whatever the plant. The elkhorn's antlers waved until the last palm spread five short uneven tips
+  along its whole rim and the slats fanned from its foot.
+* **A stem beside the crystal leans away before it leans back.** Bent inward at the foot it passes through the crystal's room and is cut there, and all
+  that stood on it goes ("out of the body's reach").
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
 * **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
