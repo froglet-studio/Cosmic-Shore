@@ -14036,6 +14036,14 @@ splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fa
 and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
 Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
+**A scaled plant stands at the size it was drawn** (2026-12-24). `HealthPrism.Initialize` files a prism with its plant a second time,
+after `Prism.ResetState` has closed the scale window the first filing opened. `PhyllotacticFlora` had stated the prism's own size only once,
+so the second filing stamped the plain leaf cross-section over it: a Peacock stood at 4% of its drawn mass, as specks along its lines. Now
+`FileAtSize` states it for both, for every config that states a `PlantScale` (1 included). `check_flora_live_growth.py` compares the standing
+mass with the drawn mass. The Tandava cell's reef states scales too, so its plants also grow to full size there. **Still open, not changed:**
+a plant with no `PlantScale` keeps the chip look its gardens and volume ladders were judged on, and `MandelbulbFlora` and `NestedGyroidFlora`
+state each size once in the same way.
+
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
 game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
