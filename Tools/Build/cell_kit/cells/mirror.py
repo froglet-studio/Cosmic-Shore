@@ -204,6 +204,9 @@ def build(w):
     clouds(w, high)
     flocks(w, detail.scatter(rng, 14, 0.5, clear(0.3)))
     deep(w)
+    water, sky, land_ = W.TEAMS                                             # a kind of thing has one colour above the plain and one below
+    over = lambda up, down: (lambda c, _i: up if np.linalg.norm(c) > FLAT else down)
+    detail.paint(w, salt=water, ripple=water, shore=water, cloud=over(sky, water), bird=over(sky, water), spire=over(land_, sky), heap=over(land_, sky))
 
 
 def seen(k, x, y, up, x2, y2, up2, fov=84):

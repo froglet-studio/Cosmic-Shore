@@ -7,6 +7,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
+    python3 Tools/Build/cell_kit/cell.py muddle [key ...]         # how mixed the colours are inside each part, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
@@ -588,6 +589,12 @@ def main(argv):
         return names()
     if argv and argv[0] == "try":
         return try_on(argv[1:])
+    if argv and argv[0] == "muddle":
+        import muddle
+        found = [(*muddle.score(build(m)[0]), m) for m in cells(argv[1:])]
+        for total, worst, m in sorted(found, key=lambda f: -f[0]):
+            print(f"{total:.2f}  {m.KEY:<16} " + ", ".join(f"{p} {s:.2f}" for p, s in worst))
+        return 0
     if argv and argv[0] == "atlas":
         return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):

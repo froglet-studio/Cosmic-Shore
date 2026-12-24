@@ -132,7 +132,7 @@ def places():
         kind = KINDS[(i * 5) % 6]
         high = (905, 760, 850, 715, 890, 800)[i % 6] + (60 if kind == "willow" else 0)
         size = {"peony": 178, "willow": 190, "saturn": 170, "crossing": 200, "palm": 200, "double": 185}[kind]
-        out.append((d * min(high, 1150 - size), size, kind, W.TEAMS[(i + i // 6) % 3], W.TEAMS[(i + i // 6 + 1 + i % 2) % 3]))
+        out.append((d * min(high, 1150 - size), size, kind) + (W.TEAMS[(i + i // 6) % 3],) * 2)   # one colour to a shell, its trail, its rack and the ground it lights
     return out
 
 
