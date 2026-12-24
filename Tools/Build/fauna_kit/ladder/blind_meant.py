@@ -73,6 +73,11 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "swift": ("a swift", ["swift"], ["swallow", "bird"]), "teredo": ("a shipworm", ["shipworm", "teredo"], ["worm"]),
     "tern": ("a tern", ["tern"], ["gull", "seabird", "bird"]), "wasp": ("a wasp", ["wasp", "hornet"], ["bee", "insect", "mosquito"]),
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
+    # ---- the dune, forest and cave creatures, written 2026-12-24 before any judge saw them
+    "flittermouse": ("a bat", ["bat"], ["vampire"]), "barnowl": ("an owl", ["owl"], ["bird"]), "ant": ("an ant", ["ant", "termite"], ["insect", "beetle", "spider"]),
+    "deathstalker": ("a scorpion", ["scorpion"], ["crab", "lobster"]), "olm": ("an olm or salamander", ["olm", "salamander", "newt", "axolotl"], ["lizard", "tadpole", "amphibian"]),
+    "sidewinder": ("a horned snake", ["snake", "viper", "rattlesnake", "cobra", "serpent"], ["worm", "eel", "dragon"]),
+    "tumbleweed": ("a tumbleweed", ["tumbleweed"], ["bush", "bramble", "nest", "twigs", "branches"]), "stag": ("a stag", ["stag", "deer", "elk", "moose", "reindeer"], ["antler"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
     # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
