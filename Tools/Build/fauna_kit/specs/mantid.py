@@ -23,13 +23,13 @@ for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z)
     U = lambda r, z, h=0.2, a=a: K.lifted(r, a, z, h * r)
-    face = K.grown(f"Face{k}", None, [P(1.0, -2.6), P(4.0, -10.5), P(9.0, -11.5), P(14.5, -9.0), P(11.0, -1.5), P(5.4, 5.0), P(0.4, 9.4)], girth=(0.9, 0.7), design="rib", section=2, step=2.4)
-    lens = K.grown(f"Lens{k}", f"Face{k}", [K.along(face, 0.36)[0], P(13.0, -13.4), P(18.2, -11.0), P(18.6, -5.8), P(13.4, -3.2)], girth=(1.3, 0.8), design="rib", section=2, step=2.4)
-    feeler = K.grown(f"Feeler{k}", f"Face{k}", [K.along(face, 0.80)[0], P(8.0, 13.0), P(13.0, 20.0), P(21.0, 25.0)], girth=(0.5, 0.1), design="whip", section=2, step=3.6, sway={"dir": "radial", "amp": 1.2, "waves": 0.5})
+    face = K.grown(f"Face{k}", None, [P(1.0, -2.6), P(3.4, -8.0), P(6.6, -8.8), P(10.6, -7.0), P(8.0, -1.0), P(4.0, 4.0), P(0.4, 7.4)], girth=(0.9, 0.7), design="rib", section=2, step=2.4)
+    lens = K.grown(f"Lens{k}", f"Face{k}", [K.along(face, 0.36)[0], P(9.6, -10.6), P(13.6, -8.8), P(13.8, -4.6), P(9.8, -2.6)], girth=(1.3, 0.8), design="rib", section=2, step=2.4)
+    feeler = K.grown(f"Feeler{k}", f"Face{k}", [K.along(face, 0.80)[0], P(6.0, 11.0), P(11.0, 18.0), P(19.0, 23.0)], girth=(0.5, 0.1), design="whip", section=2, step=3.6, sway={"dir": "radial", "amp": 1.2, "waves": 0.5})
     limbs += [face, lens, feeler]
     membranes.append(K.web(face, lens, 3))
-    prisms += K.plates(lens, (0.50,), (0.7, 2.6, 4.2))
-    stalk = K.grown(f"Stalk{k}", "Core", [P(0.8, -8.0), P(3.4, -14.0), P(5.2, -21.0), P(3.0, -30.0), P(3.4, -41.0), P(5.4, -44.0)], girth=(0.8, 0.6), design="rib", section=2, step=3.6)
+    prisms += K.plates(lens, (0.50,), (0.7, 2.2, 3.4))
+    stalk = K.grown(f"Stalk{k}", "Core", [P(0.8, -8.0), P(2.6, -12.0), P(4.4, -18.0), P(2.6, -27.0), P(2.4, -40.0), P(4.6, -44.0)], girth=(0.8, 0.6), design="rib", section=2, step=3.6)
     limbs.append(stalk)
     knife = K.grown(f"Knife{k}", f"Stalk{k}", [K.along(stalk, 0.28)[0], U(12.0, -25.0), U(20.0, -27.0), U(27.0, -18.0), U(31.0, -4.0), U(33.0, 9.0)], girth=(3.4, 1.8), design="spar", section=2, step=2.8,
                     sway={"dir": [0, 0, 1], "amp": 1.2, "waves": 0.2})

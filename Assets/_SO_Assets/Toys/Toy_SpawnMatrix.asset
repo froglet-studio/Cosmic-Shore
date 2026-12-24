@@ -675,6 +675,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3a1a75e4dd3fb69a7d9d3baff6b385a0, type: 2}
     - {fileID: 11400000, guid: 1116f7e474f48f405d1276bad4ed2bf0, type: 2}
     - {fileID: 11400000, guid: 8bbb9f1750844bedcaca6b3e87ecaa31, type: 2}
+  - Name: Mantid
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0a4fdff10b7538c385e43af3a6a681e9, type: 2}
+    - {fileID: 11400000, guid: c4527c36269b7edc7fbdf8bca87b2283, type: 2}
+    - {fileID: 11400000, guid: b61302b79a650263252c06fd03c01dd0, type: 2}
+    - {fileID: 11400000, guid: 2dbb7b7d508307b35534f0f2ad681913, type: 2}
+  - Name: Peafowl
+    ElementConfigs:
+    - {fileID: 11400000, guid: f4952e818a79c74fe09569ee9055ebce, type: 2}
+    - {fileID: 11400000, guid: f4a83e14f583629e8a2645b0d510def7, type: 2}
+    - {fileID: 11400000, guid: 0058d9f5e23e816d1581c748ffe8b710, type: 2}
+    - {fileID: 11400000, guid: f6ec89fc8b9c81f8e6d8b3e002143c2d, type: 2}
+  - Name: Fennec
+    ElementConfigs:
+    - {fileID: 11400000, guid: f1b477b00742debc531985bd421dc4d3, type: 2}
+    - {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+    - {fileID: 11400000, guid: d9345640899db3fadd984b6a72334d8c, type: 2}
+    - {fileID: 11400000, guid: f7486817c9206edbc80102ca9925bef7, type: 2}
+  - Name: Cobra
+    ElementConfigs:
+    - {fileID: 11400000, guid: 49c7e96a14fae00b999ae2b5bd2a38c2, type: 2}
+    - {fileID: 11400000, guid: 4c88f8cf15e59b1b9c65f2cdab66894f, type: 2}
+    - {fileID: 11400000, guid: 011b3e9fd675e0dc14a5f4d6acdb319c, type: 2}
+    - {fileID: 11400000, guid: 7308b357bb1ac9b2214b31daf0e4a6b5, type: 2}
+  - Name: Scarab
+    ElementConfigs:
+    - {fileID: 11400000, guid: 588b6285f9c41f86db2c1792776b1fc7, type: 2}
+    - {fileID: 11400000, guid: a342908594fba788870775b213c2904c, type: 2}
+    - {fileID: 11400000, guid: 9345bb2908d5951f65822f1303ad4784, type: 2}
+    - {fileID: 11400000, guid: 41d93accbd8173f13f5fde71eb9681c5, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1551,6 +1581,16 @@ MonoBehaviour:
     Description: "A walking pine cone, scaled from its brow to the end of its tail, with two digging claws and a tongue like a loose thread."
   - Species: Gorgon
     Description: "Five arms that fork and fork until the ends are lace. It opens like a bowl and closes on whatever drifts in."
+  - Species: Mantid
+    Description: "A three-cornered face, a neck like a stalk and two folded blades. All the rest of it is patience."
+  - Species: Peafowl
+    Description: "A small neat bird towing a wheel of eyes. It knows exactly how much room it takes up."
+  - Species: Fennec
+    Description: "Two enormous ears, a small sharp face between them, and a brush that arrives a moment later. It heard you an hour ago."
+  - Species: Cobra
+    Description: "A hood like an open hand, and a long smooth argument behind it."
+  - Species: Scarab
+    Description: "A round armoured beetle with a rake for a brow, rolling the whole world along behind it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

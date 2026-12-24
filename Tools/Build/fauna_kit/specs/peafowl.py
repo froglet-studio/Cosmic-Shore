@@ -26,9 +26,9 @@ for k, a in enumerate(K.angles(N)):
     keel = K.grown(f"Keel{k}", None, [Q(1.0, -2.6), Q(2.6, -10.0), Q(6.4, -20.0), Q(7.0, -28.0), Q(1.6, -LONG)], girth=(0.6, 0.3), design="rib", section=2, step=4.0)
     brow = K.grown(f"Brow{k}", None, [P(1.2, -2.6), P(5.4, -3.6), P(4.6, 1.6), P(1.6, 6.0), P(0.3, 13.0)], girth=(0.8, 0.4), design="rib", section=2, step=2.4)
     limbs += [side, keel, brow]
-    for j in range(2):                                                                           # the crest: thin stalks with a bead at the end
-        at = K.along(brow, 0.28 + 0.14 * j)[0]
-        limbs.append(K.grown(f"Crest{k}_{j}", f"Brow{k}", [at, P(9.0 - 2.0 * j, 1.0 + 3.4 * j), P(13.2 - 3.0 * j, 2.6 + 5.0 * j), P(14.6 - 3.0 * j, 1.8 + 5.4 * j), P(14.0 - 3.0 * j, 4.2 + 5.4 * j)], girth=(0.4, 0.5), design="spar", section=2, step=2.6))
+    for j in range(2):                                                                           # the crest: short stalks laid back over the neck, a bead at the end of each
+        at = K.along(brow, 0.26 + 0.10 * j)[0]
+        limbs.append(K.grown(f"Crest{k}_{j}", f"Brow{k}", [at, P(8.6, -5.4 + 2.6 * j), P(11.4, -8.6 + 3.6 * j), P(13.0, -10.6 + 4.2 * j)], girth=(0.3, 1.3), design="spar", section=2, step=2.6))
     fore = K.grown(f"Sail{k}", f"Side{k}", [K.along(side, 0.40)[0], U(17.0, -13.0), U(27.0, -15.0), U(33.0, -23.0)], girth=(1.4, 0.4), design="spar", section=2, step=3.2, sway={"dir": [0, 1, 0], "amp": 3.0, "waves": 0.2})
     hind = K.grown(f"Hem{k}", f"Side{k}", [K.along(side, 0.66)[0], U(16.0, -29.0), U(25.0, -30.0), U(32.0, -25.0)], girth=(0.7, 0.3), design="spar", section=2, step=4.0, sway={"dir": [0, 1, 0], "amp": 3.0, "waves": 0.2, "phase": -0.4})
     limbs += [fore, hind]
