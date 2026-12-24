@@ -30,7 +30,7 @@ fails if one of them lost it.
 - **Kit worlds are laid whole.** A voyage lays one prism in four of every world (`ArkwaySettingsSO.prismStride`), which
   suits a generated world of 34,000 to 41,000 prisms and turns a jellyfish of 1,700 into a scatter of dots. A kit world is
   thinned only until it weighs what the heaviest world weighs thinned (`PrismLayDecimation.StrideFor`, 11,000 prisms). All
-  but the Siphonophore (15,099, laid at one in two: gappier, still read as itself) are under that. The mode preview follows the same rule. `cell.py write` says so when a new cell is over.
+  of them are under that. The mode preview follows the same rule. `cell.py write` says so when a new cell is over.
 
 ## Arena and arcade
 

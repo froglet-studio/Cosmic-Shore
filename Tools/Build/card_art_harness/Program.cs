@@ -782,7 +782,7 @@ static class Program
         if (c.TryGetProperty("centreOrigin", out var co) && co.GetBoolean()) centre = new V3(0, 0, 0);
         if (c.TryGetProperty("target", out var te)) centre = Vec(te);
         if (c.TryGetProperty("pos", out var pe))
-            return new CardArt.Camera(Vec(pe), centre, new V3(0, 1, 0), fov, aspect);
+            return new CardArt.Camera(Vec(pe), centre, c.TryGetProperty("up", out var ue) ? Vec(ue) : new V3(0, 1, 0), fov, aspect);
         double radius = c.TryGetProperty("radius", out var re) ? re.GetDouble() : sampleRadius;
         double az = c.GetProperty("azimuth").GetDouble() * Math.PI / 180, el = c.GetProperty("elevation").GetDouble() * Math.PI / 180;
         double k = c.TryGetProperty("distance", out var de) ? de.GetDouble() : 1.0;

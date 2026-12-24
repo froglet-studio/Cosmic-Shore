@@ -1733,16 +1733,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 Five cave cells (2026-12-24)
+## 🔴 Twelve cave cells (2026-12-24)
 
-Never opened in Unity; drawn offline with the shipped numbers. Menu_Main, Toy Box, Cell Selector: Dripstone, Columns, Formicary, Two Caves, Moulin.
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
+Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto, Boxwork, Fan Vault, Paper Nest.
 
-1. Each builds, and a vessel can enter from the rim without touching a wall: the fallen roof (Dripstone), a well in the ceiling (Columns), a
-   crater (Formicary, the narrowest at about 95 units), a mouth (Two Caves), a funnel (Moulin).
-2. Inside: does the camera stay with the vessel in a passage, or do wall prisms stand between them? This is the first set of cells with a roof.
-3. Two Caves: follow the lamps. Colour goes gold, violet, teal from the rim inwards. Creatures do not pile up against a wall.
-4. Moulin: fall down a well at speed and level out in the hall. Is there room to turn?
-5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest place (Dripstone, between two columns).
+1. Each builds, and a vessel can enter from the rim without touching a wall: the fallen roof (Dripstone), a well (Columns, Moulin, Formicary), a mouth
+   (Two Caves, Glow-worm Grotto), a broken bubble (Pumice), the open rim (Narrows), a crack (Geode), a round door (Boxwork), between scales (Paper Nest).
+2. Inside: does the camera stay with the vessel in a passage, or do wall prisms stand between them? These are the first cells with a roof.
+3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
+4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
+5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
 ## 🔴 Nine wild plants: dunes, forests, caves, vents (2026-12-24)
 
@@ -1775,6 +1776,20 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
+## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes**: run a street between two crescents, skim up a back, drop off the brink into the lee. Does the back read as sand
+   you can skim? Go down a drain to the crawl under the ripples and find the way out.
+2. **Great Wave**: ride one barrel from the smooth end to the foam. Is it wide enough at full speed, and do the claws of the
+   lip look as if they are falling?
+3. **Dust Devils**: climb the eye of a funnel and leave by its top. Is the small kind wide enough? Follow the lines overhead to
+   the next one.
+4. **Arches**: thread the arches in a row, then slip between a fin and its balanced rocks. Do the windows show from far enough
+   away to aim for?
+5. Frame rate in each with the plants grown.
 
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 
@@ -1812,7 +1827,12 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 11. Cell Selector: Glass Sponge, Double Helix, Curtains and Sea Fans. Do the curtains stand along a ring round each pole, side on
    to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
    between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
-12. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
+   Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms, Moth Court, Volvox, Urchins,
+   Kraken, Siphonophore, Bracket Wood, Fairy Rings. Each has two to ten times the prisms it had.
+   Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
+   subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
+13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)

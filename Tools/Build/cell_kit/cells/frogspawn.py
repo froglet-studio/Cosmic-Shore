@@ -1,12 +1,14 @@
 """A pond at spawning time: six clutches of eggs among reeds, and the long strings a toad winds round the stems.
 
 The eggs are plants (Frogspawn, Tools/Build/author_drawn_flora_assets.py), and the crystal is the life in each. The world
-lays the reeds, the curled young beside every crystal, and three double strings of small eggs from reed to reed.
+lays the reeds, the curled young beside every crystal, and three double strings of small eggs from reed to reed. Those that hatched early swim in schools
+among the reeds. Last autumn's leaves lie on the bottom, with a caddis grub in its case here and there.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "frogspawn"
@@ -50,6 +52,70 @@ def reed(w, foot, d, lean, H, dom, head):
             c = at(0.80 + 0.03 * r)
             w.ring(c, d, 15 if 0 < r < 6 else 11, 9.5, 5, 8, W.BLUE if r in (0, 6) else dom)
     return at
+
+
+def leaf(w, d, go, size, lobes, dom):
+    """A drowned leaf: a midrib, and on each side veins that carry two panes each, longest in the middle."""
+    side = np.cross(d, go)
+    sag = lambda x, y: d * (432 + size * 0.10 * (1 + math.sin(x * 2.4 + size)) + size * 0.10 * y * y)
+    w.part = "leaf"
+    w.rod([sag(s, 0) + go * size * s for s in np.linspace(-0.72, 0.62, 7)], 4.6, 3.4, size * 0.22, W.BLUE, normal=d, taper=lambda t: 1.3 - 0.8 * t)
+    for k in range(lobes):
+        s = -0.34 + 0.86 * k / (lobes - 1)
+        reach = size * 0.50 * math.sin(math.pi * (0.16 + 0.76 * (k + 0.4) / lobes)) * (1.0 if k % 2 == 0 else 0.72)
+        for m in (-1, 1):
+            o = W.unit(side * m + go * 0.55)
+            for q, (at, long) in enumerate(((0.34, 0.50), (0.82, 0.38))):
+                c = sag(s, at) + go * size * s + o * reach * at
+                w.plate(c, W.unit(d - o * 0.22 * at), o, (size * 0.80 / lobes * (1 - 0.3 * q), 2.4, reach * long), dom)
+
+
+def caddis(w, d, go, size, dom):
+    """A grub in the case it built: four rings of whatever lay about, and a head looking out."""
+    w.part = "caddis"
+    c = d * (434 + size * 0.34)
+    for k in range(4):
+        w.ring(c + go * size * (0.42 * k - 0.6), go, size * (0.20 + 0.035 * k), size * 0.34, 4, 6, W.BLUE if k % 2 else dom, face="out")
+    w.add(c + go * size * 0.94, W.frame(go, d), (size * 0.2, size * 0.2, size * 0.3), W.BLUE)
+
+
+def tadpole(w, at, go, up, size, dom, beat):
+    """A swimmer: a round head of four plates and a tail with a fin that sweeps."""
+    side = np.cross(up, go)
+    w.part = "tadpole"
+    for m in (-1, 1):
+        w.plate(at + side * m * size * 0.13, W.unit(side * m + up * 0.35), go, (size * 0.30, 3.4, size * 0.42), dom)
+    w.add(at + go * size * 0.22 + up * 1.0, W.frame(go, up), (size * 0.20, size * 0.24, size * 0.14), W.BLUE)
+    tail = lambda s: at - go * size * (0.24 + 1.05 * s) + side * size * 0.26 * s * math.sin(beat + 3.6 * s)
+    for k in range(5):
+        a, b = tail(k / 5), tail((k + 1) / 5)
+        w.plate((a + b) / 2, np.cross(b - a, up), b - a, (size * (0.24, 0.32, 0.30, 0.22, 0.12)[k], 2.6, size * 0.19), W.BLUE if k == 4 else dom)
+
+
+def bottom(w, rng):
+    room = D.Room(w)
+    lie = D.wander(3, 2.0)
+    for k, d in enumerate(D.scatter(rng, 260, 0.138, tries=12000)):
+        size = 54 + 36 * rng.random()
+        go = W.unit(lie(d) + np.cross(d, lie(d)) * rng.normal() * 0.7)
+        if not room.free(d * 440, size * 0.42, 30):
+            continue
+        if k % 15 == 4:
+            caddis(w, d, go, 34, W.TEAMS[k // 15 % 3])
+        else:
+            leaf(w, d, go, size, 4 + k % 2, W.TEAMS[k // 4 % 3] if k % 4 == 0 else W.BLUE)
+    room.see()
+    school = D.wander(16, 1.5)
+    n = 0
+    for _ in range(1500):
+        d = W.unit(rng.normal(size=3))
+        size = 30 + 34 * rng.random() ** 2
+        p = d * rng.uniform(530, 1120)
+        if n < 145 and room.free(p, size * 0.75 + 10):
+            go = W.unit(school(W.unit(p + 200 * np.array([0, 1.0, 0]))) + d * 0.25 * math.sin(n))
+            tadpole(w, p, go, W.unit(d - go * float(d @ go)), size, W.TEAMS[int(3 * (0.5 + 0.499 * school(d)[0]))], n * 1.1)
+            room.see()
+            n += 1
 
 
 def build(w):
@@ -100,6 +166,7 @@ def build(w):
             for m in (-1, 1):                       # two rows of eggs twisted together, each a bead and its jelly
                 c = p[k] + o * m * 9
                 w.add(c, W.frame(go, o), (9, 9, 9) if k % 2 else (5, 5, 14), W.TEAMS[(s + k // 60) % 3] if k % 2 else W.BLUE)
+    bottom(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
