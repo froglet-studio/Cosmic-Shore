@@ -1,10 +1,10 @@
 {
     "scene": "MinigameSkimRace",
-    "timestamp": "2026-12-24 02:39:01",
+    "timestamp": "2026-12-24 16:43:39",
     "label": "",
-    "secondsSinceSceneLoad": 110.46500396728516,
+    "secondsSinceSceneLoad": 109.4544677734375,
     "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 45,
+    "faunaObjectsInScene": 47,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 19069.142578125,
-            "liveEnvironmentVolume": 6301.5146484375,
-            "livePrismCount": 761,
+            "liveVolume": 25409.587890625,
+            "liveEnvironmentVolume": 12565.55859375,
+            "livePrismCount": 1490,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -38,7 +38,7 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 0,
-            "faunaLiveTotal": 45,
+            "faunaLiveTotal": 47,
             "flora": [],
             "fauna": [
                 {
@@ -54,7 +54,7 @@
                 {
                     "config": "Skim Race Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 5,
+                    "live": 7,
                     "initialBatch": 4,
                     "cap": 16,
                     "atCap": false,
