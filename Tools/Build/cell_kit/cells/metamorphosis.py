@@ -247,8 +247,8 @@ def shoal_of_slabs(w):
         for m in range(k % 2, 2 * n, 2):
             def at(i, j):
                 u, th = (k + i) * a, (m + j) * b                       # equal angles at every latitude
-                return (AX * math.tanh(u) + (EX * math.cos(th) + EZ * math.sin(th)) / math.cosh(u)) * 437
-            D.facet(w, [at(-1, 0), at(0, 1), at(1, 0), at(0, -1)], W.TEAMS[m % 3], lane=17, thick=4, inset=3)
+                return (AX * math.tanh(u) + (EX * math.cos(th) + EZ * math.sin(th)) / math.cosh(u)) * 446
+            D.facet(w, [at(-1, 0), at(0, 1), at(1, 0), at(0, -1)], W.TEAMS[m % 3], lane=17, thick=4, inset=3, longest=36)
 
 
 def build(w):
@@ -260,7 +260,7 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"azimuth": 28, "elevation": 20, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 78},
+    "whole": {"azimuth": 205, "elevation": 24, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 78},
     "above": {"azimuth": 60, "elevation": 48, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 74},
     "court": {"pos": [900, -250, 330], "target": [420, -330, -160], "fov": 84},
     "wall": {"pos": [900, 80, 420], "target": [420, 90, 40], "fov": 82},
