@@ -134,7 +134,7 @@ def build(w):
             d = W.unit(D[i] + _S[i] * np.tan(o / RIM)[:, None])
             good = np.abs(where(d * RIM)[1] - o) < 26          # nearer to this stretch of canyon than to any other
             run = []
-            for p, g in zip(d * (RIM + 8 - 7 * k), good):
+            for p, g in zip(d * (RIM - 16 - 7 * k), good):
                 if g and (not run or np.linalg.norm(p - run[-1]) < 90):
                     run.append(p)
                     continue

@@ -90,22 +90,22 @@ def build(w):
             if KNOTS[i] @ KNOTS[j] > 0.4:
                 a, b = KNOTS[i] * FAR, KNOTS[j] * FAR
                 f = W.unit(b - a)
-                P = chain(w, a + f * 105, b - f * 105, 40 + 120 * ((done * 7) % 5) / 4, 1.45, done, 0.25 * (done % 3 - 1))
+                P = chain(w, a + f * 105, b - f * 105, 40 + 120 * ((done * 7) % 5) / 4, 2.1, done, 0.25 * (done % 3 - 1))
                 if done % 3 == 0:                                # some bridges are two ants wide
                     side = W.unit(np.cross(f, KNOTS[i] + KNOTS[j]))
-                    chain(w, a + f * 135 + side * 62, b - f * 135 + side * 62, 40 + 120 * ((done * 7) % 5) / 4, 1.35, done + 1)
+                    chain(w, a + f * 135 + side * 88, b - f * 135 + side * 88, 40 + 120 * ((done * 7) % 5) / 4, 1.9, done)
                 m = P[len(P) // 2]
                 w.sow(m - W.unit(m) * 34, -m, W.WATER)
                 done += 1
     for i, d in enumerate(KNOTS):
         x, y = W.tangent_pair(d)
         for lane in (0.0, 1.0):                                  # a doubled rope down to the ground, one ant's back to the other's
-            off = (x if lane else -x) * 30
-            chain(w, d * 470 + off, d * (FAR - 40) + off, 0, 1.3, i + int(lane), 0.42, lane)
+            off = (x if lane else -x) * 40
+            chain(w, d * 470 + off, d * (FAR - 70) + off, 0, 1.8, i, 0.42, lane)
         for q in range(5):                                       # soldiers ring the knot, jaws outward
             a = q * math.tau / 5 + i
             o = x * math.cos(a) + y * math.sin(a)
-            ant(w, d * (FAR + 34) + o * 50, o + d * 0.35, d, 1.35, i + q, q, soldier=True)
+            ant(w, d * (FAR + 34) + o * 66, o + d * 0.35, d, 1.85, i, q, soldier=True)
         w.part = "brood"
         for o in W.fibonacci(18):                                # and the brood is kept safe in the middle of it
             c = d * (FAR - 8) + o * np.array([1, 1, 1]) * 40

@@ -8,6 +8,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
     python3 Tools/Build/cell_kit/cell.py muddle [key ...]         # how mixed the colours are inside each part, worst first
+    python3 Tools/Build/cell_kit/cell.py lost [key ...]           # parts that lost a quarter of their prisms to overlaps, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
@@ -151,13 +152,32 @@ def ladder(w, flora, fauna):
     return out
 
 
+def crushed(w, least=0.25):
+    """[(share, part, lost, laid)], worst first: the parts that lost many prisms because they clip earlier ones. `settle` takes
+    those out without a word, and what goes is often what a body is known by: its eyes, its wings, a tree's leaves."""
+    rows = [(n / (n + w.tag.count(part)), part, n, n + w.tag.count(part)) for part, n in w.crushed.items()]
+    return sorted((r for r in rows if r[2] >= 8 and r[0] >= least), reverse=True)
+
+
+def crush_note(w):
+    return "".join(f"  NOTE '{part}' lost {n} of its {laid} prisms to overlaps ({share:.0%}): is it still there to see?\n" for share, part, n, laid in crushed(w))
+
+
+MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and the wall before the cell fails
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
         out.append(f"{len(w.clips())} pairs of prisms clip")
-    C, _R, s, _d, _k = w.arrays()
-    r = np.linalg.norm(C, axis=1)
-    if (r - np.linalg.norm(s, axis=1) / 2).min() < 392 or (r + np.linalg.norm(s, axis=1) / 2).max() > 1200:
+    for part, lost in w.refused.items():
+        whole = lost + w.tag.count(part)
+        if lost >= 10 and lost > MOST_LOST * whole and part not in getattr(m, "CUT", ()):
+            out.append(f"{lost} of the {whole} prisms of '{part}' do not fit between the core and the wall, so it is not there to see: move it, "
+                       f"or name it in CUT if the ball is meant to slice it")
+    C, R, s, _d, _k = w.arrays()
+    reach = np.array([W.span(*box) for box in zip(C, R, s)])
+    if reach[:, 0].min() < 392 or reach[:, 1].max() > 1200:
         out.append("a prism is inside the nucleus or outside the membrane")
     v = [w.by_domain()[t] for t in W.TEAMS]
     if max(v) - min(v) > SMALL * max(v):
@@ -358,6 +378,7 @@ def run(m, check):
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
+    print(crush_note(w), end="")
     if len(w.c) > WHOLE:
         print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
               "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
@@ -595,6 +616,11 @@ def main(argv):
         for total, worst, m in sorted(found, key=lambda f: -f[0]):
             print(f"{total:.2f}  {m.KEY:<16} " + ", ".join(f"{p} {s:.2f}" for p, s in worst))
         return 0
+    if argv and argv[0] == "lost":
+        found = [(*row, m) for m in cells(argv[1:]) for row in crushed(build(m)[0])]
+        for share, part, n, laid, m in sorted(found, key=lambda f: -f[0]):
+            print(f"{share:.2f}  {m.KEY:<16} {part}: {n} of {laid}")
+        return 0
     if argv and argv[0] == "atlas":
         return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):
@@ -603,6 +629,7 @@ def main(argv):
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
+        print(crush_note(w), end="")
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")

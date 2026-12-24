@@ -338,12 +338,36 @@ Lessons from the pictures so far:
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **A hollow animal is two cells in one**: the core sits inside the coat or the skin, and the opening is centred on the core so it shows from the
+  front. Close a muzzle with `bodies.py`'s `lay` over its last quarter; `tufts` leaves a hole at the tip.
+- **Judge a face alone before the whole**: only the animal built, from about 1,000 units, a 38 degree lens. Six faces in a row were wrong the first
+  time, and the wide views hid it. Turn a head along the wall or over the shoulder, never at the wall: the camera has no room to step back.
+- **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
 - **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+- **`cell.py lost <key>` finds the parts that are not there.** Of two prisms that clip, the kit shrinks and then removes the later one.
+  A survey on 2026-12-24 found a woodpecker with no wings, an owl without most of its eyes and an avenue with a third of its leaves. `look`, `form` and
+  `write` print a NOTE for any part that loses a quarter. The usual cures: lay the small telling part (eye, tooth, ear) BEFORE the hide it sits on, or
+  lift it off the surface by half its thickness; give overlapping leaves a layer each (offset along the normal by more than their thickness);
+  make nested petals and leaves patches of one bowl round a shared middle, with angles that add up to less than a full turn (3,206 prisms lost
+  before, 58 after, in the Cabbage Patch).
+- **`wood.sheet(w, f, us, vs, dom, skip)` lays any surface as one grid**, so nothing in it overlaps: a bract, a sail, a torn banner, a bowl. `skip` leaves out
+  the windows and doors. Prefer it to scattering plates over a curve.
+- **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
+  timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow.
   Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
 - **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
   gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
-- **Read the "refused: part n of m" lines of every `write`.** They are usually ground pieces under 416, and each leaves a hole.
+- **Read the "refused: part n of m" lines of every `write`.** Each one is a hole. Thirty-four parts had gone missing this way, eleven of them whole:
+  Bracket Wood had no crowns and the great bat hung from nothing. A part that loses over a quarter now fails the cell; if the ball is meant to
+  slice it, name it in `CUT`. A flat tile fits from about 424 up, a leaning one needs half its length more.
+- **Bend what stands behind the core round it.** A fan, a hood or an ear on the far side looks small from the main view; make it a shell that reaches
+  forward past the core on both sides.
+- **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
+- **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
+- **Never stand a post on the line the pilot flies.** Rows read as rows once the poles stand in the rows and the alleys are empty, with one team to a row.
+- **When walls close all the way round, call `room.open_starts(w)` last.** `write` says "no ring has room" if you forget; it costs a dozen prisms.
+- **A broad leaf with holes is one grid of cells with cells left out.** Strips along its ribs overlap, shrink and read as loose chips.
 - **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
 - **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
 - **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.

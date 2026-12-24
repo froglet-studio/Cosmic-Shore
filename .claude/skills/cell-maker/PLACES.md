@@ -36,6 +36,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Stripes over a quilted wall (folded marble) broke into loose slabs in three tries: the rows cannot follow the stripe and the
   curve of a tunnel at once.
 - What hangs or stands in a cave differs in colour from the wall behind it, or it is not there.
+- **A built hall is a cave too, and the easiest to read.** An underground railway (Last Train) and an opera house (House Lights) were
+  recognised in the first picture: rails, carriages, balconies and a drawn curtain need no explaining. Give each kind of thing one colour.
+- Make the famous thing hollow and let the pilot through it: a carriage open at both ends, a barrel, a crown.
+- **A flat cut-out must face the traffic.** Hung facing the core it is seen edge-on by everyone flying round it; turn it along the way they fly.
+- **A crowd of one animal**: one colour to each animal, wings and all. Two colours to a bat turned a flock into confetti past 300 units.
+- **Read the `refused:` line of `cell.py write`.** It still says OK. Five caves had lost a floor, a rim or a roof that way: 691 of 691 pieces in one.
 - Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
 - Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane
   cleared beyond 1000 never beats one at 400.

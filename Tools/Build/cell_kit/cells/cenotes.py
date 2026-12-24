@@ -134,12 +134,14 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Leaf", "streams"), "sky": "Murk"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.5},
+    {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.5},
     {"species": "Lotus", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.9},
     {"species": "StarMoss", "element": "Mass", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 1.4},
     {"species": "GhostBells", "element": "Space", "count": 7, "cap": 9, "sites": W.BASKET, "scale": 0.8},
+    {"species": "RootCurtain", "element": "Time", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.6},
+    {"species": "FallFern", "element": "Space", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.9},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Time"), ("Olm", "Space"), ("Glasscud", "Charge"), ("Wisp", "Mass"), ("Flittermouse", "Time"))]
+    ("CaveFish", "Time"), ("Olm", "Space"), ("Glasscud", "Charge"), ("Wisp", "Mass"), ("Flittermouse", "Time"))]
 HIVES = []

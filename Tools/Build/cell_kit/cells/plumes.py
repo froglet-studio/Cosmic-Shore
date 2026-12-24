@@ -46,7 +46,7 @@ def ridge(w, turn, dom, accent):
             if row * 27 > 112 * swell:
                 continue
             for s in (-1, 1):
-                lift = RISE - 7 * row * swell
+                lift = max(RISE - 7 * row * swell, 429)
                 at = W.unit(d * RISE + side * s * row * 27 * (0.5 + 0.5 * swell) + north * (row % 2) * 9) * lift
                 up = W.unit(at)
                 w.plate(at, W.unit(up - north * 0.42), W.unit(north + up * 0.42 + side * s * 0.25), (20, 3, 22),

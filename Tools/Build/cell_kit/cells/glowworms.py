@@ -110,14 +110,14 @@ def build(w):
             w.add(d * (z + 8), W.frame(d, u), (30, 30, 30), c)   # the drop at the end
             n += 1
     w.part = "roof"                                            # dark rock, so that only the worms shine
-    D = seats(2700)
+    D = seats(2500)
     H = roof(D)
     X = swell(D)
     for d, h, x in zip(D, H, X):
         u, v = W.tangent_pair(d)
         rib = abs(math.sin(CURTAINS * x))
         down = W.unit(sum(e * float(swell(W.unit(d + 0.02 * e))[0] - x) for e in (u, v)) + 1e-9 * u)
-        w.plate(d * (h + 16), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE)
+        w.plate(d * min(h + 16, 1126), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE)
     w.part = "river"                                           # quiet water: long blue strokes that run with the bends
     for k in range(-5, 6):
         for j in range(0, 900, 6):
@@ -131,7 +131,7 @@ def build(w):
         o = float(off_river(d)[0])
         if o > 0.2:
             g = 12 + 20 * min(1, (o - 0.2) / 0.3)
-            w.plate(d * (434 + g * 0.2), W.unit(d + 0.3 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (g, g * 0.6, g * 1.2), W.BLUE)
+            w.plate(d * (440 + g * 0.5), W.unit(d + 0.3 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (g, g * 0.6, g * 1.2), W.BLUE)
     banks = [d for d in W.fibonacci(420) if 0.17 < off_river(d)[0]]
     for k in Q.spaced(np.array(banks) * 440, 105):
         d = banks[k]
@@ -152,13 +152,14 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 16, "sites": W.WATER, "scale": 2.0},
-    {"species": "GlowThreads", "element": "Space", "count": 10, "cap": 14, "sites": W.WATER, "scale": 1.6},
+    {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 13, "sites": W.WATER, "scale": 2.0},
+    {"species": "GlowThreads", "element": "Space", "count": 7, "cap": 11, "sites": W.WATER, "scale": 1.6},
     {"species": "LanternCap", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.6},
     {"species": "GhostBells", "element": "Mass", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.3},
     {"species": "StarMoss", "element": "Space", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.6},
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
+    {"species": "FallFern", "element": "Mass", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"), ("Firefly", "Mass"))]
+    ("Wisp", "Space"), ("CaveFish", "Space"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"), ("Firefly", "Mass"))]
 HIVES = []

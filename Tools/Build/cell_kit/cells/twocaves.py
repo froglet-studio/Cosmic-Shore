@@ -99,6 +99,7 @@ SHOTS = {
     "dark": view(_c + (_c - _d) * 0.2, _d),
     "mouth": view(W.unit(_a) * 1290, W.unit(_a) * 600 + (_b - _a) * 0.4, fov=70),
 }
+CUT = ("lamp", "string")                                       # the caves run on past the wall, and their lamps with them
 PARTS = {"nucleus": "Gyroid", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 2.17},
