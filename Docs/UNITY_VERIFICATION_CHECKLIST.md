@@ -1733,6 +1733,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Eight creatures of the dunes, forests and caves (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each: Flittermouse, BarnOwl, Ant, Olm, Stag,
+Sidewinder, Tumbleweed, Deathstalker.
+
+1. Each moves, bites and dies like the other creatures, and its four elements are told apart at a glance.
+2. **Sidewinder**: the body throws loops as it travels and the diamonds stay on it. **Tumbleweed**: it seems to roll.
+3. **BarnOwl** met head-on: two round eyes. **Stag**: the crown does not tangle with his forelimbs at full stride.
+4. Possess each in turn. Is the bat too quick to steer, the olm too slow to be fun?
+5. Six Ants at once: does the frame rate hold? The Mass forms are close to the vertex bar.
+
 ## 🔴 Nine wild plants: dunes, forests, caves, vents (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
