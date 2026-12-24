@@ -101,7 +101,23 @@ def cast(m):
         text = L.read(L.config(f["species"], "Fauna", f["element"]))
         life = L.creature(f["species"], f["element"], f.get("spec"))
         fauna.append((f"{f['species']} {f['element']}", int(L.number(text, "MaxLivePopulation")), len(life.pos), L.volume(life)))
+    for c in giants(m):
+        g = L.giant(c["colony"])
+        parts = [life for _dom, life in L.colony(c["colony"], g["crystals"])]
+        fauna.append((g["name"], g["count"], sum(len(x.pos) for x in parts), sum(map(L.volume, parts))))
     return flora, fauna
+
+
+def giants(m):
+    """The colonies made for this cell (its COLONIES, optional): rows of {"colony": a key of author_shapeshifter_cell.NAMED,
+    ...where a picture shows it (look.giants)}."""
+    return getattr(m, "COLONIES", [])
+
+
+def hearts_of(m, flora, fauna):
+    """Heart colliders, always on: one plant or creature has one crystal, a giant one for every member."""
+    many = {g["name"]: g["crystals"] for g in (L.giant(c["colony"]) for c in giants(m))}
+    return HEARTS * (sum(c for _n, c, _p, _v in flora) + sum(c * many.get(n, 1) for n, c, _p, _v in fauna) + 3 * len(m.HIVES))
 
 
 def ladder(w, flora, fauna):
@@ -144,7 +160,7 @@ def problems(m, w, flora, fauna, Lad):
         out.append("no planting sites")
     if all(f["element"] == "Mass" for f in m.FLORA):
         out.append("every plant is armoured (Mass), so nothing can graze")
-    hearts = HEARTS * (sum(c for _n, c, _p, _v in flora) + sum(c for _n, c, _p, _v in fauna) + 3 * len(m.HIVES))
+    hearts = hearts_of(m, flora, fauna)
     if hearts > SS.COLLIDER_BUDGET / 2:
         out.append(f"{hearts} heart colliders, over half of the cell's {SS.COLLIDER_BUDGET}")
     if not Lad["RestlessEnterVolume"] < Lad["FrenzyExitVolume"] < Lad["FrenzyEnterVolume"]:
@@ -200,6 +216,7 @@ def ref(g):
 
 def profile(m, floras):
     faunas = [L.guid_of(L.config(f["species"], "Fauna", f["element"])) for f in m.FAUNA]
+    faunas += [L.guid_of(L.giant(c["colony"])["config"]) for c in giants(m)]
     name = f"{m.NAME} Cell Spawn Profile"
     return name, arboretum.HEADER % (arboretum.SCRIPT["profile"], name) + (
         "  FloraExcludeLocalDomain: 0\n  FloraSpawnVolumeCeiling: 12000\n  FloraInitialDelaySeconds: 0\n"
@@ -282,7 +299,7 @@ def report(m, w, fit, flora, fauna, Lad):
     for kind, rows in (("flora", flora), ("fauna", fauna)):
         for n, cap, prisms, vol in rows:
             print(f"  {kind}  {n:<24} up to {cap:>3} x {prisms:>4} prisms, {vol:>8,.0f} volume a body")
-    hearts = HEARTS * (sum(c for _n, c, _p, _v in flora + fauna) + 3 * len(m.HIVES))
+    hearts = hearts_of(m, flora, fauna)
     print(f"  colliders: {hearts} hearts always on; at most {w.crowd()} of the world's prisms within {SS.LOD_RADIUS:.0f} u of a "
           f"vessel. Budget {SS.COLLIDER_BUDGET}.")
     print("  ladder: " + ", ".join(f"{k} {x:,}" for k, x in Lad.items()))
@@ -328,7 +345,7 @@ def main(argv):
         w, _fit = build(m)
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
-        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only)
+        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m))
         print(grown)
         print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
         return 0

@@ -248,6 +248,7 @@ public static class Program
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
         MurmurationBank(lib, Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterMurmurationFields.bytes"));
         Growth();
+        Seats();
         Skeleton(lib, args.Length > 2 ? args[2] : Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "ShapeshifterRecipes.bytes"),
                  Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
 
@@ -1055,4 +1056,53 @@ public static class Program
             $"{merges} merges ({over} bring more than the form, {exact} exact, {under} fewer); brought {brought} = seated {seated} + shed {shedTotal}; " +
             $"today {vanishToday} vanish, with the rule 0 ({lostWithRule}); {owed} owed are grown by eating{first}");
     }
+
+    // B29. Six giants circle inside a cell and never meet (ShapeshifterSeats, the Volvox cell's globes): over a whole turn
+    // the nearest two of the six are one radius apart and no nearer, no seat comes nearer than 0.58 of a radius to a cube's
+    // corner direction at the same distance (where the cell stands its own world), each circle comes back from the lean
+    // and heading the topology carries as itself, and the six wear two of each team with no colour made or lost.
+    static void Seats()
+    {
+        const float R = 800f;
+        var o = new ShapeshifterOrbit[ShapeshifterSeats.Count];
+        var zero = new float[o.Length];
+        for (int s = 0; s < o.Length; s++)
+            o[s] = ShapeshifterSeats.Circle(s, 10f, -20f, 30f, R).AsAround(out _, out _, out zero[s]);
+        float nearest = float.MaxValue, corner = float.MaxValue, off = 0f;
+        var at = new (float x, float y, float z)[o.Length];
+        for (int k = 0; k < 720; k++)
+        {
+            float a = k * MathF.PI / 360f;
+            for (int s = 0; s < o.Length; s++)
+            {
+                float angle = a + ShapeshifterSeats.Phase(s);
+                o[s].Place(angle + zero[s], 0f, 0f, 0f, out at[s].x, out at[s].y, out at[s].z, out _, out _, out _, out _);
+                ShapeshifterSeats.Circle(s, 10f, -20f, 30f, R).Place(angle, 0f, 0f, 0f, out float x, out float y, out float z, out _, out _, out _, out _);
+                off = MathF.Max(off, Far(at[s], (x, y, z)));
+                for (int c = 0; c < 8; c++)
+                {
+                    float h = R / MathF.Sqrt(3f);
+                    corner = MathF.Min(corner, Far(at[s], (10f + ((c & 1) == 0 ? h : -h), -20f + ((c & 2) == 0 ? h : -h), 30f + ((c & 4) == 0 ? h : -h))));
+                }
+            }
+            for (int s = 0; s < o.Length; s++)
+                for (int b = 0; b < s; b++) nearest = MathF.Min(nearest, Far(at[s], at[b]));
+        }
+        var teams = new int[5];
+        bool worn = true;
+        for (int s = 0; s < o.Length; s++)
+        {
+            int team = ShapeshifterSeats.TeamOf(s);
+            teams[team]++;
+            var seen = new System.Collections.Generic.HashSet<int>();
+            for (int d = 1; d <= 4; d++) seen.Add(ShapeshifterSeats.Worn(d, 4, team));
+            worn &= seen.Count == 4 && ShapeshifterSeats.Worn(4, 4, team) == team && ShapeshifterSeats.Worn(3, 4, team) == 3;
+        }
+        bool ok = nearest > 0.999f * R && corner > 0.58f * R && off < 0.01f * R && worn && teams[1] == 2 && teams[2] == 2 && teams[4] == 2 && teams[3] == 0;
+        Bar("B29 six seated giants never meet, and leave the cube's corners free", ok,
+            $"nearest two {nearest / R:0.000} R, nearest a corner {corner / R:0.000} R, off its own circle {off:0.000} u; teams {teams[1]}/{teams[2]}/{teams[4]}, worn colours {(worn ? "whole" : "BROKEN")}");
+    }
+
+    static float Far((float x, float y, float z) a, (float x, float y, float z) b) =>
+        MathF.Sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z));
 }

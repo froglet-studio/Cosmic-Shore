@@ -151,6 +151,8 @@ FAUNA = [
     ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
     ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
     ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
+    # colonies born as one named giant (author_shapeshifter_cell.py NAMED): the living subjects of the fauna cells
+    *[(giant, [f"Lifeforms/{giant} Fauna.asset"]) for giant in ("Great Volvox", "Luna Moth", "Siphonophore Giant", "Kraken Kaiju")],
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -160,6 +162,8 @@ FAUNA = [
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
     ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
+    # the creatures of the Moth Court, Kraken and Urchins cells (2026-12-24)
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -328,6 +332,13 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Great Volvox": "Six living globes, each a wall of small cells round its young, that dance round the core. Untested.",
+    "Luna Moth": "A giant moth of many one-crystal bodies that circles outside the cell. Untested.",
+    "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
+    "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
+    "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Octopus": "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body.",
+    "Diadem": "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body.",
     "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
                       "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "

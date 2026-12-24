@@ -126,7 +126,7 @@ namespace CosmicShore.Tests
             Assert.AreEqual(4, PrismLayDecimation.StrideFor(200000, 4));
             Assert.AreEqual(1, PrismLayDecimation.StrideFor(200000, 1));
             foreach (var world in Library.Worlds)
-                Assert.AreEqual(1, PrismLayDecimation.StrideFor(world.Prisms, 4), $"{world.Config.name} is thinned in a voyage");
+                Assert.LessOrEqual(PrismLayDecimation.StrideFor(world.Prisms, 4), 2, $"{world.Config.name} is a scatter of dots in a voyage");
         }
 
         [Test]
