@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "papernest"
@@ -47,7 +48,6 @@ SCALES = scales()
 
 
 STARTS = ((3, 600, 105),)                                      # three pilots have room here, for 14 cells out of the combs
-LOW = STARTS + ((4, 400, 0), (5, 400, 0), (6, 400, 285), (7, 420, 285), (8, 420, 165), (9, 420, 285), (2, 660, 345))   # more start low, so the litter leaves them a way
 
 
 def build(w):
@@ -116,12 +116,12 @@ def build(w):
         else:
             w.sow(p + AXIS * 7 * s, AXIS * s, (W.BED, W.LEDGE)[k // 2 % 2] if s > 0 else (W.WATER, W.BASKET)[k // 2 % 2])
     w.part = "floor"                                           # what drops from above: scraps of paper, in drifts that point down
-    swept = Q.lane(LOW, 88)
     for i, d in enumerate(W.fibonacci(900)):
         roll = math.sin(d @ _x * 6 + 1) + math.sin(d @ _y * 7 + d @ AXIS * 4)
-        if roll > -0.2 and not swept(d * 446):
+        if roll > -0.2:
             down = W.unit(-AXIS + d * (d @ AXIS) + 0.3 * np.cross(d, _x))
             w.plate(d * 446, W.unit(d + 0.25 * down), down, (22, 5, 34), W.BLUE)
+    room.open_starts(w)                                        # the walls go all the way round: leave windows for the start
 
 
 def eye(at, to, fov=84):

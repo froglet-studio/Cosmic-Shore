@@ -669,6 +669,11 @@ Each of these was wrong in the first picture and right after the change named.
   that stood on it goes ("out of the body's reach").
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
 * **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
+* **A small sign is an outline, not a fill.** Hearts stacked from rows of plates were stairs at every size; five slanted bars a side, round an open middle, were hearts
+  at the first look. Fewer and larger too: five to a stem, where eight were a fringe.
+* **A wound sheet is a surface first.** Write the point of the sheet at (round, up), then cut it: each plate takes its length and width from the points beside it. The calla's
+  lip came out whole that way, and in loose squares when each stave was walked on its own.
+* **A lean is the cheapest signature there is.** Two trunks that lean out and stand up were a palm before the crown was drawn.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
 ## 10. Checklist for a new or reworked species

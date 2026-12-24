@@ -45,7 +45,7 @@ def roots(w, d, dom, turn):
 def crown(w, d, dom, turn):
     """Where the trunk broke: long splinters standing at different heights round an open mouth."""
     u, v = W.tangent_pair(d)
-    top = FIRST + 2 * FLIGHT + 6
+    top = min(FIRST + 2 * FLIGHT + 6, 1126)          # the tallest splinter still clears the wall
     w.part = "crown"
     for k in range(18):
         a = turn + k * math.tau / 18
