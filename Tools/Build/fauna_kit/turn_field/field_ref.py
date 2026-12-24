@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write Tools/Build/shapeshifter_harness/turn_field_reference.json for bar B24: two of the bench's trajectories (a
 wander and a jostled one, sim.py at 30 Hz, body length 1), the turn history z the bench makes at chosen frames
-(feats.py zfeat), the weights A each field makes of it, phi at a few feature rows and the offsets they give.
+(feats.py zfeat), the weights A each field (and each single-matrix twin, fit_matrix.py) makes of it, phi at a few feature rows and the offsets they give.
 
     python3 Tools/Build/fauna_kit/turn_field/field_ref.py
 """
@@ -24,8 +24,10 @@ for kind, seed in (('wander', 201), ('jostle', 202)):
     frames = [5, 40, 120, len(Z) - 1]
     out['trajectories'].append({'kind': kind, 'X': tr['X'].round(7).tolist(), 'R': [r.round(7).ravel().tolist() for r in tr['R']],
                                 'frames': frames, 'Z': [Z[f].tolist() for f in frames]})
-for name in ('balanced', 'smooth'):
-    d = json.load(open(os.path.join(HERE, f'field_{name}.json'))); M = d['M']
+for name in ('balanced', 'smooth', 'balanced-matrix', 'smooth-matrix'):
+    twin = name.endswith('-matrix')
+    d = json.load(open(os.path.join(HERE, f"field_{name.replace('-matrix', '')}.json"))); M = d['M']
+    if twin: tw = json.load(open(os.path.join(HERE, f"field_{name.replace('-', '_')}.json")))
     W = {}
     hid = len(d['W']['b1']); hz = len(d['W']['z1']) // 48
     W['p1'] = np.array(d['W']['p1']).reshape(6, hid); W['b1'] = np.array(d['W']['b1'])
@@ -36,7 +38,9 @@ for name in ('balanced', 'smooth'):
     rows = []
     for tr in out['trajectories']:
         for z in tr['Z']:
-            a = A(W, np.array(z), M, zmax); ph = phi(W, feats.astype(np.float64))
+            if twin: a = np.clip(np.array(z), -zmax, zmax) @ np.array(tw['Wz'], np.float64).reshape(48, 6 * M)   # the single-matrix twin
+            else: a = A(W, np.array(z), M, zmax)
+            ph = phi(W, feats.astype(np.float64))
             w = (a[:3 * M].reshape(3, M) @ ph.T).T; dd = (a[3 * M:].reshape(3, M) @ ph.T).T; p = feats[:, :3].astype(np.float64)
             th = np.sqrt((w ** 2).sum(1, keepdims=True) + 1e-12); k = w / th
             off = p * np.cos(th) + np.cross(k, p) * np.sin(th) + k * (k * p).sum(1, keepdims=True) * (1 - np.cos(th)) - p + dd
