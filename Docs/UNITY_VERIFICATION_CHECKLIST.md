@@ -32768,3 +32768,16 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,bao
 - [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
 - [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
 - [ ] Air Plants: along a chain of plants, through the open middle of each burst.
+
+## 🔴 Weeping Willows, Sapwood, Moss Giants, Hedge Maze, Traveller's Fans (2026-12-24, `claude/forest-cells-6`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{willows,sapwood,mosses,hedgemaze,travellers}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the five builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Weeping Willows: in through the gap in a curtain, round the trunk, out through the gap opposite.
+- [ ] Sapwood: a whole pipe from end to end at speed; the widest hull fits the narrowest pipe.
+- [ ] Moss Giants: in between the teeth of an urn and out through the split in its side.
+- [ ] Hedge Maze: every lane can be flown, and a pilot who is lost can pop over the hedge and see the spires.
+- [ ] Traveller's Fans: down the row, the fans open and close; the gaps between two leaf stalks take a hull.
