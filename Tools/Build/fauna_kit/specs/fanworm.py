@@ -28,19 +28,19 @@ for k, a in enumerate(K.angles(N)):
         fold = {"dir": [round(-v, 6) for v in K.polar(1.0, b, 0.0)], "amp": 5.0, "waves": 0.1, "pow": 1.6}
         limbs.append(K.grown(f"Ray{k}{j}", None, [K.polar(1.4, b, -2.2), K.polar(8.0, b, 1.0), K.polar(18.0, b, 7.0), K.polar(27.0, b, 11.0), K.polar(31.0, b, 10.0)], girth=(0.9, 0.3), design="spar", section=2, step=7.0, sway=fold,
                              barbs={"count": 4, "length": [2.6, 4.4], "angle": 55.0, "sides": 2, "from": 0.35, "to": 0.96, "flutter": 0.0}))
-    collar = K.grown(f"Collar{k}", None, [P(1.2, -2.4), P(6.4, -4.6), P(10.6, -9.0), P(8.8, -14.0), P(6.4, -17.0)], girth=(0.8, 0.5), design="rib", section=2, step=2.8)
+    collar = K.grown(f"Collar{k}", None, [P(1.2, -2.4), P(6.4, -4.6), P(10.6, -9.0), P(8.8, -14.0), P(6.4, -17.0)], girth=(0.8, 0.5), design="rib", section=2, step=3.6)
     waist = [(0.8, -18.0)] + [q for j in range(6) for q in ((6.8 - 0.35 * j, -21.0 - 9.0 * j), (5.0 - 0.3 * j, -25.6 - 9.0 * j))] + [(0.8, -75.0)]
-    stave = K.grown(f"Stave{k}", "Core", [P(*q) for q in waist], girth=(0.8, 0.5), design="rib", section=2, step=4.6, sway=BEND)
+    stave = K.grown(f"Stave{k}", "Core", [P(*q) for q in waist], girth=(0.8, 0.5), design="rib", section=2, step=5.4, sway=BEND)
     limbs += [collar, stave]
     prisms += K.plates(stave, (0.32, 0.64), (0.6, 3.0, 5.0))
 for k in range(N):
     membranes += [K.web(f"Collar{k}", f"Collar{(k + 1) % N}", 2), K.web(f"Stave{k}", f"Stave{(k + 1) % N}", 4)]
 prisms.append(K.sting(tail, -91.6, 5.0))
 FORMS = {
-    "Time": K.form(limbs, N, "a current through the crown: ribbons off its rays.", grow=[("stream", "Ray{k}1", 0.97, (1.0, 0.2, -1.0), 38.0)], bare=["Ray{k}0", "Ray{k}2"]),
-    "Charge": K.form(limbs, N, "a feather with an edge.", grow=[("blade", "Collar{k}", 0.5, (1.0, 0.0, -0.8), 26.0)], bare=["Ray{k}0", "Ray{k}1", "Ray{k}2", "Collar{k}"]),
+    "Time": K.form(limbs, N, "a current past the crown: ribbons off its collar.", grow=[("stream", "Collar{k}", 0.55, (1.0, 0.1, -1.0), 38.0)]),
+    "Charge": K.form(limbs, N, "a feather with an edge.", grow=[("blade", "Collar{k}", 0.5, (1.0, 0.0, -0.8), 26.0)], bare=["Collar{k}", "Stave{k}"]),
     "Mass": K.form(limbs, N, "a house of stone: buttresses down the tube.", grow=[("prop", "Stave{k}", 0.5, (1.0, 0.0, -0.7), 16.0)]),
-    "Space": K.form(limbs, N, "a wider net.", grow=[("thread", "Ray{k}1", 0.97, (1.0, 0.2, -0.2), 40.0)]),
+    "Space": K.form(limbs, N, "a wider net: feelers off the tube.", grow=[("thread", "Stave{k}", 0.86, (1.0, 0.2, -0.9), 44.0)]),
 }
 
 
