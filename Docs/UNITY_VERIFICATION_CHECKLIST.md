@@ -1831,6 +1831,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 13. **FeatherStar**, **Moloch**, **SeaSpider**: do the feather star's two sets of plumes beat by turns, do the thorny devil's thorns read as thorns up close, and do the sea spider's stilts tread one after another?
 14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
 15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
+16. **Anomalocaris**, **Plesiosaur**, **Draco** (the flying lizard): does one wave run down the anomalocaris's flaps, do the plesiosaur's back oars beat after the front pair, and do the flying lizard's sails stay whole between the ribs?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -1932,6 +1933,27 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eruption**: dive through the crater into the hall, and leave by one of the three open gullies. Climb between the cloud's domes.
+2. **Raked Garden**: follow the band for two laps and check that you come back to where you began. Fly a round gate.
+3. **Atoll**: go in through a pass, down the blue hole, and out between the fins. Is the hall wide enough to turn in?
+4. **Mirror Flat**: fly one rainbow all the way round, through the plain twice. Does the lower world read as a reflection?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Riverrun, Travertine, Shepherd Moons and Tidal Tails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water, stairs, rings and spirals". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Riverrun**: follow the river all the way round to where you began. Is there room to turn in every bend? Climb a side stream.
+2. **Travertine**: skim a staircase from the top basin to the floor, then come back up behind the curtains of water.
+3. **Shepherd Moons**: race an outer ring as a road, over the wave beside a moon, and cross inward through the gaps.
+4. **Tidal Tails**: leave one heart along an arm and stay on it over the bridge into the next heart.
+5. Dunes, Dust Devils and Arches: the desert creatures and plants are there and at a sensible size.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.
@@ -2032,6 +2054,23 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. With a guest: the guest sees the same body carried and left standing.
 7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
 8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
+## 🔴 Cell kit: nine reworked cells (Garrett, 2026-12-24)
+
+1. **Nautilus** has a new shell, five times wider at the mouth than at the heart. Fly in and keep going: does the hull fit every door, and
+   does the shell fill the cell without crowding it?
+2. **Double Helix**: the loose rungs are now short twisted lengths. Can you still tell the great twists from them?
+3. Cones, Glass Sponge, Fiddleheads, Siphonophore, Combwild, Trumpets and Orb Webs only changed wall, core or sky: does the subject lead?
+
+## 🔴 Cell kit: Stringwork, Paper Cranes and Wingbeat (Garrett, 2026-12-24)
+
+Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Stringwork**: fly the tunnel all the way round. Does the hull fit the narrow waists? Can you slip out between two strings without a hit?
+2. **Paper Cranes**: can you tell the four stages of the folding as you pass them? Dive between a crane's wings and under its neck.
+3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
+4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
+5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 

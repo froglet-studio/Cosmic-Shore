@@ -2,7 +2,8 @@
 
 The twists are plants (TwinHelix, Tools/Build/subject_figures.py). The world is how such thread is kept: nine drums on
 an outer necklace, the thread wound nearly twice round each and hanging slack to the next. The drums are open tubes.
-Under them the core is wrapped in the same thread packed for the night, bead after bead, and loose rungs drift between.
+Under them the core is wrapped in the same thread packed for the night, bead after bead, and between the twists drift
+short lengths that broke off and still turn.
 """
 import math
 
@@ -83,17 +84,24 @@ def packed(w, rng):
                 w.part = "string"
                 w.rod([line[k - 1] * 441, line[k] * 436, line[k + 1] * 441], 5, 4, 12, W.BLUE, normal=d)
     room.see()
-    n = 0
-    for _ in range(900):
+    strings = 0
+    for _ in range(1500):                       # lengths that broke off and still turn: rung after rung round one bent line
         d = W.unit(rng.normal(size=3))
-        size = 24 + 26 * rng.random() ** 1.5
-        p = d * rng.uniform(540, 1130)
-        if n < 280 and room.free(p, size * 0.8 + 12):
-            axis = W.unit(rng.normal(size=3))
-            along = W.unit(np.cross(axis, rng.normal(size=3)))
-            rung(w, p, axis, along, size, W.TEAMS[n % 3], W.TEAMS[(n + 1 + n // 3 % 2) % 3])
-            room.see()
-            n += 1
+        many = int(rng.integers(6, 12))
+        size = rng.uniform(30, 52)
+        go = W.unit(rng.normal(size=3))
+        go = W.unit(go - d * (go @ d) * 0.7)
+        bend = W.unit(np.cross(go, rng.normal(size=3)))
+        start = d * rng.uniform(600, 1040)
+        at = [start + go * size * 0.62 * k + bend * 0.045 * size * (k - many / 2) ** 2 for k in range(many)]
+        if strings == 16 or not all(560 < np.linalg.norm(p) < 1110 and room.free(p, size + 30) for p in at):
+            continue
+        u, v = W.tangent_pair(go)
+        for k, p in enumerate(at):
+            a = 0.60 * k
+            rung(w, p, go, u * math.cos(a) + v * math.sin(a), size, W.TEAMS[strings % 3], W.TEAMS[(strings + 1) % 3])
+        room.see()
+        strings += 1
 
 
 def build(w):
@@ -129,7 +137,7 @@ SHOTS = {
     "drum": {"pos": [720, 120, 420], "target": [0, 260, 560], "fov": 78},
     "over": {"azimuth": 70, "elevation": 60, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
 }
-PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Helix", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Helix", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "TwinHelix", "element": "Time", "count": 7, "cap": 7, "sites": W.WATER, "scale": 5.0},
     {"species": "Fiddlehead", "element": "Space", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.8},

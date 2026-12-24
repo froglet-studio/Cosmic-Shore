@@ -168,3 +168,13 @@ def ferns(roots, goals, step, near, stop=400):
         if parent[i] >= 0:
             load[parent[i]] += load[i]
     return np.array(P), parent, root, load
+
+
+def wind(d, centres, turns, reach=0.50):
+    """The direction d after the space round each centre has turned: by `turns` radians at the centre, fading over `reach`.
+    A tidy straight layout becomes spirals, and lines that did not cross before do not cross after (Tidal Tails)."""
+    d = np.asarray(d, float)
+    for c, t in zip(centres, turns):
+        w = t * math.exp(-(math.acos(np.clip(d @ c, -1, 1)) / reach) ** 1.5)
+        d = d * math.cos(w) + np.cross(c, d) * math.sin(w) + c * (c @ d) * (1 - math.cos(w))
+    return W.unit(d)

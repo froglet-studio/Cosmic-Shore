@@ -5,7 +5,9 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
+    python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
+    python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
@@ -20,7 +22,8 @@ and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); t
     <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
-and offers the cell everywhere a cell can be played:
+A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
+branches never conflict. `list` offers every waiting cell everywhere a cell can be played:
 
     Menu_Main's Cell.CellConfigs    the Toy Box's Cell Selector and the Arkway
     Voyage's Cell.CellConfigs       the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
@@ -48,6 +51,7 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
 
@@ -333,7 +337,10 @@ def run(m, check):
     files = emit(m, w, Lad)
     if check:
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
-        bad += [f"{s} does not list the cell" for s in unlisted(m)]
+        if m.KEY in waiting.folders():
+            print("  waiting to be listed (cell.py list)")
+        else:
+            bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
     if len(w.c) > WHOLE:
@@ -350,9 +357,9 @@ def run(m, check):
     return True
 
 
-def enlist(m):
+def enlist(m, scenes=SCENES):
     """Offer the cell in the scenes that lack it. Every cell writes the same scenes, so this is never done by two at once."""
-    for name in unlisted(m):
+    for name in (s for s in unlisted(m) if s in scenes):
         scene = os.path.join(REPO, name)
         with open(scene, encoding="utf-8", newline="") as fh:
             text = fh.read()
@@ -394,8 +401,9 @@ def run_all(made, check):
             ok.append(passed)
     if not check:
         for m, passed in zip(made, ok):
-            if passed:
-                enlist(m)
+            if passed and unlisted(m):
+                waiting.add(m.KEY, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell")
+                print(f"  {m.NAME}: waiting to be listed. Commit its marker; the shared lists stay as they are")
     return ok
 
 
@@ -429,9 +437,73 @@ def try_on(argv):
     return 0
 
 
+def open_shot(m, w):
+    """The first of a cell's shots whose camera has open space round it. A cave's `whole` stands in the rock."""
+    import detail
+    import sky_look
+    room = detail.Room(w)
+    return next((n for n, shot in m.SHOTS.items() if room.free(np.array(sky_look.stand(shot)["pos"], float), 45, 0)), next(iter(m.SHOTS)))
+
+
+def atlas(keys):
+    """One shot of every cell on one page, by name. A picture newer than its cell file is kept, so a second run is quick."""
+    import look
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "atlas")
+    made, paths = cells(keys), []
+    for m in made:
+        path = os.path.join(out, f"{m.KEY}.png")
+        if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(os.path.join(HERE, "cells", f"{m.KEY}.py")):
+            w, _fit = build(m)
+            shot = m.SHOTS[open_shot(m, w)]
+            os.replace(look.shoot(w, {"atlas": shot}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0][0], path)
+            print(f"  {m.NAME}", flush=True)
+        paths.append(path)
+    print(look.sheet(paths, os.path.join(out, "atlas.png"), 6, labels=[m.NAME for m in made], width=480))
+    return 0
+
+
+def taken(m):
+    """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
+    import subprocess
+    def git(*args):
+        return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
+    here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
+    path = f"{here}/{m.KEY}.py"
+    base = git("merge-base", "HEAD", trunk).strip()
+    theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
+    ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
+    if theirs and base and theirs != ours and not git("ls-tree", base, path):
+        return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
+    for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
+        _ref, other, text = line.split(":", 2)
+        if other != path and text.split("=", 1)[1].strip().strip("'\"").lower() == m.NAME.lower():
+            return f"bleeding-edge's {other} is already called {m.NAME}"
+    return ""
+
+
+def list_waiting():
+    """Write every waiting cell into the shared lists, and take its marker away."""
+    import subprocess
+    import arenas
+    keys = list(waiting.folders())
+    if not keys:
+        print("no cell is waiting to be listed")
+        return 0
+    for m in cells(keys):
+        enlist(m)
+        waiting.remove(m.KEY)
+    if not arenas.write(keys):
+        return 1
+    return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
+
+
 def main(argv):
+    if argv == ["list"]:
+        return list_waiting()
     if argv and argv[0] == "try":
         return try_on(argv[1:])
+    if argv and argv[0] == "atlas":
+        return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]
@@ -451,6 +523,11 @@ def main(argv):
         print(__doc__)
         return 2
     keys = [a for a in argv if a not in ("--check", "write")]
+    if not check:
+        clash = [f"  FAIL {m.NAME}: {why}" for m in cells(keys) for why in (taken(m),) if why]
+        if clash:
+            print("\n".join(clash))
+            return 1
     ok = run_all(cells(keys), check)
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
