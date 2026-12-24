@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 from lineup import surface
@@ -148,6 +149,9 @@ def build(w):
     petals(w)
     crown(w)
     tendrils(w)
+    a, b, c = W.TEAMS
+    # flat sky-coloured petals, a gold crown ringed in white, and everything that holds the flower up in purple
+    D.paint(w, petal=a, stalk=a, crown=c, fringe=c, bract=b, tendril=b, anther=b, column=b, ovary=b, stigma=b)
     for k in range(18):
         a, th = k * W.GOLDEN, 0.42 + 0.012 * k
         d = FACE * math.cos(th) + around(a) * math.sin(th)

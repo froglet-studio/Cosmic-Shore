@@ -166,6 +166,8 @@ def build(w):
         w.sow(p + o * 16, o, W.CLIMB)
         w.sow(p - o * 16, -o, W.BASKET)
     fleet(w, np.random.default_rng(SEED))
+    swim, cover, feed = W.TEAMS
+    D.paint(w, bell=swim, float=swim, sailor=swim, bract=cover, mouth=feed, tentacle=feed)      # one colour to each kind of member
 
 
 SHOTS = {

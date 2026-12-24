@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import bodies as B
+import detail as D
 import ground as G
 import world as W
 
@@ -222,6 +223,9 @@ def build(w):
         wing(w, m)
     feelers(w)
     within(w)
+    a, b, c = W.TEAMS
+    # the old body, the wing cases and what is coming out of them
+    D.paint(w, ring=c, wingcase=b, wing=a, barb=a, antenna=a, tongue=a, winding=a, strut=a, silk=a, dust=a, edge=c, stud=c)
     B.plots(w, W.WATER, 8, air=(960, 1090))
 
 
