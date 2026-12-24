@@ -96,7 +96,7 @@ def build(w):
             if min(math.acos(np.clip(d @ m, -1, 1)) for m in MOUTHS) < 0.27:
                 continue
             h = float(roof(d)[0])
-            c = W.TEAMS[(hue(d) + 1) % 3]                      # against a wall that another family lights
+            c = W.TEAMS[hue(d)]
             sag = abs(math.sin(math.pi * swag * t))            # gathered up at intervals, as a curtain is
             l = float(reach(d)[0]) * (0.42 + 0.58 * sag)
             low = max(h - l, 500)
@@ -105,11 +105,11 @@ def build(w):
             z = h - 40 - 20 * (n % 2)
             while z > low:
                 a = z * 0.02 + n
-                w.add(d * z, W.frame(d, u * math.cos(a) + v * math.sin(a)), (14, 14, 25), c)
+                w.add(d * z, W.frame(d, u * math.cos(a) + v * math.sin(a)), (17, 17, 27), c)
                 z -= 36
-            w.add(d * (z + 8), W.frame(d, u), (22, 22, 25), c)   # the drop at the end
+            w.add(d * (z + 8), W.frame(d, u), (30, 30, 30), c)   # the drop at the end
             n += 1
-    w.part = "roof"                                            # tile by tile: each dome lit by the worms round it, the ribs dark
+    w.part = "roof"                                            # dark rock, so that only the worms shine
     D = seats(2700)
     H = roof(D)
     X = swell(D)
@@ -117,7 +117,7 @@ def build(w):
         u, v = W.tangent_pair(d)
         rib = abs(math.sin(CURTAINS * x))
         down = W.unit(sum(e * float(swell(W.unit(d + 0.02 * e))[0] - x) for e in (u, v)) + 1e-9 * u)
-        w.plate(d * (h + 16), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE if rib < 0.35 else W.TEAMS[hue(d)])
+        w.plate(d * (h + 16), W.unit(d + down * 0.18), down, (62, 8, 64) if rib > 0.35 else (44, 14, 60), W.BLUE)
     w.part = "river"                                           # quiet water: long blue strokes that run with the bends
     for k in range(-5, 6):
         for j in range(0, 900, 6):
@@ -160,5 +160,5 @@ FLORA = [
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"))]
+    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"), ("Firefly", "Mass"))]
 HIVES = []

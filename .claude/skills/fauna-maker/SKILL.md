@@ -398,6 +398,26 @@ seven at the first try and the eighth after it changed animals.
 - **Something long in front? Slide the body back and let the heart ride in the gap.** The law allows a quarter of the body ahead of the heart; the
   beetle's heart sits between its jaws (`SET`).
 
+**Six more the same way** (`anomalocaris`, `plesiosaur`, `draco`, `glaucus`, `horseshoecrab`, `ladybird`: all twelve answers right, 5 of 5 sure), and one redrawn:
+- **Extinct animals are easy to name.** Each has one drawing that everybody has seen, usually from above. Use that view.
+- **A new species can take an old one's name away.** Once there was a flying lizard, both judges called the frilled lizard one too. Put the nearest existing
+  body in every blind set, and redraw the older of the two when it loses.
+- **A ruff, collar or bell is a cone round the axis, not a fan at each side.** `K.polar(r, a + pi * ((j + 0.5) / RAYS - 0.5), z)` for each half, webbed across the
+  two seams (`Ray05` to `Ray10`, `Ray15` to `Ray00`): a full disc from in front, a blade from above.
+- **Redrawing a merged species keeps its prism count.** Fewer needs a person's yes (the performance rule).
+- **A flat fan of fingers opens about 65 degrees each way.** At 83 it was a starburst on a stalk.
+
+**Thirteen more** (seven old lab sketches redrawn, then `elephant`, `triceratops`, `ankylosaur`, `crane`, `stingray`, `starfish`; two fresh judges each, every one
+named in at least one round):
+- **A long front needs the heart inside it.** A beak, neck or trunk may lead by a quarter of the body, so slide the body back (`SET` in `pterosaur`, `crane`) and let
+  the crystal ride in the neck. Lengthen what trails, not what leads.
+- **The rim decides what a ribbed fan is.** Ribs with open ends: a bat's hand or a fish's fin. The same ribs closed by one round hem limb: an ear (`elephant`).
+- **Notches are feathers only while they are shallow.** A deep saw-tooth was "ragged" on the albatross and "bat membrane" on the swallow. About one unit is enough.
+- **A wider wing can be the wrong animal.** The lacewing, broadened because a judge called its wings narrow, became a moth to both. Judge again after a fix like that.
+- **Two separate limbs that should be one body need the same width where they meet.** Both ending on the axis is a wasp's waist.
+- **On an N of 5, point every sting straight behind** (`axis` 0, 0, -1): tilted ones differ by a hair and only one counts as the trailing end.
+- **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
+
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
   were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
 - **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
