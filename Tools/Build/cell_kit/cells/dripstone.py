@@ -177,6 +177,7 @@ SHOTS = {
     "forest": eye(PITS[3] * 620, W.unit(PITS[3] - 0.8 * W.tangent_pair(PITS[3])[1]) * 720, 88),
     "pit": eye(PITS[1] * 1330, PITS[1] * 500, 66),
 }
+PARTS = {"nucleus": "Gyroid", "membrane": "Fangs", "cytoplasm": ("Dust", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 14, "sites": W.WATER, "scale": 2.4},
     {"species": "CaveFlower", "element": "Time", "count": 12, "cap": 14, "sites": W.LEDGE, "scale": 2.24},
@@ -187,5 +188,5 @@ FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.68},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Time"), ("Wisp", "Time"), ("Ray", "Space"), ("Lantern", "Time"), ("Weaver", "Charge"), ("Salp", "Mass"), ("Clawfish", "Space"))]
+    ("Copepod", "Time"), ("Wisp", "Time"), ("Flittermouse", "Space"), ("Lantern", "Time"), ("WhipSpider", "Charge"), ("Olm", "Mass"), ("Clawfish", "Space"))]
 HIVES = []
