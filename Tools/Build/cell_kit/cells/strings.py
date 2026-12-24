@@ -74,7 +74,7 @@ _a = D[2]
 _b = D[int(np.argsort(-(D @ _a))[1])]
 _s = np.cross(_a, W.unit(_b - _a * (_a @ _b)))
 SHOTS = {
-    "whole": {"azimuth": 24, "elevation": 22, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": -85, "elevation": 17, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
     "mouth": eye(_a * 1120 + _s * 110, _a * 560 - _s * 20, 92),
     "waist": eye(_a * 610 - _s * 70, _a * 1000 + _s * 60, 98),
     "between": eye(W.unit(_a + _b + 0.6 * _s) * 800, W.unit(_a - 0.2 * _b) * 760, 96),

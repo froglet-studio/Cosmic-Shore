@@ -168,7 +168,7 @@ _c, _r = DOORS[_i][0]
 _n = BLADES[_i][0]
 _t = W.tangent_pair(_n)[0]
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 127, "elevation": 44, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "door": eye(_c - _n * 190 + _t * 70, _c + _n * 200, 88),
     "corner": eye(_c + _n * 130 + _t * 40, _c + _n * 160 + _t * 700 - W.unit(_c) * 200, 92),
     "rim": eye(W.unit(_c) * 1330 + _t * 420, W.unit(_c) * 650, 74),

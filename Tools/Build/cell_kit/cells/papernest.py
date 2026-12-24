@@ -127,7 +127,7 @@ def eye(at, to, fov=84):
 
 
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 65, "elevation": -2, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "between": eye(AXIS * 95 + _x * 880, AXIS * 100 + _y * 700, 92),
     "combs": eye(_x * 930 - _y * 330 + AXIS * 330, AXIS * 60 - _y * 500, 92),
     "door": eye(DOOR * 1340 + _x * 100, DOOR * 600, 74),
