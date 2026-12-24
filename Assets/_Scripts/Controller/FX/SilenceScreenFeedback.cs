@@ -415,7 +415,7 @@ namespace CosmicShore.Gameplay
 
         static IVesselStatus FindLocalPilot()
         {
-            foreach (var s in FindObjectsByType<VesselStatus>(FindObjectsSortMode.None))
+            foreach (var s in VesselStatus.Live)   // the registry, not a scene walk
             {
                 IVesselStatus status = s;
                 if (IsLocalHumanPilot(status)) return status;

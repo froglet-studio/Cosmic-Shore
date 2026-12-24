@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-24-fauna-gains-a-fauna-live-registry-onenab-79b2a4",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T15:20:58+00:00",
+  "area": "ecology: Fauna base",
+  "summary": "Fauna gains a Fauna.Live registry (OnEnable/OnDisable, now protected virtual; LightFaunaManager overrides and calls base) so the Starling swarm and pilot-sight fauna census stop walking the whole scene with FindObjectsByType<Fauna>. Same set, no behaviour change. Dec 24 perf sweep.",
+  "branch": "claude/perf-sweep-safe-batch",
+  "commit": "373e33d88"
+}

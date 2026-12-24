@@ -42,16 +42,18 @@ namespace CosmicShore.Gameplay
             MaybeSpawnGroup();
         }
 
-        void OnEnable()
+        protected override void OnEnable()
         {
+            base.OnEnable();
             // Match the project's SOAP wiring pattern: guard the runtime SO ref but
             // fail loud on a missing event ref (CLAUDE.md SOAP policy).
             if (cellData != null)
                 cellData.OnPhaseChanged.OnRaised += HandleCellPhaseChanged;
         }
 
-        void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             if (cellData != null)
                 cellData.OnPhaseChanged.OnRaised -= HandleCellPhaseChanged;
         }
