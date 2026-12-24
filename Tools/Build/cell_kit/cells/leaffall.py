@@ -104,14 +104,14 @@ def build(w):
     rng = np.random.default_rng(SEED)
     path = W.resample([gust(t) for t in np.linspace(0, 1, 500)], 10)
     p, g, x, y = T.frames(path)
-    n = 226
+    n = 150
     for k in range(n):                                          # round the wall of the tunnel by the golden angle
         i = int((k + 0.5) / n * (len(p) - 1))
         a = k * 2.39996
         t = k / n
         o = x[i] * math.cos(a) + y[i] * math.sin(a)
-        R = 158 + 30 * math.sin(k * 1.7)
-        S = 98 + 22 * math.sin(k * 2.9)
+        R = 186 + 30 * math.sin(k * 1.7)
+        S = 138 + 26 * math.sin(k * 2.9)
         c = p[i] + o * R
         lo = 428 + S * 0.9
         if np.linalg.norm(c) < lo:
@@ -143,7 +143,7 @@ SHOTS = {
     "leaf": {"pos": V(0.62, 0, 60), "target": V(0.62, 0.035, -40), "fov": 80},
     "down": {"pos": (gust(0.5) * 0.72).tolist(), "target": (gust(0.56) * 0.60).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Samara", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Samara", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Earthstar", "element": "Mass", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "LanternCap", "element": "Charge", "count": 14, "cap": 20, "sites": W.BED, "scale": 0.8},
