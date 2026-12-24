@@ -1754,12 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 Last Train, and four caves with their missing pieces back (2026-12-24)
+## 🔴 Last Train, House Lights, and four caves with their missing pieces back (2026-12-24)
 
-Never opened in Unity; Last Train, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+Never opened in Unity; Last Train, House Lights, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
 
 1. **Last Train**: in at the back of a carriage and out at the front, then on through the tunnel. Is there room for a big vessel, and does a train read as a train from across the hall?
 2. **Narrows** (terraces outside the canyon), **Boxwork** (rims round the outer blades), **Paper Nest** (litter on the core), **Glow-worm Grotto** (the whole roof): these pieces are new to the game. Does anything get in the way of a start?
+3. **House Lights**: along the front of a balcony, round the painted moon, between the rings of a chandelier, and out through a curtain. Does the hall feel like one great room, and is the scenery easy to dodge at speed?
 
 ## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
 
