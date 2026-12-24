@@ -32600,3 +32600,11 @@ No "after" number exists yet. Verified outside Unity only.
       from the first frame of the close; no black or frozen area.
 - [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
 - [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
+
+### Perf sweep safe batch (branch `claude/perf-sweep-safe-batch`, 2026-12-24, Garrett)
+
+Not compiled in Unity: the reference compile shows no errors in the changed files (the 33 it reports are packages it could not fetch).
+- [ ] Unity compiles with no new errors or warnings (watch for CS0114 on any Fauna subclass that declares its own `OnEnable`/`OnDisable`).
+- [ ] Voyage with a Jewel Wasp, Angler or Jacks hull (AI is enough): no once-a-second hitch; `FindObjectsOfType` is gone from those executors' `Update`.
+- [ ] Starling swarm and a pilot-sight fauna mark still find creatures as before.
+- [ ] Quests, What's New, Credits, Ark Squads and Crew Morale: art and text still clip at their edges; with the window closed, `KitRectMask2D.Clip` counts drop.

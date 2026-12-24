@@ -1014,7 +1014,7 @@ namespace CosmicShore.Gameplay
             if (Time.time < _vesselScanAt) return;
             _vesselScanAt = Time.time + 1f;   // once a second, not per frame (the Jacks' and the Angler's scan)
             _vessels.Clear();
-            _vessels.AddRange(Object.FindObjectsByType<VesselStatus>(FindObjectsSortMode.None));
+            _vessels.AddRange(VesselStatus.Live);   // the registry, not a scene walk (Dec 24 perf sweep: 3.7-4.2 ms per walk in Voyage)
         }
 
         // ------------------------------------------------------------------ the omni crystal

@@ -230,8 +230,8 @@ namespace CosmicShore.Gameplay
             {
                 _nextCensusAt = Time.unscaledTime + CensusSeconds;
                 _census.Clear();
-                var all = Object.FindObjectsByType<Fauna>(FindObjectsSortMode.None);
-                for (int i = 0; i < all.Length; i++)
+                var all = Fauna.Live;   // the registry, not a scene walk
+                for (int i = 0; i < all.Count; i++)
                     if (all[i] && all[i].Diet == _diet) _census.Add(all[i]);
             }
             var set = ctx.Set;

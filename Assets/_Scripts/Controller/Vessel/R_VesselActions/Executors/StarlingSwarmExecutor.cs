@@ -462,7 +462,7 @@ namespace CosmicShore.Gameplay
         void ScanFauna()
         {
             _fauna.Clear();
-            foreach (var f in FindObjectsByType<Fauna>(FindObjectsSortMode.None))
+            foreach (var f in Fauna.Live)   // the registry, not a scene walk
                 if (f && f.isActiveAndEnabled) _fauna.Add(f);
         }
 
