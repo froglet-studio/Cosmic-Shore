@@ -363,6 +363,12 @@ seven at the first try and the eighth after it changed animals.
 - **A towed thing hangs from its own cord** (`Cord` from the core, the nest and the last tail both children of it): the sting must ride a limb with no children (law L5).
 - **A ring of long feelers in front** leaves no lead for what a form grows on them: hang Time's ribbons and Space's threads from the collar and the tube.
 
+**The ice three** (`penguin`, `walrus`, `narwhal`): the first two were named with certainty by both readers at the first look.
+
+- **Look in the lab before you draw.** The narwhal already had a body and a place in the shapeshifter's corpus; it only lacked its port and four forms.
+- **An animal known by its profile may not survive the mirror.** The ibex is its two swept horns seen from the side. Mirrored about the core they read as a
+  beetle's jaws, and a second drawing did too. It was dropped. Choose animals whose name is in the outline from above: flippers, tusks and a tail did it here.
+
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
 
 - **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function

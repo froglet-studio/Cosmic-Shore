@@ -645,6 +645,9 @@ Each of these was wrong in the first picture and right after the change named.
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
 * **Count the parts it prints.** The foxglove's first bells were 19 on one side at 4.3 u apart: 261 plates of 270 were left and most had shrunk to crumbs.
   Fourteen bells in two files, each with a clear gap under the last, read at once. When a part repeats, give it its own room before its shape.
+* **A field of small things wants fewer of them.** Fifteen stems of cotton grass with thin tufts were a tangle; nine, spaced wider, each tuft of fat threads
+  blown one way, were cotton grass. One shared direction (the wind) ties separate stems into one plant.
+* **A tapering point is one line of plates**, each narrower than the last on the same axis. The gentian's points came apart while each plate had its own angle.
 * **A flat subject is allowed to be flat.** The traveller's palm is one fan with nearly nothing edge-on, and that is what names it. Cup the leaves off the plane a little.
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
 * **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
