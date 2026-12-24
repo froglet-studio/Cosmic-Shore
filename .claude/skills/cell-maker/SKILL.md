@@ -64,7 +64,7 @@ something grown, something left. Look for the answer in this order and stop at t
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
 | **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets, Glass Sponge, Double Helix, Curtains |
-| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
+| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | Wingbeat |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
 and the glass sponges among them. A plant here need not look like a plant: it is a form that grows outward from its
@@ -242,7 +242,8 @@ rich with it in one day. What worked:
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
-  (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes). Add yours.
+  (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
+  wingbeat (Wingbeat). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -250,7 +251,7 @@ rich with it in one day. What worked:
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
 - **The cell's own creatures eat it, the thickest place first.** In a calm cell every grazer heads for the densest mass that is not its own
   colour, so a herd opens one hole at a time. Twenty-four grazers took a sixth of Stringwork in five minutes, one whole stretch of tunnel
-  within two (measured in Amoebius). That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
+  within two (measured in Amoebius); Combwild, whose bees and plants build as fast, ended three minutes heavier than it began. That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
   as well as at the first second, and see that the cell still reads with a hole in its thickest part: a line repeated eight times does.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `richness.py` prints how
@@ -290,6 +291,8 @@ Lessons from the pictures so far:
 - **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
   cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
   flat star by its own thickness for the same reason.
+- **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
+  near part, a hand behind its arm, or it reads as a fan.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
