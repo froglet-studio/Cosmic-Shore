@@ -152,10 +152,10 @@ FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 3.0},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},
     {"species": "Thistledown", "element": "Time", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.3},
-    {"species": "Earthstar", "element": "Mass", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "Baobab", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.9},
     {"species": "BeardLichen", "element": "Time", "count": 12, "cap": 16, "sites": W.WATER, "scale": 0.8},
     {"species": "Tendril", "element": "Space", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Time"), ("Dragonfly", "Space"), ("Spore", "Time"), ("Beetle", "Charge"), ("Tern", "Mass"), ("Wisp", "Space"), ("Rootvole", "Time"))]
+    ("Swift", "Time"), ("Dragonfly", "Space"), ("Spore", "Time"), ("FrilledLizard", "Charge"), ("Tern", "Mass"), ("Tumbleweed", "Space"), ("Jerboa", "Time"))]
 HIVES = []

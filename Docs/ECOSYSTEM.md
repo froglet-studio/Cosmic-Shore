@@ -14162,6 +14162,31 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
 Ocotillo grow in Dunes and Arches.
 
+**Water, stairs, rings and spirals** (2026-12-24):
+
+- **Riverrun**: one river that winds round the whole world and closes on itself, with a cliff outside each bend and a beach inside,
+  five side streams that step down from springs, and five falls that drop to pools on the core. The bed is unbroken strands of water.
+- **Travertine**: six staircases of scalloped hot-spring basins, each pouring into the next, over a floor of pools. The stairs run
+  from axis to axis a quarter turn on from each other, so no side of the world is bare.
+- **Shepherd Moons**: sixteen rings, each leaning a little further than the one inside it, so a flat subject becomes a twisted bowl.
+  Four kinds of ring, and ten cratered moons that raise a wave in the ring beside them. The core is a cratered moon.
+- **Tidal Tails**: four spiral galaxies whose arms run from heart to heart. The arms are laid straight, then `land.wind` turns the
+  space round each heart, so they spiral and never cross. The core carries the lines of equal pull.
+
+Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
+Arches.
+
+**Fire, gravel, reef and reflection** (2026-12-24):
+
+- **Eruption**: a hollow volcano with a hall of fire under its crater, an anvil cloud built of domes, bombs on long arcs, and five
+  lesser cones with fountains. Lava runs in unbroken ropes down the gullies and round the core.
+- **Raked Garden**: a stone garden on a band with three half turns, so it has one side and one edge. Raked lines break into rings
+  round every boulder, and each boulder stands out of both faces. Small round gardens float over the two open sides.
+- **Atoll**: six hollow reefs under one sea. Coral fins with sand chutes between them, table corals on the ledges, a swell that bends
+  round every reef (level lines of the distance to the nearest rim), and a blue hole from each lagoon down into the reef.
+- **Mirror Flat**: a net of salt ridges halfway out. `both` lays every prism above it and again below in the next team's colour, so
+  rainbows close into rings.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
@@ -14208,6 +14233,40 @@ takes the core for its heart, a long creature that walks and guards a clutch, an
 
 What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
 small creatures that link into a chain that heals, and a flock that settles into a ring round food.
+
+**Built houses and long sleepers** (2026-12-24):
+- **Wentletrap**: an open spiral shell of ribs, wide at the mouth and tight at the top, to be flown up the inside.
+- **Spiral Worms**: sixteen pairs of feathered corkscrews standing on a coral of small cups.
+- **Chrysalis**: a hanging case split down the front, two crumpled wings, feathered antennae and a coiled tongue coming out.
+- **Pangolin**: a scaled sleeper curled once and a third round the core, scales raised along its back, a pup on its tail, its
+  tongue out among the anthills. Its claws are danger prisms.
+
+What they ask of the game: a creature that adds to its own shell, a rooted worm
+that snaps into its tube, a creature that waits in a shell and comes out as another, and a giant that sleeps curled up.
+
+**Hunters, fighters and hoverers** (2026-12-24):
+- **Lionfish**: a banded hunter arched over the core, thirty fin rays spread round it, a shoal of glass fish penned beneath. The
+  dorsal spines are danger prisms.
+- **Venus Comb**: a spired shell with the core in its last whorl, three combs of spines down its length, sand dollars on the floor.
+- **Stag Beetles**: two beetles with their jaws locked above the core, one with its wings thrown open, oak leaves falling.
+- **Huntsman**: a spider on eight hollow banded legs over the core, young on her back, an egg sac beneath, peeling bark below.
+- **Hummingbirds**: four birds hovering at one vine, each wing drawn at five moments of its beat, rings of air under them.
+
+What they ask of the game: a hunter that pens prey with its fins, a shell that grows in stages, rivals that wrestle for a place,
+a spider that hunts on foot and carries its young, and a bird that hovers and leaves rings of air that push.
+
+**Forces, bones and nerves** (2026-12-24):
+- **Linked Rings**: 35 whole rings and the arcs of 36 wider ones, the circles of the Hopf fibration, so each whole ring passes once
+  through every other.
+- **Serpent Knot**: a snake's skeleton tied in a trefoil round the core, its tail in its mouth, with eggs and skeletons of its young
+  in the bends. Its longest fangs are danger prisms.
+- **Smoke Ring**: one sheet rolled two and a half times and bent into a hoop round the core; the corridor between the rolls has no end.
+- **The Horsefly**: a head with the core inside, two banded eyes made of open six-sided cells. The tips of its blades are danger prisms.
+- **Nerves**: three cables threaded through strings of hollow barrels, forked arms with thorns, and grains hanging in the gap where a
+  cable ends.
+
+What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
+creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
 
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
@@ -14264,6 +14323,9 @@ wide enough to fly between) and Rafflesia (a dark floor). 221 to 489 prisms. The
 
 **Plants that are one crown on one stem** (`Tools/Build/crown_figures.py`, 2026-12-24): TreeFern (wet forest), TableCoral (a reef: fly between its tables),
 Groundsel (high cold ground) and Foxglove (a clearing). 350 to 541 prisms.
+
+**Plants of ice and high cold ground** (`Tools/Build/cold_figures.py`, 2026-12-24): FrostFlower (new ice), CottonGrass (all bent by one wind), Edelweiss and Gentian
+(rock). 336 to 543 prisms. They go with the Penguin, Walrus and Narwhal.
 
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
