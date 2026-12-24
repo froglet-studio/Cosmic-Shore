@@ -182,6 +182,7 @@ namespace CosmicShore.Gameplay
         bool _turnUsesMatrix, _turnBent;
         float _turnGap = -1f;
         float[] _capPhi, _capQ;
+        float _capScale = 1f;
 
         Quaternion[] _rest;
         Vector3[] _seat;
@@ -252,6 +253,7 @@ namespace CosmicShore.Gameplay
                 _turnDraw = new float[6 * _field.M];
                 _turnOther = new float[6 * _field.M];
                 _turnZOther = new float[FaunaTurnField.ZDim];
+                GatherCapPoints();
             }
         }
 
@@ -366,6 +368,7 @@ namespace CosmicShore.Gameplay
                 System.Array.Fill(_turnWritten, 1f);      // so the zeros are written once
                 _turnBent = false;
                 _turnGap = -1f;
+                _capScale = 1f;
             }
             _turnPrevPosition = transform.position;
             _turnPrevRotation = transform.rotation;
@@ -592,7 +595,13 @@ namespace CosmicShore.Gameplay
                 for (int i = 0; i < _turnDraw.Length; i++) _turnDraw[i] = _turnAPrev[i] + (_turnA[i] - _turnAPrev[i]) * f;
             }
             else System.Array.Copy(_turnA, _turnDraw, _turnA.Length);
-            if (FaunaTurnTrial.CapBend) CapTheBend();
+            // the cap's scale is worked out when what is drawn changes (a new sample, or every frame while blending)
+            if (FaunaTurnTrial.CapBend)
+            {
+                if (took || FaunaTurnTrial.BlendSamples) _capScale = CapScale();
+                if (_capScale < 1f)
+                    for (int i = 0; i < _turnDraw.Length; i++) _turnDraw[i] *= _capScale;
+            }
 
             // a change too small to see is not written: a body swimming straight lets its skins batch again
             float most = 0f, size = 0f;
@@ -633,11 +642,11 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The trial's cap: the furthest any checked point is moved (body lengths) is brought down to
+        /// The cap: the scale (at most 1) that brings the furthest any checked point is moved (body lengths) down to
         /// <see cref="FaunaTurnTrial.CapShare"/> by shrinking the whole bend, so its shape is kept. The points are the
-        /// riders' seats and up to 256 of the skins' own vertices (when their meshes are readable), gathered once.
+        /// riders' seats and up to 64 of the skins' own vertices (when their meshes are readable), gathered once in Awake.
         /// </summary>
-        void CapTheBend()
+        float CapScale()
         {
             if (_capPhi == null) GatherCapPoints();
             int m = _field.M, n = _capQ.Length / 3;
@@ -648,10 +657,9 @@ namespace CosmicShore.Gameplay
                 worst = Mathf.Max(worst, ox * ox + oy * oy + oz * oz);
             }
             worst = Mathf.Sqrt(worst);
-            if (worst <= FaunaTurnTrial.CapShare) return;
-            float scale = FaunaTurnTrial.CapShare / worst;
-            for (int i = 0; i < _turnDraw.Length; i++) _turnDraw[i] *= scale;
+            if (worst <= FaunaTurnTrial.CapShare) return 1f;
             FaunaTurnTrial.Capped++;
+            return FaunaTurnTrial.CapShare / worst;
         }
 
         void GatherCapPoints()
@@ -677,7 +685,7 @@ namespace CosmicShore.Gameplay
                     if (!mesh || !mesh.isReadable) continue;
                     mesh.GetUVs(3, uv3); mesh.GetUVs(4, uv4); mesh.GetVertices(vertices);
                     if (uv3.Count != vertices.Count || uv4.Count != vertices.Count) continue;
-                    int step = Mathf.Max(1, vertices.Count / 256);
+                    int step = Mathf.Max(1, vertices.Count / 64);
                     for (int v = 0; v < vertices.Count; v += step)
                     {
                         Vector3 p = (vertices[v] - turnCentre) / turnLength;

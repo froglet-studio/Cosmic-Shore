@@ -3,8 +3,8 @@ namespace CosmicShore.Gameplay
     /// <summary>
     /// A side-by-side TRIAL of the learned turn field (Garrett, 2026-12-20: "make something i can use to test and de-risk
     /// your suggestions ... compare both the advanced and simplified versions to make sure we don't lose quality in the
-    /// pursuit of simplicity"). The bend defaults to the matrix; every other switch defaults to the game as it shipped,
-    /// so nothing else changes until a person flips one (FrogletTools ▸ Fauna ▸ Turn Field Trial, in Play mode); nothing is saved into any asset.
+    /// pursuit of simplicity"). The defaults are the matrix plus the fixes that passed a
+    /// headless A/B against the game as shipped; each one can be switched back (FrogletTools ▸ Fauna ▸ Turn Field Trial, in Play mode); nothing is saved into any asset.
     ///
     /// <list type="bullet">
     /// <item><see cref="Field"/>: which version bends a grown body. <see cref="Version.Matrix"/>, the single-matrix twin
@@ -31,20 +31,36 @@ namespace CosmicShore.Gameplay
     {
         public enum Version { Matrix = 0, Network = 1, Split = 2 }
 
+        // Defaults (2026-12-24 headless A/B against the game as shipped, 9 unseen bodies; Tools/Build/fauna_kit/turn_field/TRIAL.md):
+        // the fade fix, the cap, sampling after the move and hitch smoothing passed and are on; blending failed (it
+        // delays the bend a sample and costs ~15% follow-through for 0.13% of body length of judder) and is off.
         public static Version Field = Version.Matrix;
         public static bool BlendSamples;
-        public static bool KeepRowsThroughFades;
-        public static bool CapBend;
-        public static bool SampleAfterMove;
-        public static bool SmoothHitches;
+        public static bool KeepRowsThroughFades = true;
+        public static bool CapBend = true;
+        public static bool SampleAfterMove = true;
+        public static bool SmoothHitches = true;
         public static bool Measure;
+
+        /// <summary>Every switch to its default (above).</summary>
+        public static void ResetToDefaults()
+        {
+            Field = Version.Matrix; BlendSamples = false; KeepRowsThroughFades = CapBend = SampleAfterMove = SmoothHitches = true;
+            Measure = false;
+        }
+
+        /// <summary>The game as it shipped before the trial (2026-12-19): the network, no fixes. For comparison.</summary>
+        public static void OldGame()
+        {
+            Field = Version.Network; BlendSamples = KeepRowsThroughFades = CapBend = SampleAfterMove = SmoothHitches = false;
+        }
 
         /// <summary>The cap: unity_port.py grows each grown mesh's bounds by this share of its length (basis.py REACH_SHARE).</summary>
         public const float CapShare = 0.4f;
 
-        /// <summary>True when every switch is at its default (the matrix, no fixes).</summary>
-        public static bool AtDefaults => Field == Version.Matrix && !BlendSamples && !KeepRowsThroughFades && !CapBend
-                                        && !SampleAfterMove && !SmoothHitches && !Measure;
+        /// <summary>True when every switch is at its default.</summary>
+        public static bool AtDefaults => Field == Version.Matrix && !BlendSamples && KeepRowsThroughFades && CapBend
+                                         && SampleAfterMove && SmoothHitches && !Measure;
 
         // ── what the bodies report (written on the main thread by GrownLimbDriver) ──
         /// <summary>Bodies bending with the network / the matrix at the last count.</summary>

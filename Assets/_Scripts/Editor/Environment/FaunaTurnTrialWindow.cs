@@ -12,7 +12,7 @@ namespace CosmicShore.Editor.Froglet
     /// bodies use each version and, when measuring, how far apart the two would draw them.
     ///
     /// <para>Reader plus a runtime switch: it writes no assets, so it needs no ship panel (Docs/TOOLING.md). The switches
-    /// are machine-local and live only in memory: every Play starts at the defaults (the matrix, no fixes) unless "Keep for next Play" is on
+    /// are machine-local and live only in memory: every Play starts at the defaults (the matrix and the fixes that passed) unless "Keep for next Play" is on
     /// (EditorPrefs). Guide: Tools/Build/fauna_kit/turn_field/TRIAL.md.</para>
     /// </summary>
     public class FaunaTurnTrialWindow : EditorWindow
@@ -39,7 +39,7 @@ namespace CosmicShore.Editor.Froglet
             if (change != PlayModeStateChange.EnteredPlayMode) return;
             FaunaTurnTrial.ResetStats();
             if (EditorPrefs.GetBool(KeepKey, false)) Restore(EditorPrefs.GetInt(StateKey, 0));
-            else Restore(0);
+            else FaunaTurnTrial.ResetToDefaults();
         }
 
         static int Pack() =>
@@ -87,10 +87,10 @@ namespace CosmicShore.Editor.Froglet
             Note("Split puts the network on every other creature, so both versions swim in the same shot. Look for: " +
                  "tails that lag or overshoot differently, ribbons that stretch more, shimmer while jostled.");
 
-            Section("The fixes, one at a time");
+            Section("The fixes, one at a time (defaults: all on except blending)");
             FaunaTurnTrial.BlendSamples = Toggle("Blend between 30 Hz samples", FaunaTurnTrial.BlendSamples,
-                "Draw the bend between the last two samples instead of holding then stepping it. Watch thin ribbons " +
-                "for a doubled edge or stepping at 60 fps and above. Costs 33 ms of lag.");
+                "Off by default: it failed its A/B (delays the bend one sample, ~15% less follow-through, to remove " +
+                "0.13% of body length of stepping). Draws the bend between the last two samples instead of holding it.");
             FaunaTurnTrial.KeepRowsThroughFades = Toggle("Keep the bend through fades", FaunaTurnTrial.KeepRowsThroughFades,
                 "Re-state the bend every frame while bent, so a spindle fade cannot drop it. Watch a turning creature " +
                 "that is hit or dies: does it snap straight?");
@@ -104,14 +104,13 @@ namespace CosmicShore.Editor.Froglet
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (FrogletEditorPalette.ColorButton("All fixes on", FrogletEditorPalette.Jade, 120f, outline: true))
-                    FaunaTurnTrial.BlendSamples = FaunaTurnTrial.KeepRowsThroughFades = FaunaTurnTrial.CapBend =
-                        FaunaTurnTrial.SampleAfterMove = FaunaTurnTrial.SmoothHitches = true;
-                if (FrogletEditorPalette.ColorButton("Back to defaults", FrogletEditorPalette.Slate, 150f, outline: true))
+                if (FrogletEditorPalette.ColorButton("Back to defaults", FrogletEditorPalette.Slate, 130f, outline: true))
                 {
-                    Restore(0);
+                    FaunaTurnTrial.ResetToDefaults();
                     FaunaTurnTrial.ResetStats();
                 }
+                if (FrogletEditorPalette.ColorButton("Old game (network, no fixes)", FrogletEditorPalette.Slate, 200f, outline: true))
+                    FaunaTurnTrial.OldGame();
             }
 
             Section("Measure");
