@@ -259,6 +259,16 @@ rich with it in one day. What worked:
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `look`, `form` and
   `write` name each part that lost prisms (`refused: crust 900 of 1,200`): read that line before you wonder where a floor went.
+- **A clear animal is a net, not a skin.** Lay two sets of thin ribs that cross in diamonds, 18 units apart in depth, and put solid
+  organs inside in another colour (`waterflea.py`): it reads as glass from outside and as a room from inside. Leave a real way in.
+- **Cut a machine open.** The Smallest Motor was hidden by its own skin until a wedge of the skin was left out, as in a textbook drawing.
+  Put the first camera in front of the cut.
+- **One subject at many moments** is a cell of its own kind (`somersault.py`): the same body in eight poses round a ring, each pose leading
+  into the next. Keep the ground it stands on thin and low, or it hides the movement.
+- **Give the subject the empty space.** The Haul began with five small walkers among three tracks and nobody could find them. Three giants on
+  one track, alone in their colour, read at once. When the subject gets lost, take things away before you enlarge it.
+- **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
+  at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
@@ -353,6 +363,9 @@ voyage lists in two scenes, the world library, the species catalog) and drops a 
 branches then share no file: neither has to rebuild when the other lands, and `git merge` is enough to take the trunk in. `write`
 refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` first.
 
+New plants and creatures wait the same way: `python3 Tools/Build/author_ecology_species_catalog.py --wait` drops a marker per species
+in `cell_kit/waiting/species/` and leaves the species catalog as the trunk has it. Only the listing below writes that file.
+
 A waiting cell is in the project and in no menu. Once cells have landed, ONE small pull request lists them all:
 
 ```bash
@@ -364,8 +377,8 @@ python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
 Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
 plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
 
-**A new species still writes shared lists** (the species catalog, the Spawn Matrix). For such a branch, and for one that listed its cells
-the old way, never resolve those lists by hand:
+**A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
+a branch, and for one that listed its cells the old way, never resolve a list by hand:
 
 ```bash
 python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check

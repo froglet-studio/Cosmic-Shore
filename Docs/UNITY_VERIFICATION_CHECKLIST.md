@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Bone Beds**: fly through a rib cage from end to end, then follow the footprints round the core. Can you tell the sea lizards, fish, ferns and ammonites apart at speed?
+2. **Stone Sleepers**: in at a doorway, round a lotus pillar, then right up to a face. Do the faces look peaceful from every side?
+
 ## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1805,6 +1812,13 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Giant Clams**: drop into a gape and out over the lip. Does the mantle read as one soft sheet?
+2. **The Long Walk** and **Long Legs**: find the small elephants and the small cranes. Do they stay clear of the great ones?
 
 ## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
 
@@ -2051,6 +2065,18 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
+
+1. **House of Cards**: fly through a tower between two leaning pairs. Is the gap wide enough?
+2. **Two Cities**: fly down a street, then roll over into the other city. Is it clear which way is which?
+3. **Ship Graveyard**: go in at a broken stern and out between the ribs.
+4. **Endgame**: follow one line of hoops from end to end. Does it feel like a move?
+5. **The Stacks**: slip through an empty shelf, then fly inside a flock of books.
+6. **Badlands**: weave a row of spires at speed. Is there room to turn between them?
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Gorge, crystals and a day out". Never run in Unity. Toy Box, Cell Selector.
@@ -2236,6 +2262,21 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: The Smallest Motor, Somersault, The Haul, two cells recoloured (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **The Smallest Motor**: come up through the drum, pass between the wheel and the studs, then rise through the bearing into the hook. Is each gap wide enough for a large vessel?
+2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
+3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
+4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+
+## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **Water Flea**: enter by the open front, between the combs. Can a large vessel follow the gut round her back without catching the young?
+2. **The Fold**: dive down the barrel of arrows, then fly through a coil from end to end. Is the coil wide enough for a large vessel?
+3. **Great Heart**: from a distance, is it a heart at once? The muscle is gold, the great vessel violet and the smaller vessels blue.
 
 ## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
 
@@ -33110,3 +33151,15 @@ tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Uni
 - [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
 - [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
 - [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
+
+## 🔴 Eight forests, Pixie Cups to The Avenue (2026-12-24, `claude/forest-cells-10`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pixiecups,liverworts,pollengrove,thorns,umbrellaleaves,twoleaves,mistletoe,avenue}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Avenue: both roads can be raced once round under the boughs, and both crossings are open.
+- [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
+- [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
+      are thinned there. Check that they still read.
