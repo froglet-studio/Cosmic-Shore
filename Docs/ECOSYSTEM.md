@@ -14128,8 +14128,9 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 **The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
 (level lines over a ball, wind lines, even dealing along a line):
 
-- **Dunes**: fifteen crescents marching round the core on one wind, and a star dune with four ridges at each still pole. A
-  dark crawl under the sheet of ripples. 8,699 prisms.
+- **Dunes** (redrawn the same day): nine great ridges run from pole to pole on one height field, slow and rippled on the windward side,
+  steep and combed downhill on the lee, and wind together into a star at each pole. A ridge has one colour and its lee another, so the
+  swing of the brinks reads from anywhere; pits in the streets drain to the core, and small crescents march along them.
 - **Great Wave**: six waves, each smooth at one end, a barrel in the middle and foam at the other, so one flight along the
   crest sees a wave's whole life. 9,594 prisms.
 - **Dust Devils**: eight hollow funnels between the sand and the sky, each turning against its neighbours. The lines on the

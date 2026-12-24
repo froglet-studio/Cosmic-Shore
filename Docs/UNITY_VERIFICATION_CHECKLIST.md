@@ -1920,6 +1920,13 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Dunes redrawn; Dust Devils, Lightning Glass, Icefall and Shepherd Moons polished (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
+2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
 ## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
