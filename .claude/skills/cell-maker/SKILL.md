@@ -21,7 +21,7 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
-`Tools/Build/cell_kit/lineup.py` and `lineup_next.py` hold concepts that are drawn but not built, each with what a pilot does there, the
+`Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
 - **One subject.** A living thing or something it makes, at a size nobody has met it. "Six jellyfish in procession", not
@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets, Glass Sponge, Double Helix, Curtains |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -96,6 +96,21 @@ does; the world then holds only what lies under it. The steps:
    and mend. A picture shows a plant only at the moment its shoots stop.
 5. Plant the big ones as Time. Space thins a leaf's blade and Mass is armoured (an octahedron three times the box), so a
    form made of blades reads as a fern or a haystack in them. A form made of struts is best as Space.
+
+**When shoots and leaves cannot make it** (a woven basket, a twist with rungs, a curtain), draw it prism by prism as a figure
+in `Tools/Build/subject_figures.py` (`FigureFlora`, ECOSYSTEM 73) and add nothing in C#:
+
+1. Sketch it in cell units as chains that start at the crystal, and look at it from the side and from above before anything
+   else. A form that hugs the ground must bend with the core: 424 out from the middle.
+2. Leave 33 units round the crystal (6.6 as drawn). Use the hole: a gate in a curtain, the foot of a basket.
+3. `faces = True` when the form has a front or leans one way. It then stands with that way level and pointing east, so a ring of
+   sites makes a ring of curtains. Without it every plant is turned at random, and a picture that looks right is luck.
+4. `pace` under 1 for a long thin form: it lays one ring a tick, and forty rings at five seconds is a long wait.
+5. Pass `foot=` when the lowest point is not where it stands, or the plant is lifted by its own droop.
+6. **A new plant touches no shared list.** Put it in a `*_figures.py` (yours, or a new one): its row in `SPECIES` is `(drawing, one line,
+   "what the player reads in the Spawn Matrix")`. The asset writer, the Spawn Matrix and the heart check find it by themselves.
+7. **Find room by search, not by eye.** Try a few hundred sets of sites, keep the one whose plants stay furthest apart,
+   write those directions into the cell file as numbers, then count crossings between plants and with the world's own prisms.
 
 Then write it in the cell's file, one sentence each. `cell.py` refuses a cell without it:
 
@@ -158,6 +173,20 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 5. It looks like none of the shipped worlds and none of the other cells made here.
 
 6. Its origin can be read from the picture, or at least nothing in the picture contradicts it.
+7. **It is rich to fly, measured:** `python3 Tools/Build/cell_kit/richness.py <key>`. The picture from outside flatters a cell: twelve
+   big things round a ball fill it, and a pilot between them sees the void. This flies 240 places and looks along the way.
+
+   | | What it says | Aim for |
+   |---|---|---|
+   | view | how much of the middle view holds something within 600 units | 25 or more |
+   | bare | views that are nearly empty | 10 or fewer |
+   | three | views with something near, in the middle and far, which is what depth is | 45 or more |
+   | close | prisms that pass within 90 units of the wing | 3 or more |
+
+   When it was first run (2026-12-24) the middle cell of 35 had view 14, bare 28, three 20 and close 0. Brain Coral, Rose, Gill Hall and
+   Medusae came out best. What moves the numbers is the setting: ground on the core that belongs to this cell alone, something
+   between the big things, and something small along the line to fly. Adding more of the subject moves them little. The aim
+   is a floor for a finished cell and not a score: a cell that is all line may stay under `view` if `three` and `close` hold.
 
 Lessons from the pictures so far:
 
@@ -182,6 +211,17 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
+
+**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
+catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+
+```bash
+python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
+python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
+```
+
+It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
+few cells and merge it as soon as it is green: a branch that waits meets every other branch.
 
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,

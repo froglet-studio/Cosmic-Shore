@@ -203,6 +203,8 @@ FLORA = [
                                      "GhostBells", "ShelfStair", "Earthstar")],
     # the small of two cells (Tools/Build/bloom_figures.py, 2026-12-24), each also in its cell
     *[(n, lifeform_set(n)) for n in ("Rose", "BrainCoral")],
+    # the subjects of four cells (Tools/Build/subject_figures.py, 2026-12-24)
+    *[(n, lifeform_set(n)) for n in ("VenusBasket", "TwinHelix", "Aurora", "SeaFan")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -403,6 +405,10 @@ DESCRIPTIONS = {
     "GhostBells": "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant.",
     "ShelfStair": "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant.",
     "Earthstar": "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant.",
+    "VenusBasket": "A glass sponge: a woven basket you can dive into, ledges winding up its outside, its crystal in the foot. Each element is its own plant.",
+    "TwinHelix": "Two strands wound round one line with a rung at every step; it climbs, then leans over. Each element is its own plant.",
+    "SeaFan": "A lace fan: thick limbs dividing into twigs in one plane, spread square to the current, with two windows in it. Each element is its own plant.",
+    "Aurora": "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant.",
     "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
     "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
     "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
@@ -484,10 +490,23 @@ def upsert(toy, key, name, row):
     return toy[:start] + section + toy[end:]
 
 
+def add_drawn_plants():
+    """A plant drawn as a figure (Tools/Build/*_figures.py) that no row above names gets its row here, with the third entry of
+    its own SPECIES row as the player's description. A new plant so touches no shared list, and two branches do not collide."""
+    import flora_figure
+    named = {n for n, _paths in FLORA}
+    for n, row in flora_figure.drawings().items():
+        if n not in named:
+            FLORA.append((n, lifeform_set(n)))
+        if n not in DESCRIPTIONS and len(row) > 2:
+            DESCRIPTIONS[n] = row[2]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
+    add_drawn_plants()
 
     # Bench-only configs first: the rows below resolve their guids from the metas on disk.
     drifted = []

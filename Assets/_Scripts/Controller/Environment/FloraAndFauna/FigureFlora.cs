@@ -106,7 +106,9 @@ namespace CosmicShore.Gameplay
             }
 
             Vector3 up = GrowthUp;
-            transform.rotation = Quaternion.AngleAxis(Random.Range(0f, 360f), up) * Quaternion.FromToRotation(Vector3.up, up);
+            transform.rotation = _figure is { Faces: true }
+                ? Quaternion.LookRotation(-PhyllotacticFlora.AcrossAxis(up), up)
+                : Quaternion.AngleAxis(Random.Range(0f, 360f), up) * Quaternion.FromToRotation(Vector3.up, up);
             if (_figure != null) transform.position += up * (_figure.HeartHeight * SiteScale);
         }
 
