@@ -14108,6 +14108,18 @@ giant with its stings still live, so the danger prisms are part of the drawing, 
 Brain Coral and Rose are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
 BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
 
+**The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
+(level lines over a ball, wind lines, even dealing along a line):
+
+- **Dunes**: fifteen crescents marching round the core on one wind, and a star dune with four ridges at each still pole. A
+  dark crawl under the sheet of ripples. 8,699 prisms.
+- **Great Wave**: six waves, each smooth at one end, a barrel in the middle and foam at the other, so one flight along the
+  crest sees a wave's whole life. 9,594 prisms.
+- **Dust Devils**: eight hollow funnels between the sand and the sky, each turning against its neighbours. The lines on the
+  sand and overhead are the wind those eight make together. 9,224 prisms.
+- **Arches**: fins of one banded stone worn through by windows, with pillars and balanced rocks beside them. The bands are
+  level right through the cell, so one colour can be followed all the way round. 9,703 prisms.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
