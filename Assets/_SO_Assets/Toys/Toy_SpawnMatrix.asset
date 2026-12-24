@@ -1904,6 +1904,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f2e89924b90c505acd8bb5210857285f, type: 2}
     - {fileID: 11400000, guid: c73aad42807014c4a2a781576b63b3b5, type: 2}
     - {fileID: 11400000, guid: b93dde334f6018019cab9b738ec936db, type: 2}
+  - Name: Blowball
+    ElementConfigs:
+    - {fileID: 11400000, guid: d0f2aa340679ba30c72f5100e6d51e3e, type: 2}
+    - {fileID: 11400000, guid: 929cdcbf4ee15883bbb37fd1763b9d87, type: 2}
+    - {fileID: 11400000, guid: e5f329f70edebfdd45538935864dcad0, type: 2}
+    - {fileID: 11400000, guid: 7dad9d3eb9989e4a2a7d06b5ccb8c94a, type: 2}
+  - Name: PaperLantern
+    ElementConfigs:
+    - {fileID: 11400000, guid: 42a89d117a7471eabf95f3d4939fd1d2, type: 2}
+    - {fileID: 11400000, guid: 29af48e2003bbadb9a86da3b383394ed, type: 2}
+    - {fileID: 11400000, guid: 3ef62ec9b93a501d8c70414a7f37d74e, type: 2}
+    - {fileID: 11400000, guid: 0e686282d3415a4be3445677b9608068, type: 2}
+  - Name: SpiderLily
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9538436e90d6ea012fd1673d1f736c2f, type: 2}
+    - {fileID: 11400000, guid: 099ab64fa2266a496a80331136c3242d, type: 2}
+    - {fileID: 11400000, guid: 243e2d9bbaaa525a2817ccfe5ff2c8a2, type: 2}
+    - {fileID: 11400000, guid: 4bf650c2d42a86f2935c09b49a25afe5, type: 2}
+  - Name: Gunnera
+    ElementConfigs:
+    - {fileID: 11400000, guid: 191fa8188388bd1358444e1e106d86e6, type: 2}
+    - {fileID: 11400000, guid: 6aab4a1043e71cb13afeb9dc4ae23427, type: 2}
+    - {fileID: 11400000, guid: dcf35faa7f497a47d079044b039bb8fe, type: 2}
+    - {fileID: 11400000, guid: e4c0e9af0f71233855ffce02a6fcb160, type: 2}
+  - Name: Cypress
+    ElementConfigs:
+    - {fileID: 11400000, guid: c2e5111c6eba66bdef7280997737ccf4, type: 2}
+    - {fileID: 11400000, guid: 1a31ecbaadb1fbd1f86e495b3d524910, type: 2}
+    - {fileID: 11400000, guid: fed98c8c673f89c2c66b813c55f84e36, type: 2}
+    - {fileID: 11400000, guid: 2bf8924aa12216000da6400d1eea6057, type: 2}
+  - Name: Fritillary
+    ElementConfigs:
+    - {fileID: 11400000, guid: 697ca46be505c0c8849351c7ec9a85bf, type: 2}
+    - {fileID: 11400000, guid: 0f2fcef04ebd5057900865a9b1a68bb0, type: 2}
+    - {fileID: 11400000, guid: 18a2a916bb77cfa93dc4bb594f6597f8, type: 2}
+    - {fileID: 11400000, guid: aff78cb4332282eda6c58cdc848aacc7, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2571,6 +2607,18 @@ MonoBehaviour:
     Description: "Thin straws all bowing the one way, two rows of grain on each, and a comb of long hairs. It shows you the wind. Each element is its own plant."
   - Species: Magnolia
     Description: "Bare boughs, not a leaf anywhere, and on every end one great cup of petals. It could not wait. Each element is its own plant."
+  - Species: Blowball
+    Description: "A perfect globe of parachutes, each on a stalk like a hair. One of them has already begun to leave. Go gently, or do not. Each element is its own plant."
+  - Species: PaperLantern
+    Description: "Bent canes hung with ribbed paper lanterns. The lowest has worn to a net, and you can see what it was keeping. Each element is its own plant."
+  - Species: SpiderLily
+    Description: "Ribbons that roll right back on themselves, and long hairs that stand out past them. No leaves: those come when the flower has gone. Each element is its own plant."
+  - Species: Gunnera
+    Description: "A few enormous leaves on thorny posts, ribbed underneath and notched all round. There is room for you under there. Each element is its own plant."
+  - Species: Cypress
+    Description: "Tall narrow flames that do not flicker, with one slow twist from foot to tip. You can find your way home by them. Each element is its own plant."
+  - Species: Fritillary
+    Description: "Square-shouldered bells that hang their heads, chequered dark and pale like a board. It is your move. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -148,6 +148,13 @@ def overlaps(C, R, H, pairs, slack=0.02):
     return depth - slack
 
 
+def span(at, R, size):
+    """How near to the middle a box comes, and how far from it: its nearest point and its furthest corner. Not a ball round its centre, which
+    calls a long tile lying flat on the ground too deep. `R` holds the box's axes in its columns, as `frame` makes them."""
+    c, half = np.abs(np.asarray(R, float).T @ np.asarray(at, float)), 0.5 * np.maximum(0.5, np.asarray(size, float))
+    return float(np.linalg.norm(np.maximum(c - half, 0))), float(np.linalg.norm(c + half))
+
+
 class World:
     def __init__(self, seed, nucleus=392.0, membrane=1200.0, margin=24.0):
         self.rng = np.random.default_rng(seed)
@@ -161,9 +168,8 @@ class World:
     # ── laying ──
     def add(self, at, R, size, dom=BLUE, kind=PLAIN):
         at = np.asarray(at, float)
-        reach = 0.5 * float(np.linalg.norm(size))
-        d = float(np.linalg.norm(at))
-        if d - reach < self.inner or d + reach > self.outer:
+        near, far = span(at, R, size)
+        if near < self.inner or far > self.outer:
             self.outside += 1
             self.refused[self.part] = self.refused.get(self.part, 0) + 1
             return False

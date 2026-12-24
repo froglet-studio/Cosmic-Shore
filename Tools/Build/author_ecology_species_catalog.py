@@ -263,6 +263,14 @@ def run(root, check, base_text=None):
     return 0
 
 
+def cell_is_listed(root, path):
+    """True when the cell whose folder holds the config at `path` is already in the menu's cell list."""
+    folder = os.path.dirname(path)
+    config = os.path.join(root, folder, os.path.basename(folder) + " Config.asset")
+    menu = os.path.join(root, "Assets/_Scenes/Menu_Main.unity")
+    return os.path.exists(config + ".meta") and os.path.exists(menu) and asset_guid(config) in read(menu)
+
+
 def wait(root, base_text):
     """Put the trunk's catalog back and mark every species it does not name as waiting."""
     if base_text is None:
@@ -273,7 +281,7 @@ def wait(root, base_text):
         f.write(base_text)
     _text, report = build(root)
     new = [p for kind in ("fauna", "flora") for p in report[kind][1]]
-    cells = [p for p in new if "/Cell Configs/" in p]
+    cells = [p for p in new if "/Cell Configs/" in p and not cell_is_listed(root, p)]      # a listed cell may be recast: its new plants wait like a species
     if cells:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(mine if mine is not None else base_text)
@@ -391,6 +399,12 @@ def self_test():
                 expect(False, "--wait hid a cell that has no marker")
             except SystemExit:
                 pass
+            _config(tmp, "Assets/Cell Configs/Late Cell/Late Cell Config.asset", g(23), "0" * 32)
+            os.makedirs(os.path.join(tmp, "Assets/_Scenes"), exist_ok=True)
+            with open(os.path.join(tmp, "Assets/_Scenes/Menu_Main.unity"), "w") as f:
+                f.write(f"  - {{fileID: 11400000, guid: {g(23)}, type: 2}}\n")
+            wait(tmp, trunk)
+            expect("Moss" in waiting.species(tmp), "--wait refused a new plant in a cell that is already listed")
             os.remove(os.path.join(tmp, "Assets/Cell Configs/Late Cell/Moss.asset"))
             shutil.rmtree(os.path.join(tmp, waiting.FOLDER, "species"))
             run(tmp, check=False)

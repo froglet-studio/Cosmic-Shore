@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "formicary"
@@ -150,6 +151,7 @@ def build(w):
                 w.plate(P[i] + y * (6 + tall / 2) + o * s, o, y, (17, 5, tall), W.TEAMS[(storey(P[i]) + 2) % 3])
     for d in HEADS:
         w.sow(d * 424, d, W.CLIMB)
+    room.open_starts(w)                                        # the floors close all the way round: leave windows for the start
 
 
 def eye(at, to, fov=84):

@@ -151,13 +151,21 @@ def ladder(w, flora, fauna):
     return out
 
 
+MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and the wall before the cell fails
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
         out.append(f"{len(w.clips())} pairs of prisms clip")
-    C, _R, s, _d, _k = w.arrays()
-    r = np.linalg.norm(C, axis=1)
-    if (r - np.linalg.norm(s, axis=1) / 2).min() < 392 or (r + np.linalg.norm(s, axis=1) / 2).max() > 1200:
+    for part, lost in w.refused.items():
+        whole = lost + w.tag.count(part)
+        if lost >= 10 and lost > MOST_LOST * whole and part not in getattr(m, "CUT", ()):
+            out.append(f"{lost} of the {whole} prisms of '{part}' do not fit between the core and the wall, so it is not there to see: move it, "
+                       f"or name it in CUT if the ball is meant to slice it")
+    C, R, s, _d, _k = w.arrays()
+    reach = np.array([W.span(*box) for box in zip(C, R, s)])
+    if reach[:, 0].min() < 392 or reach[:, 1].max() > 1200:
         out.append("a prism is inside the nucleus or outside the membrane")
     v = [w.by_domain()[t] for t in W.TEAMS]
     if max(v) - min(v) > SMALL * max(v):

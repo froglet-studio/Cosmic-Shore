@@ -116,7 +116,7 @@ def bat(w):
             n = 4 if half > 80 else 3 if half > 50 else 2
             for k in range(n):
                 q = ((k + 0.5) / n - 0.5) * 2
-                w.plate(root + g * 310 * t + s * half * q + face * 46 * q * q, face - s * q * 0.7, g, (2 * half / n * 0.88, 9, 34), W.BLUE if i == 7 else (BONE if 0 < k < n - 1 else FUR))
+                w.plate(root + g * 236 * t + s * half * q + face * 46 * q * q, face - s * q * 0.7, g, (2 * half / n * 0.88, 9, 26), W.BLUE if i == 7 else (BONE if 0 < k < n - 1 else FUR))
         w.part = "eye"
         w.ring(HEAD.at(0.62, m * 0.80, 6), HEAD.out(0.62, m * 0.80), 13, 13, 11, 6, W.BLUE, face="axis")
         w.part = "leg"
@@ -141,7 +141,7 @@ def bough(w, P, r, name="bough", leaves=True):
         s = i * 88 / L
         c, z, o, b = body.frame(s)
         m = 1 if i % 2 else -1
-        g = W.unit(b * m + o * 0.35 + z * 0.55)
+        g = W.unit(b * m + z * 0.55 - W.unit(c) * 0.45)      # leaves hang, clear of the wall
         for t, half in ((0, 17), (1, 29), (2, 25), (3, 12)):
             w.plate(c + g * (r + 22 + 36 * t) - W.unit(c) * 5 * t * t, o, g, (2 * half, 7, 33), W.BLUE if t == 3 else SKIN)
     return body
@@ -169,7 +169,7 @@ def cocoon(w, p, G, team, look):
 
 def colony(w):
     rng = np.random.default_rng(SEED)
-    bough(w, [Y * 1080 - F * 330 - X * 520, Y * 1125 - F * 330, Y * 1070 - F * 300 + X * 560], 62)
+    bough(w, [W.unit(p) * 1118 for p in (Y * 1080 - F * 330 - X * 520, Y * 1125 - F * 330, Y * 1070 - F * 300 + X * 560)], 46)     # bent along the wall
     rm = D.Room(w)
     n = 0
     for d in D.scatter(rng, 80, 0.30):
