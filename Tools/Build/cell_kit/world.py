@@ -156,6 +156,7 @@ class World:
         self.sites = []
         self.part = "world"
         self.outside = 0
+        self.refused = {}                                      # {part: prisms that did not fit between core and wall}
 
     # ── laying ──
     def add(self, at, R, size, dom=BLUE, kind=PLAIN):
@@ -164,6 +165,7 @@ class World:
         d = float(np.linalg.norm(at))
         if d - reach < self.inner or d + reach > self.outer:
             self.outside += 1
+            self.refused[self.part] = self.refused.get(self.part, 0) + 1
             return False
         self.c.append(at)
         self.R.append(np.asarray(R, float))

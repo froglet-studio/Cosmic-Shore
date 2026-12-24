@@ -2211,6 +2211,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
+
+Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (after the next listing):
+
+1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
+2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
+3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 
 Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
@@ -33062,3 +33070,15 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py
 - [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
       a gap in the leaves into the light.
 - [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.
+
+## 🔴 Twelve forests, Espaliers to Under the Garden (2026-12-24, `claude/forest-cells-9`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{espaliers,growthrings,cloudpruned,kapok,leafhairs,sundews,palmgates,meadow,leaffall,
+tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Growth Rings: the narrowest lane between two walls can be flown at speed, and the burnt scar is a way in.
+- [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
+- [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
+- [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
