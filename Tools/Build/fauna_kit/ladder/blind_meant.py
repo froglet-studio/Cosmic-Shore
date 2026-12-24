@@ -90,6 +90,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "waterstrider": ("a water strider", ["water strider", "pond skater", "water skipper", "water skater", "strider"], ["mosquito", "crane fly", "insect", "spider"]),
     "starmole": ("a star-nosed mole", ["star-nosed mole", "star nosed mole", "mole"], ["rat", "shrew", "turtle", "badger"]), "armadillo": ("an armadillo", ["armadillo"], ["pangolin", "anteater", "isopod"]),
     "leafinsect": ("a leaf insect", ["leaf insect", "leaf bug", "phyllium", "walking leaf"], ["stick insect", "beetle", "insect", "spider"]),
+    "penguin": ("a penguin", ["penguin"], ["puffin", "auk", "bird", "sea turtle"]), "walrus": ("a walrus", ["walrus"], ["seal", "sea lion", "manatee"]),
     "peacockspider": ("a peacock spider", ["peacock spider", "jumping spider", "spider"], ["crab", "peacock", "insect"]),
     "jerboa": ("a jerboa", ["jerboa", "kangaroo rat", "kangaroo mouse"], ["mouse", "rat", "rodent", "hare", "rabbit", "kangaroo"]), "frilledlizard": ("a frilled lizard", ["frilled", "frill-neck", "lizard"], ["dragon", "dinosaur"]),
     "whipspider": ("a whip spider", ["whip spider", "amblypyg", "tailless whip", "spider"], ["scorpion", "insect", "crab"]), "toucan": ("a toucan", ["toucan", "hornbill"], ["bird"]),
