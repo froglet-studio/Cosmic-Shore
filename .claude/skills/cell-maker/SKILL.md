@@ -338,6 +338,14 @@ Lessons from the pictures so far:
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+  Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
+  moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
+- **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
+  gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
+- **Read the "refused: part n of m" lines of every `write`.** They are usually ground pieces under 416, and each leaves a hole.
+- **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
+- **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
 - **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.

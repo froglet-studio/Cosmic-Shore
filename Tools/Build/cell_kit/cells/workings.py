@@ -41,7 +41,8 @@ def build(w):
         others[i] = [W.unit(np.cross(AXES[i], AXES[j])) * s for j in range(6) if j != i for s in (1, -1)]
     for i in range(6):
         r = DEPTH[i]
-        wood, stone, ore = (W.TEAMS[(i + k) % 3] for k in range(3))
+        wood = stone = W.TEAMS[i % 3]                         # one colour to a gallery, and the ore glints in the next one
+        ore = W.TEAMS[(i + 1) % 3]
         sets = round(math.tau * r / 106)
         for k in range(sets):                                  # a timber set: two posts, a cap, two braces and a sill
             c, go, up, n = spot(i, math.tau * k / sets)
