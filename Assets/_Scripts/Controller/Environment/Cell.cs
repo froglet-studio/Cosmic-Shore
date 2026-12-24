@@ -301,7 +301,9 @@ namespace CosmicShore.Gameplay
                 if (ComputeWaitsForHostConfig(FaunaNetworkSync.IsSimAuthority, HostDecidesConfig,
                         hasPin: false, _hostConfigWaitExpired))
                     return null;
-                if (!IntensityChoiceReady) return null;
+                if (!IntensityChoiceReady || !WorldChoiceReady) return null;
+                var world = PickedWorldConfig();
+                if (world) return world;
 
                 switch (cellTypeChoiceOptions)
                 {
@@ -2284,6 +2286,21 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            // A mode that can be played in any world waits for the host's pick the same way (Cell.World.cs).
+            if (!WorldChoiceReady)
+            {
+                CSDebug.LogVerbose(CSLogChannel.Ecology, $"[Cell {ID}] config choice deferred until the match's " +
+                    "world is received. Retrying on OnInitializeGame.");
+                return;
+            }
+
+            var picked = PickedWorldConfig();
+            if (picked)
+            {
+                LatchConfig(picked);
+                return;
+            }
+
             int hostIndex = TakeHostConfigIndex();
             var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
@@ -2294,7 +2311,12 @@ namespace CosmicShore.Gameplay
                 _ => 0
             };
 
-            runtime.Config = CellConfigs[index];
+            LatchConfig(CellConfigs[index]);
+        }
+
+        void LatchConfig(CellConfigDataSO assigned)
+        {
+            runtime.Config = assigned;
 
             // Seed the fauna release gate from the biome BEFORE any spawner can tick. A mode
             // that seals its cell (Cleave) must not depend on its controller's OnNetworkSpawn
@@ -2302,7 +2324,6 @@ namespace CosmicShore.Gameplay
             // StartSpawnerForMode by construction, so the seal is in place from the first tick.
             // Mode writes (Cell.FaunaReleaseTier) always win afterwards, and RestartSpawnerForMode
             // does not come back through here, so a release is never silently re-sealed.
-            var assigned = CellConfigs[index];
             if (assigned && assigned.SpawnProfile)
                 FaunaReleaseTier = assigned.SpawnProfile.InitialFaunaReleaseTier;
 
