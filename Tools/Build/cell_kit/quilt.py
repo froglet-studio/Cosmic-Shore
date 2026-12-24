@@ -253,6 +253,14 @@ def lane(starts, clear=84):
     return lambda p, *_: bool((((T - p) ** 2).sum(1) < clear * clear).any())
 
 
+def open_lane(w, starts, clear=100):
+    """Take out of a finished world whatever stands in the way of `starts`. Call it last in build()."""
+    way = lane(starts, clear)
+    keep = [i for i, p in enumerate(w.c) if not way(p)]
+    for name in ("c", "R", "s", "dom", "kind", "tag"):
+        setattr(w, name, [getattr(w, name)[i] for i in keep])
+
+
 def spaced(P, gap, want=None, taken=()):
     """Indices of points at least `gap` apart, in the order given; `taken` are places already used."""
     out, have = [], [np.asarray(p, float) for p in taken]
