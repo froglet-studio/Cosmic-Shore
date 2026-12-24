@@ -234,9 +234,12 @@ def check():
     if text is None:
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
-    rows = []
+    rows, later = [], []
     for m, layout in layouts():
         ring = shipped_starts(text, m)
+        if not ring and m.KEY in cell.waiting.folders():
+            later.append((m, layout))
+            continue
         if not ring or len(ring) != PILOTS:
             bad.append(f"{m.NAME}: not in {LIBRARY} with starts for 1 to {PILOTS} pilots (cell.py write {m.KEY})")
             continue
@@ -244,6 +247,10 @@ def check():
     with cell.workers(len(rows)) as each:
         for (m, _layout, _ring), spare in zip(rows, each(room_at, [(layout, ring) for _m, layout, ring in rows])):
             bad += [f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism" for n, least in enumerate(spare, 1) if least < CLEAR]
+    if later:                       # not in the library yet, but it must be able to join it
+        with cell.workers(len(later)) as each:
+            for (m, _layout), ring in zip(later, each(starts, [layout for _m, layout in later])):
+                bad += [f"{m.NAME}: no ring has room for {ring.index(None) + 1} pilots"] if None in ring else []
     if not bad and asset(rows, text) != text:
         bad.append(f"{LIBRARY} differs from what arenas.py writes")
     return bad
@@ -267,7 +274,8 @@ def write(keys=None):
         if None in ring:
             print(f"  FAIL {m.NAME}: no ring has room for {ring.index(None) + 1} pilots")
             return False
-        rows.append((m, layout, ring))
+        if m.KEY not in cell.waiting.folders():
+            rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
     path = os.path.join(cell.REPO, LIBRARY)
     text = asset(rows, old)

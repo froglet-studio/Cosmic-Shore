@@ -20,7 +20,8 @@ same species in every build that has it:
                                                                         # differs from what this script writes
     python3 Tools/Build/author_ecology_species_catalog.py --self-test  # planted defects must all be caught
 
-Run it whenever a fauna or flora config is added (the ship gates run --check).
+Run it whenever a fauna or flora config is added (the ship gates run --check). The configs of a cell that is WAITING to be
+listed (Tools/Build/cell_kit/waiting.py) are left out until `cell_kit/cell.py list` lists it.
 """
 import argparse
 import os
@@ -30,6 +31,8 @@ import sys
 import tempfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.append(os.path.join(REPO, "Tools", "Build", "cell_kit"))
+import waiting  # noqa: E402
 CATALOG = "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset"
 CATALOG_GUID = "d2b31f49d7077d251814f7542ed8dae9"
 SCRIPT_GUID = "7a3e8d8c4ca4f2ba481f5bf18acc17d1"          # EcologySpeciesCatalog.cs.meta
@@ -170,9 +173,11 @@ def build(root):
     path = os.path.join(root, CATALOG)
     existing = parse_catalog(read(path)) if os.path.exists(path) else {"fauna": [], "flora": []}
     scanned = scan(root)
+    later = tuple(f + "/" for f in waiting.folders(root).values())
     slots, report = {}, {}
     for kind in ("fauna", "flora"):
-        s, appended, retired = merge(existing[kind], scanned[kind])
+        known = {e[1] for e in existing[kind] if e}
+        s, appended, retired = merge(existing[kind], [r for r in scanned[kind] if r[1] in known or not r[0].startswith(later)])
         if len(s) > MAX_ENTRIES:
             raise SystemExit(f"{kind}: {len(s)} entries exceed the wire's ushort index")
         slots[kind] = s
@@ -326,6 +331,20 @@ def self_test():
             run(tmp, check=False)
             kept = parse_catalog(read(path))
             expect(kept["fauna"][0][1] == g(5), "the writer reordered existing slots")
+
+            # A waiting cell's configs are left out by both, and nothing beside its folder is.
+            _config(tmp, "Assets/Cells/New Cell/Moss.asset", g(6), FLORA_SCRIPT)
+            expect(run(tmp, check=True) == 1, "a cell with no marker passes --check")
+            marker = os.path.join(tmp, waiting.FOLDER, "new")
+            os.makedirs(os.path.dirname(marker))
+            with open(marker, "w") as f:
+                f.write("Assets/Cells/New Cell\n")
+            expect(run(tmp, check=True) == 0, "a waiting cell fails --check")
+            _config(tmp, "Assets/Cells/New Cell 2/Fern.asset", g(8), FLORA_SCRIPT)
+            expect(run(tmp, check=True) == 1, "a waiting cell hides its neighbour's config")
+            os.remove(marker)
+            run(tmp, check=False)
+            expect([e[1] for e in parse_catalog(read(path))["flora"]] == [g(3), g(8), g(6)], "a listed cell's configs were not appended")
 
             # A missing .meta fails --check.
             os.remove(path + ".meta")

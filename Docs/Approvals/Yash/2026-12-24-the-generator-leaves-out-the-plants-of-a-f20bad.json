@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-24-the-generator-leaves-out-the-plants-of-a-f20bad",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T19:50:21+00:00",
+  "area": "Species catalog generator",
+  "summary": "The generator leaves out the plants of a cell that is waiting to be listed (Tools/Build/cell_kit/waiting/<key>); cell.py list then appends them. Append-only order is unchanged and self-tested.",
+  "why": "Every cell pull request conflicted in the same four generated lists and had to be rebuilt after each other one.",
+  "branch": "claude/cells-list-later",
+  "lane": "ecology",
+  "commit": "20df80e65",
+  "paths": [
+    "Tools/Build/author_ecology_species_catalog.py"
+  ]
+}
