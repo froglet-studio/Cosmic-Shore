@@ -1,0 +1,81 @@
+# Cell parts: a nucleus, a membrane and a cytoplasm of a cell's own
+
+Asked for by Garrett, 2026-12-24: "Make new flora and fauna, cell nuclei and cell membranes and cytoplasm (shards). Make new
+assets to make cells express as much diversity as we can while making each cell a unique and wonderful experience."
+
+A kit cell (`Tools/Build/cell_kit/cells/<key>.py`) wears them with one optional line. A part it does not name stays the
+shared one, and a cell without the line is unchanged.
+
+```python
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams")}
+```
+
+`cell.py look` then draws the real parts, and `cell.py write` points the cell's config at their prefabs. Nothing else to do.
+
+## What there is
+
+`python3 Tools/Build/cell_kit/cell_parts.py list` prints this list from the code.
+
+| Nucleus | What it is | Good for |
+|---|---|---|
+| Radiolarian | three nested cages pinned together | glass, plankton, anything built of struts |
+| Gyroid | a ball of tunnels | caves, coral, wormholes |
+| SeedHead | a dandelion clock | meadows, seeds, sparks |
+| Windings | one cord wound round a ball | webs, nests, silk |
+| Bud | a flower half open, worn to its veins | gardens, forests |
+| Druse | a geode, crystals pointing in | caves, ice |
+| Chromatin | a beaded strand folded on itself | eggs, spawn, cells about cells |
+| DesertRose | clusters of thin gypsum blades | dunes, badlands |
+| Peel | two ribbons of rind | fruit, bark, contrails |
+| Meander | a brain coral's ridges | reefs, canyons, dunes |
+
+| Membrane | What it is | Moves | Good for |
+|---|---|---|---|
+| Honeycomb | six-sided cells, wall to wall | leans slowly | hives |
+| Scales | scales in twelve rosettes | breathes outward from each heart | fish, serpents, cones |
+| Wicker | cane woven three ways | still | nests, baskets |
+| Ripples | wind ripples that fork | a wind passes over | dunes, sea floor |
+| Canopy | leaves with light between | gusts cross the cell | forests |
+| Fangs | crystal teeth pointing in | still | caves, ice |
+| Foam | bubbles of every size | each bobs | surf, spawn |
+| Veins | a dragonfly's wing | still | wings, leaves, cracked ground |
+| Cilia | a coat of hairs | waves of lean run through it | tide pools, microbes |
+| Roots | roots that fork until they hold the wall | still | forests, river deltas |
+
+Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, and `Dust` for the shared one.
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
+in each, and the emptiest place still gets some.
+
+## Rules a part may not change
+
+- **The nucleus is the control zone.** `Cell` reads its radius from the renderer's bounds, so every nucleus mesh has bounds of
+  exactly one unit and its prefab the scale 391.911. At least 0.40 of the lines through it must be clear, because pilots lay
+  prisms inside it.
+- **The membrane stands at 1,200.** It has no collider. `CapsuleMembrane` draws one small mesh many times; its places, sizes
+  and motion are baked in `Assets/_SO_Assets/Cell Data/CellParts`. `subdivisions: 3` in the prefabs is part of the bake's
+  signature and stops a low quality tier from trimming the pieces. It is not a count.
+- **A mote's +z points at the crystal**, which is how a pilot finds it (`SnowChanger.ShardLaw`). Draw a front, and draw it at the
+  size it has at the wall; `shards.mesh` takes the stretch back out.
+- **No up**, as everywhere in a cell. A nucleus whose nature is one body (Bud, Peel) may have an axis.
+- **Colours** are the shared cage's and the spindles', to the digit, so every colour set repaints them. The nucleus keeps its face
+  colour bright because `NucleusControlTint` paints the holder's colour there.
+
+## Add one
+
+1. Add a function and its name to `parts/nuclei.py`, `parts/membranes.py` or `parts/shards.py`, and a line to `ABOUT` in
+   `cell_parts.py`. `parts/mesh.py` has the tools: tubes, spikes, sheets, slabs, a Voronoi net on the ball, a labyrinth
+   (`fingerprint`), its contour lines, a surface from any field (`nets`).
+2. `cell_parts.py look <Name>` until it is good. `cell_parts.py write`, which refuses a shape with a loose edge, one that is
+   inside out, one over its triangle budget, or a nucleus nobody can see into.
+3. Put it on a cell and fly it: `fly.py "<Cell name>"` plays the real game through Amoebius, no Unity needed.
+
+## What the pictures taught
+
+- **Judge colour in the game, form in the kit.** The kit's pictures have no bloom or grading. Three colourings that looked right
+  there came out as pale blobs in the game; `fly.py` settled it in one look. Dark faces with a bright rim read best.
+- **A wall is a backdrop.** With bright edges it drowned the plants in front of it. Dark bodies with the deep blue at the rim put
+  the world in front again.
+- **Solid beats see-through.** Drawn at the old cage's tenth opacity, a nucleus made of many parts is fog.
+- **Facets carry a shape, smooth skin hides it**, but the saw teeth a grid leaves must be eased out first (`mesh.smooth`).
+- **Motion is a wave that crosses the wall**, not each piece shaking by itself: near pieces lean nearly alike.
+- **A material colour is stored as the eye sees it.** Convert it to linear before giving it to the kit's renderer.

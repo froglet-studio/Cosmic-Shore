@@ -47,7 +47,7 @@ BLUE = (0, 0.023529412, 0.7490196, 0.4117647)                        # trace kno
 NAVY = (0.0733298857, 0.079784937, 0.164468809, 0.411764711)
 BRIGHT = (0.36976376, 0.39671606, 0.9559748, 1)                      # the spindles' bright
 # face, edge, rim: a dark body with a bright edge, as the fleet is; the wall's edge is the deep blue, so it stays behind
-PAINT = {"Nucleus": (NAVY, BRIGHT, BRIGHT), "Membrane": (NAVY, BLUE, LAVENDER), "Shard": (NAVY, BRIGHT, BRIGHT)}
+PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (NAVY, NAVY, BLUE), "Shard": (NAVY, BRIGHT, BRIGHT)}
 
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
