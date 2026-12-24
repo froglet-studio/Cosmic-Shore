@@ -1763,7 +1763,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Crystal Giants**: roll round one crystal from foot to roof. Is the way between two of them always wide enough?
 4. **Lace Rock**: down a pit, through a window into the next. Do the bands of colour help you or hide the edges?
 
-## 🔴 Seven more cave cells, third batch (2026-12-24)
+## 🔴 Six more cave cells, third batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
 
@@ -1772,8 +1772,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Square Halls**: down a great hall, turn into a gold passage. Is a passage (about 138 across) wide enough?
 4. **Belfry**: in at a crown past the clapper's crossbar, out under the lip. Does the bar catch a wing?
 5. **Inner Ear**: up one side of the shelf, round the tip, down the other side. Do the hairs feel fair?
-6. **String Halls**: in at a wide mouth, through the waist. Do the strings read as strings at speed, or as noise?
-7. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
+6. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
 
 ## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
 
