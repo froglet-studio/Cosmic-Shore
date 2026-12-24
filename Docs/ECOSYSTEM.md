@@ -14300,6 +14300,14 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
 band by band.
 
+**The core put to use** (2026-12-24):
+- **The Call**: the core is the blown-out throat of a giant tree frog, its call goes out ahead of it in rings, and small frogs answer.
+- **The Roller**: a scarab has the core for its ball, wound in straw, and steers by a river of stars overhead.
+- **The Wheel**: two dragonflies joined into a heart round the core, with small pairs in hearts of their own.
+
+What they ask of the game: a call that every creature of one kind turns toward and answers, a core that can be pushed, and two of a
+kind that find each other before there is a brood.
+
 **Koi and clams** (2026-12-24):
 - **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
 - **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
