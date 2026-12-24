@@ -293,6 +293,9 @@ Lessons from the pictures so far:
   flat star by its own thickness for the same reason.
 - **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
   near part, a hand behind its arm, or it reads as a fan.
+- **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
+  vanished into its tree; hide, bough and leaves in a colour each, it reads at a glance. Thirty-four striped birds became a flock as twenty
+  larger ones, one colour each, all facing one way.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
