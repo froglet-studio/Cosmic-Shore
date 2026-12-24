@@ -31,7 +31,7 @@ for k, a in enumerate(K.angles(N)):
                                      (-10.0, (((7.0, -13.0), (16.0, -20.0), (25.0, -28.6), (29.4, -36.4)),
                                               ((6.4, -15.6), (13.4, -23.8), (21.4, -32.4), (28.0, -38.4)),
                                               ((4.6, -18.6), (9.0, -27.6), (15.6, -36.4), (25.0, -39.6)))))):
-        beat = {"dir": [0, 1, 0], "amp": 3.6, "waves": 0.25, "phase": math.pi * 0.5 * s}
+        beat = {"dir": [1, 0, 0], "amp": 6.0, "waves": 0.25, "phase": math.pi * 0.5 * s}
         names = []
         for j, pts in enumerate(lines):                                                          # front edge, middle vein, rear edge
             names.append(f"Vane{k}_{s}_{j}")

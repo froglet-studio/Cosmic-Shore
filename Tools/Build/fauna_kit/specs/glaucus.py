@@ -30,7 +30,7 @@ for k, a in enumerate(K.angles(N)):
     dome = K.grown(f"Dome{k}", "Core", [Q(0.8, -4.0), Q(6.6, -14.0), Q(7.4, -28.0), Q(4.6, -56.0), Q(0.8, -LONG + 0.6)], girth=(0.7, 0.4), design="rib", section=2, step=5.0, sway=FLEX)
     limbs += [face, feeler, side, dome]
     for j, (z0, arm, fan, n, turn) in enumerate(((-20.0, 20.0, 33.0, 9, 0.06), (-45.0, 14.0, 24.0, 7, -0.22), (-66.0, 9.0, 16.0, 5, -0.45))):
-        beat = {"dir": [0, 1, 0], "amp": 3.4, "waves": 0.2, "phase": -1.1 * j}
+        beat = {"dir": [1, 0, 0], "amp": 3.4, "waves": 0.2, "phase": -1.1 * j}
         d = lambda q, turn=turn: (math.cos(q + turn), math.sin(q + turn))                        # out along the arm, and forward
         c0 = d(0.0)
         hub = (arm * c0[0], z0 + arm * c0[1])

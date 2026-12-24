@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG, FLAPS = 2, 86.0, 7
-FLEX = {"dir": [0, 1, 0], "amp": 2.0, "waves": 0.4, "pow": 1.3}
+FLEX = {"dir": [1, 0, 0], "amp": 2.0, "waves": 0.4, "pow": 1.3}
 core = K.grown("Core", None, [[0, 0, -1.6]] + [[0, 0, -LONG * t] for t in (0.3, 0.65, 1.0)], girth=(2.0, 0.8), design="core", step=4.0, sway=FLEX)
 pith = K.grown("Pith", "Core", [[0, 0, -LONG], [0, 0, -LONG - 14.0], [0, 0, -LONG - 30.0]], girth=(0.8, 0.15), design="spar", step=4.4, sway=FLEX)
 limbs, membranes, prisms = [], [], []
@@ -37,7 +37,7 @@ for k, a in enumerate(K.angles(N)):
         t = j / (FLAPS - 1)
         z = -13.0 - 10.0 * j
         r = 27.0 * math.sin(math.pi * (0.28 + 0.62 * t)) ** 1.1
-        wave = {"dir": [0, 1, 0], "amp": 5.6, "waves": 0.15, "phase": -0.85 * j}
+        wave = {"dir": [1, 0, 0], "amp": 5.6, "waves": 0.15, "phase": -0.85 * j}
         tip = P(r, z - 12.0 - 3.0 * t)
         limbs.append(K.grown(f"Flap{k}_{j}", "Core", [P(0.8, z), P(0.50 * r, z + 0.4), P(0.86 * r, z - 3.0), tip], girth=(1.3, 0.5), design="rib", section=2, step=4.6, sway=wave))
         limbs.append(K.grown(f"Hem{k}_{j}", "Core", [P(0.8, z - 8.8), P(0.46 * r, z - 10.2), P(0.80 * r, z - 11.8 - 1.5 * t), tip], girth=(0.6, 0.3), design="rib", section=2, step=5.2, sway=wave))
