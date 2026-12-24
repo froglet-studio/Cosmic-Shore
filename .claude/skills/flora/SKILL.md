@@ -635,6 +635,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A plume needs tips that stand out.** Closed petals made a tulip on a pole; ranks that each lean out of the one below made a feather.
 * **Split a petal into fibres and give each its own curl.** One wide strap was a banana skin; four that part company were a flower.
 * **Uneven on purpose, never at random**: lengths and turns from `math.sin(a * k + b)` with a different a for each part.
+* **A heart is two broad lobes in a V, not veins and not a fan.** Veins made the clover a fern and a fan made it a daisy. Whole plates, two
+  lobes 40 degrees apart that touch nowhere, read as a heart at eight prisms.
+* **Round solids do not come out of flat prisms.** Living stones (split pebbles) were drawn four ways, as domes, courses, slats and pots, and
+  never read as pebbles. Pick subjects made of lines, blades, rings and fringes; drop one after three honest tries.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.

@@ -155,10 +155,28 @@ def giants(colonies):
     return out
 
 
-def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersample=2, look=None, only=None, colonies=()):
+def render(cards, folder):
+    """Draw cards into `folder`. The renderer is built there too, so several looks may run side by side."""
+    old = os.environ.get("TMPDIR")
+    os.environ["TMPDIR"] = folder
+    try:
+        rcb.run({"palette": rcb.palette(), "cards": cards}, folder, [])
+    finally:
+        os.environ.pop("TMPDIR")
+        if old is not None:
+            os.environ["TMPDIR"] = old
+
+
+def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersample=2, look=None, only=None, colonies=(), parts=None):
+    """parts: the cell's own nucleus, membrane and cytoplasm (cell_parts.chosen). A part it does not name is hinted at, as
+    the shared one always was: a pale shell, a faint wall, dust."""
     from PIL import Image
+
+    import cell_parts
     os.makedirs(out_dir, exist_ok=True)
-    layers = [{"kind": "prisms", "rows": rows(*w.arrays())}, NUCLEUS_LAYER]
+    parts = parts or {}
+    look = {**({"WallStrength": 0} if "membrane" in parts else {}), **({"Dust": 0} if "cytoplasm" in parts else {}), **(look or {})}
+    layers = [{"kind": "prisms", "rows": rows(*w.arrays())}] + ([] if "nucleus" in parts else [NUCLEUS_LAYER])
     plants, grown = planted(w, flora)
     if plants:
         layers.append({"kind": "prisms", "rows": plants})
@@ -171,10 +189,11 @@ def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersam
         if only and key not in only:
             continue
         cards.append({"name": f"{name}_{key}", "width": size[0], "height": size[1], "supersample": supersample,
-                      "camera": cam, "look": {**rcb.CELL_LOOK, **(look or {})}, "layers": layers})
+                      "camera": cam, "look": {**rcb.CELL_LOOK, **look}, "layers": layers})
     paths = []
     with tempfile.TemporaryDirectory() as tmp:
-        rcb.run({"palette": rcb.palette(), "cards": cards}, tmp, [])
+        layers += cell_parts.layers(parts, tmp)
+        render(cards, tmp)
         for c in cards:
             with open(os.path.join(tmp, c["name"] + ".rgb"), "rb") as fh:
                 img = Image.frombytes("RGB", size, fh.read())

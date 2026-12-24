@@ -770,6 +770,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b0481aa600dff7f619aa04f6f5790953, type: 2}
     - {fileID: 11400000, guid: 9d6e54643a3efa4d936dbd8d8f459757, type: 2}
     - {fileID: 11400000, guid: ab1dca664298611aa353a4e568ab6c12, type: 2}
+  - Name: Clover
+    ElementConfigs:
+    - {fileID: 11400000, guid: ef00b8ede9292ce8e0f6712e5662e6f4, type: 2}
+    - {fileID: 11400000, guid: 5d03441ca75718010965e4de901f3733, type: 2}
+    - {fileID: 11400000, guid: b53158dd30dd11add7f9c6add54b3a27, type: 2}
+    - {fileID: 11400000, guid: 4cd8b73c86df5b9250b9e6317bc5b9e2, type: 2}
+  - Name: Ocotillo
+    ElementConfigs:
+    - {fileID: 11400000, guid: d5ff4dfe3312ac7eb28f1a22a3a1bbde, type: 2}
+    - {fileID: 11400000, guid: e6d2a3117f00e24b83f863412a8f62e4, type: 2}
+    - {fileID: 11400000, guid: b0331d3ed50da3dcfbb2fde786dda582, type: 2}
+    - {fileID: 11400000, guid: c6277d430bd06745fa57eef38bafc28c, type: 2}
+  - Name: Horsetail
+    ElementConfigs:
+    - {fileID: 11400000, guid: b4a940c9eda5a718440b35dd70a4c445, type: 2}
+    - {fileID: 11400000, guid: 982e5c8b76fd3bec6a1c74ba6a3317d3, type: 2}
+    - {fileID: 11400000, guid: 7a9334228346037a35f734521ba99517, type: 2}
+    - {fileID: 11400000, guid: 4ffb9d17a170f26a14f11efabe014be9, type: 2}
+  - Name: AirPlant
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2544b3ed0598d196e82308ce162334da, type: 2}
+    - {fileID: 11400000, guid: 31143d97c588f4751558c688f224ca63, type: 2}
+    - {fileID: 11400000, guid: 79319ff79e3c43005c95d148e050b853, type: 2}
+    - {fileID: 11400000, guid: 7b0865e15bd1b0d25c0964f122eca645, type: 2}
+  - Name: Sundew
+    ElementConfigs:
+    - {fileID: 11400000, guid: d8e04720afd1528e008aeace4b054df0, type: 2}
+    - {fileID: 11400000, guid: acc04751f0dd04c12ec52ba87533cfaf, type: 2}
+    - {fileID: 11400000, guid: 9c877bd35900a42b061e93a9315ecce6, type: 2}
+    - {fileID: 11400000, guid: 17ea20ac3d8bbca9f3c1d52456fe7e02, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -1059,6 +1089,16 @@ MonoBehaviour:
     Description: "Glow-worms' fishing lines: beaded threads hanging straight down from a silk roof, no two the same length. Each element is its own plant."
   - Species: CaveFlower
     Description: "A gypsum flower: fibrous petals pushed out of the rock that arch over and curl like horns. Each element is its own plant."
+  - Species: Clover
+    Description: "A patch of clover: thin stalks at every height, each holding three heart-shaped leaves. One of them has four. Each element is its own plant."
+  - Species: Ocotillo
+    Description: "A dozen long whips from one foot, leafed all the way up, each ending in a flame of blossom. Each element is its own plant."
+  - Species: Horsetail
+    Description: "The oldest plant in the marsh: jointed canes, with a ring of fine needles at every joint that shortens to the tip. Each element is its own plant."
+  - Species: AirPlant
+    Description: "It needs no ground: leaves leave the light on every side, taper and curl right back on themselves, round one upright flower. Each element is its own plant."
+  - Species: Sundew
+    Description: "A low wheel of round paddles, every one fringed with hairs that end in a bead, and one flower stalk coiled like a watch spring. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

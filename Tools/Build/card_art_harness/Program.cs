@@ -73,7 +73,7 @@ static class Program
                 Console.Error.WriteLine($"[cardart] {name}: a generator reported an error - refusing to photograph it");
                 return 1;
             }
-            if (scene.TriangleCount == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
+            if (scene.TriangleCount == 0 && scene.Glass.Count == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
 
             int w = card.GetProperty("width").GetInt32(), h = card.GetProperty("height").GetInt32();
             int ss = card.TryGetProperty("supersample", out var sse) ? sse.GetInt32() : 3;
@@ -292,6 +292,15 @@ static class Program
                 scene.Cone(Vec(layer, "apex"), Vec(layer, "axis"), layer.GetProperty("length").GetDouble(),
                     layer.GetProperty("halfAngle").GetDouble(), MaterialFrom(layer, pal));
                 return 0;
+            case "glass":
+            {
+                // A see-through solid (a cell's own part): a file of little-endian floats, nine a triangle.
+                var raw = System.IO.File.ReadAllBytes(layer.GetProperty("file").GetString());
+                var tris = new float[raw.Length / 4];
+                Buffer.BlockCopy(raw, 0, tris, 0, tris.Length * 4);
+                scene.Glass.Add((tris, Vec(layer, "square"), Vec(layer, "edge"), Vec(layer, "dark"), layer.GetProperty("alpha").GetDouble()));
+                return tris.Length / 9;
+            }
             case "shell":
                 scene.Shell(Vec(layer, "c"), layer.GetProperty("r").GetDouble(), Vec(layer, "color"), layer.GetProperty("strength").GetDouble());
                 return 0;
