@@ -551,17 +551,19 @@ def names():
 
 
 def list_waiting():
-    """Write every waiting cell into the shared lists, and take its marker away."""
+    """Write every waiting cell and species into the shared lists, and take its marker away."""
     import arenas
-    keys = list(waiting.folders())
-    if not keys:
-        print("no cell is waiting to be listed")
+    keys, species = list(waiting.folders()), list(waiting.species())
+    if not keys and not species:
+        print("no cell or species is waiting to be listed")
         return 0
-    for m in cells(keys):
+    for m in cells(keys) if keys else ():
         enlist(m)
         waiting.remove(m.KEY)
-    if not arenas.write(keys):
+    if keys and not arenas.write(keys):
         return 1
+    for name in species:
+        waiting.remove(os.path.join("species", name))
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
 
 
