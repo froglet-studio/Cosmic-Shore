@@ -76,6 +76,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     # ---- the dune, forest and cave creatures, written 2026-12-24 before any judge saw them
     "flittermouse": ("a bat", ["bat"], ["vampire"]), "barnowl": ("an owl", ["owl"], ["bird"]), "ant": ("an ant", ["ant", "termite"], ["insect", "beetle", "spider"]),
     "manis": ("a pangolin", ["pangolin"], ["armadillo", "pine cone", "anteater"]),
+    "gorgon": ("a basket star", ["basket star", "brittle star", "gorgonocephalus"], ["starfish", "sea star", "feather star", "crinoid"]),
     "firefish": ("a lionfish", ["lionfish", "scorpionfish"], ["fish", "pufferfish"]),
     "horsefly": ("a horsefly", ["fly"], ["bee", "wasp", "cicada", "moth"]),
     "bonesnake": ("a snake's skeleton", ["snake"], ["eel", "worm", "centipede"]),
