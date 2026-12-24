@@ -1863,6 +1863,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 25. Four old lab sketches redrawn and new to the game: **Gull**, **Egret**, **Puffin**, **Mayfly**. Ride each in four elements. Do the wings beat up and down, and do the mayfly's three hairs trail the turn?
 26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
 27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
+28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
