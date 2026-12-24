@@ -1819,6 +1819,12 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
 2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
 3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
+5. **Horsefly**, **BoneSnake**: does the fly hold nearly still between moves, and do the snake's ribs ride its wave without parting from the spine?
+6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Samara**, **Umbrel**, **Butterfly**, **Marlin** (older lab bodies; the marlin is redrawn): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
+7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
+8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
+9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2070,6 +2076,23 @@ Never run in Unity. Toy Box, Cell Selector.
 6. With a guest: the guest sees the same body carried and left standing.
 7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
 8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
+## 🔴 Cell kit: nine reworked cells (Garrett, 2026-12-24)
+
+1. **Nautilus** has a new shell, five times wider at the mouth than at the heart. Fly in and keep going: does the hull fit every door, and
+   does the shell fill the cell without crowding it?
+2. **Double Helix**: the loose rungs are now short twisted lengths. Can you still tell the great twists from them?
+3. Cones, Glass Sponge, Fiddleheads, Siphonophore, Combwild, Trumpets and Orb Webs only changed wall, core or sky: does the subject lead?
+
+## 🔴 Cell kit: Stringwork, Paper Cranes and Wingbeat (Garrett, 2026-12-24)
+
+Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Stringwork**: fly the tunnel all the way round. Does the hull fit the narrow waists? Can you slip out between two strings without a hit?
+2. **Paper Cranes**: can you tell the four stages of the folding as you pass them? Dive between a crane's wings and under its neck.
+3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
+4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
+5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
