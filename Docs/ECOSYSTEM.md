@@ -14118,6 +14118,19 @@ Not run in Unity: everything here is held offline. The hand tests are in `UNITY_
 What they ask of the game: a creature that coats what it holds; one that counts as one but is drawn as a thousand; one
 that spends its mass on the core to raise young; a plant whose skin withers before its veins; a plant that is a room.
 
+**The fourth five** (2026-12-24), filled out by the cockpit measure (`richness.py`) as well as by eye:
+- **The Lunge** (from the sketch Bubble Net): a whale's mouth closed round the core, pleated pouch below, baleen down both
+  sides, herring bursting out and the spiral of bubbles still rising. 9,376 prisms.
+- **Trilobite**: rolled up round the core, thirteen hinged segments, feathered legs in the round hall inside, and its own
+  track ploughed round the core. 6,784 prisms.
+- **Sunflower**: the core is the seed head; twenty-one spiral arms, forty-two petals, a hollow stem. 7,117 prisms.
+- **Centipede**: two turns round the core on 122 legs, an arcade beneath her, eggs held halfway, dead leaves about her.
+  8,737 prisms.
+- **Seahorse**: his tail wound round the core, his head bowed over it, his young drifting through the eelgrass. 8,427 prisms.
+
+What they ask of the game: a hunter that pens its prey in light prisms, a creature that rolls up when hurt, a plant that
+takes the core for its heart, a long creature that walks and guards a clutch, and one that anchors itself by its tail.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf

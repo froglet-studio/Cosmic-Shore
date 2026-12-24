@@ -1733,6 +1733,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Lunge, Trilobite, Sunflower, Centipede and Seahorse (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Lunge**: in with the herring, along the baleen, out at the corner of the jaw. Can you find the way out?
+2. **Trilobite**: in between two ribs, once round the hall past the legs, out under the chin.
+3. **Sunflower**: skim a spiral arm from the middle out, slip between two petals, then up the hollow stem by a gap in its wall.
+4. **Centipede**: the arcade beneath her from tail to head. Is it wide enough? The two fangs hurt.
+5. **Seahorse**: down through the coil, up his back, under his snout.
+
 ## 🔴 Lantern Husk, Pearl, Bait Ball, Phages and Pitcher (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

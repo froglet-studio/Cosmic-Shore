@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world as W  # noqa: E402
-from ground import loft, smooth  # noqa: E402
+from ground import smooth  # noqa: E402
 from lineup import B, J, N, OCTA, T, TAU, Seat, ball, surface  # noqa: E402
 
 
@@ -35,112 +35,9 @@ def frames(path):
 # ── bodies: fallen or living ─────────────────────────────────────────────────────────────────
 
 
-def seahorses(w):
-    side = [(.40, .665, .026), (.33, .705, .020), (.255, .75, .024), (.175, .80, .058), (.09, .845, .076), (.0, .83, .060), (-.055, .74, .056),
-            (-.035, .62, .098), (.01, .50, .132), (.035, .39, .138), (.02, .28, .104), (-.025, .18, .066), (-.06, .08, .050),
-            (-.055, -.03, .040), (.0, -.11, .033), (.085, -.12, .027), (.135, -.055, .021), (.11, .015, .016), (.05, .015, .012), (.035, -.03, .009)]
-    for i, d in enumerate(OCTA):
-        s = Seat(d * 790, d, (0.35, 2.2, 1.1, 2.8, 0.2, 1.9)[i])
-        H, dom = 760, T[i % 3]
-        c = smooth(side, 160)
-        P = np.array([s.p((x - .06) * H, (y - .40) * H, 0) for x, y, _ in c])
-        loft(w, P, c[:, 2] * H * (.88 + .16 * (np.arange(160) % 9 < 2)), lambda a, k, m, n, q=dom, z=T[(i + 1) % 3]: N if a % 4 == 0 else (z if a % 4 == 2 and k % 3 == 0 else q),
-             step=15, pane=20, ref=s.z, squash=1.16, thick=4)
-        for k in range(13):                                 # the back fin, a fan
-            y = .60 - k * .022
-            b = s.p((-.135 + .02 * math.sin(k / 4)) * H, (y - .40) * H)
-            w.rod([b, s.p((-.30 + .05 * abs(k - 6) / 6) * H, (y - .40 + .05 * (6 - k) / 6) * H)], 5, 3, 24, T[(i + 1) % 3], normal=s.z)
-        for k in range(5):                                  # the crown
-            a = 1.15 + k * .28
-            b = np.array([.02, .925])
-            w.rod([s.p((b[0] + .02 * math.cos(a) - .06) * H, (b[1] + .02 * math.sin(a) - .40) * H), s.p((b[0] + .085 * math.cos(a) - .06) * H, (b[1] + .085 * math.sin(a) - .40) * H)], 9, 6, 16, N, normal=s.z)
-        for m in (-1, 1):                                   # the eyes
-            ball(w, s.p(.06 * H, .435 * H, m * .072 * H), 17, 18, N)
-
-
-def trilobites(w):
-    for i, d in enumerate(OCTA):
-        s = Seat(d * 800, d, (.5, .9, 2.4, .3, 1.3, 2.0)[i])
-        L, dom, two = 335, T[i % 3], T[(i + 1) % 3]
-        def wide(v):                                        # a broad shield of a head, a body that narrows, a round tail
-            if v < .26:
-                return .72 * math.sqrt(max(0, 1 - ((.26 - v) / .27) ** 2))
-            if v < .80:
-                return .66 - .24 * ((v - .26) / .54) ** 1.5
-            return .42 * math.sqrt(max(0, 1 - ((v - .80) / .205) ** 2))
-        def f(u, v):
-            x = 2 * u - 1
-            q = wide(v) / .72
-            h = L * q * (.20 * max(0, 1 - (x / .34) ** 2) ** .6 + .26 * (1 - x * x))
-            y = (.5 - v) * 2 * L
-            return s.p(x * wide(v) * L, y - 34 * abs(x) ** 2 * (v > .26), h - y * y / 1300)
-        head, tail, nv = 11, 34, 42
-        def paint(a, b):
-            lobe = 6 <= a <= 9
-            if b < head:
-                return N if b == head - 1 or (lobe and b % 3 == 0) else (two if lobe else dom)
-            if b >= tail:
-                return N if lobe else two
-            return (N if b % 2 else two) if lobe else dom
-        surface(w, f, 16, nv, paint, 5, .86, skip=lambda a, b: head <= b < tail and b % 2 == 0 and not 6 <= a <= 9)
-        for b in range(head, tail, 2):                      # every rib ends in a point
-            for m in (0, 1):
-                v = (b + 1.5) / nv
-                p, q = f(m, v), f(.5 + (m - .5) * .8, v)
-                z = W.unit(W.unit(p - q) - s.y * .8)
-                w.rod([p + z * 5, p + z * 48], 11, 5, 22, N if b % 4 == 1 else dom, normal=s.z, taper=lambda t: 1.3 - .8 * t)
-        for m in (-1, 1):
-            e = f(.5 + m * .30, .15)
-            for z in range(5):
-                w.ring(e + s.z * (6 + z * 9), s.z, 31 - z * 4, 8, 5, 12, N)
-            c = [f(.5 + m * .5, .25) + s.x * m * (4 + 34 * q) - s.y * (330 * q) - s.z * 40 * q for q in np.linspace(0, 1, 12)]
-            w.rod(c, 20, 8, 28, two, W.DANGER, normal=s.z, taper=lambda t: 1.3 - t)
-            c = [s.p(m * (40 + 190 * q ** 1.4), L + 6 + 190 * q, -80 - 70 * q * q) for q in np.linspace(0, 1, 16)]
-            w.rod(c, 8, 6, 20, dom, taper=lambda t: 1.3 - .8 * t)
-
-
 def back_line(t):
     a = t * TAU * 1.86
     return (690 + 190 * t + 40 * math.sin(a * 3)) * W.unit(np.array([math.cos(a), .95 * math.sin(a * .5 + .4) * math.cos(a * 1.07), math.sin(a)]))
-
-
-def centipede(w):
-    n = 118
-    P = W.resample([back_line(t) for t in np.linspace(0, 1, 900)], 1)
-    P = P[np.linspace(0, len(P) - 1, n + 1).astype(int)]
-    Z = frames(P)
-    gap = np.linalg.norm(P[1] - P[0])
-    for k in range(n):
-        c, z, up = (P[k] + P[k + 1]) / 2, Z[k], W.unit(P[k])
-        x = W.unit(np.cross(z, up))
-        up = np.cross(x, z)
-        body = .62 + .38 * math.sin(math.pi * min(1, (k + 6) / 60)) if k < 54 else 1.0 - .42 * max(0, k - 80) / 38
-        dom = T[(k // 6) % 3]
-        for j in range(-2, 3):                              # the back plate, five panes to an arch
-            a = j * .48
-            o = x * math.sin(a) + up * math.cos(a)
-            w.plate(c + o * 62 * body - up * 18, o, z, (28 * body, 9, gap * .80), N if j == 0 else dom)
-        w.plate(c - up * 6, up, z, (50 * body, 8, gap * .72), N)
-        if k in (0, n - 1):
-            continue
-        for m in (-1, 1):                                   # two legs, the wave running down them
-            ph = k * .42 + (0 if m > 0 else .5)
-            sw, lift = .55 * math.sin(ph), .30 * math.cos(ph)
-            hip = c + x * m * 66 * body - up * 10
-            knee = hip + (x * m * .95 + up * (.35 + lift) + z * sw * .6) * 88 * body
-            foot = knee + (x * m * .62 - up * (.80 - lift) + z * sw) * 124 * body
-            q = T[((k // 6) + 1) % 3]
-            w.rod([hip, knee], 11 * body, 8, 36, q)
-            w.rod([knee, foot], 8 * body, 6, 34, lambda a, b, q=q: q if a < b - 1 else N)
-    for end, z0, L in ((0, -1, 300), (n, 1, 210)):          # feelers in front, long legs behind
-        c, z, up = P[end], Z[end] * z0, W.unit(P[end])
-        x = W.unit(np.cross(z, up))
-        for m in (-1, 1):
-            w.rod([c + z * L * q + x * m * (18 + 150 * q ** 1.5) + up * 60 * math.sin(q * 3) for q in np.linspace(0, 1, 24)], 9, 7, 22, N, taper=lambda t: 1.4 - t)
-    c, z, up = P[0] - Z[0] * 30, -Z[0], W.unit(P[0])
-    x = W.unit(np.cross(z, up))
-    for m in (-1, 1):                                       # the fangs
-        w.rod([c + x * m * (20 + 48 * math.sin(q * 2.7)) + z * 90 * q - up * 14 for q in np.linspace(0, 1, 10)], 14, 9, 17, B, W.DANGER, taper=lambda t: 1.4 - t)
 
 
 def spiralworms(w):
@@ -197,23 +94,6 @@ def wentletraps(w):
 # ── built and laid by living hands ───────────────────────────────────────────────────────────
 
 
-def bubblenet(w):
-    n = 120
-    for arm in range(3):
-        for k in range(n // 1):
-            t = (k + .5) / n
-            a = t * TAU * 1.55 + arm * TAU / 3
-            lat = -1.25 + 2.35 * t
-            r = 560 + 330 * t + 26 * math.sin(k * 2.4)
-            c = r * np.array([math.cos(lat) * math.cos(a), math.sin(lat), math.cos(lat) * math.sin(a)])
-            R = 9 + 52 * t ** 1.25 * (.70 + .30 * math.sin(k * 1.9))
-            m = int(10 + R * .75)
-            ball(w, c, R, m, T[arm], thick=2.5)
-            if R > 26:
-                g = W.unit(np.array([.4, .8, .45]))
-                w.plate(c + g * (R + 3), g, W.tangent_pair(g)[0], (R * .5, 3, R * .28), N)
-
-
 # ── what a vessel left ───────────────────────────────────────────────────────────────────────
 
 
@@ -226,32 +106,6 @@ def flight(i, t):
 
 
 # ── living growth ────────────────────────────────────────────────────────────────────────────
-
-
-def sunflowers(w):
-    for i, d in enumerate(W.fibonacci(7)):
-        root = d * 430
-        s = Seat(d * 830, W.unit(d + .55 * W.unit(np.cross(d, [.2, 1, .1]))), i)
-        dom, two = T[i % 3], T[(i + 1) % 3]
-        stem = smooth([root, root + d * 180 - s.z * 26, s.o - s.z * 60, s.o - s.z * 14], 40)
-        w.rod(stem, 24, 24, 26, two)
-        for k, q in ((12, 1), (20, -1)):
-            x = W.unit(np.cross(d, s.x)) * q
-            surface(w, lambda u, v, p=stem[k], x=x: p + x * (16 + 135 * v) + d * (60 * math.sin(v * 2.4)) + np.cross(d, x) * (u - .5) * 92 * math.sin(math.pi * (.10 + .88 * v)), 4, 6, two, 3)
-        for k in range(330):
-            r, a = 8.6 * math.sqrt(k + .6), k * W.GOLDEN
-            z = 24 - 16 * math.cos(r / 156 * 5.2)
-            col = N if k < 55 else (two if (k // 1) % 13 in (0, 1, 2, 3) else N if k % 13 == 6 else T[(i + 2) % 3])
-            w.plate(s.polar(r, a, z), s.z, s.polar(1, a) - s.o, (10.5, 8 + 10 * (r / 156), 11.5), col)
-        for lay, (m, L, z0, up) in enumerate(((21, 168, 6, .24), (21, 185, -8, .02))):
-            for k in range(m):
-                a = (k + .5 * lay) * TAU / m
-                o = s.polar(1, a) - s.o
-                sd = np.cross(s.z, o)
-                def ray(u, v, o=o, sd=sd, L=L, z0=z0, up=up):
-                    x = (2 * u - 1) * 25 * math.sin(math.pi * (.14 + .84 * v)) ** .8
-                    return s.o + o * (166 + L * v) + s.z * (z0 + L * (up * v - .22 * v * v) + .012 * x * x) + sd * x
-                surface(w, ray, 2, 6, dom, 3)
 
 
 def flytraps(w):
@@ -326,15 +180,10 @@ def ride(path, t, ahead, lift=0.0, fov=74):
 
 
 NEAR = {
-    "seahorses": by(OCTA[2], 790, 640, 120, 60),
-    "trilobites": by(OCTA[2], 800, 700, 380, 160, 58),
-    "centipede": ride(back_line, .27, .10, 330, 72),
     "wentletraps": by(W.fibonacci(6)[2], 790, 640, 380, 120, 66),
     "spiralworms": by(W.fibonacci(9)[4], 860, 250, 420, 200),
-    "bubblenet": by(OCTA[2], 760, 300, 200, 100),
     "flytraps": by(W.fibonacci(8)[4], 830, 330, 300, 200),
     "stiltroots": by(OCTA[2], 620, 0, 420, 140),
-    "sunflowers": by(W.fibonacci(7)[3], 830, 420, 260, 140),
 }
 
 
@@ -345,15 +194,10 @@ def cameras(key):
 # key: (name, what made it, what a pilot does there, plants the game has, creatures the game has, what is missing)
 # Living and fallen follow the split Garrett agreed for the first lineup (2026-12-23); nobody has picked from this one yet.
 LINEUP = {
-    "seahorses": ("Seahorses", "Fallen fauna: their crystals were taken and the ringed bodies stayed standing", "Run the back from crown to tail and out through the curl", "Giant Kelp, Coral, Tendril", "Copepod, Clawfish, Ray", "a seahorse (in the lab, not in the game)"),
-    "trilobites": ("Trilobites", "Shed by living fauna: they grew, split their shells and swam on", "Slip in between the ribs and fly the hollow under the shell", "Star Moss, Map Lichen, Rock Tripe", "Beetle, Copepod, Plowsnout", "a trilobite, and a creature that sheds its shell as it grows"),
-    "centipede": ("Centipede", "Living fauna: one animal, wrapped almost twice round the core", "Race the long back, or slalom the wave running down its legs", "Haircap, Reindeer Lichen, Frond", "Beetle, Weaver, Rootvole", "the centipede (the worm colony is the nearest thing in the game)"),
     "wentletraps": ("Wentletraps", "Fallen fauna: empty shells, only the ribs still whole", "Corkscrew down a spiral stair of ribs", "Coral, Star Moss, Lantern", "Ammon, Copepod, Brittlestar", "a sea snail"),
     "spiralworms": ("Spiral Worms", "Living fauna: they never leave their tubes, and only the crowns show", "Spin down the coloured spiral of each crown", "Coral, Anemone, Reed", "Clawfish, Copepod, Shark", "a rooted worm that snaps into its tube when passed"),
-    "bubblenet": ("Bubble Net", "Built by living fauna: whales blew three rising spirals to herd their food", "Climb a spiral as the bubbles swell from beads to rooms", "Giant Kelp, Veil Lantern, Lantern", "Whale, Tern, Copepod", "whales that blow bubbles"),
     "flytraps": ("Flytraps", "Living flora: every lash round the mouth is a sting", "Dare the open jaws and clear the lashes", "Cacti, Moss Campion, Haircap", "Bee, Wisp, Beetle", "a trap that shuts"),
     "stiltroots": ("Stilt Roots", "Living flora: six trees that stand clear of the core on their own roots", "Run the arcade of arches under every tree", "Reed, Beard Lichen, Coral", "Heron, Tadpole, Rootvole", "a plant that grows roots down from above"),
-    "sunflowers": ("Sunflowers", "Living flora: seven heads, their seeds packed in crossing spirals", "Orbit the petals, or trace one spiral of seeds inward", "Rosette, Moss Campion, Frond", "Bee, Swift, Dragonfly", "a flower head that turns"),
 }
 
 
