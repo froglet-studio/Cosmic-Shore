@@ -226,3 +226,19 @@ def decode(data):
     rec = np.frombuffer(data, np.dtype([("f", "<f4", 10), ("i", "<i4", 2)]), n, 16)
     return {"pos": rec["f"][:, :3].astype(float), "quat": rec["f"][:, 3:7].astype(float),
             "size": rec["f"][:, 7:].astype(float), "parent": rec["i"][:, 0], "wave": rec["i"][:, 1], "foot": foot, "faces": bool(flags & 1)}
+
+
+def drawings():
+    """Every drawn species: {name: (drawing, one line[, the player's description])}, from each *_figures.py beside this file.
+    A new plant is a new module or a new row in one; there is no list of modules to edit, so two branches never meet in one."""
+    import glob
+    import importlib
+    import os
+    out = {}
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "*_figures.py"))):
+        module = importlib.import_module(os.path.basename(path)[:-3])
+        for name, row in module.SPECIES.items():
+            if name in out:
+                raise SystemExit(f"{os.path.basename(path)}: {name} is drawn twice")
+            out[name] = row
+    return out
