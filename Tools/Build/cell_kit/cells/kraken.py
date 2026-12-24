@@ -235,6 +235,7 @@ SHOTS = {
     "ink": {"pos": [430, 60, 300], "target": [40, -160, 430], "fov": 84},
     "under": {"pos": [560, -900, 520], "target": [-120, -520, -100], "fov": 78},
 }
+PARTS = {"nucleus": "Knot", "membrane": "Shoal", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.2},
     {"species": "Anemone", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

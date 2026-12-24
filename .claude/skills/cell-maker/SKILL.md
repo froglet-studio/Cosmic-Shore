@@ -29,6 +29,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **One line to fly.** What the subject gives a vessel: a loop, a lane, a tube, a window, a rail to skim.
 - **A silhouette no other cell has.** Compare with the shipped worlds: Yggdra (tree), Daedala (maze), Orrery (rings),
   Zephyr (wind), Caldera (forge), Geode (crystals), Ourobor (serpent), Garland (knotted boughs), Hesperides (terraces).
+- **Or a place.** A cave, a wood, a dune sea: [PLACES.md](PLACES.md) says what made each of those read.
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
@@ -160,7 +161,12 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 ```bash
 python3 Tools/Build/cell_kit/cell.py look <key>             # every shot, plants and creatures in place, and a sheet
 python3 Tools/Build/cell_kit/cell.py look <key> near,whole  # only some shots, for a quick turn
+python3 Tools/Build/cell_kit/cell.py form <key>             # the same shots, every prism bright and outlined
 ```
+
+`look` draws as the game does, in about 20 seconds a cell: faces that darken and slide apart with distance, the game's glow, the cell's own
+core, wall, shards and sky. Laid beside `fly.py`'s photographs of Lantern Cages (2026-12-24) the two differ only in which team each part
+got and how far the plants had grown. Judge a cell by `look`. Use `form` while you build a shape, to see how its prisms sit.
 
 Open the sheet yourself. Take at least one shot of the whole cell, one along the flying line, and one from 100 units.
 Do not run two at once: they share a build folder. Pass only when all of these are true:
@@ -189,11 +195,11 @@ Do not run two at once: they share a build folder. Pass only when all of these a
    a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
 8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
 
-### See it in the real game (the pictures above flatter every cell)
+### See it in the real game (what `look` cannot show: growth, creatures living, what the spawner really does)
 
 ```bash
 dotnet build Port/src/CosmicShore.Player -c Release      # once, a minute or two; again after C# changes
-python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, beside look's pictures
+python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, on the right of look's pictures
 python3 Tools/Build/cell_kit/fly.py <key> --grow 150     # the plants after two and a half minutes
 ```
 
@@ -205,7 +211,9 @@ It plays the game's own code in Amoebius, offline, and takes about a minute a ce
   be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
 - **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
 - **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
-- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does.
+- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
+  slowest: Thistledown's seed heads, the subject of their cell, took five and a half minutes. Put `"pace": 0.25` on the plant to grow it
+  in a quarter of the time in this cell only. Aim for a subject that stands in about a minute and a half.
 - **A living plant can stand at the wrong size and no count will say so.** The game sized every scaled stem-and-leaf plant as chips, at 4% of
   its drawn mass, for as long as these cells existed. After adding or changing a plant run `python3 Tools/Build/check_flora_live_growth.py
   <species>`: it now compares the mass that stands with the mass drawn. A plant in a cell states its scale, 1 included; without one it keeps the
@@ -216,7 +224,8 @@ rich with it in one day. What worked:
 
 - **Ask what the subject would lie in, drop, or leave behind,** and draw that. A whale lies in rippled ooze with bone worms on it. A
   shell lies on scallops, and its last air leaves in strings. Spiders keep a tangle, funnels, young webs and wrapped prey. A thistle
-  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell.
+  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell. The other half of a life is a good
+  place to look: Medusae's floor is the polyps that jellyfish bud from.
 - **Never give two cells the same ground.** It is what a pilot sees most of.
 - **Quiet ground, loud subject.** The first ooze was in the teams' colours and swallowed the skeleton. Four ridges in five became the neutral
   blue and the bones came forward. The other way works when the ground IS the pattern: Peacock's teardrops nest all three colours.
@@ -225,7 +234,8 @@ rich with it in one day. What worked:
   feathers (Plumes), beads on a string (Double Helix), coral rubble and feather stars (Sea Fans), cracked sea ice (Curtains), a meadow (Combwild), rings
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
-  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings). Add yours.
+  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
+  (Trumpets), stinkhorn eggs (Lantern Cages). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -233,6 +243,8 @@ rich with it in one day. What worked:
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. `richness.py` prints how many were refused.
+- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
+- **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
