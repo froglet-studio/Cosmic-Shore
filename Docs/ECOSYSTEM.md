@@ -14339,6 +14339,15 @@ Three more, each keeping the core in its own way:
 
 What they ask of the game: creatures that play, parents that brood their young, and plants that lean away from whatever passes over them.
 
+And three more:
+
+- **The Acorn**: a squirrel sits up on an oak bough with the core for its acorn, cup and all, and its tail goes up behind as big as the rest of it.
+- **Held Breath**: a pufferfish has blown itself up round the core. It is a round hollow room with spines outside, and the way in is the mouth.
+- **Twenty-Two Fingers**: a star-nosed mole breaks into a tunnel. The core is the tip of its nose, with the soft fingers of the star all round.
+
+What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
+what brushes against it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
