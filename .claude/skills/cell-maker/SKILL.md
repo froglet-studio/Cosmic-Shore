@@ -243,7 +243,7 @@ rich with it in one day. What worked:
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
   (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
-  wingbeat (Wingbeat). Add yours.
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -291,6 +291,11 @@ Lessons from the pictures so far:
 - **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
   cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
   flat star by its own thickness for the same reason.
+- **One thing turning into another** (Metamorphosis): paving slabs, birds locked edge to edge, a flock. Give every slab the same bent line on
+  its four sides, turned over, and bend it a little more each row: the slabs fit at every step. Once a piece is free of its neighbours, let it go
+  on to its true shape; a shape that must tile is only ever half an animal. Then bring the end back to the start, and the cell is a cycle.
+- **Lines before faces.** `settle` cuts whichever prism came later, so lay joints, leads and rims first and trim the faces to stop short of them.
+- **`detail.panes` with `facet(..., fill=False)`** cuts any outline into cells that meet edge to edge and leaves some open: wings, leaded glass.
 - **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
   near part, a hand behind its arm, or it reads as a fan.
 - **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
@@ -308,8 +313,7 @@ Most cells need three or four rounds. Show the person the pictures, not a descri
 ## 6. Write it into the game
 
 ```bash
-python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, Cell Selector entry; prints the budget
-python3 Tools/Build/author_ecology_species_catalog.py       # the new plant configs get their network index
+python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, a waiting marker; prints the budget
 python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: every cell equals its Python and is flush
 ```
 
@@ -317,19 +321,32 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
 
-When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
+When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and if the cell was listed on this branch, rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
 or its row stays in the list unused.
 
-**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
-catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+**Several people make cells at once, so a new cell WAITS.** `write` leaves the lists every cell shares alone (the Cell Selector and
+voyage lists in two scenes, the world library, the species catalog) and drops a marker, `cell_kit/waiting/<key>`; commit it. Two cell
+branches then share no file: neither has to rebuild when the other lands, and `git merge` is enough to take the trunk in. `write`
+refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` first.
+
+A waiting cell is in the project and in no menu. Once cells have landed, ONE small pull request lists them all:
+
+```bash
+git fetch origin && git checkout -b claude/list-cells-<date> origin/bleeding-edge
+python3 Tools/Build/cell_kit/cell.py list              # every waiting cell into the four lists; removes the markers
+python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
+```
+
+Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
+plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
+
+**A new species still writes shared lists** (the species catalog, the Spawn Matrix). For such a branch, and for one that listed its cells
+the old way, never resolve those lists by hand:
 
 ```bash
 python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
 python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
 ```
-
-It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
-few cells and merge it as soon as it is green: a branch that waits meets every other branch.
 
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
@@ -339,9 +356,9 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector, Arkway | `write` appends it to Menu_Main's `Cell.CellConfigs` |
-| Voyages | `write` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
-| Arena, arcade | `write` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
+| Toy Box, Cell Selector, Arkway | `list` appends it to Menu_Main's `Cell.CellConfigs` |
+| Voyages | `list` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Arena, arcade | `list` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
 
 Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
 - Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.

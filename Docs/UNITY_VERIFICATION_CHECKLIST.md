@@ -1770,7 +1770,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Crystal Giants**: roll round one crystal from foot to roof. Is the way between two of them always wide enough?
 4. **Lace Rock**: down a pit, through a window into the next. Do the bands of colour help you or hide the edges?
 
-## 🔴 Seven more cave cells, third batch (2026-12-24)
+## 🔴 Six more cave cells, third batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
 
@@ -1779,8 +1779,7 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Square Halls**: down a great hall, turn into a gold passage. Is a passage (about 138 across) wide enough?
 4. **Belfry**: in at a crown past the clapper's crossbar, out under the lip. Does the bar catch a wing?
 5. **Inner Ear**: up one side of the shelf, round the tip, down the other side. Do the hairs feel fair?
-6. **String Halls**: in at a wide mouth, through the waist. Do the strings read as strings at speed, or as noise?
-7. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
+6. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
 
 ## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
 
@@ -1847,6 +1846,12 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
 2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
 3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
+5. **Horsefly**, **BoneSnake**: does the fly hold nearly still between moves, and do the snake's ribs ride its wave without parting from the spine?
+6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Samara**, **Umbrel**, **Butterfly**, **Marlin** (older lab bodies; the marlin is redrawn): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
+7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
+8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
+9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2086,6 +2091,16 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
+
+## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
+
+Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
+in the list yet, run `python3 Tools/Build/cell_kit/cell.py list` in your own tree.
+
+1. **Glasswing**: fly along a dragonfly's back, then out through the open panes of a wing. Can you see which panes are open before you reach them?
+2. **Metamorphosis**: skim the paved court, climb the wall as the slabs turn into birds, and leave with the flock. Then dive down inside the spout.
+   Does each step of the change read at flying speed?
+3. Stay two minutes in Metamorphosis. In our engine the creatures had eaten a hole through the wall of birds after 90 seconds. Does it still look good?
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
@@ -32861,3 +32876,27 @@ with `fly.py`, never in Unity.
 - [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
 - [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
 - [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.
+
+## 🔴 Four more forest cells, and skies for the first six (2026-12-24, `claude/forest-cells-4`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kelpforest,afterfire,onetree,cloudwood}.py`. Flown in Amoebius with `fly.py`,
+never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Kelp Forest, After the Fire, One Tree and Cloud Wood builds with its own sky, core, wall and
+      motes, and nothing stands inside the core or outside the membrane.
+- [ ] Kelp Forest: fly up a lane between the stalks to the roof. One Tree: along a bough from the trunk to the outermost leaves.
+- [ ] After the Fire: the burnt trunks read against the sky, and the new flowers at their feet. Cloud Wood: down through a hole in
+      the cloud to the arches under it.
+- [ ] The first six forests (Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees, Mangrove Creek) show their new
+      sky, core, wall and motes. Shy Crowns: the light comes through the leaves of the wall.
+
+## 🔴 Five more forest cells (2026-12-24, `claude/forest-cells-5`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,baobab,airplants}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Beetle Galleries, Night Cactus, Bramble, Baobabs and Air Plants builds with its own sky, core,
+      wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
+- [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
+- [ ] Air Plants: along a chain of plants, through the open middle of each burst.
