@@ -1720,6 +1720,18 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
+
+`Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Shed Skin**: fly in at the open mouth and ride to the tail. Is the tunnel wide enough at speed? Leave by a tear in the belly.
+2. **Jaws**: thread all twelve. The pink front teeth hurt, the pale row behind them does not. Is the smallest pair fair?
+3. **Puffer Circles**: skim a ridge from rim to heart, then follow the furrow to the next ring.
+4. **Brain Coral**: race a canyon, go through a door in a wall, and drop down a polyp's mouth to the core. Can you find the way out?
+5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
+6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
+7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.

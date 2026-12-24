@@ -21,7 +21,7 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
-`Tools/Build/cell_kit/lineup.py` holds concepts that are drawn but not built, each with what a pilot does there, the
+`Tools/Build/cell_kit/lineup.py` and `lineup_next.py` hold concepts that are drawn but not built, each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
 - **One subject.** A living thing or something it makes, at a size nobody has met it. "Six jellyfish in procession", not
@@ -72,7 +72,7 @@ Siphonophore), or whose stings are the point (Urchins). A form a creature would 
 that lives and divides is living fauna (Volvox).
 
 **Two ways to grow it.** A form made of shoots and leaves is a phyllotactic plant (the steps below). Any other form (a cap, a cage,
-a funnel) is a figure plant: draw it as in `Tools/Build/fungi_figures.py`, look at it there, and `author_figure_flora_assets.py`
+a funnel) is a figure plant: draw it as in `Tools/Build/fungi_figures.py` or `bloom_figures.py`, look at it there, and `author_figure_flora_assets.py`
 ships it with its four elements. `cells/gillhall.py` plants them; `ground.py` has the husks and cords that lie under them.
 
 **Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`

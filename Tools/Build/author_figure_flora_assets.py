@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Author the FIGURE FLORA: plants that grow a form drawn prism by prism (FigureFlora.cs). For each species in a drawing
-file (fungi_figures.py) this writes the table it grows (_SO_Assets/Lifeforms/Figures/<Species>.bytes), its prefab and
+file (fungi_figures.py, bloom_figures.py) this writes the table it grows (_SO_Assets/Lifeforms/Figures/<Species>.bytes), its prefab and
 its four element configs (_SO_Assets/Lifeforms/<Species> Flora <Element>.asset).
 
 To add a plant: draw it in a function that returns a finished flora_figure.Figure, look at it, add the row, run this,
@@ -29,6 +29,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import author_alpine_flora_assets as alpine  # noqa: E402
 import flora_figure  # noqa: E402
+import bloom_figures  # noqa: E402
 import fungi_figures  # noqa: E402
 
 REPO = alpine.REPO
@@ -39,7 +40,7 @@ GROW_PERIOD = 5.0          # seconds a ring; the element's tempo scales it
 SPAWNS_PER_FRAME = 3
 
 # species -> (drawing, one line)
-SPECIES = dict(fungi_figures.SPECIES)
+SPECIES = {**fungi_figures.SPECIES, **bloom_figures.SPECIES}
 
 SCRIPT_META = """fileFormatVersion: 2
 guid: %s
