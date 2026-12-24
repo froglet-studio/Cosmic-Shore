@@ -1155,6 +1155,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 36d0750f5c9f8f71ac6d41eecff2048e, type: 2}
     - {fileID: 11400000, guid: cd67513a725e346bec838de54793e58d, type: 2}
     - {fileID: 11400000, guid: 885cb2c2ae46db7a8b0510500ab9d95f, type: 2}
+  - Name: Zebra
+    ElementConfigs:
+    - {fileID: 11400000, guid: 55e237c041f6c6bb907007c78566b110, type: 2}
+    - {fileID: 11400000, guid: 4ea05a6a012c08bbae088012a0ab2065, type: 2}
+    - {fileID: 11400000, guid: 9b947b0335a64ab199dbdb14860cb42d, type: 2}
+    - {fileID: 11400000, guid: aef40cacacc1148e6d504910e22be29c, type: 2}
+  - Name: Leopard
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0f1f7334e4fc980a8f5864f9601e3a15, type: 2}
+    - {fileID: 11400000, guid: 865dcc396f39d653e1f28dcdf6a088d5, type: 2}
+    - {fileID: 11400000, guid: 7a91cc3a128679fae2c5818a289d9b57, type: 2}
+    - {fileID: 11400000, guid: 25678141789f217219f519297a12e954, type: 2}
+  - Name: Salamander
+    ElementConfigs:
+    - {fileID: 11400000, guid: fb093fa2693235af13e22245fdeea6f3, type: 2}
+    - {fileID: 11400000, guid: 77567f83e6d5f5505fa7803631879283, type: 2}
+    - {fileID: 11400000, guid: d29620a6e8e057253ba49eefc3d18a48, type: 2}
+    - {fileID: 11400000, guid: cc0554af6ea642e9c92712805a21692d, type: 2}
+  - Name: Koala
+    ElementConfigs:
+    - {fileID: 11400000, guid: b470a4e9ff06f83bc769b9216f4787b9, type: 2}
+    - {fileID: 11400000, guid: 8fcde9c445cd66e92cc5389ecc2e1470, type: 2}
+    - {fileID: 11400000, guid: 0bf3009e271ba54aa7cf582f2723da93, type: 2}
+    - {fileID: 11400000, guid: 92b0e7cb80fdb01d7360404a76790e40, type: 2}
+  - Name: Swan
+    ElementConfigs:
+    - {fileID: 11400000, guid: 43bed747e71e0b1e41ede5a7eef177f1, type: 2}
+    - {fileID: 11400000, guid: ab255a72e02a698629434375f6625b5d, type: 2}
+    - {fileID: 11400000, guid: 7b5444620efc84fbc450ba81ce43e2d8, type: 2}
+    - {fileID: 11400000, guid: 72e253d189f506cc80a51b28797cefc1, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2347,6 +2377,16 @@ MonoBehaviour:
     Description: "A great round face with two dark patches, and dark limbs hung from a dark yoke. It has sat down in the middle of everything."
   - Species: Spoonbill
     Description: "A long straight front that opens into a flat round spoon, on broad fingered wings. It finds its supper by feel."
+  - Species: Zebra
+    Description: "Bars round its barrel and down every limb, and a stiff crest. In a herd of them, try to follow one."
+  - Species: Leopard
+    Description: "Dark rings all over a long low body, and a tail as long as the rest of it. It has been there for some time."
+  - Species: Salamander
+    Description: "A face like a shovel, a frill of loose skin down each side, and a finned tail. It has lain on this river bed longer than you have been anywhere."
+  - Species: Koala
+    Description: "Two great ragged lobes and a long smooth nose. It holds on to one thing and closes its lamps."
+  - Species: Swan
+    Description: "A front as long as its body, stretched out thin and even, and heavy white wings. You hear it before you see it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

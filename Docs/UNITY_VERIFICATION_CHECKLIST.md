@@ -1975,6 +1975,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 34. **Skua, Waxwing, Starling, Siphon** (a man o' war), **Minnow** (a school of three), all old lab sketches redrawn: ride each. Do the wings beat from the root, do the man o' war's lines ripple one after another, and do the three fish turn together?
 35. **Camel, Badger, Warthog, Squirrel, Moose, Orca**: ride each. Does the squirrel's brush swing behind the turn, do the moose's palms stay level, and can you see the orca's pale patches from fifty units?
 36. **Skunk, Seal, Bison, Panda, Spoonbill**: ride each. Does the skunk's plume swing whole, does the seal scull from its hind fan, and does the spoon stay flat at the end of the spoonbill's front?
+37. **Zebra, Leopard, Salamander, Koala, Swan**: ride each. Do the zebra's bars read as solid from thirty units, do the leopard's rings stay open, and does the swan's long front hold still while its wings beat?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
