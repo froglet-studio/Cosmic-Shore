@@ -567,7 +567,21 @@ def list_waiting():
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
 
 
+def conflicted():
+    """The asset and kit files that still hold a merge conflict. Unity and the authoring scripts both read past the markers."""
+    found = subprocess.run(["git", "grep", "--untracked", "-lE", "^(<{7}|>{7}) ", "--", "Assets/_SO_Assets", "Assets/_Prefabs/Spawnables", "Assets/_Scenes",
+                            "Assets/Resources/*.asset", "Tools/Build/cell_kit"], cwd=REPO, capture_output=True, text=True)
+    if found.returncode not in (0, 1):
+        return [f"could not look for merge conflicts: {found.stderr.strip()}"]
+    return [f"{f} still holds a merge conflict: take bleeding-edge's copy, then run the script that writes it" for f in found.stdout.split("\n") if f]
+
+
 def main(argv):
+    if argv and (argv[0] in ("list", "write") or "--check" in argv):
+        bad = conflicted()
+        if bad:
+            print("\n".join("  FAIL " + x for x in bad))
+            return 1
     if argv == ["list"]:
         return list_waiting()
     if argv == ["names"]:
