@@ -21,6 +21,9 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
+**First `python3 Tools/Build/cell_kit/cell.py names`** (under a minute): every cell on bleeding-edge and in the open pull requests, a line each.
+Several people make cells at once, and four were made twice in one day by looking at the trunk alone.
+
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
