@@ -2272,6 +2272,7 @@ Never opened in Unity. Toy Box, Cell Selector:
 2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
 3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
 4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
 
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
@@ -33153,3 +33154,15 @@ tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Uni
 - [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
 - [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
 - [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
+
+## 🔴 Eight forests, Pixie Cups to The Avenue (2026-12-24, `claude/forest-cells-10`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pixiecups,liverworts,pollengrove,thorns,umbrellaleaves,twoleaves,mistletoe,avenue}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Avenue: both roads can be raced once round under the boughs, and both crossings are open.
+- [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
+- [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
+      are thinned there. Check that they still read.

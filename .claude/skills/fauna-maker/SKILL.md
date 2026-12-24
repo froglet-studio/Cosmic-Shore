@@ -505,7 +505,7 @@ the new configs their slots in the ecology species catalog (append-only: merge `
 
 ```bash
 python3 Tools/Build/author_spawn_matrix_roster.py && python3 Tools/Build/author_spawn_matrix_roster.py --check
-python3 Tools/Build/author_ecology_species_catalog.py && python3 Tools/Build/author_ecology_species_catalog.py --check
+python3 Tools/Build/author_ecology_species_catalog.py --wait && python3 Tools/Build/author_ecology_species_catalog.py --check   # drops a marker; commit it
 python3 Tools/Build/fauna_kit/unity_port.py --self-test
 python3 Tools/Build/check_network_prefab_hashes.py
 python3 Tools/Build/author_lifeform_heart_collection.py --check
