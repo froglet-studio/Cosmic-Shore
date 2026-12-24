@@ -25,7 +25,7 @@ namespace CosmicShore.Gameplay
             /// <summary>
             /// The transitions model's controller search of 2026-12-24 under the game's rules as built (2 CMA seeds,
             /// held-out flora error 0.161 / 0.162 against 0.173 for these defaults; more merges and Kaiju). Offered to
-            /// A/B in play; the defaults stay the lab page's tuning until Garrett decides.
+            /// the game's default since Garrett's yes (2026-12-24); these class defaults stay the lab page's tuning (the A/B control, bar B23).
             /// </summary>
             public static Settings Tuned20261224(float target, float stepsPerSecond) => new()
             {

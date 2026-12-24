@@ -17,7 +17,11 @@ A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA,
     <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
-and appends the cell to Menu_Main's Cell.CellConfigs, which is what the Toy Box's Cell Selector and the Arkway read.
+and offers the cell everywhere a cell can be played:
+
+    Menu_Main's Cell.CellConfigs    the Toy Box's Cell Selector and the Arkway
+    Voyage's Cell.CellConfigs       the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
+    Resources/WorldLibrary.asset    the launch panel's world choice in arena and arcade modes (arenas.py)
 """
 from __future__ import annotations
 
@@ -43,8 +47,10 @@ REPO = L.REPO
 SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
 PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
 COMPONENT = 5270000000000103
+SCENES = (SS.MENU_SCENE, "Assets/_Scenes/Voyage.unity")   # the Toy Box's Cell Selector and Arkway; the voyages' sea
 SITE_KINDS = 31
 MAX_PRISMS = 40000               # the heaviest worlds the game ships are 34-41k (Atlantis 68k)
+WHOLE = 11000                    # PrismLayDecimation.HeaviestWorld over the voyages' stride of 4
 HEARTS = 2                       # colliders a lifeform's heart always keeps on
 ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
 SMALL = 0.02                     # the teams' volumes agree to this share
@@ -260,8 +266,10 @@ def emit(m, w, Lad):
     return {k: v if isinstance(v, bytes) else v.encode() for k, v in out.items()}
 
 
-def listed(m):
-    return guid(m.KEY, f"{m.NAME} Cell Config") in SS.read(SS.MENU_SCENE)
+def unlisted(m):
+    """The scenes that should offer the cell and do not."""
+    g = guid(m.KEY, f"{m.NAME} Cell Config")
+    return [s for s in SCENES if g not in SS.read(s)]
 
 
 def on_disk(path):
@@ -309,10 +317,12 @@ def run(m, check):
     files = emit(m, w, Lad)
     if check:
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
-        if not listed(m):
-            bad.append(f"{SS.MENU_SCENE} does not list the cell")
+        bad += [f"{s} does not list the cell" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
+    if len(w.c) > WHOLE:
+        print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
+              "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
     if bad or check:
         return not bad
     for p, data in files.items():
@@ -320,13 +330,13 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
-    if not listed(m):
-        scene = os.path.join(REPO, SS.MENU_SCENE)
+    for name in unlisted(m):
+        scene = os.path.join(REPO, name)
         with open(scene, encoding="utf-8", newline="") as fh:
             text = fh.read()
         with open(scene, "w", encoding="utf-8", newline="") as fh:
             fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
-        print("  listed in Menu_Main's Cell Selector")
+        print(f"  listed in {name}")
     print(f"  wrote {len(files)} files")
     return True
 
@@ -352,6 +362,13 @@ def main(argv):
         return 2
     keys = [a for a in argv if a not in ("--check", "write")]
     ok = [run(m, check) for m in cells(keys)]
+    if all(ok):
+        import arenas   # last, and once: it reads every layout just written
+        print("\nWorld library")
+        bad = arenas.check() if check else [] if arenas.write(keys or None) else ["the world library was not written"]
+        print("\n".join("  FAIL " + b for b in bad) or "  OK")
+        if bad:
+            return 1
     print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells")
     return 0 if all(ok) else 1
 

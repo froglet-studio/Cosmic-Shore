@@ -32,6 +32,7 @@ namespace CosmicShore.UI
                 gameData.SelectedPlayerCount.Value = config.PlayerCount;
 
             SyncSwitchbackSeedMode();
+            SyncWorldPick();
         }
 
         /// <summary>
@@ -58,6 +59,7 @@ namespace CosmicShore.UI
             // ArcadeLaunchFidelityMatrixTests, "the menu's seed lands before Start", every arena card).
             if (config != null && config.SelectedShip) SyncGameDataShip(config.SelectedShip);
             SyncSwitchbackSeedMode();
+            SyncWorldPick();
         }
 
         // The AI seats the lineup last drew, in ordinal order (scratch for the launch's check).
