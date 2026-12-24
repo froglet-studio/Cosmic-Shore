@@ -647,6 +647,10 @@ Each of these was wrong in the first picture and right after the change named.
   boards. Fringed, toothed, tubed and boat-shaped flowers work; broad round ones do not.
 * **Teeth, joints and rims are cheap and carry the name.** A flytrap is its teeth (one thin rod each, leaning across the gap) and bamboo is its joints (one square
   plate at each). One leaf spray a joint, not two, took the bamboo from 849 prisms to 542 and it read better.
+* **Two plates that meet along a pleat clip each other, and the shrinker frays the cloth.** The titan arum's skirt came out in shreds with a pair of plates a
+  pleat (all 102 plates kept, many shrunk where they met). One stave a pleat, every other one turned the other way, closed it with 56.
+* **The crystal clears a ball round itself.** A ring that starts nearer than about 9 u is cut away and what stood on it loses its footing ("out of the body's
+  reach"). Start the first ring at 9.4 u, and start a central spike at 11 u up, held by the ring round it.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
 * **Count the parts it prints.** The foxglove's first bells were 19 on one side at 4.3 u apart: 261 plates of 270 were left and most had shrunk to crumbs.
@@ -655,6 +659,14 @@ Each of these was wrong in the first picture and right after the change named.
   blown one way, were cotton grass. One shared direction (the wind) ties separate stems into one plant.
 * **A tapering point is one line of plates**, each narrower than the last on the same axis. The gentian's points came apart while each plate had its own angle.
 * **A flat subject is allowed to be flat.** The traveller's palm is one fan with nearly nothing edge-on, and that is what names it. Cup the leaves off the plane a little.
+* **A globe is spokes, not a surface.** The allium came right first time: even points on a ball (`polar(sqrt(1-y*y), i * GOLDEN)`), one thin spoke to each, and
+  three crossed blades for a star. The gaps make it round; a skin of plates would have made it a lump.
+* **A net is two families of lines winding opposite ways**, one a little further out than the other. The strangler fig's roots at half a turn each stood like
+  a fence; at nearly two radians each they crossed and read as a net.
+* **Three thin fingers on a square palm are a hand**, whatever the plant. The elkhorn's antlers waved until the last palm spread five short uneven tips
+  along its whole rim and the slats fanned from its foot.
+* **A stem beside the crystal leans away before it leans back.** Bent inward at the foot it passes through the crystal's room and is cut there, and all
+  that stood on it goes ("out of the body's reach").
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
 * **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
