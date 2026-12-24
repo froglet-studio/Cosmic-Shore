@@ -125,6 +125,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 7a50e00972325f1c03a4a08f2d300564, type: 2}
     Space: {fileID: 11400000, guid: a7cd6b631e8954d78a41ccef0fef5312, type: 2}
     Time: {fileID: 11400000, guid: b12d9a349d133250041e258134e11406, type: 2}
+  - Form: Cobra
+    Charge: {fileID: 11400000, guid: 49c7e96a14fae00b999ae2b5bd2a38c2, type: 2}
+    Mass: {fileID: 11400000, guid: 4c88f8cf15e59b1b9c65f2cdab66894f, type: 2}
+    Space: {fileID: 11400000, guid: 011b3e9fd675e0dc14a5f4d6acdb319c, type: 2}
+    Time: {fileID: 11400000, guid: 7308b357bb1ac9b2214b31daf0e4a6b5, type: 2}
   - Form: Copepod
     Charge: {fileID: 11400000, guid: 43e7cf9ba7ec2650d66570f9cd70ffdf, type: 2}
     Mass: {fileID: 11400000, guid: 011ffd46824660f5ead56c0c3a0f3dee, type: 2}
@@ -175,6 +180,16 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 570eac963f872af3b091ef4d9ce32b07, type: 2}
     Space: {fileID: 11400000, guid: fd4f0f6bf82837b46cf4a31781cc7c70, type: 2}
     Time: {fileID: 11400000, guid: d682805fbf5f7edb2de09351fa973522, type: 2}
+  - Form: Fennec
+    Charge: {fileID: 11400000, guid: f1b477b00742debc531985bd421dc4d3, type: 2}
+    Mass: {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+    Space: {fileID: 11400000, guid: d9345640899db3fadd984b6a72334d8c, type: 2}
+    Time: {fileID: 11400000, guid: f7486817c9206edbc80102ca9925bef7, type: 2}
+  - Form: Firefish
+    Charge: {fileID: 11400000, guid: a1850f4c8bae962eca4925c48f7fdc82, type: 2}
+    Mass: {fileID: 11400000, guid: bf53ed967cb74e217ffc20769f998311, type: 2}
+    Space: {fileID: 11400000, guid: d95b3222b8a1f816932c66abc7df826b, type: 2}
+    Time: {fileID: 11400000, guid: 10f1ead0c0faec851297305eea328148, type: 2}
   - Form: Firefly
     Charge: {fileID: 11400000, guid: f084a95dbac3ef245a34b86136ff1608, type: 2}
     Mass: {fileID: 11400000, guid: bc6990e6c575d1c9eebbebaab0e1eae0, type: 2}
@@ -200,6 +215,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
     Space: {fileID: 11400000, guid: 4bca66c600292dc6eb0cc78117e52b93, type: 2}
     Time: {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - Form: Gorgon
+    Charge: {fileID: 11400000, guid: 19ca5923e585eadb3d86585823d57942, type: 2}
+    Mass: {fileID: 11400000, guid: 3a1a75e4dd3fb69a7d9d3baff6b385a0, type: 2}
+    Space: {fileID: 11400000, guid: 1116f7e474f48f405d1276bad4ed2bf0, type: 2}
+    Time: {fileID: 11400000, guid: 8bbb9f1750844bedcaca6b3e87ecaa31, type: 2}
   - Form: Hammerhead
     Charge: {fileID: 11400000, guid: fc2ec6fbfacfe4cab8b8ad470c93a895, type: 2}
     Mass: {fileID: 11400000, guid: cbfd9766f4b5b55fb562e4a0d8f7cdcf, type: 2}
@@ -255,6 +275,16 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: c39d24b956ba92f1ee52bf07169874c6, type: 2}
     Space: {fileID: 11400000, guid: d9d74299e26da5923e397c5d3779217d, type: 2}
     Time: {fileID: 11400000, guid: 600a0ae31ea100ec81695734b6a8d1aa, type: 2}
+  - Form: Manis
+    Charge: {fileID: 11400000, guid: 9e74e54228021b26f342d32239e9a797, type: 2}
+    Mass: {fileID: 11400000, guid: d5d9ca523daf8668760d4451c30e9861, type: 2}
+    Space: {fileID: 11400000, guid: eb47640bf86cd72abbe50bddbf4e9468, type: 2}
+    Time: {fileID: 11400000, guid: 32bc04079ec0109856786109ef306759, type: 2}
+  - Form: Mantid
+    Charge: {fileID: 11400000, guid: 0a4fdff10b7538c385e43af3a6a681e9, type: 2}
+    Mass: {fileID: 11400000, guid: c4527c36269b7edc7fbdf8bca87b2283, type: 2}
+    Space: {fileID: 11400000, guid: b61302b79a650263252c06fd03c01dd0, type: 2}
+    Time: {fileID: 11400000, guid: 2dbb7b7d508307b35534f0f2ad681913, type: 2}
   - Form: Marlin
     Charge: {fileID: 11400000, guid: c0b336e89fdac7f0f767a7e6abfcf4b9, type: 2}
     Mass: {fileID: 11400000, guid: c0b559fb8e1cf0dd5752d86d49dbf423, type: 2}
@@ -290,6 +320,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: b9df0b02ae869b3d4c58eea1201f3ae9, type: 2}
     Space: {fileID: 11400000, guid: 7f4a26fa8091cdffa3ca7c10762a001e, type: 2}
     Time: {fileID: 11400000, guid: d20da3afebb77a5c9393b6a6e11daf5f, type: 2}
+  - Form: Peafowl
+    Charge: {fileID: 11400000, guid: f4952e818a79c74fe09569ee9055ebce, type: 2}
+    Mass: {fileID: 11400000, guid: f4a83e14f583629e8a2645b0d510def7, type: 2}
+    Space: {fileID: 11400000, guid: 0058d9f5e23e816d1581c748ffe8b710, type: 2}
+    Time: {fileID: 11400000, guid: f6ec89fc8b9c81f8e6d8b3e002143c2d, type: 2}
   - Form: Penguin
     Charge: {fileID: 11400000, guid: 2ad2f9b03f7b0845812d20c377150442, type: 2}
     Mass: {fileID: 11400000, guid: d3ba9dc469539df5c6e730a0689c16a3, type: 2}
@@ -340,6 +375,11 @@ MonoBehaviour:
     Mass: {fileID: 11400000, guid: 5286f41a08616fd2e031254d85c6747d, type: 2}
     Space: {fileID: 11400000, guid: 6b52e43bc61eb78fced27da4f8a48105, type: 2}
     Time: {fileID: 11400000, guid: 254510b2fffa2725126a808c3e2e5096, type: 2}
+  - Form: Scarab
+    Charge: {fileID: 11400000, guid: 588b6285f9c41f86db2c1792776b1fc7, type: 2}
+    Mass: {fileID: 11400000, guid: a342908594fba788870775b213c2904c, type: 2}
+    Space: {fileID: 11400000, guid: 9345bb2908d5951f65822f1303ad4784, type: 2}
+    Time: {fileID: 11400000, guid: 41d93accbd8173f13f5fde71eb9681c5, type: 2}
   - Form: Seahorse
     Charge: {fileID: 11400000, guid: 7f954156230516d51f9744ff5c578463, type: 2}
     Mass: {fileID: 11400000, guid: c4934ecb1ebb4173a3ebbf361726f038, type: 2}
