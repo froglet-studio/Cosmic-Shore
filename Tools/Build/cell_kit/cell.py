@@ -148,10 +148,13 @@ def problems(m, w, flora, fauna, Lad):
         room = sum(1 for _p, _u, k in w.sites if k & f["sites"])
         if room < f["count"]:
             out.append(f"{f['species']} seeds {f['count']} plants on {room} sites")
-        if not L.is_phyllotactic(f["species"]):
-            out.append(f"{f['species']} does not read PlantScale: only the phyllotactic plants may be sized per cell")
+        if not L.scalable(f["species"]):
+            out.append(f"{f['species']} does not read PlantScale: only the phyllotactic and figure plants may be sized per cell")
     if not kinds:
         out.append("no planting sites")
+    named = [(f["species"], f["element"]) for f in m.FLORA]
+    out += [f"{s} {e} is listed twice: a cell has one config for each, so the second would overwrite the first"
+            for s, e in sorted({n for n in named if named.count(n) > 1})]
     if all(f["element"] == "Mass" for f in m.FLORA):
         out.append("every plant is armoured (Mass), so nothing can graze")
     hearts = hearts_of(m, flora, fauna)

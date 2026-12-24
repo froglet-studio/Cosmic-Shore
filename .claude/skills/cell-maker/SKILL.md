@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -70,6 +70,10 @@ and the glass sponges among them. A plant here need not look like a plant: it is
 crystal. Fallen fauna is for a body that plainly once swam or flew (Nautilus, Whale Fall, Moth Court, Kraken,
 Siphonophore), or whose stings are the point (Urchins). A form a creature would make is built by it (Orb Webs), and one
 that lives and divides is living fauna (Volvox).
+
+**Two ways to grow it.** A form made of shoots and leaves is a phyllotactic plant (the steps below). Any other form (a cap, a cage,
+a funnel) is a figure plant: draw it as in `Tools/Build/fungi_figures.py`, look at it there, and `author_figure_flora_assets.py`
+ships it with its four elements. `cells/gillhall.py` plants them; `ground.py` has the husks and cords that lie under them.
 
 **Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`
 does; the world then holds only what lies under it. The steps:
@@ -124,7 +128,8 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
   overwrites the first. For three sizes of one plant, use three elements.
 - **`scale` matters more than count.** Shipped plants are 15 to 100 units tall beside a world 2,400 across: at their own
   size most vanish. `lifeforms.plant(species, element)` gives the true size; aim for 60 to 150 units where a pilot passes.
-  Only phyllotactic plants take a scale (`write` refuses others).
+  Only phyllotactic and figure plants take a scale (`write` refuses others). A Mass or Space figure plant is already
+  about twice the size of its Time form, so halve its scale. List a species and element once: a cell has one config for each.
 - **Creatures**: 6 to 8 species that belong to the subject. Their configs are referenced, never copied, so they start
   at 4 and stop at 8. Mix sizes and ways of moving. The five oldest (Tadpole, Clawfish, QuadFish, Shark, Brittlestar)
   have one body for all four elements and are drawn from their prefabs. Bees come from a hive, a plant: list it in `HIVES`.
