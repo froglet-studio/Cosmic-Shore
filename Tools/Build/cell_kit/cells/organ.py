@@ -13,7 +13,7 @@ import world as W
 KEY = "organ"
 SEED = 349
 NAME = "The Great Organ"
-DESCRIPTION = "Fronts of pipes stand all round a ground of keys, longest in the middle and falling away by the same curve. The widest are open: go in at the mouth and out at the top."
+DESCRIPTION = "Fronts of pipes stand all round a ground of keys, longest in the middle and falling away by the same curve. The widest are open, so go in at the mouth and out at the top."
 ORIGIN = {
     "maker": "tube worms, each building its own hollow tower to the length that hums with it",
     "today": "tubes grow as they are drawn, and no length suits one worm more than another (ECOSYSTEM 41.3.3)",
