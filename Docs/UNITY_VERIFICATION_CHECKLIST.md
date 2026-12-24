@@ -32858,3 +32858,27 @@ with `fly.py`, never in Unity.
 - [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
 - [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
 - [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.
+
+## 🔴 Four more forest cells, and skies for the first six (2026-12-24, `claude/forest-cells-4`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kelpforest,afterfire,onetree,cloudwood}.py`. Flown in Amoebius with `fly.py`,
+never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Kelp Forest, After the Fire, One Tree and Cloud Wood builds with its own sky, core, wall and
+      motes, and nothing stands inside the core or outside the membrane.
+- [ ] Kelp Forest: fly up a lane between the stalks to the roof. One Tree: along a bough from the trunk to the outermost leaves.
+- [ ] After the Fire: the burnt trunks read against the sky, and the new flowers at their feet. Cloud Wood: down through a hole in
+      the cloud to the arches under it.
+- [ ] The first six forests (Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees, Mangrove Creek) show their new
+      sky, core, wall and motes. Shy Crowns: the light comes through the leaves of the wall.
+
+## 🔴 Five more forest cells (2026-12-24, `claude/forest-cells-5`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,baobab,airplants}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Beetle Galleries, Night Cactus, Bramble, Baobabs and Air Plants builds with its own sky, core,
+      wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
+- [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
+- [ ] Air Plants: along a chain of plants, through the open middle of each burst.
