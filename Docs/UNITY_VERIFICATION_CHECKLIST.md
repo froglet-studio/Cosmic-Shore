@@ -2128,6 +2128,14 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
+## 🔴 Cell kit: ten cells repainted by kind of thing (Garrett, 2026-12-24)
+
+Seahorse, Phages, Weaver Nests, Pitcher, Pangolin, Huntsman, Lionfish, Hummingbirds, Manta Cyclone and Centipede. Never opened in Unity since.
+
+1. In each, from the start: do you know what the animal or plant is before you reach it?
+2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
+3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 
 Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.

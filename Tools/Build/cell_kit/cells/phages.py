@@ -249,5 +249,5 @@ FLORA = [
     {"species": "Rosette", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Spore", "Time"), ("Spore", "Charge"), ("Nettle", "Space"), ("Copepod", "Time"), ("Wisp", "Mass"), ("Tadpole", "Time"))]
+    ("Spore", "Time"), ("Phage", "Charge"), ("Phage", "Space"), ("Nettle", "Space"), ("Copepod", "Time"), ("Wisp", "Mass"), ("Tadpole", "Time"))]
 HIVES = []

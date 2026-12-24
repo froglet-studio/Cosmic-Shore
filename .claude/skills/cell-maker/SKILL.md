@@ -294,6 +294,17 @@ Lessons from the pictures so far:
 - **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
   cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
   flat star by its own thickness for the same reason.
+- **One colour to a kind of thing.** Ten older cells striped every limb in all three teams, and nobody could find the animal. `detail.paint(w,
+  scale=C, belly=A, leaf=A)`, called last in `build`, gives each part one team and keeps its pale lines. Measure the volume of each part first and share
+  the parts out so the teams come out near even: `settle` thins and recolours the heaviest team, and stray tiles of the wrong colour are its mark.
+  Give a wall or a body too big for one team scalloped stages (Pitcher) or bands along it (Pangolin's back, flank and belly).
+- **Share out teams by weight, not by index**: biggest body first, each to the lightest team so far. Dealt by index, Banyan Court's thinnest team kept
+  0.51 of its tiles; dealt by weight, 0.98.
+- **Leaf walls are herringbone** with the tips standing off. Leaves tiled square read as brick. A bright sky (Hearth) behind a roof with gaps is light
+  through leaves. **A change of scale is a new place**: moss as tall as trees, the inside of a trunk.
+- **Strips follow the edge of an outline**, never run in rows across it: diamonds and sails keep clean edges. Toward the point of a cone use hoops of
+  fewer panels, since upright gores crush each other there. Colour a maze of stairs by which of three axes a face looks along.
+- **A plate near the core stands at 416 plus half its diagonal**: a floor of 90-unit keys had to go to 471.
 - **A subject of many parts** (The Living Cell): give every kind of part its own silhouette (ball, capsule, bowl, sheet, tube) so it is known before
   its colour is. Nested shells look like one ball from outside: cut a wedge out, each layer cut further back than the one within, and aim a picture into it.
   A long case with a pleated inside needs a window at least 90 degrees wide.

@@ -215,7 +215,7 @@ def build(w):
             leg(w, k, m)
     tracks(w)
     a, b, c = W.TEAMS
-    D.paint(w, back=b, belly=b, leg=lambda at, _i: c if np.linalg.norm(at) > 530 else W.BLUE, leaf=a, track=a, head=c, tail=c, feeler=c)      # pale feet
+    D.paint(w, back=b, belly=b, leg=lambda at, _i: c if np.linalg.norm(at) > 600 else W.BLUE, leaf=a, track=a, head=c, tail=c, feeler=c)      # pale from the knee down
 
 
 def under(q, ahead, drop, fov, side=0.0):
@@ -240,5 +240,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Mass", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.3},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Beetle", "Time"), ("Beetle", "Charge"), ("Spore", "Time"), ("Weaver", "Time"), ("Rootvole", "Mass"), ("Wisp", "Space"))]
+    ("Beetle", "Time"), ("Centipede", "Charge"), ("Centipede", "Mass"), ("Spore", "Time"), ("Weaver", "Time"), ("Rootvole", "Mass"), ("Wisp", "Space"))]
 HIVES = []
