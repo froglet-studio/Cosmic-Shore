@@ -14331,6 +14331,14 @@ band by band.
 What they ask of the game: two creatures that hold on to each other, night and day in a cell, and a creature that looks like a plant
 until something comes close.
 
+Three more, each keeping the core in its own way:
+
+- **Ball of Yarn**: a kitten lies over the core, which is wound in yarn. The loose end wanders off in curls past the smaller balls.
+- **Midwinter**: an emperor penguin has the core for its egg. Its coat is a hollow room with a fold down the front, and the colony stands all round.
+- **Without a Sound**: an owl closes its feet on the core over a field of barley that bows away from its wings.
+
+What they ask of the game: creatures that play, parents that brood their young, and plants that lean away from whatever passes over them.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
