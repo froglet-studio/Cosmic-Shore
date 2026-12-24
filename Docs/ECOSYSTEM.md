@@ -14056,4 +14056,25 @@ decided and built):
 - **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.
 - **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
 
+**The fallen fauna and Volvox** (2026-12-24, the five fauna rows of the lineup). In four of them the standing thing is a dead
+giant with its stings still live, so the danger prisms are part of the drawing, and the living kind is in the cell too:
+
+- **Moth Court**: six luna moths, wings open, each with four eyespots cut right through. Silkmoths fly among them and a
+  living Luna Moth circles outside. 8,400 prisms.
+- **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
+  outside. 9,829 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 15,099 prisms.
+- **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
+  inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
+- **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
+  8,692 prisms, and 534 more in each globe.
+
+**A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
+`author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
+giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
+colonies share three circles square to one another at one phase (`ShapeshifterSeats`), so no two centres come nearer than one
+circle radius (harness bar B29), and the eight cube-corner directions stay free for the cell's own world. A lost giant is
+replaced by the population rule, into the lowest free seat. **A known cost:** a seated giant that dies stands on a circle the
+others swim (section 26.11), so they pass through its body until it is eaten or broken.
+
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

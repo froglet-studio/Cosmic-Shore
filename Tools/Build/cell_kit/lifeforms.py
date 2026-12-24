@@ -171,6 +171,53 @@ def creature(species, element, spec_key=None):
     return Life(pos * scale, R, size * scale, kind, (a * scale, b * scale))
 
 
+def giant(key):
+    """What a cell knows of a colony made for it: author_shapeshifter_cell.NAMED's row, as a dict, and its config file."""
+    import author_shapeshifter_cell as SC
+    name, tier, born, count, seat, team, speed = SC.NAMED[key]
+    return dict(name=name, tier=tier, crystals=born[1], count=count, seat=seat, team=team, speed=speed,
+                config=os.path.join(LIFEFORMS, f"{name} Fauna.asset"))
+
+
+def colony(key, crystals, roll=0.0):
+    """A giant of the shapeshifter library at a crystal count: [(domain number, Life)] by the colour its recipe gives each
+    member, in the body's own frame (it travels along +z), turned `roll` radians about its travel."""
+    ladder = os.path.join(BUILD, "fauna_kit/ladder")
+    if ladder not in sys.path:
+        sys.path.insert(0, ladder)
+    import colony as CO
+    import recipes as RE
+    dom = {"Jade": 1, "Ruby": 2, "Blue": 3, "Gold": 4}
+    stations = CO.load_colony(key).layout(crystals)
+    parts = {st["part"] for st in stations}
+    lib = {}
+    for part in parts:
+        made = CO.built(part)
+        q = np.array([p["q"] for p in made["prisms"]], float)
+        ends = [(np.array(w["verts"], float), np.array(w.get("edges") or [], int).reshape(-1, 2)) for w in made["wires"]]
+        lib[part] = (np.array([p["at"] for p in made["prisms"]], float), np.array([quat_frame(x) for x in q]),
+                     np.array([p["size"] for p in made["prisms"]], float), [p["kind"] for p in made["prisms"]],
+                     np.concatenate([v[e[:, 0]] for v, e in ends if len(e)]), np.concatenate([v[e[:, 1]] for v, e in ends if len(e)]))
+    c, s = np.cos(roll), np.sin(roll)
+    turn = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+    rules, by = RE.rules_of(key), {}
+    for st in stations:
+        element, colour = RE.token(rules, st)
+        at, R, size, kinds, a, b = lib[st["part"]]
+        F, p = turn @ quat_frame(st["q"]), turn @ np.array(st["p"], float)
+        kind = np.array([W.DANGER if k == "danger" or element == "Charge" else W.SHIELDED if element == "Mass" else W.PLAIN for k in kinds])
+        by.setdefault(dom[colour], []).append((at * st["s"] @ F.T + p, F @ R, size * st["s"], kind, a * st["s"] @ F.T + p, b * st["s"] @ F.T + p))
+    return [(d, Life(*(np.concatenate([r[i] for r in rows]) for i in range(4)), tuple(np.concatenate([r[i] for r in rows]) for i in (4, 5))))
+            for d, rows in sorted(by.items())]
+
+
+def quat_frame(q):
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
 def volume(life):
     return float(np.prod(life.size, axis=1).sum())
 

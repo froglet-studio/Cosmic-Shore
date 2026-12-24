@@ -37,7 +37,7 @@ Nearly every cell shares one membrane, core and backdrop, so form, colour blocks
 ## 2. Write the world: `cells/<key>.py`
 
 It states `KEY` (the file's name), `NAME`, `DESCRIPTION` (one or two sentences a player reads: what to do there; no
-colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`. Copy `medusae.py`. The builder is `world.World`:
+colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`, and `COLONIES` if giants live there (section 4). Copy `medusae.py`. The builder is `world.World`:
 `rod` (a line of prisms), `ring`, `plate`, `add`, `sow`; `lineup.surface` lays panes over any f(u, v).
 
 - **Room**: prisms stand from 416 to 1176 units out. `add` drops what falls outside and counts it in `w.outside`; a
@@ -125,6 +125,10 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
   Only phyllotactic plants take a scale (`write` refuses others).
 - **Creatures**: 6 to 8 species that belong to the subject. Their configs are referenced, never copied, so they start
   at 4 and stop at 8. Mix sizes and ways of moving. Bees come from a hive, a plant: list it in `HIVES`.
+- **A living giant** (a shapeshifter colony that is always the same animal) is a row of `COLONIES`: `{"colony": <library key>}`,
+  one of `NAMED` in `author_shapeshifter_cell.py` (add yours there, then `/shapeshifter-sync`). With a seat radius up to six
+  swim inside the cell and never meet: keep the world to the eight cube-corner directions (`volvox.py`). Without one it
+  circles outside: give `head` and `axis` for the pictures (`moths.py`). Its crystals are hearts, two colliders each.
 - **A gap** you find goes in the lineup row's last field and, when it is wanted now, to `/flora` or `/fauna-maker`. Ship the
   cell without it; add it when it has a config for each of its four elements.
 
