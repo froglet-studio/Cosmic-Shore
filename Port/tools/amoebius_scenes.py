@@ -122,7 +122,8 @@ def catalogue():
         # an extra may play a card's mode for one Atlas circle (`node`, e.g. an ability `A:<Vessel>/<Element>` whose
         # vessel has no game of that element): the circle plays this scene instead of its vessel's games
         el = x.get("element")
-        checks = list(d.get("checks", [])) + list((cfg.get("element_checks", {}) or {}).get(el, [])) if x.get("node") else []
+        checks = (list(d.get("checks", [])) + list((cfg.get("element_checks", {}) or {}).get(el, [])) +
+                  list((cfg.get("mode_checks", {}) or {}).get(x.get("mode"), []))) if x.get("node") else []
         out.append({"id": x["id"], "name": x.get("name", x["id"]), "mode": x.get("mode", ""), "game": x.get("game"),
                     "card": None, "scene": x.get("scene", "Menu_Main"), "intensity": int(x.get("intensity", 0)),
                     "players": int(x.get("players", 0)), "element": el, "list": None, "node": x.get("node"),
