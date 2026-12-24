@@ -4,6 +4,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
 
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
+    python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
@@ -352,7 +353,39 @@ def run(m, check):
     return True
 
 
+def dressed(m, names):
+    """The cell's PARTS with some of them changed: names is any of a nucleus, a membrane and a sky, joined by a comma or a plus."""
+    parts = dict(getattr(m, "PARTS", {}))
+    tables = {"nucleus": cell_parts.NU.NUCLEI, "membrane": cell_parts.MB.MEMBRANES, "sky": cell_parts.SK.SKIES}
+    for name in filter(None, re.split(r"[,+]", names)):
+        slot = next((k for k, table in tables.items() if name in table), None)
+        if slot is None:
+            raise SystemExit(f"{name!r} is no nucleus, membrane or sky (cell_parts.py list)")
+        parts[slot] = name
+    return parts
+
+
+def try_on(argv):
+    """The cell as it is, then in each set of parts asked for. `shot=<name>` picks the shot; the first of SHOTS by default."""
+    import look
+    m = cells(argv[:1])[0]
+    shot = next((a[5:] for a in argv[1:] if a.startswith("shot=")), next(iter(m.SHOTS)))
+    ways = [""] + [a for a in argv[1:] if not a.startswith("shot=")]
+    w, _fit = build(m)
+    own = dict(getattr(m, "PARTS", {}))
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "try")
+    paths = []
+    for i, way in enumerate(ways):
+        m.PARTS = own
+        m.PARTS = dressed(m, way)
+        paths += look.shoot(w, {f"{i}": m.SHOTS[shot]}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0]
+    print(look.sheet(paths, os.path.join(out, f"{m.KEY}_ways.png"), 2, labels=["as it is"] + ways[1:], width=900))
+    return 0
+
+
 def main(argv):
+    if argv and argv[0] == "try":
+        return try_on(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]

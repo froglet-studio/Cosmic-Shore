@@ -33,7 +33,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
-Nearly every cell shares one membrane, core and backdrop, so form, colour blocks and cast must carry the difference.
+A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`), but form, colour blocks and cast must carry the difference.
 
 ## 2. Write the world: `cells/<key>.py`
 
@@ -209,6 +209,12 @@ It plays the game's own code in Amoebius, offline, and takes about a minute a ce
   distance, fully at the root of the materials' `_SqrDistance`: 316 units while that is 100,000. Past it a prism is a dark swollen block, so
   gaps of a few units close and a tiled skin becomes one plain surface. A cell is 1,200 in radius: most of what you see is past it. **Say what must
   be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
+- **The wall and the sky must be quieter than the subject.** They are the cheapest thing to change and often the whole fault: nine finished
+  cells that looked cluttered needed no new prism, only these (2026-12-24). Three rules held every time. An open wall in thin dark lines
+  (Veins, Roots, Foam) beats a coat of small pieces (Canopy, Scales, Cilia) whenever the subject is itself made of small pieces. A wall, core
+  or sky with the subject's own pattern hides it: combs on Honeycomb, a lattice sponge between a lattice core and a woven wall, twists of
+  thread on a sky of fine mesh. A lacy subject wants a SOLID core to stand against. Draw four choices of the `whole` shot side by side before
+  touching the form. `cell.py try` does it.
 - **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
 - **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
 - **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
@@ -255,7 +261,12 @@ Lessons from the pictures so far:
 - **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
 - **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
 - **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
-  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
+  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell, but one that was a
+  thread for most of its length. Five times in one turn, stout from the start, fills the cell. Spend the prisms where the pilot is.
+- **Loose pieces need an order too.** 280 rungs strewn through Double Helix hid the twists. Strung into sixteen short lengths that still turn,
+  the same rungs say what broke. Lay debris as pieces of the thing it came from.
+- **Look down the way in.** Nautilus's best view was one no camera had been pointed at: straight into the mouth, door inside door inside door.
+  For any hollow subject make that a shot, and make the inside worth it.
 - **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.
 - **Thin and many beats thick and few** for anything grown: twice the twigs at three quarters the width made the fans lace.
 - **Rotate the three colours along a repeat** (rib by rib, room by room) when a cell has one subject; give each subject
