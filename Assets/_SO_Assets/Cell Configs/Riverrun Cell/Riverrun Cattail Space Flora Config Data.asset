@@ -10,30 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: Atoll Frond Time Flora Config Data
+  m_Name: Riverrun Cattail Space Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: d6d46fa85e530440efddea15c7a09bf2, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: d685d3cb32a6f6815a55b8b75a91b76d, type: 3}
   SpawnProbability: 1
-  InitialSpawnCount: 12
+  InitialSpawnCount: 10
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
-  PopulationSize: 6
-  MaxLivePopulation: 16
-  GrowthPerOffspring: 52
+  PopulationSize: 5
+  MaxLivePopulation: 14
+  GrowthPerOffspring: 148
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 60
-  PreferredSites: 2
-  Element: 4
+  OffspringSpread: 247
+  PreferredSites: 1
+  Element: 3
   Variant:
     Enabled: 1
-    PlantScale: 0.6
-    HeartWorldScale: 2.357
-    LeafSize: {x: 3, y: 3, z: 1.4}
-    GrowPeriod: 0.45
+    PlantScale: 1
+    HeartWorldScale: 1.833
+    LeafSize: {x: 0, y: 0, z: 0}
+    GrowPeriod: 9
     ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 150
-    PlantRadiusCellFraction: 0.55
+    MaxTotalSpawnedObjects: 423
+    PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []
