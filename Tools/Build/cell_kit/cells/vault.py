@@ -188,6 +188,7 @@ SHOTS = {
     "up": eye(W.unit(_m - 0.12 * _g) * 520, W.unit(_m + 0.12 * _g) * 1100, 96),
     "above": eye(HEADS[_a] * 1330 + W.tangent_pair(HEADS[_a])[0] * 330, HEADS[_a] * 800, 74),
 }
+PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "River"}
 FLORA = [
     {"species": "GlowThreads", "element": "Charge", "count": 12, "cap": 16, "sites": W.WATER, "scale": 1.8},
     {"species": "LanternCap", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},
@@ -197,5 +198,5 @@ FLORA = [
     {"species": "Rosette", "element": "Space", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Tern", "Time"), ("Wisp", "Mass"), ("Spore", "Charge"), ("Copepod", "Time"), ("Glasscud", "Space"), ("Ammon", "Mass"))]
+    ("Flittermouse", "Time"), ("Wisp", "Mass"), ("Spore", "Charge"), ("Copepod", "Time"), ("Glasscud", "Space"), ("Ammon", "Mass"))]
 HIVES = []
