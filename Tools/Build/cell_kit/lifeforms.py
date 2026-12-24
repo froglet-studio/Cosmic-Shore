@@ -5,7 +5,7 @@ needs. Read from the assets; nothing here is typed from memory.
     plant("Reed", "Time", scale=2)   -> Life(pos, R, size, kind, wires=None)   axis up = +y, root at the origin
     creature("Nettle", "Space")      -> Life(...)                              travels along +z, heart at the origin
 
-Phyllotactic plants only (the Hesperides eight, the alpine twelve, the lab two): the lattice, Mandelbulb and Borromean
+Phyllotactic plants (the Hesperides eight, the alpine twelve, the lab two) and the plant maker's: the lattice, Mandelbulb and Borromean
 families have growers of their own; `other_plant` stands a simple globe of the right span in for them and says so.
 """
 from __future__ import annotations
@@ -97,6 +97,25 @@ def is_phyllotactic(species):
     return bool(prefab) and "initialTips:" in read(prefab)
 
 
+def limb_map(species):
+    """The plant maker's table for this species (Tools/Build/plant_maker), or None."""
+    path = os.path.join(BUILD, "plant_maker", re.sub(r"[^a-z0-9]+", "_", species.lower()) + ".json")
+    return path if os.path.exists(path) else None
+
+
+def takes_scale(species):
+    """True for the plants whose class reads PlantScale."""
+    return bool(limb_map(species)) or is_phyllotactic(species)
+
+
+def limb_map_plant(species, element, scale):
+    import author_limb_map_flora_assets as LM
+    t = LM.Table(limb_map(species))
+    spread, size, _reach, _clear = LM.element_law()[element]
+    scale = max(1.0, scale)
+    return t.at * spread * scale, t.frames().transpose(0, 2, 1), t.size * size * scale
+
+
 def is_fan(species):
     """True for a plant with a flat face the game turns by its axis (a fan, a curl, leaves in pairs), so a picture must
     turn it the same way and not at random."""
@@ -104,10 +123,17 @@ def is_fan(species):
     return bool(re.search(r"(?m)^  (shootLayout: 1|curlDegrees: -?[\d.]*[1-9].*|leafArrangement: [12])$", read(prefab)))
 
 
+def kind_of(element):
+    return W.DANGER if element == "Charge" else W.SHIELDED if element == "Mass" else W.PLAIN
+
+
 def plant(species, element, scale=1.0, seed=7, budget=None):
     path = config(species, "Flora", element)
     text = read(path)
     prefab = by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", text).group(1))
+    if limb_map(species):
+        pos, R, size = limb_map_plant(species, element, scale)
+        return Life(pos, R, size, np.full(len(pos), kind_of(element)), None)
 
     def make():
         import alpine_flora_preview as AP
@@ -132,8 +158,7 @@ def plant(species, element, scale=1.0, seed=7, budget=None):
         return pos, R, size
 
     pos, R, size = _cached(f"plant {species} {element} {seed} {budget} {scale}", [path, prefab, AP_SOURCE], make)
-    kind = np.full(len(pos), W.DANGER if element == "Charge" else W.SHIELDED if element == "Mass" else W.PLAIN)
-    return Life(pos, R, size, kind, None)
+    return Life(pos, R, size, np.full(len(pos), kind_of(element)), None)
 
 
 def creature(species, element, spec_key=None):

@@ -14047,3 +14047,29 @@ decided and built):
 - **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
 
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 73. Plants made in the plant maker: one class, and a table for each species (Garrett, 2026-12-24)
+
+The fractal transform (froglet-tools `research/fractal-transform/`) describes a figure by a few maps, each "the whole again,
+smaller, turned and moved". Read as a plant, a map is a **limb**: the crystal carries a few limbs, and every limb carries
+the same few again. The **plant maker** (`research/fractal-transform/flora/` there) is the page where such a plant is
+shaped by hand, bred, or read from a picture, and it says at once whether the plant obeys this document in all four elements.
+
+**What the game holds.** `LimbMapFlora` grows any of them; `LimbMapPlantSO` is one plant's baked table (each prism's place,
+turn, size and the prism it grows from). A new species is a table and no code:
+
+1. In the page, *To game*, copy the plant. `node export.js <dir> <plants.json>` writes its table; put it in
+   `Tools/Build/plant_maker/`.
+2. `python3 Tools/Build/author_limb_map_flora_assets.py --write` writes the plant, its prefab and its four configs, after
+   proving the rules again from the table alone, in code that shares nothing with the page's.
+3. Add rows to `author_spawn_matrix_roster.py`, `author_flora_populations.py` and `author_flora_sync_assets.py`.
+
+**The rules it is held to**, per element: every prism on a limb that leads back to the one crystal, parents before
+children; no two boxes cross; the crystal kept clear (2.55 units; 12.44 for Mass, whose shields are larger); on Mass no two
+shields cross. Time and Charge share the table; Mass spreads it 1.92 times with prisms 0.64 the size, Space spreads it
+twice with thin, long prisms.
+
+**The first six:** Scroll, Dragon, Coil, Ringlet, Goblet and Wing. `PlantScale` makes one a cell's subject, and the cell
+kit reads the same tables, so a cell can plant them today. They are in the Spawn Matrix and in no cell or spawn profile yet.
+
+`PlantScale` below 1 is held at 1, because the crystal does not shrink with the plant.

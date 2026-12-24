@@ -132,8 +132,8 @@ def problems(m, w, flora, fauna, Lad):
         room = sum(1 for _p, _u, k in w.sites if k & f["sites"])
         if room < f["count"]:
             out.append(f"{f['species']} seeds {f['count']} plants on {room} sites")
-        if not L.is_phyllotactic(f["species"]):
-            out.append(f"{f['species']} does not read PlantScale: only the phyllotactic plants may be sized per cell")
+        if not L.takes_scale(f["species"]):
+            out.append(f"{f['species']} does not read PlantScale: only the phyllotactic plants and the plant maker's may be sized per cell")
     if not kinds:
         out.append("no planting sites")
     if all(f["element"] == "Mass" for f in m.FLORA):

@@ -65,6 +65,22 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Six plants from the plant maker (`claude/project-thread-cc8mku`, 2026-12-24, Garrett) — REF-COMPILED (player and editor, 0 errors in changed files), GENERATOR CHECKS OK, NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+**What landed.** `LimbMapFlora` and `LimbMapPlantSO`: a flora read from a baked table. Six species (Scroll, Dragon, Coil,
+Ringlet, Goblet, Wing) in four elements each, in the Spawn Matrix only. `Docs/ECOSYSTEM.md` 73.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `LimbMapFloraTests` pass (4 tests).
+2. Spawn Matrix: spawn each of the six in Time. Each grows outward from its crystal, every prism on a limb, and stops whole.
+3. The same in Mass: shields do not touch each other or the crystal. In Charge the prisms are danger, in Space thin and long.
+4. Eat part of one: it grows back what was eaten, where it was eaten. Take the crystal: it withers like any other plant.
+5. Two players: both see the same plant at the same turn.
+
+**First-pass tuning.** Six prisms a growth tick, at most 8 plants of a species, seeding once grown.
+
+---
+
 ### 🔴 Ark regrowth heals the wound from its rim (`claude/project-thread-l245ht`, 2026-12-16, Garrett) — REF-COMPILED (0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 - [ ] Edit-mode test `ArkModelTests.Reactor_RegrowsTheWoundFromItsRim` passes.

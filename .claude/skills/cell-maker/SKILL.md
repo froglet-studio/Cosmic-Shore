@@ -71,6 +71,11 @@ crystal. Fallen fauna is for a body that plainly once swam or flew (Nautilus, Wh
 Siphonophore), or whose stings are the point (Urchins). A form a creature would make is built by it (Orb Webs), and one
 that lives and divides is living fauna (Volvox).
 
+**Or make the plant in the plant maker.** For a spiral, a dragon curve, a goblet or any figure that repeats itself, use the
+plant maker (froglet-tools `research/fractal-transform/flora/`): a few limbs, shaped by hand, bred, or read from a picture.
+It only passes a plant that obeys the flora rules in all four elements. Save its table in `Tools/Build/plant_maker/`, run
+`author_limb_map_flora_assets.py --write`, and plant it with a `scale` like any other (`Docs/ECOSYSTEM.md` 73).
+
 **Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`
 does; the world then holds only what lies under it. The steps:
 

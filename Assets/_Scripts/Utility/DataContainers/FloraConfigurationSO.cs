@@ -369,7 +369,7 @@ namespace CosmicShore.Utility
                  "for a long while.")]
         public bool QuasicrystalPackedBirths = false;
 
-        [Tooltip("PHYLLOTACTIC species only: scales the WHOLE plant uniformly - every segment, every whorl " +
+        [Tooltip("PHYLLOTACTIC and LIMB MAP species only (a limb map plant never goes under 1): scales the WHOLE plant uniformly - every segment, every whorl " +
                  "and every prism's cross-section - so its shape and prism count are identical and its volume is " +
                  "x PlantScale^3. It is how a cell grows more food without more plants or colliders (Docs/ECOSYSTEM.md " +
                  "64.6; Borromean's LatticeScale means the same for that family). -1 = keep prefab.")]

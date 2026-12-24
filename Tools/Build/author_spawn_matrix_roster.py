@@ -193,6 +193,8 @@ FLORA = [
     # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
     # cell it is the subject of
     *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake")],
+    # plants from the plant maker (Tools/Build/author_limb_map_flora_assets.py, 2026-12-24): untested, in no cell yet
+    *[(n, lifeform_set(n)) for n in ("Scroll", "Dragon", "Coil", "Ringlet", "Goblet", "Wing")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -374,6 +376,12 @@ DESCRIPTIONS = {
     "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
     "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
     "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
+    "Scroll": "An untested plant from the plant maker: Two curls that never touch, every curl edged with smaller ones: the whole plant repeats in each part of itself. Flat as a page. Each element is its own plant.",
+    "Dragon": "An untested plant from the plant maker: A plant that forks in two at every joint and turns a quarter each time, so its twin crowns twist past each other. Each element is its own plant.",
+    "Coil": "An untested plant from the plant maker: One ribbed stem that winds up like a shell, ribs in pairs down its whole length. Fly along the inside of the curve. Each element is its own plant.",
+    "Ringlet": "An untested plant from the plant maker: A stem that bends into a ring, and every shoot on it ends in a ring of its own. Each element is its own plant.",
+    "Goblet": "An untested plant from the plant maker: Twelve stems fanned into a deep cup, each one crowded with small forks to the brim. Each element is its own plant.",
+    "Wing": "An untested plant from the plant maker: One spine feathered on one side: long curved shoots in a row, each a smaller wing. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "
