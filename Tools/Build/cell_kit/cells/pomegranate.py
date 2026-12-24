@@ -127,7 +127,7 @@ def eye(at, to, fov=84):
 
 _m = math.tau * 2.5 / ROOMS
 SHOTS = {
-    "whole": {"azimuth": 24, "elevation": 22, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 156, "elevation": 7, "radius": 1010, "distance": 1.0, "centreOrigin": True, "fov": 48},
     "split": eye(place(SPLITS[0][0], 0.1) * 1165, place(SPLITS[0][0] + 0.6, 0.2) * 420, 92),
     "room": eye(place(_m, -0.7) * 740, place(_m + 0.05, 0.5) * 860, 96),
     "torn": eye(place(_m - 0.12, 0.1) * 700, place(_m + 0.9, 0.55) * 760, 96),

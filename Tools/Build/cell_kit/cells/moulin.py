@@ -136,7 +136,7 @@ def eye(at, to, fov=84):
 
 
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": -41, "elevation": 36, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "well": eye(path(0, 1000.0), path(0, 760.0), 88),
     "hall": eye(HEADS[2] * 340 + HEADS[0] * 360, HEADS[2] * 100 + HEADS[1] * 520, 92),
     "rim": eye(HEADS[2] * 1330 + HEADS[1] * 330, HEADS[2] * 900, 66),
