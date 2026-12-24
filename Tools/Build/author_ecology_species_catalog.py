@@ -20,8 +20,12 @@ same species in every build that has it:
                                                                         # differs from what this script writes
     python3 Tools/Build/author_ecology_species_catalog.py --self-test  # planted defects must all be caught
 
-Run it whenever a fauna or flora config is added (the ship gates run --check). The configs of a cell that is WAITING to be
-listed (Tools/Build/cell_kit/waiting.py) are left out until `cell_kit/cell.py list` lists it.
+    python3 Tools/Build/author_ecology_species_catalog.py --wait       # a branch with new species: see below
+
+On a branch that adds species use --wait, not the plain write. Two branches that each append to this one file always
+conflict; --wait leaves the trunk's catalog as it is and drops a marker per new species (Tools/Build/cell_kit/waiting.py),
+so the branches share no file. It also takes back what this branch had already appended, so it settles a conflict here.
+The configs of a WAITING cell or species are left out until `cell_kit/cell.py list` lists them (the ship gates run --check).
 """
 import argparse
 import os
@@ -173,7 +177,7 @@ def build(root):
     path = os.path.join(root, CATALOG)
     existing = parse_catalog(read(path)) if os.path.exists(path) else {"fauna": [], "flora": []}
     scanned = scan(root)
-    later = tuple(f + "/" for f in waiting.folders(root).values())
+    later = tuple(f + "/" for f in waiting.folders(root).values()) + tuple(waiting.species(root).values())
     slots, report = {}, {}
     for kind in ("fauna", "flora"):
         known = {e[1] for e in existing[kind] if e}
@@ -243,7 +247,7 @@ def run(root, check, base_text=None):
         for p in problems:
             print(f"FAIL: {p}")
         if problems:
-            print("Run: python3 Tools/Build/author_ecology_species_catalog.py")
+            print("Run: python3 Tools/Build/author_ecology_species_catalog.py --wait (a branch that adds species)")
             return 1
         print("OK: the species catalog lists every config, append-only")
         return 0
@@ -256,6 +260,28 @@ def run(root, check, base_text=None):
         with open(meta_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(META)
         print(f"wrote {CATALOG}.meta")
+    return 0
+
+
+def wait(root, base_text):
+    """Put the trunk's catalog back and mark every species it does not name as waiting."""
+    if base_text is None:
+        raise SystemExit("--wait needs the trunk's catalog: git fetch origin bleeding-edge")
+    path = os.path.join(root, CATALOG)
+    mine = read(path) if os.path.exists(path) else None
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(base_text)
+    _text, report = build(root)
+    new = [p for kind in ("fauna", "flora") for p in report[kind][1]]
+    cells = [p for p in new if "/Cell Configs/" in p]
+    if cells:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(mine if mine is not None else base_text)
+        raise SystemExit("these belong to a cell that is neither listed nor waiting (cell_kit/cell.py write <key>):\n  "
+                         + "\n  ".join(cells))
+    names = sorted({waiting.add_species(p, root) for p in new})
+    print(f"{len(names)} species wait to be listed (cell_kit/cell.py list): {', '.join(names)}" if names
+          else "no new species: the catalog is the trunk's")
     return 0
 
 
@@ -346,6 +372,31 @@ def self_test():
             run(tmp, check=False)
             expect([e[1] for e in parse_catalog(read(path))["flora"]] == [g(3), g(8), g(6)], "a listed cell's configs were not appended")
 
+            # A new species waits: the catalog stays the trunk's, --check passes, and listing appends it.
+            trunk = read(path)
+            for n, element in enumerate(("Mass", "Time")):
+                _config(tmp, f"Assets/Life/Lion Fauna {element}.asset", g(10 + n), FAUNA_SCRIPT)
+            _config(tmp, "Assets/Life/Lion.asset", g(20), FAUNA_SCRIPT)
+            run(tmp, check=False)                                               # the old way: this branch appended
+            wait(tmp, trunk)
+            expect(read(path) == trunk, "--wait did not put the trunk's catalog back")
+            expect(run(tmp, check=True, base_text=trunk) == 0, "a waiting species fails --check")
+            expect(list(waiting.species(tmp)) == ["Lion", "Lion-Fauna"], "--wait did not mark each species once")
+            _config(tmp, "Assets/Life/Lioness Fauna Mass.asset", g(21), FAUNA_SCRIPT)
+            expect(run(tmp, check=True) == 1, "a waiting species hides one whose name starts the same")
+            os.remove(os.path.join(tmp, "Assets/Life/Lioness Fauna Mass.asset"))
+            _config(tmp, "Assets/Cell Configs/Late Cell/Moss.asset", g(22), FLORA_SCRIPT)
+            try:
+                wait(tmp, trunk)
+                expect(False, "--wait hid a cell that has no marker")
+            except SystemExit:
+                pass
+            os.remove(os.path.join(tmp, "Assets/Cell Configs/Late Cell/Moss.asset"))
+            shutil.rmtree(os.path.join(tmp, waiting.FOLDER, "species"))
+            run(tmp, check=False)
+            expect(len(parse_catalog(read(path))["fauna"]) == len(parse_catalog(trunk)["fauna"]) + 3,
+                   "a listed species was not appended")
+
             # A missing .meta fails --check.
             os.remove(path + ".meta")
             expect(run(tmp, check=True) == 1, "a catalog with no .meta passes --check")
@@ -372,9 +423,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--wait", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
+    if args.wait:
+        return wait(REPO, git_base_text(REPO))
     return run(REPO, args.check, git_base_text(REPO) if args.check else None)
 
 
