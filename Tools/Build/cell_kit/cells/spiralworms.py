@@ -50,10 +50,10 @@ def plume(w, foot, up, lean, tall, wide, k, turnway):
             r0, r1 = 12 + (R - 12) * q / m, 12 + (R - 12) * (q + 1) / m
             r = (r0 + r1) / 2
             droop = -0.10 * r * (r / wide)
-            w.plate(c + o * r + up * (droop + 0.16 * r), up - o * 0.22 + e * 0.25, o + up * 0.12, (22 * (0.55 + 0.45 * r / R), 3.5, (r1 - r0) * 0.88), W.TEAMS[(own + (1 if q == m - 1 and m > 1 else 0)) % 3] if i % 9 else W.BLUE)
+            w.plate(c + o * r + up * (droop + 0.16 * r), up - o * 0.22 + e * 0.25, o + up * 0.12, (22 * (0.55 + 0.45 * r / R), 3.5, (r1 - r0) * 0.88), W.TEAMS[own] if i % 9 else W.BLUE)
         tip = c + o * (R + 9) + up * 0.09 * R
         if i % 2 == 0:
-            w.plate(tip, e, up + o * 0.5, (4, 3, 20), W.BLUE if i % 4 else W.TEAMS[(own + 2) % 3])
+            w.plate(tip, e, up + o * 0.5, (4, 3, 20), W.BLUE if i % 4 else W.TEAMS[own])
 
 
 def worm(w, d, k, tall, wide):

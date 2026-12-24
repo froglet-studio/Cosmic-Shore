@@ -197,6 +197,8 @@ def build(w):
         for z in (1, -1):
             w.sow(fly.p(z * 420, UP0 + 20, -10), fly.up, W.WATER)
     litter(w, rng)
+    a, b, c = W.TEAMS
+    D.paint(w, tail=c, wing=a, adrift=a, litter=a, eye=b, body=b, leg=b)      # clear wings, a gold tail, a purple body
 
 
 _n = lambda v: [float(round(x)) for x in v]
