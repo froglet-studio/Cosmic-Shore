@@ -1185,6 +1185,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ab255a72e02a698629434375f6625b5d, type: 2}
     - {fileID: 11400000, guid: 7b5444620efc84fbc450ba81ce43e2d8, type: 2}
     - {fileID: 11400000, guid: 72e253d189f506cc80a51b28797cefc1, type: 2}
+  - Name: Cinder
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8bea4b5bff500318b660ac38fd73ec52, type: 2}
+    - {fileID: 11400000, guid: 9d69ee5a9e052ea102a7360460a76da5, type: 2}
+    - {fileID: 11400000, guid: 980513f476c25fd0812209268a6a6692, type: 2}
+    - {fileID: 11400000, guid: 2e35d1433e521c85d4c9a051536ee1e1, type: 2}
+  - Name: Comet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 35ae15995d7ab776a579494749f1be33, type: 2}
+    - {fileID: 11400000, guid: 2119b15cffb6616e82a7d8446ea2dfc2, type: 2}
+    - {fileID: 11400000, guid: 4c64eab2c49e3a6995119d63fc8b0e12, type: 2}
+    - {fileID: 11400000, guid: ed7cd32ceb91e7ae37426eb377cb76bf, type: 2}
+  - Name: Hobby
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3b56bf194ba6b7b5649e741780ab5ea0, type: 2}
+    - {fileID: 11400000, guid: 73e0440a3b2fe4e42e10515d2966a47b, type: 2}
+    - {fileID: 11400000, guid: 276eca93d81528a5f99d69a3ce67e268, type: 2}
+    - {fileID: 11400000, guid: 7a9584758ce1e3645fb4316ef8dd969b, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2387,6 +2405,12 @@ MonoBehaviour:
     Description: "Two great ragged lobes and a long smooth nose. It holds on to one thing and closes its lamps."
   - Species: Swan
     Description: "A front as long as its body, stretched out thin and even, and heavy white wings. You hear it before you see it."
+  - Species: Cinder
+    Description: "Two huge thin wings bent like a drawn bow, a deep fork behind and a swollen pouch. It never comes down. It takes yours."
+  - Species: Comet
+    Description: "A tiny body, a needle, a blur, and two banded ribbons three times as long as all the rest. It has gone, and its tail is still passing."
+  - Species: Hobby
+    Description: "All sickle wings, with a dark drop under each lamp. It takes one thing out of a cloud of them, and eats it without landing."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

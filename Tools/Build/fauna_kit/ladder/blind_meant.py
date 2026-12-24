@@ -40,7 +40,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "arrow": ("an arrow worm", ["arrow worm", "chaetognath"], ["worm", "fish", "larva"]), "basker": ("a basking shark", ["basking", "shark"], ["fish"]),
     "bat": ("a bat", ["bat"], []), "bee": ("a bee", ["bee"], ["wasp", "hornet", "insect"]), "beetle": ("a beetle", ["beetle"], ["insect", "clam"]),
     "butterfly": ("a butterfly", ["butterfly"], ["moth"]), "cicada": ("a cicada", ["cicada"], ["insect", "fly"]),
-    "cinder": ("a soaring hawk", ["hawk", "buzzard", "eagle"], ["bird", "raptor"]), "comet": ("a stooping falcon", ["falcon", "peregrine", "shrike"], ["bird", "swallow", "swift"]),
+    "cinder": ("a frigatebird", ["frigate"], ["tern", "swallow", "kite"]), "comet": ("a long-tailed hummingbird", ["hummingbird"], ["paradise", "swallow", "sunbird"]),
     "copepod": ("a copepod", ["copepod"], ["plankton", "water flea"]), "crane": ("a crane in flight", ["crane", "stork", "heron"], ["bird", "albatross"]),
     "daphne": ("a water flea (Daphnia)", ["daphnia", "water flea"], ["copepod", "plankton"]), "dart": ("an angelfish", ["angelfish"], ["fish", "butterflyfish", "damselfish", "chromis"]),
     "dragonfly": ("a dragonfly", ["dragonfly"], ["damselfly"]), "duskbat": ("a bat", ["bat"], []), "eel": ("an eel", ["eel"], ["snake", "ribbon"]),
