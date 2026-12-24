@@ -1,7 +1,8 @@
 """A chrysalis with the core inside it, split down the front, and the new wings just starting to unfold.
 
 It hangs by a hook from a pad of silk. The lower half is ringed like the body it was; the upper half is wing cases, each
-with the veins of the wing showing through and a row of gilt studs. Through the split come two crumpled, veined sails.
+with the veins of the wing showing through and a row of gilt studs. Through the split come two crumpled, veined sails, and
+from the head two feathered antennae and a tongue still tightly coiled.
 """
 import math
 
@@ -111,7 +112,7 @@ def silk(w):
         a = k * W.GOLDEN
         r = 40 + 210 * math.sqrt((k + 0.5) / 44)
         b = a + rng.uniform(0.7, 1.5)
-        P = [UP * (1120 - 0.00055 * (r * (1 + 0.2 * math.sin(3 * t))) ** 2 * 1.4) + around(a + (b - a) * t) * r * (1 + 0.2 * math.sin(3 * t)) for t in np.linspace(0, 1, 9)]
+        P = [UP * (1105 - 0.00055 * (r * (1 + 0.2 * math.sin(3 * t))) ** 2 * 1.4) + around(a + (b - a) * t) * r * (1 + 0.2 * math.sin(3 * t)) for t in np.linspace(0, 1, 9)]
         w.rod(P, 6, 5, 29, W.TEAMS[k % 3] if k % 5 else W.BLUE, normal=UP)
     for k in range(5):
         a = k * math.tau / 5
@@ -151,6 +152,41 @@ def wing(w, m):
         w.sow(p + UP * 14, UP, W.WATER if u == 0.5 else W.LEDGE)
 
 
+def feelers(w):
+    """Two feathered antennae sweeping up past the split, a coiled tongue between them, and the first dust off the wings."""
+    for m in (-1, 1):
+        P = []
+        for t in np.linspace(0, 1, 60):
+            th = 0.10 + 1.42 * t
+            side = _F * math.cos(m * (0.30 + 0.62 * t)) + _S * math.sin(m * (0.30 + 0.62 * t))
+            P.append((-UP * math.cos(th) + side * math.sin(th)) * (880 + 215 * math.sin(math.pi * min(1, t * 0.62))))
+        P = np.array(P)
+        w.part = "antenna"
+        w.rod(P, 15, 13, 30, lambda i, n: W.BLUE if i % 3 == 0 else W.TEAMS[1 + (m > 0)], normal=lambda p: p)
+        w.part = "barb"
+        for k in range(2, 58):
+            p, t = P[k], W.unit(P[k + 1] - P[k - 1])
+            out = W.unit(p)
+            across = W.unit(np.cross(t, out))
+            long = 125 * math.sin(math.pi * (0.10 + 0.86 * k / 58)) ** 0.8
+            for b in (-1, 1):
+                q = [p + across * b * (10 + long * s) + t * long * 0.42 * s - out * 24 * s * s for s in np.linspace(0, 1, 5)]
+                w.rod(q, 7, 6, 25, W.TEAMS[(k // 8 + (b > 0) + (m > 0)) % 3], normal=out)
+    w.part = "tongue"
+    c = -UP * 905 + _F * 150
+    P = [c + (_F * math.cos(a) - UP * math.sin(a)) * (14 + 8.2 * a) for a in np.linspace(0.6, 6.1 * math.pi, 170)]
+    P = [p for p in P if np.linalg.norm(p) < 1130]
+    w.rod(P, 30, 11, 24, lambda i, n: W.BLUE if i % 6 == 5 else W.TEAMS[(i // 6) % 3], normal=_S)
+    w.part = "dust"
+    rng = np.random.default_rng(SEED + 1)
+    for k in range(210):                                         # scales shaken loose, drifting off in two curling veils
+        m, t = (-1, 1)[k % 2], (k + 0.5) / 210
+        a = m * (0.95 + 2.05 * t)
+        p = around(a) * (770 + 170 * math.sin(7 * t)) + UP * (-420 + 900 * t + 90 * math.sin(11 * t + m)) + rng.normal(0, 34, 3)
+        if 470 < np.linalg.norm(p) < 1140:
+            w.plate(p, W.unit(rng.normal(size=3)), W.unit(rng.normal(size=3)), (13, 4, 21), W.TEAMS[(k // 14) % 3] if k % 7 else W.BLUE)
+
+
 def within(w):
     """Old threads and spent skin on the core, wound the way it turned as it worked itself free."""
     w.part = "winding"
@@ -159,7 +195,7 @@ def within(w):
         for t in np.linspace(0, 1, 120):
             th = 0.22 + 2.70 * t
             a = arm * math.tau / 6 + 5.2 * t + 0.25 * math.sin(9 * t + arm)
-            P.append((UP * math.cos(th) + around(a) * math.sin(th)) * (436 + 7 * math.sin(20 * t + arm)))
+            P.append((UP * math.cos(th) + around(a) * math.sin(th)) * (452 + 7 * math.sin(20 * t + arm)))
         w.rod(P, 17, 5, 29, lambda i, n, arm=arm: W.BLUE if i % 8 == 7 else W.TEAMS[(arm + i // 24) % 3], normal=lambda p: p)
     w.part = "strut"
     for k in range(30):                                          # threads that still tie the case to the core
@@ -181,6 +217,7 @@ def build(w):
     silk(w)
     for m in (-1, 1):
         wing(w, m)
+    feelers(w)
     within(w)
 
 
