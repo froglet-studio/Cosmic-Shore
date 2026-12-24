@@ -1029,6 +1029,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 94f0d664dbc595eb4bd3145288eb6b6e, type: 2}
     - {fileID: 11400000, guid: 2dc1a0a093f6f0bfa52d3740e5a4b06d, type: 2}
     - {fileID: 11400000, guid: f5e34bfef66ca94e055b2d86b3d5c3be, type: 2}
+  - Name: Tiger
+    ElementConfigs:
+    - {fileID: 11400000, guid: b39edd9455db5ab4e03ff6c410de723d, type: 2}
+    - {fileID: 11400000, guid: 76acf3000a4770801d8ea49bd285d3c7, type: 2}
+    - {fileID: 11400000, guid: f6c9dab5e14770ef25e90a0e167475cc, type: 2}
+    - {fileID: 11400000, guid: 17f2e6975036fb0ae02028914c247a62, type: 2}
+  - Name: Ram
+    ElementConfigs:
+    - {fileID: 11400000, guid: b4857e0ae3e0b247d4b104194d62e0f4, type: 2}
+    - {fileID: 11400000, guid: e10e864915b4cfaeebb0010c92ba459d, type: 2}
+    - {fileID: 11400000, guid: c6d5ab14354535719a7cf8ad0c4d5557, type: 2}
+    - {fileID: 11400000, guid: 5a7c364c4c3b32dea056e73ddcf21bbe, type: 2}
+  - Name: Hippo
+    ElementConfigs:
+    - {fileID: 11400000, guid: f31915297b0e4c3ccba53a37c25a46c1, type: 2}
+    - {fileID: 11400000, guid: 4955db9dc5cd4465223bfc6ea04802c7, type: 2}
+    - {fileID: 11400000, guid: cd92534dc7f0204f18e20bb54513b658, type: 2}
+    - {fileID: 11400000, guid: 6fadb96d0dc45052c29f41b02212cc81, type: 2}
+  - Name: Sloth
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4bf57fdac2f8ddccf5db1f509d62ef29, type: 2}
+    - {fileID: 11400000, guid: 05a03871247b33f81df8a0e1fc035076, type: 2}
+    - {fileID: 11400000, guid: 0edd35d3406cc47045d98b81b835bd91, type: 2}
+    - {fileID: 11400000, guid: a53f1b8cbf7a8905d73aedcc9e854234, type: 2}
+  - Name: Bear
+    ElementConfigs:
+    - {fileID: 11400000, guid: ff9495cfce6b4621cc480b6fb04a060b, type: 2}
+    - {fileID: 11400000, guid: a2cd7841004b3203dd87e3b3c3092a03, type: 2}
+    - {fileID: 11400000, guid: 42ffcf1dd6fe1896a6ef44ce734034db, type: 2}
+    - {fileID: 11400000, guid: d7eb3608a9319fb19882b8c33a718e90, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2143,6 +2173,16 @@ MonoBehaviour:
     Description: "Two enormous folded hind limbs, tiny hands, and a tail as heavy as the rest of it."
   - Species: Hydra
     Description: "A slim cup on a stalk with five long arms thrown open, and small ones budding from its side."
+  - Species: Tiger
+    Description: "Stripes that close in from both flanks, a wide pale face, and a long ringed tail that is still thinking about it."
+  - Species: Ram
+    Description: "Two ridged horns curled all the way round, and a thick coat behind them. It backs up first."
+  - Species: Hippo
+    Description: "A mouth wider than the rest of its face, with tusks in it, on a body like a barrel. Do not get between it and home."
+  - Species: Sloth
+    Description: "Four long arms, three hooks on each, and a coat hanging in strands. It will get there."
+  - Species: Bear
+    Description: "A great hump of shoulder, round lobes, and five long claws to a paw. It was here first."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

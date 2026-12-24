@@ -56,6 +56,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "stingray": ("a stingray", ["stingray", "ray"], ["skate", "manta"]), "starfish": ("a starfish", ["starfish", "sea star"], ["brittle star"]),
     "cavefish": ("a blind cave catfish", ["catfish", "cave fish", "cavefish"], ["fish", "loach"]),
     "dumbo": ("a dumbo octopus", ["dumbo", "octopus"], ["squid", "jellyfish", "vampire squid"]),
+    "tiger": ("a tiger", ["tiger"], ["cat", "lion", "leopard"]), "ram": ("a ram", ["ram", "sheep", "bighorn", "mouflon"], ["goat", "ibex"]), "hippo": ("a hippo", ["hippo"], ["pig", "cow"]),
+    "sloth": ("a sloth", ["sloth"], ["anteater", "lemur"]), "bear": ("a bear", ["bear"], ["badger", "wolverine"]),
     "giraffe": ("a giraffe", ["giraffe"], ["okapi"]), "raccoon": ("a raccoon", ["raccoon", "racoon"], ["badger", "coati", "red panda"]), "beaver": ("a beaver", ["beaver"], ["platypus", "otter"]),
     "rhino": ("a rhino", ["rhino"], ["triceratops"]), "anteater": ("an anteater", ["anteater"], ["armadillo", "tamandua"]),
     "lion": ("a lion", ["lion"], ["cat", "tiger", "bear"]), "pelican": ("a pelican", ["pelican"], ["bird", "stork", "duck"]), "hare": ("a hare", ["hare", "rabbit", "bunny"], []), "scallop": ("a scallop", ["scallop"], ["clam", "shell", "bivalve", "oyster"]),
