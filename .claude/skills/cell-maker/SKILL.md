@@ -29,6 +29,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **One line to fly.** What the subject gives a vessel: a loop, a lane, a tube, a window, a rail to skim.
 - **A silhouette no other cell has.** Compare with the shipped worlds: Yggdra (tree), Daedala (maze), Orrery (rings),
   Zephyr (wind), Caldera (forge), Geode (crystals), Ourobor (serpent), Garland (knotted boughs), Hesperides (terraces).
+- **Or a place.** A cave, a wood, a dune sea: [PLACES.md](PLACES.md) says what made each of those read.
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
@@ -231,13 +232,8 @@ rich with it in one day. What worked:
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. `richness.py` prints how many were refused.
-- **One field for the whole cell** (from 22 forests, 2026-12-24): a swell or a wind that every plant and the ground obey makes one place of
-  many parts. Grow a crown toward goal points and let the twigs carried set the thickness (`wood.py`, once it lands); a drawn crown looks drawn.
-- **Turn it round.** Roots at the rim, holes in the bark as the lanes, a reflection above a water surface.
-- **What failed:** jittered nets (broken blocks), fat smooth trunks, cloud laid in rows (hoops; `fibonacci` points tilted by the slope read as
-  cloud), leaves that curl toward their axis (they close into buds).
-- **Two traps.** A thick rod on the core needs a radius of 419 plus half its diagonal. If a plant's size and team both come from `k % 3` the
-  teams come out uneven: take the size from `(k // 3) % 3`.
+- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
+- **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
