@@ -14177,6 +14177,19 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Gorge, crystals and a day out** (2026-12-24), nine cells:
+
+- **The Gorge**: one river cut down through six hundred units of beds. Each bed keeps its colour all the way round, so depth can be read.
+- **Hopper Crystals**: every face of every block is a square stair going down, and the colour changes with the depth of the step.
+- **Kite Day**: one wind, twelve lines, and diamonds, box kites, soft wings and ribbed dragons on them, all facing into it.
+- **Eight Lights**: banded towers on a rolling night sea, each with two hollow beams that widen as they go.
+- **Switchback**: one closed coaster track with six loops, trestles wherever nothing is in their way, three great wheels and striped tents.
+- **The Great Organ**: seven fronts of pipes, the widest open from mouth to top, over eleven rings of keys.
+- **Three Downs**: landings on the squares of one colour of a board in three dimensions, joined corner to corner by stairs. A face has the
+  colour of the axis it looks along, so each colour is the floor for one of three downs.
+- **Mills and Tulips**: fourteen mills facing one wind over fields in strips, tulips as tall as their doors, and skeins of geese.
+- **Hanging Balance**: twelve mobiles, each arm hung from the point where its loads balance, over nine standing sculptures.
+
 **Glass, fire, ice and rope** (2026-12-24):
 
 - **Rose Windows**: twelve great windows on the faces of a round hall, from five petals to sixteen. Each floor tile takes the colour of
