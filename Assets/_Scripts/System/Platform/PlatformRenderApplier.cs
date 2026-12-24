@@ -1,3 +1,4 @@
+using CosmicShore.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -25,11 +26,17 @@ namespace CosmicShore.Core
         static Material s_authoredSky;
         static Material s_drawnSky;
 
+        /// <summary>The sky the world being flown asks for (<c>CellConfigDataSO.Sky</c>) and the cell that asked.</summary>
+        static Material s_cellSky;
+        static Object s_cellSkyOwner;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             s_authoredSky = null;
             s_drawnSky = null;
+            s_cellSky = null;
+            s_cellSkyOwner = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -47,7 +54,21 @@ namespace CosmicShore.Core
 
         static void OnActiveSceneChanged(Scene previous, Scene next) => ApplySkybox();
 
-        /// <summary>Draw the active scene's sky, or its replacement when a cut in force has one.</summary>
+        /// <summary>
+        /// Draw <paramref name="sky"/> behind the world <paramref name="cell"/> holds, or the scene's own sky when it is
+        /// null. It lasts until that cell shows another or is destroyed. A cut that replaces the scene's sky outranks it:
+        /// a device that cannot afford the drawn sky cannot afford another one either.
+        /// </summary>
+        public static void ShowCellSky(Object cell, Material sky)
+        {
+            s_cellSky = sky;
+            s_cellSkyOwner = sky ? cell : null;
+            // A sky loaded since the colour set was last worn is still in its authored colours.
+            if (sky) WorldColorTrace.Paint(sky);
+            ApplySkybox();
+        }
+
+        /// <summary>Draw the active scene's sky, its replacement when a cut in force has one, or the flown world's own.</summary>
         public static void ApplySkybox()
         {
             // The handlers outlive Play (no domain reload), and an edit-mode active-scene change
@@ -60,7 +81,8 @@ namespace CosmicShore.Core
             var authored = current && current == s_drawnSky ? s_authoredSky : current;
 
             var replacement = GraphicsCuts.SkyboxReplacementFor(authored);
-            var wanted = replacement ? replacement : authored;
+            var own = s_cellSkyOwner ? s_cellSky : null;
+            var wanted = replacement ? replacement : own ? own : authored;
             if (wanted != current) RenderSettings.skybox = wanted;
 
             s_authoredSky = authored;
