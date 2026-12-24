@@ -259,6 +259,10 @@ rich with it in one day. What worked:
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
   an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `look`, `form` and
   `write` name each part that lost prisms (`refused: crust 900 of 1,200`): read that line before you wonder where a floor went.
+- **A clear animal is a net, not a skin.** Lay two sets of thin ribs that cross in diamonds, 18 units apart in depth, and put solid
+  organs inside in another colour (`waterflea.py`): it reads as glass from outside and as a room from inside. Leave a real way in.
+- **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
+  at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.

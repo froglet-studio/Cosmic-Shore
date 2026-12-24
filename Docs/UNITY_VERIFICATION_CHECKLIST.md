@@ -2231,6 +2231,13 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **Water Flea**: enter by the open front, between the combs. Can a large vessel follow the gut round her back without catching the young?
+2. **The Fold**: dive down the barrel of arrows, then fly through a coil from end to end. Is the coil wide enough for a large vessel?
+3. **Great Heart**: from a distance, is it a heart at once? The muscle is gold, the great vessel violet and the smaller vessels blue.
+
 ## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
 
 Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (after the next listing):
