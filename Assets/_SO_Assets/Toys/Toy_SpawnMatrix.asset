@@ -585,6 +585,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 12e85ab028ecadc4b2303a57cbd20816, type: 2}
     - {fileID: 11400000, guid: 4e98e6f3c1eec766ecec8d4cbaebfaac, type: 2}
     - {fileID: 11400000, guid: a1635c17b61633c25c821ab50d08baa3, type: 2}
+  - Name: Horsefly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 17a340093aa4ec46fa4289347c11d07e, type: 2}
+    - {fileID: 11400000, guid: 5058618debce53ff1530d0a3ab75a08b, type: 2}
+    - {fileID: 11400000, guid: e0942cbf631a74c8fb2992895ea49b21, type: 2}
+    - {fileID: 11400000, guid: ed57daf791b6768c1aa02e2a6bcc1c5c, type: 2}
+  - Name: BoneSnake
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5439c820ad70008c92254c5a0cc02690, type: 2}
+    - {fileID: 11400000, guid: 7fe18eca22599c1cb3a0c07ffc7a4464, type: 2}
+    - {fileID: 11400000, guid: e3f77bed14c8a3cc868b8ae970a4f886, type: 2}
+    - {fileID: 11400000, guid: 5dd372cf8d722b575f69ef31583268a0, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1407,6 +1419,10 @@ MonoBehaviour:
     Description: "A long-tailed glider on two scalloped sails, with a kite at the end of its tail to steer by."
   - Species: Tardigrade
     Description: "A plump barrel of soft plates on eight stubby limbs, each with its own little claws. It has survived worse."
+  - Species: Horsefly
+    Description: "Nearly all lens, on a stout blunt pod with two clear wings held flat. It sits perfectly still, and then it is somewhere else."
+  - Species: BoneSnake
+    Description: "A long skull, a string of beads and more ribs than it can count, going about its business without the rest of the snake."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

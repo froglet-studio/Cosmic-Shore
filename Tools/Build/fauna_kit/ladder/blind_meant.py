@@ -75,6 +75,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
     # ---- the dune, forest and cave creatures, written 2026-12-24 before any judge saw them
     "flittermouse": ("a bat", ["bat"], ["vampire"]), "barnowl": ("an owl", ["owl"], ["bird"]), "ant": ("an ant", ["ant", "termite"], ["insect", "beetle", "spider"]),
+    "horsefly": ("a horsefly", ["fly"], ["bee", "wasp", "cicada", "moth"]),
+    "bonesnake": ("a snake's skeleton", ["snake"], ["eel", "worm", "centipede"]),
     "deathstalker": ("a scorpion", ["scorpion"], ["crab", "lobster"]), "olm": ("an olm or salamander", ["olm", "salamander", "newt", "axolotl"], ["lizard", "tadpole", "amphibian"]),
     "sidewinder": ("a horned snake", ["snake", "viper", "rattlesnake", "cobra", "serpent"], ["worm", "eel", "dragon"]),
     "tumbleweed": ("a tumbleweed", ["tumbleweed"], ["bush", "bramble", "nest", "twigs", "branches"]), "stag": ("a stag", ["stag", "deer", "elk", "moose", "reindeer"], ["antler"]),
