@@ -29,7 +29,7 @@ SKIES = {
     "Tissue": {"_CellOverlayStrength": 0.19, "_CellOverlayScale": 27.0, "_CellEdgeSharpness": 7.0, "_NebulaStrength": 0.55,
                "_NebulaScale": 1.6, "_GalacticBrightness": 0.10, "_CoreBrightness": 0.3},
     # the galaxy's heart, near and warm: the one sky with a side the light comes from
-    "Hearth": {**NO_NET, "_CoreBrightness": 3.4, "_CoreSize": 0.10, "_CoreHaloSize": 0.62, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.34,
+    "Hearth": {**NO_NET, "_CoreBrightness": 1.5, "_CoreSize": 0.10, "_CoreHaloSize": 0.62, "_GalacticWidth": 0.14, "_GalacticBrightness": 0.34,
                "_NebulaStrength": 0.25, "_GalacticNormal": (-0.35, 0.60, 0.72), "_CoreDirection": (0.80, 0.55, -0.07), "_AndromedaBrightness": 0.0},
     # another galaxy hanging outside, seen whole
     "Spiral": {**NO_NET, "_AndromedaBrightness": 1.05, "_AndromedaSize": 0.40, "_AndromedaDirection": (0.62, 0.30, -0.72),
