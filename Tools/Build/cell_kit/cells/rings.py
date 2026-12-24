@@ -80,20 +80,20 @@ def rings(w):
                     w.plate(c, face, go, (25 * wide, 5, long * 0.92), own)
                 for s in (-1, 1):
                     c, go, face = frame_at(i, a, s * 18.5 * wide)
-                    w.plate(c, face, go, (6, 10, long * 0.90), W.BLUE if j % 8 else other)
+                    w.plate(c, face, go, (6, 10, long * 0.90), W.BLUE)
             elif kind == "ribs":                                # short bars across the way, tilting in turn like a field in wind
                 for k in (0, 1):
                     b = a + math.pi * k / n
                     c, go, face = frame_at(i, b)
                     tip = 0.7 * math.sin(9 * b)
-                    w.plate(c, face * math.cos(tip) + go * math.sin(tip), np.cross(face, go), (15, 5, (28 + 18 * abs(math.sin(4.5 * b))) * wide), own if (j // 6) % 4 else other)
+                    w.plate(c, face * math.cos(tip) + go * math.sin(tip), np.cross(face, go), (15, 5, (28 + 18 * abs(math.sin(4.5 * b))) * wide), own)
             elif kind == "belt":                                # loose boulders, each turned its own way, in three lanes
                 for s in (-1, 0, 1):
                     f = w.rng.uniform(-0.3, 0.3)
                     c = on(i, a + f * math.tau / n, s * 17 * wide + w.rng.uniform(-3, 3), w.rng.uniform(-12, 12))
                     size = w.rng.uniform(8, 18) * wide
                     axis = W.unit(w.rng.normal(size=3))
-                    w.plate(c, axis, W.unit(np.cross(axis, w.rng.normal(size=3))), (size, size * 0.7, size * 1.3), W.BLUE if (j + s) % 5 == 0 else own if s else other)
+                    w.plate(c, axis, W.unit(np.cross(axis, w.rng.normal(size=3))), (size, size * 0.7, size * 1.3), own if s else W.BLUE)
         if kind == "braid":
             for s, team in enumerate((own, W.BLUE, other)):
                 loops = 14 + i % 3
@@ -131,7 +131,7 @@ def craters(w):
     """The core is an old moon itself: ringed craters of every size, the large ones with rays."""
     rng = np.random.default_rng(SEED + 1)
     laid = []
-    for size, count in ((0.30, 6), (0.19, 14), (0.115, 40), (0.07, 70)):
+    for size, count in ((0.30, 6), (0.19, 14), (0.115, 34)):
         for _ in range(4000):
             if count == 0:
                 break
@@ -144,7 +144,7 @@ def craters(w):
     for k, (d, size) in enumerate(laid):
         u, v = W.tangent_pair(d)
         own = W.TEAMS[k % 3]
-        for q, wide, lift, team in ((1.0, 13, 12, own), (0.66, 10, 0, W.BLUE), (0.36, 10, -6, W.TEAMS[(k + 1) % 3])):
+        for q, wide, lift, team in ((1.0, 13, 12, own), (0.66, 10, 0, W.BLUE), (0.36, 10, -6, own)):
             if size * q < 0.045:
                 continue
             m = max(6, round(math.tau * size * q * 436 / 28))

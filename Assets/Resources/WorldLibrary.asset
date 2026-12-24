@@ -13,6 +13,32 @@ MonoBehaviour:
   m_Name: WorldLibrary
   m_EditorClassIdentifier:
   worlds:
+  - Config: {fileID: 11400000, guid: 802d6c3061cf1daa166625cbff0e4223, type: 2}
+    Prisms: 9005
+    Volume: 12140300
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 330}
+    - {x: 700, y: 45}
+    - {x: 700, y: 90}
+    - {x: 720, y: 45}
+    - {x: 700, y: 75}
+    - {x: 720, y: 330}
+    - {x: 700, y: 15}
+    - {x: 800, y: 255}
+  - Config: {fileID: 11400000, guid: 5021a2d1c9abcf64cbe9bd934b1522fb, type: 2}
+    Prisms: 10187
+    Volume: 4658000
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 0}
+    - {x: 700, y: 30}
+    - {x: 660, y: 285}
+    - {x: 680, y: 270}
+    - {x: 700, y: 210}
+    - {x: 700, y: 195}
+    - {x: 760, y: 0}
+    - {x: 760, y: 135}
   - Config: {fileID: 11400000, guid: f7a71b7962fdac6821838575f28e8ed9, type: 2}
     Prisms: 9812
     Volume: 80137400
@@ -117,6 +143,19 @@ MonoBehaviour:
     - {x: 1020, y: 195}
     - {x: 1080, y: 330}
     - {x: 1080, y: 105}
+  - Config: {fileID: 11400000, guid: 60ff6dbbf8146fd1c8f7dab51223774c, type: 2}
+    Prisms: 6050
+    Volume: 20912400
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 345}
+    - {x: 700, y: 0}
+    - {x: 700, y: 345}
+    - {x: 700, y: 0}
+    - {x: 700, y: 45}
+    - {x: 700, y: 45}
+    - {x: 700, y: 210}
+    - {x: 700, y: 45}
   - Config: {fileID: 11400000, guid: c7e24d11213d1551aee4a7f358d2cead, type: 2}
     Prisms: 6810
     Volume: 8101700
@@ -169,6 +208,19 @@ MonoBehaviour:
     - {x: 480, y: 0}
     - {x: 480, y: 0}
     - {x: 480, y: 15}
+  - Config: {fileID: 11400000, guid: b1893535169a253524d483cf98f8092c, type: 2}
+    Prisms: 10885
+    Volume: 8832600
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 0}
+    - {x: 700, y: 0}
+    - {x: 700, y: 345}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 60}
+    - {x: 700, y: 60}
   - Config: {fileID: 11400000, guid: 882955cae7fd14709b5beb2605d467b7, type: 2}
     Prisms: 10429
     Volume: 115232400
@@ -234,6 +286,19 @@ MonoBehaviour:
     - {x: 940, y: 120}
     - {x: 960, y: 150}
     - {x: 400, y: 150}
+  - Config: {fileID: 11400000, guid: b3005ebd12be56326a02d499fe261b2e, type: 2}
+    Prisms: 9929
+    Volume: 27937200
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 300}
+    - {x: 860, y: 0}
+    - {x: 720, y: 90}
+    - {x: 700, y: 195}
+    - {x: 760, y: 195}
+    - {x: 820, y: 120}
+    - {x: 1120, y: 300}
+    - {x: 840, y: 15}
   - Config: {fileID: 11400000, guid: 9e10ecc1c9027af82fa759eb4acb5f50, type: 2}
     Prisms: 8073
     Volume: 88362100
@@ -352,31 +417,31 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 720, y: 240}
   - Config: {fileID: 11400000, guid: ea428e10f4bd77025b161e1e81e8d94b, type: 2}
-    Prisms: 8699
-    Volume: 9548800
+    Prisms: 7904
+    Volume: 24420800
     Starts:
-    - {x: 680, y: 225}
-    - {x: 600, y: 30}
-    - {x: 580, y: 345}
-    - {x: 580, y: 15}
-    - {x: 580, y: 0}
-    - {x: 580, y: 30}
-    - {x: 580, y: 345}
-    - {x: 580, y: 0}
-    - {x: 580, y: 300}
+    - {x: 660, y: 315}
+    - {x: 800, y: 345}
+    - {x: 820, y: 45}
+    - {x: 860, y: 0}
+    - {x: 780, y: 105}
+    - {x: 520, y: 75}
+    - {x: 520, y: 150}
+    - {x: 500, y: 345}
+    - {x: 500, y: 330}
   - Config: {fileID: 11400000, guid: df338c5ba9b5f28d6f38e795301f715e, type: 2}
-    Prisms: 9211
-    Volume: 13945900
+    Prisms: 7571
+    Volume: 13976600
     Starts:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-    - {x: 800, y: 0}
-    - {x: 800, y: 330}
-    - {x: 800, y: 0}
-    - {x: 800, y: 345}
-    - {x: 800, y: 345}
-    - {x: 800, y: 30}
-    - {x: 800, y: 30}
+    - {x: 700, y: 0}
+    - {x: 700, y: 45}
+    - {x: 720, y: 15}
+    - {x: 700, y: 105}
+    - {x: 720, y: 255}
+    - {x: 740, y: 255}
+    - {x: 740, y: 345}
   - Config: {fileID: 11400000, guid: 47b50b9de294823dce048a482ec06a3f, type: 2}
     Prisms: 5381
     Volume: 16114700
@@ -494,6 +559,19 @@ MonoBehaviour:
     - {x: 700, y: 150}
     - {x: 680, y: 300}
     - {x: 700, y: 0}
+  - Config: {fileID: 11400000, guid: a2c7baf6c7e470daa3285697e42a5054, type: 2}
+    Prisms: 6867
+    Volume: 23522700
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 315}
+    - {x: 700, y: 0}
+    - {x: 680, y: 285}
+    - {x: 700, y: 135}
+    - {x: 680, y: 180}
+    - {x: 820, y: 75}
+    - {x: 940, y: 195}
+    - {x: 1080, y: 345}
   - Config: {fileID: 11400000, guid: 1e576d618a557dc777d763f1ee64e40a, type: 2}
     Prisms: 7333
     Volume: 23111500
@@ -626,7 +704,7 @@ MonoBehaviour:
     - {x: 700, y: 0}
   - Config: {fileID: 11400000, guid: 3faabe1f18fd4cb9e9b31834b87954df, type: 2}
     Prisms: 8847
-    Volume: 38247100
+    Volume: 37910100
     Starts:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
@@ -650,6 +728,19 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
+  - Config: {fileID: 11400000, guid: 3f0211cf507ac8b458c0cfef530bdeaf, type: 2}
+    Prisms: 10957
+    Volume: 10430100
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 0}
+    - {x: 700, y: 30}
+    - {x: 700, y: 0}
+    - {x: 740, y: 60}
+    - {x: 700, y: 75}
+    - {x: 840, y: 345}
+    - {x: 1040, y: 45}
+    - {x: 700, y: 120}
   - Config: {fileID: 11400000, guid: 4ff67399c54e02a92f75198213debe21, type: 2}
     Prisms: 10628
     Volume: 7009600
@@ -691,7 +782,7 @@ MonoBehaviour:
     - {x: 640, y: 210}
   - Config: {fileID: 11400000, guid: c96875e43b417258a7fa4dfec6c3fa84, type: 2}
     Prisms: 7759
-    Volume: 18303000
+    Volume: 18282200
     Starts:
     - {x: 700, y: 30}
     - {x: 700, y: 30}
@@ -884,6 +975,19 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 45}
     - {x: 700, y: 45}
+  - Config: {fileID: 11400000, guid: 598cb5de885768d10a1460bb7c670aa7, type: 2}
+    Prisms: 8362
+    Volume: 32039200
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
+    - {x: 700, y: 0}
+    - {x: 700, y: 15}
+    - {x: 700, y: 15}
   - Config: {fileID: 11400000, guid: c0f84e5535730eed4280d60be9c3008c, type: 2}
     Prisms: 10676
     Volume: 2428500
@@ -1093,8 +1197,8 @@ MonoBehaviour:
     - {x: 760, y: 195}
     - {x: 820, y: 105}
   - Config: {fileID: 11400000, guid: e382b5d0a079e13df3c6658c5fcbf15b, type: 2}
-    Prisms: 8638
-    Volume: 21731900
+    Prisms: 7625
+    Volume: 19222300
     Starts:
     - {x: 700, y: 45}
     - {x: 700, y: 45}
@@ -1131,6 +1235,19 @@ MonoBehaviour:
     - {x: 400, y: 0}
     - {x: 400, y: 345}
     - {x: 400, y: 285}
+  - Config: {fileID: 11400000, guid: 6b614da315bc94223b26846110e03031, type: 2}
+    Prisms: 13079
+    Volume: 23732100
+    Starts:
+    - {x: 700, y: 0}
+    - {x: 700, y: 345}
+    - {x: 700, y: 345}
+    - {x: 700, y: 45}
+    - {x: 720, y: 180}
+    - {x: 820, y: 180}
+    - {x: 840, y: 330}
+    - {x: 820, y: 75}
+    - {x: 880, y: 75}
   - Config: {fileID: 11400000, guid: 1d77d7d3444d06ab16f0b3e6a99cb6f0, type: 2}
     Prisms: 12378
     Volume: 13713900

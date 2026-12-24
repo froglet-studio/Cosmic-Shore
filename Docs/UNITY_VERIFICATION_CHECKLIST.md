@@ -1933,6 +1933,35 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Dunes redrawn; Dust Devils, Lightning Glass, Icefall and Shepherd Moons polished (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
+2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Rose Windows**: fly out through an open light of a window and in by the next. Can you see the windows lying on the floor?
+2. **Fireworks**: follow a rising trail into the heart of a burst and out along a spark. Is there room in the falling hair of a willow?
+3. **Pack Ice**: skim the floes, then drop through a crack. Do penguins and walruses keep clear of the ice, and is there room below?
+4. **Rope Bridges**: fly along a bridge between its ropes, then under the next. Are the ropes wide enough apart?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Resonance, Paperfold, The Loom, Clockwork, Topple and Marble Run (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sound, paper, cloth and clockwork". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Resonance**: ride a column of rings outward, then follow a pale ridge. Can you tell a swelling from a hollow?
+2. **Paperfold**: fly the zigzag valleys towards the packed end. Is there room to turn before it closes?
+3. **The Loom**: fly between the parted threads past the shuttle, and out over the beam.
+4. **Clockwork**: go through the spokes of an outer wheel, and past a place where two wheels mesh. Do the teeth interlock?
+5. **Topple**: follow a high row. Does the fall read as one push running along it?
+6. **Marble Run**: fly inside a gutter from its gate to the bottom of the funnel. Is it wide enough?
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
@@ -2071,6 +2100,25 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
+
+## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
+
+Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
+
+1. Ride a road from the pair of barrels out to the wall. Is there room to pass the walkers and their loads?
+2. Slip between the folded sheets on the side where they are cut open, and through the window of a power plant. Do both feel wide enough?
+3. Stay two minutes by the stack of bowls. In our engine the creatures had opened it up after 90 seconds. Does it still look good?
+4. Frame rate by the sheets: this is the fullest part of the cell.
+
+## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
+
+Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
+in the list yet, run `python3 Tools/Build/cell_kit/cell.py list` in your own tree.
+
+1. **Glasswing**: fly along a dragonfly's back, then out through the open panes of a wing. Can you see which panes are open before you reach them?
+2. **Metamorphosis**: skim the paved court, climb the wall as the slabs turn into birds, and leave with the flock. Then dive down inside the spout.
+   Does each step of the change read at flying speed?
+3. Stay two minutes in Metamorphosis. In our engine the creatures had eaten a hole through the wall of birds after 90 seconds. Does it still look good?
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
@@ -32846,3 +32894,27 @@ with `fly.py`, never in Unity.
 - [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
 - [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
 - [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.
+
+## 🔴 Four more forest cells, and skies for the first six (2026-12-24, `claude/forest-cells-4`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kelpforest,afterfire,onetree,cloudwood}.py`. Flown in Amoebius with `fly.py`,
+never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Kelp Forest, After the Fire, One Tree and Cloud Wood builds with its own sky, core, wall and
+      motes, and nothing stands inside the core or outside the membrane.
+- [ ] Kelp Forest: fly up a lane between the stalks to the roof. One Tree: along a bough from the trunk to the outermost leaves.
+- [ ] After the Fire: the burnt trunks read against the sky, and the new flowers at their feet. Cloud Wood: down through a hole in
+      the cloud to the arches under it.
+- [ ] The first six forests (Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees, Mangrove Creek) show their new
+      sky, core, wall and motes. Shy Crowns: the light comes through the leaves of the wall.
+
+## 🔴 Five more forest cells (2026-12-24, `claude/forest-cells-5`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,baobab,airplants}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Beetle Galleries, Night Cactus, Bramble, Baobabs and Air Plants builds with its own sky, core,
+      wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
+- [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
+- [ ] Air Plants: along a chain of plants, through the open middle of each burst.

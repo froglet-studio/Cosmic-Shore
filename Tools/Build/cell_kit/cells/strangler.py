@@ -155,6 +155,7 @@ SHOTS = {
     "hollow": {"pos": [500, 14, 10], "target": [1000, 20, 0], "fov": 92},
     "bridge": {"pos": [250, 700, 90], "target": [660, 330, -20], "fov": 82},
 }
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "clumps"), "sky": "Nursery"}
 FLORA = [
     {"species": "GhostBells", "element": "Space", "count": 12, "cap": 18, "sites": W.BED, "scale": 1.2},
     {"species": "Fiddlehead", "element": "Time", "count": 24, "cap": 34, "sites": W.BED, "scale": 1.5},
@@ -166,5 +167,5 @@ FLORA = [
     {"species": "Rosette", "element": "Space", "count": 24, "cap": 34, "sites": W.LEDGE, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Silkmoth", "Time"), ("Swift", "Space"), ("Beetle", "Time"), ("Weaver", "Space"), ("Dragonfly", "Charge"), ("Wisp", "Time"), ("Rootvole", "Mass"))]
+    ("Toucan", "Time"), ("Hornet", "Space"), ("Gecko", "Time"), ("Weaver", "Space"), ("Dragonfly", "Charge"), ("Wisp", "Time"), ("Rootvole", "Mass"))]
 HIVES = [("Bee Hive", "Space")]

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Dunes Cell Config
   m_EditorClassIdentifier:
   CellName: Dunes
-  Description: A desert blown right round the core. Run the streets between crescent dunes, skim up a back and drop off the brink, or climb the four ridges of a star where the winds meet.
+  Description: A sea of sand blown right round the core. Run the streets between great ridges, skim up a back and drop off the brink through blowing sand, or climb to a pole where every ridge meets in a star.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
-  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
   NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
   CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
   Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
@@ -28,11 +28,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 20300
-    RestlessExit: 20100
-    FrenzyEnter: 43900
-    FrenzyExit: 43300
-    RestlessEnterVolume: 9734200
-    RestlessExitVolume: 9731000
-    FrenzyEnterVolume: 10124600
-    FrenzyExitVolume: 10115000
+    RestlessEnter: 14400
+    RestlessExit: 14200
+    FrenzyEnter: 27700
+    FrenzyExit: 27100
+    RestlessEnterVolume: 24461200
+    RestlessExitVolume: 24458000
+    FrenzyEnterVolume: 24560600
+    FrenzyExitVolume: 24551000

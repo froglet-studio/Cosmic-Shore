@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   FloraPrefab: {fileID: 7514956980722975813, guid: d9296d54ec6a229f64c55614c5b87667, type: 3}
   SpawnProbability: 1
-  InitialSpawnCount: 14
+  InitialSpawnCount: 10
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
-  PopulationSize: 7
-  MaxLivePopulation: 20
+  PopulationSize: 5
+  MaxLivePopulation: 14
   GrowthPerOffspring: 31
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
@@ -28,7 +28,7 @@ MonoBehaviour:
   Element: 4
   Variant:
     Enabled: 1
-    PlantScale: 3.4
+    PlantScale: 2.2
     HeartWorldScale: 2.834
     LeafSize: {x: 3, y: 3, z: 1}
     GrowPeriod: 0.7
