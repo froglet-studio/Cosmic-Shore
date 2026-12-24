@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Twenty creatures of the dunes, forests and caves (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each: Flittermouse, BarnOwl, Ant, Olm, Stag,
+Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, Jerboa, FrilledLizard, WhipSpider, Toucan, PeacockSpider, Hummingbird, Hornet, Turtle.
+
+1. Each moves, bites and dies like the other creatures, and its four elements are told apart at a glance.
+2. **Sidewinder**: the body throws loops as it travels and the diamonds stay on it. **Tumbleweed**: it seems to roll.
+3. **BarnOwl** met head-on: two round eyes. **Stag**: the crown does not tangle with his forelimbs at full stride.
+4. Possess each in turn. Is the bat too quick to steer, the olm too slow to be fun?
+5. Six Ants at once: does the frame rate hold? The Mass forms are close to the vertex bar.
+6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
+7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
+
 ## 🔴 Twelve cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
@@ -1766,6 +1779,7 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
@@ -1775,6 +1789,8 @@ Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, Ca
 2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
 3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
 4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
+5. DragonTree, Protea, Monstera and BirdOfParadise (`bold_figures.py`) are meant to read from 300 units and more: do they?
+6. Baobab, CenturyPlant, Mangrove, Rafflesia (`land_figures.py`): can a vessel take the Baobab's crystal through its doorway, and fly between the Mangrove's stilts?
 
 ## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
 
