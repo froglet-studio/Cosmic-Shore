@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
 N, LONG = 2, 23.0
-TILT = {"dir": [0, 1, 0], "amp": 3.4, "waves": 0.35, "pow": 1.4}
+TILT = {"dir": [1, 0, 0], "amp": 6.0, "waves": 0.35, "pow": 1.4}
 core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -8.0], [0, 0, -15.0], [0, 0, -LONG]], girth=(1.3, 0.6), design="core", step=2.6)
 tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 8.0], [0, 0, -LONG - 19.0]], girth=(0.5, 0.12), design="spar", step=2.8, sway={"dir": [0, 1, 0], "amp": 1.5, "waves": 0.5})
 limbs, membranes, prisms = [], [], []
