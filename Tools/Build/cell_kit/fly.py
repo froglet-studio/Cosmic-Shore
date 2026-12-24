@@ -48,6 +48,16 @@ def sheet(key, shots, out, width=960):
     page.save(out)
 
 
+def offer(cell, keys):
+    """A WAITING cell is in no list, so the Toy Box cannot find it: list it in Menu_Main until the game has read the scene.
+    Returns what puts the scene back as it was."""
+    path = ROOT / cell.SS.MENU_SCENE
+    was = path.read_bytes()
+    for m in cell.cells(keys):
+        cell.enlist(m, (cell.SS.MENU_SCENE,))
+    return lambda: path.read_bytes() == was or path.write_bytes(was)
+
+
 def set_up(p, query, tries=120):
     """Ask the Toy Box for a world and wait until it is flying. Returns what it could not do, or ''."""
     print(p.cmd("toybox", query).get("output", "").strip())
@@ -91,6 +101,7 @@ def main():
     env = dict(os.environ, COSMIC_SHORE_PROFILE="cellflight", COSMIC_SHORE_NET="off", COSMIC_SHORE_AUDIO="off")
     PREFS.parent.mkdir(parents=True, exist_ok=True)
     PREFS.write_text(json.dumps({**(json.loads(PREFS.read_text()) if PREFS.exists() else {}), **HIGH}))
+    put_back = offer(cell, a.keys)
     log = open(out / "game.log", "w")
     proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
                              "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -99,6 +110,7 @@ def main():
         p.wait_scene({"Authentication", "Menu_Main"}, 240)
         game.first_run_prompts(p)
         p.wait_scene({"Menu_Main"}, 240)
+        put_back()
         p.wait(60)
         for key in a.keys:
             m = cell.cells([key])[0]
@@ -118,6 +130,7 @@ def main():
             sheet(key, shots, out / f"{key}_game.png")
             print(f"{key}: {out / f'{key}_game.png'}", flush=True)
     finally:
+        put_back()
         try:
             p.cmd("quit", timeout=10)
         except Exception:
