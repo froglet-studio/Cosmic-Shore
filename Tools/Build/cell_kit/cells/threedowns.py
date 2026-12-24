@@ -11,7 +11,7 @@ import numpy as np
 
 import world as W
 
-KEY = "stairs"
+KEY = "threedowns"
 SEED = 353
 NAME = "Three Downs"
 DESCRIPTION = "Stairs climb over stairs in every direction and all of them are the right way up. Pick a colour to be your floor and follow it from landing to landing."
