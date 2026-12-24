@@ -1,7 +1,7 @@
 """Chimneys on a floor of pillow lava, each pouring out a column of smoke that swells into cloud under the sky.
 
 A chimney is hollow and flanged: wide lips stand out from it with teeth hanging under them. The smoke leaves
-as a column of billows, white above and its chimney's colour below, then leans over and trails away round the core. A pilot flies in by a breach at
+as a column of billows, its chimney's colour above and blue shade below, then leans over and trails away round the core. A pilot flies in by a breach at
 a chimney's foot, up the flue, and out through the heart of the smoke.
 """
 import math
@@ -166,7 +166,7 @@ def smoke(w, c):
                 bright = d @ W.unit(p)
                 side = 0.44 * r
                 w.plate(p, d, np.cross(out, way) if ring else u, (side * 0.84, 4, (math.tau * r * math.sin(a) / n * 0.80) if ring else side),
-                        W.BLUE if bright > 0.05 else c.own if bright > -0.75 else c.other)
+                        c.own if bright > -0.10 else W.BLUE if bright > -0.70 else c.other)
         if j > 25 and j % 9 == 0:
             w.sow(m + out * (r + 8), out, W.BASKET)
 
@@ -199,7 +199,7 @@ def sparks(w, c):
 
 
 def pillows(w, stacks):
-    """The floor: heaps of lava that swelled, set and cracked. Panes run round each pillow; its crack glows."""
+    """The floor: heaps of lava that swelled, set and cracked. Panes run round each pillow; its crack is blue."""
     rng = np.random.default_rng(SEED)
     P = W.unit(W.fibonacci(90) + 0.05 * rng.normal(size=(90, 3)))
     near = np.arccos(np.clip(P @ np.array([c.d for c in stacks]).T, -1, 1)) * FLOOR - np.array([1.55 * c.wide for c in stacks])
@@ -227,7 +227,7 @@ def pillows(w, stacks):
                 if (others @ q).max() > d @ q:
                     continue
                 crack = abs(math.sin(f + 0.8 * a + k)) < 0.20
-                w.plate(p, up, np.cross(up, out), (0.29 * half * 0.76, 4, math.tau * half * math.sin(a) / n * 0.78 if j else 0.2 * half), own if crack or j == 3 else W.BLUE)
+                w.plate(p, up, np.cross(up, out), (0.29 * half * 0.76, 4, math.tau * half * math.sin(a) / n * 0.78 if j else 0.2 * half), W.BLUE if crack or j == 3 else own)
         if k % 2:
             w.sow(d * (FLOOR + tall + 2), d, W.BED if k % 4 == 1 else W.LEDGE)
 

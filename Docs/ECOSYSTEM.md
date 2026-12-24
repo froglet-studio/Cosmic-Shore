@@ -14116,7 +14116,7 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
   the crown, the crown closing to a dome with four tears, the jet, the jet in beads. Their ripples meet between them. 9,474 prisms.
 - **Lightning Glass**: six hollow, kinked bolts from sky to ground, each with a fern burned into the ground until it meets its
   neighbours' (`land.ferns`), another under the sky, and sparks that leap between bolts. About 7,800 prisms.
-- **Black Smokers**: six hollow chimneys on pillow lava. Their smoke is billows, white above and the chimney's colour below,
+- **Black Smokers**: six hollow chimneys on pillow lava. Their smoke is billows, the chimney's colour above and blue shade below,
   that lean over and stream away round the core on one current. About 9,500 prisms.
 - **Icefall**: half the core is roofed with ice, and the roof's edge is one frozen waterfall that winds right round the world
   like the seam of a ball, falling to a ledge and then to a banded glacier. The gallery behind it never ends. About 8,850 prisms.
