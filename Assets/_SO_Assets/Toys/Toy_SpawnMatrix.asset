@@ -489,6 +489,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5286f41a08616fd2e031254d85c6747d, type: 2}
     - {fileID: 11400000, guid: 6b52e43bc61eb78fced27da4f8a48105, type: 2}
     - {fileID: 11400000, guid: 254510b2fffa2725126a808c3e2e5096, type: 2}
+  - Name: StarMole
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8f9080c3ef244d2043aab433df8f8624, type: 2}
+    - {fileID: 11400000, guid: bae7e6169f610fc8d8154b0933484df0, type: 2}
+    - {fileID: 11400000, guid: a09685e4df714b80b1c2f3376eb7b53f, type: 2}
+    - {fileID: 11400000, guid: 1d42d9f2cf63768affa1f59a96d90c3f, type: 2}
+  - Name: LeafInsect
+    ElementConfigs:
+    - {fileID: 11400000, guid: 18d36c840b2d9ba4faaf1fa0605b8d93, type: 2}
+    - {fileID: 11400000, guid: c39d24b956ba92f1ee52bf07169874c6, type: 2}
+    - {fileID: 11400000, guid: d9d74299e26da5923e397c5d3779217d, type: 2}
+    - {fileID: 11400000, guid: 600a0ae31ea100ec81695734b6a8d1aa, type: 2}
+  - Name: Armadillo
+    ElementConfigs:
+    - {fileID: 11400000, guid: f54ebaa16f0d2bbe5288546433d8627b, type: 2}
+    - {fileID: 11400000, guid: 24c1c488366788e2f3a9418bb4a57d3b, type: 2}
+    - {fileID: 11400000, guid: 5543a35b9ed72f8be6543e56b69d53ec, type: 2}
+    - {fileID: 11400000, guid: 9e60b07af861cd83735c925ed3612599, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1231,6 +1249,12 @@ MonoBehaviour:
     Description: "A sliver of a body on four enormous thin oars, a ring spreading under each foot."
   - Species: Sawfish
     Description: "A flat blade of a snout with teeth down both sides, wide fins, and a shark's tail behind them."
+  - Species: StarMole
+    Description: "Two great digging hands and a star of fat rays where its nose should be. It has no use for light."
+  - Species: LeafInsect
+    Description: "A leaf that walks, with smaller leaves on its limbs. It rocks as it goes, in case you were watching."
+  - Species: Armadillo
+    Description: "Two stiff shields joined by a row of sliding bands, tall ears and a ringed tail. It has thought about being hit."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

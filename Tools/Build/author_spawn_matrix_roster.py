@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -355,6 +355,9 @@ DESCRIPTIONS = {
     "Platypus": "A wide flat bill, four webbed paddles and a tail like a plate. It hunts with its eyes shut.",
     "WaterStrider": "A sliver of a body on four enormous thin oars, a ring spreading under each foot.",
     "Sawfish": "A flat blade of a snout with teeth down both sides, wide fins, and a shark's tail behind them.",
+    "StarMole": "Two great digging hands and a star of fat rays where its nose should be. It has no use for light.",
+    "LeafInsect": "A leaf that walks, with smaller leaves on its limbs. It rocks as it goes, in case you were watching.",
+    "Armadillo": "Two stiff shields joined by a row of sliding bands, tall ears and a ringed tail. It has thought about being hit.",
     "PeacockSpider": "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances.",
     "Hummingbird": "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop.",
     "Hornet": "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning.",
