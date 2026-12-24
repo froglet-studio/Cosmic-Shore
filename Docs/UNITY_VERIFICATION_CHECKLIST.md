@@ -2176,10 +2176,11 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
-## 🔴 Cell kit: twenty one cells repainted by kind of thing (Garrett, 2026-12-24)
+## 🔴 Cell kit: twenty eight cells repainted by kind of thing (Garrett, 2026-12-24)
 
 Seahorse, Phages, Weaver Nests, Pitcher, Pangolin, Huntsman, Lionfish, Hummingbirds, Manta Cyclone, Centipede, The Lunge, Stag Beetles, Nerves,
-Wentletrap, Ant Bridge, Linked Rings, Trilobite, Chrysalis, Under the Wing, Siphonophore and Sunflower. Never opened in Unity since.
+Wentletrap, Ant Bridge, Linked Rings, Trilobite, Chrysalis, Under the Wing, Siphonophore, Sunflower,
+Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glasswing. Never opened in Unity since.
 
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
