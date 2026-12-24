@@ -264,7 +264,7 @@ SHOTS = {
     "flue": look(2, 0.0, 6, 40, 500, 96),
     "flange": look(5, 2.0, 230, 120, 190, 84),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Cilia", "cytoplasm": ("Spore", "clumps")}
+PARTS = {"nucleus": "Basalt", "membrane": "Columns", "cytoplasm": ("Ash", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "TubeWorm", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.0},
     {"species": "Anemone", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.3},
