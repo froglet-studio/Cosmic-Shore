@@ -53,12 +53,12 @@ def beams(rng):
     """[(end, end, half width)]: beams from rind to rind that miss the core and each other."""
     out = []
     for _ in range(60000):
-        if len(out) >= 30:
+        if len(out) >= 17:
             break
         a, b = W.unit(rng.normal(size=(2, 3)))
         if edge(a)[0] < 0.10 or edge(b)[0] < 0.10:
             continue
-        half = float(rng.choice([30, 38, 48]))
+        half = float(rng.choice([44, 58, 74]))
         p, q = a * 1080, b * 1080
         L = np.linalg.norm(q - p)
         go = (q - p) / L
@@ -68,7 +68,7 @@ def beams(rng):
         for p2, q2, h2 in out:
             t = np.linspace(0, 1, 40)[:, None]
             A, B = p + (q - p) * t, p2 + (q2 - p2) * t
-            if np.linalg.norm(A[:, None] - B[None], axis=2).min() < half + h2 + 40:
+            if np.linalg.norm(A[:, None] - B[None], axis=2).min() < half + h2 + 70:
                 ok = False
                 break
         if ok:
@@ -115,16 +115,16 @@ def build(w):
     for d in W.fibonacci(2300):
         if edge(d)[0] > 0.045:
             r = RIND + 18 + 6 * math.sin(d[0] * 9) * math.sin(d[1] * 11 + d[2] * 7)
-            w.plate(d * r, W.unit(d + 0.07 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (70, 10, 66), W.BLUE if edge(d)[0] < 0.12 or bands(d) % 3 == 0 else W.TEAMS[zone(d)])
+            w.plate(d * r, W.unit(d + 0.07 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (70, 10, 66), W.BLUE)
     w.part = "tooth"
-    for i, d in enumerate(W.fibonacci(1350)):
+    for i, d in enumerate(W.fibonacci(560)):
         e = edge(d)[0]
         if e < 0.075:
             continue
         roll = float(np.sin(F @ d + h).sum()) / 2.6
-        height = 96 + 62 * roll + 26 * ((i * 0.618) % 1)
-        lean = W.unit(-d + 0.22 * rng.normal(size=3))
-        tooth(w, d * (RIND - 16), lean, max(44, height), 17 + height / 10, W.TEAMS[zone(d)], i)
+        height = 170 + 100 * roll + 60 * ((i * 0.618) % 1)
+        lean = W.unit(-d + 0.13 * rng.normal(size=3))
+        tooth(w, d * (RIND - 16), lean, max(80, height), 25 + height / 9, W.TEAMS[zone(d)], i)
     w.part = "druse"                                           # and a low crust of points over the core
     for i, d in enumerate(W.fibonacci(620)):
         roll = float(np.sin(F @ d * 1.6 + h).sum()) / 2.6
@@ -166,5 +166,5 @@ FLORA = [
     {"species": "GlacierMouse", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Glasscud", "Mass"), ("Wisp", "Charge"), ("Spore", "Time"), ("Copepod", "Space"), ("Ammon", "Charge"), ("Tern", "Space"))]
+    ("Glasscud", "Mass"), ("Wisp", "Charge"), ("Spore", "Time"), ("Copepod", "Space"), ("Ammon", "Charge"), ("Tern", "Space"), ("Isopod", "Mass"))]
 HIVES = []
