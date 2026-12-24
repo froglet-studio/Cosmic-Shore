@@ -172,7 +172,7 @@ def ammonite(w, d, dom, spin):
 def scallops(w, rng):
     """The bed: scallops lying open on the core, each a fan of ribs with a scalloped edge, of every size."""
     room = D.Room(w)
-    for n, d in enumerate(D.scatter(rng, 100, 0.185)):
+    for n, d in enumerate(D.scatter(rng, 88, 0.19)):
         r = rng.uniform(24, 58)
         if not room.free(d * 436, 0.8 * r):
             continue
