@@ -1754,6 +1754,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Six more cave cells, third batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Woven Roads**: along one tunnel, out at a hatch, into the tunnel that crosses under it.
+2. **Dovecote**: circle inside a bowl of lit niches. Do the bats stay in the bowls?
+3. **Square Halls**: down a great hall, turn into a gold passage. Is a passage (about 138 across) wide enough?
+4. **Belfry**: in at a crown past the clapper's crossbar, out under the lip. Does the bar catch a wing?
+5. **Inner Ear**: up one side of the shelf, round the tip, down the other side. Do the hairs feel fair?
+6. **String Halls**: in at a wide mouth, through the waist. Do the strings read as strings at speed, or as noise?
+
 ## 🔴 Eight more cave cells (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
