@@ -741,6 +741,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7d4cd949fcc35b305d66baf45bbac266, type: 2}
     - {fileID: 11400000, guid: f6a43343cf4f42e374ba324901357fa1, type: 2}
     - {fileID: 11400000, guid: 31d98b3acac93c98d716ebb4cc0f3b09, type: 2}
+  - Name: Centipede
+    ElementConfigs:
+    - {fileID: 11400000, guid: 876051fe9b44e704acc5d52fd0129553, type: 2}
+    - {fileID: 11400000, guid: 78e90ca6341069457863ced825db1f5e, type: 2}
+    - {fileID: 11400000, guid: 1babc5bd69a6c5715b804ee0083158b9, type: 2}
+    - {fileID: 11400000, guid: e5c33539af4ca14200e4804668d1ed6f, type: 2}
+  - Name: Trilobite
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9b7a2ef567777a67502d44924ef74a84, type: 2}
+    - {fileID: 11400000, guid: 6c0b705f287ba2db24cf1e89d7ccf49e, type: 2}
+    - {fileID: 11400000, guid: 88b6fcb3f0ec57dc2a48dab99469cb74, type: 2}
+    - {fileID: 11400000, guid: bebce7337319f9df4e307003c7043b1a, type: 2}
+  - Name: StagBeetle
+    ElementConfigs:
+    - {fileID: 11400000, guid: 27ed4169009ccfadfdac4cdddb47f8de, type: 2}
+    - {fileID: 11400000, guid: a61ca1492017cd63011306873ce3bfe1, type: 2}
+    - {fileID: 11400000, guid: 02f598ac4e58381060e5553d86d72769, type: 2}
+    - {fileID: 11400000, guid: f0f9ff54c4e841a0afdb845374aba91f, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1663,6 +1681,12 @@ MonoBehaviour:
     Description: "A small slow lizard that is thorns all the way. It has never needed to hurry."
   - Species: SeaSpider
     Description: "Eight stilts and almost nobody. It crosses the deep on its knees."
+  - Species: Centipede
+    Description: "One long rope of limbs and two hooks. The wave runs down it and never seems to reach the end."
+  - Species: Trilobite
+    Description: "Three lobes, a crescent and a great many ribs. It was here first."
+  - Species: StagBeetle
+    Description: "A small knight carrying its own antlers. It has only ever fought other small knights."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

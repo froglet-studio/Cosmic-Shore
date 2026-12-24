@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Cuttlefish", "Isopod", "Porcupine", "FeatherStar", "Moloch", "SeaSpider", "Mantid", "Peafowl", "Fennec", "Cobra", "Scarab", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Cuttlefish", "Isopod", "Porcupine", "FeatherStar", "Moloch", "SeaSpider", "Centipede", "Trilobite", "StagBeetle", "Mantid", "Peafowl", "Fennec", "Cobra", "Scarab", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -377,6 +377,9 @@ DESCRIPTIONS = {
     "FeatherStar": "Ten plumes on a knot, rowing by turns. It let go of its stalk a very long time ago.",
     "Moloch": "A small slow lizard that is thorns all the way. It has never needed to hurry.",
     "SeaSpider": "Eight stilts and almost nobody. It crosses the deep on its knees.",
+    "Centipede": "One long rope of limbs and two hooks. The wave runs down it and never seems to reach the end.",
+    "Trilobite": "Three lobes, a crescent and a great many ribs. It was here first.",
+    "StagBeetle": "A small knight carrying its own antlers. It has only ever fought other small knights.",
     "Porcupine": "A small mild face at the front of an enormous opinion.",
     "Mantid": "A three-cornered face, a neck like a stalk and two folded blades. All the rest of it is patience.",
     "Peafowl": "A small neat bird towing a wheel of eyes. It knows exactly how much room it takes up.",

@@ -389,6 +389,15 @@ seven at the first try and the eighth after it changed animals.
 - **A thorn is short and stout**: at least half as wide at the root as it is long. Long thin ones were "extra legs" and "feelers" to both judges.
 - **A knee needs two points close together**, or the line rounds it into an arch and the limb looks soft.
 
+**The three surest so far** (`centipede`, `trilobite`, `stagbeetle`: both judges, 5 of 5 sure, second draft). What they share:
+- **Animals flat by nature, seen from above, are the kit's best subjects**: the N = 2 mirror IS their symmetry. Look there first (beetles, crabs, bugs,
+  rays, lizards) before an animal that needs a profile.
+- **Every named part is a closed, webbed shape**: jaw, shield, wing case, rib field. A lone spar reads as a feeler whatever its girth. The beetle's jaws
+  went from twisted wire to jaws with a second, toothed line inside the first and a web between.
+- **A row of ribs gets a notched hem behind it**, one limb webbed to the middle lobe, or it reads as a row of limbs.
+- **Something long in front? Slide the body back and let the heart ride in the gap.** The law allows a quarter of the body ahead of the heart; the
+  beetle's heart sits between its jaws (`SET`).
+
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
   were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
 - **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
