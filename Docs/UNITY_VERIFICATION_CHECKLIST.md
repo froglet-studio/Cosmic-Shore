@@ -2361,6 +2361,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector.
+
+1. **Weaver Nests**: the nests are a third bigger. Fly up a sleeve, round the eggs and out: is there room for a large vessel?
+2. **Pitcher**, **Mangrove Creek**, **Skylands**, **Splash**: coloured by part. Can you name each at once?
+3. **Ant Bridge**: the ants are half as big again. Do the triangles between the chains still let a large vessel through at speed?
+
 ## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
 
 Never opened in Unity. Toy Box, Cell Selector. The kit used to measure a long prism as a ball and refuse it near the core
