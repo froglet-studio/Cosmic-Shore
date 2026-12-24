@@ -2264,6 +2264,7 @@ Never opened in Unity. Toy Box, Cell Selector:
 2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
 3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
 4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
 
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
