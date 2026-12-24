@@ -32781,3 +32781,14 @@ Data only, no new C#: `Tools/Build/cell_kit/cells/{willows,sapwood,mosses,hedgem
 - [ ] Moss Giants: in between the teeth of an urn and out through the split in its side.
 - [ ] Hedge Maze: every lane can be flown, and a pilot who is lost can pop over the hedge and see the spires.
 - [ ] Traveller's Fans: down the row, the fans open and close; the gaps between two leaf stalks take a hull.
+
+## 🔴 Birch Scrolls, Logjam, Twisted Junipers, Hoarfrost (2026-12-24, `claude/forest-cells-7`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birchbark,logjam,deadwood,hoarfrost}.py`. Flown in Amoebius with `fly.py`, never
+in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Birch Scrolls: in along the open edge of a scroll and out of its end. Logjam: through a hollow log from end to end.
+- [ ] Twisted Junipers: in at the roots, up inside the open strands and out among the antlers.
+- [ ] Hoarfrost: from the lee the trees are bare forks, from windward they are all plumes.
