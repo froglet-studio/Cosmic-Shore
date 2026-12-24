@@ -7,7 +7,6 @@ import math
 
 import numpy as np
 
-import ground as G
 import world as W
 
 KEY = "husk"
