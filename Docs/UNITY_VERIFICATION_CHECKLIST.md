@@ -33228,6 +33228,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eight forests, Hogweed to Walking Palms (2026-12-24, `claude/forest-cells-12`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{umbels,rootruin,acorngranary,windowleaves,silktrees,lilyunder,treehouses,walkingpalms}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hogweed: into a cage between the ribs. Root and Ruin: in at one shrine door and out at another.
+- [ ] Acorn Granary: up the inside of a trunk and out through an empty hole. Window Leaves: through a leaf's window.
+- [ ] Silk Trees: up under the hem and out by the tear. Under the Lilies: between the ribs of a pad.
+- [ ] Treehouses: in at a door, once round the trunk, and out; along a bridge. Walking Palms: between the legs, tent after tent.
+- [ ] Hogweed, Acorn Granary and Under the Lilies in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
+
 ## 🔴 Eight forests, Living Bridges to Boojums (2026-12-24, `claude/forest-cells-11`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{livingbridges,nurselogs,conkers,catkins,honesty,coppice,needles,boojums}.py`.
