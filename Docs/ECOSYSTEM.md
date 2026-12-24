@@ -14259,6 +14259,12 @@ outline comes first and the detail after.
 **Plants that make a landscape** (`Tools/Build/land_figures.py`, 2026-12-24): Baobab and CenturyPlant (dry ground), Mangrove (a flood: its stilts are
 wide enough to fly between) and Rafflesia (a dark floor). 221 to 489 prisms. The Baobab holds its crystal inside, behind a doorway two staves wide.
 
+**Plants of rivers and still water** (`Tools/Build/river_figures.py`, 2026-12-24): GiantPad (floating trays with a notch and a rim), Papyrus and Cattail
+(the shallows) and TravellersPalm (the bank: one flat fan, almost nothing edge-on). 359 to 655 prisms. They go with the Koi, Crayfish, Crocodile and Turtle.
+
+**Plants that are one crown on one stem** (`Tools/Build/crown_figures.py`, 2026-12-24): TreeFern (wet forest), TableCoral (a reef: fly between its tables),
+Groundsel (high cold ground) and Foxglove (a clearing). 350 to 541 prisms.
+
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
