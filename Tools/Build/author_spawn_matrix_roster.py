@@ -468,7 +468,7 @@ DESCRIPTIONS = {
     "Spore": "A sluggish cloud of fuzzy puffballs round its crystal, trailing wisps of spore. It barely moves. Untested: each element is its own body.",
     "Weaver": "A slow hunter whose body is its web: a wheel of spokes with rings of thread spread across its path. Untested: each element is its own body.",
     "Salp": "A wheel of clear jet-pulsing barrels linked round one short hub. It swims in pulses. Untested: each element is its own body.",
-    "Beetle": "An armoured grazer shut inside two great clamshell plates. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
+    "Beetle": "An armoured grazer shut inside two great ridged shells. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
     "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
     "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
     "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",

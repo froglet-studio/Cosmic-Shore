@@ -9,6 +9,7 @@ import numpy as np
 
 import bodies as B
 import room
+import detail as D
 import world as W
 
 KEY = "wentletrap"
@@ -60,6 +61,11 @@ def stations():
 RIB_AT = stations()
 
 
+def whorl(s):
+    """Each turn of the shell is one colour, ribs and skin alike, so the spiral can be counted from outside."""
+    return W.TEAMS[(2, 1, 0, 2, 1)[min(4, int(np.interp(s, _D, _T)))]]
+
+
 def shell(w):
     for k, s in enumerate(RIB_AT):
         p, r, go, out, up = tube(s)
@@ -72,10 +78,10 @@ def shell(w):
             t = -out * math.sin(a) + up * math.cos(a)
             tall = (10 + 0.17 * r) * lip * (1 + 0.45 * max(0, math.cos(2 * a - 0.6)) ** 6)      # a small horn at the shoulder
             L = math.tau * (r + tall) / n * 0.88
-            w.plate(p + o * (r + tall * 0.5), go - o * 0.25, t, (tall, 6, L), W.TEAMS[k // 3 % 3])
+            w.plate(p + o * (r + tall * 0.5), go - o * 0.25, t, (tall, 6, L), whorl(s))
             w.plate(p + o * (r + tall + 4) - go * 6, o, t, (12, 6, L), W.BLUE)
             if k == 0:
-                w.plate(p + o * (r + tall + 22) - go * 16, o + go * 0.8, t, (24, 7, L * 1.08), W.TEAMS[(q * 3 // n) % 3])
+                w.plate(p + o * (r + tall + 22) - go * 16, o + go * 0.8, t, (24, 7, L * 1.08), whorl(s))
         if k + 1 >= len(RIB_AT):
             continue
         p2, r2, go2, out2, up2 = tube(RIB_AT[k + 1])
@@ -90,7 +96,7 @@ def shell(w):
             g = j - i
             reps = max(1, int(round(np.linalg.norm(g) / 42)))
             for e in range(reps):
-                w.plate(i + g * (e + 0.5) / reps, o, g, (15 + 0.03 * r, 4, np.linalg.norm(g) / reps * 0.80), W.TEAMS[(k // 3 + (q % 4 == 0)) % 3])
+                w.plate(i + g * (e + 0.5) / reps, o, g, (15 + 0.03 * r, 4, np.linalg.norm(g) / reps * 0.80), whorl(s))
         if k % 4 == 2 and r > 80:
             w.sow(p + out * (r + 34), out, W.LEDGE)
         if k % 5 == 1 and r > 90:
@@ -143,6 +149,7 @@ def build(w):
     shell(w)
     wreck(w)
     sand(w)
+    D.paint(w, ripple=W.TEAMS[0], small=W.TEAMS[0])
     room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
     B.plots(w, W.CLIMB, 6, ('ripple', 'small'), apart=95)
 

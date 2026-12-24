@@ -9,6 +9,7 @@ import numpy as np
 
 import bodies as B
 import room
+import detail as D
 import world as W
 
 KEY = "pangolin"
@@ -85,7 +86,7 @@ def scales(w, path, wide, length, size, first, detail, lifted):
             a = 0.25 + 0.44 * raised
             along, lift = W.unit(t * math.cos(a) + up * math.sin(a)), W.unit(up * math.cos(a) - t * math.sin(a))
             long, half = near * (1.34 + 0.16 * raised), near * 0.50
-            dom = W.TEAMS[(j - (i - i % 2) // 2 - i) % 3] if detail else W.TEAMS[(i // 2) % 3]
+            dom = W.TEAMS[2 if abs(f) < 1.0 else 1 if abs(f) < 1.85 else 0] if detail else W.TEAMS[(i // 2) % 3]
             nu = 5 if detail else 2
             for u in range(nu):
                 x = (u + 0.5) / nu
@@ -252,6 +253,8 @@ def build(w):
     breath(w)
     room.open_starts(w)                                          # a few small windows, so every pilot starts in clear air
     B.plots(w, W.LEDGE, 6, ('scale',), apart=95)
+    A = W.TEAMS[0]
+    D.paint(w, belly=A, arm=A, face=A, mound=A, hair=W.TEAMS[1], tongue=W.TEAMS[1], pup=W.TEAMS[2])
 
 
 def _at(s, f, out):
@@ -274,5 +277,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Beetle", "Mass"), ("Beetle", "Time"), ("Weaver", "Space"), ("Wisp", "Charge"), ("Dragonfly", "Time"), ("Spore", "Mass"))]
+    ("Manis", "Mass"), ("Manis", "Space"), ("Beetle", "Time"), ("Weaver", "Space"), ("Wisp", "Charge"), ("Dragonfly", "Time"), ("Spore", "Mass"))]
 HIVES = []

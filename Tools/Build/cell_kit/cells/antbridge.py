@@ -32,7 +32,7 @@ def ant(w, c, go, up, size, own, k, soldier=False, reach=1.0):
     up = W.unit(up - go * float(up @ go))
     s = np.cross(go, up)
     p = lambda x, y=0.0, z=0.0: c + (go * x + up * y + s * z) * size
-    dom, two = W.TEAMS[own % 3], W.TEAMS[(own + 1) % 3]
+    dom = two = W.TEAMS[own % 3]                                 # an ant is one colour, and so is a bridge of them
     w.part = "soldier" if soldier else "ant"
     big = 1.35 if soldier else 1.0
     w.plate(p(-29, 4), up, go - up * 0.15, (18 * size, 15 * size, 17 * size), dom)
@@ -68,7 +68,7 @@ def chain(w, a, b, sag, size, own, twist=0.0, lane=0.0):
         o = np.cross(side, W.unit(f))
         t = twist * i + lane * math.pi
         up = o * math.cos(t) + side * math.sin(t)
-        ant(w, c + up * 15 * abs(lane) * 2 * size + side * 4 * math.sin(i * 2.2), f if (i + own) % 4 else -f, up, size, own + i // 4, i)
+        ant(w, c + up * 15 * abs(lane) * 2 * size + side * 4 * math.sin(i * 2.2), f if (i + own) % 4 else -f, up, size, own, i)
     return P
 
 
@@ -122,7 +122,7 @@ def build(w):
             e = W.unit((u * math.cos(a + .05) + v * math.sin(a + .05)) * math.cos(0.22 * math.sin(3 * (a + .05) + ring)) + ax * math.sin(0.22 * math.sin(3 * (a + .05) + ring)))
             if max(float(d @ q) for q in KNOTS) > 0.975:
                 continue
-            ant(w, d * 450, e - d, d, 1.2, ring + k // 5, k)
+            ant(w, d * 450, e - d, d, 1.2, ring, k)
             if k % 2:
                 leaf(w, d * 516 + (e - d) * 0.2, W.unit(e - d), d, ring + k)
     w.part = "crumb"
