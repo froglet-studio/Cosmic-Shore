@@ -2191,6 +2191,14 @@ Seahorse, Phages, Weaver Nests, Pitcher, Pangolin, Huntsman, Lionfish, Hummingbi
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
+
+Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (after the next listing):
+
+1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
+2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
+3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 
 Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
