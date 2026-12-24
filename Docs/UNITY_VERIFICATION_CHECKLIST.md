@@ -33282,6 +33282,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eight forests, The Night Before to the Holloway (2026-12-24, `claude/forest-cells-16`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{baubles,pipevines,loveinamist,cabbages,strawberries,fritillaries,teasels,holloway}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Night Before: into a globe by its window, and into an opened parcel. Dutchman's Pipes: in at the heart, out at the back.
+- [ ] The Holloway: once round the lane at speed, and out by a field gate. Chequered Bells: up into a bell between its tongues.
+- [ ] The Cabbage Patch: between two leaves to the heart. Strawberry Bed: into an eaten berry.
+- [ ] Love in a Mist: through the threads and in between two ribs. Teasels: round the comb inside its crown.
+- [ ] In a voyage: The Night Before, Strawberry Bed. Over 11,000 prisms, so thinned there. Check that they still read.
+
 ## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{rainbowgums,titanarums,corkoaks,artichokes,rookery,sargasso,banksias,crookedwood}.py`.
