@@ -1720,6 +1720,20 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The fallen fauna cells and Volvox (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Volvox**: do six living globes swim round the core without touching each other or the eight torn nets? Two should be of each
+   team. Joust one globe down to nothing: its body stands where it died, and a new globe takes its seat. How bad is it when the
+   others swim through that body? Frame rate, with all six in view.
+2. **Volvox with a guest** (two machines or MPPM): the globes have the same colours and places on both screens.
+3. **Moth Court, Kraken, Siphonophore**: one living giant of the same kind circles outside. Can you see it from inside?
+4. **Urchins**: the red outer third of each spine hurts. Is it fair to fly between them? Fly into a broken shell.
+5. **Kraken**: the hooks under the arms hurt. **Siphonophore**: only the tip of each hanging thread hurts. **Moth Court**: only the point of each abdomen.
+6. Spawn Matrix: Silkmoth, Octopus and Diadem, all four elements: they move, bite and die like the other creatures.
+7. Shapeshifters cell: its Kaiju is still born as a random one and circles outside, as before.
+
 ## 🔴 The Peacock plant and cell (2026-12-23)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. The shipped growth code was run offline and lays the fan as drawn.
@@ -1733,10 +1747,14 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
 7. Cell Selector: Thistledown and Anemones. Do the seed heads grow round, with the small dangerous
    head in the middle? Do both crowns of an anemone grow from its mouth without choking each other? Frame rate as above.
-8. Cell Selector: Fiddleheads, Plumes and Snowfall, the last three entries. Do the feathers' barbs open in pairs, do the ferns
+8. Cell Selector: Fiddleheads, Plumes and Snowfall. Do the feathers' barbs open in pairs, do the ferns
    end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
-9. In any of these six cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
-   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all six draw.
+9. Cell Selector: Lotus, Cones and Radiolaria. Can a vessel drop into a lotus and leave between two petals? Do a cone's scales
+   run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
+10. Cell Selector: Diatoms and Frogspawn. Do the great discs stand flat, and does a vessel fit down the filaments of barrels? Is
+   there something curled in every egg, and can you see it from outside?
+11. In any of these eleven cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all twelve draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
@@ -32275,6 +32293,10 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-19, claude/showcase-cell-6) Spare crystals drop as lime: when a swarm merges, each crystal a body minted that the colony has no room for fades in beside that body as a collectable lime crystal, a few spaced round it, none inside another. Also when a colony takes in a free shapeshifter, when two merge past four carried crystals, and when a shapeshifter dies. Skim one: it collects like any heart.
 - [ ] (2026-12-19) A merged Big or Giant is born the size its swarm's mass pays for (often smaller than its own) and grows as it eats: watch its members take mouthfuls of the meadow as it circles, the body swelling in steps, then stop eating at its own size. A Kaiju still grows to its full size over about 10 s and leaves. A colony that breaks before it is full gives its free shapeshifters fewer prisms. Judge `biteSeconds` (1) and `biteReach` (60) on `ShapeshifterColony.prefab` (via `author_shapeshifter_cell.py`).
 - [ ] (2026-12-19, claude/showcase-cell-8) A lionfish, mantis shrimp or seadragon mimic: flat members roll about their heading to lie along the fins and spines instead of across them, turning smoothly (no flips). Other mimics face as before.
+- [ ] (2026-12-24, claude/showcase-cell-8) No hitch at the first swarm of a session: the murmuration bank (about 13 MB unpacked) is read on a worker thread when the first shapeshifter is born, not on the main thread at the first converge. Profiler: no ~frame-long `Bank.Parse` spike on the main thread when the first crowd gathers.
+- [ ] (2026-12-24, claude/showcase-cell-8) With more than 10 shapeshifters near the camera, every one bends through its turns, taking turns with the others (each about every few frames), instead of the same 10 bending and the rest swimming stiff.
+- [ ] (2026-12-24, for the ecology model) While watching Shifting Sea, note roughly how often a free shapeshifter takes a mouthful of the meadow (mouthfuls per minute for one body you follow) next to a merged Big or Giant that is still growing (it takes one prism a second). The ecology model needs this ratio; it cannot be read from code.
+- [ ] (2026-12-24, optional A/B) Tick `ecologyTuned20261224` on `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset` and play Shifting Sea again: the ecology model predicts more merges (about 23 vs 17 a run) and Kaiju about 2.5x as often, with the meadow held nearer its target. Untick to go back. Which feels better is your call.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
 
 ## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
@@ -32483,3 +32505,21 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## 🔴 The glowing fungi and their five cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity: no scene was played and no edit-mode test was run. The shipped growth code was
+run offline: every species grew whole, stayed still when finished and mended after being bitten.
+
+1. Test Runner, Edit Mode: run `FloraFigureTests` and `SpawnableAuthoredWorldTests`.
+2. Toy Box, Cell Selector: Gill Hall. Twenty mushrooms unfold from the light under each cap, ring by ring, then stop. Can you
+   fly under the caps and between the gills? Is each crystal easy to see?
+3. The frame rate in Gill Hall while everything grows, and again when it has stopped. It is the heaviest of the five.
+4. Lantern Cages: fly in by one window and out by another. Both crystals show, the big cage's in the middle and the small
+   cage's above it. Do the long thin limbs from the crystal get in the way?
+5. Trumpets: dive to the light and climb out. Bracket Wood: spiral up the shelves, then drop down the hollow trunk (about 100 u
+   wide). Fairy Rings: lap a ring, then climb the tower's eaves.
+6. In any of them, shoot or graze a hole in a cap. It fills in again from the inside outward, and nothing grows out of place.
+7. Spawn Matrix: the ten fungi, all four elements, garden sized. Mass wears its shields without them overlapping, Charge is all
+   danger, Space is wide and thin. Thumbnails draw.
+8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.

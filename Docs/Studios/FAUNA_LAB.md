@@ -58,6 +58,18 @@ give me a vessel, ark, and prism cluster to attack."
 | A ridden pulse swimmer's kick is timed from `Time.time` and the spec's pulse period (Ammon 1.2 s, Nettle 1.8 s); the bell's visible beat is the wave's own (1.59 s, 1.30 s). The kick drifts against the contraction a rider sees. A design call: one of the two periods has to give | `GrownFauna.PossessedSuction` and `LeashSpeedScale`, the specs' `"motion"` | ride an Ammon for ten seconds and watch the shells against the surge |
 | `GrownLimbDriver` takes each prism's seat in `Awake`, before the game could erode the body. Safe today (every grown Space prefab is authored eroded, which `unity_port.py --check` holds). A grown prefab eroded by the game would have its prisms put back on the un-eroded seats | `GrownLimbDriver.Awake`, `Fauna.ErodeSpindle` | `grep -L "spindleAuthoredEroded: 1" Assets/_Prefabs/FloraAndFauna/*Space.prefab` lists no grown creature |
 
+## Round 19 (2026-12-24): the Diadem, and two lab bodies into Unity
+
+For the Moth Court, Kraken and Urchins cells. **The Diadem** (`specs/diadem.py`) is a sea urchin: 40 needles in five rows, 16 prisms, a
+long sting it whips. Two blind judges both named it "sea urchin" first. Forms (outline distance to the nearest other body,
+bar 0.406): base 0.438, Time 0.445 (sprinter), Charge 0.415 (crown of thorns), Mass 0.423 (pencil urchin), Space 0.416
+(feeler). One judge noted that the long red-tipped tail does not fit an urchin: that is the law's one stinger. **Silkmoth** and
+**Octopus** were in the lab already and went to Unity through `unity_port.py`; the same judges named them moth and octopus.
+None has been seen in Unity.
+
+**The great Volvox** (`ladder/colonies/great_volvox.py`), a Giant of 20 to 30 crystals: 24 wall cells, a new part
+(`parts/great_volvox_cell.py`), round 6 daughters, rolling slowly.
+
 ## Round 18 (2026-12-22): the Atlas beetle, the same test for a colony
 
 A Big colony (3 to 10 crystals, leads with Charge and Jade) made from `/fauna-ladder` section 6 and `brief_colony.md`:
