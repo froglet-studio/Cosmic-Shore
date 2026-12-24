@@ -14,13 +14,13 @@ import wood as T
 KEY = "spruces"
 SEED = 311
 NAME = "Spruce Towers"
-DESCRIPTION = "Fifteen spruces stand in storeys of drooping boughs. Bank round a trunk between two storeys, drop a floor, and slalom from tower to tower through the fringes."
+DESCRIPTION = "Fourteen spruces stand in storeys of drooping boughs. Bank round a trunk between two storeys, drop a floor, and slalom from tower to tower through the fringes."
 ORIGIN = {
     "maker": "living trees that add one storey a year and keep every storey they ever made",
     "today": "Pine grows whorls on one stem from a crystal, at any PlantScale",
     "needs": "a plant that opens one whorl each phase and holds the old ones, so its age can be counted by flying up it",
 }
-TREES = T.spread(15, 97, jitter=0.35)
+TREES = T.spread(14, 97, jitter=0.35)
 
 
 def bough(w, at, d, o, L, dom, k):
@@ -34,7 +34,7 @@ def bough(w, at, d, o, L, dom, k):
         a, b = p(ts[j]), p(ts[j + 1])
         w.add((a + b) / 2, W.frame(b - a, d), (8.5 - 4.5 * j / n, 7 - 3 * j / n, np.linalg.norm(b - a) * 0.92), dom)
     w.part = "fringe"
-    m = max(3, int(L / 19))
+    m = max(3, int(L / 22))
     for j in range(m):
         t = 0.20 + 0.78 * (j + 0.5) / m
         c = p(t)

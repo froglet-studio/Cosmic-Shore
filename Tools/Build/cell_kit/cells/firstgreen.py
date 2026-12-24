@@ -20,7 +20,7 @@ ORIGIN = {
     "today": "flora reproduce by a drifting seed crystal, which becomes a plant without ever being a sprout",
     "needs": "a seed with a sprouting phase of its own: a coat that opens, a hoop that straightens, and first leaves that fall",
 }
-SPOTS = T.spread(27, 111, jitter=0.35)
+SPOTS = T.spread(33, 111, jitter=0.35)
 
 
 def shell(w, c, axis, open_to, R, dom, k, gape):
@@ -120,9 +120,10 @@ def build(w):
             for m in (-1, 1):
                 seedleaf(w, top + s * m * 16, W.unit(s * m + d * 0.42), W.unit(d - s * m * 0.42), 215, dom, k)
             w.part = "true leaf"
-            for i in range(6):                                  # the first true leaves, pleated in the middle
-                g = W.unit(T.round_about(d, i * math.tau / 6 + k) * 0.55 + d)
-                T.leaf(w, top + d * 12 + g * 10, g, T.round_about(d, i * math.tau / 6 + k), 92 - 6 * (i % 2), 40, dom, fold=0.5, thick=3, rib=W.BLUE if i % 3 == 0 else None)
+            for i in range(18):                                 # the first true leaves, still a bud of overlapping points
+                q = T.round_about(d, i * W.GOLDEN + k)
+                g = W.unit(q * (0.30 + 0.045 * i) + d)
+                T.leaf(w, top + d * (44 - 1.7 * i) + q * (3 + 1.1 * i), g, q, 34 + 1.8 * i, 22, dom, fold=0.45, thick=2.6, rib=W.BLUE if i % 5 == 0 else None)
             if (k // 3) % 2:
                 shell(w, top + s * 205 + d * 20, W.unit(s + d * 0.2), -d, 40, coat, k, 0.30)
             hair(w, d, axis(0), 24, dom, k)

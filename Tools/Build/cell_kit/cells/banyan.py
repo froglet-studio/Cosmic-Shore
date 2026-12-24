@@ -66,7 +66,13 @@ def pillar(w, d, k, dom):
 
 
 def build(w):
-    team = [W.TEAMS[(k // 5 + k) % 3] for k in range(N)]
+    weigh = np.array([1.0 if k % 3 else 2.3 for k in range(N)])      # a great pillar counts for more than two thin ones
+    for a, b in LINKS:
+        weigh[[a, b]] += 1.1
+    held, team = dict.fromkeys(W.TEAMS, 0.0), []
+    for k in range(N):
+        team.append(min(W.TEAMS, key=lambda t: (held[t], (t * 5 + k) % 3)))
+        held[team[-1]] += weigh[k]
     for k, d in enumerate(POSTS):
         pillar(w, d, k, team[k])
     for e, (a, b) in enumerate(LINKS):                          # a bough from each pillar's head to the next
