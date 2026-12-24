@@ -2110,6 +2110,13 @@ Never run in Unity. Toy Box, Cell Selector.
 6. **Geyser Field**: climb the inside of a tall geyser to its crown.
 7. Frame rate in each with the plants grown.
 
+## 🔴 Desert life in Dunes and The Gorge (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** and **The Gorge**: do the new animals walk the ground and not float over it?
+2. **Dunes**: do the Joshua trees and prickly pears stand on the sand?
+
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
