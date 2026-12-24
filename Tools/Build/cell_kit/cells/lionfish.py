@@ -219,6 +219,8 @@ def build(w):
     shoal(w)
     B.plots(w, W.CLIMB, 12, ('whorl',), apart=95)
     B.plots(w, W.BASKET, 4, air=(560, 700))
+    a, b, c = W.TEAMS
+    D.paint(w, side=c, flag=c, fin=c, ray=b, web=b, spine=c, whorl=a, glassfish=a, bubble=a)
 
 
 SHOTS = {
