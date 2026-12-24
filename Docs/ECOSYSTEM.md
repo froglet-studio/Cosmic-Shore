@@ -14234,6 +14234,40 @@ takes the core for its heart, a long creature that walks and guards a clutch, an
 What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
 small creatures that link into a chain that heals, and a flock that settles into a ring round food.
 
+**Built houses and long sleepers** (2026-12-24):
+- **Wentletrap**: an open spiral shell of ribs, wide at the mouth and tight at the top, to be flown up the inside.
+- **Spiral Worms**: sixteen pairs of feathered corkscrews standing on a coral of small cups.
+- **Chrysalis**: a hanging case split down the front, two crumpled wings, feathered antennae and a coiled tongue coming out.
+- **Pangolin**: a scaled sleeper curled once and a third round the core, scales raised along its back, a pup on its tail, its
+  tongue out among the anthills. Its claws are danger prisms.
+
+What they ask of the game: a creature that adds to its own shell, a rooted worm
+that snaps into its tube, a creature that waits in a shell and comes out as another, and a giant that sleeps curled up.
+
+**Hunters, fighters and hoverers** (2026-12-24):
+- **Lionfish**: a banded hunter arched over the core, thirty fin rays spread round it, a shoal of glass fish penned beneath. The
+  dorsal spines are danger prisms.
+- **Venus Comb**: a spired shell with the core in its last whorl, three combs of spines down its length, sand dollars on the floor.
+- **Stag Beetles**: two beetles with their jaws locked above the core, one with its wings thrown open, oak leaves falling.
+- **Huntsman**: a spider on eight hollow banded legs over the core, young on her back, an egg sac beneath, peeling bark below.
+- **Hummingbirds**: four birds hovering at one vine, each wing drawn at five moments of its beat, rings of air under them.
+
+What they ask of the game: a hunter that pens prey with its fins, a shell that grows in stages, rivals that wrestle for a place,
+a spider that hunts on foot and carries its young, and a bird that hovers and leaves rings of air that push.
+
+**Forces, bones and nerves** (2026-12-24):
+- **Linked Rings**: 35 whole rings and the arcs of 36 wider ones, the circles of the Hopf fibration, so each whole ring passes once
+  through every other.
+- **Serpent Knot**: a snake's skeleton tied in a trefoil round the core, its tail in its mouth, with eggs and skeletons of its young
+  in the bends. Its longest fangs are danger prisms.
+- **Smoke Ring**: one sheet rolled two and a half times and bent into a hoop round the core; the corridor between the rolls has no end.
+- **The Horsefly**: a head with the core inside, two banded eyes made of open six-sided cells. The tips of its blades are danger prisms.
+- **Nerves**: three cables threaded through strings of hollow barrels, forked arms with thorns, and grains hanging in the gap where a
+  cable ends.
+
+What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
+creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
