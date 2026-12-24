@@ -240,6 +240,8 @@ def build(w):
     bark(w)
     B.plots(w, W.WATER, 6, air=(560, 820))
     B.plots(w, W.LEDGE, 6, ('thigh', 'abdomen'), apart=95)
+    a, b, c = W.TEAMS
+    D.paint(w, shin=c, thigh=b, carapace=b, abdomen=a, peel=a, foot=b, palp=c, sac=a, young=c, knee=a, bristle=c)
 
 
 SHOTS = {

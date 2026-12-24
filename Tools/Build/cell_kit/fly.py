@@ -55,7 +55,9 @@ def offer(cell, keys):
     was = path.read_bytes()
     for m in cell.cells(keys):
         cell.enlist(m, (cell.SS.MENU_SCENE,))
-    return lambda: path.read_bytes() == was or path.write_bytes(was)
+    ours = path.read_bytes()
+    # only if nobody has written the scene since: a `cell.py list` run while the game loads was undone this way once
+    return lambda: path.write_bytes(was) if ours != was and path.read_bytes() == ours else None
 
 
 def set_up(p, query, tries=120):

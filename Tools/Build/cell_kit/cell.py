@@ -337,6 +337,7 @@ def run(m, check):
     bad = problems(m, w, flora, fauna, Lad)
     files = emit(m, w, Lad)
     if check:
+        bad += [f"{p} is left from an earlier cast (cell.py write {m.KEY})" for p in stale(m, files)]
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
         if m.KEY in waiting.folders():
             print("  waiting to be listed (cell.py list)")
@@ -354,8 +355,18 @@ def run(m, check):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "wb") as fh:
             fh.write(data)
+    for old in stale(m, files):
+        os.remove(os.path.join(REPO, old))
+        print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
     print(f"  wrote {len(files)} files")
     return True
+
+
+def stale(m, files):
+    """Plant configs an earlier cast of this cell left in its folder, with their metas."""
+    folders = {os.path.dirname(p) for p in files if p.endswith(" Flora Config Data.asset")}
+    return sorted(f"{d}/{n}" for d in folders for n in os.listdir(os.path.join(REPO, d))
+                  if n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")) and f"{d}/{n}" not in files)
 
 
 def enlist(m, scenes=SCENES):
@@ -494,8 +505,19 @@ def names():
             raise SystemExit(f"{' '.join(args[:4])}: {r.stderr.strip()[:200]}")
         return r.stdout
 
-    def show(ref, path):
-        text = out("git", "show", f"{ref}:{path}")
+    def show(ref, paths):
+        """One line a cell, read with a single git call: one call a file took minutes on a slow disk."""
+        got = subprocess.run(("git", "cat-file", "--batch"), cwd=REPO, input="".join(f"{ref}:{p}\n" for p in paths).encode(), capture_output=True).stdout
+        lines, at = [], 0
+        for path in paths:
+            end = got.index(b"\n", at)
+            head = got[at:end].split()
+            size = int(head[2]) if head[-1] != b"missing" else -1
+            lines.append(line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else ""))
+            at = end + 1 + (size + 1 if size >= 0 else 0)
+        return "\n".join(sorted(lines))
+
+    def line_of(path, text):
         name = re.search(r'(?m)^NAME = ["\'](.+?)["\']', text)
         about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
         return f"  {name.group(1) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
@@ -503,17 +525,18 @@ def names():
     out("git", "fetch", "-q", "origin", "bleeding-edge")
     trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
     print(f"bleeding-edge, {len(trunk)} cells")
-    print("\n".join(sorted(show("origin/bleeding-edge", p) for p in trunk)))
+    print(show("origin/bleeding-edge", trunk))
     repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
     pulls = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100", "--jq", '.[]|"\\(.number) \\(.title)"')
-    for line in pulls.splitlines():
-        number, title = line.split(" ", 1)
+    pulls = [line.split(" ", 1) for line in pulls.splitlines()]
+    if pulls:
+        out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
+    for number, title in pulls:
         ref = f"refs/cells/pr{number}"
-        out("git", "fetch", "-q", "origin", f"+pull/{number}/head:{ref}")
         new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
         if new:
             print(f"#{number} {title}")
-            print("\n".join(sorted(show(ref, p) for p in new)))
+            print(show(ref, new))
     return 0
 
 
