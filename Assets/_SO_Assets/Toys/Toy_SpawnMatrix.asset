@@ -471,6 +471,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 570eac963f872af3b091ef4d9ce32b07, type: 2}
     - {fileID: 11400000, guid: fd4f0f6bf82837b46cf4a31781cc7c70, type: 2}
     - {fileID: 11400000, guid: d682805fbf5f7edb2de09351fa973522, type: 2}
+  - Name: Platypus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 227cb6382568dcd8ce2634655232804a, type: 2}
+    - {fileID: 11400000, guid: f379e1d3497b12d644015d415cd92974, type: 2}
+    - {fileID: 11400000, guid: 22d268cc132cdead9e0e913a70110e6e, type: 2}
+    - {fileID: 11400000, guid: 7e6c50e444b277235abf32ea1ad452b7, type: 2}
+  - Name: WaterStrider
+    ElementConfigs:
+    - {fileID: 11400000, guid: 146fa821c420b0baf45d85168887b642, type: 2}
+    - {fileID: 11400000, guid: 2ce112307158789d66506c48d22ac304, type: 2}
+    - {fileID: 11400000, guid: 5582e34155a65c66c9048ef016acac34, type: 2}
+    - {fileID: 11400000, guid: 73633209fbdc1194bf1a2779a0ec62c1, type: 2}
+  - Name: Sawfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: b201e8ba1b2037b6b6873f7828929acb, type: 2}
+    - {fileID: 11400000, guid: 5286f41a08616fd2e031254d85c6747d, type: 2}
+    - {fileID: 11400000, guid: 6b52e43bc61eb78fced27da4f8a48105, type: 2}
+    - {fileID: 11400000, guid: 254510b2fffa2725126a808c3e2e5096, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1207,6 +1225,12 @@ MonoBehaviour:
     Description: "A small stout bird towing the nest it is still weaving. It will show it to anyone."
   - Species: FanWorm
     Description: "A wheel of feathers round the crystal and a ringed tube behind. It opens slowly and shuts all at once."
+  - Species: Platypus
+    Description: "A wide flat bill, four webbed paddles and a tail like a plate. It hunts with its eyes shut."
+  - Species: WaterStrider
+    Description: "A sliver of a body on four enormous thin oars, a ring spreading under each foot."
+  - Species: Sawfish
+    Description: "A flat blade of a snout with teeth down both sides, wide fins, and a shark's tail behind them."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

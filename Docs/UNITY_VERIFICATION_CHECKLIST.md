@@ -1758,14 +1758,15 @@ Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, 
 6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
 7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
 
-## 🔴 Crocodile, Crayfish, Koi, WeaverBird and FanWorm (2026-12-24)
+## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider and Sawfish (2026-12-24)
 
 Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
 
 1. **WeaverBird**: the nest swings behind the bird and its winding strands stay on the globe. **Koi**: the long fins arrive late, and do not tear.
 2. **FanWorm**: the crown opens and folds. It swims with its tube; it is not rooted. The Charge and Mass forms are close to the vertex bar.
 3. **Crocodile**: only the tail swings, the snout stays still. **Crayfish**: the pincers gape and the long feelers do not cross the crystal.
-4. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
+4. **WaterStrider**: the rings stay at the ends of its oars as it rows. **Platypus**: the paddles row by turns. **Sawfish**: only the tail bends.
+5. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
 
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
