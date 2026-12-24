@@ -1813,6 +1813,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Ball of Yarn**: come up from the side the kitten looks to. Does the face read? Then follow the loose end of the yarn below.
+2. **Midwinter**: in through the fold of the coat, once round the core and out again. Is there room for a wide vessel inside?
+3. **Without a Sound**: meet the owl from in front, then dive into the barley. Is the barley thin enough to fly through?
+
 ## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
 
 Never run in Unity. Toy Box, Cell Selector.
