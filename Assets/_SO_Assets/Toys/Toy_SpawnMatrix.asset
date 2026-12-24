@@ -716,6 +716,60 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f248cbaade621ccaf071e8c38ccbec30, type: 2}
     - {fileID: 11400000, guid: 87b743da900759c87b97483df7f71911, type: 2}
     - {fileID: 11400000, guid: 42f8ef965d3ce22c4d2dd599923599b3, type: 2}
+  - Name: Marram
+    ElementConfigs:
+    - {fileID: 11400000, guid: 09e78bdf25c3439932b8bdee3d7fa945, type: 2}
+    - {fileID: 11400000, guid: 9403515172d8635ee189f525a0091f16, type: 2}
+    - {fileID: 11400000, guid: 18a799e1fec65c081d7cd5e109180b19, type: 2}
+    - {fileID: 11400000, guid: ba7dd1c94e91f53a460190f1389949ad, type: 2}
+  - Name: Welwitschia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 37002ede8768319adaf74dd3ec2d9094, type: 2}
+    - {fileID: 11400000, guid: ddbf922a57723cc5e65105c4e16f273d, type: 2}
+    - {fileID: 11400000, guid: 4b8f1aaa6f209b5ff129e22eae7ddf03, type: 2}
+    - {fileID: 11400000, guid: 1f9aa2286f6fb1bb4764fb9a567f55cb, type: 2}
+  - Name: TubeWorm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8724e95ba5cdfcf8e68c0a45c97a47e2, type: 2}
+    - {fileID: 11400000, guid: 56edfa7bb6a6cd3876815a1ff082103a, type: 2}
+    - {fileID: 11400000, guid: 11b43d025c2b854f812dc24c890e4b8e, type: 2}
+    - {fileID: 11400000, guid: 0c7a8bf230c62e8021be5615d57bd788, type: 2}
+  - Name: LeafSpray
+    ElementConfigs:
+    - {fileID: 11400000, guid: f09ffced3d1871ba935b74183cdf124c, type: 2}
+    - {fileID: 11400000, guid: 5d9e1d3db66bbe4e448ca682b0130aa0, type: 2}
+    - {fileID: 11400000, guid: 214e805ee56597231cc587add7837f3c, type: 2}
+    - {fileID: 11400000, guid: 60cc47c6cf0a075c6eadc4b9b37bf01d, type: 2}
+  - Name: Wisteria
+    ElementConfigs:
+    - {fileID: 11400000, guid: adbd9cb4a7da00f496e8dc01d9f974bd, type: 2}
+    - {fileID: 11400000, guid: 25bc8026b54aefcef0321fcf5b1b63ce, type: 2}
+    - {fileID: 11400000, guid: 9d25a28ded9b29ea4b7045bcd9aa27ab, type: 2}
+    - {fileID: 11400000, guid: 0b6eec99ec98988491c42773362b9b55, type: 2}
+  - Name: Willow
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7612ac97bde1b263a45da026e42ab709, type: 2}
+    - {fileID: 11400000, guid: e79d4c01cb986c0a9e9676885af9bb7e, type: 2}
+    - {fileID: 11400000, guid: c550914c2e6fe628d26e7c568dc7823d, type: 2}
+    - {fileID: 11400000, guid: 0e4125fd80dfc2e782b722f4f7b77ddc, type: 2}
+  - Name: Ivy
+    ElementConfigs:
+    - {fileID: 11400000, guid: c8f48259733c1514d785007114e7956f, type: 2}
+    - {fileID: 11400000, guid: 19d7478958fa5ada4cf6d86d241a19c3, type: 2}
+    - {fileID: 11400000, guid: e1de90b5454c61e37fab5b3bb083c86f, type: 2}
+    - {fileID: 11400000, guid: 7bd80638db6366c53983b80cfb23a8de, type: 2}
+  - Name: GlowThreads
+    ElementConfigs:
+    - {fileID: 11400000, guid: 721b7fde0f6fe3338668a693deb2d5ce, type: 2}
+    - {fileID: 11400000, guid: d53294869af9c19a77fc99aaeda7aa1e, type: 2}
+    - {fileID: 11400000, guid: 37850c34503eb80a6d93339bd622c51d, type: 2}
+    - {fileID: 11400000, guid: d22065e007cf8ead740157a5f3a8626b, type: 2}
+  - Name: CaveFlower
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5c03c31e5db501630b4cb9ba3867e072, type: 2}
+    - {fileID: 11400000, guid: b0481aa600dff7f619aa04f6f5790953, type: 2}
+    - {fileID: 11400000, guid: 9d6e54643a3efa4d936dbd8d8f459757, type: 2}
+    - {fileID: 11400000, guid: ab1dca664298611aa353a4e568ab6c12, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -987,6 +1041,24 @@ MonoBehaviour:
     Description: "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant."
   - Species: SeaFan
     Description: "A lace fan: thick limbs dividing into twigs in one plane, spread square to the current, with two windows in it. Each element is its own plant."
+  - Species: Marram
+    Description: "Dune grass: a tuft of long thin blades the wind has laid over one way, with upright flower spikes above them. Each element is its own plant."
+  - Species: Welwitschia
+    Description: "The two-leaved ancient of the desert: a low woody bowl of cones whose leaves are torn into ribbons that wave and curl on the sand. Each element is its own plant."
+  - Species: TubeWorm
+    Description: "Giant tube worms from a sea-floor vent: a clump of ringed tubes leaning out from one foot, a feathered plume open at each mouth. Each element is its own plant."
+  - Species: LeafSpray
+    Description: "The end of a bough: three twigs parting round the light, six broad veined leaves laid open. Each element is its own plant."
+  - Species: Wisteria
+    Description: "Hanging blossom: long tapering chains of florets that fall from one knot of vine. Each element is its own plant."
+  - Species: Willow
+    Description: "A willow's curtain: whips that spring out from the light, fall together and trail narrow leaves in pairs. Each element is its own plant."
+  - Species: Ivy
+    Description: "A climber that lies flat on what it grows on: wandering, forking runners with broad veined leaves lifted off them. Each element is its own plant."
+  - Species: GlowThreads
+    Description: "Glow-worms' fishing lines: beaded threads hanging straight down from a silk roof, no two the same length. Each element is its own plant."
+  - Species: CaveFlower
+    Description: "A gypsum flower: fibrous petals pushed out of the rock that arch over and curl like horns. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

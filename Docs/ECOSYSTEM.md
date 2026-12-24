@@ -14126,6 +14126,14 @@ web, which are a way of standing plants together and became a cell.
 Two more, drawn in `bloom_figures.py` (2026-12-24): **Rose** (489 prisms, a cupped bloom on a thorned stem) and **BrainCoral** (543, a
 dome of winding walls). The same growth check passed for both on all four elements.
 
+**Plants of the dunes, forests, caves and vents** (`Tools/Build/wild_figures.py`, 2026-12-24), asked for by the threads that build
+those cells: **Marram** (532 prisms, dune grass laid over by the wind), **Welwitschia** (570, two leaves torn to ribbons),
+**TubeWorm** (821, plumed vent worms), **LeafSpray** (81, a bough's end: what a crown is made of, so it is kept small),
+**Ivy** (366, a creeper), and three that HANG: **Wisteria** (629), **Willow** (667) and **GlowThreads** (658); and **CaveFlower** (635, a
+gypsum flower). A hanging plant is drawn growing along +y like any other, and a cell sows it with `up` pointing down. A plant's
+turn about its `up` is random, so Ivy is a mat that reads the same any way round, bowed to hug a trunk 140 u across at scale 1
+(the trunk's width goes up with the plant's scale). All 36 forms grow, rest and mend in the live-growth check. Not run in Unity.
+
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
