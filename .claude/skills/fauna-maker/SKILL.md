@@ -342,6 +342,17 @@ named by both readers at the first try, the other two after one redraw. Read the
 - **A long body straight in the sheet is not straight in the game.** The snake's loops are its `sway`; judge it in the film.
 - **Trim before you decorate**: `section=2, step=2.6` on every long limb took the bat from 5,332 vertices to 3,380 with no change to the eye.
 
+**Eight more the same day** (`treefrog`, `gecko`, `sugarglider`, `harvestman`, `jerboa`, `frilledlizard`, `whipspider`, `toucan`): two strangers named
+seven at the first try and the eighth after it changed animals.
+
+- **When both readers agree on another animal, consider BEING it.** The fennec was "long-eared jerboa" to both, and a jerboa suits a dune as well.
+  Its limbs and tail were redrawn to match and both named it, sure. Write the new word list before the new readers look.
+- **One exaggerated part names a body**: pads on every toe, a sail, feelers three times the length, a bill as big as the bird. Draw that first, at
+  twice the size you think, and let the rest stay plain.
+- **Charge is what breaks the mesh bar**, because it puts sparks on every limb. Over by a few hundred: name the small limbs in `bare=[...]` (toes, every
+  second rib), then `step=5` on straight spars. Over by more: join many short limbs into one (a scalloped hem is ONE limb of thirteen points).
+- **A limb must start ON its parent**: root a fan at `K.along(host, share)[0]`, or within 1 u of the core. L2 is the law most first drafts broke here.
+
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
 
 - **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
