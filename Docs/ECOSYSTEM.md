@@ -14187,6 +14187,13 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**A station, a town, a harbour and a camp** (2026-12-24), four cells:
+
+- **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.
+- **Canal Town**: canals that cross all round the ball, each lined with houses in one colour, with arched bridges and boats.
+- **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
+- **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
+
 **Sand, rain, a tune and a fair** (2026-12-24), four cells:
 
 - **Hourglasses**: six hourglasses, each a different way through its hour, with a pit in the sand above and a dune growing below.
