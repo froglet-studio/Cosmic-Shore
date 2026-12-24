@@ -14155,6 +14155,17 @@ takes the core for its heart, a long creature that walks and guards a clutch, an
 What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
 small creatures that link into a chain that heals, and a flock that settles into a ring round food.
 
+**Built houses and long sleepers** (2026-12-24):
+- **Paper Nest**: a hornets' nest papered over the core, round halls between hanging combs, a tear in the wall and a door in the floor.
+- **Wentletrap**: an open spiral shell of ribs, wide at the mouth and tight at the top, to be flown up the inside.
+- **Spiral Worms**: sixteen pairs of feathered corkscrews standing on a coral of small cups.
+- **Chrysalis**: a hanging case split down the front, two crumpled wings, feathered antennae and a coiled tongue coming out.
+- **Pangolin**: a scaled sleeper curled once and a third round the core, scales raised along its back, a pup on its tail, its
+  tongue out among the anthills. Its claws are danger prisms.
+
+What they ask of the game: a hive that lays and mends an outer wall, a creature that adds to its own shell, a rooted worm
+that snaps into its tube, a creature that waits in a shell and comes out as another, and a giant that sleeps curled up.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf

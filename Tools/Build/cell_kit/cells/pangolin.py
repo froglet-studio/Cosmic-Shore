@@ -13,7 +13,7 @@ import world as W
 KEY = "pangolin"
 SEED = 67
 NAME = "Pangolin"
-DESCRIPTION = "A great scaled sleeper has curled up round the core. Race along its back, duck under the raised scales, then drop into the warm hollow by its belly where the ants run."
+DESCRIPTION = "A great scaled sleeper has curled up round the core. Race along its back, duck under the raised scales, then drop into the warm hollow by its belly where the ants run. Its claws hurt."
 ORIGIN = {
     "maker": "a living pangolin, curled round the one warm thing it found",
     "today": "a colony circles a cell on its own path (ECOSYSTEM 71), and never settles",
@@ -152,7 +152,7 @@ def limbs(w):
         for q in range(5):
             lo = 1 - 0.16 * abs(q - 2)
             C = [end + side * (q - 2) * 21 - t * 150 * lo * x - W.unit(end) * (62 * x * x) + W.unit(end) * 26 * math.sin(math.pi * x) for x in np.linspace(0, 1, 8)]
-            w.rod(C, 15, 13, 24, W.BLUE if q % 2 else W.TEAMS[(q // 2 + (m > 0)) % 3], normal=lambda p: p)
+            w.rod(C, 15, 13, 24, W.BLUE if q % 2 else W.TEAMS[(q // 2 + (m > 0)) % 3], kind=W.DANGER, normal=lambda p: p)
 
 
 def head(w):

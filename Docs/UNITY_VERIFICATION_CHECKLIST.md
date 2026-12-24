@@ -1733,6 +1733,17 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Paper Nest, Wentletrap, Spiral Worms, Chrysalis and Pangolin (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Paper Nest**: in by the tear, round a hall, out by the door in the floor. Do the cells of the comb read as hexagons from below?
+2. **Wentletrap**: in at the mouth and up the inside to the top. Is the last turn too tight?
+3. **Spiral Worms**: down one plume from tip to foot, up the next. Do the plumes read as spirals, or as trees?
+4. **Chrysalis**: in at the split, round between case and core. Can you see the way out?
+5. **Pangolin**: along the back under the raised scales, then the hollow by the belly. The claws hurt.
+6. In Broadside with nine seats, pick Paper Nest, Wentletrap or Pangolin as the World: every pilot starts in clear air.
+
 ## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
