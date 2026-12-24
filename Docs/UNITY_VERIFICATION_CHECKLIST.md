@@ -1823,6 +1823,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Long Necks**: follow one neck from the shoulder up to the head. Do the patches read as giraffe at speed?
+2. **Hatching**: in through the broken top, round the coil and out by the crack. Is there room between the coil and the shell?
+3. **The Berry**: fly the gap between the two halves of the bill, in at the tip. Does it read as a toucan from the side?
+4. **Midwinter** and **Without a Sound**: find the small penguins and the small owls. Do they stay clear of the great ones?
+
 ## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
