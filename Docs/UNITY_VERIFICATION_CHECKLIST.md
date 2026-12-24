@@ -1720,6 +1720,20 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The fallen fauna cells and Volvox (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Volvox**: do six living globes swim round the core without touching each other or the eight torn nets? Two should be of each
+   team. Joust one globe down to nothing: its body stands where it died, and a new globe takes its seat. How bad is it when the
+   others swim through that body? Frame rate, with all six in view.
+2. **Volvox with a guest** (two machines or MPPM): the globes have the same colours and places on both screens.
+3. **Moth Court, Kraken, Siphonophore**: one living giant of the same kind circles outside. Can you see it from inside?
+4. **Urchins**: the red outer third of each spine hurts. Is it fair to fly between them? Fly into a broken shell.
+5. **Kraken**: the hooks under the arms hurt. **Siphonophore**: only the tip of each hanging thread hurts. **Moth Court**: only the point of each abdomen.
+6. Spawn Matrix: Silkmoth, Octopus and Diadem, all four elements: they move, bite and die like the other creatures.
+7. Shapeshifters cell: its Kaiju is still born as a random one and circles outside, as before.
+
 ## 🔴 The Peacock plant and cell (2026-12-23)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. The shipped growth code was run offline and lays the fan as drawn.
@@ -1737,8 +1751,10 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
    end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
 9. Cell Selector: Lotus, Cones and Radiolaria. Can a vessel drop into a lotus and leave between two petals? Do a cone's scales
    run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
-10. In any of these nine cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
-   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all nine draw.
+10. Cell Selector: Diatoms and Frogspawn. Do the great discs stand flat, and does a vessel fit down the filaments of barrels? Is
+   there something curled in every egg, and can you see it from outside?
+11. In any of these eleven cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all twelve draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 

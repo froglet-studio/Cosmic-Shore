@@ -42,9 +42,9 @@ def run(job):
     name, _scale, drawn, grown, took, rested, *bites = line.group(1).split("|")
     drawn, grown, rested = int(drawn), int(grown), int(rested)
     bad = []
-    # A leaf whose site is only just too close to its neighbour is tried again each round at a new size, so the live plant
-    # can hold a few more than the one try of the preview.
-    if not 0.93 * drawn <= grown <= 1.15 * drawn:
+    # The preview refuses a leaf that a bigger neighbour's claim covers. A live claim lapses once the neighbour stands, so the
+    # finished plant also holds the leaves that only just fit.
+    if not 0.93 * drawn <= grown <= 1.25 * drawn:
         bad.append(f"grew {grown} prisms where its preview draws {drawn}")
     if rested != grown:
         bad.append(f"went from {grown} to {rested} prisms after it had finished")

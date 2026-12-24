@@ -37,7 +37,7 @@ Nearly every cell shares one membrane, core and backdrop, so form, colour blocks
 ## 2. Write the world: `cells/<key>.py`
 
 It states `KEY` (the file's name), `NAME`, `DESCRIPTION` (one or two sentences a player reads: what to do there; no
-colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`. Copy `medusae.py`. The builder is `world.World`:
+colon), `ORIGIN` (section 3), `SEED`, `build(w)`, `SHOTS`, `FLORA`, `FAUNA`, `HIVES`, and `COLONIES` if giants live there (section 4). Copy `medusae.py`. The builder is `world.World`:
 `rod` (a line of prisms), `ring`, `plate`, `add`, `sow`; `lineup.surface` lays panes over any f(u, v).
 
 - **Room**: prisms stand from 416 to 1176 units out. `add` drops what falls outside and counts it in `w.outside`; a
@@ -62,7 +62,7 @@ something grown, something left. Look for the answer in this order and stop at t
 |---|---|---|
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
-| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets |
+| **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets |
 | **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
@@ -124,12 +124,19 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 
 - **Plants**: 7 or 8 species, each with a job (a carpet, a hanging fringe, a centrepiece, tall marks on the rim), in
   mixed elements. Mass plants are armoured and Charge plants are all danger, so Time and Space must feed the grazers.
+- **One row for each species and element.** A cell's plant config is named by the two, so a second row with the same pair
+  overwrites the first. For three sizes of one plant, use three elements.
 - **`scale` matters more than count.** Shipped plants are 15 to 100 units tall beside a world 2,400 across: at their own
   size most vanish. `lifeforms.plant(species, element)` gives the true size; aim for 60 to 150 units where a pilot passes.
   Only phyllotactic and figure plants take a scale (`write` refuses others). A Mass or Space figure plant is already
   about twice the size of its Time form, so halve its scale. List a species and element once: a cell has one config for each.
 - **Creatures**: 6 to 8 species that belong to the subject. Their configs are referenced, never copied, so they start
-  at 4 and stop at 8. Mix sizes and ways of moving. Bees come from a hive, a plant: list it in `HIVES`.
+  at 4 and stop at 8. Mix sizes and ways of moving. The five oldest (Tadpole, Clawfish, QuadFish, Shark, Brittlestar)
+  have one body for all four elements and are drawn from their prefabs. Bees come from a hive, a plant: list it in `HIVES`.
+- **A living giant** (a shapeshifter colony that is always the same animal) is a row of `COLONIES`: `{"colony": <library key>}`,
+  one of `NAMED` in `author_shapeshifter_cell.py` (add yours there, then `/shapeshifter-sync`). With a seat radius up to six
+  swim inside the cell and never meet: keep the world to the eight cube-corner directions (`volvox.py`). Without one it
+  circles outside: give `head` and `axis` for the pictures (`moths.py`). Its crystals are hearts, two colliders each.
 - **A gap** you find goes in the lineup row's last field and, when it is wanted now, to `/flora` or `/fauna-maker`. Ship the
   cell without it; add it when it has a config for each of its four elements.
 
