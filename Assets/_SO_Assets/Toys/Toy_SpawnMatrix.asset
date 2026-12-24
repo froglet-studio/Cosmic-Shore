@@ -1328,6 +1328,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 90fe482af731f8387af78130e6c2e15a, type: 2}
     - {fileID: 11400000, guid: a377ef0f789182ee676fdd1a5df155b7, type: 2}
     - {fileID: 11400000, guid: 0888c4f357383ebbc37eef31a9e9ab93, type: 2}
+  - Name: PricklyPear
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8b6b456677492af4fac1ceed42ddd8a9, type: 2}
+    - {fileID: 11400000, guid: f91f611a02686cef889eb60c3020079c, type: 2}
+    - {fileID: 11400000, guid: 666ba6c2b04ab918c77d7b9712804083, type: 2}
+    - {fileID: 11400000, guid: 30b0df488f93d34dd7c5fa8d255d55e2, type: 2}
+  - Name: TitanArum
+    ElementConfigs:
+    - {fileID: 11400000, guid: eaab8367723c9eac9b57ec9a1511f01c, type: 2}
+    - {fileID: 11400000, guid: 60381b69ef0556f4d9a8a8f4420bb809, type: 2}
+    - {fileID: 11400000, guid: 62cac42c80e975de663ee85fde9ac9f9, type: 2}
+    - {fileID: 11400000, guid: 9f8fe9e79a9aeb58962f03b28bcbed77, type: 2}
+  - Name: SeaLily
+    ElementConfigs:
+    - {fileID: 11400000, guid: 82ad8d6682354ddd9281681a5d406c23, type: 2}
+    - {fileID: 11400000, guid: 656ab2938f6ef50d76f192b32cf150b8, type: 2}
+    - {fileID: 11400000, guid: 3f225cb92744d973425122fa6ea7f041, type: 2}
+    - {fileID: 11400000, guid: 49016713f9c07e32659e559c16bdacc2, type: 2}
+  - Name: JoshuaTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: fe5ef0fd9fccddda25872b5e24d0aa3a, type: 2}
+    - {fileID: 11400000, guid: 3813a9c1d577a712031a0de87dacd2de, type: 2}
+    - {fileID: 11400000, guid: 6daa1725c61b74d7d8427d66427ad9b6, type: 2}
+    - {fileID: 11400000, guid: 62ecd1a12b1422bd17aee0b3ddae2620, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -1803,6 +1827,14 @@ MonoBehaviour:
     Description: "A stand of tall jointed canes, a ring at every joint and hands of narrow leaves near the top. It knocks softly when it moves. Each element is its own plant."
   - Species: JugVine
     Description: "Arching leaves whose tips run on as cords, and at the end of each cord a hanging jug with a ribbed lip and a lid held open. Do not look in. Each element is its own plant."
+  - Species: PricklyPear
+    Description: "Flat oval pads standing on each other's rims, thorned on both faces, with fruit along the top. The fruit is not a trap. The rest is. Each element is its own plant."
+  - Species: TitanArum
+    Description: "One great pleated skirt and a spike standing up in it. It opens once in a very long while, and everything within a hundred units knows. Each element is its own plant."
+  - Species: SeaLily
+    Description: "A jointed stalk and a crown of ten feathered arms, open like a hand that is waiting to be given something. Each element is its own plant."
+  - Species: JoshuaTree
+    Description: "Shaggy crooked limbs that fork as if each had argued with the last, every one ending in a burst of daggers. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

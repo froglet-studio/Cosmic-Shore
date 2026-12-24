@@ -647,6 +647,10 @@ Each of these was wrong in the first picture and right after the change named.
   boards. Fringed, toothed, tubed and boat-shaped flowers work; broad round ones do not.
 * **Teeth, joints and rims are cheap and carry the name.** A flytrap is its teeth (one thin rod each, leaning across the gap) and bamboo is its joints (one square
   plate at each). One leaf spray a joint, not two, took the bamboo from 849 prisms to 542 and it read better.
+* **Two plates that meet along a pleat clip each other, and the shrinker frays the cloth.** The titan arum's skirt came out in shreds with a pair of plates a
+  pleat (102 of about 110 left, most of them shrunk). One stave a pleat, every other one turned the other way, closed it with 56.
+* **The crystal clears a ball round itself.** A ring that starts nearer than about 9 u is cut away and what stood on it loses its footing ("out of the body's
+  reach"). Start the first ring at 9.4 u, and start a central spike at 11 u up, held by the ring round it.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
 * **Count the parts it prints.** The foxglove's first bells were 19 on one side at 4.3 u apart: 261 plates of 270 were left and most had shrunk to crumbs.
