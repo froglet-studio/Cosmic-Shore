@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
-    "reportId": "c8ada0f53c1d",
-    "timestamp": "2026-12-23T21:18:58.9108659Z",
+    "reportId": "2719f79bb6ae",
+    "timestamp": "2026-12-24T09:50:36.2990777Z",
     "source": {
         "origin": 0,
         "platform": "WindowsEditor",
@@ -9,7 +9,7 @@
         "unityVersion": "6000.3.17f1"
     },
     "gitBranch": "bleeding-edge",
-    "gitCommitHash": "d5af87a426",
+    "gitCommitHash": "74a95519e8",
     "trigger": "Netcode scene load (client) — MinigameSkimRace",
     "loadKind": "launch",
     "completionReason": "Loaded — arena complete (laid + grown), connecting screen done",
@@ -24,15 +24,15 @@
     "isMultiplayer": true,
     "networkRole": "Client",
     "connectedClients": 0,
-    "totalMs": 5275.107421875,
-    "visualReadyMs": 1916.18212890625,
-    "waitMs": 819.3521728515625,
+    "totalMs": 3964.875,
+    "visualReadyMs": 1415.396484375,
+    "waitMs": 562.541015625,
     "humanWaitMs": 0.0,
-    "workMs": 4455.75537109375,
-    "unattributedMs": 1500.8800048828125,
-    "framesDuringLoad": 44,
-    "avgFpsDuringLoad": 8.341062545776368,
-    "worstFrameMs": 2208.751708984375,
+    "workMs": 3402.333984375,
+    "unattributedMs": 1015.8150024414063,
+    "framesDuringLoad": 84,
+    "avgFpsDuringLoad": 21.186038970947267,
+    "worstFrameMs": 1502.3001708984375,
     "droppedSpans": 0,
     "spans": [
         {
@@ -42,10 +42,10 @@
             "label": "Client scene load (MinigameSkimRace)",
             "category": 0,
             "categoryName": "Scene Load",
-            "startMs": 0.39149999618530276,
-            "endMs": 1769.6644287109375,
-            "durationMs": 1769.27294921875,
-            "exclusiveMs": 1768.0655517578125,
+            "startMs": 0.31949999928474429,
+            "endMs": 1310.6373291015625,
+            "durationMs": 1310.31787109375,
+            "exclusiveMs": 1309.4119873046875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -58,10 +58,10 @@
             "label": "InitDelayMs gate before InitializeGame (1000ms)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 1768.45703125,
-            "endMs": 2697.033447265625,
-            "durationMs": 928.576416015625,
-            "exclusiveMs": 502.3763427734375,
+            "startMs": 1309.7314453125,
+            "endMs": 1958.61083984375,
+            "durationMs": 648.87939453125,
+            "exclusiveMs": 422.117919921875,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -74,10 +74,10 @@
             "label": "Roster pull retry wait (client, 1500ms)",
             "category": 1,
             "categoryName": "Netcode & Sync",
-            "startMs": 1769.0057373046875,
-            "endMs": 2195.205810546875,
-            "durationMs": 426.2000732421875,
-            "exclusiveMs": 316.975830078125,
+            "startMs": 1310.1187744140625,
+            "endMs": 1536.8802490234375,
+            "durationMs": 226.761474609375,
+            "exclusiveMs": 140.423095703125,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -90,10 +90,10 @@
             "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
             "category": 10,
             "categoryName": "Pooling & Prewarm",
-            "startMs": 1776.525146484375,
-            "endMs": 1777.1922607421875,
-            "durationMs": 0.6671142578125,
-            "exclusiveMs": 0.6671142578125,
+            "startMs": 1316.9189453125,
+            "endMs": 1317.4178466796875,
+            "durationMs": 0.4989013671875,
+            "exclusiveMs": 0.4989013671875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -106,10 +106,10 @@
             "label": "Pool prewarm (NudgeShardPoolManager, 10 instances)",
             "category": 10,
             "categoryName": "Pooling & Prewarm",
-            "startMs": 1785.0548095703125,
-            "endMs": 1785.6290283203125,
-            "durationMs": 0.57421875,
-            "exclusiveMs": 0.57421875,
+            "startMs": 1324.3873291015625,
+            "endMs": 1324.927978515625,
+            "durationMs": 0.5406494140625,
+            "exclusiveMs": 0.5406494140625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -119,13 +119,13 @@
             "id": 5,
             "parentId": 2,
             "depth": 3,
-            "label": "Environment segment spawn (SpawnableTrack, intensity 1)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "startMs": 1788.4200439453125,
-            "endMs": 1861.114990234375,
-            "durationMs": 72.6949462890625,
-            "exclusiveMs": 72.6949462890625,
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 1326.6864013671875,
+            "endMs": 1327.7215576171875,
+            "durationMs": 1.03515625,
+            "exclusiveMs": 1.03515625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -135,13 +135,13 @@
             "id": 6,
             "parentId": 2,
             "depth": 3,
-            "label": "Crystal spawn (SkimRaceRingCrystal)",
-            "category": 9,
-            "categoryName": "Crystals",
-            "startMs": 1877.8199462890625,
-            "endMs": 1879.0860595703125,
-            "durationMs": 1.26611328125,
-            "exclusiveMs": 1.26611328125,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1328.619140625,
+            "endMs": 1328.98095703125,
+            "durationMs": 0.36181640625,
+            "exclusiveMs": 0.36181640625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -151,13 +151,13 @@
             "id": 7,
             "parentId": 2,
             "depth": 3,
-            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "label": "Cell density grid allocation (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 1880.1011962890625,
-            "endMs": 1880.7454833984375,
-            "durationMs": 0.644287109375,
-            "exclusiveMs": 0.644287109375,
+            "startMs": 1328.9844970703125,
+            "endMs": 1329.083251953125,
+            "durationMs": 0.0987548828125,
+            "exclusiveMs": 0.0987548828125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -167,13 +167,13 @@
             "id": 8,
             "parentId": 2,
             "depth": 3,
-            "label": "Cell density grid allocation (cell 0)",
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 1880.7506103515625,
-            "endMs": 1880.88720703125,
-            "durationMs": 0.1365966796875,
-            "exclusiveMs": 0.1365966796875,
+            "startMs": 1329.0875244140625,
+            "endMs": 1331.094482421875,
+            "durationMs": 2.0069580078125,
+            "exclusiveMs": 2.0069580078125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -183,13 +183,13 @@
             "id": 9,
             "parentId": 2,
             "depth": 3,
-            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "startMs": 1880.895263671875,
-            "endMs": 1884.755859375,
-            "durationMs": 3.860595703125,
-            "exclusiveMs": 3.860595703125,
+            "label": "Crystal spawn (SkimRaceRingCrystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "startMs": 1331.131591796875,
+            "endMs": 1331.9906005859375,
+            "durationMs": 0.8590087890625,
+            "exclusiveMs": 0.8590087890625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -199,13 +199,13 @@
             "id": 10,
             "parentId": 2,
             "depth": 3,
-            "label": "Crystal spawn (SkimRaceRingCrystal)",
-            "category": 9,
-            "categoryName": "Crystals",
-            "startMs": 1884.84912109375,
-            "endMs": 1886.1627197265625,
-            "durationMs": 1.3135986328125,
-            "exclusiveMs": 1.3135986328125,
+            "label": "Environment segment spawn (SpawnableTrack, intensity 1)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 1333.0194091796875,
+            "endMs": 1394.658447265625,
+            "durationMs": 61.6390380859375,
+            "exclusiveMs": 61.6390380859375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -215,13 +215,13 @@
             "id": 11,
             "parentId": 2,
             "depth": 3,
-            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
             "category": 3,
             "categoryName": "Vessels & Players",
-            "startMs": 1887.320068359375,
-            "endMs": 1901.4599609375,
-            "durationMs": 14.139892578125,
-            "exclusiveMs": 14.139892578125,
+            "startMs": 1405.17919921875,
+            "endMs": 1415.0284423828125,
+            "durationMs": 9.8492431640625,
+            "exclusiveMs": 9.8492431640625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -231,13 +231,13 @@
             "id": 12,
             "parentId": 2,
             "depth": 3,
-            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
             "category": 3,
             "categoryName": "Vessels & Players",
-            "startMs": 1901.8841552734375,
-            "endMs": 1915.81103515625,
-            "durationMs": 13.9268798828125,
-            "exclusiveMs": 13.9268798828125,
+            "startMs": 1415.930419921875,
+            "endMs": 1425.3792724609375,
+            "durationMs": 9.4488525390625,
+            "exclusiveMs": 9.4488525390625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -250,10 +250,10 @@
             "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
             "category": 12,
             "categoryName": "Game Flow & Countdown",
-            "startMs": 2697.586181640625,
-            "endMs": 2697.603759765625,
-            "durationMs": 0.017578125,
-            "exclusiveMs": 0.017578125,
+            "startMs": 1958.9754638671875,
+            "endMs": 1958.987548828125,
+            "durationMs": 0.0120849609375,
+            "exclusiveMs": 0.0120849609375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -266,10 +266,10 @@
             "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 3851.81884765625,
-            "endMs": 4929.38671875,
-            "durationMs": 1077.56787109375,
-            "exclusiveMs": 1077.56787109375,
+            "startMs": 2833.86962890625,
+            "endMs": 3824.626220703125,
+            "durationMs": 990.756591796875,
+            "exclusiveMs": 990.756591796875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -280,72 +280,72 @@
         {
             "category": 0,
             "name": "Scene Load",
-            "attributedMs": 1768.0655517578125,
-            "percent": 33.517147064208987,
+            "attributedMs": 1309.4119873046875,
+            "percent": 33.02530288696289,
             "spanCount": 1,
-            "waitMs": 0.0
-        },
-        {
-            "category": -1,
-            "name": "Unattributed (engine & other)",
-            "attributedMs": 1500.8800048828125,
-            "percent": 28.45212173461914,
-            "spanCount": 0,
             "waitMs": 0.0
         },
         {
             "category": 5,
             "name": "Cell & Environment",
-            "attributedMs": 1154.904296875,
-            "percent": 21.893474578857423,
+            "attributedMs": 1054.8631591796875,
+            "percent": 26.605205535888673,
             "spanCount": 5,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 1015.8150024414063,
+            "percent": 25.62035369873047,
+            "spanCount": 0,
             "waitMs": 0.0
         },
         {
             "category": 2,
             "name": "Scripted Delays",
-            "attributedMs": 502.3763427734375,
-            "percent": 9.523528099060059,
+            "attributedMs": 422.117919921875,
+            "percent": 10.64643669128418,
             "spanCount": 1,
-            "waitMs": 502.3763427734375
+            "waitMs": 422.117919921875
         },
         {
             "category": 1,
             "name": "Netcode & Sync",
-            "attributedMs": 316.975830078125,
-            "percent": 6.0088982582092289,
+            "attributedMs": 140.423095703125,
+            "percent": 3.541677713394165,
             "spanCount": 1,
-            "waitMs": 316.975830078125
+            "waitMs": 140.423095703125
         },
         {
             "category": 3,
             "name": "Vessels & Players",
-            "attributedMs": 28.0667724609375,
-            "percent": 0.5320606827735901,
+            "attributedMs": 19.298095703125,
+            "percent": 0.48672646284103396,
             "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": 9,
             "name": "Crystals",
-            "attributedMs": 2.5797119140625,
-            "percent": 0.04890349507331848,
+            "attributedMs": 1.8941650390625,
+            "percent": 0.047773636877536777,
             "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": 10,
             "name": "Pooling & Prewarm",
-            "attributedMs": 1.2413330078125,
-            "percent": 0.023531900718808175,
+            "attributedMs": 1.03955078125,
+            "percent": 0.02621900476515293,
             "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": 12,
             "name": "Game Flow & Countdown",
-            "attributedMs": 0.017578125,
-            "percent": 0.00033322779927402735,
+            "attributedMs": 0.0120849609375,
+            "percent": 0.00030480054556392133,
             "spanCount": 1,
             "waitMs": 0.0
         }
@@ -356,9 +356,9 @@
             "category": 0,
             "categoryName": "Scene Load",
             "count": 1,
-            "totalMs": 1769.27294921875,
-            "exclusiveMs": 1768.0655517578125,
-            "maxSingleMs": 1769.27294921875,
+            "totalMs": 1310.31787109375,
+            "exclusiveMs": 1309.4119873046875,
+            "maxSingleMs": 1310.31787109375,
             "isWait": false
         },
         {
@@ -366,9 +366,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 1077.56787109375,
-            "exclusiveMs": 1077.56787109375,
-            "maxSingleMs": 1077.56787109375,
+            "totalMs": 990.756591796875,
+            "exclusiveMs": 990.756591796875,
+            "maxSingleMs": 990.756591796875,
             "isWait": false
         },
         {
@@ -376,9 +376,9 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 928.576416015625,
-            "exclusiveMs": 502.3763427734375,
-            "maxSingleMs": 928.576416015625,
+            "totalMs": 648.87939453125,
+            "exclusiveMs": 422.117919921875,
+            "maxSingleMs": 648.87939453125,
             "isWait": true
         },
         {
@@ -386,9 +386,9 @@
             "category": 1,
             "categoryName": "Netcode & Sync",
             "count": 1,
-            "totalMs": 426.2000732421875,
-            "exclusiveMs": 316.975830078125,
-            "maxSingleMs": 426.2000732421875,
+            "totalMs": 226.761474609375,
+            "exclusiveMs": 140.423095703125,
+            "maxSingleMs": 226.761474609375,
             "isWait": true
         },
         {
@@ -396,19 +396,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 72.6949462890625,
-            "exclusiveMs": 72.6949462890625,
-            "maxSingleMs": 72.6949462890625,
-            "isWait": false
-        },
-        {
-            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
-            "category": 3,
-            "categoryName": "Vessels & Players",
-            "count": 1,
-            "totalMs": 14.139892578125,
-            "exclusiveMs": 14.139892578125,
-            "maxSingleMs": 14.139892578125,
+            "totalMs": 61.6390380859375,
+            "exclusiveMs": 61.6390380859375,
+            "maxSingleMs": 61.6390380859375,
             "isWait": false
         },
         {
@@ -416,9 +406,19 @@
             "category": 3,
             "categoryName": "Vessels & Players",
             "count": 1,
-            "totalMs": 13.9268798828125,
-            "exclusiveMs": 13.9268798828125,
-            "maxSingleMs": 13.9268798828125,
+            "totalMs": 9.8492431640625,
+            "exclusiveMs": 9.8492431640625,
+            "maxSingleMs": 9.8492431640625,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 9.4488525390625,
+            "exclusiveMs": 9.4488525390625,
+            "maxSingleMs": 9.4488525390625,
             "isWait": false
         },
         {
@@ -426,9 +426,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 3.860595703125,
-            "exclusiveMs": 3.860595703125,
-            "maxSingleMs": 3.860595703125,
+            "totalMs": 2.0069580078125,
+            "exclusiveMs": 2.0069580078125,
+            "maxSingleMs": 2.0069580078125,
             "isWait": false
         },
         {
@@ -436,9 +436,9 @@
             "category": 9,
             "categoryName": "Crystals",
             "count": 2,
-            "totalMs": 2.5797119140625,
-            "exclusiveMs": 2.5797119140625,
-            "maxSingleMs": 1.3135986328125,
+            "totalMs": 1.8941650390625,
+            "exclusiveMs": 1.8941650390625,
+            "maxSingleMs": 1.03515625,
             "isWait": false
         },
         {
@@ -446,9 +446,9 @@
             "category": 10,
             "categoryName": "Pooling & Prewarm",
             "count": 2,
-            "totalMs": 1.2413330078125,
-            "exclusiveMs": 1.2413330078125,
-            "maxSingleMs": 0.6671142578125,
+            "totalMs": 1.03955078125,
+            "exclusiveMs": 1.03955078125,
+            "maxSingleMs": 0.5406494140625,
             "isWait": false
         },
         {
@@ -456,9 +456,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 0.644287109375,
-            "exclusiveMs": 0.644287109375,
-            "maxSingleMs": 0.644287109375,
+            "totalMs": 0.36181640625,
+            "exclusiveMs": 0.36181640625,
+            "maxSingleMs": 0.36181640625,
             "isWait": false
         },
         {
@@ -466,9 +466,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 0.1365966796875,
-            "exclusiveMs": 0.1365966796875,
-            "maxSingleMs": 0.1365966796875,
+            "totalMs": 0.0987548828125,
+            "exclusiveMs": 0.0987548828125,
+            "maxSingleMs": 0.0987548828125,
             "isWait": false
         },
         {
@@ -476,21 +476,21 @@
             "category": 12,
             "categoryName": "Game Flow & Countdown",
             "count": 1,
-            "totalMs": 0.017578125,
-            "exclusiveMs": 0.017578125,
-            "maxSingleMs": 0.017578125,
+            "totalMs": 0.0120849609375,
+            "exclusiveMs": 0.0120849609375,
+            "maxSingleMs": 0.0120849609375,
             "isWait": false
         }
     ],
     "stalls": [
         {
-            "atMs": 3440.70556640625,
-            "durationMs": 2208.751708984375,
-            "during": "Client scene load (MinigameSkimRace)"
+            "atMs": 2687.6591796875,
+            "durationMs": 1502.3001708984375,
+            "during": "InitDelayMs gate before InitializeGame (1000ms)"
         },
         {
-            "atMs": 3927.498291015625,
-            "durationMs": 1546.6551513671875,
+            "atMs": 2871.85498046875,
+            "durationMs": 1229.8450927734375,
             "during": "InitDelayMs gate before InitializeGame (1000ms)"
         }
     ],
@@ -500,59 +500,59 @@
             "label": "Load started — Netcode scene load (client) — MinigameSkimRace"
         },
         {
-            "atMs": 0.3885999917984009,
+            "atMs": 0.3172999918460846,
             "label": "Netcode scene load begins: MinigameSkimRace"
         },
         {
-            "atMs": 1661.6710205078125,
+            "atMs": 1260.751953125,
             "label": "Unity scene loaded: MinigameSkimRace (Single)"
         },
         {
-            "atMs": 1711.934326171875,
+            "atMs": 1283.2755126953125,
             "label": "Game controller spawned (SkimRaceController, IsServer=False)"
         },
         {
-            "atMs": 1769.225341796875,
+            "atMs": 1310.28466796875,
             "label": "Game config received from server"
         },
         {
-            "atMs": 1769.663330078125,
+            "atMs": 1310.6365966796875,
             "label": "Netcode scene load complete: MinigameSkimRace (client 1)"
         },
         {
-            "atMs": 1884.8272705078125,
+            "atMs": 1331.1240234375,
             "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
         },
         {
-            "atMs": 1916.18310546875,
+            "atMs": 1415.3974609375,
             "label": "Client ready — splash cleared, vessel visible"
         },
         {
-            "atMs": 1916.3902587890625,
+            "atMs": 1425.3818359375,
             "label": "Client ready — splash cleared, vessel visible"
         },
         {
-            "atMs": 2122.19384765625,
+            "atMs": 1499.8094482421875,
             "label": "Connecting panel shown (holding for arena build)"
         },
         {
-            "atMs": 2654.881591796875,
+            "atMs": 1924.653076171875,
             "label": "Game config received from server"
         },
         {
-            "atMs": 2654.927490234375,
+            "atMs": 1924.6820068359375,
             "label": "Client ready — splash cleared, vessel visible"
         },
         {
-            "atMs": 2655.003173828125,
+            "atMs": 1924.7327880859375,
             "label": "Connecting panel shown (holding for arena build)"
         },
         {
-            "atMs": 2656.13330078125,
+            "atMs": 1925.4898681640625,
             "label": "Netcode scene load completed on ALL clients: MinigameSkimRace"
         },
         {
-            "atMs": 3437.101806640625,
+            "atMs": 2685.27099609375,
             "label": "Session started (app state → InGame)"
         }
     ],
@@ -562,12 +562,12 @@
             "value": 20
         },
         {
-            "name": "Environment segments spawned during load",
-            "value": 1
-        },
-        {
             "name": "Crystals spawned during load",
             "value": 2
+        },
+        {
+            "name": "Environment segments spawned during load",
+            "value": 1
         },
         {
             "name": "Active prisms when load ended",
@@ -578,25 +578,17 @@
         {
             "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
             "count": 360,
-            "totalMs": 33.519100189208987,
-            "maxSingleMs": 0.3151000142097473
+            "totalMs": 12.043399810791016,
+            "maxSingleMs": 0.21850000321865083
         }
     ],
     "errors": [],
     "hints": [
         {
-            "id": "scripted-delays",
-            "severity": 1,
-            "title": "Hardcoded delays are on the critical path",
-            "finding": "0.5s (10%) of this load is fixed UniTask.Delay-style gates.",
-            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
-            "matchedMarker": ""
-        },
-        {
             "id": "giant-stall",
             "severity": 1,
             "title": "A single frame froze for over a second",
-            "finding": "Worst frame: 2.2s during \"Client scene load (MinigameSkimRace)\".",
+            "finding": "Worst frame: 1.5s during \"InitDelayMs gate before InitializeGame (1000ms)\".",
             "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
             "matchedMarker": ""
         }
