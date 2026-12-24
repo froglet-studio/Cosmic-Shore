@@ -161,7 +161,12 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 ```bash
 python3 Tools/Build/cell_kit/cell.py look <key>             # every shot, plants and creatures in place, and a sheet
 python3 Tools/Build/cell_kit/cell.py look <key> near,whole  # only some shots, for a quick turn
+python3 Tools/Build/cell_kit/cell.py form <key>             # the same shots, every prism bright and outlined
 ```
+
+`look` draws as the game does, in about 20 seconds a cell: faces that darken and slide apart with distance, the game's glow, the cell's own
+core, wall, shards and sky. Laid beside `fly.py`'s photographs of Lantern Cages (2026-12-24) the two differ only in which team each part
+got and how far the plants had grown. Judge a cell by `look`. Use `form` while you build a shape, to see how its prisms sit.
 
 Open the sheet yourself. Take at least one shot of the whole cell, one along the flying line, and one from 100 units.
 Do not run two at once: they share a build folder. Pass only when all of these are true:
@@ -190,11 +195,11 @@ Do not run two at once: they share a build folder. Pass only when all of these a
    a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
 8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
 
-### See it in the real game (the pictures above flatter every cell)
+### See it in the real game (what `look` cannot show: growth, creatures living, what the spawner really does)
 
 ```bash
 dotnet build Port/src/CosmicShore.Player -c Release      # once, a minute or two; again after C# changes
-python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, beside look's pictures
+python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, on the right of look's pictures
 python3 Tools/Build/cell_kit/fly.py <key> --grow 150     # the plants after two and a half minutes
 ```
 

@@ -2,7 +2,8 @@
 """
 The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
 
-    python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures, plants and creatures in place
+    python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
+    python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
@@ -352,13 +353,13 @@ def run(m, check):
 
 
 def main(argv):
-    if argv and argv[0] == "look":
+    if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]
         w, _fit = build(m)
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
-        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m))
+        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")
         print(grown)
         print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
         return 0

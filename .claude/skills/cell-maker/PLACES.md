@@ -55,9 +55,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 ## The core, the wall, the air and the sky
 
 Choose the nucleus, the membrane and the motes last (`Docs/CELL_PARTS.md`), from the subject's own life: what it grows in,
-what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. Judge their colour in the real game, never in `look`.
+what it sheds, what holds it. The wall is a backdrop and the nucleus must stay see-through. `look` shows all four as the game does.
 
-- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through. `fly.py` shows it, `look` does not.
+- **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through.
 - A wall of thick pieces in the subject's own colour buries it: Curtains lost its purple curtains against a wall of crystal teeth. Thick walls
   (Fangs, Scales, Ripples) go behind bold, separate subjects; lacy subjects want an open wall (Veins, Wicker, Cilia, Roots).
 - **Never dress a cell in its subject's own shape.** Peacock's fans were lost beside a spiky seed-head core and came back beside plain rings;
