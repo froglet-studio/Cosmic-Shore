@@ -1782,8 +1782,8 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
    to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
    between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
 12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
-   Plumes, Double Helix, Sea Fans, Curtains. Each has two to ten times the prisms it had.
-   Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice? Does the
+   Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms. Each has two to ten times the prisms it had.
+   Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
    subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
 13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.

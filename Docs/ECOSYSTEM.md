@@ -14028,7 +14028,10 @@ young webs, wrapped prey, a tangle), Thistledown (grass combed by the wind, buds
 lichen) and Peacock (nested teardrops, crests, down). The next six: Anemones (barnacles feeding, sea stars, young jellies), Fiddleheads (the
 heart-shaped first life of a fern, fallen fronds, sprung spore cases), Plumes (a coat of small feathers, moulted ones in the air), Double
 Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral rubble, feather stars standing and swimming) and Curtains
-(sea ice cracked into floes, corkscrews of light down the field lines, ice needles). Every world stays under 11,000 prisms, so a voyage can lay it whole.
+(sea ice cracked into floes, corkscrews of light down the field lines, ice needles). The last seven: Combwild (the meadow the nest was made from, pollen), Lotus (rings on
+the water from every stalk, duckweed, fallen petals), Glass Sponge (a felt of glass thread), Snowfall (frost ferns that branch until they
+meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadpoles in schools), Radiolaria (ooze of helmets, wheels and
+splints) and Diatoms (the core set with mirrored rosettes). Every world stays under 11,000 prisms, so a voyage can lay it whole.
 
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the

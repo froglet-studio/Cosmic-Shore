@@ -1,12 +1,14 @@
 """Glass Sponge: woven baskets stand on the core among the six-rayed glass they are knitted from; three old ones lie open.
 
 The baskets are plants (VenusBasket, Tools/Build/subject_figures.py), each with its crystal in the foot. The world is
-their glass: barbed six-rayed stars adrift, and three dead baskets on their sides with a flank broken away.
+their glass: barbed six-rayed stars adrift, and three dead baskets on their sides with a flank broken away. They stand in a mat of the same glass,
+long threads crossed by short ones, worn into holes; small stars and slivers settle on it from above.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "sponge"
@@ -72,6 +74,48 @@ def old_basket(w, p, axis, dom, other, L=430.0, R=92.0, n=16, rows=12):
             w.sow(at(a, t, 14), ray(a), W.LEDGE)
 
 
+def mat(w, rng):
+    """The felt a sponge bed lies on: threads along a slow drift, tied across by short bars, with holes worn in it."""
+    room = D.Room(w)
+    drift, worn = D.wander(31, 1.3), D.wander(8, 2.4)
+    lines = D.streams(drift, 0.072, step=0.055, longest=60, shortest=5, tries=1500, seed=4)
+    for i, line in enumerate(lines):
+        for k in range(len(line) - 1):
+            d = W.unit(line[k] + line[k + 1])
+            if worn(d)[2] > 0.52 or not room.free(d * 440, 7, 22):
+                continue
+            go = W.unit(line[k + 1] - line[k])
+            lift = 432 + 6 * math.sin(k * 1.1 + i * math.pi)
+            w.part = "thread"
+            w.plate(d * lift, d, go, (4.6, 3.4, 21), W.BLUE if i % 3 else W.TEAMS[i // 3 % 3])
+            if (k + i) % 2 == 0:
+                w.part = "tie"
+                w.plate(line[k] * 432 + np.cross(line[k], go) * 15, line[k], np.cross(line[k], go), (3.4, 3, 23), W.TEAMS[int(3 * (0.5 + 0.499 * worn(d)[0]))])
+
+
+def small_star(w, c, size, dom, rng):
+    """The same six rays without their barbs."""
+    x = W.unit(rng.normal(size=3))
+    y = W.unit(np.cross(x, rng.normal(size=3)))
+    w.part = "small star"
+    for i, z in enumerate((x, y, np.cross(x, y))):
+        for m in (-1, 1):
+            w.rod([c + z * m * 5, c + z * m * size], 4.4, 4.4, size / 2, W.BLUE if i == 0 else dom, taper=lambda t: 1.3 - 0.8 * t)
+
+
+def settle(w, rng):
+    room = D.Room(w)
+    n = 0
+    for _ in range(1300):
+        d = W.unit(rng.normal(size=3))
+        size = 16 + 30 * rng.random() ** 1.8
+        p = d * (430 + size + 690 * rng.random() ** 1.3)
+        if n < 190 and np.linalg.norm(p) < 1130 and room.free(p, size * 0.75 + 8, size + 20):
+            small_star(w, p, size, W.TEAMS[n % 3], rng)
+            room.see()
+            n += 1
+
+
 def build(w):
     big = []
     for i, d in enumerate(DIRS):
@@ -97,6 +141,9 @@ def build(w):
         if max(d @ b for b in DIRS) < 0.93:
             w.sow(d * 420, d, W.BED if k % 2 else W.CLIMB)
             k += 1
+    rng = np.random.default_rng(SEED)
+    mat(w, rng)
+    settle(w, rng)
 
 
 _m, _o = DIRS[4], DIRS[5]
@@ -104,6 +151,7 @@ SHOTS = {
     "whole": {"azimuth": 24, "elevation": 18, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
     "mouth": {"pos": (_m * 1190 + np.array([40, 60, 0])).tolist(), "target": (_m * 500).tolist(), "fov": 72},
     "old": {"pos": (_o * 760 + np.cross(_o, [0, 1, 0]) * 300).tolist(), "target": (_o * 560).tolist(), "fov": 72},
+    "mat": {"pos": [-60, -330, 420], "target": [-300, -330, -60], "fov": 84},
     "among": {"pos": [760, 420, 520], "target": [100, 200, -500], "fov": 74},
 }
 FLORA = [
