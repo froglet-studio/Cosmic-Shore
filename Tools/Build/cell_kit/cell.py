@@ -7,7 +7,8 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
-A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES; the guide is the
+A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES,
+and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); the guide is the
 /cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
 
     <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
@@ -40,6 +41,7 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
+import cell_parts  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
 
@@ -239,7 +241,9 @@ def profile(m, floras):
 
 def cell_config(m, Lad):
     name = f"{m.NAME} Cell Config"
-    a, n, c, mod = arboretum.MEMBRANE, arboretum.NUCLEUS, arboretum.CYTOPLASM, arboretum.MODIFIER
+    worn, mod = cell_parts.refs(m), arboretum.MODIFIER
+    a, n, c = (worn.get(k, shared) for k, shared in (
+        ("membrane", arboretum.MEMBRANE), ("nucleus", arboretum.NUCLEUS), ("cytoplasm", arboretum.CYTOPLASM)))
     return name, arboretum.HEADER % (arboretum.SCRIPT["cell"], name) + (
         f"  CellName: {m.NAME}\n  Description: {m.DESCRIPTION}\n"
         f"  Icon: {{fileID: 21300000, guid: {arboretum.ICON}, type: 3}}\n  Difficulty: 1\n  CellEndGameScore: 0\n"
@@ -353,7 +357,7 @@ def main(argv):
         w, _fit = build(m)
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
-        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m))
+        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m))
         print(grown)
         print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
         return 0
