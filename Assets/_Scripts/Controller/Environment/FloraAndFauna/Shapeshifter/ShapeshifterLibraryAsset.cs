@@ -87,6 +87,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("Steps of the lab's ecology a game second: its time constants (how fast it measures, how long it waits " +
                  "before a merge or a break) are in steps, learned on the lab's page at about 20 a second.")]
         [SerializeField, Range(1f, 60f)] float ecologyStepsPerSecond = 20f;
+        [Tooltip("Off: the controller as tuned on the lab's page (shipped). On: the transitions model's controller search " +
+                 "of 2026-12-24 under the game's rules (held-out flora error 0.161 vs 0.173, more merges and Kaiju). A " +
+                 "recommendation to A/B in play, not a decision.")]
+        [SerializeField] bool ecologyTuned20261224;
 
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
@@ -275,7 +279,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A new ecology controller for a cell that grows flora, or null with the ecology off.</summary>
         public ShapeshifterEcology NewEcology() => ecology
-            ? new ShapeshifterEcology(new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
+            ? new ShapeshifterEcology(ecologyTuned20261224
+                ? ShapeshifterEcology.Settings.Tuned20261224(ecologyTarget, ecologyStepsPerSecond)
+                : new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
             : null;
 
         public bool RagdollTurns => ragdollTurns;
