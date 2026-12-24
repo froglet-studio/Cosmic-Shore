@@ -412,15 +412,34 @@ items:
   in: x
   prop:
     s: add
-    note: 'Ten of the 24 drawn cells were built between 2026-12-22 and 2026-12-23 (PRs #3048, #3054, #3056, #3057), so the
-      open choice has moved from which cell to which rule. Garrett set the order of work on 2026-12-22 (beauty first, then
-      backwards to how it could come to be), every cell now states what the game still lacks for it (cell.py origins), and
-      he agreed the origin of all 24 on 2026-12-23. Those lines repeat: Combwild and Orb Webs both need a builder with no
-      last piece, Peacock and Thistledown both need a plant that lets a part go and drop, Plumes and Fiddleheads both need
-      a plant that spreads along a line, and Medusae, Nautilus and Whale Fall all need a living giant at the size of the
-      body they show. A new rule is his to decide. Put those four in front of him with the cells each would let the game
-      make by itself, build the one he picks through /ecology, then take the cells that lean on it from the 14 left. The
-      twelve built cells have never been opened in Unity, so fly them first: what they feel like may reorder the list.'
+    note: 'Twenty-one of the 24 drawn cells are built (PRs #3048 to #3077; the eleven newest landed on 2026-12-24), four
+      more fungus cells joined them (PR #3077), and three are left: Curtains, Double Helix and Glass Sponge, all living
+      plants. So the open choice is the next rule, and the "needs" lines of cell.py origins now point at two. Seven cells
+      show a dead giant and lack the living one that would leave it (Medusae, Nautilus, Whale Fall, Moth Court, Kraken,
+      Siphonophore, Urchins). Volvox already has the missing half: since PR #3076 a giant can swim in a seat inside its
+      cell, so letting the Luna Moth, the Kraken and the Siphonophore come in from outside the membrane is the shortest
+      step. Four more want a plant that spreads by itself, along a line, at the edge of its patch or underground (Plumes,
+      Fiddleheads, Fairy Rings, Gill Hall). A new rule is Garrett''s to decide: put these two in front of him with the cells
+      each would let the game make by itself, and build the one he picks through /ecology. None of the 27 kit cells has
+      been opened in Unity, so fly them first (idea cell-flythrough).'
   src:
   - 'Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; cell.py origins; .claude/skills/cell-maker/SKILL.md;
     PRs #3038, #3048, #3054, #3056, #3057'
+- id: cell-flythrough
+  name: A short film of every new cell from the running game
+  area: tooling
+  is: One clip per cell-kit world, filmed in Amoebius, so a person can judge 27 cells in one sitting and fly only the ones
+    in doubt.
+  in: x
+  prop:
+    s: add
+    note: 'Fifteen cells landed on 2026-12-24 alone and none of the 27 cell-kit worlds has been opened in Unity: their hand
+      tests wait in UNITY_VERIFICATION_CHECKLIST.md, and the pictures that judged them are drawn offline, which is how plants
+      that never mended passed until the shipped growth code was run (18 of 24 failed, PR #3073). Since 2026-12-24 the running
+      engine can do the looking: a film script sets up any cell on a known frame (--do FRAME:toybox cell=Volvox, PR #3084)
+      and the film cameras run on Linux with software rendering. Film each cell twice, just stood up and again when its
+      plants have stopped growing, from outside and along its flying line, and lay the clips on one page with the cell''s
+      Description and its hand-test questions. Garrett marks each one keep, change or fly it, and the checklist shrinks
+      to the doubtful ones. It does not replace Unity: frame rate, stings and touch still need the editor.'
+  src:
+  - 'PRs #3067, #3073, #3084; Port/CLAUDE.md (toybox QUERY); Docs/ECOSYSTEM.md sections 72 and 73; Docs/UNITY_VERIFICATION_CHECKLIST.md'
