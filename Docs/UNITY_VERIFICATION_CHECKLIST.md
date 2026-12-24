@@ -2355,6 +2355,8 @@ or the wall, so about thirty cells stood without some of their floors, walls or 
 2. **Bracket Wood**, **Plumes**, **The Bat**: do the crowns, the highest feathers and the bough stop short of the wall?
 3. **Palm Gates**, **Box Work**, **Glow Worms**, **Garden Eels**, **Bramble**: each now lays a little over 11,000 prisms. Does the frame rate hold?
 4. **Lace Rock** and **Marble Run** are recoloured: rock in thick beds, one colour to a run. Can you tell the parts apart at speed?
+5. **The Pull**: fly up the middle of the resting fibre and down the middle of the tight one. Are the round doors in the walls wide enough? Do the rooms feel closer?
+6. **Labyrinth**, **Paper Nest**, **Pumice**, **Formicary**: their walls close all the way round again, so each has windows cut for the start. Start a game with nine pilots: is everyone clear?
 
 ## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
 
