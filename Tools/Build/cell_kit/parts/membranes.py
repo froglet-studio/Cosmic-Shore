@@ -57,8 +57,9 @@ def honeycomb():
 
 
 def scales():
-    """Overlapping scales in twelve rosettes, each opening from its own centre until it meets its neighbours'."""
+    """Overlapping scales in twelve rosettes, each opening from its own centre until it meets its neighbours', and shed in places."""
     d = W.fibonacci(1500)
+    d = d[thicket(d, 3) > -0.35]                               # bare sky where the scales have come away
     c = M.icosphere(0)[0]
     home = c[(d @ c.T).argmax(1)]
     away = d - home * (d * home).sum(1, keepdims=True)
