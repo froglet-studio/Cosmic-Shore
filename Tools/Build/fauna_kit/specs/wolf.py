@@ -21,20 +21,30 @@ limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
     U = lambda r, z, h=0.1, a=a: K.lifted(r, a, z, h * r)
-    face = K.grown(f"Face{k}", None, [P(0.6, -3.0), P(6.0, -7.4), P(8.0, -4.6), P(6.2, 0.6), P(3.5, 3.6), P(3.0, 10.0), P(2.2, 15.0), P(0.3, 16.4)], girth=(1.0, 0.7), design="rib", section=2, step=1.9)
-    front = K.grown(f"Prick{k}", f"Face{k}", [K.along(face, 0.48)[0], P(8.8, 0.4), P(12.0, -2.6), P(15.0, -8.4)], girth=(1.2, 0.5), design="rib", section=2, step=2.0)
-    rear = K.grown(f"Hem{k}", f"Face{k}", [K.along(face, 0.17)[0], P(6.0, -8.0), P(9.4, -8.6), P(15.0, -8.4)], girth=(0.8, 0.5), design="rib", section=2, step=2.0)
-    ruff = [P(0.6, -3.1)]
-    for j, (r, z) in enumerate(((5.4, -12.0), (8.6, -18.0), (9.0, -24.0), (7.4, -30.0))):          # the ruff: a mane, its hem barely notched
-        ruff += [P(r - 0.7, z + 1.6), P(r, z - 1.4)]
-    mane = K.grown(f"Ruff{k}", None, ruff + [P(0.5, -34.0)], girth=(1.0, 0.6), design="rib", section=2, step=2.0)
+    face = K.grown(f"Face{k}", None, [P(0.6, -3.0), P(5.4, -6.4), P(6.6, -3.4), P(5.4, 1.4), P(2.9, 5.0), P(2.3, 11.0), P(1.7, 15.2), P(0.3, 16.4)], girth=(1.0, 0.7), design="rib", section=2, step=1.9)
+    ring = [P(3.3 - 1.5 * math.cos(th) + 0.7 * math.sin(th), -0.4 + 0.9 * math.sin(th) - 0.8 * math.cos(th)) for th in (2 * math.pi * i / 8 for i in range(9))]
+    lamp = K.grown(f"Lamp{k}", f"Face{k}", [K.along(face, 0.03)[0], P(1.2, -2.4)] + ring, girth=(0.9, 0.9), design="rib", section=2, step=0.9)    # slanted
+    nib = K.grown(f"Nib{k}", f"Face{k}", [K.along(face, 0.93)[0], P(1.5, 13.4), P(0.3, 12.0)], girth=(0.9, 0.6), design="rib", section=2, step=1.0)
+    front = K.grown(f"Prick{k}", f"Face{k}", [K.along(face, 0.46)[0], P(8.6, -1.6), P(11.4, -5.4), P(13.4, -10.4)], girth=(1.2, 0.5), design="rib", section=2, step=2.0)
+    rear = K.grown(f"Hem{k}", f"Face{k}", [K.along(face, 0.20)[0], P(7.0, -7.6), P(10.0, -9.2), P(13.4, -10.4)], girth=(0.8, 0.5), design="rib", section=2, step=2.0)
+    ruff = [P(0.6, -3.1), P(4.6, -7.4)]
+    for r, z in ((9.6, -13.6), (10.8, -19.6), (10.2, -25.6), (8.0, -31.2)):                             # the ruff: long hair in points, laid back
+        ruff += [P(r - 2.4, z + 4.4), P(r, z - 1.0), P(r - 2.6, z + 0.8)]
+    mane = K.grown(f"Ruff{k}", None, ruff + [P(0.5, -34.0)], girth=(1.0, 0.6), design="rib", section=2, step=1.6)
     side = K.grown(f"Side{k}", f"Ruff{k}", [K.along(mane, 0.74)[0], P(4.9, -37.0), P(5.8, -47.0), P(4.4, -52.4), P(0.7, -LONG + 0.2)], girth=(0.9, 0.6), design="rib", section=2, step=2.4)
-    limbs += [face, front, rear, mane, side]
+    limbs += [face, lamp, nib, front, rear, mane, side]
     membranes.append(K.web(front, rear, 3))
-    for tag, root, share, pts, ph in (("Fore", mane, 0.42, ((15.0, -23.0), (21.0, -17.0), (20.0, -9.0), (24.0, -3.0)), 0.0), ("Hind", side, 0.36, ((13.0, -49.0), (18.0, -57.0), (16.4, -65.0), (20.0, -71.0)), 2.4)):
-        stride = K.grown(f"{tag}{k}", root["name"], [K.along(root, share)[0]] + [U(*q) for q in pts], girth=(2.4, 0.9), design="spar", section=2, step=3.0, sway={"dir": [0, 0, 1], "amp": 4.4, "waves": 0.2, "phase": ph + math.pi * k})
+    # each limb is one closed outline, slim to the wrist and then a broad paw with its claws
+    for tag, root, share, pts, claws, ph in (
+            ("Fore", mane, 0.50, ((14.4, -25.6), (19.4, -21.4), (20.6, -13.0), (23.6, -8.8), (24.0, -5.0), (21.4, -3.6), (19.0, -5.8), (18.0, -11.6), (16.6, -18.4), (12.6, -21.4)), ((22.0, -0.8), (24.2, -1.4), (26.0, -3.2)), 0.0),
+            ("Hind", side, 0.36, ((11.6, -43.0), (17.0, -47.6), (16.4, -56.0), (19.0, -63.0), (22.4, -66.6), (21.4, -70.6), (17.6, -70.4), (15.8, -64.4), (13.4, -56.8), (11.4, -50.4)), ((17.8, -73.6), (20.4, -74.2), (23.2, -73.0)), 2.4)):
+        swing = {"dir": [0, 0, 1], "amp": 4.4, "waves": 0.2, "phase": ph + math.pi * k}
+        base = K.along(root, share)[0]
+        stride = K.grown(f"{tag}{k}", root["name"], [base] + [U(*q) for q in pts] + [K.along(root, share + (0.05 if tag == "Fore" else 0.12))[0]], girth=(1.1, 0.8), design="rib", section=2, step=2.2, sway=swing)
         limbs.append(stride)
-        prisms += K.plates(stride, (0.52,), (0.6, 1.6, 4.0))
+        for j, q in enumerate(claws):
+            limbs.append(K.grown(f"{tag}Claw{k}_{j}", f"{tag}{k}", [K.along(stride, (0.575, 0.53, 0.49)[j])[0], U(*q)], girth=(0.6, 0.1), design="spar", section=2, step=1.8, sway=swing))
+        prisms += K.plates(stride, (0.20,), (0.6, 1.6, 4.0))
     prisms += K.plates(rear, (0.62,), (0.5, 1.2, 2.5))
     brush = K.grown(f"Brush{k}", f"Side{k}", [K.along(side, 0.97)[0], P(2.6, -LONG - 4.0), P(6.4, -LONG - 12.0), P(6.0, -LONG - 20.0), P(0.6, -LONG - 29.0)], girth=(0.9, 0.5), design="rib", section=2, step=2.4, sway=SWING)
     limbs.append(brush)
@@ -71,6 +81,6 @@ SPEC = {
     "prisms": prisms,
     "elements": K.elements(prisms),
     "forms": FORMS,
-    "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "lunge", "turn_rate": 6.0, "speed_ease": 2.5,
+    "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 6.0, "speed_ease": 2.5,
                    "feel": "Tireless lope: never the fastest burst, never slows. Run the gazelle down, then lunge."},
 }

@@ -6,7 +6,8 @@ Merge bleeding-edge into a cell branch and rebuild the lists every cell and life
     python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # only rebuild and check (after you resolved the rest by hand)
 
 A branch that only adds cells no longer needs this: its cells are WAITING (waiting.py) and share no file with another branch, so
-a plain `git merge` does. Use it for new species, and for a branch that listed its cells before 2026-12-24: that branch's cells
+a plain `git merge` does. So are its new species after `author_ecology_species_catalog.py --wait`. Use it for a branch that
+changes the Spawn Matrix beside another that does, and for a branch that listed its cells before 2026-12-24: that branch's cells
 come out of this waiting.
 
 Two branches that each write the lists meet in the same few files (GENERATED below), and always in the same way: both

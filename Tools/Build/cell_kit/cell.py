@@ -7,6 +7,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
     python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
+    python3 Tools/Build/cell_kit/cell.py muddle [key ...]         # how mixed the colours are inside each part, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
@@ -551,17 +552,19 @@ def names():
 
 
 def list_waiting():
-    """Write every waiting cell into the shared lists, and take its marker away."""
+    """Write every waiting cell and species into the shared lists, and take its marker away."""
     import arenas
-    keys = list(waiting.folders())
-    if not keys:
-        print("no cell is waiting to be listed")
+    keys, species = list(waiting.folders()), list(waiting.species())
+    if not keys and not species:
+        print("no cell or species is waiting to be listed")
         return 0
-    for m in cells(keys):
+    for m in cells(keys) if keys else ():
         enlist(m)
         waiting.remove(m.KEY)
-    if not arenas.write(keys):
+    if keys and not arenas.write(keys):
         return 1
+    for name in species:
+        waiting.remove(os.path.join("species", name))
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
 
 
@@ -586,6 +589,12 @@ def main(argv):
         return names()
     if argv and argv[0] == "try":
         return try_on(argv[1:])
+    if argv and argv[0] == "muddle":
+        import muddle
+        found = [(*muddle.score(build(m)[0]), m) for m in cells(argv[1:])]
+        for total, worst, m in sorted(found, key=lambda f: -f[0]):
+            print(f"{total:.2f}  {m.KEY:<16} " + ", ".join(f"{p} {s:.2f}" for p, s in worst))
+        return 0
     if argv and argv[0] == "atlas":
         return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):

@@ -10,6 +10,7 @@ import math
 
 import numpy as np
 
+import detail
 import land
 import world as W
 
@@ -119,7 +120,7 @@ def roof(w):
             block = 7 + 20 * near * abs(math.sin(1.1 * i + 2.0 * j))
             band = float(field_of(d))
             w.part = "roof"
-            w.plate(d * (ROOF + lift), lean, go, (39, block, L * 0.86), W.BLUE if j % 4 == 1 else W.TEAMS[0 if band < -0.42 else 1 if band < 0.42 else 2])
+            w.plate(d * (ROOF + lift), lean, go, (39, block, L * 0.86), W.BLUE if j % 2 or band > 0.42 else W.TEAMS[1])
             if (3 * i + 5 * j) % 23 == 0:
                 w.sow(d * (ROOF + lift + block / 2 + 4), d, W.BED if j > 4 else W.BASKET)
             if (2 * i + 3 * j) % 7 == 0:                                 # what hangs from it into the hall below
@@ -190,6 +191,8 @@ def build(w):
     shafts(w)
     roof(w)
     glacier(w)
+    ice, sheet, ground = W.TEAMS                                            # what falls, what it falls from, and what it falls on
+    detail.paint(w, ice=ice, lip=ice, cone=ice, drip=ice, roof=sheet, ridge=ground, bed=ground, ledge=ground, shaft=ground)
 
 
 def view(far, x, h, far2, x2, h2, fov=82):

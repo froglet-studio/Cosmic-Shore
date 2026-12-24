@@ -1813,6 +1813,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Ball of Yarn**: come up from the side the kitten looks to. Does the face read? Then follow the loose end of the yarn below.
+2. **Midwinter**: in through the fold of the coat, once round the core and out again. Is there room for a wide vessel inside?
+3. **Without a Sound**: meet the owl from in front, then dive into the barley. Is the barley thin enough to fly through?
+
 ## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
 
 Never run in Unity. Toy Box, Cell Selector.
@@ -1951,6 +1959,9 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
 27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
 28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
+29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
+30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
+31. **Giraffe, Raccoon, Beaver, Rhino, Anteater**: ride each. Do the limbs step in turn, does the beaver's tail rise and fall as one blade, and can you tell the giraffe's patches from the hull of a ship at a hundred units?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -1975,6 +1986,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
+
+Drawn in `Tools/Build/plain_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Lithops**: fly low over a patch. Is each stone a pair with a slit, and does it read as ground cover and not as rubble?
+2. **MermaidCup**: from under it, do the cups show their ribs, and do the stems stay thin at every element?
+3. **Sunflower**: do all three faces look the same way, and do the seeds read as spirals from fifty units?
+4. **Thistle**, **Iris**: can you tell each from its outline at a hundred units?
+5. **Cycad**: does the cone stand clear of the crown, and is there room under the leaves to fly?
 
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
@@ -2264,6 +2285,8 @@ Never opened in Unity. Toy Box, Cell Selector:
 2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
 3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
 4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
+6. **Fireworks**, **Icefall**, **Moth Court**, **Mirror Flat**, **Riverrun**, **Whale Fall**, **Contour Peaks** and **Old Workings**: one colour to a burst, a kind of thing, a mountain or a gallery. Can you name what you are looking at from across the cell?
 
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
