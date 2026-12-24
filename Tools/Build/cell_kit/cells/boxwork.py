@@ -104,13 +104,13 @@ def build(w):
     w.part = "rim"
     for i, (n, h, _) in enumerate(BLADES):
         u, v = W.tangent_pair(n)
-        R = math.sqrt((EDGE + 6) ** 2 - h * h)
-        many = int(math.tau * R / 52)
+        R = math.sqrt(min(EDGE + 6, 1142) ** 2 - h * h)      # a rim past 1144 would not fit inside the wall of the world
+        many = int(math.tau * R / 68)
         for a in np.arange(many) * math.tau / many:
             o = u * math.cos(a) + v * math.sin(a)
             p = n * h + o * R
             if on(i, p, 14)[0]:
-                w.plate(p, o, np.cross(n, o), (14, 14, 45), W.BLUE)
+                w.plate(p, o, np.cross(n, o), (14, 14, 60), W.BLUE)
     w.part = "blade"
     P_, N_ = [], []
     for i, (n, h, _) in enumerate(BLADES):
