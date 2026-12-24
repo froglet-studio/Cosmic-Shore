@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5270000000000102}
   - component: {fileID: 5270000000000103}
   m_Layer: 0
-  m_Name: SpawnableAuthoredTheRoost
+  m_Name: SpawnableAuthoredEveningFlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33b9750d94995268daad0b40f0fd5c2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  seed: 103
+  seed: 167
   domain: 3
   children: []
   leafPrefab: {fileID: 0}
@@ -55,4 +55,4 @@ MonoBehaviour:
   density: 1
   spawnClearRadius: 0
   spawnClearPoints: []
-  layout: {fileID: 4900000, guid: f95d0ad43a98e48ff8715ec4e7628a8c, type: 3}
+  layout: {fileID: 4900000, guid: 27c2a9b198be61cefa562cc45b45fc3e, type: 3}

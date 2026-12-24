@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: The Roost Cell Spawn Profile
+  m_Name: Evening Flight Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,10 +19,10 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: ab5aadf121122d5faf9b39649d7ba193, type: 2}
-  - {fileID: 11400000, guid: b21ab1f5c58e21c532e23a56cdbde4b8, type: 2}
-  - {fileID: 11400000, guid: 20cc8143c9b4b0a90630a9791b05a966, type: 2}
-  - {fileID: 11400000, guid: 8bde4b5775302cc84b4935270e55c043, type: 2}
+  - {fileID: 11400000, guid: 5e68c4ea286a004133bedc5e2c43b859, type: 2}
+  - {fileID: 11400000, guid: 2dc636e3e6150726696e347a1e4e545c, type: 2}
+  - {fileID: 11400000, guid: 67ccc6931631e25248e665c8909d9102, type: 2}
+  - {fileID: 11400000, guid: 0e5f66d53ff295dc010fff7f90ad97f3, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1

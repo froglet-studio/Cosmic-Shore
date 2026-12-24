@@ -10,30 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: The Roost GlowThreads Space Flora Config Data
+  m_Name: Evening Flight GhostBells Time Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: 1e8f5e8c1c898cd699e6630b1a688f15, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: cfa91a0bfac3526ae9ede36ba813a735, type: 3}
   SpawnProbability: 1
-  InitialSpawnCount: 9
+  InitialSpawnCount: 8
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 4
-  MaxLivePopulation: 12
-  GrowthPerOffspring: 230
+  MaxLivePopulation: 10
+  GrowthPerOffspring: 132
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 150
-  PreferredSites: 8
-  Element: 3
+  OffspringSpread: 89
+  PreferredSites: 1
+  Element: 4
   Variant:
     Enabled: 1
     PlantScale: 1.3
-    HeartWorldScale: 1.833
+    HeartWorldScale: 2.834
     LeafSize: {x: 0, y: 0, z: 0}
-    GrowPeriod: 9
+    GrowPeriod: 2.5
     ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 658
+    MaxTotalSpawnedObjects: 383
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []

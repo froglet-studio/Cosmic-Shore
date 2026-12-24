@@ -1,4 +1,4 @@
-"""A roost: giant bats asleep on the roof of a cave, wrapped in their own wings, and six that have woken and let go."""
+"""Dusk at a bat cave: the whole colony lets go at once and winds up round the core, out through one hole in the roof."""
 import math
 
 import numpy as np
@@ -6,14 +6,14 @@ import numpy as np
 import quilt as Q
 import world as W
 
-KEY = "roost"
-SEED = 103
-NAME = "The Roost"
-DESCRIPTION = "The roof of this cave is asleep. Bats as tall as towers hang from it by their toes, shoulder to shoulder, wrapped in their own wings. Six have woken early and are already in the air. Fly between the sleepers, follow a wing from thumb to tail, and try not to be the one who wakes the rest."
+KEY = "exodus"
+SEED = 167
+NAME = "Evening Flight"
+DESCRIPTION = "Dusk, and the whole cave lets go at once. A river of giant bats winds twice round the core and pours out through the one great hole in the roof. Slip into the stream, fly wing to wing with it, weave from one bat to the next, and let it carry you out."
 ORIGIN = {
-    "maker": "living fauna: bats come home to one roof for so many years that the rock is worn to their feet",
-    "today": "Flittermouse flies the dark here; nothing in the game goes home to sleep, so the world lays the sleepers",
-    "needs": "fauna that keep hours: out hunting while the cell is quiet, and back to one roost when it fills",
+    "maker": "living fauna: a colony that hunts by night leaves by one hole at one hour, and the line it flies becomes a road",
+    "today": "Flittermouse flies the dark here, each on its own; nothing in the game leaves together, so the world lays the stream",
+    "needs": "fauna that keep hours: one signal, and a whole colony in one river from the roof to the way out",
 }
 JADE, RUBY, GOLD = W.TEAMS
 WALL = 1100.0
@@ -25,7 +25,8 @@ def at(lat, lon):
     return AXIS * math.sin(lat) + (_x * math.cos(lon) + _y * math.sin(lon)) * math.cos(lat)
 
 
-MOUTHS = [(at(1.15, 0.6), 0.26), (at(-1.15, 3.3), 0.26), (at(0.12, 2.1), 0.22), (at(-0.15, 4.2), 0.22), (at(0.05, 6.1), 0.2)]
+DOOR = at(1.02, 0.9)
+MOUTHS = [(DOOR, 0.40), (at(-1.2, 3.3), 0.20), (at(-0.25, 2.3), 0.18), (at(-0.1, 5.0), 0.18)]
 
 
 def angle(a, b):
@@ -86,30 +87,6 @@ def head(w, c, look, up, s, fur, trim):
             w.plate(c + r * e * 0.115 * s + lean * (0.27 + 0.155 * k) * s, W.unit(look + r * e * 0.35), lean, (wide * s, 0.04 * s, 0.145 * s), trim if k < 2 else fur)
 
 
-def sleeper(w, foot, down, face, H, fur, skin):
-    """One asleep, hung by its toes from `foot`: two wings crossed over the front, and an upside-down face looking out below."""
-    f = W.unit(face - down * (face @ down))
-    r = np.cross(down, f)
-    for e in (-1, 1):                                          # feet
-        w.rod([foot + r * e * 0.045 * H, foot + r * e * 0.05 * H + down * 0.12 * H], 0.028 * H, 0.028 * H, 0.055 * H, W.BLUE, normal=f)
-        for k in (-1, 0, 1):
-            w.plate(foot + r * e * 0.045 * H + r * k * 0.02 * H + down * 0.012 * H, r, f, (0.016 * H, 9, 0.05 * H), W.BLUE)
-    shape = [(0.11, 0.045), (0.20, 0.100), (0.33, 0.140), (0.47, 0.160), (0.60, 0.158), (0.71, 0.128)]
-    n = 9
-    for a in range(len(shape) - 1):                            # wings wrapped round: ribs of finger show between the panes
-        (h0, r0), (h1, r1) = shape[a], shape[a + 1]
-        for b in range(n):
-            t = math.tau * (b + 0.5) / n
-            o = f * math.cos(t) + r * math.sin(t)
-            q0, q1 = foot + down * h0 * H + o * r0 * H, foot + down * h1 * H + o * r1 * H
-            go = W.unit(q1 - q0)
-            w.plate((q0 + q1) / 2, W.unit(o - go * (o @ go)), go, (math.tau * (r0 + r1) / 2 * H / n * 0.92, 10, np.linalg.norm(q1 - q0) * 0.94), skin if b not in (0, 3, 6) else fur)
-    for e, lean in ((-1, 0.10), (1, -0.06)):                   # the leading fingers, crossed on the breast
-        P = [foot + down * (0.71 - 0.56 * t) * H + W.unit(f + r * (e * (1.05 - 1.35 * t) + lean)) * float(np.interp(0.71 - 0.56 * t, [s[0] for s in shape], [s[1] for s in shape])) * 1.12 * H for t in np.linspace(0, 1, 14)]
-        w.rod(P, 0.026 * H, 0.030 * H, 0.062 * H, W.BLUE, normal=f, fill=0.94)
-    head(w, foot + down * 0.85 * H, W.unit(f + down * 0.15), W.unit(down - f * 0.15), 0.64 * H, fur, skin)
-
-
 def flier(w, c, go, up, S, fur, skin, beat):
     """One awake. S is the length of one wing; `beat` lifts the wings (1) or drives them down (-1)."""
     go = W.unit(go)
@@ -136,39 +113,40 @@ def flier(w, c, go, up, S, fur, skin, beat):
         sheet(w, hip, tips[3] * 0.45 + tail * 0.55, tail, c - go * 0.24 * S, 3, 2, fur, sag=0.0)
 
 
-FAMILIES = [at(la, lo) for la, lo in ((0.62, 1.35), (0.55, 3.1), (0.60, 4.9), (-0.55, 0.25), (-0.60, 1.9), (-0.50, 5.2), (0.0, 3.25), (-0.95, 5.0), (1.35, 3.6))]
+def road(t):
+    """The way they fly, t from 0 (low, by the floor on the far side) to 1 (out through the great hole): two turns round the core, widening."""
+    lat = -0.95 + 1.97 * t ** 1.05
+    d = at(lat, 0.9 - 4.0 * math.pi * (1 - t) ** 0.92)
+    return d * (690 + 100 * t + 225 * max(0.0, (t - 0.80) / 0.20) ** 1.5)
 
 
-def sleepers():
-    """[(place on the roof, height, family)]: each family packed close round its oldest, the rest of the roof left bare."""
-    out = []
-    for k, c in enumerate(FAMILIES):
-        u, v = W.tangent_pair(c)
-        for j in range(7):
-            f, t = j * W.GOLDEN + k, 0.200 * math.sqrt(j)
-            d = W.unit(c * math.cos(t) + (u * math.cos(f) + v * math.sin(f)) * math.sin(t))
-            H = 480.0 - 40 * math.sqrt(j) - 34 * (j % 3)
-            if any(angle(d, m) < a + 0.11 for m, a in MOUTHS) or any(angle(d, q) < 0.205 for q, *_ in out):
-                continue
-            out.append((d, H, k))
+def flock():
+    """[(place, heading, up, wing length, team, beat)] along the road, spaced by their own wings, each a little off the line."""
+    T = np.linspace(0, 1, 1600)
+    P = np.array([road(t) for t in T])
+    far = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    out, s, k = [], 60.0, 0
+    while s < far[-1] - 30:
+        i = int(np.searchsorted(far, s))
+        go = W.unit(P[min(i + 12, 1599)] - P[max(i - 12, 0)])
+        d = W.unit(P[i])
+        side = np.cross(d, go)
+        S = (345, 250, 300, 225)[k % 4]
+        c = P[i] + side * (80, -100, 30, -30)[k % 4] + d * (-30, 70, -50, 90)[k % 4]
+        up = W.unit(d + side * -0.45)                          # they lean into the turn
+        out.append((c, go, up, S, k % 3, math.sin(k * 1.15)))
+        s += S * 0.92
+        k += 1
     return out
 
 
-SLEEPERS = sleepers()
-_t = np.arange(6) / 6 * math.tau
-AWAKE = [W.unit(np.array([math.cos(a), 0.55 * math.sin(2 * a + 0.5), math.sin(a)]) @ W.frame([0.3, 0.2, 0.9], [0.5, 0.8, -0.1]).T) for a in _t]
+FLOCK = flock()
 
 
 def build(w):
-    w.part = "awake"                                           # one after another round the cave, each at another moment of the beat
-    for k, d in enumerate(AWAKE):
-        go = AWAKE[(k + 1) % 6] - AWAKE[k - 1]
-        flier(w, d * 640, go - d * (go @ d) * 0.9, d, 390.0, W.TEAMS[(k + 1) % 3], W.TEAMS[k % 3], (0.8, 0.35, -0.3, -0.6, -0.1, 0.5)[k])
-    w.part = "asleep"
-    for k, (d, H, fam) in enumerate(SLEEPERS):
-        u, v = W.tangent_pair(FAMILIES[fam])
-        out = W.unit(d - FAMILIES[fam] + 0.02 * u)             # every face looks out from its family
-        sleeper(w, d * 1082, -d, out, H, W.TEAMS[fam % 3], W.TEAMS[(fam + 1 + k % 2) % 3])
+    w.part = "bats"                                            # one river, each bat all one colour so its outline carries
+    for c, go, up, S, team, beat in FLOCK:
+        flier(w, c, go, up, S, W.TEAMS[team], W.TEAMS[team], beat)
     w.part = "mouth"
     for m, a in MOUTHS:
         u, v = W.tangent_pair(m)
@@ -187,23 +165,27 @@ def build(w):
             if any(angle(d, m) < r + 0.05 for m, r in MOUTHS):
                 continue
             w.plate(d * (WALL + 15), d, W.unit(np.cross(AXIS, d)), (71, 9, math.tau * math.cos(lat) * WALL / n * 0.94), W.BLUE)
-    w.part = "stump"                                           # stalagmites under the bare roof, ringed as they grew
-    stumps = [d for d in W.fibonacci(34) if min(angle(d, a) for a in AWAKE) > 0.2][:13]
+    w.part = "stump"                                           # stalagmites, ringed as they grew
+    line = np.array([road(t) for t in np.linspace(0, 1, 200)])
+    stumps = [d for d in W.fibonacci(40) if np.linalg.norm(line - d * 520, axis=1).min() > 175][:16]
     for k, d in enumerate(stumps):
         tall = 120 + 45 * (k % 3)
         turned(w, d * 432, d, [(0, 62), (0.25 * tall, 40), (0.7 * tall, 24), (tall, 9)], lambda t, k=k: W.BLUE if int(t * 9) % 3 == 2 else W.TEAMS[k % 3], 30, 36)
-    w.part = "floor"                                           # soft drifts under every family, in rings where they have settled
+    w.part = "teeth"                                           # and what drips to make them, straight overhead
+    for k, d in enumerate(stumps):
+        long = 210 + 60 * (k % 3)
+        turned(w, d * 1092, -d, [(0, 78), (0.25 * long, 48), (0.7 * long, 26), (long, 9)], lambda t, k=k: W.BLUE if int(t * 9) % 3 == 2 else W.TEAMS[k % 3], 46, 44)
+    w.part = "floor"
     for d in W.fibonacci(900):
-        a = [angle(d, f) for f in FAMILIES]
-        k = int(np.argmin(a))
         if min(angle(d, s) for s in stumps) < 0.17:
             continue
-        rise = 34 * math.exp(-(a[k] / 0.26) ** 2)
-        w.plate(d * (443 + rise), W.unit(d + 0.5 * (d - FAMILIES[k]) * rise / 34), W.unit(np.cross(FAMILIES[k], d)), (28, 6, 38), W.TEAMS[k % 3] if a[k] < 0.36 and int(a[k] / 0.075) % 2 == 0 else W.BLUE)
+        a = min(angle(d, s) for s in stumps)
+        k = int(np.argmin([angle(d, s) for s in stumps]))
+        w.plate(d * 444, d, W.unit(np.cross(stumps[k], d)), (28, 6, 38), W.TEAMS[k % 3] if 0.24 < a < 0.31 else W.BLUE)
     clear = [d for d in W.fibonacci(240) if min(angle(d, s) for s in stumps) > 0.2]
     for k, j in enumerate(Q.spaced(np.array(clear) * 440, 110)):
         w.sow(clear[j] * 446, clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
-    for d in [x for x in W.fibonacci(260) if all(angle(x, s) > 0.2 for s, *_ in SLEEPERS) and all(angle(x, m) > a + 0.1 for m, a in MOUTHS)][:44]:
+    for d in [x for x in W.fibonacci(260) if all(angle(x, s) > 0.18 for s in stumps) and all(angle(x, m) > a + 0.1 for m, a in MOUTHS)][:44]:
         w.sow(d * (WALL - 8), -d, W.WATER)
     Q.open_lane(w, STARTS, 100)
 
@@ -216,18 +198,13 @@ def eye(at, to, up=None, fov=84):
     return out if up is None else {**out, "up": np.asarray(up, float).tolist()}
 
 
-_f = FAMILIES[2]
-_u, _v = W.tangent_pair(_f)
-_a = AWAKE[1]
-_g = W.unit(AWAKE[2] - AWAKE[0])
-_s, _h, _k = max(SLEEPERS, key=lambda q: min(angle(q[0], a) for a in AWAKE) + q[1] / 900)
-_o = W.unit(_s - FAMILIES[_k] + 0.02 * W.tangent_pair(FAMILIES[_k])[0])
-_o = W.unit(_o - _s * (_o @ _s))
+_r = lambda t: road(t)
+_n = W.unit(_r(0.62))
 SHOTS = {
-    "whole": {"azimuth": -5, "elevation": -28, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
-    "awake": eye(_a * 1000 - _g * 60, _a * 640 + _g * 20, _g, 92),
-    "family": eye(_s * 700 + _o * 390, _s * 800, -_s, 84),
-    "among": eye(W.unit(FAMILIES[0] - 0.7 * W.tangent_pair(FAMILIES[0])[1]) * 760, FAMILIES[0] * 840, -FAMILIES[0], 84),
+    "whole": {"azimuth": -104, "elevation": -57, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "stream": eye(_r(0.40) + W.unit(_r(0.40)) * 210, _r(0.54), W.unit(_r(0.5)), 92),
+    "beside": eye(_n * 1000 - 200 * W.unit(_r(0.66) - _r(0.60)), _n * 640, W.unit(_r(0.66) - _r(0.60)), 92),
+    "out": eye(_r(0.74) - W.unit(_r(0.74)) * 170, _r(0.97), W.unit(_r(0.8)), 96),
 }
 PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [

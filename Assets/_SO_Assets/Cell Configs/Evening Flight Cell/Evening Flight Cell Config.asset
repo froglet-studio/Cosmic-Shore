@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
-  m_Name: The Roost Cell Config
+  m_Name: Evening Flight Cell Config
   m_EditorClassIdentifier:
-  CellName: The Roost
-  Description: The roof of this cave is asleep. Bats as tall as towers hang from it by their toes, shoulder to shoulder, wrapped in their own wings. Six have woken early and are already in the air. Fly between the sleepers, follow a wing from thumb to tail, and try not to be the one who wakes the rest.
+  CellName: Evening Flight
+  Description: Dusk, and the whole cave lets go at once. A river of giant bats winds twice round the core and pours out through the one great hole in the roof. Slip into the stream, fly wing to wing with it, weave from one bat to the next, and let it carry you out.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -23,16 +23,16 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 350e089da05b30dd539cf59f51583148, type: 2}
-  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2db99e113069d08e1a41547e165e49ae, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a99dbf571750e332abc890b03a777dd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38d07fc8641c3824f7c71abf281a1f07, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 16000
-    RestlessExit: 15800
-    FrenzyEnter: 31700
-    FrenzyExit: 31100
-    RestlessEnterVolume: 150276200
-    RestlessExitVolume: 150273000
-    FrenzyEnterVolume: 150409600
-    FrenzyExitVolume: 150400000
+    RestlessEnter: 18100
+    RestlessExit: 17900
+    FrenzyEnter: 33900
+    FrenzyExit: 33300
+    RestlessEnterVolume: 128776200
+    RestlessExitVolume: 128773000
+    FrenzyEnterVolume: 128909600
+    FrenzyExitVolume: 128900000
