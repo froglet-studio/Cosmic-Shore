@@ -14190,7 +14190,7 @@ Arches.
 **A station, a town, a harbour and a camp** (2026-12-24), four cells:
 
 - **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.
-- **Canal Town**: canals that cross all round the ball, each lined with houses in one colour, with arched bridges and boats.
+- **Canal Town**: three canals that run right round the ball, each lined with houses in a colour of its own, with arched bridges and boats.
 - **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
 - **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
 
