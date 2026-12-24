@@ -52,9 +52,9 @@ def warp(x, z):
 
 
 def bed(p):
-    s = (p @ BED) / 92 + 0.5 * math.sin(p[0] / 210) + 0.4 * math.sin(p[2] / 170)
+    s = (p @ BED) / 235 + 0.22 * math.sin(p[0] / 330) + 0.18 * math.sin(p[2] / 270)      # few beds, each deep enough to hold a whole pit
     k = math.floor(s)
-    return W.BLUE if s - k < 0.10 else W.TEAMS[(0, 1, 0, 2, 1, 2)[k % 6]]
+    return W.BLUE if s - k < 0.07 else W.TEAMS[k % 3]
 
 
 def build(w):
@@ -98,7 +98,7 @@ def build(w):
         s = (x @ BED) * 13 + 0.9 * math.sin(4 * (x @ W.tangent_pair(BED)[0]))
         f = s % 1
         run = np.cross(x, g)
-        w.plate(x * (466 + 10 * math.sin(math.tau * f)), W.unit(x - run * 0.4 * math.cos(math.tau * f)), g, (41, 10, 41), W.BLUE if f < 0.13 else W.TEAMS[(0, 1, 0, 2, 1, 2)[math.floor(s) % 6]])
+        w.plate(x * (466 + 10 * math.sin(math.tau * f)), W.unit(x - run * 0.4 * math.cos(math.tau * f)), g, (41, 10, 41), W.BLUE if f < 0.13 else bed(x * 840))
         if 0.24 < f < 0.29:
             w.sow(x * 480, x, (W.BED, W.LEDGE)[math.floor(s) % 2])
     Q.open_lane(w, STARTS)
@@ -113,7 +113,7 @@ _wide = PITS[int(np.argmin(PITS @ _side))]
 _mid = PITS[int(np.argsort(PITS @ _side)[6])]
 _small = PITS[int(np.argmax(PITS @ _side))]
 SHOTS = {
-    "whole": eye(warp(_mid, 1.0) * 1.075, warp(_mid, 1.0) * 0.86 - W.tangent_pair(_mid)[1] * 640, 84),
+    "whole": eye(warp(_mid, 1.0) * 1.075, warp(_mid, 1.0) * 0.55 - W.tangent_pair(_mid)[1] * 420, 96),
     "pit": eye(warp(_wide, 1.05), warp(_wide, 0.2), 94),
     "out": eye(warp(_wide, -0.1), warp(_wide, 0.8), 98),
     "lace": eye(warp(_small, 1.0) * 1.08, warp(_small, 0.3) + W.tangent_pair(_small)[0] * 60, 96),

@@ -268,12 +268,15 @@ def write(keys=None):
     if search:
         with cell.workers(len(search)) as each:
             found.update(zip((k for k, _layout in search), each(starts, [layout for _k, layout in search])))
-    rows, made = [], rows
+    rows, made, ok = [], rows, True
     for m, layout in made:
         ring = found[m.KEY]
-        if None in ring:
+        if None in ring:                                        # keep its old starts, and still save everyone else's new ones
             print(f"  FAIL {m.NAME}: no ring has room for {ring.index(None) + 1} pilots")
-            return False
+            ok = False
+            ring = shipped_starts(old, m) if old else None
+            if not ring or len(ring) != PILOTS:
+                continue
         if m.KEY not in cell.waiting.folders():
             rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
@@ -284,7 +287,7 @@ def write(keys=None):
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as fh:
         fh.write(cell.arboretum.META % cell.guid("arenas", "library"))
     print(f"  wrote {LIBRARY}: {len(rows)} worlds, {len(MODES)} modes")
-    return True
+    return ok
 
 
 def main(argv):
