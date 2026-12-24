@@ -759,6 +759,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a61ca1492017cd63011306873ce3bfe1, type: 2}
     - {fileID: 11400000, guid: 02f598ac4e58381060e5553d86d72769, type: 2}
     - {fileID: 11400000, guid: f0f9ff54c4e841a0afdb845374aba91f, type: 2}
+  - Name: Anomalocaris
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2ee2a53ff0a12a74eceee63bc55e1aba, type: 2}
+    - {fileID: 11400000, guid: ee33b4d6d9327d410b0cfcfce8866468, type: 2}
+    - {fileID: 11400000, guid: 982baf979837380567b210175f7389aa, type: 2}
+    - {fileID: 11400000, guid: 846a5fc447577e90e3f230ad5c0e805f, type: 2}
+  - Name: Plesiosaur
+    ElementConfigs:
+    - {fileID: 11400000, guid: 95f73d65c0dfa23c6f9e92b894d4d309, type: 2}
+    - {fileID: 11400000, guid: 176d1b458744504d03acc681f1a6e59c, type: 2}
+    - {fileID: 11400000, guid: 225ee0d167b7aaf64327a855e732f2aa, type: 2}
+    - {fileID: 11400000, guid: 9c0ee406b1aa0e7c006e4dfda4271cf8, type: 2}
+  - Name: Draco
+    ElementConfigs:
+    - {fileID: 11400000, guid: a4f494c2ed6a49b99a6ec4e1f461115a, type: 2}
+    - {fileID: 11400000, guid: 233863f3e6e366e0b5302c1324f4c13b, type: 2}
+    - {fileID: 11400000, guid: 4fcbd661080ab693df034659e3d4ba0f, type: 2}
+    - {fileID: 11400000, guid: 468be583c462f73bde25b5e96e3fe1a1, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1711,6 +1729,12 @@ MonoBehaviour:
     Description: "Three lobes, a crescent and a great many ribs. It was here first."
   - Species: StagBeetle
     Description: "A small knight carrying its own antlers. It has only ever fought other small knights."
+  - Species: Anomalocaris
+    Description: "The first great hunter, all flaps and two barbed arms. Nothing before it had needed to be afraid."
+  - Species: Plesiosaur
+    Description: "A very long neck with four wings behind it. The front of it arrives well before the rest."
+  - Species: Draco
+    Description: "A small lizard that opens its ribs and flies. Closed, nobody looks twice. It counts on that."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
