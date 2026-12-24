@@ -1775,7 +1775,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
 4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
 5. **Horsefly**, **BoneSnake**: does the fly hold nearly still between moves, and do the snake's ribs ride its wave without parting from the spine?
-6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Eel**, **Samara**, **Umbrel**, **Comet** (older lab bodies): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
+6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Samara**, **Umbrel**, **Butterfly**, **Marlin** (older lab bodies; the marlin is redrawn): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

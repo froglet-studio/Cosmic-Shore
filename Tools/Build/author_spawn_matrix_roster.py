@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Eel", "Samara", "Umbrel", "Comet")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -377,10 +377,10 @@ DESCRIPTIONS = {
     "Vorticella": "A bell with a beating fringe on a long coiled spring. Come too close and the spring snaps shut.",
     "Tripos": "One armoured cell with a long straight horn and two curved ones, turning slowly as it drifts.",
     "Krill": "A small combed swimmer with rows of feathered oars and long streaming feelers. It is happiest as one of thousands.",
-    "Eel": "Two ribbons wound about one long line, with a single wave always running down them. The first move is a feint.",
     "Samara": "Two veined wings joined at the seed they carry. It spins, and it never quite lands.",
     "Umbrel": "A woven hood under an umbrella of long arms. It opens, snaps shut, and trails its curls behind it.",
-    "Comet": "A hooked prow and folded blades with a long streak behind. One line, one strike, gone.",
+    "Butterfly": "Two great painted sails and a pair of curled feelers. A few slow beats, then a long drift.",
+    "Marlin": "A bill like a rapier, a swept sail and a crescent for a tail. A spear that has to be thrown well.",
     "PeacockSpider": "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances.",
     "Hummingbird": "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop.",
     "Hornet": "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning.",
