@@ -42,7 +42,7 @@ def beech(w, d, over, go, k, dom, bough):
     H = 150 + 22 * math.sin(k * 2.3)
     p = lambda t: d * (T.FLOOR + 4 + H * t) - over * 16 * math.sin(t * 2.2) + go * 9 * math.sin(4 * t + k)
     w.part = "trunk"
-    T.stem(w, [p(t) for t in np.linspace(0, 1, 7)], lambda t: 21 - 4 * t + 15 * math.exp(-t * 7), 7, 35, dom, thick=7, twist=0.5, stagger=0.5)
+    T.stem(w, [p(t) for t in np.linspace(0, 1, 7)], lambda t: 21 - 4 * t + 15 * math.exp(-t * 7), 7, 42, dom, thick=7, twist=0.5, stagger=0.5)
     top = p(1.0)
     for i in range(5):
         back = i == 4                                           # one goes out to the field side

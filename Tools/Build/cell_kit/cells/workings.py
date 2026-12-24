@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "workings"
@@ -98,6 +99,7 @@ def build(w):
         n = W.unit(x + 0.35 * W.unit(w.rng.normal(size=3)))
         w.plate(x * 452, n, W.tangent_pair(x)[0], (40, 13, 40), W.BLUE if abs(s) < 0.1 else ore if s > 0.7 else wood)
     Q.open_lane(w, STARTS, 122)                                # wide, because the sleepers are long
+    room.open_starts(w)
 
 
 def eye(at, to, fov=84):
