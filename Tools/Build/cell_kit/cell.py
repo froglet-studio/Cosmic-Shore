@@ -374,15 +374,22 @@ def alone(job):
     return ok, words.getvalue()
 
 
+@contextlib.contextmanager
+def workers(jobs):
+    """A pool with a process for every processor, or for every job when there are fewer. Yields its imap: results in order."""
+    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):    # read by numpy as each process starts
+        os.environ.setdefault(name, "1")
+    here = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+    with multiprocessing.get_context("spawn").Pool(max(1, min(jobs, here))) as pool:
+        yield pool.imap
+
+
 def run_all(made, check):
     """Every cell, as many at a time as there are processors. What they print comes out in the cells' own order."""
     jobs = [(m.KEY, check) for m in made]
-    at_once = min(len(jobs), len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1)
-    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):    # read by numpy as each process starts
-        os.environ.setdefault(name, "1")
     ok = []
-    with multiprocessing.get_context("spawn").Pool(at_once) as pool:
-        for passed, words in pool.imap(alone, jobs):
+    with workers(len(jobs)) as each:
+        for passed, words in each(alone, jobs):
             print(words, end="", flush=True)
             ok.append(passed)
     if not check:
