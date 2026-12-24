@@ -1757,6 +1757,20 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes**: run a street between two crescents, skim up a back, drop off the brink into the lee. Does the back read as sand
+   you can skim? Go down a drain to the crawl under the ripples and find the way out.
+2. **Great Wave**: ride one barrel from the smooth end to the foam. Is it wide enough at full speed, and do the claws of the
+   lip look as if they are falling?
+3. **Dust Devils**: climb the eye of a funnel and leave by its top. Is the small kind wide enough? Follow the lines overhead to
+   the next one.
+4. **Arches**: thread the arches in a row, then slip between a fin and its balanced rocks. Do the windows show from far enough
+   away to aim for?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.
@@ -1793,7 +1807,12 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 11. Cell Selector: Glass Sponge, Double Helix, Curtains and Sea Fans. Do the curtains stand along a ring round each pole, side on
    to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
    between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
-12. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
+   Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms, Moth Court, Volvox, Urchins,
+   Kraken, Siphonophore, Bracket Wood, Fairy Rings. Each has two to ten times the prisms it had.
+   Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
+   subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
+13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
