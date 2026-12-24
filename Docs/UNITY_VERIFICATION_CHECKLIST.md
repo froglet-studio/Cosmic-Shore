@@ -1733,6 +1733,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nine wild plants: dunes, forests, caves, vents (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
+Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower.
+
+1. Each opens from its crystal outward, stops, and mends after a bite.
+2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
+3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+
 ## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
 
 `Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.
