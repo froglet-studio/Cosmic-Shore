@@ -2045,6 +2045,18 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Aqueducts**: slalom through the lowest arches. Is each wide enough at full speed?
+2. **Comets**: go in at the front of a head and out at the back.
+3. **Mainboard**: fly through a coil, then under a chip between its legs.
+4. **Balloon Fiesta**: in at a mouth, out at the crown. Does the flame catch the wing?
+5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
+6. **Geyser Field**: climb the inside of a tall geyser to its crown.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.

@@ -14177,6 +14177,16 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Water carried, water thrown, and two castles** (2026-12-24), six cells:
+
+- **Aqueducts**: three lines of arches on arches, each at its own height, so where two cross the taller strides over. Two are broken and the
+  water falls there.
+- **Comets**: every tail points away from the core, whichever way its comet is going: straight threads, and a broad sheet that lags behind.
+- **Mainboard**: chips on legs, coils to fly through, and copper tracks side by side that turn by half a corner together.
+- **Balloon Fiesta**: thirteen balloons, each open at the mouth and at the crown, over a quilt of fields.
+- **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
+- **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
+
 **Cards, wrecks, chess and books** (2026-12-24), six cells:
 
 - **House of Cards**: card houses five storeys high with a way through every tent, and packs springing in arcs from one to the next.
