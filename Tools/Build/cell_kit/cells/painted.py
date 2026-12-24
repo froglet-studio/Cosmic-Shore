@@ -242,10 +242,10 @@ def build(w):
         k = int(np.argmin(c))
         if c[k] < 0.15 or min(math.acos(np.clip(d @ p, -1, 1)) for p in PILLARS) < 0.38:
             continue
-        w.plate(d * 428, d, W.unit(np.cross(fires[k], d)), (26, 6, 36), W.BLUE if int(c[k] / 0.075) % 2 else W.TEAMS[1 + int(c[k] / 0.075) // 2 % 2])
+        w.plate(d * 444, d, W.unit(np.cross(fires[k], d)), (26, 6, 36), W.BLUE if int(c[k] / 0.075) % 2 else W.TEAMS[1 + int(c[k] / 0.075) // 2 % 2])
     clear = [d for d in W.fibonacci(230) if min(math.acos(np.clip(d @ f, -1, 1)) for f in fires) > 0.17 and min(math.acos(np.clip(d @ p, -1, 1)) for p in PILLARS) > 0.40]
-    for k, j in enumerate(Q.spaced(np.array(clear) * 430, 110)):
-        w.sow(clear[j] * 434, clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
+    for k, j in enumerate(Q.spaced(np.array(clear) * 440, 110)):
+        w.sow(clear[j] * 448, clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
     bare = [d for d in W.fibonacci(260) if all(math.acos(np.clip(d @ o[1], -1, 1)) > 5.2 * o[4] / ROOF for o in HERD) and all(math.acos(np.clip(d @ m, -1, 1)) > a + 0.12 for m, a in MOUTHS)]
     for d in bare[:40]:
         w.sow(d * (float(roof(d)[0]) - 8), -d, W.WATER)
@@ -270,9 +270,10 @@ SHOTS = {
 PARTS = {"nucleus": "Druse", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.5},
-    {"species": "GlowThreads", "element": "Space", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.3},
+    {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
     {"species": "StarMoss", "element": "Mass", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
+    {"species": "MossBeard", "element": "Mass", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.0},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Firefly", "Time"), ("Firefly", "Mass"), ("Flittermouse", "Charge"), ("WhipSpider", "Space"), ("BoneSnake", "Mass"), ("Isopod", "Time"))]
