@@ -50,7 +50,7 @@ SPECIES = {
                 "up and ending in a small open star", sp(
         initialTips=30, maxTips=30, maxDepth=9, maxTotalSpawnedObjects=640, segmentLength=4.0,
         stemScale=(0.42, 0.42, 0.92), leafScale=(0.5, 0.5, 0.62), depthTaper=0.97, prismJitter=0.05,
-        tropism=0.35, wander=0.03, spreadDegrees=62, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
+        tropism=0.35, wander=0.0, spreadDegrees=62, shootLayout=3, rootStandoff=9.0, whorlLeaves=4, whorlRadius=5.6, leafPitchDegrees=-50,
         whorlAlternateScale=1.0, terminalWhorlScale=1.0, leafSize=(3.0, 3.0, 1.0), growPeriod=0.8)),
     "Quill": ("one feather: a bare quill, then a vane of paired barbs that swells and closes to a point, the whole "
               "feather bowing back at its tip", sp(
