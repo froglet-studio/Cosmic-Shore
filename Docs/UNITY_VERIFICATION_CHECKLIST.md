@@ -1745,6 +1745,20 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes**: run a street between two crescents, skim up a back, drop off the brink into the lee. Does the back read as sand
+   you can skim? Go down a drain to the crawl under the ripples and find the way out.
+2. **Great Wave**: ride one barrel from the smooth end to the foam. Is it wide enough at full speed, and do the claws of the
+   lip look as if they are falling?
+3. **Dust Devils**: climb the eye of a funnel and leave by its top. Is the small kind wide enough? Follow the lines overhead to
+   the next one.
+4. **Arches**: thread the arches in a row, then slip between a fin and its balanced rocks. Do the windows show from far enough
+   away to aim for?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 The fallen fauna cells and Volvox (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.
