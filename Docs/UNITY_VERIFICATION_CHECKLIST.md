@@ -2160,6 +2160,16 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sand, rain, a tune and a fair". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hourglasses**: in through the ribs of the glass, then skim the dune below the neck.
+2. **Rainy Day**: duck under a canopy. Is it clear from below that the rain has stopped there?
+3. **Music Box**: fly through a drum from end to end. Do the open middles of its wheels let the vessel out?
+4. **Night at the Fair**: fly round a big wheel between its rims, then ride a slide to the ground.
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
