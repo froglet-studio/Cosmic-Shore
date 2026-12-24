@@ -14313,6 +14313,14 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
 band by band.
 
+**Kept warm, carried and lived in** (2026-12-24):
+- **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
+- **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
+- **Next in Line**: a giant hermit crab has the core for its shell, and the others queue by size for the one it left.
+
+What they ask of the game: sleep, a creature that picks up what it finds and guards it, and an empty shell that the next creature
+can move into. **Contrails** and **Basket Star** were redrawn with bigger shapes and one team to a part.
+
 **The core put to use** (2026-12-24):
 - **The Call**: the core is the blown-out throat of a giant tree frog, its call goes out ahead of it in rings, and small frogs answer.
 - **The Roller**: a scarab has the core for its ball, wound in straw, and steers by a river of stars overhead.
