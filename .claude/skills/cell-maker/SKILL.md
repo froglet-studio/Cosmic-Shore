@@ -296,6 +296,10 @@ Lessons from the pictures so far:
 - **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
   vanished into its tree; hide, bough and leaves in a colour each, it reads at a glance. Thirty-four striped birds became a flock as twenty
   larger ones, one colour each, all facing one way.
+- **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
+  exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
+- **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
@@ -312,6 +316,9 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
+
+When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
+or its row stays in the list unused.
 
 **Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
 catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
