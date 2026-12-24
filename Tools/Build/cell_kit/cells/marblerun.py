@@ -87,7 +87,7 @@ def along(P, F, gap):
 
 def gutter(w, k):
     P, F, (d, u, v, centre) = track(k)
-    own, other = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+    own = W.TEAMS[k % 3]                          # one run, one colour; its lips and posts are pale
     gap = 37.0
     Q, D, G, S = along(P, F, gap)
     for i, (q, f, g) in enumerate(zip(Q, D, G)):
@@ -98,11 +98,11 @@ def gutter(w, k):
         for m, a in enumerate((-1.25, -0.42, 0.42, 1.25)):      # a gutter of four staves and two pale lips
             n = f * math.cos(a) + side * math.sin(a)
             w.part = "gutter"
-            w.plate(q + n * R, n, g, (24, 6, gap * 0.93), own if (i // 9) % 2 else other if abs(a) < 1 else own)
+            w.plate(q + n * R, n, g, (24, 6, gap * 0.93), own)
         for sgn in (-1, 1):
             w.part = "lip"
             n = f * math.cos(1.9) + side * sgn * math.sin(1.9)
-            w.plate(q + n * (R + 3), n, g, (10, 10, gap * 0.95), W.BLUE if i % 6 else other)
+            w.plate(q + n * (R + 3), n, g, (10, 10, gap * 0.95), W.BLUE if i % 6 else own)
         if i % 11 == 4:                                           # a strap round the outside
             w.part = "strap"
             for a in np.linspace(-1.5, 1.5, 7):
@@ -115,19 +115,19 @@ def gutter(w, k):
             c = q - f * 2
             for axis, n in ((g, 10), (side, 10)):
                 w.ring(c, axis, 17, 7, 5, n, W.TEAMS[(k + 2) % 3])
-    post(w, k, d, own, other)
+    post(w, k, d, own)
 
 
-def post(w, k, d, own, other):
+def post(w, k, d, own):
     """What the first part winds round: a braided post with a gate at the top."""
     w.part = "post"
     u, v = W.tangent_pair(d)
     for s in range(3):
         pts = [d * h + (u * math.cos(h / 60 + math.tau * s / 3) + v * math.sin(h / 60 + math.tau * s / 3)) * (22 + 26 * math.exp(-((h - 455) / 60) ** 2)) for h in np.linspace(452, 1128, 60)]
-        w.rod(pts, 13, 9, 34, (own, other, W.BLUE)[s], normal=lambda q, d=d: q - d * (q @ d))
+        w.rod(pts, 13, 9, 34, (own, own, W.BLUE)[s], normal=lambda q, d=d: q - d * (q @ d))
     w.part = "gate"
     for r, n in ((70, 14), (118, 22)):
-        w.ring(d * 1140, d, r, 14, 10, n, other if r < 100 else own)
+        w.ring(d * 1140, d, r, 14, 10, n, own)
     for i in range(6):
         a = math.tau * i / 6
         g = u * math.cos(a) + v * math.sin(a)
@@ -147,7 +147,7 @@ def ground(w):
         if ring == 0:
             continue
         g = W.unit(H[k] - d * (H[k] @ d))
-        w.plate(d * 440, d, np.cross(d, g) if ring % 2 else g, (15, 6, 34), W.BLUE if ring % 3 == 0 else W.TEAMS[(k + ring) % 3])
+        w.plate(d * 440, d, np.cross(d, g) if ring % 2 else g, (15, 6, 34), W.BLUE if ring % 2 == 0 else W.TEAMS[k % 3])
         if i % 27 == 0:
             w.sow(d * 448, d, W.BED if i % 2 else W.CLIMB)
 

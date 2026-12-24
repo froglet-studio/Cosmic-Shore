@@ -14187,6 +14187,14 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**Sails, telescopes, keys, horses and trains** (2026-12-24), five cells:
+
+- **Full Sail**: nine tall ships on one long swell, every sail bellied by the same wind.
+- **Observatories**: eight domes slit open to the sky, each with a telescope to fly down, and what it watches drawn above it.
+- **Carriage Return**: the inside of a typewriter, with rows of keys, a fan of type bars and a ribbon between two spools.
+- **Carousel**: five carousels under striped roofs. Every horse is the same horse a little further on in its stride.
+- **Grand Junction**: four railways round one world, each at its own height, with two trains on each and two great station halls.
+
 **Cards, wrecks, chess and books** (2026-12-24), six cells:
 
 - **House of Cards**: card houses five storeys high with a way through every tent, and packs springing in arcs from one to the next.
@@ -14196,6 +14204,9 @@ Arches.
   pieces already taken drift above.
 - **The Stacks**: bookcases that curve round the ball, with one shelf in eleven empty right through. The missing books fly overhead in flocks.
 - **Badlands**: spires cut from the same level beds, so every colour is at one height on all of them, each spire kept by a hard cap.
+
+Dunes and The Gorge have desert life now: Joshua trees and prickly pears in Dunes with fennecs, cobras and scarabs, and a thorny devil in
+The Gorge.
 
 **Gorge, crystals and a day out** (2026-12-24), nine cells:
 
