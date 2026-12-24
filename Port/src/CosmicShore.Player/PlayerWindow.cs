@@ -351,6 +351,7 @@ namespace CosmicShore.Player
             Screen.width = w;
             Screen.height = h;
             FilmCamera.Apply(_frameIndex);
+            RenderQuality.SolidHulls = FilmCamera.Active;
             if (HostIdle || (HostBooting && !BootDrawDue())) { _frameIndex++; return; }
             // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
             if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
