@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
-    "reportId": "87f36ab2492d",
-    "timestamp": "2026-12-24T16:00:35.0008342Z",
+    "reportId": "c7f00b80c3dd",
+    "timestamp": "2026-12-24T16:17:59.9823360Z",
     "source": {
         "origin": 0,
         "platform": "WindowsEditor",
@@ -24,15 +24,15 @@
     "isMultiplayer": false,
     "networkRole": "Host",
     "connectedClients": 1,
-    "totalMs": 811.1968994140625,
+    "totalMs": 782.4943237304688,
     "visualReadyMs": -1.0,
-    "waitMs": 730.1929931640625,
+    "waitMs": 742.5734252929688,
     "humanWaitMs": 0.0,
-    "workMs": 81.00390625,
-    "unattributedMs": 38.98162841796875,
-    "framesDuringLoad": 41,
-    "avgFpsDuringLoad": 50.542598724365237,
-    "worstFrameMs": 434.6827087402344,
+    "workMs": 39.9208984375,
+    "unattributedMs": 2.7254905700683595,
+    "framesDuringLoad": 40,
+    "avgFpsDuringLoad": 51.11857986450195,
+    "worstFrameMs": 434.839599609375,
     "droppedSpans": 0,
     "spans": [
         {
@@ -42,10 +42,10 @@
             "label": "Cell swap: the retiring world suctions away (1.1s)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 2.2583000659942629,
-            "endMs": 732.4512939453125,
-            "durationMs": 730.1929931640625,
-            "exclusiveMs": 730.1929931640625,
+            "startMs": 1.784999966621399,
+            "endMs": 744.3583984375,
+            "durationMs": 742.5734252929688,
+            "exclusiveMs": 742.5734252929688,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -58,10 +58,10 @@
             "label": "Cell swap: 0 pooled trail prisms return to their pool",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 732.4724731445313,
-            "endMs": 751.143798828125,
-            "durationMs": 18.67132568359375,
-            "exclusiveMs": 18.67132568359375,
+            "startMs": 744.3798217773438,
+            "endMs": 759.1923828125,
+            "durationMs": 14.81256103515625,
+            "exclusiveMs": 14.81256103515625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -74,10 +74,10 @@
             "label": "Cell swap: the retired world is released (500 prisms a frame)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 751.1475219726563,
-            "endMs": 768.1981201171875,
-            "durationMs": 17.05059814453125,
-            "exclusiveMs": 17.05059814453125,
+            "startMs": 759.1954956054688,
+            "endMs": 778.6624755859375,
+            "durationMs": 19.46697998046875,
+            "exclusiveMs": 19.46697998046875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -90,10 +90,10 @@
             "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 804.726318359375,
-            "endMs": 811.0266723632813,
-            "durationMs": 6.30035400390625,
-            "exclusiveMs": 6.30035400390625,
+            "startMs": 779.4848022460938,
+            "endMs": 782.4006958007813,
+            "durationMs": 2.9158935546875,
+            "exclusiveMs": 2.9158935546875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -104,24 +104,24 @@
         {
             "category": 2,
             "name": "Scripted Delays",
-            "attributedMs": 730.1929931640625,
-            "percent": 90.01427459716797,
+            "attributedMs": 742.5734252929688,
+            "percent": 94.89825439453125,
             "spanCount": 1,
-            "waitMs": 730.1929931640625
+            "waitMs": 742.5734252929688
         },
         {
             "category": 5,
             "name": "Cell & Environment",
-            "attributedMs": 42.02227783203125,
-            "percent": 5.180280685424805,
+            "attributedMs": 37.1954345703125,
+            "percent": 4.753444671630859,
             "spanCount": 3,
             "waitMs": 0.0
         },
         {
             "category": -1,
             "name": "Unattributed (engine & other)",
-            "attributedMs": 38.98162841796875,
-            "percent": 4.805446147918701,
+            "attributedMs": 2.7254905700683595,
+            "percent": 0.3483080267906189,
             "spanCount": 0,
             "waitMs": 0.0
         }
@@ -132,29 +132,29 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 730.1929931640625,
-            "exclusiveMs": 730.1929931640625,
-            "maxSingleMs": 730.1929931640625,
+            "totalMs": 742.5734252929688,
+            "exclusiveMs": 742.5734252929688,
+            "maxSingleMs": 742.5734252929688,
             "isWait": true
-        },
-        {
-            "label": "Cell swap: 0 pooled trail prisms return to their pool",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 18.67132568359375,
-            "exclusiveMs": 18.67132568359375,
-            "maxSingleMs": 18.67132568359375,
-            "isWait": false
         },
         {
             "label": "Cell swap: the retired world is released (500 prisms a frame)",
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 17.05059814453125,
-            "exclusiveMs": 17.05059814453125,
-            "maxSingleMs": 17.05059814453125,
+            "totalMs": 19.46697998046875,
+            "exclusiveMs": 19.46697998046875,
+            "maxSingleMs": 19.46697998046875,
+            "isWait": false
+        },
+        {
+            "label": "Cell swap: 0 pooled trail prisms return to their pool",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 14.81256103515625,
+            "exclusiveMs": 14.81256103515625,
+            "maxSingleMs": 14.81256103515625,
             "isWait": false
         },
         {
@@ -162,16 +162,16 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 6.30035400390625,
-            "exclusiveMs": 6.30035400390625,
-            "maxSingleMs": 6.30035400390625,
+            "totalMs": 2.9158935546875,
+            "exclusiveMs": 2.9158935546875,
+            "maxSingleMs": 2.9158935546875,
             "isWait": false
         }
     ],
     "stalls": [
         {
-            "atMs": 81.07830047607422,
-            "durationMs": 434.6827087402344,
+            "atMs": 84.3313980102539,
+            "durationMs": 434.839599609375,
             "during": "Cell swap: the retiring world suctions away (1.1s)"
         }
     ],
@@ -181,27 +181,15 @@
             "label": "Load started — Cell swap -> Barren"
         }
     ],
-    "counters": [
-        {
-            "name": "Active prisms when load ended",
-            "value": 2
-        }
-    ],
-    "accumulators": [
-        {
-            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
-            "count": 2,
-            "totalMs": 3.600100040435791,
-            "maxSingleMs": 3.4955999851226808
-        }
-    ],
+    "counters": [],
+    "accumulators": [],
     "errors": [],
     "hints": [
         {
             "id": "scripted-delays",
             "severity": 1,
             "title": "Hardcoded delays are on the critical path",
-            "finding": "0.7s (90%) of this load is fixed UniTask.Delay-style gates.",
+            "finding": "0.7s (95%) of this load is fixed UniTask.Delay-style gates.",
             "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
             "matchedMarker": ""
         }
