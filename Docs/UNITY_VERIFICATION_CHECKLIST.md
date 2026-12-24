@@ -2416,6 +2416,15 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: One More Room, Whistling Thorns and Two Cities (Garrett, 2026-12-24)
+
+One More Room was photographed in the running game on Amoebius; the other two are drawn only. None has run in Unity. Toy Box, Cell Selector.
+
+1. **One More Room** (new): in at the great gold arch, then down through every door to the smallest room. How far can your vessel go before a door is too tight? Is the turn from room to room fair at speed?
+2. **One More Room**: skim the outside between the spines. Frame rate among them.
+3. **Whistling Thorns**: gold thorns, ruby ant globes, jade roofs. Can you tell a branch from a gap in time?
+4. **Two Cities**: jade and gold districts stand below, a ruby city hangs above. From the streets, is it clear which way is which?
+
 ## 🔴 Cell kit: The Avenue's roof, Old Workings' vein, and parts put back in seven more cells (Garrett, 2026-12-24)
 
 Drawn from the real assets, never run in Unity. Toy Box, Cell Selector.
