@@ -24,7 +24,7 @@ namespace CosmicShore.Player
     ///   stick SIDE X,Y N      hold the left or right gamepad stick at X,Y (each -1..1, y up) for N frames
     ///   scroll X,Y N   turn the mouse wheel N notches at a point (negative: towards the user)
     ///   drag X,Y X,Y F press at the first point, move to the second over F frames, release
-    ///   camera MODE[:k=v,...]  the film camera from now on (FilmCamera: follow, side, orbit, wide, front, rise, arena, game)
+    ///   camera MODE[:k=v,...]  the film camera from now on (FilmCamera: follow, side, orbit, wide, front, rise, arena, cell, game)
     ///   toybox QUERY           sets up the menu's Toy Box as an amoebius://toybox link asks (vessel=Squirrel&mass=5&cell=Lotus)
     ///   levels ELEMENT=N ...    the local pilot's element levels, 0 to 15 (a level 5 upgrade, in a match)
     ///   bring omni|rival N [S]  the nearest omni crystal, or rival vessel, N units ahead of the local pilot's nose, S to its right
@@ -234,7 +234,7 @@ namespace CosmicShore.Player
                     case "markers": MarkerReport.Run(arg); break;
                     case "console": Inspector.HudCommand(arg.Trim()); break;
                     case "camera":
-                        if (!FilmCamera.Set(arg)) Console.WriteLine($"[input] camera expects follow, side, orbit, wide, front, rise, arena or game, with optional :key=value,..., got '{arg}'");
+                        if (!FilmCamera.Set(arg)) Console.WriteLine($"[input] camera expects follow, side, orbit, wide, front, rise, arena, cell or game, with optional :key=value,..., got '{arg}'");
                         break;
                     // toybox QUERY: the menu's Toy Box, set up as the control port's own toybox does it (ToyBoxRun), on a known frame
                     case "toybox":
