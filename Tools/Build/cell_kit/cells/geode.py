@@ -53,12 +53,12 @@ def beams(rng):
     """[(end, end, half width)]: beams from rind to rind that miss the core and each other."""
     out = []
     for _ in range(60000):
-        if len(out) >= 30:
+        if len(out) >= 17:
             break
         a, b = W.unit(rng.normal(size=(2, 3)))
         if edge(a)[0] < 0.10 or edge(b)[0] < 0.10:
             continue
-        half = float(rng.choice([30, 38, 48]))
+        half = float(rng.choice([44, 58, 74]))
         p, q = a * 1080, b * 1080
         L = np.linalg.norm(q - p)
         go = (q - p) / L
@@ -68,7 +68,7 @@ def beams(rng):
         for p2, q2, h2 in out:
             t = np.linspace(0, 1, 40)[:, None]
             A, B = p + (q - p) * t, p2 + (q2 - p2) * t
-            if np.linalg.norm(A[:, None] - B[None], axis=2).min() < half + h2 + 40:
+            if np.linalg.norm(A[:, None] - B[None], axis=2).min() < half + h2 + 70:
                 ok = False
                 break
         if ok:
@@ -80,13 +80,14 @@ def build(w):
     rng = np.random.default_rng(SEED)
     B = beams(rng)
     w.part = "beam"
+    B.sort(key=lambda b: -b[2] * np.linalg.norm(b[1] - b[0]))
     for k, (p, q, half) in enumerate(B):
         go = W.unit(q - p)
         L = np.linalg.norm(q - p)
         whole = L < 1500                                       # the longest broke off part way and end in a point
         end = L if whole else L * 0.62
         u, v = W.tangent_pair(go)
-        c = W.TEAMS[k % 3]
+        c = W.TEAMS[(0, 1, 2, 2, 1, 0)[k % 6]]
         n = int((end - 30) / 74)
         for f in range(6):
             a = math.tau * f / 6
@@ -110,21 +111,28 @@ def build(w):
                 pts.append(D[i] * (RIND + 22 - band * 19))
             w.rod(pts, 17, 11, 34, (W.BLUE, W.TEAMS[0], W.BLUE, W.TEAMS[1], W.BLUE, W.TEAMS[2])[band], closed=True, normal=lambda m, c=c: W.unit(c - W.unit(m) * (c @ W.unit(m))), fill=0.88)
     F, h = W.unit(rng.normal(size=(7, 3))) * 3.2, rng.uniform(0, 6, 7)
-    zone = lambda d: int(np.argmax([math.sin(0.62 * F[k] @ d + h[k]) for k in (0, 1, 2)]))      # each stretch of wall is one colour
+    C = W.fibonacci(12)                                        # each stretch of wall is one colour, and the colours share it evenly
+    wall = [d for d in W.fibonacci(560) if edge(d)[0] > 0.075]
+    near = lambda d: int(np.argmax(C @ W.unit(d + 0.10 * np.sin(5 * d[[1, 2, 0]]))))
+    many, share, team = np.bincount([near(d) for d in wall], minlength=len(C)), [0, 0, 0], {}
+    for k in np.argsort(-many):
+        team[k] = int(np.argmin([share[t] + 0.35 * many.max() * sum(team.get(j) == t for j in np.argsort(-(C @ C[k]))[1:4]) for t in range(3)]))
+        share[team[k]] += many[k]
+    zone = lambda d: team[near(d)]
     w.part = "rind"
     for d in W.fibonacci(2300):
         if edge(d)[0] > 0.045:
             r = RIND + 18 + 6 * math.sin(d[0] * 9) * math.sin(d[1] * 11 + d[2] * 7)
-            w.plate(d * r, W.unit(d + 0.07 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (70, 10, 66), W.BLUE if edge(d)[0] < 0.12 or bands(d) % 3 == 0 else W.TEAMS[zone(d)])
+            w.plate(d * r, W.unit(d + 0.07 * w.rng.normal(size=3)), W.tangent_pair(d)[0], (70, 10, 66), W.BLUE)
     w.part = "tooth"
-    for i, d in enumerate(W.fibonacci(1350)):
+    for i, d in enumerate(W.fibonacci(560)):
         e = edge(d)[0]
         if e < 0.075:
             continue
         roll = float(np.sin(F @ d + h).sum()) / 2.6
-        height = 96 + 62 * roll + 26 * ((i * 0.618) % 1)
-        lean = W.unit(-d + 0.22 * rng.normal(size=3))
-        tooth(w, d * (RIND - 16), lean, max(44, height), 17 + height / 10, W.TEAMS[zone(d)], i)
+        height = 170 + 100 * roll + 60 * ((i * 0.618) % 1)
+        lean = W.unit(-d + 0.13 * rng.normal(size=3))
+        tooth(w, d * (RIND - 16), lean, max(80, height), 25 + height / 9, W.TEAMS[zone(d)], i)
     w.part = "druse"                                           # and a low crust of points over the core
     for i, d in enumerate(W.fibonacci(620)):
         roll = float(np.sin(F @ d * 1.6 + h).sum()) / 2.6
@@ -151,7 +159,7 @@ def eye(at, to, fov=84):
 _c = CRACKS[0][0]
 _u, _v = W.tangent_pair(_c)
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 33, "elevation": 29, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "crack": eye(_c * 1500 + _u * 300, _c * 300, 62),
     "hall": eye(W.unit(_c + _u * 0.9) * 800, W.unit(_v - _c * 0.3) * 800, 90),
     "teeth": eye(W.unit(-_c + _u * 0.4) * 720, W.unit(-_c - _u * 0.5 + _v * 0.3) * 1100, 90),
@@ -166,5 +174,5 @@ FLORA = [
     {"species": "GlacierMouse", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Glasscud", "Mass"), ("Wisp", "Charge"), ("Spore", "Time"), ("Copepod", "Space"), ("Ammon", "Charge"), ("Tern", "Space"))]
+    ("Glasscud", "Mass"), ("Wisp", "Charge"), ("Spore", "Time"), ("Copepod", "Space"), ("Ammon", "Charge"), ("Tern", "Space"), ("Isopod", "Mass"))]
 HIVES = []

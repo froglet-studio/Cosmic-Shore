@@ -75,6 +75,9 @@ def build(w):
 
     def colour(p, n):
         i = int(np.argmax(H @ p))
+        if np.linalg.norm(p) < HALL + 45:                      # the hall is calm: one colour under each well
+            near = np.sort(H @ W.unit(p))
+            return W.BLUE if near[-1] - near[-2] < 0.05 else W.TEAMS[(0, 1, 2, 0, 1, 2, 2, 0, 1, 2, 0, 1)[i]]
         t = float(spin(*(lambda f: (f[1], f[0], f[2]))(flute(p[None], i)), i)[0])
         return W.BLUE if abs(math.cos(t * math.pi)) < 0.2 else W.TEAMS[int(math.floor(t + 0.5)) % 3]
     w.part = "ice"
@@ -153,5 +156,5 @@ FLORA = [
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.26},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Spore", "Mass"), ("Glasscud", "Space"), ("Tern", "Time"), ("Salp", "Time"), ("Copepod", "Space"), ("Wisp", "Mass"), ("Whale", "Time"))]
+    ("Spore", "Mass"), ("Glasscud", "Space"), ("Tern", "Time"), ("Salp", "Time"), ("Copepod", "Space"), ("Wisp", "Mass"), ("Whale", "Time"), ("SeaSpider", "Charge"))]
 HIVES = []
