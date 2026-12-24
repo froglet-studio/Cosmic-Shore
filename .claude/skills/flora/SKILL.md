@@ -641,6 +641,12 @@ Each of these was wrong in the first picture and right after the change named.
   265 to 479 prisms: name the outline first (an umbrella, a crown, slotted hearts, a crane's head), then draw only what makes it.
 * **Round solids do not come out of flat prisms.** Living stones (split pebbles) were drawn four ways, as domes, courses, slats and pots, and
   never read as pebbles. Pick subjects made of lines, blades, rings and fringes; drop one after three honest tries.
+* **A vessel is a round solid that does work.** The pitcher plant's jug came right first time where the pebbles never did: seven plates a row following a
+  profile (belly, waist, mouth), rows offset by half a plate, then a ribbed rim and a lid. The rim and the lid name it, not the roundness.
+* **Wide flat petals need curves that slabs cannot give.** A moth orchid was drawn three ways (six flowers, three, then very large) and stayed a row of
+  boards. Fringed, toothed, tubed and boat-shaped flowers work; broad round ones do not.
+* **Teeth, joints and rims are cheap and carry the name.** A flytrap is its teeth (one thin rod each, leaning across the gap) and bamboo is its joints (one square
+  plate at each). One leaf spray a joint, not two, took the bamboo from 849 prisms to 542 and it read better.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
 * **Count the parts it prints.** The foxglove's first bells were 19 on one side at 4.3 u apart: 261 plates of 270 were left and most had shrunk to crumbs.
