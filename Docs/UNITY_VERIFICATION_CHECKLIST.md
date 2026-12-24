@@ -1856,6 +1856,17 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Riverrun, Travertine, Shepherd Moons and Tidal Tails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water, stairs, rings and spirals". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Riverrun**: follow the river all the way round to where you began. Is there room to turn in every bend? Climb a side stream.
+2. **Travertine**: skim a staircase from the top basin to the floor, then come back up behind the curtains of water.
+3. **Shepherd Moons**: race an outer ring as a road, over the wave beside a moon, and cross inward through the gaps.
+4. **Tidal Tails**: leave one heart along an arm and stay on it over the bridge into the next heart.
+5. Dunes, Dust Devils and Arches: the desert creatures and plants are there and at a sensible size.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.

@@ -14156,6 +14156,20 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
 Ocotillo grow in Dunes and Arches.
 
+**Water, stairs, rings and spirals** (2026-12-24):
+
+- **Riverrun**: one river that winds round the whole world and closes on itself, with a cliff outside each bend and a beach inside,
+  five side streams that step down from springs, and five falls that drop to pools on the core. The bed is unbroken strands of water.
+- **Travertine**: six staircases of scalloped hot-spring basins, each pouring into the next, over a floor of pools. The stairs run
+  from axis to axis a quarter turn on from each other, so no side of the world is bare.
+- **Shepherd Moons**: sixteen rings, each leaning a little further than the one inside it, so a flat subject becomes a twisted bowl.
+  Four kinds of ring, and ten cratered moons that raise a wave in the ring beside them. The core is a cratered moon.
+- **Tidal Tails**: four spiral galaxies whose arms run from heart to heart. The arms are laid straight, then `land.wind` turns the
+  space round each heart, so they spiral and never cross. The core carries the lines of equal pull.
+
+Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
+Arches.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated

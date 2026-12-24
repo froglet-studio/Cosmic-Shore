@@ -30,13 +30,7 @@ LIFT = (-90, 150, 120, -110, 190, -100)                 # each bridge bows in or
 
 
 def turn(d):
-    """The direction d after the space round every heart has turned."""
-    d = np.asarray(d, float)
-    for c, wind in zip(HEARTS, WIND):
-        a = math.acos(np.clip(d @ c, -1, 1))
-        w = wind * math.exp(-(a / 0.50) ** 1.5)
-        d = d * math.cos(w) + np.cross(c, d) * math.sin(w) + c * (c @ d) * (1 - math.cos(w))
-    return W.unit(d)
+    return land.wind(d, HEARTS, WIND)
 
 
 def bridge(b, t, side=0.0, up=0.0):
