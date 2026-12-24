@@ -2,12 +2,14 @@
 
 Nothing here draws a fan. The fans are plants (Peacock, Tools/Build/author_drawn_flora_assets.py): a tall one, a middle
 one and a short stinging one share each seat, one behind the other, and the game grows them feather by feather from
-their crystals. The world laid here is only what lies under them: six shed feathers, long enough to skim.
+their crystals. The world laid here is what lies under them: six shed feathers, long enough to skim, scrolls that rise like the
+crest of the bird, a floor of teardrops such as weavers make of the same feather, and down on the air.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "peacock"
@@ -67,6 +69,93 @@ def feather(w, a, b, dom, eye):
             w.sow(p + up * 9, up, W.BED)
 
 
+def scroll(w, d, H, dom, n):
+    """A crest: one stalk that rises and curls in on itself, with small curls thrown off its back and a bead at every end."""
+    u, v = W.tangent_pair(d)
+    a = n * 2.4
+    x = u * math.cos(a) + v * math.sin(a)
+    y = np.cross(d, x)
+    foot = d * 428
+    w.part = "scroll"
+
+    def curl(root, up, fwd, L, turns, wide, colour):
+        """Up a stem, then round into a spiral of `turns`."""
+        pts, p, g = [root], root, 0.0
+        n_ = int(16 + 13 * turns)
+        for i in range(n_):
+            s = i / n_
+            g += (0.03 + 0.52 * s ** 1.5)
+            if g > turns * math.tau:
+                break
+            p = p + (up * math.cos(g) + fwd * math.sin(g)) * L * 0.105 * (1.12 - s)
+            pts.append(p)
+        w.rod(pts, wide, wide * 0.55, 13, colour, normal=y, taper=lambda t: 1.2 - 0.7 * t)
+        w.add(pts[-1] + W.unit(pts[-1] - pts[-2]) * 9, W.frame(up, y), (wide, wide * 0.7, wide), W.BLUE)
+        return pts
+    main = curl(foot, d, x, H, 1.35, 11, dom)
+    for k, i in enumerate((3, 6, 9)):
+        if i + 1 < len(main):
+            go = W.unit(main[i + 1] - main[i])
+            back = W.unit(-x + go * 0.2) if k != 1 else W.unit(x * 0.9 - d * 0.1)
+            curl(main[i] + back * 11, W.unit(go + back * 0.9), W.unit(back - go * 0.6), H * (0.36 - 0.05 * k), 1.0, 6.5, W.TEAMS[(n + 1 + k) % 3] if k else W.BLUE)
+
+
+def floor(w, rng):
+    """The floor: teardrops with a bent tip, one in another, laid close and turned every way."""
+    room = D.Room(w)
+    n = 0
+    for d in D.scatter(rng, 40, 0.30):
+        H = rng.uniform(130, 260)
+        if n < 21 and all(room.free(d * (430 + H * t), 40) for t in (0.1, 0.5, 0.9, 1.3)):
+            scroll(w, d, H, W.TEAMS[n % 3], n)
+            n += 1
+    room.see()
+    for n, d in enumerate(D.scatter(rng, 150, 0.165)):
+        r = rng.uniform(25, 46)
+        if not room.free(d * 430, r * 0.7, r * 0.8):
+            continue
+        u, v = W.tangent_pair(d)
+        a = rng.uniform(0, math.tau)
+        x, y = u * math.cos(a) + v * math.sin(a), v * math.cos(a) - u * math.sin(a)
+        w.part = "teardrop"
+        for g, (k, m) in enumerate(((1.0, 19), (0.62, 12), (0.28, 6))):
+            def at(q):
+                s = q % 1
+                body = math.sin(math.pi * s) ** 0.75
+                px, py = k * r * body * math.cos(math.tau * s + math.pi / 2) * 0.80, k * r * math.sin(math.tau * s + math.pi / 2) * (1.0 if 0.25 < s < 0.75 else 1.55)
+                px += k * 0.42 * r * max(0, py / (1.55 * k * r)) ** 2          # the bent tip
+                return W.unit(d * 426 + x * px + y * py) * 426
+            for i in range(m):
+                p, q = at(i / m), at((i + 1) / m)
+                L = np.linalg.norm(q - p)
+                if L > 2.5:
+                    w.plate((p + q) / 2, d, q - p, (5.5 - g, 2.4, L * 0.82), (W.BLUE, W.TEAMS[n % 3], W.TEAMS[(n + 1) % 3])[g])
+
+
+def down(w, rng):
+    """Down on the air: a tuft is a short curl with soft barbs both sides."""
+    room = D.Room(w)
+    w.part = "down"
+    n = 0
+    for _ in range(600):
+        d = W.unit(rng.normal(size=3))
+        p = d * rng.uniform(520, 1120)
+        g = 15 + 24 * rng.random() ** 1.6
+        if not room.free(p, g + 30):
+            continue
+        z, y = W.unit(rng.normal(size=3)), rng.normal(size=3)
+        F = W.frame(z, y)
+        for k in range(6):
+            s = k / 5
+            c = p + z * g * 1.7 * (s - 0.5) + F[:, 1] * g * 0.55 * (s - 0.5) ** 2 * 4
+            for m in (-1, 1):
+                L = g * (0.35 + 0.65 * math.sin(math.pi * (0.15 + 0.7 * s)))
+                w.plate(c + F[:, 0] * m * (L * 0.5 + 1.5) + z * L * 0.22, F[:, 1], W.unit(F[:, 0] * m + z * 0.45), (g * 0.13 + 0.6, 1.3, L * 0.9), W.TEAMS[n % 3] if s > 0.7 else W.BLUE)
+        n += 1
+        if n == 130:
+            break
+
+
 def build(w):
     k = 0
     for i in range(4):
@@ -79,13 +168,16 @@ def build(w):
         faces = W.unit(np.cross(d, [0, 1, 0]))      # the way a fan turns itself (PhyllotacticFlora.AcrossAxis)
         for off, kind in ((-34, W.WATER), (0, W.BASKET), (34, W.CLIMB)):
             w.sow(d * RISE + faces * off, d, kind)
+    rng = np.random.default_rng(SEED)
+    floor(w, rng)
+    down(w, rng)
 
 
 SHOTS = {
     "whole": {"azimuth": 24, "elevation": 14, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "fan": {"pos": [1010, 330, -420], "target": [330, 420, 330], "fov": 66},
     "eyes": {"pos": [640, 900, 260], "target": [330, 420, 420], "fov": 74},
-    "skim": {"pos": [640, -60, 330], "target": [150, 120, 560], "fov": 76},
+    "skim": {"pos": [560, 330, -220], "target": [330, -260, -330], "fov": 84},
 }
 FLORA = [
     {"species": "Peacock", "element": "Space", "count": 4, "cap": 4, "sites": W.WATER, "scale": 6.6},
