@@ -28,19 +28,19 @@ def fan(w, c, g, up, S, dom, k, spread=1.9, stalk=0.8, cup=0.25):
     g = W.unit(g)
     up = W.unit(up - g * (up @ g))
     s = np.cross(up, g)
-    m = 12
+    m = 9
     for i in range(m):
         a = ((i + 0.5) / m - 0.5) * spread
         h = W.unit(g * math.cos(a) + s * math.sin(a) + up * cup * abs(a))
         x = W.unit(np.cross(up, h))
         n = np.cross(h, x)
         lift = (4 if i % 2 else -4)                             # pleated
-        reach = S * (1.0 + 0.055 * math.sin(i * 1.9 + k)) * (0.66 if i in (5, 6) else 1.0) * (1 - 0.10 * abs(a) ** 2)
+        reach = S * (1.0 + 0.055 * math.sin(i * 1.9 + k)) * (0.66 if i == 4 else 1.0) * (1 - 0.10 * abs(a) ** 2)
         da = spread / m
         w.part = "fan"
-        for z, (p, q) in enumerate(((0.12, 0.40), (0.40, 0.70), (0.70, 1.0))):
+        for z, (p, q) in enumerate(((0.14, 0.55), (0.55, 1.0))):
             r = reach * (p + q) / 2
-            w.plate(c + h * r + n * lift * (0.4 + p), W.unit(n + x * (0.35 if i % 2 else -0.35)), h, (r * da * 0.93, 4, reach * (q - p) * 0.95), W.BLUE if z == 2 and i == 5 and k % 3 == 0 else dom)
+            w.plate(c + h * r + n * lift * (0.4 + p), W.unit(n + x * (0.35 if i % 2 else -0.35)), h, (r * da * 0.93, 4, reach * (q - p) * 0.95), W.BLUE if z == 1 and i == 3 and k % 3 == 0 else dom)
     if stalk:
         w.part = "stalk"
         w.rod([c - g * S * stalk * t - up * S * 0.16 * stalk * math.sin(2.2 * t) for t in np.linspace(-0.08, 1, 5)], 6, 6, S * 0.26, dom, normal=up)
@@ -56,7 +56,7 @@ def build(w):
         axis = lambda h: d * (T.FLOOR + h) + o * 34 * math.sin(h * 0.006 + i)
         w.part = "trunk"
         T.stem(w, [axis(h) for h in np.linspace(4, 640, 26)], lambda t: 34 - 20 * t + 26 * math.exp(-12 * t), 8, 42, wood, thick=9, stagger=0.5, furrow=0.12)
-        for j in range(9):                                      # long straight boughs, a bunch of fans at every spur
+        for j in range(8):                                      # long straight boughs, a bunch of fans at every spur
             h = 215 + 50 * j
             a = j * 2.39996 + i
             g = x * math.cos(a) + y * math.sin(a)
@@ -70,32 +70,32 @@ def build(w):
             for z, t in enumerate((0.42, 0.72, 1.0)):
                 p = f(t)
                 s = np.cross(d, g)
-                for v in range(2 if t < 1 else 3):
+                for v in range(1 if t < 1 else 3):
                     b = W.unit(s * (1 if (z + v) % 2 else -1) * (0.9 if t < 1 or v else 0.05) + g * 0.55 + d * (0.35 - 0.4 * v))
-                    S = 86 + 12 * math.sin(k * 1.7)
-                    c = p + b * S * 0.52
+                    S = 138 + 16 * math.sin(k * 1.7)
+                    c = p + b * S * 0.34
                     if np.linalg.norm(c + b * S) > 1160:
                         continue
-                    fan(w, c, b, W.unit(d + g * 0.3 - b * 0.2), S, T.after(wood, 1 + (i // 3 + j) % 2) if True else wood, k, stalk=0.5)
+                    fan(w, c, b, W.unit(d + g * 0.3 - b * 0.2), S, T.after(wood), k, stalk=0.3)
                     k += 1
         for j in range(3):
             b = T.ground(d, T.round_about(d, j * math.tau / 3 + i), 122, 2)
             w.sow(b, b, W.BED)
     rng = np.random.default_rng(661)
     air = []
-    for j, c in enumerate(T.spread(46, 662, jitter=0.5)):       # coming down
+    for j, c in enumerate(T.spread(34, 662, jitter=0.5)):       # coming down
         r = 560 + 480 * ((j * 0.618) % 1)
         near = max(float(c @ f) for f in feet)
         if near > math.cos(150 / r):
             continue
         g = W.unit(rng.normal(size=3))
         up = W.unit(np.cross(g, rng.normal(size=3)))
-        fan(w, c * r, g, up, 112 + 26 * math.sin(j), W.TEAMS[j % 3], j, spread=2.1, stalk=0.85, cup=0.35)
-    for j, c in enumerate(T.spread(58, 663, jitter=0.35)):      # and down
+        fan(w, c * r, g, up, 150 + 26 * math.sin(j), W.TEAMS[j % 3], j, spread=2.1, stalk=0.85, cup=0.35)
+    for j, c in enumerate(T.spread(44, 663, jitter=0.35)):      # and down
         if max(float(c @ f) for f in feet) > math.cos(0.20):
             continue
         g = T.round_about(c, j * 2.4)
-        fan(w, c * (T.FLOOR + 14) - g * 40, g, c, 88, W.TEAMS[j % 3], j, spread=1.9, stalk=0, cup=0.02)
+        fan(w, c * (T.FLOOR + 14) - g * 40, g, c, 118, W.TEAMS[j % 3], j, spread=1.9, stalk=0, cup=0.02)
 
 
 F = T.spread(N, 661, jitter=0.3)

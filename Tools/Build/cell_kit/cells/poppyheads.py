@@ -19,8 +19,8 @@ ORIGIN = {
     "today": "crystals lie where they fall",
     "needs": "a pod that shakes crystals out of its windows when a pilot knocks it",
 }
-N = 15
-RAYS = 12
+N = 12
+RAYS = 11
 
 
 def head(w, c, g, R, wall, lid, k, open_):

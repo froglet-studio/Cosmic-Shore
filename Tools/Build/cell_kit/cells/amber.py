@@ -19,7 +19,7 @@ ORIGIN = {
     "today": "a creature that dies falls apart",
     "needs": "a drop that closes over a slow creature and keeps it whole, to be broken out by a pilot",
 }
-N = 9
+N = 8
 
 
 def limb(w, pts, thick, dom):
@@ -63,23 +63,23 @@ def drop(w, c, d, R, dom, k, neck=0.0):
     """The skin of a drop hanging down d-ward: hoops and lines, widest low, drawn to a neck above. Open enough to enter."""
     H = R * (2.15 + neck)
     x, y = W.tangent_pair(d)
-    prof = lambda t: R * (math.sin(math.pi * min(1, t * 1.18 + 0.015)) ** 0.72 if t < 0.42 else (0.075 + 0.925 * math.cos((t - 0.42) / 0.58 * math.pi / 2) ** 1.35))
+    prof = lambda t: R * (math.sin(math.pi * min(1, t * 1.18 + 0.015)) ** 0.72 if t < 0.42 else (0.075 + 0.925 * max(0.0, math.cos((t - 0.42) / 0.58 * math.pi / 2)) ** 1.35))
     at = lambda t, a: c + d * H * (t - 0.42) + (x * math.cos(a) + y * math.sin(a)) * prof(t)
-    n = 14
-    rows = 13
+    n = 12
+    rows = 10
     w.part = "drop"
     for i in range(n):                                          # flow lines, twisted a little, two in five left out low down
         tw = lambda t, i=i: i * math.tau / n + k + 0.5 * t
         for r in range(rows):
             t0, t1 = r / rows, (r + 1) / rows
-            if i % 7 in (2, 3) and 3 <= r <= 6:
+            if i % 6 in (2, 3) and 2 <= r <= 5:
                 continue                                        # the way in
             p, q = at(t0, tw(t0)), at(t1, tw(t1))
             m = (p + q) / 2
             o = W.unit(m - c - d * ((m - c) @ d) + 1e-3 * x)
             w.plate(m, o, q - p, (max(5, min(11, prof((t0 + t1) / 2) * 0.12)), 5, np.linalg.norm(q - p) * 0.94), dom)
     for t in (0.10, 0.27, 0.52, 0.68):
-        m = 20
+        m = 16
         for i in range(m):
             p, q = at(t, i * math.tau / m), at(t, (i + 1) * math.tau / m)
             w.plate((p + q) / 2 * 1.0 + (W.unit((p + q) / 2 - (c + d * H * (t - 0.42)))) * 7, (p + q) / 2 - (c + d * H * (t - 0.42)), q - p, (6, 4, np.linalg.norm(q - p) * 0.88), dom)
