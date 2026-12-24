@@ -1823,6 +1823,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dance**: from in front, does it read as a spider under a raised fan? Fly through the slits between the bands of the fan.
+2. **The Hood**: run the groove between two coils, then climb behind the hood. Do its two rings read from the core?
+3. **What She Remembers**: look her in the eye from beside the core, then ride the trunk down and round. Leave by the tear in her ear.
+
 ## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.

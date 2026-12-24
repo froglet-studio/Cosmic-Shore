@@ -14386,6 +14386,14 @@ Small living penguins now stand in Midwinter, and small living owls fly in Witho
 
 What they ask of the game: creatures that lock together and let go, eggs that open from the inside, and fruit that a creature carries off.
 
+And three whose subject is bent round the core as a shell, so it is seen from inside:
+
+- **The Dance**: a peacock spider at the top of his dance, his fan standing round the back of the core and two legs thrown up beside it.
+- **The Hood**: a king cobra wound round the core on a nest of leaves, neck up, hood bent round over it.
+- **What She Remembers**: an old elephant with the core before her brow. Her face and ears are a shell round the back and sides of the cell.
+
+What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
