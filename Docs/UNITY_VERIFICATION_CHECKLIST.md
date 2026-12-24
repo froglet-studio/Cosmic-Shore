@@ -1754,6 +1754,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clay Army**: down a trench at shoulder height, between the spears. Do the soldiers read as soldiers from the side and from above?
+2. **The Great Cellar**: straight through an open barrel on the wall, then a smaller one on the floor. Is there room for a big vessel in both?
+3. **Evening Flight**: join the river of bats low on the far side and follow it out through the great hole. Does each bat read as a bat from beside it and from behind?
+4. **Hanging plants**: root curtains (Dripstone, Cenotes, The Clay Army, Bone Beds), moss beards (The Great Cellar, Painted Cave, The Hoard) and ferns (Cenotes, Glow-worm Grotto, Evening Flight) fall away from the roof, not into it.
+5. **Painted Cave, Bone Beds, Glow-worm Grotto**: the ground on the core is whole; it was partly missing before.
+
 ## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
