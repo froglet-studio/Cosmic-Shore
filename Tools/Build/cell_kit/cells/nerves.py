@@ -60,7 +60,7 @@ def cables(w):
             rows = 6
             tube = B.Body(cable(k), lambda s, a=a, b_=b_: 80 - 24 * abs(2 * (s - a) / (b_ - a) - 1) ** 5)
             w.part = "barrel"
-            tube.lay(w, rows, 45, lambda s, f, r, q, i=i: W.BLUE if r in (0, 5) else W.TEAMS[(k + (1 if i % 4 == 3 else 0)) % 3], thick=8, first=a, last=b_,
+            tube.lay(w, rows, 52, lambda s, f, r, q, i=i: W.BLUE if r in (0, 5) else W.TEAMS[(k + (1 if i % 4 == 3 else 0)) % 3], thick=8, first=a, last=b_,
                      skip=lambda s, f, r, q: abs(abs(f) - 1.2) < 0.26 and r in (2, 3))
             mid = body.frame((a + b_) / 2)
             if i % 2 == 0:
@@ -143,6 +143,33 @@ def arms(w):
         w.sow(W.unit(d + u * 0.17) * 424, d, W.CLIMB)
 
 
+def helpers(w):
+    """The star-shaped cells that hold the rest in place: thin arms from a knot, each arm ending flat against what it feeds."""
+    rng = np.random.default_rng(SEED + 9)
+    rm = D.Room(w)
+    n = 0
+    for _ in range(3000):
+        d = W.unit(rng.normal(size=3))
+        p = d * rng.uniform(560, 1060)
+        if not rm.free(p, 70):
+            continue
+        t = W.TEAMS[n % 3]
+        w.part = "star"
+        for s in W.fibonacci(8):
+            w.plate(p + s * 15, s, np.cross(s, d) + 1e-6 * d, (15, 7, 15), W.BLUE)
+        for s in W.fibonacci(9):
+            u, _v = W.tangent_pair(s)
+            long = rng.uniform(70, 125)
+            Q = [p + s * (26 + long * q) + u * 26 * math.sin(3 * q) for q in np.linspace(0, 1, 6)]
+            if np.linalg.norm(Q[-1]) < 1140 and np.linalg.norm(Q[-1]) > 470:
+                w.rod(Q, 8, 7, 34, t, normal=u, taper=lambda q: 1.2 - 0.5 * q)
+                w.plate(Q[-1] + s * 8, s, u, (21, 5, 21), t)
+        rm.see()
+        n += 1
+        if n >= 15:
+            break
+
+
 def ground(w):
     """The cell's own skin: flat many-sided tiles in patches, and between them short grooves that lead to each root."""
     w.part = "skin"
@@ -165,6 +192,7 @@ def build(w):
     knuckles(w, ends)
     arms(w)
     ground(w)
+    helpers(w)
     B.plots(w, W.WATER, 9, air=(700, 1090))
     room.open_starts(w)
 

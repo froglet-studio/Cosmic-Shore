@@ -150,11 +150,58 @@ def ground(w):
         w.sow(d * 424, d, (W.BED, W.CLIMB)[k % 2])
 
 
+def young(w):
+    """What it was guarding: leathery eggs laid in the bends of the knot, split, and small skeletons that got as far as they could."""
+    rng = np.random.default_rng(SEED + 5)
+    path = np.array([spine(x) for x in np.linspace(0, 1, 300)])
+    spots = []
+    for d in W.fibonacci(500):
+        for r in (560, 700, 860, 1010):
+            p = d * r
+            if np.linalg.norm(path - p, axis=1).min() > 225 and all(np.linalg.norm(p - q) > 235 for q in spots):
+                spots.append(p)
+    order = rng.permutation(len(spots))
+    for n, i in enumerate(order[:22]):
+        p = spots[i]
+        ax = W.unit(rng.normal(size=3))
+        u, v = W.tangent_pair(ax)
+        team = W.TEAMS[n % 3]
+        if n % 2 == 0:
+            w.part = "egg"
+            for j in range(9):
+                th = (j + 0.5) / 9 * math.pi
+                m = max(5, int(math.tau * 58 * math.sin(th) / 27))
+                for k in range(m):
+                    a = (k + 0.5 * (j % 2)) * math.tau / m
+                    if th < 1.0 + 0.28 * math.sin(3 * a) or (abs(math.sin(a / 2)) < 0.22 and th < 2.1):
+                        continue                             # the slit it left by
+                    o = u * math.cos(a) + v * math.sin(a)
+                    q = ax * math.cos(th) * 84 + o * math.sin(th) * 58
+                    nn = W.unit(ax * math.cos(th) / 84 + o * math.sin(th) / 58)
+                    w.plate(p + q, nn, np.cross(nn, o) + np.cross(ax, o) * 0.6, (25, 5, math.tau * 58 * math.sin(th) / m * 0.8), W.BLUE if j == 3 else team)
+            w.sow(p - ax * 100, -ax, W.BASKET)
+        else:
+            w.part = "young"
+            c = lambda t: p + ax * (170 * (t - 0.5)) + (u * math.cos(8.5 * t) + v * math.sin(8.5 * t)) * (74 - 30 * t)
+            for k in range(23):
+                t = (k + 0.5) / 23
+                z = W.unit(c(t + 0.01) - c(t - 0.01))
+                o = W.unit(c(t) - p - ax * ((c(t) - p) @ ax))
+                b = np.cross(z, o)
+                s = 0.55 + 0.45 * math.sin(math.pi * min(1, 0.15 + t))
+                w.add(c(t), W.frame(z, o), (10 * s, 10 * s, 17), team)
+                for m in (-1, 1):
+                    w.rod([c(t) + b * m * 7, c(t) + b * m * 23 * s - o * 8 * s, c(t) + b * m * 21 * s - o * 27 * s], 6, 5, 20, team, normal=z)
+            h, z = c(0), W.unit(c(0) - c(0.02))
+            for m in (-1, 1):
+                w.plate(h + z * 20 + np.cross(z, ax) * m * 8, ax, z, (13, 9, 30), W.BLUE)
+
+
 def husks(w):
     """Shreds of the last skin it cast, hung in long curls off the outside of the knot."""
     w.part = "shred"
-    for k in range(17):
-        x = 0.07 + 0.90 * k / 17
+    for k in range(34):
+        x = 0.05 + 0.92 * k / 34
         c, z, o, b = frame(x)
         m = 1 if k % 2 else -1
         g = girth(x)
@@ -169,6 +216,7 @@ def build(w):
     skull(w)
     ground(w)
     husks(w)
+    young(w)
     B.plots(w, W.WATER, 9, air=(850, 1080))
     room.open_starts(w)
 

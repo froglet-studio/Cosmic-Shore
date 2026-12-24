@@ -113,6 +113,47 @@ def braid(w):
         w.rod(P, 15, 9, 31, lambda i, k, m=m: W.BLUE if i % 13 == 12 else W.TEAMS[m], normal=n, closed=True)
 
 
+def geysers(w):
+    """Ice blown out of the core at the two places no ring crosses: jets that rise, spread and hang like a fountain's head."""
+    w.part = "geyser"
+    axis = tilt(600)[2]
+    u, v = W.tangent_pair(axis)
+    for m in (-1, 1):
+        for k in range(26):
+            a, wide = k * W.GOLDEN, 0.16 + 0.80 * math.sqrt((k + 0.5) / 26)
+            o = u * math.cos(a) + v * math.sin(a)
+            top = 640 + 470 * (1 - 0.55 * wide)
+            P = [(axis * m * math.cos(wide * t) + o * math.sin(wide * t)) * (440 + (top - 440) * math.sin(min(1.0, 1.15 * t) * math.pi / 2)) for t in np.linspace(0.06, 1, 26)]
+            for i in range(len(P) - 1):
+                g = P[i + 1] - P[i]
+                s = 9 + 15 * i / len(P)
+                w.add((P[i] + P[i + 1]) / 2, W.frame(g, o), (s, 7, np.linalg.norm(g) * (0.84 - 0.25 * i / len(P))), W.BLUE if i == len(P) - 2 else W.TEAMS[(k + (m > 0)) % 3])
+            w.part = "flake"
+            q, z = P[-1], W.unit(P[-1])
+            e, f = W.tangent_pair(z)
+            for s in range(6):                               # each jet ends in one six-armed flake
+                b = s * math.pi / 3
+                h = e * math.cos(b) + f * math.sin(b)
+                w.plate(q + z * 24 + h * 22, z, h, (8, 5, 25), W.TEAMS[(k + (m > 0)) % 3])
+            w.part = "geyser"
+        w.ring(axis * m * 447, axis * m, 60, 24, 12, 16, W.TEAMS[1 + (m > 0)], face="out")
+
+
+def falling(w):
+    """Streams of rubble drawn off the rings, winding in to the core."""
+    w.part = "stream"
+    for k in range(12):
+        P = []
+        for t in np.linspace(0, 1, 60):
+            r = 1090 - 640 * t ** 1.3
+            n = tilt(r)[2]
+            P.append(W.unit(at(r, k * math.tau / 12 + 2.6 * t) / r + n * 0.42 * math.sin(math.pi * t) * (1 if k % 2 else -1)) * r)
+        for i in range(0, 59):
+            g = P[i + 1] - P[i]
+            s = 12 + 7 * math.sin(1.9 * i + k)
+            w.add(P[i], W.frame(g + 0.2 * W.unit(P[i]) * math.sin(i) * 20, P[i]), (s, s * 0.7, np.linalg.norm(g) * 0.72), W.BLUE if i % 9 == 8 else W.TEAMS[(k // 2) % 3])
+
+
 def ground(w):
     """Craters, each a rim of leaning slabs, a peak, and rays of what it threw."""
     rng = np.random.default_rng(SEED + 1)
@@ -172,6 +213,8 @@ def build(w):
     braid(w)
     moons(w)
     ground(w)
+    geysers(w)
+    falling(w)
     rain(w)
     import bodies as B
     B.plots(w, W.WATER, 9, air=(700, 1080))

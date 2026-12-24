@@ -164,6 +164,51 @@ def bite(w):
         w.rod(B.bezier([q, q + FORE * 120 + SIDE * m * 60, q + FORE * 140 - UP * 170 + SIDE * m * 60], 12), 40, 30, 31, lambda i, n: W.BLUE if i == n - 1 else W.TEAMS[i // 3 % 3], normal=FORE, taper=lambda t: 0.75 + 0.6 * math.sin(math.pi * t) - 0.3 * t)
 
 
+def wings(w):
+    """Its two wings, folded back round the head and held off it: long veins that fork, and clear panes between, smoked at the tip."""
+    def at(m, u, v):
+        a = 0.95 + 2.05 * u
+        lat = (v - 0.45) * (0.38 + 0.85 * math.sin(math.pi * (0.10 + 0.80 * u))) + 0.42
+        d = (FORE * math.cos(a) + SIDE * m * math.sin(a)) * math.cos(lat) + UP * math.sin(lat)
+        return d * (1010 + 62 * math.sin(math.pi * u) + 16 * math.sin(19 * v) + 34 * m * (u > 0.8) * (u - 0.8) * 5)
+    nu, nv = 30, 17
+    for m in (-1, 1):
+        for i in range(nu):
+            for j in range(nv):
+                u, v = (i + 0.5) / nu, (j + 0.5) / nv
+                x, y = at(m, u + 0.5 / nu, v) - at(m, u - 0.5 / nu, v), at(m, u, v + 0.5 / nv) - at(m, u, v - 0.5 / nv)
+                vein = j % 4 == 1 or (i % 6 == 5 and (j // 4) % 2 == (i // 6) % 2) or j in (0, nv - 1)
+                smoke = u > 0.72 and (i + j) % 2 == 0
+                band = 0.34 < u < 0.52 and (i + j) % 2 == 0
+                if not (vein or smoke or band):
+                    continue
+                w.part = "vein" if vein else "pane"
+                if vein:
+                    along = y if (i % 6 == 5 and j % 4 != 1) else x
+                    w.plate(at(m, u, v), np.cross(x, y), along, (15, 9, np.linalg.norm(along) * 0.9), W.TEAMS[(j // 6 + (m > 0)) % 3])
+                else:
+                    w.plate(at(m, u, v), np.cross(x, y), x, (np.linalg.norm(y) * 0.8, 5, np.linalg.norm(x) * 0.8), W.TEAMS[(1 if band else 2) - (m > 0)])
+
+
+def pollen(w):
+    """What it carries: spiked grains, each a ball of studs, in a loose cloud round the feelers and the mouth."""
+    rm = D.Room(w)
+    rng = np.random.default_rng(SEED + 3)
+    n = 0
+    w.part = "pollen"
+    for _ in range(4000):
+        d = W.unit(rng.normal(size=3))
+        p = d * rng.uniform(560, 1110)
+        if not rm.free(p, 58):
+            continue
+        for k, s in enumerate(W.fibonacci(14)):
+            w.add(p + s * 24, W.frame(s, d), (11, 11, 17), W.BLUE if k % 7 == 6 else W.TEAMS[n % 3])
+        rm.see()
+        n += 1
+        if n >= 62:
+            break
+
+
 def within(w):
     """The nerve: three bands on the core that gather the rays, crossing behind the face."""
     w.part = "band"
@@ -186,6 +231,8 @@ def build(w):
     bite(w)
     face(w)
     within(w)
+    wings(w)
+    pollen(w)
     B.plots(w, W.WATER, 9, air=(960, 1090))
     room.open_starts(w)
 

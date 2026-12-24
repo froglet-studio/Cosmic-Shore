@@ -103,7 +103,7 @@ def skirt(w):
             r = 700 * (1 - t) ** 1.25 + 95 + 22 * math.sin(7 * t + k)
             h = -(360 + 730 * t ** 0.8)
             q = (_U * math.cos(f) + _V * math.sin(f)) * r + AX * h
-            if 440 < np.linalg.norm(q) < 1160:
+            if 450 < np.linalg.norm(q) < 1146:
                 P.append(q)
         if len(P) > 4:
             w.rod(P, 21, 6, 36, lambda i, n, k=k: W.BLUE if i % 8 == 7 else W.TEAMS[(k // 7) % 3], normal=AX, taper=lambda t: 1.15 - 0.55 * t)
@@ -118,6 +118,25 @@ def skirt(w):
                 w.ring(q + n * 12 * m, n, r, s, s, 13 - 3 * m, W.TEAMS[(k + m) % 3], face="axis")
 
 
+def wisps(w):
+    """Threads the hoop has shed as it rolled: each leaves its back, swings out to the wall and curls up in small turns."""
+    w.part = "wisp"
+    for k in range(30):
+        ph = k * math.tau / 30 + 0.1 * math.sin(3 * k)
+        o, t = _U * math.cos(ph) + _V * math.sin(ph), -_U * math.sin(ph) + _V * math.cos(ph)
+        way = 1 if k % 2 else -1
+        c = o * (R0 - 40 + 150 * math.sin(2.4 * k)) + AX * way * (480 + 60 * math.sin(1.7 * k))
+        P = [c + t * (360 * (s - 0.4)) + (o * math.cos(12 * s + k) + AX * math.sin(12 * s + k)) * (16 + 74 * s) for s in np.linspace(0, 1, 34)]
+        run = []
+        for q in P + [None]:
+            if q is not None and 455 < np.linalg.norm(q) < 1140:
+                run.append(q)
+                continue
+            if len(run) > 5:
+                w.rod(run, 26, 6, 31, lambda i, n, k=k: W.BLUE if i % 9 == 8 else W.TEAMS[(k // 2) % 3], normal=o, taper=lambda s: 0.6 + 0.6 * s)
+            run = []
+
+
 def ground(w):
     """The core is streaked by the wind of it: long low feathers, all blown the one way through the hoop."""
     field = lambda d: W.unit(AX - d * (AX @ d) + 0.35 * np.cross(AX, d) + 1e-6 * _U)
@@ -125,12 +144,12 @@ def ground(w):
     for k, line in enumerate(D.streams(field, 0.115, step=0.035, longest=34, shortest=7, seed=4)):
         mid = line[len(line) // 2]
         dom = W.TEAMS[int((math.atan2(mid @ _V, mid @ _U) / math.tau + 0.5) * 6) % 3]
-        w.rod(line * 428, 15, 7, 26, lambda i, n: W.BLUE if i == n - 1 else dom, normal=W.unit, taper=lambda t: 0.45 + 0.75 * t)
+        w.rod(line * 434, 15, 7, 26, lambda i, n: W.BLUE if i == n - 1 else dom, normal=W.unit, taper=lambda t: 0.45 + 0.75 * t)
         for i in range(3, len(line) - 1, 4):
             g = W.unit(line[i + 1] - line[i])
             b = np.cross(line[i], g)
             for m in (-1, 1):
-                w.plate(W.unit(line[i] + b * m * 0.042 - g * 0.012) * 430, line[i], b * m - g * 0.9, (8, 6, 24), dom)
+                w.plate(W.unit(line[i] + b * m * 0.042 - g * 0.012) * 434, line[i], b * m - g * 0.9, (8, 6, 24), dom)
         if k % 2 == 0:
             w.sow(W.unit(mid + np.cross(mid, field(mid)) * 0.058) * 424, mid, (W.BED, W.CLIMB)[k // 2 % 2])
 
@@ -139,6 +158,7 @@ def build(w):
     roll(w)
     lip(w)
     skirt(w)
+    wisps(w)
     ground(w)
     B.plots(w, W.LEDGE, 10, parts=("sheet",))
     B.plots(w, W.BASKET, 9, parts=("curl", "puff"))
