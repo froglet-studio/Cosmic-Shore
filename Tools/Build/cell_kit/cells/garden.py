@@ -14,7 +14,7 @@ import world as W
 KEY = "garden"
 SEED = 239
 NAME = "Raked Garden"
-DESCRIPTION = "A stone garden on one endless twisted band. Skim the raked gravel, weave between the boulders and fly the round gates: after one lap you are on the underside, after two you are home."
+DESCRIPTION = "A stone garden on one endless twisted band. Skim the raked gravel, weave between the boulders and fly the round gates. After one lap you are on the underside, after two you are home."
 ORIGIN = {
     "maker": "something patient that combed loose mass into lines, and combed it again each time a passing wing disturbed it",
     "today": "no creature arranges mass that is not its own body (ECOSYSTEM 41.3.3)",
