@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-each-cell-now-leaves-out-only-the-ark-hu-9ca910",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-19T09:40:57+00:00",
+  "area": "Ark hull and the prism spatial index",
+  "summary": "Each cell now leaves out only the Ark hull prisms bound to it (Ark.HullIn, from the integrity scan; PrismSpatialIndex.BoundCell, a quiet read of a slot's cell). The first version took the whole hull out of whichever cell held the Ark's centre, so a cell's measure jumped when the Ark sailed out (Gbox 2026-12-19: an empty Scarab cell went Restless for 7.5 s).",
+  "branch": "claude/project-thread-l245ht",
+  "commit": "780d9d58d"
+}

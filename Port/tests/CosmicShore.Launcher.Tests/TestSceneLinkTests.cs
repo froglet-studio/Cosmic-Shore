@@ -91,6 +91,45 @@ namespace CosmicShore.Launcher.Tests
             Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "1312456", "--control-port", "47833" }, s!.PlayerArgs());
         }
 
+        [Fact]
+        public void Warm_PlaysOfflineUnlessTheHostAsksForOnline()
+        {
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5", Key, out _)!.Warm!.Online);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&online=yes", Key, out _)!.Warm!.Online);
+            var s = TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&size=960x540&online=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Online);
+            // online is the player's environment (START ONLINE's), never an argument a link could add
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "5", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
+        [Fact]
+        public void Warm_AiOne_IsAnOnlineAiSeatThatNeverUpdates()
+        {
+            var s = TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=1&update=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Ai);
+            Assert.True(s.Warm.Online);    // an AI seat only plays in a party
+            Assert.False(s.Warm.Update);   // the person's own engine updates; the seat starts what is built
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "5", "--control-port", "47834", "--ai-pilot" }, s.PlayerArgs());
+            Assert.Null(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=yes", Key, out err));
+            Assert.Contains("ai", err);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5", Key, out _)!.Warm!.Ai);
+        }
+
+        [Theory]
+        [InlineData("amoebius://warm?port=47833&owner=1312456", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=0", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=1", true)]
+        public void Warm_UpdateOne_AsksForTheNewestBuild_AndPlaysTheSameHiddenPlayer(string link, bool update)
+        {
+            var s = TestSceneLink.Parse(link, Key, out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(update, s!.Warm!.Update);
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "1312456", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
         [Theory]
         [InlineData(null)]
         [InlineData("")]
@@ -110,6 +149,7 @@ namespace CosmicShore.Launcher.Tests
         [InlineData("amoebius://warm?port=47833&owner=-5")]
         [InlineData("amoebius://warm?port=47833%20--do&owner=5")]
         [InlineData("amoebius://warm?port=47833&owner=5&size=1x1")]
+        [InlineData("amoebius://warm?port=47833&owner=5&update=yes")]
         [InlineData("amoebius://warmer?port=47833&owner=5")]
         [InlineData("amoebius://warm/extra?port=47833&owner=5")]
         public void Warm_BadLinks_AreRefused_EvenWithAKey(string link)

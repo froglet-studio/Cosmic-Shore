@@ -4,6 +4,8 @@
   "landed_days": 14,
   "ignore_branches": [
     "bugledger",
+    "swimlanes-inbox",
+    "swimlanes-status",
     "compute",
     "compute-queue",
     "perf-status",
@@ -19,7 +21,8 @@
     "gh-pages"
   ],
   "non_occupants": {
-    "dbrutus": "an intern (Garrett, 2026-11-08): their branches never occupy a lane; a fix of theirs goes to the lane's occupant to apply"
+    "dbrutus": "an intern (Garrett, 2026-11-08): their branches never occupy a lane; a fix of theirs goes to the lane's occupant to apply",
+    "dependabot[bot]": "a bot: its version bumps are nobody's lane (2026-12-23)"
   },
   "ignore_subjects": "^(chore\\((ai-learn|compute|perf|launch-status|bug-ledger|bugledger)\\)|Merge |merge:? )",
   "vessels": {
@@ -317,6 +320,15 @@
         ".claude/skills/elemental-loop"
       ],
       "note": "Garrett's top priority (2026-11-12). Each vessel is its own lane; this lane is the process and its board."
+    },
+    {
+      "key": "workbenches",
+      "name": "Workbenches: QA them and make the vessels better",
+      "tokens": [
+        "Workbenches"
+      ],
+      "paths": [],
+      "note": "Yash's task from Shombith (2026-12-23). The Workbenches themselves live in froglet-tools; each vessel is still its own lane."
     },
     {
       "key": "ai-system",

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-16-the-ark-now-regrows-the-biggest-hole-fro-3594c7",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-16T09:20:33+00:00",
+  "area": "Voyages: Ark regrowth and the Ark escort",
+  "summary": "The Ark now regrows the biggest hole from its rim inward (ArkReactorSO.woundRadius 30, 0 restores nearest-to-reactor), and an escort keeps a world it has taken below Frenzy (ArkEscortSO.calmTakenWorlds, via the new Cell.ModePhaseCeiling) so the held core stays the squad's colour and healing can run. Found filming the take-the-cell fix: regrowth landed off-frame and taken worlds fell into Frenzy.",
+  "branch": "claude/project-thread-l245ht",
+  "commit": "a009b5e56"
+}

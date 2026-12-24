@@ -50,6 +50,20 @@ is the console's **New run** (`compute.py request` from a terminal), and the con
 Run something by hand only to prove an evaluator before queueing it (`/compute-job` §4). The hourly AI learning sweep
 (`ai_learn.py`) stays as it is.
 
+## Only a party game breaks the rules of the HyperSea (LOCKED rule, Garrett, 2026-12-19)
+
+"A high level rule is that the only thing which can break the rules of the hypersea is a party game, which is a specific
+type of non-elemental arcade game." Every cell, vessel and creature plays by one set of rules in every elemental arcade
+game, arena game, voyage, mission and freestyle; cells differ only in their ecology. A Party game (`ModeGenre.IsParty`,
+Docs/ArcadeRestructure/PLAN.md) may break them, and says so on its card (`PARTY RULES: ...`).
+
+Garrett's companion rule the same week: "consistency is good, exceptions are bad. the moments where we collide with the
+fundamentals and pull the perceived need for exceptions should be the moment we consider broadening our solution space
+instead. ... the response to failing a stress test is to fix the system, not bolt on new problems and call them
+solutions." When a case seems to need an exception, find the flaw in the fundamentals and fix that. The first case was
+Frenzy: escort-voyage cells sat in Frenzy forever on a hand-typed count line, and the fix is one derived load measure for
+every cell, not per-cell or per-mode overrides.
+
 ## A game mode never changes the vessel (LOCKED rule, Shombith, 2026-10-31)
 
 "The vessel kit as designed always stays the same, we just make the game mode interesting." A mode makes itself

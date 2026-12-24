@@ -48,6 +48,8 @@
     <Compile Include="../../src/Shared/Workspace/*.cs" Link="Shared/Workspace/%(Filename)%(Extension)" />
     <Compile Include="../../src/Shared/ParityDiff.cs" Link="Shared/ParityDiff.cs" />
     <Compile Include="../../src/Shared/Bisect.cs" Link="Shared/Bisect.cs" />
+    <Compile Include="../../src/Shared/ToyBoxPlan.cs" Link="Shared/ToyBoxPlan.cs" />
+    <Compile Include="../../src/Shared/LevelFrame.cs" Link="Shared/LevelFrame.cs" />
   </ItemGroup>
 
 </Project>

@@ -26,8 +26,9 @@ kit's voice. Name every number you choose and why. Stop and ask if the change br
 
 ## 2. Rename it where players read it (/vessel)
 
-The name changed for Charge. Update the ability map labels, the HUD lockup text, the control hints and the
-touch profile row for the Stoat so every place a player reads the name agrees.
+The name or the words players read changed for Charge. Update the ability map labels, the HUD lockup text, the control hints and the
+touch profile row for the Stoat so every place a player reads the name agrees. A changed "What players read"
+goes into the ability map's AbilityDescription, word for word.
 
 ## 3. Redraw the ability icon (/ability-icon)
 
@@ -43,4 +44,4 @@ Update Docs/FleetCodex/abilities.json for the Stoat (Charge) and republish the F
 
 In the same PR: `python3 Tools/Build/loop_atlas.py done rw-stoat-xjdn21 --by <person> --status part` (a person turns it to
 signed after flying it). That rewrites the Stoat's Current kit in Docs/LoopAtlas/model/fleet/Stoat.yaml from
-the change and rebuilds model.json, BOARD.md and the work orders. Commit them with the build.
+the change (and its identity: pitch, superlative, vibe, identity, controls) and rebuilds model.json, BOARD.md and the work orders. Commit them with the build.

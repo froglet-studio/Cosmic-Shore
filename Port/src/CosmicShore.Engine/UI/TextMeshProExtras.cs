@@ -112,6 +112,28 @@ namespace CosmicShore.Engine.UI
         public override void SetVerticesDirty() { m_havePropertiesChanged = true; base.SetVerticesDirty(); }
         public override void SetAllDirty() { m_havePropertiesChanged = true; base.SetAllDirty(); }
 
+        /// <summary>
+        /// TMP_Text.SetLayoutDirty: the text's preferred size may have changed, so the layout it sits in re-sizes it. Only
+        /// while active, as TMP does (an inactive text re-lays out when it is enabled: OnEnable marks everything dirty).
+        /// </summary>
+        public override void SetLayoutDirty()
+        {
+            m_havePropertiesChanged = true;
+            if (!IsActive()) return;
+            base.SetLayoutDirty();
+        }
+
+        /// <summary>
+        /// What TMP's setters do for a property that changes the text's shape (text, font, size, spacing, wrapping...):
+        /// re-lay the text out and mark its layout dirty. Without it a title set after the first layout pass kept the
+        /// width its old text had (the arcade card's title stayed at fontSizeMin in its layout group).
+        /// </summary>
+        protected void LayoutChanged()
+        {
+            SetVerticesDirty();
+            SetLayoutDirty();
+        }
+
         Rect LayoutRect()
             => transform is RectTransform rt ? rt.rect : new Rect(0, 0, 20f, 5f);
 

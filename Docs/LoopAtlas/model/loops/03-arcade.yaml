@@ -170,6 +170,13 @@
     fill: 'Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against
       Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a cruise
       change re-times that hull''s Time course in the same PR.'
+  - 'on': n
+    q: 'Since 2026-12-20 (PR #3003) Skim Race''s rings stand on the track''s skim line instead of a random point on a 35 u
+      shell, but its time limits (I1 70 s, I2 80 s, I3 70 s, I4 70 s), the Squirrel AI''s benchmark and the shipped
+      configs were all measured on the old shell, and the simulator''s RingMouth and Hoops switches have never been run
+      (Docs/SKIM_RACE_AI.md section 1). The I3 limit was already below what one pilot can fly (124 s at top speed).'
+    fill: Run the skim race harness with ph.RingMouth=1 and ph.Hoops=1, re-measure each intensity's best time and the AI's
+      finish, and set the limits from those numbers (I3 above 124 s, or a shorter I3 route) in the same PR.
   src:
   - Docs/ElementalLoop/STATUS.md section 3
   - Docs/ARCADE_MATCH_LENGTH.md

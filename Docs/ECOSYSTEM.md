@@ -314,14 +314,12 @@ Phase is the single dial the rest of the ecology reads:
   friendly avoidance, ignore danger prisms (L2). The cell only leaves Frenzy when
   an active force eats its mass back below the Frenzy exit threshold.
 
-**A mode's rule set may move the Frenzy rung onto one domain** (Garrett, 2026-12-01; only the voyages today):
-`CellRuleSetSO.FrenzyMeasure = LargestDomain` makes the Frenzy rung read the largest single domain's live volume
-(`Cell.LargestDomainVolume`: Jade, Ruby or Gold, every source, the controlling squad's own included) against the same
-`FrenzyEnterVolume` / `FrenzyExitVolume` buffer; Restless and the prism-count backstop keep reading the whole cell
-(`CellPhaseRules.Compute(volume, frenzyVolume, ...)`). The voyage harbour lays `MissionCellRules.asset` over every cell
-(`Cell.SetModeRules`), which also moves the fauna cadence to 120 s with the amount per tick scaled to keep the rate
-(caps unchanged) and blocks every Ark's regrowth during a Frenzy (`ArkReactor.MayHeal`). With no rule set, nothing here
-changes. Decision record: `Docs/Voyages/HANDOFF.md` §8.
+**One Frenzy rule in every cell** (Garrett, 2026-12-18 and 2026-12-19: "only a party game breaks the rules of the
+HyperSea"). The whole cell's volume decides Frenzy everywhere; the per-domain measure the voyages used
+(`CellFrenzyMeasure.LargestDomain`, 2026-12-01), the mode phase floor (`Cell.ModePhaseFloor`) and the pen's intruder
+Frenzy (`Cell.ContainmentIntruderFrenzy`) were removed, along with the per-cell switch for the Frenzy vessel rules. The
+voyage harbour still lays `MissionCellRules.asset` over every cell (fauna cadence, no Ark regrowth in a Frenzy);
+that mode-level ecology override is the next exception under review. Decision record: `Docs/Voyages/HANDOFF.md` §8.
 
 ---
 
@@ -2606,7 +2604,7 @@ that is the point of the override being a domain rather than a rule.
 
 ### 22.2 Escalation rides the phase ladder, not a new system
 
-`Cell.ModePhaseFloor` (nullable, default null) lets a mode hold the cell at or above a
+*(Removed 2026-12-19: no mode may hold a phase; only a party game breaks the HyperSea's rules.)* `Cell.ModePhaseFloor` (nullable, default null) let a mode hold the cell at or above a
 phase. The volume ladder still runs every tick; the floor only ever **raises** the
 answer. Cleave floors the cell at Restless once the LEADING domain reaches 25% of the win
 target and Frenzy at 50%, so fauna aggression, steering, danger-immunity and speed all come
@@ -2648,7 +2646,7 @@ It is deliberately **not a wall**: nothing is teleported, no collider is added, 
 creature can still drift out on its own momentum — it just has no reason to and nothing
 to eat there.
 
-**The intruder response.** `Cell.ContainmentIntruderFrenzy` (opt-in) raises the pen to
+**The intruder response** *(removed 2026-12-19, nothing set it)*. `Cell.ContainmentIntruderFrenzy` (opt-in) raised the pen to
 **Frenzy** while `HasPreyInsideFaunaContainment` is true — a confined population that
 detects food goes berserk on it. That is the same phase floor a mode could set by hand,
 driven by the pen instead of by mode progress, so it adds no new ladder. Detection is one
@@ -3887,7 +3885,7 @@ which is the starvation behaviour and therefore never a lost crystal.
   (`WormSegmentFauna.WitherHuskCoroutine`). A kaiju-scale skeleton would be a wall, and its capital
   segments carry **danger prisms** — leaving those standing would strew permanent hazards through
   the cell on every colony death. Revisit only with a decision about what happens to danger prisms
-  in a skeleton.
+  in a skeleton. (A shapeshifter giant does leave its body standing since 2026-12-23: section 26.11.)
 
 ### 26.7 Collider budget — the real cost, stated
 
@@ -4025,6 +4023,35 @@ ties. A lifeform whose limbs form no tree at all (every depth 0) sorts exactly a
 descendants and heart-outward never spends a child before its parent, both on a tree whose geometry
 folds back past the heart; the negative controls are the two retired distance sorts, each of which
 fails that tree. Nothing here was run in the Editor — see `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 26.11 A giant leaves its body standing (Garrett, 2026-12-23)
+
+> Asked "Let a giant's body stay standing when its crystals are taken?", with the stings withering or staying:
+> **"Yes, bodies stay, stingers too."**
+
+A shapeshifter colony (Big, Giant, Kaiju) is many members with one crystal each, and before this a jousted member was
+consumed and the rest closed ranks, so a hunted giant shrank to nothing and left nothing. Now
+(`ShapeshifterColony.Remains.cs`, `ShapeshifterMember.LetTheLimbGo` / `LayDown`):
+
+- **A joust takes a crystal, not a station.** The crystal goes to the pilot as before. The member's limb withers and its
+  prisms stay at their station, carried by the living body. The body does not close ranks round a jousted member.
+- **When the last crystal is taken the whole body is laid down** where it is: every prism in its place, a sting still a
+  sting, in the cell's mass for grazers and vessels (`Fauna.LeaveSkeleton`, the section 26.2 rule). Nothing times it out.
+- **Until then it is the giant's own tissue**: it moves with it, no grazer eats it, and it is not in the targeting grids.
+  Shooting its prisms away works as on the living.
+- **A body that must change shape lays its dead down first**: a member shot to pieces (the living close ranks, as
+  before), or the ecology breaking it apart. A giant carrying dead takes in no free shapeshifter, because its dead hold
+  their stations. A Kaiju that leaves its cell takes its dead with it.
+- **On the stream** there is no new word: the topology stops naming the member, in the jousted style, with the layout
+  unchanged, and a guest's copy carries it the same way. A guest who joins after a joust sees that station empty.
+
+**Colliders:** none are added; the body's prisms are already under the proximity collider LOD, and now they persist, as
+section 26.7 says of every skeleton. **Volume:** a Big or Giant inside its cell leaves mass that counts, so a cell full of
+dead giants climbs its phase ladder until something eats them. A Kaiju circles outside the membrane, where no cell's
+grazers reach: its body stands there until a vessel takes it apart. Watch that in play first.
+
+**Not changed:** the worm colony (its chain splits at a kill, so there is no body to hold; section 26.6), and swarms,
+which have no body prisms of their own. Never run in Unity: hand tests in `UNITY_VERIFICATION_CHECKLIST.md`.
 
 ---
 
@@ -13968,3 +13995,147 @@ the library as a colony.
 No trigger for conversion (extinction and restoration are a proposal); no swarm that fuses into a giant; no galaxy
 rarity rule in any spawn profile; shapeshifters in no other cell; no replication (a shapeshifter is for worlds one
 simulation owns).
+
+## 72. Cells made from a Python file: the cell kit (Garrett, 2026-12-21)
+
+"Dozens of different cells as soon as we can make them. Go for quality first." A cell's world is now data.
+`Tools/Build/cell_kit/cells/<key>.py` states the world, the cast and the pictures to take; `cell.py write` makes the
+layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
+In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
+referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
+`cell_kit/lineup.py` and `cell_kit/lineup_next.py`.
+
+- **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
+  yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
+  416 to 1176 units. The clip test finds nothing in the shipped Garland and Hesperides bakes and finds a planted clash.
+- **A plant's size is the cell's** (`FloraVariantTuning.PlantScale`), its species is not: each plant config is the
+  canonical asset with only population, planting ground and plant size changed. Creatures are referenced, not copied.
+- **The ladder** is the /ecology section 7 rule, from the measured world, the fauna at their caps and the grown planting.
+- **Medusae**: six jellyfish on the octahedron's corners, each trailing its tentacles towards the next, in a skew
+  hexagon that closes. Open crowns make it one loop to thread. 10,970 prisms.
+- **Combwild**: four stands of three combs, one of each team, with a flying lane between and a waggle dance hanging
+  between every two stands. Two bee hives work it. 5,397 prisms.
+- **Sea Fans** (2026-12-22): twelve fans grown by space colonisation, all square to one swirl round the core, two windows
+  in each. 5,349 prisms. **Nautilus**: one shell widening tenfold in 1.3 turns, two rooms in three open on one side, a
+  door through every wall. 8,128 prisms. **Whale Fall**: one skeleton curled round the core, 26 pairs of ribs to fly
+  down. 2,064 prisms. **Orb Webs**: six webs joined by twelve lines, each with one open sector. 7,588 prisms.
+
+**Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
+to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
+game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
+decided and built):
+
+- **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
+- **A plant that grows into a form the size of a cell's subject** (sixteen of the first 24 cells). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
+  plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
+  `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
+  whole sphere), `rootStandoff` so neighbouring roots do not refuse each other's ground, and `terminalWhorlInPlane` so a
+  fan's blooms face the way the fan does. `PlantScale` makes the garden plant the cell's subject. Species:
+  `Tools/Build/author_drawn_flora_assets.py`. **Thistledown** (Ball) and **Anemone** (Cone) followed, each with its cell.
+  **Quill, Fiddlehead and Snowflake** (cells Plumes, Fiddleheads, Snowfall) needed three more dials, all neutral on every
+  other plant: `leafArrangement` (leaves in opposite pairs, across the plane a shoot curls in or in it, a second pair
+  standing on the ends of the first), `whorlBelly` (leaf length follows a vane: short, long, short) and `curlDegrees` (a turn
+  that grows with the square of the depth, so a stem ends in a coil). And one rule, `holdsForm`, on all six: a plant that is
+  one figure **stops when its shoots are full length** and then only grows back what was eaten, where it was eaten. Before
+  it, a finished figure went on sprouting stray shoots from its limbs until its budget was spent, which the offline pictures
+  could not show, because the preview stops when the shoots do. A finished figure's reproduction maturity is measured
+  against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
+  one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
+  which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
+  dial. The forms a stem and a leaf cannot make are `FigureFlora`'s (section 73): **VenusBasket, TwinHelix and Aurora** (cells
+  Glass Sponge, Double Helix, Curtains) and **SeaFan**, which brought half of Sea Fans to life. With them every one of the
+  first 24 concepts is a cell, and every living subject in them grows.
+- **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
+  with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
+  of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
+  nothing, and gives up by the clock, not by ticks. Nothing grows from a limb that is fading out (`Spindle.IsLeaving`). A
+  limb from the pool is a new node, whatever it was before. A stem prism eaten from a limb that its children hold up is
+  laid again. A figure is finished when a whole round over its nodes adds nothing, because a birth that waits too long in
+  the queue is dropped. A mending tick passes over many whole nodes, so a bite closes in seconds, not minutes.
+  A shoot eaten to the ground starts again at the crystal, for as long as any other prism of the plant still stands; the
+  last prism eaten still frees the crystal, as for every plant.
+- **The origins of all 24 drawn forms**, agreed with
+  Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
+  21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.
+- **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.
+- **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
+
+**The fallen fauna and Volvox** (2026-12-24, the five fauna rows of the lineup). In four of them the standing thing is a dead
+giant with its stings still live, so the danger prisms are part of the drawing, and the living kind is in the cell too:
+
+- **Moth Court**: six luna moths, wings open, each with four eyespots cut right through. Silkmoths fly among them and a
+  living Luna Moth circles outside. 8,400 prisms.
+- **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
+  outside. 9,829 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 15,099 prisms.
+- **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
+  inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
+- **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
+  8,692 prisms, and 534 more in each globe.
+
+**The second lineup's first five** (2026-12-24):
+
+- **Shed Skin**: a serpent's whole skin wound round the core, a tunnel of scales with the mask of the head on its end and four
+  tears in the belly. 6,361 prisms.
+- **Jaws**: twelve open pairs of jaws along one winding lane, each bigger than the last; the front teeth sting. 5,688 prisms.
+- **Puffer Circles**: six ridged rings a small fish ploughed, with a furrow leading from each to the next. 7,800 prisms.
+- **Brain Coral**: folded walls right round the core, canyons between, doors through the walls and open mouths in the floor. 8,433 prisms.
+- **Rose**: one bloom of fifteen petals with the core in its heart. 7,941 prisms.
+
+The last two are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
+BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
+
+**A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
+`author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
+giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
+colonies share three circles square to one another at one phase (`ShapeshifterSeats`), so no two centres come nearer than one
+circle radius (harness bar B29), and the eight cube-corner directions stay free for the cell's own world. A lost giant is
+replaced by the population rule, into the lowest free seat. **A known cost:** a seated giant that dies stands on a circle the
+others swim (section 26.11), so they pass through its body until it is eaten or broken.
+
+Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
+
+Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
+rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a form that was drawn prism by prism.
+
+- **The figure is a table** (`FloraFigure`, `_SO_Assets/Lifeforms/Figures/<Species>.bytes`): each prism's pose, size, the prism its
+  limb grows from, and its ring. It is drawn in Python (`Tools/Build/flora_figure.py`; the fungi in `fungi_figures.py`),
+  where the clip test, the crystal's room and the pictures read the same numbers the game grows.
+  `author_figure_flora_assets.py` writes the table, the prefab and the four configs. A new plant needs no C#.
+- **Growth is the law of 26.10.** The builder finds each prism's limb: the shortest-step path from the crystal through its
+  neighbours. In the game a prism is laid only while the one its limb grows from stands, one ring a grow tick, through the
+  growth pump. A finished plant stops, and regrows only what was eaten, from the heart outward.
+- **One drawing serves four elements**, because none of the changes can make two prisms meet. Time is the drawing. Charge is
+  the drawing, all danger. Mass is the box x0.64 on sites x1.92, which is exactly what its shield reaches. Space is sites x2
+  with prisms twice as long and thinner at the same volume, so it out-spans Mass.
+- **A form with a front says so** (`FloraFigure.Faces`, a flag in the table; `Figure.faces` in the drawing): it stands with its
+  local z level, square to its axis, as a fan of `PhyllotacticFlora` does. Every other figure is turned at random. That is
+  how a cell lays curtains along a ring. A long thin form has many rings, so its drawing may also set `pace`.
+- **The crystal is the light inside**: under the cap, in the throat, in the middle of the cage. Each drawing leaves it at least
+  6.5 u, which is what the Mass crystal's swing needs after the spread. `Plant` lifts the plant by the crystal's height, so
+  a planting site is still where the foot stands.
+- **Limbs are cloned, not pooled**: each is stretched to its own bond, which `SpindlePool` does not undo.
+- `Spindle.IsLeaving` says a limb is fading. It still stands in the hierarchy then, so growth asks before using it.
+
+Species: LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar (176 to
+516 prisms, 30 to 85 u across). Not drawn: coral spire (the Coral plant is one), jelly ear, and fairy ring and mycelium
+web, which are a way of standing plants together and became a cell.
+
+Two more, drawn in `bloom_figures.py` (2026-12-24): **Rose** (489 prisms, a cupped bloom on a thorned stem) and **BrainCoral** (543, a
+dome of winding walls). The same growth check passed for both on all four elements.
+
+Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
+round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
+plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
+world; what each asks of the game is in its `ORIGIN`.
+
+**Subjects of a cell** (`Tools/Build/subject_figures.py`, drawn at a fifth of the size they are planted): **VenusBasket** (687
+prisms, a woven basket with its crystal in the foot; cell Glass Sponge), **TwinHelix** (284, climbs and leans over to ride the
+core's curve; cell Double Helix) and **Aurora** (361, a folded curtain with a gate at its crystal; cell Curtains)
+and **SeaFan** (502, a lace fan; six of the twelve in Sea Fans are alive now, and the old six between them are skeleton).
+`check_flora_live_growth.py VenusBasket TwinHelix Aurora SeaFan` grows, bites and mends them whole in all four elements.
+
+Held offline: the growth code grew, rested and mended all forty plants (ten species, four elements) after three
+bites each. Not run in Unity: the hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

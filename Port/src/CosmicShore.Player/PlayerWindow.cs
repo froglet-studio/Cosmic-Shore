@@ -58,6 +58,12 @@ namespace CosmicShore.Player
         /// <summary>--render-from N: skip drawing before frame N (a test run ticks through menus fast, then renders).</summary>
         public static int RenderFrom;
 
+        /// <summary>
+        /// --unattended: nobody is at the window, so the first-run prompts are closed unanswered (nothing granted) until
+        /// the menu is up, as an agent's <c>--arcade</c> run does. For a film of the menu's Toy Box.
+        /// </summary>
+        public static bool Unattended;
+
         /// <summary>--fullscreen: open full-screen at the desktop's resolution (F11 still toggles).</summary>
         public static bool StartFullscreen;
 
@@ -124,6 +130,7 @@ namespace CosmicShore.Player
             _boot?.Dispose();
             _inputBridge?.Dispose();
             Control?.Dispose();
+            EngineLink.Dispose();
         }
 
         /// <summary>Called after GL is up, before the game boots — a mobile host adds its touch backend here.</summary>
@@ -220,15 +227,20 @@ namespace CosmicShore.Player
             // Unity. Time.Advance caps deltaTime at the project's Maximum Allowed Timestep, so a slow frame
             // cannot run away the simulation. FrameTimingManager measures the real frame in both kinds of run.
             float step = Scripted ? 1f / 60f : (float)dt;
+            if (EngineLink.Active) EngineLink.ApplyInput(_inputBridge);
+            FilmCamera.Restore();   // the game's camera is back where the game left it before anything reads it
             _inputBridge.BeforeTick();
             BeforeTick?.Invoke(step);
             _script.BeforeTick(_frameIndex);
             // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
             // headless run does: closed unanswered, nothing granted (UnattendedBoot).
             // A host's player (--owner) is a person's: they answer the prompts themselves, in the host's slot.
-            if (ArcadeAutoStart.Wanted && Control != null && HostWindow.Owner == 0 &&
+            if ((Unattended || (ArcadeAutoStart.Wanted || ToyBoxRun.Busy) && Control != null) && HostWindow.Owner == 0 &&
                 !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
+            ToyBoxRun.Tick(_frameIndex);
+            HubParty.Tick(_frameIndex);
+            AiSeat.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
             if (ModelViewer.Path != null)
             {
@@ -240,8 +252,9 @@ namespace CosmicShore.Player
             UpdateNetTitle();
             long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             CosmicShore.Engine.GameLoop.PhaseTiming = s_timing || SessionReport.Enabled || PlayerDiagnostics.Visible;
+            PlayerAudio.Hush(HostWindow.Owner != 0 && _window is IWindow { IsVisible: false } && !EngineLink.Active);
             _boot.Tick(step);
-            if (_boot.QuitNow || !HostWindow.HostAlive()) _window.Close();
+            if (_boot.QuitNow || HostProcess.Gone || !HostWindow.HostAlive()) _window.Close();
             ParityRun.AfterTick(_frameIndex);
             // One clock for every frame figure (session report, F3, the control port, the game's DiagnosticsHUD):
             // the frame the loop just completed, as FrameTimingManager measured it.
@@ -257,15 +270,49 @@ namespace CosmicShore.Player
                     + $" | avg/30: {CosmicShore.Engine.GameLoop.Current?.TakePhaseReport(30)} | {GcReport()}");
             _inputBridge.AfterTick();
             if (HostIdle) System.Threading.Thread.Sleep(70);
+            else if (HostBooting) PaceBoot();
+        }
+
+        /// <summary>
+        /// A host's warm player booting behind the host's window, hidden, with nothing asked of it (Shombith, 2026-12-21:
+        /// "everything is very slow in the actual Atlas because the engine is starting"): the boot ticks at most 60 times
+        /// a second and draws a frame only every <see cref="BootDrawMs"/> ms, so it leaves the CPU and the GPU to the
+        /// host. A `play`, a screenshot or a shown window runs at full speed at once.
+        /// </summary>
+        bool HostBooting => HostHidden && !BootDone;
+
+        const double BootTickMs = 1000.0 / 60, BootDrawMs = 250;
+        long _bootTickAt, _bootDrawAt;
+
+        void PaceBoot()
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            double ms = (now - _bootTickAt) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            if (_bootTickAt != 0 && ms < BootTickMs) System.Threading.Thread.Sleep((int)(BootTickMs - ms));
+            _bootTickAt = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
+
+        /// <summary>While booting hidden, true for the frames that are drawn (one every <see cref="BootDrawMs"/> ms).</summary>
+        bool BootDrawDue()
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (_bootDrawAt != 0 && (now - _bootDrawAt) * 1000.0 / System.Diagnostics.Stopwatch.Frequency < BootDrawMs) return false;
+            _bootDrawAt = now;
+            return true;
         }
 
         /// <summary>
         /// A host's warm player (--owner) with its window hidden, booted and with nothing asked of it: it ticks a few
         /// times a second and draws nothing. A `play` on its way to a level, a screenshot and a shown window all run at full speed.
         /// </summary>
-        bool HostIdle => HostWindow.Owner != 0 && !Scripted && _window is IWindow { IsVisible: false }
-                         && (ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames)   // the boot itself runs at full speed
-                         && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+        bool HostIdle => HostHidden && BootDone;
+
+        /// <summary>A host's warm player, hidden, with nothing asked of it: no `play` on its way, no screenshot wanted.</summary>
+        bool HostHidden => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
+                           && !ArcadeAutoStart.Busy && !ToyBoxRun.Busy && Control is not { WantsFrame: true };
+
+        /// <summary>The boot is over: the menu came, or it has had <see cref="BootFrames"/> frames (paced while hidden, HostBooting).</summary>
+        bool BootDone => ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames;
 
         const int BootFrames = 3600;
 
@@ -303,7 +350,10 @@ namespace CosmicShore.Player
             int w = vs?.w ?? winW, h = vs?.h ?? winH;
             Screen.width = w;
             Screen.height = h;
-            if (HostIdle) { _frameIndex++; return; }
+            FilmCamera.Apply(_frameIndex);
+            if (HostIdle || (HostBooting && !BootDrawDue())) { _frameIndex++; return; }
+            // An AI seat (--ai-pilot) plays at full speed but nobody looks at its hidden window: it draws only a frame asked for.
+            if (AiSeat.On && _window is IWindow { IsVisible: false } && Control is not { WantsFrame: true }) { _frameIndex++; return; }
             if (_frameIndex + 1 < RenderFrom && !_shots.ContainsKey(_frameIndex + 1) && !FrameRecorder.Wants(_frameIndex + 1) && Control is not { WantsFrame: true })
             {
                 _frameIndex++;
@@ -333,7 +383,7 @@ namespace CosmicShore.Player
             _gl.ClearStencil(0);
             _gl.Clear(ClearBufferMask.DepthBufferBit | ClearBufferMask.StencilBufferBit);
 
-            _ui.Render(w, h);
+            if (!FilmCamera.HidesHud) _ui.Render(w, h);   // a trailer shot is the game, not its HUD
             _gpu?.Begin(6);
             RenderCpuSplit.Begin(RenderCpuSplit.Present);
             if (vs != null)
@@ -362,6 +412,7 @@ namespace CosmicShore.Player
             if (FrameRecorder.TryPath(_frameIndex, out var recPath))
                 Capture(recPath, w, h);
             Control?.AfterPresent(p => Capture(p, w, h), w, h);
+            if (EngineLink.Active) LinkReadBack(w, h, renderMs);
             if (Scripted && _frameIndex >= _lastFrame)
             {
                 _boot.Log.PrintSummary();
@@ -522,6 +573,48 @@ namespace CosmicShore.Player
             _virtualFbo = _gl.GenFramebuffer();
             _gl.BindFramebuffer(FramebufferTarget.Framebuffer, _virtualFbo);
             _gl.FramebufferTexture2D(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, TextureTarget.Texture2D, _virtualColor, 0);
+        }
+
+        readonly uint[] _linkPbo = new uint[2];
+        int _linkW, _linkH;
+        long _linkDrawn, _linkPending;
+
+        /// <summary>
+        /// The frame to the host's link (<see cref="EngineLink"/>): read into one pixel-pack buffer while the one
+        /// filled last frame is mapped and sent, so the read-back never waits on the GPU's current frame.
+        /// </summary>
+        unsafe void LinkReadBack(int w, int h, double renderMs)
+        {
+            if (!EngineLink.Fits(w, h)) return;
+            long bytes = (long)w * h * 4;
+            if (_linkPbo[0] == 0) _gl.GenBuffers(2, _linkPbo);
+            if (w != _linkW || h != _linkH)
+            {
+                foreach (var b in _linkPbo)
+                {
+                    _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, b);
+                    _gl.BufferData(BufferTargetARB.PixelPackBuffer, (nuint)bytes, null, BufferUsageARB.StreamRead);
+                }
+                _linkW = w; _linkH = h; _linkDrawn = 0;
+            }
+            int write = (int)(_linkDrawn & 1);
+            _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, Control?.VirtualSize != null && _virtualFbo != 0 ? _virtualFbo : 0u);
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write]);
+            _gl.ReadPixels(0, 0, (uint)w, (uint)h, PixelFormat.Rgba, PixelType.UnsignedByte, null);
+            long previous = _linkPending;
+            _linkPending = _frameIndex;
+            if (++_linkDrawn > 1)
+            {
+                _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, _linkPbo[write ^ 1]);
+                void* src = _gl.MapBufferRange(BufferTargetARB.PixelPackBuffer, 0, (nuint)bytes, MapBufferAccessMask.ReadBit);
+                if (src != null)
+                {
+                    FrameTimingManager.TryGetLastFrame(out _, out double simMs);
+                    EngineLink.Publish(src, w, h, previous, LastFrameMs() > 0 ? LastFrameMs() : renderMs, simMs);
+                    _gl.UnmapBuffer(BufferTargetARB.PixelPackBuffer);
+                }
+            }
+            _gl.BindBuffer(BufferTargetARB.PixelPackBuffer, 0);
         }
 
         unsafe void Capture(string path, int w, int h)

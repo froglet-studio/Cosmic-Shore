@@ -955,6 +955,11 @@
      "on": "n",
      "q": "Since 2026-12-05 the Stoat cruises at 48, 20% slower (cb8a1c7ac), but its Time game's Slingshot course stays cut for 60 (SlingshotCourse.StoatThrottleScaler). Every corner stays flyable, yet a ~460 u leg now takes about 9.6 s at cruise instead of 7.7, so the race runs about a quarter longer and its rungs were judged at the old speed.",
      "fill": "Re-time the Slingshot rungs at 48 with the course harness (slingshot_course_harness) and check the race against Docs/ARCADE_MATCH_LENGTH.md; re-cut the legs for 48 only if a race now runs past its band. Rule for any hull: a cruise change re-times that hull's Time course in the same PR."
+    },
+    {
+     "on": "n",
+     "q": "Since 2026-12-20 (PR #3003) Skim Race's rings stand on the track's skim line instead of a random point on a 35 u shell, but its time limits (I1 70 s, I2 80 s, I3 70 s, I4 70 s), the Squirrel AI's benchmark and the shipped configs were all measured on the old shell, and the simulator's RingMouth and Hoops switches have never been run (Docs/SKIM_RACE_AI.md section 1). The I3 limit was already below what one pilot can fly (124 s at top speed).",
+     "fill": "Run the skim race harness with ph.RingMouth=1 and ph.Hoops=1, re-measure each intensity's best time and the AI's finish, and set the limits from those numbers (I3 above 124 s, or a shorter I3 route) in the same PR."
     }
    ],
    "src": [
@@ -1780,6 +1785,11 @@
      "on": "nx",
      "q": "No Ark heals during a Frenzy, its own held nucleus too (Docs/Voyages/HANDOFF.md, 'Missions frenzy and fauna rules', PR 2489). Since 2026-12-18 one Frenzy rule serves every cell (d7a648aac, Garrett's design yes) - the voyage's Frenzy reads the whole cell instead of the largest domain, the Ark's own hull no longer counts, and it ends at 85% of the entry volume - so the squad's trail adds to a Frenzy shared with every rival and creature in the cell. A cultivator who grows the squad's volume can still stop the Ark regrowing, now together with everyone else. Is that tension meant to be part of 'the Ark regrows', and how does a player learn it?",
      "fill": "It is meant. The cultivator's job in a voyage becomes holding the whole cell just short of the centre of the volume indicator, and a destroyer's becomes taking it back down below the exit line so the Ark heals again; the nucleus pulsing in the danger colour is the lesson, and a crew line the first time it happens names the cause."
+    },
+    {
+     "on": "nx",
+     "q": "Since 2026-12-19 a locked rule says only a party game breaks the rules of the HyperSea (Docs/claude/LOCKED_RULES.md, PR #3007), and Docs/ECOSYSTEM.md now names the voyage harbour's MissionCellRules overlay (fauna every 120 s, no Ark regrowth in a Frenzy, laid over every cell by VoyageHarbour through Cell.SetModeRules) as the next exception under review. The step \"The Ark regrows\" leans on that overlay: if it goes, what stops an Ark healing in a Frenzy?",
+     "fill": "Derive it instead of laying it on: an Ark heals from its held nucleus, and a nucleus in a Frenzy cell is contested by every creature and rival, so it is not held while the cell is in Frenzy. Then the no-heal rule falls out of what a held nucleus means in every cell, the harbour overlay keeps only what is truly ecology (or goes), and MissionFrenzyRulesTests checks the derived rule."
     }
    ],
    "src": [
@@ -3992,6 +4002,15 @@
  "fleet": {
   "Angler": {
    "label": "Angler",
+   "identity": {
+    "playerPitch": "The fleet's strategist. Hold the lure light out to draw wild fauna, tame the ones you hold, and lead them as a school of two halves. Paint the prisms you want gone with RT, erase mistakes with LT, and let go to throw one half at what you painted; the next paint sends the other half.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Dash to the School",
@@ -4311,6 +4330,15 @@
   },
   "BrittleStar": {
    "label": "Brittle Star",
+   "identity": {
+    "playerPitch": "A one-touch flyer built round a cockpit and a five-pointed support ring. Swap between Speed, Creation, Space and Charge modes - five guns that overheat, or five cords that whip and stiffen into sabers - turn the ring to bring a turret to bear, and throw spare rings as bombs.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Speed Mode",
@@ -4625,6 +4653,16 @@
   },
   "Dolphin": {
    "label": "Dolphin",
+   "identity": {
+    "playerPitch": "Thread the narrowest needles at the highest speeds to build max charge, then drift sideways into a crystal to release one of the biggest blasts in the Hypersea.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Drift Charge",
@@ -4991,6 +5029,16 @@
   },
   "Goby": {
    "label": "Goby",
+   "identity": {
+    "playerPitch": "Two seats, one hull, like a goby and the pistol shrimp it shares a burrow with. One player flies the Goby, the hull, on two thumbs and lays the path; the other rides that path side on as the Pistol, a sidescroller - diving down the hills, launching into clusters and firing vortex rings. D-pad left or right swaps seats; the AI takes the empty one.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Dart",
@@ -5291,6 +5339,15 @@
   },
   "Grizzly": {
    "label": "Grizzly",
+   "identity": {
+    "playerPitch": "A flying siege tank - big, slow, and explosive. Charge devastating shots, dig in to reload, rush and ride your own shockwaves, and set whole areas on fire. Best at deleting big clusters of enemy prisms in one blast.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Rush",
@@ -5632,6 +5689,15 @@
   },
   "Honeyguide": {
    "label": "Honeyguide",
+   "identity": {
+    "playerPitch": "Two seats, one hull, like the honeyguide bird and the honey badger it leads. The Honeyguide flies the hull and rides trails: touch a trail of a domain the battery holds, nose along it, and slip to its end. The Ratel plays the Dynamo, a hex puzzle: every pattern made charges the battery and fires its own card. D-pad left or right swaps seats; the AI takes the empty one.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Slip",
@@ -5935,6 +6001,15 @@
   },
   "Jacks": {
    "label": "Jacks",
+   "identity": {
+    "playerPitch": "Two jacks herd the cell's wildlife. Herding, run each jack with a thumb, lift it to leave a decoy, pull a trigger to dash both jacks to it, and call the herd. Netting, fly them, one fish under each thumb, with a net between them that opens as the sticks go apart. D-pad left or right switches between herding and netting.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Decoys",
@@ -6186,6 +6261,15 @@
   },
   "JewelWasp": {
    "label": "Jewel Wasp",
+   "identity": {
+    "playerPitch": "Small, quick and patient. Sting any creature in the cell and it is yours to fly: drink the rival's mass with its mouth, strike their vessels with its body. Sting a plant and it grows. Press A to leave.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs"
+    ]
+   },
    "verbs": {},
    "board": {
     "Time": "x x x",
@@ -6215,6 +6299,16 @@
   },
   "Manta": {
    "label": "Manta",
+   "identity": {
+    "playerPitch": "Soar at high speed through open spaces to create the biggest blocks in the Hypersea, or skim your opponents trail to steal theirs.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Yawstery",
@@ -6551,6 +6645,16 @@
   },
   "Meerkat": {
    "label": "Meerkat",
+   "identity": {
+    "playerPitch": "Digs its own way. The reticle on its nose is the tunnel it would form; bend it with the right stick, shorten it with LT, and RT ripples the wormhole open and dives you through it, out the far end with the speed you went in with. Everyone sees the bridge it leaves.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Ride",
@@ -6847,6 +6951,16 @@
   },
   "Orca": {
    "label": "Orca",
+   "identity": {
+    "playerPitch": "Four seats, one hull - a helm and three gunners. The helm flies with two thumbs, boosts on the right trigger and rings the hull in danger prisms on the left; each gunner looks out of a stabilized turret and flies the missile it releases. Every empty seat is flown by the AI. Keys 1-4 or the D-pad change seat.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Boost Tank",
@@ -7209,6 +7323,15 @@
   },
   "Rhino": {
    "label": "Rhino",
+   "identity": {
+    "playerPitch": "A plough. Your hull shoves every prism it hits aside, and a shoved prism that hits another breaks both. Pull a trigger to throw the furrow that way, and run flat out to wind up the ramp.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Momentum",
@@ -7543,6 +7666,15 @@
   },
   "Scarab": {
    "label": "Scarab",
+   "identity": {
+    "playerPitch": "Roll a ball you made yourself. Analog throttle and drift, a side-bump juke, and crystal-funded switch rings - the Rocket League vessel, tuned for Astro League.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Throttle",
@@ -7840,6 +7972,15 @@
   },
   "Serpent": {
    "label": "Serpent",
+   "identity": {
+    "playerPitch": "Navigate with just one thumb and place seeds that will steal ALL local blocks into a wall that can be sheilded. Use walls to disrupt enemy volume and navigation.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Solid Fuel Pellets",
@@ -8133,6 +8274,15 @@
   },
   "Shrike": {
    "label": "Shrike",
+   "identity": {
+    "playerPitch": "A slow sniper that docks to whatever it touches. Weave nests walled in super-shielded plates, pierce anything with the Void Lance, sling across the cell on a tether, and paint targets for the missiles your nests launch.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Void Sling",
@@ -8494,6 +8644,15 @@
   },
   "Sparrow": {
    "label": "Sparrow",
+   "identity": {
+    "playerPitch": "The classic arcade flyer. Use your Pulsefire Cannons and Skyburst Rockets to destroy enemy blocks, flora, fauna, structures, everything...",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Afterburner",
@@ -8798,6 +8957,16 @@
   },
   "Squirrel": {
    "label": "Squirrel",
+   "identity": {
+    "playerPitch": "Get in your flow and stay there. Hard decisions are for other classes. You’re here to bounce around and ride your speed tubes, leaving a wake of creation and destruction.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Skimming",
@@ -9211,6 +9380,15 @@
   },
   "Starling": {
    "label": "Starling",
+   "identity": {
+    "playerPitch": "A swarm, not a ship. The starlings roam the cell on their own after each objective in turn - the omnicrystal, elemental crystals, rival vessels, rival mass. You turn the view and pick one card from every hand; the cards you pick are what your swarm becomes.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Pick the Time card",
@@ -9412,6 +9590,15 @@
   },
   "Stoat": {
    "label": "Stoat",
+   "identity": {
+    "playerPitch": "Never flies straight for long. Squeeze one trigger to lay a black hole on that side and fly past it to swing round; squeeze both to lay two holes ahead and slingshot straight through them, faster. A faint reticle only you see shows the path. Every hole that collapses throws a space-time ripple that strips rivals.",
+    "controls": [
+     "one-stick",
+     "one-mouse",
+     "keyboard",
+     "one-thumb"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Timed Slingshot",
@@ -9746,6 +9933,16 @@
   },
   "Swordfish": {
    "label": "Swordfish",
+   "identity": {
+    "playerPitch": "All sword. Your triggers swing a blade that cuts every prism it touches; hold both to light it, and a lit blade lays afterimages of itself. Run flat out and the ramp winds you up to the fastest top speed in the fleet.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Quickdraw",
@@ -10041,6 +10238,16 @@
   },
   "Thresher": {
    "label": "Thresher",
+   "identity": {
+    "playerPitch": "A small, nimble hull towing a heavy wrecking ball on a chain. Turn hard and snap back and the ball whips round; wind the chain out and let it reel in, and it cracks red-hot through everything. Plant it and swing round it to sling yourself off.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Plant",
@@ -10389,6 +10596,16 @@
   },
   "TigerMoth": {
    "label": "Tiger Moth",
+   "identity": {
+    "playerPitch": "Slow, wide and quiet, like the Butterfly - until a bat comes. Hold to shut your wings and drop the way your dust falls; let go and you fly on down the line you fell.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Drop",
@@ -10680,6 +10897,15 @@
   },
   "Urchin": {
    "label": "Urchin",
+   "identity": {
+    "playerPitch": "Don't mess with me or I will shoot. I will shoot anyway, but don't mess with me.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Slip",
@@ -11188,6 +11414,16 @@
   },
   "Wrasse": {
    "label": "Wrasse",
+   "identity": {
+    "playerPitch": "Two seats, one hull, like a cleaner wrasse and the grouper it keeps clean. One player flies the Grouper, the hull; the other flies the Wrasse, a kite on the hull's own plane - its head picks enemy prisms off, its tail lassos motes into blasts, prism clusters, saved boosts and crystal rams. D-pad left or right swaps seats; the AI takes the empty one.",
+    "controls": [
+     "two-stick",
+     "two-mice",
+     "keyboard",
+     "two-thumbs",
+     "gyro"
+    ]
+   },
    "verbs": {
     "Time": {
      "ability": "Saved Boosts",
@@ -11830,6 +12066,48 @@
    },
    "src": [
     "Docs/BLACK_HOLE.md 5.5.2 (PR #2972), Docs/Stoat/MASS_PLAN.md, 2026-12-19"
+   ]
+  },
+  {
+   "id": "party-amoebius-test",
+   "name": "Party up in an Amoebius test",
+   "area": "tooling",
+   "is": "An Amoebius scenario plays a party end to end (invite, accept, AI seat, match, leave) before each multiplayer merge.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-20 Amoebius drives the game's own party from its control port (party invite, accept, leave, join MODE; PR #3018) and can add an AI seat that takes the invite, presses GO and is flown by the game's AI (PR #3020); two headless players already played one Switchback match together that way. The party's hand tests stay manual: B58's leaver half (a Leave stops advertising at once, Docs/PartySystem/BUGS.md) and B52's editor-host plus built-guest check (Docs/Multiplayer/BUGS.md) were both written as four-person or two-machine steps, and arc.social's Party up step (AI fills the empty seats) has never been flown. Turn them into one Amoebius scenario (host, guest, AI seat, a fifth player watching the row) that runs before a party or multiplayer merge, and let the atlas show its last result on arc.social."
+   },
+   "src": [
+    "Port PRs #3018 and #3020, Docs/PartySystem/BUGS.md B58, Docs/Multiplayer/BUGS.md B52, 2026-12-20"
+   ]
+  },
+  {
+   "id": "mode-override-review",
+   "name": "Review every mode override against the HyperSea rule",
+   "area": "game",
+   "is": "A check that lists every place a mode bends the HyperSea's rules outside a party game, so each one is reviewed.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "Since 2026-12-19 only a party game may break the rules of the HyperSea (LOCKED_RULES.md, PR #3007), and Garrett's companion rule is to fix the system rather than bolt on an exception. The Frenzy exceptions were removed by hand (#2968, #3009), but nothing finds the rest: CellRuleSetSO assets laid on with Cell.SetModeRules, per-mode vessel switches, mode-only phase or spawn rules. A small check (a Tools/Build script, run by /ship and shown on the atlas as a lens on game cards) would list each override that sits outside a ModeGenre.IsParty game, with its file and the mode that sets it, so the list shrinks to zero or each survivor gets a decision."
+   },
+   "src": [
+    "Docs/claude/LOCKED_RULES.md (2026-12-19); Docs/ECOSYSTEM.md; PRs #3007, #2968, #3009"
+   ]
+  },
+  {
+   "id": "footage-look-requests",
+   "name": "Trailer look requests land on the atlas card they change",
+   "area": "tooling",
+   "is": "The footage loop's look-layer requests (game changes a trailer needs) become atlas ideas on the card they touch.",
+   "in": "x",
+   "prop": {
+    "s": "add",
+    "note": "The footage quality loop (PR #2673, Docs/FootageLoop/README.md) escalates a problem the cut and shoot levers cannot fix to the look layer: a change to the game, sent to a look thread. Those requests sit in the loop's own folder, where nobody planning the game sees them. Writing each one as an atlas idea on the card it changes (a vessel, a cell, the sky, a colour set), with the failing criterion and the reel that showed it, puts what the trailer needs beside the game work it competes with, and lets an editor plan it like any other idea."
+   },
+   "src": [
+    "Docs/FootageLoop/README.md; Tools/Build/footage_loop/levers.json; PR #2673"
    ]
   }
  ],

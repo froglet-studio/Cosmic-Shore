@@ -281,8 +281,8 @@ Unity SDK, no Unity package code):
   (`AuthenticationService.RemoteSignIn`), so the game's player id is its UGS id.
 - **Sessions** (`UgsMultiplayerService` over `UgsLobbyClient`): a session is a UGS Lobby lobby, as the
   Multiplayer Services SDK makes it: roster, per-player properties (the game's invite channel), session
-  properties with their query index (S1..S5), host, private and locked, seats. The host heartbeats every
-  lobby it holds every 15 s. Lobby refusals become the SDK's `SessionException` codes the game's
+  properties with their query index (S1..S5), host, private and locked, seats. The host heartbeats the
+  lobbies it holds in turn, one every 8 s (UGS's budget is 5 a player per 30 s). Lobby refusals become the SDK's `SessionException` codes the game's
   `UgsRequestPolicy` reads (429 rate limited; 404 gone; a full lobby by its words "is full"; 5xx and no
   answer a transient `RequestFailedException`).
 - **The match** (`RelayedSessions`): creating a Relay-networked session allocates on UGS Relay, starts

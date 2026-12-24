@@ -87,6 +87,10 @@ namespace CosmicShore.Gameplay
         [Tooltip("Steps of the lab's ecology a game second: its time constants (how fast it measures, how long it waits " +
                  "before a merge or a break) are in steps, learned on the lab's page at about 20 a second.")]
         [SerializeField, Range(1f, 60f)] float ecologyStepsPerSecond = 20f;
+        [Tooltip("Off: the controller as tuned on the lab's page (shipped). On: the transitions model's controller search " +
+                 "of 2026-12-24 under the game's rules (held-out flora error 0.161 vs 0.173, more merges and Kaiju). A " +
+                 "recommendation to A/B in play, not a decision.")]
+        [SerializeField] bool ecologyTuned20261224;
 
         [Header("Elements")]
         [Tooltip("How wide a Space body's strands are, a share of the genome's own (Garrett, 2026-12-13, decision 4B: " +
@@ -182,30 +186,45 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        int _bendFrame = -1, _bendsTaken;
+        int _bendFrame = -1, _bendAsked, _bendsTaken, _bendAskersLast = 1, _bendStart;
 
         public bool MimicMurmuration => mimicMurmuration && murmurationFields;
         public float MimicStepsPerSecond => mimicStepsPerSecond;
         public float MimicSeconds => mimicSeconds;
 
-        ShapeshifterMurmuration.Bank _bank;
-        bool _bankRead;
+        System.Threading.Tasks.Task<ShapeshifterMurmuration.Bank> _bankTask;
+        bool _bankFailReported;
         readonly Dictionary<string, System.Threading.Tasks.Task<ShapeshifterMurmuration.Field>> _fields = new();
         readonly List<string> _fieldOrder = new();
         /// <summary>The most built fields kept between swarms (a Giant's is up to about 56 MB while it is built).</summary>
         const int FieldsKept = 2;
 
-        /// <summary>The baked murmuration bank, or null without one.</summary>
+        /// <summary>
+        /// Starts reading the baked murmuration bank on a worker thread (it unpacks to about 13 MB, which took a frame-long
+        /// hitch on the main thread at a cell's first converge). Called when a mimicking shapeshifter is born; repeat calls do
+        /// nothing.
+        /// </summary>
+        public void WarmMurmurations()
+        {
+            if (_bankTask != null || !MimicMurmuration) return;
+            var gz = murmurationFields.bytes;                 // TextAsset is main-thread only: copy here, unpack there
+            _bankTask = System.Threading.Tasks.Task.Run(() => ShapeshifterMurmuration.Bank.Parse(gz));
+        }
+
+        /// <summary>The baked murmuration bank, or null without one or while it is still being read.</summary>
         public ShapeshifterMurmuration.Bank Murmurations
         {
             get
             {
-                if (_bankRead) return _bank;
-                _bankRead = true;
-                if (!murmurationFields) return null;
-                try { _bank = ShapeshifterMurmuration.Bank.Parse(murmurationFields.bytes); }
-                catch (Exception e) { CSDebug.LogError($"{name}: the murmuration bank does not read ({e.Message}); swarms converge on a point."); }
-                return _bank;
+                WarmMurmurations();
+                if (_bankTask == null || !_bankTask.IsCompleted) return null;
+                if (_bankTask.Status == System.Threading.Tasks.TaskStatus.RanToCompletion) return _bankTask.Result;
+                if (!_bankFailReported)
+                {
+                    _bankFailReported = true;
+                    CSDebug.LogError($"{name}: the murmuration bank does not read ({_bankTask.Exception?.GetBaseException().Message}); swarms converge on a point.");
+                }
+                return null;
             }
         }
 
@@ -260,25 +279,37 @@ namespace CosmicShore.Gameplay
 
         /// <summary>A new ecology controller for a cell that grows flora, or null with the ecology off.</summary>
         public ShapeshifterEcology NewEcology() => ecology
-            ? new ShapeshifterEcology(new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
+            ? new ShapeshifterEcology(ecologyTuned20261224
+                ? ShapeshifterEcology.Settings.Tuned20261224(ecologyTarget, ecologyStepsPerSecond)
+                : new ShapeshifterEcology.Settings { Target = ecologyTarget, StepsPerSecond = ecologyStepsPerSecond })
             : null;
 
         public bool RagdollTurns => ragdollTurns;
         public float RagdollStiffness => ragdollStiffness;
         public float BendReach => bendReach;
 
-        /// <summary>One of this frame's chain steps, if any is left (<see cref="bendsAFrame"/>).</summary>
+        /// <summary>
+        /// One of this frame's chain steps (<see cref="bendsAFrame"/>). The steps go round: each frame the window of
+        /// askers allowed moves on by the budget, so with more bodies in reach than steps every body still bends in turn
+        /// (it steps its owed time when its turn comes) instead of the same first few taking every step.
+        /// </summary>
         public bool TakeBend()
         {
             int frame = Time.frameCount;
             if (frame != _bendFrame)
             {
                 _bendFrame = frame;
+                _bendAskersLast = Mathf.Max(_bendAsked, 1);
+                _bendStart = (_bendStart + bendsAFrame) % _bendAskersLast;
+                _bendAsked = 0;
                 _bendsTaken = 0;
             }
+            int turn = _bendAsked++;
             if (_bendsTaken >= bendsAFrame) return false;
-            _bendsTaken++;
-            return true;
+            bool mine = _bendAskersLast <= bendsAFrame
+                || ((turn - _bendStart) % _bendAskersLast + _bendAskersLast) % _bendAskersLast < bendsAFrame;
+            if (mine) _bendsTaken++;
+            return mine;
         }
 
         /// <summary>The rest skin of <paramref name="form"/> at a strand width into the caller's arrays: its vertices
@@ -368,8 +399,8 @@ namespace CosmicShore.Gameplay
             _thinMeshes = null;
             _speciesOfForm = null;
             _recipes = null;
-            _bank = null;
-            _bankRead = false;
+            _bankTask = null;
+            _bankFailReported = false;
             _fields.Clear();
             _fieldOrder.Clear();
             _recipesFailed = false;

@@ -50,6 +50,8 @@ namespace UnityEngine
 
         public static Vector3 zero => new Vector3(0f, 0f, 0f);
         public static Vector3 one => new Vector3(1f, 1f, 1f);
+        public static Vector3 positiveInfinity => new(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
+        public static Vector3 negativeInfinity => new(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity);
         public static Vector3 up => new Vector3(0f, 1f, 0f);
         public static Vector3 down => new Vector3(0f, -1f, 0f);
         public static Vector3 right => new Vector3(1f, 0f, 0f);

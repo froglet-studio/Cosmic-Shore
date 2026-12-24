@@ -17,15 +17,17 @@ python3 Tools/Build/fauna_kit/shapeshifter/sync.py run [procs]  # fix it
 python3 Tools/Build/fauna_kit/shapeshifter/sync.py --check      # the gate (about a minute, fits nothing)
 ```
 
-`run` does five steps and stops at the first that fails:
+`run` does six steps and stops at the first that fails:
 
 | step | tool | what it makes | time |
 |---|---|---|---|
 | 1 fit | `corpus.py fit` | a genome for every form with none, and again for every reshaped form | about 10 minutes a body a core |
 | 2 add | `corpus.py add` | the new genome in the corpus's correspondence; no older genome moves | seconds |
 | 3 export | `unity_export.py` | `ShapeshifterLibrary.bytes`: forms, prism seats, lines, paces, element sizes, colonies | under a minute; new lines are measured, about 5 minutes for many |
-| 4 author | `author_shapeshifter_cell.py` | prefabs, the species a shapeshifter can be converted to, the cell and its ladder | seconds |
-| 5 prove | `shapeshifter_harness/run.sh` | the game's C# decoder against the lab's Python, 11 bars | a minute (needs .NET) |
+| 3b choices | `transitions/choose_reference.py` | which colony a crowd picks, as the lab answers it (bar B25): stale after any new colony | seconds |
+| 4 mimic | `murmuration/fields.py build --stale` | for each new or reshaped COLONY, the solid shape a free swarm gathers into, in `ShapeshifterMurmurationFields.bytes` | seconds a colony |
+| 5 author | `author_shapeshifter_cell.py` | prefabs, the species a shapeshifter can be converted to, the cell and its ladder | seconds |
+| 6 prove | `shapeshifter_harness/run.sh` | the game's C# against the lab, every bar from B1 up | a minute (needs .NET) |
 
 **Step 1 is slow. Stay in the turn until it ends** (a cloud session that goes idle is reclaimed and the fits, which
 live in `/tmp/ss/fits`, are lost). With several new bodies give it cores: `sync.py run 3`. Fits are scratch; the
@@ -57,6 +59,31 @@ Changing only a body's PRISMS (seats, sizes, a sting) needs no fit: steps 3 to 5
 A body this checkout cannot build (a shipped creature whose model file is not checked out) keeps its recorded
 fingerprint. In a sparse checkout, add `Assets/_Models/Fauna/` before judging a shipped body.
 
+## A colony's mimic field
+
+Free shapeshifters that hold a colony's recipe first swarm in that animal's shape, then merge. The shape is baked, one
+field a colony. **A colony with no field is never mimicked, and a reshaped one is mimicked in its old shape; the game
+reports neither.** `sync.py run` builds what is missing or old and `--check` fails on it.
+
+```bash
+cd Tools/Build/fauna_kit/shapeshifter/murmuration
+python3 fields.py status                    # current, MISSING or OLD, for every colony
+python3 fields.py build <key>               # the shape only; the entry keeps the recipe it had, a new one gets the balanced recipe
+python3 fields.py sheet <key> out.png       # LOOK: from above, from the side, from ahead, at four phases of its beat
+python3 fields.py train <key> [minutes]     # optional: search for its own recipe, kept only on a clear held-out win
+```
+
+- The balanced recipe works on shapes it never saw, so a new colony is good without training. Train the ones with thin
+  parts or that a person says look ragged; 10 minutes on 4 cores.
+- `train.js` optimises one number (overlap with the animal, minus strays and crowding). The search that made most
+  of the shipped recipes was staged: overlap first, then thin parts with overlap held, then travel, and a recipe
+  was kept only if nothing got worse. So look at the swarm (harness, then the game) before keeping a trained one, and
+  do not retrain a shipped colony without a reason.
+- Thin-spined animals (lionfish, mantis shrimp, seadragon) carry `roll: 1`, which lays members flat along a fin. A finer
+  field was tried for them and made it worse.
+- Two or three bodies cannot draw an animal, so a Big swarm waits for six (Garrett). Do not lower it.
+- `bake_fields.py` rewrites the WHOLE bank from lab sources that are not in the repository. Use `fields.py`.
+
 ## Read the result before you commit
 
 1. `sync.py run` ends with the gate's `OK`. If it ends `STOPPED at`, fix that step; nothing after it ran.
@@ -68,7 +95,8 @@ fingerprint. In a sparse checkout, add `Assets/_Models/Fauna/` before judging a 
    more iterations (`ITERS=1400 python3 .../corpus.py fit`) before adding.
 4. Run the gates in `/shapeshifter` section 6.
 5. Commit together: the spec, `corpus/<Name>.npz`, `corpus/bodies.json`, `corpus/lines.json`, `corpus/pace.json`,
-   `ShapeshifterLibrary.bytes`, `shapeshifter_harness/reference.json`, and whatever step 4 rewrote (the species table
+   `ShapeshifterLibrary.bytes`, `shapeshifter_harness/reference.json`, for a colony `ShapeshifterMurmurationFields.bytes`
+   and `murmuration/fields.json`, and whatever step 5 rewrote (the species table
    and, when sizes changed, the cell's ladder). A commit with a new spec and an old library fails `--check`.
 
 ## What changes in the game when a form is added
@@ -89,6 +117,7 @@ fingerprint. In a sparse checkout, add `Assets/_Models/Fauna/` before judging a 
 | `the corpus is empty` | the corpus folder is missing from the checkout: restore `fauna_kit/shapeshifter/corpus/` from git |
 | the harness fails B1 (a seat off the skin) or B2 (a count with no body) | a body lost its last sibling at a prism count, or a prism sits far from the skin: fix the spec, not the harness |
 | the harness fails B3 or B6 | the C# decoder and the lab disagree: someone changed one of them. Read `/shapeshifter` section 2 before touching either |
+| `guid ... has 0 owners in the repository` | the new species' assets are not tracked yet: `git add` them (no commit needed) and run again |
 | `author_shapeshifter_cell.py`: "the donor moved" | `QuadFish.prefab` changed: follow it in the generator |
 | `... exceed 1200` | a kaiju is too dense near one point for the collider budget: thin that colony's layout (`/fauna-ladder`), never raise the budget |
 | a fit is killed part-way | run `sync.py run` again: it fits only what is still missing |

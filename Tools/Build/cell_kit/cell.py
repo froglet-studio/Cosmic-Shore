@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""
+The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
+
+    python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures, plants and creatures in place
+    python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
+    python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
+    python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
+
+A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES; the guide is the
+/cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
+
+    <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
+    SpawnableAuthored<NAME>.prefab  the environment, which names the layout
+    <NAME> <species> <element> ...  a flora config per plant: the canonical species asset with only this cell's
+                                    population, planting ground and plant size changed
+    <NAME> Cell Spawn Profile       the cast. Creatures and hives are the canonical assets, referenced, not copied
+    <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
+
+and appends the cell to Menu_Main's Cell.CellConfigs, which is what the Toy Box's Cell Selector and the Arkway read.
+"""
+from __future__ import annotations
+
+import glob
+import hashlib
+import importlib.util
+import os
+import re
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (HERE, os.path.dirname(HERE)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import author_arboretum_cell as arboretum  # noqa: E402
+import author_shapeshifter_cell as SS  # noqa: E402
+import lifeforms as L  # noqa: E402
+import world as W  # noqa: E402
+
+REPO = L.REPO
+SCRIPT = "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs"
+PRISM = "{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}"
+COMPONENT = 5270000000000103
+SITE_KINDS = 31
+MAX_PRISMS = 40000               # the heaviest worlds the game ships are 34-41k (Atlantis 68k)
+HEARTS = 2                       # colliders a lifeform's heart always keeps on
+ORIGIN = ("maker", "today", "needs")   # what made the subject; what the game does of that now; what it lacks
+SMALL = 0.02                     # the teams' volumes agree to this share
+
+
+def guid(key, name):
+    return hashlib.md5(f"cosmicshore/cell-kit/{key}/{name}".encode()).hexdigest()
+
+
+def cells(keys=()):
+    out = []
+    for path in sorted(glob.glob(os.path.join(HERE, "cells", "*.py"))):
+        key = os.path.basename(path)[:-3]
+        if keys and key not in keys:
+            continue
+        spec = importlib.util.spec_from_file_location("cell_" + key, path)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        if m.KEY != key:
+            raise SystemExit(f"{path}: KEY is {m.KEY}, the file is {key}")
+        if any(not getattr(m, "ORIGIN", {}).get(k) for k in ORIGIN):
+            raise SystemExit(f"{path}: ORIGIN must state {', '.join(ORIGIN)} (/cell-maker section 3)")
+        out.append(m)
+    missing = set(keys) - {m.KEY for m in out}
+    if missing:
+        raise SystemExit(f"no cells/{', '.join(sorted(missing))}.py")
+    return out
+
+
+def build(m):
+    w = W.World(m.SEED)
+    m.build(w)
+    laid = len(w.c)
+    fit = w.settle()
+    fit.update(laid=laid, thinned=w.balance())
+    return w, fit
+
+
+# ── the numbers ──────────────────────────────────────────────────────────────────────────────
+
+def cast(m):
+    """Each plant and creature at its cap: [(name, cap, prisms, volume a body)]."""
+    flora, fauna = [], []
+    for f in m.FLORA:
+        life = L.plant(f["species"], f["element"], scale=f.get("scale", 1.0))
+        flora.append((f"{f['species']} {f['element']}", f["cap"], len(life.pos), L.volume(life)))
+    for f in m.FAUNA:
+        text = L.read(L.config(f["species"], "Fauna", f["element"]))
+        life = L.creature(f["species"], f["element"], f.get("spec"))
+        fauna.append((f"{f['species']} {f['element']}", int(L.number(text, "MaxLivePopulation")), len(life.pos), L.volume(life)))
+    for c in giants(m):
+        g = L.giant(c["colony"])
+        parts = [life for _dom, life in L.colony(c["colony"], g["crystals"])]
+        fauna.append((g["name"], g["count"], sum(len(x.pos) for x in parts), sum(map(L.volume, parts))))
+    return flora, fauna
+
+
+def giants(m):
+    """The colonies made for this cell (its COLONIES, optional): rows of {"colony": a key of author_shapeshifter_cell.NAMED,
+    ...where a picture shows it (look.giants)}."""
+    return getattr(m, "COLONIES", [])
+
+
+def hearts_of(m, flora, fauna):
+    """Heart colliders, always on: one plant or creature has one crystal, a giant one for every member."""
+    many = {g["name"]: g["crystals"] for g in (L.giant(c["colony"]) for c in giants(m))}
+    return HEARTS * (sum(c for _n, c, _p, _v in flora) + sum(c * many.get(n, 1) for n, c, _p, _v in fauna) + 3 * len(m.HIVES))
+
+
+def ladder(w, flora, fauna):
+    """The /ecology section 7 rule: Restless at the world, its fauna and a third of its planting; Frenzy, where planting
+    stops, at the whole mature cell; each with the freestyle trail delta on top."""
+    n, v = len(w.c), w.volume()
+    n += sum(cap * p for _n, cap, p, _v in fauna)
+    v += sum(cap * x for _n, cap, _p, x in fauna)
+    plants = sum(cap * p for _n, cap, p, _v in flora)
+    mass = sum(cap * x for _n, cap, _p, x in flora)
+    out = {}
+    for key, delta in SS.TRAIL_COUNT.items():
+        out[key] = int(arboretum.round_to(n + plants * (1 / 3 if key.startswith("Restless") else 1), 100) + delta)
+    for key, delta in SS.TRAIL_VOLUME.items():
+        out[key] = int(arboretum.round_to(v + mass * (1 / 3 if key.startswith("Restless") else 1), 1000) + delta)
+    return out
+
+
+def problems(m, w, flora, fauna, Lad):
+    out = []
+    if len(w.clips()):
+        out.append(f"{len(w.clips())} pairs of prisms clip")
+    C, _R, s, _d, _k = w.arrays()
+    r = np.linalg.norm(C, axis=1)
+    if (r - np.linalg.norm(s, axis=1) / 2).min() < 392 or (r + np.linalg.norm(s, axis=1) / 2).max() > 1200:
+        out.append("a prism is inside the nucleus or outside the membrane")
+    v = [w.by_domain()[t] for t in W.TEAMS]
+    if max(v) - min(v) > SMALL * max(v):
+        out.append(f"the teams' volumes differ: {[round(x) for x in v]}")
+    if len(C) > MAX_PRISMS:
+        out.append(f"{len(C)} prisms, over {MAX_PRISMS}")
+    kinds = {k for _p, _u, k in w.sites}
+    for f in m.FLORA:
+        room = sum(1 for _p, _u, k in w.sites if k & f["sites"])
+        if room < f["count"]:
+            out.append(f"{f['species']} seeds {f['count']} plants on {room} sites")
+        if not L.scalable(f["species"]):
+            out.append(f"{f['species']} does not read PlantScale: only the phyllotactic and figure plants may be sized per cell")
+    if not kinds:
+        out.append("no planting sites")
+    named = [(f["species"], f["element"]) for f in m.FLORA]
+    out += [f"{s} {e} is listed twice: a cell has one config for each, so the second would overwrite the first"
+            for s, e in sorted({n for n in named if named.count(n) > 1})]
+    if all(f["element"] == "Mass" for f in m.FLORA):
+        out.append("every plant is armoured (Mass), so nothing can graze")
+    hearts = hearts_of(m, flora, fauna)
+    if hearts > SS.COLLIDER_BUDGET / 2:
+        out.append(f"{hearts} heart colliders, over half of the cell's {SS.COLLIDER_BUDGET}")
+    if not Lad["RestlessEnterVolume"] < Lad["FrenzyExitVolume"] < Lad["FrenzyEnterVolume"]:
+        out.append("the volume ladder is out of order")
+    if ":" in m.DESCRIPTION or "\n" in m.DESCRIPTION:
+        out.append("DESCRIPTION holds a colon or a line break, which breaks its asset")
+    return out
+
+
+# ── the files ────────────────────────────────────────────────────────────────────────────────
+
+BYTES_META = ("fileFormatVersion: 2\nguid: %s\nTextScriptImporter:\n  externalObjects: {}\n  userData: \n"
+              "  assetBundleName: \n  assetBundleVariant: \n")
+PREFAB_META = ("fileFormatVersion: 2\nguid: %s\nPrefabImporter:\n  externalObjects: {}\n  userData: \n"
+               "  assetBundleName: \n  assetBundleVariant: \n")
+
+
+def prefab(m):
+    name = f"SpawnableAuthored{m.NAME.replace(' ', '')}"
+    text = L.read(os.path.join(REPO, "Assets/_Prefabs/Spawnables/SpawnableGarland.prefab"))
+    text = text.replace("52600000000001", "52700000000001").replace("SpawnableGarland", name)
+    text = re.sub(r"(m_Script: \{fileID: 11500000, guid: )\w{32}", r"\g<1>" + L.guid_of(os.path.join(REPO, SCRIPT)), text)
+    text = re.sub(r"(?m)^  seed: \d+$", f"  seed: {m.SEED}", text)
+    return name, text.rstrip("\n") + f"\n  layout: {{fileID: 4900000, guid: {guid(m.KEY, 'layout')}, type: 3}}\n"
+
+
+def flora_config(m, f):
+    """The canonical species asset with this cell's population, ground and size, and nothing else, changed."""
+    name = f"{m.NAME} {f['species']} {f['element']} Flora Config Data"
+    t = L.read(L.config(f["species"], "Flora", f["element"]))
+    def put(key, value, text, after, pad="  "):
+        line = f"{pad}{key}: {value}"
+        if re.search(rf"(?m)^{pad}{key}: .*$", text):
+            return re.sub(rf"(?m)^{pad}{key}: .*$", line, text)
+        new = re.sub(rf"(?m)^({pad}{after}: .*)$", rf"\g<1>\n{line}", text, count=1)
+        if new == text:
+            raise SystemExit(f"{f['species']}: no {after} to put {key} after")
+        return new
+    t = put("m_Name", name, t, "m_EditorHideFlags")
+    t = put("InitialSpawnCount", f["count"], t, "SpawnProbability")
+    t = put("PopulationSize", max(1, f["count"] // 2), t, "InitialSpawnCount")
+    t = put("MaxLivePopulation", f["cap"], t, "PopulationSize")
+    t = put("PreferredSites", f["sites"], t, "OffspringSpread")
+    t = put("PlantScale", f"{f.get('scale', 1.0):g}", t, "Enabled", "    ")
+    if not re.search(r"(?m)^    Enabled: 1$", t):
+        raise SystemExit(f"{f['species']} {f['element']}: its variant block is off, so PlantScale would not be read")
+    return name, t
+
+
+def ref(g):
+    return f"  - {{fileID: 11400000, guid: {g}, type: 2}}\n"
+
+
+def profile(m, floras):
+    faunas = [L.guid_of(L.config(f["species"], "Fauna", f["element"])) for f in m.FAUNA]
+    faunas += [L.guid_of(L.giant(c["colony"])["config"]) for c in giants(m)]
+    name = f"{m.NAME} Cell Spawn Profile"
+    return name, arboretum.HEADER % (arboretum.SCRIPT["profile"], name) + (
+        "  FloraExcludeLocalDomain: 0\n  FloraSpawnVolumeCeiling: 12000\n  FloraInitialDelaySeconds: 0\n"
+        "  FloraSpawnIntervalSeconds: 0\n  FloraPopulationScale: 1\n  FloraPlantBudgetScale: 1\n"
+        "  SupportedFloras:\n" + "".join(map(ref, floras)) +
+        "  FaunaExcludeLocalDomain: 0\n  InitialFaunaSpawnWaitTime: 6\n  FaunaSpawnVolumeThreshold: 1\n"
+        "  FaunaPopulationScale: 1\n  BaseFaunaSpawnTime: 15\n  SeedFullWaveEveryTick: 0\n  FaunaFoodFloor: 0\n"
+        "  FaunaInitialDelaySeconds: 0\n  FaunaSpawnIntervalSeconds: 0\n  HerbivoreSpawnPointCount: 6\n"
+        "  HerbivoreSpawnRadius: 700\n  PredatorSpawnPointCount: 0\n  PredatorSpawnRadius: 0\n"
+        "  SupportedFaunas:\n" + "".join(map(ref, faunas)))
+
+
+def cell_config(m, Lad):
+    name = f"{m.NAME} Cell Config"
+    a, n, c, mod = arboretum.MEMBRANE, arboretum.NUCLEUS, arboretum.CYTOPLASM, arboretum.MODIFIER
+    return name, arboretum.HEADER % (arboretum.SCRIPT["cell"], name) + (
+        f"  CellName: {m.NAME}\n  Description: {m.DESCRIPTION}\n"
+        f"  Icon: {{fileID: 21300000, guid: {arboretum.ICON}, type: 3}}\n  Difficulty: 1\n  CellEndGameScore: 0\n"
+        f"  MembranePrefab: {{fileID: {a[0]}, guid: {a[1]}, type: 3}}\n"
+        f"  NucleusPrefab: {{fileID: {n[0]}, guid: {n[1]}, type: 3}}\n"
+        f"  CytoplasmPrefab: {{fileID: {c[0]}, guid: {c[1]}, type: 3}}\n"
+        f"  CellModifiers:\n  - {{fileID: {mod[0]}, guid: {mod[1]}, type: 3}}\n"
+        f"  SpawnProfile: {{fileID: 11400000, guid: {guid(m.KEY, f'{m.NAME} Cell Spawn Profile')}, type: 2}}\n"
+        f"  EnvironmentPrefab: {{fileID: {COMPONENT}, guid: {guid(m.KEY, 'prefab')}, type: 3}}\n"
+        "  EnvironmentIntensity: 1\n  SenseRadiusOverride: 0\n  PhaseThresholds:\n" +
+        "".join(f"    {k}: {Lad[k]}\n" for k in (
+            "RestlessEnter", "RestlessExit", "FrenzyEnter", "FrenzyExit",
+            "RestlessEnterVolume", "RestlessExitVolume", "FrenzyEnterVolume", "FrenzyExitVolume")))
+
+
+def emit(m, w, Lad):
+    """{path: bytes} of everything this cell ships, Menu_Main aside."""
+    d = f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell"
+    out = {d + ".meta": arboretum.FOLDER_META % guid(m.KEY, "folder"),
+           f"{d}/{m.KEY}.bytes": W.encode(w, m.KEY), f"{d}/{m.KEY}.bytes.meta": BYTES_META % guid(m.KEY, "layout")}
+    name, text = prefab(m)
+    out[f"Assets/_Prefabs/Spawnables/{name}.prefab"] = text
+    out[f"Assets/_Prefabs/Spawnables/{name}.prefab.meta"] = PREFAB_META % guid(m.KEY, "prefab")
+    made = [flora_config(m, f) for f in m.FLORA]
+    floras = [guid(m.KEY, n) for n, _t in made] + [L.guid_of(L.config(s, "Flora", e)) for s, e in m.HIVES]
+    for n, text in made + [profile(m, floras), cell_config(m, Lad)]:
+        out[f"{d}/{n}.asset"] = text
+        out[f"{d}/{n}.asset.meta"] = arboretum.META % guid(m.KEY, n)
+    return {k: v if isinstance(v, bytes) else v.encode() for k, v in out.items()}
+
+
+def listed(m):
+    return guid(m.KEY, f"{m.NAME} Cell Config") in SS.read(SS.MENU_SCENE)
+
+
+def on_disk(path):
+    full = os.path.join(REPO, path)
+    if not os.path.exists(full):
+        return None
+    with open(full, "rb") as fh:
+        data = fh.read()
+    return data if path.endswith(".bytes") else data.replace(b"\r\n", b"\n")
+
+
+def same(path, want):
+    """Text to the byte; a layout to a thousandth of a unit, because two machines' maths libraries may round apart."""
+    have = on_disk(path)
+    if have is None or not path.endswith(".bytes") or have == want:
+        return have == want
+    a, b = W.decode(have), W.decode(want)
+    if len(a["pos"]) != len(b["pos"]) or len(a["sites"]) != len(b["sites"]) or have[:16] != want[:16]:
+        return False
+    return (all(np.abs(a[k] - b[k]).max() < 1e-3 for k in ("pos", "quat", "size")) and
+            (a["dom"] == b["dom"]).all() and (a["kind"] == b["kind"]).all() and
+            all(np.abs(p[0] - q[0]).max() < 1e-3 and np.abs(p[1] - q[1]).max() < 1e-3 and p[2] == q[2]
+                for p, q in zip(a["sites"], b["sites"])))
+
+
+def report(m, w, fit, flora, fauna, Lad):
+    v = w.by_domain()
+    print(f"\n{m.NAME}: {len(w.c):,} prisms, volume {w.volume():,.0f} ({', '.join(f'{v[t]:,.0f}' for t in W.TEAMS)}, neutral "
+          f"{v[W.BLUE]:,.0f}), {len(w.sites)} planting sites; {fit}")
+    for kind, rows in (("flora", flora), ("fauna", fauna)):
+        for n, cap, prisms, vol in rows:
+            print(f"  {kind}  {n:<24} up to {cap:>3} x {prisms:>4} prisms, {vol:>8,.0f} volume a body")
+    hearts = hearts_of(m, flora, fauna)
+    print(f"  colliders: {hearts} hearts always on; at most {w.crowd()} of the world's prisms within {SS.LOD_RADIUS:.0f} u of a "
+          f"vessel. Budget {SS.COLLIDER_BUDGET}.")
+    print("  ladder: " + ", ".join(f"{k} {x:,}" for k, x in Lad.items()))
+
+
+def run(m, check):
+    w, fit = build(m)
+    flora, fauna = cast(m)
+    Lad = ladder(w, flora, fauna)
+    report(m, w, fit, flora, fauna, Lad)
+    bad = problems(m, w, flora, fauna, Lad)
+    files = emit(m, w, Lad)
+    if check:
+        bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
+        if not listed(m):
+            bad.append(f"{SS.MENU_SCENE} does not list the cell")
+    for b in bad:
+        print("  FAIL " + b)
+    if bad or check:
+        return not bad
+    for p, data in files.items():
+        full = os.path.join(REPO, p)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "wb") as fh:
+            fh.write(data)
+    if not listed(m):
+        scene = os.path.join(REPO, SS.MENU_SCENE)
+        with open(scene, encoding="utf-8", newline="") as fh:
+            text = fh.read()
+        with open(scene, "w", encoding="utf-8", newline="") as fh:
+            fh.write(arboretum.scene_patch(text, guid(m.KEY, f"{m.NAME} Cell Config")))
+        print("  listed in Menu_Main's Cell Selector")
+    print(f"  wrote {len(files)} files")
+    return True
+
+
+def main(argv):
+    if argv and argv[0] == "look":
+        import look
+        m = cells(argv[1:2])[0]
+        w, _fit = build(m)
+        out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
+        only = argv[2].split(",") if len(argv) > 2 else None
+        paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m))
+        print(grown)
+        print("\n".join(paths + [look.sheet(paths, os.path.join(out, f"{m.KEY}_sheet.png"), min(2, len(paths)), width=800)]))
+        return 0
+    if argv and argv[0] == "origins":
+        for m in cells(argv[1:]):
+            print(m.NAME + "".join(f"\n  {k:<6} {m.ORIGIN[k]}" for k in ORIGIN))
+        return 0
+    check = "--check" in argv
+    if not check and (not argv or argv[0] != "write"):
+        print(__doc__)
+        return 2
+    keys = [a for a in argv if a not in ("--check", "write")]
+    ok = [run(m, check) for m in cells(keys)]
+    print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells")
+    return 0 if all(ok) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

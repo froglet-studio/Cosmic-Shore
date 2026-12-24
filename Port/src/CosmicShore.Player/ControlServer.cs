@@ -34,6 +34,8 @@ namespace CosmicShore.Player
     ///   get OBJ COMP MEMBER          a field/property of a live component ("quote" names with spaces)
     ///   set OBJ COMP MEMBER VALUE    write one (numbers, bools, enums, "x,y,z" vectors, strings)
     ///   ui_at X,Y                    the UI graphics covering a pixel
+    ///   pick X,Y                     the world object under a pixel (the main camera's ray): path, distance, components ("near" when no collider is hit: by bounds)
+    ///                                (a host's point-and-ask; UI under the pixel is <c>ui_at</c>'s)
     ///   dump_ui NAME[:DEPTH]         a UI subtree with rects, anchors and components
     ///   logs [N]                     the last N console lines (default 200)
     ///   scene NAME                   load a scene by name or build index
@@ -42,6 +44,13 @@ namespace CosmicShore.Player
     ///   window show|hide|place X,Y,WxH|state   the desktop window itself (a host app keeps the game in a slot of its own)
     ///   play MODE [I] [P]            open that arcade card and start it at intensity I with P seats (from the menu, or
     ///                                back through the menu when a game is on), as <c>--arcade</c> does at start-up
+    ///   join MODE                    a party guest's start: wait for the host's MODE card to open here, then press its
+    ///                                Start (the Froglet Hub's Play together; the host sends `play`)
+    ///   party [state|invite ID|accept ID|leave]   the game's own party, for a host app that pulls a friend into a level
+    ///                                (HubParty: the reply carries me, online, members, invite, lobby, match)
+    ///   party lobby MODE [I] [P] | wait MODE | ready   a game together that starts only when everyone is ready: the
+    ///                                host opens the card for the party, a guest waits for it, each person's Ready
+    ///                                is theirs (HubParty)
     ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
     ///   quit                         close the player
     ///
@@ -243,6 +252,7 @@ namespace CosmicShore.Player
                 case "get": Member(arg, write: false); break;
                 case "set": Member(arg, write: true); break;
                 case "ui_at": UiDump.PrintAt(arg); break;
+                case "pick": Pick(arg); break;
                 case "dump_ui": UiDump.Print(arg); break;
                 case "logs":
                     foreach (var line in _tee.Last(int.TryParse(arg, out var k) ? k : 200)) p.Output.AppendLine(line);
@@ -274,8 +284,25 @@ namespace CosmicShore.Player
                     ArcadeAutoStart.Begin(w[0], i, seats);
                     break;
                 }
+                case "join":
+                    // a guest's card: the party host opens it, this player presses Start once it is up (HubParty)
+                    if (!ArcadeAutoStart.ModeOk(arg)) { Console.WriteLine("join MODE"); Finish(p, false, null); return; }
+                    ArcadeAutoStart.Follow(arg);
+                    break;
+                case "party":
+                {
+                    var extra = new Dictionary<string, object>();
+                    bool done = HubParty.Run(arg, frame, extra);
+                    Finish(p, done, extra);
+                    return;
+                }
+                case "toybox":
+                    // the game's Toy Box, set up as an amoebius://toybox link asks and handed over flying (ToyBoxRun)
+                    if (!(arg == "options" ? ToyBoxRun.PrintOptions() : ToyBoxRun.Begin(arg))) { Finish(p, false, null); return; }
+                    break;
                 case "menu":
                     ArcadeAutoStart.Cancel();
+                    ToyBoxRun.Leave();
                     if (!ArcadeAutoStart.ReturnToMenu()) { Finish(p, false, null); return; }
                     break;
                 case "quit":
@@ -290,7 +317,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, menu, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, toybox, menu, quit)");
                     Finish(p, false, null);
                     return;
             }
@@ -308,6 +335,13 @@ namespace CosmicShore.Player
             ["frameMs"] = Math.Round(FrameMs?.Invoke() ?? 0, 1),
             // Where a `play` (or --arcade) stands: idle, menu (waiting for the menu), card (its modal is open), started.
             ["arcade"] = ArcadeAutoStart.Phase,
+            // Where a `toybox` stands (ToyBoxRun.Phase; `flying` is set up and handed over), and what it could not set.
+            ["toybox"] = ToyBoxRun.Phase,
+            ["toyboxNotes"] = ToyBoxRun.Notes,
+            // What this player was built from, as its launcher said (COSMIC_SHORE_BRANCH, COSMIC_SHORE_COMMIT): the Froglet
+            // Hub compares it with the branch's newest commit to say how far behind the warm engine is.
+            ["branch"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_BRANCH") ?? "",
+            ["commit"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_COMMIT") ?? "",
             ["behaviours"] = CosmicShore.Engine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Length,
             // The current pad's motors (low, high) and how many rumbles it has started: haptics without a controller.
             ["rumble"] = CosmicShore.Engine.InputSystem.Gamepad.current is { } pad
@@ -322,6 +356,52 @@ namespace CosmicShore.Player
         static string Components(GameObject go) =>
             string.Join(", ", go.GetComponents<Component>().Where(c => c is not Transform)
                 .Select(c => c.GetType().Name + (c is Behaviour b && !b.enabled ? " (off)" : "")));
+
+        /// <summary>
+        /// The world object under a pixel (top-left origin, like every verb here): the main camera's ray against the
+        /// colliders, nearest first. Prints <c>hit PATH  distance=D  [components]</c>, then the parents up to the root,
+        /// or <c>nothing</c>.
+        /// </summary>
+        static void Pick(string arg)
+        {
+            var xy = arg.Split(',', StringSplitOptions.TrimEntries);
+            if (xy.Length != 2 || !float.TryParse(xy[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float x)
+                || !float.TryParse(xy[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
+            { Console.WriteLine("pick X,Y (pixels, top-left origin)"); return; }
+            var cam = Camera.main;
+            if (cam == null) { Console.WriteLine("nothing: no main camera"); return; }
+            var ray = cam.ScreenPointToRay(new Vector2(x, Screen.height - y));
+            if (!Physics.Raycast(ray, out var hit, float.PositiveInfinity) || hit.collider == null) { PickByBounds(ray); return; }
+            var t = hit.collider.transform;
+            Console.WriteLine($"hit {PathOf(t)}  distance={hit.distance.ToString("F1", CultureInfo.InvariantCulture)}  [{Components(t.gameObject)}]");
+            for (var p = t.parent; p != null; p = p.parent) Console.WriteLine($"in {PathOf(p)}  [{Components(p.gameObject)}]");
+        }
+
+        /// <summary>
+        /// No collider under the point (much of what is drawn has none): the renderer whose bounds the ray enters first,
+        /// one the camera is not inside before one it is (then the smallest). Approximate, and the reply says so ("near").
+        /// </summary>
+        static void PickByBounds(Ray ray)
+        {
+            Renderer best = null;
+            float bestD = float.PositiveInfinity, bestVol = float.PositiveInfinity;
+            bool bestOutside = false;
+            foreach (var r in CosmicShore.Engine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                var b = r.bounds;
+                if (!b.IntersectRay(ray, out float d)) continue;
+                bool outside = !b.Contains(ray.origin);
+                float vol = b.size.x * b.size.y * b.size.z;
+                bool better = outside ? !bestOutside || d < bestD : !bestOutside && vol < bestVol;
+                if (!better) continue;
+                best = r; bestD = d; bestVol = vol; bestOutside = outside;
+            }
+            if (best == null) { Console.WriteLine("nothing"); return; }
+            var t = best.transform;
+            Console.WriteLine($"near {PathOf(t)}  distance={bestD.ToString("F1", CultureInfo.InvariantCulture)}  (no collider under the point: the drawn object whose bounds the ray enters)  [{Components(t.gameObject)}]");
+            for (var p = t.parent; p != null; p = p.parent) Console.WriteLine($"in {PathOf(p)}  [{Components(p.gameObject)}]");
+        }
 
         static void Find(string text)
         {

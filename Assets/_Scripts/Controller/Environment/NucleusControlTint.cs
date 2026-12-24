@@ -16,7 +16,8 @@ namespace CosmicShore.Gameplay
     /// nucleus glows as it was authored to and only its hue says who holds it. It recolours DRAWS through property blocks
     /// (the cage's material is shared), never the asset, and eases between colours. Idle and settled, it samples four
     /// times a second and writes nothing. A <see cref="CellVisualTint"/> (Tandava) owns the same properties, so this
-    /// stands down on a cell that has one.
+    /// stands down on a cell that has one. A mode with no rule set can turn it on for one cell (<see cref="Cell.ShowControl"/>,
+    /// the Ark escort's worlds: no Frenzy pulse there), and a won claim flares it (<see cref="Flare"/>).
     /// </summary>
     public sealed class NucleusControlTint : MonoBehaviour
     {
@@ -36,6 +37,46 @@ namespace CosmicShore.Gameplay
         float _easeStart = -1f;
         bool _frenzy, _active;
         float _nextSampleAt;
+        float _flareStart = -1f, _flareSeconds, _flareGain;
+
+        float _heldGain = 1f;
+
+        /// <summary>
+        /// Glow <paramref name="gain"/> times brighter now and settle back over <paramref name="seconds"/>, already in the
+        /// NEW holder's colour (<paramref name="holder"/>, from the worn colour set). The colour snaps rather than eases and
+        /// holds through the flare: easing from the old holder made the Gbox take of 2026-12-15 flare in the ENEMY's red,
+        /// and re-sampling mid-flare restarted the ease, which read as a flicker.
+        /// </summary>
+        public void Flare(float seconds, float gain, Domains holder)
+        {
+            if (seconds <= 0f || gain <= 0f || !_cell) return;
+            _flareStart = Time.time;
+            _flareSeconds = seconds;
+            _flareGain = gain;
+            var colors = _cell.WornColorSet;
+            if (!colors) return;
+            var c = colors.GetDomainSignalColor(holder);
+            if (c.a <= 0f) return;
+            _from = _to = _shown = _targetKey = c;
+            _easeStart = -1f;
+            _heldGain = HeldGainFor(holder);
+            _nextSampleAt = Time.time + seconds;   // the colour holds through the flare
+        }
+
+        /// <summary>The steady glow for a nucleus <paramref name="holder"/> holds: brighter for the domain a mode
+        /// highlights (the escort's squad), so a taken core does not vanish into trails of its own colour.</summary>
+        float HeldGainFor(Domains holder) =>
+            _cell && _cell.ShowsControl && holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f;
+
+        /// <summary>1 with no flare; up to 1 + gain at its start, easing out.</summary>
+        float FlareGain()
+        {
+            if (_flareStart < 0f) return 1f;
+            float t = (Time.time - _flareStart) / Mathf.Max(0.01f, _flareSeconds);
+            if (t >= 1f) { _flareStart = -1f; return 1f; }
+            float k = 1f - t;
+            return 1f + _flareGain * k * k;
+        }
 
         /// <summary>The tint of <paramref name="cell"/>, added on first use.</summary>
         public static NucleusControlTint For(Cell cell)
@@ -56,25 +97,28 @@ namespace CosmicShore.Gameplay
             }
 
             var rules = Cell.ModeRules;
-            if (!_active || !rules)
+            if (!_active)
             {
                 if (_overriding) ClearOverrides();
                 return;
             }
 
             bool easing = _easeStart >= 0f;
-            if (!easing && !_frenzy) return;   // settled and not pulsing: nothing to write
+            bool flaring = _flareStart >= 0f;
+            if (!easing && !_frenzy && !flaring) return;   // settled, not pulsing, not flaring: nothing to write
 
-            float t = easing ? Mathf.Clamp01((Time.time - _easeStart) / rules.NucleusEaseSeconds) : 1f;
+            float ease = UsesRules(rules) ? rules.NucleusEaseSeconds : _cell.ShowControlEaseSeconds;
+            float t = easing ? Mathf.Clamp01((Time.time - _easeStart) / ease) : 1f;
             float eased = t * t * (3f - 2f * t);
             _shown = Color.Lerp(_from, _to, eased);
             if (t >= 1f) _easeStart = -1f;
 
-            float pulse = _frenzy
+            float pulse = _frenzy && rules && !flaring
                 ? CosmicShore.Utility.CellRuleSetSO.Pulse(Time.time, rules.FrenzyPulseHz, rules.FrenzyPulseDepth)
                 : 1f;
+            pulse *= FlareGain() * _heldGain;
 
-            if (_shown.a <= 0.001f && pulse >= 0.999f)
+            if (_shown.a <= 0.001f && Mathf.Abs(pulse - 1f) <= 0.001f)
             {
                 if (_overriding) ClearOverrides();
                 return;
@@ -88,7 +132,7 @@ namespace CosmicShore.Gameplay
         {
             var rules = Cell.ModeRules;
             bool wasActive = _active;
-            _active = rules && rules.ShowControlAndFrenzy && _cell.NucleusVisual
+            _active = (UsesRules(rules) || _cell.ShowsControl) && _cell.NucleusVisual
                       && !_cell.TryGetComponent(out CellVisualTint _);
             if (!_active)
             {
@@ -99,9 +143,10 @@ namespace CosmicShore.Gameplay
             }
 
             bool wasFrenzy = _frenzy;
-            _frenzy = _cell.IsInFrenzy;
+            _frenzy = UsesRules(rules) && _cell.IsInFrenzy;   // the Frenzy read is the rule set's; a lone cell shows its holder only
             var colors = _cell.WornColorSet;
             Color target = default;   // alpha 0: the authored colours
+            float heldGain = 1f;
             if (colors)
             {
                 if (_frenzy)
@@ -113,17 +158,21 @@ namespace CosmicShore.Gameplay
                 else if (_cell.TryGetNucleusClaim(out var claimant))
                 {
                     target = colors.GetDomainSignalColor(claimant);
+                    heldGain = HeldGainFor(claimant);
                 }
             }
 
             if (wasActive && target == _targetKey && wasFrenzy == _frenzy) return;
             _targetKey = target;
+            _heldGain = heldGain;
             // Ease from what shows now; from the authored look (alpha 0) in the target's hue when nothing is painted.
             var start = _overriding ? _shown : new Color(target.r, target.g, target.b, 0f);
             _from = start;
             _to = target.a > 0f ? target : new Color(start.r, start.g, start.b, 0f);
             _easeStart = Time.time;
         }
+
+        static bool UsesRules(CosmicShore.Utility.CellRuleSetSO rules) => rules && rules.ShowControlAndFrenzy;
 
         void CaptureBase()
         {

@@ -151,6 +151,8 @@ FAUNA = [
     ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
     ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
     ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
+    # colonies born as one named giant (author_shapeshifter_cell.py NAMED): the living subjects of the fauna cells
+    *[(giant, [f"Lifeforms/{giant} Fauna.asset"]) for giant in ("Great Volvox", "Luna Moth", "Siphonophore Giant", "Kraken Kaiju")],
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -159,6 +161,9 @@ FAUNA = [
     ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
+    # the creatures of the Moth Court, Kraken and Urchins cells (2026-12-24)
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -189,6 +194,17 @@ FLORA = [
     # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
     # untested, also in the Untested Lifeforms cell
     *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
+    # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
+    # cell it is the subject of
+    *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake",
+                                             "Lotus", "Conifer", "Radiolarian", "Diatom", "Navicula", "Frogspawn")],
+    # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
+    *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
+                                     "GhostBells", "ShelfStair", "Earthstar")],
+    # the small of two cells (Tools/Build/bloom_figures.py, 2026-12-24), each also in its cell
+    *[(n, lifeform_set(n)) for n in ("Rose", "BrainCoral")],
+    # the subjects of four cells (Tools/Build/subject_figures.py, 2026-12-24)
+    *[(n, lifeform_set(n)) for n in ("VenusBasket", "TwinHelix", "Aurora", "SeaFan")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -323,6 +339,15 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Great Volvox": "Six living globes, each a wall of small cells round its young, that dance round the core. Untested.",
+    "Luna Moth": "A giant moth of many one-crystal bodies that circles outside the cell. Untested.",
+    "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
+    "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
+    "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Octopus": "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body.",
+    "Diadem": "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body.",
+    "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
+                      "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
                "The smoothest swimmer here and quick to turn; it lunges. Each element is its own body.",
     "Ammon": "Twin coiled shells either side of its heart, like a ram's horns, with six stinging feelers between. "
@@ -362,6 +387,34 @@ DESCRIPTIONS = {
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
     "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
     "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
+    "Peacock": "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant.",
+    "Thistledown": "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant.",
+    "Anemone": "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant.",
+    "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
+    "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
+    "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
+    "Rose": "A garden rose: petals a golden angle apart, cupped round the light with their lips rolled back, on a thorned stem with two leaves. Each element is its own plant.",
+    "BrainCoral": "A brain coral: a dome of walls that wind and never cross, lit from inside. Each element is its own plant.",
+    "LanternCap": "A glowing mushroom: a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring. Each element is its own plant.",
+    "GreatCap": "The great glowing mushroom of Gill Hall: a broad scaled dome over three rings of gills, on a tall fluted stem with a skirt. Each element is its own plant.",
+    "LatticeCage": "A basket stinkhorn: a round open cage of thick ridged bars with its crystal hanging in the middle. Each element is its own plant.",
+    "Morel": "A glowing morel: a tall hollow egg of honeycomb pits between thin standing walls, on a pale stem. Each element is its own plant.",
+    "Trumpet": "A glowing chanterelle: a deep ruffled funnel to fly into, ridges down its outside and the light in its throat. Each element is its own plant.",
+    "DevilsFingers": "An octopus stinkhorn: six studded arms that rise from a split egg, arch over and curl at the tips. Each element is its own plant.",
+    "Pagoda": "A tiered fungus: four caps with hanging fringes on one stem, wide at the foot, the light cradled on the spire. Each element is its own plant.",
+    "GhostBells": "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant.",
+    "ShelfStair": "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant.",
+    "Earthstar": "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant.",
+    "VenusBasket": "A glass sponge: a woven basket you can dive into, ledges winding up its outside, its crystal in the foot. Each element is its own plant.",
+    "TwinHelix": "Two strands wound round one line with a rung at every step; it climbs, then leans over. Each element is its own plant.",
+    "SeaFan": "A lace fan: thick limbs dividing into twigs in one plane, spread square to the current, with two windows in it. Each element is its own plant.",
+    "Aurora": "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant.",
+    "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
+    "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
+    "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
+    "Navicula": "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant.",
+    "Frogspawn": "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant.",
+    "Radiolarian": "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "

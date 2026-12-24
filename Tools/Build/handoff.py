@@ -543,7 +543,12 @@ def import_actions(root, actions, people):
             applied.append(aid)
             continue
         if t == 'seen':
-            answer(root, a.get('handoff'), 'seen', by, None, '', when, source='page')
+            # the Hub's Swim lanes can take a hand-off made there minutes before: it is found by its lane
+            hid = a.get('handoff') or (current(read_all(root)).get(a.get('lane')) or {}).get('id')
+            if not hid:
+                refused.append((aid, 'seen needs a handoff id, or a lane that was handed on'))
+                continue
+            answer(root, hid, 'seen', by, None, '', when, source='page')
             applied.append(aid)
             continue
         ln = find_lane(lanes, a.get('lane') or '')

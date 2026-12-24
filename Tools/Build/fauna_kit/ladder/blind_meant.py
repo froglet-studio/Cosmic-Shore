@@ -26,6 +26,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "radiolarian": ("a radiolarian", ["radiolarian"], ["snowflake", "diatom", "plankton"]),
     "octopus": ("an octopus", ["octopus"], ["cephalopod"]),
     "umbrel": N,   # the first Octopus body, renamed 2026-12-13: a made-up umbrella swimmer with no real referent
+    "diadem": ("a long-spined sea urchin", ["urchin"], ["burr", "sea star", "starfish", "radiolarian"]),
     "turtle": ("a sea turtle", ["turtle"], ["tortoise"]),
     "crab": ("a crab", ["crab"], ["lobster"]),
     "dandelion": ("a dandelion seed", ["dandelion"], ["seed", "pappus"]),
@@ -66,10 +67,19 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "rootvole": ("a mole or vole", ["mole", "vole"], ["rodent"]), "salp": ("a salp", ["salp"], ["tunicate", "jelly"]),
     "silkmoth": ("a silk moth", ["moth"], ["butterfly"]), "siphon": ("a siphonophore", ["siphonophore", "man o"], ["jellyfish"]),
     "siskin": ("a siskin (finch)", ["siskin", "finch"], ["bird"]), "skua": ("a skua", ["skua"], ["bird", "gull", "seabird"]),
+    "spanish_dancer": ("a Spanish dancer (sea slug)", ["spanish dancer", "nudibranch", "sea slug"], ["slug", "cuttlefish", "flatworm"]),
     "spore": ("a puffball or seed head", ["puffball", "dandelion", "seed head"], ["spore", "seed"]), "starling": ("a starling", ["starling"], ["bird"]),
     "stooper": ("a peregrine falcon", ["falcon", "peregrine"], ["bird"]), "swallow": ("a swallow", ["swallow"], ["swift", "bird"]),
     "swift": ("a swift", ["swift"], ["swallow", "bird"]), "teredo": ("a shipworm", ["shipworm", "teredo"], ["worm"]),
     "tern": ("a tern", ["tern"], ["gull", "seabird", "bird"]), "wasp": ("a wasp", ["wasp", "hornet"], ["bee", "insect", "mosquito"]),
     "waxwing": ("a waxwing", ["waxwing"], ["bird"]), "weaver": ("an orb-weaver spider", ["spider"], ["spider web", "web"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
+    # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
+    "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
+    "colony:horseshoe_crab": ("a horseshoe crab", ["horseshoe crab"], ["trilobite", "stingray", "ray"]),
+    "colony:nautilus": ("a nautilus", ["nautilus", "ammonite"], ["snail", "shell", "squid"]),
+    "colony:whale": ("a whale", ["whale"], ["dolphin", "fish"]),
+    "colony:sailfish": ("a sailfish", ["sailfish", "marlin", "swordfish"], ["fish"]),
+    "colony:luna_moth": ("a luna moth", ["moth"], ["butterfly"]),
+    "colony:mantis_shrimp": ("a mantis shrimp", ["mantis shrimp"], ["shrimp", "lobster", "prawn", "crayfish"]),
 }

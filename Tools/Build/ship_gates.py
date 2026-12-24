@@ -74,6 +74,11 @@ STATIC = [
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
     ('arcade_mode_lib', 'Tools/Build/arcade_mode_lib.py', ['--self-test']),
+    # Netcode keys every network prefab and in-scene NetworkObject on GlobalObjectIdHash. A prefab or scene copied on
+    # disk keeps its donor's hash: two prefabs collide, or an editor and a build disagree on a scene's "Game" and "Cell"
+    # and the guest never gets them (B52, Docs/PartySystem/BUGS.md; 154 stale scene hashes on 27 Nov). ~0.5 s.
+    ('network_prefab_hashes', 'Tools/Build/check_network_prefab_hashes.py', []),
+    ('network_prefab_hashes_self_test', 'Tools/Build/check_network_prefab_hashes.py', ['--self-test']),
     ('crew_vessels', 'Tools/Build/check_crew_vessels.py', []),
     ('crew_vessels_self_test', 'Tools/Build/check_crew_vessels.py', ['--self-test']),
     ('ship_gates_self_test', 'Tools/Build/ship_gates.py', ['--self-test']),
@@ -114,7 +119,9 @@ GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/auth
                    'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
                    # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
                    # a fauna species gains configs and the table was not regenerated: run the script (no --check).
-                   'Tools/Build/author_shapeshifter_cell.py']
+                   'Tools/Build/author_shapeshifter_cell.py',
+                   # every cell made by the cell kit: layout flush and balanced, assets equal to its Python (/cell-maker)
+                   'Tools/Build/cell_kit/cell.py']
 
 
 def generators(root=ROOT):
