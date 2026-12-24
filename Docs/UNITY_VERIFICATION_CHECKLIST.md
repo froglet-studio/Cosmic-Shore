@@ -1754,6 +1754,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clay Army**: down a trench at shoulder height, between the spears. Do the soldiers read as soldiers from the side and from above?
+2. **The Great Cellar**: straight through an open barrel on the wall, then a smaller one on the floor. Is there room for a big vessel in both?
+3. **Evening Flight**: join the river of bats low on the far side and follow it out through the great hole. Does each bat read as a bat from beside it and from behind?
+4. **Hanging plants**: root curtains (Dripstone, Cenotes, The Clay Army, Bone Beds), moss beards (The Great Cellar, Painted Cave, The Hoard) and ferns (Cenotes, Glow-worm Grotto, Evening Flight) fall away from the roof, not into it.
+5. **Painted Cave, Bone Beds, Glow-worm Grotto**: the ground on the core is whole; it was partly missing before.
+
 ## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1812,6 +1822,23 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Long Necks**: follow one neck from the shoulder up to the head. Do the patches read as giraffe at speed?
+2. **Hatching**: in through the broken top, round the coil and out by the crack. Is there room between the coil and the shell?
+3. **The Berry**: fly the gap between the two halves of the bill, in at the tip. Does it read as a toucan from the side?
+4. **Midwinter** and **Without a Sound**: find the small penguins and the small owls. Do they stay clear of the great ones?
+
+## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Acorn**: look from one side first. Does it read as a squirrel? Then climb the tail and come down between the ears.
+2. **Held Breath**: in at the mouth, once round the core, out by a gill. Is the mouth wide enough for a wide vessel?
+3. **Twenty-Two Fingers**: go round the ring of fingers in front, then behind it. Can you get between two fingers at speed?
 
 ## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
 
@@ -2080,6 +2107,18 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Aqueducts**: slalom through the lowest arches. Is each wide enough at full speed?
+2. **Comets**: go in at the front of a head and out at the back.
+3. **Mainboard**: fly through a coil, then under a chip between its legs.
+4. **Balloon Fiesta**: in at a mouth, out at the crown. Does the flame catch the wing?
+5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
+6. **Geyser Field**: climb the inside of a tall geyser to its crown.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
@@ -2277,6 +2316,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
+
+Not opened in Unity; photographed in the running game on Amoebius.
+
+1. Drop down the gold shaft of a stack, all six discs. Does the shaft hold every vessel, or only the small ones?
+2. Slip out between two discs at speed. Is the gap wide enough to choose on purpose?
+3. Wind up a ramp and cross a bridge. Is the bridge easy to find from the ramp?
 
 ## 🔴 Cell kit: The Smallest Motor, Somersault, The Haul, two cells recoloured (Garrett, 2026-12-24)
 

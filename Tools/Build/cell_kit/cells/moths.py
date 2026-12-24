@@ -186,8 +186,8 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 22, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "front": {"pos": [1650, 120, 260], "target": [800, 0, 0], "fov": 52},
+    "whole": {"azimuth": 34, "elevation": 22, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "bark": {"pos": [360, 330, 340], "target": [-40, 400, -60], "fov": 84},
     "wing": {"pos": [1080, -330, 420], "target": [820, 60, -60], "fov": 74},
     "eye": {"pos": [1020, 420, 420], "target": [900, 180, 60], "fov": 78},
