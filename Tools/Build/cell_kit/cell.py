@@ -430,17 +430,25 @@ def try_on(argv):
     return 0
 
 
+def open_shot(m, w):
+    """The first of a cell's shots whose camera has open space round it. A cave's `whole` stands in the rock."""
+    import detail
+    import sky_look
+    room = detail.Room(w)
+    return next((n for n, shot in m.SHOTS.items() if room.free(np.array(sky_look.stand(shot)["pos"], float), 45, 0)), next(iter(m.SHOTS)))
+
+
 def atlas(keys):
-    """Every cell's first shot on one page, by name. A picture newer than its cell file is kept, so a second run is quick."""
+    """One shot of every cell on one page, by name. A picture newer than its cell file is kept, so a second run is quick."""
     import look
     out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "atlas")
     made, paths = cells(keys), []
     for m in made:
-        shot = next(iter(m.SHOTS))
-        path = os.path.join(out, f"{m.KEY}_{shot}.png")
+        path = os.path.join(out, f"{m.KEY}.png")
         if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(os.path.join(HERE, "cells", f"{m.KEY}.py")):
             w, _fit = build(m)
-            look.shoot(w, {shot: m.SHOTS[shot]}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))
+            shot = m.SHOTS[open_shot(m, w)]
+            os.replace(look.shoot(w, {"atlas": shot}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))[0][0], path)
             print(f"  {m.NAME}", flush=True)
         paths.append(path)
     print(look.sheet(paths, os.path.join(out, "atlas.png"), 6, labels=[m.NAME for m in made], width=480))
