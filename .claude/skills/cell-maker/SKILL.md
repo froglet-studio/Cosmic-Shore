@@ -308,6 +308,8 @@ Lessons from the pictures so far:
 - **Catch the subject in the middle of doing something.** A cell splitting, a spring half of which have just snapped shut, a bear in
   mid stride with its old skin behind it: the moment gives the parts their reason, the colours their sides (one half gold, the other
   purple) and the pilot a story to fly along. Two states of one body side by side (open and shut) explain it better than detail does.
+- **One large animal reads best when its pose gives the core a job**: a frog's swollen throat, a scarab's ball, a hermit crab's shell, the thing
+  a swan carries between its wings. Choose the pose for what the core will be, then draw the animal.
 - **Short of one team's volume? Give that team its own thing to be**, not a stripe: Water Bear's purple became the moss's spore capsules
   and the shed skin. The capsules then fill the empty air between ground and wall.
 - **A subject of many parts** (The Living Cell): give every kind of part its own silhouette (ball, capsule, bowl, sheet, tube) so it is known before

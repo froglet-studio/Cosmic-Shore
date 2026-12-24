@@ -2223,6 +2223,8 @@ Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (afte
 1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
 2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
 3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+4. **The Bloodstream**: one lap inside the artery through the three valves. Is the gap in a valve wide enough for a large vessel?
+5. **Spirogyra**: one lap inside a tube. The ribbon must read as one spiral, and the eggs as banded balls.
 
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 
