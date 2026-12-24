@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "lunge"
@@ -195,6 +196,10 @@ def build(w):
     net(w)
     herring(w)
     swirl(w)
+    a, b, c = W.TEAMS
+    # its back is one colour and its pouch another, with a pale-throated stripe down the middle in the colour of the baleen
+    pouch = lambda at, _i: c if math.cos(math.atan2(float(at @ RIGHT), float(at @ TOP)) - math.pi) > math.cos(0.33) else a
+    D.paint(w, pleat=pouch, jaw=b, lip=b, cheek=b, knob=b, eye=c, baleen=c, herring=c, swirl=a)
 
 
 SHOTS = {

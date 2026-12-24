@@ -191,6 +191,9 @@ def build(w):
     bombs(w)
     lightning(w)
     ground(w)
+    stone, smoke, fire = W.TEAMS
+    lit = lambda at, _i: fire if np.linalg.norm(at - POLE * float(at @ POLE)) < 300 else smoke      # the column glows, the anvil does not
+    detail.paint(w, cloud=lit, ash=smoke, rib=stone, rim=stone, hall=fire, lava=fire, flow=fire, fountain=fire, bomb=fire, **{"small cone": stone})
     for k in range(16):
         a = math.tau * k / 16 + 0.1
         p = off(POLE, a, flank(0.3 + 0.3 * (k % 2)) + 14, BASE + 10 + (TOP - BASE) * (0.3 + 0.3 * (k % 2)) ** 1.12)

@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 from lineup import surface
@@ -177,6 +178,9 @@ def build(w):
     stem(w)
     seeds(w)
     pollen(w)
+    a, b, c = W.TEAMS
+    ring = lambda at, _i: b if np.linalg.norm(at - FACE * float(at @ FACE)) < 680 else c      # a dark ring at the foot of gold petals
+    D.paint(w, petal=ring, seed=b, floret=b, pollen=c, bract=a, stem=a, leaf=a, bud=a, hair=a)
 
 
 SHOTS = {
