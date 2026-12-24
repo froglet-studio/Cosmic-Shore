@@ -14179,9 +14179,9 @@ Arches.
 
 **Cards, wrecks, chess and books** (2026-12-24), six cells:
 
-- **House of Cards**: towers of playing cards leaning in pairs, tier on tier, each tier smaller than the one below.
+- **House of Cards**: card houses five storeys high with a way through every tent, and packs springing in arcs from one to the next.
 - **Two Cities**: one city stands on the core and the other hangs from the sky, and their towers reach for each other.
-- **Ship Graveyard**: four broken wooden ships, their ribs open to fly through, with sea lilies and pens grown over the decks.
+- **Ship Graveyard**: four great ships on one sea floor, with gun decks, bare ribs and anchor chains to fly along.
 - **Endgame**: chess pieces as tall as towers on a board that goes right round the ball. Hoops mark the move each side is thinking of, and the
   pieces already taken drift above.
 - **The Stacks**: bookcases that curve round the ball, with one shelf in eleven empty right through. The missing books fly overhead in flocks.
