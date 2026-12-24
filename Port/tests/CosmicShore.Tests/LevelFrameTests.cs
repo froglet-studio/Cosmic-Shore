@@ -16,6 +16,22 @@ namespace CosmicShore.Tests
             Assert.Equal(1f, LevelFrame.FitScale(0f));         // a hull that does not say
         }
 
+        [Fact]
+        public void AnEntranceRisesFromTheNoseToATopShot()
+        {
+            var (start, _) = LevelFrame.Rise(0f, 180f, 9f);
+            Assert.True(start.z > 0f && start.y < 0f);            // ahead of the nose, just under it
+            Assert.InRange(start.magnitude, 2.9f, 3.1f);
+            var (end, up) = LevelFrame.Rise(1f, 180f, 9f);
+            Assert.InRange((end - Vector3.up * 9f).magnitude, 0f, 0.01f);
+            Assert.InRange((up - Vector3.forward).magnitude, 0f, 0.01f);   // the nose at the top of the frame
+            for (float t = 0f; t <= 1f; t += 0.05f)
+            {
+                var (off, over) = LevelFrame.Rise(t, 150f, 9f);
+                Assert.InRange(Vector3.Dot(off.normalized, over), -0.001f, 0.001f);   // never looks along its own up
+            }
+        }
+
         static List<Vector3> Ring(System.Func<float, Vector3> at)
         {
             var ring = new List<Vector3>();
