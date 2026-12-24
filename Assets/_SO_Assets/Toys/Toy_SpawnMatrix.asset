@@ -963,6 +963,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c906cfbf4f9f1dc1dc5ce412b6422789, type: 2}
     - {fileID: 11400000, guid: 13b31ae8c2d13434b67745f4ad09e104, type: 2}
     - {fileID: 11400000, guid: 5caa3a7ed7768778ffaa70b9683844f8, type: 2}
+  - Name: Giraffe
+    ElementConfigs:
+    - {fileID: 11400000, guid: a1202f883953841d8d856f618af5d19c, type: 2}
+    - {fileID: 11400000, guid: 2b9a2a0c419997e0382c4d97ae3ce5a4, type: 2}
+    - {fileID: 11400000, guid: e3d4b24bb8ebb948a4b9de06f344e038, type: 2}
+    - {fileID: 11400000, guid: 164b357de9fadb553daab50f77c2c4fe, type: 2}
+  - Name: Raccoon
+    ElementConfigs:
+    - {fileID: 11400000, guid: d4078d99af980be98cd88db42fabafca, type: 2}
+    - {fileID: 11400000, guid: d2da71421487a30bba3108d4efd4038c, type: 2}
+    - {fileID: 11400000, guid: 12ecabbecc1379cc7b7599f528719f05, type: 2}
+    - {fileID: 11400000, guid: 927ba36db2187b9cba7feddc5f14d387, type: 2}
+  - Name: Beaver
+    ElementConfigs:
+    - {fileID: 11400000, guid: 44464426cb119a6a4d4f62402390a6ea, type: 2}
+    - {fileID: 11400000, guid: 358357b296749112f5a6c813f8024b8b, type: 2}
+    - {fileID: 11400000, guid: 045c8e0a826db134bfffcf6f62171f69, type: 2}
+    - {fileID: 11400000, guid: ebe9229a9b2f7a147921fee40f271a91, type: 2}
+  - Name: Rhino
+    ElementConfigs:
+    - {fileID: 11400000, guid: 72db620f2c6aecf1aa4906bbd83422b2, type: 2}
+    - {fileID: 11400000, guid: c3db0f58d11bf6739df3e8af972dc3d1, type: 2}
+    - {fileID: 11400000, guid: 47da33c57cf6adafe4bd7691397ec271, type: 2}
+    - {fileID: 11400000, guid: 0a223f64aa5086272a9dcfae71be1ead, type: 2}
+  - Name: Anteater
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1a35a13164497fa3e71fb039e0b76f15, type: 2}
+    - {fileID: 11400000, guid: e419e7039b32d252e6251344c249823b, type: 2}
+    - {fileID: 11400000, guid: a1f25a374778ea1e2820490747a2966a, type: 2}
+    - {fileID: 11400000, guid: fc0ea0b6155cae6df635a6e38f2bbc0a, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2055,6 +2085,16 @@ MonoBehaviour:
     Description: "A ribbed fan with a waved rim and a fringe of feelers. It claps, and it flies."
   - Species: Owl
     Description: "Two great round lamps under two tufts, and its wings folded. It has been awake all along."
+  - Species: Giraffe
+    Description: "A small face with two knobs, at the end of a neck as long as the rest of it, patched all the way down."
+  - Species: Raccoon
+    Description: "A dark mask across a pointed face, clever hands, and a fat tail of rings. Count your crystals."
+  - Species: Beaver
+    Description: "Two long front teeth, webbed paddles, and a tail like the blade of an oar. It has plans for this place."
+  - Species: Rhino
+    Description: "A great horn, a small one behind it, and a body in plates. It has chosen a direction."
+  - Species: Anteater
+    Description: "A face drawn out into a long thin tube, hooked hands, and a tail like a great broom."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
