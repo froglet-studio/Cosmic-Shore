@@ -14044,6 +14044,12 @@ mass with the drawn mass. The Tandava cell's reef states scales too, so its plan
 a plant with no `PlantScale` keeps the chip look its gardens and volume ladders were judged on, and `MandelbulbFlora` and `NestedGyroidFlora`
 state each size once in the same way.
 
+**A subject stands soon, and wears its own parts** (2026-12-24). `"pace"` on a plant in a cell file is that cell's share of the
+species' own `GrowPeriod` (0.1 to 2); the element's law still applies on top. Thistledown, Anemones, Radiolaria and Peacock set it for
+the Space plant that is their subject, which took 141 to 335 seconds to stand and now takes 72 to 84. Twenty-five of the showcase cells
+name a nucleus, a membrane and motes (`Docs/CELL_PARTS.md`) from their subject's own life: cilia round the jellyfish, wicker round the webs,
+sand ripples over the whale.
+
 **Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
 to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
 game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is

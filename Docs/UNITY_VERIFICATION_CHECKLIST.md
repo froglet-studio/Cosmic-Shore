@@ -1878,6 +1878,8 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
    break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
 14. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
     along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
+15. Pace and parts (2026-12-24). In Thistledown, Anemones, Radiolaria and Peacock the big plants stand within a minute and a half. Twenty-five
+    showcase cells have a core, a wall and motes of their own: is the core bright without drowning the subject, and is any wall too heavy?
 
 ## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
 
