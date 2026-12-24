@@ -136,6 +136,15 @@ SHOTS = {
     "hall": {"pos": (HALLS[4] * 760).tolist(), "target": (PILLARS[3] * 700).tolist(), "fov": 86},
     "steps": {"pos": (HALLS[2] * 560).tolist(), "target": (W.unit(HALLS[2] + 0.8 * W.tangent_pair(HALLS[2])[1]) * 560).tolist(), "fov": 84},
 }
-FLORA = []
-FAUNA = []
+FLORA = [
+    {"species": "Anemone", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.89},
+    {"species": "Coral", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.89},
+    {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.59},
+    {"species": "TubeWorm", "element": "Time", "count": 8, "cap": 10, "sites": W.CLIMB, "scale": 2.17},
+    {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 14, "sites": W.WATER, "scale": 2.03},
+    {"species": "BeardLichen", "element": "Space", "count": 8, "cap": 12, "sites": W.WATER, "scale": 1.16},
+    {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.BASKET, "scale": 1.95},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Clawfish", "Time"), ("Brittlestar", "Mass"), ("Ray", "Time"), ("Tern", "Space"), ("Copepod", "Time"), ("Diadem", "Charge"), ("Octopus", "Time"))]
 HIVES = []

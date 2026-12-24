@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import ground as G
 import quilt as Q
 import world as W
 
@@ -69,7 +70,7 @@ def ice(P):
 def build(w):
     w.part = "lip"
     Q.lip(w, ice, 1150, 15, 15, 36)
-    q = Q.kept(KEY, ice, (50, 38), seed=SEED, hold=0.6, along=downstream, mark=(HALL, NECK, MOUTH, TURNS, SWING, inspect.getsource(spin), inspect.getsource(path), [h.tolist() for h in HEADS]))
+    q = Q.kept(KEY, ice, (54, 41), seed=SEED, hold=0.6, along=downstream, mark=(HALL, NECK, MOUTH, TURNS, SWING, inspect.getsource(spin), inspect.getsource(path), HEADS))
     H = np.array(HEADS)
 
     def colour(p, n):
@@ -78,6 +79,30 @@ def build(w):
         return W.BLUE if abs(math.cos(t * math.pi)) < 0.2 else W.TEAMS[int(math.floor(t + 0.5)) % 3]
     w.part = "ice"
     Q.lay(w, q, 7, colour, 0.88)
+    w.part = "drops"                                           # what still falls: a bright thread down the middle of every well
+    for i, d in enumerate(HEADS):
+        u, v = W.tangent_pair(d)
+        for k, r in enumerate(np.arange(1120, 600, -30.0)):
+            a = r / 46 * hand(i)
+            w.plate(path(i, r) + (u * math.cos(a) + v * math.sin(a)) * 26, u, d, (6, 6, 15 + 5 * (k % 3)), W.BLUE)
+    w.part = "moraine"                                         # what the water dropped: a round heap under each well, coarse in the middle
+    for i, d in enumerate(HEADS):
+        u, v = W.tangent_pair(d)
+        for k in range(74):
+            a, s = k * W.GOLDEN, 0.030 * math.sqrt(k + 0.5)
+            o = u * math.cos(a) + v * math.sin(a)
+            g = 25 - 1.7 * math.sqrt(k)
+            r = 440 + 52 * max(0.0, 1 - s / 0.24) ** 1.3
+            w.plate(W.unit(d + o * s) * r, W.unit(d + o * (0.5 * math.sin(3 * k))), v, (g, g * 0.6, g * 1.3), W.BLUE)
+    w.part = "esker"                                           # and low winding ridges of gravel from heap to heap
+    for i in range(12):
+        for j in range(i + 1, 12):
+            if HEADS[i] @ HEADS[j] > 0.3:
+                side = W.unit(np.cross(HEADS[i], HEADS[j]))
+                pts = [W.unit(G.arc(HEADS[i], HEADS[j], t) + side * 0.09 * math.sin(math.tau * t) * hand(i + j)) * 441 for t in np.linspace(0.29, 0.71, 24)]
+                w.rod(pts, 24, 13, 27, W.BLUE, normal=W.unit, fill=0.8, taper=lambda t: 0.55 + 0.45 * math.sin(math.pi * t))
+                mid = pts[12]
+                w.sow(W.unit(mid + side * 30) * 424, W.unit(mid), W.LEDGE if (i + j) % 2 else W.BED)
     P, N = q["pos"], q["normal"]
     order = w.rng.permutation(len(P))
     hall = [i for i in order if np.linalg.norm(P[i]) < HALL + 40]
@@ -86,7 +111,7 @@ def build(w):
     walls = [i for i in order if np.linalg.norm(P[i]) > HALL + 120]
     for k, j in enumerate(Q.spaced(P[walls], 170, 50)):
         w.sow(P[walls[j]] - N[walls[j]] * 4, -N[walls[j]], (W.LEDGE, W.BASKET)[k % 2])
-    d = W.fibonacci(60)
+    d = [p for p in W.fibonacci(130) if float((H @ p).max()) < math.cos(0.33)]
     for k, p in enumerate(d):
         w.sow(p * 424, p, (W.BED, W.CLIMB, W.BED)[k % 3])
 
@@ -116,6 +141,16 @@ SHOTS = {
     "hall": eye(HEADS[2] * 340 + HEADS[0] * 360, HEADS[2] * 100 + HEADS[1] * 520, 92),
     "rim": eye(HEADS[2] * 1330 + HEADS[1] * 330, HEADS[2] * 900, 66),
 }
-FLORA = []
-FAUNA = []
+FLORA = [
+    {"species": "Snowflake", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.96},
+    {"species": "MapLichen", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.68},
+    {"species": "GlacierMouse", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.96},
+    {"species": "Spire", "element": "Mass", "count": 10, "cap": 12, "sites": W.WATER, "scale": 0.29},
+    {"species": "GlowThreads", "element": "Space", "count": 10, "cap": 12, "sites": W.WATER, "scale": 1.12},
+    {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.LEDGE, "scale": 2.24},
+    {"species": "Radiolarian", "element": "Space", "count": 7, "cap": 9, "sites": W.BASKET, "scale": 1.12},
+    {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.26},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Spore", "Mass"), ("Glasscud", "Space"), ("Tern", "Time"), ("Salp", "Time"), ("Copepod", "Space"), ("Wisp", "Mass"), ("Whale", "Time"))]
 HIVES = []

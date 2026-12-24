@@ -174,6 +174,15 @@ SHOTS = {
     "room": eye(_r[0] - _r[1][:, 0] * 175 + _r[1][:, 1] * 22, _r[0] + _r[1][:, 0] * 60 - _r[1][:, 1] * 10, 92),
     "shaft": eye(SHAFTS[1][3], SHAFTS[1][9], 92),
 }
-FLORA = []
-FAUNA = []
+FLORA = [
+    {"species": "StarMoss", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.2},
+    {"species": "LanternCap", "element": "Time", "count": 12, "cap": 16, "sites": W.BASKET, "scale": 1.56},
+    {"species": "Earthstar", "element": "Mass", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 0.84},
+    {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.84},
+    {"species": "GlowThreads", "element": "Time", "count": 10, "cap": 12, "sites": W.WATER, "scale": 0.84},
+    {"species": "Marram", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.44},
+    {"species": "Rosette", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 1.56},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Beetle", "Time"), ("Beetle", "Space"), ("Beetle", "Mass"), ("Weaver", "Charge"), ("Rootvole", "Time"), ("Wisp", "Time"), ("Dragonfly", "Space"))]
 HIVES = []

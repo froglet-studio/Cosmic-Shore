@@ -124,7 +124,7 @@ def build(w):
         if 560 < r < 860 and math.sin(r / 15 + 1.6 * math.sin(i)) > 0.86:
             return W.BLUE                                      # a pale year in the stone
         return team[(i + int(r < 540)) % N] if i + 1 < N or r > 540 else W.JADE
-    mark = (FLOOR, ROOF, N, GIRTH, [x.tolist() for x in FEET])
+    mark = (FLOOR, ROOF, N, GIRTH, FEET)
     q = Q.kept(KEY, stone, (62, 42), seed=SEED, hold=0.6, along=drip, mark=mark, inside=lambda P, slack: rooms(P, slack, False))
     shafts = Q.kept(KEY + "_columns", stone, (58, 22), seed=SEED, hold=1.0, along=lambda P, N: P, mark=mark, inside=lambda P, slack: rooms(P, slack, True))
     pits = np.array(PITS)
@@ -157,12 +157,13 @@ def build(w):
         spike(w, d, ROOF - 10, L, 12 + L / 9, False, team[i], k)
         if k % 2 == 0:
             spike(w, d, FLOOR + 4, L * 0.6, 14 + L / 9, True, team[i], k)
-        elif k % 4 == 1:
-            w.sow(d * (FLOOR + 6), d, (W.BED, W.LEDGE)[k % 8 == 1])
-    for k, d in enumerate(W.fibonacci(160)):
+    where = [d for d in W.fibonacci(260) if float((feet @ d).max()) < math.cos(0.19)]
+    for k, d in enumerate(where):
         near = float((pits @ d).max())
-        if math.cos(0.43) < near < math.cos(0.335) and float((feet @ d).max()) < math.cos(0.2):
-            w.sow(d * (ROOF - 22), -d, (W.WATER, W.BASKET)[k % 2])
+        if near < math.cos(0.38):
+            if min(math.acos(min(1.0, float(d @ s))) for s in spots) > 0.055:
+                w.sow(d * (ROOF - 26), -d, (W.WATER, W.WATER, W.BASKET)[k % 3])
+            w.sow(d * (FLOOR + 5), d, (W.BED, W.LEDGE)[k % 2])
 
 
 def eye(at, to, fov=84):
@@ -176,6 +177,15 @@ SHOTS = {
     "forest": eye(PITS[3] * 620, W.unit(PITS[3] - 0.8 * W.tangent_pair(PITS[3])[1]) * 720, 88),
     "pit": eye(PITS[1] * 1330, PITS[1] * 500, 66),
 }
-FLORA = []
-FAUNA = []
+FLORA = [
+    {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 14, "sites": W.WATER, "scale": 2.4},
+    {"species": "CaveFlower", "element": "Time", "count": 12, "cap": 14, "sites": W.LEDGE, "scale": 2.24},
+    {"species": "GhostBells", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 2.24},
+    {"species": "Morel", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 2.24},
+    {"species": "Tendril", "element": "Time", "count": 6, "cap": 8, "sites": W.BASKET, "scale": 0.84},
+    {"species": "TubeWorm", "element": "Space", "count": 6, "cap": 7, "sites": W.CLIMB, "scale": 1.26},
+    {"species": "StarMoss", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.68},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Copepod", "Time"), ("Wisp", "Time"), ("Ray", "Space"), ("Lantern", "Time"), ("Weaver", "Charge"), ("Salp", "Mass"), ("Clawfish", "Space"))]
 HIVES = []

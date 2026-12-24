@@ -60,7 +60,7 @@ def build(w):
     for i, j in roads:
         a, b = lit[i], lit[j]
         go = W.unit(b - a)
-        w.rod([a + go * 34, b - go * 34], 5, 5, 26, W.BLUE, fill=0.5)
+        w.rod([a + go * 34, b - go * 34], 5, 5, 34, W.BLUE, fill=0.5)
     w.part = "wall"
     Q.lay(w, q, 5, lambda p, n: way(p), 0.88)
     P, N = q["pos"], q["normal"]                              # the normal points into the lit cave
@@ -95,6 +95,16 @@ SHOTS = {
     "dark": view(_c + (_c - _d) * 0.2, _d),
     "mouth": view(W.unit(_a) * 1290, W.unit(_a) * 600 + (_b - _a) * 0.4, fov=70),
 }
-FLORA = []
-FAUNA = []
+FLORA = [
+    {"species": "CaveFlower", "element": "Time", "count": 9, "cap": 12, "sites": W.BED, "scale": 2.17},
+    {"species": "StarMoss", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 2.32},
+    {"species": "Rosette", "element": "Space", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 2.17},
+    {"species": "Anemone", "element": "Time", "count": 7, "cap": 10, "sites": W.BED, "scale": 1.89},
+    {"species": "GlowThreads", "element": "Time", "count": 11, "cap": 14, "sites": W.WATER, "scale": 2.17},
+    {"species": "GhostBells", "element": "Time", "count": 10, "cap": 12, "sites": W.BASKET, "scale": 2.17},
+    {"species": "LanternCap", "element": "Space", "count": 7, "cap": 9, "sites": W.BASKET, "scale": 1.3},
+    {"species": "Snowflake", "element": "Mass", "count": 8, "cap": 10, "sites": W.CLIMB, "scale": 0.6},
+]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Copepod", "Time"), ("Wisp", "Space"), ("Ammon", "Mass"), ("Salp", "Time"), ("Brittlestar", "Time"), ("Nettle", "Charge"), ("Shark", "Space"))]
 HIVES = []

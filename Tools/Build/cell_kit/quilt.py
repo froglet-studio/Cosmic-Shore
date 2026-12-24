@@ -200,11 +200,18 @@ def quilt(field, size, along=None, hold=0.15, inside=None, seed=1, rounds=60, fi
     return {"pos": C[keep], "normal": N1[keep], "along": D[keep], "size": np.array(size, float)}
 
 
+def plain(x):
+    """Numbers to a ten-thousandth, so that two machines' maths libraries give one mark."""
+    if isinstance(x, (list, tuple, np.ndarray)):
+        return [plain(y) for y in x]
+    return round(float(x), 4) + 0.0 if isinstance(x, (float, np.floating)) else x
+
+
 def kept(key, field, size, **k):
     """`quilt`, written down in skins/<key>.npz with a mark of the field's own source and numbers. Give `mark` whatever
     else the shape depends on (a seed, a list of rooms)."""
     mark = k.pop("mark", "")
-    h = hashlib.md5(repr((inspect.getsource(field), mark, size, sorted((a, inspect.getsource(b) if callable(b) else b) for a, b in k.items()))).encode()).hexdigest()
+    h = hashlib.md5(repr((inspect.getsource(field), plain(mark), size, sorted((a, inspect.getsource(b) if callable(b) else b) for a, b in k.items()))).encode()).hexdigest()
     path = os.path.join(SKINS, key + ".npz")
     if os.path.exists(path):
         with np.load(path) as z:
