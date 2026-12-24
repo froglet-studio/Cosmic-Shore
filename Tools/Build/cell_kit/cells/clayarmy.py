@@ -245,9 +245,10 @@ SHOTS = {
 PARTS = {"nucleus": "Armillary", "cytoplasm": ("Splinter", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "MapLichen", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.5},
-    {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.2},
+    {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.2},
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
     {"species": "StarMoss", "element": "Mass", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
+    {"species": "RootCurtain", "element": "Charge", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Firefly", "Time"), ("Firefly", "Charge"), ("Flittermouse", "Mass"), ("WhipSpider", "Time"), ("Centipede", "Space"), ("Beetle", "Space"))]

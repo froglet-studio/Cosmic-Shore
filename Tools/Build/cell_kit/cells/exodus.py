@@ -203,15 +203,16 @@ _n = W.unit(_r(0.62))
 SHOTS = {
     "whole": {"azimuth": -104, "elevation": -57, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "stream": eye(_r(0.40) + W.unit(_r(0.40)) * 210, _r(0.54), W.unit(_r(0.5)), 92),
-    "beside": eye(_n * 1000 - 200 * W.unit(_r(0.66) - _r(0.60)), _n * 640, W.unit(_r(0.66) - _r(0.60)), 92),
+    "beside": eye(_n * 960 - 330 * W.unit(_r(0.66) - _r(0.60)), _n * 640, W.unit(_r(0.66) - _r(0.60)), 92),
     "out": eye(_r(0.74) - W.unit(_r(0.74)) * 170, _r(0.97), W.unit(_r(0.8)), 96),
 }
 PARTS = {"nucleus": "Rootball", "cytoplasm": ("Dust", "clumps"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GlowThreads", "element": "Space", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.3},
+    {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},
     {"species": "GhostBells", "element": "Time", "count": 8, "cap": 10, "sites": W.BED, "scale": 1.3},
     {"species": "CaveFlower", "element": "Mass", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.6},
     {"species": "StarMoss", "element": "Charge", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
+    {"species": "FallFern", "element": "Charge", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 5} for s, e in (
     ("Flittermouse", "Mass"), ("Flittermouse", "Charge"), ("Flittermouse", "Time"), ("Flittermouse", "Space"), ("Centipede", "Charge"), ("Firefly", "Time"))]
