@@ -13,6 +13,8 @@ KEY = "contrails"
 SEED = 7
 NAME = "Contrails"
 DESCRIPTION = "Three pilots chased each other here and their trails never faded. Fly down the middle of the braid, through the boost cones and past the bursts, and learn how they flew."
+PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Barb", "even"),
+         "sky": "Starfield"}
 ORIGIN = {
     "maker": "three vessels, one of each team, that flew one unbroken chase",
     "today": "a trail is mass and stays until it is stolen, broken or eaten, and a stolen prism takes the thief's colour",
