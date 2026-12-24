@@ -94,6 +94,27 @@ SPECIES = {
         tropism=0.0, wander=0.0, spreadDegrees=0, shootLayout=2, rootStandoff=8.0, whorlStartDepth=1, whorlEvery=4,
         whorlLeaves=5, whorlRadius=3.0, whorlFlare=2.2, leafPitchDegrees=0, whorlAlternateScale=1.0, terminalWhorlScale=0.0,
         leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Diatom": ("a round glass shell, flat: eighteen spokes in one plane, tied by rings that widen from the open hub to the "
+               "rim", sp(
+        initialTips=18, maxTips=18, maxDepth=8, maxTotalSpawnedObjects=760, segmentLength=2.7,
+        stemScale=(0.22, 0.4, 0.98), leafScale=(0.45, 0.5, 0.98), depthTaper=1.0, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=170, shootLayout=1, rootStandoff=6.0, leafArrangement=2,
+        whorlStartDepth=1, whorlEvery=1, whorlLeaves=2, whorlRadius=1.2, whorlFlare=2.7, leafPitchDegrees=0,
+        whorlAlternateScale=1.0, leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Navicula": ("a glass boat: one straight keel with ribs square to it either side, longest before the middle and "
+                 "closing to a point at both ends", sp(
+        initialTips=1, maxTips=1, maxDepth=24, maxTotalSpawnedObjects=220, segmentLength=2.7, segmentTaper=1.0,
+        stemScale=(0.5, 0.9, 0.98), leafScale=(0.5, 0.45, 0.97), depthTaper=1.0, prismJitter=0.0,
+        tropism=0.0, wander=0.0, spreadDegrees=0, leafArrangement=1, whorlBelly=1.0, whorlStartDepth=1, whorlEvery=1,
+        whorlLeaves=4, whorlRadius=5.2, whorlFlare=0.0, leafPitchDegrees=8, whorlAlternateScale=0.8,
+        leafSize=(2.6, 2.6, 1.0), growPeriod=0.6)),
+    "Frogspawn": ("a clear egg: thirty-four short shoots stand on a hollow ball round the crystal, each opening one flat "
+                  "five-pointed star, so the shell is mostly windows", sp(
+        initialTips=34, maxTips=34, maxDepth=1, maxTotalSpawnedObjects=400, segmentLength=2.6,
+        stemScale=(0.5, 0.5, 0.6), leafScale=(0.9, 0.22, 0.9), depthTaper=1.0, prismJitter=0.03,
+        tropism=0.0, wander=0.0, spreadDegrees=0, shootLayout=2, rootStandoff=10.0, whorlStartDepth=99, whorlEvery=1,
+        whorlLeaves=5, whorlRadius=4.0, whorlFlare=0.0, leafPitchDegrees=8, whorlAlternateScale=1.0,
+        terminalWhorlScale=1.0, leafSize=(2.4, 2.4, 1.0), growPeriod=0.6)),
 }
 
 

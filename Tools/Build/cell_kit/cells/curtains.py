@@ -39,7 +39,7 @@ def build(w):
     w.part = "field"
     for k in range(12):
         lon = k * math.tau / 12 + 0.12
-        field_line(w, lon, (1120, 850, 980)[k % 3], W.TEAMS[k % 3], (15, 11, 13)[k % 3])
+        field_line(w, lon, (1120, 850, 980)[k % 3], W.TEAMS[(k + k // 3) % 3], (15, 11, 13)[k % 3])
         if k % 3 == 0:
             field_line(w, lon + 0.13, 1120, W.BLUE, 5, 24)
     for k in range(6):                          # a double hoop inside every second line, level with the middle

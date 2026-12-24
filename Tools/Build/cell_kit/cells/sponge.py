@@ -12,7 +12,7 @@ import world as W
 KEY = "sponge"
 SEED = 17
 NAME = "Glass Sponge"
-DESCRIPTION = "Dive into a woven glass basket, circle the crystal at its foot, and slip out between two ribs. Three old baskets lie broken open: fly in at one end and out through the side."
+DESCRIPTION = "Dive into a woven glass basket, circle the crystal at its foot, and slip out between two ribs. Three old baskets lie broken open. Fly in at one end and out through the side."
 ORIGIN = {
     "maker": "a living plant (Garrett, 2026-12-23): ribs climb from the crystal and throw out half hoops until they meet",
     "today": "the VenusBasket species grows the baskets at this cell's PlantScale; the stars and the old baskets are laid by the world",
@@ -90,7 +90,7 @@ def build(w):
             continue
         x = W.unit(w.rng.normal(size=3))
         y = W.unit(np.cross(x, q))
-        star(w, p, np.stack([x, y, np.cross(x, y)], 1), (62, 92, 126)[n % 3], W.TEAMS[n % 3], (6, 8, 10)[n % 3])
+        star(w, p, np.stack([x, y, np.cross(x, y)], 1), (62, 92, 126)[n % 3], W.TEAMS[(n + n // 3) % 3], (6, 8, 10)[n % 3])
         n += 1
     k = 0
     for d in W.fibonacci(70):

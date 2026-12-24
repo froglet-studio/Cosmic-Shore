@@ -51,8 +51,8 @@ REPORTED = ("NestedGyroidFlora",)
 SPECIES = ("Anemone", "Arbor", "Aurora", "Branching", "Cacti", "Conifer", "Coral", "DevilsFingers", "Diatom",
            "Earthstar", "Fiddlehead", "Frogspawn", "Frond", "GhostBells", "GreatCap", "Lantern", "LanternCap",
            "LatticeCage", "Lotus", "Morel", "Navicula", "Nerve", "Nested Gyroid", "Pagoda", "Peacock", "Pine",
-           "Quill", "Radiolarian", "Reed", "Rosette", "SeaFan", "ShelfStair", "Snowflake", "Spire", "Tendril", "Thistledown",
-           "Trumpet", "TwinHelix", "VenusBasket")
+           "Quill", "Radiolarian", "Reed", "Rosette", "SeaFan", "ShelfStair", "Snowflake", "Spire", "Tendril",
+           "Thistledown", "Trumpet", "TwinHelix", "VenusBasket")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 BUDGET, SEED = 5000, 1
 

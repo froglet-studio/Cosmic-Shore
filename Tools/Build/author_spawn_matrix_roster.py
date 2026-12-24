@@ -151,6 +151,8 @@ FAUNA = [
     ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
     ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
     ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
+    # colonies born as one named giant (author_shapeshifter_cell.py NAMED): the living subjects of the fauna cells
+    *[(giant, [f"Lifeforms/{giant} Fauna.asset"]) for giant in ("Great Volvox", "Luna Moth", "Siphonophore Giant", "Kraken Kaiju")],
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -160,6 +162,8 @@ FAUNA = [
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
     ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
+    # the creatures of the Moth Court, Kraken and Urchins cells (2026-12-24)
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -193,7 +197,7 @@ FLORA = [
     # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
     # cell it is the subject of
     *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake",
-                                             "Lotus", "Conifer", "Radiolarian")],
+                                             "Lotus", "Conifer", "Radiolarian", "Diatom", "Navicula", "Frogspawn")],
     # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
     *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
                                      "GhostBells", "ShelfStair", "Earthstar")],
@@ -333,6 +337,13 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Great Volvox": "Six living globes, each a wall of small cells round its young, that dance round the core. Untested.",
+    "Luna Moth": "A giant moth of many one-crystal bodies that circles outside the cell. Untested.",
+    "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
+    "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
+    "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Octopus": "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body.",
+    "Diadem": "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body.",
     "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
                       "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
@@ -396,6 +407,9 @@ DESCRIPTIONS = {
     "Aurora": "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant.",
     "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
     "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
+    "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
+    "Navicula": "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant.",
+    "Frogspawn": "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant.",
     "Radiolarian": "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
