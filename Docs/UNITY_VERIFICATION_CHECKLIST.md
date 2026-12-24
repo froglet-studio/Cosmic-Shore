@@ -2260,6 +2260,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
+
+Not opened in Unity; photographed in the running game on Amoebius.
+
+1. Drop down the gold shaft of a stack, all six discs. Does the shaft hold every vessel, or only the small ones?
+2. Slip out between two discs at speed. Is the gap wide enough to choose on purpose?
+3. Wind up a ramp and cross a bridge. Is the bridge easy to find from the ramp?
+
 ## 🔴 Cell kit: The Smallest Motor, Somersault, The Haul, two cells recoloured (Garrett, 2026-12-24)
 
 Never opened in Unity. Toy Box, Cell Selector:
