@@ -470,7 +470,9 @@ def taken(m):
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
     path = f"{here}/{m.KEY}.py"
     base = git("merge-base", "HEAD", trunk).strip()
-    if git("ls-tree", trunk, path) and base and not git("ls-tree", base, path):
+    theirs = git("rev-parse", "-q", "--verify", f"{trunk}:{path}")
+    ours = git("hash-object", path)                      # the same file: a merge of the trunk that is not committed yet
+    if theirs and base and theirs != ours and not git("ls-tree", base, path):
         return f"bleeding-edge has a cell with the KEY {m.KEY} that this branch has not merged"
     for line in git("grep", "-E", "^NAME = ", trunk, "--", here).splitlines():
         _ref, other, text = line.split(":", 2)
