@@ -36,7 +36,7 @@ remembered:
 | Branching, Cacti, Pine, Nerve, SecondaryNerve | `BranchingFlora` | `Branch` |
 | Arbor, Coral, Frond, Lantern, Reed, Rosette, Spire, Tendril | `PhyllotacticFlora` | `Branch` |
 | Peacock, Thistledown, Anemone, Quill, Fiddlehead, Snowflake, Lotus, Conifer, Radiolarian, Diatom, Navicula, Frogspawn | `PhyllotacticFlora` with `shootLayout` Fan (shoots side by side in one plane, blooms flat in it), Ball (over a whole sphere), Dome (over its cap; `layoutStretch` makes either longer than wide) and Cone; leaves in pairs (`leafArrangement`), a coiling stem (`curlDegrees`), and `holdsForm`: one figure, finished, regrowing only what was eaten (`Tools/Build/author_drawn_flora_assets.py`; watch one grow, be bitten and mend with `Tools/Build/check_flora_live_growth.py`) | `Branch` |
-| LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar, VenusBasket, TwinHelix, Aurora, SeaFan, Rose, BrainCoral | `FigureFlora`: one form drawn prism by prism and grown ring by ring from the crystal; one drawing gives all four elements (`Docs/ECOSYSTEM.md` §73). Use it when a stem-and-leaf rule cannot make the form: draw it in a function like those in `Tools/Build/fungi_figures.py` or `bloom_figures.py` (garden size) or `subject_figures.py` (the subject of a cell), add it to `Tools/Build/author_figure_flora_assets.py`, no C# | `Branch` |
+| LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar, VenusBasket, TwinHelix, Aurora, SeaFan, Rose, BrainCoral, Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower | `FigureFlora`: one form drawn prism by prism and grown ring by ring from the crystal; one drawing gives all four elements (`Docs/ECOSYSTEM.md` §73). Use it when a stem-and-leaf rule cannot make the form: draw it in a function like those in `Tools/Build/fungi_figures.py` or `bloom_figures.py` (garden size) or `subject_figures.py` (the subject of a cell), add it to `Tools/Build/author_figure_flora_assets.py`, no C# | `Branch` |
 | Gyroid | `AssembledFlora` (+`GyroidAssembler`) | `GyroidBranch` |
 | SchwarzP | `AssembledFlora` (+`SchwarzPAssembler`) | `AssemblyBranch` |
 | Quasicrystal | `AssembledFlora` (+`QuasicrystalAssembler`) | `QuasicrystalBranch` |
@@ -621,6 +621,25 @@ author_<cell>_cell.py           # a cell built FROM a species; grows it to size 
   `UnityEngine.Random`, `Time.time` and `Object`'s bool conversion compiles into a headless harness
   against a ~40-line stub file (`nested_gyroid_harness/ColonyStubs.cs`) — so the colony gates test
   `NestedGyroidColony.cs` itself, seeded, rather than a model that can drift from it.
+
+## 9.5 Drawing a figure plant that reads (nine made in one round, 2026-12-24)
+
+Each of these was wrong in the first picture and right after the change named.
+
+* **Draw with a heading, not with points.** `wild_figures.walk(start, heading, steps, step)` follows a direction that turns with t; a
+  blade, a whip, a curl or a horn is one line for its heading. `strap` then lays the walk as a leaf, one or more plates wide.
+* **A leaf is its veins.** A leaf of square tiles reads as paving. Pairs of plates leaving the rib forward and outward, closing up
+  toward the tip, read as a leaf at eleven prisms (`wild_figures.leaf`). Four pairs or more: with three it falls apart.
+* **Even spokes read as an octopus.** Welwitschia's straps sprang from all round and read as tentacles. Two bundles that leave
+  side by side, whole at first and torn further out, read as two leaves. Where parts START together says what they are.
+* **A plume needs tips that stand out.** Closed petals made a tulip on a pole; ranks that each lean out of the one below made a feather.
+* **Split a petal into fibres and give each its own curl.** One wide strap was a banana skin; four that part company were a flower.
+* **Uneven on purpose, never at random**: lengths and turns from `math.sin(a * k + b)` with a different a for each part.
+* **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
+  make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
+* **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
+* **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
+* **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
 ## 10. Checklist for a new or reworked species
 
