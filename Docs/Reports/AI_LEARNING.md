@@ -1,12 +1,50 @@
 # AI learning: what the last races taught
 
-Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-23 22:24 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
+Written by `Tools/Build/ai_learn.py --run` (the scheduled AI learning sweep, `Docs/AI_SYSTEM/AUTO_LEARNING.md`) on 2026-12-24 22:29 UTC. Nobody runs it by hand: every race flown in Unity reaches it on its own.
 
-**12 new flight(s)** since the last learn.
+**18 new flight(s)** since the last learn.
+
+## DenBuilder
+
+New flights: Goby 2.
+
+- **Goby: measured, not written** - its boost policy SquirrelAIBoostPolicy (SkimRingAIPolicySO) presses SquirrelTubeActionSO, which this hull does not bind - the drive cannot act.
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Goby | I1 | 3 | 0 | - | 2 of 2 | 2026-12-24 01:24 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
+
+## Joust
+
+New flights: Squirrel 2.
+
+- `learn_drives_from_flights --write`: OK. nothing.
+- `learn_drives_from_flights --check`: OK. check: OK
+
+The person, every recorded race in this mode:
+
+| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
+|---|---|---:|---:|---:|---:|---|
+| Squirrel | I1 | 4 | 0 | - | - | 2026-12-13 03:04 |
+| Squirrel | I2 | 1 | 0 | - | - | 2026-12-22 00:21 |
+
+The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
+
+```
+hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
+```
 
 ## SkimRace
 
-New flights: Squirrel 5.
+New flights: Squirrel 14.
 
 - `learn_from_flights --mode SkimRace --write`: OK. wrote Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md
 
@@ -14,7 +52,7 @@ The person, every recorded race in this mode:
 
 | Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
 |---|---|---:|---:|---:|---:|---|
-| Squirrel | I1 | 32 | 6 | 40 s | 6 of 19 | 2026-12-24 02:53 |
+| Squirrel | I1 | 46 | 12 | 40 s | 12 of 31 | 2026-12-24 17:03 |
 | Squirrel | I2 | 16 | 1 | 379 s | 1 of 8 | 2026-12-24 03:09 |
 | Squirrel | I3 | 2 | 0 | - | 0 of 1 | 2026-12-10 09:19 |
 | Squirrel | I4 | 1 | 0 | - | - | 2026-10-31 17:16 |
@@ -23,48 +61,26 @@ The AI rivals in those races (`regatta_rival_report.py`; judge only races flown 
 
 ```
 hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-squirrel      92      0    0.0   176       1%     2%    0/92   0: 90
-```
-
-## Slingshot
-
-New flights: Stoat 7.
-
-- **Stoat: measured, not written** - its ability is still being made (Yash, 2026-11-10: "The stoat is not ready, ignore its AI, I'm trying to make the Stoat ability better"): reported, never written, until Yash says the kit is ready.
-
-The person, every recorded race in this mode:
-
-| Hull | Intensity | Races | Finished | Fastest | You won (matches with a result) | Last raced |
-|---|---|---:|---:|---:|---:|---|
-| Stoat | I1 | 47 | 16 | 48 s | 18 of 47 | 2026-12-13 01:41 |
-| Stoat | I2 | 25 | 2 | 57 s | 2 of 24 | 2026-12-23 00:49 |
-| Stoat | I3 | 22 | 1 | 90 s | 1 of 20 | 2026-11-21 05:03 |
-| Stoat | I4 | 62 | 1 | 281 s | 2 of 56 | 2026-12-23 00:55 |
-
-The AI rivals in those races (`regatta_rival_report.py`; judge only races flown after the AI last changed: `git log -1 --format=%cI -- <the AI's files>`):
-
-```
-hull       races  rings  r/min   u/s  circling  stuck finished  worst rings (index: stalls)
-stoat        308     15   14.8   135       0%     1%  135/308  0: 89, 1: 39, 5: 28, 2: 22
+squirrel     106      0    0.0   154       2%     2%    0/106  0: 104
 ```
 
 ## Files the learners changed
 
+- `Docs/AI_SYSTEM/LEARNED_DRIVES_Joust.md`
 - `Docs/AI_SYSTEM/LEARNED_FROM_FLIGHTS_SkimRace.md`
 
-## What the sweep judged (2026-12-24)
+## What the sweep judged (2026-12-25)
 
-12 new flights, all on `bleeding-edge`: Skim Race 5 (Squirrel, build `d5af87a426`, flown 2026-12-24) and Slingshot 7
-(Stoat, build `36cd41f948`, flown 2026-12-23). No policy asset changed, so there was no number to keep or drop.
-- **Skim Race (Squirrel, report only): no AI flew in any of the five, so there is no AI to judge.** The build has the
-  AI's last change (`3ed6ef212`), but the four I1 flights are two matches between two people, each recorded once per
-  machine (yskha and bidipta; no rival sample carries the AI bit). yskha won both, in 652.6 s and 236.3 s, with bidipta 4
-  and 7 crystals short. The I2 flight is yskha alone, 30 of 30 in 378.6 s. All five are slow beside the recorded races,
-  so the learner's "fastest 3 finished" did not change at either intensity.
-- **The rival table above counts those people as AI rivals:** 88 to 92 races is exactly these four records (see
-  the 2026-12-24 entry under Waiting on).
-- **Slingshot (Stoat, report only, not judged: Yash, 2026-11-10):** I2 three races, I4 four, two Legendary AI seats
-  each. The person won one (I2, 57.0 s) and the AI seats won the other six, in 58 to 65 s.
+18 new flights: Skim Race 14 (Squirrel, I1, flown 2026-12-24), Joust 2 (Squirrel, I1) and Den Builder 2 (Goby, I1).
+No policy asset changed, so there was no number to keep or drop.
+- **Skim Race (Squirrel, report only): no AI flew, so there is no AI to judge.** The 14 flights are 7 matches between
+  yskha and bidipta, each recorded once per machine (no rival sample carries the AI bit). Six ran to the end: yskha won
+  3 (206.8, 248.9 and 307.3 s) and bidipta won 3 (298.7, 311.6 and 316.9 s). The seventh was stopped in the editor after
+  about 35 to 39 s. All are far slower than the "fastest 3 finished" the learner measures, so those did not change.
+- **Joust (Squirrel): not enough to judge.** Both flights are gradi against one AI, left after 10.2 s each (build
+  `70bd81f7e8`, flown 2026-12-13). The learner still has 1 finished race and writes nothing below 3.
+- **Den Builder (Goby, no measure): no rivals were recorded.** One flight was left early at 105 s; the other ended at 152 s
+  with one row in its result table, the person's, at 0 volume.
 - `promote_trained_drives.py --check`: OK. `learn_drives_from_flights --check`: OK.
 
 ## Waiting on
@@ -170,3 +186,7 @@ stoat        308     15   14.8   135       0%     1%  135/308  0: 89, 1: 39, 5: 
   includes four such records. Fix it with the rival ring progress item above. The two matches bidipta lost are also
   marked finished in the Skim Race learner's table (the "races the AI won" item at the top: same `done_of` fault, here
   with a person winning); both are far too slow to be learned from.
+- **2026-12-25:** the two recorder and learner faults of 2026-12-24 grew: Skim Race's 0 of 106 rivals now includes 18
+  records of a human opponent, and the learner's table marks as finished the six flights whose pilot lost a match to
+  the other person (their own `finished` field says false). None is fast enough to be learned from. Den Builder adds
+  2 Goby races to the borrowed-policy item (3 there) and joins the no-rival-rows item.
