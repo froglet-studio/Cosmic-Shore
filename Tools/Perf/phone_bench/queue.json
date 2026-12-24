@@ -2,12 +2,28 @@
   "about": "The phone bench's batch queue (Docs/perf/PHONE_BENCH.md section 4). Each item is one APK and one job; phone_bench.py runs every item whose status is 'queued', simulation first. kind 'build': a development APK of a branch (built on Gbox by androidbuild.ps1). kind 'device-bench': ProvenWinDeviceBenchBuilder's shader A/B APK from proven-win spec files (past and new shader wins in one batch).",
   "items": [
     {
+      "id": "fold8-rebaseline",
+      "kind": "build",
+      "branch": "claude/phone-bench-rebaseline",
+      "job": "Tools/Perf/phone_bench/fold8_default.json",
+      "status": "queued",
+      "note": "phone bench merged with bleeding-edge 2026-12-24 (TrailDiagnostics fix in): the real baseline, S2/SkimRace/S5/Switchback"
+    },
+    {
+      "id": "perf-sweep-safe-batch",
+      "kind": "build",
+      "branch": "claude/phone-bench-safe-batch",
+      "job": "Tools/Perf/phone_bench/fold8_default.json",
+      "status": "queued",
+      "note": "rebaseline + behaviour-identical batch (VesselStatus.Live / Fauna.Live instead of scene walks; KitRectMask2D in five menu windows); compare with fold8-rebaseline"
+    },
+    {
       "id": "fold8-baseline-spindle-lod",
       "kind": "build",
       "branch": "claude/spindle-lod-phone-ab",
       "job": "Tools/Perf/phone_bench/fold8_default.json",
-      "status": "queued",
-      "note": "first frame budget on the Fold 8, plus the batch: spindle LOD (never measured) and W6 membrane cull (re-check of a merged win)"
+      "status": "superseded",
+      "note": "first frame budget on the Fold 8, plus the batch: spindle LOD (never measured) and W6 membrane cull (re-check of a merged win) | superseded 2026-12-24: that branch predates the TrailDiagnostics fix (ef21b4190d), whose per-frame scene search inflated the Dec 12 Fold 8 CPU numbers; see fold8-rebaseline"
     },
     {
       "id": "shader-wins-w1-w4",
