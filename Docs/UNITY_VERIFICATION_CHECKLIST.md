@@ -1845,6 +1845,13 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
 8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
 9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
+10. **Mantid** (the praying mantis), **Peafowl** (the peacock), **Fennec**, **Cobra**, **Scarab**: does the peacock's train shiver without its eyes parting from their feathers, does the cobra's hood stay level while its body waves, and does the scarab's ball stay round between its hind limbs?
+11. **PricklyPear**, **TitanArum**, **SeaLily**, **JoshuaTree** (`stark_figures.py`): each opens from its crystal and stops. Does the titan arum's skirt look closed from above, and does the sea lily's crown stay fine rather than turning to dark blocks past 300 units?
+12. **Cuttlefish**, **Isopod**, **Porcupine**: does the wave run smoothly down the cuttlefish's frill, do the isopod's plates stay overlapped as it turns, and do the porcupine's quills keep apart when it moves?
+13. **FeatherStar**, **Moloch**, **SeaSpider**: do the feather star's two sets of plumes beat by turns, do the thorny devil's thorns read as thorns up close, and do the sea spider's stilts tread one after another?
+14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
+15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
+16. **Anomalocaris**, **Plesiosaur**, **Draco** (the flying lizard): does one wave run down the anomalocaris's flaps, do the plesiosaur's back oars beat after the front pair, and do the flying lizard's sails stay whole between the ribs?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
