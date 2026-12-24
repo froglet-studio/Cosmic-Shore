@@ -2065,6 +2065,15 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
+## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
+
+Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
+
+1. Ride a road from the pair of barrels out to the wall. Is there room to pass the walkers and their loads?
+2. Slip between the folded sheets on the side where they are cut open, and through the window of a power plant. Do both feel wide enough?
+3. Stay two minutes by the stack of bowls. In our engine the creatures had opened it up after 90 seconds. Does it still look good?
+4. Frame rate by the sheets: this is the fullest part of the cell.
+
 ## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
 
 Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
