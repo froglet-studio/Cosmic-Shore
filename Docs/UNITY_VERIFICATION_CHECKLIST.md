@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Bone Beds**: fly through a rib cage from end to end, then follow the footprints round the core. Can you tell the sea lizards, fish, ferns and ammonites apart at speed?
+2. **Stone Sleepers**: in at a doorway, round a lotus pillar, then right up to a face. Do the faces look peaceful from every side?
+
 ## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -2048,8 +2055,7 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Endgame**: follow one line of hoops from end to end. Does it feel like a move?
 5. **The Stacks**: slip through an empty shelf, then fly inside a flock of books.
 6. **Badlands**: weave a row of spires at speed. Is there room to turn between them?
-7. **Dunes** and **The Gorge**: do the new desert animals walk the ground and not float over it?
-8. Frame rate in each with the plants grown.
+7. Frame rate in each with the plants grown.
 
 ## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
 
@@ -2236,6 +2242,13 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **Water Flea**: enter by the open front, between the combs. Can a large vessel follow the gut round her back without catching the young?
+2. **The Fold**: dive down the barrel of arrows, then fly through a coil from end to end. Is the coil wide enough for a large vessel?
+3. **Great Heart**: from a distance, is it a heart at once? The muscle is gold, the great vessel violet and the smaller vessels blue.
 
 ## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
 

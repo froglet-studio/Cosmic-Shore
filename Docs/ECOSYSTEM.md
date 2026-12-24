@@ -14187,8 +14187,6 @@ Arches.
 - **The Stacks**: bookcases that curve round the ball, with one shelf in eleven empty right through. The missing books fly overhead in flocks.
 - **Badlands**: spires cut from the same level beds, so every colour is at one height on all of them, each spire kept by a hard cap.
 
-Dunes and The Gorge have desert life now: Joshua trees, prickly pears, fennecs, cobras, scarabs and a thorny devil.
-
 **Gorge, crystals and a day out** (2026-12-24), nine cells:
 
 - **The Gorge**: one river cut down through six hundred units of beds. Each bed keeps its colour all the way round, so depth can be read.
