@@ -2027,6 +2027,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Six plants known by their outline: WindPine, Saguaro, SpiralAloe, Banana, Grapevine, Halimeda (2026-12-24)
+
+Drawn in `Tools/Build/shape_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Saguaro** (829 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and do the raised arms read from three hundred units?
+2. **WindPine**: a plant's turn is random in the game, so each tree leans its own way. Does a row of them still look like one wind, or does it need a set turn?
+3. **SpiralAloe**: look straight down on it. Do the five arms turn, and can you see the crystal in the middle?
+4. **Banana**, **Grapevine**: fly under. Is there room, and do you see the hanging bunch and the clusters?
+5. **Halimeda**: when a coin low in a chain is bitten off, do the coins above it go with it?
+
 ## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
 
 Drawn in `Tools/Build/sign_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
