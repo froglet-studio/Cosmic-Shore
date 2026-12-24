@@ -166,7 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
-    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Cuttlefish", "Isopod", "Porcupine", "FeatherStar", "Moloch", "SeaSpider", "Centipede", "Trilobite", "StagBeetle", "Anomalocaris", "Plesiosaur", "Draco", "Mantid", "Peafowl", "Fennec", "Cobra", "Scarab", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Cuttlefish", "Isopod", "Porcupine", "FeatherStar", "Moloch", "SeaSpider", "Centipede", "Trilobite", "StagBeetle", "Anomalocaris", "Plesiosaur", "Draco", "Glaucus", "HorseshoeCrab", "Ladybird", "Mantid", "Peafowl", "Fennec", "Cobra", "Scarab", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -383,6 +383,9 @@ DESCRIPTIONS = {
     "Anomalocaris": "The first great hunter, all flaps and two barbed arms. Nothing before it had needed to be afraid.",
     "Plesiosaur": "A very long neck with four wings behind it. The front of it arrives well before the rest.",
     "Draco": "A small lizard that opens its ribs and flies. Closed, nobody looks twice. It counts on that.",
+    "Glaucus": "A dragon the length of a thumb, all fans. It eats things that sting and keeps the sting.",
+    "HorseshoeCrab": "A helmet, a hinge and a spike. It has not changed its mind in four hundred million years.",
+    "Ladybird": "Two spotted half shells, thrown open, and wings too big for them. It is always just leaving.",
     "Porcupine": "A small mild face at the front of an enormous opinion.",
     "Mantid": "A three-cornered face, a neck like a stalk and two folded blades. All the rest of it is patience.",
     "Peafowl": "A small neat bird towing a wheel of eyes. It knows exactly how much room it takes up.",

@@ -777,6 +777,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 233863f3e6e366e0b5302c1324f4c13b, type: 2}
     - {fileID: 11400000, guid: 4fcbd661080ab693df034659e3d4ba0f, type: 2}
     - {fileID: 11400000, guid: 468be583c462f73bde25b5e96e3fe1a1, type: 2}
+  - Name: Glaucus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7647d5b190e9d340f67a0a88ae9d3e4a, type: 2}
+    - {fileID: 11400000, guid: c0d7ef53fa724f63094b9e49f4f0b04d, type: 2}
+    - {fileID: 11400000, guid: c07e9e4ad89dc844991eca6511334686, type: 2}
+    - {fileID: 11400000, guid: b70e1f4bde58021d971d04c072ad0fa5, type: 2}
+  - Name: HorseshoeCrab
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5f1cb60f350ed42fa97ae3c97b8ee235, type: 2}
+    - {fileID: 11400000, guid: 2783f2118452357e26cf07573e104246, type: 2}
+    - {fileID: 11400000, guid: 70a648bd468f81f00e89817eda7d83ff, type: 2}
+    - {fileID: 11400000, guid: d42a6fa176328dcf377549c4a893e37c, type: 2}
+  - Name: Ladybird
+    ElementConfigs:
+    - {fileID: 11400000, guid: 74eaece734e4514844d93ce1d93992c4, type: 2}
+    - {fileID: 11400000, guid: 42fdd7b6d2f9eb297913b61675933aa1, type: 2}
+    - {fileID: 11400000, guid: 184a13bddd7dadd9a986119a0558fc50, type: 2}
+    - {fileID: 11400000, guid: e2188fcb45ac73d620440878baf8ae09, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1735,6 +1753,12 @@ MonoBehaviour:
     Description: "A very long neck with four wings behind it. The front of it arrives well before the rest."
   - Species: Draco
     Description: "A small lizard that opens its ribs and flies. Closed, nobody looks twice. It counts on that."
+  - Species: Glaucus
+    Description: "A dragon the length of a thumb, all fans. It eats things that sting and keeps the sting."
+  - Species: HorseshoeCrab
+    Description: "A helmet, a hinge and a spike. It has not changed its mind in four hundred million years."
+  - Species: Ladybird
+    Description: "Two spotted half shells, thrown open, and wings too big for them. It is always just leaving."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
