@@ -369,6 +369,19 @@ seven at the first try and the eighth after it changed animals.
 - **An animal known by its profile may not survive the mirror.** The ibex is its two swept horns seen from the side. Mirrored about the core they read as a
   beetle's jaws, and a second drawing did too. It was dropped. Choose animals whose name is in the outline from above: flippers, tusks and a tail did it here.
 
+**Sixteen more** (2026-12-24: the lab's own shelf, a `horsefly`, a `bonesnake`, a redrawn `marlin`):
+
+- **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
+  were ready; the rest are thin early sketches. Passing the laws is not being ready: `eel` passes and both readers saw a DNA helix, `comet` and nobody could say.
+- **A tall sail, mirrored, is a pair of wings.** The first marlin was a manta. A narrow spike swept back, falling to a low ridge, on a longer body, was a marlin.
+- **Feelers decide moth or butterfly.** Feathered: moth. Smooth and thin with a small closed loop at the tip (the club): butterfly. Thickening the tip looks like rope.
+- **Ribs longer than the gap between them are a fish's.** A snake's skeleton wants short ribs of even length on a long line.
+- **The bead nearest the crystal sets the Mass and Space size.** One at 10 u made the bone snake 3.5 times too long; the first bead at 23 u left it its own size.
+- **Open jaws in the mirror plane are pincers, and a scalloped edge is a row of limbs.** A moray with both was "a mantis shrimp" to both readers. The same eel
+  with a closed head, two small fins at the neck and one smooth long fin was "eel" to both. When a part keeps being misread, take it away.
+- **Give the giveaway its own open space.** The firefly's lamp is a bare cage behind a skinned pod: a beetle, and then both readers saw the light.
+- **Do not name a limb after a growth** (`Prop`, `Thread` ...: `_kit.GROWTHS`): the form that grows one stops with "a limb the body already has".
+
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
 
 - **A limb may have many points** when its shape is a rhythm: a ruffled hem is 25 points from a small function
