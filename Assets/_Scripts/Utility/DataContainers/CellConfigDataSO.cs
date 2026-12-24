@@ -22,6 +22,10 @@ namespace CosmicShore.Utility
                  "the CUBE of the membrane radius over this, so a 3,600 u cell at 120 builds ~113,000 mote " +
                  "GameObjects; at 360 it builds ~4,200. Raise it for a big arena (Tandava).")]
         [Min(0)] public int CytoplasmShardDistance = 0;
+        [Tooltip("Optional sky drawn behind this world while it is the scene's cell (a HyperSeaSkybox material, " +
+                 "Docs/CELL_PARTS.md). Empty = the scene's own sky. A satellite never sets it, and a device tier " +
+                 "that draws the baked sky keeps the baked one (PlatformRenderApplier.ShowCellSky).")]
+        public Material Sky;
         
         [Header("Mechanical Properties")]
         public List<CellModifier> CellModifiers = new();
