@@ -98,6 +98,7 @@ SHOTS = {
     "over": {"pos": (D0 * 1110 + U0 * 440).tolist(), "target": (D0 * 900 - U0 * 300).tolist(), "fov": 76},
     "floor": {"pos": (W.unit(D0 + U0) * 560).tolist(), "target": (W.unit(D0 + V0 * .4) * 690).tolist(), "fov": 88},
 }
+PARTS = {"nucleus": "DesertRose", "membrane": "Veins", "cytoplasm": ("Barb", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 26, "cap": 38, "sites": W.BED, "scale": 1.7},
     {"species": "Saxifrage", "element": "Space", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.7},
@@ -108,5 +109,5 @@ FLORA = [
     {"species": "Rose", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.3},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Tern", "Time"), ("Tern", "Space"), ("Swift", "Charge"), ("Glasscud", "Mass"), ("Wisp", "Space"), ("Silkmoth", "Time"))]
+    ("Gecko", "Time"), ("Tern", "Time"), ("Tern", "Space"), ("Swift", "Charge"), ("Glasscud", "Mass"), ("Silkmoth", "Time"))]
 HIVES = [("Bee Hive", "Time")]
