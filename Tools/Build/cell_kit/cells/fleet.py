@@ -22,7 +22,7 @@ ORIGIN = {
 F = W.frame([0.22, 0.90, 0.38], [0.95, -0.12, -0.27])
 #        where on the ball (round, up), size, the wind's lean on it
 SHIPS = [(0.2, 0.34, 1.34), (1.12, -0.52, 1.14), (2.05, 0.30, 1.38), (3.0, -0.38, 1.20), (3.95, 0.52, 1.24), (4.75, -0.28, 1.36), (5.6, -0.80, 1.06), (1.1, 1.02, 1.0), (4.2, -1.12, 0.96)]
-SEA = 474.0
+SEA = 482.0
 
 
 def at(lon, lat, r=1.0):
@@ -160,7 +160,7 @@ def swell(w):
         for k in range(61):
             lat = -1.30 + 2.60 * k / 60
             d = at(lon + 0.055 * math.sin(4 * lat + 2 * lon), lat)
-            r = 452 + 11 * lift + 6 * math.sin(7 * lat + 3 * lon)
+            r = 463 + 11 * lift + 6 * math.sin(7 * lat + 3 * lon)
             clear = all(abs((d - h) @ g) > 0.45 * S or np.linalg.norm(np.cross(d - h, g)) > 0.115 * S for h, g, S in H)
             if clear:
                 run.append(d * r)

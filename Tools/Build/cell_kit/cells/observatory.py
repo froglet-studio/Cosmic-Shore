@@ -188,7 +188,7 @@ def peaks(w):
             for i, (c, g, l) in enumerate(zip(P, G, L)):
                 r = 448 + max(0, level)
                 w.plate(c * r, W.unit(c + 0.35 * np.cross(c, g) * (1 if j % 2 else -1)), g, (23, 6, l * r * 0.93), (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1])[(j // 2) % 3] if j else W.BLUE)
-                if (5 * i + 7 * j) % 83 == 0:
+                if (5 * i + 7 * j) % 31 == 0:
                     w.sow(c * (r + 6), c, (W.LEDGE, W.CLIMB, W.WATER)[j % 3])
 
 
@@ -266,7 +266,7 @@ FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 1.5},
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.45},
-    {"species": "Lupin", "element": "Charge", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.7},
+    {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.7},
     {"species": "Radiolarian", "element": "Space", "count": 4, "cap": 6, "sites": W.BASKET, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
