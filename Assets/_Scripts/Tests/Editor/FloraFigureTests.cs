@@ -80,6 +80,14 @@ namespace CosmicShore.Tests
             Assert.AreEqual(drawn.x * drawn.y * drawn.z, space.x * space.y * space.z, 1e-3f);
         }
 
+        /// <summary>A form with a front (a curtain, a twist that leans over) is laid along a ring by the cell, so its table must
+        /// say so; a round one is turned at random.</summary>
+        [TestCase("Aurora", true)]
+        [TestCase("TwinHelix", true)]
+        [TestCase("VenusBasket", false)]
+        [TestCase("LanternCap", false)]
+        public void OnlyAFormWithAFrontFaces(string species, bool faces) => Assert.AreEqual(faces, Read(species).Faces);
+
         [Test]
         public void ABrokenTableDoesNotRead()
         {

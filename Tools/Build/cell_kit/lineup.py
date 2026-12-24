@@ -114,18 +114,6 @@ def moths(w):
         w.rod([s.p(0, -110, 0), s.p(0, 100, 0)], 26, 26, 24, N)
 
 
-def curtains(w):
-    for i in range(6):
-        d = OCTA[i]
-        s = Seat(np.zeros(3), d, i)
-        def sheet(u, v, i=i):
-            a = u * TAU * 0.62 + i
-            r = 560 + 330 * v + 55 * math.sin(a * 6 + i)
-            lat = 0.35 + 0.16 * math.sin(a * 5) + 0.10 * v
-            return s.polar(r * math.cos(lat), a, r * math.sin(lat))
-        surface(w, sheet, 90, 7, lambda a, b, i=i: T[(i + b // 3) % 3] if b % 3 else N, 1.6, 0.74)
-
-
 def urchins(w):
     for i, d in enumerate(W.fibonacci(11)):
         c, r = d * (800 + 60 * math.sin(i * 2.1)), 78 + 34 * math.sin(i * 1.7)
@@ -133,25 +121,6 @@ def urchins(w):
         for k, q in enumerate(W.fibonacci(84)):
             L = r * (1.3 + 0.8 * (k % 3))
             w.rod([c + q * (r + 6), c + q * (r + L)], 4.5, 4.5, 34, T[i % 3] if k % 3 else N, W.DANGER if k % 3 == 2 else W.PLAIN, taper=lambda t: 1.5 - 1.1 * t)
-
-
-def helix(w):
-    for i in range(3):
-        s = Seat(np.zeros(3), OCTA[i], i)
-        for m in (0, math.pi):
-            pts = []
-            for t in np.linspace(0, 1, 420):
-                a, q = t * TAU * 0.96, t * TAU * 9 + m
-                R = 790 + 105 * math.cos(q)
-                pts.append(s.polar(R, a, 105 * math.sin(q) + 120 * math.sin(2 * a + i)))
-            w.rod(pts, 20, 7, 24, T[(i + (m > 0)) % 3], normal=lambda p: p)
-        for k in range(88):
-            t = k / 88
-            a, q = t * TAU * 0.96, t * TAU * 9
-            c = s.polar(790, a, 120 * math.sin(2 * a + i))
-            o = s.polar(790 + 90 * math.cos(q), a, 90 * math.sin(q) + 120 * math.sin(2 * a + i)) - c
-            w.rod([c - o, c - o * 0.06], 8, 5, 40, N)
-            w.rod([c + o * 0.06, c + o], 8, 5, 40, T[(i + 2) % 3])
 
 
 def kraken(w):
@@ -192,22 +161,6 @@ def siphonophore(w):
                 w.rod([c + o * 12 + W.unit(o - z * 0.3) * L + z * 10 * math.sin(L / 14) for L in np.linspace(0, 105, 14)], 3, 3, 13, T[(k // 5) % 3])
 
 
-def sponge(w):
-    for i, d in enumerate(W.fibonacci(8)):
-        s = Seat(d * 430, W.unit(d + 0.25 * w.rng.normal(size=3)), i)
-        H = 560 + 70 * math.sin(i)
-        rad = lambda t: 62 + 62 * math.sin(math.pi * min(1, t * 0.72 + 0.05))
-        bend = lambda t: 90 * math.sin(t * 2.2 + i) * t
-        at = lambda t, a: s.polar(rad(t), a, H * t) + s.x * bend(t)
-        for k in range(12):
-            a = k * TAU / 12
-            w.rod([at(t, a) for t in np.linspace(0, 1, 30)], 6, 5, 26, T[i % 3])
-            for m in (-1, 1):
-                w.rod([at(t, a + m * t * 4.4) * 1.0 + W.unit(at(t, a + m * t * 4.4) - s.p(0, 0, H * t) - s.x * bend(t)) * 7 * m for t in np.linspace(0, 1, 44)], 4, 3, 20, N if m > 0 else T[i % 3])
-        for t in np.linspace(0.03, 1, 20):
-            w.ring(s.p(0, 0, H * t) + s.x * bend(t), s.z, rad(t) - 8, 4, 4, 22, T[i % 3])
-
-
 def frogspawn(w):
     for i, d in enumerate(W.fibonacci(6)):
         c = d * 790
@@ -230,12 +183,9 @@ LINEUP = {
     "diatoms": ("Diatoms", "Skim glass boxes, stars and boats", "Quasicrystal, Star Moss", "Copepod, Salp, Wisp", "gliding diatom chain"),
     "volvox": ("Volvox", "Dive into a living globe with its young inside", "Lantern, Pixie Cup", "Spore, Tadpole, Volvox colony", "nothing"),
     "moths": ("Moth Court", "Skim the wings and cross the eyespots", "Veil Lantern, Frond", "Wisp, Weaver, Heron", "moth, caterpillar"),
-    "curtains": ("Curtains", "Ride the folds of six hanging lights", "Reed, Beard Lichen, Tendril", "Ray, Salp, Hourglass Swarm", "nothing"),
     "urchins": ("Urchins", "The dangerous one, all needles and narrow gaps", "Cacti, Coral", "Brittlestar, Clawfish, Shark", "urchin that walks, sea otter hunter"),
-    "helix": ("Double Helix", "Take either strand; the rungs let you change over", "Tendril, Nerve", "Tadpole, Spore, Plume", "nothing"),
     "kraken": ("Kraken", "Eight arms hold the core; run the suckers", "Giant Kelp, Coral", "Clawfish, Nettle, QuadFish", "octopus (built in the lab, not in the game)"),
     "siphonophore": ("Siphonophore", "Chase one endless animal along its whole length", "Beard Lichen, Veil Lantern", "Lantern, Nettle, Glasscud", "nothing"),
-    "sponge": ("Glass Sponge", "Down through a woven basket and out of its side", "Lantern, Reed", "Copepod, Salp, Glasscud", "pair of shrimp that never leave the basket"),
     "frogspawn": ("Frogspawn", "Weave through clutches of eggs, each with something in it", "Reed, Watershed", "Tadpole, Heron, Dragonfly", "frog"),
 }
 

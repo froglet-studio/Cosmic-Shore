@@ -197,6 +197,8 @@ FLORA = [
     # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
     *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
                                      "GhostBells", "ShelfStair", "Earthstar")],
+    # the subjects of three cells (Tools/Build/subject_figures.py, 2026-12-24)
+    *[(n, lifeform_set(n)) for n in ("VenusBasket", "TwinHelix", "Aurora")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -388,6 +390,9 @@ DESCRIPTIONS = {
     "GhostBells": "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant.",
     "ShelfStair": "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant.",
     "Earthstar": "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant.",
+    "VenusBasket": "A glass sponge: a woven basket you can dive into, ledges winding up its outside, its crystal in the foot. Each element is its own plant.",
+    "TwinHelix": "Two strands wound round one line with a rung at every step; it climbs, then leans over. Each element is its own plant.",
+    "Aurora": "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant.",
     "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
     "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
     "Radiolarian": "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant.",

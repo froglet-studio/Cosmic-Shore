@@ -69,15 +69,15 @@ def build(w):
 
 SHOTS = {
     "whole": {"azimuth": 24, "elevation": 18, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
-    "strand": {"pos": [1000, 480, 250], "target": [300, 500, -100], "fov": 72},
+    "strand": {"pos": [860, 640, 60], "target": [120, 560, 330], "fov": 72},
     "drum": {"pos": [720, 120, 420], "target": [0, 260, 560], "fov": 78},
     "over": {"azimuth": 70, "elevation": 60, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
 }
 FLORA = [
     {"species": "TwinHelix", "element": "Time", "count": 7, "cap": 7, "sites": W.WATER, "scale": 5.0},
-    {"species": "Tendril", "element": "Space", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 2.0},
-    {"species": "Tendril", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},
-    {"species": "Nerve", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.4},
+    {"species": "Fiddlehead", "element": "Space", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.8},
+    {"species": "Fiddlehead", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.6},
     {"species": "Haircap", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},
     {"species": "GlacierMouse", "element": "Mass", "count": 6, "cap": 10, "sites": W.CLIMB, "scale": 1.5},
 ]

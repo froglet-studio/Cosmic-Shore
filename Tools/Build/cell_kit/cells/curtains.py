@@ -26,7 +26,8 @@ LAT = 0.78                      # where the rings of curtains stand
 def field_line(w, lon, reach, dom, wide, step=30):
     """One line of the core's field: up from the tops of one ring, out over the middle, and down to the other."""
     e = np.array([math.cos(lon), 0, math.sin(lon)])
-    p = W.resample(np.array([(e * math.cos(a) + Y * math.sin(a)) * reach * math.cos(a) ** 2 for a in np.linspace(-0.62, 0.62, 200)]), step)
+    end = 0.52 if reach > 900 else 0.40     # a short line stops before it reaches the curtains' face
+    p = W.resample(np.array([(e * math.cos(a) + Y * math.sin(a)) * reach * math.cos(a) ** 2 for a in np.linspace(-end, end, 200)]), step)
     side = np.cross(e, Y)
     for i in range(len(p) - 1):
         a, b = p[i], p[i + 1]
@@ -78,8 +79,8 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Aurora", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
-    {"species": "Reed", "element": "Space", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.8},
-    {"species": "Tendril", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 2.0},
+    {"species": "Frond", "element": "Space", "count": 7, "cap": 11, "sites": W.CLIMB, "scale": 1.6},
+    {"species": "GhostBells", "element": "Time", "count": 7, "cap": 11, "sites": W.CLIMB, "scale": 2.0},
     {"species": "BeardLichen", "element": "Time", "count": 9, "cap": 14, "sites": W.LEDGE, "scale": 1.6},
     {"species": "BeardLichen", "element": "Charge", "count": 6, "cap": 10, "sites": W.BED, "scale": 1.4},
     {"species": "StarMoss", "element": "Mass", "count": 6, "cap": 10, "sites": W.BED, "scale": 1.4},

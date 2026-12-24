@@ -19,11 +19,11 @@ MonoBehaviour:
   NewPlantPeriod: 2147483647
   PopulationSize: 1
   MaxLivePopulation: 3
-  GrowthPerOffspring: 133
+  GrowthPerOffspring: 126
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 562
+  OffspringSpread: 533
   PreferredSites: 1
   Element: 3
   Variant:
@@ -32,7 +32,7 @@ MonoBehaviour:
     LeafSize: {x: 0, y: 0, z: 0}
     GrowPeriod: 5.4
     ShieldPeriod: 0.0
-    MaxTotalSpawnedObjects: 382
+    MaxTotalSpawnedObjects: 361
     PlantRadiusCellFraction: 0.6
   SpreadElements: 0
   ElementPalette: []

@@ -146,7 +146,7 @@ def twin_helix(turns=4.4, L=1180.0, R=74.0, rungs=36):
     return f.finish(10.5, heart=ROOM, foot=2.0)
 
 
-def aurora(half=390.0, high=470.0, fold=92.0, step=13.5):
+def aurora(half=360.0, high=470.0, fold=92.0, step=13.5):
     """A curtain of light: a runner winds over the ground both ways from the crystal, and each joint sends up a ribbon."""
     g = Sketch()
 

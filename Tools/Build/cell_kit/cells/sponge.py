@@ -79,7 +79,7 @@ def build(w):
             old_basket(w, d * 560, np.cross(d, DIRS[(i + 3) % 10]), W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3])
         else:
             big.append(d)
-            w.sow(d * 412, d, W.WATER)
+            w.sow(d * 418, d, W.WATER)
     w.part = "star"
     n = 0
     for i, q in enumerate(W.fibonacci(46)):
@@ -109,7 +109,7 @@ SHOTS = {
 FLORA = [
     {"species": "VenusBasket", "element": "Time", "count": 7, "cap": 7, "sites": W.WATER, "scale": 5.0},
     {"species": "Lantern", "element": "Space", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.8},
-    {"species": "Reed", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},
+    {"species": "GhostBells", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 2.0},
     {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 1.6},
     {"species": "PixieCup", "element": "Charge", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.6},
     {"species": "Coral", "element": "Mass", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 1.4},
