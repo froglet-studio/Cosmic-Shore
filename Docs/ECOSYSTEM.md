@@ -14159,6 +14159,10 @@ gypsum flower). A hanging plant is drawn growing along +y like any other, and a 
 turn about its `up` is random, so Ivy is a mat that reads the same any way round, bowed to hug a trunk 140 u across at scale 1
 (the trunk's width goes up with the plant's scale). All 36 forms grow, rest and mend in the live-growth check. Not run in Unity.
 
+**Plants for the gaps between the giants** (`Tools/Build/ground_figures.py`, 2026-12-24): Clover and Sundew are ground cover, Ocotillo and
+Horsetail stand between the ground and a giant, and AirPlant grows on every side of its crystal, so it needs no ground at all and can
+hang anywhere along the line to fly.
+
 Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
 round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
 plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the

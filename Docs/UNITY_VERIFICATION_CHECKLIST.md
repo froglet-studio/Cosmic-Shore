@@ -1733,14 +1733,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 Nine wild plants: dunes, forests, caves, vents (2026-12-24)
+## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
-Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower.
+Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower, Clover, Ocotillo, Horsetail, AirPlant, Sundew.
 
 1. Each opens from its crystal outward, stops, and mends after a bite.
 2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
 3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
 
 ## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
 
