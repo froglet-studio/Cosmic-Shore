@@ -49,7 +49,7 @@ class Moment:
     def __init__(self, k):
         self.k, self.d = k, SITES[k]
         self.u, self.v = W.tangent_pair(self.d)
-        self.own, self.other = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+        self.own, self.other = W.TEAMS[k % 3], W.BLUE           # one colour to a moment: threads of a second team hid the shape
 
     def at(self, phi, far, h):
         a = far / SEA
