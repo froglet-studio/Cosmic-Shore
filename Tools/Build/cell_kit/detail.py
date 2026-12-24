@@ -111,10 +111,10 @@ def falls(w, room, rng, strands, lay, low=470.0, high=1130.0, apart=34.0, sway=2
                 lay(p, d, k, i)
 
 
-def facet(w, corners, dom, lane=16.0, thick=3.6, gap=1.6, longest=52.0, inset=2.5, along=None, border=0.0):
+def facet(w, corners, dom, lane=16.0, thick=3.6, gap=1.6, longest=52.0, inset=2.5, along=None, border=0.0, fill=True):
     """A flat, convex face laid in strips, for anything folded, cut or built of planes. The strips lie along `along` (the longest
     edge by default) and stop `inset` short of every edge, so two faces that share a crease do not clip. `dom` is a team, or a function
-    of (lane, piece); lane -1 is the border. A `border` this wide runs along every edge: without one a slanting edge is a staircase. Big faces of one colour are what still reads from across the cell."""
+    of (lane, piece); lane -1 is the border. A `border` this wide runs along every edge: without one a slanting edge is a staircase; `fill=False` leaves only it, an open window. Big faces of one colour are what still reads from across the cell."""
     P = np.asarray(corners, float)
     turn = np.roll(P, -1, 0) - P
     n = np.cross(P[1] - P[0], P[-1] - P[0])
@@ -152,6 +152,9 @@ def facet(w, corners, dom, lane=16.0, thick=3.6, gap=1.6, longest=52.0, inset=2.
         lim = lim + border + gap
         inset = inset + border + gap
 
+    if not fill:
+        return
+
     def span(v):
         """The x range inside every edge at height v."""
         lo, hi = -np.inf, np.inf
@@ -179,3 +182,28 @@ def facet(w, corners, dom, lane=16.0, thick=3.6, gap=1.6, longest=52.0, inset=2.
         long = (hi - lo) / m
         for j in range(m):
             lay((lo + (j + 0.5) * long, (v0 + v1) / 2), (1, 0), (v1 - v0, thick, long - gap), i, j)
+
+
+def panes(points, outline, near=16):
+    """The outline (a convex polygon in the plane, corners in turn) shared out among the points: each gets the part nearer to it than to any
+    other. Convex pieces that meet along whole edges, as the cells of a wing do, ready for `facet`."""
+    P, O = np.asarray(points, float), np.asarray(outline, float)
+    out = []
+    for i, p in enumerate(P):
+        poly = O
+        for j in np.argsort(((P - p) ** 2).sum(1))[1:near + 1]:
+            n = P[j] - p
+            c = n @ (P[j] + p) / 2
+            d = c - poly @ n
+            keep = []
+            for k in range(len(poly)):
+                a, b, da, db = poly[k], poly[(k + 1) % len(poly)], d[k], d[(k + 1) % len(poly)]
+                if da >= 0:
+                    keep.append(a)
+                if (da >= 0) != (db >= 0):
+                    keep.append(a + (b - a) * da / (da - db))
+            poly = np.array(keep)
+            if len(poly) < 3:
+                break
+        out.append(poly)
+    return out
