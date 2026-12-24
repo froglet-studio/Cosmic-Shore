@@ -17,7 +17,7 @@ SEED = 75
 NAME = "Hummingbirds"
 DESCRIPTION = "Four birds hang in the air, every beat of their wings still showing. Fly between the strokes of a wing, thread the rings of air below, and dive down a trumpet to the core."
 PARTS = {"nucleus": "Bud", "membrane": "Plumage", "cytoplasm": ("Petal", "even"),
-         "sky": "Hearth"}
+         "sky": "Starfield"}
 ORIGIN = {
     "maker": "four living birds, seen for the length of one wingbeat, and the vine they feed on",
     "today": "swifts and terns pass through (ECOSYSTEM 21); nothing in the sea can hold still in the air",
@@ -221,6 +221,14 @@ def build(w):
     pollen(w)
     B.plots(w, W.BED, 12, ('leaf',), apart=95)
     B.plots(w, W.CLIMB, 6, ('leaf',), apart=95)
+    a, b, c = W.TEAMS
+
+    def bird_(at, _i):                                           # two gold birds and two purple ones, each at a flower of the other colour
+        return (b, c)[int(np.argmax(SEATS @ at)) % 2]
+
+    def flower(at, _i):
+        return (c, b)[int(np.argmax(SEATS @ at)) % 2]
+    D.paint(w, wing=bird_, plumage=bird_, tail=bird_, bill=a, air=bird_, trumpet=flower, stem=a, leaf=a, tendril=a)
 
 
 _b = Bird(0)

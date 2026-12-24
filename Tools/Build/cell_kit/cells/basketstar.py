@@ -160,5 +160,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Space", "count": 5, "cap": 6, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Time"), ("Brittlestar", "Time"), ("Salp", "Time"), ("Glasscud", "Mass"), ("Nettle", "Time"), ("Ray", "Space"))]
+    ("Copepod", "Time"), ("Brittlestar", "Time"), ("Salp", "Time"), ("Glasscud", "Mass"), ("Gorgon", "Space"), ("Gorgon", "Charge"), ("Ray", "Space"))]
 HIVES = []
