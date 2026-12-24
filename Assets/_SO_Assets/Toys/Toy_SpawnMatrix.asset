@@ -1239,6 +1239,54 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a60bc638972b1fbbad4abbbabb42a68c, type: 2}
     - {fileID: 11400000, guid: 187467dda8a147141447e874c60abfdd, type: 2}
     - {fileID: 11400000, guid: 0034f03977ea68507abcb8eef33978d6, type: 2}
+  - Name: Manatee
+    ElementConfigs:
+    - {fileID: 11400000, guid: 20505940c1f19388ca393e02972e649c, type: 2}
+    - {fileID: 11400000, guid: 9b94b6f10bddea77f3557431a912b49e, type: 2}
+    - {fileID: 11400000, guid: 722ab4761e2cd15148898d87afcb8bcc, type: 2}
+    - {fileID: 11400000, guid: 0b87d990bc89480c8a1ab5b784bde1ed, type: 2}
+  - Name: Vulture
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9f07d5d6f6705144983fc8b4743d67aa, type: 2}
+    - {fileID: 11400000, guid: 1b3e3fdd513fbe4e3b2bd905fb71f9b5, type: 2}
+    - {fileID: 11400000, guid: d07c6bff9bdc57b6cfa82faa3908f153, type: 2}
+    - {fileID: 11400000, guid: e8e7f27622cea9b7698622f50e565e28, type: 2}
+  - Name: SeaDragon
+    ElementConfigs:
+    - {fileID: 11400000, guid: b44a55e3cd7768f4becdf0f76eb9536a, type: 2}
+    - {fileID: 11400000, guid: 5d86cdc31618f42a3e19d63f393a7444, type: 2}
+    - {fileID: 11400000, guid: 5b73a65157a1b17abcc03610fe3122db, type: 2}
+    - {fileID: 11400000, guid: 6289794aa6f9c17b2386339e075ef6bf, type: 2}
+  - Name: MantisShrimp
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8394dce3ff23e0dd684a1329b8436058, type: 2}
+    - {fileID: 11400000, guid: 22bb267c238635430df9a2347a5a3e42, type: 2}
+    - {fileID: 11400000, guid: 4cdf8126cb5aa2a435412b46d58f3900, type: 2}
+    - {fileID: 11400000, guid: e0a5bd8bd06b879557914563af7a530c, type: 2}
+  - Name: AntLion
+    ElementConfigs:
+    - {fileID: 11400000, guid: 64bf94616bdd5ca2f868a6c557c033b9, type: 2}
+    - {fileID: 11400000, guid: adccc4708068ee72b640ccd88abaf243, type: 2}
+    - {fileID: 11400000, guid: a6e93fa8cd5da065290a72a71d4cf69a, type: 2}
+    - {fileID: 11400000, guid: cedf478c497521708b0b095d3c0500b2, type: 2}
+  - Name: MuskOx
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0c72d0a40fea28fa73047f2f3daabc3b, type: 2}
+    - {fileID: 11400000, guid: b344c5432c451e2ed45f56ab9d6c6c91, type: 2}
+    - {fileID: 11400000, guid: a8a4d1b82dbf280944afd20acf0f702f, type: 2}
+    - {fileID: 11400000, guid: 3ff9035e062876b7a637578b0285ad95, type: 2}
+  - Name: Kitten
+    ElementConfigs:
+    - {fileID: 11400000, guid: 03b2ed6c2d0650f444b3e328ba1a7a42, type: 2}
+    - {fileID: 11400000, guid: 86566a1d40e9adadbf400a9ac827745b, type: 2}
+    - {fileID: 11400000, guid: d07320a4e30a8bbe1b0675eed77628b4, type: 2}
+    - {fileID: 11400000, guid: 1b4a2554b78ac2831c8c382e863ce2e8, type: 2}
+  - Name: Mouse
+    ElementConfigs:
+    - {fileID: 11400000, guid: d3ade0f677c6c81e086438c3bfc3b157, type: 2}
+    - {fileID: 11400000, guid: 824492891dc93d54cec94e35c2a558ae, type: 2}
+    - {fileID: 11400000, guid: c4b8f580570e272ae40fb60804159bae, type: 2}
+    - {fileID: 11400000, guid: 798ec3a92fe309adf48daacfa8d38c53, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2459,6 +2507,22 @@ MonoBehaviour:
     Description: "A face as wide as a shovel and a broad back with pale spots in rows. Fly along it; it does not mind."
   - Species: Chameleon
     Description: "Two turret eyes, mitten feet and a tail rolled up in spirals. One eye is on you. The other is on dinner."
+  - Species: Manatee
+    Description: "A barrel that narrows both ways, two round paddles, and a tail like the blade of a great oar. It has nowhere to be."
+  - Species: Vulture
+    Description: "Plank wings with long open fingers, and a thin bare neck out of a thick ruff. It is not in a hurry. It has seen how this ends."
+  - Species: SeaDragon
+    Description: "More leaf than dragon: torn blades drift from every bend of it. You have flown past three of them already."
+  - Species: MantisShrimp
+    Description: "Two eyes on stalks and two folded clubs. By the time you have seen it swing, it has finished."
+  - Species: AntLion
+    Description: "A fat body behind a pair of hooked jaws, at the bottom of something that looked like a hollow. Mind the slope."
+  - Species: MuskOx
+    Description: "A skirt of hair to the ground, and horns that meet in a helmet and hook up at the ends. It turns to face you, and then so do the others."
+  - Species: Kitten
+    Description: "A head too big for it, two sharp triangles, long whiskers. Everything that moves is a toy. You are moving."
+  - Species: Mouse
+    Description: "Two round lobes as big as its face, and a tail as long as the rest of it. You heard it before you saw it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
