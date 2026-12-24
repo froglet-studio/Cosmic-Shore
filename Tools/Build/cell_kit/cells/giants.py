@@ -28,7 +28,7 @@ def closest(p, q, a, b):
 def beams():
     rng = np.random.default_rng(SEED)
     out = []
-    for want, r, tries in ((9, 62, 4000), (22, 44, 9000), (44, 27, 16000)):
+    for want, r, tries in ((10, 66, 6000), (15, 46, 9000), (22, 28, 16000)):
         got = 0
         for _ in range(tries):
             d = W.unit(rng.normal(size=3))
@@ -41,7 +41,7 @@ def beams():
                 p, q = d * 1060, W.unit(d * math.cos(sep) + t * math.sin(sep)) * 1060
             s = np.linspace(0, 1, 40)[:, None]
             line = np.linalg.norm(p + (q - p) * s, axis=1)
-            if line[2:].min() < 500 + r * 1.2:
+            if line[10:].min() < 500 + r * 1.2 or line.min() < 470:
                 continue
             if any(closest(p, q, a, b) < r + e + 62 for a, b, e in out):
                 continue
@@ -89,8 +89,8 @@ def build(w):
             n = -W.unit(end) if high else W.unit(end)          # out of the roof, or out of the floor
             u, v = W.tangent_pair(n)
             w.part = "druse"                                   # a skirt of small ones round each foot
-            for m in range(5 if r < 30 else 7):
-                f = math.tau * m / (5 if r < 30 else 7) + i
+            for m in range(4 if r < 30 else 7):
+                f = math.tau * m / (4 if r < 30 else 7) + i
                 o = u * math.cos(f) + v * math.sin(f)
                 base = end + o * (r + 30)
                 base = W.unit(base) * np.linalg.norm(end)
