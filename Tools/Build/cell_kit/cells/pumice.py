@@ -144,7 +144,7 @@ _i, _j, _c, _a, _h = _B[0]
 _k = max((x for x in windows() if _j in x[:2] and _i not in x[:2]), key=lambda x: x[4])
 _o = int(np.argmax([np.linalg.norm(c) + 0.3 * r for c, r in zip(_C, _R)]))
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": -114, "elevation": 35, "radius": 1010, "distance": 1.04, "centreOrigin": True, "fov": 48},
     "room": eye(_C[_i] - _a * _R[_i] * 0.8, _c, 88),
     "through": eye(_c - _a * 10, _k[2], 92),
     "break": eye(W.unit(_C[_o]) * 1330 + W.tangent_pair(_C[_o])[0] * 90, _C[_o], 74),
