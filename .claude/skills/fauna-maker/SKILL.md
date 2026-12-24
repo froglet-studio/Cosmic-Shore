@@ -429,6 +429,15 @@ named in at least one round):
   `_kit.pawed(name, root, shares, joints, a, widths, claws, reach)` draws such a limb from its joints (claws=0 is a hoof). Giraffe, raccoon, beaver, rhino and anteater were all
   drawn with it in one sitting and all five were named by both readers at the first try (sure 4 or 5). Spend the wire on ONE thing no other beast has: patches, a mask and rings, a
   scaled paddle, a horn on the line of travel, a tube and hooks.
+- **An animal everyone knows from the side can lie ACROSS its flight.** A man o' war drawn along its flight was a squid to both judges. Turned a quarter, float across the axis,
+  sail ahead, lines behind, it was named at once (4 and 4): two-fold symmetry fits any side view whose ends match.
+- **A pale mark is a closed ring with skin in it.** An orca's patch and saddle, a skua's wing flash, a badger's stripe with a darker one inside: each was the feature both judges
+  gave as the reason. Marks joined by one thread turn into a zigzag (a starling became a petrel), so run a thread the way feathers lie and put the marks on it.
+- **Ask first whether its sign survives two sides and a view from above.** A snail's coil is mirrored into a heart, and a flamingo's bent bill points down out of sight: neither was
+  drawn. A spoonbill's spoon lies flat, and both judges named it at sure 5. Pick the relative whose sign lies in the plane.
+- **Put the skin on the outline people know.** The bison had skin only on an inner ridge, so it had a waist and "looked like an insect". The same skin moved out to the ragged
+  edge of the mantle, and the ornament across the face taken away, took it from sure 3 to sure 4.
+- **Name what the judges name.** Two fresh judges called the boar a warthog, for its mane and tasselled tail. They were right, so the name changed and the body did not.
 - **A bristled Charge form goes over the mesh bar first.** `bare` every small loop (lamps, nose, lobes, toes, scales): barbs on them are never seen and cost up to 900 vertices.
 - **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
 - **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.

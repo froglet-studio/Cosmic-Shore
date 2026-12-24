@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 import wood as T
 
@@ -54,7 +55,7 @@ def tree(w, s, m, k, dom, rng):
     r = 17.0
     T.stem(w, path, lambda t: r * (1.15 - 0.4 * t + 0.5 * math.exp(-t / 0.15)), 7, 32, lambda q, i: W.BLUE if i == q % 7 else dom, thick=5, twist=1.1)
     w.part = "stilt"
-    for ring, (n, out, z0, thick) in enumerate(((8, 158, 14, 11.5), (4, 78, -10, 9.5))):
+    for ring, (n, out, z0, thick) in enumerate(((8, 158, 14, 10), (4, 78, -10, 9))):
         for j in range(n):
             a = (j + 0.5 * ring) * math.tau / n + k * 0.7 + rng.uniform(-0.18, 0.18)
             R = out * rng.uniform(0.82, 1.15)
@@ -81,9 +82,9 @@ def tree(w, s, m, k, dom, rng):
     T.limbs(w, g, lambda q: 3.8 + 2.3 * q ** 0.52, dom)
     w.part = "leaf"
     for j, (q, v) in enumerate(T.ends(g)):
-        for x in range(3):
-            o = T.round_about(d, x * math.tau / 3 + j)
-            T.leaf(w, q + v * 5 + o * 5, W.unit(o + d * 0.55), d, 31, 21, dom, fold=0.35)
+        for x in range(4):
+            o = T.round_about(d, x * math.tau / 4 + j)
+            T.leaf(w, q + v * 5 + o * 5, W.unit(o + d * 0.55), d, 40, 27, dom, fold=0.35, thick=8)
         if j % 6 == 2:
             w.sow(q + d * 9, d, W.LEDGE)
         if j % 6 == 5:                                         # a seed that sprouted on the tree, about to drop like a dart
@@ -102,8 +103,8 @@ def banks(w, rng):
             for row in range(2):
                 x = m * (74 + 30 * row + rng.uniform(-9, 9))
                 d = W.unit(p * T.FLOOR + bank * x + go * rng.uniform(-6, 6))
-                h = rng.uniform(16, 44) * (1 - 0.25 * row)
-                w.plate(d * (T.FLOOR + 6 + h / 2), bank, d, (4.6, 4.6, h), W.TEAMS[(k * 6 // n + row) % 3] if k % 5 else W.BLUE)
+                h = rng.uniform(22, 58) * (1 - 0.25 * row)
+                w.plate(d * (T.FLOOR + 6 + h / 2), bank, d, (10, 8, h), W.TEAMS[(k * 6 // n + row) % 3] if k % 5 else W.BLUE)
         if k % 4 == 0:
             q = W.unit(p * T.FLOOR + bank * (138 if k % 8 else -138))
             w.sow(q * (T.FLOOR + 2), q, W.BED)
@@ -126,15 +127,16 @@ def water(w):
                 w.plate((p[k] + p[k + 1]) / 2, p[k], p[k + 1] - p[k], (5.5, 2.5, 26), W.BLUE)
 
 
-COUNT = 9
+COUNT, TIMBER = 9, W.GOLD
 
 
 def build(w):
     for k in range(COUNT * 2):
         m = 1 if k % 2 else -1
-        tree(w, (k / 2 + 0.25 * (m > 0) * 2) / COUNT, m, k, W.TEAMS[k // 2 % 3], w.rng)
+        tree(w, (k / 2 + 0.25 * (m > 0) * 2) / COUNT, m, k, (W.JADE, W.RUBY)[k // 2 % 2], w.rng)
     water(w)
     banks(w, w.rng)
+    D.paint(w, trunk=TIMBER, stilt=TIMBER, breath=W.RUBY)       # by part: in three teams of trees the arches were lost in each other
 
 
 P0, G0, B0 = along(0.06)

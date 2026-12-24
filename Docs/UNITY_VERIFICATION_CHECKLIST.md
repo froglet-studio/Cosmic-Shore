@@ -1823,6 +1823,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dance**: from in front, does it read as a spider under a raised fan? Fly through the slits between the bands of the fan.
+2. **The Hood**: run the groove between two coils, then climb behind the hood. Do its two rings read from the core?
+3. **What She Remembers**: look her in the eye from beside the core, then ride the trunk down and round. Leave by the tear in her ear.
+
 ## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
@@ -1992,6 +2000,8 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 32. **Osprey, Dart, Arrow, Stooper, Hopper, Hydra** (old shapeshifter forms redrawn, now creatures): ride each. Does the osprey's catch swing behind it, do the hopper's hind limbs push together, and do the hydra's arms open without crossing?
 33. **Tiger, Ram, Hippo, Sloth, Bear**: ride each. Do the limbs step in turn, do the tiger's stripes hold together as it bends, and do the sloth's strands sway behind it instead of through it?
 34. **Skua, Waxwing, Starling, Siphon** (a man o' war), **Minnow** (a school of three), all old lab sketches redrawn: ride each. Do the wings beat from the root, do the man o' war's lines ripple one after another, and do the three fish turn together?
+35. **Camel, Badger, Warthog, Squirrel, Moose, Orca**: ride each. Does the squirrel's brush swing behind the turn, do the moose's palms stay level, and can you see the orca's pale patches from fifty units?
+36. **Skunk, Seal, Bison, Panda, Spoonbill**: ride each. Does the skunk's plume swing whole, does the seal scull from its hind fan, and does the spoon stay flat at the end of the spoonbill's front?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2016,6 +2026,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Six plants known by their outline: WindPine, Saguaro, SpiralAloe, Banana, Grapevine, Halimeda (2026-12-24)
+
+Drawn in `Tools/Build/shape_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Saguaro** (829 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and do the raised arms read from three hundred units?
+2. **WindPine**: a plant's turn is random in the game, so each tree leans its own way. Does a row of them still look like one wind, or does it need a set turn?
+3. **SpiralAloe**: look straight down on it. Do the five arms turn, and can you see the crystal in the middle?
+4. **Banana**, **Grapevine**: fly under. Is there room, and do you see the hanging bunch and the clusters?
+5. **Halimeda**: when a coin low in a chain is bitten off, do the coins above it go with it?
 
 ## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
 
@@ -2130,6 +2150,16 @@ Never run in Unity. Toy Box, Cell Selector.
 
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dragon Festival**: fly the length of the dragon from the inside. Is it wide enough at full speed?
+2. **Multiball**: ride a wire ramp all the way round. Do the hoops leave room?
+3. **Tea for Giants**: in at a teapot's lid, out through the spout. Does the spout let the vessel through?
+4. **Snow Globes**: in between two ribs of glass and out the other side.
+5. Frame rate in each with the plants grown.
 
 ## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
 
@@ -2358,6 +2388,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector.
+
+1. **Weaver Nests**: the nests are a third bigger. Fly up a sleeve, round the eggs and out: is there room for a large vessel?
+2. **Pitcher**, **Mangrove Creek**, **Skylands**, **Splash**: coloured by part. Can you name each at once?
+3. **Ant Bridge**: the ants are half as big again. Do the triangles between the chains still let a large vessel through at speed?
 
 ## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
 
