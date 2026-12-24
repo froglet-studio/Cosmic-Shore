@@ -5,6 +5,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
+    python3 Tools/Build/cell_kit/cell.py atlas [key ...]          # every cell's first shot on one page: which are weak, which look alike
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
@@ -429,9 +430,28 @@ def try_on(argv):
     return 0
 
 
+def atlas(keys):
+    """Every cell's first shot on one page, by name. A picture newer than its cell file is kept, so a second run is quick."""
+    import look
+    out = os.path.join(os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks")), "atlas")
+    made, paths = cells(keys), []
+    for m in made:
+        shot = next(iter(m.SHOTS))
+        path = os.path.join(out, f"{m.KEY}_{shot}.png")
+        if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(os.path.join(HERE, "cells", f"{m.KEY}.py")):
+            w, _fit = build(m)
+            look.shoot(w, {shot: m.SHOTS[shot]}, out, m.KEY, m.FLORA, m.FAUNA, colonies=giants(m), parts=cell_parts.chosen(m))
+            print(f"  {m.NAME}", flush=True)
+        paths.append(path)
+    print(look.sheet(paths, os.path.join(out, "atlas.png"), 6, labels=[m.NAME for m in made], width=480))
+    return 0
+
+
 def main(argv):
     if argv and argv[0] == "try":
         return try_on(argv[1:])
+    if argv and argv[0] == "atlas":
+        return atlas(argv[1:])
     if argv and argv[0] in ("look", "form"):
         import look
         m = cells(argv[1:2])[0]

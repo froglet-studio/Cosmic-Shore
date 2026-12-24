@@ -215,6 +215,7 @@ It plays the game's own code in Amoebius, offline, and takes about a minute a ce
   or sky with the subject's own pattern hides it: combs on Honeycomb, a lattice sponge between a lattice core and a woven wall, twists of
   thread on a sky of fine mesh. A lacy subject wants a SOLID core to stand against. Draw four choices of the `whole` shot side by side before
   touching the form. `cell.py try` does it.
+  `cell.py atlas` puts every cell on one page: look there first, so that a new cell resembles none of them.
 - **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
 - **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
 - **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
@@ -248,7 +249,8 @@ rich with it in one day. What worked:
   vessel, and grain that passes the wing.
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
-  an error. `richness.py` prints how many were refused.
+  an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `richness.py` prints how
+  many were refused.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
@@ -257,6 +259,13 @@ Lessons from the pictures so far:
 
 - **One great subject that holds the core beats six copies round it** (Pearl, World Turtle, Pitcher). When copies leave the space empty, use
   fewer and join them with one long line to fly.
+- **One closed line that carries the flight beats a scene.** A knot, linked rings, a one-sided band, a rolled sheet and a chain of barrels each
+  read at once from outside and give an obvious way through. Compute such a form, do not sketch it: Hopf rings, a trefoil and a Moebius band
+  came out right first time, hand-placed heads took three tries.
+- **Fill bare views with more of the cell's own story** (eggs, shed ice, ant ropes, vines), never with scatter. `richness.py` found 20 to 38%
+  bare in cells that looked finished from outside.
+- **A square prism is no butterfly wing or feather at arm's length.** Many small winged things read as confetti.
+- **Colour by angle, in 6 or 9 sectors,** keeps the teams even. Colour by nearest axis can end near half.
 - **Many small things with a shared grain are the richest of all.** Bait Ball scores view 28, bare 0, three 71.
 - **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
 - **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
