@@ -40,6 +40,7 @@ import io
 import multiprocessing
 import os
 import re
+import subprocess
 import sys
 import traceback
 
@@ -487,7 +488,6 @@ def atlas(keys):
 
 def taken(m):
     """Why this cell's KEY or NAME cannot be used: bleeding-edge has it for another cell. Reads the trunk as last fetched."""
-    import subprocess
     def git(*args):
         return subprocess.run(("git", *args), cwd=REPO, capture_output=True, text=True).stdout
     here, trunk = "Tools/Build/cell_kit/cells", "origin/bleeding-edge"
@@ -507,7 +507,6 @@ def taken(m):
 def names():
     """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
     four cells were made twice in a day by people who looked at the trunk alone."""
-    import subprocess
     here = "Tools/Build/cell_kit/cells"
 
     def out(*args):
@@ -553,7 +552,6 @@ def names():
 
 def list_waiting():
     """Write every waiting cell into the shared lists, and take its marker away."""
-    import subprocess
     import arenas
     keys = list(waiting.folders())
     if not keys:
@@ -567,7 +565,21 @@ def list_waiting():
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
 
 
+def conflicted():
+    """The asset and kit files that still hold a merge conflict. Unity and the authoring scripts both read past the markers."""
+    found = subprocess.run(["git", "grep", "--untracked", "-lE", "^(<{7}|>{7}) ", "--", "Assets/_SO_Assets", "Assets/_Prefabs/Spawnables", "Assets/_Scenes",
+                            "Assets/Resources/*.asset", "Tools/Build/cell_kit"], cwd=REPO, capture_output=True, text=True)
+    if found.returncode not in (0, 1):
+        return [f"could not look for merge conflicts: {found.stderr.strip()}"]
+    return [f"{f} still holds a merge conflict: take bleeding-edge's copy, then run the script that writes it" for f in found.stdout.split("\n") if f]
+
+
 def main(argv):
+    if argv and (argv[0] in ("list", "write") or "--check" in argv):
+        bad = conflicted()
+        if bad:
+            print("\n".join("  FAIL " + x for x in bad))
+            return 1
     if argv == ["list"]:
         return list_waiting()
     if argv == ["names"]:

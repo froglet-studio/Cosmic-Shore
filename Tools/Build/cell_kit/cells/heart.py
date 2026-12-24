@@ -18,7 +18,7 @@ KEY = "heart"
 SEED = 82
 NAME = "Great Heart"
 DESCRIPTION = "The core beats at the bottom of a giant heart. Drop through the cords of one valve, race the strands of muscle round the chamber, and shoot out through the other valve and over the arch."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Drop", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Drop", "clumps"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a creature so large that this is all of it that ever came into the cell",
     "today": "a crystal is called a heart, and holds still",
@@ -31,11 +31,11 @@ BASE = 0.60                                      # the wall stops where a direct
 
 def wall(d, out=0.0):
     h = d @ UP
-    return d * (560 + 210 * max(0, -h) ** 2.2 + 26 * math.sin(2 * math.atan2(d @ _V, d @ _U)) * (1 - h * h) + out)
+    return d * (552 + 330 * max(0, -h) ** 2.0 + 26 * math.sin(2 * math.atan2(d @ _V, d @ _U)) * (1 - h * h) + out)
 
 
 def muscle(w):
-    for sheet, (pitch, out, apart, wide) in enumerate(((0.95, 0, 0.135, 46), (-0.80, 62, 0.21, 40))):
+    for sheet, (pitch, out, apart, wide) in enumerate(((0.95, 0, 0.098, 45), (-0.80, 62, 0.165, 44))):
         def field(d):
             round_ = np.cross(UP, d) + 1e-9
             rise = UP - d * (d @ UP)
@@ -47,7 +47,7 @@ def muscle(w):
             a = (math.atan2(mid @ _V, mid @ _U) / math.tau + 0.5) * 9 + 0.9 * (mid @ UP)
             dom = W.TEAMS[int(a + sheet) % 3]
             P = [wall(d, out) for d in line]
-            w.rod(P, wide, 11, 43, lambda i, n, k=k: W.BLUE if (i + k) % 10 == 9 else dom, normal=lambda p: p, taper=lambda t: 0.55 + 0.45 * math.sin(math.pi * min(1, max(0, t))) ** 0.5)
+            w.rod(P, wide, 7, 43, lambda i, n, k=k: W.BLUE if (i + k) % 10 == 9 else dom, normal=lambda p: p, taper=lambda t: 0.55 + 0.45 * math.sin(math.pi * min(1, max(0, t))) ** 0.5)
 
 
 def tube(w, path, size, name, rows, team, first=0.0, last=1.0, pane=40, open_=0.33):
@@ -205,6 +205,10 @@ def build(w):
     B.plots(w, W.LEDGE, 8, parts=("outer strand",))
     B.plots(w, W.BASKET, 9, parts=("aorta", "trunk"))
     B.plots(w, W.WATER, 9, air=(700, 1090))
+    blue, violet, gold = W.TEAMS
+    paint = {"strand": gold, "outer strand": gold, "pocket": gold, "aorta": violet, "branch": violet, "disc": violet, "net": violet,
+             "leaf": violet, "trunk": blue, "ear": blue, "vessel": blue, "cord": blue, "leaf ring": blue}
+    D.paint(w, **paint)
     room.open_starts(w)
 
 
