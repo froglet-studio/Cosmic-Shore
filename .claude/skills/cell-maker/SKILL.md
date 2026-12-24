@@ -21,6 +21,9 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
+**First `python3 Tools/Build/cell_kit/cell.py names`** (under a minute): every cell on bleeding-edge and in the open pull requests, a line each.
+Several people make cells at once, and four were made twice in one day by looking at the trunk alone.
+
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
@@ -243,7 +246,7 @@ rich with it in one day. What worked:
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
   (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
-  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis). Add yours.
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), a wall pierced by eight-sided pores (The Living Cell). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
@@ -291,6 +294,9 @@ Lessons from the pictures so far:
 - **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
   cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
   flat star by its own thickness for the same reason.
+- **A subject of many parts** (The Living Cell): give every kind of part its own silhouette (ball, capsule, bowl, sheet, tube) so it is known before
+  its colour is. Nested shells look like one ball from outside: cut a wedge out, each layer cut further back than the one within, and aim a picture into it.
+  A long case with a pleated inside needs a window at least 90 degrees wide.
 - **One thing turning into another** (Metamorphosis): paving slabs, birds locked edge to edge, a flock. Give every slab the same bent line on
   its four sides, turned over, and bend it a little more each row: the slabs fit at every step. Once a piece is free of its neighbours, let it go
   on to its true shape; a shape that must tile is only ever half an animal. Then bring the end back to the start, and the cell is a cycle.

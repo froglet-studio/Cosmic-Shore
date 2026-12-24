@@ -1953,6 +1953,35 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Dunes redrawn; Dust Devils, Lightning Glass, Icefall and Shepherd Moons polished (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
+2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Rose Windows**: fly out through an open light of a window and in by the next. Can you see the windows lying on the floor?
+2. **Fireworks**: follow a rising trail into the heart of a burst and out along a spark. Is there room in the falling hair of a willow?
+3. **Pack Ice**: skim the floes, then drop through a crack. Do penguins and walruses keep clear of the ice, and is there room below?
+4. **Rope Bridges**: fly along a bridge between its ropes, then under the next. Are the ropes wide enough apart?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Resonance, Paperfold, The Loom, Clockwork, Topple and Marble Run (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sound, paper, cloth and clockwork". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Resonance**: ride a column of rings outward, then follow a pale ridge. Can you tell a swelling from a hollow?
+2. **Paperfold**: fly the zigzag valleys towards the packed end. Is there room to turn before it closes?
+3. **The Loom**: fly between the parted threads past the shuttle, and out over the beam.
+4. **Clockwork**: go through the spokes of an outer wheel, and past a place where two wheels mesh. Do the teeth interlock?
+5. **Topple**: follow a high row. Does the fall read as one push running along it?
+6. **Marble Run**: fly inside a gutter from its gate to the bottom of the funnel. Is it wide enough?
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
@@ -2091,6 +2120,15 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
+
+## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
+
+Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
+
+1. Ride a road from the pair of barrels out to the wall. Is there room to pass the walkers and their loads?
+2. Slip between the folded sheets on the side where they are cut open, and through the window of a power plant. Do both feel wide enough?
+3. Stay two minutes by the stack of bowls. In our engine the creatures had opened it up after 90 seconds. Does it still look good?
+4. Frame rate by the sheets: this is the fullest part of the cell.
 
 ## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
 

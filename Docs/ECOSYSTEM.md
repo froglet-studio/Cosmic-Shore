@@ -14128,8 +14128,9 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 **The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
 (level lines over a ball, wind lines, even dealing along a line):
 
-- **Dunes**: fifteen crescents marching round the core on one wind, and a star dune with four ridges at each still pole. A
-  dark crawl under the sheet of ripples. 8,699 prisms.
+- **Dunes** (redrawn the same day): nine great ridges run from pole to pole on one height field, slow and rippled on the windward side,
+  steep and combed downhill on the lee, and wind together into a star at each pole. A ridge has one colour and its lee another, so the
+  swing of the brinks reads from anywhere; pits in the streets drain to the core, and small crescents march along them.
 - **Great Wave**: six waves, each smooth at one end, a barrel in the middle and foam at the other, so one flight along the
   crest sees a wave's whole life. 9,594 prisms.
 - **Dust Devils**: eight hollow funnels between the sand and the sky, each turning against its neighbours. The lines on the
@@ -14175,6 +14176,26 @@ Ocotillo grow in Dunes and Arches.
 
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
+
+**Glass, fire, ice and rope** (2026-12-24):
+
+- **Rose Windows**: twelve great windows on the faces of a round hall, from five petals to sixteen. Each floor tile takes the colour of
+  the glass that light would have crossed to reach it, so every window is there twice.
+- **Fireworks**: eighteen bursts of six kinds, held still, each with the trail it rose on. Sparks slow down and fall as they go out.
+- **Pack Ice**: floes cut from one sheet, so facing edges still fit, with ridges and keels where they were driven together and hanging
+  ice, brine tubes and slanted light underneath. Penguin, Walrus, Narwhal, Squid, FrostFlower and CottonGrass live there.
+- **Rope Bridges**: 22 spires joined by hanging bridges and strings of pennants over walled fields, with Edelweiss, Gentian and Groundsel.
+
+**Sound, paper, cloth and clockwork** (2026-12-24), six cells of things that look made, each with one clear way of working:
+
+- **Resonance**: a held sound drawn as one skin that swells and dips in five-fold order, in lines of equal height, with pale ridges
+  where nothing moves and twelve columns of standing sound.
+- **Paperfold**: six sheets in the fold that shuts in one pull, open at one end and packed at the other. A pane's colour is the way it faces.
+- **The Loom**: plain weave, twill and herringbone, each running out into parted warp threads that a pilot flies between.
+- **Clockwork**: 32 gear wheels on two shells. Big wheels only meet small ones, and the tooth counts (40 and 24, 28 and 24) follow from
+  the angles between a cube's faces, corners and edges, so every tooth sits in a gap and the whole train could turn without locking.
+- **Topple**: two long rows of slabs with a push caught at 27 places along them.
+- **Marble Run**: six open gutters, each a helter-skelter, two loops, a banked sweep and a funnel.
 
 **Fire, gravel, reef and reflection** (2026-12-24):
 
