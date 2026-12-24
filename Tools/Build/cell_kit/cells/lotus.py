@@ -12,7 +12,7 @@ import world as W
 KEY = "lotus"
 SEED = 21
 NAME = "Lotus"
-DESCRIPTION = "Six lotus flowers, each open as wide as your turn. Climb past the pads, drop into the bowl and slip out between two petals. The small flower at the heart stings."
+DESCRIPTION = "Six lotus flowers, each open as wide as your turn. Climb past the pads, drop into the bowl and slip out between two petals. The flowers that stand on the seed pods sting."
 ORIGIN = {
     "maker": "a living plant (Garrett, 2026-12-23): each petal is one shoot, and its blade opens in pairs as it climbs",
     "today": "the Lotus species grows the flowers at this cell's PlantScale; stalks, pads and pods are laid by the world",
@@ -126,8 +126,8 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 7.4},
-    {"species": "Lotus", "element": "Charge", "count": 6, "cap": 6, "sites": W.BASKET, "scale": 2.4},
-    {"species": "Lotus", "element": "Time", "count": 8, "cap": 8, "sites": W.CLIMB, "scale": 3.4},
+    {"species": "Lotus", "element": "Space", "count": 6, "cap": 6, "sites": W.BASKET, "scale": 1.9},
+    {"species": "Lotus", "element": "Charge", "count": 8, "cap": 8, "sites": W.CLIMB, "scale": 3.4},
     {"species": "Saxifrage", "element": "Space", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.8},
     {"species": "Rosette", "element": "Mass", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.2},
     {"species": "Tendril", "element": "Space", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 1.2},
