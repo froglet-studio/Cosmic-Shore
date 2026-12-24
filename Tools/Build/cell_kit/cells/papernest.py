@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "papernest"
@@ -119,7 +120,8 @@ def build(w):
         roll = math.sin(d @ _x * 6 + 1) + math.sin(d @ _y * 7 + d @ AXIS * 4)
         if roll > -0.2:
             down = W.unit(-AXIS + d * (d @ AXIS) + 0.3 * np.cross(d, _x))
-            w.plate(d * 428, W.unit(d + 0.25 * down), down, (22, 5, 34), W.BLUE)
+            w.plate(d * 446, W.unit(d + 0.25 * down), down, (22, 5, 34), W.BLUE)
+    room.open_starts(w)                                        # the walls go all the way round: leave windows for the start
 
 
 def eye(at, to, fov=84):

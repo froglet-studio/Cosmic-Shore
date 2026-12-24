@@ -76,7 +76,7 @@ def arm(w, root, first, then, long, k, tip_up):
         for j in range(4):
             b = j * math.tau / 4 + 0.8 * i
             o = x * math.cos(b) + y * math.sin(b)
-            w.plate(L[i] + o * (25 - 11 * i / len(L)), np.cross(o, go), o, (8, 7, 17), ARMS)
+            w.plate(L[i] + o * (31 - 13 * i / len(L)), np.cross(o, go), o, (8, 7, 17), ARMS)
 
 
 def hydra(w, k):
