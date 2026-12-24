@@ -33170,3 +33170,14 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Living Bridges to Boojums (2026-12-24, `claude/forest-cells-11`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingbridges,nurselogs,conkers,catkins,honesty,coppice,needles,boojums}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Living Bridges: along a deck between the rails, and between two storeys. Boojums: the ring of hoops once round.
+- [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
+- [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
