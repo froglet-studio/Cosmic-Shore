@@ -147,7 +147,7 @@ PrefabInstance:
     - target: {fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,
         type: 3}
       propertyPath: CellConfigs.Array.size
-      value: 60
+      value: 61
       objectReference: {fileID: 0}
     - target: {fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,
         type: 3}
@@ -508,6 +508,12 @@ PrefabInstance:
       propertyPath: 'CellConfigs.Array.data[59]'
       value: 
       objectReference: {fileID: 11400000, guid: a0c0bf4935432e97f449bf74431942b0,
+        type: 2}
+    - target: {fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,
+        type: 3}
+      propertyPath: 'CellConfigs.Array.data[60]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e908ad58a392297ec903cf78de63b352,
         type: 2}
     - target: {fileID: 7817456538282590180, guid: cb702179ff5b42f41a3521ccd59e6934,
         type: 3}
