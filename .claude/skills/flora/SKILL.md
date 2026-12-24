@@ -637,6 +637,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Uneven on purpose, never at random**: lengths and turns from `math.sin(a * k + b)` with a different a for each part.
 * **A heart is two broad lobes in a V, not veins and not a fan.** Veins made the clover a fern and a fan made it a daisy. Whole plates, two
   lobes 40 degrees apart that touch nowhere, read as a heart at eight prisms.
+* **Spend fewer, bigger prisms on a plant seen from afar.** The dragon tree, protea, monstera and bird of paradise came right in one or two tries at
+  265 to 479 prisms: name the outline first (an umbrella, a crown, slotted hearts, a crane's head), then draw only what makes it.
 * **Round solids do not come out of flat prisms.** Living stones (split pebbles) were drawn four ways, as domes, courses, slats and pots, and
   never read as pebbles. Pick subjects made of lines, blades, rings and fringes; drop one after three honest tries.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
