@@ -213,6 +213,7 @@ def build(w):
     squirrel(w)
     acorn(w, np.zeros(3), W.unit(Y * 0.86 + Z * 0.46 - X * 0.12), 474, PALE, None, inner=1, name="cup")
     oak(w)
+    B.first(w, "eye", "ear", "whisker")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, parts=("bough",), apart=90)
     B.plots(w, W.BASKET, 6, air=(640, 1050))

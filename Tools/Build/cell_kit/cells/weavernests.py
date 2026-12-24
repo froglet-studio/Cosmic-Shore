@@ -238,6 +238,7 @@ def build(w):
             b = q * 1.7
             w.plate(e * (424 + 4 * (q % 3)), e, t1 * math.cos(b) + t2 * math.sin(b), (5, 3, 21), W.TEAMS[(i + q % 2) % 3])
     bough(w)
+    B.first(w, "bird")
 
 
 def at(i, x, y, z, to, fov):

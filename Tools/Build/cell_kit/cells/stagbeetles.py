@@ -259,6 +259,7 @@ def build(w):
     rival = lambda _at, i: one if i < first else two             # each beetle in one colour, so the fight is between two things
     D.paint(w, bark=log, bore=log, chip=log, leaf=log,
             **{part: rival for part in ("head", "collar", "waist", "belly", "back", "eye", "feeler", "case", "wing", "jaw", "tooth", "leg", "spur")})
+    B.first(w, "tooth", "toe")
     B.plots(w, W.BED, 10, ('bark',), apart=95)
     B.plots(w, W.CLIMB, 8, ('bark',), apart=95)
     B.plots(w, W.LEDGE, 8, ('case', 'collar'), apart=95)

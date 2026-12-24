@@ -238,6 +238,7 @@ def build(w):
     young(w)
     sac(w)
     bark(w)
+    B.first(w, "eye", "fang")
     B.plots(w, W.WATER, 6, air=(560, 820))
     B.plots(w, W.LEDGE, 6, ('thigh', 'abdomen'), apart=95)
     a, b, c = W.TEAMS

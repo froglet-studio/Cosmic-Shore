@@ -200,6 +200,7 @@ def build(w):
     for m in (-1, 1):
         webs(w, antler(w, m))
     bracken(w)
+    B.first(w, "eye", "nostril", "ear")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1050))

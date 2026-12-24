@@ -9,6 +9,7 @@ import numpy as np
 
 import detail as D
 import ground as G
+import bodies as B
 import world as W
 
 KEY = "centipede"
@@ -216,6 +217,7 @@ def build(w):
     tracks(w)
     a, b, c = W.TEAMS
     D.paint(w, back=b, belly=b, leg=lambda at, _i: c if np.linalg.norm(at) > 600 else W.BLUE, leaf=a, track=a, head=c, tail=c, feeler=c)      # pale from the knee down
+    B.first(w, "spine")
 
 
 def under(q, ahead, drop, fov, side=0.0):

@@ -236,6 +236,7 @@ def build(w):
     croc(w)
     egg(w)
     nest(w)
+    B.first(w, "eye", "nostril", "tooth", "scute")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(500, 1050))

@@ -225,6 +225,7 @@ def build(w):
     white(w)
     ground(w)
     tears(w)
+    B.first(w, "lash", "tear", "lid")
     B.plots(w, W.WATER, 9, air=(620, 1090))
     room.open_starts(w)
 

@@ -202,6 +202,7 @@ def build(w):
     vessels(w)
     ground(w)
     blood(w)
+    B.first(w, "branch", "cord")
     B.plots(w, W.LEDGE, 8, parts=("outer strand",))
     B.plots(w, W.BASKET, 9, parts=("aorta", "trunk"))
     B.plots(w, W.WATER, 9, air=(700, 1090))

@@ -181,6 +181,7 @@ def build(w):
     otter(w)
     kelp(w)
     raft(w)
+    B.first(w, "eye", "ear", "whisker", "paw", "foot")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.LEDGE, 5, parts=("stipe",))
