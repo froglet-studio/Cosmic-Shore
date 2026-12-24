@@ -1813,6 +1813,13 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Giant Clams**: drop into a gape and out over the lip. Does the mantle read as one soft sheet?
+2. **The Long Walk** and **Long Legs**: find the small elephants and the small cranes. Do they stay clear of the great ones?
+
 ## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
