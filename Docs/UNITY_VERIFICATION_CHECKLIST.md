@@ -1976,6 +1976,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
+
+Drawn in `Tools/Build/plain_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Lithops**: fly low over a patch. Is each stone a pair with a slit, and does it read as ground cover and not as rubble?
+2. **MermaidCup**: from under it, do the cups show their ribs, and do the stems stay thin at every element?
+3. **Sunflower**: do all three faces look the same way, and do the seeds read as spirals from fifty units?
+4. **Thistle**, **Iris**: can you tell each from its outline at a hundred units?
+5. **Cycad**: does the cone stand clear of the crown, and is there room under the leaves to fly?
+
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
