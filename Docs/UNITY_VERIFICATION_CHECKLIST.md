@@ -65,6 +65,18 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+`Docs/CELL_PARTS.md` says what each part is.
+
+- [ ] EditMode: `CellPartsTests` green in the Test Runner.
+- [ ] Toy Box, Cell Selector: Snowfall (geode, crystal teeth), Combwild (radiolarian, honeycomb), Thistledown (dandelion clock, leaves), Lotus (bud, roots). The nucleus, the wall and the motes are drawn, and nothing is magenta.
+- [ ] In Combwild and Thistledown the wall moves (a slow lean; gusts through the leaves).
+- [ ] Hold the nucleus: it takes your domain's colour, and you can see through it well enough to fly and lay prisms inside.
+- [ ] The motes still point at the crystal after it moves, in Lotus (strands) as in any other cell.
+- [ ] Frame rate in Snowfall and Lotus against Glass Sponge (shared parts), on a PC and a phone. The walls are the thing to suspect.
+- [ ] A cell without parts (Whale Fall) looks exactly as before: same dust, same wall.
+
 ### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — THE REAL `BlackHoleGravityField.Tick` RUN OUTSIDE UNITY WITH AND WITHOUT THE FIX (Amoebius's engine), `PrismBounceTests` 15/15 THERE, REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
 
 `BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met, a shield on either side, were
