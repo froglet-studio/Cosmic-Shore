@@ -141,6 +141,7 @@ SHOTS = {
     "hall": eye(HEADS[2] * 340 + HEADS[0] * 360, HEADS[2] * 100 + HEADS[1] * 520, 92),
     "rim": eye(HEADS[2] * 1330 + HEADS[1] * 330, HEADS[2] * 900, 66),
 }
+PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Snowflake", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.96},
     {"species": "MapLichen", "element": "Time", "count": 10, "cap": 14, "sites": W.BED, "scale": 1.68},
