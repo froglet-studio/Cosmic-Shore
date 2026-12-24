@@ -14244,7 +14244,7 @@ What they ask of the game: a trail that closes into a ring and holds, a blast th
 creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
 
 **Five more great subjects** (2026-12-24):
-- **One Side**: one broad band with a half turn in it, so its two faces are one and its rims are one line; ants march the whole of it.
+- **One Side**: one broad band with three half turns in it, so its two faces are one and its rims are one line; ants march the whole of it.
 - **Great Heart**: the core beats in a chamber walled by two sheets of crossed muscle, with a hung valve, a pocket valve, the arch
   above and frilled ears.
 - **The Chameleon**: it holds a bough round the core, tail in a flat coil, and its tongue runs a third of the way round the cell.

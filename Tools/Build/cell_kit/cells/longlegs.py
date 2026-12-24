@@ -1,8 +1,9 @@
-"""A flock of flamingos stands on the core as on a round lake, every one on one leg. From the water it is a wood of tall banded
+"""A flock of flamingos stands on the core as on a round lake, every one on one leg. From the water it is a wood of tall
 legs with a roof of bodies; from above it is a field of necks, bent into every letter they can make.
 
-Each bird is one team with a blue-tipped bill. Rings of ripple spread from every foot, and where two sets meet they cross.
+Each bird is one team, with blue joints and a blue-tipped bill, and they all face the same wind. Rings of ripple spread from every foot, and where two sets meet they cross.
 """
+import contextlib
 import math
 
 import numpy as np
@@ -31,10 +32,10 @@ def bird(w, d, turn, team, pose, rng, tall):
     b = np.cross(d, z)
     foot = d * 434
     hip = d * (434 + tall)
-    alt = W.TEAMS[(W.TEAMS.index(team) + 1) % 3]
+    alt = W.BLUE
     at = lambda f, s, h: hip + z * f + b * s + d * h
     w.part = "leg"
-    w.rod([foot + d * 8, foot + d * tall * 0.52 + z * 9, foot + d * tall * 0.56 + z * 9], 17, 17, 36, lambda k, n: alt if k % 4 == 3 else team, normal=z)
+    w.rod([foot + d * 8, foot + d * tall * 0.52 + z * 9, foot + d * tall * 0.56 + z * 9], 17, 17, 36, lambda k, n: team, normal=z)
     w.add(foot + d * tall * 0.55 + z * 9, W.frame(d, z), (27, 27, 24), W.BLUE)
     w.rod([foot + d * (tall * 0.55 + 16) + z * 8, hip - d * 44], 19, 19, 36, lambda k, n: alt if k % 4 == 3 else team, normal=z)
     for m in (-1, 0, 1):
@@ -54,7 +55,7 @@ def bird(w, d, turn, team, pose, rng, tall):
             a = (k + 0.5 * (i % 2)) * math.tau / n
             o = b * math.sin(a) * 45 * r + d * math.cos(a) * 52 * r
             nn = W.unit(b * math.sin(a) / 45 + d * math.cos(a) / 52 + z * 0.55 * t / 60)
-            w.plate(c + o, nn, z - d * 0.1, (math.tau * 48 * r / n * 0.85, 6, 23), W.BLUE if i == 0 else (alt if i < 3 and abs(math.sin(a)) > 0.5 else team))
+            w.plate(c + o, nn, z - d * 0.1, (math.tau * 48 * r / n * 0.85, 6, 23), W.BLUE if i == 0 else team)
     w.part = "tail"
     for m in range(-2, 3):
         w.plate(at(-102, 9 * m, -24), d + b * 0.2 * m, z - b * 0.18 * m + d * 0.3, (12, 5, 40), team if m % 2 else W.BLUE)
@@ -68,7 +69,7 @@ def bird(w, d, turn, team, pose, rng, tall):
                 for j, (back, long) in enumerate(((0, 34), (38, 40), (80, 44))):
                     if j == 2 and i < 2:
                         continue
-                    w.plate(p - z * back - d * back * 0.16, d + b * m * (0.35 - 0.08 * i), z + b * m * -0.06 * i, (18, 5, long), W.BLUE if j == 2 and i > 4 else (alt if j == 1 else team))
+                    w.plate(p - z * back - d * back * 0.16, d + b * m * (0.35 - 0.08 * i), z + b * m * -0.06 * i, (18, 5, long), W.BLUE if j == 2 and i > 4 else team)
     N = {0: [(74, 0, 28), (150, 0, 60), (150, 10, 170), (60, 34, 150), (0, 34, 84), (-22, 30, 72)],
          1: [(74, 0, 28), (165, 0, 20), (120, 0, 150), (60, 0, 190), (92, 0, 275), (128, 0, 268)],
          2: [(74, 0, 10), (170, 0, 60), (215, 0, -60), (150, 0, -170), (150, 0, -tall + 120), (128, 0, -tall + 70)],
@@ -88,20 +89,39 @@ def bird(w, d, turn, team, pose, rng, tall):
     return hip
 
 
+@contextlib.contextmanager
+def larger(w, about, by):
+    """Everything laid inside comes out `by` times its size, grown away from one point."""
+    plain = w.add
+    w.add = lambda at, R, size, dom=W.BLUE, kind=W.PLAIN: plain(about + (np.asarray(at, float) - about) * by, R, np.asarray(size, float) * by, dom, kind)
+    try:
+        yield
+    finally:
+        del w.add
+
+
 def flock(w):
     rng = np.random.default_rng(SEED)
-    spots = W.fibonacci(34)
+    spots = W.fibonacci(20)
+    wind = W.unit(np.array([-0.35, 0.80, 0.48]))             # they all stand with their heads to it
     feet = []
     for k, d in enumerate(spots):
         d = W.unit(d + rng.normal(0, 0.05, 3))
         pose = (0, 1, 4, 0, 3, 2, 1, 0)[k % 8]
-        tall = (300, 235, 390, 270, 330)[k % 5]
-        hip = bird(w, d, rng.uniform(0, math.tau), W.TEAMS[k % 3], pose, rng, tall)
+        tall = (215, 165, 235, 185, 205)[k % 5]
+        if pose in (1, 4):
+            tall = min(tall, 205)
+        u, v = W.tangent_pair(d)
+        g = np.cross(wind, d)
+        foot, by = d * 434, 1.4
+        with larger(w, foot, by):
+            hip = bird(w, d, math.atan2(g @ v, g @ u) + rng.normal(0, 0.22), W.TEAMS[k % 3], pose, rng, tall)
+        hip = foot + (hip - foot) * by
         feet.append(d)
         u, _v = W.tangent_pair(d)
         w.sow(W.unit(d + u * 0.16) * 424, d, (W.BED, W.CLIMB)[k % 2])
         if k % 3 == 0:
-            w.sow(hip + d * 64, d, W.LEDGE)
+            w.sow(hip + d * 90, d, W.LEDGE)
     return np.array(feet)
 
 
@@ -151,15 +171,15 @@ def arriving(w):
     """Late comers high over the rest, in a bent line, legs trailing."""
     axis = W.unit(np.array([0.3, -0.5, 0.81]))
     u, v = W.tangent_pair(axis)
-    for k in range(13):
-        a = 0.36 * k
+    for k in range(9):
+        a = 0.52 * k
         d = u * math.cos(a) + v * math.sin(a) + axis * 0.35 * math.sin(a)
         d = W.unit(d)
         z = W.unit(-u * math.sin(a) + v * math.cos(a))
         z = W.unit(z - d * (z @ d))
         b = np.cross(d, z)
         c = d * (1050 + 18 * math.sin(2 * k))
-        t = W.TEAMS[(k // 2) % 3]
+        t = W.TEAMS[k // 3]
         beat = 0.55 * math.sin(1.3 * k)
         w.part = "flying"
         w.rod([c - z * 130, c - z * 40], 9, 8, 29, W.BLUE, normal=d)
@@ -169,7 +189,7 @@ def arriving(w):
             for i in range(7):
                 o = b * m * (24 + 21 * i) + d * math.sin(beat) * 15 * i * 0.6
                 for j in range(2):
-                    w.plate(c + o + z * (14 - 34 * j - 4 * i), d - b * m * math.sin(beat) * 0.5, z, (17, 5, 30), (W.BLUE if i > 3 else W.TEAMS[(W.TEAMS.index(t) + 1) % 3]) if j else t)
+                    w.plate(c + o + z * (14 - 34 * j - 4 * i), d - b * m * math.sin(beat) * 0.5, z, (17, 5, 30), W.BLUE if j and i > 3 else t)
 
 
 def build(w):
@@ -184,11 +204,12 @@ def build(w):
 
 _d = W.unit(np.array([0.5, 0.5, 0.7]))
 _a, _b = W.tangent_pair(_d)
+_t = np.cross(W.unit(np.array([-0.35, 0.80, 0.48])), W.fibonacci(20)[9])
 SHOTS = {
-    "whole": {"pos": (W.unit(_d + _a * 0.35) * 1950).tolist(), "target": [0, 0, 0], "fov": 62},
-    "legs": {"pos": (_d * 560).tolist(), "target": (W.unit(_d + _a * 0.9) * 590).tolist(), "fov": 92},
-    "roof": {"pos": (_d * 1010).tolist(), "target": (W.unit(_d + _a * 0.7) * 760).tolist(), "fov": 86},
-    "one": {"pos": (W.unit(W.fibonacci(34)[16] + 0.35 * W.tangent_pair(W.fibonacci(34)[16])[0]) * 1060).tolist(), "target": (W.fibonacci(34)[16] * 740).tolist(), "fov": 72},
+    "whole": {"pos": (_d * 1240).tolist(), "target": [0, 0, 0], "fov": 84},
+    "bird": {"pos": (W.fibonacci(20)[9] * 760 + np.cross(W.fibonacci(20)[9], _t) * 560).tolist(), "target": (W.fibonacci(20)[9] * 720).tolist(), "fov": 78},
+    "legs": {"pos": (_d * 540).tolist(), "target": (W.unit(_d + _a * 0.9) * 570).tolist(), "fov": 92},
+    "roof": {"pos": (_d * 1120).tolist(), "target": (W.unit(_d + _a * 0.9) * 700).tolist(), "fov": 86},
 }
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
