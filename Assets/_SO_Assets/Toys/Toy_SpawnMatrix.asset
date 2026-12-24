@@ -1089,6 +1089,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 257c0eb6897aad1aab70816dac7a08ce, type: 2}
     - {fileID: 11400000, guid: dbb23fa64dcbe183d37d9ebdd6dcfed0, type: 2}
     - {fileID: 11400000, guid: 82b6658111b67b4bb9783ab614ea01e9, type: 2}
+  - Name: Camel
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8d7f2eaa30416a01caded877c1d95a4a, type: 2}
+    - {fileID: 11400000, guid: 93bc48e25be77df0de73518cda6eddf7, type: 2}
+    - {fileID: 11400000, guid: 4fa55ae55fcc17397c36d7f278de7997, type: 2}
+    - {fileID: 11400000, guid: 0cf1ec361643820a07f02375f9773675, type: 2}
+  - Name: Badger
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d9965fd9f43d934ac14f323809c5e9a, type: 2}
+    - {fileID: 11400000, guid: d017192d67cca7d2aa32d3d013211d75, type: 2}
+    - {fileID: 11400000, guid: 6960d681fea0c0acdc0cde4e3268c9d1, type: 2}
+    - {fileID: 11400000, guid: 626cd27ce4e4d0988244e489ab2fe79e, type: 2}
+  - Name: Warthog
+    ElementConfigs:
+    - {fileID: 11400000, guid: 501efeb1064798f97fe77a69861e7641, type: 2}
+    - {fileID: 11400000, guid: d1f1bdbc237a70e30032f84510cc03d1, type: 2}
+    - {fileID: 11400000, guid: 81de670a5fb3df132a2836f3a3e42333, type: 2}
+    - {fileID: 11400000, guid: 27454b3beca04ac329dbb02a9b259c3d, type: 2}
+  - Name: Squirrel
+    ElementConfigs:
+    - {fileID: 11400000, guid: 49c48f720f90f5c7e23199786342ad1e, type: 2}
+    - {fileID: 11400000, guid: 5442dc9f2154f2a2daac8d2d72efd84a, type: 2}
+    - {fileID: 11400000, guid: d621b9dc909587e7b845abbe48e9aedc, type: 2}
+    - {fileID: 11400000, guid: 9b0e4600a24bc38e14e858d377c9e5c0, type: 2}
+  - Name: Moose
+    ElementConfigs:
+    - {fileID: 11400000, guid: 639cad3f9bc40113d9c7fd28b435c575, type: 2}
+    - {fileID: 11400000, guid: 155d56c67c32af82f92ad6e8aff62806, type: 2}
+    - {fileID: 11400000, guid: 7a89428106926fe1378f3145a5c0bbb3, type: 2}
+    - {fileID: 11400000, guid: bb6000189a006c2c3a0b4e8bad7358a7, type: 2}
+  - Name: Orca
+    ElementConfigs:
+    - {fileID: 11400000, guid: 111b0fff62234ee57cad6e934f487d8f, type: 2}
+    - {fileID: 11400000, guid: 7c7b501e18d6c748de25a7116ef69d21, type: 2}
+    - {fileID: 11400000, guid: fbefbfe5eac9dc359deaa9a163208fdf, type: 2}
+    - {fileID: 11400000, guid: 76246615aa49ee248d63de31555060fc, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2223,6 +2259,18 @@ MonoBehaviour:
     Description: "A clear float with a crimped sail, and a curtain of coiled lines behind it. You notice it after you have crossed the strings."
   - Species: Minnow
     Description: "Three small silver fish in close order, one ahead and one at each shoulder, turning as one."
+  - Species: Camel
+    Description: "Two shaggy humps, a long bearded neck and pads as wide as plates. It was going before you came and it will be going after."
+  - Species: Badger
+    Description: "A face with a bold stripe down each side, a low broad body in a long coat, and great digging hooks. This is its hill."
+  - Species: Warthog
+    Description: "A flat disc of a nose, two tusks curled up beside it, and a mane down its back. It looks at you, and then it doesn't stop."
+  - Species: Squirrel
+    Description: "Tufted lobes, quick little hands, and a tail bigger than the rest of it. It has hidden something here. It is almost sure."
+  - Species: Moose
+    Description: "A long drooping face between two great open palms, taller than you had been told. Let it cross."
+  - Species: Orca
+    Description: "A smooth heavy spindle with a pale patch behind each lamp and a pale saddle on its back. You are being discussed."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

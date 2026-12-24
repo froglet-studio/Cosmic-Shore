@@ -130,6 +130,9 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "whipspider": ("a whip spider", ["whip spider", "amblypyg", "tailless whip", "spider"], ["scorpion", "insect", "crab"]), "toucan": ("a toucan", ["toucan", "hornbill"], ["bird"]),
     "wisp": N, "wolf": ("a wolf", ["wolf", "dog"], []),
     # ---- colonies (blind.py --colonies), written 2026-12-22 before any judge saw them
+    "camel": ("a camel", ["camel", "dromedary"], []), "badger": ("a badger", ["badger"], ["honey badger", "wolverine", "skunk"]),
+    "warthog": ("a warthog", ["warthog"], ["boar", "pig", "hog"]), "squirrel": ("a squirrel", ["squirrel"], ["chipmunk"]),
+    "moose": ("a moose", ["moose", "elk"], ["deer", "reindeer", "caribou"]), "orca": ("an orca", ["orca", "killer whale"], ["whale", "dolphin", "porpoise"]),
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
     "colony:horseshoe_crab": ("a horseshoe crab", ["horseshoe crab"], ["trilobite", "stingray", "ray"]),
     "colony:nautilus": ("a nautilus", ["nautilus", "ammonite"], ["snail", "shell", "squid"]),
