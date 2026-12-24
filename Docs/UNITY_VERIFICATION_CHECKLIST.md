@@ -1768,6 +1768,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 4. **WaterStrider**: the rings stay at the ends of its oars as it rows. **Platypus**: the paddles row by turns. **Sawfish**: only the tail bends.
 5. **StarMole**: the hands dig by turns and the star keeps moving. **LeafInsect**: the whole leaf rocks. **Armadillo**: the bands stay clear of one another.
 6. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
+7. **TreeFern**, **TableCoral**, **Groundsel**, **Foxglove** (`crown_figures.py`): each opens from its crystal and stops. Is there room to fly between the coral's tables?
 
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
