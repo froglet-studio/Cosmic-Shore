@@ -14162,6 +14162,31 @@ BrainCoral plants (section 73) grow the same forms at garden size inside them. E
 The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
 Ocotillo grow in Dunes and Arches.
 
+**Water, stairs, rings and spirals** (2026-12-24):
+
+- **Riverrun**: one river that winds round the whole world and closes on itself, with a cliff outside each bend and a beach inside,
+  five side streams that step down from springs, and five falls that drop to pools on the core. The bed is unbroken strands of water.
+- **Travertine**: six staircases of scalloped hot-spring basins, each pouring into the next, over a floor of pools. The stairs run
+  from axis to axis a quarter turn on from each other, so no side of the world is bare.
+- **Shepherd Moons**: sixteen rings, each leaning a little further than the one inside it, so a flat subject becomes a twisted bowl.
+  Four kinds of ring, and ten cratered moons that raise a wave in the ring beside them. The core is a cratered moon.
+- **Tidal Tails**: four spiral galaxies whose arms run from heart to heart. The arms are laid straight, then `land.wind` turns the
+  space round each heart, so they spiral and never cross. The core carries the lines of equal pull.
+
+Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
+Arches.
+
+**Fire, gravel, reef and reflection** (2026-12-24):
+
+- **Eruption**: a hollow volcano with a hall of fire under its crater, an anvil cloud built of domes, bombs on long arcs, and five
+  lesser cones with fountains. Lava runs in unbroken ropes down the gullies and round the core.
+- **Raked Garden**: a stone garden on a band with three half turns, so it has one side and one edge. Raked lines break into rings
+  round every boulder, and each boulder stands out of both faces. Small round gardens float over the two open sides.
+- **Atoll**: six hollow reefs under one sea. Coral fins with sand chutes between them, table corals on the ledges, a swell that bends
+  round every reef (level lines of the distance to the nearest rim), and a blue hole from each lagoon down into the reef.
+- **Mirror Flat**: a net of salt ridges halfway out. `both` lays every prism above it and again below in the next team's colour, so
+  rainbows close into rings.
+
 **A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
 `author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
 giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
@@ -14255,13 +14280,11 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, a creature that changes team band by
 band, and a crystal that bursts and lights its neighbours.
 
-**Koi, clams and paper** (2026-12-24):
+**Koi and clams** (2026-12-24):
 - **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
 - **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
-- **A Thousand Cranes**: a great folded crane spread over the core, three half its size, and strings of small ones that grow as they go.
 
-What they ask of the game: a pair of creatures that stays a pair, a shell that shuts slowly when something is inside it, and a trail
-that folds along a crease.
+What they ask of the game: a pair of creatures that stays a pair, and a shell that shuts slowly when something is inside it.
 
 **The Great Eye, and three crowds** (2026-12-24):
 - **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have

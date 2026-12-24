@@ -1754,13 +1754,12 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
-## 🔴 Two Koi, Giant Clams and A Thousand Cranes (2026-12-24)
+## 🔴 Two Koi and Giant Clams (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
 
 1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
 2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
-3. **A Thousand Cranes**: follow a string from the ground outward, then over the great crane's back. Do the small ones read as birds?
 
 ## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
 
@@ -1947,6 +1946,27 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eruption**: dive through the crater into the hall, and leave by one of the three open gullies. Climb between the cloud's domes.
+2. **Raked Garden**: follow the band for two laps and check that you come back to where you began. Fly a round gate.
+3. **Atoll**: go in through a pass, down the blue hole, and out between the fins. Is the hall wide enough to turn in?
+4. **Mirror Flat**: fly one rainbow all the way round, through the plain twice. Does the lower world read as a reflection?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Riverrun, Travertine, Shepherd Moons and Tidal Tails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water, stairs, rings and spirals". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Riverrun**: follow the river all the way round to where you began. Is there room to turn in every bend? Climb a side stream.
+2. **Travertine**: skim a staircase from the top basin to the floor, then come back up behind the curtains of water.
+3. **Shepherd Moons**: race an outer ring as a road, over the wave beside a moon, and cross inward through the gaps.
+4. **Tidal Tails**: leave one heart along an arm and stay on it over the bridge into the next heart.
+5. Dunes, Dust Devils and Arches: the desert creatures and plants are there and at a sensible size.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.
@@ -2047,6 +2067,23 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. With a guest: the guest sees the same body carried and left standing.
 7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
 8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
+## 🔴 Cell kit: nine reworked cells (Garrett, 2026-12-24)
+
+1. **Nautilus** has a new shell, five times wider at the mouth than at the heart. Fly in and keep going: does the hull fit every door, and
+   does the shell fill the cell without crowding it?
+2. **Double Helix**: the loose rungs are now short twisted lengths. Can you still tell the great twists from them?
+3. Cones, Glass Sponge, Fiddleheads, Siphonophore, Combwild, Trumpets and Orb Webs only changed wall, core or sky: does the subject lead?
+
+## 🔴 Cell kit: Stringwork, Paper Cranes and Wingbeat (Garrett, 2026-12-24)
+
+Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Stringwork**: fly the tunnel all the way round. Does the hull fit the narrow waists? Can you slip out between two strings without a hit?
+2. **Paper Cranes**: can you tell the four stages of the folding as you pass them? Dive between a crane's wings and under its neck.
+3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
+4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
+5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
 
 ## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
 
@@ -32809,3 +32846,16 @@ offline pictures.
 - [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
 - [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
 - [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.
+
+## 🔴 The second six forest cells (2026-12-24, `claude/forest-cells-3`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leaflitter,wisteria,aspens,treeferns,bamboo,windbent}.py`. Flown in Amoebius
+with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Leaf Skeletons, Wisteria Walk, Falling Aspens, Fern Wheels, Bamboo Path and Windbent builds
+      with its own sky, core, wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Wisteria Walk: fly the tunnel a whole lap with the blossom hanging in; it leaves room for the widest hull.
+- [ ] Bamboo Path: the path is clear from pole to pole, and the joints of the stems give the speed.
+- [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
+- [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
+- [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.

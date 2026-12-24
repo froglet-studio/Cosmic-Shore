@@ -186,7 +186,7 @@ _at = bough(0.0)
 _p, _q = _at(0.12 + 0.86 * 5 / 14), _at(0.12 + 0.86 * 3 / 14)
 SHOTS["cone"].update(pos=[float(x) for x in _p * 1.42 + np.array([150, 210, 60])], target=[float(x) for x in _p * 1.17])
 SHOTS["along"].update(pos=[float(x) for x in _q * 1.22 + np.array([0, 60, 0])], target=[float(x) for x in _p * 1.08])
-PARTS = {"nucleus": "Cone", "membrane": "Scales", "cytoplasm": ("Samara", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Cone", "membrane": "Roots", "cytoplasm": ("Samara", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Conifer", "element": "Time", "count": 12, "cap": 12, "sites": W.WATER, "scale": 6.0},
     {"species": "Conifer", "element": "Charge", "count": 8, "cap": 10, "sites": W.BASKET, "scale": 2.0},
