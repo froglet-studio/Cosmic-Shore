@@ -116,7 +116,7 @@ def wheel(w, at, up, size, dom, turn):
         o = u * math.cos(a) + v * math.sin(a)
         w.rod([at + o * size * 0.2, at + o * size * 0.84], 4, 3.4, size * 0.62, dom, normal=up)
         w.plate(at + o * size * 0.96, up, np.cross(up, o), (size * 0.17, 3.4, size * 0.60), W.BLUE)
-    w.ring(at, up, size * 0.5, size * 0.12, 3, 8, dom, face="axis")
+    w.ring(at + up * 4.5, up, size * 0.5, size * 0.12, 3, 8, dom, face="axis")     # it lies on the spokes
 
 
 def splint(w, at, up, size, dom, turn):
