@@ -13,7 +13,8 @@ KEY = "shedskin"
 SEED = 59
 NAME = "Shed Skin"
 DESCRIPTION = "A giant serpent crawled out of its skin and left it wound round the core. Fly in at the open mouth, ride the tunnel of scales, and leave by any tear in the belly."
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Dust", "streams")}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Dust", "streams"),
+         "sky": "River"}
 ORIGIN = {
     "maker": "a giant serpent that grew too big for its skin and swam out of it, so only the outer layer stayed",
     "today": "a body left behind stands as mass (ECOSYSTEM 26.2, 26.11), and the wearer sheds its outer layer when hurt (BUILDERS_AND_THIEVES 10)",

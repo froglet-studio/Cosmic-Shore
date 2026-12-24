@@ -14,7 +14,8 @@ KEY = "spiralworms"
 SEED = 24
 NAME = "Spiral Worms"
 DESCRIPTION = "Pairs of feathered spirals rise from the coral like a bright winter wood. Corkscrew down a plume from its tip to its foot, cross the coral, and climb the next."
-PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Helix", "streams")}
+PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Helix", "streams"),
+         "sky": "Murk"}
 ORIGIN = {
     "maker": "living worms that let the coral grow round their tubes; only the crowns they breathe with ever show",
     "today": "a rooted creature can open and close (the anemone's crown); none hides all at once when something passes",

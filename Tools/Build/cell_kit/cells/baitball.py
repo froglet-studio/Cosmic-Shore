@@ -14,7 +14,8 @@ KEY = "baitball"
 SEED = 47
 NAME = "Bait Ball"
 DESCRIPTION = "Thousands of small fish wheel round the core as one shoal while sailfish cut in from outside. Join the turn, or follow a hunter down the hollow it has opened. Their bills are sharp."
-PARTS = {"nucleus": "Radiolarian", "membrane": "Scales", "cytoplasm": ("Splinter", "streams")}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Shoal", "cytoplasm": ("Minnow", "streams"),
+         "sky": "Murk"}
 ORIGIN = {
     "maker": "one living shoal, packed tight by fear, with four living hunters at its edge",
     "today": "schools steer by their neighbours and flee a hunter (the schooling fauna); each cell caps its creatures at a few dozen",

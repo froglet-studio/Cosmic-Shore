@@ -14,7 +14,8 @@ KEY = "rose"
 SEED = 37
 NAME = "Rose"
 DESCRIPTION = "A single rose has opened round the core. Slide in over a petal's lip, follow the hall between the layers round and down, and come out beside the bud."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Samara", "even")}
+PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Petal", "even"),
+         "sky": "Spiral"}
 ORIGIN = {
     "maker": "a rose that rooted in the core and laid each petal outside the last, a golden angle on",
     "today": "Rose grows the same bloom at garden size (FigureFlora, ECOSYSTEM 73) and stands on the petals here",

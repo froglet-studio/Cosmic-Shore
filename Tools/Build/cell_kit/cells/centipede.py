@@ -14,7 +14,8 @@ KEY = "centipede"
 SEED = 100
 NAME = "Centipede"
 DESCRIPTION = "A giant centipede circles the core twice on more than a hundred legs. Race the arcade beneath her from tail to head, weave round the eggs she guards, and mind the fangs at the end."
-PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Leaf", "layers")}
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Burr", "layers"),
+         "sky": "Tissue"}
 ORIGIN = {
     "maker": "one living centipede, stopped to guard her eggs",
     "today": "a colony of members in a line follows its head (the serpent colonies); no creature lays or guards a clutch",
