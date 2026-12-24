@@ -855,6 +855,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f2571c5bc6cfb45c294ef5a0db9f3fd0, type: 2}
     - {fileID: 11400000, guid: 8ef5dbf8867c6b0ca0616aedbb3d96c3, type: 2}
     - {fileID: 11400000, guid: 029e9caefe3ad9c516f27ca0b2ed69f7, type: 2}
+  - Name: Crane
+    ElementConfigs:
+    - {fileID: 11400000, guid: f0fdaacfb54bd49f157c6059bed301d5, type: 2}
+    - {fileID: 11400000, guid: dca1080697c04e899178c390aa5bc22d, type: 2}
+    - {fileID: 11400000, guid: b54e9d9e05ffec182ccda315674dbca9, type: 2}
+    - {fileID: 11400000, guid: 215ab3a34ed99adcb9496bb080a9cf09, type: 2}
+  - Name: Stingray
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3f85d4a96f0118184c05e82308b3ee72, type: 2}
+    - {fileID: 11400000, guid: 027b1bac3bb4dff08d14054458083f36, type: 2}
+    - {fileID: 11400000, guid: 6e1e640f3e35c85975b51c2725700a3c, type: 2}
+    - {fileID: 11400000, guid: 012cfa2bf1c6bf6630d58e3d616a6a6b, type: 2}
+  - Name: Starfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 42a1071fecdde0d4340ca12a1bbdb763, type: 2}
+    - {fileID: 11400000, guid: 75876a80838d1c1e2d81c9a1a154fc7d, type: 2}
+    - {fileID: 11400000, guid: 3bee1a5cc46d36e36aeac15784ad4816, type: 2}
+    - {fileID: 11400000, guid: 2810152c9b69c6d0155a31947db5a676, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1839,6 +1857,12 @@ MonoBehaviour:
     Description: "Three spears set in a scalloped shield as wide as its body. It turns to face you, and then it comes."
   - Species: Ankylosaur
     Description: "A wide studded oval with spikes down each side and a club behind. Nothing has ever hurried it."
+  - Species: Crane
+    Description: "A long straight neck, broad fingered wings and two rods trailing behind. It is going somewhere far, and it does not stop."
+  - Species: Stingray
+    Description: "A round disc with a ripple for an edge, rings within rings, and a barbed whip. The ground that lifts and glides away."
+  - Species: Starfish
+    Description: "Five broad arms that curl one after another. Slow, but nothing has ever shaken it off."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
