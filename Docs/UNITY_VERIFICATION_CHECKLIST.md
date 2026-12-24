@@ -1881,6 +1881,18 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Resonance, Paperfold, The Loom, Clockwork, Topple and Marble Run (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sound, paper, cloth and clockwork". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Resonance**: ride a column of rings outward, then follow a pale ridge. Can you tell a swelling from a hollow?
+2. **Paperfold**: fly the zigzag valleys towards the packed end. Is there room to turn before it closes?
+3. **The Loom**: fly between the parted threads past the shuttle, and out over the beam.
+4. **Clockwork**: go through the spokes of an outer wheel, and past a place where two wheels mesh. Do the teeth interlock?
+5. **Topple**: follow a high row. Does the fall read as one push running along it?
+6. **Marble Run**: fly inside a gutter from its gate to the bottom of the funnel. Is it wide enough?
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.

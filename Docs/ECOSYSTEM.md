@@ -14176,6 +14176,17 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Sound, paper, cloth and clockwork** (2026-12-24), six cells of things that look made, each with one clear way of working:
+
+- **Resonance**: a held sound drawn as one skin that swells and dips in five-fold order, in lines of equal height, with pale ridges
+  where nothing moves and twelve columns of standing sound.
+- **Paperfold**: six sheets in the fold that shuts in one pull, open at one end and packed at the other. A pane's colour is the way it faces.
+- **The Loom**: plain weave, twill and herringbone, each running out into parted warp threads that a pilot flies between.
+- **Clockwork**: 32 gear wheels on two shells. Big wheels only meet small ones, and the tooth counts (40 and 24, 28 and 24) follow from
+  the angles between a cube's faces, corners and edges, so every tooth sits in a gap and the whole train could turn without locking.
+- **Topple**: two long rows of slabs with a push caught at 27 places along them.
+- **Marble Run**: six open gutters, each a helter-skelter, two loops, a banked sweep and a funnel.
+
 **Fire, gravel, reef and reflection** (2026-12-24):
 
 - **Eruption**: a hollow volcano with a hall of fire under its crater, an anvil cloud built of domes, bombs on long arcs, and five
