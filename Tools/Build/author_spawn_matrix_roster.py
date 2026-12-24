@@ -166,6 +166,7 @@ FAUNA = [
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
     # the dunes, forests and caves (2026-12-24): each element is its own body
     *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -346,6 +347,14 @@ DESCRIPTIONS = {
     "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
     "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
     "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "TreeFrog": "A tree frog with a round pad on every toe and long hind limbs folded under it. It gathers, kicks and hangs in the air.",
+    "Gecko": "A gecko flat on a wall: four hands with every toe spread and a fat banded tail. Every side is up.",
+    "SugarGlider": "A small face, a square sail of skin from wrist to ankle, and a plume of a tail. All glide.",
+    "Harvestman": "A bead of a body slung between eight long thin limbs, every knee held high. It bobs when it stops.",
+    "Jerboa": "A desert mouse at the top of its leap: ears longer than its face, limbs like springs, and a flag at the end of its tail.",
+    "FrilledLizard": "A slender lizard in a great ribbed ruff, thrown open. A small thing pretending, very well, to be a large one.",
+    "WhipSpider": "A flat shield, two spined arms folded like a gate, and feelers three times its length. It touches you before you see it.",
+    "Toucan": "A bill almost as big as the bird that follows it, short round wings and a long square tail. Flap, flap, dip.",
     "Flittermouse": "A bat with ears as long as its body and scalloped wings on long fingers. It hears all round and turns on a coin.",
     "BarnOwl": "Two huge round eyes between two broad soft wings. Slow, silent, and it sees far ahead.",
     "Ant": "Three beads on a thread: open jaws, bent feelers, six quick limbs and a great striped bulb. Best in a crowd.",
