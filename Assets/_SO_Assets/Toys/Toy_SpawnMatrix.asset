@@ -903,6 +903,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 43bd8f675268c09226d7f5629ad000b7, type: 2}
     - {fileID: 11400000, guid: 6f1f93c5c014280036d37df38997858a, type: 2}
     - {fileID: 11400000, guid: 921eecce75de3caad8cb9f8d0782e0d8, type: 2}
+  - Name: Wolf
+    ElementConfigs:
+    - {fileID: 11400000, guid: e9f98966df8cb1d4188db0c3104667de, type: 2}
+    - {fileID: 11400000, guid: cb60ccec72a2a868a9e2993625516737, type: 2}
+    - {fileID: 11400000, guid: d92c41d8aa57f01afbc8260a7a124780, type: 2}
+    - {fileID: 11400000, guid: c170c174685253d656bbf610d367daa8, type: 2}
+  - Name: Gazelle
+    ElementConfigs:
+    - {fileID: 11400000, guid: f3fb01557bc8c36ea19dfe0c42e8f7ad, type: 2}
+    - {fileID: 11400000, guid: 244eb853e9fcbaae28a83105d1a2e306, type: 2}
+    - {fileID: 11400000, guid: 02304fe576fe08d368dbcde73fded962, type: 2}
+    - {fileID: 11400000, guid: 5368b24a89134a351662c9db93831829, type: 2}
+  - Name: Pike
+    ElementConfigs:
+    - {fileID: 11400000, guid: f45e08fffa229a39075f499c82ad8f7a, type: 2}
+    - {fileID: 11400000, guid: 4f38ce67b0eca94f1d0c9ff3cbb670e4, type: 2}
+    - {fileID: 11400000, guid: 04bd2b54ff01e06d0936e40226ce5ce5, type: 2}
+    - {fileID: 11400000, guid: fd78a7d32ec03164d2520928a73b1ef0, type: 2}
+  - Name: Daphne
+    ElementConfigs:
+    - {fileID: 11400000, guid: f0db134253aa2f913b4004585c2118ad, type: 2}
+    - {fileID: 11400000, guid: ef2600ac401df84e1a8397444d835808, type: 2}
+    - {fileID: 11400000, guid: 4866e3a94e75eb93fdc80cd459cd1849, type: 2}
+    - {fileID: 11400000, guid: fad35d395771258d55d3123ae5d1ae05, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1945,6 +1969,14 @@ MonoBehaviour:
     Description: "A keg with a great striped bill and wings much too small for it. It whirrs in a straight line and will not be pushed."
   - Species: Mayfly
     Description: "Two tall glassy sails and three hairs longer than all the rest of it. It has one evening and it spends it dancing."
+  - Species: Wolf
+    Description: "A long blunt muzzle, two pricked ears, a deep ruff and a great brush. Never the fastest. It just doesn't stop."
+  - Species: Gazelle
+    Description: "Two ringed horns laid back over the neck and four limbs like wires. It leaps, hangs, and is somewhere else."
+  - Species: Pike
+    Description: "A long spotted shaft with a flat bill full of teeth and every fin at the back. It does nothing at all, and then everything."
+  - Species: Daphne
+    Description: "A clear round shell with pearls inside, one great lamp, and two huge branched oars. Hop, sink, hop."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
