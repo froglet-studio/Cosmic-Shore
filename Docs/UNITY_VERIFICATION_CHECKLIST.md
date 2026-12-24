@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Beetle and Twin Harrier redrawn (2026-12-24, not opened in Unity)
+
+- [ ] Spawn Matrix, Beetle in each of the four elements: a ground beetle seen from above, with ridged shells, a shield, six limbs and two feelers. The shells part a little and close without a tear along the seam. Its plates are the same nine, the same sizes.
+- [ ] Beetle Galleries cell: its beetles are 60 units across now, 43 before. Do they still fit the galleries?
+- [ ] Ride the Beetle: its attack is still the lunge.
+- [ ] A shapeshifter that becomes the Twin Harrier: a hawk with fingered wings, a barred tail and two claws held out ahead.
+
 ## 🔴 Two more cave cells, fifth batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
