@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
+
+Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Last Train**: in at the back of a carriage and out at the front, then on through the tunnel. Is there room for a big vessel, and does a train read as a train from across the hall?
+2. **Narrows** (terraces outside the canyon), **Boxwork** (rims round the outer blades), **Paper Nest** (litter on the core), **Glow-worm Grotto** (the whole roof): these pieces are new to the game. Does anything get in the way of a start?
+3. **House Lights**: along the front of a balcony, round the painted moon, between the rings of a chandelier, and out through a curtain. Does the hall feel like one great room, and is the scenery easy to dodge at speed?
+4. **Big Cheese**: down through a hole in a wheel, then the long tunnel from side to side. Is there room for a big vessel, and do the mice read as mice?
+
 ## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1822,6 +1831,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dance**: from in front, does it read as a spider under a raised fan? Fly through the slits between the bands of the fan.
+2. **The Hood**: run the groove between two coils, then climb behind the hood. Do its two rings read from the core?
+3. **What She Remembers**: look her in the eye from beside the core, then ride the trunk down and round. Leave by the tear in her ear.
 
 ## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
 
@@ -2143,6 +2160,26 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sand, rain, a tune and a fair". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hourglasses**: in through the ribs of the glass, then skim the dune below the neck.
+2. **Rainy Day**: duck under a canopy. Is it clear from below that the rain has stopped there?
+3. **Music Box**: fly through a drum from end to end. Do the open middles of its wheels let the vessel out?
+4. **Night at the Fair**: fly round a big wheel between its rims, then ride a slide to the ground.
+5. Frame rate in each with the plants grown.
+
+## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dragon Festival**: fly the length of the dragon from the inside. Is it wide enough at full speed?
+2. **Multiball**: ride a wire ramp all the way round. Do the hoops leave room?
+3. **Tea for Giants**: in at a teapot's lid, out through the spout. Does the spout let the vessel through?
+4. **Snow Globes**: in between two ribs of glass and out the other side.
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Sails, telescopes, keys, horses and trains". Never run in Unity. Toy Box, Cell Selector.
@@ -2370,6 +2407,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector.
+
+1. **Weaver Nests**: the nests are a third bigger. Fly up a sleeve, round the eggs and out: is there room for a large vessel?
+2. **Pitcher**, **Mangrove Creek**, **Skylands**, **Splash**: coloured by part. Can you name each at once?
+3. **Ant Bridge**: the ants are half as big again. Do the triangles between the chains still let a large vessel through at speed?
 
 ## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
 
@@ -33293,6 +33338,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Tank Plants to the Hop Garden (2026-12-24, `claude/forest-cells-14`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tankplants,monkeyladders,tornbanners,pumpkinpatch,peapods,foxglovewood,staghorns,hopgarden}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Pumpkin Patch: in at one gnawed door and out at another. Foxglove Spires: into a bell and out again.
+- [ ] Monkey Ladders: along one ladder from tree to tree. Torn Banners: through a rip in a leaf.
+- [ ] Hop Garden: an alley once round the core at speed. Pea Pods: down a pod between the hull and the peas.
+- [ ] In a voyage: Tank Plants, Torn Banners, Pumpkin Patch, Pea Pods, Foxglove Spires, Staghorns, Hop Garden. All are over 11,000 prisms, so they are thinned there. Check that they still read.
 
 ## 🔴 Eight forests, Poppy Heads to Stone Forest (2026-12-24, `claude/forest-cells-13`, NOT RUN IN EDITOR)
 

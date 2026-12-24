@@ -93,7 +93,7 @@ class Isle:
             f = 0.98 * (1 - t) ** 0.72 * (1 + 0.09 * math.sin(11 * t + self.k))
             jag = lambda a, t=t: -14 - deep * t - 9 * math.sin(5 * a + self.k) * t
             band = self.last if j % 4 == 1 else self.next if j % 4 == 2 else self.own
-            self.ring(w, f, jag, deep / rows * 0.86, 7, band, 0.93 - 0.18 * t, 40, shift=0.5 * (j % 2))
+            self.ring(w, f, jag, deep / rows * 0.86, 4.5, band, 0.93 - 0.18 * t, 40, shift=0.5 * (j % 2))
         w.part = "root"
         for i in range(9 if self.reach > 150 else 5):
             a = i * W.GOLDEN + self.k
@@ -237,6 +237,8 @@ def build(w):
         I.pit(w)
     fields(w, isles)
     crumbs(w, isles)
+    grass, heather, rock = W.TEAMS                             # by kind: beds in three teams made every island a striped top
+    detail.paint(w, terrace=grass, rock=rock, root=rock, crumb=rock, pit=heather, field=heather, vine=heather, river=W.BLUE, fall=W.BLUE, pool=W.BLUE)
 
 
 def by(k, a, out, h, a2, out2, h2, fov=82):
