@@ -28,6 +28,7 @@ namespace CosmicShore.UI
         static readonly Vector2 WorldStripSize = new(420f, 48f);
         const float WorldArrowShare = 0.13f;
         const float WorldFontSize = 22f;
+        const float WorldFocusHeight = 3f;
 
         RectTransform _worldStrip;
         TMP_Text _worldLabel;
@@ -103,7 +104,28 @@ namespace CosmicShore.UI
             var text = MakeWorldText(name, _worldStrip, from, to, font, UIColorToken.ControlActive);
             text.text = label;
             text.raycastTarget = true;
-            text.gameObject.AddComponent<Button>().onClick.AddListener(() => StepWorld(step));
+            var button = text.gameObject.AddComponent<Button>();
+            button.onClick.AddListener(() => StepWorld(step));
+
+            // The focus mark: a bar under the arrow in the selection colour, for a gamepad and the pointer alike.
+            var bar = new GameObject("Focus", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)bar.transform;
+            rect.SetParent(text.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = new Vector2(0f, WorldFocusHeight);
+            var image = bar.GetComponent<Image>();
+            image.raycastTarget = false;
+            var lit = UITheme.Resolve(null, UIColorToken.Selection);
+            var hidden = lit;
+            hidden.a = 0f;
+            var colours = button.colors;
+            colours.normalColor = colours.disabledColor = hidden;
+            colours.highlightedColor = colours.pressedColor = colours.selectedColor = lit;
+            button.targetGraphic = image;
+            button.colors = colours;
         }
 
         static TMP_Text MakeWorldText(string name, Transform parent, float from, float to, TMP_FontAsset font, UIColorToken colour)

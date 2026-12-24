@@ -1724,7 +1724,7 @@ lab and port by one command each (`unity_port.py <name> --dry` passes); they wai
 
 Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
 
-1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket.
+1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket. With a gamepad, the stick reaches both arrows and a sky-blue bar shows under the focused one.
 2. **Broadside in Medusae**, four seats with AI. Everybody starts clear of the jellyfish, facing the core, the crystals float in the core, plants and creatures grow, and the match ends normally. Play again returns to Medusae.
 3. **Broadside, Surprise me**, twice. A world is drawn each time. Then `Home arena`: the Boneyard as always.
 4. **Brood Rush in Nautilus.** The shell stands, no plants grow, the 30 s brood clock runs and a held nucleus scores.

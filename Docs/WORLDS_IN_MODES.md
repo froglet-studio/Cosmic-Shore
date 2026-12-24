@@ -4,7 +4,7 @@ Garrett's goal for the showcase cells (2026-12-21): dozens of them, usable in vo
 how a cell made with the cell kit (`/cell-maker`) gets into all four, and what decides whether a mode can take one.
 
 **Status 2026-12-24: played in Amoebius, not yet opened in Unity.** The launch panel's line was clicked and Broadside
-loaded in all twelve worlds with pilots starting clear; Brood Rush ran in Nautilus; a voyage to Lastlight passed Plumes
+loaded in all seventeen worlds with pilots starting clear; Brood Rush ran in Nautilus; a voyage to Lastlight passed Plumes
 in open sea and stood Thistledown whole (3,918 prisms). The voyage needed a temporary patch: Amoebius copies a live cell's
 private fields when it clones it (Unity does not), so there a voyage's cells believe they are already built and lay no
 scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHierarchy`) and is still open.
@@ -30,7 +30,7 @@ fails if one of them lost it.
 - **Kit worlds are laid whole.** A voyage lays one prism in four of every world (`ArkwaySettingsSO.prismStride`), which
   suits a generated world of 34,000 to 41,000 prisms and turns a jellyfish of 1,700 into a scatter of dots. A kit world is
   thinned only until it weighs what the heaviest world weighs thinned (`PrismLayDecimation.StrideFor`, 11,000 prisms). All
-  twelve are under that. The mode preview follows the same rule. `cell.py write` says so when a new cell is over.
+  are under that. The mode preview follows the same rule. `cell.py write` says so when a new cell is over.
 
 ## Arena and arcade
 
