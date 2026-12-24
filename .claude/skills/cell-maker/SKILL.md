@@ -348,7 +348,10 @@ Lessons from the pictures so far:
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
 - **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
   gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
-- **Read the "refused: part n of m" lines of every `write`.** They are usually ground pieces under 416, and each leaves a hole.
+- **Read the "refused: part n of m" lines of every `write`.** Each one is a hole. Thirty-four parts had gone missing this way, eleven of them whole:
+  Bracket Wood had no crowns and the great bat hung from nothing. A part that loses over a quarter now fails the cell; if the ball is meant to
+  slice it, name it in `CUT`. A flat tile fits from about 424 up, a leaning one needs half its length more.
+- **A broad leaf with holes is one grid of cells with cells left out.** Strips along its ribs overlap, shrink and read as loose chips.
 - **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
 - **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
 - **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
