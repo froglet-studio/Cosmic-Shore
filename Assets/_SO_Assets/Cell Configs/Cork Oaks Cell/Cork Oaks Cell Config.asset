@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Cork Oaks Cell Config
+  m_EditorClassIdentifier:
+  CellName: Cork Oaks
+  Description: Old cork oaks on harvest day, stripped bare to the fork, with their bark standing about in great split pipes. Fly the pipes end to end and slip out by the seam, under crowns that lean on nothing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 895fd327acdaf6505d2aab806d7da6c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbe0f2de16d175a224d5236e6828d00b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 42592200
+    RestlessExitVolume: 42589000
+    FrenzyEnterVolume: 42667600
+    FrenzyExitVolume: 42658000
