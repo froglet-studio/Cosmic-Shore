@@ -14177,6 +14177,18 @@ Ocotillo grow in Dunes and Arches.
 Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
 Arches.
 
+**Cards, wrecks, chess and books** (2026-12-24), six cells:
+
+- **House of Cards**: towers of playing cards leaning in pairs, tier on tier, each tier smaller than the one below.
+- **Two Cities**: one city stands on the core and the other hangs from the sky, and their towers reach for each other.
+- **Ship Graveyard**: four broken wooden ships, their ribs open to fly through, with sea lilies and pens grown over the decks.
+- **Endgame**: chess pieces as tall as towers on a board that goes right round the ball. Hoops mark the move each side is thinking of, and the
+  pieces already taken drift above.
+- **The Stacks**: bookcases that curve round the ball, with one shelf in eleven empty right through. The missing books fly overhead in flocks.
+- **Badlands**: spires cut from the same level beds, so every colour is at one height on all of them, each spire kept by a hard cap.
+
+Dunes and The Gorge have desert life now: Joshua trees, prickly pears, fennecs, cobras, scarabs and a thorny devil.
+
 **Gorge, crystals and a day out** (2026-12-24), nine cells:
 
 - **The Gorge**: one river cut down through six hundred units of beds. Each bed keeps its colour all the way round, so depth can be read.

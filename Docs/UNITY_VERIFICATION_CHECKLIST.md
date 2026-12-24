@@ -1967,6 +1967,19 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
+
+1. **House of Cards**: fly through a tower between two leaning pairs. Is the gap wide enough?
+2. **Two Cities**: fly down a street, then roll over into the other city. Is it clear which way is which?
+3. **Ship Graveyard**: go in at a broken stern and out between the ribs.
+4. **Endgame**: follow one line of hoops from end to end. Does it feel like a move?
+5. **The Stacks**: slip through an empty shelf, then fly inside a flock of books.
+6. **Badlands**: weave a row of spires at speed. Is there room to turn between them?
+7. **Dunes** and **The Gorge**: do the new desert animals walk the ground and not float over it?
+8. Frame rate in each with the plants grown.
+
 ## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Gorge, crystals and a day out". Never run in Unity. Toy Box, Cell Selector.
