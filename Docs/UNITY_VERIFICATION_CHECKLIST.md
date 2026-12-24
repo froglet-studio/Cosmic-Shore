@@ -1791,6 +1791,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Call, The Roller and The Wheel (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Call**: look at the frog from the front, then ride out through the rings. Do the small frogs read as frogs?
+2. **The Roller**: under the belly between the six legs, then up between the wing cases. Does the river of stars read as a band?
+3. **The Wheel**: look at it from in front first. Does it read as a heart? Then through the missing panes of a wing.
+
 ## 🔴 Two Koi and Giant Clams (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
@@ -1991,6 +1999,21 @@ Never run in Unity. Toy Box, Cell Selector.
 
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Gorge, crystals and a day out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Gorge**: follow the river at the bottom through three bends, then climb out. Is there room to turn low down?
+2. **Hopper Crystals**: drop into a face and come out of the opposite one. Is the middle wide enough?
+3. **Kite Day**: fly through a box kite, then along a dragon. Do the thin lines catch a wing unfairly?
+4. **Eight Lights**: fly down the inside of a beam to its lamp and leave before the tower.
+5. **Switchback**: ride between the rails through a loop. Can the camera follow it?
+6. **The Great Organ**: go in at the mouth of the widest pipe and out at its top.
+7. **Three Downs**: is it a pleasure or a tangle at speed?
+8. **Mills and Tulips**: pass between two sails.
+9. **Hanging Balance**: is it too empty, or is the calm welcome?
+10. Frame rate in each with the plants grown.
 
 ## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
 

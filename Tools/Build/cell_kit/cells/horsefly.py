@@ -252,5 +252,5 @@ FLORA = [
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Dragonfly", "Time"), ("Dragonfly", "Charge"), ("Bee", "Time"), ("Weaver", "Time"), ("Beetle", "Mass"), ("Wisp", "Space"))]
+    ("Dragonfly", "Time"), ("Dragonfly", "Charge"), ("Bee", "Time"), ("Weaver", "Time"), ("Horsefly", "Mass"), ("Horsefly", "Space"), ("Wisp", "Space"))]
 HIVES = []
