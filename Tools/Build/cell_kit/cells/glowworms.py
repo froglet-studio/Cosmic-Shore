@@ -150,6 +150,7 @@ SHOTS = {
     "curtain": eye(W.unit(_R[400] + 0.1 * np.cross(_R[400], _R[430])) * 600, W.unit(_R[440] + 0.5 * np.cross(_R[400], _R[430])) * 900, 88),
     "mouth": eye(MOUTHS[0] * 1330 + W.tangent_pair(MOUTHS[0])[0] * 120, MOUTHS[0] * 600, 74),
 }
+PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 12, "cap": 16, "sites": W.WATER, "scale": 2.0},
     {"species": "GlowThreads", "element": "Space", "count": 10, "cap": 14, "sites": W.WATER, "scale": 1.6},
@@ -159,5 +160,5 @@ FLORA = [
     {"species": "CaveFlower", "element": "Charge", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Salp", "Mass"), ("Glasscud", "Time"), ("Nettle", "Space"))]
+    ("Wisp", "Space"), ("Copepod", "Time"), ("Spore", "Charge"), ("Olm", "Mass"), ("Glasscud", "Time"), ("Flittermouse", "Space"))]
 HIVES = []
