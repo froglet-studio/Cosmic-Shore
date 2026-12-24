@@ -2154,6 +2154,13 @@ Never run in Unity. Toy Box, Cell Selector.
 6. **Geyser Field**: climb the inside of a tall geyser to its crown.
 7. Frame rate in each with the plants grown.
 
+## 🔴 Desert life in Dunes and The Gorge (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** and **The Gorge**: do the new animals walk the ground and not float over it?
+2. **Dunes**: do the Joshua trees and prickly pears stand on the sand?
+
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
@@ -2351,6 +2358,18 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector. The kit used to measure a long prism as a ball and refuse it near the core
+or the wall, so about thirty cells stood without some of their floors, walls or crowns. They are laid now.
+
+1. **Wing Dust**: fly the street beneath one row of scales, then come up between two. Is there room for a large vessel?
+2. **Bracket Wood**, **Plumes**, **The Bat**: do the crowns, the highest feathers and the bough stop short of the wall?
+3. **Palm Gates**, **Box Work**, **Glow Worms**, **Garden Eels**, **Bramble**: each now lays a little over 11,000 prisms. Does the frame rate hold?
+4. **Lace Rock** and **Marble Run** are recoloured: rock in thick beds, one colour to a run. Can you tell the parts apart at speed?
+5. **The Pull**: fly up the middle of the resting fibre and down the middle of the tight one. Are the round doors in the walls wide enough? Do the rooms feel closer?
+6. **Labyrinth**, **Paper Nest**, **Pumice**, **Formicary**: their walls close all the way round again, so each has windows cut for the start. Start a game with nine pilots: is everyone clear?
 
 ## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
 

@@ -6,6 +6,7 @@ import math
 import numpy as np
 from scipy.spatial import SphericalVoronoi
 
+import room as starts
 import world as W
 
 KEY = "labyrinth"
@@ -146,6 +147,7 @@ def build(w):
         w.plate(c * 460, c, W.tangent_pair(c)[0], (68, 8, 68), (W.JADE, W.GOLD, W.RUBY)[int(np.argmax(Cl @ c)) % 3])
         if i % 4 == 0:
             w.sow(c * 466, c, (W.BED, W.LEDGE)[i // 4 % 2])
+    starts.open_starts(w)                                      # the walls go all the way round: leave windows for the start
 
 
 def eye(at, to, fov=84):

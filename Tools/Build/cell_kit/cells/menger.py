@@ -85,6 +85,7 @@ SHOTS = {
     "passage": eye([440, 445, 620], [445, 440, -300], 92),
     "corner": eye([130, 470, 120], [-560, 380, 540], 96),
 }
+CUT = ("frame", "hall")                                        # a cube seen through a ball: the corners fall outside
 PARTS = {"nucleus": "Radiolarian", "cytoplasm": ("Splinter", "layers"), "sky": "Lattice"}
 FLORA = [
     {"species": "CaveFlower", "element": "Space", "count": 9, "cap": 12, "sites": W.CLIMB, "scale": 0.7},
