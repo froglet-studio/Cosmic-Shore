@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Black Smokers Cell Config
+  m_EditorClassIdentifier:
+  CellName: Black Smokers
+  Description: Chimneys on a floor of pillow lava, all smoking into one deep current. Slip in through a breach, climb the flue, and ride out along the hollow smoke as it leans over and streams away round the core.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c67add32ab490d819da9788f3a0c1eb2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1c5497baec70841d291ec51fc5f9bbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 22300
+    RestlessExit: 22100
+    FrenzyEnter: 48200
+    FrenzyExit: 47600
+    RestlessEnterVolume: 14198200
+    RestlessExitVolume: 14195000
+    FrenzyEnterVolume: 14344600
+    FrenzyExitVolume: 14335000

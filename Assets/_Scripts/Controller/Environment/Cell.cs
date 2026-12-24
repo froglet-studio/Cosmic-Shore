@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using CosmicShore.Core;
 using CosmicShore.Data;
 using CosmicShore.Game;
 using CosmicShore.Gameplay;
@@ -2500,6 +2501,9 @@ namespace CosmicShore.Gameplay
         void SpawnVisuals(bool spawnEnvironment = true)
         {
             if (!cellConfigData) return;
+
+            // The sky is the whole screen's, so only the world being flown sets it, never one beside it.
+            if (!IsSatellite && Application.isPlaying) PlatformRenderApplier.ShowCellSky(this, cellConfigData.Sky);
 
             // Every spawn here is guarded for repeat Initialize passes (the lazy-init nudge in
             // InitilizePostFirstCellItem, then OnInitializeGame). The fields hold ONE of each and
