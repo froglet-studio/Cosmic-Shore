@@ -873,6 +873,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 75876a80838d1c1e2d81c9a1a154fc7d, type: 2}
     - {fileID: 11400000, guid: 3bee1a5cc46d36e36aeac15784ad4816, type: 2}
     - {fileID: 11400000, guid: 2810152c9b69c6d0155a31947db5a676, type: 2}
+  - Name: CaveFish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 388a0d04a0712cf0b1fdd31b65d4aa6e, type: 2}
+    - {fileID: 11400000, guid: 58a2126ba0ca1d14ef49bd07240a0121, type: 2}
+    - {fileID: 11400000, guid: 1ad59dfdcc1e063ea00be195d89bab76, type: 2}
+    - {fileID: 11400000, guid: 8ca3d789fcfde2dbdabaefeda48c4c3f, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -1568,6 +1574,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: aae00fe2d76e012d37db45ebd490a265, type: 2}
     - {fileID: 11400000, guid: 4066dbc3beabb6b3c72380246715ce65, type: 2}
     - {fileID: 11400000, guid: c77314c84c9d723201cc553cddfe1b1f, type: 2}
+  - Name: RootCurtain
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7e463337df63313c58a7b1e90a967f66, type: 2}
+    - {fileID: 11400000, guid: e010ffb6f46cfbc6ed4f67d566217c1e, type: 2}
+    - {fileID: 11400000, guid: a41febcd98290629126af89c81c5617d, type: 2}
+    - {fileID: 11400000, guid: 91462c036f5f6cb2f72346fcd1399300, type: 2}
+  - Name: MossBeard
+    ElementConfigs:
+    - {fileID: 11400000, guid: 434a064ebcc0d0a5157dc49dd72ced47, type: 2}
+    - {fileID: 11400000, guid: 23c233e65adcf768a0f1c5c119f27934, type: 2}
+    - {fileID: 11400000, guid: f5773d7223c3a09fccc543dee3f4973c, type: 2}
+    - {fileID: 11400000, guid: c5cdfc969b51abc85785200f0a546a4e, type: 2}
+  - Name: FallFern
+    ElementConfigs:
+    - {fileID: 11400000, guid: 699fed20085c442da4f72b707f171688, type: 2}
+    - {fileID: 11400000, guid: b2af7c8b5b54c0501c306db216a3eefa, type: 2}
+    - {fileID: 11400000, guid: f7ec403ab8f0fff22aec134efca1364b, type: 2}
+    - {fileID: 11400000, guid: d7380287903402e3da40b7c47d4a1b5c, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -1706,7 +1730,7 @@ MonoBehaviour:
   - Species: Flittermouse
     Description: "A bat with ears as long as its body and scalloped wings on long fingers. It hears all round and turns on a coin."
   - Species: BarnOwl
-    Description: "Two huge round eyes between two broad soft wings. Slow, silent, and it sees far ahead."
+    Description: "A great heart of a face with two round lamps in it, between two broad soft wings. Slow, silent, and it sees far ahead."
   - Species: Ant
     Description: "Three beads on a thread: open jaws, bent feelers, six quick limbs and a great striped bulb. Best in a crowd."
   - Species: Olm
@@ -1887,6 +1911,8 @@ MonoBehaviour:
     Description: "A round disc with a ripple for an edge, rings within rings, and a barbed whip. The ground that lifts and glides away."
   - Species: Starfish
     Description: "Five broad arms that curl one after another. Slow, but nothing has ever shaken it off."
+  - Species: CaveFish
+    Description: "No sight, and no need of it. Long feelers ahead, wide walking fins, and ribs that show through its skin."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
@@ -2123,6 +2149,12 @@ MonoBehaviour:
     Description: "Open bowls at three heights, one bud still hanging its head, one seed pot already wearing its crown. A whole summer at once. Each element is its own plant."
   - Species: TubeSponge
     Description: "A crowd of tall hollow pipes, each a different height, each with an open lip. If the water moved through them you would hear a chord. Each element is its own plant."
+  - Species: RootCurtain
+    Description: "Roots that came through the roof looking for water and kept going. They hang long at the sides and short in the middle, like a door somebody meant to leave open. Each element is its own plant."
+  - Species: MossBeard
+    Description: "Shaggy tassels under one mat, the middle one longest. It has been growing since before the cave had an inside. Each element is its own plant."
+  - Species: FallFern
+    Description: "Toothed fronds that spring out from one crown under the roof and pour straight down. A fountain that forgot which way to fall, and was right. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
