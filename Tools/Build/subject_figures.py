@@ -1,4 +1,4 @@
-"""Three plants that are the subject of a cell, drawn: one function each, returning a finished flora_figure.Figure.
+"""Four plants that are the subject of a cell, drawn: one function each, returning a finished flora_figure.Figure.
 
 They are drawn at a fifth of the size a cell plants them (PlantScale 5 as Time or Charge, 2.5 as Space), so the numbers
 below are the cell's own units over K. The frame here is a surveyor's: x runs along the ground, z is up from the
@@ -177,10 +177,51 @@ def aurora(half=360.0, high=470.0, fold=92.0, step=13.5):
     return f.finish(10.5, heart=ROOM, foot=2.0)
 
 
+def sea_fan(high=640.0, wide=720.0, step=17.0, twigs=2600, seed=8):
+    """A lace fan: twigs reach for free water in a plane, and every branch is as thick as the twigs it carries."""
+    rng = np.random.default_rng(seed)
+    a, r = rng.uniform(-1.25, 1.25, twigs), np.sqrt(rng.uniform(0.05, 1, twigs))
+    lobes = 1 + 0.10 * np.cos(5 * a + 1.0)
+    goal = np.column_stack([np.sin(a) * r * wide / 2 * lobes, 110 + np.cos(a) * r * lobes * (high - 110)])
+    for x, y in ((-0.22 * wide, 0.56 * high), (0.20 * wide, 0.74 * high)):      # two windows a vessel can dive through
+        goal = goal[np.hypot(goal[:, 0] - x, goal[:, 1] - y) > 70]
+    pos, parent = [np.array([0.0, 36 + step * k]) for k in range(5)], [-1, 0, 1, 2, 3]
+    live = np.ones(len(goal), bool)
+    for _ in range(90):
+        P = np.array(pos)
+        if not live.any():
+            break
+        near = np.linalg.norm(goal[live][:, None] - P[None], axis=2).argmin(1)
+        pulls = {}
+        for q, n in zip(goal[live], near):
+            pulls.setdefault(int(n), []).append(W.unit(q - P[n]))
+        before = len(pos)
+        for n, v in pulls.items():
+            q = P[n] + W.unit(np.sum(v, axis=0) + rng.normal(size=2) * 0.08) * step
+            if np.linalg.norm(np.array(pos) - q, axis=1).min() > step * 0.8:
+                pos.append(q)
+                parent.append(n)
+        live &= np.linalg.norm(goal[:, None] - np.array(pos)[None], axis=2).min(1) > step * 0.95
+        if len(pos) == before:
+            break
+    load = np.ones(len(pos))
+    for n in range(len(pos) - 1, 0, -1):
+        load[parent[n]] += load[n]
+    place = lambda p: np.array([0.00042 * p[0] ** 2 + 24 * math.sin(p[1] / 170), p[0], p[1]])       # cupped to the current
+    g = Sketch()
+    for n in sorted(range(1, len(pos)), key=lambda n: -load[n]):       # the thick limbs first, so a twig yields to them
+        t = 3.6 + 1.35 * load[n] ** 0.42
+        g.chain([place(pos[parent[n]]), place(pos[n])], t, t * 0.66, np.array([1.0, 0, 0]), "branch", root=n == 1)
+    f = g.figure()
+    f.faces, f.pace = True, 0.5
+    return f.finish(7.0, heart=ROOM, foot=2.0)
+
+
 # species -> (drawing, one line)
 SPECIES = {
     "VenusBasket": (venus_basket, "a woven glass basket to dive into, ledges winding up it"),
     "TwinHelix": (twin_helix, "two strands wound together, a rung at every step"),
+    "SeaFan": (sea_fan, "a lace fan spread square to the current, with two windows in it"),
     "Aurora": (aurora, "a folded curtain of light with a gate at the crystal"),
 }
 

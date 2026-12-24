@@ -84,6 +84,7 @@ namespace CosmicShore.Tests
         /// say so; a round one is turned at random.</summary>
         [TestCase("Aurora", true)]
         [TestCase("TwinHelix", true)]
+        [TestCase("SeaFan", true)]
         [TestCase("VenusBasket", false)]
         [TestCase("LanternCap", false)]
         public void OnlyAFormWithAFrontFaces(string species, bool faces) => Assert.AreEqual(faces, Read(species).Faces);
