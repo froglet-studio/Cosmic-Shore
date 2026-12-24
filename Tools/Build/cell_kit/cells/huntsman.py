@@ -19,7 +19,7 @@ PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Dust", "clum
          "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living spider that hunts on foot, standing guard over her eggs",
-    "today": "spiders spin and sit in their webs (Weaver, the Orb Webs cell); none hunts on foot",
+    "today": "spiders spin and sit in their webs (Weaver, the Orb Webs cell); none hunts from ambush on foot",
     "needs": "a hunter that stands quite still until something passes under it, and young that ride on its back until they grow",
 }
 TOP = W.unit(np.array([0.31, 0.90, 0.31]))
@@ -258,5 +258,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Weaver", "Time"), ("Weaver", "Charge"), ("Beetle", "Space"), ("Silkmoth", "Time"), ("Wisp", "Mass"), ("Dragonfly", "Time"))]
+    ("Weaver", "Time"), ("Weaver", "Charge"), ("PeacockSpider", "Time"), ("PeacockSpider", "Space"), ("Wisp", "Mass"), ("Dragonfly", "Time"))]
 HIVES = []
