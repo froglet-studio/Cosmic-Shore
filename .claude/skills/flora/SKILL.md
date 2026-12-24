@@ -643,6 +643,9 @@ Each of these was wrong in the first picture and right after the change named.
   never read as pebbles. Pick subjects made of lines, blades, rings and fringes; drop one after three honest tries.
 * **Leaves that clip each other are shrunk without a word.** When leaves come out small and ragged, there are too many: halve them and
   make each bigger. Put every stem in before any leaf, because in a clash the later prism yields.
+* **Count the parts it prints.** The foxglove's first bells were 19 on one side at 4.3 u apart: 261 plates of 270 were left and most had shrunk to crumbs.
+  Fourteen bells in two files, each with a clear gap under the last, read at once. When a part repeats, give it its own room before its shape.
+* **A flat subject is allowed to be flat.** The traveller's palm is one fan with nearly nothing edge-on, and that is what names it. Cup the leaves off the plane a little.
 * **A hanging plant** is drawn along +y and named in its file's `HANGS`, so its picture is upside down as it is met.
 * **The spin about `up` is random in the game.** A form with one right way round (a vine up a trunk) cannot be a figure plant yet.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.

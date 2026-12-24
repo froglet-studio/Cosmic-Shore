@@ -129,6 +129,7 @@ SHOTS = {
     "drum": {"pos": [720, 120, 420], "target": [0, 260, 560], "fov": 78},
     "over": {"azimuth": 70, "elevation": 60, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
 }
+PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Helix", "streams"), "sky": "Tissue"}
 FLORA = [
     {"species": "TwinHelix", "element": "Time", "count": 7, "cap": 7, "sites": W.WATER, "scale": 5.0},
     {"species": "Fiddlehead", "element": "Space", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.8},
