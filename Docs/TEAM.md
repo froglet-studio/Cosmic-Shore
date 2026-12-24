@@ -253,5 +253,5 @@ promote through `/ship promote` so the two habits cannot drift apart again.
 decision on the first prompt about the engine or the tools. Shombith switched it off on 2026-10-23 with
 `team_activity.py` and `team_tasks_nudge.py` (deleted 2026-10-25): together they added about 7 KB to prompts and sent
 sessions off to fetch and query before answering. `vessel_studio_nudge.py` (once per session, on vessel work) and
-`report_request.py` (when a prompt asks for a report) still run. The Swim Lanes page
-(https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf) is the board for the team's hand-offs (rule 9).
+`report_request.py` (when a prompt asks for a report) still run. Changes > Swim lanes in
+the Froglet Hub (the Swim Lanes artifact until 2026-12-23) is the board for the team's hand-offs (rule 9).

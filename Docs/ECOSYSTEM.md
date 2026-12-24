@@ -14026,7 +14026,7 @@ game lacks; `cell.py origins` prints them. They are authored worlds until the ru
 decided and built):
 
 - **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
-- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and 9 of the 14 concepts left in
+- **A plant that grows into a form the size of a cell's subject** (Sea Fans, and all 3 of the concepts left in
   `lineup.py`). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
   plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
   `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
@@ -14040,10 +14040,77 @@ decided and built):
   one figure **stops when its shoots are full length** and then only grows back what was eaten, where it was eaten. Before
   it, a finished figure went on sprouting stray shoots from its limbs until its budget was spent, which the offline pictures
   could not show, because the preview stops when the shoots do. A finished figure's reproduction maturity is measured
-  against the figure, not the budget. The origins of all 24 drawn forms, agreed with
+  against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
+  one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
+  which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
+  dial.
+- **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
+  with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
+  of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
+  nothing, and gives up by the clock, not by ticks. Nothing grows from a limb that is fading out (`Spindle.IsLeaving`). A
+  limb from the pool is a new node, whatever it was before. A stem prism eaten from a limb that its children hold up is
+  laid again. A figure is finished when a whole round over its nodes adds nothing, because a birth that waits too long in
+  the queue is dropped. A mending tick passes over many whole nodes, so a bite closes in seconds, not minutes.
+  A shoot eaten to the ground starts again at the crystal, for as long as any other prism of the plant still stands; the
+  last prism eaten still frees the crystal, as for every plant.
+- **The origins of all 24 drawn forms**, agreed with
   Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
   21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.
 - **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.
 - **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
 
+**The fallen fauna and Volvox** (2026-12-24, the five fauna rows of the lineup). In four of them the standing thing is a dead
+giant with its stings still live, so the danger prisms are part of the drawing, and the living kind is in the cell too:
+
+- **Moth Court**: six luna moths, wings open, each with four eyespots cut right through. Silkmoths fly among them and a
+  living Luna Moth circles outside. 8,400 prisms.
+- **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
+  outside. 9,829 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 15,099 prisms.
+- **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
+  inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
+- **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
+  8,692 prisms, and 534 more in each globe.
+
+**A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
+`author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
+giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
+colonies share three circles square to one another at one phase (`ShapeshifterSeats`), so no two centres come nearer than one
+circle radius (harness bar B29), and the eight cube-corner directions stay free for the cell's own world. A lost giant is
+replaced by the population rule, into the lowest free seat. **A known cost:** a seated giant that dies stands on a circle the
+others swim (section 26.11), so they pass through its body until it is eaten or broken.
+
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
+
+## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
+
+Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
+rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a form that was drawn prism by prism.
+
+- **The figure is a table** (`FloraFigure`, `_SO_Assets/Lifeforms/Figures/<Species>.bytes`): each prism's pose, size, the prism its
+  limb grows from, and its ring. It is drawn in Python (`Tools/Build/flora_figure.py`; the fungi in `fungi_figures.py`),
+  where the clip test, the crystal's room and the pictures read the same numbers the game grows.
+  `author_figure_flora_assets.py` writes the table, the prefab and the four configs. A new plant needs no C#.
+- **Growth is the law of 26.10.** The builder finds each prism's limb: the shortest-step path from the crystal through its
+  neighbours. In the game a prism is laid only while the one its limb grows from stands, one ring a grow tick, through the
+  growth pump. A finished plant stops, and regrows only what was eaten, from the heart outward.
+- **One drawing serves four elements**, because none of the changes can make two prisms meet. Time is the drawing. Charge is
+  the drawing, all danger. Mass is the box x0.64 on sites x1.92, which is exactly what its shield reaches. Space is sites x2
+  with prisms twice as long and thinner at the same volume, so it out-spans Mass.
+- **The crystal is the light inside**: under the cap, in the throat, in the middle of the cage. Each drawing leaves it at least
+  6.5 u, which is what the Mass crystal's swing needs after the spread. `Plant` lifts the plant by the crystal's height, so
+  a planting site is still where the foot stands.
+- **Limbs are cloned, not pooled**: each is stretched to its own bond, which `SpindlePool` does not undo.
+- `Spindle.IsLeaving` says a limb is fading. It still stands in the hierarchy then, so growth asks before using it.
+
+Species: LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar (176 to
+516 prisms, 30 to 85 u across). Not drawn: coral spire (the Coral plant is one), jelly ear, and fairy ring and mycelium
+web, which are a way of standing plants together and became a cell.
+
+Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
+round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
+plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
+world; what each asks of the game is in its `ORIGIN`.
+
+Held offline: the growth code grew, rested and mended all forty plants (ten species, four elements) after three
+bites each. Not run in Unity: the hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

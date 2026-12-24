@@ -231,7 +231,8 @@ namespace CosmicShore.Gameplay
             // The arena camera's slow orbit, driven from here so the arena itself owns no clock.
             // Unscaled: the menu can hold timeScale at 0 while a card is open.
             if (_state == State.Showing)
-                _arena.TickArenaCamera(Time.unscaledDeltaTime, arenaOrbitDegreesPerSecond);
+                _arena.TickArenaCamera(Time.unscaledDeltaTime, arenaOrbitDegreesPerSecond,
+                    _window ? _window.VisibleView : new Rect(0f, 0f, 1f, 1f));
 
             if (!_autoStartPending || _state != State.Idle) return;
             if (!_definition || !_definition.CanTestFlight) { _autoStartPending = false; return; }

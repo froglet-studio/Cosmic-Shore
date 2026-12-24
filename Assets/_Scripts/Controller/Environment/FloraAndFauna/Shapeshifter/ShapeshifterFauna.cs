@@ -345,6 +345,7 @@ namespace CosmicShore.Gameplay
             // a shapeshifter of any domain (the many-domain colonies need them); a split's or a colony's child is given its own
             if (bornInAnyDomain && !_domainGiven) domain = (Domains)Random.Range(1, 5);
             if (!_built && !Build()) return;
+            shapes.WarmMurmurations();                        // read the bank off the main thread long before a swarm needs it
             base.Initialize(cell);
             // The base seated each prism at its PREFAB's size (HealthBlock is one size); a seat has its own.
             for (int i = 0; i < _body.PrismCount; i++) Size(i);

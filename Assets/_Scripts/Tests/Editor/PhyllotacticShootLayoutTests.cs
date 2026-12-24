@@ -69,6 +69,20 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void APineConeIsLongerThanItIsWideAndRootsOnBothSidesOfItsCrystal()
+        {
+            var laid = Grow("ConiferFlora");
+            float low = 0f, high = 0f;
+            foreach (var p in laid)
+            {
+                low = Mathf.Min(low, p.Position.y);
+                high = Mathf.Max(high, p.Position.y);
+            }
+            Assert.Greater(high - low, 1.3f * Thickness(laid));
+            Assert.Less(low, 0f);
+        }
+
+        [Test]
         public void AConePlantStillStandsInTheRound() => Assert.Greater(Thickness(Grow("ArborFlora")), 1f);
     }
 }

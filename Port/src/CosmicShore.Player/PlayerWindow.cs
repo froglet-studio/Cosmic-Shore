@@ -58,6 +58,12 @@ namespace CosmicShore.Player
         /// <summary>--render-from N: skip drawing before frame N (a test run ticks through menus fast, then renders).</summary>
         public static int RenderFrom;
 
+        /// <summary>
+        /// --unattended: nobody is at the window, so the first-run prompts are closed unanswered (nothing granted) until
+        /// the menu is up, as an agent's <c>--arcade</c> run does. For a film of the menu's Toy Box.
+        /// </summary>
+        public static bool Unattended;
+
         /// <summary>--fullscreen: open full-screen at the desktop's resolution (F11 still toggles).</summary>
         public static bool StartFullscreen;
 
@@ -229,9 +235,10 @@ namespace CosmicShore.Player
             // An agent's --arcade run (a control port, nobody at the window) answers the first-run prompts as a
             // headless run does: closed unanswered, nothing granted (UnattendedBoot).
             // A host's player (--owner) is a person's: they answer the prompts themselves, in the host's slot.
-            if (ArcadeAutoStart.Wanted && Control != null && HostWindow.Owner == 0 &&
+            if ((Unattended || (ArcadeAutoStart.Wanted || ToyBoxRun.Busy) && Control != null) && HostWindow.Owner == 0 &&
                 !CosmicShore.Engine.SceneManagement.SceneManager.GetActiveScene().name.Contains("Menu", StringComparison.OrdinalIgnoreCase)) UnattendedBoot.Tick();
             ArcadeAutoStart.Tick(_frameIndex);
+            ToyBoxRun.Tick(_frameIndex);
             HubParty.Tick(_frameIndex);
             AiSeat.Tick(_frameIndex);
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
@@ -302,7 +309,7 @@ namespace CosmicShore.Player
 
         /// <summary>A host's warm player, hidden, with nothing asked of it: no `play` on its way, no screenshot wanted.</summary>
         bool HostHidden => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
-                           && !ArcadeAutoStart.Busy && Control is not { WantsFrame: true };
+                           && !ArcadeAutoStart.Busy && !ToyBoxRun.Busy && Control is not { WantsFrame: true };
 
         /// <summary>The boot is over: the menu came, or it has had <see cref="BootFrames"/> frames (paced while hidden, HostBooting).</summary>
         bool BootDone => ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames;

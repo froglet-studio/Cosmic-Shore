@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Siphonophore Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: c74ff507a0398ee6893873091226ef65, type: 2}
+  - {fileID: 11400000, guid: 7465bc283ca10e2fec80bb8d05db20a6, type: 2}
+  - {fileID: 11400000, guid: 97b3ca432082437098930d0e0ffb875d, type: 2}
+  - {fileID: 11400000, guid: 93f3ab61110f403b150a7967113e374b, type: 2}
+  - {fileID: 11400000, guid: bb7c5645363894e75fe1b30ab7aa84c6, type: 2}
+  - {fileID: 11400000, guid: 205a11c10513e824d592221c2391aca8, type: 2}
+  - {fileID: 11400000, guid: ca99349cc71492c6d87a887a2bc780ba, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 01148409160f4bb92a8c002454db5659, type: 2}
+  - {fileID: 11400000, guid: d514808ba271bf2723499662f11607d5, type: 2}
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
+  - {fileID: 11400000, guid: 08ae3c9031cef752a918e7fa81c593c5, type: 2}
+  - {fileID: 11400000, guid: ea692420d37259630a660f6cbfa8b529, type: 2}

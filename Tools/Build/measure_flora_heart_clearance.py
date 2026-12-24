@@ -12,7 +12,8 @@ A plant grows outward from its crystal, and the crystal must be SEEN and must no
 
 The growth-rule families (PhyllotacticFlora, BranchingFlora) hold it by RULE, not by a fit: the phyllotactic root collar
 stands up its axis by the clearance on a stalk limb (Flora.HeartSeatDistance), and a shoot, whorl leaf or branch leaf
-that would curl back into the clearance is not grown (Flora.IntrudesOnHeart). Until 2026-10-28 every phyllotactic
+that would curl back into the clearance is not grown (Flora.IntrudesOnHeart). A figure plant (FigureFlora) holds it in its
+drawing (Tools/Build/flora_figure.py). Until 2026-10-28 every phyllotactic
 collar was centred ON its crystal (clear radius 0 on all 32 configs) - the existing error this gate was written for.
 The lattice and Borromean species state their clearance in their own fits (fit_shield_clearance.py,
 fit_quasicrystal_strut_sizes.py, measure_borromean_minimal_surface.py) and are reported here, not gated.
@@ -45,10 +46,12 @@ import mass_armour_lib as armour  # noqa: E402
 LIFEFORMS = ROOT / "Assets/_SO_Assets/Lifeforms"
 HARNESS = HERE / "flora_heart_harness"
 ARMOUR_CS = ROOT / "Assets/_Scripts/Utility/DataContainers/ElementalArmour.cs"
-GATED = ("PhyllotacticFlora", "BranchingFlora")
+GATED = ("PhyllotacticFlora", "BranchingFlora", "FigureFlora")
 REPORTED = ("NestedGyroidFlora",)
-SPECIES = ("Anemone", "Arbor", "Branching", "Cacti", "Coral", "Fiddlehead", "Frond", "Lantern", "Nerve", "Nested Gyroid",
-           "Peacock", "Pine", "Quill", "Reed", "Rosette", "Snowflake", "Spire", "Tendril", "Thistledown")
+SPECIES = ("Anemone", "Arbor", "Branching", "Cacti", "Conifer", "Coral", "DevilsFingers", "Diatom", "Earthstar",
+           "Fiddlehead", "Frogspawn", "Frond", "GhostBells", "GreatCap", "Lantern", "LanternCap", "LatticeCage",
+           "Lotus", "Morel", "Navicula", "Nerve", "Nested Gyroid", "Pagoda", "Peacock", "Pine", "Quill",
+           "Radiolarian", "Reed", "Rosette", "ShelfStair", "Snowflake", "Spire", "Tendril", "Thistledown", "Trumpet")
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 BUDGET, SEED = 5000, 1
 
