@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Formicary Cell Config
   m_EditorClassIdentifier:
   CellName: Formicary
-  Description: An ants' nest without the ground round it. Drop in at a crater, wind down the shaft from room to room, and take a gallery across to the next colony. Some rooms hold eggs, some hold seed.
+  Description: An ants' nest of low, wide storeys. No floor ever ends, it climbs round a well and becomes the next one up. Stay level and race between the pillars, or drop straight down a well.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -27,11 +27,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 19900
-    RestlessExit: 19700
-    FrenzyEnter: 39600
-    FrenzyExit: 39000
-    RestlessEnterVolume: 47456200
-    RestlessExitVolume: 47453000
-    FrenzyEnterVolume: 47834600
-    FrenzyExitVolume: 47825000
+    RestlessEnter: 19700
+    RestlessExit: 19500
+    FrenzyEnter: 39500
+    FrenzyExit: 38900
+    RestlessEnterVolume: 67269200
+    RestlessExitVolume: 67266000
+    FrenzyEnterVolume: 67646600
+    FrenzyExitVolume: 67637000
