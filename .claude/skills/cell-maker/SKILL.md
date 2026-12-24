@@ -261,6 +261,12 @@ rich with it in one day. What worked:
   `write` name each part that lost prisms (`refused: crust 900 of 1,200`): read that line before you wonder where a floor went.
 - **A clear animal is a net, not a skin.** Lay two sets of thin ribs that cross in diamonds, 18 units apart in depth, and put solid
   organs inside in another colour (`waterflea.py`): it reads as glass from outside and as a room from inside. Leave a real way in.
+- **Cut a machine open.** The Smallest Motor was hidden by its own skin until a wedge of the skin was left out, as in a textbook drawing.
+  Put the first camera in front of the cut.
+- **One subject at many moments** is a cell of its own kind (`somersault.py`): the same body in eight poses round a ring, each pose leading
+  into the next. Keep the ground it stands on thin and low, or it hides the movement.
+- **Give the subject the empty space.** The Haul began with five small walkers among three tracks and nobody could find them. Three giants on
+  one track, alone in their colour, read at once. When the subject gets lost, take things away before you enlarge it.
 - **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
   at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
