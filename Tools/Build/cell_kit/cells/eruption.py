@@ -209,7 +209,7 @@ SHOTS = {
     "hall": {"pos": off(POLE, 2.0, 165, 500).tolist(), "target": (POLE * 640).tolist(), "fov": 96, "up": POLE.tolist()},
     "fountain": {"pos": off(LESSER[0], 2.2, 330, 560).tolist(), "target": (LESSER[0] * 690).tolist(), "fov": 80, "up": LESSER[0].tolist()},
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Mudflat", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Shattered", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Hearth"}
 FLORA = [
     {"species": "DragonTree", "element": "Charge", "count": 5, "cap": 7, "sites": W.LEDGE, "scale": 0.8},
     {"species": "Llareta", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
