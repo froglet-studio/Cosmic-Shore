@@ -30,7 +30,7 @@ Garrett, 2026-12-09: not another try, a system that improves the footage with ea
 
 Shooting needs Unity on Garrett's machine through a Remote Control session. First find any other Claude or Unity
 running there and never share its checkout, branch or Unity project; use a separate worktree. Never touch
-`C:\Claude\parity-golden`. The director is `TrailerShoot.cs` (story branch); the loop writes a draft script per shoot
+`C:\Claude\parity-golden`. The director is `Tools/Build/footage_loop/unity/TrailerShoot.cs` (copy it into the shoot worktree's `Assets/_Scripts/Editor/Trailer/`; staging scripts in `gbox/`; hand-off: `Docs/FootageLoop/HANDOFF_SHOMBITH.md`); the loop writes a draft script per shoot
 experiment. Measure each take before adding it; phone uploads cap at 30 MiB.
 
 ## Rules that do not bend

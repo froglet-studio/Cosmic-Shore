@@ -47,7 +47,10 @@ namespace CosmicShore.Player
     ///   join MODE                    a party guest's start: wait for the host's MODE card to open here, then press its
     ///                                Start (the Froglet Hub's Play together; the host sends `play`)
     ///   party [state|invite ID|accept ID|leave]   the game's own party, for a host app that pulls a friend into a level
-    ///                                (HubParty: the reply carries me, online, members, invite)
+    ///                                (HubParty: the reply carries me, online, members, invite, lobby, match)
+    ///   party lobby MODE [I] [P] | wait MODE | ready   a game together that starts only when everyone is ready: the
+    ///                                host opens the card for the party, a guest waits for it, each person's Ready
+    ///                                is theirs (HubParty)
     ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
     ///   quit                         close the player
     ///
@@ -293,8 +296,13 @@ namespace CosmicShore.Player
                     Finish(p, done, extra);
                     return;
                 }
+                case "toybox":
+                    // the game's Toy Box, set up as an amoebius://toybox link asks and handed over flying (ToyBoxRun)
+                    if (!(arg == "options" ? ToyBoxRun.PrintOptions() : ToyBoxRun.Begin(arg))) { Finish(p, false, null); return; }
+                    break;
                 case "menu":
                     ArcadeAutoStart.Cancel();
+                    ToyBoxRun.Leave();
                     if (!ArcadeAutoStart.ReturnToMenu()) { Finish(p, false, null); return; }
                     break;
                 case "quit":
@@ -309,7 +317,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, menu, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, toybox, menu, quit)");
                     Finish(p, false, null);
                     return;
             }
@@ -327,6 +335,9 @@ namespace CosmicShore.Player
             ["frameMs"] = Math.Round(FrameMs?.Invoke() ?? 0, 1),
             // Where a `play` (or --arcade) stands: idle, menu (waiting for the menu), card (its modal is open), started.
             ["arcade"] = ArcadeAutoStart.Phase,
+            // Where a `toybox` stands (ToyBoxRun.Phase; `flying` is set up and handed over), and what it could not set.
+            ["toybox"] = ToyBoxRun.Phase,
+            ["toyboxNotes"] = ToyBoxRun.Notes,
             // What this player was built from, as its launcher said (COSMIC_SHORE_BRANCH, COSMIC_SHORE_COMMIT): the Froglet
             // Hub compares it with the branch's newest commit to say how far behind the warm engine is.
             ["branch"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_BRANCH") ?? "",

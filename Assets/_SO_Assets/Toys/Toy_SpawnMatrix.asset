@@ -285,6 +285,12 @@ MonoBehaviour:
   - Name: Kaiju
     ElementConfigs:
     - {fileID: 11400000, guid: 820f94df9886be2baba0e98527dba975, type: 2}
+  - Name: Spanish Dancer
+    ElementConfigs:
+    - {fileID: 11400000, guid: fa8947f1a084f2ca20eae3b1710c9651, type: 2}
+    - {fileID: 11400000, guid: d7fadc2a5f7ac36a091ff96ef2615136, type: 2}
+    - {fileID: 11400000, guid: 569734a008ddd1bf78a0c414be290195, type: 2}
+    - {fileID: 11400000, guid: 402cb3b5d0cbad377f7db22919160dca, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -512,6 +518,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e06249b331e28f7370f40bfb1efc5423, type: 2}
     - {fileID: 11400000, guid: 8561cde530da603665d04b362f5e6425, type: 2}
     - {fileID: 11400000, guid: b815467cbd098f635456b2bdf574a456, type: 2}
+  - Name: Peacock
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7875bd0de27c212c3864ea2ae50f471e, type: 2}
+    - {fileID: 11400000, guid: c1092c0bce8fc8c6aac6fed6c65f0e2e, type: 2}
+    - {fileID: 11400000, guid: 3b8b98a706daa41226bf0cad85a965c5, type: 2}
+    - {fileID: 11400000, guid: ad2528ee78c24a00ef683303ca3931fe, type: 2}
+  - Name: Thistledown
+    ElementConfigs:
+    - {fileID: 11400000, guid: 46a366e32b3c4db543c7a412e6833d5c, type: 2}
+    - {fileID: 11400000, guid: e822b9b57ce6b26fec6d7bd476411516, type: 2}
+    - {fileID: 11400000, guid: 77e6f539009ed631ca23d1684d48329f, type: 2}
+    - {fileID: 11400000, guid: 919a678aa5ff330acac8cb524aad9124, type: 2}
+  - Name: Anemone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 496bc5406c8df7fce69ddceeb2eb7a79, type: 2}
+    - {fileID: 11400000, guid: d6aa1fd372e1ce57af6d42d24812b88f, type: 2}
+    - {fileID: 11400000, guid: 65eaa05172e2cddac81739e2d28a8a58, type: 2}
+    - {fileID: 11400000, guid: cdc119006245ed9b6759f02c4a9e1302, type: 2}
+  - Name: Quill
+    ElementConfigs:
+    - {fileID: 11400000, guid: e2c26dc3b9f820063e43d9170c71c8b0, type: 2}
+    - {fileID: 11400000, guid: 7f05f2ab56cfca73c35628301b8b3f30, type: 2}
+    - {fileID: 11400000, guid: 2f19946f446785608cc1501544eca87c, type: 2}
+    - {fileID: 11400000, guid: d06fbf0eeddf9a5c22347bdbcbda0edf, type: 2}
+  - Name: Fiddlehead
+    ElementConfigs:
+    - {fileID: 11400000, guid: f11632b96c19ae74c01001eeb7560bf5, type: 2}
+    - {fileID: 11400000, guid: f39421b9880d06287aac4bbd739bf026, type: 2}
+    - {fileID: 11400000, guid: 9a70064ee13efdea7d72b87b72701751, type: 2}
+    - {fileID: 11400000, guid: 8b93061dc530be7a0b136587e17af449, type: 2}
+  - Name: Snowflake
+    ElementConfigs:
+    - {fileID: 11400000, guid: e372e33e2e0be77d5e5eaae00e7235c2, type: 2}
+    - {fileID: 11400000, guid: 303187c52be2b64b1abcc14ef12fd2ee, type: 2}
+    - {fileID: 11400000, guid: 2549580e18a643fac2f84b00b5004e94, type: 2}
+    - {fileID: 11400000, guid: 891d9a94855feb3928f34dfe534dd6b9, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -631,6 +673,8 @@ MonoBehaviour:
     Description: "A fauna that is always one body of the size ladder: it shifts form, loses a prism at a time when starving and grows one when it eats, merging and splitting with its kin."
   - Species: Kaiju
     Description: "A shapeshifter colony longer than three cells: one-crystal members orbiting a little cell with its own omni crystal. It circles the cell, then leaves."
+  - Species: Spanish Dancer
+    Description: "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, two ringed horns ahead, a flower of gills behind. Each element is its own body."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
@@ -711,6 +755,18 @@ MonoBehaviour:
     Description: "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant."
   - Species: VeilLantern
     Description: "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant."
+  - Species: Peacock
+    Description: "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant."
+  - Species: Thistledown
+    Description: "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant."
+  - Species: Anemone
+    Description: "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant."
+  - Species: Quill
+    Description: "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant."
+  - Species: Fiddlehead
+    Description: "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant."
+  - Species: Snowflake
+    Description: "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

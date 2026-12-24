@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Combwild Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 3e8a84bdd26c111526b99c1cc33c4d7b, type: 2}
+  - {fileID: 11400000, guid: fdffc0e2d17e5f41a7820f98f4ff1521, type: 2}
+  - {fileID: 11400000, guid: 5264fe9a1740e6b8c773e764c1cc9d31, type: 2}
+  - {fileID: 11400000, guid: 8249c1b3021df308772fe751b846b4e2, type: 2}
+  - {fileID: 11400000, guid: 563aee8c14ef634286b96177c7a034c5, type: 2}
+  - {fileID: 11400000, guid: 3594373070489a2a81d7a173fd2e3686, type: 2}
+  - {fileID: 11400000, guid: 3478fcfad693c95ee46532130a5094d2, type: 2}
+  - {fileID: 11400000, guid: 8fb2a8c6866295842018ce5a1b946651, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  - {fileID: 11400000, guid: a38a0bfaf481fc7710eac8b72df268ba, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+  - {fileID: 11400000, guid: 7627c54b6a49a6218367af390f948475, type: 2}
+  - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - {fileID: 11400000, guid: 586418f64c3fce72fd3cd12f15807fa7, type: 2}
+  - {fileID: 11400000, guid: dc0a40aa3e7e6e7bedea994e0e127268, type: 2}

@@ -100,9 +100,13 @@
     <Compile Include="../CosmicShore.Player/PlayerDiagnostics.cs" Link="Player/PlayerDiagnostics.cs" />
     <Compile Include="../CosmicShore.Player/InputScript.cs" Link="Player/InputScript.cs" />
     <Compile Include="../CosmicShore.Player/ArcadeAutoStart.cs" Link="Player/ArcadeAutoStart.cs" />
+    <Compile Include="../CosmicShore.Player/ToyBoxRun.cs" Link="Player/ToyBoxRun.cs" />
+    <Compile Include="../CosmicShore.Player/FilmCamera.cs" Link="Player/FilmCamera.cs" />
+    <Compile Include="../CosmicShore.Player/HostProcess.cs" Link="Player/HostProcess.cs" />
     <Compile Include="../CosmicShore.Player/UnattendedBoot.cs" Link="Player/UnattendedBoot.cs" />
     <Compile Include="../CosmicShore.Player/IdleAutopilot.cs" Link="Player/IdleAutopilot.cs" />
     <Compile Include="../CosmicShore.Player/FrameRecorder.cs" Link="Player/FrameRecorder.cs" />
+    <Compile Include="../CosmicShore.Player/FilmCamera.cs" Link="Player/FilmCamera.cs" />
     <Compile Include="../CosmicShore.Player/ParityRun.cs" Link="Player/ParityRun.cs" />
     <Compile Include="../CosmicShore.Player/Inspector.cs" Link="Player/Inspector.cs" />
     <Compile Include="../CosmicShore.Player/ScriptTicker.cs" Link="Player/ScriptTicker.cs" />
@@ -116,6 +120,8 @@
     <Compile Include="../CosmicShore.Player/SessionReport.cs" Link="Player/SessionReport.cs" />
     <Compile Include="../CosmicShore.Player/NetTestLog.cs" Link="Player/NetTestLog.cs" />
     <Compile Include="../Shared/NetTestLogFormat.cs" Link="Shared/NetTestLogFormat.cs" />
+    <Compile Include="../Shared/ToyBoxPlan.cs" Link="Shared/ToyBoxPlan.cs" />
+    <Compile Include="../Shared/LevelFrame.cs" Link="Shared/LevelFrame.cs" />
     <Compile Include="../CosmicShore.Player/MarkerReport.cs" Link="Player/MarkerReport.cs" />
     <Compile Include="../CosmicShore.Player/UiDump.cs" Link="Player/UiDump.cs" />
     <Compile Include="../CosmicShore.Client/MiniPng.cs" Link="Player/MiniPng.cs" />

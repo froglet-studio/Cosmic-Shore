@@ -87,6 +87,7 @@ namespace CosmicShore.Launcher
             if (args.Tour >= 0) _tour = args.Tour;
             var pageArg = args.Page?.Split(':');
             if (pageArg != null && Enum.TryParse<Page>(pageArg[0], true, out var p)) _page = p;
+            if (OpensNewWindow(args, LauncherSettings.FirstRun)) _page = Page.Focus;
             if (_page == Page.Focus) _focusAtStart = true;   // --page focus: opened once the window is up
             // --page focus:theater|duet|reel opens the new window on that layout (docs screenshots)
             if (_page == Page.Focus && pageArg is { Length: > 1 } && Array.FindIndex(LayoutNames, n => n.Equals(pageArg[1], StringComparison.OrdinalIgnoreCase)) is var lay and >= 0)
@@ -105,6 +106,16 @@ namespace CosmicShore.Launcher
             if (args.Screenshot == null && exe != null && Path.GetFileNameWithoutExtension(exe).Equals("Amoebius", StringComparison.OrdinalIgnoreCase))
                 Task.Run(() => TestSceneLink.Register(exe));
         }
+
+        /// <summary>
+        /// Amoebius opens on the new window (Theater, Duet, Reel), also when a host asks for PLAY: the Froglet Hub's Play
+        /// button does, and opened the old launcher with its rail on the left (Shombith, 2026-12-22). The classic pages
+        /// stay one click away there (All pages) and still open for: another page by name, a link or a scripted run
+        /// (their progress is on PLAY), docs screenshots, and the first start on a PC, where the workspace is chosen.
+        /// </summary>
+        public static bool OpensNewWindow(Args args, bool firstRun) =>
+            (args.Page == null || args.Page.Equals("play", StringComparison.OrdinalIgnoreCase)) &&
+            args is { Screenshot: null, Auto: null, Link: null } && args.Tour < 0 && !firstRun;
 
         /// <summary>A tester who already has the repo should not download it a second time.</summary>
         void DetectExistingClone()
@@ -139,7 +150,7 @@ namespace CosmicShore.Launcher
             _window.Load += OnLoad;
             _window.Render += OnRender;
             _window.FramebufferResize += s => _gl?.Viewport(s);
-            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); _s.Save(); _imgui?.Dispose(); };
+            _window.Closing += () => { _chats.StopAll(); _jobs.StopSecondPlayer(); CloseEngines(); _s.Save(); _imgui?.Dispose(); };
             _window.Run();
             _window.Dispose();
         }
@@ -315,7 +326,14 @@ namespace CosmicShore.Launcher
             ImGui.Begin("##root", ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoBringToFrontOnFocus |
                 ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoScrollWithMouse);
             if (_focusAtStart && _toolsScanned) { _focusAtStart = false; EnterFocus(); }
-            if (_page == Page.Focus && !_focusAtStart)
+            if (_page == Page.Focus && _focusAtStart)
+            {
+                // git and .NET are being found: the new window's own ground, never the old rail for a moment
+                ImGui.GetWindowDrawList().AddRectFilled(Vector2.Zero, size, Membrane.U(Membrane.Ink));
+                ImGui.End();
+                return;
+            }
+            if (_page == Page.Focus)
             {
                 // FOCUS is the whole window: the prompt and the live game, no rail, title or status bar.
                 DrawFocus(size);

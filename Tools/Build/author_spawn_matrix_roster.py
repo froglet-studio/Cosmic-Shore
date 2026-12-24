@@ -159,6 +159,7 @@ FAUNA = [
     ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -189,6 +190,9 @@ FLORA = [
     # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
     # untested, also in the Untested Lifeforms cell
     *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
+    # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
+    # cell it is the subject of
+    *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -323,6 +327,8 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
+                      "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
                "The smoothest swimmer here and quick to turn; it lunges. Each element is its own body.",
     "Ammon": "Twin coiled shells either side of its heart, like a ram's horns, with six stinging feelers between. "
@@ -362,6 +368,12 @@ DESCRIPTIONS = {
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
     "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
     "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
+    "Peacock": "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant.",
+    "Thistledown": "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant.",
+    "Anemone": "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant.",
+    "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
+    "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
+    "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "

@@ -1,0 +1,690 @@
+[
+ {
+  "id": "E001",
+  "lever": "c_loudnorm",
+  "variant": 0,
+  "layer": "cut",
+  "base": "000",
+  "hypothesis": "Mastering to -14 LUFS with a -1.5 dBTP ceiling removes the clipping and keeps the dynamics YouTube would otherwise flatten.",
+  "targets": [
+   "loudness",
+   "true_peak"
+  ],
+  "risks": [],
+  "change": {
+   "loudnorm": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+   }
+  },
+  "started": "2026-12-09T09:07Z",
+  "iteration": "001",
+  "verdict": "void",
+  "pair": "/mnt/project-files/footage-loop/experiments/E001/pair",
+  "why": "cutter bug: the music-phase offset dropped the last gameplay shot (fixed in cut.py)",
+  "decided": "2026-12-09T09:09Z"
+ },
+ {
+  "id": "E002",
+  "lever": "c_loudnorm",
+  "variant": 0,
+  "layer": "cut",
+  "base": "000",
+  "hypothesis": "Mastering to -14 LUFS with a -1.5 dBTP ceiling removes the clipping and keeps the dynamics YouTube would otherwise flatten.",
+  "targets": [
+   "loudness",
+   "true_peak"
+  ],
+  "risks": [],
+  "change": {
+   "loudnorm": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+   }
+  },
+  "started": "2026-12-09T09:09Z",
+  "iteration": "002",
+  "verdict": "kept",
+  "pair": "/mnt/project-files/footage-loop/experiments/E002/pair",
+  "why": "score 54.2 -> 61.5; up: loudness, true_peak",
+  "decided": "2026-12-09T09:11Z",
+  "score_before": 54.2,
+  "score_after": 61.5,
+  "delta": 7.3,
+  "deltas": {
+   "hook_motion": -0.001,
+   "subject_size": 0.006,
+   "focal_continuity": -0.001,
+   "loudness": 1.0,
+   "true_peak": 1.0,
+   "climax_hole": 0.25
+  },
+  "pair_result": {
+   "b_wins": 0,
+   "a_wins": 0,
+   "ties": 9,
+   "b_share": 0.5,
+   "video_pref": "=",
+   "why": "same frames; only the sound differs, which frames cannot show",
+   "tells_against_b": [],
+   "verdict": "same"
+  },
+  "vetoes": [],
+  "guard": {
+   "sharpness": 1.051,
+   "banding": 1.032,
+   "banding_abs": 0.0596,
+   "clipped": 0.98,
+   "clipped_abs": -0.0014,
+   "shots": 11
+  },
+  "regressed": [],
+  "gates_before": 2,
+  "gates_after": 4
+ },
+ {
+  "id": "E003",
+  "lever": "c_open_on_best",
+  "variant": 0,
+  "layer": "cut",
+  "base": "002",
+  "hypothesis": "Opening on the strongest shot (most motion and the best one-second read) instead of the calm opener makes the first 3 s the hook.",
+  "targets": [
+   "hook_motion",
+   "j_hook",
+   "first_cut_by_5s"
+  ],
+  "risks": [],
+  "change": {
+   "order": "best_first",
+   "open_s": 3.9
+  },
+  "started": "2026-12-09T09:11Z",
+  "iteration": "003",
+  "verdict": "void",
+  "pair": "/mnt/project-files/footage-loop/experiments/E003/pair",
+  "why": "lever bug: best_first ignored the critic's per-shot scores and picked a 1.5 s shot that opens inside geometry (fixed: judged scores synced to the pool, opener must be long enough)",
+  "decided": "2026-12-09T09:12Z"
+ },
+ {
+  "id": "E004",
+  "lever": "c_open_on_best",
+  "variant": 0,
+  "layer": "cut",
+  "base": "002",
+  "hypothesis": "Opening on the strongest shot (most motion and the best one-second read) instead of the calm opener makes the first 3 s the hook.",
+  "targets": [
+   "hook_motion",
+   "j_hook",
+   "first_cut_by_5s"
+  ],
+  "risks": [],
+  "change": {
+   "order": "best_first",
+   "open_s": 3.9
+  },
+  "started": "2026-12-09T09:12Z",
+  "iteration": "004",
+  "verdict": "kept",
+  "pair": "/mnt/project-files/footage-loop/experiments/E004/pair",
+  "why": "score 61.5 -> 64.2; up: hook_motion, j_hook, first_cut_by_5s",
+  "decided": "2026-12-09T09:14Z",
+  "score_before": 61.5,
+  "score_after": 64.2,
+  "delta": 2.7,
+  "deltas": {
+   "hook_motion": 0.086,
+   "first_cut_by_5s": 0.153,
+   "escalation": -0.231,
+   "no_empty_space": 0.019,
+   "subject_size": -0.131,
+   "focal_continuity": 0.058,
+   "cuts_on_beat": -0.167,
+   "climax_hole": -0.5,
+   "end_card_share": -0.012,
+   "duration_slot": -0.059,
+   "j_hook": 0.667,
+   "j_one_second": 0.033,
+   "j_clean": 0.333
+  },
+  "pair_result": {
+   "b_wins": 2,
+   "a_wins": 2,
+   "ties": 5,
+   "b_share": 0.5,
+   "video_pref": "b",
+   "why": "Y opens on two vessels racing through a ring instead of a small hull drifting; X still opens on the hull and text card (critic could tell which was which from content: partial blindness)",
+   "tells_against_b": [
+    "R: text card over gameplay"
+   ],
+   "verdict": "better"
+  },
+  "vetoes": [],
+  "guard": {
+   "sharpness": 1.01,
+   "banding": 1.016,
+   "banding_abs": 0.0241,
+   "clipped": 0.976,
+   "clipped_abs": -0.0013,
+   "shots": 11
+  },
+  "regressed": [],
+  "gates_before": 4,
+  "gates_after": 6
+ },
+ {
+  "id": "E005",
+  "lever": "c_drop_empty",
+  "variant": 0,
+  "layer": "cut",
+  "base": "004",
+  "hypothesis": "Dropping shots that are mostly a small hull on dark empty space removes the 'ship on black' look.",
+  "targets": [
+   "no_empty_space",
+   "j_one_second",
+   "j_premium"
+  ],
+  "risks": [],
+  "change": {
+   "drop_empty_over": 0.4
+  },
+  "started": "2026-12-09T09:14Z",
+  "iteration": "005",
+  "verdict": "rejected",
+  "pair": "/mnt/project-files/footage-loop/experiments/E005/pair",
+  "why": "no gain (score 64.2 -> 63.6, targets unchanged)",
+  "decided": "2026-12-09T09:16Z",
+  "score_before": 64.2,
+  "score_after": 63.6,
+  "delta": -0.6,
+  "deltas": {
+   "escalation": 0.07,
+   "no_empty_space": 0.05,
+   "subject_size": -0.297,
+   "focal_continuity": 0.088,
+   "cuts_on_beat": 0.167,
+   "end_card_share": -0.136,
+   "duration_slot": -0.325,
+   "j_one_second": 0.033,
+   "j_destruction": -0.333,
+   "j_clean": 0.333,
+   "j_text": 0.333
+  },
+  "pair_result": {
+   "b_wins": 4,
+   "a_wins": 1,
+   "ties": 4,
+   "b_share": 0.8,
+   "video_pref": "a",
+   "why": "X frames are cleaner but X is a 16 s teaser with no destruction or creation that ends on a long static card; Y shows the whole game",
+   "tells_against_b": [],
+   "verdict": "better"
+  },
+  "vetoes": [],
+  "guard": {
+   "sharpness": 1.065,
+   "banding": 1.01,
+   "banding_abs": 0.0194,
+   "clipped": 0.992,
+   "clipped_abs": -0.0,
+   "shots": 6
+  },
+  "regressed": [],
+  "gates_before": 6,
+  "gates_after": 8
+ },
+ {
+  "id": "E006",
+  "lever": "c_drop_empty_keep_elements",
+  "variant": 0,
+  "layer": "cut",
+  "base": "004",
+  "hypothesis": "Dropping mostly-empty shots, but never the only shot of an element, removes the 'ship on black' look without losing what the video has to show.",
+  "targets": [
+   "no_empty_space",
+   "j_one_second",
+   "j_premium"
+  ],
+  "risks": [
+   "duration_slot"
+  ],
+  "change": {
+   "drop_empty_over": 0.45
+  },
+  "started": "2026-12-09T09:18Z",
+  "iteration": "006",
+  "verdict": "kept",
+  "pair": "/mnt/project-files/footage-loop/experiments/E006/pair",
+  "why": "score 64.2 -> 64.9; up: no_empty_space, j_one_second",
+  "decided": "2026-12-09T09:20Z",
+  "score_before": 64.2,
+  "score_after": 64.9,
+  "delta": 0.7,
+  "deltas": {
+   "escalation": -0.22,
+   "no_empty_space": 0.05,
+   "subject_size": 0.026,
+   "focal_continuity": -0.047,
+   "end_card_share": -0.042,
+   "duration_slot": -0.146,
+   "j_one_second": 0.042,
+   "j_clean": 0.333,
+   "j_text": 0.333
+  },
+  "pair_result": {
+   "b_wins": 3,
+   "a_wins": 0,
+   "ties": 6,
+   "b_share": 1.0,
+   "video_pref": "b",
+   "why": "Y loses the provenance card and the drifting hull shots and keeps every element X shows except the lime trail",
+   "tells_against_b": [],
+   "verdict": "better"
+  },
+  "vetoes": [],
+  "guard": {
+   "sharpness": 1.064,
+   "banding": 1.01,
+   "banding_abs": 0.0194,
+   "clipped": 0.979,
+   "clipped_abs": -0.0005,
+   "shots": 9
+  },
+  "regressed": [],
+  "gates_before": 6,
+  "gates_after": 8
+ },
+ {
+  "id": "E007",
+  "lever": "c_grade_pop",
+  "variant": 0,
+  "layer": "cut",
+  "base": "006",
+  "hypothesis": "A little contrast and a soft vignette push the ground back and the subject forward.",
+  "targets": [
+   "subject_contrast",
+   "j_depth_light",
+   "j_premium"
+  ],
+  "risks": [
+   "banding_guard",
+   "crush_guard"
+  ],
+  "change": {
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 1.08,
+    "gamma": 0.97,
+    "vignette": 0.25
+   }
+  },
+  "started": "2026-12-09T09:20Z",
+  "iteration": "007",
+  "verdict": "rejected",
+  "pair": "/mnt/project-files/footage-loop/experiments/E007/pair",
+  "why": "cheaper (guard): sharpness_guard: the picture kept 0.85 of the source's detail; crush_guard: clipped pixels x5.79 against the source",
+  "decided": "2026-12-09T09:22Z",
+  "score_before": 64.9,
+  "score_after": 64.9,
+  "delta": 0.0,
+  "deltas": {
+   "no_empty_space": -0.143,
+   "subject_size": 0.154,
+   "focal_continuity": 0.135
+  },
+  "pair_result": {
+   "b_wins": 0,
+   "a_wins": 3,
+   "ties": 6,
+   "b_share": 0.0,
+   "video_pref": "=",
+   "why": "judged from the pairs only: the difference is tone; where it shows, the darker version loses background detail",
+   "tells_against_b": [
+    "L: background crushed, hex sphere and nebula lost",
+    "L: background crushed around the shards",
+    "R: dark vignette swallows the structures on the right"
+   ],
+   "verdict": "cheaper"
+  },
+  "vetoes": [
+   "sharpness_guard: the picture kept 0.85 of the source's detail",
+   "crush_guard: clipped pixels x5.79 against the source"
+  ],
+  "guard": {
+   "sharpness": 0.849,
+   "banding": 0.988,
+   "banding_abs": -0.0285,
+   "clipped": 5.785,
+   "clipped_abs": 0.152,
+   "shots": 9
+  },
+  "regressed": [
+   "no_empty_space"
+  ],
+  "gates_before": 8,
+  "gates_after": 7
+ },
+ {
+  "id": "E008",
+  "lever": "s_fill_frame",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "Framing against mass instead of open sea removes 'ship on black' at the source.",
+  "targets": [
+   "no_empty_space",
+   "subject_size",
+   "j_one_second",
+   "j_depth_light",
+   "duration_slot"
+  ],
+  "risks": [],
+  "change": {
+   "director": "frame each vessel against structure it made or meets; reject a take whose empty share > 0.4 (measure.py) before encoding",
+   "script": [
+    "menu",
+    "hud off",
+    "spawn vessel all 6",
+    "autopilot on",
+    "sec 20",
+    "chase fastest 30 9 0",
+    "slowmo 2",
+    "record {name} 720",
+    "menu"
+   ]
+  },
+  "started": "2026-12-09T09:29Z",
+  "verdict": "awaiting-footage",
+  "request": "/mnt/project-files/footage-loop/experiments/E008/shoot-request.md"
+ },
+ {
+  "id": "E009",
+  "lever": "s_crowd",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame.",
+  "targets": [
+   "j_crowd",
+   "hue_entropy"
+  ],
+  "risks": [],
+  "change": {
+   "director": "6+ AI vessels of several classes, very wide slow orbit",
+   "script": [
+    "menu",
+    "hud off",
+    "dark off",
+    "spawn vessel all 8",
+    "autopilot on",
+    "sec 8",
+    "orbit fleet 150 45 5",
+    "slowmo 2",
+    "record {name} 900",
+    "menu"
+   ]
+  },
+  "started": "2026-12-09T09:29Z",
+  "verdict": "rejected",
+  "request": "/mnt/project-files/footage-loop/experiments/E009/shoot-request.md",
+  "why": "both takes (orbit 150 out, dark off) are full-screen trail shards and cell noise; no readable vessels (contact sheets, Gbox 2026-12-09)",
+  "decided": "2026-12-09T10:40Z"
+ },
+ {
+  "id": "E010",
+  "lever": "s_real_slowmo",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "Real slow motion (every frame drawn) lets impacts read without interpolation artefacts.",
+  "targets": [
+   "j_destruction",
+   "j_pvp",
+   "j_volume"
+  ],
+  "risks": [],
+  "change": {
+   "director": "slowmo 4 on every PvP and destruction take",
+   "script": [
+    "menu",
+    "hud off",
+    "spawn vessel all 4",
+    "autopilot on",
+    "sec 6",
+    "tq nearest 60 35 18",
+    "slowmo 4",
+    "record {name} 720",
+    "menu"
+   ]
+  },
+  "started": "2026-12-09T09:29Z",
+  "verdict": "rejected",
+  "request": "/mnt/project-files/footage-loop/experiments/E010/shoot-request.md",
+  "footage": [
+   "/mnt/project-files/footage-loop/source/e010v2-s_real_slowmo_a.mp4",
+   "/mnt/project-files/footage-loop/source/e010v2-s_real_slowmo_b.mp4"
+  ],
+  "iteration": "008",
+  "pair": "/mnt/project-files/footage-loop/experiments/E010/pair",
+  "why": "cheaper (blind comparison preferred the old frames 1-0): only the opener differs; the old opener (two vessels racing through a ring) reads as action, the new one is a beautiful-but-static plastic hull. Pairs 3-8 not inspected one by one: same shots as pairs 1-2 show, shifted",
+  "decided": "2026-12-09T10:40Z",
+  "score_before": 64.9,
+  "score_after": 65.1,
+  "delta": 0.2,
+  "deltas": {
+   "hook_motion": -0.031,
+   "escalation": 0.323,
+   "subject_size": 0.018,
+   "cuts_on_beat": 0.093,
+   "end_card_share": 0.021,
+   "duration_slot": 0.065,
+   "j_hook": -0.333,
+   "j_one_second": 0.014
+  },
+  "pair_result": {
+   "b_wins": 0,
+   "a_wins": 1,
+   "ties": 8,
+   "b_share": 0.0,
+   "video_pref": "=",
+   "why": "only the opener differs; the old opener (two vessels racing through a ring) reads as action, the new one is a beautiful-but-static plastic hull. Pairs 3-8 not inspected one by one: same shots as pairs 1-2 show, shifted",
+   "tells_against_b": [
+    "R: pale glassy hull on a busy membrane wallpaper, no action"
+   ],
+   "verdict": "cheaper"
+  },
+  "vetoes": [],
+  "guard": {
+   "sharpness": 1.029,
+   "banding": 1.012,
+   "banding_abs": 0.0214,
+   "clipped": 0.992,
+   "clipped_abs": -0.0,
+   "shots": 10
+  },
+  "regressed": [
+   "hook_motion",
+   "j_hook"
+  ],
+  "gates_before": 8,
+  "gates_after": 6
+ },
+ {
+  "id": "E011",
+  "lever": "s_crowd",
+  "variant": 1,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame.",
+  "targets": [
+   "j_crowd",
+   "hue_entropy"
+  ],
+  "risks": [],
+  "change": {
+   "director": "closer orbit on the default sea",
+   "script": [
+    "menu",
+    "hud off",
+    "spawn vessel all 8",
+    "autopilot on",
+    "sec 10",
+    "orbit fleet 85 28 6",
+    "slowmo 2",
+    "record {name} 900",
+    "menu"
+   ]
+  },
+  "started": "2026-12-09T10:44Z",
+  "verdict": "rejected",
+  "request": "/mnt/project-files/footage-loop/experiments/E011/shoot-request.md",
+  "why": "filmed as E009 v2 on Gbox 2026-12-09 (orbit 85 u, default sea): still trail shards, at most one small hull",
+  "decided": "2026-12-09T10:44Z"
+ },
+ {
+  "id": "E012",
+  "lever": "s_crowd",
+  "variant": 2,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "A crowd shot proves it is multiplayer and brings several domain colours into one frame.",
+  "targets": [
+   "j_crowd",
+   "hue_entropy"
+  ],
+  "risks": [],
+  "change": {
+   "director": "stage the crowd: muster the fleet in formation, wide three-quarters on the leader, trails behind",
+   "script": [
+    "menu",
+    "hud off",
+    "spawn vessel all 6",
+    "muster 0,0,0 0,0,1 25 hero",
+    "squadron ai0 25",
+    "sec 4",
+    "tq ai0 70 30 20",
+    "slowmo 2",
+    "record {name} 720",
+    "menu"
+   ]
+  },
+  "started": "2026-12-09T10:44Z",
+  "verdict": "rejected",
+  "request": "/mnt/project-files/footage-loop/experiments/E012/shoot-request.md",
+  "why": "staged formation held still and read as three specks at 70 u on a membrane wall (subject 0.005-0.007); the lead left the muster point within 4 s",
+  "decided": "2026-12-09T12:02Z"
+ },
+ {
+  "id": "E013",
+  "lever": "s_shoot_on_latest",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "The game's newer look work only reaches the footage if the shoot runs on it.",
+  "targets": [
+   "j_premium",
+   "j_depth_light",
+   "j_volume"
+  ],
+  "risks": [],
+  "change": {
+   "director": "film on a worktree of the latest bleeding-edge (with the merged backdrop, hull-light and hit work), not the 2026-11-13 story worktree"
+  },
+  "started": "2026-12-09T10:44Z",
+  "verdict": "rejected",
+  "request": "/mnt/project-files/footage-loop/experiments/E013/shoot-request.md",
+  "why": "filmed on bleeding-edge 70bd81f7e8 (Gbox 2026-12-09): hulls still pale translucent glass and the membrane wallpaper still fills every background, same as the Nov 13 takes; current code has no newer look for the shoot to pick up. Close slowmo (e013b) subject 0.14-0.17 is the one shot that works",
+  "decided": "2026-12-09T12:02Z"
+ },
+ {
+  "id": "E014",
+  "lever": "l_colour_set_sweep",
+  "variant": 0,
+  "layer": "look",
+  "base": "006",
+  "hypothesis": "A colour set or sky setting exists that stops the pale membrane wallpaper and makes hulls and trails read.",
+  "targets": [
+   "j_ground",
+   "j_depth_light",
+   "j_premium"
+  ],
+  "change": {
+   "director": "one frozen frame filmed under 10 colour sets, 4 sky settings, 4 lens settings, close and wide",
+   "script": "Tools/Build/footage_loop/shoots/e014.txt"
+  },
+  "started": "2026-12-11T07:10Z",
+  "verdict": "kept",
+  "why": "every non-Photic set repaints the HyperSea sky pale grey-blue (the colour trace gives nebula colours rim pigments at full brightness): that is the 'membrane wallpaper'. Photic keeps a deep purple-black nebula and trails pop. _CellOverlayStrength 0 removes the Voronoi net and darkens the ground; 'void' (black deep colour, no atmosphere) is cleanest. DoF f/2 @36 invisible; bloom 2 washes out; grade +15 contrast mild help. Garrett's equipped set is Blue-ringed Octopus (pale sky). Next: shoot on Photic + overlay 0.04; game-side: retune non-Photic sets' traced sky values (a new colour set or sky traced overrides).",
+  "findings": [
+   "findings/e014-colour-sets-close.jpg",
+   "findings/e014-colour-sets-wide.jpg",
+   "findings/e014-sky-lens.jpg"
+  ],
+  "decided": "2026-12-11T07:30Z"
+ },
+ {
+  "id": "E015",
+  "lever": "s_library_photic_menu",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "A tagged library of hero, trail, blast, pvp, crowd, flow and speed takes on the Photic look gives tagline cuts the shots they need.",
+  "targets": [
+   "j_ground",
+   "j_depth_light",
+   "j_premium",
+   "j_crowd"
+  ],
+  "change": {
+   "director": "15 takes in the menu sea, Photic + overlay 0.04",
+   "script": "Tools/Build/footage_loop/shoots/lib/"
+  },
+  "verdict": "partial",
+  "why": "depth and ground improved (dark sky, big lit hulls: rhino, crowd formation) but blind A/B vs 006: library-only trail_tale cut lost 1-8 per frame; mixed with the old match footage (tl-trail_tale 001) lost 2-7 per frame but won the whole-video pick. The menu sea is a tangle of lattice and nothing happens; the old match footage has speed lines, walls, tunnels and shatters. Next: film the library inside real matches (s_library_in_matches).",
+  "decided": "2026-12-11T08:40Z",
+  "footage": "/mnt/project-files/footage-loop/library/pool.json"
+ },
+ {
+  "id": "E016",
+  "lever": "s_library_in_matches",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "Filming inside real matches (rings, walls, packs, duels) on Photic gives action the menu sea lacks.",
+  "targets": [
+   "j_maneuver",
+   "j_crowd",
+   "j_pvp",
+   "j_premium"
+  ],
+  "change": {
+   "director": "19 takes in Headlong, Breach, Warpline, Shatterplane, Cleave, DogFight, Joust on Photic + overlay 0.04; big hulls need chase 60-100 back"
+  },
+  "verdict": "kept",
+  "why": "tl-trail_tale 002 (EVERY TRAIL TELLS A TALE) scores 72.9 and wins the blind A/B against 006 (5-4 frames, whole video). Best shots: act-chase-1b (Rhino pack, ring, prism wall), act-chase-2b (Orca dragging three trails), act-crowd-2b-s01 (six-Rhino pack). Still failing: hook, b_promise (no shot of a trail stopping or breaking someone), volume. Multiplayer2v2CoOpVsAI and Elimination never started; many modes force their own vessel.",
+  "decided": "2026-12-11T09:45Z"
+ },
+ {
+  "id": "E017",
+  "lever": "s_stage_teach",
+  "variant": 0,
+  "layer": "shoot",
+  "base": "006",
+  "hypothesis": "Staged shots inside matches: a trail stopping someone, a hook, squads flying together, blasts filmed close.",
+  "targets": [
+   "j_hook",
+   "j_teach",
+   "b_promise",
+   "j_crowd",
+   "j_volume"
+  ],
+  "change": {
+   "director": "42 takes in 3 rounds on Photic + overlay 0.04; cross.py places the victim (local seat) across a real trail; new chase-cam mode with a speed ramp; blasts filmed close"
+  },
+  "verdict": "kept",
+  "why": "tl-trail_tale E006 (hook + trail impacts as one shoot) 72.9 -> 83.5, wins blind A/B; tl-fly_with_friends E002 (squad takes) 84.4 -> 84.9. Alone, the trail impacts failed hook_motion and the hook failed j_teach. No hull ever stops dead: a normal trail slows 50% and shatters, so the read is 'smashes through'; a true stop needs a Breach I3+ danger wall. Close cameras made blasts read as volume; Photic blasts are monochrome blue.",
+  "decided": "2026-12-12T10:50Z"
+ }
+]
