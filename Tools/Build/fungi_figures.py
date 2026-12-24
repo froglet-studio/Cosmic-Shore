@@ -335,6 +335,8 @@ def earthstar():
     return f.finish(9.5, heart=ROOM)
 
 
+HANGS = set()     # species a cell plants on a ceiling: main draws them upside down, as they are met
+
 # species -> (drawing, one line: the feature that names it)
 SPECIES = {
     "LanternCap": (lantern_cap, "a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring"),
@@ -385,7 +387,9 @@ def main(argv):
             body = life(f, name)
             size = np.ptp(body.pos, axis=0).max()
             mid = (body.pos.max(0) + body.pos.min(0)) / 2
-            rows = look.seat(body, np.zeros(3), up=UP, dom=W.TEAMS[k % 3])
+            up = -UP if key in HANGS else UP
+            mid = mid * [0, up[1], 0] if key in HANGS else mid
+            rows = look.seat(body, np.zeros(3), up=up, dom=W.TEAMS[k % 3])
             rows += look.rows(np.zeros((1, 3)), np.eye(3)[None], np.full((1, 3), 2.4), W.BLUE, W.SUPER)
             for view, d in (("side", (0.9, 0.22, 0.55)), ("low", (0.6, -0.62, 0.62)), ("top", (0.55, 0.85, 0.5))):
                 if name != "Time" and view != "side":
