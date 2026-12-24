@@ -85,7 +85,10 @@ static class Harness
             int rested = plant.HealthBlockCount;
 
             var figure = Standing(plant).Select(p => p.transform.position).ToList();
-            var line = $"PLANT {Path.GetFileNameWithoutExtension(parts[0])}|{parts[1]}|{poses.Count}|{grown}|{took - 40f:0}|{rested}";
+            // How much of the drawn plant's mass really stands: the preview and the running plant size a prism in two places.
+            float drawnMass = poses.Sum(p => p.Scale.x * p.Scale.y * p.Scale.z);
+            float standingMass = Standing(plant).Sum(p => p.TargetScale.x * p.TargetScale.y * p.TargetScale.z);
+            var line = $"PLANT {Path.GetFileNameWithoutExtension(parts[0])}|{parts[1]}|{poses.Count}|{grown}|{took - 40f:0}|{rested}|{standingMass / Mathf.Max(1e-3f, drawnMass):0.000}";
 
             // Three bites, each from the mended plant: the upper outer part; a slab across the middle, which cuts stems;
             // and every third prism anywhere, as grazers take them.
