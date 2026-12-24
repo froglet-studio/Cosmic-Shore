@@ -112,6 +112,17 @@ def build(w):
     nest(w)
     strung(w)
     ground(w)
+    a, b, c = W.TEAMS
+    # each doughnut of rings is one colour, so the nest reads as one inside another
+    axle = math.sqrt(S * S)
+
+    def layer(at, _i):
+        flat = at - AXIS * float(at @ AXIS)
+        r, h = float(np.linalg.norm(flat)), float(at @ AXIS)
+        # which doughnut a point lies on: its small radius, from the two circles every one of them shares
+        small = math.sqrt(max(0.0, ((r * r + h * h + axle * axle) / max(2 * r, 1e-6)) ** 2 - axle * axle))
+        return a if small < 115 else c if small < 222 else b if small < 348 else a if small < 530 else c
+    D.paint(w, ring=layer, arc=layer, ground=a, small=b)
     import bodies as B
     B.plots(w, W.LEDGE, 10, parts=("arc", "ring"))
     B.plots(w, W.BASKET, 9, parts=("ring",))
