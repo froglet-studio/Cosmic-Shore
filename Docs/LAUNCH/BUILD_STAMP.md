@@ -23,6 +23,7 @@ At runtime `BuildStamp.Current` (`Assets/_Scripts/System/BuildStamp.cs`) reads i
 | `channel` | `-releaseChannel` / `CS_RELEASE_CHANNEL`, else `local` | `playtest` |
 | `ugsEnvironment` | the rule below | `production` |
 | `builtAtUtc`, `development` | the build | |
+| `accessCode` | `-accessCode` / `CS_ACCESS_CODE` (`on`, `off`), else on for PC release builds of `development`; never on phones ([ACCESS_CODES.md](ACCESS_CODES.md)) | `true` |
 
 A command-line argument beats its environment variable. In the Editor (and a player that somehow lacks the stamp)
 `BuildStamp` answers an Editor stamp: commit and channel `editor`, environment `development`. A release player

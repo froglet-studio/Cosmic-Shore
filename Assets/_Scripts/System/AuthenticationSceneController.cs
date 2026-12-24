@@ -898,6 +898,23 @@ namespace CosmicShore.Core
             _navigated = true;
             _awaitingPlayerInput = false;
 
+            // A release build from development opens only with an access code. Every route to the menu passes here.
+            if (AccessCodes.IsRequired)
+                EnterMenuWithCodeAsync(_cts?.Token ?? CancellationToken.None).Forget();
+            else
+                EnterMenu();
+        }
+
+        async UniTaskVoid EnterMenuWithCodeAsync(CancellationToken ct)
+        {
+            // Some of the routes here end in a failed or timed-out sign-in, whose thread is not Unity's.
+            await MainThreadDispatcher.SwitchToMainThreadAsync();
+            HideAllPanels();   // the username step may still be up, and the code screen is see-through
+            if (await AccessCodeOverlay.HoldUntilOpenAsync(_facade, ct)) EnterMenu();
+        }
+
+        void EnterMenu()
+        {
             _appStateMachine?.TransitionTo(ApplicationState.MainMenu);
             CSDebug.LogVerbose(CSLogChannel.Boot, "[AuthScene] Navigating to Main Menu...");
             LoadMainMenuNetworkedAsync(_cts?.Token ?? CancellationToken.None).Forget();

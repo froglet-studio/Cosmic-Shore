@@ -214,6 +214,7 @@ namespace CosmicShore.Editor
                     $"ref={stamp?.gitRef}\n" +
                     $"channel={stamp?.channel}\n" +
                     $"ugsEnvironment={stamp?.ugsEnvironment}\n" +
+                    $"accessCode={(stamp is { accessCode: true } ? "on" : "off")}\n" +
                     $"builtAtUtc={stamp?.builtAtUtc ?? DateTime.UtcNow.ToString("o")}\n";
 
                 File.WriteAllText(Path.Combine(outputFolder, "build_manifest.txt"), manifest);

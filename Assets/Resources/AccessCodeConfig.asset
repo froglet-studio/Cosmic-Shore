@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfc593719b9141e089ec46ed97466c91, type: 3}
+  m_Name: AccessCodeConfig
+  m_EditorClassIdentifier: 
+  serverUrl: 
+  startCheckSeconds: 5
+  submitSeconds: 15
+  offlineGraceDays: 14
+  teamKey: 20
+  teamTouchHoldSeconds: 3
+  teamTitle: "Team password"
+  teamBody: "For the Froglet team."
+  teamPlaceholder: "Password"
+  eyebrow: "Early access"
+  title: "Enter your code"
+  body: "You need a code to play this version. It came with your order email, or from the Froglet team."
+  placeholder: "FROG-XXXX-XXXX-XXXX-XXXX"
+  redeemEyebrow: "Episodes"
+  redeemTitle: "Redeem a code"
+  redeemBody: "Enter the code from your order email."
+  submitButton: "Continue"
+  quitButton: "Quit"
+  cancelButton: "Cancel"
+  getCodeLink: "Get a code"
+  getCodeUrl: "https://www.froglet.games/store/"
+  checkingLine: "Checking\u2026"
+  unknownLine: "That code is not right. Check it and try again."
+  usedLine: "This code has already been used by other players. Write to support if it is yours."
+  offLine: "This code is no longer active."
+  unreachableLine: "We could not check your code. Check your internet connection and try again."
+  offlineTooLongLine: "Your code has not been checked for {days} days. Connect to the internet and press the button."
+  redeemedLine: "On your code: {item}"

@@ -228,5 +228,7 @@ namespace CosmicShore.Core
         public string ugsEnvironment;
         public string builtAtUtc;
         public bool development;
+        /// <summary>This build asks for an access code before the game starts (<see cref="AccessCodes"/>).</summary>
+        public bool accessCode;
     }
 }

@@ -29,6 +29,8 @@ namespace CosmicShore.Editor
         public const string ChannelArg = "-releaseChannel";
         public const string ChannelEnv = "CS_RELEASE_CHANNEL";
         public const string UgsEnvironmentArg = "-ugsEnvironment";
+        public const string AccessCodeArg = "-accessCode";
+        public const string AccessCodeEnv = "CS_ACCESS_CODE";
 
         /// <summary>The channel a build reports when no pipeline names one: a person built it.</summary>
         public const string LocalChannel = "local";
@@ -59,6 +61,25 @@ namespace CosmicShore.Editor
             }
         }
 
+        /// <summary>
+        /// The names that say where this build came from, for <see cref="AccessCodeRule"/>: the ref the pipeline gave,
+        /// else the checked-out branch, else (a detached checkout) every branch and tag on the commit.
+        /// </summary>
+        public static string[] SourceRefs
+        {
+            get
+            {
+                string given = Arg(RefArg) ?? Env(RefEnv) ?? Env("GITHUB_REF_NAME");
+                if (given != null) return new[] { given };
+                string branch = Git("rev-parse --abbrev-ref HEAD");
+                if (branch != null && branch != "HEAD") return new[] { branch };
+                string all = GitRaw("for-each-ref --points-at HEAD --format=%(refname)");
+                return all == null
+                    ? Array.Empty<string>()
+                    : all.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+            }
+        }
+
         public static string Arg(string name)
         {
             string[] args = Environment.GetCommandLineArgs();
@@ -82,7 +103,9 @@ namespace CosmicShore.Editor
             return s.Length == 0 ? null : s;
         }
 
-        static string Git(string arguments)
+        static string Git(string arguments) => Clean(GitRaw(arguments));
+
+        static string GitRaw(string arguments)
         {
             try
             {
@@ -98,7 +121,7 @@ namespace CosmicShore.Editor
                 if (p == null) return null;
                 string output = p.StandardOutput.ReadToEnd();
                 if (!p.WaitForExit(5000) || p.ExitCode != 0) return null;
-                return Clean(output);
+                return output;
             }
             catch (Exception)
             {
@@ -163,12 +186,20 @@ namespace CosmicShore.Editor
                 ugsEnvironment = environment,
                 builtAtUtc = DateTime.UtcNow.ToString("o"),
                 development = development,
+                accessCode = AccessCodeRule.Asks(BuildStampInputs.Arg(BuildStampInputs.AccessCodeArg)
+                                                 ?? BuildStampInputs.Env(BuildStampInputs.AccessCodeEnv),
+                                                 development, target, BuildStampInputs.SourceRefs),
             };
 
             WriteStamp(stamp);
             LastStamp = stamp;
             Debug.Log($"[Build] Stamp: {BuildStamp.Describe(stamp)} ref '{stamp.gitRef}' " +
                       $"({(development ? "development" : "release")} {target}).");
+            if (stamp.accessCode)
+                Debug.Log("[Build] This build asks for an access code before the game starts (Docs/LAUNCH/ACCESS_CODES.md).");
+            if (stamp.accessCode && !AccessCodes.CanRedeem)
+                Debug.LogWarning("[Build] ...but the code server has no address yet (Resources/AccessCodeConfig, Server Url), " +
+                                 "so ANYONE can start this build without a code.");
         }
 
         /// <summary>The environment rule, with the build's refusal: a bad name fails the build.</summary>
