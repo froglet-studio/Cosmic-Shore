@@ -2231,6 +2231,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Smallest Motor, Somersault, The Haul, two cells recoloured (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **The Smallest Motor**: come up through the drum, pass between the wheel and the studs, then rise through the bearing into the hook. Is each gap wide enough for a large vessel?
+2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
+3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
+4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+
 ## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
 
 Never opened in Unity. Toy Box, Cell Selector:
