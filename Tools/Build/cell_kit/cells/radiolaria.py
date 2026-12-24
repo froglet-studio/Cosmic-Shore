@@ -177,8 +177,9 @@ SHOTS = {
     "inside": {"pos": [860, 150, 170], "target": [780, -30, -40], "fov": 88},
     "bell": {"pos": [330, 560, 720], "target": [560, 500, 470], "fov": 76},
 }
+PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Abyss"}
 FLORA = [
-    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4},
+    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4, "pace": 0.5},
     {"species": "Thistledown", "element": "Charge", "count": 6, "cap": 6, "sites": W.CLIMB, "scale": 0.9},
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 1.8},
     {"species": "StarMoss", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},

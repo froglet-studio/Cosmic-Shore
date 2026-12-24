@@ -4,8 +4,10 @@ their real size, through the renderer the arcade cards use (Tools/Build/card_art
     shoot(world, cast, shots, out_dir, name)     # one PNG per shot
     sheet(paths, out, columns, labels)           # a contact sheet
 
-What it cannot judge, and only the Unity editor can: motion, the game's own shaders, frame rate, and how a crowded
-cell reads at flying speed.
+It draws as the game does (card_art_harness GamePrism): faces that darken and slide apart with distance, the game's bloom and
+the cell's own sky. `game=False` gives the bright outlined drawing instead, which shows FORM and hides how it will read.
+
+What it cannot judge, and only the Unity editor can: motion, frame rate, and how a crowded cell reads at flying speed.
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ for p in (HERE, os.path.dirname(HERE)):
         sys.path.insert(0, p)
 import lifeforms as L  # noqa: E402
 import render_card_backgrounds as rcb  # noqa: E402
+import sky_look  # noqa: E402
 import world as W  # noqa: E402
 
 WIRE = 0.5             # a creature's wire, drawn as a thin prism
@@ -167,7 +170,7 @@ def render(cards, folder):
             os.environ["TMPDIR"] = old
 
 
-def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersample=2, look=None, only=None, colonies=(), parts=None):
+def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersample=2, look=None, only=None, colonies=(), parts=None, game=True):
     """parts: the cell's own nucleus, membrane and cytoplasm (cell_parts.chosen). A part it does not name is hinted at, as
     the shared one always was: a pale shell, a faint wall, dust."""
     from PIL import Image
@@ -175,6 +178,8 @@ def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersam
     import cell_parts
     os.makedirs(out_dir, exist_ok=True)
     parts = parts or {}
+    if game:
+        look = {"Game": 1, "FogStrength": 0, **(look or {})}
     look = {**({"WallStrength": 0} if "membrane" in parts else {}), **({"Dust": 0} if "cytoplasm" in parts else {}), **(look or {})}
     layers = [{"kind": "prisms", "rows": rows(*w.arrays())}] + ([] if "nucleus" in parts else [NUCLEUS_LAYER])
     plants, grown = planted(w, flora)
@@ -189,10 +194,13 @@ def shoot(w, shots, out_dir, name, flora=(), fauna=(), size=(960, 540), supersam
         if only and key not in only:
             continue
         cards.append({"name": f"{name}_{key}", "width": size[0], "height": size[1], "supersample": supersample,
-                      "camera": cam, "look": {**rcb.CELL_LOOK, **look}, "layers": layers})
+                      "camera": sky_look.stand(cam) if game else cam, "look": {**rcb.CELL_LOOK, **look}, "layers": layers})
     paths = []
     with tempfile.TemporaryDirectory() as tmp:
         layers += cell_parts.layers(parts, tmp)
+        for c in cards if game else ():
+            c["backdrop"] = os.path.join(tmp, c["name"] + ".sky")
+            sky_look.backdrop(parts.get("sky"), c["camera"], size).astype("<f4").tofile(c["backdrop"])
         render(cards, tmp)
         for c in cards:
             with open(os.path.join(tmp, c["name"] + ".rgb"), "rb") as fh:

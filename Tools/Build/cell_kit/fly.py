@@ -7,6 +7,10 @@ membrane, the shards, the lighting, the plants as they GROW and the creatures as
     python3 Tools/Build/cell_kit/fly.py medusae plumes       # one boot, one cell after another, from each cell's own SHOTS
     python3 Tools/Build/cell_kit/fly.py medusae --grow 60    # give the plants a minute to grow first
 
+It also prints a census: how many plants of each species stand, and how many prisms each has grown. A picture can miss a plant.
+Growth has 3 ms of each frame (FloraGrowthPump), and this machine gets less done in it than a player's: a cell of sixty plants took over
+two minutes here to grow what a check on a plant alone does in one. Give it --grow 200 before calling a plant slow.
+
 Pictures: <out>/<key>_<shot>.png and <key>_game.png: the game on the right, `cell.py look`'s picture of the same shot on
 the left when there is one. Offline and silent (COSMIC_SHORE_NET=off), on a throwaway profile, at the High preset. Run
 ONE at a time: two copies ran a 16 GB machine out of memory. It is not Unity (no Burst, another renderer), so it says
@@ -16,6 +20,7 @@ import argparse, json, math, os, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "Port/tools"), str(pathlib.Path(__file__).resolve().parent)]
 import amoebius_markers_run as game  # noqa: E402  (its Player drives the control port)
+import sky_look  # noqa: E402
 
 
 HIGH = {"gfx.Preset": 3, "gfx.BasePreset": 3, "gfx.Adaptive": 0}     # a slow software renderer would drop to Low by itself
@@ -26,15 +31,9 @@ ASPECT = 16 / 9
 
 def film(shot):
     """The film camera that stands where a SHOTS entry of a cell file does."""
-    fov = shot.get("fov", 48)
-    if "pos" in shot:
-        a, b = shot["pos"], shot["target"]
-    else:
-        az, el = math.radians(shot["azimuth"]), math.radians(shot["elevation"])
-        far = shot.get("radius", 1000) / math.sin(math.radians(fov) / 2) * shot.get("distance", 1.0)
-        a = [far * math.cos(el) * math.sin(az), far * math.sin(el), far * math.cos(el) * math.cos(az)]
-        b = [0, 0, 0]
-    sideways = min(120, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
+    cam = sky_look.stand(shot)
+    a, b, fov = cam["pos"], cam["target"], cam["fov"]
+    sideways = min(125, 2 * math.degrees(math.atan(math.tan(math.radians(fov) / 2) * ASPECT)))
     return "camera cell:" + ",".join(f"{k}={v:.2f}" for k, v in zip(("x", "y", "z", "tx", "ty", "tz", "fov"), (*a, *b, sideways)))
 
 
@@ -59,6 +58,21 @@ def set_up(p, query, tries=120):
         if any(w in phase for w in ("flying", "stopped")):
             return s.get("toyboxNotes", "") if phase == "flying" else f"{phase}: {s.get('toyboxNotes')}"
     return f"never started flying: {p.cmd('state')}"
+
+
+def census(p, m):
+    """What really stands: plants of each species against the number the cell asked for, and the prisms on each."""
+    rows = []
+    for species in dict.fromkeys(f["species"] for f in m.FLORA):
+        asked = sum(f["count"] for f in m.FLORA if f["species"] == species)
+        out = "\n".join(p.cmd("get", f"{species}Flora(Clone) {kind} HealthBlockCount").get("output", "")
+                        for kind in ("PhyllotacticFlora", "FigureFlora"))
+        prisms = sorted((int(float(x.rsplit("=", 1)[1])) for x in out.splitlines() if "=" in x), reverse=True)
+        rows.append(f"  {species:<14} {len(prisms):>3} of {asked:<3} stand, prisms {' '.join(map(str, prisms))}")
+    for what in ("FloraGrowingEnabled", "LiveVolume"):
+        out = p.cmd("get", f"Cell Cell {what}").get("output", "").strip().splitlines()
+        rows.append(f"  {what} {' '.join(x.rsplit('=', 1)[-1].strip() for x in out)}")
+    return "\n".join(rows)
 
 
 def main():
@@ -92,6 +106,7 @@ def main():
             if bad:
                 print(f"{key}: {bad}"); continue
             p.wait(int(a.grow * 60))
+            print(f"{m.NAME}, after {a.grow:g} s:\n{census(p, m)}", flush=True)
             shots = []
             for name, shot in m.SHOTS.items():
                 path = out / f"{key}_{name}.png"
