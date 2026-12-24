@@ -173,6 +173,20 @@ Do not run two at once: they share a build folder. Pass only when all of these a
 5. It looks like none of the shipped worlds and none of the other cells made here.
 
 6. Its origin can be read from the picture, or at least nothing in the picture contradicts it.
+7. **It is rich to fly, measured:** `python3 Tools/Build/cell_kit/richness.py <key>`. The picture from outside flatters a cell: twelve
+   big things round a ball fill it, and a pilot between them sees the void. This flies 240 places and looks along the way.
+
+   | | What it says | Aim for |
+   |---|---|---|
+   | view | how much of the middle view holds something within 600 units | 25 or more |
+   | bare | views that are nearly empty | 10 or fewer |
+   | three | views with something near, in the middle and far, which is what depth is | 45 or more |
+   | close | prisms that pass within 90 units of the wing | 3 or more |
+
+   When it was first run (2026-12-24) the middle cell of 35 had view 14, bare 28, three 20 and close 0. Brain Coral, Rose, Gill Hall and
+   Medusae came out best. What moves the numbers is the setting: ground on the core that belongs to this cell alone, something
+   between the big things, and something small along the line to fly. Adding more of the subject moves them little. The aim
+   is a floor for a finished cell and not a score: a cell that is all line may stay under `view` if `three` and `close` hold.
 
 Lessons from the pictures so far:
 
