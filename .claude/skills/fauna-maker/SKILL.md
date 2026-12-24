@@ -377,6 +377,9 @@ seven at the first try and the eighth after it changed animals.
 - **Feelers decide moth or butterfly.** Feathered: moth. Smooth and thin with a small closed loop at the tip (the club): butterfly. Thickening the tip looks like rope.
 - **Ribs longer than the gap between them are a fish's.** A snake's skeleton wants short ribs of even length on a long line.
 - **The bead nearest the crystal sets the Mass and Space size.** One at 10 u made the bone snake 3.5 times too long; the first bead at 23 u left it its own size.
+- **Open jaws in the mirror plane are pincers, and a scalloped edge is a row of limbs.** A moray with both was "a mantis shrimp" to both readers. The same eel
+  with a closed head, two small fins at the neck and one smooth long fin was "eel" to both. When a part keeps being misread, take it away.
+- **Give the giveaway its own open space.** The firefly's lamp is a bare cage behind a skinned pod: a beetle, and then both readers saw the light.
 - **Do not name a limb after a growth** (`Prop`, `Thread` ...: `_kit.GROWTHS`): the form that grows one stops with "a limb the body already has".
 
 ## Lessons from the Spanish dancer (2026-12-21: made from these skills alone, for a cell that lacked it)
