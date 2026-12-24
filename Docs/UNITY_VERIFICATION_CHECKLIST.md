@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Beetle and Twin Harrier redrawn (2026-12-24, not opened in Unity)
+
+- [ ] Spawn Matrix, Beetle in each of the four elements: a ground beetle seen from above, with ridged shells, a shield, six limbs and two feelers. The shells part a little and close without a tear along the seam. Its plates are the same nine, the same sizes.
+- [ ] Beetle Galleries cell: its beetles are 60 units across now, 43 before. Do they still fit the galleries?
+- [ ] Ride the Beetle: its attack is still the lunge.
+- [ ] A shapeshifter that becomes the Twin Harrier: a hawk with fingered wings, a barred tail and two claws held out ahead.
+
 ## 🔴 Two more cave cells, fifth batch (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -2010,6 +2017,21 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Gorge, crystals and a day out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Gorge**: follow the river at the bottom through three bends, then climb out. Is there room to turn low down?
+2. **Hopper Crystals**: drop into a face and come out of the opposite one. Is the middle wide enough?
+3. **Kite Day**: fly through a box kite, then along a dragon. Do the thin lines catch a wing unfairly?
+4. **Eight Lights**: fly down the inside of a beam to its lamp and leave before the tower.
+5. **Switchback**: ride between the rails through a loop. Can the camera follow it?
+6. **The Great Organ**: go in at the mouth of the widest pipe and out at its top.
+7. **Three Downs**: is it a pleasure or a tangle at speed?
+8. **Mills and Tulips**: pass between two sails.
+9. **Hanging Balance**: is it too empty, or is the calm welcome?
+10. Frame rate in each with the plants grown.
+
 ## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
@@ -2170,6 +2192,14 @@ Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy
 3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
 4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
 5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
+
+## 🔴 Cell kit: ten cells repainted by kind of thing (Garrett, 2026-12-24)
+
+Seahorse, Phages, Weaver Nests, Pitcher, Pangolin, Huntsman, Lionfish, Hummingbirds, Manta Cyclone and Centipede. Never opened in Unity since.
+
+1. In each, from the start: do you know what the animal or plant is before you reach it?
+2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
+3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
 ## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
 

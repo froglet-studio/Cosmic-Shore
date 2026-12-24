@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "mantacyclone"
@@ -14,7 +15,7 @@ SEED = 36
 NAME = "Manta Cyclone"
 DESCRIPTION = "Dozens of manta rays circle the core nose to tail, spinning the water into a feeding cyclone. Join the line, ride the streams of plankton between their wings, and climb the spiral to its open top."
 PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Dust", "layers"),
-         "sky": "Nursery"}
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "living mantas feeding together: the ring they swim pulls their food into the middle",
     "today": "schools steer by their neighbours (the schooling fauna); none makes a current or feeds in formation",
@@ -142,6 +143,8 @@ def build(w):
     rays(w)
     plankton(w)
     station(w)
+    a, b, c = W.TEAMS
+    D.paint(w, wing=b, tail=b, body=c, stream=c, coral=a)
 
 
 _t = 0.42
