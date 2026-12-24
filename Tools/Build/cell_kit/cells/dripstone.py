@@ -21,7 +21,7 @@ ORIGIN = {
 FLOOR, ROOF = 455.0, 1010.0
 N = 17
 FEET = [W.frame([0.5, 0.3, 0.8], [0.1, 0.95, -0.3]) @ d for d in W.fibonacci(N)]
-GIRTH = [34 + 26 * abs(math.sin(2.3 * i + 0.5)) for i in range(N)]
+GIRTH = [46 + 34 * abs(math.sin(2.3 * i + 0.5)) for i in range(N)]
 
 
 def axis(i):
@@ -58,6 +58,14 @@ def drip(P, N):
     away = d - f * (d * f).sum(1, keepdims=True)
     steep = 1 - np.abs((N * d).sum(1, keepdims=True))
     return W.unit(away) * (1 - steep) + d * steep * np.sign((N * d).sum(1, keepdims=True)) * -1.0
+
+
+def rooms(P, slack, column):
+    """The two parts of the stone: the shafts of the columns, which get narrow panes, and everything else."""
+    r = np.linalg.norm(P, axis=1)
+    if column:
+        return (r > 548 - slack) & (r < 868 + slack)
+    return (r > 416 - slack) & (r < 1176 + slack) & ((r < 548 + slack) | (r > 868 - slack))
 
 
 def spike(w, d, r, length, girth, up, dom, k):
@@ -116,19 +124,22 @@ def build(w):
         if 560 < r < 860 and math.sin(r / 15 + 1.6 * math.sin(i)) > 0.86:
             return W.BLUE                                      # a pale year in the stone
         return team[(i + int(r < 540)) % N] if i + 1 < N or r > 540 else W.JADE
-    q = Q.kept(KEY, stone, (62, 42), seed=SEED, hold=0.6, along=drip, mark=(FLOOR, ROOF, N, GIRTH, [x.tolist() for x in FEET]))
+    mark = (FLOOR, ROOF, N, GIRTH, [x.tolist() for x in FEET])
+    q = Q.kept(KEY, stone, (62, 42), seed=SEED, hold=0.6, along=drip, mark=mark, inside=lambda P, slack: rooms(P, slack, False))
+    shafts = Q.kept(KEY + "_columns", stone, (58, 22), seed=SEED, hold=1.0, along=lambda P, N: P, mark=mark, inside=lambda P, slack: rooms(P, slack, True))
     pits = np.array(PITS)
 
     def fallen(p, n):
         r = np.linalg.norm(p)
         near = float((pits @ (p / r)).max())
         edge = 0.02 * math.sin(p[0] / 37) + 0.02 * math.sin(p[1] / 29)
-        return near > (math.cos(0.30) if r > 900 else math.cos(0.345)) + edge and (r > 850 or r < 520)
+        return near > (math.cos(0.335) if r > 900 else math.cos(0.345)) + edge and (r > 850 or r < 520)
     w.part = "pool"
     for k, d in enumerate(PITS):
         pool(w, d, k)
         w.sow(d * (FLOOR - 24), d, W.CLIMB)
     w.part = "stone"
+    Q.lay(w, shafts, 6, colour, 0.88)
     Q.lay(w, q, 6, colour, 0.88, skip=fallen)
     w.part = "curtain"
     done = 0
@@ -150,7 +161,7 @@ def build(w):
             w.sow(d * (FLOOR + 6), d, (W.BED, W.LEDGE)[k % 8 == 1])
     for k, d in enumerate(W.fibonacci(160)):
         near = float((pits @ d).max())
-        if math.cos(0.36) < near < math.cos(0.30) and float((feet @ d).max()) < math.cos(0.2):
+        if math.cos(0.43) < near < math.cos(0.335) and float((feet @ d).max()) < math.cos(0.2):
             w.sow(d * (ROOF - 22), -d, (W.WATER, W.BASKET)[k % 2])
 
 

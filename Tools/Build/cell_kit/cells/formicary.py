@@ -1,4 +1,4 @@
-"""An ants' nest with the ground taken away: eleven colonies of flat round rooms strung on winding shafts, each opening at
+"""An ants' nest with the ground taken away: fifteen colonies of flat round rooms strung on winding shafts, each opening at
 the rim through a crater of cast-up earth, joined by short galleries where their rooms come near each other.
 
 It is drawn as the plaster casts show one: only the lining of the rooms is left. The roofs are cut open on the side
@@ -20,7 +20,7 @@ ORIGIN = {
     "today": "builder colonies lay walls from stolen prisms and stop at a set size (Docs/BUILDERS_AND_THIEVES.md); the nest is laid by the world",
     "needs": "a builder that lays the lining of a hollow, a room for each so many of its young, in place of a wall across open space",
 }
-N = 11
+N = 15
 HEADS = [W.frame([0.32, 0.21, 0.92], [0.1, 0.97, -0.2]) @ d for d in W.fibonacci(N)]
 TOP, FOOT = 1112.0, 470.0
 FLOORS = (985.0, 835.0, 695.0, 560.0)
