@@ -14187,6 +14187,13 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
+**Sand, rain, a tune and a fair** (2026-12-24), four cells:
+
+- **Hourglasses**: six hourglasses, each a different way through its hour, with a pit in the sand above and a dune growing below.
+- **Rainy Day**: twenty umbrellas in the rain. Every thread of rain stops at whatever canopy is under it, so each keeps a dry room.
+- **Music Box**: three pinned drums turning against their combs, rings spreading from the notes just played, and three dancers.
+- **Night at the Fair**: four big wheels whose cabins hang level, and four helter-skelters with a slide wound round each.
+
 **Dragons, pinball, tea and snow** (2026-12-24), four cells:
 
 - **Dragon Festival**: seven hollow pagodas, and a paper dragon that winds between them all and can be flown from the inside.
