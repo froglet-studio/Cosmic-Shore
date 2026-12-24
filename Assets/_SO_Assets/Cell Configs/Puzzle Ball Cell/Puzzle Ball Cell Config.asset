@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Puzzle Ball Cell Config
+  m_EditorClassIdentifier:
+  CellName: Puzzle Ball
+  Description: Three carved shells, one inside another, each turned a little from the last. Find the one road where the round doors line up and dive straight to the core, or slip through the lace and fly between the shells.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a, type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e6450fda295db34655ea2f7f00d2eae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e75a5db5226e9cf5ebc1b0a797ce3c34, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17900
+    RestlessExit: 17700
+    FrenzyEnter: 37000
+    FrenzyExit: 36400
+    RestlessEnterVolume: 140902200
+    RestlessExitVolume: 140899000
+    FrenzyEnterVolume: 141014600
+    FrenzyExitVolume: 141005000

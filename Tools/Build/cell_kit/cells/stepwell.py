@@ -22,18 +22,17 @@ STEP, FIRST, LEVELS = 64.0, 330.0, 8
 POOL = 474.0
 COLOUR = (W.RUBY, W.GOLD, W.JADE)                              # by the axis a face looks along
 TURN = W.frame([0.42, 0.36, 0.83], [-0.2, 0.93, -0.3])
-STARTS = ()
+STARTS = ((8, 1120, 150),)                                     # eight pilots have room here, for a few lamps
 
 
 def build(w):
-    skip = Q.lane(STARTS) if STARTS else lambda p: False
     E = np.eye(3)
 
     def at(a, b, c, x, y, z):
         return TURN @ (a * x + b * y + c * z)
 
     def slab(p, n, along, size, dom):
-        if np.linalg.norm(p) < 1168 and not skip(p):
+        if np.linalg.norm(p) < 1168:
             return w.plate(p, TURN @ n, TURN @ along, size, dom)
         return False
 
@@ -118,6 +117,7 @@ def build(w):
                 for k, x in enumerate(P[1:-1]):
                     go = W.unit(P[k + 2] - P[k])
                     w.plate(x, W.unit(x), go, (15, 15, 15) if k % 2 else (7, 7, 48), COLOUR[(i + 2) % 3] if k % 2 else W.BLUE)
+    Q.open_lane(w, STARTS)
 
 
 def eye(at, to, fov=84):

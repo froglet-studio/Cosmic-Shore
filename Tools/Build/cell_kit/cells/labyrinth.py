@@ -20,7 +20,7 @@ ORIGIN = {
 }
 LOW, HIGH = (476.0, 672.0), (716.0, 1000.0)                    # the foot and the top of the walls on each storey
 DOOR = 74.0
-STARTS = ((3, 600, 75), (6, 1120, 120), (8, 1120, 0), (9, 1120, 330))    # room for every number of pilots, for a few stones out of the walls
+STARTS = ((3, 1120, 105), (4, 1120, 0), (6, 1120, 120), (8, 1120, 0), (9, 1120, 330))    # room for the bigger fields, for a few stones
 
 
 def rooms(n, turn):
@@ -60,7 +60,7 @@ def carve(n, walls, roots, rng):
     return doors, steps
 
 
-def panel(w, a, b, low, high, colour, door, skip):
+def panel(w, a, b, low, high, colour, door):
     """One wall between two corners, in courses, with a pale coping. A door leaves a pointed arch with a pale frame."""
     n = W.unit(np.cross(a, b))
     wide = math.acos(np.clip(a @ b, -1, 1))
@@ -78,8 +78,6 @@ def panel(w, a, b, low, high, colour, door, skip):
             p = d * r
             if door and math.hypot((t - 0.5) * wide * r, r - foot) < DOOR + 23:
                 continue
-            if skip(p):
-                continue
             w.plate(p, n, d, ((wide * r - 14) / many * 0.9, 9, h * 0.9), colour)
     if door:
         c = slerp(0.5)
@@ -87,13 +85,11 @@ def panel(w, a, b, low, high, colour, door, skip):
     many = max(1, round(wide * high / 74))
     for q in range(many):
         d = slerp((q + 0.5) / many)
-        if not skip(d * (high + 9)):
-            w.plate(d * (high + 9), d, np.cross(n, d), (24, 9, wide * high / many * 0.88), W.BLUE)
+        w.plate(d * (high + 9), d, np.cross(n, d), (24, 9, wide * high / many * 0.88), W.BLUE)
 
 
 def build(w):
     rng = np.random.default_rng(SEED)
-    skip = Q.lane(STARTS) if STARTS else lambda p: False
     Cl, Wl, Vl = rooms(32, [0.3, 0.8, 0.5])
     Ch, Wh, Vh = rooms(84, [0.7, -0.2, 0.68])
     wells = [int(i) for i in np.argsort(-(Ch @ (W.fibonacci(6) @ W.frame([0.1, 0.5, 0.86]).T).T), axis=0)[0]]
@@ -104,13 +100,13 @@ def build(w):
     ends = {i for i in range(len(Ch)) if sum(k in doors for k, x in enumerate(Wh) if i in x[:2]) == 1} - set(wells)
     w.part = "upper"
     for k, (i, j, a, b) in enumerate(Wh):
-        panel(w, a, b, *HIGH, shade(min(far[i], far[j])), k in doors, skip)
+        panel(w, a, b, *HIGH, shade(min(far[i], far[j])), k in doors)
     low_doors, low_steps = carve(len(Cl), Wl, [0], rng)
     cut2 = np.quantile(list(low_steps.values()), (1 / 3, 2 / 3))
     w.part = "lower"
     for k, (i, j, a, b) in enumerate(Wl):
         s = min(low_steps[i], low_steps[j])
-        panel(w, a, b, *LOW, (W.JADE, W.GOLD, W.RUBY)[int(s > cut2[0]) + int(s > cut2[1])], k in low_doors, skip)
+        panel(w, a, b, *LOW, (W.JADE, W.GOLD, W.RUBY)[int(s > cut2[0]) + int(s > cut2[1])], k in low_doors)
     w.part = "floor"                                           # flagstones in rings, one colour to a room, a round shaft in six
     r = 696.0
     for i, (c, V) in enumerate(zip(Ch, Vh)):
@@ -125,7 +121,7 @@ def build(w):
                 o = u * math.cos(f) + v * math.sin(f)
                 d = c * math.cos(t) + o * math.sin(t)
                 room = min(m @ d for m in normals) * r
-                if room < 24 or (i in wells and rad < 100) or skip(d * r):
+                if room < 24 or (i in wells and rad < 100):
                     continue
                 w.plate(d * r, d, o - d * (o @ d), (47, 8, 47), shade(far[i]))
         if i in wells:
@@ -152,6 +148,7 @@ def build(w):
         w.plate(c * 460, c, W.tangent_pair(c)[0], (68, 8, 68), (W.JADE, W.GOLD, W.RUBY)[int(np.argmax(Cl @ c)) % 3])
         if i % 4 == 0:
             w.sow(c * 466, c, (W.BED, W.LEDGE)[i // 4 % 2])
+    Q.open_lane(w, STARTS)
 
 
 def eye(at, to, fov=84):
