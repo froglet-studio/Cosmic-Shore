@@ -1754,6 +1754,16 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clay Army**: down a trench at shoulder height, between the spears. Do the soldiers read as soldiers from the side and from above?
+2. **The Great Cellar**: straight through an open barrel on the wall, then a smaller one on the floor. Is there room for a big vessel in both?
+3. **Evening Flight**: join the river of bats low on the far side and follow it out through the great hole. Does each bat read as a bat from beside it and from behind?
+4. **Hanging plants**: root curtains (Dripstone, Cenotes, The Clay Army, Bone Beds), moss beards (The Great Cellar, Painted Cave, The Hoard) and ferns (Cenotes, Glow-worm Grotto, Evening Flight) fall away from the roof, not into it.
+5. **Painted Cave, Bone Beds, Glow-worm Grotto**: the ground on the core is whole; it was partly missing before.
+
 ## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
 
 Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
@@ -1812,6 +1822,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Acorn**: look from one side first. Does it read as a squirrel? Then climb the tail and come down between the ears.
+2. **Held Breath**: in at the mouth, once round the core, out by a gill. Is the mouth wide enough for a wide vessel?
+3. **Twenty-Two Fingers**: go round the ring of fingers in front, then behind it. Can you get between two fingers at speed?
+
+## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Ball of Yarn**: come up from the side the kitten looks to. Does the face read? Then follow the loose end of the yarn below.
+2. **Midwinter**: in through the fold of the coat, once round the core and out again. Is there room for a wide vessel inside?
+3. **Without a Sound**: meet the owl from in front, then dive into the barley. Is the barley thin enough to fly through?
 
 ## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
 
@@ -1979,6 +2005,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
+
+Drawn in `Tools/Build/plain_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Lithops**: fly low over a patch. Is each stone a pair with a slit, and does it read as ground cover and not as rubble?
+2. **MermaidCup**: from under it, do the cups show their ribs, and do the stems stay thin at every element?
+3. **Sunflower**: do all three faces look the same way, and do the seeds read as spirals from fifty units?
+4. **Thistle**, **Iris**: can you tell each from its outline at a hundred units?
+5. **Cycad**: does the cone stand clear of the crown, and is there room under the leaves to fly?
+
 ## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
@@ -2061,6 +2097,18 @@ Never run in Unity. Toy Box, Cell Selector.
 
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Aqueducts**: slalom through the lowest arches. Is each wide enough at full speed?
+2. **Comets**: go in at the front of a head and out at the back.
+3. **Mainboard**: fly through a coil, then under a chip between its legs.
+4. **Balloon Fiesta**: in at a mouth, out at the crown. Does the flame catch the wing?
+5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
+6. **Geyser Field**: climb the inside of a tall geyser to its crown.
+7. Frame rate in each with the plants grown.
 
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
@@ -33170,3 +33218,14 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Living Bridges to Boojums (2026-12-24, `claude/forest-cells-11`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingbridges,nurselogs,conkers,catkins,honesty,coppice,needles,boojums}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Living Bridges: along a deck between the rails, and between two storeys. Boojums: the ring of hoops once round.
+- [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
+- [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
