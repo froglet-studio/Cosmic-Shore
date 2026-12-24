@@ -1,0 +1,27 @@
+{
+    "job": "fold8-default",
+    "label": "S2",
+    "kind": "menu",
+    "mode": "",
+    "scene": "Menu_Main",
+    "device": "To Be Filled By O.E.M. (To Be Filled By O.E.M.)",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "graphicsApi": "Direct3D12",
+    "build": "0.3.0",
+    "step": 0,
+    "screenW": 2204,
+    "screenH": 1087,
+    "ok": true,
+    "fault": "",
+    "capture": "C:\\Users\\gradi\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-bench_20261214_022350.json",
+    "ab": [
+        "C:\\Users\\gradi\\Documents\\CosmicShore Diagnostics\\ab_Menu_Main_20261214_022835.json",
+        "C:\\Users\\gradi\\Documents\\CosmicShore Diagnostics\\ab_Menu_Main_20261214_023320.json"
+    ],
+    "notes": [
+        "capture S2-bench 15: capture 'S2-bench': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved.",
+        "ab benchflag spindle-lod off | benchflag spindle-lod on: A/B started: 6 rounds x 2 arms x ~24s = ~282s. Hands off; do not change focus. Frozen: yes",
+        "ab benchflag membrane-cull off | benchflag membrane-cull on: A/B started: 6 rounds x 2 arms x ~24s = ~282s. Hands off; do not change focus. Frozen: yes"
+    ],
+    "wallSeconds": 1156.2220458984375
+}
