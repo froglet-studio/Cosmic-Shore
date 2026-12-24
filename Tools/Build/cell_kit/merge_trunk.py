@@ -82,6 +82,9 @@ def rebuild():
 
 
 def main(argv):
+    if set(argv) - {"--rebuild"}:                   # --help must not start a merge
+        print(__doc__.strip())
+        return 0 if argv[0] in ("-h", "--help") else 2
     if "--rebuild" not in argv:
         if git("status", "--porcelain").strip():
             sys.exit("commit or stash your work first: a merge on top of loose changes cannot be undone")
