@@ -14255,6 +14255,16 @@ creature whose eyes follow the nearest vessel, and a pulse that runs from prism 
 What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, a creature that changes team band by
 band, and a crystal that bursts and lights its neighbours.
 
+**The Great Eye, and three crowds** (2026-12-24):
+- **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have
+  ducked: a bare patch the shape of its shadow.
+- **The Long Walk**: elephants in one line, trunk to tail, winding round the core from the leader down to the smallest calf.
+- **The Great Eye**: the core is the pupil of an open eye, with an iris of folded fibres on two levels, lids, lashes and a nerve.
+- **Barnacles**: ribbed craters crowd the core, half of them open with their feathered legs out, with goose barnacles between.
+
+What they ask of the game: a rooted lifeform that ducks when a vessel comes near and rises behind it, a herd with a leader that
+closes up when one is lost, and something great that turns to face whoever holds the most of the cell.
+
 ## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
 
 Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf

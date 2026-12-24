@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Garden Eels**: flat out through the eels, then find the ray's shadow. Can you read which way the current runs?
+2. **The Long Walk**: from the last calf to the leader between the legs, then back along the line of their backs.
+3. **The Great Eye**: look at it from in front first. Then skim the iris and go through a gap to the veins behind.
+4. **Barnacles**: dive into an open crater and out through the feathers. Is the well wide enough to turn round in?
+
 ## 🔴 One Side, Great Heart, The Chameleon, The Display and Long Legs (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
