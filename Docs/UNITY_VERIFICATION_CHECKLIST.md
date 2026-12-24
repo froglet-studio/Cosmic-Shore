@@ -1757,6 +1757,17 @@ Compiled by the reference compile and played in Amoebius; no kit cell has been o
 6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
 7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
 
+## 🔴 Splash, Lightning Glass, Black Smokers and Icefall (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Four more landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Splash**: follow the rain from the falling drop round to the beads. Can you tell the order of the six from the cockpit? Go in
+   at a tear in the dome and out by another.
+2. **Lightning Glass**: dive down the inside of a great bolt. Are the corners fair at full speed? Follow a leaping spark across.
+3. **Black Smokers**: in at a chimney's breach, up the flue and on along the inside of the smoke. Is the bend at the top open enough?
+4. **Icefall**: fly the gallery behind the falls for a whole lap, upper and lower. Then drop through a melt shaft.
+5. Frame rate in each with the plants grown, Icefall above all.
+
 ## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
