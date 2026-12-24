@@ -620,6 +620,66 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4b728373a794107b917cbfc4279b15ee, type: 2}
     - {fileID: 11400000, guid: 2c831305110060df3a3aa4059102d23c, type: 2}
     - {fileID: 11400000, guid: 93366d7af12ef6a6305a5b8a9ba418f5, type: 2}
+  - Name: LanternCap
+    ElementConfigs:
+    - {fileID: 11400000, guid: b9654eff8142252851b1d302faa19b09, type: 2}
+    - {fileID: 11400000, guid: 66b5088a6a87676c2796f52fca143c35, type: 2}
+    - {fileID: 11400000, guid: a815140f3ed1655738c177781db57e6a, type: 2}
+    - {fileID: 11400000, guid: 044f324544b49a24c9007bc2d0f2ad9b, type: 2}
+  - Name: GreatCap
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9ad05723bcd1c3cf22372747e5c7034c, type: 2}
+    - {fileID: 11400000, guid: b6b853a54e673db1d0956a3caf369630, type: 2}
+    - {fileID: 11400000, guid: f7837781c8ed3b8378814addba78054f, type: 2}
+    - {fileID: 11400000, guid: 4a45ded7eaaf1d087668f80347ec9896, type: 2}
+  - Name: LatticeCage
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4580f851add49d3f8f3210da5d52ee58, type: 2}
+    - {fileID: 11400000, guid: 286dee11d2b3c224ab03c10843938252, type: 2}
+    - {fileID: 11400000, guid: 927fcaf50cd5695357c31f0ff671cea5, type: 2}
+    - {fileID: 11400000, guid: 9eb554a3c3e839b9b78003b0626f1d1c, type: 2}
+  - Name: Morel
+    ElementConfigs:
+    - {fileID: 11400000, guid: f45966f0085aab68e2c3020ebcff2c89, type: 2}
+    - {fileID: 11400000, guid: 66299d285f3036341e501406a7a8f035, type: 2}
+    - {fileID: 11400000, guid: 9c14c655ebf680917d9feffb166d3b89, type: 2}
+    - {fileID: 11400000, guid: 28286d940df96901a44533beee08365e, type: 2}
+  - Name: Trumpet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 237ea5f565ec869124c12185b677a89b, type: 2}
+    - {fileID: 11400000, guid: 6c605bd79a3cb303566382ad057bf79f, type: 2}
+    - {fileID: 11400000, guid: 7f62e5269b8609fafa97a87dce92ebce, type: 2}
+    - {fileID: 11400000, guid: c30f57600aaa26b1760489927dc8ea39, type: 2}
+  - Name: DevilsFingers
+    ElementConfigs:
+    - {fileID: 11400000, guid: 71fa42006137edc732bac50cc499b8bb, type: 2}
+    - {fileID: 11400000, guid: 64dd23f21b81d95071c4d4a6d06c2fd1, type: 2}
+    - {fileID: 11400000, guid: 9874a514dfa0dade7d269864a70b7068, type: 2}
+    - {fileID: 11400000, guid: 63bb0e7d9d75045176f0af6dbce2f466, type: 2}
+  - Name: Pagoda
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5381a95abb18ae860124babb5c27510e, type: 2}
+    - {fileID: 11400000, guid: 8e88b3f6c8d1949352d13d4edfe6f90e, type: 2}
+    - {fileID: 11400000, guid: a6c1dd41c9cc17e1624a8cd46adcd2e0, type: 2}
+    - {fileID: 11400000, guid: 4189abe83081a9bdf8672fb085668673, type: 2}
+  - Name: GhostBells
+    ElementConfigs:
+    - {fileID: 11400000, guid: c2a3eb531c56e4cbfb8e289a056fc90c, type: 2}
+    - {fileID: 11400000, guid: 09ae5e56a88b7d44a500ca9d7798ed6e, type: 2}
+    - {fileID: 11400000, guid: ae552d2a652ec6e8c4c5530ca23861ec, type: 2}
+    - {fileID: 11400000, guid: 2e9400de7c7e4b8de7f8ed8ff1cecb05, type: 2}
+  - Name: ShelfStair
+    ElementConfigs:
+    - {fileID: 11400000, guid: 853c03395bbcad72a3ba8308860beea5, type: 2}
+    - {fileID: 11400000, guid: b1fe4aacac5857f525bd5e1c028abbcf, type: 2}
+    - {fileID: 11400000, guid: e579f716158e3b154485470b6b7dc43b, type: 2}
+    - {fileID: 11400000, guid: e47a0ab8cc39126db85cc3344055efeb, type: 2}
+  - Name: Earthstar
+    ElementConfigs:
+    - {fileID: 11400000, guid: e33a38149801103ca58acc588aa9fc37, type: 2}
+    - {fileID: 11400000, guid: be9573fec7dc43ab980917b48bbb40ec, type: 2}
+    - {fileID: 11400000, guid: 2dc7395d2ad0ba3b4e4d59d8090b9c35, type: 2}
+    - {fileID: 11400000, guid: 253a2b8ddb23a9928cf3f432fd1a78e2, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -859,6 +919,26 @@ MonoBehaviour:
     Description: "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant."
   - Species: Frogspawn
     Description: "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant."
+  - Species: LanternCap
+    Description: "A glowing mushroom: a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring. Each element is its own plant."
+  - Species: GreatCap
+    Description: "The great glowing mushroom of Gill Hall: a broad scaled dome over three rings of gills, on a tall fluted stem with a skirt. Each element is its own plant."
+  - Species: LatticeCage
+    Description: "A basket stinkhorn: a round open cage of thick ridged bars with its crystal hanging in the middle. Each element is its own plant."
+  - Species: Morel
+    Description: "A glowing morel: a tall hollow egg of honeycomb pits between thin standing walls, on a pale stem. Each element is its own plant."
+  - Species: Trumpet
+    Description: "A glowing chanterelle: a deep ruffled funnel to fly into, ridges down its outside and the light in its throat. Each element is its own plant."
+  - Species: DevilsFingers
+    Description: "An octopus stinkhorn: six studded arms that rise from a split egg, arch over and curl at the tips. Each element is its own plant."
+  - Species: Pagoda
+    Description: "A tiered fungus: four caps with hanging fringes on one stem, wide at the foot, the light cradled on the spire. Each element is its own plant."
+  - Species: GhostBells
+    Description: "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant."
+  - Species: ShelfStair
+    Description: "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant."
+  - Species: Earthstar
+    Description: "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

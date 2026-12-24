@@ -78,9 +78,6 @@ namespace CosmicShore.Gameplay
         bool deregistered;
         bool dying = false;
 
-        /// <summary>This limb is fading out: it still stands in the hierarchy, but nothing may grow from it.</summary>
-        public bool IsLeaving => dying || isPermanentlyWithered;
-
         [SerializeField] bool permanentWither = true;
         bool isPermanentlyWithered = false;
 
@@ -714,6 +711,10 @@ namespace CosmicShore.Gameplay
             if (transform.parent != detachedParent)
                 transform.SetParent(detachedParent, true);
         }
+
+        /// <summary>True for a limb on its way out: dying, withered, or queued for its plant's ordered wither. It still
+        /// stands in the hierarchy while it fades, so growth must not hang anything from it.</summary>
+        public bool IsLeaving => dying || isPermanentlyWithered || isolatedForOrderedWither;
 
         public void CheckForLife()
         {

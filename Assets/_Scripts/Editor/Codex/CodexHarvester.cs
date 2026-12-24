@@ -736,6 +736,7 @@ namespace CosmicShore.Editor.Codex
             "AssembledFlora" => "Lattice colony — tiles a repeating surface, one plant per site",
             "BranchingFlora" => "Branching — grows outward from a stem",
             "PhyllotacticFlora" => "Phyllotactic — whorled leaves on a spiral",
+            "FigureFlora" => "Fruiting body — one drawn form, grown ring by ring out of its crystal",
             "BeeHiveFlora" => "Hive — a comb of all three domains, built from the mass its bees bring home; raises its bees",
             var other => other,
         };

@@ -32308,6 +32308,7 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-24, claude/showcase-cell-8) No hitch at the first swarm of a session: the murmuration bank (about 13 MB unpacked) is read on a worker thread when the first shapeshifter is born, not on the main thread at the first converge. Profiler: no ~frame-long `Bank.Parse` spike on the main thread when the first crowd gathers.
 - [ ] (2026-12-24, claude/showcase-cell-8) With more than 10 shapeshifters near the camera, every one bends through its turns, taking turns with the others (each about every few frames), instead of the same 10 bending and the rest swimming stiff.
 - [ ] (2026-12-24, for the ecology model) While watching Shifting Sea, note roughly how often a free shapeshifter takes a mouthful of the meadow (mouthfuls per minute for one body you follow) next to a merged Big or Giant that is still growing (it takes one prism a second). The ecology model needs this ratio; it cannot be read from code.
+- [ ] (2026-12-24, optional A/B) Tick `ecologyTuned20261224` on `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset` and play Shifting Sea again: the ecology model predicts more merges (about 23 vs 17 a run) and Kaiju about 2.5x as often, with the meadow held nearer its target. Untick to go back. Which feels better is your call.
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
 
 ## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
@@ -32516,3 +32517,44 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## 🔴 The glowing fungi and their five cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity: no scene was played and no edit-mode test was run. The shipped growth code was
+run offline: every species grew whole, stayed still when finished and mended after being bitten.
+
+1. Test Runner, Edit Mode: run `FloraFigureTests` and `SpawnableAuthoredWorldTests`.
+2. Toy Box, Cell Selector: Gill Hall. Twenty mushrooms unfold from the light under each cap, ring by ring, then stop. Can you
+   fly under the caps and between the gills? Is each crystal easy to see?
+3. The frame rate in Gill Hall while everything grows, and again when it has stopped. It is the heaviest of the five.
+4. Lantern Cages: fly in by one window and out by another. Both crystals show, the big cage's in the middle and the small
+   cage's above it. Do the long thin limbs from the crystal get in the way?
+5. Trumpets: dive to the light and climb out. Bracket Wood: spiral up the shelves, then drop down the hollow trunk (about 100 u
+   wide). Fairy Rings: lap a ring, then climb the tower's eaves.
+6. In any of them, shoot or graze a hole in a cap. It fills in again from the inside outward, and nothing grows out of place.
+7. Spawn Matrix: the ten fungi, all four elements, garden sized. Mass wears its shields without them overlapping, Charge is all
+   danger, Space is wide and thin. Thumbnails draw.
+8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.
+
+## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
+
+Before (Bidipta's PC, Ryzen 5 7530U with built-in Radeon, 1080p, High, commit d5af87a426, `bugledger/bidipta`): Skim
+Race 31.4 fps, GPU 31.4 ms, CPU busy 4.0 ms, with the live match recorder running; Menu_Main 38.3 fps, GPU 25.7 ms.
+No "after" number exists yet. Verified outside Unity only.
+- [ ] On a PC with built-in graphics whose graphics settings were never changed by hand: press Play. **Pass:** Settings
+      shows render scale 79% (at 1080p), FXAA, and the same quality preset as before.
+- [ ] Same PC, Skim Race for a minute, then `diag`. **Pass:** `avgGpuMs` is well under 31.4 and no
+      `VideoMediaEncoder.AddVideoFrame` row is in the `prof`. Record both numbers in `Docs/PERFORMANCE_OPTIMIZATION.md`.
+- [ ] Judge the picture on that PC: prism edges and text stay readable (the UI is drawn at full resolution).
+- [ ] On a PC with a graphics card: render scale and AA are what they were.
+- [ ] Toy Box: open a toy, close it, fly. **Pass:** the Hierarchy has no model under `ToyPreviewStage`, and the
+      Profiler shows no `ToyPreviewCamera.LateUpdate` render. Open the same toy and another one: each shows its model.
+- [ ] With an upload server and key set and a graphics card: a match is still filmed live (RECORDING THIS MATCH).
+- [ ] `HiddenWorldCrop`, frame rate: menu, Arcade > Skim Race (Bidipta's PC: 60 fps in the lava lamp, 30-35 here).
+      **Pass:** clearly closer to the lava lamp's number. Write both down.
+- [ ] Same window, picture: the world behind the top bar is the same size and place as before the window opened (it
+      must not jump, stretch or shimmer), and nothing but the window shows below the bar.
+- [ ] Close the window (Back, B, and START into a match), and press FLY then stop. **Pass:** the whole lava lamp is back
+      from the first frame of the close; no black or frozen area.
+- [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
+- [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.

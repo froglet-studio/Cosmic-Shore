@@ -62,6 +62,22 @@ namespace Amoebius
             return true;
         }
 
+        /// <summary>
+        /// Where the rising camera stands off the vessel (its nose along +z) and which way is up in the picture, at
+        /// <paramref name="t"/> of the way: from just under the hull at <paramref name="at"/> degrees round it (180 is ahead
+        /// of the nose), a third as far off as it ends, to straight above it with the nose at the top of the frame.
+        /// </summary>
+        public static (Vector3 off, Vector3 up) Rise(float t, float at, float away)
+        {
+            t = Math.Clamp(t, 0f, 1f);
+            t = t * t * t * (t * (t * 6f - 15f) + 10f);   // starts and stops without a jerk
+            float round = at * (1f - t) * Mathf.Deg2Rad, height = (-8f + 98f * t) * Mathf.Deg2Rad;
+            // it ends 0 degrees round, behind the vessel, and tips over it from there: that puts the nose at the top
+            var flat = new Vector3(MathF.Sin(round), 0f, -MathF.Cos(round));
+            var from = flat * MathF.Cos(height) + Vector3.up * MathF.Sin(height);
+            return (from * (away * (0.33f + 0.67f * t)), Vector3.up * MathF.Cos(height) - flat * MathF.Sin(height));
+        }
+
         /// <summary>Halfway between the ends of the prisms along a line, the outermost twentieth at each end left out.</summary>
         static float Middle(List<Vector3> prisms, Vector3 along)
         {

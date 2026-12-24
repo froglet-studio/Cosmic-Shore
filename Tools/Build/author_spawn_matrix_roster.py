@@ -198,6 +198,9 @@ FLORA = [
     # cell it is the subject of
     *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake",
                                              "Lotus", "Conifer", "Radiolarian", "Diatom", "Navicula", "Frogspawn")],
+    # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
+    *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
+                                     "GhostBells", "ShelfStair", "Earthstar")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -386,6 +389,16 @@ DESCRIPTIONS = {
     "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
     "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
     "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
+    "LanternCap": "A glowing mushroom: a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring. Each element is its own plant.",
+    "GreatCap": "The great glowing mushroom of Gill Hall: a broad scaled dome over three rings of gills, on a tall fluted stem with a skirt. Each element is its own plant.",
+    "LatticeCage": "A basket stinkhorn: a round open cage of thick ridged bars with its crystal hanging in the middle. Each element is its own plant.",
+    "Morel": "A glowing morel: a tall hollow egg of honeycomb pits between thin standing walls, on a pale stem. Each element is its own plant.",
+    "Trumpet": "A glowing chanterelle: a deep ruffled funnel to fly into, ridges down its outside and the light in its throat. Each element is its own plant.",
+    "DevilsFingers": "An octopus stinkhorn: six studded arms that rise from a split egg, arch over and curl at the tips. Each element is its own plant.",
+    "Pagoda": "A tiered fungus: four caps with hanging fringes on one stem, wide at the foot, the light cradled on the spire. Each element is its own plant.",
+    "GhostBells": "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant.",
+    "ShelfStair": "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant.",
+    "Earthstar": "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant.",
     "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
     "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
     "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
