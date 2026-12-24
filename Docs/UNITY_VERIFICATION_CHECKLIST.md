@@ -1989,6 +1989,9 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
 30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
 31. **Giraffe, Raccoon, Beaver, Rhino, Anteater**: ride each. Do the limbs step in turn, does the beaver's tail rise and fall as one blade, and can you tell the giraffe's patches from the hull of a ship at a hundred units?
+32. **Osprey, Dart, Arrow, Stooper, Hopper, Hydra** (old shapeshifter forms redrawn, now creatures): ride each. Does the osprey's catch swing behind it, do the hopper's hind limbs push together, and do the hydra's arms open without crossing?
+33. **Tiger, Ram, Hippo, Sloth, Bear**: ride each. Do the limbs step in turn, do the tiger's stripes hold together as it bends, and do the sloth's strands sway behind it instead of through it?
+34. **Skua, Waxwing, Starling, Siphon** (a man o' war), **Minnow** (a school of three), all old lab sketches redrawn: ride each. Do the wings beat from the root, do the man o' war's lines ripple one after another, and do the three fish turn together?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2013,6 +2016,27 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
+
+Drawn in `Tools/Build/sign_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Blowball**: are the globes round from every side, and do the drifting seeds stay with the plant when it is bitten at the stalk?
+2. **PaperLantern**: can you see the berry inside the lowest bag of each cane?
+3. **SpiderLily**, **Fritillary**: do the rolled ribbons and the chequers survive at fifty units?
+4. **Gunnera** (888 prisms in Time): fly under the leaves. Is there room, and do the ribs show from below?
+5. **Cypress**: plant a row on a skyline. Does each read as one flame, with no gaps through it?
+
+## 🔴 Six graceful plants: Palm, Calla, BleedingHeart, Staghorn, Barley, Magnolia (2026-12-24)
+
+Drawn in `Tools/Build/grace_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Palm** (920 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and can you fly under the crown between the trunks?
+2. **Calla**: is each flower one wound sheet with a long lip, with no gaps between its staves?
+3. **BleedingHeart**: from the side, do you read hearts at fifty units?
+4. **Staghorn**: do the antlers fork cleanly, with no tine cutting through another?
+5. **Barley**: does a patch all bow the same way? Each plant is turned at random about up, so it may not.
+6. **Magnolia**: are the boughs bare and the cups closed at the bottom?
 
 ## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
 
@@ -2107,6 +2131,17 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sails, telescopes, keys, horses and trains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Full Sail**: cut between two masts, then skim the hollow of a sail.
+2. **Observatories**: fly down a telescope from the open end. Is there room to turn under the dome?
+3. **Carriage Return**: follow the ribbon from one spool to the other.
+4. **Carousel**: join the outer ring of horses. Is there room between the poles at speed?
+5. **Grand Junction**: fly the length of a station hall, then in through the open end of a carriage.
+6. Frame rate in each with the plants grown.
+
 ## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
@@ -2118,6 +2153,13 @@ Never run in Unity. Toy Box, Cell Selector.
 5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
 6. **Geyser Field**: climb the inside of a tall geyser to its crown.
 7. Frame rate in each with the plants grown.
+
+## 🔴 Desert life in Dunes and The Gorge (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** and **The Gorge**: do the new animals walk the ground and not float over it?
+2. **Dunes**: do the Joshua trees and prickly pears stand on the sand?
 
 ## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
 
@@ -2316,6 +2358,18 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector. The kit used to measure a long prism as a ball and refuse it near the core
+or the wall, so about thirty cells stood without some of their floors, walls or crowns. They are laid now.
+
+1. **Wing Dust**: fly the street beneath one row of scales, then come up between two. Is there room for a large vessel?
+2. **Bracket Wood**, **Plumes**, **The Bat**: do the crowns, the highest feathers and the bough stop short of the wall?
+3. **Palm Gates**, **Box Work**, **Glow Worms**, **Garden Eels**, **Bramble**: each now lays a little over 11,000 prisms. Does the frame rate hold?
+4. **Lace Rock** and **Marble Run** are recoloured: rock in thick beds, one colour to a run. Can you tell the parts apart at speed?
+5. **The Pull**: fly up the middle of the resting fibre and down the middle of the tight one. Are the round doors in the walls wide enough? Do the rooms feel closer?
+6. **Labyrinth**, **Paper Nest**, **Pumice**, **Formicary**: their walls close all the way round again, so each has windows cut for the start. Start a game with nine pilots: is everyone clear?
 
 ## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
 
