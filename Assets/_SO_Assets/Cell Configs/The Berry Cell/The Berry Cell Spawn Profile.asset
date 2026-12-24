@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Berry Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 2c6280c4df9b9ae9e477ddb2fea4b0e1, type: 2}
+  - {fileID: 11400000, guid: 4722674c4d3f5e7e279f21cce56ad670, type: 2}
+  - {fileID: 11400000, guid: fe4b4dc28414ab17a10e1b29d0141469, type: 2}
+  - {fileID: 11400000, guid: 677107e61a114edea49b3dde9a1fa362, type: 2}
+  - {fileID: 11400000, guid: 70954a5935f82afd88b9f377df3d5004, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - {fileID: 11400000, guid: 2619f489ef3258de19fc34543ae145de, type: 2}
+  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
+  - {fileID: 11400000, guid: bb9ea7596c3838beb0d119c07cb42a47, type: 2}
+  - {fileID: 11400000, guid: c39d24b956ba92f1ee52bf07169874c6, type: 2}
+  - {fileID: 11400000, guid: a7cd6b631e8954d78a41ccef0fef5312, type: 2}

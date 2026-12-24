@@ -1823,6 +1823,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Long Necks**: follow one neck from the shoulder up to the head. Do the patches read as giraffe at speed?
+2. **Hatching**: in through the broken top, round the coil and out by the crack. Is there room between the coil and the shell?
+3. **The Berry**: fly the gap between the two halves of the bill, in at the tip. Does it read as a toucan from the side?
+4. **Midwinter** and **Without a Sound**: find the small penguins and the small owls. Do they stay clear of the great ones?
+
 ## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
@@ -1980,6 +1989,9 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
 30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
 31. **Giraffe, Raccoon, Beaver, Rhino, Anteater**: ride each. Do the limbs step in turn, does the beaver's tail rise and fall as one blade, and can you tell the giraffe's patches from the hull of a ship at a hundred units?
+32. **Osprey, Dart, Arrow, Stooper, Hopper, Hydra** (old shapeshifter forms redrawn, now creatures): ride each. Does the osprey's catch swing behind it, do the hopper's hind limbs push together, and do the hydra's arms open without crossing?
+33. **Tiger, Ram, Hippo, Sloth, Bear**: ride each. Do the limbs step in turn, do the tiger's stripes hold together as it bends, and do the sloth's strands sway behind it instead of through it?
+34. **Skua, Waxwing, Starling, Siphon** (a man o' war), **Minnow** (a school of three), all old lab sketches redrawn: ride each. Do the wings beat from the root, do the man o' war's lines ripple one after another, and do the three fish turn together?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -2004,6 +2016,17 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Six graceful plants: Palm, Calla, BleedingHeart, Staghorn, Barley, Magnolia (2026-12-24)
+
+Drawn in `Tools/Build/grace_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Palm** (920 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and can you fly under the crown between the trunks?
+2. **Calla**: is each flower one wound sheet with a long lip, with no gaps between its staves?
+3. **BleedingHeart**: from the side, do you read hearts at fifty units?
+4. **Staghorn**: do the antlers fork cleanly, with no tine cutting through another?
+5. **Barley**: does a patch all bow the same way? Each plant is turned at random about up, so it may not.
+6. **Magnolia**: are the boughs bare and the cups closed at the bottom?
 
 ## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
 
@@ -33239,6 +33262,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Hogweed to Walking Palms (2026-12-24, `claude/forest-cells-12`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{umbels,rootruin,acorngranary,windowleaves,silktrees,lilyunder,treehouses,walkingpalms}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hogweed: into a cage between the ribs. Root and Ruin: in at one shrine door and out at another.
+- [ ] Acorn Granary: up the inside of a trunk and out through an empty hole. Window Leaves: through a leaf's window.
+- [ ] Silk Trees: up under the hem and out by the tear. Under the Lilies: between the ribs of a pad.
+- [ ] Treehouses: in at a door, once round the trunk, and out; along a bridge. Walking Palms: between the legs, tent after tent.
+- [ ] Hogweed, Acorn Granary and Under the Lilies in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
 
 ## 🔴 Eight forests, Living Bridges to Boojums (2026-12-24, `claude/forest-cells-11`, NOT RUN IN EDITOR)
 

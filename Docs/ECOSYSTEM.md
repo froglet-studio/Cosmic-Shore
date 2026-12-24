@@ -14373,6 +14373,16 @@ And three more:
 What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
 what brushes against it.
 
+And three more:
+
+- **Two Long Necks**: two giraffes have wound their necks round the core and each other, and their heads meet at the top.
+- **Hatching**: a crocodile comes out of its egg, still wound round the core inside. The rest of the clutch lies round about in the nest.
+- **The Berry**: a toucan holds the core in its bill, one half arched over it and one under.
+
+Small living penguins now stand in Midwinter, and small living owls fly in Without a Sound.
+
+What they ask of the game: creatures that lock together and let go, eggs that open from the inside, and fruit that a creature carries off.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

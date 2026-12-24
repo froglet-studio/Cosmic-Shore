@@ -222,5 +222,5 @@ FLORA = [
     {"species": "Thistledown", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.8},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Rootvole", "Time"), ("Rootvole", "Mass"), ("Silkmoth", "Time"), ("Silkmoth", "Space"), ("Cicada", "Charge"), ("Grasshopper", "Space"))]
+    ("Rootvole", "Time"), ("Rootvole", "Mass"), ("BarnOwl", "Time"), ("BarnOwl", "Space"), ("Cicada", "Charge"), ("Grasshopper", "Space"))]
 HIVES = []
