@@ -257,8 +257,8 @@ rich with it in one day. What worked:
   within two (measured in Amoebius); Combwild, whose bees and plants build as fast, ended three minutes heavier than it began. That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
   as well as at the first second, and see that the cell still reads with a hole in its thickest part: a line repeated eight times does.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
-  an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `richness.py` prints how
-  many were refused.
+  an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `look`, `form` and
+  `write` name each part that lost prisms (`refused: crust 900 of 1,200`): read that line before you wonder where a floor went.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
@@ -305,6 +305,11 @@ Lessons from the pictures so far:
 - **Strips follow the edge of an outline**, never run in rows across it: diamonds and sails keep clean edges. Toward the point of a cone use hoops of
   fewer panels, since upright gores crush each other there. Colour a maze of stairs by which of three axes a face looks along.
 - **A plate near the core stands at 416 plus half its diagonal**: a floor of 90-unit keys had to go to 471.
+- **Catch the subject in the middle of doing something.** A cell splitting, a spring half of which have just snapped shut, a bear in
+  mid stride with its old skin behind it: the moment gives the parts their reason, the colours their sides (one half gold, the other
+  purple) and the pilot a story to fly along. Two states of one body side by side (open and shut) explain it better than detail does.
+- **Short of one team's volume? Give that team its own thing to be**, not a stripe: Water Bear's purple became the moss's spore capsules
+  and the shed skin. The capsules then fill the empty air between ground and wall.
 - **A subject of many parts** (The Living Cell): give every kind of part its own silhouette (ball, capsule, bowl, sheet, tube) so it is known before
   its colour is. Nested shells look like one ball from outside: cut a wedge out, each layer cut further back than the one within, and aim a picture into it.
   A long case with a pleated inside needs a window at least 90 degrees wide.
