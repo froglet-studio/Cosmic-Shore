@@ -30,7 +30,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Neutral blue works as an outline round windows and mouths when what lies on the other side is a team colour.
 - What hangs or stands in a cave differs in colour from the wall behind it, or it is not there.
 - Plants beside panes 50 units wide need a scale of 1.4 to 2.4.
-- Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards.
+- Keep a way in and out as a lane (`Q.lane(STARTS)`), not as a hole cut afterwards. Starts are picked nearest 700 from the middle, so a lane
+  cleared beyond 1000 never beats one at 400.
+- **Colour by the way a face looks, or by which cut made the wall.** It still reads when far panes merge into flat colour.
+- **Bulky small pieces come back as flat chips** when their team has the most volume, because the kit thins the heaviest team. Thicken the other
+  teams' panes and they return.
+- Two sets of crossing rods need about 24 units between them, or the overlap check takes most of the second set and leaves loose bits.
 
 ## Forests
 
@@ -59,10 +64,11 @@ what it sheds, what holds it. The wall is a backdrop and the nucleus must stay s
 
 - **Give the cell a sky** (`"sky"` in `PARTS`). It changes a cell more than any other part, and an open wall lets it through.
 - A wall of thick pieces in the subject's own colour buries it: Curtains lost its purple curtains against a wall of crystal teeth. Thick walls
-  (Fangs, Scales, Ripples) go behind bold, separate subjects; lacy subjects want an open wall (Veins, Wicker, Cilia, Roots).
+  (Fangs, Scales, Ripples, Columns, Honeycomb) go behind bold, separate subjects, and act as a lid on a cell seen from outside. Lacy subjects
+  want an open wall of thin lines (Veins, Roots, Foam). Cilia is open too, but its hairs streak behind anything fine.
 - **Never dress a cell in its subject's own shape.** Peacock's fans were lost beside a spiky seed-head core and came back beside plain rings;
-  Diatoms were lost against a six-sided wall; Thistledown's seed heads were lost against leaves. The exception is a wall the subject
-  itself builds: Combwild is a nest, so its wall is comb.
+  Diatoms were lost against a six-sided wall; Thistledown's seed heads were lost against leaves. A wall the subject would
+  build itself is no exception: Combwild on a wall of comb was blue holes behind blue holes, and came forward against bare roots.
 - A pale or fine subject wants a dark sky (Starfield, Abyss). Lotus only showed its flowers once the clouds of Murk were gone.
 - The core is now the brightest thing in the view. Put the subject beside it or across it, so that it shows as a shape against the light.
 

@@ -33,7 +33,7 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
-Nearly every cell shares one membrane, core and backdrop, so form, colour blocks and cast must carry the difference.
+A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`), but form, colour blocks and cast must carry the difference.
 
 ## 2. Write the world: `cells/<key>.py`
 
@@ -64,7 +64,7 @@ something grown, something left. Look for the answer in this order and stop at t
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
 | **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets, Glass Sponge, Double Helix, Curtains |
-| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
+| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | Wingbeat |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
 and the glass sponges among them. A plant here need not look like a plant: it is a form that grows outward from its
@@ -209,6 +209,13 @@ It plays the game's own code in Amoebius, offline, and takes about a minute a ce
   distance, fully at the root of the materials' `_SqrDistance`: 316 units while that is 100,000. Past it a prism is a dark swollen block, so
   gaps of a few units close and a tiled skin becomes one plain surface. A cell is 1,200 in radius: most of what you see is past it. **Say what must
   be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
+- **The wall and the sky must be quieter than the subject.** They are the cheapest thing to change and often the whole fault: nine finished
+  cells that looked cluttered needed no new prism, only these (2026-12-24). Three rules held every time. An open wall in thin dark lines
+  (Veins, Roots, Foam) beats a coat of small pieces (Canopy, Scales, Cilia) whenever the subject is itself made of small pieces. A wall, core
+  or sky with the subject's own pattern hides it: combs on Honeycomb, a lattice sponge between a lattice core and a woven wall, twists of
+  thread on a sky of fine mesh. A lacy subject wants a SOLID core to stand against. Draw four choices of the `whole` shot side by side before
+  touching the form. `cell.py try` does it.
+  `cell.py atlas` puts every cell on one page: look there first, so that a new cell resembles none of them.
 - **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
 - **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
 - **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
@@ -235,14 +242,20 @@ rich with it in one day. What worked:
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
-  (Trumpets), stinkhorn eggs (Lantern Cages). Add yours.
+  (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
+  wingbeat (Wingbeat). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
   vessel, and grain that passes the wing.
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
+- **The cell's own creatures eat it, the thickest place first.** In a calm cell every grazer heads for the densest mass that is not its own
+  colour, so a herd opens one hole at a time. Twenty-four grazers took a sixth of Stringwork in five minutes, one whole stretch of tunnel
+  within two (measured in Amoebius); Combwild, whose bees and plants build as fast, ended three minutes heavier than it began. That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
+  as well as at the first second, and see that the cell still reads with a hole in its thickest part: a line repeated eight times does.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
-  an error. `richness.py` prints how many were refused.
+  an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `richness.py` prints how
+  many were refused.
 - **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
 - **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
@@ -251,15 +264,43 @@ Lessons from the pictures so far:
 
 - **One great subject that holds the core beats six copies round it** (Pearl, World Turtle, Pitcher). When copies leave the space empty, use
   fewer and join them with one long line to fly.
+- **One closed line that carries the flight beats a scene.** A knot, linked rings, a one-sided band, a rolled sheet and a chain of barrels each
+  read at once from outside and give an obvious way through. Compute such a form, do not sketch it: Hopf rings, a trefoil and a Moebius band
+  came out right first time, hand-placed heads took three tries.
+- **Fill bare views with more of the cell's own story** (eggs, shed ice, ant ropes, vines), never with scatter. `richness.py` found 20 to 38%
+  bare in cells that looked finished from outside.
+- **A square prism is no butterfly wing or feather at arm's length.** Many small winged things read as confetti.
+- **Colour by angle, in 6 or 9 sectors,** keeps the teams even. Colour by nearest axis can end near half.
 - **Many small things with a shared grain are the richest of all.** Bait Ball scores view 28, bare 0, three 71.
 - **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
 - **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
 - **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
-  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
+  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell, but one that was a
+  thread for most of its length. Five times in one turn, stout from the start, fills the cell. Spend the prisms where the pilot is.
+- **Loose pieces need an order too.** 280 rungs strewn through Double Helix hid the twists. Strung into sixteen short lengths that still turn,
+  the same rungs say what broke. Lay debris as pieces of the thing it came from.
+- **Look down the way in.** Nautilus's best view was one no camera had been pointed at: straight into the mouth, door inside door inside door.
+  For any hollow subject make that a shot, and make the inside worth it.
 - **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.
 - **Thin and many beats thick and few** for anything grown: twice the twigs at three quarters the width made the fans lace.
 - **Rotate the three colours along a repeat** (rib by rib, room by room) when a cell has one subject; give each subject
   its own colour when it has several.
+- **Flat faces are the best buy there is.** `detail.facet` fills any flat, convex face. Give it a `border`: without one every slanting edge is
+  a staircase, and the same crane went from scrap to folded paper with that one change. Twelve folded sheets cost 3,500 prisms and read from
+  across the cell. A face seen only edge-on vanishes, so open thin parts (a neck, a tail) into a V. Colour a creased ground by its peaks.
+- **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
+  cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
+  flat star by its own thickness for the same reason.
+- **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
+  near part, a hand behind its arm, or it reads as a fan.
+- **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
+  vanished into its tree; hide, bough and leaves in a colour each, it reads at a glance. Thirty-four striped birds became a flock as twenty
+  larger ones, one colour each, all facing one way.
+- **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
+  exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
+- **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
+- **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.
@@ -275,6 +316,9 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
+
+When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
+or its row stays in the list unused.
 
 **Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
 catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
