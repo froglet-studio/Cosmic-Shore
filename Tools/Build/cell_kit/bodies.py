@@ -1,6 +1,8 @@
 """BODIES: the part every animal cell needs before its own detail.
 
     over(d, go, angle, r)            # a point reached by leaving direction d towards `go` and travelling `angle` round the core
+    path(points)                     # a path(s) for Body from control points
+    tufts(w, body, rows, pane, dom)  # fur in place of a plain skin
     Body(path, wide, tall)           # a tapered body along path(s), s in 0..1, with its own back, belly and sides
         .frame(s)                    # centre, forward, back (away from the core), side
         .at(s, f, out)               # a point of the skin: f = 0 on the back, +-pi/2 on the sides, pi on the belly
@@ -33,6 +35,36 @@ def bezier(P, n):
             q = [a * (1 - t) + b * t for a, b in zip(q[:-1], q[1:])]
         out.append(q[0])
     return np.array(out)
+
+
+def path(pts, n=90):
+    """A path(s) for Body: the curve on the control points `pts`, or straight through them when there are more than eight."""
+    C = bezier(pts, n) if len(pts) <= 8 else np.array(pts)
+    m = len(C) - 1
+
+    def at(s):
+        i = min(m, max(0, int(s * m)))
+        return C[i] + (C[min(m, i + 1)] - C[i]) * (s * m - i if i < m else 0)
+    return at
+
+
+def tufts(w, body, rows, pane, dom, along=-1.0, out=0.12, long=1.3, thick=7.5, skip=None, seed=1):
+    """Fur or scales in place of a plain skin: each tuft lies along the body (`along` 1 towards its end, -1 towards its start), stands
+    off a little at its free end and covers the root of the next. dom and skip take (s, f, row, k)."""
+    rng = np.random.default_rng(seed)
+    step = body.length(40) / rows
+    for i in range(rows):
+        s = (i + 0.5) / rows
+        round_ = math.tau * (body.wide(s) + body.tall(s)) / 2
+        n = max(5, int(round(round_ / pane)))
+        for k in range(n):
+            f = ((k + 0.5 * (i % 2)) / n * math.tau + math.pi) % math.tau - math.pi
+            if skip and skip(s, f, i, k):
+                continue
+            o = body.out(s, f)
+            g = W.unit(body.frame(s)[1] * along + o * out)
+            w.plate(body.at(s, f, 6 + step * 0.5 * out), W.unit(o - g * (o @ g)), g,
+                    (round_ / n * 0.80, thick, step * long * rng.uniform(0.86, 1.04)), dom(s, f, i, k) if callable(dom) else dom)
 
 
 class Body:

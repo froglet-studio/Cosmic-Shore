@@ -1798,6 +1798,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Raft**: look from above one side first. Does it read as an otter on its back? Then go under the paws along the belly.
+2. **Lights Out**: in where the wings nearly meet, once round behind the skin, out under the hem. Is the gap wide enough?
+3. **Not a Flower**: look at it from in front, then fly between the toothed arms. Can you tell the small mantises from the blooms?
+
 ## 🔴 Fast Asleep, The Swan and Next in Line; Contrails and Basket Star redrawn (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
