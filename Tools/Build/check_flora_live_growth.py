@@ -39,13 +39,17 @@ def run(job):
     line = re.search(r"^PLANT (.*)$", out.stdout, re.M)
     if not line:
         return f"{species} {element}", [f"did not run: {(out.stderr or out.stdout)[-300:]}"], ""
-    name, _scale, drawn, grown, took, rested, *bites = line.group(1).split("|")
-    drawn, grown, rested = int(drawn), int(grown), int(rested)
+    name, _scale, drawn, grown, took, rested, mass, *bites = line.group(1).split("|")
+    drawn, grown, rested, mass = int(drawn), int(grown), int(rested), float(mass)
     bad = []
     # The preview refuses a leaf that a bigger neighbour's claim covers. A live claim lapses once the neighbour stands, so the
     # finished plant also holds the leaves that only just fit.
     if not 0.93 * drawn <= grown <= 1.25 * drawn:
         bad.append(f"grew {grown} prisms where its preview draws {drawn}")
+    # A prism is filed with its plant twice, and the second filing once stamped the plain leaf size over the prism's own: every
+    # plant stood as chips along its lines, at a hundredth of its mass, and no count could see it.
+    if not 0.8 <= mass <= 1.3:
+        bad.append(f"stands at {mass:.3f} of the mass its preview draws, so its prisms are not the size they were drawn")
     if rested != grown:
         bad.append(f"went from {grown} to {rested} prisms after it had finished")
     for i, b in enumerate(bites, 1):
@@ -54,7 +58,7 @@ def run(job):
             bad.append(f"bite {i} left {left}, and it mended to {whole} of {grown}")
         if stray > STRAY * grown:
             bad.append(f"bite {i}: {stray} prisms grew back where the figure has none")
-    return name, bad, f"drawn {drawn}, grown {grown} in {took} s, bites " + "; ".join(bites)
+    return name, bad, f"drawn {drawn}, grown {grown} in {took} s, mass x{mass:.2f}, bites " + "; ".join(bites)
 
 
 def main():
