@@ -13,6 +13,7 @@ KEY = "husk"
 SEED = 11
 NAME = "Lantern Husk"
 DESCRIPTION = "The skin of a giant lantern fruit has withered to a lace of veins, and the fruit still hangs inside. Slip in through a torn hole and race round between the lace and the core."
+PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Leaf", "clumps")}
 ORIGIN = {
     "maker": "a lantern plant that closed its husk round the core as if it were its own fruit, then dried",
     "today": "a plant withers from its tips inward (ECOSYSTEM 26.10), limbs and leaves together",

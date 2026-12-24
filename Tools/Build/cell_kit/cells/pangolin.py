@@ -15,6 +15,7 @@ KEY = "pangolin"
 SEED = 67
 NAME = "Pangolin"
 DESCRIPTION = "A great scaled sleeper has curled up round the core. Race along its back, duck under the raised scales, then drop into the warm hollow by its belly where the ants run. Its claws hurt."
+PARTS = {"nucleus": "DesertRose", "membrane": "Scales", "cytoplasm": ("Grain", "layers")}
 ORIGIN = {
     "maker": "a living pangolin, curled round the one warm thing it found",
     "today": "a colony circles a cell on its own path (ECOSYSTEM 71), and never settles",
@@ -263,7 +264,7 @@ SHOTS = {
     "face": {"pos": (_at(0.03, 0.5, 420)).tolist(), "target": _at(0.07, 0.4, 0).tolist(), "fov": 74},
 }
 FLORA = [
-    {"species": "Haircap", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
+    {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "MossCampion", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Thistledown", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.7},
     {"species": "Fiddlehead", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

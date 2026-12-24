@@ -14,6 +14,7 @@ KEY = "spiralworms"
 SEED = 24
 NAME = "Spiral Worms"
 DESCRIPTION = "Pairs of feathered spirals rise from the coral like a bright winter wood. Corkscrew down a plume from its tip to its foot, cross the coral, and climb the next."
+PARTS = {"nucleus": "Chromatin", "membrane": "Cilia", "cytoplasm": ("Helix", "streams")}
 ORIGIN = {
     "maker": "living worms that let the coral grow round their tubes; only the crowns they breathe with ever show",
     "today": "a rooted creature can open and close (the anemone's crown); none hides all at once when something passes",
@@ -143,7 +144,7 @@ FLORA = [
     {"species": "StarMoss", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},
     {"species": "Reed", "element": "Mass", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},
-    {"species": "Snowflake", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
+    {"species": "TubeWorm", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Clawfish", "Time"), ("Copepod", "Time"), ("Glasscud", "Time"), ("Shark", "Space"), ("Salp", "Mass"), ("Ray", "Time"))]

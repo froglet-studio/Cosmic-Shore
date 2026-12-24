@@ -15,6 +15,7 @@ KEY = "wentletrap"
 SEED = 17
 NAME = "Wentletrap"
 DESCRIPTION = "A staircase shell winds up and over the core in one open spiral. Enter at the mouth, race up through its ribs as the turns tighten, and slip out between two of them before the top."
+PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Ring", "streams")}
 ORIGIN = {
     "maker": "fallen fauna: a giant sea snail whose shell was left, ribs whole and skin worn through",
     "today": "a dead giant leaves its body standing (ECOSYSTEM 26.11); none has a shell it lays as it grows",

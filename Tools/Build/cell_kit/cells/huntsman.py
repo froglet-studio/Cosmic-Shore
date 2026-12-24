@@ -15,6 +15,7 @@ KEY = "huntsman"
 SEED = 74
 NAME = "Huntsman"
 DESCRIPTION = "She stands over the core with her young on her back and waits. Weave the eight legs, look up at eight eyes, and slip into a leg at the knee if you dare."
+PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Dust", "clumps")}
 ORIGIN = {
     "maker": "a living spider that hunts on foot, standing guard over her eggs",
     "today": "spiders spin and sit in their webs (Weaver, the Orb Webs cell); none hunts on foot",
@@ -248,7 +249,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "ShelfStair", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
-    {"species": "Haircap", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
+    {"species": "Ivy", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "PixieCup", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
     {"species": "MossCampion", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},

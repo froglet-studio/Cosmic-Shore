@@ -16,6 +16,7 @@ KEY = "hummingbirds"
 SEED = 75
 NAME = "Hummingbirds"
 DESCRIPTION = "Four birds hang in the air, every beat of their wings still showing. Fly between the strokes of a wing, thread the rings of air below, and dive down a trumpet to the core."
+PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Pappus", "even")}
 ORIGIN = {
     "maker": "four living birds, seen for the length of one wingbeat, and the vine they feed on",
     "today": "swifts and terns pass through (ECOSYSTEM 21); nothing in the sea can hold still in the air",
@@ -231,11 +232,11 @@ SHOTS = {
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Rose", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.6},
-    {"species": "Rosette", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
+    {"species": "Sundew", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},
     {"species": "Saxifrage", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "VeilLantern", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.6},
     {"species": "Thistledown", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
-    {"species": "BeardLichen", "element": "Time", "count": 5, "cap": 6, "sites": W.WATER, "scale": 0.4},
+    {"species": "Wisteria", "element": "Time", "count": 5, "cap": 6, "sites": W.WATER, "scale": 0.9},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Bee", "Time"), ("Bee", "Charge"), ("Dragonfly", "Time"), ("Swift", "Time"), ("Silkmoth", "Mass"), ("Wisp", "Space"))]

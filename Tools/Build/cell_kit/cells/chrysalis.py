@@ -16,6 +16,7 @@ KEY = "chrysalis"
 SEED = 63
 NAME = "Chrysalis"
 DESCRIPTION = "Something is hatching with the core still inside it. Dive in at the split, slide round between the case and the core, and come out through the folds of two wet new wings."
+PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Pappus", "streams")}
 ORIGIN = {
     "maker": "a living moth, at the hour it leaves its case: the core was the heart it changed round",
     "today": "a shapeshifter passes from one body to another (ECOSYSTEM 71), never through a still stage",
@@ -236,7 +237,7 @@ FLORA = [
     {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.7},
     {"species": "Haircap", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.6},
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
-    {"species": "BeardLichen", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
+    {"species": "Willow", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.9},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Silkmoth", "Time"), ("Silkmoth", "Space"), ("Dragonfly", "Time"), ("Beetle", "Mass"), ("Wisp", "Time"), ("Weaver", "Charge"))]

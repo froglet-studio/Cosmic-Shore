@@ -15,6 +15,7 @@ KEY = "stagbeetles"
 SEED = 73
 NAME = "Stag Beetles"
 DESCRIPTION = "Two armoured giants are wrestling for the core and neither will let go. Shoot the window between their locked jaws, then run the hall of legs under one belly and out beneath an open wing."
+PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Samara", "clumps")}
 ORIGIN = {
     "maker": "two living beetles in the middle of a fight that neither can win",
     "today": "creatures eat or flee each other (ECOSYSTEM 21); none wrestles its own kind",
@@ -267,7 +268,7 @@ FLORA = [
     {"species": "Morel", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
     {"species": "LanternCap", "element": "Time", "count": 5, "cap": 8, "sites": W.BASKET, "scale": 0.8},
     {"species": "MossCampion", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.8},
+    {"species": "Ivy", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.8},
     {"species": "MapLichen", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.7},
     {"species": "BeardLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]

@@ -14,6 +14,7 @@ KEY = "underthewing"
 SEED = 222
 NAME = "Under the Wing"
 DESCRIPTION = "The core lies in a nest like an egg, and a pair of great barred wings has closed over it. Slip up between two feathers, circle the warm dark inside, and burst out at the breast."
+PARTS = {"nucleus": "Windings", "membrane": "Canopy", "cytoplasm": ("Leaf", "even")}
 ORIGIN = {
     "maker": "a living bird, large enough to sit on the core and take it for an egg",
     "today": "fliers flock and hunt; none builds a nest, broods or spreads a wing over anything",
