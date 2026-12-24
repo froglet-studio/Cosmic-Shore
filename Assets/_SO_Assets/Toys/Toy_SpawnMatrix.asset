@@ -1203,6 +1203,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 73e0440a3b2fe4e42e10515d2966a47b, type: 2}
     - {fileID: 11400000, guid: 276eca93d81528a5f99d69a3ce67e268, type: 2}
     - {fileID: 11400000, guid: 7a9584758ce1e3645fb4316ef8dd969b, type: 2}
+  - Name: Otter
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2424bd50658dc8b018ca04e60791958c, type: 2}
+    - {fileID: 11400000, guid: 134685e62385e7932eb6241a0fac5253, type: 2}
+    - {fileID: 11400000, guid: 3583a230d39602a05e7befbd1f3196d1, type: 2}
+    - {fileID: 11400000, guid: a9906af02b880ee3d0a394310a874537, type: 2}
+  - Name: Lemur
+    ElementConfigs:
+    - {fileID: 11400000, guid: 759d765e88c7f514db881b15d788975f, type: 2}
+    - {fileID: 11400000, guid: ae33a082dd50197efcd5ead3fccf5fef, type: 2}
+    - {fileID: 11400000, guid: b7b84071aa853e3f7956e79f8110cdf7, type: 2}
+    - {fileID: 11400000, guid: 1ca1097098613354296c8226f40c6826, type: 2}
+  - Name: Kingfisher
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0e5b29352f23c58a8af80ababce39c7f, type: 2}
+    - {fileID: 11400000, guid: 94b66e02b9d3e2a7928f68a8aaf0fe6e, type: 2}
+    - {fileID: 11400000, guid: 5167fbbaa04b0ad79efde677288e5b0f, type: 2}
+    - {fileID: 11400000, guid: 4e72dd884d9c2d152400a797bf61bfe8, type: 2}
+  - Name: Macaw
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8d6181e83de0d3107432670cde40765d, type: 2}
+    - {fileID: 11400000, guid: 5f4721ef33d2ee135a43661391495c07, type: 2}
+    - {fileID: 11400000, guid: 2ade280b0eab3a0facf14e26267cd00a, type: 2}
+    - {fileID: 11400000, guid: 68374cfba028702f404f83bdac6fc46c, type: 2}
+  - Name: WhaleShark
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1c240ea00b43ba4a1abd0c8090c09ac9, type: 2}
+    - {fileID: 11400000, guid: c3243ab2fec07622c9de4fd4714b4d5c, type: 2}
+    - {fileID: 11400000, guid: be2260966db3177403df21b52f2e1801, type: 2}
+    - {fileID: 11400000, guid: 83da332de387cb77ecb7b9e76a79544d, type: 2}
+  - Name: Chameleon
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5afae80c87ee4ece6bf2ae92cdee16e3, type: 2}
+    - {fileID: 11400000, guid: a60bc638972b1fbbad4abbbabb42a68c, type: 2}
+    - {fileID: 11400000, guid: 187467dda8a147141447e874c60abfdd, type: 2}
+    - {fileID: 11400000, guid: 0034f03977ea68507abcb8eef33978d6, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2411,6 +2447,18 @@ MonoBehaviour:
     Description: "A tiny body, a needle, a blur, and two banded ribbons three times as long as all the rest. It has gone, and its tail is still passing."
   - Species: Hobby
     Description: "All sickle wings, with a dark drop under each lamp. It takes one thing out of a cloud of them, and eats it without landing."
+  - Species: Otter
+    Description: "A long sleek body, webbed feet and a thick tail that tapers to a point. It would rather slide."
+  - Species: Lemur
+    Description: "Two dark goggles, long leaping limbs and a tail in broad rings, longer than all the rest of it. Follow the flag."
+  - Species: Kingfisher
+    Description: "A dagger of a bill on a head too big for it, and hardly any tail. By the time you see it, it has already dived."
+  - Species: Macaw
+    Description: "A hooked bill, broad fingered wings and a train of long blades. You will hear the pair of them first."
+  - Species: WhaleShark
+    Description: "A face as wide as a shovel and a broad back with pale spots in rows. Fly along it; it does not mind."
+  - Species: Chameleon
+    Description: "Two turret eyes, mitten feet and a tail rolled up in spirals. One eye is on you. The other is on dinner."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
