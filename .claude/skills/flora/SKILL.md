@@ -679,6 +679,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A spiral shows when each row turns by LESS than the gap between arms.** Five arms with 0.46 radians a row were a daisy; at 0.21 a row, with leaves long enough to lap the
   next, the same five arms turned like a galaxy.
 * **An arm needs daylight.** A cactus arm that rose one trunk's width away vanished into the trunk. Out by two trunk widths, then up in a clear elbow, and it was a saguaro.
+* **One part repeated in rows is the surest subject of all.** Pineapple scales, a torch lily's tubes, a boojum's twigs and maize leaves each came right on the first
+  drawing: one part, a profile for the row, half a step's turn between rows. Then one odd thing on top (a tuft, a tassel, a droop) names it.
+* **A hanging bell is seen from beside, so it needs length.** The snowdrop's splayed petals were banana skins until each went straight down and closed at the tip, a third
+  longer and half as wide again, six flowers instead of eight.
+* **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
 ## 10. Checklist for a new or reworked species

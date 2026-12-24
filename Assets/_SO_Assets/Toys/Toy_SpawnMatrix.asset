@@ -2042,6 +2042,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5c3b753a7adc3893d8b5a17100bf4bd8, type: 2}
     - {fileID: 11400000, guid: 3dcfcf641a981ebb15ea146ce634092e, type: 2}
     - {fileID: 11400000, guid: 4441c3ee41134b6e39493585eb15ecb7, type: 2}
+  - Name: Pineapple
+    ElementConfigs:
+    - {fileID: 11400000, guid: 527e00925802f845e751caf19e1d9953, type: 2}
+    - {fileID: 11400000, guid: 04a19ee6feb469f23b383d99266f1069, type: 2}
+    - {fileID: 11400000, guid: a2256d40f7703e5ea250760c7bb6db16, type: 2}
+    - {fileID: 11400000, guid: b30e5dc58372c2b2bb08f53e6048d110, type: 2}
+  - Name: Maize
+    ElementConfigs:
+    - {fileID: 11400000, guid: 280ab65a8847764a6331b0f9229a6242, type: 2}
+    - {fileID: 11400000, guid: 45f756256c502252dd9d3edbf08070a5, type: 2}
+    - {fileID: 11400000, guid: 0b46cf882395b34ef6ae319b3f65a0f4, type: 2}
+    - {fileID: 11400000, guid: 2897afaddf769bc59531ed10878b2bf6, type: 2}
+  - Name: Boojum
+    ElementConfigs:
+    - {fileID: 11400000, guid: df83a398bff7a721cc9cdd88cfad62ef, type: 2}
+    - {fileID: 11400000, guid: cd4d5a444ac569150c2cc8110765344e, type: 2}
+    - {fileID: 11400000, guid: 9fa7ed54100a99b1723480cf45b48c86, type: 2}
+    - {fileID: 11400000, guid: c547bad7f9a5b7d0d4dbce79dcb1c7b7, type: 2}
+  - Name: Snowdrop
+    ElementConfigs:
+    - {fileID: 11400000, guid: eb65f4450081d617f254a22536c8e9cc, type: 2}
+    - {fileID: 11400000, guid: 68e74f0eaad1fb975ab278a141b7fd14, type: 2}
+    - {fileID: 11400000, guid: 2c18dc9fdbe26590019f18f81c47530d, type: 2}
+    - {fileID: 11400000, guid: 32f0c845e902ea8b1ca19038f395876d, type: 2}
+  - Name: TorchLily
+    ElementConfigs:
+    - {fileID: 11400000, guid: 562dacc4996ff3fc961a04cb428fe485, type: 2}
+    - {fileID: 11400000, guid: f130fa5677d9215dec49e33e286298fa, type: 2}
+    - {fileID: 11400000, guid: 6f5e158e049e72f626842a1bd01ae718, type: 2}
+    - {fileID: 11400000, guid: 05bdb0a8d566280e5fd3a7a7b8606399, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2755,6 +2785,16 @@ MonoBehaviour:
     Description: "Two twisted trunks that lean together into an arch, leaves above and clusters below. Whatever it climbed has gone. Each element is its own plant."
   - Species: Halimeda
     Description: "Chains of round coins, each one standing on the rim of the last. When it lets them go, they make the beach. Each element is its own plant."
+  - Species: Pineapple
+    Description: "A barrel of spiked scales in a star of toothed swords, with a tuft on top like a second thought. Everything about it says no. Each element is its own plant."
+  - Species: Maize
+    Description: "Tall jointed canes, leaves arching off left and right by turns, and an ear in the crook of one. Plant a few hundred and you will not find your way out. Each element is its own plant."
+  - Species: Boojum
+    Description: "A pale mast bristling with twigs, so tall that it forgets what it was doing and droops at the end. Each element is its own plant."
+  - Species: Snowdrop
+    Description: "One white bell to a thread, three long petals over a small green-tipped cup. It did not wait for the snow to finish. Each element is its own plant."
+  - Species: TorchLily
+    Description: "Straight poles out of a fountain of grass, each with a flame of hanging tubes, open below and still shut at the top. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
