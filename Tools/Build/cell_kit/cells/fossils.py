@@ -287,7 +287,7 @@ def build(w):
         off = math.acos(float(np.clip((walk @ d).max(), -1, 1)))
         if off < 0.15:
             continue
-        w.plate(d * (438 + 5 * math.sin(d @ AXIS * 40 + 2 * math.sin(d @ _x * 5))), d, W.unit(np.cross(AXIS + 0.3 * _x * math.sin(d @ _y * 5), d)), (21, 6, 38), W.BLUE if math.sin(d @ AXIS * 40 + 2 * math.sin(d @ _x * 5)) > -0.2 else JADE)
+        w.plate(d * (446 + 5 * math.sin(d @ AXIS * 40 + 2 * math.sin(d @ _x * 5))), d, W.unit(np.cross(AXIS + 0.3 * _x * math.sin(d @ _y * 5), d)), (21, 6, 38), W.BLUE if math.sin(d @ AXIS * 40 + 2 * math.sin(d @ _x * 5)) > -0.2 else JADE)
     w.part = "pillar"                                          # what the diggers left standing, bed on bed
     for k, d in enumerate(PILLARS):
         u, v = W.tangent_pair(d)
@@ -341,9 +341,10 @@ SHOTS = {
 PARTS = {"nucleus": "Druse", "cytoplasm": ("Spore", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "MapLichen", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.5},
-    {"species": "GlowThreads", "element": "Time", "count": 9, "cap": 12, "sites": W.WATER, "scale": 1.3},
+    {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.3},
     {"species": "CaveFlower", "element": "Space", "count": 8, "cap": 10, "sites": W.LEDGE, "scale": 1.7},
     {"species": "StarMoss", "element": "Charge", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 1.5},
+    {"species": "RootCurtain", "element": "Mass", "count": 7, "cap": 9, "sites": W.WATER, "scale": 1.1},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("BoneSnake", "Time"), ("BoneSnake", "Charge"), ("Centipede", "Mass"), ("Flittermouse", "Time"), ("Isopod", "Space"), ("Ammon", "Mass"))]
