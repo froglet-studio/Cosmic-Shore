@@ -108,6 +108,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   pan, the air and the floor. Leave some seeds unpopped among them: they carry the third colour and say what is about to happen.
 - **Colour by which way it faces** (And Again From the Top, 2026-12-25): eleven folds with one flank edged violet and the other cyan. The same room is
   violet flown up and cyan flown down, for no more prisms, and the pilot always knows which way they are going.
+- **Say what the wall is made of** (All the Way Down to the Toe, 2026-12-25): every pane is half of a knitted stitch, two leaning plates to a V, with
+  three rounds of pattern in colour. A plain tiled wall says only that it is a room; this one says wool from any distance.
+- **Draw figures as outlines on the wall** (Not There This Morning): stars joined by cyan rods 34 wide read across the whole cell. The stars must be
+  small next to the lines, and the outline must close: an open one of the same frog read as scribble.
 - **Animals want to be half as big again** (Who Shut the Gate): drawn to the scale of the room they were lost in it. A small wrapper that draws the
   same thing `k` times the size about its feet (`Big`) fixes that without touching the drawing. Pale wool sank into the wall, so it has a colour.
 - **Glass is two rims** (Five More Minutes): a glass tiled all the way up hid the teeth inside it. A solid foot and two hoops read as a glass and

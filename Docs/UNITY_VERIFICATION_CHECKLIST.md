@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 All the Way Down to the Toe and Not There This Morning (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **All the Way Down to the Toe** (a Christmas stocking): look at the wall from near and from far. Does it read as knitting? Fly up to the hand and out past it at the top.
+2. **Not There This Morning** (a planetarium): find the Kettle and the Frog on the dome. Can you fly inside a beam from the projector? Are the seats too close together to pass between?
+
 ## 🔴 And Again From the Top and Who Shut the Gate (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
