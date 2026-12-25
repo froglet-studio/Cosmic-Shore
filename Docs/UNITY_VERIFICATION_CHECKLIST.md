@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Stay Lit and Slow Evening (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stay Lit** (inside a carved pumpkin): fly out by the mouth, back in by an eye, and round a candle flame. The core of each flame is dangerous: is that plain? Are the strings of pulp spaced widely enough?
+2. **Slow Evening** (a lava lamp): fly in at the bottom of a blob and out at its top. Do the small blobs, which have no way in, feel like walls or like mistakes?
+
 ## 🔴 Every Size But One and Last Collection (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

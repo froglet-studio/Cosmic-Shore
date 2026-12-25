@@ -125,3 +125,20 @@ def box(w, c, a, b, n, size, colour, cut=()):
                 for y in range(o):
                     w.plate(c + axes[i] * e * (half[i] - 6) + axes[j] * ((x + 0.5) / m - 0.5) * (size[j] - 14) + axes[k] * ((y + 0.5) / o - 0.5) * (size[k] - 14),
                             axes[i] * e, axes[j], ((size[k] - 14) / o * 0.92, 10, (size[j] - 14) / m * 0.92), colour)
+
+
+def polygon(points):
+    """A test for an opening drawn as a polygon: `hole(x, y, more)` is true inside it, or within `more` of its edge."""
+    P = np.array(points, float)
+    Q_ = np.roll(P, -1, 0)
+
+    def hole(x, y, more=0.0):
+        up = (P[:, 1] > y) != (Q_[:, 1] > y)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            across = x < (Q_[:, 0] - P[:, 0]) * (y - P[:, 1]) / (Q_[:, 1] - P[:, 1]) + P[:, 0]
+        if np.count_nonzero(up & across) % 2:
+            return True
+        e = Q_ - P
+        t = np.clip(((np.array([x, y]) - P) * e).sum(1) / (e * e).sum(1), 0, 1)[:, None]
+        return more > 0 and float(np.min(np.linalg.norm(P + e * t - (x, y), axis=1))) < more
+    return hole

@@ -73,6 +73,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   colour block with air on both ends. Openings of any shape: write `hole(x, y, more)` and let `things.rim` walk its edge and `things.local` cut the wall.
 - **Draw the lines a thing is known by in a second colour** (Last Collection, 2026-12-25): an address in pale plates turned an
   envelope into a window. A plain sheet with the V of its flap in orange reads as a letter from across the cell.
+- **The wall itself can be the subject** (Stay Lit, 2026-12-25): a face cut in the wall, seen from inside with the sky behind it, reads
+  further off than anything that stands in the room. `things.polygon` cuts any outline; leave twice the width you think a notch needs.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.
