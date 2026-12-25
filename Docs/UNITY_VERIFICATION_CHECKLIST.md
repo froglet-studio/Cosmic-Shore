@@ -2033,6 +2033,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 49. **Duskbat** (a long-eared bat, redrawn from the old sketch), **Solifuge** (a camel spider), **Chelifer** (a pseudoscorpion): ride each in all four elements. Do the bat's ears move on their own while the wings beat, do the Solifuge's two jaws work by turns, and do the Chelifer's pincers read as pincers from a hundred units?
 50. **Flounder, Sturgeon, Triops** (a tadpole shrimp): ride each in all four elements. Does a wave run down the Flounder's frill while its body stays still, do the Sturgeon's plates stay on its flank as it bends, and do the Triops's two threads trail without crossing the sting?
 51. **Guitarfish, Cockroach, Tarsier**: ride each in all four elements. Does the Guitarfish swim with its tail while the disc stays still, do the Cockroach's long feelers sweep without crossing its limbs, and do the Tarsier's two lamps read as eyes from 200 units?
+52. **Archaeopteryx, Diplocaulus, Dobsonfly**: ride each in all four elements. Do the Archaeopteryx's feathers stay in a fan as the wing beats, does the Diplocaulus's crescent stay stiff while the body bends, and do the Dobsonfly's four wings beat out of step without tearing through the body?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
