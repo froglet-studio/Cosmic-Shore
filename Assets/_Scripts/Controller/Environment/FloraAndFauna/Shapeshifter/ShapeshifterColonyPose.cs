@@ -8,7 +8,8 @@ namespace CosmicShore.Gameplay
     /// station's own numbers.
     ///
     /// <para>With f the colony's frequency and x = f t - lag (in cycles): the member's crystal is at p + a sin(2 pi x);
-    /// it is tilted by tilt cos(2 pi x) radians about its hinge; and if the colony rolls, the whole body turns about its
+    /// it is tilted by tilt cos(2 pi y) radians about its hinge, y = f t - tilt_lag (tilt_lag is lag unless the colony
+    /// gives the tilt its own phase, library version 4); and if the colony rolls, the whole body turns about its
     /// travel axis by 2 pi roll t.</para>
     ///
     /// <para>The lab's formula also squeezes a member ACROSS its own axis as it pulses. The game does not: a creature's
@@ -29,7 +30,7 @@ namespace CosmicShore.Gameplay
             qx = s.Qx; qy = s.Qy; qz = s.Qz; qw = s.Qw;
             if (s.Tilt != 0f)
             {
-                float half = 0.5f * s.Tilt * MathF.Cos(ang), h = MathF.Sin(half);
+                float half = 0.5f * s.Tilt * MathF.Cos(2f * MathF.PI * (colony.Frequency * t - s.TiltLag)), h = MathF.Sin(half);
                 Multiply(s.Hx * h, s.Hy * h, s.Hz * h, MathF.Cos(half), qx, qy, qz, qw, out qx, out qy, out qz, out qw);
             }
             if (colony.RollHz != 0f)

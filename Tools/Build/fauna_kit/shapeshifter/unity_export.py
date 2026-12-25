@@ -24,7 +24,7 @@ THE FILE (little-endian; ShapeshifterLibrary.cs is its only reader, and the harn
   u16 genome[forms x dim] (IEEE half floats)
   u8 colonies; each: str key, str name, u8 tier (1 Big, 2 Giant, 3 Kaiju), u8 lo, u8 hi, u8 hurt_to, i8 becomes,
       f32 frequency_hz, squeeze_share, roll_hz;
-      u16 records; each: u16 id, i16 form, f32 p[3], q[4], s, a[3], lag, tilt, hinge[3]
+      u16 records; each: u16 id, i16 form, f32 p[3], q[4], s, a[3], lag, tilt, hinge[3], tilt_lag (version 4: the tilt's own phase)
       for c in hurt_to..hi: u8 n, u16 record[n]
       u8 serpent (1: the body swims along its own S, serpent.py); if 1: f32 swell wave, swell rise, swell out, then
       for c in hurt_to..hi: f32 wave, ax, ay, phase_x, phase_y (the body's S at that count)
@@ -53,7 +53,7 @@ import basis as B          # noqa: E402
 import colony as CO        # noqa: E402
 import serpent as SP       # noqa: E402
 
-VERSION = 3
+VERSION = 4                # 4 (2026-12-24): a station's tilt carries its own phase (tilt_lag)
 OUT_DIR = os.path.join(REPO, "Assets", "_SO_Assets", "Shapeshifters")
 LIBRARY = os.path.join(OUT_DIR, "ShapeshifterLibrary.bytes")
 REFERENCE = os.path.join(REPO, "Tools", "Build", "shapeshifter_harness", "reference.json")
@@ -182,13 +182,11 @@ def model():
             row = []
             for s in sts:
                 m = mo[s["id"]]
-                if m["tilt"] and m.get("tilt_lag", m["lag"]) != m["lag"]:   # the library carries one phase a station (ShapeshifterColonyPose)
-                    raise SystemExit(f"colony {key}: station {s['id']} tilts on its own phase (tilt_lag), which the game cannot play yet")
                 form = idx.get("part " + s["part"])
                 if form is None:
                     raise SystemExit(f"colony {key}: member part {s['part']} has no genome (corpus.py status)")
                 rec = (ids.setdefault(s["id"], len(ids)), form, tuple(round(float(v), 3) for v in s["p"]), tuple(round(float(v), 6) for v in s["q"]),
-                       round(float(s["s"]), 4), tuple(m["a"]), m["lag"], m["tilt"], tuple(m["hinge"]))
+                       round(float(s["s"]), 4), tuple(m["a"]), m["lag"], m["tilt"], tuple(m["hinge"]), m.get("tilt_lag", m["lag"]))
                 if rec not in rec_of:
                     rec_of[rec] = len(recs)
                     recs.append(rec)
@@ -224,7 +222,7 @@ def straight_posed(key, c, t, f, roll):
         w = math.sin(2 * math.pi * x)
         st = dict(st, p=[st["p"][i] + m["a"][i] * w for i in range(3)])
         if m["tilt"]:
-            st["q"] = CO._qmul(CO._axis_quat(m["hinge"], m["tilt"] * math.cos(2 * math.pi * x)), st["q"])
+            st["q"] = CO._qmul(CO._axis_quat(m["hinge"], m["tilt"] * math.cos(2 * math.pi * (f * t - m.get("tilt_lag", m["lag"])))), st["q"])
         out.append(st)
     assert not roll, "a rolling serpent is not modelled"
     return out
@@ -274,9 +272,9 @@ def pack(forms, rows, colonies):
         w("4Bb", c["tier"], c["lo"], c["hi"], c["hurt_to"], c["becomes"])
         w("3f", c["frequency"], c["squeeze"], c["roll"])
         w("H", len(c["records"]))
-        for (i, form, p, q, s, a, lag, tilt, hinge) in c["records"]:
+        for (i, form, p, q, s, a, lag, tilt, hinge, tilt_lag) in c["records"]:
             w("Hh", i, form)
-            w("16f", *p, *q, s, *a, lag, tilt, *hinge)
+            w("17f", *p, *q, s, *a, lag, tilt, *hinge, tilt_lag)
         for row in c["layouts"]:
             w("B", len(row))
             w(f"{len(row)}H", *row)
