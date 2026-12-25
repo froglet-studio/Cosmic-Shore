@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Round the Daisy, Do Not Breathe, and The First One Never Counts (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mowing round a daisy, wooden towers and tossed pancakes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Round the Daisy**: Follow the stripes round to the mower, then fly in under the petals.
+2. **Do Not Breathe**: Go through the gaps in the towers without touching them, and find the cat.
+3. **The First One Never Counts**: Fly under the arches the pancakes make, then find the one on the ceiling.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Here It Comes Again, Level Four, I Think, and Not Along the Fold (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A stadium wave, a car park and paper chains". Never run in Unity. Toy Box, Cell Selector.

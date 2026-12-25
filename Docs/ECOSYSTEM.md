@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mowing round a daisy, wooden towers and tossed pancakes** (2026-12-25), three cells:
+
+- **Round the Daisy**: The inside of a hoop is a lawn, mown in stripes, with the long grass still to do and somebody pushing a mower with the cuttings flying behind. The core is the head of one enormous daisy, and the mower has gone carefully round its foot.
+- **Do Not Breathe**: Sixteen towers of wooden blocks stand on the core, some whole and some nearly all holes. A finger and thumb are easing one block out, one tower has just gone, and a cat has a paw on another.
+- **The First One Never Counts**: Twelve cooks toss pancakes from pan to pan all the way round the core, and every pancake is shown turning over as it goes, brown on one side and pale on the other. One is stuck to the ceiling, with somebody under it holding a broom.
+
 **A stadium wave, a car park and paper chains** (2026-12-25), three cells:
 
 - **Here It Comes Again**: A stadium with the core as the ball, one bowl of people above it and one below, doing the wave. The people who are up are in colour and the ones sitting down are pale. One man has gone too soon.
