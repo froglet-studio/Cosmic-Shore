@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A cloud chamber, balances and conveyor belts** (2026-12-25), three cells:
+
+- **Something Just Went Through**: a cloud chamber round the world, with straight trails crossing it and seven bursts of curls, all turning about one great magnet of two coils over a floor of wound copper.
+- **Give or Take a Feather**: ten giant balances on a chequered world, each beam tipped by what is in its pans, iron weights, balls, blocks, coins or a feather, with sets of weights standing in order between them.
+- **Sorry We Missed You**: five conveyor belts round the world at five heights with parcels all along them, scanning gates, six spiral chutes from top to floor and leaning stacks of boxes.
+
 **A weather map, basketball and crossroads** (2026-12-25), three cells:
 
 - **Brightening Up from the West**: a weather map standing up off a printed world, with lines of equal pressure rising into four highs and sinking into four lows, two fronts with teeth and bumps, arrows of wind, suns, cloud and rain.

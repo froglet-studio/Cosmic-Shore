@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Something Just Went Through, Give or Take a Feather and Sorry We Missed You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A cloud chamber, balances and conveyor belts". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Something Just Went Through**: pick one curl and follow it inward until it runs out, then trace another back to its burst. Can you keep hold of one curl among the rest?
+2. **Give or Take a Feather**: weave between the chains of a balance, fly under a pan, and find the two balances that are level. Can you guess the tilt from the loads?
+3. **Sorry We Missed You**: ride above a belt through its gates, duck under the belts that cross it, then corkscrew down a chute. Is there room between the belts where they cross?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Brightening Up from the West, Round the Rim and It Said Nine Miles at the Last One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A weather map, basketball and crossroads". Never run in Unity. Toy Box, Cell Selector.
