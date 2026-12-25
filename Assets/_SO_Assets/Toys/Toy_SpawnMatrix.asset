@@ -2504,6 +2504,60 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ab71a137261a2d9aa43700a4bb6de72d, type: 2}
     - {fileID: 11400000, guid: 1fa34355485a5eea3601ed2f44bddf80, type: 2}
     - {fileID: 11400000, guid: cafaa83a11cdccf71ac2232189229571, type: 2}
+  - Name: Scroll
+    ElementConfigs:
+    - {fileID: 11400000, guid: e557efa868e520f5b3e1ad36b2f7766a, type: 2}
+    - {fileID: 11400000, guid: e07241d491b33712578b8df8b69d4d09, type: 2}
+    - {fileID: 11400000, guid: 342879c3b985f7572daebe2b986d7b88, type: 2}
+    - {fileID: 11400000, guid: eb95950dd3aab1c0cc68c624748efafe, type: 2}
+  - Name: Dragon
+    ElementConfigs:
+    - {fileID: 11400000, guid: a30398a5682286ad7c489ea331b1a991, type: 2}
+    - {fileID: 11400000, guid: 00e525e375731b10f39ea8f363b0b514, type: 2}
+    - {fileID: 11400000, guid: d36986c423becb939fea97eacd356410, type: 2}
+    - {fileID: 11400000, guid: 414e5b7f549a0f43d0476881fde639d2, type: 2}
+  - Name: Coil
+    ElementConfigs:
+    - {fileID: 11400000, guid: b29e251484c486d529ae048b2bc26a7a, type: 2}
+    - {fileID: 11400000, guid: 65df549d03f01331b7a0fb127fb41893, type: 2}
+    - {fileID: 11400000, guid: 21253074d0453c0d586ac367426df20c, type: 2}
+    - {fileID: 11400000, guid: 1428ee2d57fea5a5833c42fd9d4d4607, type: 2}
+  - Name: Ringlet
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8bbeb3c2a8615abd7a891746a0c8dd60, type: 2}
+    - {fileID: 11400000, guid: db01a775cc7fd18b11079d8e2509c224, type: 2}
+    - {fileID: 11400000, guid: 43e1c41d8495b3fc7e89cddf9b4a2780, type: 2}
+    - {fileID: 11400000, guid: e8e7c7fa680c0536cd1f4ebc28000780, type: 2}
+  - Name: Sunburst
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6074c248b789ddd6c70fa73a95dfb53d, type: 2}
+    - {fileID: 11400000, guid: 03e13b8f49114ead9d4bc9780db55b6a, type: 2}
+    - {fileID: 11400000, guid: 6f19cf05dc4f575ff981f9c663a9a277, type: 2}
+    - {fileID: 11400000, guid: 38f81c3dea2e5b808074042cc01512a7, type: 2}
+  - Name: Wreath
+    ElementConfigs:
+    - {fileID: 11400000, guid: a04f9a763278a360a485ed35ad98e395, type: 2}
+    - {fileID: 11400000, guid: f276eb946109fb0f7adcd7631b995371, type: 2}
+    - {fileID: 11400000, guid: 07fa758c72a65753894f421afdd9f8ab, type: 2}
+    - {fileID: 11400000, guid: 33f1d404faaec99ece585434da42a31a, type: 2}
+  - Name: Spray
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4902c97e523ae2ee8034ad486ea6aaa9, type: 2}
+    - {fileID: 11400000, guid: 2ce3ccd87aa34e7f6704539cd0ba0fa1, type: 2}
+    - {fileID: 11400000, guid: 0e22a5a44aa620c8481c25f178f544e9, type: 2}
+    - {fileID: 11400000, guid: e2ccb7dbd578d15c91245aba28027d43, type: 2}
+  - Name: Wing
+    ElementConfigs:
+    - {fileID: 11400000, guid: 45d12340da413f149919840f1c6a7db2, type: 2}
+    - {fileID: 11400000, guid: 0d05fe7df32101fd79e3ec3d0c8cf5a1, type: 2}
+    - {fileID: 11400000, guid: 20e03636bf9e598fa1d4b4c0db24c8bb, type: 2}
+    - {fileID: 11400000, guid: 54684314f525c4d902f228db2a393151, type: 2}
+  - Name: Diadem
+    ElementConfigs:
+    - {fileID: 11400000, guid: 091293855dbbc679c5405659dad0d5ef, type: 2}
+    - {fileID: 11400000, guid: 186187053dcea438b67464ca923c93d6, type: 2}
+    - {fileID: 11400000, guid: 5bf5ccf2c1c6da7ee679189c3ad6b33c, type: 2}
+    - {fileID: 11400000, guid: 6392ecd3b1daedb459ddb2cdc18e78e5, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3371,6 +3425,24 @@ MonoBehaviour:
     Description: "A round sheaf of thin straight stems, and one whorl on each that stopped halfway up. Bees come a long way for it. Each element is its own plant."
   - Species: WaterHyacinth
     Description: "It blows up its own stalks and floats on them, and in a fortnight there are two of it. Each element is its own plant."
+  - Species: Scroll
+    Description: "A flat scroll of curls inside curls"
+  - Species: Dragon
+    Description: "A folding ribbon that turns and turns again"
+  - Species: Coil
+    Description: "A coil that widens as it climbs"
+  - Species: Ringlet
+    Description: "A long curl with smaller curls along it"
+  - Species: Sunburst
+    Description: "A wide low star of forking rays"
+  - Species: Wreath
+    Description: "A dense ring of short sprays"
+  - Species: Spray
+    Description: "A loose spray of rising twigs"
+  - Species: Wing
+    Description: "A lopsided wing of feathered boughs"
+  - Species: Diadem
+    Description: "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

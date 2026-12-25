@@ -79,6 +79,10 @@ that lives and divides is living fauna (Volvox).
 a funnel) is a figure plant: draw it as in `Tools/Build/fungi_figures.py` or `bloom_figures.py`, look at it there, and `author_figure_flora_assets.py`
 ships it with its four elements. `cells/gillhall.py` plants them; `ground.py` has the husks and cords that lie under them.
 
+**A form that repeats itself** (a curl of curls, a dragon curve, a coil, a branching star) is quickest in the plant maker
+(https://claude.ai/artifact/GHr8NgFXBa363zgjfcVj8f): shape it, breed it, or read it from a picture, then put its table in
+`Tools/Build/plant_maker/` with a row in `Tools/Build/limb_figures.py`. It is a figure plant like the others.
+
 **Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`
 does; the world then holds only what lies under it. The steps:
 
@@ -246,7 +250,7 @@ rich with it in one day. What worked:
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
   (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
-  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), a wall pierced by eight-sided pores (The Living Cell). Add yours.
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), spirals that throw off spirals (Curl on Curl), a wall pierced by eight-sided pores (The Living Cell). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a

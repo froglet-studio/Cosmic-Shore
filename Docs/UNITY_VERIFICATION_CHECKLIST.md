@@ -65,6 +65,13 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Nine plants from the plant maker, and the cell Curl on Curl (`claude/project-thread-cc8mku`, 2026-12-25, Garrett) — PLANTS GROWN IN THE LIVE-GROWTH CHECK, CELL SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
+
+- [ ] Toy Box, Spawn Matrix: Scroll, Dragon, Coil, Ringlet, Sunburst, Wreath, Spray, Wing and Diadem each grow outward from the crystal and stop whole.
+- [ ] The same in Mass: shields touch neither each other nor the crystal.
+- [ ] Bite one: it grows back what was eaten, where it was eaten.
+- [ ] After `cell.py list` has listed it: Toy Box, Cell Selector, Curl on Curl. Fly the wide coil from the inside, then down the narrow one. Watch the frame rate at the poles, where the great Ringlets stand.
+
 ### 🔴 Cell skies and the second set of cell parts (`claude/cell-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] EditMode: `CellPartsTests` green (`EverySkyIsTheGamesOwnSkyInItsOwnColours` is new).
