@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Has Never Heard of Down, Everybody Who Was Here, Nobody Has Drawn Them Yet, They Have Never Met, Eleven Floors Down, The Ladders Are Older Than He Is, No Bees So Far and It Waved First (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Has Never Heard of Down** (curling stone, 9,500 prisms): can you fly in among the tangles? How is the frame rate?
+2. **Everybody Who Was Here** (painted hands): find the big hand and the little one by the roof, and the one with a watch.
+3. **Nobody Has Drawn Them Yet** (stone curtains): fly up between two curtains and along under the roof.
+4. **They Have Never Met** (tunnels in a ship's timber): fly down the inside of one tunnel from end to end.
+5. **Eleven Floors Down** (an underground city): find the one lit kitchen, the school, the sheep and the wine.
+6. **The Ladders Are Older Than He Is** (swiftlets' cave): follow a ladder from floor to roof. Do the birds read as birds?
+7. **No Bees So Far** (stone flowers): do the petals read as petals? Find the bee.
+8. **It Waved First** (a still lake): does the lower half read as a reflection? Count the lanterns, and look at who is waving.
+
 ## 🔴 You Are About to Be Opened, Up a Bit, No, Left a Bit, It Will Be Lovely When It Is Finished, We Preferred the Rabbit, A Size Nine, by the Morning, He Never Lets Me Finish, The Cow Was an Accident and They Have Been Round Nine Times (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

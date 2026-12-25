@@ -196,6 +196,16 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   giant, and give the player two arches to fly through.
 - **A picture on the wall is a mosaic, and it reads from anywhere** (We Preferred the Rabbit, Up a Bit, No, Left a Bit, 2026-12-25). Seven to twelve
   letters across at 44 to 52 units each, one team, `on_wall` at 1080. A shadow, a signature or a child's drawing costs forty prisms.
+- **A cave does not have to have a face in it** (It Has Never Heard of Down and the seven after it, 2026-12-25). After a long run of cores with eyes, a set
+  with none reads as new at once. What carries it is one form, repeated at many sizes and all in motion: curtains, tunnels, petals, twigs, ladders.
+  The words still have somebody in them.
+- **Whole forms take one team.** Curtains striped with neutral blue fell to pieces against the blue wall, and so did tunnels lined in it. In one colour
+  from end to end, with a thin trim, the same prisms became curtains and tunnels.
+- **Turn a room to face the way in.** A row of rooms cut straight into the wall is seen edge on from the start. Mixing about 0.75 of the front into the
+  way each one opens shows what is inside, and nobody notices the turn.
+- **Never pick sizes with the golden ratio on points from `W.fibonacci`.** The two agree with each other, and everything big lands on one side of the
+  room. Use a hash of the number instead.
+- **A key is a file name.** `ls cells/<key>.py` before drawing: a new cell with an old cell's key would have been written over it.
 - **Keep the front clear of long things.** A ribbon, a thread or a rope that goes right round the room will cross the player's first view of the face.
   Start it at one side of the front, take it round the back, and stop it at the other side.
 - **Find the scarce team before you thin the others.** The team with the least prisms sets the size for all three, so a wall strap or the back of the
