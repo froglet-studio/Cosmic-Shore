@@ -94,7 +94,7 @@ def root(w):
         s = W.unit(np.cross(a, b))
         g = math.acos(float(np.dot(a, b)))
         p = lambda t: W.unit((a * math.sin(g * (1 - t)) + b * math.sin(g * t)) / math.sin(g) + s * 0.055 * math.sin(math.pi * t) * math.sin(5 * t + k)) * (RIM + 3 - 7 * math.sin(3 * math.pi * t) ** 2)
-        w.rod([p(t) for t in np.linspace(0.07, 0.93, 26)], 12, 7, 33, lambda q, n, i=i, j=j: W.TEAMS[0], normal=W.unit, taper=lambda t: 0.75 + 0.75 * abs(2 * t - 1) ** 2)
+        w.rod([p(t) for t in np.linspace(0.07, 0.93, 26)], 12, 7, 35, W.TEAMS[0], normal=W.unit, taper=lambda t: 0.75 + 0.75 * abs(2 * t - 1) ** 2)
         for m in range(4):
             t = 0.2 + 0.2 * m
             q, side = p(t), s * (1 if m % 2 else -1)
