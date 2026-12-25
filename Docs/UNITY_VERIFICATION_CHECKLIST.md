@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 One plant each for a cave, a dune, open water and a forest: LionsMane, Hoodia, Sargassum, SpiralGinger (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LionsMane**: do the icicles read as hanging, and do they stop short of the ground?
+2. **Hoodia**: do the dishes read as whole flowers from in front, with no gaps at the rim?
+3. **Sargassum**: sow it in open space, not on a floor. Does it hold together with nothing under it?
+4. **SpiralGinger**: can you fly up inside the taller corkscrew without touching a leaf?
+
 ## 🔴 Plants grown for what they carry: Nigella, OakSprig, Milkweed, BottleGourd (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

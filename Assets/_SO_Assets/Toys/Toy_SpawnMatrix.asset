@@ -2918,6 +2918,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cca0bf5e2cda77825f558851b59f4f64, type: 2}
     - {fileID: 11400000, guid: c33680318447f34c1d6449f48c071e0f, type: 2}
     - {fileID: 11400000, guid: 3815c1b7065d7f7564bd2551ff42e027, type: 2}
+  - Name: LionsMane
+    ElementConfigs:
+    - {fileID: 11400000, guid: ce301e14f8123137c76b48521c21e68d, type: 2}
+    - {fileID: 11400000, guid: 94b8d68ca9864b199be4fc60926833a8, type: 2}
+    - {fileID: 11400000, guid: 920cc700ef1721e954a8d5a6bc3b8c9f, type: 2}
+    - {fileID: 11400000, guid: 311f22dad22097ff278cdfe501be3416, type: 2}
+  - Name: Hoodia
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4f78d394c540ab4ea3faf1dcccb38cf2, type: 2}
+    - {fileID: 11400000, guid: 73a65f20ddb173da0a20c55dbbb6cf89, type: 2}
+    - {fileID: 11400000, guid: 08a77110db07adf4c49632008641182e, type: 2}
+    - {fileID: 11400000, guid: 08cfb5e4d4affe569e400ffd76f8dce9, type: 2}
+  - Name: Sargassum
+    ElementConfigs:
+    - {fileID: 11400000, guid: 54408c85265adf43bf51c1b96d0c31e6, type: 2}
+    - {fileID: 11400000, guid: bb3fbd9956069db90aeaed742c68f08d, type: 2}
+    - {fileID: 11400000, guid: b8977c314d4e524dcf7737598123fda0, type: 2}
+    - {fileID: 11400000, guid: 9107a5b5b4ae8bdcefe668b6ee9696f5, type: 2}
+  - Name: SpiralGinger
+    ElementConfigs:
+    - {fileID: 11400000, guid: 16cb9e1273170ae48d452a57b7f7aafb, type: 2}
+    - {fileID: 11400000, guid: 67fd93db0c49b506007ead21202e6ff8, type: 2}
+    - {fileID: 11400000, guid: cf826e814a4657b9b9e04b3f09bf1e67, type: 2}
+    - {fileID: 11400000, guid: e767947388722073fb4c54ac62f1e8c2, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3923,6 +3947,14 @@ MonoBehaviour:
     Description: "Three have left already. The rest are waiting to hear back from them. Each element is its own plant."
   - Species: BottleGourd
     Description: "It has spent all summer making three bottles and has nothing to put in them. Each element is its own plant."
+  - Species: LionsMane
+    Description: "It has not had a haircut since it was a spore. Each element is its own plant."
+  - Species: Hoodia
+    Description: "It is listening for flies, on every channel. Each element is its own plant."
+  - Species: Sargassum
+    Description: "It has no roots, no ground and no plans to look for either. Each element is its own plant."
+  - Species: SpiralGinger
+    Description: "Mind the step. Mind the next one too. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
