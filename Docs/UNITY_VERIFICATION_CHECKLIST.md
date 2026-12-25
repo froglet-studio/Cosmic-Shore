@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Come In, Knock, Knock and That Makes Ten Legs (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Come In**: fly round the rim, down the slope past the ant and in between the jaws. Does it read as a pit?
+2. **Knock, Knock**: fly along the long finger to the tip, then up the arm and into one ear.
+3. **That Makes Ten Legs**: fly under him, between his legs and round the core. Do you notice the chicks' feet?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Mind the Children, Mostly Tail and Nobody Has Liked to Ask (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

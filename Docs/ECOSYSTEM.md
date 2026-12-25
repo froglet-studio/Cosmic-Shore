@@ -14648,6 +14648,14 @@ And three that carry more than they need to:
 
 They ask for young that ride on their mother, for a living trail that others can follow to find the creature, and for a part that does nothing at all and that other creatures cannot stop looking at.
 
+And three that are waiting for something:
+
+- **Do Come In**: an ant lion's pit in dry sand, with its jaws open round the core and an ant on the slope, walking up and going down.
+- **Knock, Knock**: an aye-aye on a bough, tapping on the core with its one long finger and listening for something inside.
+- **That Makes Ten Legs**: a jacana on the lily pads who has picked up all of his chicks under his wings. Only their legs show.
+
+They ask for a hunter that never moves and shapes the ground instead, for a listener that finds what is hidden by tapping, and for a parent that picks up its young and carries them off.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
