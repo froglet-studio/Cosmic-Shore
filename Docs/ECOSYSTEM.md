@@ -4558,7 +4558,6 @@ rides the Burst density grid rather than physics. No new colliders, no new queri
 
 **Crystals:** at most `2 × players` = 8 at intensity 1, each a single trigger collider.
 
-
 ## 30. A living heart is BLUE, and the crossing to lime TRAVELS (Aug 2026)
 
 **The rule (it was never in doubt): a crystal's ELEMENT is its shape, its COLOUR is who may
@@ -7897,7 +7896,6 @@ added, removed or resized.
    words (*"several fauna prefabs author cellData null or dangling"*) — so this is tidying
    rather than a defect.
 
-
 ## 40. Levels are retired; a heart is sized to its lifeform (Aug 2026)
 
 **A lifeform is its species and its ELEMENT, and nothing else.** The `Level` axis is deleted from
@@ -9204,7 +9202,6 @@ hand-keyed authoring, and the salvage-before-delete gate applies; it is simply n
 referenced. The general rule: **a legacy `Animation` component with a non-legacy clip is
 a feature that has never run, and it looks exactly like a feature that works.**
 
-
 ## 45. The Clawfish was never alive — a shipped species with no behaviour (Sep 2026)
 
 §44.8 recorded the Clawfish's state and deliberately did not paper over it. This is the
@@ -9850,7 +9847,6 @@ vectors, and `SpindleGrownSway.hlsl` adds them in the vertex stage, after `Spind
   ten renderers a Ray, and it is deliberate, because the numbers are per creature and change every frame.
 - Not measured: the cost of two more vertex channels on every spindle draw (read, multiplied by 0). Not seen in the
   editor: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, the Ray's entry, check 0.
-
 
 ## 48. Garland — a cell composed for the CAMERA, at a fifth of the weight (Sep 2026)
 
@@ -12435,7 +12431,6 @@ scenario can never freeze the next one. And it is not a lever: nothing in gamepl
 mode that wants less production tunes its spawn profile or its volume ladder, the way every shipped
 mode does. Explicit player acts are deliberately not gated (the Lifeform Matrix toy's releases).
 
-
 ## 60. A dead QuadFish's heart followed the vessel and could not be taken (Oct 2026)
 
 **Reported (2026-10-14):** the crystals left behind by dead QuadFish "look like they are part of a
@@ -14187,7 +14182,10 @@ Arches.
 - **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
 - **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
 
-<<<<<<< HEAD
+**Missing parts put back** (2026-12-24), eight cells. Where two prisms clip, the later one gives way, so a small part laid after the mass it stands on can
+vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
+ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
+
 **Bridges, dishes, lights and a coat** (2026-12-25), four cells:
 
 - **Great Spans**: three suspension bridges, each closed into a ring right round the world, one road over another above a rolling sea.
@@ -14201,11 +14199,6 @@ Arches.
 - **Canal Town**: three canals that run right round the ball, each lined with houses in a colour of its own, with arched bridges and boats.
 - **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
 - **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
-=======
-**Missing parts put back** (2026-12-24), eight cells. Where two prisms clip, the later one gives way, so a small part laid after the mass it stands on can
-vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
-ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
->>>>>>> claude/landscape-repairs-1
 
 **Sand, rain, a tune and a fair** (2026-12-24), four cells:
 

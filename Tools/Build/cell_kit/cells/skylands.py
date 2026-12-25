@@ -114,7 +114,7 @@ class Isle:
             c = self.coast(m)
             w.part = "river"
             for s in (-1, 0, 1):
-                path = [self.at(m + (0.055 * s + 0.09 * math.sin(7 * x)) * (0.5 + 0.5 * x), c * (0.24 + 0.78 * x), self.peak * (0.76 - 0.76 * x) ** 1.5 + 6) for x in np.linspace(0, 1, 12)]
+                path = [self.at(m + 0.09 * math.sin(7 * x) * (0.5 + 0.5 * x) + s * (15 + 5 * x) / (c * (0.24 + 0.78 * x)), c * (0.24 + 0.78 * x), self.peak * (0.76 - 0.76 * x) ** 1.5 + 6) for x in np.linspace(0, 1, 12)]
                 w.rod(path, 12, 5, 25, W.BLUE if s else self.last, normal=self.d)
             w.part = "fall"
             drop = self.r - GROUND - 14
