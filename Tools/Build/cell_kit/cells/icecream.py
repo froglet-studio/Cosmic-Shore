@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import land as order
 import world as W
 import wood as T
 from cells.cuckoo import bird
@@ -215,6 +216,7 @@ def build(w):
             fern(w, p, W.unit(U - P(s, 0, g) / 2600), k, 150, leaf_)
     for d in T.spread(14, 367, jitter=0.4):
         w.sow(d * (T.FLOOR + 2), d, W.WATER)
+    order.first(w, "ants")
 
 
 SHOTS = {

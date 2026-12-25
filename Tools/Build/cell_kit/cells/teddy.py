@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import land as order
 import world as W
 import wood as T
 from cells.cuckoo import bird
@@ -210,6 +211,7 @@ def build(w):
         tree(w, P(s, land(s, g), g), H_, 48, thread, leaf_, k, low=0.42, n=20, L=200)
     for d in T.spread(14, 353, jitter=0.4):
         w.sow(d * (T.FLOOR + 2), d, W.WATER)
+    order.first(w, "stuffing")
 
 
 SHOTS = {

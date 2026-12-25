@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 
+import land as order
 import world as W
 import wood as T
 from cells.cuckoo import bird
@@ -218,6 +219,7 @@ def build(w):
     for d in T.spread(14, 367, jitter=0.4):
         w.sow(d * (T.FLOOR + 2), d, W.WATER)
 
+    order.first(w, "great edge")
     room.open_starts(w)
 SHOTS = {
     "whole": {"pos": P(90, 320, 1090).tolist(), "target": P(0, 10, 0).tolist(), "fov": 122},
