@@ -33377,6 +33377,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Four forests, The Old Car to The Arbour (2026-12-25, `claude/forest-cells-24`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldcar,stavechurch,belltent,arbour}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Car: in by the open door, round the core, out through the windscreen, then underneath between the wheels.
+- [ ] The Stave House: in by the carved door between the posts, round the core, and out under the eaves.
+- [ ] Lights On: in between the flaps, round the lamp, and out along the ropes. No fir stands in the way of the door.
+- [ ] The Arbour: once round the walk under the grapes, then out between two posts into the court.
+
 ## 🔴 Four forests, The Watering Can to The Gramophone (2026-12-25, `claude/forest-cells-23`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{wateringcan,mitten,spinningwheel,gramophone}.py`.
