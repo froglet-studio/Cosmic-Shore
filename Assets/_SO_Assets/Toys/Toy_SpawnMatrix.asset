@@ -2336,6 +2336,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 01d365b49fd83bc428ddc0179426aff4, type: 2}
     - {fileID: 11400000, guid: 4eb02488ebe1d345aa353ad8a1531667, type: 2}
     - {fileID: 11400000, guid: d84d1fbe55eccca74abd5eff437d4eb6, type: 2}
+  - Name: InkCap
+    ElementConfigs:
+    - {fileID: 11400000, guid: d8575d3c116b6ee027ae1b4632a2eafd, type: 2}
+    - {fileID: 11400000, guid: fee967f63bf2b7255678b992d4e115a6, type: 2}
+    - {fileID: 11400000, guid: 7c87f554a9e85377f503e07873b28e62, type: 2}
+    - {fileID: 11400000, guid: c71175e0f9d082817273d5f335bcb661, type: 2}
+  - Name: NestCup
+    ElementConfigs:
+    - {fileID: 11400000, guid: 06e52c11c476671567de1565b0420adc, type: 2}
+    - {fileID: 11400000, guid: b020e01950c077387a10b651301669ee, type: 2}
+    - {fileID: 11400000, guid: 3eaf31cc0a4ea7ad857f68649feffdf2, type: 2}
+    - {fileID: 11400000, guid: 73634ce81cd7cbcc9b641bf49b30ea1e, type: 2}
+  - Name: Chilli
+    ElementConfigs:
+    - {fileID: 11400000, guid: be446269c12fb1cc92bc7805ea4a7985, type: 2}
+    - {fileID: 11400000, guid: 6155d6f1923b33315187bb791f5e4f90, type: 2}
+    - {fileID: 11400000, guid: 1689881c83d73343dcafe967da4507be, type: 2}
+    - {fileID: 11400000, guid: 5c37d2746d725090b2040686a760dd45, type: 2}
+  - Name: Chestnut
+    ElementConfigs:
+    - {fileID: 11400000, guid: d369d1bb3822f4740199d1c7ea6cf79f, type: 2}
+    - {fileID: 11400000, guid: 8c1b7eaf72c6e022e937c5bcb2cdea0d, type: 2}
+    - {fileID: 11400000, guid: 811003538c335fc1d76a5df88b266d83, type: 2}
+    - {fileID: 11400000, guid: 45da5ec88ddb2f525d8ec4e616382bda, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3147,6 +3171,14 @@ MonoBehaviour:
     Description: "A twine that climbs in a coil round something that is not there any more, hung with wide starred funnels. Up before you, always. Each element is its own plant."
   - Species: Coneflower
     Description: "A high spiked dome with its petals hanging down round it like a skirt. Everything with a tongue comes here in the end. Each element is its own plant."
+  - Species: InkCap
+    Description: "Tall shaggy bells on thin stems. The old ones run away at the edges, a drip at a time, until there is only the stem. Each element is its own plant."
+  - Species: NestCup
+    Description: "A crowd of deep cups, each with a clutch of small round eggs in it. No bird has ever admitted to this. Each element is its own plant."
+  - Species: Chilli
+    Description: "A small bush hung with long curved peppers. It is quite safe to look. Each element is its own plant."
+  - Species: Chestnut
+    Description: "A stout little tree hung with spiny burrs. The ripe ones have split, and there is something good in the middle. Mind your hull. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

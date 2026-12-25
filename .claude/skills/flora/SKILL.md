@@ -722,6 +722,9 @@ Each of these was wrong in the first picture and right after the change named.
   its tube, it was a hyacinth. Two-lipped mouths (a snapdragon) never read at any size: a flower on a spire must be a star, a bell, a cup or a hanging petal.
 * **A curl needs short prisms.** Wind a line round its direction (`wind` in `bed_figures.py`) with at least ten prisms to a turn; at six the hazel was a zigzag.
 * **A heart leaf or a round one wants a middle.** Two curved lobes alone draw a hoop; lay a wide tapering strap between them.
+* **Three big fruits beat five small ones.** A chestnut with five boughs, fifteen fans of leaves and five burrs was a bush of noise at 793 prisms; three boughs, a fan at
+  each end and three burrs a third larger were a chestnut at 542. When a plant tangles, cut the count and grow the part that names it.
+* **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
 

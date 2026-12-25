@@ -2044,6 +2044,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four plants of the wood: InkCap, NestCup, Chilli, Chestnut (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **InkCap**: do the drips hang from the rim of the two old bells and stay joined to it?
+2. **NestCup**: can you see the eggs from above and from the side, and fly over a cup without touching its lip?
+3. **Chilli**: do the peppers hang clear of one another and of the ground?
+4. **Chestnut**: are the three burrs plain to see under the leaves, two of them split with nuts inside?
+
 ## 🔴 Five garden plants: Hyacinth, Cabbage, CorkscrewHazel, MorningGlory, Coneflower (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
