@@ -11,7 +11,7 @@ from things import Big, angle, ball, eye, floor, limb, loose, turned
 KEY = "betterwithout"
 SEED = 929
 NAME = "Better With, or Better Without"
-DESCRIPTION = "An optician's, in the dark, with the good chart lit. The core is the eye that has come about its headaches. Five lenses stand in front of it, one behind another, and light comes down through all of them from the letters at the far end. You can fly it either way. The optician is leaning in with a small lamp, much closer than anybody has been in years, and is trying not to breathe. Round the walls there are ninety pairs of spectacles, and every one of them is looking at you."
+DESCRIPTION = "An optician's, in the dark, with the good chart lit. The core is the eye that has come about its headaches. Five lenses stand in front of it, one behind another, and light comes down through all of them from the letters at the far end. You can fly it either way. The optician is leaning in with a small lamp, much closer than anybody has been in years, and is trying not to breathe. Round the walls there are a hundred and thirteen pairs of spectacles, and every one of them is looking at you."
 ORIGIN = {
     "maker": "ground by hand from sand, and tried on one at a time",
     "today": "everybody in a cell looks at the core; here it looks back, and cannot make them out",
@@ -132,7 +132,7 @@ def pair(w, d, k, team, shape, far=WALL - 34):
 
 
 def shelves(w):
-    """Ninety of them."""
+    """Row upon row of them."""
     n = 0
     for a, la in enumerate((-0.74, -0.44, -0.14, 0.16, 0.46, 0.76)):
         many = int(round(math.tau * math.cos(la) * WALL / 330))
