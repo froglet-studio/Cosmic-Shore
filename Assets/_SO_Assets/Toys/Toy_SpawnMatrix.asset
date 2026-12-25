@@ -1725,6 +1725,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 56a7f5facd576e2155a22832299a7bd3, type: 2}
     - {fileID: 11400000, guid: fc10a457c34e4aae35f34af58c2ad2b0, type: 2}
     - {fileID: 11400000, guid: 96932ade41511031f01673ee17a28944, type: 2}
+  - Name: Pipa
+    ElementConfigs:
+    - {fileID: 11400000, guid: e4cfe9d6b6f797493486f782b7cacf27, type: 2}
+    - {fileID: 11400000, guid: f3c6d95241ef8bbfef9408c7faea24b6, type: 2}
+    - {fileID: 11400000, guid: 077b38d573248af4a82b3c78040d63d7, type: 2}
+    - {fileID: 11400000, guid: 1049223b4347a2b29ecf26bc94d6bcb1, type: 2}
+  - Name: Harlequin
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8fa054fbe6341a994e7d0751aa191c6b, type: 2}
+    - {fileID: 11400000, guid: 8fe6661de4b29391a03abd6baab8da6f, type: 2}
+    - {fileID: 11400000, guid: 75151ed81f0772b78a0e2abaaf67e999, type: 2}
+    - {fileID: 11400000, guid: b0d405e9c652002125b021f55a1bd8a1, type: 2}
+  - Name: VampireSquid
+    ElementConfigs:
+    - {fileID: 11400000, guid: 3d2ff6d41c0445e3e48415c6486f2347, type: 2}
+    - {fileID: 11400000, guid: f7d3fe19756fc37fcaf8f9f1e2988622, type: 2}
+    - {fileID: 11400000, guid: 6db18ad0eccedc489e00c2a201234a8b, type: 2}
+    - {fileID: 11400000, guid: 6c595552bd6bb28040d6747e09649399, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3389,6 +3407,12 @@ MonoBehaviour:
     Description: "It came to dinner four hundred million years early and brought its own fork."
   - Species: Gurnard
     Description: "It walks along the bottom like a brick, and then it opens. Nobody has told it that it can't fly."
+  - Species: Pipa
+    Description: "It looks like something that was stepped on. There are fourteen small faces in its back, and they are all looking at you."
+  - Species: Harlequin
+    Description: "A painted beetle with arms for a much larger one. It can shake your hand from over there."
+  - Species: VampireSquid
+    Description: "It is not a vampire and it is not a squid. It has the cloak because it likes the cloak."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
