@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 So This Is Where They Go, Everybody Be a Rock, She Has a Perfectly Good Door, The West Wind Has a Cold, That Is Not How Rainbows Work, It Was Only His Shadow, Nobody Shake Hands With It and He Got Some in His Own Eye (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **So This Is Where They Go** (under the sand): fly round among the guests. Do they read as ostriches hanging down through the roof?
+2. **Everybody Be a Rock** (a cave on the moon): can you find the one who is waving? Does the astronaut read at the door?
+3. **She Has a Perfectly Good Door** (a trapdoor spider): fly up between her legs to the lid. Is there room?
+4. **The West Wind Has a Cold** (the cave of the winds): fly along the gusts. Is it clear which one is the west wind?
+5. **That Is Not How Rainbows Work** (the end of a rainbow): follow the rainbow from the roof to the pot. Do the bands stay in order all the way?
+6. **It Was Only His Shadow** (a groundhog at home): does the shape on the wall read as his shadow, with its arms up?
+7. **Nobody Shake Hands With It** (a termite mound): follow the tongue from the door to the new boy. Does it read as a tongue?
+8. **He Got Some in His Own Eye** (the sandman): follow the queue of sheep all the way round to the gate. Do they read as sheep?
+
 ## 🔴 Has Everybody Gone, There Is No Such Thing as Tourists, He Has Promised, It Is Only Once a Month, No, Don't Tell Me, It Is Always the Same Note, Nobody Is Getting Out First and Is Somebody There (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

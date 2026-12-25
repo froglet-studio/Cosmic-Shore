@@ -208,6 +208,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   the core to face a corner, start the player there, and put the best things on the two far walls.
 - **A head can leave the core** (There Is No Such Thing as Tourists). With the core as a body and a long neck to a small head up in the light, the whole
   outline changes, and the player has somewhere to climb.
+- **One long thing can tie a cave together** (Nobody Shake Hands With It, That Is Not How Rainbows Work, 2026-12-25). A tongue, a rainbow or a scarf that
+  comes in at the door, goes all the way round behind the core and ends at the joke gives the player a line to fly, and every view has a piece of it.
+- **Turn a ribbon to face the first view.** Lay its plates flat on to the place where the player starts, not to the middle of the cell, or the last
+  stretch is seen edge on. Carry the side from one plate to the next, so it never flips where it hangs straight down.
+- **A shadow is a good character** (It Was Only His Shadow). Flat plates of one team on the wall, with eyes of another, read from everywhere and cost little.
+- **Ask what will not fit before writing.** A ball set into the core loses the part inside it. If more than a quarter of a part goes, `cell.py write`
+  refuses the cell, unless the part is named in CUT.
 - **Balance the teams with the back of the core.** The colour of the plates that the player sees last moves the volumes more than anything else does. Four
   cells went from the thinnest plates allowed to nearly full ones by giving the back half to the team that had least.
 - **The same thing in every hole, and one that is not** (Still Nothing). Twenty-three holes with one head each are a pattern, and the odd one out is a joke
