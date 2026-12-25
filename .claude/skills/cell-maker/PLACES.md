@@ -207,6 +207,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   make rings of colour round the core. Change the team every second one, so that the line is counted and not smeared.
 - **Rings inside rings are a whole cave by themselves** (One Drop, and Then Another, 2026-12-25). Twenty-odd centres on the wall, each with
   rings going out from it, cut off where the next one has already been and raised where two meet. One team to a centre, every second ring neutral.
+- **One wandering outline, used again and again, is a cave with no face in it** (There Was a Bump Once, 2026-12-25). Take a ring round the line of
+  sight, let its radius wander with the angle, and draw it at every size in an uneven run of colours, stepped back three to a stair.
+  Four or five small round eyes that cut across the bands are what make it an agate and not a target.
+- **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
+  to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
+- **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a
+  sine, read as a carpet at once, and sixteen of them going round is a crowd.
+- **Search for the plural.** "Snow globe" with a word end after it does not find "Snow Globes".
 - **Everybody who matters goes in the first picture.** Seen from the way in, a ring of people round the middle is two people: the others are behind
   the core or beside the camera. Put them left, right, and low on both sides.
 - **Search your own drafts too.** A cave that is drawn and not yet committed is in no branch: dominoes were drawn twice in one evening.

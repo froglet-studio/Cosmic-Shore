@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Had Only Just Settled, Have You Tried Holding It, He Has a Note from His Doctor, There Was a Bump Once, It Is Not That Sort of Cushion, There Were Only Three Things to Remember, It Is Not the Moon and She Is Not On Until Nine (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Had Only Just Settled** (a snow globe): do the flakes read as snow in the air? Find the eye that is looking in.
+2. **Have You Tried Holding It** (a hill with hiccups): do the table, the cups and the cat read as jumped, and not as floating?
+3. **He Has a Note from His Doctor** (the wolf and the three pigs): find all three houses, and the glass of water.
+4. **There Was a Bump Once** (an agate): do the bands read as one stone? Fly down into the crystals at the back.
+5. **It Is Not That Sort of Cushion** (flying carpets): is there room to fly between them, and to go along with one?
+6. **There Were Only Three Things to Remember** (Icarus): do the wings read as wings from in front and from behind?
+7. **It Is Not the Moon** (moths round a lamp): do the lines read as the way that somebody flew? Is there room to follow one?
+8. **She Is Not On Until Nine** (the moon in her curlers): do the stars read as stars on pegs? Find the one in the tub.
+
 ## 🔴 About Your Roof, They Only Know the One, Boo, If That Is All Right, I Expect You Are All Wondering, Everything Tastes of Spoon, He Nearly Had It That Time, One Drop, and Then Another and One of Us Will Have to Go Back (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
