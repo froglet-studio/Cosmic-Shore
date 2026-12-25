@@ -356,6 +356,14 @@ Lessons from the pictures so far:
   timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow.
   Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
+- **When one thing is the subject, let nothing else wear its team.** A lost aeroplane was a grey tube among trees until no tree had the
+  metal's colour. A wall that is itself a crowd (Plumage, Ripples) hides flowers the same way; Veins does not.
+- **A manufactured thing is one colour and white.** A carousel's canvas, a snow globe's base or a thread's beads in all three teams is confetti;
+  in one team with pale stripes it is recognised at once, and the next ride along takes the next team.
+- **One field over the whole world gives a cell a story that can be flown**: a fright that has shut half the leaves, one bearing every fan
+  stands on, one wind.
+- **`cell.py muddle` only points.** Three Downs scores worst of all and is right: a step there is one pilot's floor and another's wall, and the
+  colour says which. Look at a picture before you recolour.
 - **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
   gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
 - **Read the "refused: part n of m" lines of every `write`.** Each one is a hole. Thirty-four parts had gone missing this way, eleven of them whole:
