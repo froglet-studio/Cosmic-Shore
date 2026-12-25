@@ -2443,7 +2443,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2486,7 +2486,9 @@ Not opened in Unity. Toy Box, Cell Selector.
 33. **Tell the Next One**: come down inside the wire into the swelling, pass through the crowd of bags, and cross the gap through one of the burst mouths to the gates on the other side. Is it clear which way the message is going?
 34. **Breathing Room**: fly in at the mouth of the leaf, between the two cells and past the core, and through the rooms behind. Can you see the green lamps through the walls, and is there always a way on from one room to the next?
 35. **Don't Pick at It**: fly through the tear in the wall, under the net and out between two of the ropes. Can you get out again without feeling stuck, and does the net look like ropes rather than strips?
-36. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+36. **One Eye Is Plenty**: go in between the hoops of its back, round the core, out underneath among the paddles and along a feeler to the tip. Does it read as one animal from the front, and are the small green rafts in the way of a fast ship?
+37. **Exactly Half of It**: fly the long cut at the waist in to the core, out over the face, and down one of the branches between two arms. Can you tell the two halves apart, and is the cut wide enough to fly at speed?
+38. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
    Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
    Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
    (recoloured, no form changed): does each kind of thing read as one thing from across the cell?

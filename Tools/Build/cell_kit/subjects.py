@@ -25,6 +25,8 @@ GROUPS = (
     ("foraminifera", "globigerina", "round rooms"),
     ("rotifer", "wheel animal"),
     ("daphnia", "water flea"),
+    ("copepod", "cyclops", "one eye is plenty", "no longer than a comma"),
+    ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
     ("dinoflagellate", "glowing", "stirred the sea"),
