@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Did Not Look This High from Down There, I Had Just Cleared That, and Somebody Has to Go First (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A diving tower, snow ploughs and wires from tower to tower". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Look This High from Down There**: Fly up the ladder past the queue and stand at the end of the top board.
+2. **I Had Just Cleared That**: Fly along the bottom of the road between the snow walls, then under a wave.
+3. **Somebody Has to Go First**: Get on a wire at the top of a tower and follow it down to the next.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Nearly Lines Up, Every One a Winner, and It Is in Here Somewhere (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Wallpaper, a hoopla stall and a needle in a haystack". Never run in Unity. Toy Box, Cell Selector.

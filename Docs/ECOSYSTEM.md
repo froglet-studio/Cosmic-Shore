@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A diving tower, snow ploughs and wires from tower to tower** (2026-12-25), three cells:
+
+- **It Did Not Look This High from Down There**: The core is a swimming pool with lanes and swimmers. A diving tower goes up from it almost to the wall of the cell, strung with flags, with divers coming off the lower boards. One person stands at the end of the top board and the queue behind goes all the way down the ladder and round the pool.
+- **I Had Just Cleared That**: Deep snow covers the whole core. A road is cut through it twice as deep as a car and winds all the way round, and three ploughs are clearing it, each throwing a great curling wave of snow to one side. Ten cars are buried beside it with people digging.
+- **Somebody Has to Go First**: Seven tall towers stand round the core with a wire from the top of each down to the foot of the next. Riders are coming down the wires with their legs out, and three people on every platform are being polite about whose turn it is.
+
 **Wallpaper, a hoopla stall and a needle in a haystack** (2026-12-25), three cells:
 
 - **It Nearly Lines Up**: The inside of a great hoop is being papered with big flowers on a running stem. Six strips meet as they should, the seventh was hung too high, and every stem after it is wrong as well. The last strip has come away at the top and is folding over the person on the ladder. The core is the lampshade.
