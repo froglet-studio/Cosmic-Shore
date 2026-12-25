@@ -121,7 +121,9 @@ namespace CosmicShore.Gameplay
             /// <summary>Conveyor (2026-12-25, whole-body travel): each member keeps a direction along the colony's medial line and
             /// streams that way over the surface until it is within CEnd (share of the body's length) of the head or tail, then
             /// turns back, so members travel the whole body. Conv blends it with the side-axis stream: 0 = as before.</summary>
-            public float Conv = 0f, CEnd = 0.12f;
+            /// <summary>CMass 1: a member's place along the body is the share of the body's mass behind it (not its share of the
+            /// length), so turns land in the bulk and a thin tip (bill, tentacle) never holds a turn the bodies can't reach.</summary>
+            public float Conv = 0f, CEnd = 0.12f, CMass = 0f;
             public int Style = 1, Cycle = 240;
 
             /// <summary>The lab's "balanced" recipe (stage 2, plain pull seed 2; the ecology page's recipe.json).</summary>
@@ -145,7 +147,7 @@ namespace CosmicShore.Gameplay
                     case "sl": Sl = v; return true; case "pa0": Pa0 = v; return true; case "tilt": Tilt = v; return true;
                     case "wc": Wc = v; return true; case "eps": Eps = v; return true; case "mmin": MMin = v; return true;
                     case "roll": Roll = v; return true; case "rlev": RLev = v; return true;
-                    case "conv": Conv = v; return true; case "cend": CEnd = v; return true;
+                    case "conv": Conv = v; return true; case "cend": CEnd = v; return true; case "cmass": CMass = v; return true;
                     case "mmax": MMax = v; return true; case "style": Style = (int)v; return true; case "cycle": Cycle = (int)v; return true;
                 }
                 return false;
@@ -170,7 +172,7 @@ namespace CosmicShore.Gameplay
             public float Cx, Cy, Cz, X0, X1, Len, Vox;
             public byte[][][] Lev;          // [level][phase][voxel], 0..255
             /// <summary>The medial line per phase (school.js makeField F.med): the ends along x and a unit tangent per x slice.</summary>
-            public float[] MedX0, MedX1; public float[][] MedT;
+            public float[] MedX0, MedX1; public float[][] MedT, MedCm;
             byte[][][] _max;                // the largest value within two voxels, per level and phase (built lazily)
             readonly byte[][] _occ;         // [phase][voxel] 0/1 (the target)
             readonly float[][] _spine;      // [phase][stations x 3] (station places along the body, sorted by x)
@@ -224,7 +226,7 @@ namespace CosmicShore.Gameplay
             // centroid (y, z) of every x slice of the target solid, gaps filled, smoothed over 9 slices; tangent from 5 slices apart
             void Medial()
             {
-                MedX0 = new float[K]; MedX1 = new float[K]; MedT = new float[K][];
+                MedX0 = new float[K]; MedX1 = new float[K]; MedT = new float[K][]; MedCm = new float[K][];
                 var cy = new float[W]; var cz = new float[W]; var cnt = new float[W]; var sy = new float[W]; var sz = new float[W];
                 for (int k = 0; k < K; k++)
                 {
@@ -249,7 +251,9 @@ namespace CosmicShore.Gameplay
                         int a = Math.Max(0, w - 2), b = Math.Min(W - 1, w + 2); float dx = b - a, dy = sy[b] - sy[a], dz = sz[b] - sz[a], l = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
                         if (l == 0) l = 1; t[w * 3] = dx / l; t[w * 3 + 1] = dy / l; t[w * 3 + 2] = dz / l;
                     }
-                    MedX0[k] = m0; MedX1[k] = m1; MedT[k] = t;
+                    var cm = new float[W]; double tot = 0; for (int w = 0; w < W; w++) { tot += cnt[w]; cm[w] = (float)tot; }
+                    for (int w = 0; w < W; w++) cm[w] = (float)(cm[w] / Math.Max(1.0, tot));
+                    MedX0[k] = m0; MedX1[k] = m1; MedT[k] = t; MedCm[k] = cm;
                 }
             }
 
@@ -582,7 +586,7 @@ namespace CosmicShore.Gameplay
                     if (P.Conv > 0 && q > 1e-4f)
                     {
                         int mk = (int)MathF.Round(ph, MidpointRounding.AwayFromZero) % K, xi = Math.Max(0, Math.Min(F.W - 1, (int)MathF.Round(x, MidpointRounding.AwayFromZero)));
-                        float at = Math.Max(0, Math.Min(1, (x - F.MedX0[mk]) / Math.Max(1, F.MedX1[mk] - F.MedX0[mk])));
+                        float at = P.CMass > 0 ? F.MedCm[mk][xi] : Math.Max(0, Math.Min(1, (x - F.MedX0[mk]) / Math.Max(1, F.MedX1[mk] - F.MedX0[mk])));
                         if (at > 1 - P.CEnd) _cdir[i] = -1; else if (at < P.CEnd) _cdir[i] = 1;
                         float gx = _a2[1] / q, gy = _a2[2] / q, gz = _a2[3] / q, mx = F.MedT[mk][xi * 3], my = F.MedT[mk][xi * 3 + 1], mz = F.MedT[mk][xi * 3 + 2], dn = mx * gx + my * gy + mz * gz;
                         float cx = (mx - dn * gx) * _cdir[i], cy = (my - dn * gy) * _cdir[i], cz = (mz - dn * gz) * _cdir[i], cl = MathF.Sqrt(cx * cx + cy * cy + cz * cz);

@@ -67,7 +67,10 @@ function makeField(G, opt) { opt = opt || {}; const [D, H, W] = G.dims, n = D * 
     for (let w = 0; w < W; w++) if (!cnt[w]) { let a = w, b = w; while (a > 0 && !cnt[a]) a--; while (b < W - 1 && !cnt[b]) b++; const ya = cnt[a] ? cy[a] : cy[b], yb = cnt[b] ? cy[b] : ya, za = cnt[a] ? cz[a] : cz[b], zb = cnt[b] ? cz[b] : za, f = b > a ? (w - a) / (b - a) : 0; cy[w] = ya + (yb - ya) * f; cz[w] = za + (zb - za) * f; }
     const sy = new Float32Array(W), sz = new Float32Array(W); for (let w = 0; w < W; w++) { let a = 0, b = 0; for (let q = -4; q <= 4; q++) { const u = Math.max(0, Math.min(W - 1, w + q)); a += cy[u]; b += cz[u]; } sy[w] = a / 9; sz[w] = b / 9; }
     const t = new Float32Array(W * 3); for (let w = 0; w < W; w++) { const a = Math.max(0, w - 2), b = Math.min(W - 1, w + 2), dx = b - a, dy = sy[b] - sy[a], dz = sz[b] - sz[a], l = Math.hypot(dx, dy, dz) || 1; t[w * 3] = dx / l; t[w * 3 + 1] = dy / l; t[w * 3 + 2] = dz / l; }
-    F.med.push({ x0: m0, x1: m1, t }); }
+    // cm = share of the solid at or behind each x slice: with cmass on, a member's place is the share of the body's MASS behind
+    // it, so turns land inside the bulk and a thin tip (bill, tentacle, tail filament) never holds a turn bodies can't reach
+    const cm = new Float32Array(W); let tot = 0; for (let w = 0; w < W; w++) { tot += cnt[w]; cm[w] = tot; } for (let w = 0; w < W; w++) cm[w] /= Math.max(1, tot);
+    F.med.push({ x0: m0, x1: m1, t, cm }); }
   return F; }
 
 // ---------------------------------------------------------------- the bodies a swarm is made of
@@ -90,7 +93,7 @@ function compose(LIB, total, kind, rnd, tokens) { if (kind === 'rand') kind = ['
   return list; }
 
 // ---------------------------------------------------------------- the swarm
-const DEF = { theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, tfine: 0, roll: 0, rlev: -1, flat: -1, slots: 0, spull: 0.15, spat: 0.4, sinset: 0.6, sl: 1, pa0: 0, tilt: 0, wc: 0, conv: 0, cend: 0.12, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
+const DEF = { cmass: 0, theta: 0.8, hold: 0.25, hin: 0.3, rho: 0.9, press: 0.5, circ: 1.0, cs: 0.7, cover: 0.6, visc: 0.15, v0: 0.42, acc: 0.06, turn: 0.22, prec: 0.004, style: 1, blind: -1, vac: 0.6, fit: 0.5, tfull: 0, rel: 0, tfine: 0, roll: 0, rlev: -1, flat: -1, slots: 0, spull: 0.15, spat: 0.4, sinset: 0.6, sl: 1, pa0: 0, tilt: 0, wc: 0, conv: 0, cend: 0.12, eps: 2e-4, cycle: 240, mmin: 0.12, mmax: 1.2 };
 function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, DEF, Pin || {}), N = list.length;
   // the mimic's scale m (mimic length / the giant's length) from an area rule: the members' footprints cover a share `cover` of the giant's surface
   let foot = 0; for (const it of list) { const b = BODIES[it.form], e = b.el[it.el]; foot += Math.PI * b.hl * b.hw * e * e; }
@@ -157,7 +160,7 @@ function makeSchool(F, G, BODIES, list, Pin, rnd) { const P = Object.assign({}, 
         F.sample(Math.min(SIG.length - 1, lam[i] + P.sl), ph, x, y, z, S2); const q = Math.hypot(S2[1], S2[2], S2[3]); let tx = 0, ty = 0, tz = 0;
         if (q > 1e-4) { const gx = S2[1] / q, gy = S2[2] / q, gz = S2[3] / q; tx = gy * az - gz * ay; ty = gz * axl - gx * az; tz = gx * ay - gy * axl;
           if (P.tfull > 0) { const tl = Math.hypot(tx, ty, tz), k = Math.min(1, tl / P.tfull) / (tl || 1); tx *= k; ty *= k; tz *= k; } }
-        if (P.conv > 0 && q > 1e-4) { const M = F.med[Math.round(ph) % F.K], xi = Math.max(0, Math.min(F.W - 1, Math.round(x))), at = Math.max(0, Math.min(1, (x - M.x0) / Math.max(1, M.x1 - M.x0)));
+        if (P.conv > 0 && q > 1e-4) { const M = F.med[Math.round(ph) % F.K], xi = Math.max(0, Math.min(F.W - 1, Math.round(x))), at = P.cmass ? M.cm[xi] : Math.max(0, Math.min(1, (x - M.x0) / Math.max(1, M.x1 - M.x0)));
           if (at > 1 - P.cend) cdir[i] = -1; else if (at < P.cend) cdir[i] = 1;
           const gx = S2[1] / q, gy = S2[2] / q, gz = S2[3] / q, mx = M.t[xi * 3], my = M.t[xi * 3 + 1], mz = M.t[xi * 3 + 2], dn = mx * gx + my * gy + mz * gz;
           let cx = (mx - dn * gx) * cdir[i], cy = (my - dn * gy) * cdir[i], cz = (mz - dn * gz) * cdir[i]; const cl = Math.hypot(cx, cy, cz) || 1;

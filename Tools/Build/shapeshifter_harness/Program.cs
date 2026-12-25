@@ -340,7 +340,10 @@ public static class Program
 
         // B30. CONVEYOR (whole-body travel, 2026-12-25) against school.js with conv on: the medial line at two phases, every
         // member's place after 1, 10, 40 and 120 steps, and its direction along the body; with conv 0 B21 is unchanged
-        var convPath = Path.Combine(Path.GetDirectoryName(path)!, "murmuration_conveyor_reference.json");
+        // run twice: turning by length (cend of the medial span) and by body mass (cmass 1, the mass share line also checked)
+        foreach (var (convFile, convLabel) in new[] { ("murmuration_conveyor_reference.json", "B30"), ("murmuration_conveyor_mass_reference.json", "B30m") })
+        {
+        var convPath = Path.Combine(Path.GetDirectoryName(path)!, convFile);
         using var cdoc = JsonDocument.Parse(File.ReadAllText(convPath));
         var cr = cdoc.RootElement;
         float medWorst = 0;
@@ -350,10 +353,12 @@ public static class Program
             medWorst = MathF.Max(medWorst, MathF.Abs(field.MedX0[k] - (float)md.GetProperty("x0").GetDouble()));
             medWorst = MathF.Max(medWorst, MathF.Abs(field.MedX1[k] - (float)md.GetProperty("x1").GetDouble()));
             var tt = md.GetProperty("t"); for (int q = 0; q < tt.GetArrayLength(); q++) medWorst = MathF.Max(medWorst, MathF.Abs(field.MedT[k][q] - (float)tt[q].GetDouble()));
+            if (md.TryGetProperty("cm", out var cmEl)) for (int q = 0; q < cmEl.GetArrayLength(); q++) medWorst = MathF.Max(medWorst, MathF.Abs(field.MedCm[k][q] - (float)cmEl[q].GetDouble()));
         }
         var cset = new ShapeshifterMurmuration.Settings();
         foreach (var kv in r.GetProperty("settings").EnumerateObject()) cset.Set(kv.Name, (float)kv.Value.GetDouble());
         cset.Set("conv", (float)cr.GetProperty("conv").GetDouble()); cset.Set("cend", (float)cr.GetProperty("cend").GetDouble());
+        if (cr.TryGetProperty("cmass", out var cmassEl)) cset.Set("cmass", (float)cmassEl.GetDouble());
         var cs = new ShapeshifterMurmuration(field, cset, hl, hw, pr);
         Load(init, "px", cs.Px); Load(init, "py", cs.Py); Load(init, "pz", cs.Pz); Load(init, "vx", cs.Vx); Load(init, "vy", cs.Vy); Load(init, "vz", cs.Vz);
         Load(init, "hx", cs.Hx); Load(init, "hy", cs.Hy); Load(init, "hz", cs.Hz);
@@ -371,8 +376,9 @@ public static class Program
             }
             if (t == 1) cw1 = w; else if (t == 10) cw10 = w; else if (t == 40) cw40 = w; else cw120 = w;
         }
-        Bar("B30 the conveyor carries members along the body as the lab's does", medWorst < 1e-4f && cw1 < 1e-4f && cw10 < 1e-3f && cw40 < 0.01f && cw120 < 0.05f,
+        Bar(convLabel == "B30" ? "B30 the conveyor carries members along the body as the lab's does" : "B30m the conveyor turning by body mass matches the lab's", medWorst < 1e-4f && cw1 < 1e-4f && cw10 < 1e-3f && cw40 < 0.01f && cw120 < 0.05f,
             $"medial line off {medWorst:0.000000}; worst member {100f * cw1:0.0000}% / {100f * cw10:0.000}% / {100f * cw40:0.00}% / {100f * cw120:0.00}% of the body after 1 / 10 / 40 / 120 steps");
+        }
     }
 
     // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench
