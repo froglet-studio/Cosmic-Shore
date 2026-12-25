@@ -2436,7 +2436,7 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
-## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, and 26 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2448,9 +2448,11 @@ Not opened in Unity. Toy Box, Cell Selector.
    stuck in a room?
 5. **A Pinch of Salt**: fly a straight lane from one side of the grain to the other, then follow a loose ball with its ring of water. Do the lanes stay open
    at speed?
-6. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+6. **Rise and Sink**: follow one corridor from the open end of the bone to the other, then drop through a hole in the floor. Are the corridors wide enough
+   for the largest ship?
+7. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
    Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
-   Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze**
+   Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
    (recoloured, no form changed): does each kind of thing read as one thing from across the cell?
 
 ## 🔴 Cell kit: Two Metres, and eight cells coloured by what a thing is (Garrett, 2026-12-25)

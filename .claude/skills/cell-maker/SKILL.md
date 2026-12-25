@@ -452,6 +452,10 @@ Lessons from the pictures so far:
   rim of another team round each doorway: the rims say where to fly. Then count the doorways and swell any room with fewer than two.
 - **Order needs lines, not only things in rows.** A grid of balls read as a cloud until thin pale bars joined each ball to the next, and until every ball
   of a kind was the same ball turned the same way (A Pinch of Salt). Aim the main camera straight down the rows.
+- **When one part is too big for one team, split it where nature does.** Pine trunks alone broke the balance; dark bark below and orange above, as real pines
+  have, fixed it and looked better than either (The Crooked Wood). `paint` takes a function of (where, index).
+- **A building wrapped round the core is a strong whole:** a few floors, winding walls between them, and corridors that run its full length (Rise and Sink).
+  Leave it open at the end the camera sees, so that the storeys show.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
