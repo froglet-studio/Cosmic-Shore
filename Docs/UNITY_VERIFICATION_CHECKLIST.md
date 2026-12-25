@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mended, A Winter of Breaths and Nine Holes (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Mended pots, a frozen lake and crazy golf". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mended**: fly in through a missing sherd and out by the mouth. Do the gold seams read from far off?
+2. **A Winter of Breaths**: climb beside a stack, or through its rings, to a crack and follow it. Does it feel like being inside ice?
+3. **Nine Holes**: loop the loop, then go under a castle gate and between a mill's legs. Is there room in each?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Old Light, Playtime and Which Way the Wind Blows (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A burst star, a playground and a town of weathervanes". Never run in Unity. Toy Box, Cell Selector.

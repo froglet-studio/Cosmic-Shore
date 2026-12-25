@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Mended pots, a frozen lake and crazy golf** (2026-12-25), three cells:
+
+- **Mended**: nine great broken pots joined again with gold seams, each with a sherd or two never found, over a mended floor and inside the last sherds of a pot as large as the world.
+- **A Winter of Breaths**: the inside of a frozen lake: thirty-four stacks of flat bubbles, one for each day, climbing from the mud to the great cracks in the roof.
+- **Nine Holes**: crazy golf right round the world: loops, mills, castles, volcanoes and a pipe, with numbered flags, balls still in the air and four huge clubs.
+
 **A burst star, a playground and a town of weathervanes** (2026-12-25), three cells:
 
 - **Old Light**: what an exploded star leaves behind: a net of thick threads, thirty fingers of gas with caps like mushrooms, eight fast lumps with bow waves, and the torn front of the blast out by the wall.
