@@ -1761,6 +1761,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 0419dd3465efc554c5e7f04081a07e83, type: 2}
     - {fileID: 11400000, guid: dde20aa5aff273b9cb993cc67ae09869, type: 2}
     - {fileID: 11400000, guid: 0b3c1206feff19796cbce9c352bc0090, type: 2}
+  - Name: Colugo
+    ElementConfigs:
+    - {fileID: 11400000, guid: c612f611ee95338d607e4c3721680e0a, type: 2}
+    - {fileID: 11400000, guid: b12f76e652bc183201cdc5b2f4025aae, type: 2}
+    - {fileID: 11400000, guid: 7750fadd8d96271bceaf6655c959c14b, type: 2}
+    - {fileID: 11400000, guid: 3e48170e6705767c82d8df7623ecdcce, type: 2}
+  - Name: Matamata
+    ElementConfigs:
+    - {fileID: 11400000, guid: b5eada6b7aac988fc7f26de515f4ab99, type: 2}
+    - {fileID: 11400000, guid: 316579cff1405289fc5257076e61ea2b, type: 2}
+    - {fileID: 11400000, guid: f95c21a531ab94ed87cd64d81dd3e90f, type: 2}
+    - {fileID: 11400000, guid: f2f6bba3ee5769e4a51ef62fe8c83a8d, type: 2}
+  - Name: Snakefly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 106943bdc41465ee6b326ac5bdd46d07, type: 2}
+    - {fileID: 11400000, guid: bc939674154e9c7c64b59d024861ff77, type: 2}
+    - {fileID: 11400000, guid: 93547d74b15d64777baaa8ec5054d9eb, type: 2}
+    - {fileID: 11400000, guid: e45441e95a9b8e76698fd9cf058cdcce, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3437,6 +3455,12 @@ MonoBehaviour:
     Description: "It leaves its house backwards, so as not to crease anything. It is right to."
   - Species: Cassida
     Description: "You can see right through the edge of it, and it hopes that you will."
+  - Species: Colugo
+    Description: "It is not a lemur and it does not fly. It has a face like a question and it has already left."
+  - Species: Matamata
+    Description: "It looks like something that fell off a tree and it smiles like something that didn't."
+  - Species: Snakefly
+    Description: "Somebody gave a fly the front of a cobra. It has never once apologised."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

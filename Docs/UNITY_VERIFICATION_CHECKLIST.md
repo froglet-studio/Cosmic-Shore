@@ -2209,6 +2209,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 65. **HornWeaver, Walliserops, Gurnard**: ride each in all four elements. Do the spider's horns stay rigid on its shield, does the trilobite's fork hold steady while its ribs ripple, and do the Gurnard's fans ripple as one sheet with the edge staying joined to the rays?
 66. **Pipa** (a Surinam toad), **Harlequin** (a long-armed beetle), **VampireSquid**: ride each in all four elements. Do the Pipa's fourteen pits stay in its back as it kicks, do the Harlequin's long arms reach without passing through its feelers, and does the VampireSquid's cloak open and close as one sheet?
 67. **Fulgora** (a peanut-headed lanternfly), **Quetzal**, **Cassida** (a tortoise beetle): ride each in all four elements. Do the Fulgora's eyes stay in the middle of its back wings, does the wave run down both of the Quetzal's plumes without their edges coming apart, and does the Cassida's rim look clear while its toes patter?
+68. **Colugo** (a gliding kite of skin), **Matamata** (a leaf-like turtle), **Snakefly**: ride each in all four elements. Does the Colugo's sheet stay in one piece at its four corners while it ripples, do the Matamata's flaps drift without crossing its shell, and does the Snakefly's neck stay straight while its wings beat?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
