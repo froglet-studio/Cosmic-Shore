@@ -2436,9 +2436,9 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
-## 🔴 Cell kit: twenty-five cells with empty skies, filled (Garrett, 2026-12-25)
+## 🔴 Cell kit: thirty cells with empty skies, filled (Garrett, 2026-12-25)
 
-Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories, The Docks, Snow Globes, House of Cards, Night at the Fair, Dragon Festival, Music Box, Next in Line, Ship Graveyard, Comets, Full Sail, Tea for Giants, Balloon Fiesta, Nothing Sticks, Marble Run, The Caravan Rests and One Drop of Rain. Not opened in Unity. Toy Box, Cell Selector.
+Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories, The Docks, Snow Globes, House of Cards, Night at the Fair, Dragon Festival, Music Box, Next in Line, Ship Graveyard, Comets, Full Sail, Tea for Giants, Balloon Fiesta, Nothing Sticks, Marble Run, The Caravan Rests, One Drop of Rain, Glasswing, Eruption, Peacock, Rise and Sink and Endgame. Not opened in Unity. Toy Box, Cell Selector.
 
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?

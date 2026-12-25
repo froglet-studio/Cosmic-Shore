@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "chess"
@@ -181,6 +182,14 @@ def taken(w):
         laid += 1
 
 
+def around(w):
+    """And nobody is watching the clock. Everybody's has stopped at a different time."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(26, 150, 290)):
+        f = np.array([math.sin(1.7 * k), math.cos(2.9 * k), math.sin(0.9 * k + 2)])
+        setting.clock(w, p, f, W.unit(p) + 0.3 * f[::-1], 92 + 20 * ((k * 0.618) % 1), W.TEAMS[k % 2], W.TEAMS[2], seed=k)
+
+
 def build(w):
     for n, (f, i, j, kind, side) in enumerate(BOARD):
         d, a, b = square(f, i, j)
@@ -189,6 +198,7 @@ def build(w):
     board(w)
     think(w)
     taken(w)
+    around(w)
 
 
 def by(n, x, y, z, tz, fov=86):

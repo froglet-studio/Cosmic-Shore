@@ -10,6 +10,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "risesink"
@@ -66,6 +67,15 @@ def holes():
 
 
 HOLES = holes()
+
+
+def around(w):
+    """What the owner of the bone left behind the last time it was frightened: ink, still curling."""
+    e = setting.Empty(w, W.unit(np.array(SHOTS["whole"]["pos"])), 420)
+    a = W.unit([0.3, 1.0, 0.4])
+    way = lambda p: np.cross(a, p) + 280 * a * math.sin(p[0] / 210) + 0.35 * p * math.cos(p[2] / 190)
+    for k, L in enumerate(e.lines(17, way, 640, 110, 260, 280)):
+        setting.ink(w, L, SHIELD if k % 4 else WALL, wide=78, seed=k)
 
 
 def build(w):
@@ -145,6 +155,7 @@ def build(w):
         w.sow(p, W.unit(p), (W.BED, W.LEDGE, W.CLIMB, W.WATER)[k // 2 % 4])
     land.first(w, "wall", "ledge")
     room.open_starts(w)
+    around(w)
 
 
 def eye(p, q, fov=92, up=None):

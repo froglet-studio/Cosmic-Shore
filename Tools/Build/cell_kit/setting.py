@@ -7,7 +7,7 @@
 
 and a few things to put there, each with the colours handed in: `feather`, `pondweed`, `eddy`, `page`, `waveform`, `bough`, `shoal`,
 `scale`, `gull`, `swell`, `flake`, `card`, `burst`, `lantern`, `punched`, `seagrass`, `bubbles`, `meteor`, `cloud`, `sugar`, `biscuit`, `kite`,
-`drop`, `marble`, `camel`. They are made for
+`drop`, `marble`, `camel`, `reed`, `parasol`, `ink`, `clock`. They are made for
 the cells that first needed them. Choose what the subject itself would leave in the air, and never the same for two neighbours.
 """
 from __future__ import annotations
@@ -513,3 +513,104 @@ def camel(w, c, ahead, up, size, dom, load, step=0.0):
     bar(at(0.60, 0.00), at(0.74, 0.36), 0.10, dom)
     bar(at(0.71, 0.42), at(0.98, 0.36), 0.12, dom)
     bar(at(-0.42, 0.06), at(-0.50, -0.22), 0.035, dom)
+
+
+def reed(w, L, leaf, head, wide=17.0, seed=0):
+    """A bulrush: a round stem, blades that leave it low and arch over, and the brown velvet head with a spike on top."""
+    n = len(L)
+    w.part = "reed"
+    w.rod(L, wide, wide * 0.8, 34, W.BLUE, normal=W.unit, taper=lambda t: 1.1 - 0.5 * t, fill=0.92)
+    for k in range(4):
+        i = int(n * (0.06 + 0.13 * k))
+        g = W.unit(L[min(i + 1, n - 1)] - L[i])
+        x, y = W.tangent_pair(g)
+        a = 2.4 * k + seed
+        o = x * math.cos(a) + y * math.sin(a)
+        P, p, d = [], L[i] + o * wide, W.unit(g + o * 0.35)
+        for q in range(11):
+            P.append(p)
+            d = W.unit(d + o * 0.05 - g * 0.013 * q)
+            p = p + d * 31
+        w.rod(np.array(P), wide * 1.5, 6, 32, leaf, normal=np.cross(g, o), taper=lambda t: 1.1 - 0.85 * t, fill=0.93)
+    a, b = int(n * 0.76), int(n * 0.93)
+    w.part = "reed head"
+    for i in range(a, b):
+        g = W.unit(L[i + 1] - L[i - 1])
+        x, y = W.tangent_pair(g)
+        r = 25 * math.sin(math.pi * (i - a + 0.9) / (b - a + 0.8)) ** 0.35
+        for j in range(7):
+            f = math.tau * (j + 0.5 * (i % 2)) / 7
+            o = x * math.cos(f) + y * math.sin(f)
+            w.plate(L[i] + o * r, o, g, (math.tau * r / 7 * 0.88, 9, np.linalg.norm(L[i + 1] - L[i]) * 0.9), head)
+
+
+def parasol(w, c, up, R, one, two, seed=0):
+    """A paper parasol, open: eight ribs, cloth in two colours sagging between them, a fringe, and a crook to the handle."""
+    x, y = W.tangent_pair(up)
+    at = lambda t, f: c + (x * math.cos(f) + y * math.sin(f)) * R * math.sin(1.15 * t) / math.sin(1.15) + up * R * 0.95 * (math.cos(1.15 * t) - math.cos(1.15))
+    w.part = "parasol"
+    rows = 5
+    for k in range(8):
+        for i in range(rows):
+            t = (i + 0.75) / (rows + 0.25)
+            m = 1 if i < 2 else 2
+            for j in range(m):
+                f = math.tau * (k + (j + 0.5) / m) / 8 + seed
+                p, q = at(t, f), at(t + 0.02, f)
+                g, s = W.unit(q - p), W.unit(at(t, f + 0.01) - p)
+                w.plate(p - up * 5 * (m - 1), np.cross(s, g), g, (np.linalg.norm(at(t, f + math.pi / 8 / m) - at(t, f - math.pi / 8 / m)) * 0.86, 6, R * 1.15 / rows * 0.88), one if k % 2 else two)
+        f = math.tau * k / 8 + seed
+        e = at(1.0, f + math.pi / 8)
+        w.plate(e - up * 15, W.unit(e - c), up, (12, 5, 24), W.BLUE)
+    w.part = "parasol stick"
+    H = [c + up * (R * 0.52 - 21 * i) for i in range(int(R * 1.75 / 21))]
+    o = x * math.cos(seed) + y * math.sin(seed)
+    H += [H[-1] + o * 24 * (1 - math.cos(a)) - up * 24 * math.sin(a) for a in np.linspace(0.4, 3.0, 6)]
+    w.rod(np.array(H), 9, 9, 22, W.BLUE, normal=y, fill=0.93)
+
+
+def ink(w, L, dom, thin=W.BLUE, wide=70.0, seed=0):
+    """A squirt of ink that has begun to spread: a rope of it, curling off to either side into hooks that curl again."""
+    n = len(L)
+    w.part = "ink"
+    w.rod(L, 26, 17, 30, dom, normal=W.unit, taper=lambda t: 1.2 - 0.9 * t, fill=0.92)
+    for i in range(3, n - 2, 3):
+        t = i / n
+        g = W.unit(L[i + 1] - L[i - 1])
+        x, y = W.tangent_pair(g)
+        a = 1.9 * i + seed
+        o = x * math.cos(a) + y * math.sin(a)
+        size = wide * (0.45 + 0.75 * math.sin(math.pi * min(1, 1.15 * t)))
+        P, p, d = [], L[i] + o * 14, W.unit(o + g * 0.7)
+        s = np.cross(g, o)
+        for q in range(15):
+            P.append(p)
+            turn = 0.12 + 0.036 * q
+            d = W.unit(d * math.cos(turn) + np.cross(s, d) * math.sin(turn))
+            p = p + d * size * 0.30 * (1 - 0.045 * q)
+        w.rod(np.array(P), 19, 10, 22, dom if i % 2 else thin, normal=s, taper=lambda u: 1.1 - 0.75 * u, fill=0.92)
+
+
+def clock(w, c, face, up, size, case, hand, tick=W.BLUE, seed=0):
+    """A chess clock: one box, two faces, a button over each, and one of the buttons down."""
+    face = W.unit(face)
+    up = W.unit(up - face * (up @ face))
+    s = np.cross(up, face)
+    w.part = "clock"
+    for z in (-1, 1):                                                        # front and back, as frames round the two dials
+        for m in (-1, 1):
+            w.ring(c + s * m * size * 0.50 + face * z * size * 0.20, face, size * 0.40, size * 0.13, size * 0.05, 14, tick, face="axis")
+            w.plate(c + s * m * size * 0.96 + face * z * size * 0.20, face, up, (size * 0.10, size * 0.06, size * 0.96), case)
+        for u in (-1, 1):
+            for q in range(4):
+                w.plate(c + up * u * size * 0.50 + s * size * (-0.72 + 0.48 * q) + face * z * size * 0.20, face, s, (size * 0.12, size * 0.06, size * 0.45), case)
+    for u in (-1, 1):
+        for q in range(4):
+            w.plate(c + up * u * size * 0.60 + s * size * (-0.75 + 0.50 * q), up, s, (size * 0.36, size * 0.05, size * 0.46), case)
+    for m in (-1, 1):
+        w.plate(c + s * m * size * 1.05, s, up, (size * 0.36, size * 0.05, size * 1.0), case)
+        w.plate(c + s * m * size * 0.50 + up * size * (0.76 if (m > 0) == bool(seed % 2) else 0.69), up, s, (size * 0.17, size * 0.11, size * 0.26), hand)
+        o = c + s * m * size * 0.50 + face * size * 0.17
+        for a, long, fat in ((0.9 * seed + m, 0.30, 0.055), (2.6 * seed - m, 0.20, 0.075)):
+            d = up * math.cos(a) + s * math.sin(a)
+            w.plate(o + d * size * long * 0.5, face, d, (size * fat, size * 0.05, size * long), hand)
