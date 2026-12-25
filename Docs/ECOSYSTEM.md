@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A bicycle race, fountains and flying barrels** (2026-12-25), three cells:
+
+- **The Peloton**: eight riderless bicycles as tall as towers on one banked road that swings right round the world, with an arch over it at each third.
+- **Playing Fountains**: eight fountains in five figures (crown, bell, sheaf, fan and spiral), with arcades of leaping water between the basins.
+- **Return to Sender**: six timber engines in a ring, each at a later moment of the same throw, with the barrels they send each other in the air.
+
 **A piano, some gyroscopes and rice terraces** (2026-12-25), three cells:
 
 - **Eighty-Eight**: a grand piano whose 88 keys run right round the world, with a chord held down, a hammer to every key and strings that lengthen toward the low notes.

@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Peloton, Playing Fountains and Return to Sender (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A bicycle race, fountains and flying barrels". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Peloton**: fly along the road beside the pack, then through a wheel between the spokes. Can any vessel fit?
+2. **Playing Fountains**: go under the bell of water and back out, then run an arcade. Does the water read as water?
+3. **Return to Sender**: dive through a frame under the arm, then follow a barrel's path to the next engine. Is the path clear?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Eighty-Eight, Seven Gyroscopes and Rice Terraces (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A piano, some gyroscopes and rice terraces". Never run in Unity. Toy Box, Cell Selector.
