@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Ten drawbridges, clouds behind an island and a broken giant** (2026-12-25), three cells:
+
+- **The Bridge Is Up Again**: A road goes right round the core on ten drawbridges, and they open one after another round the world to let tall ships through. The traffic waits at the barriers, except for one car, which is in the air.
+- **Ever Since the Island**: The core is an island with a mountain on it, and the wind that has split to go past curls behind it, left and right in turn, all the way round. Each curl is a funnel with an open middle.
+- **The Rest of Him Is Somewhere**: Two enormous stone legs stand in the dunes with nobody on top. The head is half buried and still displeased, a fist holds part of a stick, there is an avenue of broken columns, and somebody is selling postcards.
+
 **Mowing round a daisy, wooden towers and tossed pancakes** (2026-12-25), three cells:
 
 - **Round the Daisy**: The inside of a hoop is a lawn, mown in stripes, with the long grass still to do and somebody pushing a mower with the cuttings flying behind. The core is the head of one enormous daisy, and the mower has gone carefully round its foot.

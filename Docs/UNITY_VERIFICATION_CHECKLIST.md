@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Bridge Is Up Again, Ever Since the Island, and The Rest of Him Is Somewhere (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ten drawbridges, clouds behind an island and a broken giant". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Bridge Is Up Again**: Go between the raised halves of a bridge, where the ships go.
+2. **Ever Since the Island**: Fly down the throat of one curl and into the next, which turns the other way.
+3. **The Rest of Him Is Somewhere**: Go between the legs, then find the head, the hand and the postcards.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Round the Daisy, Do Not Breathe, and The First One Never Counts (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mowing round a daisy, wooden towers and tossed pancakes". Never run in Unity. Toy Box, Cell Selector.
