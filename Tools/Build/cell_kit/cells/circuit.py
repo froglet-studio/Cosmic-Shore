@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import land
 import world as W
 
 KEY = "circuit"
@@ -252,6 +253,7 @@ def build(w):
             k += 1
     tracks(w)
     cards(w)
+    land.first(w, "die")
 
 
 def eye(side, i, j, r, i2, j2, r2, fov=88):

@@ -95,9 +95,8 @@ def fall(w, at, high, low, spacing, seed):
             w.plate(c, out, c, (8, 7, tall), W.TEAMS[(W.TEAMS.index(own) + 1) % 3] if i % 4 else W.BLUE)
         if lands and i % 2:                                             # and the cone each pillar stands on
             w.part = "cone"
-            for m in (-1, 1):
-                c = d * (low + 14) + out * (32 + 8 * math.sin(i)) + go * m * 8
-                w.plate(c, out + 0.9 * d, d - 0.7 * out, (13, 8, 34), own)
+            c = d * (low + 15) + out * (44 + 5 * math.sin(i))
+            w.plate(c, out + 0.9 * d, d - 0.7 * out, (24, 8, 36), own)
         if i % 9 == 5:
             w.sow(d * (high - 8) - out * 46, -d, W.WATER)
         if i % 13 == 7:
@@ -130,11 +129,22 @@ def roof(w):
                 w.plate(c, go, c, (11, 9, tall), W.BLUE if i % 2 else W.TEAMS[(i + j) % 3])
 
 
+def crowded(laid, d, row, gap):
+    """True where the cliff's own bends squeeze this row against another: there the row ends, as a moraine does. Else it is laid."""
+    if any(r != row and d @ e > math.cos(gap) for e, r in laid):
+        return True
+    laid.append((d, row))
+    return False
+
+
 def ledge(w):
     """The shelf halfway down, that the upper fall lands on."""
     w.part = "ledge"
+    laid = []
     for j in range(4):
-        for i, (d, go, out, L, far) in enumerate(edge(round(-STEP + 0.022 + 0.036 * j, 5), 34, LEDGE)):
+        for i, (d, go, out, L, far) in enumerate(edge(round(-STEP + 0.056 + 0.036 * j, 5), 34, LEDGE)):
+            if crowded(laid, d, j, 21 / LEDGE):
+                continue
             h = -3 + 5 * math.sin(far * 23 + j) - 3 * j
             w.plate(d * (LEDGE + h), d + 0.10 * math.sin(2 * i + j) * out, go, (21, 8, L * 0.86), owner(far + 0.09 * j) if (i + 2 * j) % 4 else W.BLUE)
 
@@ -142,12 +152,15 @@ def ledge(w):
 def glacier(w):
     """Below the fall the ice flows away in ridges, one for every year, each a colour of its own."""
     w.part = "ridge"
+    laid = []
     for j in range(16):
         at = -STEP - 0.10 - 0.082 * j
         tall = 28 * math.exp(-j / 9)
         for i, (d, go, out, L, far) in enumerate(edge(round(at, 5), 40, GROUND)):
+            if crowded(laid, d, j, (24 + tall * 0.5) / GROUND):
+                continue
             for m in (-1, 1):                                            # a ridge has two faces
-                c = d * (GROUND + tall * 0.5) + out * m * 7.4
+                c = d * (GROUND + tall * 0.5) + out * m * (6 + tall * 0.30)
                 w.plate(c, d * 0.62 + out * m * (tall / 26), go, (tall * 0.42 + 6, 4.5, L * 0.84), W.TEAMS[j % 3] if m > 0 or j % 2 else W.BLUE)
             if (i * 3 + j) % 29 == 0:
                 w.sow(d * (GROUND + tall + 8), d, W.BED)
@@ -188,6 +201,7 @@ def build(w):
     fall(w, 0.0, ROOF, LEDGE, 23, 1)
     fall(w, -STEP, LEDGE - 6, GROUND + 8, 23, 2)
     ledge(w)
+    land.first(w, "lip", "ice", "cone")
     shafts(w)
     roof(w)
     glacier(w)

@@ -2168,6 +2168,26 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Eight landscapes with their missing parts back (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Badlands**: does every spire carry a pale cap?
+2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
+3. **Geyser Field**: are there terraces round the foot of each geyser?
+4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
+5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
+## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "A station, a town, a harbour and a camp". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Station**: fly the corridor through one whole ring. Is it wide enough at full speed?
+2. **Canal Town**: follow a canal under its bridges. Does each canal keep one colour?
+3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
+4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
 
 `Docs/ECOSYSTEM.md` section 72, "Sand, rain, a tune and a fair". Never run in Unity. Toy Box, Cell Selector.
