@@ -21,6 +21,9 @@ Working the other way round, from the rules to a shape, gives cells that are cor
 
 ## 1. Pick the idea
 
+**First `python3 Tools/Build/cell_kit/cell.py names`** (under a minute): every cell on bleeding-edge and in the open pull requests, a line each.
+Several people make cells at once, and four were made twice in one day by looking at the trunk alone.
+
 `Tools/Build/cell_kit/lineup_next.py` holds concepts that are drawn but not built (`lineup.py` had the first 24, all built), each with what a pilot does there, the
 plants and creatures the game has for it, and what it lacks. Take one, or add one. An idea is ready when you can say:
 
@@ -29,10 +32,11 @@ plants and creatures the game has for it, and what it lacks. Take one, or add on
 - **One line to fly.** What the subject gives a vessel: a loop, a lane, a tube, a window, a rail to skim.
 - **A silhouette no other cell has.** Compare with the shipped worlds: Yggdra (tree), Daedala (maze), Orrery (rings),
   Zephyr (wind), Caldera (forge), Geode (crystals), Ourobor (serpent), Garland (knotted boughs), Hesperides (terraces).
+- **Or a place.** A cave, a wood, a dune sea: [PLACES.md](PLACES.md) says what made each of those read.
 - **No up.** Seat the subject on a figure with no top: the octahedron's or cube's corners, a tetrahedron,
   `world.fibonacci(n)`. A subject whose nature is one body (a nautilus, a kraken) may have an axis.
 
-Nearly every cell shares one membrane, core and backdrop, so form, colour blocks and cast must carry the difference.
+A cell has a core, wall, motes and sky of its own (`PARTS`, `Docs/CELL_PARTS.md`), but form, colour blocks and cast must carry the difference.
 
 ## 2. Write the world: `cells/<key>.py`
 
@@ -63,7 +67,7 @@ something grown, something left. Look for the answer in this order and stop at t
 | **A body left standing.** A creature whose crystal is jousted out loses its limbs and leaves its body prisms, food for grazers | `Docs/ECOSYSTEM.md` 26.2, and 26.11 for a giant: its whole body stands, stings and all, once every crystal is taken | Medusae, Whale Fall, Nautilus |
 | **Something built.** Animals carry mass home and lay it | Bee hives lay comb (66); builder colonies lay walls from stolen prisms (`Docs/BUILDERS_AND_THIEVES.md`). Both stop at a set size | Combwild, Orb Webs |
 | **Something grown.** A plant that was never eaten | Flora grow, wither and seed; `PlantScale` sets size, and each plant has a last prism | Sea Fans, Peacock, Thistledown, Anemones, Plumes, Fiddleheads, Snowfall, Lotus, Cones, Radiolaria, Diatoms, Frogspawn, Gill Hall, Fairy Rings, Lantern Cages, Bracket Wood, Trumpets, Glass Sponge, Double Helix, Curtains |
-| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | none yet; a good one to try |
+| **Something a vessel did.** Trails, thefts, stolen and shielded prisms | Trails are mass and stay | Wingbeat |
 
 **Try the plant first.** Of the 24 drawn forms, 16 are living flora (agreed with Garrett, 2026-12-23), the peacock's fans
 and the glass sponges among them. A plant here need not look like a plant: it is a form that grows outward from its
@@ -160,7 +164,12 @@ Read the choices: `ls Assets/_SO_Assets/Lifeforms`, one line each in `Tools/Buil
 ```bash
 python3 Tools/Build/cell_kit/cell.py look <key>             # every shot, plants and creatures in place, and a sheet
 python3 Tools/Build/cell_kit/cell.py look <key> near,whole  # only some shots, for a quick turn
+python3 Tools/Build/cell_kit/cell.py form <key>             # the same shots, every prism bright and outlined
 ```
+
+`look` draws as the game does, in about 20 seconds a cell: faces that darken and slide apart with distance, the game's glow, the cell's own
+core, wall, shards and sky. Laid beside `fly.py`'s photographs of Lantern Cages (2026-12-24) the two differ only in which team each part
+got and how far the plants had grown. Judge a cell by `look`. Use `form` while you build a shape, to see how its prisms sit.
 
 Open the sheet yourself. Take at least one shot of the whole cell, one along the flying line, and one from 100 units.
 Do not run two at once: they share a build folder. Pass only when all of these are true:
@@ -189,12 +198,44 @@ Do not run two at once: they share a build folder. Pass only when all of these a
    a floor and not a score. A cell that is all line (Whale Fall) may stay under `view` if `three` and `close` hold.
 8. **It fits everywhere:** the world under 11,000 prisms, or a voyage lays only part of it, and `crowd` plus the hearts under 1,200.
 
+### See it in the real game (what `look` cannot show: growth, creatures living, what the spawner really does)
+
+```bash
+dotnet build Port/src/CosmicShore.Player -c Release      # once, a minute or two; again after C# changes
+python3 Tools/Build/cell_kit/fly.py <key>                # the real game, the cell's own SHOTS, on the right of look's pictures
+python3 Tools/Build/cell_kit/fly.py <key> --grow 150     # the plants after two and a half minutes
+```
+
+It plays the game's own code in Amoebius, offline, and takes about a minute a cell. Run one at a time. What it showed the first time:
+
+- **A prism is only itself close by.** The prism shader (`DistanceSpreadAndColors`) darkens the bright edge and pushes the faces apart with
+  distance, fully at the root of the materials' `_SqrDistance`: 316 units while that is 100,000. Past it a prism is a dark swollen block, so
+  gaps of a few units close and a tiled skin becomes one plain surface. A cell is 1,200 in radius: most of what you see is past it. **Say what must
+  be read from afar with outline and blocks of colour, and keep fine work for the places a pilot passes within 300 units.**
+- **The wall and the sky must be quieter than the subject.** They are the cheapest thing to change and often the whole fault: nine finished
+  cells that looked cluttered needed no new prism, only these (2026-12-24). Three rules held every time. An open wall in thin dark lines
+  (Veins, Roots, Foam) beats a coat of small pieces (Canopy, Scales, Cilia) whenever the subject is itself made of small pieces. A wall, core
+  or sky with the subject's own pattern hides it: combs on Honeycomb, a lattice sponge between a lattice core and a woven wall, twists of
+  thread on a sky of fine mesh. A lacy subject wants a SOLID core to stand against. Draw four choices of the `whole` shot side by side before
+  touching the form. `cell.py try` does it.
+  `cell.py atlas` puts every cell on one page: look there first, so that a new cell resembles none of them.
+- **Neutral blue is the backdrop's own colour.** Near, its pale edge shows; far off it sinks into the wall. A subject drawn in it disappears.
+- **Creatures glow.** Their limbs are the brightest thing in the cell, so where they gather is where the eye goes.
+- **Living plants start from nothing.** A big one can take minutes to stand, so the cell must hold up before it does. A Space plant grows
+  slowest: Thistledown's seed heads, the subject of their cell, took five and a half minutes. Put `"pace": 0.25` on the plant to grow it
+  in a quarter of the time in this cell only. Aim for a subject that stands in about a minute and a half.
+- **A living plant can stand at the wrong size and no count will say so.** The game sized every scaled stem-and-leaf plant as chips, at 4% of
+  its drawn mass, for as long as these cells existed. After adding or changing a plant run `python3 Tools/Build/check_flora_live_growth.py
+  <species>`: it now compares the mass that stands with the mass drawn. A plant in a cell states its scale, 1 included; without one it keeps the
+  old garden look, chips and all.
+
 **The setting** (`detail.py`: `streams`, `scatter`, `falls`, `wander`, and `Room`, which says where there is space). Six cells went from bare to
 rich with it in one day. What worked:
 
 - **Ask what the subject would lie in, drop, or leave behind,** and draw that. A whale lies in rippled ooze with bone worms on it. A
   shell lies on scallops, and its last air leaves in strings. Spiders keep a tangle, funnels, young webs and wrapped prey. A thistle
-  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell.
+  stands in grass combed by the wind that takes its seeds. That is what makes the ground belong to one cell. The other half of a life is a good
+  place to look: Medusae's floor is the polyps that jellyfish bud from.
 - **Never give two cells the same ground.** It is what a pilot sees most of.
 - **Quiet ground, loud subject.** The first ooze was in the teams' colours and swallowed the skeleton. Four ridges in five became the neutral
   blue and the bones came forward. The other way works when the ground IS the pattern: Peacock's teardrops nest all three colours.
@@ -203,29 +244,134 @@ rich with it in one day. What worked:
   feathers (Plumes), beads on a string (Double Helix), coral rubble and feather stars (Sea Fans), cracked sea ice (Curtains), a meadow (Combwild), rings
   on water (Lotus), glass felt (Glass Sponge), frost ferns (Snowfall), drowned leaves (Frogspawn), ooze of tiny shells (Radiolaria), mirrored
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
-  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings). Add yours.
+  midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
+  (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), a wall pierced by eight-sided pores (The Living Cell). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a
   vessel, and grain that passes the wing.
 - **Fill the poles.** A ring or a coil leaves two bare caps. `scatter(..., ok=lambda d: abs(d @ axis) > 0.4)` puts the middle size there.
+- **The cell's own creatures eat it, the thickest place first.** In a calm cell every grazer heads for the densest mass that is not its own
+  colour, so a herd opens one hole at a time. Twenty-four grazers took a sixth of Stringwork in five minutes, one whole stretch of tunnel
+  within two (measured in Amoebius); Combwild, whose bees and plants build as fast, ended three minutes heavier than it began. That is the ecology working, not a fault: do not thin the cast to stop it. Look at `fly.py --grow 120`
+  as well as at the first second, and see that the cell still reads with a hole in its thickest part: a line repeated eight times does.
 - Lay at 430 or more from the middle: `keep` refuses a prism whose corner is under 416, and a whole floor can vanish without
-  an error. `richness.py` prints how many were refused.
+  an error. A plate at 431 with a side over 25 is refused, so ground needs 416, half its diagonal and a little more. `look`, `form` and
+  `write` name each part that lost prisms (`refused: crust 900 of 1,200`): read that line before you wonder where a floor went.
+- **A clear animal is a net, not a skin.** Lay two sets of thin ribs that cross in diamonds, 18 units apart in depth, and put solid
+  organs inside in another colour (`waterflea.py`): it reads as glass from outside and as a room from inside. Leave a real way in.
+- **Cut a machine open.** The Smallest Motor was hidden by its own skin until a wedge of the skin was left out, as in a textbook drawing.
+  Put the first camera in front of the cut.
+- **One subject at many moments** is a cell of its own kind (`somersault.py`): the same body in eight poses round a ring, each pose leading
+  into the next. Keep the ground it stands on thin and low, or it hides the movement.
+- **Give the subject the empty space.** The Haul began with five small walkers among three tracks and nobody could find them. Three giants on
+  one track, alone in their colour, read at once. When the subject gets lost, take things away before you enlarge it.
+- **A busy wall makes a sparse form look empty.** The Fold on a Honeycomb wall looked like scattered scraps; the same form on Veins read
+  at once. When a form is made of a few separate pieces, choose the thinnest wall before you add more pieces.
+- **A place rather than a thing** (a cave, a forest, dunes, ice): read [PLACES.md](PLACES.md) first. It holds what made each kind read and what failed.
+- **A thick rod on the core** needs a radius of 419 plus half its diagonal.
 - Count by part before trimming (`collections.Counter(w.tag)`), then cut what is many, small and far from the line.
 
 Lessons from the pictures so far:
 
 - **One great subject that holds the core beats six copies round it** (Pearl, World Turtle, Pitcher). When copies leave the space empty, use
   fewer and join them with one long line to fly.
+- **One closed line that carries the flight beats a scene.** A knot, linked rings, a one-sided band, a rolled sheet and a chain of barrels each
+  read at once from outside and give an obvious way through. Compute such a form, do not sketch it: Hopf rings, a trefoil and a Moebius band
+  came out right first time, hand-placed heads took three tries.
+- **Fill bare views with more of the cell's own story** (eggs, shed ice, ant ropes, vines), never with scatter. `richness.py` found 20 to 38%
+  bare in cells that looked finished from outside.
+- **A square prism is no butterfly wing or feather at arm's length.** Many small winged things read as confetti.
+- **Colour by angle, in 6 or 9 sectors,** keeps the teams even. Colour by nearest axis can end near half.
 - **Many small things with a shared grain are the richest of all.** Bait Ball scores view 28, bare 0, three 71.
 - **Give each vein, petal or panel to one team, and count them in threes,** so the teams balance without thinning anything.
 - **Weaving over and under:** move each strand out by A cos(pi x crossing), A near 5.4 for strands 2.8 thick.
 - **A thing made of repeats is recognised by how the repeats change.** Ribs that shorten, rooms that widen, branches that
-  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell.
+  thin. The first Nautilus widened three times over two turns and read as a pipe; ten times over 1.3 turns made a shell, but one that was a
+  thread for most of its length. Five times in one turn, stout from the start, fills the cell. Spend the prisms where the pilot is.
+- **Loose pieces need an order too.** 280 rungs strewn through Double Helix hid the twists. Strung into sixteen short lengths that still turn,
+  the same rungs say what broke. Lay debris as pieces of the thing it came from.
+- **Look down the way in.** Nautilus's best view was one no camera had been pointed at: straight into the mouth, door inside door inside door.
+  For any hollow subject make that a shot, and make the inside worth it.
 - **Open the subject up.** A closed shell is a wall. Cut it where a specimen would be cut, and the inside becomes the view.
 - **Thin and many beats thick and few** for anything grown: twice the twigs at three quarters the width made the fans lace.
 - **Rotate the three colours along a repeat** (rib by rib, room by room) when a cell has one subject; give each subject
   its own colour when it has several.
+- **Flat faces are the best buy there is.** `detail.facet` fills any flat, convex face. Give it a `border`: without one every slanting edge is
+  a staircase, and the same crane went from scrap to folded paper with that one change. Twelve folded sheets cost 3,500 prisms and read from
+  across the cell. A face seen only edge-on vanishes, so open thin parts (a neck, a tail) into a V. Colour a creased ground by its peaks.
+- **Straight threads draw curves, but only between two sticks that never meet.** In a flat sail every thread crosses every other, and `settle`
+  cut half of them. Set the sticks askew and the sail is a saddle whose threads all pass clear: 97% survived. Lift each thread of a small
+  flat star by its own thickness for the same reason.
+- **One colour to a kind of thing.** Ten older cells striped every limb in all three teams, and nobody could find the animal. `detail.paint(w,
+  scale=C, belly=A, leaf=A)`, called last in `build`, gives each part one team and keeps its pale lines. Measure the volume of each part first and share
+  the parts out so the teams come out near even: `settle` thins and recolours the heaviest team, and stray tiles of the wrong colour are its mark.
+  Give a wall or a body too big for one team scalloped stages (Pitcher) or bands along it (Pangolin's back, flank and belly).
+- **Share out teams by weight, not by index**: biggest body first, each to the lightest team so far. Dealt by index, Banyan Court's thinnest team kept
+  0.51 of its tiles; dealt by weight, 0.98.
+- **Leaf walls are herringbone** with the tips standing off. Leaves tiled square read as brick. A bright sky (Hearth) behind a roof with gaps is light
+  through leaves. **A change of scale is a new place**: moss as tall as trees, the inside of a trunk.
+- **Strips follow the edge of an outline**, never run in rows across it: diamonds and sails keep clean edges. Toward the point of a cone use hoops of
+  fewer panels, since upright gores crush each other there. Colour a maze of stairs by which of three axes a face looks along.
+- **A plate near the core stands at 416 plus half its diagonal**: a floor of 90-unit keys had to go to 471.
+- **Catch the subject in the middle of doing something.** A cell splitting, a spring half of which have just snapped shut, a bear in
+  mid stride with its old skin behind it: the moment gives the parts their reason, the colours their sides (one half gold, the other
+  purple) and the pilot a story to fly along. Two states of one body side by side (open and shut) explain it better than detail does.
+- **One large animal reads best when its pose gives the core a job**: a frog's swollen throat, a scarab's ball, a hermit crab's shell, the thing
+  a swan carries between its wings. Choose the pose for what the core will be, then draw the animal.
+- **Short of one team's volume? Give that team its own thing to be**, not a stripe: Water Bear's purple became the moss's spore capsules
+  and the shed skin. The capsules then fill the empty air between ground and wall.
+- **A subject of many parts** (The Living Cell): give every kind of part its own silhouette (ball, capsule, bowl, sheet, tube) so it is known before
+  its colour is. Nested shells look like one ball from outside: cut a wedge out, each layer cut further back than the one within, and aim a picture into it.
+  A long case with a pleated inside needs a window at least 90 degrees wide.
+- **One thing turning into another** (Metamorphosis): paving slabs, birds locked edge to edge, a flock. Give every slab the same bent line on
+  its four sides, turned over, and bend it a little more each row: the slabs fit at every step. Once a piece is free of its neighbours, let it go
+  on to its true shape; a shape that must tile is only ever half an animal. Then bring the end back to the start, and the cell is a cycle.
+- **Lines before faces.** `settle` cuts whichever prism came later, so lay joints, leads and rims first and trim the faces to stop short of them.
+- **`detail.panes` with `facet(..., fill=False)`** cuts any outline into cells that meet edge to edge and leaves some open: wings, leaded glass.
+- **One body at many moments** (Wingbeat: 96 pairs of wings, eight beats) makes a still world move as the pilot does. Let the far part lag the
+  near part, a hand behind its arm, or it reads as a fan.
+- **Colour an animal by body part, one team a part, with neutral blue only as its border.** The Chameleon in eight bands of three colours
+  vanished into its tree; hide, bough and leaves in a colour each, it reads at a glance. Thirty-four striped birds became a flock as twenty
+  larger ones, one colour each, all facing one way.
+- **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
+  exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
+- **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
+- **A hollow animal is two cells in one**: the core sits inside the coat or the skin, and the opening is centred on the core so it shows from the
+  front. Close a muzzle with `bodies.py`'s `lay` over its last quarter; `tufts` leaves a hole at the tip.
+- **Judge a face alone before the whole**: only the animal built, from about 1,000 units, a 38 degree lens. Six faces in a row were wrong the first
+  time, and the wide views hid it. Turn a head along the wall or over the shoulder, never at the wall: the camera has no room to step back.
+- **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
+- **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+- **`cell.py lost <key>` finds the parts that are not there.** Of two prisms that clip, the kit shrinks and then removes the later one.
+  A survey on 2026-12-24 found a woodpecker with no wings, an owl without most of its eyes and an avenue with a third of its leaves. `look`, `form` and
+  `write` print a NOTE for any part that loses a quarter. The usual cures: lay the small telling part (eye, tooth, ear) BEFORE the hide it sits on, or
+  lift it off the surface by half its thickness; give overlapping leaves a layer each (offset along the normal by more than their thickness);
+  make nested petals and leaves patches of one bowl round a shared middle, with angles that add up to less than a full turn (3,206 prisms lost
+  before, 58 after, in the Cabbage Patch).
+- **`wood.sheet(w, f, us, vs, dom, skip)` lays any surface as one grid**, so nothing in it overlaps: a bract, a sail, a torn banner, a bowl. `skip` leaves out
+  the windows and doors. Prefer it to scattering plates over a curve.
+- **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
+  timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow.
+  Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
+  moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
+- **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or
+  gallery one team instead, spread by weight. Something that must be seen inside another (a seed in its husk) needs a team nothing round it wears.
+- **Read the "refused: part n of m" lines of every `write`.** Each one is a hole. Thirty-four parts had gone missing this way, eleven of them whole:
+  Bracket Wood had no crowns and the great bat hung from nothing. A part that loses over a quarter now fails the cell; if the ball is meant to
+  slice it, name it in `CUT`. A flat tile fits from about 424 up, a leaning one needs half its length more.
+- **Bend what stands behind the core round it.** A fan, a hood or an ear on the far side looks small from the main view; make it a shell that reaches
+  forward past the core on both sides.
+- **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
+- **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
+- **Never stand a post on the line the pilot flies.** Rows read as rows once the poles stand in the rows and the alleys are empty, with one team to a row.
+- **When walls close all the way round, call `room.open_starts(w)` last.** `write` says "no ring has room" if you forget; it costs a dozen prisms.
+- **A broad leaf with holes is one grid of cells with cells left out.** Strips along its ribs overlap, shrink and read as loose chips.
+- **Hoops, windows and hollow trunks** give a pilot a line to fly better than any number of small things.
+- **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
+- **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
+- **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.
@@ -233,8 +379,7 @@ Most cells need three or four rounds. Show the person the pictures, not a descri
 ## 6. Write it into the game
 
 ```bash
-python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, Cell Selector entry; prints the budget
-python3 Tools/Build/author_ecology_species_catalog.py       # the new plant configs get their network index
+python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, a waiting marker; prints the budget
 python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: every cell equals its Python and is flush
 ```
 
@@ -242,16 +387,35 @@ python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: eve
 phase ladder out from the measured world and its grown cast. Never edit what it wrote; edit the Python and write again.
 In Unity the world is `SpawnableAuthoredWorld`, which reads the layout file its prefab names.
 
-**Several people make cells at once, and every cell is written into the same few lists** (the Cell Selector, the species
-catalog, the Spawn Matrix). Never resolve a conflict in one of those by hand:
+When a cell's cast changes, delete the old species' `... Flora Config Data.asset` and if the cell was listed on this branch, rebuild `EcologySpeciesCatalog.asset` from the trunk's copy,
+or its row stays in the list unused.
+
+**Several people make cells at once, so a new cell WAITS.** `write` leaves the lists every cell shares alone (the Cell Selector and
+voyage lists in two scenes, the world library, the species catalog) and drops a marker, `cell_kit/waiting/<key>`; commit it. Two cell
+branches then share no file: neither has to rebuild when the other lands, and `git merge` is enough to take the trunk in. `write`
+refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` first.
+
+New plants and creatures wait the same way: `python3 Tools/Build/author_ecology_species_catalog.py --wait` drops a marker per species
+in `cell_kit/waiting/species/` and leaves the species catalog as the trunk has it. Only the listing below writes that file.
+
+A waiting cell is in the project and in no menu. Once cells have landed, ONE small pull request lists them all:
+
+```bash
+git fetch origin && git checkout -b claude/list-cells-<date> origin/bleeding-edge
+python3 Tools/Build/cell_kit/cell.py list              # every waiting cell into the four lists; removes the markers
+python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
+```
+
+Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
+plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
+
+**A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
+a branch, and for one that listed its cells the old way, never resolve a list by hand:
 
 ```bash
 python3 Tools/Build/cell_kit/merge_trunk.py            # merge bleeding-edge, take its lists, write yours into them again, check
 python3 Tools/Build/cell_kit/merge_trunk.py --rebuild  # the same without the merge, after you resolved what it left to you
 ```
-
-It takes about a minute. Run it just before you open the pull request, and again if the merge is refused. Keep one pull request to a
-few cells and merge it as soon as it is green: a branch that waits meets every other branch.
 
 Then run `/ship`. No Unity runs here, so say so, and give the person these hand tests: open Menu_Main, Toy Box, Cell
 Selector, pick the cell; watch it build, fly the line, see plants stand on their ground and grow, see each creature,
@@ -261,12 +425,13 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector, Arkway | `write` appends it to Menu_Main's `Cell.CellConfigs` |
-| Voyages | `write` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
-| Arena, arcade | `write` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
+| Toy Box, Cell Selector, Arkway | `list` appends it to Menu_Main's `Cell.CellConfigs` |
+| Voyages | `list` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Arena, arcade | `list` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
 
 Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
 - Stay under 11,000 prisms and voyages lay the cell whole. Over that they lay a part of it, and a thinned figure reads as dots.
-- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance.
+- `write` fails when no spawn ring has room. Open the crowded side of the world a little; do not lower the clearance. For a world
+  walled all round, `room.open_starts(w)` as the last line of `build` takes out the fewest prisms that will do (`room.py`).
 
 Unreleased story stays out of the repository: a cell's name and description say what is seen and done, nothing more.

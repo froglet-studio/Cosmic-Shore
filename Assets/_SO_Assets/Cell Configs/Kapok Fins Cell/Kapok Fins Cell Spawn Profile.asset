@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Kapok Fins Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f0c429484b633a84e558f39e84fe7951, type: 2}
+  - {fileID: 11400000, guid: 4464a8f590f0bde50a5354800bcf1a53, type: 2}
+  - {fileID: 11400000, guid: 46dace84bfa60698b61f6431675446fd, type: 2}
+  - {fileID: 11400000, guid: cd977ff5e5ee64adc59cd178f10392cb, type: 2}
+  - {fileID: 11400000, guid: 7cbfb88a8d6fa2922c20a14c2b33f3ba, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - {fileID: 11400000, guid: 228cfc03083f1001c14d38827dbd1c1b, type: 2}
+  - {fileID: 11400000, guid: 4fcbd661080ab693df034659e3d4ba0f, type: 2}
+  - {fileID: 11400000, guid: 468be583c462f73bde25b5e96e3fe1a1, type: 2}
+  - {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}
+  - {fileID: 11400000, guid: 24c1c488366788e2f3a9418bb4a57d3b, type: 2}
+  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}

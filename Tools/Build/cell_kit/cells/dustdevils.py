@@ -63,7 +63,7 @@ class Devil:
 
 
 def funnel(w, q):
-    own = lambda m: W.TEAMS[(m if TEAM[q.k] == MIXED else TEAM[q.k]) % 3]
+    own = lambda m: W.TEAMS[((2, 0, 2, 1)[q.k % 4] if TEAM[q.k] == MIXED else TEAM[q.k]) % 3]
     out = lambda c: c - q.mid(c)
     n = STREAMS if q.big else 9
     w.part = "wall"
@@ -71,12 +71,12 @@ def funnel(w, q):
         lo, hi = 0.02 + 0.05 * (m * 5 % 3), 0.985
         wound = 2.2 + 0.04 * math.sin(m * 2.4)
         pts = [q.p(t, q.turn * (wound * math.tau * t ** 0.75) + m * math.tau / n, 1.0 + 0.035 * math.sin(9 * t + m)) for t in np.linspace(lo, hi, 300)]
-        dom = W.BLUE if m % 4 == 1 else own(m)
-        w.rod(pts, 21, 4, 36, dom, normal=out, taper=lambda t: 0.44 + 0.76 * t, fill=0.82)
+        dom = W.BLUE if m % 6 == 1 else own(m)
+        w.rod(pts, 26, 5, 38, dom, normal=out, taper=lambda t: 0.44 + 0.76 * t, fill=0.82)
     w.part = "rope"
     for m in range(2):                                    # the rope at the heart, tight and fast, clear of the wall
         pts = [q.p(t, q.turn * 5.2 * math.tau * t ** 0.9 + m * math.pi, 0.30) for t in np.linspace(0.16, 0.90, 400)]
-        w.rod(pts, 6, 4, 24, W.BLUE, normal=out)
+        w.rod(pts, 9, 6, 27, W.TEAMS[(W.TEAMS.index(own(0)) + 1) % 3], normal=out)
     w.part = "skirt"
     for ring in range(3):                                 # sand flung up round the foot
         r, h = q.girth(0) * (1.28 + 0.40 * ring), 6 + 20 * ring + 6 * ring * ring
@@ -113,9 +113,9 @@ def stir(w, r, levels, step, size, part, clear, fill=0.84):
                 away = math.acos(min(1.0, c[near])) * r
                 if away < clear * (1.0 if BIG[near] else 0.76):
                     continue
-                shade = (k // 9 + j) % 4
+                shade = (k // 14 + j) % 5
                 w.plate(mid[k] * (r + 7 * math.sin(j * 2.1)), mid[k], go[k], (size[0], size[1], L[k] * r * fill),
-                        W.BLUE if shade == 0 or away > 0.62 * r and shade < 3 else W.TEAMS[(TEAM[near] if TEAM[near] != MIXED else k // 9) % 3])
+                        W.BLUE if shade == 0 or away > 0.62 * r and shade < 3 else W.TEAMS[(TEAM[near] if TEAM[near] != MIXED else (2, 0, 2, 1)[near % 4]) % 3])
                 if part == "dust":
                     continue
                 if (k * 3 + j) % 23 == 0:
@@ -128,10 +128,8 @@ def stir(w, r, levels, step, size, part, clear, fill=0.84):
 def build(w):
     for k in range(8):
         funnel(w, Devil(k))
-    stir(w, SAND, np.linspace(-2.6, 2.6, 23), 38, (10, 3.5), "sand", 150)
+    stir(w, SAND, np.linspace(-2.6, 2.6, 27), 38, (14, 4), "sand", 150)
     stir(w, SKY, np.linspace(-2.0, 2.0, 12), 56, (15, 4), "sky", 305)
-    stir(w, 612, np.linspace(-1.9, 1.9, 9), 58, (8, 4), "dust", 175, 0.46)          # and the grit it carries between
-    stir(w, 872, np.linspace(-1.7, 1.7, 8), 74, (9, 4), "dust", 250, 0.42)
 
 
 def ride(k, t, a, out, t2, a2, out2, fov=80):
@@ -146,15 +144,16 @@ SHOTS = {
     "eye": ride(7, 0.10, 0.8, 0.62, 0.95, 0, 0.0, 84),
     "sky": ride(7, 0.80, 1.4, 1.9, 0.86, 3.6, 2.6, 84),
 }
+PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Grain", "clumps"), "sky": "Starfield"}
 FLORA = [
-    {"species": "Coral", "element": "Time", "count": 12, "cap": 16, "sites": W.LEDGE, "scale": 1.7},
+    {"species": "Coral", "element": "Time", "count": 8, "cap": 11, "sites": W.LEDGE, "scale": 1.7},
     {"species": "RockJasmine", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 3.0},
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.BED, "scale": 0.9},
     {"species": "Thistledown", "element": "Time", "count": 8, "cap": 12, "sites": W.BASKET, "scale": 1.3},
-    {"species": "Earthstar", "element": "Mass", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "Baobab", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.9},
     {"species": "BeardLichen", "element": "Time", "count": 12, "cap": 16, "sites": W.WATER, "scale": 0.8},
     {"species": "Tendril", "element": "Space", "count": 8, "cap": 12, "sites": W.WATER, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Time"), ("Dragonfly", "Space"), ("Spore", "Time"), ("Beetle", "Charge"), ("Tern", "Mass"), ("Wisp", "Space"), ("Rootvole", "Time"))]
+    ("Swift", "Time"), ("Dragonfly", "Space"), ("Spore", "Time"), ("FrilledLizard", "Charge"), ("Tern", "Mass"), ("Tumbleweed", "Space"), ("Jerboa", "Time"))]
 HIVES = []

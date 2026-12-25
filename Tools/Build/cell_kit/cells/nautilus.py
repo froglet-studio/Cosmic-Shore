@@ -1,6 +1,6 @@
 """One great empty shell with the core in its navel, cut open along one side so its rooms show, and six small ammonites.
 
-The tube widens twenty-five fold from its heart to its mouth, and each wall between two rooms has a round door where the animal's
+The tube widens nearly five-fold from its heart to its mouth, and each wall between two rooms has a round door where the animal's
 own thread ran. Two rooms in three have lost their roof on the same side, as a shell sawn through to see the rooms has.
 The shell is pale and its flames carry the colours, wide on the back and gone at the navel, as a real one's are. It lies on a
 bed of scallops, and the air it still holds leaves its rooms in strings of bubbles.
@@ -22,9 +22,9 @@ ORIGIN = {
     "today": "a joust leaves a giant's whole body standing (ECOSYSTEM 26.11), and there is a Big nautilus to hunt",
     "needs": "a nautilus of this size: the Big one has at most ten crystals",
 }
-TURNS = 1.30
-SMALL = 11.5                                     # the tube's radius at the heart
-GROWTH = math.log(12) / math.tau                 # 12 times wider each turn: a horn that has begun its second whorl
+TURNS = 0.97                                     # a hair short of a whorl, so the mouth opens right beside the heart
+SMALL = 62.0                                     # the tube's radius at the heart
+GROWTH = math.log(5.0) / math.tau                # five times wider each turn: stout all the way round, never a thread
 SHORE = 434.0
 ROOMS = 18
 TILT = W.unit(np.array([0.30, 1.0, 0.18]))
@@ -36,11 +36,8 @@ def radius(a):
 
 
 def inner(a):
-    """The coil's inside edge: along the core's shore for a turn, then resting just off the turn before."""
-    if a > math.tau:
-        return inner(a - math.tau) + 2 * radius(a - math.tau) + 14
-    t = min(1, max(0, a / math.tau * 2 - 1))
-    return SHORE + (2 * SMALL + 14) * t * t * (3 - 2 * t)
+    """The coil's inside edge: along the core's shore, all the way round."""
+    return SHORE
 
 
 def centre(a):
@@ -89,7 +86,7 @@ def shell(w):
                 continue                                       # the lost roof
             back = math.cos(q)                                  # 1 on the back, -1 at the navel
             wave = (a * 3.8 + 0.16 * math.sin(3 * q + a) + 0.30 * abs(math.sin(q))) % 1
-            flame = wave < 0.26 + 0.42 * back and back > -0.62
+            flame = wave < 0.44 + 0.34 * back and back > -0.78
             p, n = tube(a, q), tube(a, q, 1.02) - tube(a, q)
             along = tube(a + 0.01, q) - tube(a - 0.01, q)
             wide = np.linalg.norm(tube(a, q + math.pi / around) - tube(a, q - math.pi / around))
@@ -262,11 +259,13 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"azimuth": 30, "elevation": 38, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
-    "mouth": {"pos": [330, 330, -1330], "target": [240, 40, -850], "fov": 62},
-    "rooms": {"pos": [900, 640, 500], "target": [480, -20, 330], "fov": 72},
+    "whole": {"azimuth": 30, "elevation": 42, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 62},
+    "mouth": {"pos": [261, 229, -824], "target": [590, -110, -374], "fov": 70},
+    "rooms": {"pos": [603, -119, -343], "target": [605, -208, 149], "fov": 84},
+    "roof": {"pos": [149, 193, 760], "target": [-194, -40, 546], "fov": 74},
     "bed": {"pos": [150, 760, 260], "target": [-420, 330, -260], "fov": 80},
 }
+PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Ring", "streams"), "sky": "Nursery"}
 FLORA = [
     {"species": "Coral", "element": "Time", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.2},
     {"species": "Saxifrage", "element": "Space", "count": 14, "cap": 22, "sites": W.BED, "scale": 1.8},

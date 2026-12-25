@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: House Lights Cell Config
+  m_EditorClassIdentifier:
+  CellName: House Lights
+  Description: Tier on tier of boxes ring this great round hall, and at either end a curtain has been drawn back from a stage with nothing behind it but the sky. The scenery has been left hanging on its ropes. Fly along the front of the balconies, round a painted moon, between the rings of a chandelier, skim the empty seats, and go out through the curtain to a full house of echoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97962fb490e61366006dceb4f432db57, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee69de5cde1a05752456149e9e5458de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e54012b2b8cf4c37807508d3742ecf0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14800
+    RestlessExit: 14600
+    FrenzyEnter: 28900
+    FrenzyExit: 28300
+    RestlessEnterVolume: 169312200
+    RestlessExitVolume: 169309000
+    FrenzyEnterVolume: 169712600
+    FrenzyExitVolume: 169703000

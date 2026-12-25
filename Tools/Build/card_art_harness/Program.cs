@@ -64,6 +64,8 @@ static class Program
             int faultsBefore = UnityEngine.Harness.Faults;
             var scene = new Scene();
             int prisms = 0;
+            var look = ReadLook(card.TryGetProperty("look", out var le) ? le : default);
+            asGame = look.Game == 1;
             foreach (var layer in card.GetProperty("layers").EnumerateArray())
                 prisms += BuildLayer(layer, scene, palette);
             if (card.TryGetProperty("stage", out var stage))
@@ -73,12 +75,18 @@ static class Program
                 Console.Error.WriteLine($"[cardart] {name}: a generator reported an error - refusing to photograph it");
                 return 1;
             }
-            if (scene.TriangleCount == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
+            if (scene.TriangleCount == 0 && scene.Glass.Count == 0 && scene.Prisms.Count == 0) { Console.Error.WriteLine($"[cardart] {name}: empty scene"); return 1; }
 
             int w = card.GetProperty("width").GetInt32(), h = card.GetProperty("height").GetInt32();
             int ss = card.TryGetProperty("supersample", out var sse) ? sse.GetInt32() : 3;
             var cam = BuildCamera(card.GetProperty("camera"), scene, (double)w / h);
-            var look = ReadLook(card.TryGetProperty("look", out var le) ? le : default);
+            if (card.TryGetProperty("backdrop", out var be))
+            {
+                var raw = File.ReadAllBytes(be.GetString());
+                look.Backdrop = new float[raw.Length / 4];
+                Buffer.BlockCopy(raw, 0, look.Backdrop, 0, raw.Length);
+                if (look.Backdrop.Length != w * h * 3) { Console.Error.WriteLine($"[cardart] {name}: the backdrop is not {w} x {h}"); return 1; }
+            }
             var pixels = Renderer.Render(scene, cam, look, w, h, ss);
             File.WriteAllBytes(Path.Combine(outDir, name + ".rgb"), pixels);
             stats.Add($"{{\"name\":\"{name}\",\"prisms\":{prisms},\"triangles\":{scene.TriangleCount}}}");
@@ -275,7 +283,8 @@ static class Program
                     var sp = new SpawnPoint(new Vector3((float)a[0], (float)a[1], (float)a[2]),
                         new Quaternion((float)a[3], (float)a[4], (float)a[5], (float)a[6]),
                         new Vector3((float)a[7], (float)a[8], (float)a[9]));
-                    AddPrism(scene, sp, pal.For((Domains)(int)a[10], (PrismKind)(int)a[11]));
+                    var paint = pal.For((Domains)(int)a[10], (PrismKind)(int)a[11]);
+                    if (asGame) AddGamePrism(scene, sp, paint, (PrismKind)(int)a[11]); else AddPrism(scene, sp, paint);
                     n++;
                 }
                 return n;
@@ -292,6 +301,15 @@ static class Program
                 scene.Cone(Vec(layer, "apex"), Vec(layer, "axis"), layer.GetProperty("length").GetDouble(),
                     layer.GetProperty("halfAngle").GetDouble(), MaterialFrom(layer, pal));
                 return 0;
+            case "glass":
+            {
+                // A see-through solid (a cell's own part): a file of little-endian floats, nine a triangle.
+                var raw = System.IO.File.ReadAllBytes(layer.GetProperty("file").GetString());
+                var tris = new float[raw.Length / 4];
+                Buffer.BlockCopy(raw, 0, tris, 0, tris.Length * 4);
+                scene.Glass.Add((tris, Vec(layer, "square"), Vec(layer, "edge"), Vec(layer, "dark"), layer.GetProperty("alpha").GetDouble()));
+                return tris.Length / 9;
+            }
             case "shell":
                 scene.Shell(Vec(layer, "c"), layer.GetProperty("r").GetDouble(), Vec(layer, "color"), layer.GetProperty("strength").GetDouble());
                 return 0;
@@ -541,6 +559,31 @@ static class Program
         if (layer.TryGetProperty("edge", out var e2)) mm.EdgeGlow = e2.GetDouble();
         if (layer.TryGetProperty("rimPower", out var rp)) mm.RimPower = rp.GetDouble();
         return mm;
+    }
+
+    static bool asGame;   // the card's look asks for the game's own picture (Look.Game)
+
+    static void AddGamePrism(Scene scene, SpawnPoint p, Material m, PrismKind kind)
+    {
+        var q = p.Rotation;
+        var c = ToV(p.Position);
+        // _Spread of the theme's materials: PrismMaterial, DangerBlockMaterial, ShieldedBlockMaterial, SuperShieldedBlockMaterial
+        var spread = kind switch
+        {
+            PrismKind.Danger => new V3(0.09, 0.29, 0.8), PrismKind.Shielded => new V3(0.2, 0.2, 0.2),
+            PrismKind.SuperShielded => new V3(0.7, 0.7, 0.7), _ => new V3(0.1, 0.1, 0.1),
+        };
+        m = new Material { Base = Light(m.Base), Rim = Light(m.Rim) };
+        scene.Prisms.Add(new GamePrism(c, ToV(q * Vector3.right) * (p.Scale.x * 0.5), ToV(q * Vector3.up) * (p.Scale.y * 0.5),
+            ToV(q * Vector3.forward) * (p.Scale.z * 0.5), spread, m));
+        scene.Samples.Add(c);
+    }
+
+    /// <summary>A stored colour as the light the game's shaders get (PrismRenderService.LinearizeColors, Mathf.GammaToLinearSpace).</summary>
+    static V3 Light(V3 c)
+    {
+        static double L(double x) => x <= 0.04045 ? x / 12.92 : x < 1 ? Math.Pow((x + 0.055) / 1.055, 2.4) : Math.Pow(x, 2.2);
+        return new V3(L(c.x), L(c.y), L(c.z));
     }
 
     static void AddPrism(Scene scene, SpawnPoint p, Material m)
