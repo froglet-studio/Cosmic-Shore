@@ -199,6 +199,16 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **A cave does not have to have a face in it** (It Has Never Heard of Down and the seven after it, 2026-12-25). After a long run of cores with eyes, a set
   with none reads as new at once. What carries it is one form, repeated at many sizes and all in motion: curtains, tunnels, petals, twigs, ladders.
   The words still have somebody in them.
+- **Something that grows must branch at every size** (Please Do Not Breathe, 2026-12-25). A straight stem with short needles is a bottle brush. Side branches half as long as the stem, each
+  with needles of its own, made it a tree of stone. Keep all of it out of the first 30 degrees round the way in.
+- **Painted figures want the thing they are painted in.** Swimmers alone on a big wall were scraps; four wavy lines right round it made them a picture.
+- **A tooth is an outline first.** Rounded bumps in many small plates read as fruit. Fewer, bigger plates, with the feet in the same team, read as a tooth.
+- **A spiral on a lance is a solid cone with a thin ridge wound on it,** not a cone built out of slanted plates, which overlap and drop out.
+- **What stands behind the core is hidden behind the core.** From the way in it covers 25 degrees up. A window meant to be seen over it has to hang from the
+  roof, well forward, and tilt.
+- **A bat's wing is three wide plates from finger to finger,** not thin struts with small skin between them, which reads as sticks.
+- **Search for a subject by its plain words, and read every line that comes back.** A pinata had been made already as "a paper donkey", and a cave of stone
+  lace as "sandstone the wind has eaten". Both were drawn a second time before anybody noticed.
 - **Whole forms take one team.** Curtains striped with neutral blue fell to pieces against the blue wall, and so did tunnels lined in it. In one colour
   from end to end, with a thin trim, the same prisms became curtains and tunnels.
 - **Turn a room to face the way in.** A row of rooms cut straight into the wall is seen edge on from the start. Mixing about 0.75 of the front into the

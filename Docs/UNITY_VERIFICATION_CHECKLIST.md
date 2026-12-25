@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Please Do Not Breathe, It Has Stopped, You Can Come In, Not a Drop for Six Thousand Years, Budge Up, It Is Actually a Tooth, There Is Always Room for One More, The Line Is Yes and She Pays the Going Rate (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Please Do Not Breathe** (stone needles, 8,600 prisms): fly in among the branches. How is the frame rate?
+2. **It Has Stopped, You Can Come In** (gargoyles drying off): do they read as gargoyles? Find the dog with the towel, and the round window.
+3. **Not a Drop for Six Thousand Years** (painted swimmers): do they read as people swimming? Find the giraffes.
+4. **Budge Up** (a heap of walruses, 8,100 prisms): fly along the ledges, then find the one in the doorway.
+5. **It Is Actually a Tooth** (narwhals): does the twist on the great tusk show? Find the small one with the icicle.
+6. **There Is Always Room for One More** (inside a pelican's beak): fly through the crowd. Find the crab.
+7. **The Line Is Yes** (under a stage): look up at the actor's boots. Find the ghost's sandwich and the one short line in the book.
+8. **She Pays the Going Rate** (the tooth fairy's cave): do the teeth read as teeth? Find the giant's, and the set from the glass.
+
 ## 🔴 It Has Never Heard of Down, Everybody Who Was Here, Nobody Has Drawn Them Yet, They Have Never Met, Eleven Floors Down, The Ladders Are Older Than He Is, No Bees So Far and It Waved First (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
