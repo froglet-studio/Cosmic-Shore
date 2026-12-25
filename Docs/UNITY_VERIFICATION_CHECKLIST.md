@@ -2436,6 +2436,16 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Held Note, One Way Out, Two Winds and By One Candle, and five cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Held Note**: race a lane between two banks of sand, drop through a burst place in the plate, then slip between a bow and its hair. Is there room?
+2. **One Way Out**: dive in at a mouth, run down the body and leave by the hole in the middle of the flower. Is the mouth easy to find from outside?
+3. **Two Winds**: follow the gold leaf in round a scroll, turn at the eye and come out along the blue. Can you take the last turn at speed?
+4. **By One Candle**: come in over the pool of wax, turn up between the blue and the gold, and leave at the tip. Is the gap wide enough all the way?
+5. **Cloud Wood, Staghorns, Bamboo Path, Spiral Worms, Three Downs** (recoloured): does each kind of thing read as one thing from across the cell?
+
 ## 🔴 Cell kit: First One In, The Long Drink, Six Taps, Due North and A Thousand Teeth, and ten cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
