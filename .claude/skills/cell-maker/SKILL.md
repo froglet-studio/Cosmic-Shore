@@ -511,6 +511,7 @@ Lessons from the pictures so far:
 - **Pick the first view by looking from above too.** Six Houses a Day was ordinary from the front; from above and in front its two nets, its tail and its mouth all showed at once.
 - **A clear thing is drawn by its seams.** The house is a dozen thin lines from door to front, stopped short at the windows, and it still reads as a room with somebody in it.
 - **`cell.py names` prints how many open pull requests it read.** It once read only the newest hundred of 254 and said nothing. If that number looks small, do not trust a "not found".
+- **A wall in the core's own colours is a dark lump.** It Started with One had purple boxes with pale courses, fine in the offline picture; in the game they melted into each other and into the blue core. Gold boxes with one pale rim, and a wider gap between two of them, brought every room back. Give the team that stands nearest the core the colour furthest from it, which is gold.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.

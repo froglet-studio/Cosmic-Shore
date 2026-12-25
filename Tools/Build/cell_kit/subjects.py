@@ -30,6 +30,7 @@ GROUPS = (
     ("golgi", "vesicle", "cisterna", "sorting office", "secretory"),
     ("tear", "ferning", "dendrite", "salt crystal", "dried drop", "eyelash"),
     ("larvacean", "oikopleura", "filter house", "appendicularian"),
+    ("bryozoan", "sea mat", "moss animal", "avicularia", "lace coral"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
