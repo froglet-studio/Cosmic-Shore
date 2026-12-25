@@ -734,6 +734,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Small things made large are the richest seam.** A liverwort, a ladder lichen and a nodding moss all read on the first drawing, because a small plant is
   mostly one bold shape. Look at the forest floor and through a hand lens before drawing another tree. Search the whole
   roster for the common name first: the game already had a PixieCup and a Haircap from the alpine set.
+* **Open work needs room to be open.** A whisk of bowed wires 1.5 units from its stalk was a knot; at 3.9 units, and half as many, it was an egg-beater.
+  Dropped the same day: a Stemonitis, which came out as a second Bottlebrush. Compare with the nearest plant already in the game before polishing.
 * **Legs that meet delete each other.** Two of a tree's three roots vanished below the joint because they ran into one another. Stop them a
   prism short, start the trunk above them, and compare the printed count of the part with the count you drew.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.

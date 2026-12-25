@@ -2215,6 +2215,13 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 For a hand lens: Salvinia, Clubmoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Salvinia**: do the egg-beaters on its leaves read as open whisks, and does it look right floating with its roots hanging in the open?
+2. **Clubmoss**: do the runners lie along the ground rather than in it, and do the candelabras stand clear of one another?
+
 ## 🔴 The forest floor made large: Liverwort, LadderLichen, NoddingMoss (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -2738,6 +2738,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6ed49ae955e4e68c43609a996ea3e912, type: 2}
     - {fileID: 11400000, guid: 3b65fbed43c2072643834800128a0bb3, type: 2}
     - {fileID: 11400000, guid: 0245cd927a722412a9de16ab1bd016b1, type: 2}
+  - Name: Salvinia
+    ElementConfigs:
+    - {fileID: 11400000, guid: ff74fe2207c0d18f04346fac5fb13669, type: 2}
+    - {fileID: 11400000, guid: 4bc55f361343adeab48e11218bb8484d, type: 2}
+    - {fileID: 11400000, guid: 4b6005a1078637c45b3ee36efec48f62, type: 2}
+    - {fileID: 11400000, guid: d0377409c3667f8608ea4b0d23dddf27, type: 2}
+  - Name: Clubmoss
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7737e75560cc52869eaea09b3134baf1, type: 2}
+    - {fileID: 11400000, guid: 268bb362f672df9bda8041460dfd653a, type: 2}
+    - {fileID: 11400000, guid: bb7e04c58473a1f75fe1435e4d88ec95, type: 2}
+    - {fileID: 11400000, guid: f2368066ff0f4b6ea51ce2fc32642631, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3683,6 +3695,10 @@ MonoBehaviour:
     Description: "A goblet with goblets on its rim, and goblets on those. It is waiting for rain. Each element is its own plant."
   - Species: NoddingMoss
     Description: "A small green star with a lamp on a wire. The hood comes off when it is ready, and not before. Each element is its own plant."
+  - Species: Salvinia
+    Description: "It floats, and every leaf is covered in egg-beaters. Water can't get a grip on it. Neither will you. Each element is its own plant."
+  - Species: Clubmoss
+    Description: "It was a tree once, a hundred feet high. It is keeping the candlesticks. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
