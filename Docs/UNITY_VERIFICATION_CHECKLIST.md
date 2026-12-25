@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, You Said You Would Come Back to Ten to Two (2026-12-25, `claude/forest-cells-39`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{teddy,birchigloo,wristwatch}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Said You Would Come Back: in between the paws, round the core against its chest, and up past the chin.
+- [ ] Mind Your Head: along the tunnel, round the core under the dome, and out where a block has slipped.
+- [ ] Ten to Two: in between the hands, round the core inside the strap, and out past the buckle.
+
 ## 🔴 Three forests, X Marks the Spot to Do Not Disturb (2026-12-25, `claude/forest-cells-38`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{rootchest,concertina,lionfoot}.py`.
