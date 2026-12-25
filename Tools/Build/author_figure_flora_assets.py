@@ -134,6 +134,16 @@ def emit(figures):
     return {k: v if isinstance(v, bytes) else v.encode() for k, v in out.items()}
 
 
+def reach(table):
+    """How long the way from the crystal to each prism is, along the table's own limbs (parents come first)."""
+    pos, parent = table["pos"], table["parent"]
+    out = np.zeros(len(pos))
+    for i, p in enumerate(parent):
+        if p >= 0:
+            out[i] = out[p] + np.linalg.norm(pos[i] - pos[p]) ** 1.6
+    return out
+
+
 def same(path, want):
     """Text to the byte; a table to a thousandth of a unit, because two machines' maths libraries may round apart."""
     if not os.path.exists(path):
@@ -145,8 +155,11 @@ def same(path, want):
     if len(have) != len(want) or have[:12] != want[:12]:
         return False
     a, b = flora_figure.decode(have), flora_figure.decode(want)
+    b["quat"] = b["quat"] * np.where((a["quat"] * b["quat"]).sum(1, keepdims=True) < 0, -1.0, 1.0)      # q and -q are one turn
     return (all(np.abs(a[k] - b[k]).max() < 1e-3 for k in ("pos", "quat", "size", "foot")) and
-            (a["parent"] == b["parent"]).all() and (a["wave"] == b["wave"]).all())
+            (a["wave"] == b["wave"]).all() and ((a["parent"] < 0) == (b["parent"] < 0)).all() and
+            # a symmetric plant has limbs with two parents exactly as near; which one wins is the last bit's choice
+            ((a["parent"] == b["parent"]) | (np.abs(reach(a) - reach(b)) < 1e-3)).all())
 
 
 def main():

@@ -84,14 +84,15 @@ def spire(w, d, top, along, k):
         lo = hi
     mid = W.unit(d + (x * lean[0] + y * lean[1]))
     w.part = "cap"
-    R = 40 + 14 * rng.random()
+    R = 38 + 12 * rng.random()
     tip = W.unit(mid + 0.16 * rng.normal(size=3))
     u, v = W.tangent_pair(tip)
-    c = mid * (lo + 9)
+    c = mid * (lo + 11)
+    w.plate(c + tip * 5, tip, u * math.cos(turn) + v * math.sin(turn), (R * 0.84, 15, R * 0.84), W.BLUE)
     for q in range(6):
         g = math.tau * q / 6 + turn
         o = u * math.cos(g) + v * math.sin(g)
-        w.plate(c + o * R * 0.56, W.unit(tip + 0.12 * o), np.cross(tip, o), (R * 0.98, 13, R * 0.92), W.BLUE)
+        w.plate(c + o * R * 0.88, W.unit(tip + 0.12 * o), np.cross(tip, o), (R * 0.50, 13, R * 0.72), W.BLUE)
     if k % 4 == 0:
         w.sow(c + tip * 11, tip, (W.LEDGE, W.BASKET)[k % 2])
     return lo
@@ -100,30 +101,35 @@ def spire(w, d, top, along, k):
 def fins(w, S):
     """Where a ridge is not yet cut through, a wall of the same beds joins two spires, with a window low in it."""
     w.part = "fin"
-    made = 0
+    done = set()
     for a in range(len(S)):
         if a % 2:
             continue
         d, top, _al, _m = S[a]
         near = sorted((np.arccos(np.clip(d @ S[b][0], -1, 1)), b) for b in range(len(S)) if b != a)[0]
-        if near[0] > 0.24:
+        if near[0] > 0.24 or (near[1], a) in done:
             continue
+        done.add((a, near[1]))
         e, top2 = S[near[1]][0], S[near[1]][1]
         tall = min(top, top2) * 0.93
         lo = 456.0
         for t, (hi, out, team) in enumerate(BEDS):
             if hi > tall:
                 break
+            f = ((lo + hi) / 2 - 456) / (min(top, top2) - 440)
+            gap = near[0] * (lo + hi) / 2 - 2 * 36 * (1.18 - 0.62 * f ** 0.8) * out       # what the two spires leave between them
+            if gap < 14:
+                lo = hi
+                continue
             for q in range(2):
                 if 1 <= t <= 3:
                     continue                                     # the window
-                f = 0.33 + 0.34 * q
+                f = 0.5 + (q - 0.5) * 0.5 * gap / (near[0] * (lo + hi) / 2)
                 m = W.unit(d * (1 - f) + e * f)
                 run = W.unit(e - d)
                 n = np.cross(m, run)
-                w.plate(m * (lo + hi) / 2, n, run, ((hi - lo) * 0.93, 17 * out, near[0] * (lo + hi) / 2 * 0.31), W.TEAMS[team])
+                w.plate(m * (lo + hi) / 2, n, run, ((hi - lo) * 0.93, 17 * out, gap * 0.47), W.TEAMS[team])
             lo = hi
-        made += 1
 
 
 def ground(w, S):
@@ -161,6 +167,7 @@ def build(w):
         spire(w, d, top, along, k)
     fins(w, S)
     ground(w, S)
+    land.first(w, "cap", "spire")
 
 
 def down(i, r, j, r2, side=0.0, fov=88):
