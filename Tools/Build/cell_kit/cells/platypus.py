@@ -37,23 +37,6 @@ def hold(p, lo=474.0, hi=1120.0):
     return p * (min(hi, max(lo, r)) / r)
 
 
-def skin(w, body, n, pane, thick, look):
-    """One plate deep, laid as hoops. `look(s, f, i, q)` gives a plate's part and colour, or None to leave it out."""
-    for i in range(n):
-        s = (i + 0.5) / n
-        m = max(5, int(math.tau * math.sqrt((body.wide(s) ** 2 + body.tall(s) ** 2) / 2) / pane))
-        L = np.linalg.norm(body.path(min(1, s + 0.5 / n)) - body.path(max(0, s - 0.5 / n)))
-        g = W.unit(body.path(min(1, s + 0.01)) - body.path(max(0, s - 0.01)))
-        for q in range(m):
-            f = ((q + 0.5) / m * math.tau + math.pi) % math.tau - math.pi
-            got = look(s, f, i, q)
-            p = body.at(s, f, 0)
-            if got is None or not 470 < np.linalg.norm(p) < 1140:
-                continue
-            w.part = got[0]
-            w.plate(p, body.out(s, f), g, (np.linalg.norm(body.at(s, f + math.pi / m) - body.at(s, f - math.pi / m)) * 0.90, thick, L * 0.90), got[1])
-
-
 def way(s, r=670.0):
     a = A0 + (A1 - A0) * s
     return X * math.cos(a) * r + Y * math.sin(a) * r + Z * (40 * math.sin(2 * math.pi * s))

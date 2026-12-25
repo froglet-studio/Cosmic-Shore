@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Fly Away Home, Four Hundred Million Years and Then This and Just Right (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Fly Away Home**: fly up between the wing cases and round behind the wings. Is there room between a case and the wing under it?
+2. **Four Hundred Million Years and Then This**: weave through the ten legs without touching one. Is it hard in a good way? Does its long name fit in the selector?
+3. **Just Right**: fly in between two flames and along the salamander's back. Does the fire read as fire?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 You Missed a Bit, I Know You Are Under There and This Is a Good One (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

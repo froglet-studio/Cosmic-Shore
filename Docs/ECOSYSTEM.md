@@ -14576,6 +14576,14 @@ And three that are busy:
 
 They ask for a truce, in which a small creature feeds on what sticks to a big one that holds still for it, for a hunter that feels where living things are through whatever they hide under, and for a sound that is also a place: rings that go out from a blow and push whatever they pass.
 
+And three in a situation:
+
+- **Fly Away Home**: a ladybird has thrown its wing cases open round the core and is about to go. It has seven spots, and there was a rhyme about its house. The greenfly on the stem are very pleased.
+- **Four Hundred Million Years and Then This**: a wave has turned a horseshoe crab over, and all ten legs are going. You look into the bowl of its shell with the core in the middle.
+- **Just Right**: somebody has lit a fire round the core, and a salamander has come in out of the cold and gone to sleep in it.
+
+They ask for a lid, a creature that is a smooth hard dome until it opens and can only fly while it can be hurt, for an armoured creature with a right way up that somebody could be kind enough to flip, and for a warm place that some creatures keep out of and one sleeps in.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
