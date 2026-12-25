@@ -2055,6 +2055,63 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Anthurium**: do the hearts read as hearts from the front, and does the spike stand clear of its heart?
+3. **Lavender** (the heaviest here): plant ten. Do they hold the frame rate?
+4. **WaterHyacinth**: sow it on a flat floor. Its roots hang below its foot: do they sink into the floor in a way that looks wrong?
+
+## 🔴 Five plants of one plain shape: Tulip, DesertRose, Mistletoe, Banksia, PassionFlower (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/still_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **DesertRose**: the crystal sits inside the bottle, behind a hollow in its side. Can a pilot see it and fly in to it?
+3. **Mistletoe**: sow it on a bough and on a cell wall. Does the foot grip, and does the ball stand clear of what it sits on?
+4. **Banksia** (the heaviest here): plant ten. Do they hold the frame rate?
+5. **PassionFlower**: from a hundred units, do the ring of threads and the hammers stand out from the petals behind them?
+
+## 🔴 Five border plants: Daffodil, Columbine, Honesty, Hibiscus, Muguet (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/border_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Daffodil** and **Hibiscus**: do the trumpet and the beaded column stand out from the petals behind them at a hundred units?
+3. **Columbine**: do the five spurs over each nodding flower read, or do they tangle with the stem?
+4. **Honesty**: does the thin pane inside each rim flicker against the rim or the seeds?
+5. **Muguet** (lily of the valley): fly along the row of bells. Do they hang clear of the thread and of each other?
+
+## 🔴 Five plants known by their heads: Hydrangea, Artichoke, Bromeliad, Hops, Cholla (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/showy_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Hydrangea**: do the florets read as closed domes from a hundred units, or as loose chips?
+3. **Hops**: fly up between the two bines. Is there room, and do the cones hang clear of the leaves?
+4. **Bromeliad**: sow it on a bough and on a wall. Does the urn sit on the surface, with the spike standing away from it?
+5. **Cholla** (806 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
+## 🔴 Five plants of the garden and the hedge: Pumpkin, Fuchsia, Cyclamen, Dahlia, Teasel (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/garden_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Pumpkin**: does the great globe keep its grooves from a hundred units, and does it sit on the ground and not in it?
+3. **Fuchsia**: fly in under an arch. Do the flowers hang clear, and can you pass between their threads?
+4. **Teasel** (768 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
+## 🔴 Five plants built from one repeated part: Pineapple, Maize, Boojum, Snowdrop, TorchLily (2026-12-24)
+
+Drawn prism by prism (`Tools/Build/crop_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Maize**: sow a dozen close together. Can you fly the rows, or do the leaves close them?
+3. **Boojum**: does the tall mast's droop clear the ground and its neighbours when several stand together?
+4. **Snowdrop**: from forty units, are they bells or claws?
+
 ## 🔴 Six plants known by their outline: WindPine, Saguaro, SpiralAloe, Banana, Grapevine, Halimeda (2026-12-24)
 
 Drawn in `Tools/Build/shape_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
@@ -2178,6 +2235,26 @@ Never run in Unity. Toy Box, Cell Selector.
 
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Eight landscapes with their missing parts back (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Badlands**: does every spire carry a pale cap?
+2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
+3. **Geyser Field**: are there terraces round the foot of each geyser?
+4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
+5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
+## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "A station, a town, a harbour and a camp". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Station**: fly the corridor through one whole ring. Is it wide enough at full speed?
+2. **Canal Town**: follow a canal under its bridges. Does each canal keep one colour?
+3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
+4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
+5. Frame rate in each with the plants grown.
 
 ## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
 
@@ -33367,6 +33444,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rainbowgums,titanarums,corkoaks,artichokes,rookery,sargasso,banksias,crookedwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Titan Arums: down between the vase and the tower, and out by a hole at the bottom. Cork Oaks: through a pipe, out by its seam.
+- [ ] Banksias: in at one mouth of a cone and out at another. Artichokes: in between the scales of an open head.
+- [ ] Rainbow Gums: under a ribbon slung between two trees. The Crooked Wood: under the knees, low, right round the core.
+- [ ] The Rookery: into the biggest nest, and along the wheel of birds. The Sargasso: into a burst float.
+- [ ] In a voyage: Banksias. Over 11,000 prisms, so thinned there. Check that it still reads.
 
 ## 🔴 Eight forests, Tank Plants to the Hop Garden (2026-12-24, `claude/forest-cells-14`, NOT RUN IN EDITOR)
 

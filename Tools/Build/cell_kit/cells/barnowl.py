@@ -91,7 +91,7 @@ def owl(w):
     for k in range(9):                                   # the tail, spread to brake
         q = (k - 4) / 4
         g = W.unit(-Z * 0.60 - Y * 0.72 + X * 0.72 * q)
-        feather(w, BODY.path(0.10) + X * q * 60, g, 430 - 60 * q * q, 74, at(0, -0.10, 0.12), Y - Z, lambda i, n: W.BLUE if i % 4 == 3 else BACK, "tail")
+        feather(w, BODY.path(0.10) + X * q * 150 + g * 60 + (Y - Z) * (15 if k % 2 else -4), g, 400 - 60 * q * q, 70, at(0, -0.10, 0.12), Y - Z, lambda i, n: W.BLUE if i % 4 == 3 else BACK, "tail")
     for m in (-1, 1):
         wing(w, m)
         leg(w, m)
@@ -199,6 +199,7 @@ def build(w):
     owl(w)
     barley(w)
     small(w)
+    B.first(w, "eye", "beak", "tail", "quill", "covert")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.LEDGE, 5, air=(640, 1050))

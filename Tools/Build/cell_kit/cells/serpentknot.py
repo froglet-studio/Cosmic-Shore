@@ -217,6 +217,7 @@ def build(w):
     ground(w)
     husks(w)
     young(w)
+    B.first(w, "fang")
     B.plots(w, W.WATER, 9, air=(850, 1080))
     room.open_starts(w)
 
