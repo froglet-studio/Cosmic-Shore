@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A caged star, a water park and a piece of knitting** (2026-12-25), three cells:
+
+- **Every Last Ray**: a star with six rings of mirrors round it, each at its own distance and tilt so that none can touch, the first six-sided plates of a shell, four wheels where people live, and small tugs carrying plates.
+- **No Running by the Pool**: six towers of water slides: pairs of chutes winding round each other, two that spill into a giant bowl, two sets of four racing lanes, with hoops, rubber rings and parasols on a world of pools.
+- **Drop One, Start Again**: one round of knitting, ten rows of thirty-six stitches, each loop through the one below, with a dropped stitch and its ladder, four needles still in, a ball of wool and open scissors.
+
 **Drowned volcanoes, crossing ripples and stone theatres** (2026-12-25), three cells:
 
 - **An Island in a Lake on an Island**: five drowned volcanoes, each a ring of banded cliffs with a gap where the sea got in, a lake with an island in it, and a pool in the top of the island with steam going up from it.

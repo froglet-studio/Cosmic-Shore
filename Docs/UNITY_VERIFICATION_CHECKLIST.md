@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Every Last Ray, No Running by the Pool and Drop One, Start Again (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A caged star, a water park and a piece of knitting". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Every Last Ray**: slip between the rings where they cross, then fly out through a gap in the shell. Do the rings read as rings from the star's surface?
+2. **No Running by the Pool**: take a chute from the top deck to the splash. Can you stay inside it on the bends?
+3. **Drop One, Start Again**: weave in and out along one row, then go up the ladder. Is the ladder easy to find?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 An Island in a Lake on an Island, Two Stones in a Pond and Even the Cheap Seats (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Drowned volcanoes, crossing ripples and stone theatres". Never run in Unity. Toy Box, Cell Selector.
