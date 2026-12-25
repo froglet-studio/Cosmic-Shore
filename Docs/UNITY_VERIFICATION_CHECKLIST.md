@@ -2035,6 +2035,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 51. **Guitarfish, Cockroach, Tarsier**: ride each in all four elements. Does the Guitarfish swim with its tail while the disc stays still, do the Cockroach's long feelers sweep without crossing its limbs, and do the Tarsier's two lamps read as eyes from 200 units?
 52. **Archaeopteryx, Diplocaulus, Dobsonfly**: ride each in all four elements. Do the Archaeopteryx's feathers stay in a fan as the wing beats, does the Diplocaulus's crescent stay stiff while the body bends, and do the Dobsonfly's four wings beat out of step without tearing through the body?
 53. **Kestrel, Lemur, Salamander** (redrawn in part, same prism counts): is the Kestrel's tail a narrow falcon's tail, does the Lemur's tail bend as one line with bands, and is the Salamander's broad front skinned over and joined to its shoulders?
+54. **Opabinia, Hallucigenia, Marrella** (Cambrian sea animals): ride each in all four elements. Does a wave run along the Opabinia's lobes, do the Hallucigenia's spines stay stiff while its limbs step, and does the Marrella's fringe beat inside horns that hold still?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
