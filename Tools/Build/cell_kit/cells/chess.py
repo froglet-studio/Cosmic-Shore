@@ -47,7 +47,7 @@ def square(side, i, j):
     return d, a, np.cross(d, a)
 
 
-def turned(w, base, d, a, H, profile, team, second):
+def turned(w, base, d, a, H, profile, team):
     """A profile spun round: each ring of panels follows the slope of the profile there."""
     b = np.cross(d, a)
     for (h0, r0), (h1, r1) in zip(profile, profile[1:]):
@@ -60,13 +60,12 @@ def turned(w, base, d, a, H, profile, team, second):
             f0, f1 = q / rows, (q + 1) / rows
             ha, hb = h0 + (h1 - h0) * f0, h0 + (h1 - h0) * f1
             ra, rb = r0 + (r1 - r0) * f0, r0 + (r1 - r0) * f1
-            collar = r1 < r0 and h1 - h0 < 0.06 or r1 > r0 and h1 - h0 < 0.09
             for k in range(m):
                 g = math.tau * (k + 0.5) / m
                 o = a * math.cos(g) + b * math.sin(g)
                 t = b * math.cos(g) - a * math.sin(g)
                 go = d * (hb - ha) + o * (rb - ra)
-                w.plate(base + (d * (ha + hb) / 2 + o * (ra + rb) / 2) * H, np.cross(t, go), go, ((ra + rb) * H * math.tan(math.pi / m) * (0.94 if abs(rb - ra) < 0.04 else 0.80), 7, run / rows * 0.92), second if collar else team)
+                w.plate(base + (d * (ha + hb) / 2 + o * (ra + rb) / 2) * H, np.cross(t, go), go, ((ra + rb) * H * math.tan(math.pi / m) * (0.94 if abs(rb - ra) < 0.04 else 0.80), 7, run / rows * 0.92), team)
 
 
 def crown(w, base, d, a, H, kind, team, second):
@@ -121,10 +120,10 @@ def crown(w, base, d, a, H, kind, team, second):
 
 
 def piece(w, base, d, a, kind, H, side):
-    team, second = W.TEAMS[0 if side == 0 else 1], W.TEAMS[2]
+    team = W.TEAMS[0 if side == 0 else 1]                       # one colour to a side, as on any board; only its crown is pale
     w.part = kind
-    turned(w, base, d, a, H, PROFILE[kind], team, second)
-    crown(w, base, d, a, H, kind, team, second)
+    turned(w, base, d, a, H, PROFILE[kind], team)
+    crown(w, base, d, a, H, kind, team, W.BLUE if kind in ("king", "queen") else team)
 
 
 def board(w):

@@ -337,11 +337,16 @@ Lessons from the pictures so far:
   larger ones, one colour each, all facing one way.
 - **A made thing with one clear mechanism reads at any distance**: meshing gears, dominoes mid-fall, a loom's parted threads. Derive it from an
   exact fact where there is one (Clockwork's tooth counts follow from the angles of a cube), and every tooth finds its gap.
+- **Two sides are two colours, and the ground is the third.** Endgame's chessmen had gold collars on blue and purple bodies and read as jars; one
+  colour to a side, the board in gold and pale, and they were chessmen from across the cell. Mind the Gap's two nerves did it from the first draft.
 - **Colour by function**: one colour a wheel, or by the way a face points. A change of colour every few pieces is confetti.
 - **A hollow animal is two cells in one**: the core sits inside the coat or the skin, and the opening is centred on the core so it shows from the
   front. Close a muzzle with `bodies.py`'s `lay` over its last quarter; `tufts` leaves a hole at the tip.
 - **Judge a face alone before the whole**: only the animal built, from about 1,000 units, a 38 degree lens. Six faces in a row were wrong the first
   time, and the wide views hid it. Turn a head along the wall or over the shoulder, never at the wall: the camera has no room to step back.
+- **Clear the face before drawing the body.** From the main camera, compare the angle of the head with the angle of the near arm: six first drafts
+  had an arm across the face, and moving the shoulder's path cured each. A face reads best as a flat disc of rows whose markings are picked plate
+  by plate (a raccoon's mask, a panda's patches) with a stepped snout in front. Animals patched or ringed by nature read at any distance.
 - **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
 - **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
 - **`cell.py lost <key>` finds the parts that are not there.** Of two prisms that clip, the kit shrinks and then removes the later one.
