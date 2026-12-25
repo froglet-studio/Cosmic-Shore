@@ -1617,6 +1617,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 54939218dcd94e8ea6d7bf7600aa246d, type: 2}
     - {fileID: 11400000, guid: d0a49a9042b29bae88adf2b58903856a, type: 2}
     - {fileID: 11400000, guid: 37a44aae8c5e46d994fc578c813782da, type: 2}
+  - Name: Orthocone
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8cad7b081bd74855796afcafcadccffe, type: 2}
+    - {fileID: 11400000, guid: 6f69bc96d239c053795ad32bdc1e7d0f, type: 2}
+    - {fileID: 11400000, guid: ca00835b6b81c3008b3588c834ceb94f, type: 2}
+    - {fileID: 11400000, guid: 1e3e1b431890f626cb682de400cc61d7, type: 2}
+  - Name: Cowfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7ef9cfde552d5dbbe61ef5536314f475, type: 2}
+    - {fileID: 11400000, guid: b6174ad12842c406671ceb702ea80500, type: 2}
+    - {fileID: 11400000, guid: 78b06846efac9e19333ec85294af92b5, type: 2}
+    - {fileID: 11400000, guid: acad9ce4663c2ef219d959cf67260818, type: 2}
+  - Name: Shieldbug
+    ElementConfigs:
+    - {fileID: 11400000, guid: b61499eb71fe75cc57871724541b57dc, type: 2}
+    - {fileID: 11400000, guid: ad93bc476a72dcd6c6a6df67fe1e3dfb, type: 2}
+    - {fileID: 11400000, guid: c302117ab75e58872fe9413c7841a628, type: 2}
+    - {fileID: 11400000, guid: 87743b6d038de5ee0e7812a361be0132, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3245,6 +3263,12 @@ MonoBehaviour:
     Description: "A horseshoe with a fish behind it. It was here before jaws were invented and still thinks they are a fad."
   - Species: Gulper
     Description: "A purse on a string, a mile down, held open. You are not in it yet. Look again."
+  - Species: Orthocone
+    Description: "A squid in a spear. It moves into a bigger room every year and has never thrown one away."
+  - Species: Cowfish
+    Description: "A box with horns. It hums when it is worried. It is quite often worried."
+  - Species: Shieldbug
+    Description: "A walking shield, green in summer and bronze by autumn. It would rather you did not pick it up. You will know why."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
