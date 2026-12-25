@@ -709,6 +709,9 @@ Each of these was wrong in the first picture and right after the change named.
   narrower and held out on longer hooks, are bells. A flat flower that lies face up is a mat from the side: turn it outward, square to the pilot's line.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
+* **Something round and soft is many small tufts on a ball, never four big lumps.** Cotton's bolls were crates at four locks of three plates; rings of 6, 7, 5 and 1
+  small plates that each face outward read as a ball at once, for the same volume.
+* **A crown of single arching boughs is a palm.** For any other tall tree let each bough climb, fork in two and end level, with flat hands of leaves only past the fork.
 
 ## 10. Checklist for a new or reworked species
 

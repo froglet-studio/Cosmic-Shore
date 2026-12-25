@@ -2240,6 +2240,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ea48865a7e617531479c5b8ec42fa500, type: 2}
     - {fileID: 11400000, guid: d175b0ee7cc0bb93aa0c205dff99ed2a, type: 2}
     - {fileID: 11400000, guid: 76906a4a9764bcf3816f61ac02211c2d, type: 2}
+  - Name: Kapok
+    ElementConfigs:
+    - {fileID: 11400000, guid: 83516e0428ab30e45276826e5e200e74, type: 2}
+    - {fileID: 11400000, guid: 111aa43a092e4a8caa23145196d4f4bd, type: 2}
+    - {fileID: 11400000, guid: 9f833984a50cd030950e95ada9a842d2, type: 2}
+    - {fileID: 11400000, guid: c23debab51d4941de2255fee52ab21c9, type: 2}
+  - Name: AngelTrumpet
+    ElementConfigs:
+    - {fileID: 11400000, guid: a1a2defeb4477f306fc09f4656b6807c, type: 2}
+    - {fileID: 11400000, guid: 3caff7e84ce87181840e910041fb3f81, type: 2}
+    - {fileID: 11400000, guid: e5535da3b064f1e0593db96196f110eb, type: 2}
+    - {fileID: 11400000, guid: 479a1269cf44acaf212dad5cb6848d70, type: 2}
+  - Name: BeadString
+    ElementConfigs:
+    - {fileID: 11400000, guid: 768675cc87a632bfa1950e6f0a4122b1, type: 2}
+    - {fileID: 11400000, guid: 63c8911493c830111950fc60b6b84af6, type: 2}
+    - {fileID: 11400000, guid: df502afe9152fd5a3f620f3a90287426, type: 2}
+    - {fileID: 11400000, guid: 5c942390dda0d829905c6074818d9e75, type: 2}
+  - Name: Cotton
+    ElementConfigs:
+    - {fileID: 11400000, guid: 6a38b3277e02e02e8700ac82337b0440, type: 2}
+    - {fileID: 11400000, guid: 2ba6c453478cf2848eeb49194fecec60, type: 2}
+    - {fileID: 11400000, guid: 13454fff747bfedf2075386080b50586, type: 2}
+    - {fileID: 11400000, guid: 68a4449271fa63d32794c7d0be4d3866, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3019,6 +3043,14 @@ MonoBehaviour:
     Description: "Berries bowed under their caps, leaves in threes, and a runner already on its way to somewhere else. Each element is its own plant."
   - Species: Stapelia
     Description: "Great flat stars lying among square toothed fingers. They look like the sea and smell like something that died in it. Each element is its own plant."
+  - Species: Kapok
+    Description: "A bare thorned column standing on five thin walls of root, with nothing to say until the very top. The bays between the walls are big enough to hide in. Each element is its own plant."
+  - Species: AngelTrumpet
+    Description: "A small tree hung with long trumpets that all point straight down, as if the music were for somebody underneath. Each element is its own plant."
+  - Species: BeadString
+    Description: "Threads strung with round beads, pouring over an edge. Each bead has one thin window in it to let the light in. Each element is its own plant."
+  - Species: Cotton
+    Description: "Pods that have split and let out the softest thing in the cell, each still sitting in its dry star. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -2044,6 +2044,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four plants for heights and ledges: Kapok, AngelTrumpet, BeadString, Cotton (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Kapok**: fly into a bay between two of its root walls. Is there room for a vessel, and can the crystal be reached there?
+2. **AngelTrumpet**: fly underneath and look up. Is each trumpet open, and do the five tails curl away from the lip?
+3. **BeadString**: sow it with up pointing down, off a ledge. Do the strings hang apart from each other instead of forming one block?
+4. **Cotton**: does each boll read as a round tuft, not a pile of boxes, from about 200 units?
+
 ## 🔴 Four plants of ropes, bells, runners and stars: Amaranth, CrownImperial, Strawberry, Stapelia (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/rope_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
