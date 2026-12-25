@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a32a297a7606432885f4d3e1f83bea9a, type: 3}
-  m_Name: And So On Clover Mass Flora Config Data
+  m_Name: Before It Goes Cold Barley Mass Flora Config Data
   m_EditorClassIdentifier:
-  FloraPrefab: {fileID: 7514956980722975813, guid: 99b44134cf430d9167015991e23d000a, type: 3}
+  FloraPrefab: {fileID: 7514956980722975813, guid: 288f4ba4025348bba2b120e42a46edef, type: 3}
   SpawnProbability: 1
-  InitialSpawnCount: 4
+  InitialSpawnCount: 5
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 2
-  MaxLivePopulation: 7
-  GrowthPerOffspring: 87
+  MaxLivePopulation: 8
+  GrowthPerOffspring: 246
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
-  OffspringSpread: 205
+  OffspringSpread: 419
   PreferredSites: 1
   Element: 2
   Variant:
@@ -34,7 +34,7 @@ MonoBehaviour:
     PlantScale: 0.5
     ShieldPeriod: 1
     WitherRingInterval: -1
-    MaxTotalSpawnedObjects: 247
+    MaxTotalSpawnedObjects: 699
     MaxTotalSpawnedObjectsScale: -1
     ItemsPerGrow: -1
     RandomItems: -1

@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 And So On, All Together in a Minute and Before It Goes Cold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shapes made of themselves, a minute of pendulums and a giant's breakfast". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And So On**: go down the middle of the snowflake from the triangle to the finest edge, then through the largest hoops. Is it clear that each shape repeats itself?
+2. **All Together in a Minute**: fly along one row while it is a wave and one while it is two lines. Do the strings leave a clear way through?
+3. **Before It Goes Cold**: fly up through the falling hoops. Can every vessel get through one, and is each thing on the table easy to name?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Never the Same Floor Twice, Asleep on Its String and It Takes a Week to Start (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A floor that never repeats, giant yo-yos and a refinery". Never run in Unity. Toy Box, Cell Selector.
