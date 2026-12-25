@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Out to Make a Wish (2026-12-25, `claude/forest-cells-44`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shuttlecock,boiledegg,forestcake}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Out: down between two feathers, round the core, and out through the torn side of the cork.
+- [ ] Four Minutes Exactly: in over the broken edge, round the core, and out where the shell has been tapped too hard.
+- [ ] Make a Wish: in where the slice has gone, round the core, and up through the hole in the icing among the candles.
+
 ## 🔴 Three forests, Somebody Ought to See to It to Nobody Asked (2026-12-25, `claude/forest-cells-43`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{drippingtap,spectacles,bagpipes}.py`.
