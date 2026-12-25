@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It All Leads Back to the Same Man**: Start at any question mark and follow the string until you get to him.
+2. **The Net Is Over There**: Fly out of the cannon, through all five hoops, and out through the hole.
+3. **Somebody Lives Downstairs**: Fly over and under one row of hops, and then find the broom.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them". Never run in Unity. Toy Box, Cell Selector.

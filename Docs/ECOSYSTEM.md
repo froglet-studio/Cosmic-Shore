@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs** (2026-12-25), three cells:
+
+- **It All Leads Back to the Same Man**: Somebody has been working on this for nineteen years. There are pictures pinned up all round the sky and orange string pulled tight from each one to the next, and every string leads in the end to one big picture of a man with a hat and a moustache. He is standing just underneath it, with the coffee.
+- **The Net Is Over There**: Somebody in a cape has been fired out of a cannon and is going round the core through a row of burning hoops. The people with the net are running the wrong way. At the far end is a painted board with a hole in it in the shape of a person, from yesterday.
+- **Somebody Lives Downstairs**: Everybody has a pogo stick, and each one leaves a line behind it, up and over and down, all the way round the core in seven rows. One has found the good spring and is not down yet. There is a broom sticking up out of a hatch, banging.
+
 **It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them** (2026-12-25), three cells:
 
 - **It Slipped on the Last Loop**: Three looping patterns have been drawn round the core with a little toothed wheel going round inside a big toothed ring. Each pattern is one line that goes in and out until it meets its own beginning. The top one was nearly finished when the wheel jumped, and the pen has gone off across the sky.
