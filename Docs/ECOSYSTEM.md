@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Water wheels, padlocks and tops** (2026-12-25), three cells:
+
+- **Mill Race**: one stream round the world turns six water wheels, along a flume, over the full buckets and away on the ground to the next.
+- **Under Lock and Key**: six giant padlocks with keyholes to fly through, one sprung open, and six keys adrift. The wards inside each lock match the teeth of one key.
+- **Still Spinning**: eight tops on a round floor, each leaning more the longer it has been going, with the curl its point has drawn. One has fallen.
+
 **A jigsaw, a launch, a toy and a band** (2026-12-25), four cells:
 
 - **Last Piece**: a jigsaw of the sky round the whole core, with four gaps, and every missing piece afloat with its own bit of the picture.

@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mill Race, Under Lock and Key and Still Spinning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Water wheels, padlocks and tops". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mill Race**: ride a flume off its end and drop past the buckets, then fly between the spokes. Is there room by the axle?
+2. **Under Lock and Key**: fly a keyhole from front to back. Is it wide enough for the largest vessel?
+3. **Still Spinning**: go into a top by a gap in its side and out by another. Do the curls read as drawn by the points?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Last Piece, Countdown, Down the Stairs and Fanfare (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A jigsaw, a launch, a toy and a band". Never run in Unity. Toy Box, Cell Selector.
