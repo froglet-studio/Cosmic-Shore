@@ -26,7 +26,8 @@ def slerp(a, b, t):
     th = np.arccos(d); return (np.sin((1-t)*th)*a+np.sin(t*th)*b)/np.sin(th)
 
 JOSTLE = 0.04
-def trajectory(seed, seconds=8.0, warm=3.0, kind="wander"):
+def trajectory(seed, seconds=8.0, warm=3.0, kind="wander", tau=0.0, head_smooth=False):
+    # tau > 0: the body swims a low-pass of its steering (LightFauna's steeringSmoothingSeconds); head_smooth: and faces it
     """Root pose per frame like LightFauna: velocity steers to a goal, rotation Lerps toward the velocity at 5/s."""
     rng = np.random.default_rng(seed)
     n = int((seconds+warm)/DT); nw = int(warm/DT)
@@ -47,8 +48,10 @@ def trajectory(seed, seconds=8.0, warm=3.0, kind="wander"):
         a = min(1, DT*kv); d = d + (g-d)*a
         if kind == "jostle": d = d + rng.normal(0, JOSTLE, 3)                 # a school's neighbours and a flock tick nudge it every frame
         d /= np.linalg.norm(d)          # Vector3.Slerp-ish steer
-        q = slerp(q, q_of(look(d)), min(0.99, DT*kr))                       # Quaternion.Lerp(rot, LookRotation(v), dt*5)
-        x = x + d*sp*DT
+        if i == 0: ds = d.copy()
+        ds = ds + (d-ds)*(1-np.exp(-DT/tau)) if tau > 0 else d.copy()
+        q = slerp(q, q_of(look(ds if head_smooth else d)), min(0.99, DT*kr))                       # Quaternion.Lerp(rot, LookRotation(v), dt*5)
+        x = x + ds*sp*DT
         X.append(x.copy()); Q.append(q.copy()); S.append(sp)
     Q = np.array(Q); R = np.stack([R_of(qq) for qq in Q])
     return dict(X=np.array(X), Q=Q, R=R, S=np.array(S), nw=nw)

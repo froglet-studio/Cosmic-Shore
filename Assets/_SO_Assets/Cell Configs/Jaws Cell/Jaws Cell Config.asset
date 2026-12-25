@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Jaws Cell Config
+  m_EditorClassIdentifier:
+  CellName: Jaws
+  Description: Twelve pairs of jaws hang open in a line, each bigger than the last. Thread them all without touching a tooth, because every tooth still stings.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 410cfe1162a1bd854366ee0bd837fd40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa634ea1ab391d468467a15d34589064, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 13824200
+    RestlessExitVolume: 13821000
+    FrenzyEnterVolume: 13991600
+    FrenzyExitVolume: 13982000

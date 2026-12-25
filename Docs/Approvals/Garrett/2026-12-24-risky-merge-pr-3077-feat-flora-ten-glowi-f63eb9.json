@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-24-risky-merge-pr-3077-feat-flora-ten-glowi-f63eb9",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-24T02:16:52+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3077 (feat(flora): ten glowing fungi and five cells around them) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Ecology: cells, flora and fauna",
+  "branch": "claude/glowing-fungi-figures",
+  "pr": 3077,
+  "commit": "4f84bc2cf",
+  "paths": [
+    ".claude/skills/cell-maker/SKILL.md",
+    ".claude/skills/flora/SKILL.md",
+    "Assets/_Prefabs/FloraAndFauna/DevilsFingersFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/DevilsFingersFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/EarthstarFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/EarthstarFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/GhostBellsFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/GhostBellsFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/GreatCapFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/GreatCapFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/LanternCapFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/LanternCapFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/LatticeCageFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/LatticeCageFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/MorelFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/MorelFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/PagodaFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/PagodaFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/ShelfStairFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/ShelfStairFlora.prefab.meta",
+    "Assets/_Prefabs/FloraAndFauna/TrumpetFlora.prefab",
+    "Assets/_Prefabs/FloraAndFauna/TrumpetFlora.prefab.meta",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredBracketWood.prefab",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredBracketWood.prefab.meta",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredFairyRings.prefab",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredFairyRings.prefab.meta",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredGillHall.prefab",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredGillHall.prefab.meta",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredLanternCages.prefab",
+    "Assets/_Prefabs/Spawnables/SpawnableAuthoredLanternCages.prefab.meta"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Ecology: cells, flora and fauna"
+    }
+  ]
+}

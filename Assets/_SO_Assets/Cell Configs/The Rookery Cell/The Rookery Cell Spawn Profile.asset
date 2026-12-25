@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Rookery Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7cc34624c0a5762ecc6fad379be3d921, type: 2}
+  - {fileID: 11400000, guid: bd7646b0b38ea736aa6023ed38abdf4d, type: 2}
+  - {fileID: 11400000, guid: 71299c4135f211d2526198d595459001, type: 2}
+  - {fileID: 11400000, guid: 4e0fbbaec52b304211f3cd370dfbb280, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: aff71de48920b5a07f2617e0fb4e0bae, type: 2}
+  - {fileID: 11400000, guid: 97927517be81216b81ac18945da47330, type: 2}
+  - {fileID: 11400000, guid: 13b31ae8c2d13434b67745f4ad09e104, type: 2}
+  - {fileID: 11400000, guid: e9f98966df8cb1d4188db0c3104667de, type: 2}
+  - {fileID: 11400000, guid: f2f15870c554867dfe2adcad1b4e55b9, type: 2}
+  - {fileID: 11400000, guid: 927ba36db2187b9cba7feddc5f14d387, type: 2}
+  - {fileID: 11400000, guid: ce5bc32c706d187c9b1e44a8c7b7cb9f, type: 2}
