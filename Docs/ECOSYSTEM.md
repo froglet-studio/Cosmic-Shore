@@ -14409,6 +14409,17 @@ And three more:
 
 What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
 
+And six more:
+
+- **The Shade**: a heron holds its wings over the core like an umbrella and waits for the fish that come into the dark.
+- **Standing Together**: eight musk oxen in a ring on the core, horns out and calves in the middle.
+- **The Skirt**: a Spanish dancer, a sea slug whose ruffled skirt sweeps nearly the whole way round.
+- **Both Horns**: a ram meets the core head on. Each horn is a road that winds in on itself, with an eye in the middle of it.
+- **The Rival**: a fighting fish flares at its own reflection, and the core lies between the two of them.
+- **Crossed Tusks**: six narwhals stand upright round the core and cross their tusks over it.
+
+What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, and a pod that meets, does one thing together and leaves.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
