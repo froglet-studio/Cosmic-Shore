@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Towers grown by a rule, floating poles and toy blocks** (2026-12-25), three cells:
+
+- **Two or Three Neighbours**: ten towers that are the whole history of Conway's game of life, one turn to a floor, coloured where a square was born and where it died, over a ground made by a one-row rule.
+- **Nothing Touching**: poles held apart by nets of wire in balls, drums and tapering masts, inside one great net of thirty poles that surrounds the world.
+- **One Bump at a Time**: a duck, a castle, a rocket, a rainbow, a long-necked beast, a house, a tree and a car built from blocks with bumps on, with loose blocks in the air.
+
 **Icebergs, fairground wheels and a half-built town** (2026-12-25), three cells:
 
 - **Nine Tenths**: seven flat-faced icebergs floating in a broken skin of sea that hangs round the world, most of each one below it, with tunnels worn through them, two icebreakers and a scored sea bed.

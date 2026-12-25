@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Two or Three Neighbours, Nothing Touching and One Bump at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Towers grown by a rule, floating poles and toy blocks". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two or Three Neighbours**: follow one of the leaning stairs that the first tower lets go of. Does it read as something walking?
+2. **Nothing Touching**: fly into a ball of poles and out of the other side. Are the thin wires visible in time to avoid them?
+3. **One Bump at a Time**: go in at the castle gate and under the rainbow. Do the bumps still show at speed?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nine Tenths, Once More Round and Topping Out (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Icebergs, fairground wheels and a half-built town". Never run in Unity. Toy Box, Cell Selector.
