@@ -464,7 +464,9 @@ Lessons from the pictures so far:
   way round the core they became a wheel (Four Minutes Later). A big flat wall wants the layers of the real thing, one colour rule for each course.
 - **A folded or layered thing needs its cut edge drawn.** Cut it open on one side and run one bold line, in one colour, along the whole edge: shelves that read as
   floors became a fold at a glance (What the Breath Is For). Give the two faces of a sheet different colours, so you know which side you are on.
-- **Read the result of `cell.py names` before writing the cell, not beside it.** A second bacterium's motor was drawn in full before the first one was noticed.
+- **Search for the subject by every word it could go by, and read the answer before writing a line:** `cell.py names mitosis divid chromosome spindle`. It looks in
+  the whole of what each cell says of itself, where the plain list shows one line. A second bacterium's motor and a second dividing cell were drawn in full because
+  the search ran beside the drawing. If a double does get drawn, give the older cell whatever the new one did better (The Division's skin).
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.

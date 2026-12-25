@@ -3,6 +3,7 @@
 The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity, and pictures of it on the way.
 
     python3 Tools/Build/cell_kit/cell.py names                    # every cell there is, open pull requests included: read it before you start one
+    python3 Tools/Build/cell_kit/cell.py names mitosis divid chromosome   # only those that say one of these words anywhere, in full
     python3 Tools/Build/cell_kit/cell.py look <key> [shot,shot]   # pictures as the game draws them, plants and creatures in place
     python3 Tools/Build/cell_kit/cell.py form <key> [shot,shot]   # the same, every prism bright and outlined: shows the form
     python3 Tools/Build/cell_kit/cell.py try <key> Veins,Abyss Druse+Foam  # one shot, dressed several ways, side by side
@@ -551,9 +552,11 @@ def taken(m):
     return ""
 
 
-def names():
+def names(words=()):
     """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
-    four cells were made twice in a day by people who looked at the trunk alone."""
+    four cells were made twice in a day by people who looked at the trunk alone. With words, only the cells that use one of them anywhere in
+    their name, their opening or their description, and all of what each says: a cell of the same thing may well not say so in its first line."""
+    wanted = re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + ")", re.I) if words else None
     here = "Tools/Build/cell_kit/cells"
 
     def out(*args):
@@ -570,14 +573,21 @@ def names():
             end = got.index(b"\n", at)
             head = got[at:end].split()
             size = int(head[2]) if head[-1] != b"missing" else -1
-            lines.append(line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else ""))
+            line = line_of(path, got[end + 1:end + 1 + size].decode("utf-8") if size > 0 else "")
+            if line:
+                lines.append(line)
             at = end + 1 + (size + 1 if size >= 0 else 0)
         return "\n".join(sorted(lines))
 
     def line_of(path, text):
         name = re.search(r'(?m)^NAME = (["\'])(.+?)\1', text)
         about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
-        return f"  {name.group(2) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
+        about = " ".join(about.group(1).split()) if about else ""
+        if wanted is None:
+            return f"  {name.group(2) if name else path:<22} {about[:150]}"
+        told = re.search(r'(?m)^DESCRIPTION = (["\'])(.+?)\1$', text)
+        whole = f"{name.group(2) if name else path:<22} {about} {told.group(2) if told else ''}"
+        return f"  {whole}" if wanted.search(whole + " " + os.path.basename(path)) else ""
 
     out("git", "fetch", "-q", "origin", "bleeding-edge")
     trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
@@ -591,9 +601,10 @@ def names():
     for number, title in pulls:
         ref = f"refs/cells/pr{number}"
         new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
-        if new:
+        found = show(ref, new) if new else ""
+        if found:
             print(f"#{number} {title}")
-            print(show(ref, new))
+            print(found)
     return 0
 
 
@@ -631,8 +642,8 @@ def main(argv):
             return 1
     if argv == ["list"]:
         return list_waiting()
-    if argv == ["names"]:
-        return names()
+    if argv[:1] == ["names"]:
+        return names(argv[1:])
     if argv and argv[0] == "try":
         return try_on(argv[1:])
     if argv and argv[0] == "muddle":
