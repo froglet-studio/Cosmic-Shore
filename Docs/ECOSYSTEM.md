@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Paths of chaos, standing stones and four dams** (2026-12-25), three cells:
+
+- **Never Twice the Same**: nine strange attractors, each one long line worked out from its own rule, over a ground that shows one answer splitting into two, four and then no pattern.
+- **The Longest Day**: a great ring of trilithons round the whole world, six stone circles, six burial mounds, two rings of stones hanging in the air and a sun rising in one doorway.
+- **Hold It Back**: four curved dams with jets of water, lakes with a skin that can be broken, round spillways, rain clouds and a drowned village on each lake bed.
+
 **An atom's cloud, bobsleigh runs and biplanes** (2026-12-25), three cells:
 
 - **Somewhere in Here**: sixteen electron clouds as big as buildings (pairs of drops, clovers, six petals, eight buds, drops through a ring, nested shells) over a ground that rings in the same way.

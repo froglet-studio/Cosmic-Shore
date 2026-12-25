@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Never Twice the Same, The Longest Day and Hold It Back (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Paths of chaos, standing stones and four dams". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never Twice the Same**: fly one road from end to end. Can you follow it where it crosses from one eye to the other?
+2. **The Longest Day**: weave through the doorways of the great ring. Are they wide enough at speed?
+3. **Hold It Back**: drop into a lake through the round spillway and find the church. Is there room to fly under the water?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Somewhere in Here, Lean Into It and Out of the Sun (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "An atom's cloud, bobsleigh runs and biplanes". Never run in Unity. Toy Box, Cell Selector.
