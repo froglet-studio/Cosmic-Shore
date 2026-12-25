@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Making Another One, It Was Only Toast, and Still Going (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A robot assembly line, a fire and three ski jumps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Making Another One**: Follow the belt from the bare plate to the finished arm, then look at the core.
+2. **It Was Only Toast**: Go in at a top window, down past the landings and out of the front door, then find the toaster.
+3. **Still Going**: Go down a run behind the jumper, off the end, and keep level for as long as you can.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Rest Is Done with Sticks, It Says No Bumping, and Shoes Off, and One at a Time (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Shadow puppets, dodgems and a bouncy castle". Never run in Unity. Toy Box, Cell Selector.
