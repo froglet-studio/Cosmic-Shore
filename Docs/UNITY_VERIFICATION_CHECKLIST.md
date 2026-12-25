@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Quite Comfortable Up Here, Nearly Through and She Has Never Been in Anybody's Ear (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Quite Comfortable Up Here**: from the start, does it read as an ibex with its horns over the core? Fly along the ridges, then between the wall and the kid.
+2. **Nearly Through**: fly down the nose from between the eyes to the hole, then out through the husk. Is there room between the legs?
+3. **She Has Never Been in Anybody's Ear**: fly in between the pincers and over the back. From above the nest, can you find her head and the eggs?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Had Just Swept, It Is Moving House and Mind Your Father (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

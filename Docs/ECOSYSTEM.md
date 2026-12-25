@@ -14592,6 +14592,14 @@ And three with something to look after:
 
 They ask for a home that a creature digs, keeps clean and comes to the door of, for hands that gather hard things others have left and fit them together, and for a parent whose small ones wander off a little way and run back under it.
 
+And three that are busy with something hard:
+
+- **Quite Comfortable Up Here**: an ibex has walked up the front of a dam to lick the salt out of the stones, and stands on one of them with all four feet. Its ridged horns go up over the core and down the other side.
+- **Nearly Through**: a nut weevil has its arms round a hazelnut, which is the core, and is drilling into it with a nose longer than itself.
+- **She Has Never Been in Anybody's Ear**: an earwig mother is minding her eggs, and has bent right over backward to put her pincers round the biggest one, which is the core.
+
+They ask for a grip that holds on a wall, for a drill that works at one spot until it is through and leaves the hole for others, and for a mother who gathers her eggs into one heap and stands over them.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
