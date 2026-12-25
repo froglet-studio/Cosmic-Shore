@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Twenty Years, Give or Take, The Easiest Way Past and Just a Bit More Off the Left (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pyramids, a wind drawn in ribbons and clipped hedges". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Twenty Years, Give or Take**: go in at a doorway and circle the room inside. Is there room to turn, and can you find the way out?
+2. **The Easiest Way Past**: ride one ribbon past all five shapes and through both fans. Do the curls behind the post read as curls?
+3. **Just a Bit More Off the Left**: wind down a corkscrew, then jump through the big ring. Do the peacock and the rabbit read from far off?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 And Another One Inside, Good Drying Day and Far Too Many Beans (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Painted dolls, washing lines and a vegetable patch". Never run in Unity. Toy Box, Cell Selector.

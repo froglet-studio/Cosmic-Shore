@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Pyramids, a wind drawn in ribbons and clipped hedges** (2026-12-25), three cells:
+
+- **Twenty Years, Give or Take**: four hollow pyramids at different stages, one with smooth casing and a hanging point, two with ramps winding round them, a great stone lion in scaffolding, an obelisk being hauled upright on ropes and eight more standing, over combed dunes.
+- **The Easiest Way Past**: twenty ribbons of wind right round the world bending past a ball, a slab, a wing section, a post and a teardrop, with curls behind the slab and the post, and two great fans to fly through.
+- **Just a Bit More Off the Left**: hedges clipped into a peacock, a rabbit, two corkscrews, a tower of balls and three rings, with cones and cakes in tubs, two pairs of shears in the air and low looping borders.
+
 **Painted dolls, washing lines and a vegetable patch** (2026-12-25), three cells:
 
 - **And Another One Inside**: six great painted dolls cut across the middle and opened, bowls sitting one inside the next and hollow heads hanging above, with rows of whole dolls from tall to small between them.
