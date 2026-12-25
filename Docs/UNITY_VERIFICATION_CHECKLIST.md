@@ -33813,6 +33813,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, That Was Not a Stone to A Hundred and Forty-Nine to Go (2026-12-25, `claude/forest-cells-86`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingstone,ghostpipe,saffron}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] That Was Not a Stone: in down the crack, round the core, and up past the daisy.
+- [ ] It Does Not Need the Light On: in up under the bell, round the core, and out between any two petals.
+- [ ] A Hundred and Forty-Nine to Go: in between two of the petals, round the core, and out along a red thread to the end.
+
 ## 🔴 Three forests, It Did Warn You to Only When It Rains (2026-12-25, `claude/forest-cells-85`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bittermelon,batflower,skeletonflower}.py`.
