@@ -53,7 +53,7 @@ def build(w):
         for j in range(n):                                # two rows, an open lane between them, sinking between caps
             t = (j + 0.5) / n
             at = arc(a, b, t) * (UNDER - 90 * math.sin(math.pi * t)) + side * (62 + 12 * math.sin(j * 1.9)) * (1 if j % 2 else -1)
-            spore(w, at, j * 0.7, 0.8 + 0.35 * ((j * 7) % 5) / 4, W.TEAMS[(j // 3 + k) % 3])
+            spore(w, at, j * 0.7, 0.8 + 0.35 * ((j * 7) % 5) / 4, W.TEAMS[k % 3])                      # one colour to a drift, so it reads as a line to follow
 
 
 def eye(i, j, t, r):

@@ -205,7 +205,7 @@ SHOTS = {
     "knight": by(12, -210, -230, 760, 690),
     "board": by(8, 330, -260, 600, 640, 92),
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "RockJasmine", "element": "Time", "count": 9, "cap": 13, "sites": W.BED, "scale": 1.8},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.5},
