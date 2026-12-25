@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Cut Off Twice a Day, Not the One I Wanted and Somebody Left a Light On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Tidal islands, gumball machines and streetlamps". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Cut Off Twice a Day**: follow a road from island to island, then climb the terraces. Do the channels read as water coming in?
+2. **Not the One I Wanted**: go in at the top of a globe where the lid is off, and out of the base by the slide. Is there room between the balls and the glass?
+3. **Somebody Left a Light On**: fly along the kerb from pool to pool, then straight up inside a cone to the lamp. Does the cone read as light?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 There Was Never Any Water, That One Was the Wind and No, After You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Mirages, an archery field and revolving doors". Never run in Unity. Toy Box, Cell Selector.

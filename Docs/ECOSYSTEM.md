@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Tidal islands, gumball machines and streetlamps** (2026-12-25), three cells:
+
+- **Cut Off Twice a Day**: nine terraced islands on wet sand with the tide out, with castles, chapels and lights on top, cobbled roads between them marked with poles, huts on stilts, rock pools and the sea coming back along its channels.
+- **Not the One I Wanted**: six gumball machines as tall as towers, each a glass globe of round balls over a base you can fly into, where more of them come down a spiral slide, and loose ones rolling away across the floor.
+- **Somebody Left a Light On**: three empty roads round the world at night with tall lamps along them, a cone of light standing under each, moths round the lamps, houses asleep and a few people still out.
+
 **Mirages, an archery field and revolving doors** (2026-12-25), three cells:
 
 - **There Was Never Any Water**: a flat desert with a town, a ship, palms, camels, a castle and a tower on it, each hung again upside down in the hot air above, and once more above that, upright and far too tall, with pools that are only the sky.
