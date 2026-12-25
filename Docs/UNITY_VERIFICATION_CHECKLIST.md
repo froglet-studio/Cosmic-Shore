@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Just One Bite to Let Down Your Hair (2026-12-25, `claude/forest-cells-34`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{apple,cauldron,longbraid}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Just One Bite: in through the bite, past the marks of the teeth, round the core, then up the stalk to look back down.
+- [ ] Stir Until It Looks Back: in over the rim between the bubbles, round the core under the surface, out by the crack in the iron, then through the fire.
+- [ ] Let Down Your Hair: up the braid from the thorns and in over the sill, round the core past four windows, then down through the hole in the floor.
+
 ## 🔴 Three forests, Mind the Oven to It Fits (2026-12-25, `claude/forest-cells-33`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{gingerbread,redcloak,slipper}.py`.
