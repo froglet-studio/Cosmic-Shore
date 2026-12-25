@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Falling bricks, a bridge being painted and a supermarket** (2026-12-25), three cells:
+
+- **Waiting for the Long One**: Six wells on the core with bricks of four squares packed in the bottom and more coming down, turning. Each has one slot kept clear down the side.
+- **By Then the Other End Wants Doing**: An iron bridge in diamonds, right round the core on sixteen stone feet, with a train on it. A little over half is newly painted, the rest is old and flaking, and the painters are at the join.
+- **The One with the Funny Wheel**: A supermarket round the whole core, with five long curved shelves full of goods, wire trolleys as big as houses, a pyramid of tins with one missing from the bottom, and signs over the aisles.
+
 **A fruit machine, a yacht race and three buses at once** (2026-12-25), three cells:
 
 - **One More Go**: The core as the works of a fruit machine, with three great painted reels round it, a window with a line across it, a lever and a little stream of coins. It has stopped on seven, seven, cherry.

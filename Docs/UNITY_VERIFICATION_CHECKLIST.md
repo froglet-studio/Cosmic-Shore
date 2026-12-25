@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Waiting for the Long One, By Then the Other End Wants Doing, and The One with the Funny Wheel (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Falling bricks, a bridge being painted and a supermarket". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Waiting for the Long One**: Fly down the clear slot, then find the long brick in the air.
+2. **By Then the Other End Wants Doing**: Fly through the middle where the trains go, out between the struts, and find the painters.
+3. **The One with the Funny Wheel**: Fly through a trolley, along an aisle and over the top into the next one, and find the trolley that will not go straight.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 One More Go, It Was Flat Calm When We Left, and Then Three at Once (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A fruit machine, a yacht race and three buses at once". Never run in Unity. Toy Box, Cell Selector.
