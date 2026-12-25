@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Ten More Minutes, Not Before Thursday and It Has Never Got Its Feet Wet (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Ten More Minutes**: from the start, does the face read as a lemur? Fly along the striped tail behind it and over the soles of its feet.
+2. **Not Before Thursday**: does it read as a koala? Fly round the ears, past the nose and down among the gum leaves.
+3. **It Has Never Got Its Feet Wet**: fly under the arches of the legs and low over the water. Do the rings round the feet show?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Quite Comfortable Up Here, Nearly Through and She Has Never Been in Anybody's Ear (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

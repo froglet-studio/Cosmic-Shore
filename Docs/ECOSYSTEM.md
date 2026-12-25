@@ -14600,6 +14600,14 @@ And three that are busy with something hard:
 
 They ask for a grip that holds on a wall, for a drill that works at one spot until it is through and leaves the hole for others, and for a mother who gathers her eggs into one heap and stands over them.
 
+And three that are in no hurry:
+
+- **Ten More Minutes**: a ring-tailed lemur is sitting in the sun, which is the core, with its arms open. Its striped tail goes round everything.
+- **Not Before Thursday**: a koala is fast asleep on the core in the fork of a gum tree, holding on with both arms and both legs.
+- **It Has Never Got Its Feet Wet**: a pond skater is standing over the core on the skin of the water, with rings going out from each of its feet.
+
+They ask for a creature that is slow until it has warmed itself at the core, for a sleeper that everything else can live round, and for a surface that light creatures stand on and feel ripples through.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
