@@ -13,7 +13,7 @@ import world as W
 
 KEY = "eagle"
 SEED = 373
-NAME = "The Strike"
+NAME = "Feet First"
 DESCRIPTION = "An eagle has the core in its talons and its wings thrown open to stop. Fly up between the claws, along the great feathers to their tips, and down among the peaks that ring the floor."
 PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
 ORIGIN = {

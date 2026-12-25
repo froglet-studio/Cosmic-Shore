@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
-  m_Name: The Strike Cell Config
+  m_Name: Feet First Cell Config
   m_EditorClassIdentifier:
-  CellName: The Strike
+  CellName: Feet First
   Description: An eagle has the core in its talons and its wings thrown open to stop. Fly up between the claws, along the great feathers to their tips, and down among the peaks that ring the floor.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
@@ -23,7 +23,7 @@ MonoBehaviour:
   Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: ad7e985402c0148a2fd67c68e5401737, type: 2}
+  SpawnProfile: {fileID: 11400000, guid: 8732cfc5593732738c211d8b826f6e7c, type: 2}
   EnvironmentPrefab: {fileID: 5270000000000103, guid: b2939f88f82e012d8d74fbe958e0d00a, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
