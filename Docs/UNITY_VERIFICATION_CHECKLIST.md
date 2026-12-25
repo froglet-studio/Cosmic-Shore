@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Surprise to Free Cheese (2026-12-25, `claude/forest-cells-41`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jackinbox,nutcracker,mousetrap}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Surprise: down inside the spring, round the core, out between two coils, and up to look it in the face.
+- [ ] Not a Nut: in over the bottom teeth, round the core, and out past the hinge of the jaw.
+- [ ] Free Cheese: in under the bar, round the core, over the spring, and out past the cheese.
+
 ## 🔴 Three forests, Steady As She Goes to One More Seam (2026-12-25, `claude/forest-cells-40`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{shipwheel,crystalball,sewingmachine}.py`.
