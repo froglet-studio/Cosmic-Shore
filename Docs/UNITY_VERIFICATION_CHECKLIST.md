@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Bath Night and Nearly Gold (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Bath Night**: fly between the teeth of a comb, through the hoops of a bubble, and up a stream of water to its tap. Do the ducks read as ducks from every side? Do the soap bubbles get in the way?
+2. **Nearly Gold** (an alchemist's workshop): fly down a copper coil, in at a skull's eye and out at the back, and between the rings of a model of the heavens. Is there room for a wing in each?
+
 ## 🔴 Midnight Snack, Packed for Ever and A Stitch in Time (2026-12-25)
 
 Never opened in Unity; all three flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

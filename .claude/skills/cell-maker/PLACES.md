@@ -60,7 +60,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Two sets of crossing rods need about 24 units between them, or the overlap check takes most of the second set and leaves loose bits.
 - **Give each thing its own colour in life where the three teams allow it** (Midnight Snack, 2026-12-25): eggs, carrots, sausages and melon flesh in orange, grapes and cake in violet, glass and rind in cyan. The first draft had orange grapes and violet carrots, and both had to be looked at twice.
 - **Big quiet shapes beat accurate ones** (Packed for Ever): a coffin in thirteen even courses reads from anywhere; a jackal needed a body a third larger, and ears larger still, before it stopped being a box on a box.
-- **Find the pictures by search, not by hand.** For each subject, try 24 bearings and count the prisms in the cone between camera and subject; the lowest count is the clear view. Cameras turned by guess had something in front of them in half of the first pictures.
+- **Find the pictures by search, not by hand:** `python3 Tools/Build/cell_kit/views.py <key> <LIST> [height back aim]` tries 24 bearings
+  round each thing in the list and counts the prisms in the way. Cameras turned by guess had something in front of them in half of the first
+  pictures of Packed for Ever.
+- **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
+  points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
+  longer body, and `choose()` to place things clear of each other.
+- **An eye hole needs something of another colour behind it.** A skull's eyes vanished against the inside of its own back wall until the holes
+  went right through and wore a pale rim.
 - **A file of small walkers does not rescue a busy maze** (Formicary, tried and dropped): forty ants among spiral floors only added clutter. Give a moving crowd one plain surface.
 
 ## Forests

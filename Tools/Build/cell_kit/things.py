@@ -1,0 +1,74 @@
+"""Shared shapes for a cell full of things everybody knows: bottles, ducks, jars, skulls, flasks.
+
+turned() makes anything that could come off a wheel, hull() any body that is longer than it is round, and choose() finds places for
+them that keep clear of each other. See .claude/skills/cell-maker/PLACES.md, "Caves", for what makes such a thing read from afar.
+"""
+import math
+
+import numpy as np
+
+import world as W
+
+
+def angle(a, b):
+    """The angle between two directions, in radians."""
+    return math.acos(float(np.clip(a @ b, -1, 1)))
+
+
+def turned(w, foot, up, profile, colour, course=46, pane=52, thick=10, skip=None):
+    """A thing off a wheel, in courses. profile = [(height, radius)]; colour(t, f) for t up the profile and f round it; skip(p) leaves a hole."""
+    p = np.array(profile, float)
+    walk = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
+    u, v = W.tangent_pair(up)
+    n = max(2, int(round(walk[-1] / course)))
+    for a in range(n):
+        t = (a + 0.5) / n
+        (h0, r0), (h1, r1), (h, r) = (tuple(np.interp(x * walk[-1], walk, p[:, j]) for j in (0, 1)) for x in (t - 0.5 / n, t + 0.5 / n, t))
+        many = max(6, int(round(math.tau * r / pane)))
+        for b in range(many):
+            f = math.tau * (b + 0.5 * (a % 2)) / many
+            o = u * math.cos(f) + v * math.sin(f)
+            c = foot + up * h + o * r
+            if skip and skip(c):
+                continue
+            go = W.unit(up * (h1 - h0) + o * (r1 - r0))
+            w.plate(c, W.unit(o * (h1 - h0) - up * (r1 - r0)), go, (math.tau * r / many * 0.92, thick, math.hypot(h1 - h0, r1 - r0) * 0.93), colour(t, f))
+
+
+def hull(w, c, go, up, shape, colour, pane=50, thick=12, skip=None):
+    """A body in even courses along `go`. shape = [(along, half height, half width, lift)]."""
+    side = np.cross(up, go)
+    s = np.array(shape, float)
+    span = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(s[:, :2], axis=0), axis=1))])
+    n = max(2, int(round(span[-1] / pane)))
+    look = lambda t: [float(np.interp(t * span[-1], span, s[:, j])) for j in range(4)]
+    for a in range(n):
+        x0, h0, w0, l0 = look(a / n)
+        x1, h1, w1, l1 = look((a + 1) / n)
+        x, h, b, lift = look((a + 0.5) / n)
+        many = max(6, int(round(math.pi * (h + b) / pane)))
+        for k in range(many):
+            f = math.tau * (k + 0.5 * (a % 2)) / many
+            q = c + go * x + up * (lift + h * math.cos(f)) + side * b * math.sin(f)
+            if skip and skip(q):
+                continue
+            along = go * (x1 - x0) + up * (l1 - l0 + (h1 - h0) * math.cos(f)) + side * (w1 - w0) * math.sin(f)
+            round_ = side * b * math.cos(f) - up * h * math.sin(f)
+            w.plate(q, W.unit(np.cross(round_, along)), W.unit(along), (math.tau * np.linalg.norm(round_) / many * 0.92, thick, np.linalg.norm(along) * 0.92), colour)
+
+
+def choose(want, gap, ok, seed=700):
+    """`want` directions at least `gap` apart that pass ok(d)."""
+    got = []
+    for d in W.fibonacci(seed):
+        if ok(d) and all(angle(d, g) > gap for g in got):
+            got.append(d)
+            if len(got) == want:
+                break
+    return got
+
+
+def line(d, f):
+    """A direction across the ground at d, turned by f."""
+    u, v = W.tangent_pair(d)
+    return u * math.cos(f) + v * math.sin(f)
