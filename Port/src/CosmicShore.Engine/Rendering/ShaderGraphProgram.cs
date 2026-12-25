@@ -55,6 +55,12 @@ namespace CosmicShore.Engine
         /// the <see cref="AlphaMode"/> decides: ShaderLab can name pairs URP's four modes cannot (One One).
         /// </summary>
         public int BlendSrc = -1, BlendDst = -1;
+        /// <summary>
+        /// The properties a hand-written shader hands its state to (<c>Blend [_SrcBlend] [_DstBlend]</c>,
+        /// <c>ZWrite [_ZWrite]</c>, <c>Cull [_Cull]</c>), null where it names a value. Each material's own
+        /// number decides; the fields above then hold the shader's default for it.
+        /// </summary>
+        public string BlendSrcProperty, BlendDstProperty, ZWriteProperty, CullProperty;
         /// <summary>The render queue its tags ask for ("Transparent+2" = 3002), -1 to derive it.</summary>
         public int Queue = -1;
         /// <summary>A hand-written shader's depth Offset (factor, units); 0, 0 for none.</summary>
