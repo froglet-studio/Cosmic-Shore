@@ -2870,6 +2870,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a76684881aa9904a442eef1cbe31a597, type: 2}
     - {fileID: 11400000, guid: e4483844d16c4592f658929ea3e1aab2, type: 2}
     - {fileID: 11400000, guid: f7c66d698049dd15a8027698e4bdba39, type: 2}
+  - Name: QuiverTree
+    ElementConfigs:
+    - {fileID: 11400000, guid: bd1cb35219a6814eefd1763e89d8c834, type: 2}
+    - {fileID: 11400000, guid: b9367181ada57a9be891e6cd1ea7e1a7, type: 2}
+    - {fileID: 11400000, guid: 7929a5d9e3d6ea4defa8de2da2a54324, type: 2}
+    - {fileID: 11400000, guid: acc0c7a28ca0586f838612c3c4fb4fac, type: 2}
+  - Name: SpiderPlant
+    ElementConfigs:
+    - {fileID: 11400000, guid: f1afe19bb9af3b13b0e13fe542c570bc, type: 2}
+    - {fileID: 11400000, guid: d10503ef52c3c9e48abc767da20b28b4, type: 2}
+    - {fileID: 11400000, guid: 8549be41b2f856894ef85685f4829305, type: 2}
+    - {fileID: 11400000, guid: 619390dedc7125825ac8f5aa02e5f592, type: 2}
+  - Name: Maidenhair
+    ElementConfigs:
+    - {fileID: 11400000, guid: 70921dcdd797511b101e016298db7a42, type: 2}
+    - {fileID: 11400000, guid: 930ca0384388fb694ae55abacd176081, type: 2}
+    - {fileID: 11400000, guid: 03c930c1db9bb5627de795fab4e560bd, type: 2}
+    - {fileID: 11400000, guid: bf5569d106d0c69a55572c2137149276, type: 2}
+  - Name: TurksCap
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8b4c3c9d653c66384a3174bdb4420370, type: 2}
+    - {fileID: 11400000, guid: 96f970b1fed79e9a55a6488ee6d020d8, type: 2}
+    - {fileID: 11400000, guid: 983256f621f2db1157274fe393031799, type: 2}
+    - {fileID: 11400000, guid: 7d242c956fc3be8a2960c0492f68e0a5, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3859,6 +3883,14 @@ MonoBehaviour:
     Description: "Do not shake it by the hand, however politely it asks. Each element is its own plant."
   - Species: MushroomCoral
     Description: "One animal, one mouth, and several hundred walls to keep it private. Each element is its own plant."
+  - Species: QuiverTree
+    Description: "It has only ever made one decision, and it has made it over and over. Each element is its own plant."
+  - Species: SpiderPlant
+    Description: "The children have all moved out, but not far. Each element is its own plant."
+  - Species: Maidenhair
+    Description: "It holds its hand out flat, as if checking for rain. Each element is its own plant."
+  - Species: TurksCap
+    Description: "It has taken its hat off to you, five times, and got it stuck. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

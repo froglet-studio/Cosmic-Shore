@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants known by how they hold themselves: QuiverTree, SpiderPlant, Maidenhair, TurksCap (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **QuiverTree**: does its trunk stand on the ground beside the crystal, and do the eight stars of leaves read apart?
+2. **SpiderPlant**: do the five runners stay in one piece, and do the young ones clear the ground?
+3. **Maidenhair**: about 1,000 prisms, the heaviest of the four. Does a patch of three hold the frame rate, and do the flat hands read from below?
+4. **TurksCap**: do the petals read as rolled back, and do the stamens hang clear?
+
 ## 🔴 Plants with one broad thing to show: FanPalm, ElephantEar, KangarooPaw, MushroomCoral (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

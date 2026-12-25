@@ -747,6 +747,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Few and big beats many and small.** Doll's eyes with 75 small berries was a bottlebrush; with 38 berries half as big again, each with its dark spot, it was looking at you. Take prisms out of the count and put them into the one thing the plant is known for.
 * **Toes need daylight.** A kangaroo paw of five fat tubes was a bouquet; four thinner tubes set 35 degrees apart, with claws thrown wide at the mouths, was a paw. If a part has to be counted, leave a gap as wide as the part.
 * **A big plain surface is a rest.** The elephant's ear is the calmest plant in the set and the easiest to find in a crowded cell: five leaves, each one shape, hung so that they face outward.
+* **A crumpled ribbon is a twig.** Witch hazel was tried twice, with 23 flowers and with 10, and dropped: a narrow strip that zigzags looks the same as the branch it sits on. A flower needs one surface wider than its stem.
+* **Hang a nodding flower on a long arm.** Turk's cap lilies on arms of 4 or 5 prisms piled up round the stem; at 7 or 8, and four flowers instead of five, every rolled petal and every stamen showed.
+* **List the plants before drawing, not after.** A traveller's palm was drawn a second time because the list was read too late: `ls Assets/_Prefabs/FloraAndFauna | grep Flora.prefab`.
 * **A pair of hooks opens before it closes.** Two arcs that turn inward from the start cross at the root and end up facing away. Start each heading outward by about 70 degrees and turn it slowly in, and the tips meet.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
