@@ -36,6 +36,8 @@ GROUPS = (
     ("tintinnid", "lorica", "loricate", "glass vase", "vase"),
     ("springtail", "collembola", "furcula", "full stop"),
     ("root cap", "root tip", "statolith", "gravitropism", "grains of starch"),
+    ("bee sting", "sting", "stinger", "venom", "poison sac", "lancet", "barbs"),
+    ("pediastrum", "cogwheel", "green wheel", "sixteen cells", "coenobium"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
