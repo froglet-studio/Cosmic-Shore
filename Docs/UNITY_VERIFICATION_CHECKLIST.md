@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 One More Lap and Through the Glass (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **One More Lap** (a hamster's cage): fly each of the three tubes from end to end. Are they wide enough at speed, and do the missing panes help? Does the hamster in the wheel read?
+2. **Through the Glass** (a goldfish bowl): find the cat, then leave by its eye. Swim in at a goldfish's mouth: is there room? Does the paw at the top read as a paw?
+
 ## 🔴 Out of Reach and Window Seat (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
