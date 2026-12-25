@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mouth Full Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mouth Full
+  Description: A puffin is standing at the door of its burrow with the core in its bill, so it cannot tell you about it. Fly in at the hinge of the bill, right round the core between the two halves, out over the painted ridge, and down the grass to the other doors.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 112e1d1d16e066285044003cd7d23763, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c7f7108bd3b85ff3d8ea0624e37374f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 48875200
+    RestlessExitVolume: 48872000
+    FrenzyEnterVolume: 48924600
+    FrenzyExitVolume: 48915000
