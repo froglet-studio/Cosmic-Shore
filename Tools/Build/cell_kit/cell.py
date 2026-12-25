@@ -56,6 +56,7 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import subjects  # noqa: E402
 import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
@@ -556,6 +557,9 @@ def names(words=()):
     """Every cell on bleeding-edge and in the open pull requests, with the first line of what it is. Read this before you design one:
     four cells were made twice in a day by people who looked at the trunk alone. With words, only the cells that use one of them anywhere in
     their name, their opening or their description, and all of what each says: a cell of the same thing may well not say so in its first line."""
+    words = subjects.widen(words)                                            # "synapse" also looks for "nerve": see subjects.py
+    if words:
+        print("looking for: " + ", ".join(words))
     wanted = re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + ")", re.I) if words else None
     here = "Tools/Build/cell_kit/cells"
 
