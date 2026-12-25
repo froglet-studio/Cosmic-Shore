@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Up a Bit, Good Boys, They All Live in There and It Always Does That (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Up a Bit** (a submarine): fly round the captain. Can you see who is looking in at the back window, and what is on top of the boat?
+2. **Good Boys** (the underworld): fly between the three heads and over the river to the gate. Do the heads read as three moods of one dog?
+3. **They All Live in There** (an old wireless): fly between the valves, past the dial and out through the loudspeaker. Do any valves hide the core from every side?
+4. **It Always Does That** (a boiler room): fly in at the furnace door, along a hot pipe and up the stairs. Does the boiler look like somebody, and can you find the caretaker?
+
 ## 🔴 Second Class, Twenty-Three Already, Worth Their Salt and Nobody Knows I Am Here (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

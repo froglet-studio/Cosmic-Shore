@@ -181,6 +181,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   Moving four piles to the corners was the whole repair. A ball in wedges shows them only when its pole is turned to the first camera.
 - **A core can stand in something** (Worth Their Salt, 2026-12-25): a turned cup round the lower half of the core, from its waist to the floor, makes a ball
   into a boiled egg and joins it to the room. The same trick would give it a saucer, a nest or a pair of trousers.
+- **Arms start at the shoulder on their own side** (Up a Bit, 2026-12-25): an arm that starts on the far side of the core runs straight through it and is
+  refused. Start it at `W.unit(X * e * 0.95 + front * 0.42 - UP * 0.22) * 500`, bend it at an elbow well outside, and bring the hand back in front.
+- **Something looking in** (Up a Bit): a big round window with an eye in the space behind it gives a closed room an outside. Rings behind a round
+  hole are enough for an eye, and need no wall round them.
+- **Machines make good faces out of their own parts** (It Always Does That): two pressure dials for eyes, a furnace door for the mouth with its leaves
+  standing open, a flue for a hat and hot pipes for arms. Nothing was added that a boiler does not have.
+- **Look a subject up by what is in it, too.** A picture house was drawn twice, and a pinata too, because only names and first lines were searched. Search the
+  whole DESCRIPTION of every cell, on every open branch, for each thing the new one holds.
 - **Limbs make a core a person faster than a face does** (Nobody Knows I Am Here): arms with bent elbows and something in the hands read from any side,
   and a face only from the front. Keep the nose small, or it hides the eyes from the one view that matters.
 - **Shutters, lids and doors standing open at different angles** (Twenty-Three Already) break up a round wall better than anything fixed to it, and each
