@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Do Not Make Her Laugh, It Is Wearing Them and All It Does Is Row (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Make Her Laugh**: fly round the core, up between her feet and along the roof to her sisters. Does the core read as part of her?
+2. **It Is Wearing Them**: fly over the heap and in between the ants. Can you tell they are ants?
+3. **All It Does Is Row**: fly in between two rows of combs, round the core and out at the mouth. Is there room?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Do Come In, Knock, Knock and That Makes Ten Legs (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

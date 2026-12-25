@@ -14656,6 +14656,14 @@ And three that are waiting for something:
 
 They ask for a hunter that never moves and shapes the ground instead, for a listener that finds what is hidden by tapping, and for a parent that picks up its young and carries them off.
 
+And three that carry the core about with them:
+
+- **Do Not Make Her Laugh**: a honeypot ant hanging from the roof of the nest, so full of honey that the core is her tail end. Her sisters hang beside her.
+- **It Is Wearing Them**: an assassin bug walking home with the core on its back and eight of the ants it has eaten stuck over it.
+- **All It Does Is Row**: a comb jelly with the core inside it, eight rows of combs beating in waves, and two long fishing lines out.
+
+They ask for a creature that stores food for its own kind and gives it back, for a hunter that wears what is left of its meals and can shed the lot, and for one whose prisms change colour in waves that show which way it is about to go.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
