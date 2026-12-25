@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, The Straw Hat to Home by Twelve (2026-12-25, `claude/forest-cells-29`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{strawhat,roundhole,coach}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Straw Hat: in low under the brim, up into the crown, round the core and out by the nibbled hole.
+- [ ] The Round Hole: in at the round front door, behind the core and out by the board that hangs loose.
+- [ ] Home by Twelve: in at the open door, round behind the core, out by the far window and down through a wheel.
+
 ## 🔴 Four forests, The Lamp in the Wood to The Gown (2026-12-25, `claude/forest-cells-28`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lamppost,wheelbarrow,coveredwagon,ballgown}.py`.
