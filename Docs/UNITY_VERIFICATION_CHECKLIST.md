@@ -2436,6 +2436,15 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Every Breath, a calmer Nursery sky, and four cells coloured by material (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, Every Breath.
+
+1. Fly in between the lips of an open pore. Is the gap wide enough at speed, and does the round room under it feel like a room?
+2. Take a hollow arm and keep going from cell to cell. Can you turn into the next arm where they meet?
+3. **Medusae**, **The Docks**, **Balloons**: the sky behind them is fainter now. Is there still enough cloud in it?
+4. **Tea for Giants**, **Grand Junction**, **Mainboard**, **Fairground**: does each pot, train, chip and ride read as one thing?
+
 ## 🔴 Cell kit: Hair Trigger, and dominoes, cards, telescopes and hourglasses in one colour each (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector, Hair Trigger.
