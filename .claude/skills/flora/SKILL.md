@@ -687,6 +687,12 @@ Each of these was wrong in the first picture and right after the change named.
   same went for the fuchsia: ten big flowers read, eighteen small ones were lace.
 * **A ribbed globe is bars with grooves between, not a tiled ball.** One thick bar to a rib (0.6 of its share of the girth, 0.3 of the radius deep),
   flat overall and dimpled at both ends. Join a globe to the plant with its own runner, or `finish` finds it out of the body's reach.
+* **A dome of florets closes when each petal is a third of the dome's radius** (hydrangea: 1.65 florets a unit of radius). At a quarter it was a
+  sieve, and the threads inside were what you saw. Draw a thread to one floret in four, no more.
+* **A climber with nothing to climb needs air in the middle.** Two bines half a turn apart, two turns in 98 units, 13 units out at the foot and 8 at
+  the top, read as hops. Three turns at half that width was a clogged post. Hang the cones from arms that leave at other heights than the leaves.
+* **A forking cactus forks in threes, wide.** Each new joint goes 0.95 out to 0.55 along; at less the crown closes into one lump. One long spine at a
+  knob beats a star of short ones, for a third of the prisms.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 

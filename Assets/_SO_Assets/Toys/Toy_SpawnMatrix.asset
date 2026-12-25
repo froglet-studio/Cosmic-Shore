@@ -2102,6 +2102,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b26cbcdf30e85f196f22617422c3a992, type: 2}
     - {fileID: 11400000, guid: 407c5198226a0f7742c13dfec9c49127, type: 2}
     - {fileID: 11400000, guid: 71f10069d2c0babf3e557584fd70b0fc, type: 2}
+  - Name: Hydrangea
+    ElementConfigs:
+    - {fileID: 11400000, guid: 65473e17cb27b74b3916b3c00320a4c6, type: 2}
+    - {fileID: 11400000, guid: 10056a71d61fe9ac66f43fe71a17a2eb, type: 2}
+    - {fileID: 11400000, guid: 6f160927076c127411be4014f7c8eab3, type: 2}
+    - {fileID: 11400000, guid: bf3d4632682898687dd72224e5592f8b, type: 2}
+  - Name: Artichoke
+    ElementConfigs:
+    - {fileID: 11400000, guid: 267a2acf9d183197345d954543217f1e, type: 2}
+    - {fileID: 11400000, guid: 4e7d5cd341c3a08ffd4817b86bd734f0, type: 2}
+    - {fileID: 11400000, guid: 67c1ddd157439d695b734e7d1494d041, type: 2}
+    - {fileID: 11400000, guid: de21275549509613b969fc5ccd915b58, type: 2}
+  - Name: Bromeliad
+    ElementConfigs:
+    - {fileID: 11400000, guid: 1a278511efcc31b32b56092734733dfe, type: 2}
+    - {fileID: 11400000, guid: 2f88d6499a9d8377ec2385cce2360fc2, type: 2}
+    - {fileID: 11400000, guid: 394ad29b6671480a9a2710b8e45b78c9, type: 2}
+    - {fileID: 11400000, guid: 5b1d680e95dd1582f68c971badf9251d, type: 2}
+  - Name: Hops
+    ElementConfigs:
+    - {fileID: 11400000, guid: b7afd7c105ef302d878532dc7300e749, type: 2}
+    - {fileID: 11400000, guid: cf3f8240db1357b41a2ffdb079b9c672, type: 2}
+    - {fileID: 11400000, guid: 0a74db902e4cd422b1a4089dd8b43dfa, type: 2}
+    - {fileID: 11400000, guid: 8411bcb6f96e8dbfcfac86f9f55d0924, type: 2}
+  - Name: Cholla
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7e381cdbd17cf5ea5762303b17271db5, type: 2}
+    - {fileID: 11400000, guid: 3f6d903e66dffb7a9f57962efed6709e, type: 2}
+    - {fileID: 11400000, guid: 9860ac37c241bd01c7d8daaa93011cf4, type: 2}
+    - {fileID: 11400000, guid: a0faca5739a4fad20a09644dfeea2a34, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2835,6 +2865,16 @@ MonoBehaviour:
     Description: "A globe of rolled petals laid in spirals, every one a little shorter than the last. Somebody counted once, and then sat down. Each element is its own plant."
   - Species: Teasel
     Description: "An egg of spikes on a prickled pole, in a cage of its own long bracts, over leaves that hold the rain. Finches manage. Each element is its own plant."
+  - Species: Hydrangea
+    Description: "Domes of small flat florets, every one touching the next, over leaves as wide as a wing. It tells you what the ground is made of. Each element is its own plant."
+  - Species: Artichoke
+    Description: "Scales laid like roof tiles round something it does not wish to discuss. Leave one long enough and it lets out a brush of blue fire. Each element is its own plant."
+  - Species: Bromeliad
+    Description: "An urn of stiff straps that keeps its own pond, and a spike of folded boats standing in the middle. It needs no ground at all. Each element is its own plant."
+  - Species: Hops
+    Description: "Two bines wound round each other and round nothing, hung with papery cones. They always turn the same way. Each element is its own plant."
+  - Species: Cholla
+    Description: "Fat joints that fork and fork again, all in one soft bright coat. It is not soft. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
