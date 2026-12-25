@@ -201,6 +201,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   The words still have somebody in them.
 - **Something that grows must branch at every size** (Please Do Not Breathe, 2026-12-25). A straight stem with short needles is a bottle brush. Side branches half as long as the stem, each
   with needles of its own, made it a tree of stone. Keep all of it out of the first 30 degrees round the way in.
+- **A spiral wound round the line of sight frames the core** (Small, but It Is All Paid For, 2026-12-25). A winding stair about the upright axis was hidden by the core
+  and read as scraps on both sides. The same stair wound about the way in is a snail shell at a glance, with the snail in the middle of it.
+- **One thing at five sizes, crowded, with gaps that shrink with the size** (One of Them Is the Broom Cupboard, You Only Let Go for a Second). Seat the
+  biggest first, then fill between them. A hundred doors or balloons made this way need no figure at all.
+- **Do not paint small things in the core's own team.** The core's coat holds so much of that colour that everything else in it is thinned to a
+  fifth. Change the small things to the two other teams, or put one band of the scarce team round the core.
+- **Before a subject is drawn, say its story in one sentence and search for each noun in it.** A cave of people watching shadows was made twice, two
+  days apart, under names with nothing in common.
 - **Painted figures want the thing they are painted in.** Swimmers alone on a big wall were scraps; four wavy lines right round it made them a picture.
 - **A tooth is an outline first.** Rounded bumps in many small plates read as fruit. Fewer, bigger plates, with the feet in the same team, read as a tooth.
 - **A spiral on a lance is a solid cone with a thin ridge wound on it,** not a cone built out of slanted plates, which overlap and drop out.

@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Sorry About the Cat, It Is the Very Latest Thing, She Comes Out When It Is Fine, Nobody Cut These, You Only Let Go for a Second, And One for the Pot, Small, but It Is All Paid For and One of Them Is the Broom Cupboard (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Sorry About the Cat** (a monks' writing room): do the paw prints cross the great page? Find the cat.
+2. **It Is the Very Latest Thing** (the emperor's dressing room): do the tailors read as holding nothing at all? Find the boy.
+3. **She Comes Out When It Is Fine** (inside a weather house): does it read as him at the wet door and her at the fine one?
+4. **Nobody Cut These** (a cave of cubes): fly between the biggest crowds. Is there room?
+5. **You Only Let Go for a Second** (lost balloons, 10,800 prisms): fly along the roof among them. How is the frame rate? Find the duck.
+6. **And One for the Pot** (inside a teapot): do the leaves read as leaves? Find the strainer and the lid.
+7. **Small, but It Is All Paid For** (inside a snail's shell): fly the whole stair, from the door to the jam.
+8. **One of Them Is the Broom Cupboard** (a cave of doors): fly close to the doors. Find the brooms.
+
 ## 🔴 Please Do Not Breathe, It Has Stopped, You Can Come In, Not a Drop for Six Thousand Years, Budge Up, It Is Actually a Tooth, There Is Always Room for One More, The Line Is Yes and She Pays the Going Rate (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
