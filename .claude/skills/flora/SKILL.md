@@ -697,6 +697,10 @@ Each of these was wrong in the first picture and right after the change named.
   as the wild one does, the spurs stand up over it like a crown, and it reads from every side. The same goes for a trumpet: some face you, some stand in profile.
 * **Count the thing the plant is named for, then halve it.** Honesty had 66 panes at 5 units and was a thicket; 27 at 9 units are panes. Lily of the valley had 40
   bells 3 units wide and was moss; 15 at more than twice the size hang apart and ring. Prisms fell by half each time and the plant got clearer.
+* **A swollen trunk is a barrel of long folds, and it wants few, great flowers.** Eleven staves to a row, each row turned a hair from the last, made the
+  desert rose's bottle on the first drawing. Fifteen flowers at 8 units on its five arms were rubble; three at 16 units on three arms were flowers.
+* **A ball of twigs needs its last twigs countable.** Mistletoe forked three times had 72 ends and was static; forked twice, with leaves two
+  thirds longer, it shows its forks, its paired leaves and its berries. Turn each fork a quarter turn from the last so the ball fills on every side.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 

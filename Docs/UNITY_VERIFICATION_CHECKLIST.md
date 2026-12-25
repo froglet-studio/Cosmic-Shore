@@ -2036,6 +2036,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Five plants of one plain shape: Tulip, DesertRose, Mistletoe, Banksia, PassionFlower (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/still_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **DesertRose**: the crystal sits inside the bottle, behind a hollow in its side. Can a pilot see it and fly in to it?
+3. **Mistletoe**: sow it on a bough and on a cell wall. Does the foot grip, and does the ball stand clear of what it sits on?
+4. **Banksia** (the heaviest here): plant ten. Do they hold the frame rate?
+5. **PassionFlower**: from a hundred units, do the ring of threads and the hammers stand out from the petals behind them?
+
 ## 🔴 Five border plants: Daffodil, Columbine, Honesty, Hibiscus, Muguet (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/border_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.

@@ -2162,6 +2162,36 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3c49ab4664bdc2b49c6474b9b64a826d, type: 2}
     - {fileID: 11400000, guid: 59c2e5fbe81f4d689fc0b15268eaf5af, type: 2}
     - {fileID: 11400000, guid: 445f7630d582f0d63e8e9ebb23889993, type: 2}
+  - Name: Tulip
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9d96f70190b24ee9b925589dfaaa2377, type: 2}
+    - {fileID: 11400000, guid: a46d73e36f27ee909915c55e9f0c13ef, type: 2}
+    - {fileID: 11400000, guid: 2dec9cd58c166b1ff297d6a9b05ba182, type: 2}
+    - {fileID: 11400000, guid: f26f89582be39b90b58d7ed7e4d0a00d, type: 2}
+  - Name: DesertRose
+    ElementConfigs:
+    - {fileID: 11400000, guid: 43efd67bf2772d5581d3a7e3a1c24ac9, type: 2}
+    - {fileID: 11400000, guid: f7a3b753e5fe0af51f1949e30ae6f7b7, type: 2}
+    - {fileID: 11400000, guid: 7e519c0c35904bb5f775ba2d99814906, type: 2}
+    - {fileID: 11400000, guid: a30a402afc9ed449b1616a388955a943, type: 2}
+  - Name: Mistletoe
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2022c48ac3db853199152f5be915ddf4, type: 2}
+    - {fileID: 11400000, guid: 8d73764eaacd8fa5655996d763658b76, type: 2}
+    - {fileID: 11400000, guid: 2c91abce13a8f30f086ac334d082db0f, type: 2}
+    - {fileID: 11400000, guid: 35309268a0814749fa4923ad7ae8d6e0, type: 2}
+  - Name: Banksia
+    ElementConfigs:
+    - {fileID: 11400000, guid: ee6a271f7d72b7516cc206cf7072dfd2, type: 2}
+    - {fileID: 11400000, guid: 978d66e403ae54db9fffa156e3fdf431, type: 2}
+    - {fileID: 11400000, guid: 4bf5c15bf31ff004631a63425e35e450, type: 2}
+    - {fileID: 11400000, guid: b3bcc4c6d97a93ad0eb33faa1f70de51, type: 2}
+  - Name: PassionFlower
+    ElementConfigs:
+    - {fileID: 11400000, guid: a36328fa15d5008184c9b6eb9a95c11c, type: 2}
+    - {fileID: 11400000, guid: 947f613291521e713c51514412ccb721, type: 2}
+    - {fileID: 11400000, guid: b6a5e806d8f5488fb3fa08c31b43e3e6, type: 2}
+    - {fileID: 11400000, guid: c47d82545a00563b2bf702eb1e534f0c, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -2915,6 +2945,16 @@ MonoBehaviour:
     Description: "Five broad petals that lie over each other like a turning wheel, and a long beaded column that reaches out to meet you. Each element is its own plant."
   - Species: Muguet
     Description: "Broad blades folded round each other, and an arched thread hung with bells along one side. Only the wind has ever heard them. Each element is its own plant."
+  - Species: Tulip
+    Description: "One closed cup on one bare stem, and it opens when it is ready. One of them was ready yesterday. Each element is its own plant."
+  - Species: DesertRose
+    Description: "A swollen bottle of a trunk that drinks once a year, and a few crooked arms that spend it all on flowers. Each element is its own plant."
+  - Species: Mistletoe
+    Description: "A ball of twigs that fork in two, and in two again, with a berry in every fork. It needs no ground, only somebody else's. Each element is its own plant."
+  - Species: Banksia
+    Description: "Upright cones wrapped in rows of stiff hooked threads, over leaves cut like saws. It opens its seeds after a fire, not before. Each element is its own plant."
+  - Species: PassionFlower
+    Description: "A wheel of petals, a wheel of threads, five hammers and three nails, all on one curling vine. Somebody was very careful with this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
