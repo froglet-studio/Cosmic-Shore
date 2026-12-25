@@ -125,6 +125,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Tear the wall open round the middle** (You Keep the Hat): a ragged gap with a coloured edge says what has just happened, and lets the sky in where the
   small things are.
 - **Count a wall's prisms by height before judging it**: this funnel was first drawn as a flat disc, by a missing term, and looked almost right from above.
+- **Show the cut side** (Wait for the Music, 2026-12-25): take a slice out of a layered wall and draw the two faces the knife left. The layers explain
+  the whole wall, the gap lets the sky in, and somebody can look through it.
+- **Stand one person on the pole of the core**, up through a hole in the roof: they are seen from every start, the right way up.
+- **Leave the stitching out** (In Here Somewhere): quilting reads better as dark gaps between panes, with a stud at the crossings, than as coloured lines.
+- **Leave out the backs of the folds** (The Real One): a hanging sheet goes flat blue at a distance until the inner side of each fold is a strip of sky.
+- **A wall of hot wire** (Somebody Likes It Burnt): zigzag rods on thin racks close a room with 800 prisms and hide nothing behind them.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.

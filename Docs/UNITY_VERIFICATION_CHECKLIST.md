@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Wait for the Music, In Here Somewhere, The Real One and Somebody Likes It Burnt (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Wait for the Music** (inside a birthday cake): come in where the slice was and leave by the hole in the top. Is the fork seen in time?
+2. **In Here Somewhere** (inside a handbag): fly round with the receipt. Does it get in the way? Fly out past the hand.
+3. **The Real One** (inside a ghost costume): do the eyes outside the holes read at once? Fly out under the hem.
+4. **Somebody Likes It Burnt** (inside a toaster): fly down a slot beside the toast. Can the wires be seen in time to miss them?
+
 ## 🔴 There Goes the Cow and You Keep the Hat (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
