@@ -2436,6 +2436,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Two Metres, and eight cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Two Metres**: fly the tunnel of spools from one pole to the ladder, slip through the reader's jaws and go on to the other pole. Is there room at speed?
+2. **Stone Sleepers, The Docks, The Wheel, Banyan Court, Conkers, Cork Oaks, Banksias, Amber** (recoloured, no form changed): does each kind of thing
+   read as one thing from across the cell?
+
 ## 🔴 Cell kit: No Loose Ends, Side Two and Mended (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.

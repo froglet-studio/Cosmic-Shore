@@ -385,6 +385,8 @@ Lessons from the pictures so far:
   the windows and doors. Prefer it to scattering plates over a curve.
 - **Let the subject wear the core.** The core is the brightest thing in every cell, so ask what it could BE before asking what goes round it: a record's
   label (Side Two), the spores in an earthstar's bag (One Drop of Rain). Leave two or three windows so it shows.
+- **A coil of coils gives a long flight with something to look at.** One small part repeated along a line that itself winds round the core (Two Metres:
+  thread on a spool, spools in a tunnel, tunnel round the core) reads at all three sizes. Break it once: the stretch let down is what people remember.
 - **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,
   size and lay, so the ride through it changes every few seconds.
 - **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
