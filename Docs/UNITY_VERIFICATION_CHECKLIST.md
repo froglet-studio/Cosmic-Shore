@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 She Felt It and Nothing Up My Sleeve (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Felt It** (between the mattresses, with the pea): weave between the springs on each level. Is there head room at speed? Does the cell run smoothly, with about 6,700 prisms?
+2. **Nothing Up My Sleeve** (inside a magician's hat): find the rabbit from the first start. Fly out past the glove.
+
 ## 🔴 Wait for the Music, In Here Somewhere, The Real One and Somebody Likes It Burnt (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

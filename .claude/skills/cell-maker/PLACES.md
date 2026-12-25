@@ -131,6 +131,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Leave the stitching out** (In Here Somewhere): quilting reads better as dark gaps between panes, with a stud at the crossings, than as coloured lines.
 - **Leave out the backs of the folds** (The Real One): a hanging sheet goes flat blue at a distance until the inner side of each fold is a strip of sky.
 - **A wall of hot wire** (Somebody Likes It Burnt): zigzag rods on thin racks close a room with 800 prisms and hide nothing behind them.
+- **Ask what the core could be** (She Felt It, 2026-12-25): here it is the pea. Five floors bend over and under it, so the whole cell explains the ball in
+  the middle, and the rooms are the low spaces between the floors, open to the sky all the way round.
+- **Springs are pillars you can see through**: a coil of 36 prisms from floor to roof, nipped at the waist, with thirty of them to weave between.
+- **Move the ribbon behind the people** (Nothing Up My Sleeve): a long streamer at 640 crossed in front of everything; at 790 it framed it.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.
