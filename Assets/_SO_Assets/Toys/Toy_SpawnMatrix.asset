@@ -1743,6 +1743,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f7d3fe19756fc37fcaf8f9f1e2988622, type: 2}
     - {fileID: 11400000, guid: 6db18ad0eccedc489e00c2a201234a8b, type: 2}
     - {fileID: 11400000, guid: 6c595552bd6bb28040d6747e09649399, type: 2}
+  - Name: Fulgora
+    ElementConfigs:
+    - {fileID: 11400000, guid: 24f77010fe7a5f8f2f5dc5a319eec2f8, type: 2}
+    - {fileID: 11400000, guid: 320076d547666804cef461cd1b3d40d0, type: 2}
+    - {fileID: 11400000, guid: 011226b5725fe1b215864ed76827f528, type: 2}
+    - {fileID: 11400000, guid: ca8ea3e5c17b6612352c747496a97392, type: 2}
+  - Name: Quetzal
+    ElementConfigs:
+    - {fileID: 11400000, guid: d8a489a2b4b97cc41f74505c971121c0, type: 2}
+    - {fileID: 11400000, guid: 46a57c1a37660cf9e40f9179870a6028, type: 2}
+    - {fileID: 11400000, guid: 3bf983236a00b791687abc3cb06625a2, type: 2}
+    - {fileID: 11400000, guid: a4aa39052c2d43d0ce4c7f973837319c, type: 2}
+  - Name: Cassida
+    ElementConfigs:
+    - {fileID: 11400000, guid: ff9128392a6a9017f5bbfb0c58d492ff, type: 2}
+    - {fileID: 11400000, guid: 0419dd3465efc554c5e7f04081a07e83, type: 2}
+    - {fileID: 11400000, guid: dde20aa5aff273b9cb993cc67ae09869, type: 2}
+    - {fileID: 11400000, guid: 0b3c1206feff19796cbce9c352bc0090, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3413,6 +3431,12 @@ MonoBehaviour:
     Description: "A painted beetle with arms for a much larger one. It can shake your hand from over there."
   - Species: VampireSquid
     Description: "It is not a vampire and it is not a squid. It has the cloak because it likes the cloak."
+  - Species: Fulgora
+    Description: "The front half is a crocodile and the back half is an owl. It is an insect, and it eats sap."
+  - Species: Quetzal
+    Description: "It leaves its house backwards, so as not to crease anything. It is right to."
+  - Species: Cassida
+    Description: "You can see right through the edge of it, and it hopes that you will."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

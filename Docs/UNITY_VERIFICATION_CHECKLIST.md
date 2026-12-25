@@ -2208,6 +2208,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 64. **Spoonwing, MoonMoth, Nightjar**: ride each and turn hard. Do the ribbons, tails and flags follow a beat behind without passing through the body, and do the bars stay inside the spoons and flags?
 65. **HornWeaver, Walliserops, Gurnard**: ride each in all four elements. Do the spider's horns stay rigid on its shield, does the trilobite's fork hold steady while its ribs ripple, and do the Gurnard's fans ripple as one sheet with the edge staying joined to the rays?
 66. **Pipa** (a Surinam toad), **Harlequin** (a long-armed beetle), **VampireSquid**: ride each in all four elements. Do the Pipa's fourteen pits stay in its back as it kicks, do the Harlequin's long arms reach without passing through its feelers, and does the VampireSquid's cloak open and close as one sheet?
+67. **Fulgora** (a peanut-headed lanternfly), **Quetzal**, **Cassida** (a tortoise beetle): ride each in all four elements. Do the Fulgora's eyes stay in the middle of its back wings, does the wave run down both of the Quetzal's plumes without their edges coming apart, and does the Cassida's rim look clear while its toes patter?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
