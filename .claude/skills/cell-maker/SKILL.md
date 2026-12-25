@@ -477,6 +477,7 @@ Lessons from the pictures so far:
   A busy wall (Ripples) nearly lost it; Veins with the Abyss sky gave it back.
 - **Fur reads when it bends in waves.** Every oar leans by one sine of where it stands, so the coat shows bands from far off (Ten Thousand Oars). Oars all at one angle look like spines.
 - **A rope shows its strands only while it is loose.** Ten threads wound tight are a log. Begin wide and let them close along the way (Pulled, Not Pushed), and never run it across the view of the core.
+- **Put the event at the edge of the cut.** A dent, a bite or a break in nested layers shows only where the cut crosses it (Something Landed). Move the cause there and every rim draws it again.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
