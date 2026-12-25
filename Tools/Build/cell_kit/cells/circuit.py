@@ -256,6 +256,8 @@ def build(w):
             k += 1
     tracks(w)
     cards(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, card=W.TEAMS[2], coil=W.TEAMS[2], chip=W.TEAMS[1], can=W.TEAMS[1], track=W.TEAMS[0], ribbon=W.TEAMS[0], die=W.TEAMS[0])
     land.first(w, "die")
 
 

@@ -391,6 +391,8 @@ Lessons from the pictures so far:
   volumes. Two for the spires and one for every bridge, ledge and pennant passed, and the bridges show from anywhere.
 - **Look at a repaint beside the old picture, and undo it if it is no better.** Trees whose twigs and needles mix finely (Windbent, Spruce Towers) read
   better with one team to a tree.
+- **Two simple things that hold each other beat one complicated thing.** Hitching a Ride is hooks and loops and was right on the first drawing: each
+  loop is also a gate to fly through, and the picture explains itself. Then pick the wall that belongs to the subject (hairs, for a fleece).
 - **A coil of coils gives a long flight with something to look at.** One small part repeated along a line that itself winds round the core (Two Metres:
   thread on a spool, spools in a tunnel, tunnel round the core) reads at all three sizes. Break it once: the stretch let down is what people remember.
 - **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,
