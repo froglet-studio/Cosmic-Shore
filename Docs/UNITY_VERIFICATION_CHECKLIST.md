@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Steady As She Goes to One More Seam (2026-12-25, `claude/forest-cells-40`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shipwheel,crystalball,sewingmachine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Steady As She Goes: in between two spokes, round the core, and out by the handle with the rope round it.
+- [ ] A Tall Dark Wood: in where the glass has gone, round the core among the tops of the little trees, and out between two claws.
+- [ ] One More Seam: under the arm, round the core, out past the needle, and along the stitches on the ground.
+
 ## 🔴 Three forests, You Said You Would Come Back to Ten to Two (2026-12-25, `claude/forest-cells-39`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{teddy,birchigloo,wristwatch}.py`.
