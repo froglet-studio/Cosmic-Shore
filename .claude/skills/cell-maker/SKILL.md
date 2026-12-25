@@ -389,7 +389,7 @@ Lessons from the pictures so far:
   times as tall, made towers to fly between, and the same prisms filled the cell out to the wall. Cut the road as a valley: colour alone did not show it.
 - **When one part outweighs the rest, give it two teams and what you ride the third.** One team to all the spires of Rope Bridges failed the balance of
   volumes. Two for the spires and one for every bridge, ledge and pennant passed, and the bridges show from anywhere.
-- **Look at a repaint beside the old picture, and undo it if it is no better.** Trees whose twigs and needles mix finely (Windbent, Spruce Towers) read
+- **Look at a repaint beside the old picture, and undo it if it is no better.** Trees whose twigs and needles mix finely (Spruce Towers) read
   better with one team to a tree.
 - **Two simple things that hold each other beat one complicated thing.** Hitching a Ride is hooks and loops and was right on the first drawing: each
   loop is also a gate to fly through, and the picture explains itself. Then pick the wall that belongs to the subject (hairs, for a fleece).
@@ -484,6 +484,8 @@ Lessons from the pictures so far:
 - **Open the skin along its own pattern.** Ten wound strips with ways between them show the core from every side, give ten long lines to fly, and still read as one body (Once Every Turn). A hole cut in a skin does only one of those.
 - **When `richness.py` says bare, plant the setting before touching the subject.** A finished stentor scored bare 33; nine strands of pondweed standing round it, kept out of the main view's line, brought that to 12 and gave the picture a frame (Not Today, Thank You). Trim that small stays pale: hairs in two colours read as chips in the running game.
 - **Froth is round bowls with a rim, not plates on balls.** Bubbles made of scattered plates were rubble; the same number laid as bowls (three hoops of one count, narrowing to an open foot, a pale ring at the lip) read as froth at once, and the core shines through every foot (Come a Little Closer). Straight rays standing out of them gave the best `richness` of any small-world cell: view 18, bare 3, three 53, close 9.
+- **When a crown is haze, draw locks and not needles.** Windbent's thousands of single needles needed a team to a tree to be seen at all. Seven flat locks to a shelf, seven shelves to a tree,
+  each lock one long rod with a ragged end, took fewer prisms, let bark, needles and heath have a team each, and showed the wind at a glance.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
