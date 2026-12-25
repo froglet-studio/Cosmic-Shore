@@ -674,6 +674,16 @@ Each of these was wrong in the first picture and right after the change named.
 * **A wound sheet is a surface first.** Write the point of the sheet at (round, up), then cut it: each plate takes its length and width from the points beside it. The calla's
   lip came out whole that way, and in loose squares when each stave was walked on its own.
 * **A lean is the cheapest signature there is.** Two trunks that lean out and stand up were a palm before the crown was drawn.
+* **Crowded middles eat their neighbours.** `settle` shrinks the LATER of two clipping prisms, so a leaf's first lobe stayed whole and the other four came out as chips. Put
+  one wide palm at the middle and start each lobe where its neighbours are already clear (a vine leaf: palm 0.60 R square, lobes from 0.36 R, no wider than the gap there).
+* **A spiral shows when each row turns by LESS than the gap between arms.** Five arms with 0.46 radians a row were a daisy; at 0.21 a row, with leaves long enough to lap the
+  next, the same five arms turned like a galaxy.
+* **An arm needs daylight.** A cactus arm that rose one trunk's width away vanished into the trunk. Out by two trunk widths, then up in a clear elbow, and it was a saguaro.
+* **One part repeated in rows is the surest subject of all.** Pineapple scales, a torch lily's tubes, a boojum's twigs and maize leaves each came right on the first
+  drawing: one part, a profile for the row, half a step's turn between rows. Then one odd thing on top (a tuft, a tassel, a droop) names it.
+* **A hanging bell is seen from beside, so it needs length.** The snowdrop's splayed petals were banana skins until each went straight down and closed at the tip, a third
+  longer and half as wide again, six flowers instead of eight.
+* **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
 ## 10. Checklist for a new or reworked species
