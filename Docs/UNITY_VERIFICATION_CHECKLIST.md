@@ -33377,6 +33377,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Four forests, The Old Boot to The Hut That Walks (2026-12-25, `claude/forest-cells-21`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oldboot,skep,earofcorn,walkinghut}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Old Boot: in by the hole in the toe, along under the laces, past the windows, out at the top through the hawthorn.
+- [ ] The Skep: in by the bees' door, up between the combs, out by the hole in the side.
+- [ ] The Ear of Corn: in by a pecked gap, round the core inside the cob, and out by another.
+- [ ] The Hut That Walks: in by the round window at the back, over the rafters, out by the door, and down between the legs.
+
 ## 🔴 Seven forests, The Cello to Daughters (2026-12-25, `claude/forest-cells-20`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{cello,nestingdolls,longhollow,cuckoo,gift,opencage,daughters}.py`.
