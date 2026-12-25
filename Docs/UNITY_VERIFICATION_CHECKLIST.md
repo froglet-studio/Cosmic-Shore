@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 How Did That Get in There and One More Swing (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **How Did That Get in There** (a ship in a bottle): fly out through the neck beside the threads. Do the rigging and the threads read at speed, and can they be seen in time to miss them? Find the eye.
+2. **One More Swing** (inside a paper party donkey): fly out by the hole that the stick made. Does the wall read as paper fringe? Is there room between the sweets at speed?
+
 ## 🔴 What Is the Password and Shoes Off (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

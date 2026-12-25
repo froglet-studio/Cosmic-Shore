@@ -112,6 +112,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   three rounds of pattern in colour. A plain tiled wall says only that it is a room; this one says wool from any distance.
 - **Let the wall sag** (What Is the Password, 2026-12-25): the radius of the blankets drops by up to 130 between the four chairs that hold them, and
   each pane turns with the cloth's own slope. Plants meant for a wall must be sown at the same radius, or they stand outside it.
+- **Draw glass as the light on it** (How Did That Get in There, 2026-12-25): bands of panes only where a shine would fall, and nothing between. The
+  room is still closed to the eye, and everything in it stands against dark sky, where thin gold lines and pale things read that a blue wall eats.
+- **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
+- **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
+  of the room to the sweets.
 - **Padding is a tunnel** (Shoes Off): tubes at half size 108 with two rings of one colour, then two of the next, and two rings left out as a window,
   are the best thing to fly in that room. Give each mouth a gold collar so it is found from across the cell.
 - **Draw figures as outlines on the wall** (Not There This Morning): stars joined by cyan rods 34 wide read across the whole cell. The stars must be
