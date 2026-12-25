@@ -14463,6 +14463,14 @@ And three that hold on to it:
 
 They ask for a grazer that leaves a pattern of rolled leavings round its hole, for a hunter that circles high out by the wall and falls the whole height of the cell for one chance, and for a creature that grips one bough and carries a core in its lap while others feed in its fur.
 
+And three at their own business:
+
+- **Mad in March**: two hares are up on their hind legs, boxing over the core, with fur flying and three more watching from the edge of the wheat.
+- **By Feel**: a raccoon arches over the core and washes it in a stream with both hands, its ringed tail out behind.
+- **Second Breakfast**: a panda sits in a bamboo grove with the core in its lap and a cane across its mouth.
+
+They ask for a bout, where two of a kind trade blows over a core and part with nobody eaten, for a creature that carries what it finds to water and turns it over before it eats, so that there is time to take it back, and for a sitter that eats one grove at the speed it grows.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

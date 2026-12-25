@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Mad in March, By Feel and Second Breakfast (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mad in March**: fly between the raised paws, up one pair of ears and low along the rows of wheat. Do both hares read from the start, and can you find the three that are watching?
+2. **By Feel**: fly under the arch of the back, down an arm to the fingers, then along the ringed tail. Is the way in clear of the stones?
+3. **Second Breakfast**: fly in between the soles of the feet and up past the chin, then out through the bamboo. Is there room between the canes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Low Tide, The Strike and The Hammock (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
