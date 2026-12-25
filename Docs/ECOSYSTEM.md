@@ -14552,6 +14552,14 @@ And three that are telling you something:
 
 They ask for a creature with two sides, one that its prey sees and trusts and one that is watching, for a pair where one shuts itself in and the other does nothing but feed it, and for a creature with three warnings, each plainer than the last, before the thing it is warning about.
 
+And three with something on their minds:
+
+- **No Hurry on My Account**: a vulture has settled in a dead tree right behind the core, and is leaning over with its head on one side to see how it is getting on. The core is perfectly well.
+- **Not That One**: a snake has come for the core, and a secretary bird is standing over it with one foot in the air.
+- **It Is Not Even Angry**: an electric eel lying round the core with the current on. Its head is one end of the battery and its tail the other, and every line runs between them the way the field of two such poles does.
+
+They ask for a creature that settles beside whoever is weakest and only waits, for a creature with nothing sharp on it that lifts a foot where everybody can see it and then stamps, and for a creature with a field: lines that stand in the space round it and bend when a pilot flies through them.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

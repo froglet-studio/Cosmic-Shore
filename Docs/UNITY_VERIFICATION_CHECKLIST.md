@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 No Hurry on My Account, Not That One and It Is Not Even Angry (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **No Hurry on My Account**: fly up inside the cloak and out along the neck to the bill. Does the head read as a head from the start?
+2. **Not That One**: fly between the legs and along the snake. Is it plain which foot is about to come down, and on whom?
+3. **It Is Not Even Angry**: follow one line of the field from the head all the way over to the tail. Is there always room to fly beside it?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 That Is Not Its Face, Room Service and You Were Told Twice (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
