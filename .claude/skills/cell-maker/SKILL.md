@@ -471,6 +471,9 @@ Lessons from the pictures so far:
   at the core (This Might Pinch). Lay what runs down a tunnel in a spiral against the wall: it draws the eye along and leaves the middle to fly.
 - **When a crowd turns to noise, halve the number, double the size, and lay a plain floor behind.** Seventy-four furred fingers over striped muscle were a blur; thirty-eight
   smooth ones, each going from one colour at the root to another at the tip over one pale floor, read at once (An Hour After Lunch).
+- **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
+  that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
+- **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
 - **A cutaway reads when one flat cut goes through everything and its edge is one pale line.** A wedge taken out of the skin left two loose wings; cutting it
   straight across at one depth, with the pocket's own edge traced, made one body of it (Standing on End).
 - **A part that loses many prisms is only worth mending if it loses them to another part.** `land.first` gives back a trim that something bigger covers (the gold edge of
