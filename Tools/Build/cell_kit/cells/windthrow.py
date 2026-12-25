@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -153,6 +154,8 @@ def build(w):
     for j, c in enumerate(T.spread(44, 684, jitter=0.6)):        # the first birches
         if j % 2 == 0 and max(float(c @ f) for f in feet) < math.cos(0.36):
             T.sapling(w, c * (T.FLOOR + 6), 150 + 60 * math.sin(j), W.TEAMS[(j // 2) % 3], lean=lee(c) * 0.4)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[2], bough=W.TEAMS[2], splinter=W.TEAMS[2], spoke=W.TEAMS[1], root=W.TEAMS[1], earth=W.TEAMS[1], spray=W.TEAMS[0], stone=W.TEAMS[0], pit=W.TEAMS[0])
 
 
 F = T.spread(N, 683, jitter=0.35)

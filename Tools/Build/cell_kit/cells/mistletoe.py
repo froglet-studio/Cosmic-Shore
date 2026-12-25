@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -106,6 +107,8 @@ def build(w):
     for k, d in enumerate(TREES):
         poplar(w, d, k)
     fallen(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaf=W.TEAMS[0], shoot=W.TEAMS[2], berry=W.TEAMS[2], trunk=W.TEAMS[1], bough=W.TEAMS[1], twig=W.TEAMS[1], root=W.TEAMS[1])
 
 
 D0 = TREES[2]
