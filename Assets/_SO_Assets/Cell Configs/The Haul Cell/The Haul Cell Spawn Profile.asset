@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Haul Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: bdad5d6b87e99860e6add318c6287bf6, type: 2}
+  - {fileID: 11400000, guid: 826e477da1e394549877f7a7d0415a3a, type: 2}
+  - {fileID: 11400000, guid: 8fdd6d489734d40f66d3e2ef40d249d9, type: 2}
+  - {fileID: 11400000, guid: a1e404fcac7990ef1611391202ef7f6c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ad8bd707d157a924133199a479e2801f, type: 2}
+  - {fileID: 11400000, guid: 3687de20cf39b1a32c0c82d8e73292c7, type: 2}
+  - {fileID: 11400000, guid: d4b4de97e432051301d5e0b2a4f379f9, type: 2}
+  - {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}
+  - {fileID: 11400000, guid: 4bca66c600292dc6eb0cc78117e52b93, type: 2}

@@ -148,6 +148,11 @@ def figure(species, element, scale):
 def is_fan(species):
     """True for a plant with a flat face the game turns by its axis (a fan, a curl, leaves in pairs), so a picture must
     turn it the same way and not at random."""
+    table = figure_table(species)
+    if table:
+        import flora_figure as FF
+        with open(table, "rb") as fh:
+            return FF.decode(fh.read())["faces"]
     prefab = by_guid(re.search(r"FloraPrefab: \{fileID: -?\d+, guid: (\w+)", read(config(species, "Flora", "Time"))).group(1))
     return bool(re.search(r"(?m)^  (shootLayout: 1|curlDegrees: -?[\d.]*[1-9].*|leafArrangement: [12])$", read(prefab)))
 

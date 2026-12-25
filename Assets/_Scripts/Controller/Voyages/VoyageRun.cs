@@ -511,7 +511,7 @@ namespace CosmicShore.Gameplay
             // A named voyage's sea (Milestone 2): its hostile cells, breach line and life from its difficulty, on the host, before
             // the leg is sent to the party.
             LaySea(job);
-            var route = FitLeg(job, VoyageRules.Corridor(Content, job.From, job.To, _state.Day, _worlds, _state));
+            var route = FitLeg(job, VoyageRules.Corridor(Content, job.From, job.To, _state.Day, _worlds, _state, _worldNames));
             if (route.Count == 0)
             {
                 CSDebug.LogWarning($"[Voyage] No course from {job.From} to {job.To} ({_worlds} worlds to sail) - the job stays on the board.");

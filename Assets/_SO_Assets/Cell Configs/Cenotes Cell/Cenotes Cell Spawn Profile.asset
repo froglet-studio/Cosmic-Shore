@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Cenotes Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 26db370df9237c94726d80ae6ded382a, type: 2}
+  - {fileID: 11400000, guid: 82a023f2d9f75c10745b462db4616107, type: 2}
+  - {fileID: 11400000, guid: 722e71a759db8bc81b3ff0e182a63ef2, type: 2}
+  - {fileID: 11400000, guid: e9add64ea7064148efcb9968a1c4da4d, type: 2}
+  - {fileID: 11400000, guid: 21ef3cc47aecc9ff4a76b8aa5ea3707f, type: 2}
+  - {fileID: 11400000, guid: 61c25a564545fdd056f6e93e41d8bb09, type: 2}
+  - {fileID: 11400000, guid: f17a9882eca54daeaeec7a4b5efc6c61, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8ca3d789fcfde2dbdabaefeda48c4c3f, type: 2}
+  - {fileID: 11400000, guid: 0b604da9be9c2e4dd6a01707313f899f, type: 2}
+  - {fileID: 11400000, guid: 030766e042a7a02a9341d29e183e8a60, type: 2}
+  - {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+  - {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}

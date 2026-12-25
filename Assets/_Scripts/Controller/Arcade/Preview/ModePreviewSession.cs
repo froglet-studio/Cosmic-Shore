@@ -98,6 +98,17 @@ namespace CosmicShore.Gameplay
         // rebuild is decided by comparing what IS standing against what was asked for, never by
         // whatever the config asset happens to say at the moment the check runs.
         int _intensity = 1;
+
+        // The world the host picked for the match (WorldLibrarySO), or null for the mode's own arena.
+        WorldLibrarySO.World _world;
+
+        /// <summary>The cell the match will build: the mode's own for this intensity, or the picked world's.</summary>
+        CellConfigDataSO CellFor(ModePreviewDefinitionSO definition)
+        {
+            var own = definition.ResolveCell(_intensity);
+            var library = _world != null ? WorldLibrarySO.Load() : null;
+            return library ? library.ConfigFor(library.ModeFor(definition.Mode), _world, own) : own;
+        }
         ModePreviewRunner _runner;
         bool _runnerStarted;
         bool _autoStartPending;
@@ -281,8 +292,12 @@ namespace CosmicShore.Gameplay
         /// feature and must never outlive the card it belongs to.
         /// </summary>
         public void SetDefinition(ModePreviewDefinitionSO definition, VesselClassType modeVessel,
-                                  int intensity = 1, bool sparringPartner = false)
+                                  int intensity = 1, bool sparringPartner = false,
+                                  WorldLibrarySO.World world = null)
         {
+            bool sameWorld = world == _world;
+            _world = world;
+
             _modeVessel = modeVessel;
             _wantsSparringPartner = sparringPartner;
             intensity = Mathf.Max(1, intensity);
@@ -295,7 +310,8 @@ namespace CosmicShore.Gameplay
             // the Maelstrom's pool - authors one cell and is never rebuilt.
             bool sameCard = _definition == definition &&
                             _state is State.Standing or State.Showing or State.Live;
-            bool sameArena = !definition || !definition.ArenaDiffers(intensity, _intensity);
+            bool sameArena = !definition ||
+                             (sameWorld && (_world != null || !definition.ArenaDiffers(intensity, _intensity)));
 
             // ...but a gate race's MODEL is its course, and every course setting is per-intensity
             // even where the cell is shared (all the vessel Time games run one cell at every
@@ -376,7 +392,7 @@ namespace CosmicShore.Gameplay
                 await UniTask.Yield(PlayerLoopTiming.Update, ct);
 
                 var origin = Vector3.right * arenaDistance;
-                var config = definition.ResolveCell(_intensity);
+                var config = CellFor(definition);
 
                 if (!_arena.StandModel(definition, _intensity, config, gameData, origin,
                                        modelRadius, modelPointBudget))
@@ -463,7 +479,7 @@ namespace CosmicShore.Gameplay
                     _window?.ShowLoading(definition.Mode.ToString());
 
                 var origin = Vector3.right * arenaDistance;
-                var config = definition.ResolveCell(_intensity);
+                var config = CellFor(definition);
                 var prefab = cellPrefab ? cellPrefab : template.gameObject;
 
                 // A world you tapped OUT of stays standing - ReturnToArenaView keeps showing it -

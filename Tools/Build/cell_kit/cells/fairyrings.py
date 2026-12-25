@@ -3,11 +3,13 @@
 Every mushroom is a plant (Tools/Build/fungi_figures.py): two rings of Lantern Caps, two of Ghost Bells, two of Morels,
 and a Pagoda in the middle of each. The world laid here is the web itself, which forks outward from every tower and
 ends in the ring, as a real one does, and the ropes of thread that run from one tower's light to the next.
+Clover has grown up through it, and midges dance in columns over the open ground.
 """
 import math
 
 import numpy as np
 
+import detail as D
 import world as W
 from ground import FLOOR, arc
 
@@ -75,6 +77,59 @@ def rope(w, a, b, dom, k):
               taper=lambda t: 1.3 - 0.5 * math.sin(math.pi * t))
 
 
+def clover(w, d, turn, size, tall, dom, bloom):
+    """Three leaves on a stem, each folded along its middle with a pale chevron; or a round flower head."""
+    u, v = W.tangent_pair(d)
+    top = d * (430 + tall)
+    if bloom:
+        w.part = "bloom"
+        w.rod([d * 430, top], 3, 3, tall / 2, W.BLUE)
+        for row, (y, n) in enumerate(((0.0, 6), (0.42, 5))):
+            for k in range(n):
+                a = turn + (k + 0.5 * row) * math.tau / n
+                o = u * math.cos(a) + v * math.sin(a)
+                w.plate(top + d * size * (0.2 + y) + o * size * (0.46 - 0.18 * row), W.unit(o + d * 0.4 * row), W.unit(d + o * (0.5 - 0.7 * row)), (size * 0.26, 3, size * 0.52), W.BLUE if row else dom)
+        return
+    w.part = "clover"
+    for k in range(3):
+        a = turn + k * math.tau / 3
+        o = W.unit(u * math.cos(a) + v * math.sin(a) + d * 0.22)
+        s = np.cross(d, o)
+        for m in (-1, 1):
+            w.plate(top + o * size * 0.52 + s * m * size * 0.23, W.unit(d - s * m * 0.35), W.unit(o + s * m * 0.16), (size * 0.40, 2.6, size * 0.78), dom)
+
+
+def midges(w, room, d, rng, dom):
+    """A dance of midges: a column of specks, each on its own turn of a loose spiral."""
+    u, v = W.tangent_pair(d)
+    w.part = "midge"
+    low = rng.uniform(500, 620)
+    for k in range(54):
+        a, h = k * W.GOLDEN, low + k * 7.2
+        r = 20 + 42 * math.sin(math.pi * k / 53) * (0.55 + 0.45 * math.sin(k * 1.7))
+        o = u * math.cos(a) + v * math.sin(a)
+        p = d * h + o * r
+        if room.free(p, 8):
+            t = np.cross(d, o)
+            for m in (-1, 1):
+                w.plate(p + d * m * 3.4, W.unit(d + o * 0.4 * m), W.unit(t + o * m * 0.6), (4, 2, 11), W.BLUE if k % 3 else dom)
+
+
+def lawn(w, rng):
+    room = D.Room(w)
+    patch = D.wander(29, 2.0)
+    for k, d in enumerate(D.scatter(rng, 460, 0.078, tries=12000)):
+        size, tall = 17 + 13 * rng.random(), 14 + 26 * rng.random() ** 1.6
+        if room.free(d * (430 + tall), size * 0.55, 20):
+            clover(w, d, k * 1.3, size, tall, W.TEAMS[int(3 * (0.5 + 0.499 * patch(d)[2]))], k % 9 == 4)
+    room.see()
+    n = 0
+    for d in D.scatter(rng, 40, 0.5, ok=lambda d: max(d @ a for a in AXES) < 0.86):
+        if n < 15:
+            midges(w, room, d, rng, W.TEAMS[n % 3])
+            n += 1
+
+
 def build(w):
     for i, d in enumerate(AXES):
         u, v = W.tangent_pair(d)
@@ -92,6 +147,7 @@ def build(w):
             if abs(np.dot(AXES[i], AXES[j])) < 0.1:
                 rope(w, AXES[i], AXES[j], W.TEAMS[k % 3], k)
                 k += 1
+    lawn(w, np.random.default_rng(SEED))
 
 
 SHOTS = {
@@ -100,6 +156,7 @@ SHOTS = {
     "tower": {"pos": [470, 215, 120], "target": [560, -60, -60], "fov": 88},
     "lap": {"pos": [170, 505, 190], "target": [-120, 520, 60], "fov": 88},
 }
+PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Spore", "clumps"), "sky": "Hearth"}
 FLORA = [
     {"species": "Pagoda", "element": "Time", "count": 6, "cap": 6, "sites": W.BASKET, "scale": TOWER},
     {"species": "LanternCap", "element": "Time", "count": 30, "cap": 30, "sites": W.WATER, "scale": 2.2},

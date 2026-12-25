@@ -11,7 +11,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
-DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
+if [ -z "${DOTNET_ROOT:-}" ]; then                       # a per-user install, else the system package
+  DOTNET_ROOT="$HOME/.dotnet"; [ -x "$DOTNET_ROOT/dotnet" ] || DOTNET_ROOT=/usr/lib/dotnet
+fi
 DOTNET="$DOTNET_ROOT/dotnet"
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
 REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)

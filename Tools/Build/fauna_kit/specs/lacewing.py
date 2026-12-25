@@ -1,64 +1,73 @@
-"""Lacewing: a glass-winged drifter of the HyperSea, a tiny bright body under a tent of four long netted wings.
+"""Lacewing: a glass-winged drifter of the HyperSea, a tiny bright body between four long netted wings.
 
-THE REAL ANIMAL: a tiny slender green body, four long narrow glassy wings netted with fine veins and held roof-like
-over the back, very long thin antennae; it flutters weakly and drifts at dusk, wings shimmering.
-THE HYPERSEA'S: no up, so the roof of wings becomes a TENT all round the axis: four long narrow netted vanes, one per
-quarter, each a fine membrane densely woven (the netting) between a stiff costa and a thin hind vein, swept back and
-held close, longer than the body several times over. The body is a tiny core with a short stub for the sting. Two
-long fine feelers lead the crystal. No hull is a lacewing.
-Step 1: child draws a tiny stick, four long see-through leaves folded back, two long hairs. Moves: a weak shimmering flutter.
-No up: four folded vanes round a tiny body read as a lacewing's roofed wings seen end-on from any side.
-Plan: a FOLDED TENT of four long narrow netted vanes round a tiny core (N = 4, wings swept close, not spread);
-distinct from the Dragonfly (two pairs spread flat on a long tail), the Moth (broad spread fore/hind pairs), the
-Mayfly (rod and three filaments) and the Butterfly (one ribbed fan a side).
+THE REAL ANIMAL (Chrysopidae): a tiny slender body, four long narrow glassy wings of nearly one size, round at the tip and netted with fine veins, a bead of
+gold sight at each side of the head, and feelers as long as the wings. It flutters weakly and drifts at dusk.
+THE HYPERSEA'S: N = 2, seen from above, all four wings open. The veins are the drawing.
+
+PRISMS: 1 on each of four wings (4) + 1 sting = 5.
+MOTION (science): front and hind pairs beat half a stroke apart, which is why it looks as if it might not stay up.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 4
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -4.0], [0, 0, -7.0], [0, 0, -9.0]], girth=(1.0, 0.4), design="core")
-tail = K.grown("Tail", "Core", [[0, 0, -9.0], [0, 0, -16.0], [0, 0, -23.0], [0, 0, -29.0]], girth=(0.35, 0.12), design="spar",
-               sway={"dir": [0, 1, 0], "amp": 0.6, "waves": 0.5})
+N, LONG = 2, 25.0
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -9.0], [0, 0, -17.0], [0, 0, -LONG]], girth=(1.2, 0.6), design="core", step=2.4)
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 5.0], [0, 0, -LONG - 10.0]], girth=(0.6, 0.12), design="spar", step=2.6)
 limbs, membranes, prisms = [], [], []
-for k, a in enumerate(K.angles(N, phase=45.0)):
+for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    beat = {"dir": "radial", "amp": 2.5, "waves": 0.5, "pow": 1.3, "phase": 0.25 * k}
-    costa = K.grown(f"Costa{k}", "Core", [P(0.8, -2.4), P(5.0, -5.0), P(9.5, -11.0), P(14.0, -19.0), P(17.5, -27.0)],
-                    girth=(0.4, 0.1), design="spar", sway=beat)
-    vein = K.grown(f"Vein{k}", "Core", [P(0.8, -4.5), P(3.0, -10.0), P(6.5, -17.5), P(11.5, -24.0), P(17.5, -27.0)],
-                   girth=(0.25, 0.08), design="vein", sway=dict(beat, phase=0.25 * k + 0.1))
-    limbs += [costa, vein]
-    membranes.append({"name": f"Net{k}", "a": f"Costa{k}", "b": f"Vein{k}", "across": 11})
-    at, axis = K.along(costa, 0.72)
-    prisms.append({"name": f"Glass{k}", "spindle": costa["name"], "kind": "health", "at": at, "size": [0.5, 1.2, 3.0], "axis": axis})
-for k, a in enumerate(K.angles(N, phase=0.0)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
-    limbs.append(K.grown(f"Feeler{k}", "Core", [P(1.0, -1.6), P(2.2, 1.5), P(4.0, 4.5), P(6.5, 7.0)], girth=(0.2, 0.06), design="whip",
-                         sway={"dir": "radial", "amp": 1.0, "waves": 0.8}))
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -31.0],
-               "size": [0.5, 0.5, 4.0], "axis": [0, 0, 1]})
-
+    U = lambda r, z, h=0.10, a=a: K.lifted(r, a, z, h * r)
+    face = K.grown(f"Face{k}", None, [P(1.0, -2.4), P(3.0, -3.0), P(3.2, 0.0), P(1.8, 2.6), P(0.3, 3.2)], girth=(0.6, 0.4), design="rib", section=2, step=1.8)
+    feeler = K.grown(f"Feeler{k}", f"Face{k}", [K.along(face, 0.74)[0], P(5.4, 6.0), P(12.0, 8.4), P(20.0, 7.0), P(27.0, 3.0)], girth=(0.5, 0.12), design="spar", section=2, step=2.6, sway={"dir": "radial", "amp": 1.0, "waves": 0.6})
+    side = K.grown(f"Side{k}", "Core", [P(0.6, -4.0), P(2.6, -7.0), P(2.2, -12.0), P(2.6, -18.0), P(1.6, -LONG + 1.0), P(0.4, -LONG - 2.6)], girth=(0.6, 0.4), design="rib", section=2, step=2.4)
+    limbs += [face, feeler, side]
+    for s, (z0, lines) in enumerate(((-5.4, (((9.0, -4.0), (21.0, -5.0), (32.0, -9.0), (39.0, -15.6)),
+                                              ((9.0, -7.4), (20.0, -11.0), (30.0, -14.8), (38.6, -17.2)),
+                                              ((8.0, -11.0), (17.0, -16.4), (27.0, -20.0), (36.4, -18.4)))),
+                                     (-10.0, (((7.0, -13.0), (16.0, -20.0), (25.0, -28.6), (29.4, -36.4)),
+                                              ((6.4, -15.6), (13.4, -23.8), (21.4, -32.4), (28.0, -38.4)),
+                                              ((4.6, -18.6), (9.0, -27.6), (15.6, -36.4), (25.0, -39.6)))))):
+        beat = {"dir": [1, 0, 0], "amp": 6.0, "waves": 0.25, "phase": math.pi * 0.5 * s}
+        names = []
+        for j, pts in enumerate(lines):                                                          # front edge, middle vein, rear edge
+            names.append(f"Vane{k}_{s}_{j}")
+            limbs.append(K.grown(names[-1], "Core", [P(0.6, z0 - 0.9 * j)] + [U(*q) for q in pts], girth=((0.9, 0.4, 0.5)[j], 0.25), design="rib", section=2, step=(2.6, 3.0, 3.0)[j], sway=beat))
+        cap = K.grown(f"Cap{k}_{s}", names[0], [K.along(limbs[-3], 1.0)[0], K.along(limbs[-2], 1.0)[0], K.along(limbs[-1], 1.0)[0]], girth=(0.4, 0.4), design="rib", section=2, step=2.0, sway=beat)
+        limbs.append(cap)
+        membranes += [K.web(names[0], names[1], 4), K.web(names[1], names[2], 4)]
+        prisms += K.plates(K.find(limbs, names[0]), (0.66,), (0.5, 1.8, 4.0))
+membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 2)]
+prisms.append(K.sting(tail, -LONG - 9.6, 5.0))
+VEINS = [f"Vane{{k}}_{s}_{j}" for s in (0, 1) for j in (1, 2)] + ["Cap{k}_0", "Cap{k}_1"]
+FORMS = {
+    "Time": K.form(limbs, N, "one evening, all of it.", grow=[("stream", "Vane{k}_1_0", 0.97, (0.5, 0.0, -1.0), 22.0)]),
+    "Charge": K.form(limbs, N, "every pane lit.", grow=[("blade", "Side{k}", 0.3, (1.0, 0.0, 0.8), 6.0)], thorns=["Vane{k}_0_0"], bare=["Side{k}"] + VEINS),
+    "Mass": K.form(limbs, N, "a window that learned to drift.", grow=[("prop", "Side{k}", 0.3, (1.0, 0.0, 0.8), 4.0)]),
+    "Space": K.form(limbs, N, "feelers for the last of the light.", grow=[("thread", "Feeler{k}", 0.97, (1.0, 0.0, 0.0), 28.0)]),
+}
 SPEC = {
     "species": "Lacewing",
-    "premise": "A glass-winged drifter grown round its crystal: a tiny bright body inside a tent of four long netted vanes, "
+    "premise": "A glass-winged drifter grown round its crystal: a tiny bright body between four long netted vanes, "
                "two fine feelers ahead. It is for the shimmer of a dusk swarm seen against the light.",
     "role": "predator",
     "symmetry": N,
-    "lead": 7.2,
+    "lead": 9.0,
     "sway_hz": 1.1,
     "steering_up": "carried",
     "mouth": "front",
     "clade": {"real": "Neuroptera: Chrysopidae (green lacewings)",
-              "kept": ["four long narrow netted glassy wings held roof-like", "a tiny body", "long fine antennae", "a weak shimmering flutter"],
-              "changed": ["the roof of wings is a tent all round the axis: no up", "a sting on the body's stub"],
+              "kept": ["four long narrow netted glassy wings", "a tiny body", "long fine antennae", "a weak shimmering flutter"],
+              "changed": ["the wings are always open", "a sting on the body's stub"],
               "vessel": "no hull is a lacewing"},
     "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": FORMS,
     "possession": {"top_speed": 20.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 7.0, "speed_ease": 1.4,
                    "feel": "Light and fluttery: it shimmers and drifts, nimble but never fast."},
 }

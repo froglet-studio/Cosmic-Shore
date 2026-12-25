@@ -131,6 +131,35 @@ namespace CosmicShore.Utility
         [NonSerialized] public int CourseVariant = -1;
 
         /// <summary>
+        /// The world the host picked on the launch panel for <see cref="WorldPickFor"/>: a config name out of
+        /// <see cref="WorldLibrarySO"/>, <see cref="WorldLibrarySO.Surprise"/>, or empty for the mode's own arena. A pick is
+        /// a launch setting: it outlives the scene load, so "play again" keeps it.
+        /// </summary>
+        [NonSerialized] public string WorldPick;
+
+        /// <summary>The mode the pick was made for. A match of any other mode (a Maelstrom round) ignores it.</summary>
+        [NonSerialized] public GameModes WorldPickFor;
+
+        /// <summary>
+        /// The world this match is played in, as a <see cref="WorldLibrarySO"/> config name: empty = the mode's own arena,
+        /// null = not known yet on this machine. SERVER authority, like <see cref="CourseVariant"/>: drawn once per match by
+        /// <see cref="DrawWorld"/>, carried by <c>SyncGameConfigToClients_ClientRpc</c>, cleared on every runtime reset.
+        /// </summary>
+        [NonSerialized] public string World;
+
+        /// <summary>Server: settle which world this match is played in, once. Whoever needs it first asks (the spawn ring
+        /// can ask before the mode's controller has spawned), and an existing answer stands.</summary>
+        public string DrawWorld()
+        {
+            if (World != null) return World;
+            var library = WorldLibrarySO.Load();
+            World = !library || IsMaelstromMode || IsWeeklyChallenge || WorldPickFor != GameMode
+                ? string.Empty
+                : library.Draw(GameMode, WorldPick, UnityEngine.Random.value);
+            return World;
+        }
+
+        /// <summary>
         /// True while a Maelstrom session is in progress (set by
         /// <see cref="CosmicShore.Gameplay.MaelstromController"/> at tournament start,
         /// cleared on tournament end / exit). A peer of the other game-context flags
@@ -987,6 +1016,7 @@ namespace CosmicShore.Utility
             IsTurnRunning = false;
             GameConfigSynced = false;
             CourseVariant = -1;
+            World = null;
 
             // Scene teardown / mid-game exit: abandon the flight clock without publishing a
             // time, so an abandoned game cannot leak its seconds into the next one.
@@ -1128,6 +1158,7 @@ namespace CosmicShore.Utility
             SelectedPlayerCount.Value = 1;
             SelectedIntensity.Value = 1;
             SwitchbackFixedSeed = false;
+            WorldPick = null;
             RequestedAIBackfillCount = 0;
             RequestedAIDomains.Clear();
             LaunchDomains.Clear();
