@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 And Another One Inside, Good Drying Day and Far Too Many Beans (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Painted dolls, washing lines and a vegetable patch". Never run in Unity. Toy Box, Cell Selector.
+
+1. **And Another One Inside**: drop down through both hollow heads to the small doll in the middle. Is the way in obvious from outside?
+2. **Good Drying Day**: fly along a line close to the pegs, then through a gap between two sheets. Do the clothes read as clothes at speed?
+3. **Far Too Many Beans**: go up inside a wigwam and out near the top. Is there room between the poles to get out?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Lean and Hold It, Hold the Line, Please and Nobody Since Thursday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Ice skates, a telephone exchange and a ghost town". Never run in Unity. Toy Box, Cell Selector.

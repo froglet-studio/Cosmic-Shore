@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Painted dolls, washing lines and a vegetable patch** (2026-12-25), three cells:
+
+- **And Another One Inside**: six great painted dolls cut across the middle and opened, bowls sitting one inside the next and hollow heads hanging above, with rows of whole dolls from tall to small between them.
+- **Good Drying Day**: eight tall poles joined by washing lines at two heights, with shirts, trousers, sheets, dresses, towels and socks all blown by one wind that goes round the world, over a striped lawn with daisies and wicker baskets.
+- **Far Too Many Beans**: six bean wigwams with vines wound up their poles, two scarecrows with crows on their arms, two watering cans pouring by themselves, cabbages, pumpkins, forks and spades on dug ground.
+
 **Ice skates, a telephone exchange and a ghost town** (2026-12-25), three cells:
 
 - **Lean and Hold It**: six great ice skates leaning into the figures they are cutting, eights, loops and roses, with fans of shavings behind them, two more in the air inside the ribbons of their turns, and lanterns strung between six poles.
