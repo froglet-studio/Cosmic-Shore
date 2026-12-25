@@ -33813,6 +33813,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, You Can Go in the Morning to Stand Well Back (2026-12-25, `claude/forest-cells-87`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{parachuteflower,laceflower,squirtingcucumber}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] You Can Go in the Morning: in under the roof, down the neck, round the core, and out by the window.
+- [ ] Gone by Breakfast: in through the lace, round the core, and out between two petals.
+- [ ] Stand Well Back: along the jet, in at the hole where the stalk was, and round the core.
+
 ## 🔴 Three forests, That Was Not a Stone to A Hundred and Forty-Nine to Go (2026-12-25, `claude/forest-cells-86`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{livingstone,ghostpipe,saffron}.py`.
