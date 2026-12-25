@@ -14186,9 +14186,8 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
-**Rose windows, maypoles and painted pots** (2026-12-25), three cells:
+**Maypoles and painted pots** (2026-12-25), two cells:
 
-- **Late in the Day**: six round church windows with no church, and the low sun laying each one out again on the floor in its own colours, worked out tile by tile.
 - **Under One and Over the Next**: seven maypoles with a ring of dancers round each, their ribbons truly braided down the pole, and flags strung between.
 - **Still Wet**: nine painted pots on their wheels, open at the top, one of them broken, with a line of small cups round the world.
 
