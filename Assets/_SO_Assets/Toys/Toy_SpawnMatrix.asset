@@ -1311,6 +1311,42 @@ MonoBehaviour:
     - {fileID: 11400000, guid: dd3097d18a1b7f338ecff2019c42fc11, type: 2}
     - {fileID: 11400000, guid: 2166e591a8aa61b1b06b146809b91815, type: 2}
     - {fileID: 11400000, guid: b5c61171524e4c237cd2c37b09e82099, type: 2}
+  - Name: Fox
+    ElementConfigs:
+    - {fileID: 11400000, guid: 01ed64b0151cd458a19555e7cf52d7e7, type: 2}
+    - {fileID: 11400000, guid: abdcda0ae53ebf01da0e932276000207, type: 2}
+    - {fileID: 11400000, guid: b96be7933e2391f89873a9230a58abdd, type: 2}
+    - {fileID: 11400000, guid: dd08635af095b4e267d272b0c41a7ec3, type: 2}
+  - Name: Monitor
+    ElementConfigs:
+    - {fileID: 11400000, guid: 96b69c530b6b6e1141e37279ef8bbddc, type: 2}
+    - {fileID: 11400000, guid: 6afd531dc9a6100b8be0f240341cb3c4, type: 2}
+    - {fileID: 11400000, guid: ec77a0b07f436992ba2b21044343c758, type: 2}
+    - {fileID: 11400000, guid: 443e878946793991fb854587e7fb9241, type: 2}
+  - Name: Angelfish
+    ElementConfigs:
+    - {fileID: 11400000, guid: 089b4824ecd2637d90102c20f22a8a9d, type: 2}
+    - {fileID: 11400000, guid: 4bafe1410a4fafd42ca917f1bfaba3eb, type: 2}
+    - {fileID: 11400000, guid: 9e3e39a6e8faf13bd9f2fd4ba1baaf09, type: 2}
+    - {fileID: 11400000, guid: f455184ff95da48e4aabcb69149cb403, type: 2}
+  - Name: Paramecium
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2d95458148d21e0d20ac3fdfe4d31869, type: 2}
+    - {fileID: 11400000, guid: ae418170e81a7625817c912c3afb4ec2, type: 2}
+    - {fileID: 11400000, guid: c427a3285be725ed8bc7e6ec55f927ac, type: 2}
+    - {fileID: 11400000, guid: 1bca2434eaf21c0894bc64a360aeab6e, type: 2}
+  - Name: Rotifer
+    ElementConfigs:
+    - {fileID: 11400000, guid: ed14ed33d6ee2f0274fd6686de43ae81, type: 2}
+    - {fileID: 11400000, guid: 70f0f9a51d15425b03863231df6a7ac9, type: 2}
+    - {fileID: 11400000, guid: 0a1999e94ee6d4bac8a64225cdfe8210, type: 2}
+    - {fileID: 11400000, guid: a0074c32cb0481b52a9563a75dc0a708, type: 2}
+  - Name: VelvetWorm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 902d113d1f94a2821e36eb750d749d9c, type: 2}
+    - {fileID: 11400000, guid: e53c70cd8a44cbd1ed0d60913b07d102, type: 2}
+    - {fileID: 11400000, guid: 0683b5bb31b08065ad49b0f51b29225f, type: 2}
+    - {fileID: 11400000, guid: 274524b1476b0963ce5775f1bc0eccc3, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2663,6 +2699,18 @@ MonoBehaviour:
     Description: "A bright slip of a fish, all scales and one deep fork. Alone it is nothing. It is never alone."
   - Species: Midge
     Description: "Six bent hairs, two glass blades and one long needle. You will hear it before you find it."
+  - Species: Fox
+    Description: "A sharp face, two dark-tipped triangles and a brush as big as the rest of it. It saw you a long time ago."
+  - Species: Monitor
+    Description: "Elbows out, claws down, and a forked tongue tasting where you have been. It does not hurry. It does not need to."
+  - Species: Angelfish
+    Description: "A thin diamond with one long sail above and the same below, barred from sail to sail. Turn it a little and it is gone."
+  - Species: Paramecium
+    Description: "A slipper of clear jelly, fringed all round with beating hairs. It bumps into things for a living."
+  - Species: Rotifer
+    Description: "Two wheels of hairs on a clear trumpet, and a mill grinding away inside. The wheels are not turning. Look again."
+  - Species: VelvetWorm
+    Description: "Soft rings, stump feet with two hooks each, and two thick feelers. It walks as quietly as cloth, and it carries glue."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

@@ -457,6 +457,10 @@ named in at least one round):
 - **A comb must lie in the plane you see.** Barbs with `dir: "tangent"` stand up out of a flat body and vanish from above; `dir: [0, 0, 1]` on a
   feeler that runs sideways gave the moth and the mosquito their feathers, and both judges read them first.
 - **The crystal can be the eye.** A fish drawn from the side has one eye and the body law wants two halves alike: a ring round the crystal is both.
+- **When both judges give the same other name, take it.** A caterpillar was drawn three times and never named first. The third draft
+  (ringed body, stub feet, two thick feelers) was called a velvet worm by both judges, so it was finished as one and named by two new ones.
+- **Small hooks are one bent wire, not two.** Two hooks on each of eighteen feet as separate limbs put Mass 2,000 vertices over the bar;
+  one wire bent into a fork, and a crease on every other fold, brought it under and read better.
 - **A bristled Charge form goes over the mesh bar first.** `bare` every small loop (lamps, nose, lobes, toes, scales): barbs on them are never seen and cost up to 900 vertices.
 - **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
 - **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.

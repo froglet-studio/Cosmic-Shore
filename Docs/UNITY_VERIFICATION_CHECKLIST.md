@@ -2025,6 +2025,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 40. **Otter, Lemur, Kingfisher, Macaw, WhaleShark, Chameleon**: ride each. Does the lemur's ringed tail swing round last, do the chameleon's two coils tighten and let go without crossing, and can you count the whale shark's spots from fifty units?
 41. **Manatee, Vulture, SeaDragon, MantisShrimp, AntLion, MuskOx, Kitten, Mouse**: ride each. Does the musk ox's coat swing a moment after its limbs, do the sea dragon's blades drift without crossing its body, and is the mouse still a mouse from fifty units, tail and all?
 42. **Moth** (a tiger moth), **Kestrel**, **Mote** (a herring), **Midge** (a mosquito): old sketches redrawn on their own prism counts. Put forty Motes together: do they flash as one shoal? Does the Moth's flutter stay a flutter and not a blur, and can you still see the Midge from thirty units?
+43. **Fox**, **Monitor**, **Angelfish**, **Paramecium**, **Rotifer**, **VelvetWorm**: ride each. Does the fox's brush trail its body and not wag it, do the angelfish's sails bend without folding, and do the hairs of the Paramecium and the Rotifer run as a wave round the body and not all beat at once? Does the VelvetWorm's walk run up its feet one fold at a time?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
