@@ -154,6 +154,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   ears, a brim, or horns change its outline, and that is read long before any marking on it.
 - **A small round thing seen from close by must be solid** (One More Ladle, 2026-12-25): stones made as shells of small panes looked hollow as soon as
   panes clipped each other. Three slabs of four prisms, each turned an eighth of a turn on the one below, make a rock, lose nothing and cost 12.
+- **An ear is a stack of slabs** (Thursdays, 2026-12-25): a fox's ears drawn as tapering rods were clipped away by the head. Four plates, each narrower
+  than the one below, read at once. A nose is two solid plates; a small ball for a nose falls to pieces.
+- **Check the height of anything that stands on a rim**: at 850 out, nothing above 810 fits inside the cell, and ears and tails go first, silently.
+- **A tunnel wants frames** (Eleven Years with a Spoon): square props in one bright colour every few lengths make a tube read as a tunnel and give the
+  eye something to fly through. Leave out the tube's inner side for a third of the way, so the core shows.
+- **Pleats need plates narrower than their spacing** (Everybody Squeeze In): with plates half as wide again as the pitch a curtain lost 237 of 476
+  prisms; at nine tenths of the pitch it lost none.
 - **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
   knots, 46 shorter than the gap, loses none.
 - **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.

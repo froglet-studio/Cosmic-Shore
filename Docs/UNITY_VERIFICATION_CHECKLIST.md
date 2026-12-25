@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Cat Has Nothing to Say, Thursdays, Eleven Years with a Spoon and Everybody Squeeze In (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Cat Has Nothing to Say** (a courtroom): fly along the jury, past the cat in the dock, and up to the judge. Can you see the small yellow foot?
+2. **Thursdays** (a dustbin): come in over the rim between the fox and the badger, and go round the bottom. Do both faces read as what they are?
+3. **Eleven Years with a Spoon** (a prison tunnel): fly the whole tunnel from the bed to the desk without leaving it. Is it wide enough at the bends and past the moles?
+4. **Everybody Squeeze In** (a photo booth): fly along the strip of four pictures, round the giraffe, and out under the curtain. Can you read the four pictures?
+
 ## 🔴 The Tide Is at Twenty Past, One More Ladle, Somebody Has Had the Hazelnut and Called It (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
