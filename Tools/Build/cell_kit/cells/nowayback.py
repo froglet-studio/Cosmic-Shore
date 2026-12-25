@@ -159,7 +159,7 @@ SHOTS = {
     "arch": eye(at(1.1, 640, 190), at(1.75, 420, 420), 104),
     "jet": eye(at(0.4, 60, 470), at(0, 0, 1100), 104, EX),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Scales", "cytoplasm": ("Dust", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Dust", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "GlowThreads", "element": "Time", "count": 5, "cap": 7, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.4},
