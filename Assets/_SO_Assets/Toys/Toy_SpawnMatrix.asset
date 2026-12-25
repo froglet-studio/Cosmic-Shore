@@ -1599,6 +1599,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: cddc724e4965133bfffc7691dc081961, type: 2}
     - {fileID: 11400000, guid: a5eb6350a813cd8a29707260a8150595, type: 2}
     - {fileID: 11400000, guid: 704684d6f1d6e7cb1ff50030eaa9cae2, type: 2}
+  - Name: Mosasaur
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5b442788de205d909fe5a18377ca550e, type: 2}
+    - {fileID: 11400000, guid: 3babcc4929b13cb8727d0bdd308b4b60, type: 2}
+    - {fileID: 11400000, guid: d044525bbee3ec1585946d621e4da21c, type: 2}
+    - {fileID: 11400000, guid: b875e84bdcafa245d94e2e3ff3b9ed7b, type: 2}
+  - Name: Cephalaspis
+    ElementConfigs:
+    - {fileID: 11400000, guid: 79b8a46480e3bab5c60d9278be29a7a5, type: 2}
+    - {fileID: 11400000, guid: 6925b34850754f72c898b47c469020b1, type: 2}
+    - {fileID: 11400000, guid: 0c8741f06daf819af01990014cea8123, type: 2}
+    - {fileID: 11400000, guid: 273c2f70b33bdc361a9d5915aeae4199, type: 2}
+  - Name: Gulper
+    ElementConfigs:
+    - {fileID: 11400000, guid: da64a7f7e16bc63771541b8eedf0643b, type: 2}
+    - {fileID: 11400000, guid: 54939218dcd94e8ea6d7bf7600aa246d, type: 2}
+    - {fileID: 11400000, guid: d0a49a9042b29bae88adf2b58903856a, type: 2}
+    - {fileID: 11400000, guid: 37a44aae8c5e46d994fc578c813782da, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3221,6 +3239,12 @@ MonoBehaviour:
     Description: "A wide flat shark with a fringe of leafy tassels where its face should stop. You were about to say there was nothing there."
   - Species: Waterscorpion
     Description: "A dead leaf with folding knives in front and a breathing straw behind, as long as the rest of it. Something always comes to look at a leaf."
+  - Species: Mosasaur
+    Description: "A lizard the size of a street, with paddles. It has not noticed you. It has not noticed the street."
+  - Species: Cephalaspis
+    Description: "A horseshoe with a fish behind it. It was here before jaws were invented and still thinks they are a fad."
+  - Species: Gulper
+    Description: "A purse on a string, a mile down, held open. You are not in it yet. Look again."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

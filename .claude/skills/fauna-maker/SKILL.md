@@ -501,6 +501,9 @@ named in at least one round):
 - **A thing it carries can name it.** A round beetle is any beetle; a round beetle with a ball held in its hind legs is a dung beetle. Leave a gap, or the ball is its abdomen.
 - **A spar limb is a zigzag up close.** A folding arm drawn as `design="spar"` read as a curled horn; as two ribs with clean edges it was a jack-knife. Use spar for thorns and tails.
 - **Width names a bug.** A water scorpion with a wide shield and a wide leaf was a horseshoe crab; the same limbs on a body a quarter narrower were named at once.
+- **Turn a mouth to the side to show it.** The two mirrored halves can be an upper and a lower jaw. A gulper eel seen from above with its mouth shut was a tadpole; the same animal as two open jaws with the crystal between them was named at once.
+- **A split tail fin is a fluke.** Two leaves with a gap between them make any swimmer a whale or a modern fish. For one long fin, close both edges on the axis past the tail and rule rays across.
+- **Splayed fingers make a paddle a foot.** Two edges with a web between them, ending in one point, read as a flipper.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
