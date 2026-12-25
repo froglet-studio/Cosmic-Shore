@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 About Your Roof, They Only Know the One, Boo, If That Is All Right, I Expect You Are All Wondering, Everything Tastes of Spoon, He Nearly Had It That Time, One Drop, and Then Another and One of Us Will Have to Go Back (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **About Your Roof** (a meteorite and nineteen newts): does the core read as hot? Look up through the hole that it made.
+2. **They Only Know the One** (a choir of frogs): do the rows read as frogs with their mouths open? Find the conductor's stick.
+3. **Boo, If That Is All Right** (an examination for nightmares): find the one that is teeth, and the one that is only a door.
+4. **I Expect You Are All Wondering** (a detective): find the butler, the colonel, the cook, the lady with the necklace and the parrot.
+5. **Everything Tastes of Spoon** (King Midas): does the gold dog read as a dog? Find the small girl on the stairs.
+6. **He Nearly Had It That Time** (Sisyphus): fly the whole road, from the bottom to the window. Is it wide enough?
+7. **One Drop, and Then Another** (rings in water): do the rings read as rings? Fly close over the hills where two of them meet.
+8. **One of Us Will Have to Go Back** (an elephant on a rope): is there room under the rope? Find the mouse with the cake, and the net.
+
 ## 🔴 It Was Only Ever a Bit of Grit, Nobody Let the Cat In, He Is Very Good, Isn't He, Ninety-Eight, Ninety-Nine, Just Once, a Brown One, Of Course You Are, Dear, There Is a Good Seam of E and I Will Be the One in the Scarf (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

@@ -283,3 +283,16 @@ def arc(w, front, up, points, wide, thick, team, step=34, lift=490.0):
     side = W.unit(np.cross(up, front))
     pts = [W.unit((front * math.cos(y) + up * math.sin(y)) * math.cos(x) + side * math.sin(x)) * lift for x, y in points]
     w.rod(pts, wide, thick, step, team, normal=lambda q: W.unit(q), fill=0.93)
+
+
+def roll(x, y, cols, start):
+    """A flat sheet of squares, `cols` to a turn, rolled up round the line of sight and drawn in towards the back, so that a square stays a square.
+
+    Any wallpaper can go on the wall of a cave this way. Gives the way to the place (x, y), its angle from the middle of the back wall, and which
+    way is up the sheet; across the sheet is np.cross(up, way), and one square there is radius * sin(angle) * tau / cols wide. `start` is how far
+    along the sheet begins: about -1.8 starts it just behind the core, and it is level with the core at 0.
+    """
+    a = 2 * math.atan(math.exp(start + math.tau / cols * y))
+    g = math.tau / cols * x
+    back, o = np.array([0, 0, -1.0]), np.array([math.cos(g), math.sin(g), 0.0])
+    return back * math.cos(a) + o * math.sin(a), a, o * math.cos(a) - back * math.sin(a)

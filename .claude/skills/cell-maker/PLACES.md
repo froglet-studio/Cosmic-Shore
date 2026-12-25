@@ -205,6 +205,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   and read as scraps on both sides. The same stair wound about the way in is a snail shell at a glance, with the snail in the middle of it.
 - **A row of thin things stood on a spiral is a wheel of spokes** (Nobody Let the Cat In, 2026-12-25). A hundred and fifty dominoes, each standing on the wall and pointing in,
   make rings of colour round the core. Change the team every second one, so that the line is counted and not smeared.
+- **Rings inside rings are a whole cave by themselves** (One Drop, and Then Another, 2026-12-25). Twenty-odd centres on the wall, each with
+  rings going out from it, cut off where the next one has already been and raised where two meet. One team to a centre, every second ring neutral.
+- **Everybody who matters goes in the first picture.** Seen from the way in, a ring of people round the middle is two people: the others are behind
+  the core or beside the camera. Put them left, right, and low on both sides.
+- **Search your own drafts too.** A cave that is drawn and not yet committed is in no branch: dominoes were drawn twice in one evening.
 - **Do not stand the prop in front of the actor.** Draw the first sight line from the way in to each figure and keep it clear; put what the figure
   is looking at to one side of it.
 - **Letters are cheap and read from anywhere, but left and right are swapped here.** On a face that looks along n, a line of writing runs along `cross(n, up)`, not
