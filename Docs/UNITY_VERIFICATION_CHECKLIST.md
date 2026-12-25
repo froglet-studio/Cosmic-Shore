@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, All Facing the Same Way to One Sheet of Paper (2026-12-25, `claude/forest-cells-64`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{daffodil,strelitzia,arumlily}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] All Facing the Same Way: in past the frill, down the trumpet, round the core, and out between the six white petals.
+- [ ] Not Actually a Bird: along the beak, round the head, and up through the crest.
+- [ ] One Sheet of Paper: in over the low side, round the core as the sheet goes round, up the high back, and off the tip.
+
 ## 🔴 Three forests, Weather Permitting to Keep Very Still (2026-12-25, `claude/forest-cells-63`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{mosscapsule,cyclamen,lilypad}.py`.
