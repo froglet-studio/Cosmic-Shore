@@ -218,6 +218,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   - A shape that fits itself: take a square of small squares, cut bits from the bottom and put them back on the top (that is how the cats
     got ears), and it will cover a wall. Teams by `(i + j) % 3`, so no two neighbours match.
 - **One creature of the crowd as the core, and different from it in one way**, is a whole story in one picture.
+- **Patterns that make a good cave wall, rolled up with `roll()`** (batch of 2026-12-25). What worked, and what it needs:
+  - Herringbone (Slow, Slow, Quick Quick, Sorry): planks along in one team and planks up in another; it turns into a whirlpool by itself. The best of them.
+  - Waves like fish scales (It Was Much Bigger Than That): draw every arc and leave out what lies inside a circle further forward. Leave the gaps open.
+  - Knitting (Arms Up): two leaning halves to a stitch, no wider than 0.40 of it, or the kit takes half of them out as clipping. Pictures go in as letters in a grid.
+  - Stripes with animals that show only where the stripes turn (He Keeps Losing Count): the animal's stripes half as wide as the others, and a thin line of nothing round it.
+  - Figures the right way up with the same figure upside down in the gaps (He Was Told It Was Straight On): the widths at any height and at the same height from the top have to come to the same sum.
+  - Houndstooth (With Just a Hint of Pocket): eight to a turn, dark in front and light set back. Smaller than that it turns to mud.
+  - A line of people on a slope of the sheet, so many to a turn, is a spiral (Is This the Queue for the Other Queue).
 - **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
   to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
 - **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a

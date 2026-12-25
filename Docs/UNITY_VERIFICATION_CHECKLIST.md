@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nobody Has Ever Won, He Was Told It Was Straight On, Arms Up, With Just a Hint of Pocket, He Keeps Losing Count, Slow, Slow, Quick Quick, Sorry, Is This the Queue for the Other Queue and It Was Much Bigger Than That (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Has Ever Won** (noughts and crosses): find the game with one square left. Who could win it?
+2. **He Was Told It Was Straight On** (a polar bear among penguins): do the upside-down penguins read as penguins?
+3. **Arms Up** (the inside of a jumper): find the reindeer, the hearts and the snowflakes. Do they read from the inside?
+4. **With Just a Hint of Pocket** (a moth in an old coat): does the cloth read as houndstooth? Find the three grubs.
+5. **He Keeps Losing Count** (a lion and zebras): how many zebras are there? The answer is six.
+6. **Slow, Slow, Quick Quick, Sorry** (a dancing lesson): can the numbers on the feet be read? Find the teacher.
+7. **Is This the Queue for the Other Queue** (a long queue): fly along it from the end to the front.
+8. **It Was Much Bigger Than That** (a fisherman): find the fish. Do the waves read as waves?
+
 ## 🔴 There Is One Left, He Never Asks About Me, Yes, but What Is It For, It Might Be the Same One, This One Is Round, She Has Asked Them to Wait, It Has a Great Deal of Character and He Comes on Wednesdays (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
