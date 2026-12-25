@@ -480,6 +480,10 @@ named in at least one round):
 - **A leaf-shaped flap behind the face is an ear only when it lies close along the body.** The hare's, opened wide, were wings; at under thirty degrees from the back they were ears.
 - **Cut a round thing in half and give a half to each side.** A scallop is one fan, and N of 2 wants two copies: the hinge on the axis behind, half the ribs each side, one web across the middle.
 - **A pike, a deer or a fish with matching fins is already two-fold from the side.** Look for the view of the real animal that mirrors by itself before changing the animal.
+- **Big jaws, pincers or ears in front: draw the animal first, then slide it back.** Write every point through one helper, `P = polar(r, a, z - S)`, and raise S
+  until the front is inside a quarter of the body's length. The camel spider (S 5) and the book scorpion (S 7.5) kept their proportions and passed at once;
+  shrinking the part that names the animal is the wrong fix. Prisms must still sit behind the crystal, so put them on the arm, not on the pincer.
+- **Loose threads near the front read as limbs.** The tadpole shrimp's three bent feelers were called crab limbs by both readers; thin, straight and few, they are feelers.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
