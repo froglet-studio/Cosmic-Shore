@@ -14584,6 +14584,14 @@ And three in a situation:
 
 They ask for a lid, a creature that is a smooth hard dome until it opens and can only fly while it can be hurt, for an armoured creature with a right way up that somebody could be kind enough to flip, and for a warm place that some creatures keep out of and one sleeps in.
 
+And three with something to look after:
+
+- **It Had Just Swept**: something round has rolled down the hill and stopped in a badger's front door. It has both paws on the core and its nose down to it, and the clean straw is out to air.
+- **It Is Moving House**: an octopus is walking across the sea bed on the tips of two arms, with half a coconut held under it and the core inside for furniture.
+- **Mind Your Father**: a cassowary is standing over the core as if it had just hatched, and his four striped chicks are all going different ways.
+
+They ask for a home that a creature digs, keeps clean and comes to the door of, for hands that gather hard things others have left and fit them together, and for a parent whose small ones wander off a little way and run back under it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

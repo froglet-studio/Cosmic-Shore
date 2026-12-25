@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Had Just Swept, It Is Moving House and Mind Your Father (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Had Just Swept**: from the start, does the striped face read as a badger? Fly over it from nose to neck and round the tunnel behind.
+2. **It Is Moving House**: fly along one arm beside the suckers, under the bowl and up between the eyes. Is there room everywhere?
+3. **Mind Your Father**: fly in under the feathers and up the neck to the helmet. Do you find all four chicks?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Fly Away Home, Four Hundred Million Years and Then This and Just Right (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

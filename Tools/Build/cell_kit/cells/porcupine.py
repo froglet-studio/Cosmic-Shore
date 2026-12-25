@@ -8,6 +8,7 @@ import numpy as np
 
 import bodies as B
 import detail as D
+from hides import Bigger
 import room
 import world as W
 
@@ -79,30 +80,6 @@ def body(w):
             w.rod([c + X * (j - 2) * 34 + g * e for e in (4, 44, 84)], 32, 30, 38, FUR, normal=Y)
             w.part = "claw"
             w.rod([c + X * (j - 2) * 34 + g * e - Y * (e - 100) * 0.35 for e in (112, 146, 176)], 14, 14, 32, PALE, normal=Y)
-
-
-class Bigger:
-    """Draws into a world at a larger size about one point."""
-    def __init__(self, w, c, k):
-        self.w, self.c, self.k = w, np.asarray(c, float), k
-
-    def __getattr__(self, name):
-        return getattr(self.w, name)
-
-    def __setattr__(self, name, value):
-        if name == "part":
-            self.w.part = value
-        else:
-            object.__setattr__(self, name, value)
-
-    def plate(self, p, n, g, size, dom):
-        return self.w.plate(self.c + (np.asarray(p) - self.c) * self.k, n, g, tuple(s * self.k for s in size), dom)
-
-    def rod(self, *a, **k):
-        return type(self.w).rod(self, *a, **k)
-
-    def ring(self, *a, **k):
-        return type(self.w).ring(self, *a, **k)
 
 
 HEAD = at(-30, 700, 330)

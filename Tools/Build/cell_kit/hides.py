@@ -30,3 +30,27 @@ def ball(w, o, axes, radii, n, size, dom, keep=lambda d: True):
         if keep(d):
             out = W.unit(a * d[0] / radii[0] + u * d[1] / radii[1] + k * d[2] / radii[2])
             w.plate(o + a * d[0] * radii[0] + u * d[1] * radii[1] + k * d[2] * radii[2], out, W.unit(u - out * (u @ out) + a * 1e-3), size, dom(q, d) if callable(dom) else dom)
+
+
+class Bigger:
+    """Draws into a world at a larger size about one point."""
+    def __init__(self, w, c, k):
+        self.w, self.c, self.k = w, np.asarray(c, float), k
+
+    def __getattr__(self, name):
+        return getattr(self.w, name)
+
+    def __setattr__(self, name, value):
+        if name == "part":
+            self.w.part = value
+        else:
+            object.__setattr__(self, name, value)
+
+    def plate(self, p, n, g, size, dom):
+        return self.w.plate(self.c + (np.asarray(p) - self.c) * self.k, n, g, tuple(s * self.k for s in size), dom)
+
+    def rod(self, *a, **k):
+        return type(self.w).rod(self, *a, **k)
+
+    def ring(self, *a, **k):
+        return type(self.w).ring(self, *a, **k)
