@@ -77,6 +77,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   further off than anything that stands in the room. `things.polygon` cuts any outline; leave twice the width you think a notch needs.
 - **Give the wall one row that repeats** (Swallowed, 2026-12-25): ribs hung round the whole room in one colour say "inside a whale" from every
   start, whatever the small things in front of them are doing. Turn a face to a bearing `views.py` finds clear before you judge the face.
+- **Let one thing be half way in** (The Wrong Chimney, 2026-12-25): legs that come through a hole in the wall tell a story no whole figure does,
+  and the hole shows the sky behind them. Long danger beams between two lamps (After Hours) read from anywhere; give every beam its own two lamps.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.

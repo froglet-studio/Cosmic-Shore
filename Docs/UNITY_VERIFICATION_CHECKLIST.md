@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Wrong Chimney and After Hours (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Wrong Chimney** (a hearth): find the boots, then fly past them and up the flue. The core of each flame is dangerous: is that plain? Can you fly down into a stocking and turn round?
+2. **After Hours** (a bank vault): fly between the beams, which are danger prisms from lamp to lamp. Are they seen in time at full speed? Then leave by the hole with the rope ladder.
+
 ## 🔴 Swallowed and Under the Bed (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
