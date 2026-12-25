@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
-  m_Name: Any Minute Now Cell Spawn Profile
+  m_Name: Ready for About an Hour Cell Spawn Profile
   m_EditorClassIdentifier:
   FloraExcludeLocalDomain: 0
   FloraSpawnVolumeCeiling: 12000
@@ -19,8 +19,8 @@ MonoBehaviour:
   FloraPopulationScale: 1
   FloraPlantBudgetScale: 1
   SupportedFloras:
-  - {fileID: 11400000, guid: b1720e3a118a0956c16bf44f2f8003fa, type: 2}
-  - {fileID: 11400000, guid: 9db976905b85d48702e355d2255ac0a0, type: 2}
+  - {fileID: 11400000, guid: eb59701a533cd44cd42f0277c97e77e2, type: 2}
+  - {fileID: 11400000, guid: be60aa01a8f3f6fb905f6dea41ead4c2, type: 2}
   FaunaExcludeLocalDomain: 0
   InitialFaunaSpawnWaitTime: 6
   FaunaSpawnVolumeThreshold: 1
@@ -37,7 +37,7 @@ MonoBehaviour:
   SupportedFaunas:
   - {fileID: 11400000, guid: b12d9a349d133250041e258134e11406, type: 2}
   - {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
-  - {fileID: 11400000, guid: a7cd6b631e8954d78a41ccef0fef5312, type: 2}
   - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
-  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
-  - {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}
+  - {fileID: 11400000, guid: e2fb01cef47273f4755429140cce4ab1, type: 2}
+  - {fileID: 11400000, guid: a7cd6b631e8954d78a41ccef0fef5312, type: 2}
+  - {fileID: 11400000, guid: 990ec2ff7ca9408f2d6cf274f207b81c, type: 2}

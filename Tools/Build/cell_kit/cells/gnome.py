@@ -14,7 +14,7 @@ from cells.stavechurch import fir
 
 KEY = "gnome"
 SEED = 1861
-NAME = "Any Minute Now"
+NAME = "No Fish in Here"
 DESCRIPTION = "He was made to fish. Nobody told him there had to be water. He walked out of the garden when they filled the pond in, found a good place to sit, and has had one bite in ninety years, and it is on the line at the moment. Fly round the core, under the rod and up the line, and out over his boots. Do not say anything about its size. He wants to."
 ORIGIN = {
     "maker": "a pottery that also did drains",
