@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Is Anybody Else Awake, He Says He Is Looking, Nearly Out and Only Moving the Furniture (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Is Anybody Else Awake** (a cave of bats): fly along the bar of sunlight from the floor to the crack in the roof. Is she plainly hanging upside down?
+2. **He Says He Is Looking** (a kangaroo's pouch): go round behind him past the shelves, then out at the top. Is there room between his legs and the wall?
+3. **Nearly Out** (a statue in its marble): leave by one of the holes the chisel has made and come back by another. Can you find him looking in?
+4. **Only Moving the Furniture** (a thundercloud): fly between the clouds to the piano, then the wardrobe. Do the clouds read as clouds and not as stones?
+
 ## 🔴 She Only Said Hello, All the Better, For Keeping Dry and He Might Not Be Called Kevin (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

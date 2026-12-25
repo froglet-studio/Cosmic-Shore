@@ -107,7 +107,7 @@ def main():
     log = open(out / "game.log", "w")
     proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
                              "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
-    p = game.Player(a.port)
+    p, failed = game.Player(a.port), []
     try:
         p.wait_scene({"Authentication", "Menu_Main"}, 240)
         game.first_run_prompts(p)
@@ -118,7 +118,7 @@ def main():
             m = cell.cells([key])[0]
             bad = set_up(p, f"vessel={a.vessel}&cell={m.NAME}")
             if bad:
-                print(f"{key}: {bad}"); continue
+                print(f"{key}: {bad}"); failed.append(key); continue
             p.wait(int(a.grow * 60))
             print(f"{m.NAME}, after {a.grow:g} s:\n{census(p, m)}", flush=True)
             shots = []
@@ -141,6 +141,8 @@ def main():
             proc.wait(30)
         except subprocess.TimeoutExpired:
             proc.terminate()
+    if failed:
+        sys.exit(f"not flown: {' '.join(failed)}")
 
 
 if __name__ == "__main__":

@@ -192,6 +192,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Eyes on a neutral face** vanish in the game when they are neutral too: give the ring a team colour (the genie's are gold).
 - **Tell a well-known story from the other side** (She Only Said Hello, All the Better, 2026-12-25): the gorgon is lonely and the wolf is out of its depth. The
   people come first and everybody knows the place already, so the first picture needs no explaining.
+- **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
+  the whole cave hangs. Give the sleepers one colour and her another.
+- **Scatter with two numbers that have nothing to do with each other.** A height from `k * 0.618` and a bearing from `k * 2.4` are the same golden angle, so
+  the stalagmites stood in spiral queues. `(k * 0.7549) % 1` and `math.tau * k * 0.5698` scatter evenly.
+- **Weather makes a good cave** (Only Moving the Furniture): soft balls for walls and no shell behind them let the sky in everywhere. Keep them away from
+  the first camera, or it starts inside one.
 - **Search the other threads' newest branches again on the day you draw**, not from this morning's copy. A ghost train and a crypt were both drawn
   twice within hours of each other. The crypt became a cave of bats before it was built (Is Anybody Else Awake).
 - **Things carried under other things** (the men beneath the sheep) are only seen from low down. Put one camera there, and say so in the hand test.
