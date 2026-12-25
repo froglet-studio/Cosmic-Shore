@@ -100,6 +100,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   room. Put the one thing that matters in the gap where the light comes in.
 - **Let something too big look in** (Shut the Door, 2026-12-25): a bear that fills the doorway at 1.28 times the first guess gives a small room its scale
   and its joke. The arch behind it, two courses in two colours, is what makes it read as a doorway.
+- **Hang a tunnel across a bare room** (Somebody Flushed It, 2026-12-25): three broken pipes at half size 98, 830 units out, cut the bare views from 48 to
+  27 in a hundred and gave the room a run to fly. Leave out two rings in seven so nobody is shut in.
+- **Nothing on the floor** (Which Way Is Up): a room with everything let go of has no ground line at all. Put things at four heights, turn each its own
+  way, and make them half as big again as they would be on a table.
 - **Hoops say how long a room is** (Nobody Sneeze): seven slim ribs round one axis turn a ball into the inside of a body. Thick ribs took most of the
   orange and thinned every helmet, so keep them near 30 by 26.
 - **Fold the wall** (Hold Still): rings of plates that step 60 units in and out make bellows, and a plain neutral wall becomes the room's own.

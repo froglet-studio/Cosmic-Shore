@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Somebody Flushed It and Which Way Is Up (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Somebody Flushed It** (an alligator in the sewers): fly through the broken pipes from end to end. Can you get in and out by the missing rings? Then fly in at the alligator's mouth: does it read, and does the duck?
+2. **Which Way Is Up** (a room on a space station): find the cat and the sleeper. Does the room feel as if it has no floor? Is there room between the floating things at speed, and do the hatches lead out?
+
 ## 🔴 Nobody Sneeze and Shut the Door (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
