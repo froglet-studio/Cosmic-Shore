@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A glasshouse, a quarry and some dice** (2026-12-25), three cells:
+
+- **The Glasshouse**: one long house of ribs and glazing bars that runs right round the world and joins up, with planted beds along the walk and four high palm houses on the way.
+- **The Quarry**: a world cut away in square benches, with tall stacks left uncut and a hoist over each of five pits.
+- **Lucky Seven**: nine hollow dice still in the air, with pips to fly through, and opposite faces that always make seven.
+
 **A circus, a power line and a break** (2026-12-25), three cells:
 
 - **The Big Top**: three striped tents with their sides rolled up, hoops and swings still in the air under each, and a tightrope from mast to mast round the world.

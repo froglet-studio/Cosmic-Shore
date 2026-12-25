@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Glasshouse, The Quarry and Lucky Seven (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A glasshouse, a quarry and some dice". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Glasshouse**: fly the whole walk, once round, without leaving. Do grown plants in the beds block it?
+2. **The Quarry**: go down the benches to a pit floor and under the hoisted block. Is there room between the hoist's legs?
+3. **Lucky Seven**: go in by a pip and out by another. Can the largest vessel fit the smallest die?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Big Top, The Long Line and The Break (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A circus, a power line and a break". Never run in Unity. Toy Box, Cell Selector.
