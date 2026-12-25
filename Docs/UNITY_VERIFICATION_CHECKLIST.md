@@ -33377,6 +33377,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Four forests, The Helmet to The Picnic (2026-12-25, `claude/forest-cells-25`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{helmet,laststop,harp,picnic}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Helmet: in under the chin, round the core, and out by the eyes. The sword stands clear of the way.
+- [ ] The Last Stop: in by the smokebox door, down the boiler, out through the cab, then back between the driving wheels.
+- [ ] The Harp: between two strings, round the core, and up to the neck. No string crosses the core.
+- [ ] The Picnic: up over the rim beside the ants, in under the handle and round the core.
+
 ## 🔴 Four forests, The Old Car to The Arbour (2026-12-25, `claude/forest-cells-24`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{oldcar,stavechurch,belltent,arbour}.py`.
