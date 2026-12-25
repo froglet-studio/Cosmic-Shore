@@ -240,6 +240,8 @@ def build(w):
         camp(w, k)
     sand(w)
     loads(w)
+    cloth, stone, dune_ = W.TEAMS
+    detail.paint(w, roof=cloth, valance=cloth, pool=cloth, carpet=stone, pole=stone, arcade=stone, tower=stone, well=stone, bank=stone, dune=dune_)
 
 
 def shot(d, u, v, z, tz, fov=86):
@@ -254,7 +256,7 @@ SHOTS = {
     "inn": shot(PITCH[0][2][0], 330, 210, 300, 60, 80),
     "pool": shot(POOLS[2], 300, -260, 250, 60, 88),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Palm", "element": "Mass", "count": 9, "cap": 12, "sites": W.BED, "scale": 1.0},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
