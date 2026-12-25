@@ -2044,6 +2044,54 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Anthurium**: do the hearts read as hearts from the front, and does the spike stand clear of its heart?
+3. **Lavender** (the heaviest here): plant ten. Do they hold the frame rate?
+4. **WaterHyacinth**: sow it on a flat floor. Its roots hang below its foot: do they sink into the floor in a way that looks wrong?
+
+## 🔴 Five plants of one plain shape: Tulip, DesertRose, Mistletoe, Banksia, PassionFlower (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/still_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **DesertRose**: the crystal sits inside the bottle, behind a hollow in its side. Can a pilot see it and fly in to it?
+3. **Mistletoe**: sow it on a bough and on a cell wall. Does the foot grip, and does the ball stand clear of what it sits on?
+4. **Banksia** (the heaviest here): plant ten. Do they hold the frame rate?
+5. **PassionFlower**: from a hundred units, do the ring of threads and the hammers stand out from the petals behind them?
+
+## 🔴 Five border plants: Daffodil, Columbine, Honesty, Hibiscus, Muguet (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/border_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Daffodil** and **Hibiscus**: do the trumpet and the beaded column stand out from the petals behind them at a hundred units?
+3. **Columbine**: do the five spurs over each nodding flower read, or do they tangle with the stem?
+4. **Honesty**: does the thin pane inside each rim flicker against the rim or the seeds?
+5. **Muguet** (lily of the valley): fly along the row of bells. Do they hang clear of the thread and of each other?
+
+## 🔴 Five plants known by their heads: Hydrangea, Artichoke, Bromeliad, Hops, Cholla (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/showy_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Hydrangea**: do the florets read as closed domes from a hundred units, or as loose chips?
+3. **Hops**: fly up between the two bines. Is there room, and do the cones hang clear of the leaves?
+4. **Bromeliad**: sow it on a bough and on a wall. Does the urn sit on the surface, with the spike standing away from it?
+5. **Cholla** (806 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
+## 🔴 Five plants of the garden and the hedge: Pumpkin, Fuchsia, Cyclamen, Dahlia, Teasel (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/garden_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Pumpkin**: does the great globe keep its grooves from a hundred units, and does it sit on the ground and not in it?
+3. **Fuchsia**: fly in under an arch. Do the flowers hang clear, and can you pass between their threads?
+4. **Teasel** (768 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
 ## 🔴 Five plants built from one repeated part: Pineapple, Maize, Boojum, Snowdrop, TorchLily (2026-12-24)
 
 Drawn prism by prism (`Tools/Build/crop_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.

@@ -683,6 +683,28 @@ Each of these was wrong in the first picture and right after the change named.
   drawing: one part, a profile for the row, half a step's turn between rows. Then one odd thing on top (a tuft, a tassel, a droop) names it.
 * **A hanging bell is seen from beside, so it needs length.** The snowdrop's splayed petals were banana skins until each went straight down and closed at the tip, a third
   longer and half as wide again, six flowers instead of eight.
+* **One hero, not three equals.** Three pumpkins of like size read as loose balls; one great globe beside a small one read as a pumpkin at once. The
+  same went for the fuchsia: ten big flowers read, eighteen small ones were lace.
+* **A ribbed globe is bars with grooves between, not a tiled ball.** One thick bar to a rib (0.6 of its share of the girth, 0.3 of the radius deep),
+  flat overall and dimpled at both ends. Join a globe to the plant with its own runner, or `finish` finds it out of the body's reach.
+* **A dome of florets closes when each petal is a third of the dome's radius** (hydrangea: 1.65 florets a unit of radius). At a quarter it was a
+  sieve, and the threads inside were what you saw. Draw a thread to one floret in four, no more.
+* **A climber with nothing to climb needs air in the middle.** Two bines half a turn apart, two turns in 98 units, 13 units out at the foot and 8 at
+  the top, read as hops. Three turns at half that width was a clogged post. Hang the cones from arms that leave at other heights than the leaves.
+* **A forking cactus forks in threes, wide.** Each new joint goes 0.95 out to 0.55 along; at less the crown closes into one lump. One long spine at a
+  knob beats a star of short ones, for a third of the prisms.
+* **Turn the flower so its signature is in the outline.** A columbine that faced out hid its five spurs behind its own petals through two drawings. Nodding,
+  as the wild one does, the spurs stand up over it like a crown, and it reads from every side. The same goes for a trumpet: some face you, some stand in profile.
+* **Count the thing the plant is named for, then halve it.** Honesty had 66 panes at 5 units and was a thicket; 27 at 9 units are panes. Lily of the valley had 40
+  bells 3 units wide and was moss; 15 at more than twice the size hang apart and ring. Prisms fell by half each time and the plant got clearer.
+* **A swollen trunk is a barrel of long folds, and it wants few, great flowers.** Eleven staves to a row, each row turned a hair from the last, made the
+  desert rose's bottle on the first drawing. Fifteen flowers at 8 units on its five arms were rubble; three at 16 units on three arms were flowers.
+* **A ball of twigs needs its last twigs countable.** Mistletoe forked three times had 72 ends and was static; forked twice, with leaves two
+  thirds longer, it shows its forks, its paired leaves and its berries. Turn each fork a quarter turn from the last so the ball fills on every side.
+* **`f.plate(at, NORMAL, GO, (wide, thick, long))`: the second argument is the plate's face, not its width.** Hearts, pods and petals given the
+  sideways direction stood on edge and looked like fins with gaps. If a leaf is a row of slats in the first picture, check this before its shape.
+* **Look the name up before drawing.** Search `author_spawn_matrix_roster.py` for the plant and its other names. A second Fiddlehead was drawn, overwrote the
+  first one's files and passed every check; `author_figure_flora_assets.py` now refuses a name that another tool made.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
