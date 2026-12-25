@@ -83,6 +83,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "colugo": ("a colugo", ["colugo", "flying lemur"], ["flying squirrel", "sugar glider", "gliding"]),
  "matamata": ("a mata mata turtle", ["mata mata", "matamata"], ["turtle", "snapping turtle", "tortoise"]),
  "snakefly": ("a snakefly", ["snakefly", "snake fly", "raphidi"], ["lacewing", "dobsonfly", "mantidfly", "alderfly"]),
+ "combjelly": ("a comb jelly", ["comb jelly", "ctenophore", "sea gooseberry"], ["jellyfish", "salp", "squid"]),
  "trapdoor": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
     "manta": ("a manta ray", ["manta", "ray"], ["kite"]), "mantis": ("a mantis shrimp", ["mantis"], ["shrimp", "lobster"]),
     "marlin": ("a marlin", ["marlin", "swordfish", "sailfish"], ["fish"]), "mayfly": ("a mayfly", ["mayfly"], ["insect", "moth"]),

@@ -1779,6 +1779,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: bc939674154e9c7c64b59d024861ff77, type: 2}
     - {fileID: 11400000, guid: 93547d74b15d64777baaa8ec5054d9eb, type: 2}
     - {fileID: 11400000, guid: e45441e95a9b8e76698fd9cf058cdcce, type: 2}
+  - Name: CombJelly
+    ElementConfigs:
+    - {fileID: 11400000, guid: cd5505e99fc77b3771d09d8fa3c84aed, type: 2}
+    - {fileID: 11400000, guid: 45bd7c27e22c7ab2a4d819c1f4d4b7a8, type: 2}
+    - {fileID: 11400000, guid: fad44a424973721b836660601f6ff0b6, type: 2}
+    - {fileID: 11400000, guid: 1eeacd725db0324adc763d800a3541c8, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3461,6 +3467,8 @@ MonoBehaviour:
     Description: "It looks like something that fell off a tree and it smiles like something that didn't."
   - Species: Snakefly
     Description: "Somebody gave a fly the front of a cobra. It has never once apologised."
+  - Species: CombJelly
+    Description: "It is mostly water and it is entirely covered in oars. It is never in a hurry and it is never still."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
