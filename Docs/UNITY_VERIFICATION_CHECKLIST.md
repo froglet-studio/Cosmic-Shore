@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nothing Taller Than Your Boot, Slurp and New Balls, Please (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A frozen tundra, a bowl of noodles and twelve tennis rallies". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Taller Than Your Boot**: join the herd and follow it all the way round, then look down into the split top of a hill. Do the reindeer read as reindeer from inside the herd?
+2. **Slurp**: fly up between the hanging strands to the chopsticks, then dive under the toppings and ride along a hank. Is there room between the noodles and the bowl?
+3. **New Balls, Please**: follow one ball over the net and down to the racket that is waiting for it. Can you tell which ball is really there?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Hold On to Your Hat, Ground Floor to Orbit and It's the Taking Part (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A wind tunnel, a lift to orbit and a sports day". Never run in Unity. Toy Box, Cell Selector.

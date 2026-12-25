@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A frozen tundra, a bowl of noodles and twelve tennis rallies** (2026-12-25), three cells:
+
+- **Nothing Taller Than Your Boot**: frost-cracked ground in raised plots round pools, seven split hills with ice inside, a line of reindeer walking right round the world, and skeins of geese overhead.
+- **Slurp**: a bowl of noodles with the core as its egg, five hanks of noodles folded round it, fish cakes, prawns, seaweed and spring onions on the broth, and two chopsticks lifting a hank out.
+- **New Balls, Please**: one net round the middle of the world, twelve rallies crossing it with every ball drawn along its flight, players, umpires on ladders, ball kids and a grandstand at each end.
+
 **A wind tunnel, a lift to orbit and a sports day** (2026-12-25), three cells:
 
 - **Hold On to Your Hat**: one wind tunnel right round the world with three fans, three honeycombs and threads of smoke that part round a racing car, a cyclist and somebody with an umbrella, and tangle behind them.
