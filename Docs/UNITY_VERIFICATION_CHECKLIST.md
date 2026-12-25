@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Heard You Take Off, It Got Up and Left and Do Not Tap on the Glass (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Heard You Take Off**: does it read as a fennec from the start? Fly into one ear and out again, then round the tail.
+2. **It Got Up and Left**: fly out along one arm between the feathers and back down the next. Is there room?
+3. **Do Not Tap on the Glass**: fly through the rings, over the club and up to the eyes, then down the back to the tail.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has All Day, It Lets Go on Purpose and All Night, Every Night (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

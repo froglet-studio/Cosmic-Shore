@@ -14616,6 +14616,14 @@ And three that are each very good at one thing:
 
 They ask for a hunter that waits in one place and moves once, for a swinger that goes from spindle to spindle by its hands, and for a singer that its own kind can hear across the cell.
 
+And three that notice things:
+
+- **It Heard You Take Off**: a fennec is sitting on a dune at night with the core between its paws. Its ears are bigger than its head, and can be flown into.
+- **It Got Up and Left**: a feather star has let go of the reef and is swimming, half its arms up and half down, with the core in the middle.
+- **Do Not Tap on the Glass**: a mantis shrimp has unfolded one club and hit the core with it. The rings between them are the water boiling.
+
+They ask for ears that know what moves on the far side of the cell, for a plant that lets go and swims somewhere better, and for a hammer that hits one prism once and has to wait.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
