@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import detail
+import land
 import world as W
 import wood as T
 
@@ -121,6 +122,7 @@ def build(w):
         tree(w, d, k, SIZE[k], DOMS[k])
     # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
     detail.paint(w, fin=W.TEAMS[1], spine=W.TEAMS[1], hand=W.TEAMS[0], trunk=W.TEAMS[2], bough=W.TEAMS[2], pod=W.TEAMS[2], crest=W.TEAMS[2])
+    land.first(w, "crest")
 
 
 D0 = TREES[2]
