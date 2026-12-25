@@ -2671,6 +2671,18 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
+## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, and new lives for 74 small-world cells
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Everybody Stir**: fly in at the door against the stream and weave between the whips. Is there room between them at speed, and can you find a pore wide enough to leave by?
+2. **Two Million a Second**: fly round the ring of young cells from the pale ones to the red discs, then out through the wall of the gold vessel. Do they read as one cell growing up?
+3. **Everybody Face This Way**: go in at the notch and climb the sheets of rods the way they turn, then look back from behind. Can you read the figure 4, and does the twist show?
+4. **Nine Months, Meals Included**: ride the groove between the pipes round the core and come out among the twigs. Is the groove easy to hold?
+5. **It Saw You Coming**: fly down a funnel of the cut eye, follow the wires to the core and leave by the other eye. From the front, does it read as a fly's face?
+6. **Hold Still, It Likes You**: ride a gold line from one end to the other, then come down between the spikes. Is there room to land among them?
+7. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
+
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
