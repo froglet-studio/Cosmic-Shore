@@ -14458,7 +14458,7 @@ They ask for a call that carries across a cell and turns others of a kind toward
 And three that hold on to it:
 
 - **Low Tide**: a crab holds the core up between its claws, on a beach it has covered in rays of rolled sand.
-- **The Strike**: an eagle has the core in its talons and its wings thrown open to stop, over a ring of peaks.
+- **Feet First**: an eagle has the core in its talons and its wings thrown open to stop, over a ring of peaks.
 - **The Hammock**: a sloth hangs from a bough by its claws, with the core asleep on its belly.
 
 They ask for a grazer that leaves a pattern of rolled leavings round its hole, for a hunter that circles high out by the wall and falls the whole height of the cell for one chance, and for a creature that grips one bough and carries a core in its lap while others feed in its fur.
