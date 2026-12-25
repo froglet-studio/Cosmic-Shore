@@ -2846,6 +2846,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c1e004491b59ce9cd2a925d95fd3ad41, type: 2}
     - {fileID: 11400000, guid: c0b4fa4e89128d44e72c63fd3b023b00, type: 2}
     - {fileID: 11400000, guid: a271b07386f6044fab6fd9001fce8378, type: 2}
+  - Name: FanPalm
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9b03243202cd030ee9470296d807d82f, type: 2}
+    - {fileID: 11400000, guid: 48ebe8c2cf5b0229b518f854b1e983f7, type: 2}
+    - {fileID: 11400000, guid: 2497ba17fbf43043f365542c509441a5, type: 2}
+    - {fileID: 11400000, guid: fd99a6adf53af0497cfcbaf242e27590, type: 2}
+  - Name: ElephantEar
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5bdb2ed262ee3054068861286dad124b, type: 2}
+    - {fileID: 11400000, guid: b48825413cf857511bae2ac132e6f35f, type: 2}
+    - {fileID: 11400000, guid: a269a8d7a29039bcb8e25027aa8e62f8, type: 2}
+    - {fileID: 11400000, guid: 73789886e4b6e7f2294071dcc8df6de9, type: 2}
+  - Name: KangarooPaw
+    ElementConfigs:
+    - {fileID: 11400000, guid: b54905a25f162b88abe98dc6ef3dfa37, type: 2}
+    - {fileID: 11400000, guid: 71d474a73abb45c15bda4051423b4bb4, type: 2}
+    - {fileID: 11400000, guid: 9860d47931e4e2aa56c244ffa2a7592b, type: 2}
+    - {fileID: 11400000, guid: b40d464d1ca71de0882ffa1ece24f84e, type: 2}
+  - Name: MushroomCoral
+    ElementConfigs:
+    - {fileID: 11400000, guid: 52ea01fbfbf06e5ee11b257ec94ce7dc, type: 2}
+    - {fileID: 11400000, guid: a76684881aa9904a442eef1cbe31a597, type: 2}
+    - {fileID: 11400000, guid: e4483844d16c4592f658929ea3e1aab2, type: 2}
+    - {fileID: 11400000, guid: f7c66d698049dd15a8027698e4bdba39, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3827,6 +3851,14 @@ MonoBehaviour:
     Description: "It knows one very long chord and it is still on it. Each element is its own plant."
   - Species: DevilsClaw
     Description: "It does not chase anybody. It waits by the path with its arms open. Each element is its own plant."
+  - Species: FanPalm
+    Description: "Nine fans, and it has never once been warm enough to need them. Each element is its own plant."
+  - Species: ElephantEar
+    Description: "It is listening. It has been listening the whole time. Each element is its own plant."
+  - Species: KangarooPaw
+    Description: "Do not shake it by the hand, however politely it asks. Each element is its own plant."
+  - Species: MushroomCoral
+    Description: "One animal, one mouth, and several hundred walls to keep it private. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

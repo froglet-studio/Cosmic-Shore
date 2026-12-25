@@ -2215,6 +2215,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Plants with one broad thing to show: FanPalm, ElephantEar, KangarooPaw, MushroomCoral (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FanPalm**: do the fans read as pleated, and do they shade the ground they stand over?
+2. **ElephantEar**: do the five leaves hang clear of each other, and can you fly behind one and hide?
+3. **KangarooPaw**: do the tubes read as a paw with claws, seen from in front?
+4. **MushroomCoral**: do its blades shimmer or alias when you fly past, since there are many thin ones side by side?
+
 ## 🔴 Plants that look like something else: DollsEyes, BuddhasHand, OrganPipe, DevilsClaw (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

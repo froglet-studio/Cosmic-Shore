@@ -745,6 +745,8 @@ Each of these was wrong in the first picture and right after the change named.
 * **Turn one flower toward the side view.** A flat flower that faces outward is a line from the side; give one stem in the set an angle that shows its face, or the picture (and the player) sees only wires.
 * **Leaves go above or away, never beside.** A hooded lily with a leaf next to each flower was a heap; one leaf on a taller stem, over the top of both flowers, was a parasol and the flowers read.
 * **Few and big beats many and small.** Doll's eyes with 75 small berries was a bottlebrush; with 38 berries half as big again, each with its dark spot, it was looking at you. Take prisms out of the count and put them into the one thing the plant is known for.
+* **Toes need daylight.** A kangaroo paw of five fat tubes was a bouquet; four thinner tubes set 35 degrees apart, with claws thrown wide at the mouths, was a paw. If a part has to be counted, leave a gap as wide as the part.
+* **A big plain surface is a rest.** The elephant's ear is the calmest plant in the set and the easiest to find in a crowded cell: five leaves, each one shape, hung so that they face outward.
 * **A pair of hooks opens before it closes.** Two arcs that turn inward from the start cross at the root and end up facing away. Start each heading outward by about 70 degrees and turn it slowly in, and the tips meet.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
