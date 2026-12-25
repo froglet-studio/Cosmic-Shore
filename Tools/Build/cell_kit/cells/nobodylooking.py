@@ -6,7 +6,7 @@ import numpy as np
 import quilt as Q
 import room
 import world as W
-from things import angle, choose, hull, line, turned
+from things import angle, box, choose, hull, line, turned
 
 KEY = "nobodylooking"
 SEED = 293
@@ -46,21 +46,6 @@ def bear(w, d, face, team):
         w.ring(p(60, 50, e * 66) + leg * 142, leg, 24, 9, 24, 8, W.BLUE, fill=0.94)
         arm = W.unit(face * 0.75 + side * e * 0.8 - d * 0.1)
         hull(w, p(20, 160, e * 72), arm, d, [(0, 28, 28, 0), (60, 33, 33, 0), (112, 30, 30, 0), (130, 14, 14, 0)], team, 38, 12)
-
-
-def box(w, c, a, b, n, size, colour, cut=()):
-    """A box of plates, `size` along a, b and n. `cut` names faces to leave open: (axis, sign)."""
-    axes, half = (a, b, n), [s / 2 for s in size]
-    for i in range(3):
-        j, k = (i + 1) % 3, (i + 2) % 3
-        for e in (-1, 1):
-            if (i, e) in cut:
-                continue
-            m, o = (max(1, int(round(size[q] / 48))) for q in (j, k))
-            for x in range(m):
-                for y in range(o):
-                    w.plate(c + axes[i] * e * (half[i] - 6) + axes[j] * ((x + 0.5) / m - 0.5) * (size[j] - 14) + axes[k] * ((y + 0.5) / o - 0.5) * (size[k] - 14),
-                            axes[i] * e, axes[j], ((size[k] - 14) / o * 0.92, 10, (size[j] - 14) / m * 0.92), colour)
 
 
 def robot(w, d, face, team):

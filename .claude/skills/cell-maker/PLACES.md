@@ -71,6 +71,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   once as a boat or a cat. A formula for hills and a sun with random gaps read as nothing, and the empty sky is the way through.
 - **Leave a gap at every joint** (No Strings, 2026-12-25): a puppet of separate fat limbs reads as a person at once, each limb a
   colour block with air on both ends. Openings of any shape: write `hole(x, y, more)` and let `things.rim` walk its edge and `things.local` cut the wall.
+- **Draw the lines a thing is known by in a second colour** (Last Collection, 2026-12-25): an address in pale plates turned an
+  envelope into a window. A plain sheet with the V of its flap in orange reads as a letter from across the cell.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.

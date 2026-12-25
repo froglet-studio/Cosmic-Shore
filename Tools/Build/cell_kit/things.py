@@ -110,3 +110,18 @@ def rim(m, go, inside, reach=0.5, count=120):
         r = next((r for r in np.linspace(0.005, reach, 300) if not inside(r * math.cos(a), r * math.sin(a))), reach)
         out.append(W.unit(m + o * r))
     return out
+
+
+def box(w, c, a, b, n, size, colour, cut=()):
+    """A box of plates, `size` along a, b and n. `cut` names faces to leave open: (axis, sign)."""
+    axes, half = (a, b, n), [s / 2 for s in size]
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        for e in (-1, 1):
+            if (i, e) in cut:
+                continue
+            m, o = (max(1, int(round(size[q] / 48))) for q in (j, k))
+            for x in range(m):
+                for y in range(o):
+                    w.plate(c + axes[i] * e * (half[i] - 6) + axes[j] * ((x + 0.5) / m - 0.5) * (size[j] - 14) + axes[k] * ((y + 0.5) / o - 0.5) * (size[k] - 14),
+                            axes[i] * e, axes[j], ((size[k] - 14) / o * 0.92, 10, (size[j] - 14) / m * 0.92), colour)

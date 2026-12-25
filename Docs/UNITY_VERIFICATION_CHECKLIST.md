@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Every Size But One and Last Collection (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Every Size But One** (a toolbox): fly through a nut, up the road of a screw's thread, and between a spanner's jaws. Are the saws' teeth plainly dangerous, and is there room to pass them?
+2. **Last Collection** (a letter box): fly through an open parcel, through the sky of a postcard, and out by the slot. Do the envelopes read as envelopes from both sides?
+
 ## 🔴 No Strings and At Ease (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
