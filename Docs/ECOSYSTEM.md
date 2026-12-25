@@ -14510,6 +14510,14 @@ And three about what a creature can do that no other can:
 
 They ask for a mimic that takes on the movements of whichever kind it last met, for a creature that mends, so that a prism shot off it grows back, and for a hunter that sends bands of colour down its own prisms and holds still whatever is facing it.
 
+And three that hold on, to a meal, to a place in the line, or to themselves:
+
+- **It Can Wait**: a starfish has all five arms round the core and hundreds of small feet on it, and is waiting for it to open. The mussels below are next.
+- **Room for One More**: seven geese in a V behind the core, bellies to the pilot, over an estuary, with one place left empty.
+- **Hold That Thought**: a small armoured lizard has curled into a ring round the core and has its own tail in its teeth.
+
+They ask for a patient hunter that climbs on to something shut and is still there when it opens, for a skein in which each flyer is quicker for the one ahead and a stranger can take the empty place, and for a creature that makes a closed ring of armour of itself and opens again when it is left alone.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

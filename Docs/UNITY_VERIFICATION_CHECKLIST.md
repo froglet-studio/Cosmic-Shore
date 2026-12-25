@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Can Wait, Room for One More and Hold That Thought (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Wait**: fly between an arm and the core, along the rows of feet, then out over the back. Is there room under the arms?
+2. **Room for One More**: from the start, do the geese read as a V with one place empty on the left? Fly from wing tip to wing tip and take that place.
+3. **Hold That Thought**: fly right round the inside of the ring, then to the head. Does it read as a lizard biting its own tail?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Can Do You, Never Grew Up and Look Into My Eyes (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
