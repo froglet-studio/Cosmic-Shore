@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A weather map, basketball and crossroads** (2026-12-25), three cells:
+
+- **Brightening Up from the West**: a weather map standing up off a printed world, with lines of equal pressure rising into four highs and sinking into four lows, two fronts with teeth and bumps, arrows of wind, suns, cloud and rain.
+- **Round the Rim**: twelve basketball hoops with boards and nets over a wooden floor, with the arcs of eighteen shots in the air and three rings where a ball is still going round.
+- **It Said Nine Miles at the Last One**: fourteen crossroads joined by winding walled lanes, a giant signpost at each with an arm for every lane in that lane's colour, humped bridges, milestones and cottages.
+
 **Sliding screens, metronomes and croquet** (2026-12-25), three cells:
 
 - **It Moves When You Do**: sixteen round screens, each two sets of thin bars one behind the other, so that broad bands appear where they nearly match, with three tunnels of double hoops and a floor of two sets of rings.

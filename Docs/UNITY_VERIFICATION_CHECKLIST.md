@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Brightening Up from the West, Round the Rim and It Said Nine Miles at the Last One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A weather map, basketball and crossroads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Brightening Up from the West**: follow one line of pressure all the way round, then ride a wind arrow down into a low. Can you tell a high from a low by its shape?
+2. **Round the Rim**: follow a shot up and over, drop through the ring and out of the bottom of the net. Is there room to go through the net?
+3. **It Said Nine Miles at the Last One**: pick an arm, follow the lane of its colour and see whether you arrive. Can you find the one arm that points the wrong way?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Moves When You Do, They Will Settle Down and Oh, Was That Yours (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Sliding screens, metronomes and croquet". Never run in Unity. Toy Box, Cell Selector.
