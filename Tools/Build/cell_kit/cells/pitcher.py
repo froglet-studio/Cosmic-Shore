@@ -103,7 +103,7 @@ def body(w):
         j += 1
     w.part = "frame"
     for b, y in DOORS:                                           # a torn door has a healed rim
-        ring = [wall(b + 124 * math.cos(q) / radius(y), y + 124 * math.sin(q), 5) for q in np.linspace(0, math.tau, 40, endpoint=False)]
+        ring = [wall(b + 124 * math.cos(q) / radius(y), y + 124 * math.sin(q), 12) for q in np.linspace(0, math.tau, 40, endpoint=False)]
         w.rod(ring, 12, 9, 26, W.BLUE, closed=True, normal=wall(b, y) - AXIS * y)
 
 

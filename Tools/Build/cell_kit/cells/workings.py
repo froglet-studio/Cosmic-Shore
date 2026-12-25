@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 import quilt as Q
+import room
 import world as W
 
 KEY = "workings"
@@ -41,8 +42,7 @@ def build(w):
         others[i] = [W.unit(np.cross(AXES[i], AXES[j])) * s for j in range(6) if j != i for s in (1, -1)]
     for i in range(6):
         r = DEPTH[i]
-        wood = stone = W.TEAMS[i % 3]                         # one colour to a gallery, and the ore glints in the next one
-        ore = W.TEAMS[(i + 1) % 3]
+        ore, stone, wood = W.TEAMS                              # one colour to a material, so the glint in the wall can be followed
         sets = round(math.tau * r / 106)
         for k in range(sets):                                  # a timber set: two posts, a cap, two braces and a sill
             c, go, up, n = spot(i, math.tau * k / sets)
@@ -72,11 +72,11 @@ def build(w):
                     rich = abs(h - line * 0.8) < 0.30
                     if gap and not rich:
                         continue
-                    w.plate(c + n * s * (WIDE + 25 - (12 if rich else 0)) + up * h * TALL, n, go, (TALL * 0.55, 26 if rich else 11, long * 0.9), ore if rich else stone)
+                    w.plate(c + n * s * (WIDE + 25) + up * h * TALL, n, go, (TALL * 0.55, 26 if rich else 9, long * 0.9), ore if rich else stone)
             w.part = "roof"
             if not shaft and k % 7 not in (3,):
                 for q in (-1, 0, 1):
-                    w.plate(c + up * (TALL + 21) + n * q * 66, up, go, (60, 10, long * 0.9), stone)
+                    w.plate(c + up * (TALL + 21) + n * q * 66, up, go, (60, 8, long * 0.9), stone)
             if k % 6 == 0:
                 w.sow(c + n * (WIDE + 4) * (1 if k % 12 else -1) - up * 10, -n if k % 12 else n, (W.CLIMB, W.BASKET)[k // 6 % 2])
             if k % 9 == 4 and not shaft:
@@ -97,8 +97,9 @@ def build(w):
     for x in W.fibonacci(780):
         s = math.sin(5 * x[0] + 3 * x[2]) + math.sin(6 * x[1] - 2 * x[0])
         n = W.unit(x + 0.35 * W.unit(w.rng.normal(size=3)))
-        w.plate(x * 452, n, W.tangent_pair(x)[0], (40, 13, 40), W.BLUE if abs(s) < 0.1 else W.TEAMS[0 if s > 0.7 else 1 if s < -0.7 else 2])
+        w.plate(x * 452, n, W.tangent_pair(x)[0], (40, 13, 40), W.BLUE if abs(s) < 0.1 else ore if s > 0.7 else wood)
     Q.open_lane(w, STARTS, 122)                                # wide, because the sleepers are long
+    room.open_starts(w)
 
 
 def eye(at, to, fov=84):

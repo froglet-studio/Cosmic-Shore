@@ -2168,6 +2168,16 @@ Never run in Unity. Toy Box, Cell Selector.
 1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
 2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
 
+## 🔴 Eight landscapes with their missing parts back (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Badlands**: does every spire carry a pale cap?
+2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
+3. **Geyser Field**: are there terraces round the foot of each geyser?
+4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
+5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
 ## 🔴 Great Spans, The Array, The Ballroom and Undone (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Bridges, dishes, lights and a coat". Never run in Unity. Toy Box, Cell Selector.
@@ -2187,16 +2197,6 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
 4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
 5. Frame rate in each with the plants grown.
-
-## 🔴 Eight landscapes with their missing parts back (2026-12-24)
-
-`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
-
-1. **Badlands**: does every spire carry a pale cap?
-2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
-3. **Geyser Field**: are there terraces round the foot of each geyser?
-4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
-5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
 ## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
 
@@ -2445,6 +2445,16 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 1. In each, from the start: do you know what the animal or plant is before you reach it?
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: The Avenue's roof, Old Workings' vein, and parts put back in seven more cells (Garrett, 2026-12-24)
+
+Drawn from the real assets, never run in Unity. Toy Box, Cell Selector.
+
+1. **The Avenue**: one road runs under gold trees, the other under ruby ones. Race the gold road to a crossing. Does the jade roof close overhead, and can you still climb out through it? Frame rate under it.
+2. **Old Workings**: follow the jade vein along the wall of a gallery. Do the posts keep clear of your wings?
+3. **Mills and Tulips**, **The Clay Army**: jade towers with gold sails; one colour to each trench of soldiers. Does each read from across the cell?
+4. **Mangrove Creek**: the crowns hold nearly twice the leaves. Is there still a way through under them?
+5. **Skylands, Pitcher, Curtains, Fiddleheads, Somersault, Radiolaria**: rivers, healed rims, ice needles, hearts, stings and wheels are whole again. Does anything now stand in a lane you used to fly?
 
 ## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
 
