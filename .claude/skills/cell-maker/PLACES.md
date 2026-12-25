@@ -141,6 +141,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   a fifth it stays, and it throws a better outline. Put a hat's brim above the eyes, or it hides them from every pilot who flies higher.
 - **Light on a wall is a patch of coloured panes**, with a few thin dashes from the lamp to its edge. No beam needs to be solid.
 - **Two people and one thing between them** tell a story from across a room. A crowd does not.
+- **Let the pilot out of the building** (It Was Going In, 2026-12-25): a tower at 780 leaves room round the outside for its sails, its garden and the
+  people looking in. The same place is a cave from inside and a landmark from outside, with a door at each end.
+- **A net is the lightest wall there is** (He Went the Other Way): 11 unit rods in a grid of 27 by 17. It bulges where the core is, so it says the
+  ball has just gone in, and the whole sky comes through.
+- **A mark on the core goes in the floor itself**: patches laid on top clipped each other and came out as loose squares. Colour the floor's own panes
+  inside the shape and raise them by 14, and the patch is whole.
+- **Tangled strands must lie down**: spaghetti wound over the core hid it. Flattened below the rim of the bowl, it is a nest with the core in the middle.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.

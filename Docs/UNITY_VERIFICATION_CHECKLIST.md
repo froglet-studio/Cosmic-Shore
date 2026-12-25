@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Other End of It, It Was Going In, He Went the Other Way and Twice a Day and Three on Saturdays (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Other End of It** (a bowl of spaghetti): follow the shared strand from one mouse to the other. Fly down through the spaghetti. Is there room at speed?
+2. **It Was Going In** (a crazy golf windmill): fly in at the front arch, round the ball, out at the back, and round the outside past the sails.
+3. **He Went the Other Way** (inside a goal): fly from the stands past the keeper into the net. Can you see the thin net in time to turn?
+4. **Twice a Day and Three on Saturdays** (a circus cannon): follow the fuse from the spark down the barrel, then fly out at the top. Does the core read as his seat?
+
 ## 🔴 What Is Worse, It Says Newt, Send in the Soldiers, A Little off the Top, Holding the Coats and Not the Orange One (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
