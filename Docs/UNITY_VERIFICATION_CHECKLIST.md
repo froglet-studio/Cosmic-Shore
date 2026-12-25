@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Harder, Harder, How Low Can You Go, and What Happens at the Top (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Harder, Harder, How Low Can You Go, and What Happens at the Top". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Harder, Harder**: Fly down the ice behind a stone and into the middle of the rings.
+2. **How Low Can You Go**: Fly the line from the high end and see how far you get.
+3. **What Happens at the Top**: Fly up with the boxes, over, and down again.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 That Was My Chair, It Will Only Crease Again, and Ready or Not (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That Was My Chair, It Will Only Crease Again, and Ready or Not". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Harder, Harder, How Low Can You Go, and What Happens at the Top** (2026-12-25), three cells:
+
+- **Harder, Harder**: A sheet of ice goes out from the core like a brim, with four great painted targets on it, and the core is a curling stone that nobody has the arm for. Smaller ones slide in from all round, with two people scrubbing the ice in front of each. Somebody is playing on the underneath as well.
+- **How Low Can You Go**: The inside of a great hoop is a beach with palm trees down both edges. Twelve limbo bars stand along the sand, each lower than the one before it, with somebody on the way under every one. A dog walks under the lowest without noticing there is a bar.
+- **What Happens at the Top**: This lift never stops. It is a loop of open boxes going up one side of the core and down the other, and you step on when one comes past. Everybody wants to know what happens if you stay on at the top, and somebody is up there finding out.
+
 **That Was My Chair, It Will Only Crease Again, and Ready or Not** (2026-12-25), three cells:
 
 - **That Was My Chair**: A dance floor goes out from the core like a brim, with a ring of chairs on it and one more person than there are chairs. The music has just stopped, two people have got the same chair, and somebody is sitting on the floor. On the other side of the floor another party is still running.
