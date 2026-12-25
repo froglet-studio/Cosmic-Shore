@@ -2044,6 +2044,8 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 60. **Orthocone, Cowfish, Shieldbug**: ride each in all four elements. Does the Orthocone's shell stay straight while its arms move one by one, does the Cowfish's box stay stiff between a whirring pair of fins and a sculling tail, and do the Shieldbug's six legs step in threes?
 61. **SeaAngel, Microraptor, SlipperLobster**: ride each in all four elements. Do the SeaAngel's bands stay inside its flaps through a whole stroke, do the Microraptor's front and back pairs beat a little apart without crossing, and does the SlipperLobster's back curl as one piece with its fan?
 62. **Tully, Paddlefish, Remora**: ride each in all four elements. Does the Tully's claw stay on the end of its trunk while the trunk bends, does the Paddlefish's paddle stay in line with its body, and can you see the slats of the Remora's sucker through its body from both sides?
+63. **StalkEyedFly, ViolinBeetle, Bocydium**: ride each in all four elements. Do the fly's stalks stay level while its wings blur, do the beetle's wide edges stay in one flat sheet, and do the Bocydium's globes keep clear of its wings?
+64. **Spoonwing, MoonMoth, Nightjar**: ride each and turn hard. Do the ribbons, tails and flags follow a beat behind without passing through the body, and do the bars stay inside the spoons and flags?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
