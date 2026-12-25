@@ -425,6 +425,15 @@ Lessons from the pictures so far:
 - **A recast of a cell that is already listed changes the species catalog**, which every listing also writes. Give it a small pull request of its own.
 - **Put the ground to work.** Rose Windows' floor is each window's glass thrown down as light.
 - **Show the making.** Four stages of one folding, in order along the line of flight, tell the origin with no words.
+- **One familiar hollow made thing round the core reads at a glance** (a can, a mitten, a boot, a horn): one team for it, a second for its trim, the
+  third for everything that grows. Its waist or neck may be narrower than the core as long as it sits above or below it.
+- **A pattern reads as knitting or paint when it is one solid plate per grid cell**, two teams only, cells near square. Small strokes let the core shine through.
+- **Cut growth back on the side the main view looks from**, and take that view from the side that shows the whole outline, not down the opening.
+- **Turn the best face to the main view.** One Way Out was a muddle from the side and a flower from straight above. If the subject has a face, aim
+  `whole` along it, and lay tall lips and rims down flat so they do not hide the shape behind them.
+- **A flow can be a solid.** Two Winds draws the seam between two streams: one team a leaf, wound round each other, with room between the leaves to fly.
+  Fewer, larger scrolls won: nine were too tight to enter, six are not.
+- **Pale plates sprinkled over a team read as damage.** Put them in one line, or at one edge, or leave them out.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.
