@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 At the Bottom of the Deep End, Box, Box, Box and Sing the Missing One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Light on a pool floor, a racing circuit and an endless xylophone". Never run in Unity. Toy Box, Cell Selector.
+
+1. **At the Bottom of the Deep End**: swim up a shaft from the bright net to the wave that made it. Does the net on the floor read as light?
+2. **Box, Box, Box**: join in behind the leader and stay between the kerbs for a whole lap, over and under the bridges. Do the cars read as racing cars from behind?
+3. **Sing the Missing One**: fly between the rows with the pipes on both sides, then along the bars from the lowest note to the highest. Can you find the bar that is missing?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Was a Lake Once, Stand Well Clear and Mum, Watch This (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A dried-up lake, lightning towers and trampolines". Never run in Unity. Toy Box, Cell Selector.

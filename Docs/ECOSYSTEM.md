@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Light on a pool floor, a racing circuit and an endless xylophone** (2026-12-25), three cells:
+
+- **At the Bottom of the Deep End**: the floor of a pool seen from under water, with sunlight bent by the waves overhead into slanting shafts and a bright net that joins up all round the world, and dive rings, floats and ladders in the water.
+- **Box, Box, Box**: one racing circuit that goes twice round the world and over itself on three bridges, with ten cars on the road, one more in the pit lane with its wheels off, four stands and a row of start lights.
+- **Sing the Missing One**: one xylophone winding from the top of the world to the bottom, every bar a little shorter than the last with its own pipe underneath, ten beaters and the rings of sound they have just made.
+
 **A dried-up lake, lightning towers and trampolines** (2026-12-25), three cells:
 
 - **It Was a Lake Once**: a lake bed split into forty slabs with curled edges and cracks between them deep enough to fly in, with nine boats lying where the water left them, jetties and one last pool.
