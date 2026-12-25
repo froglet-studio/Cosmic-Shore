@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Swallowed and Under the Bed (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Swallowed** (inside a whale): find the mouth from the middle, then fly out through the baleen. Do the ribs and backbone say whale from every start? Can the rowing boats be told from the barrels?
+2. **Under the Bed**: fly up the middle of a mattress spring and into a slipper. Do the monsters look shy and friendly, not frightening? Is there room to turn between the springs?
+
 ## 🔴 Stay Lit and Slow Evening (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

@@ -75,6 +75,8 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   envelope into a window. A plain sheet with the V of its flap in orange reads as a letter from across the cell.
 - **The wall itself can be the subject** (Stay Lit, 2026-12-25): a face cut in the wall, seen from inside with the sky behind it, reads
   further off than anything that stands in the room. `things.polygon` cuts any outline; leave twice the width you think a notch needs.
+- **Give the wall one row that repeats** (Swallowed, 2026-12-25): ribs hung round the whole room in one colour say "inside a whale" from every
+  start, whatever the small things in front of them are doing. Turn a face to a bearing `views.py` finds clear before you judge the face.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.
