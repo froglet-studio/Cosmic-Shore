@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Like to Come Too Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Like to Come Too
+  Description: Nobody asked where you were going. It does not mind. It has two hundred arms and there is a little hook at the end of every one of them, and it has got hold of your jersey, and it is coming. A man in Switzerland once pulled one off his dog and looked at it for a long time, and that is why your shoes do that. Its brothers are still on the stalk, leaning out over the path with their arms open, waiting for somebody else. Fly in between the hooks, round the core, and out through the wool.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: afba0fa728dea245d6a748e72e80104b, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8da703cbfa2ab100b43b90a783ced509, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9174f3f57126d83f033e7e92b6264d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 39438200
+    RestlessExitVolume: 39435000
+    FrenzyEnterVolume: 39484600
+    FrenzyExitVolume: 39475000
