@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Sandcastles, soap bubbles and satellites** (2026-12-25), three cells:
+
+- **Before the Tide**: six sandcastles with keeps, moats and flags on a rippled beach, buckets and spades as tall as houses, beach balls in the air and a line of surf coming in.
+- **Blow Gently**: soap bubbles of five sizes drawn only by their bands of colour, three wands with a bubble still in the hoop, one bubble half popped, over a sea of froth.
+- **Always Missing**: a world with coasts, countries, cloud streets and a storm, and thirty-eight satellites of five kinds on five roads round it.
+
 **Pipes, constellations and crop circles** (2026-12-25), three cells:
 
 - **Pipework**: eight great pipes that wander round the core turning square corners and never touch, with valves, gauges, leaks and broken places to climb in by.

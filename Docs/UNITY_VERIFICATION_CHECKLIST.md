@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Before the Tide, Blow Gently and Always Missing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sandcastles, soap bubbles and satellites". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Before the Tide**: fly into a bucket and out again, then round a keep. Does the surf read as a wave coming up the beach?
+2. **Blow Gently**: fly straight through the largest bubble, then in through a wand's hoop. Is there room between the bands?
+3. **Always Missing**: fly between a satellite's wings, then look down at the storm. Does the storm stand out from the sea?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Pipework, The Stars with Names and Nobody Saw (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Pipes, constellations and crop circles". Never run in Unity. Toy Box, Cell Selector.
