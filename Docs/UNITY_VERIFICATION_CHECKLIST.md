@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Pizza, Not Chips, Expect Delays Until Spring and Pass It Down, Would You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ski slopes, endless roadworks and a salt works". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pizza, Not Chips**: ride a chairlift up, then follow the run down through the gates into the trees. Is it steep enough to feel like skiing?
+2. **Expect Delays Until Spring**: drive the open lane between the cones the whole way round, then drop into a hole beside the pipes. Can you get in and out of the hole?
+3. **Pass It Down, Would You**: fly down a row of cones, past a windmill's sails, and in among the crystals at the far end. Do the crystals look hollow as you pass?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Mostly It Is Pots, It Goes Off Every Hour and Somebody's Turned Round (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "An archaeological dig, giant cuckoo clocks and a class's paper planes". Never run in Unity. Toy Box, Cell Selector.

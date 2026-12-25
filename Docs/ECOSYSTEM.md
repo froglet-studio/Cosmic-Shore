@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Ski slopes, endless roadworks and a salt works** (2026-12-25), three cells:
+
+- **Pizza, Not Chips**: six mountains round the world, each with a run winding down it between gates, skiers, chairlifts from foot to summit, fir woods in the valleys and two ski jumps with somebody in the air.
+- **Expect Delays Until Spring**: one road round the world, all of it dug up, with a coned lane, two holes with pipes in them, two diggers, a paver, a roller, a tipping lorry, a crew leaning on shovels, signs and a queue.
+- **Pass It Down, Would You**: a world laid out in shallow walled salt pans, with nine sail windmills, rows of raked salt cones, people raking, a wagon train, two great heaps with belts, and hollow stepped crystals.
+
 **An archaeological dig, giant cuckoo clocks and a class's paper planes** (2026-12-25), three cells:
 
 - **Mostly It Is Pots**: a world being dug up in five stepped trenches, with a sun mosaic, a house with its doorway, a hoard of jars, a stone face and a buried ship at the bottoms, and tents, heaps and barrows on top.
