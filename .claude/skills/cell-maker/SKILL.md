@@ -548,6 +548,8 @@ Lessons from the pictures so far:
 - **A flow can be a solid.** Two Winds draws the seam between two streams: one team a leaf, wound round each other, with room between the leaves to fly.
   Fewer, larger scrolls won: nine were too tight to enter, six are not.
 - **Pale plates sprinkled over a team read as damage.** Put them in one line, or at one edge, or leave them out.
+- **Where a creature holds or bites part of itself, give the two parts that meet different teams** (lineup thread, Hold That Thought): in one colour the join cannot be seen.
+- **A plant cell that looks weak usually has a loud wall and sky, not weak plants.** Snowfall, Sea Fans and Anemones all came right with sky Abyss and a wall of Veins or Foam.
 - A subject may be small in prisms: Whale Fall has 2,064 and fills its cell, because it is all line.
 
 Most cells need three or four rounds. Show the person the pictures, not a description.

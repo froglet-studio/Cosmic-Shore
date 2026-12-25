@@ -33638,7 +33638,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
 - [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
 
-## 🔴 Hedge Maze, Barnacles, Gill Hall, Fiddleheads, Thistledown, Lotus, Plumes and Fairy Rings, reworked (2026-12-25)
+## 🔴 Hedge Maze, Barnacles, Gill Hall, Fiddleheads, Thistledown, Lotus, Plumes, Fairy Rings, Snowfall, Sea Fans and Anemones, reworked (2026-12-25)
 
 Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 
@@ -33650,3 +33650,6 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 6. **Lotus**: wait two minutes, then drop into a bowl. Do teal pads, purple petals and gold pods read apart?
 7. **Plumes**: wait two minutes, then fly between the standing feathers. Do they show against the dark sky?
 8. **Fairy Rings**: wait two minutes, then follow a gold rope from pagoda to pagoda. Can you see the next one from each?
+9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
+10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
+11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?
