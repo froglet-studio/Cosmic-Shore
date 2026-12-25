@@ -654,7 +654,7 @@ def main(argv):
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
         print("\nWorld library")
-        bad = arenas.check() if check else [] if arenas.write(keys or None) else ["the world library was not written"]
+        bad = arenas.check(keys) if check else [] if arenas.write(keys or None) else ["the world library was not written"]
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
