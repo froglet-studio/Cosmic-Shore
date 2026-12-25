@@ -34,9 +34,12 @@ def wframe(k):
     return d, x, np.cross(d, x)
 
 
+WHEEL, TOWER, SLIDE = W.TEAMS                                    # one colour to a kind of thing, so each ride is read at once
+
+
 def wheel(w, k):
     d, x, y = wframe(k)
-    A, B, C = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
+    A, B, C = WHEEL, WHEEL, WHEEL
     o = d * HUB
     turn = 0.13 * k
 
@@ -76,7 +79,7 @@ def wheel(w, k):
         w.part = "bar"
         w.plate(p, d, y, (7, 7, 84), W.BLUE)
         w.part = "cabin"
-        tm = (B, C)[i % 2]
+        tm = TOWER
         c = p - d * 38
         up = d
         w.plate(c + up * 24, up, x, (56, 6, 60), tm)
@@ -103,7 +106,7 @@ def wheel(w, k):
 def skelter(w, k):
     d = TOWERS[k]
     a, b = W.tangent_pair(d)
-    A, B, C = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3], W.TEAMS[(k + 2) % 3]
+    A, B, C = TOWER, SLIDE, SLIDE
     z0, z1 = 456.0, 960.0
 
     def rad(z):
@@ -126,7 +129,7 @@ def skelter(w, k):
             v = a * math.cos(e) + b * math.sin(e)
             t = b * math.cos(e) - a * math.sin(e)
             go = v * (r1 - r0) + d * (h1 - h0)
-            w.plate(d * (z1 + (h0 + h1) / 2) + v * (r0 + r1) / 2, np.cross(t, go), go, ((r0 + r1) * math.tan(math.pi / mm) * 0.90, 7, np.linalg.norm(go) * 0.95), B if i % 2 else C)
+            w.plate(d * (z1 + (h0 + h1) / 2) + v * (r0 + r1) / 2, np.cross(t, go), go, ((r0 + r1) * math.tan(math.pi / mm) * 0.90, 7, np.linalg.norm(go) * 0.95), W.BLUE if i % 2 else C)
     w.part = "flag"
     w.rod([d * (z1 + 120), d * (z1 + 188)], 6, 6, 34, W.BLUE)
     for q in range(3):
@@ -204,7 +207,7 @@ def ground(w):
                 f = (i + 0.5) / n
                 c = W.unit((S[k] * math.sin((1 - f) * g) + S[q] * math.sin(f * g)) / math.sin(g))
                 if room.free(c * 453, 16, 1):
-                    w.plate(c * 453, c, side, (19, 6, 74), W.BLUE if i % 2 else W.TEAMS[(k + q) % 3])
+                    w.plate(c * 453, c, side, (19, 6, 74), W.BLUE if i % 2 else TOWER)
     room.see()
     n = 0
     for i, c in enumerate(W.fibonacci(130)):

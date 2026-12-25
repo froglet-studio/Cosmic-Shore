@@ -366,6 +366,10 @@ Lessons from the pictures so far:
   keeps to its own strip. A pipe reads from outside by what grips it, and from inside by its rings: 110 u across is the least to fly.
 - **Cover a bright core that fights the subject** with a casing the subject would really have, rather than trying other cores.
 - **An even step picks one kind of site.** `(A, B)[k % 2]` in a loop that steps by 8 sows only A; use `k // 8 % 2`.
+- **One great hollow subject wrapped round the core** beats a crowd of small ones, and needs only 4,000 to 9,000 prisms (The Walnut, The
+  Green Man, The Grown Ship). Give it a way in, a way through and a way out.
+- **Pale is for what stands behind the subject or trims it** (a page, a wall, icing, steam), never for the subject itself.
+- **Keep a sky's clouds faint.** They come in the prisms' own cyan and purple: the Nursery sky hid 38 cells until its clouds were cut to a third.
 - **A pose that holds the core reads from everywhere**: arms round it, a pouch under it, jaws either side, necks closing round it. A standing
   animal too tall for the cell fits when its back follows the floor and its neck goes up beside the core.
 - **Stripes read when a whole row changes colour**, not single plates. Rings on the floor going out from the feet point at the subject.
