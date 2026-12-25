@@ -65,6 +65,13 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The third set of cell parts (`claude/cell-parts-3`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: The Smallest Motor (toothed wheels, circuit wall), Labyrinth (brickwork), Orb Webs (webs, soap froth), Curtains (folded paper, bead curtains, bees), Linked Rings (constellations, a galaxy edge on), Contrails (a flock, girders, paper planes), Whale Fall (ribs, whelks), Fireworks (sparks, a level horizon).
+- [ ] Bead curtains in Curtains swing and the webs in Orb Webs tremble, with no jump where the loop closes.
+- [ ] Frame rate in Orb Webs and Two Koi against Glass Sponge, on a PC and a phone. The walls are the thing to suspect.
+- [ ] EditMode: `CellPartsTests` green.
+
 ### 🔴 A sky for each world on a voyage (`claude/voyage-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (an escort flown past a River and a Nursery world), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 - [ ] Set sail on a voyage whose open sea has Snowfall, Combwild, Thistledown or Lotus (or give any corridor world a `Sky`). Crossing the wall, the scene's sky goes down and the world's own comes up, with no jump; leaving, the scene's returns.
 - [ ] In a world with no `Sky`, and for the whole of a voyage that has none, the sky never changes.

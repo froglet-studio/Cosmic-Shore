@@ -142,9 +142,75 @@ def burr():
     return M.join(*out)
 
 
+def confetti():
+    """A pinch of cut paper, every piece curled its own way."""
+    out = []
+    for i, (x, y, z, a) in enumerate(((0, 0, 4.5, 0.3), (6, 3, -6, 1.7), (-5, 5, -1, 2.6), (2, -7, 1, 4.1))):
+        c, s = math.cos(a), math.sin(a)
+        f = lambda u, v: [1.5 * v * c - 0.7 * u * u * s, 1.5 * v * s + 0.7 * u * u * c, 2.6 * u]
+        out.append(M.place(outward(M.sheet(f, (-1, 0, 1), (-1, 1), 0.2)), None, (x, y, z)))
+    return M.join(*out)
+
+
+def dart():
+    """A paper plane."""
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * q * 3.3 * s, 0.75 * q * s, 6.2 - 11 * s], (0.03, 0.55, 1), (0, 1), 0.16))
+    keel = outward(M.sheet(lambda s, q: [0, -1.7 * q * s, 6.0 - 10.5 * s], (0.03, 1), (0, 1), 0.16))
+    return M.join(wing(1), wing(-1), keel)
+
+
+def star():
+    """A five-pointed star, thick in the middle, flying point first."""
+    t = math.pi / 2 + np.arange(10) * math.pi / 5
+    r = np.where(np.arange(10) % 2 == 0, 1.0, 0.42)
+    rim = np.column_stack([3.0 * r * np.cos(t), 0 * t, 5.4 * r * np.sin(t)])
+    out = []
+    for y, flip in ((0.95, True), (-0.95, False)):
+        f = np.stack([rim, np.roll(rim, -1, 0), np.broadcast_to([0, y, 0], rim.shape)], 1)
+        out.append(f[:, ::-1] if flip else f)
+    return outward(np.concatenate(out))
+
+
+def note():
+    """A quaver: the head leads, the stem and flag follow."""
+    head = M.icosphere(0)[0][M.icosphere(0)[1]] * np.array([1.45, 0.75, 1.15]) + np.array([-1.0, 0, 4.2])
+    flag = outward(M.sheet(lambda s, q: [0.3 + 2.7 * math.sin(1.9 * s), 0, -5.6 + 4.6 * s + q * 0.75 * (1 - s) + 0.1 * q], (0, 0.5, 1), (-1, 1), 0.3))
+    return M.join(head, M.strut((0.3, 0, 4.4), (0.3, 0, -6.2), 0.42, up=(0, 1, 0)), flag)
+
+
+def button():
+    """A coat button, rim and cross-thread."""
+    t = np.arange(10) * 2 * math.pi / 10
+    rim = M.tube(np.column_stack([2.5 * np.cos(t), 0 * t, 3.9 * np.sin(t)]), 0.8, 0.8, up=(0, 1, 0), sides=3, closed=True)
+    return M.join(rim, M.strut((-2.4, 0, 0), (2.4, 0, 0), 0.5, up=(0, 1, 0), sides=3), M.strut((0, 0, -3.8), (0, 0, 3.8), 0.4, up=(0, 1, 0), sides=3))
+
+
+def whelk():
+    """A turret shell, tip first: whorl upon whorl, each turned on from the last."""
+    whorl = ((-4.6, 0.5), (-3.4, 2.2), (-1.7, 1.5), (-1.0, 1.95), (0.7, 1.1), (1.3, 1.4), (2.9, 0.65), (6.4, 0.06))
+    return outward(M.skin([M.loop(5, r, r * 0.9, turn=0.42 * i) + np.array([0.12 * (-1) ** i, 0, z]) for i, (z, r) in enumerate(whorl)]))
+
+
+def bee():
+    """A bee, going home."""
+    body = outward(M.skin([M.loop(5, r) + np.array([0, 0, z]) for z, r in ((-4.2, 0.1), (-2.2, 1.05), (0.4, 1.15), (1.0, 0.6), (2.6, 1.0), (4.2, 0.35))]))
+    wing = lambda e: outward(M.sheet(lambda s, q: [e * (0.5 + 3.4 * s), 0.9 + 0.8 * s, 1.4 - 1.9 * s + q * 0.95 * math.sin(math.pi * (0.15 + 0.7 * s))], (0, 1), (-1, 1), 0.14))
+    return M.join(body, wing(1), wing(-1))
+
+
+def spark():
+    """A four-armed glint, drawn out along its way."""
+    ends = np.array([[2.6, 0, 0], [0, 2.6, 0], [-2.6, 0, 0], [0, -2.6, 0]], float)
+    waist = np.array([[0.42, 0.42, 0], [-0.42, 0.42, 0], [-0.42, -0.42, 0], [0.42, -0.42, 0]], float)
+    ring = np.stack([ends, waist], 1).reshape(-1, 3)
+    return outward(np.concatenate([np.stack([ring, np.roll(ring, -1, 0), np.broadcast_to([0, 0, 7.2], ring.shape)], 1),
+                                   np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
-          "Drop": drop, "Ash": ash, "Burr": burr}
+          "Drop": drop, "Ash": ash, "Burr": burr,
+          "Confetti": confetti, "Dart": dart, "Star": star, "Note": note, "Button": button, "Whelk": whelk, "Bee": bee, "Spark": spark}
 
 
 def mesh(name):

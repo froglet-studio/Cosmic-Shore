@@ -424,6 +424,191 @@ def cone():
     return M.join(*out)
 
 
+def facing(s):
+    """A solid wound outward whichever way it was drawn."""
+    return s if M.volume(s - s.mean((0, 1))) > 0 else s[:, ::-1]
+
+
+def gears():
+    """Twelve toothed wheels, each turning its neighbours, every opposite pair on one shaft."""
+    out = []
+    a, h = math.sin(math.radians(27)), math.cos(math.radians(27))
+    for d in M.icosphere(0)[0]:
+        F = W.frame(d)
+        t = np.arange(36) * 2 * math.pi / 36
+        put = lambda s, F=F, d=d: M.place(s, F, d * h)
+        rim = np.column_stack([np.cos(t), np.sin(t), 0 * t]) * a
+        out.append(put(M.tube(rim, 0.085, 0.085, up=(0, 0, 1), closed=True)))
+        for b in np.arange(15) * 2 * math.pi / 15:             # teeth
+            u = np.array([math.cos(b), math.sin(b), 0])
+            out.append(put(M.strut(u * a, u * (a + 0.115), 0.095, 0.085, up=(0, 0, 1), sides=4, pinch=0.8)))
+        for b in t[::12] + 0.3:                                # three bowed spokes
+            u, w = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
+            out.append(put(M.tube([u * a * s + w * 0.10 * math.sin(math.pi * s) for s in (0.1, 0.4, 0.7, 0.98)], 0.045, 0.05, up=(0, 0, 1))))
+        out.append(put(M.skin([M.loop(8, r) + np.array([0, 0, z]) for r, z in ((0.06, -0.06), (0.085, -0.04), (0.085, 0.04), (0.06, 0.07))])))
+    for d in M.icosphere(0)[0]:
+        out.append(M.strut(d * 0.13, d * h, 0.032, sides=5))
+    v, t = M.icosphere(1)
+    out.append(v[t] * 0.15)
+    return M.join(*out)
+
+
+def pierced(holes, half, R, thick, points=22):
+    """A ball's shell with a round hole cut at each direction: triangles between the holes' rims, none across one."""
+    ring = [W.unit(math.cos(half) * d + math.sin(half) * (M.loop(points, 1.0) @ W.frame(d).T)) for d in holes]
+    v = np.concatenate(ring)
+    t = M.hull(v)
+    t = t[~((t[:, 0] // points == t[:, 1] // points) & (t[:, 1] // points == t[:, 2] // points))]
+    out = [v[t] * (R + thick / 2), v[t][:, ::-1] * (R - thick / 2)]
+    for r in ring:                                             # the rim's own wall
+        n = np.roll(r, -1, 0)
+        out += [np.stack([r * (R + thick / 2), n * (R - thick / 2), r * (R - thick / 2)], 1),
+                np.stack([r * (R + thick / 2), n * (R + thick / 2), n * (R - thick / 2)], 1)]
+    return M.join(*out)
+
+
+def puzzleball():
+    """A carver's puzzle ball: ball loose inside ball inside ball, cut from one piece through round holes."""
+    v = M.icosphere(0)[0]
+    q = np.linalg.qr(np.array([[1, 0.4, 0.2], [0, 1, 0.5], [0.3, 0, 1]]))[0]
+    return M.join(pierced(v, math.radians(28.5), 0.96, 0.08), pierced(v @ q, math.radians(28), 0.60, 0.07),
+                  pierced(v @ q @ q, math.radians(26), 0.28, 0.05))
+
+
+def kusudama():
+    """Folded paper: twelve blossoms of five creased petals, their backs together."""
+    out = []
+    for d in M.icosphere(0)[0]:
+        F = W.frame(d)
+        for k in range(5):
+            b = k * 2 * math.pi / 5
+            u, w = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
+
+            def petal(s, q, u=u, w=w):                         # a trough: its crease runs out low, its two edges stand up
+                wide = 0.112 * math.sin(math.pi * min(1.0, 0.10 + 0.86 * s)) ** 0.8
+                return u * (0.05 + 0.52 * s) + w * q * wide + np.array([0, 0, 0.52 + 0.33 * s + 0.12 * abs(q) * (1 - s) + 0.10 * s * s])
+            out.append(M.place(facing(M.sheet(petal, (0, 0.35, 0.7, 1), (-1, 0, 1), 0.022)), F))
+        out.append(M.spike(d * 0.50, d * 0.78, 0.035, 5, shoulder=0.7))
+    return M.join(*out)
+
+
+def turbine():
+    """Blades from pole to pole, each leaning on the air of the last, round a shaft."""
+    out, n = [], 9
+    for k in range(n):
+        def blade(s, q, k=k):
+            th = math.radians(16 + 148 * s)
+            r = 1.0 - 0.20 * (1 - q) * math.sin(math.pi * s) ** 0.6 - 0.02
+            a = 2 * math.pi * k / n + 1.5 * (s - 0.5) + 0.20 * (1 - q) / 2
+            return [r * math.sin(th) * math.cos(a), r * math.cos(th), r * math.sin(th) * math.sin(a)]
+        out.append(facing(M.sheet(blade, np.linspace(0, 1, 13), (-1, 0, 1), lambda s, q: 0.012 + 0.018 * (1 - abs(q)))))
+    t = np.arange(28) * 2 * math.pi / 28
+    for y, r, w in ((0.955, 0.27, 0.05), (0.80, 0.19, 0.035), (-0.955, 0.27, 0.05), (-0.80, 0.19, 0.035)):
+        out.append(M.tube(np.column_stack([r * np.cos(t), 0 * t + y, r * np.sin(t)]), w, w * 1.4, up=(0, 1, 0), closed=True))
+        for b in t[::7]:
+            out.append(M.strut((0, y, 0), (r * math.cos(b), y, r * math.sin(b)), 0.03, up=(0, 1, 0)))
+    out.append(M.tube([(0, y, 0) for y in (-0.995, -0.4, 0, 0.4, 0.995)], 0.07, sides=6, taper=lambda s: 1.3 - 0.8 * math.sin(math.pi * s)))
+    return M.join(*out)
+
+
+def suds():
+    """Soap froth with the films gone: only the edges where bubbles met, thick at the corners."""
+    from scipy.spatial import Voronoi
+    p = np.vstack([M.relaxed(26, 3, rounds=14) * 0.74, M.relaxed(7, 5, rounds=20) * 0.27])
+    mirror = p / (p ** 2).sum(1, keepdims=True)
+    vor = Voronoi(np.vstack([p, mirror * 0.98]))
+    v = vor.vertices
+    r = np.linalg.norm(v, axis=1)
+    v = v * np.where(r > 0.95, 0.95 / np.maximum(r, 1e-9), 1)[:, None]
+    seen = set()
+    for (a, b), ridge in zip(vor.ridge_points, vor.ridge_vertices):
+        if min(a, b) >= len(p) or -1 in ridge:
+            continue
+        for i, j in zip(ridge, ridge[1:] + ridge[:1]):
+            seen.add((min(i, j), max(i, j)))
+    out = []
+    for i, j in sorted(seen):
+        a, b = v[i], v[j]
+        if np.linalg.norm(b - a) < 0.05:
+            continue
+        rim = min(np.linalg.norm(a), np.linalg.norm(b)) > 0.93
+        line = [a * (1 - t) + b * t for t in np.linspace(0, 1, 7)]
+        if rim:                                                # an outer edge follows the ball
+            line = [W.unit(q) * 0.95 for q in line]
+        out.append(M.tube(line, 0.062, sides=4, taper=lambda t: 0.42 + 0.95 * abs(2 * t - 1) ** 2.4))
+    return M.join(*out)
+
+
+def flock():
+    """Birds turning together round nothing: the ball is only the way they fly."""
+    from .membranes import current
+    d = M.relaxed(330, 61, rounds=6, jitter=0.8)
+    rng = np.random.default_rng(61)
+    d = d[thicket(d, 61) + 0.2 * rng.normal(size=len(d)) > -0.55]
+    side = lambda e, lift: facing(M.sheet(lambda s, q: [e * (0.012 + 0.10 * s), 0.018 * q * (1.5 - s) - 0.05 * s * s + 0.012, lift * math.sin(math.pi * 0.75 * s)],
+                                          (0, 0.45, 1), (-1, 1), 0.007))
+    body = M.join(M.spike((0, 0.012, 0), (0, 0.085, 0), 0.016, 4), M.spike((0, 0.014, 0), (0, -0.085, 0), 0.016, 4))
+    beat = [M.join(body, side(1, z), side(-1, z)) for z in (0.055, 0.02, -0.03)]
+    way = current(d, 61)
+    out = []
+    for i, p in enumerate(d):
+        z = p
+        y = W.unit(way[i] - z * (way[i] @ z) + 1e-6)
+        bank = 0.5 * math.sin(4 * p[0] + 2 * p[1])
+        F = np.column_stack([np.cross(y, z), y, z])
+        c, s = math.cos(bank), math.sin(bank)
+        F = F @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+        out.append(M.place(beat[i % 3], F, p * rng.uniform(0.74, 0.97), 1.25))
+    return M.join(*out)
+
+
+def scaffold():
+    """A climbing frame: bars and joints in a cube's order, inside two hoops, some bars never put in."""
+    k = 0.345
+    g = np.array([(x, y, z) for x in range(-3, 4) for y in range(-3, 4) for z in range(-3, 4)], float) * k
+    keep = {tuple(np.round(p / k).astype(int)) for p in g if np.linalg.norm(p) < 0.93}
+    ball = M.icosphere(0)[0][M.icosphere(0)[1]]
+    out = []
+    rng = np.random.default_rng(4)
+    for a in sorted(keep):
+        for e in np.eye(3, dtype=int):
+            b = tuple((np.array(a) + e).tolist())
+            mid = (np.array(a) + np.array(b)) / 2 * k
+            if b in keep and rng.random() < 0.45 + 0.5 * np.linalg.norm(mid):
+                out.append(M.strut(np.array(a) * k, np.array(b) * k, 0.036, sides=5))
+        out.append(ball * 0.042 + np.array(a) * k)
+    t = np.arange(56) * 2 * math.pi / 56
+    for F in (W.frame((1, 1, 1)), W.frame((1, -1, 0.6))):
+        out.append(M.place(M.tube(np.column_stack([np.cos(t), np.sin(t), 0 * t]) * 0.97, 0.05, 0.05, up=lambda q: q, closed=True), F))
+    return M.join(*out)
+
+
+def ribcage():
+    """What is left of something very large: a bowed spine and the ribs that still hold its shape."""
+    out, n = [], 14
+    spine = lambda s: np.array([0, 0.90 * math.cos(math.radians(20 + 140 * s)) , -0.94 * math.sin(math.radians(20 + 140 * s))])
+    for i in range(27):
+        s = i / 26
+        a, b = spine(max(0, s - 0.015)), spine(min(1, s + 0.015))
+        big = 0.6 + 0.4 * math.sin(math.pi * s)
+        up = W.unit(spine(s))
+        out.append(M.strut(a, b, 0.16 * big, 0.12 * big, up=up, sides=6, pinch=0.8))
+        out.append(M.spike(spine(s) * 0.99, spine(s) * 1.13, 0.042 * big, 4))
+    for i in range(n):
+        s = (i + 0.7) / (n + 0.4)
+        at = spine(s)
+        y = at[1]
+        r = math.sqrt(max(0.05, 0.93 ** 2 - y * y))
+        reach = 2.75 - 0.9 * abs(2 * s - 1) ** 2 - 0.25 * (i % 2)
+        for e in (1, -1):
+            t = np.linspace(0.04, reach, 15)
+            line = np.column_stack([e * r * np.sin(t), y - 0.10 * np.sin(t / 2) ** 2 * (1 if y > 0 else -1), -r * np.cos(t)])
+            out.append(M.tube(line, 0.078, 0.046, up=lambda q: q, sides=5, taper=lambda u: 1.15 - 0.75 * u ** 2))
+    return M.join(*out)
+
+
 NUCLEI = {"Radiolarian": radiolarian, "Gyroid": gyroid, "SeedHead": seedhead, "Windings": windings, "Bud": bud, "Druse": druse,
           "Chromatin": chromatin, "DesertRose": desertrose, "Peel": peel, "Meander": meander,
-          "Basalt": basalt, "Knot": knot, "Armillary": armillary, "Shattered": shattered, "Rootball": rootball, "Cone": cone}
+          "Basalt": basalt, "Knot": knot, "Armillary": armillary, "Shattered": shattered, "Rootball": rootball, "Cone": cone,
+          "Gears": gears, "PuzzleBall": puzzleball, "Kusudama": kusudama, "Turbine": turbine, "Suds": suds, "Flock": flock,
+          "Scaffold": scaffold, "Ribcage": ribcage}

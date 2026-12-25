@@ -2,7 +2,7 @@
 """
 The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Python and written as Unity assets.
 
-    python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each
+    python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
     python3 Tools/Build/cell_kit/cell_parts.py --check                 # hold every shipped file to its Python (ship gate)
@@ -95,6 +95,28 @@ ABOUT = {
     "Plumage": "the inside of a wing, feathers lifting in the air",
     "Petal": "a cupped petal", "Feather": "a piece of down", "Minnow": "a small fish", "Drop": "a falling drop",
     "Ash": "a curl of burnt paper", "Burr": "a hooked seed",
+    "Gears": "twelve toothed wheels turning one another",
+    "PuzzleBall": "a ball carved loose inside a ball, through round holes",
+    "Kusudama": "folded paper, twelve blossoms back to back",
+    "Turbine": "blades from pole to pole round a shaft",
+    "Suds": "soap froth, only the edges where bubbles met",
+    "Flock": "birds turning together round nothing",
+    "Scaffold": "a climbing frame inside two hoops",
+    "Ribcage": "the spine and ribs of something very large",
+    "Girders": "a dome of open girders, some bays never closed",
+    "Constellation": "bright knots joined by hairlines, most of the wall empty",
+    "Bunting": "strings of pennants, lifting as the wind goes by",
+    "Beads": "bead curtains swinging along one current",
+    "Masonry": "old brickwork, gone in places",
+    "Circuit": "tracks on a board, each ending in a pad",
+    "Stitches": "a quilter's running stitch",
+    "Webs": "orb webs hung in the gaps, trembling",
+    "Confetti": "a pinch of cut paper", "Dart": "a paper plane", "Star": "a five-pointed star", "Note": "a quaver",
+    "Button": "a coat button", "Whelk": "a turret shell", "Bee": "a bee", "Spark": "a four-armed glint",
+    "Horizon": "one level line of light all round", "Dawn": "light from one end of the sky, gone before the other",
+    "Smoke": "small wisps with dark between", "Beacon": "one far light in a ring of haze",
+    "Edge": "a galaxy edge on, one bright line", "Lanterns": "few stars, near ones", "Shallows": "light on a pool's floor",
+    "Leadlight": "a fine hard net over slow colour", "Hush": "one slow swell, for busy worlds",
     "Abyss": "nearly nothing out there", "Nursery": "clouds as big as the sky", "Starfield": "many small stars",
     "River": "a galaxy from inside, wide and torn", "Lattice": "the net alone, its cells very large", "Tissue": "the net, very fine",
     "Hearth": "the galaxy's heart, near and warm", "Spiral": "another galaxy, seen whole", "Murk": "lit water",
@@ -458,11 +480,26 @@ def look(names, folder):
     return LK.sheet(paths, os.path.join(folder, "parts_sheet.png"), 4, [c["name"][:-2] for c in cards], 480)
 
 
+def wearers():
+    """How many cells name each part, read from their PARTS lines."""
+    import collections
+    import glob
+    worn = collections.Counter()
+    for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
+        with open(path, encoding="utf-8") as fh:
+            line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
+        if line:
+            worn.update(set(re.findall(r'"(\w+)"', line[0])))
+    return worn
+
+
 def main(argv):
     if argv[:1] == ["list"]:
+        worn = wearers()
         for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("sky", SK.SKIES)):
-            print(title + "".join(f"\n  {n:<12} {ABOUT[n]}" for n in table))
+            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
+        print("  the number is how many cells wear it: of two that suit, take the rarer")
         return 0
     if argv[:1] == ["look"]:
         names = [n for n in argv[1].split(",") if n] if len(argv) > 1 else []

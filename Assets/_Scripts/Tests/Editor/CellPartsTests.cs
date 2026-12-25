@@ -37,7 +37,7 @@ namespace CosmicShore.Tests
                 Assert.IsNull(prefab.GetComponentInChildren<Collider>(), prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -55,7 +55,7 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(preset.FrameCount * preset.CapsuleCount, preset.Rotations.Length, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -70,7 +70,7 @@ namespace CosmicShore.Tests
                 Assert.IsNotNull(prefab.GetComponent<MeshFilter>().sharedMesh, prefab.name);
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 10);
+            Assert.GreaterOrEqual(seen, 24);
         }
 
         [Test]
@@ -118,7 +118,7 @@ namespace CosmicShore.Tests
                 }
                 seen++;
             }
-            Assert.GreaterOrEqual(seen, 9);
+            Assert.GreaterOrEqual(seen, 18);
         }
 
         [Test]
