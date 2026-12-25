@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Airships, a storm with rainbows and a film** (2026-12-25), three cells:
+
+- **Lighter Than Air**: seven airships over a landing field, one still bare ribs and one half covered, with mooring masts, hangars and small biplanes.
+- **Sun Coming Through**: eight thunderheads with rain and lightning under them, four double rainbows between them, and wet fields with hedges and puddles.
+- **Twenty-Four a Second**: film as wide as a street running between six reels round the world, a ball bouncing from frame to frame, two projectors with beams and screens, and rows of seats.
+
 **A building site, whirlpools and a world in layers** (2026-12-25), three cells:
 
 - **Going Up**: seven steel towers half built, each with a tower crane swinging a load over it, scaffolding, glass on the lower floors, diggers and helicopters carrying beams.

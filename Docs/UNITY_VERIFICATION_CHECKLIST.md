@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Lighter Than Air, Sun Coming Through and Twenty-Four a Second (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Airships, a storm with rainbows and a film". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lighter Than Air**: fly in at the nose of the bare airship and out through the tail, then through a hangar. Is there room past the gas bags?
+2. **Sun Coming Through**: fly under a rainbow, then along the top of it to its end. Do the bands read as a rainbow in every colour set?
+3. **Twenty-Four a Second**: fly beside the film at speed. Does the ball seem to bounce?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Going Up, Down the Plughole and Some Assembly Required (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A building site, whirlpools and a world in layers". Never run in Unity. Toy Box, Cell Selector.
