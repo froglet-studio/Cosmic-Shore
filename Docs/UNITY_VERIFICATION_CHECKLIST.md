@@ -2416,6 +2416,17 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Chalk Wheels, One Throw, and one colour to a thing in three older cells (Garrett, 2026-12-24)
+
+Not opened in Unity. Open Menu_Main, the Toy Box, the Cell Selector.
+
+1. **Chalk Wheels**: fly in through a wheel's hub. Is the hole wide enough at speed? Then turn and race between the two shields.
+2. **Chalk Wheels**: under the globe, do the trumpets leave room to turn? Leave by the gap, past the two long whips.
+3. **Snow Globes**: each globe should read as one thing, with a base of one colour. Fly into the village: gold walls, snowy roofs.
+4. **Double Helix**: follow one thread of beads over the ground by its colour.
+5. **Carousel**: each ride is one colour and white. Can you tell the five apart from the middle of the fairground?
+6. **One Throw**: fly the big ring round the core. Does the fern's catapult seem to crack, bend back and throw as you go?
+
 ## 🔴 Cell kit: One More Room, Whistling Thorns and Two Cities (Garrett, 2026-12-24)
 
 One More Room was photographed in the running game on Amoebius; the other two are drawn only. None has run in Unity. Toy Box, Cell Selector.
