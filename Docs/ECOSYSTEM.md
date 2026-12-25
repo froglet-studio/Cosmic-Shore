@@ -14186,11 +14186,11 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
-**The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom** (2026-12-25), three cells:
+**It Slipped on the Last Loop, The Music Always Stops at the Same Person, and It Has Got Away from Them** (2026-12-25), three cells:
 
-- **The One at the Back Is Slowing Down**: Twenty-two plates are spinning on poles all over the core and two people are trying to be everywhere. The ones that have been seen to stand flat, the ones that have been left lean and wobble, one is in pieces and one is on its way down.
-- **Nobody Will Say Whose Hand It Is**: Somebody leaned on the office copier and it has not stopped. The copies come out of the machine on top of the core and go round and round the sky, all with the same hand on them, and there is less of the hand each time.
-- **I Thought It Would Stop at the Bottom**: People have been pushed down a hill inside clear balls, but the hill is the core and the core is round. They are upright, sideways and on their heads, and each has rolled a flat path through the grass that goes round and round.
+- **It Slipped on the Last Loop**: Three looping patterns have been drawn round the core with a little toothed wheel going round inside a big toothed ring. Each pattern is one line that goes in and out until it meets its own beginning. The top one was nearly finished when the wheel jumped, and the pen has gone off across the sky.
+- **The Music Always Stops at the Same Person**: The core is a present in four layers of paper that a party has been tearing at from one side, so you can see down through all of them at once. Seventeen people are sitting round it. One of them has all the sweets.
+- **It Has Got Away from Them**: The fire crew turned the tap all the way, and now the hose has the fire crew. It goes right round the sky with three of them hanging on to it. The fire was in a very small bin, and it is still burning.
 
 **The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom** (2026-12-25), three cells:
 
