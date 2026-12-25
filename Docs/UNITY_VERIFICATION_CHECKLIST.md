@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Learning the Ropes, Slow Enough to Bend and Seven in the Air (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eight knots, folded mountains and six jugglers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Learning the Ropes**: follow the rope through one knot from end to end. Can you keep your place in it?
+2. **Slow Enough to Bend**: fly a canyon at half height and compare the two walls. Do the layers read as folds at speed?
+3. **Seven in the Air**: go up through the seven-ball fountain and down over the hands. Do the arcs help you see what is moving where?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 What the Ice Left, Two Minutes of Night and Hold the Front Page (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Fjords, a total eclipse and the newspaper presses". Never run in Unity. Toy Box, Cell Selector.

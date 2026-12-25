@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Eight knots, folded mountains and six jugglers** (2026-12-25), three cells:
+
+- **Learning the Ropes**: one three-strand rope round the whole world with eight true knots in it, from a trefoil to a seven-fold Turk's head, and coils of spare line on the deck.
+- **Slow Enough to Bend**: six ranges of folded stone cut through by canyons, the same coloured layers bending up and over in both walls, with one layer worn away.
+- **Seven in the Air**: six giant jugglers at one instant, with balls, rings and clubs placed on their arcs by the real rules of juggling, and clubs passing between them.
+
 **Fjords, a total eclipse and the newspaper presses** (2026-12-25), three cells:
 
 - **What the Ice Left**: sheer banded mountains cut through by winding arms of the sea, with rivers falling from hanging valleys and boats under sail far below.
