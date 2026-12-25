@@ -57,6 +57,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - Failed: jittered nets (broken blocks), fat smooth trunks, cloud laid in rows (hoops; `fibonacci` points tilted by the slope read as cloud),
   leaves that curl toward their axis (they close into buds).
 - If size and team both come from `k % 3` the teams come out uneven. Take the size from `(k // 3) % 3`.
+- One flower or fruit opened round the core is the strongest forest subject of all, better than household objects (raspberry, bleeding heart, eucalyptus flower, columbine, nutmeg). Pick a silhouette nobody else has, and put the core where the plant has its own middle: the hollow, the cup, the throat, the nut.
+- Give a hollow shell a lining in a second team at about 0.92 of its size: a pale inside with a rim of the subject's colour, and the teams' volumes balance without heavy thinning.
+- An edge rod laid on a sheet's rim loses half its pieces to overlap and turns into dots. Push it 40 units clear of the edge.
+- Turn a ring of petals so that a gap, not a petal, faces the main camera.
 
 ## Landscapes
 
@@ -69,6 +73,22 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   point (`land.wind`, in the trunk once the fourth landscape set lands): clean spirals that never cross.
 - **A flat subject fills the room** when each nested ring leans a little further than the last (Shepherd Moons).
 - Grounds taken: rippled sand, ripple rings that meet, lightning ferns, pillow lava, banded glacier ridges.
+
+- **From the landscapes thread, 2026-12-25** (cells in its open pull requests):
+  - A form worked out from a real law reads as real with no explanation: curls in a magnetic field, equal-pressure lines, flow round a ball, balances tipped by their loads, Penrose tiles.
+  - Two layers of thin bars a little apart and nearly alike make bands that shift as the pilot moves (`moire`).
+  - Show a moving person as six large copies along one arc, the body in one colour and the head in another. Guide lines beside them hid them.
+  - Lay a floor or lawn in rings round an axis. A scattered floor in team colours reads as confetti.
+  - Slabs over a lower floor give cracks deep enough to fly in: from each seed, walk out to the nearest bisector and stop short (`drylake`).
+  - Draw mountains as columns that run straight up, with a seam kept on every ridge. Rows offset like bricks turned them into cones.
+  - Following a contour, skip any stretch already drawn, or lines are laid twice and taken away as overlaps.
+  - A big area in one team is thinned hard to balance the three, so give most of it to neutral blue.
+  - Clouds and dust read when plates cover the joined surface of several balls in courses. Light is ribs down a cone; sound is whole hoops widening down a cone; wind is threads that part round a thing.
+  - Hanks of parallel strands that share one wave never tangle, so noodles or cables can lie close.
+  - Room starts 416 units out: raise the ground before digging into it, and give a square pit on a ball a sloping bank round its rim.
+  - A path up a mountain reads as one winding line, not as tight zigzags. People read at about 100 units tall, with their props a third larger than life.
+  - A word search misses twins. Read the names and descriptions by meaning as well.
+  - The game's space is left-handed. Looking along `f` with up `u`, right is `cross(u, f)`. Letters, dials and pictures laid out the usual way come out mirrored, and nothing in the kit catches it.
 
 ## The core, the wall, the air and the sky
 

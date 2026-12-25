@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 import detail as D
+import setting
 import world as W
 
 KEY = "peacock"
@@ -156,6 +157,15 @@ def down(w, rng):
             break
 
 
+def around(w):
+    """The ladies of the palace have been watching, and it has come on to blow."""
+    e = setting.Empty(w)
+    for k, p in enumerate(e.places(20, 125, 320)):
+        up = W.unit(W.unit(p) + 0.9 * np.array([math.sin(2.1 * k), math.cos(1.3 * k), math.sin(0.7 * k + 1)]))
+        t = k % 3
+        setting.parasol(w, p, up, 96 + 26 * ((k * 0.618) % 1), W.TEAMS[t], W.BLUE, seed=k)
+
+
 def build(w):
     k = 0
     for i in range(4):
@@ -171,6 +181,7 @@ def build(w):
     rng = np.random.default_rng(SEED)
     floor(w, rng)
     down(w, rng)
+    around(w)
 
 
 SHOTS = {

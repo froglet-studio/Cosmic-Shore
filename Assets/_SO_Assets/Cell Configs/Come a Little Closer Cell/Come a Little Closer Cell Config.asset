@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Come a Little Closer Cell Config
+  m_EditorClassIdentifier:
+  CellName: Come a Little Closer
+  Description: A sun animal, a ball of froth with a hundred sticky rays, and the core is inside it. Weave between the rays while the beads run out along them and home again. Three swimmers have touched one and the rays are closing over them like fingers. Fly in through the gaps, take the great empty bubble on the far side for a rest, and do not brush anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c98ee715c2be401e5ddeab3f9d7cb79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c9fdffcd2ef0358615670be1d39427d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 36493200
+    RestlessExitVolume: 36490000
+    FrenzyEnterVolume: 36540600
+    FrenzyExitVolume: 36531000

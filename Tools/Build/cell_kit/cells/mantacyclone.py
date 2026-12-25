@@ -1,19 +1,20 @@
-"""Thirty-six manta rays feeding nose to tail in a spiral round the core, and the sea drawn into it.
+"""Sixteen great manta rays feeding nose to tail in a spiral round the core, and the sea drawn into it.
 
 They wind up from below in a widening column, each banked into the turn with its mouth open. The plankton they chase is
-combed into long curved streams, so the whole cell turns one way. Four have broken off to loop over backwards.
+combed into long curved streams, so the whole cell turns one way.
 """
 import math
 
 import numpy as np
 
 import detail as D
+import land
 import world as W
 
 KEY = "mantacyclone"
 SEED = 36
 NAME = "Manta Cyclone"
-DESCRIPTION = "Dozens of manta rays circle the core nose to tail, spinning the water into a feeding cyclone. Join the line, ride the streams of plankton between their wings, and climb the spiral to its open top."
+DESCRIPTION = "Sixteen great manta rays circle the core nose to tail, spinning the water into a feeding cyclone. Join the line, ride the streams of plankton between their wings, and climb the spiral to its open top."
 PARTS = {"nucleus": "Radiolarian", "membrane": "Cilia", "cytoplasm": ("Dust", "layers"),
          "sky": "Abyss"}
 ORIGIN = {
@@ -23,7 +24,7 @@ ORIGIN = {
 }
 AXIS = W.unit(np.array([0.28, 0.93, -0.24]))
 _U, _V = W.tangent_pair(AXIS)
-RAYS, TURNS = 32, 3.35
+RAYS, TURNS = 16, 2.3
 
 
 def around(a):
@@ -33,9 +34,8 @@ def around(a):
 def line(t):
     """The spiral they swim, t from the bottom (0) to the top (1)."""
     a = t * TURNS * math.tau
-    h = -720 + 1440 * t
-    r = 640 + 240 * abs(2 * t - 1) ** 1.6 * (1 if t > 0.5 else 0.25) + 26 * math.sin(3 * a)
-    r = max(r, math.sqrt(max(0, 640 ** 2 - h * h)))
+    h = -500 + 1000 * t
+    r = 800 - 70 * abs(2 * t - 1) ** 2 + 18 * math.sin(3 * a)
     return around(a) * r + AXIS * h
 
 
@@ -49,19 +49,25 @@ def manta(w, c, go, up, size, k, beat):
 
     def edge(v):                                                 # half the depth of the wing, front and back, v out along it
         return 62 * (1 - v) ** 0.75 + 5 - 40 * v ** 1.6, -(66 * (1 - v) ** 1.5 + 6) - 52 * v ** 1.3
-    w.part = "wing"
+    n = 15
     for m in (-1, 1):
-        for j in range(9):
-            v = (j + 0.5) / 9
-            z = 20 + 168 * v
-            y = beat * 74 * v ** 1.7 + 5 * math.sin(math.pi * v)
-            tilt = beat * 0.95 * v ** 0.8
+        for j in range(n):
+            v = (j + 0.5) / n
+            z = 16 + 176 * v
+            y = beat * 62 * v ** 1.7 + 5 * math.sin(math.pi * v)
+            tilt = beat * 0.80 * v ** 0.8
             front, back = edge(v)
-            n = max(2, int(round((front - back) / 25)))
-            for i in range(n):
-                x = back + (front - back) * (i + 0.5) / n
-                dom = W.BLUE if i == n - 1 or (j == 8) else W.TEAMS[(own + (1 if abs(j - 3) < 2 and i == n // 2 else 0)) % 3]
-                w.plate(p(x, y + 4 * math.sin(math.pi * (i + 0.5) / n), z * m), up - s * m * tilt, go, (17.5 * size, 4, (front - back) / n * 0.86 * size), dom)
+            k_ = max(2, int(round((front - back) / 19)))
+            for i in range(k_):
+                q = (i + 0.5) / k_
+                x = back + (front - back) * q
+                lift = 6 * math.sin(math.pi * q) * (1 - v)
+                mark = 0.10 < v < 0.52 and abs(q - 0.80 + 0.55 * v) < 0.13          # the pale mark on each shoulder
+                w.part = "edge" if i == k_ - 1 or j == n - 1 else "mark" if mark else "wing"
+                w.plate(p(x, y + lift, z * m), up - s * m * tilt, go, (176 / n * 0.95 * size, 3.2 * size, (front - back) / k_ * 0.92 * size), W.BLUE if w.part == "edge" else W.TEAMS[0])
+                if i < k_ - 1 and j < n - 2 and i:
+                    w.part = "belly"
+                    w.plate(p(x, y - 7 - lift, z * m), up - s * m * tilt, go, (176 / n * 0.95 * size, 2.4 * size, (front - back) / k_ * 0.92 * size), W.TEAMS[0])
     w.part = "body"
     for i in range(8):
         x = 60 - 19 * i
@@ -84,15 +90,7 @@ def rays(w):
         t = (k + 0.5) / RAYS
         c, go = line(t), line(t + 0.004) - line(t - 0.004)
         out = W.unit(c - AXIS * float(c @ AXIS))
-        manta(w, c, go, W.unit(AXIS * 0.75 - out * 0.66), 1.0 + 0.16 * math.sin(k * 2.2), k, math.sin(k * 0.9))
-    for k in range(4):                                           # barrel rolls, high above the spiral's waist
-        a0 = k * math.tau / 4 + 0.5
-        h = (260, -300, 300, -240)[k]
-        e, f = around(a0), around(a0 + math.pi / 2)
-        b = (0.5, 2.0, 3.4, 5.0)[k]
-        hub = e * 955 + AXIS * h * 0.6
-        c = hub + (f * math.cos(b) + AXIS * math.sin(b)) * 105
-        manta(w, c, -f * math.sin(b) + AXIS * math.cos(b), hub - c, 0.86, k + 40, 0.5)
+        manta(w, c, go, W.unit(AXIS * 0.75 - out * 0.66), 1.72 + 0.10 * math.sin(k * 2.2), k, math.sin(k * 1.35))
 
 
 def plankton(w):
@@ -144,15 +142,16 @@ def build(w):
     plankton(w)
     station(w)
     a, b, c = W.TEAMS
-    D.paint(w, wing=b, tail=b, body=c, stream=c, coral=a)
+    D.paint(w, wing=b, tail=b, body=b, mark=c, belly=a, stream=c, coral=a)
+    land.first(w, "mark", "edge", "wing", "body")
 
 
 _t = 0.42
 SHOTS = {
-    "whole": {"pos": (around(0.6) * 2050 + AXIS * 760).tolist(), "target": (-AXIS * 30).tolist(), "fov": 54},
-    "line": {"pos": (line(_t) * 1.10 + AXIS * 80).tolist(), "target": line(_t + 0.05).tolist(), "fov": 82},
-    "face": {"pos": (line(0.60) * 1.0 + AXIS * -20).tolist(), "target": line(0.555).tolist(), "fov": 74},
-    "top": {"pos": (AXIS * 1250 + around(1) * 420).tolist(), "target": (AXIS * 250).tolist(), "fov": 76},
+    "whole": {"pos": (AXIS * 1160 + around(1) * 130).tolist(), "target": (AXIS * 100).tolist(), "fov": 104},
+    "line": {"pos": (W.unit(line(_t) + AXIS * 190) * 1130).tolist(), "target": (line(_t + 0.10) * 0.96).tolist(), "fov": 96},
+    "face": {"pos": (line(0.62) * 1.0 + AXIS * -60).tolist(), "target": line(0.53).tolist(), "fov": 96},
+    "side": {"pos": (W.unit(around(0.6) + AXIS * 0.75) * 1172).tolist(), "target": [0, 0, 0], "fov": 108},
 }
 FLORA = [
     {"species": "GiantKelp", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 2.2},

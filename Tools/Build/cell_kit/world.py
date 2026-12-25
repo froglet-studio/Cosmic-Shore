@@ -28,8 +28,18 @@ SHIELD_REACH = 3.0                             # OctahedronMeshGenerator.CIRCUMS
 
 def unit(v):
     v = np.asarray(v, float)
+    if v.shape == (3,):                                    # one vector, the usual case: the same sum without numpy's overhead
+        a, b, c = v.tolist()
+        n = math.sqrt(a * a + b * b + c * c)
+        return v / (1 if n < 1e-12 else n)
     n = np.linalg.norm(v, axis=-1, keepdims=True)
     return v / np.where(n < 1e-12, 1, n)
+
+
+def cross(a, b):
+    """np.cross for two single vectors: the same numbers in a fraction of the time."""
+    (a, b, c), (x, y, z) = a.tolist(), b.tolist()
+    return np.array([b * z - c * y, c * x - a * z, a * y - b * x])
 
 
 def frame(z, y=None):
@@ -38,8 +48,8 @@ def frame(z, y=None):
     y = np.array([0.0, 1, 0]) if y is None else unit(y)
     if abs(np.dot(z, y)) > 0.999:
         y = np.array([1.0, 0, 0]) if abs(z[0]) < 0.9 else np.array([0, 0, 1.0])
-    x = unit(np.cross(y, z))
-    return np.column_stack([x, np.cross(z, x), z])
+    x = unit(cross(y, z))
+    return np.array([x, cross(z, x), z]).T.copy()
 
 
 def tangent_pair(n):

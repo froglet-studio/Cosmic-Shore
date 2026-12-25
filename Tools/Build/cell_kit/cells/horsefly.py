@@ -1,7 +1,7 @@
-"""The head of a horsefly with the core inside it, seen the way nobody wants to: two enormous eyes banded like a sunset, made
-of six-sided cells, each one a short open tube that looks at the core.
+"""The head of a horsefly with the core inside it, seen the way nobody wants to: two enormous eyes smooth as
+glass and striped, with an open slot between each stripe and the next.
 
-From every third cell a slim ray runs inward, so the inside of an eye is a forest of spokes. Between the eyes stands a
+From the lenses slim rays run inward, so the inside of an eye is a forest of spokes. Between the eyes stands a
 bristled face with two horns of feelers, three small extra eyes on the crown, and below, the blades it bites with.
 """
 import math
@@ -16,7 +16,7 @@ import world as W
 KEY = "horsefly"
 SEED = 77
 NAME = "The Horsefly"
-DESCRIPTION = "Two striped eyes the size of worlds, and you are inside the head behind them. Shoot out through one cell of an eye, race along a stripe, and dive back in through another. The blades below still cut."
+DESCRIPTION = "Two striped eyes the size of worlds, and you are inside the head behind them. Shoot out through the slot between two stripes, race along it like a gutter, and dive back in through the next. The blades below still cut."
 PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Burr", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living fly big enough to land on a cell; this is only its moulted face",
@@ -53,34 +53,58 @@ def stripe(d):
     return x
 
 
+SLOT = 0.30
+
+
+def band(d):
+    """Which stripe a direction lies in, or None in the open slot between two."""
+    x = stripe(d)
+    return None if x % 1 > 1 - SLOT else W.TEAMS[int(x) % 2]
+
+
+def along_stripe(m, x):
+    """The line over eye m on which the stripes measure x, in unbroken runs."""
+    f = W.unit(SIDE * m * 0.90 + FORE * 0.35)
+    g = W.unit(np.cross(UP, f))
+    runs, run = [], []
+    for t in np.linspace(-1.75, 1.75, 260):
+        lo, hi = -1.5, 1.5
+        for _ in range(24):
+            mid = (lo + hi) / 2
+            d = W.unit((f * math.cos(t) + g * math.sin(t)) * math.cos(mid) + UP * math.sin(mid))
+            lo, hi = (mid, hi) if stripe(d) < x else (lo, mid)
+        if abs(stripe(d) - x) < 0.03 and eye(d)[0] > 0 and (d @ SIDE) * m > 0:
+            run.append(d * radius(d))
+        else:
+            runs.append(run)
+            run = []
+    return [np.array(r) for r in runs + [run] if len(r) > 5]
+
+
 def eyes(w):
-    P = W.fibonacci(1150)
-    P = np.array([d for d in P if eye(d)[0] > 0])
-    gap = 3.62 / math.sqrt(1150)
-    G = P @ P.T
-    for i in range(len(P)):
-        near = np.argsort(-G[i])[1:7]
-        for j in near:
-            ang = math.acos(min(1, float(G[i, j])))
-            if j < i or ang > gap * 1.32:
-                continue
-            q = W.unit(P[i] + P[j])
-            across = W.unit(P[j] - P[i])
-            along = np.cross(q, across)
-            x = stripe(q)
-            r = radius(q)
-            size = ang * r * 0.50
-            dom = W.BLUE if x % 1 < 0.12 else W.TEAMS[int(x) % 3]
+    """Two smooth domes of lenses, laid in rows that run with the stripes, and an open slot between each stripe and the next."""
+    rows = 4
+    for m in (-1, 1):
+        for k in range(35, 46):
             w.part = "facet"
-            w.add(q * r, W.frame(along, across), (54, 7, size), dom)
+            for j in range(rows):
+                for run in along_stripe(m, k + (1 - SLOT) * (j + 0.5) / rows):
+                    Q = W.resample(run, 25.0)
+                    for i in range(1 + 2 * (j % 2) // 2, len(Q) - 1, 2):
+                        n = W.unit(Q[i])
+                        w.plate(Q[i], n, W.unit(Q[i + 1] - Q[i - 1]), (50, 17, 46), W.TEAMS[k % 2])
+            w.part = "seam"                                  # each stripe is hemmed, and the hems are what a pilot steers by
+            for x in (k - 0.055, k + 1 - SLOT + 0.055):
+                for run in along_stripe(m, x):
+                    w.rod(W.resample(run, 40) * 1.008, 15, 30, 44, W.BLUE, normal=W.unit, fill=0.96)
     w.part = "ray"
+    P = np.array([d for d in W.fibonacci(1150) if eye(d)[0] > 0])
     for i, d in enumerate(P):
-        if i % 3 == 0:
-            x = stripe(d)
+        if i % 4 == 0 and band(d) is not None:
             r0, r1 = 520 + 60 * (i % 2), radius(d) - 40
-            w.rod([d * r0, d * r1], 9, 9, 62, W.TEAMS[(int(x) + 1) % 3], normal=UP, taper=lambda t: 0.6 + 0.8 * t)
+            w.rod([d * r0, d * r1], 11, 11, 62, W.TEAMS[2], normal=UP, taper=lambda t: 0.6 + 0.8 * t)
             w.part = "drop"
-            w.add(d * (r0 - 16), W.frame(d, UP), (17, 17, 19), W.TEAMS[(int(x) + 1) % 3])
+            w.add(d * (r0 - 16), W.frame(d, UP), (19, 19, 19), W.TEAMS[2])
             w.part = "ray"
         if i % 47 == 5:
             w.sow(d * (radius(d) + 34), d, W.LEDGE)
@@ -100,7 +124,7 @@ def face(w):
             continue
         down = W.unit(-UP + d * (d @ UP) + SIDE * 0.5 * (d @ SIDE))
         x = abs(d @ SIDE) * 5.5 + 0.8 * (d @ UP) + 7
-        w.plate(skin(d, -6), W.unit(d + down * 0.42), down, (38, 6, 50), W.BLUE if k % 11 == 0 else W.TEAMS[int(x) % 3])
+        w.plate(skin(d, -6), W.unit(d + down * 0.42), down, (38, 13, 50), W.BLUE if k % 11 == 0 else W.TEAMS[2])
     w.part = "hair"
     rng = np.random.default_rng(SEED)
     for k, d in enumerate(W.fibonacci(2600)):
@@ -109,12 +133,12 @@ def face(w):
             continue
         lean = W.unit(d + SIDE * m * -0.5 + rng.normal(0, 0.12, 3))
         p = skin(d)
-        w.rod([p, p + lean * 44, p + lean * 84 + d * 16], 8, 8, 42, W.TEAMS[int(k / 60) % 3], normal=UP, taper=lambda t: 1.25 - 0.8 * t)
+        w.rod([p, p + lean * 44, p + lean * 84 + d * 16], 8, 8, 42, W.TEAMS[2], normal=UP, taper=lambda t: 1.25 - 0.8 * t)
     w.part = "ocellus"                                       # three small plain eyes on the crown
     for a, b in ((0.0, 0.0), (-1, 1), (1, 1)):
         d = W.unit(UP * 0.93 + FORE * (0.30 - 0.15 * b) + SIDE * 0.105 * a)
         for q, (r, h) in enumerate(((36, 12), (27, 30), (13, 42))):
-            w.ring(skin(d, h), d, r, 13, 11, 12 - 3 * q, W.TEAMS[2 if q else 0], face="out" if q == 0 else "axis")
+            w.ring(skin(d, h), d, r, 13, 11, 12 - 3 * q, W.TEAMS[2], face="out" if q == 0 else "axis")
 
 
 def feelers(w):
@@ -129,7 +153,7 @@ def feelers(w):
             t = i / n
             r = 13 + 21 * math.exp(-((t - 0.34) / 0.14) ** 2) - 6 * t
             z = W.unit(P[i + 2] - P[i])
-            w.ring(P[i], z, r, 10, 8, 7, W.BLUE if i % 8 == 6 else W.TEAMS[(i // 8 + (m > 0)) % 3], face="out")
+            w.ring(P[i], z, r, 10, 8, 7, W.BLUE if i % 8 == 6 else W.TEAMS[2], face="out")
 
 
 def bite(w):
@@ -139,7 +163,7 @@ def bite(w):
     go = W.unit(-UP * 0.93 + FORE * 0.28)
     w.part = "stalk"
     for i in range(6):
-        w.ring(p0 + go * (14 + 27 * i), go, 66 - 3 * i + 5 * (i % 2), 23, 10, 15, W.BLUE if i % 3 == 2 else W.TEAMS[(i // 3) % 3])
+        w.ring(p0 + go * (14 + 27 * i), go, 66 - 3 * i + 5 * (i % 2), 23, 10, 15, W.BLUE if i % 3 == 2 else W.TEAMS[2])
     w.part = "pad"
     tip = p0 + go * 200
     for m in (-1, 1):
@@ -151,17 +175,17 @@ def bite(w):
                 n = go * math.sin(a) * math.cos(b) + FORE * math.cos(a) * math.cos(b) + SIDE * m * math.sin(b)
                 q = c + n * np.array([62, 62, 62])
                 if np.linalg.norm(q) < 1150:
-                    w.plate(q, n, np.cross(n, SIDE) + 1e-6 * go, (22, 6, 21), W.TEAMS[(i // 3 + (m > 0)) % 3])
+                    w.plate(q, n, np.cross(n, SIDE) + 1e-6 * go, (22, 6, 21), W.TEAMS[2])
     w.part = "blade"
     for k in range(6):
         s = (k - 2.5) * 21
         q = p0 + FORE * 96 + SIDE * s
         long = 230 - 14 * abs(k - 2.5) ** 1.5
-        w.rod([q - go * 20, q + go * long * 0.6 + FORE * 10, q + go * long + FORE * 2], 9, 21, 36, W.TEAMS[k % 3], kind=lambda i, n: W.DANGER if i >= n - 3 else W.PLAIN, normal=FORE, taper=lambda t: 1.15 - 0.7 * t)
+        w.rod([q - go * 20, q + go * long * 0.6 + FORE * 10, q + go * long + FORE * 2], 9, 21, 36, W.TEAMS[2], kind=lambda i, n: W.DANGER if i >= n - 3 else W.PLAIN, normal=FORE, taper=lambda t: 1.15 - 0.7 * t)
     for m in (-1, 1):                                        # the feelers of the mouth, furred
         w.part = "palp"
         q = skin(W.unit(-UP * 0.66 + FORE * 0.72 + SIDE * 0.20 * m), 8)
-        w.rod(B.bezier([q, q + FORE * 120 + SIDE * m * 60, q + FORE * 140 - UP * 170 + SIDE * m * 60], 12), 40, 30, 31, lambda i, n: W.BLUE if i == n - 1 else W.TEAMS[i // 3 % 3], normal=FORE, taper=lambda t: 0.75 + 0.6 * math.sin(math.pi * t) - 0.3 * t)
+        w.rod(B.bezier([q, q + FORE * 120 + SIDE * m * 60, q + FORE * 140 - UP * 170 + SIDE * m * 60], 12), 40, 30, 31, lambda i, n: W.BLUE if i == n - 1 else W.TEAMS[2], normal=FORE, taper=lambda t: 0.75 + 0.6 * math.sin(math.pi * t) - 0.3 * t)
 
 
 def wings(w):
@@ -220,7 +244,7 @@ def within(w):
                 lat = (k - 4) * 0.17 * (0.35 + 0.65 * math.sin(math.pi * t) ** 0.6)
                 d = W.unit((FORE * math.cos(a + 1.2) + SIDE * m * math.sin(a + 1.2)) * math.cos(lat) + UP * math.sin(lat))
                 P.append(d * (432 + (9 if m > 0 else 0)))
-            w.rod(P, 15, 6, 27, W.TEAMS[(k // 3 + (m > 0)) % 3] if k % 3 != 2 else W.BLUE, normal=W.unit)
+            w.rod(P, 15, 6, 27, W.TEAMS[2] if k % 3 != 2 else W.BLUE, normal=W.unit)
     for k, d in enumerate(W.fibonacci(46)):
         w.sow(d * 424, d, (W.BED, W.CLIMB)[k % 2])
 
@@ -238,7 +262,7 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"pos": (FORE * 1900 + UP * 250 + SIDE * 350).tolist(), "target": (UP * -60).tolist(), "fov": 60},
+    "whole": {"pos": (W.unit(FORE - UP * 0.30 + SIDE * 0.10) * 1172).tolist(), "target": (UP * -40 - FORE * 100).tolist(), "fov": 112},
     "stripe": {"pos": (skin(W.unit(SIDE * 0.75 + FORE * 0.75 + UP * 0.2), 120)).tolist(), "target": skin(W.unit(SIDE * 1.0 + FORE * 0.1 + UP * 0.1), 30).tolist(), "fov": 86},
     "inside": {"pos": (W.unit(SIDE * 0.3 - FORE * 0.8 + UP * 0.2) * 610).tolist(), "target": (SIDE * 640 + FORE * 30).tolist(), "fov": 95},
     "mouth": {"pos": (-UP * 900 + FORE * 1000 + SIDE * 420).tolist(), "target": (-UP * 640 + FORE * 420).tolist(), "fov": 66},

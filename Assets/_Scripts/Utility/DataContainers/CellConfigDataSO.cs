@@ -23,7 +23,8 @@ namespace CosmicShore.Utility
                  "GameObjects; at 360 it builds ~4,200. Raise it for a big arena (Tandava).")]
         [Min(0)] public int CytoplasmShardDistance = 0;
         [Tooltip("Optional sky drawn behind this world while it is the scene's cell (a HyperSeaSkybox material, " +
-                 "Docs/CELL_PARTS.md). Empty = the scene's own sky. A satellite never sets it, and a device tier " +
+                 "Docs/CELL_PARTS.md). Empty = the scene's own sky. A world on a voyage shows it as the camera " +
+                 "enters (CellConveyor); any other satellite never does. A device tier " +
                  "that draws the baked sky keeps the baked one (PlatformRenderApplier.ShowCellSky).")]
         public Material Sky;
         
