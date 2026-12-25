@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is There Any More Gravy**: Fly up the hill that the gravy boat is pouring into, then go over the edge and find the dog.
+2. **It Caught the Edge**: Fly the line of the ball and go over every net.
+3. **There Is a Queue Behind You**: Look at the pool from underneath, where it is nothing but legs.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Shoes Off, Please, You Missed a Bit, and Another Bottle Top (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Shoes Off, Please, You Missed a Bit, and Another Bottle Top". Never run in Unity. Toy Box, Cell Selector.

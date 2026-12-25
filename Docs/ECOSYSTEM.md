@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You** (2026-12-25), three cells:
+
+- **Is There Any More Gravy**: A Sunday roast is going round the core on a plate like a brim, with hills of mash that have gravy lakes in the top, roast potatoes, beef, puddings and peas that have got away. The core is a sprout that nobody has touched. Underneath are the sprouts that were dropped for the dog, and the dog does not want them either.
+- **It Caught the Edge**: The inside of a great hoop is one table tennis table that never comes to an end, with a net across it every so often and a big round bat on each side. You can see every place the ball has been. One ball has caught the very edge of the table, and two people are having a talk about it.
+- **There Is a Queue Behind You**: A swimming pool goes out from the core like a brim, with diving towers round it, and every dive is drawn from the board to the splash. On the highest board somebody has looked over and sat down, and the queue goes all the way back down the ladder.
+
 **Shoes Off, Please, You Missed a Bit, and Another Bottle Top** (2026-12-25), three cells:
 
 - **Shoes Off, Please**: The core is wearing a bouncy castle, all fat stripes and fat towers, with a party of small people bouncing on it. A very large one has just got on as well, the floor has gone down like a pudding, and everybody else has gone up. Their shoes stand in pairs along the edge, and there is another castle underneath.
