@@ -104,6 +104,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   27 in a hundred and gave the room a run to fly. Leave out two rings in seven so nobody is shut in.
 - **Make the long thing hollow** (Nobody Told the Parrot, 2026-12-25): an arm built of rings from half size 93 down to 15 is a creature from
   outside and a tunnel from inside, for the same prisms. Its suckers are rings on the side that faces the core, where the pilot is.
+- **A moment, not a place** (Stand Back, 2026-12-25): popcorn drawn as four balls round a gold middle reads at any size, so the same shape fills the
+  pan, the air and the floor. Leave some seeds unpopped among them: they carry the third colour and say what is about to happen.
+- **Glass is two rims** (Five More Minutes): a glass tiled all the way up hid the teeth inside it. A solid foot and two hoops read as a glass and
+  show what is in it.
 - **Soft is many thin rods, leaning one way** (Windows Up): 25 courses of 11 rods, each tipped half a turn off straight out, read as a spinning
   brush. Colour them in stripes that wind round it, never at random.
 - **Nothing on the floor** (Which Way Is Up): a room with everything let go of has no ground line at all. Put things at four heights, turn each its own

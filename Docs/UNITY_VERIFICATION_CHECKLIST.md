@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Stand Back and Five More Minutes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Stand Back** (a popcorn machine): fly up through the popcorn to the pan. Is there room between the pieces at speed, and does it feel as if it is all going off now? Do the lit window and its bulbs draw you out?
+2. **Five More Minutes** (a vampires' crypt): find the one who is up, the glass with the teeth in it, the alarm clock and the cape. Can you fly through the chandelier's hoops?
+
 ## 🔴 Windows Up and Nobody Told the Parrot (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
