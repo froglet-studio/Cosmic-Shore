@@ -2671,7 +2671,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, and new lives for 74 small-world cells
+## 🔴 Cell kit: Everybody Stir, Two Million a Second, Everybody Face This Way, Nine Months, Meals Included, It Saw You Coming, Hold Still, It Likes You, That Was Meant to Be Straight, And Behind Your Ears, Nobody Decided This, Just a Sharp Scratch, Is This Thing On, It Was the Cat, Leave It as You Found It, It Started as a Nuisance, I Was Never Here, Everybody on the Left, Pull, There Was Only One on Sunday, It Must Be Round Here Somewhere, Three Short, One Long, One Per Cent, There Is Not Much in It, Are You Still There, Is It Still There, It Still Says Mum, Go On, Touch It, I Will Swap You Two for It, Two Minutes, Both Sides, All Six at Once, Crack It and Shake It, Draw What You See, He Says He Did Not, Up Again Four Times, Has Anyone Got a Pen, Do You Take Milk, It Was Bigger Than Me, It Went In That Time, Rub It on Your Jumper, Last One in the Box, and new lives for 74 small-world cells
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2699,7 +2699,21 @@ Not opened in Unity. Toy Box, Cell Selector.
 22. **Are You Still There**: fly in along the glass threads, past the end of each coat, to the far side. Can you follow the beats of light in the threads?
 23. **Is It Still There**: come up through the ice ferns to the hole and out to the snow. Does it read as a frosted window from the first view?
 24. **It Still Says Mum**: read the word from the front, then fly round the heart from one cell to the next and up to the needle.
-25. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
+25. **Go On, Touch It**: find the finger on the glass and follow the bright thread to it. Is it clear that the finger has called it?
+26. **I Will Swap You Two for It**: ride one of the twisted sheets right round the core. Do the bubbles get in the way?
+27. **Two Minutes, Both Sides**: fly low through the little town, then up between two bristles. Is there room at speed?
+28. **All Six at Once**: fly down the inside of a loop and slip through the place where the string stands still. Can you tell which string has how many loops?
+29. **Crack It and Shake It**: go in through the end, ride one curl, and come out of the open side. Do the curls read as two liquids meeting?
+30. **Draw What You See**: fly along inside one row of rooms from dot to dot, then out through the bubble. Does it look like onion skin under a school microscope?
+31. **He Says He Did Not**: go in between two ribs and find the key, the three coins and the car. Can you get out by the throat?
+32. **Up Again Four Times**: come in where it has split and count the coats. Can you fly between two of them?
+33. **Has Anyone Got a Pen**: come down one of the ink channels, over the ball and out along the line it has written.
+34. **Do You Take Milk**: go in at the front, round the leaves, out through the mesh and down a rope of colour. Are the holes in the mesh wide enough?
+35. **It Was Bigger Than Me**: go round with the threads and into the cloud on the stick. Does it read as candy floss being spun?
+36. **It Went In That Time**: fly along the thread, let it open round you, and go through the eye. Which hairs go through and which fold back?
+37. **Rub It on Your Jumper**: fly up through the hair from the roots, round the balloon and past the knot. Is there room between the hairs?
+38. **Last One in the Box**: come down the stick, round the head inside the flame, and out along the strip. Does it read as a match being struck?
+39. **74 recast cells** (try Heartstrings, This Might Pinch, One Eye Is Plenty, Side Two, The Long Drink): each now has four creatures of its own, and most have two plants. Do they suit the place, and does any of them get stuck in the walls?
 
 ## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
