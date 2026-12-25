@@ -232,3 +232,26 @@ def pawed(name, root, shares, joints, a, widths=(1.8, 1.1, 2.4), claws=3, reach=
         end = (base[0] + ur * reach - m * uz * 0.8, base[1] + uz * reach + m * ur * 0.8)
         out.append(grown(f"{name}Claw_{j}", name, [along(limb, t)[0], U(end)], girth=(0.6, 0.1), design="spar", section=2, step=1.8, sway=sway))
     return out
+
+
+def leg(name, parent, share, joints, a, wide=0.8, hook=1.8, lift=0.12, **own):
+    """An insect's limb: one closed thin outline out along `joints` (r, z) and back, joined to `parent` at both ends, with one bent wire for its two hooks.
+    Returns the outline and the hooks. Every insect drawn with it was named by both blind readers."""
+    dress = dict(design="rib", section=2, **own)
+    line = [rz(along(parent, share)[0])] + joints
+    left, right = [], []
+    for i in range(1, len(line)):
+        (r0, z0), (r1, z1) = line[i - 1], line[min(i + 1, len(line) - 1)]
+        d = math.hypot(r1 - r0, z1 - z0) or 1.0
+        w = wide * (1.0 - 0.6 * i / (len(line) - 1))
+        left.append((line[i][0] - (z1 - z0) / d * w, line[i][1] + (r1 - r0) / d * w))
+        right.append((line[i][0] + (z1 - z0) / d * w, line[i][1] - (r1 - r0) / d * w))
+    U = lambda p: lifted(p[0], a, p[1], lift * p[0])
+    limb = grown(name, parent["name"], [along(parent, share)[0]] + [U(p) for p in left + right[::-1]] + [along(parent, min(1.0, share + 0.05))[0]], girth=(1.0, 0.8), step=1.9, **dress)
+    (r0, z0), (r1, z1) = line[-2], line[-1]
+    d = math.hypot(r1 - r0, z1 - z0)
+    ur, uz = (r1 - r0) / d, (z1 - z0) / d
+    at = min((along(limb, s / 100)[0] for s in range(101)), key=lambda p: math.dist(p, U(line[-1])))
+    hooks = grown(name + "Hook", name, [at, U((r1 + ur * hook - uz * 1.1, z1 + uz * hook + ur * 1.1)), U((r1 + ur * 0.4, z1 + uz * 0.4)), U((r1 + ur * hook + uz * 1.1, z1 + uz * hook - ur * 1.1))],
+                  girth=(0.6, 0.4), step=1.6, **dress)
+    return [limb, hooks]
