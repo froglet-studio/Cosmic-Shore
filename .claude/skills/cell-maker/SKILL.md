@@ -471,6 +471,8 @@ Lessons from the pictures so far:
   at the core (This Might Pinch). Lay what runs down a tunnel in a spiral against the wall: it draws the eye along and leaves the middle to fly.
 - **When a crowd turns to noise, halve the number, double the size, and lay a plain floor behind.** Seventy-four furred fingers over striped muscle were a blur; thirty-eight
   smooth ones, each going from one colour at the root to another at the tip over one pale floor, read at once (An Hour After Lunch).
+- **A cutaway reads when one flat cut goes through everything and its edge is one pale line.** A wedge taken out of the skin left two loose wings; cutting it
+  straight across at one depth, with the pocket's own edge traced, made one body of it (Standing on End).
 - **A part that loses many prisms is only worth mending if it loses them to another part.** `land.first` gives back a trim that something bigger covers (the gold edge of
   Kapok Fins, the lip of The Lamp). It does nothing for a part that overlaps itself, and nothing is missing from the picture there. Compare before and after, and keep only what shows.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
