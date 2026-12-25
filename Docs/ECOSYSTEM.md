@@ -14534,6 +14534,14 @@ And three known by their mouths:
 
 They ask for a creature that warns, plainly and from a long way off, before it attacks, for a carrier that takes what it finds home in its bill and can be made to drop it, and for a gentle giant that lives on motes and never on prisms, which small creatures shelter under and a pilot can ride.
 
+And three that are not quite what they look like:
+
+- **Only Weed**: some weed has drifted round the core, and one end of it has an eye. It is a leafy sea dragon.
+- **Where One Stops**: two zebras are resting with their necks crossed over the core, so that each can watch the other's back.
+- **Drawn from a Letter**: a rhinoceros as drawn by somebody who had only read about one, riveted together, with a spare horn, on ground made of pen strokes.
+
+They ask for a creature that passes for a plant until it moves, for a herd whose bands run together so that a hunter can only pick out one that is alone, and for a creature made of what others say of it, which takes on a plate or a horn each time somebody new sees it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

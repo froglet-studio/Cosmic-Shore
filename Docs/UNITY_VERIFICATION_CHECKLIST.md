@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Only Weed, Where One Stops and Drawn from a Letter (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Only Weed**: fly in and out of the leaves along the whole body to the eye. How long does it take to see that it is a creature?
+2. **Where One Stops**: fly from tail to nose along one zebra, over the crossing and down the other. Do the two heads read from the start?
+3. **Drawn from a Letter**: fly from plate to plate over the shoulders and off the end of the great horn. Do the strokes read as a drawing of the ground?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 That Is Not a Yawn, Mouth Full, Mostly Plankton, and new dress for forty-five cells (2026-12-25)
 
 Drawn as the game draws them; the three new cells and three of the others were also seen in Amoebius. None opened in Unity. Toy Box, Cell Selector.
