@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Mind the Children, Mostly Tail and Nobody Has Liked to Ask (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mind the Children**: fly in between the claws, up under the tail to the sting and along her back past the young. Is there room?
+2. **Mostly Tail**: fly beside the plumes the whole way round. Do they read as a tail, and does the bird read as a bird?
+3. **Nobody Has Liked to Ask**: fly out along each stalk and round its ball, then down the neck to the face.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Brought the Air Down Itself, That Is Not Its Head and Falling Slowly, on Purpose (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

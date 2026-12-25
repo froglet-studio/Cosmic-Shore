@@ -14640,6 +14640,14 @@ And three that have found a way round it:
 
 They ask for a creature that carries small crystals to one place, for a decoy with a second crystal that is empty, and for a glider that leaves its hunter by going where it cannot follow.
 
+And three that carry more than they need to:
+
+- **Mind the Children**: a scorpion with her young asleep on her back, her claws open round the core and her tail up over it.
+- **Mostly Tail**: a quetzal leaving its branch, with two plumes so long that they go right round the core.
+- **Nobody Has Liked to Ask**: a treehopper with four hairy balls on stalks on its head, and the core for the fifth. Nobody knows what they are for.
+
+They ask for young that ride on their mother, for a living trail that others can follow to find the creature, and for a part that does nothing at all and that other creatures cannot stop looking at.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
