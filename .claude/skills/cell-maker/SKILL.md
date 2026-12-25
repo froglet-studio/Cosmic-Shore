@@ -526,6 +526,7 @@ Lessons from the pictures so far:
 - **Cut nested shells back in steps.** Ten Years Old at Most first had every ring cut at the same angle, and the inmost hid the rest. With each one cut further back than the one outside it, all four show, and what lives between them does too.
 - **Put the join in the colour of what pulls on it.** The hem of each sail in Heartstrings is gold like the strings, so that the eye follows a string up to what it holds.
 - **Lines that fan together take the width of the room they have.** In As Old as You Are cells of one width lost four in ten to overlaps. `shell` in `clearlens.py` draws each cell as a line with a line either side, and gives every plate the distance to the nearer one; nothing is lost and the skin closes.
+- **One smooth body doing one thing beats a scene.** Excuse Me, Coming Through is a single outline drawn as a line of (width, height) points and turned round an axis, with a slice left open. Squeezing, bulging and leaning all read from across the cell, because the outline does the acting. Draw it with `W.resample` and one loop, as `body` in `comingthrough.py`.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.

@@ -71,6 +71,8 @@ GROUPS = (
     ("chloroplast", "thylakoid", "light works"),
     ("pluteus", "urchin"),
     ("magnetotactic", "due north"),
+    ("myelin", "schwann", "oligodendrocyte", "wrapping round a nerve", "a nerve is wrapped"),
+    ("leucocyte", "leukocyte", "neutrophil", "white blood cell"),
     ("heart valve", "mitral", "chordae", "heartstrings"),
     ("lens of an eye", "crystallin", "cataract"),
     ("nuclear pore", "importin", "gate in the wall"),
