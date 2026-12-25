@@ -12,6 +12,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py lost [key ...]           # parts that lost a quarter of their prisms to overlaps, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
+    python3 Tools/Build/cell_kit/cell.py casts [key ...]          # who lives where: how common each plant and creature is, and cells with the same cast
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
@@ -668,6 +669,10 @@ def main(argv):
         found = [(*row, m) for m in cells(argv[1:]) for row in crushed(build(m)[0])]
         for share, part, n, laid, m in sorted(found, key=lambda f: -f[0]):
             print(f"{share:.2f}  {m.KEY:<16} {part}: {n} of {laid}")
+        return 0
+    if argv and argv[0] == "casts":
+        import casts
+        print(casts.report(cells([]), argv[1:]))
         return 0
     if argv and argv[0] == "atlas":
         return atlas(argv[1:])

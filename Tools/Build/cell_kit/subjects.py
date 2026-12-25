@@ -71,6 +71,8 @@ GROUPS = (
     ("chloroplast", "thylakoid", "light works"),
     ("pluteus", "urchin"),
     ("magnetotactic", "due north"),
+    ("sweat gland", "eccrine", "perspiration"),
+    ("windpipe", "trachea", "bronchus", "mucus", "cough"),
     ("myelin", "schwann", "oligodendrocyte", "wrapping round a nerve", "a nerve is wrapped"),
     ("leucocyte", "leukocyte", "neutrophil", "white blood cell"),
     ("heart valve", "mitral", "chordae", "heartstrings"),
