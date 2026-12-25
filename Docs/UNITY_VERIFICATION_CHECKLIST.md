@@ -2036,6 +2036,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Five border plants: Daffodil, Columbine, Honesty, Hibiscus, Muguet (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/border_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Daffodil** and **Hibiscus**: do the trumpet and the beaded column stand out from the petals behind them at a hundred units?
+3. **Columbine**: do the five spurs over each nodding flower read, or do they tangle with the stem?
+4. **Honesty**: does the thin pane inside each rim flicker against the rim or the seeds?
+5. **Muguet** (lily of the valley): fly along the row of bells. Do they hang clear of the thread and of each other?
+
 ## 🔴 Five plants known by their heads: Hydrangea, Artichoke, Bromeliad, Hops, Cholla (2026-12-25)
 
 Drawn prism by prism (`Tools/Build/showy_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.

@@ -693,6 +693,10 @@ Each of these was wrong in the first picture and right after the change named.
   the top, read as hops. Three turns at half that width was a clogged post. Hang the cones from arms that leave at other heights than the leaves.
 * **A forking cactus forks in threes, wide.** Each new joint goes 0.95 out to 0.55 along; at less the crown closes into one lump. One long spine at a
   knob beats a star of short ones, for a third of the prisms.
+* **Turn the flower so its signature is in the outline.** A columbine that faced out hid its five spurs behind its own petals through two drawings. Nodding,
+  as the wild one does, the spurs stand up over it like a crown, and it reads from every side. The same goes for a trumpet: some face you, some stand in profile.
+* **Count the thing the plant is named for, then halve it.** Honesty had 66 panes at 5 units and was a thicket; 27 at 9 units are panes. Lily of the valley had 40
+  bells 3 units wide and was moss; 15 at more than twice the size hang apart and ring. Prisms fell by half each time and the plant got clearer.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
