@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Up All Night, Already Too Late and Long in the Tooth (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Up All Night**: fly in under the chin, through the fingers and up between the eyes, then out through the bamboo. Do the eyes hold you from the start?
+2. **Already Too Late**: fly down the bird to the tip of its bill, out over the ripples, then under the water. Is it clear underneath which way the fish are going?
+3. **Long in the Tooth**: fly in between the tusks and up over the face. Does the walrus read as one, or only as two tusks, from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Can Wait, Room for One More and Hold That Thought (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
