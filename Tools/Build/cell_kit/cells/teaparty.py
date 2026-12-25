@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import setting
 import world as W
 
 KEY = "teaparty"
@@ -318,6 +319,24 @@ def table(w):
         room.see()
 
 
+def dropped(w):
+    """Sugar and biscuits, on their way to a cup or past it."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    for k, p in enumerate(e.places(62, 82, 215)):
+        q = W.unit(p)
+        n = W.unit(q * math.cos(1.7 * k) + W.tangent_pair(q)[k % 2] * math.sin(1.7 * k))
+        R = min(66, 0.62 * float(e.clear(p)[0]))
+        if k % 5 < 2:
+            w.part = "biscuit"
+            setting.biscuit(w, p, n, R, W.TEAMS[2], W.TEAMS[1])
+        else:
+            w.part = "sugar"
+            for j in range(3):
+                a = 2.1 * j + k
+                x, y = W.tangent_pair(n)
+                setting.sugar(w, p + (x * math.cos(a) + y * math.sin(a)) * R * 0.85 + n * R * 0.5 * (j - 1), W.unit(n + x * math.cos(3 * j + k)), R * 0.38, W.BLUE if j else W.TEAMS[0])
+
+
 def build(w):
     for k in range(4):
         p0, v0 = pot(w, k)
@@ -327,6 +346,7 @@ def build(w):
         steam(w, d * POT_AT - g * 90 + up * 120 + fwd * 30, W.unit(up + d), fwd, W.BLUE)
         cake(w, k)
         spoon(w, k)
+    dropped(w)
     table(w)
 
 

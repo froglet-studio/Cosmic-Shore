@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import setting
 import world as W
 
 KEY = "fleet"
@@ -181,9 +182,18 @@ def swell(w):
             w.plate(p, nn, W.tangent_pair(nn)[0], (12, 6, 15), W.BLUE)
 
 
+def weather(w):
+    """What the wind is carrying: small round clouds, all their flat feet turned to the sea."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "cloud"
+    for k, p in enumerate(e.places(52, 105, 245, low=640)):
+        setting.cloud(w, p, W.unit(p), min(150, 0.92 * float(e.clear(p)[0])), W.TEAMS[2] if k % 5 == 0 else W.BLUE, W.TEAMS[0] if k % 2 else W.TEAMS[2], k)
+
+
 def build(w):
     for n in range(len(SHIPS)):
         ship(w, n)
+    weather(w)
     swell(w)
     land.first(w, "jib")
 

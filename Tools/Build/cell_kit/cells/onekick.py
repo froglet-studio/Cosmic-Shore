@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "onekick"
@@ -202,6 +203,15 @@ def litter(w, rng):
             w.sow(go(p + n * 40), go(n), (W.BED, W.WATER)[len(laid) // 4 % 2])
 
 
+def more(w):
+    """It was the first drop. Here are the others."""
+    e = setting.Empty(w, at(4.9, 1110, 150), 420)
+    w.part = "rain"
+    for k, p in enumerate(e.places(60, 84, 215)):
+        R = min(44, 0.35 * float(e.clear(p)[0]))
+        setting.drop(w, p, -UP + 0.12 * W.unit(p), R * (0.7 + 0.3 * ((k * 0.618) % 1)), W.TEAMS[0])
+
+
 def build(w):
     rng = np.random.default_rng(SEED)
     bag(w)
@@ -213,6 +223,7 @@ def build(w):
         a = math.tau * k / RAYS
         w.sow(go(limb(a, 0.42) + UP * 40), go(UP), W.LEDGE)
         w.sow(go(limb(a + math.pi / RAYS, 0.2) - UP * 60), go(-UP), W.CLIMB)
+    more(w)
     land.first(w, "drop", "beak", "bag", "smoke", "collar", "ray", "leaf")
     room.open_starts(w)
 

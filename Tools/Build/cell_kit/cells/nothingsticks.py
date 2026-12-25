@@ -9,6 +9,7 @@ import numpy as np
 
 import land
 import room
+import setting
 import world as W
 
 KEY = "nothingsticks"
@@ -152,11 +153,21 @@ def standing():
 STANDING = standing()
 
 
+def shower(w):
+    """The rest of the shower, all falling the one way, none of it here yet."""
+    e = setting.Empty(w, W.unit(_U - WAY * 0.62 + _S * 0.45), 380)
+    w.part = "rain"
+    for k, p in enumerate(e.places(34, 95, 270)):
+        R = min(42, 0.34 * float(e.clear(p)[0]))
+        setting.drop(w, p, W.unit(-W.unit(p) * 0.9 + WAY * 0.4), R * (0.7 + 0.3 * ((k * 0.618) % 1)), WATER)
+
+
 def build(w):
     rng = w.rng
     for k, d in enumerate(W.fibonacci(168)):
         a, _t = off_road(d)
         peg(w, d, k * 1.7, tall(a))
+    shower(w)
     w.part = "vein"                                                       # the dip follows a vein
     w.rod(np.array([seam(t) for t in np.linspace(0, 1, 181)]) * (FLOOR - 5), 24, 8, 32, LEAF, normal=W.unit)
 

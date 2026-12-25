@@ -6,7 +6,8 @@
     e.lines(n, way, length, gap, apart)     # n such lines from the emptiest places
 
 and a few things to put there, each with the colours handed in: `feather`, `pondweed`, `eddy`, `page`, `waveform`, `bough`, `shoal`,
-`scale`, `gull`, `swell`, `flake`, `card`, `burst`, `lantern`, `punched`, `seagrass`, `bubbles`, `meteor`. They are made for
+`scale`, `gull`, `swell`, `flake`, `card`, `burst`, `lantern`, `punched`, `seagrass`, `bubbles`, `meteor`, `cloud`, `sugar`, `biscuit`, `kite`,
+`drop`, `marble`, `camel`. They are made for
 the cells that first needed them. Choose what the subject itself would leave in the air, and never the same for two neighbours.
 """
 from __future__ import annotations
@@ -404,3 +405,111 @@ def meteor(w, L, wide, dom, head=W.BLUE):
     for k in range(5):
         o = x * math.cos(math.tau * k / 5) + y * math.sin(math.tau * k / 5)
         w.plate(L[-1] + T[-1] * wide * 0.75 + o * wide * 0.62, W.unit(o + T[-1] * 0.7), W.unit(T[-1] - o * 0.7), (wide * 0.70, 9, wide * 1.2), head)
+
+
+def cloud(w, c, up, size, dom, under=W.BLUE, seed=0):
+    """A fair weather cloud: five or six heaped domes over one flat foot."""
+    rng = np.random.default_rng(seed)
+    x, y = W.tangent_pair(up)
+    a = rng.uniform(0, math.tau)
+    x, y = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
+    lumps = [(np.zeros(3), 0.50)] + [(x * s * size * rng.uniform(0.48, 0.62) + y * size * rng.uniform(-0.12, 0.12), rng.uniform(0.32, 0.40)) for s in (-1, 1)]
+    lumps += [(x * s * size * 0.98, rng.uniform(0.20, 0.26)) for s in (-1, 1)] + [(y * s * size * 0.40 + x * size * rng.uniform(-0.2, 0.2), 0.30) for s in (-1, 1)]
+    for i, (o, r) in enumerate(lumps):
+        r *= size
+        for h, m in ((0.16, 11), (0.55, 9), (0.88, 5)):
+            q = r * math.sqrt(1 - h * h)
+            n = max(int(m * (0.6 + 0.8 * r / size)), 5)
+            for k in range(n):
+                b = math.tau * (k + 0.5 * (h > 0.5)) / n
+                g = x * math.cos(b) + y * math.sin(b)
+                p = o + g * q + up * r * h
+                if any(np.linalg.norm(p - o2) < r2 * size * 0.96 for j, (o2, r2) in enumerate(lumps) if j != i):
+                    continue
+                face = W.unit(g * math.sqrt(1 - h * h) + up * h)
+                w.plate(c + p, face, np.cross(up, g), (r * 0.42, 9, math.tau * q / n * 0.93), under if h < 0.3 else dom)
+
+
+def sugar(w, c, n, R, dom):
+    x, y = W.tangent_pair(n)
+    for f, g in ((n, x), (x, y), (y, n)):
+        for m in (-1, 1):
+            w.plate(c + f * m * R * 0.86, f, g, (R * 1.5, R * 0.16, R * 1.5), dom)
+
+
+def biscuit(w, c, n, R, dom, jam):
+    """Two scalloped rounds with jam between, and a window cut in the top one."""
+    x, y = W.tangent_pair(n)
+    for m, lo in ((-1, 0.0), (1, 0.42)):
+        w.ring(c + n * m * R * 0.20, n, R * 0.72, R * 0.40, 10, 14, dom, face="axis", fill=0.94)
+        w.ring(c + n * m * R * 0.20, n, R * 1.03, R * 0.17, 10, 16, dom, face="axis", fill=0.72)
+        if not lo:
+            w.ring(c + n * m * R * 0.20, n, R * 0.30, R * 0.36, 10, 7, dom, face="axis", fill=0.9)
+    w.ring(c, n, R * 0.62, R * 0.62, 9, 11, jam, face="axis", fill=0.92)
+
+
+def kite(w, c, n, up, size, one, two, seed=0):
+    """A diamond of four panes on two sticks, and a long tail tied with bows."""
+    up = W.unit(up - n * (up @ n))
+    s = np.cross(up, n)
+    for a, b in ((0.0, 1), (0.0, -1)):
+        for h0, h1, dom in ((0.05, 0.60, one if b > 0 else two), (-1.0, -0.05, two if b > 0 else one)):
+            for q in range(3):
+                t = (q + 0.5) / 3
+                h = h0 + (h1 - h0) * t
+                wide = 0.62 * (1 - (h / 0.62 if h > 0 else -h / 1.02))
+                w.plate(c + up * h * size + s * b * wide * size * 0.52, W.unit(n - s * b * 0.24), up, (max(wide * size * 0.92, 6), 6, abs(h1 - h0) * size / 3 * 0.92), dom)
+    P = [c - up * size * (1.05 + 1.9 * t) + s * size * 0.32 * math.sin(7 * t + seed) * t ** 0.5 + n * size * 0.25 * math.cos(5 * t + seed) * t for t in np.linspace(0, 1, 22)]
+    w.rod(np.array(P), size * 0.05, size * 0.05, size * 0.21, W.BLUE, fill=0.94)
+    for k in range(4, 22, 4):
+        for m in (-1, 1):
+            w.plate(P[k] + s * m * size * 0.12, n, W.unit(s * m + up * 0.35), (size * 0.12, 6, size * 0.17), one if k % 8 else two)
+
+
+def drop(w, c, fall, R, dom, shine=W.BLUE):
+    """A drop on its way: round below, drawn to a point above, and a short bright line where it has been."""
+    fall = W.unit(fall)
+    x, y = W.tangent_pair(fall)
+    for h, r, n, lean in ((0.70, 0.62, 7, 0.9), (0.05, 0.98, 9, 0.05), (-0.70, 0.74, 7, -0.45), (-1.45, 0.36, 5, -0.42)):
+        for k in range(n):
+            a = math.tau * k / n + h
+            o = x * math.cos(a) + y * math.sin(a)
+            nn = W.unit(o + fall * lean)
+            w.plate(c + fall * h * R + o * r * R, nn, W.unit(fall - nn * (fall @ nn)), (math.tau * r * R / n * 0.88, R * 0.12, R * 0.66), dom)
+    w.plate(c - fall * R * 3.0, x, fall, (R * 0.16, R * 0.16, R * 1.6), shine)
+
+
+def marble(w, c, n, R, twist, glass=W.BLUE):
+    """A glass marble: three thin hoops for the glass, and a twist of coloured ribbon inside."""
+    x, y = W.tangent_pair(n)
+    for a in (n, W.unit(x * 0.86 + n * 0.5), W.unit(-x * 0.43 + y * 0.75 + n * 0.5)):
+        w.ring(c, a, R, R * 0.12, R * 0.05, 20, glass, face="out", fill=0.96)
+    for m in range(3):
+        for i in range(9):
+            t = -0.8 + 1.6 * (i + 0.5) / 9
+            a = math.tau * m / 3 + 2.0 * t
+            r = R * 0.66 * math.sqrt(1 - t * t)
+            o = x * math.cos(a) + y * math.sin(a)
+            s = np.cross(n, o)
+            w.plate(c + n * t * R * 0.86 + o * r * 0.56, W.unit(s - n * 0.3), W.unit(n + s * 0.35), (r * 0.80, 7, R * 0.165), twist)
+
+
+def camel(w, c, ahead, up, size, dom, load, step=0.0):
+    """One of a train: a barrel, a hump under its load, a long neck carried in front, and legs in mid stride."""
+    ahead = W.unit(ahead - up * (ahead @ up))
+    s = np.cross(up, ahead)
+    at = lambda f, h, b=0.0: c + (ahead * f + up * h + s * b) * size
+    bar = lambda p, q, wide, dom_: w.plate((p + q) / 2, s, W.unit(q - p), (wide * size, wide * size * 0.8, np.linalg.norm(q - p) * 0.94), dom_)
+    for m in (-1, 1):
+        w.plate(at(0, 0, 0.13 * m), W.unit(s * m + up * 0.2), ahead, (0.34 * size, 0.05 * size, 0.78 * size), dom)
+        w.plate(at(0.02, 0.05, 0.25 * m), W.unit(s * m + up * 0.1), ahead, (0.36 * size, 0.12 * size, 0.34 * size), load)
+        for f, ph in ((0.32, 0), (-0.32, 1.8)):
+            k = 0.16 * math.sin(step + ph + (math.pi if m > 0 else 0))
+            bar(at(f, -0.20, 0.11 * m), at(f + k * 0.5, -0.50, 0.11 * m), 0.10, dom)
+            bar(at(f + k * 0.5, -0.50, 0.11 * m), at(f + k, -0.86, 0.11 * m), 0.075, dom)
+    w.plate(at(0.0, 0.27), up, ahead, (0.24 * size, 0.16 * size, 0.30 * size), dom)
+    w.plate(at(0.0, 0.39), up, ahead, (0.14 * size, 0.10 * size, 0.16 * size), load)
+    bar(at(0.41, 0.06), at(0.60, 0.00), 0.13, dom)
+    bar(at(0.60, 0.00), at(0.74, 0.36), 0.10, dom)
+    bar(at(0.71, 0.42), at(0.98, 0.36), 0.12, dom)
+    bar(at(-0.42, 0.06), at(-0.50, -0.22), 0.035, dom)
