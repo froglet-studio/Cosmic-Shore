@@ -16,7 +16,7 @@ KEY = "seal"
 SEED = 317
 NAME = "Keep It Up"
 DESCRIPTION = "A sea lion is balancing the core on its nose and has not dropped it yet. Fly between the nose and the core, down the long bow of its back, and out over the rings in the water it came up through."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Windings", "membrane": "Foam", "cytoplasm": ("Grain", "streams"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living sea lion, playing, with nobody watching",
     "today": "the core is what everybody fights over",

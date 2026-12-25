@@ -16,7 +16,7 @@ KEY = "ram"
 SEED = 251
 NAME = "Both Horns"
 DESCRIPTION = "A ram meets the core head on. Each horn is a road that winds in on itself. Ride the ridges round to the tip, cut across the brow from eye to eye, and lose whoever is behind you in the curls of the fleece."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Basalt", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "River"}
 ORIGIN = {
     "maker": "a living ram, old enough to have a ridge on each horn for every winter",
     "today": "a thing that is hit loses prisms, and nothing else happens",

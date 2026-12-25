@@ -14526,6 +14526,14 @@ And three known by one feature, the eyes, the bill and the tusks:
 
 They ask for a night hunter that sees far when the cell is dark and never touches the ground, for a diver that waits outside its prey's world and comes through the surface of it at one point, and for a heavy creature that hooks its longest prisms into something solid and pulls the rest of itself after.
 
+And three known by their mouths:
+
+- **That Is Not a Yawn**: a hippopotamus has opened its mouth as far as it goes, with the core on its tongue, and the others are watching from the water.
+- **Mouth Full**: a puffin is standing at the door of its burrow with the core in its bill, so it cannot tell you about it.
+- **Mostly Plankton**: a whale shark has gone nearly all the way round the core, with its followers under its chin.
+
+They ask for a creature that warns, plainly and from a long way off, before it attacks, for a carrier that takes what it finds home in its bill and can be made to drop it, and for a gentle giant that lives on motes and never on prisms, which small creatures shelter under and a pilot can ride.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

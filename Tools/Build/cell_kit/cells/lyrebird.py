@@ -17,7 +17,7 @@ KEY = "lyrebird"
 SEED = 449
 NAME = "It Can Do You"
 DESCRIPTION = "A lyrebird has climbed its mound and put up its tail, and the core hangs in the middle of the lyre. Fly up the long curved plumes to where they curl over, and back down behind the core through a veil of feathers as thin as thread."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Feather", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Cone", "membrane": "Canopy", "cytoplasm": ("Feather", "layers"), "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living lyrebird, halfway through its list",
     "today": "every creature behaves as its own kind, wherever it is",

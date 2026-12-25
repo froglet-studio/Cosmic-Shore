@@ -16,7 +16,7 @@ KEY = "oldking"
 SEED = 307
 NAME = "The Old King"
 DESCRIPTION = "The skeleton of a tyrant stands with the core inside its ribs. Run the cage from hip to collar, thread the windows of the skull and go out between the teeth, or slalom the spines of its back to the tip of the tail."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Rootball", "membrane": "Strata", "cytoplasm": ("Grain", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a hunter that died standing, so long ago that ferns have grown round its feet and died back ten thousand times",
     "today": "a fallen giant lies down where it dies",

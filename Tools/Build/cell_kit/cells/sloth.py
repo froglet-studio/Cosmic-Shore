@@ -16,7 +16,7 @@ KEY = "sloth"
 SEED = 353
 NAME = "The Hammock"
 DESCRIPTION = "A sloth hangs from a bough with the core asleep on its belly. Fly between its long arms, up to the twelve claws that hold it all, and down through the fur that hangs from its back."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Dust", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Roots", "cytoplasm": ("Dust", "layers"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living sloth, which has not let go of this bough for a year",
     "today": "a core hangs in empty space and nothing holds it up",

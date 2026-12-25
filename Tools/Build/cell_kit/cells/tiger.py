@@ -16,7 +16,7 @@ KEY = "tiger"
 SEED = 311
 NAME = "Long Grass"
 DESCRIPTION = "A tiger is stalking over the top of the core. Go under its belly between the four legs, along the great bent back, round the curl of the tail, and lose it in the long grass at the wall."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Knot", "membrane": "Canopy", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living tiger in living grass, which has seen something",
     "today": "a hunter goes straight at what it wants",

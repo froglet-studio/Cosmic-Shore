@@ -15,7 +15,7 @@ KEY = "meerkats"
 SEED = 409
 NAME = "Somebody's Coming"
 DESCRIPTION = "Six meerkats stand round the core with their backs to it, and every one is watching a different piece of sky. Fly between them, up a striped back to the ears, and down through the burrows they came out of."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living family, taking turns, though nobody will admit whose turn it is",
     "today": "a creature learns that a hunter is near by being bitten",

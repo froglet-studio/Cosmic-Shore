@@ -1832,6 +1832,16 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 That Is Not a Yawn, Mouth Full, Mostly Plankton, and new dress for forty-five cells (2026-12-25)
+
+Drawn as the game draws them; the three new cells and three of the others were also seen in Amoebius. None opened in Unity. Toy Box, Cell Selector.
+
+1. **That Is Not a Yawn**: fly in between the tusks, round behind the core and out at the corner of the jaw. Is there room behind the core?
+2. **Mouth Full**: fly round the core between the two halves of the bill. Does it read as a puffin from the start?
+3. **Mostly Plankton**: fly the length of the back, then under the chin with the followers. Does the shark read whole from the start?
+4. **The forty-five from Low Tide to Long in the Tooth** used to wear the same core, wall and sky. Look at a few: does any wall or sky now hide its animal?
+5. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Up All Night, Already Too Late and Long in the Tooth (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

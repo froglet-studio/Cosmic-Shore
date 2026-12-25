@@ -16,7 +16,7 @@ KEY = "snail"
 SEED = 277
 NAME = "No Hurry"
 DESCRIPTION = "A snail has the core for its shell. Go in at the hole on the far side and wind out between the turns, slide under its foot, and see how far back its silver road goes."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Drop", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Drop", "layers"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living snail out for a walk after rain",
     "today": "every creature here is quick, and the slow ones are plants",

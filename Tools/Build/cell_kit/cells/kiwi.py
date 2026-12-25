@@ -15,7 +15,7 @@ KEY = "kiwi"
 SEED = 379
 NAME = "Nearly Time"
 DESCRIPTION = "A kiwi is out in the ferns with an egg inside it that takes up nearly all the room, and the egg is the core. Fly in through its side, all the way round the egg, and out along the bill to where it is sniffing the ground."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Chromatin", "membrane": "Canopy", "cytoplasm": ("Spore", "streams"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living kiwi, a day or two before it lays",
     "today": "a creature that breeds has its young appear beside it, all at once",

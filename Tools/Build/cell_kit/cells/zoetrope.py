@@ -15,7 +15,7 @@ KEY = "zoetrope"
 SEED = 271
 NAME = "Twelve Moments"
 DESCRIPTION = "One horse, one stride, twelve moments of it in a ring. Fly along beside them at a steady speed and the horse gallops. Above it a bird beats its wings, and below it a hare is running the other way."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Grain", "layers"), "sky": "Abyss"}
+PARTS = {"nucleus": "Armillary", "membrane": "Wicker", "cytoplasm": ("Grain", "layers"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a horse, a bird and a hare that crossed this cell once, each leaving itself behind twelve times in one stride",
     "today": "a trail remembers where a creature went",
