@@ -12,6 +12,7 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
     python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
+    python3 Tools/Build/cell_kit/cell.py --check --fresh          # the same, building every cell again (memory.py says what is remembered)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
 A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES,
@@ -55,6 +56,7 @@ for p in (HERE, os.path.dirname(HERE)):
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import cell_parts  # noqa: E402
+import memory  # noqa: E402
 import waiting  # noqa: E402
 import lifeforms as L  # noqa: E402
 import world as W  # noqa: E402
@@ -363,7 +365,23 @@ def report(m, w, fit, flora, fauna, Lad):
 
 
 def run(m, check):
+    """Check the cell, or check and write it. A check starts from the remembered world when there is one (memory.py)."""
+    kept = memory.recall(m) if check else None
+    if kept:
+        words = io.StringIO()
+        with contextlib.redirect_stdout(words):
+            ok = judge(m, *kept, check)
+        if ok:
+            print(words.getvalue(), end="")
+            return True
     w, fit = build(m)
+    ok = judge(m, w, fit, check)
+    if ok and check:
+        memory.remember(m, w, fit)
+    return ok
+
+
+def judge(m, w, fit, check):
     flora, fauna = cast(m)
     Lad = ladder(w, flora, fauna)
     report(m, w, fit, flora, fauna, Lad)
@@ -641,10 +659,12 @@ def main(argv):
             print(m.NAME + "".join(f"\n  {k:<6} {m.ORIGIN[k]}" for k in ORIGIN))
         return 0
     check = "--check" in argv
+    if "--fresh" in argv:
+        os.environ[memory.FRESH] = "off"                 # the processes that check the cells inherit it
     if not check and (not argv or argv[0] != "write"):
         print(__doc__)
         return 2
-    keys = [a for a in argv if a not in ("--check", "write")]
+    keys = [a for a in argv if a not in ("--check", "--fresh", "write")]
     if not check:
         clash = [f"  FAIL {m.NAME}: {why}" for m in cells(keys) for why in (taken(m),) if why]
         if clash:

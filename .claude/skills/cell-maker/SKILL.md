@@ -381,6 +381,7 @@ Most cells need three or four rounds. Show the person the pictures, not a descri
 ```bash
 python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, a waiting marker; prints the budget
 python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: every cell equals its Python and is flush
+python3 Tools/Build/cell_kit/cell.py --check --fresh        # the same, building every world again instead of recalling the ones that passed (memory.py)
 ```
 
 `write` refuses a world that clips, enters the nucleus, favours a team, or overspends the collider budget, and works the

@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-25-the-cell-kit-s-check-may-run-for-40-minu-7b79a8",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-25T21:25:32+00:00",
+  "area": "the ship gates",
+  "summary": "The cell kit's check may run for 40 minutes instead of 10 before ship_gates.py stops it, and it now remembers, outside the repo, the cells that already passed. Every other gate keeps its 600 s.",
+  "why": "With 466 cells one full run took over 9 minutes and timed out once when two ran side by side",
+  "branch": "claude/cell-check-memory",
+  "commit": "49f03fb55",
+  "paths": [
+    "Tools/Build/ship_gates.py"
+  ]
+}

@@ -31,6 +31,9 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
+# The cell kit's check builds every cell the first time on a machine (466 of them in December 2026) and remembers what passed
+# (cell_kit/memory.py), so its first run grows with the game and the next ones do not.
+LONGER_S = {'Tools/Build/cell_kit/cell.py': 2400}
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [
@@ -142,8 +145,9 @@ def tail(text, lines=3, width=220):
     return ' '.join(last)[:width]
 
 
-def run_one(script, args, root=ROOT, env=None, timeout=GATE_TIMEOUT_S):
+def run_one(script, args, root=ROOT, env=None, timeout=None):
     """(exit code, combined output). A missing script or a timeout is a failure, never a pass."""
+    timeout = timeout or LONGER_S.get(script, GATE_TIMEOUT_S)
     try:
         p = subprocess.run([sys.executable, script] + list(args), cwd=root, env=env, capture_output=True,
                            text=True, encoding='utf-8', errors='replace', timeout=timeout)
