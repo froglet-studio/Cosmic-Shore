@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Rest Is Done with Sticks, It Says No Bumping, and Shoes Off, and One at a Time (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Shadow puppets, dodgems and a bouncy castle". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Rest Is Done with Sticks**: Fly between a puppet and its shadow.
+2. **It Says No Bumping**: Drive in between the posts, weave through the poles, and find the man walking across to sort it out.
+3. **Shoes Off, and One at a Time**: Drop down the middle of a tower, go out through an arch and take the slide.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Smallest One Goes Last, Who Took One from the Bottom, and Thirty Pairs of Feet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Human towers, champagne towers and a paper dragon". Never run in Unity. Toy Box, Cell Selector.

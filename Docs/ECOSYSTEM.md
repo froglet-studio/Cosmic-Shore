@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Shadow puppets, dodgems and a bouncy castle** (2026-12-25), three cells:
+
+- **The Rest Is Done with Sticks**: Six leather shadow puppets on sticks round a lamp, and a long way behind each one its shadow, half as big again. There is a king, a demon, a bird, a horse, a crocodile and a moon with a rabbit in it.
+- **It Says No Bumping**: Four dodgem floors under four ceilings of live wire mesh. Every car has a driver, a pole up to the mesh and a spark at the top, and there is a queue outside.
+- **Shoes Off, and One at a Time**: A bouncy castle, with six towers of blown-up rings, sausage walls with arches in them, two slides, children in the air and the shoes in pairs by the door.
+
 **Human towers, champagne towers and a paper dragon** (2026-12-25), three cells:
 
 - **The Smallest One Goes Last**: Six towers made of people standing on each other's shoulders in a stone square, with the smallest on top putting a hand up, and the crowd leaning in round the bottom. One tower wobbles and one is coming down.
