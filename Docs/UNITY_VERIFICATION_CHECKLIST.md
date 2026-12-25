@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, It Has Thought About You to Everybody Knows How This Ends (2026-12-25, `claude/forest-cells-74`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pansyface,dragonfruit,bananaskin}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Thought About You: in along the whiskers, over the lip, round the core, and out behind the eyebrows.
+- [ ] No Dragons Were Used: in over the cut edge, through the dots, round the core, and out between the flames.
+- [ ] Everybody Knows How This Ends: in under one of the arms, up the inside of it, round the core, and look for the shoe.
+
 ## 🔴 Three forests, Nobody Will Sit Next to You to Three of Everything (2026-12-25, `claude/forest-cells-73`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{garlicbulb,chillipod,trillium}.py`.
