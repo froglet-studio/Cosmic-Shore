@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nearly Had It and Exact Change (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nearly Had It** (a claw machine): find the bear in the claw. Do the bear, elephant, rabbit and squid each read? Fly up the prize chute and out: is it wide enough at speed?
+2. **Exact Change** (a vending machine): fly down an empty spiral from end to end. Can you stay inside it at speed, and is it fun? Do the stuck bag and the arm reaching up for it read?
+
 ## 🔴 It Lives and Not Like That (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

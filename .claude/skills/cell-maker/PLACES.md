@@ -94,6 +94,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   every start. Give the belly a second colour or the coils merge, and make the head half as big again as looks right.
 - **Let the motes be the weather** (It Lives, Not Like That, 2026-12-25): `("Drop", "clumps")` reads as rain through a broken roof and `("Drop", "even")`
   as a spray, for no prisms at all. Pick the mote for what the room is doing, not only for its colour.
+- **A round body needs level courses** (Nearly Had It, 2026-12-25): balls tiled from a spiral of points looked smashed; the same balls laid in rows look
+  sewn. Limbs as short rings, not blocks. Eight toys at 1.6 times the size read where fifteen did not.
+- **A coil is a cave** (Exact Change): one rod wound at half size 100 with a pitch of 104 is a tunnel you can see out of, for 180 prisms.
 - **Clear glass is bars** (It Lives): twelve pale staves with every third left out make a jar that shows what is in it and can be flown into.
 - **Lay a slanting fin in level courses** (Master Plan): slanting rods stacked by height sit closer than they look, and half of them were cut.
 - **A cave can be a tube in the open** (One More Lap): bars for a wall let the whole sky in, and the enclosure is the run of pipe, half size 94,
