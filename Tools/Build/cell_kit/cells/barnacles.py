@@ -201,6 +201,8 @@ def build(w):
     ground(w, spots, heads)
     larvae(w)
     B.plots(w, W.WATER, 9, air=(760, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, plate=W.TEAMS[1], cirrus=W.TEAMS[2], door=W.TEAMS[2], larva=W.TEAMS[2], stalk=W.TEAMS[0], mussel=W.TEAMS[0], **{"goose head": W.TEAMS[0]})
     room.open_starts(w)
 
 

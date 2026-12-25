@@ -385,6 +385,12 @@ Lessons from the pictures so far:
   the windows and doors. Prefer it to scattering plates over a curve.
 - **Let the subject wear the core.** The core is the brightest thing in every cell, so ask what it could BE before asking what goes round it: a record's
   label (Side Two), the spores in an earthstar's bag (One Drop of Rain). Leave two or three windows so it shows.
+- **Scale the ground up until a pilot flies among it.** Nothing Sticks began with 330 small pegs and read as beads on a ball. Half as many, three
+  times as tall, made towers to fly between, and the same prisms filled the cell out to the wall. Cut the road as a valley: colour alone did not show it.
+- **When one part outweighs the rest, give it two teams and what you ride the third.** One team to all the spires of Rope Bridges failed the balance of
+  volumes. Two for the spires and one for every bridge, ledge and pennant passed, and the bridges show from anywhere.
+- **Look at a repaint beside the old picture, and undo it if it is no better.** Trees whose twigs and needles mix finely (Windbent, Spruce Towers) read
+  better with one team to a tree.
 - **A coil of coils gives a long flight with something to look at.** One small part repeated along a line that itself winds round the core (Two Metres:
   thread on a spool, spools in a tunnel, tunnel round the core) reads at all three sizes. Break it once: the stretch let down is what people remember.
 - **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,

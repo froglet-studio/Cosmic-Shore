@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -20,6 +21,7 @@ ORIGIN = {
     "today": "a hollow thing is hollow from the start",
     "needs": "a fruit that is solid until creatures eat their way into it, and then is a room",
 }
+SKIN, PULP = W.TEAMS[2], W.TEAMS[1]                             # one team to the fruit, one to what is in it and holds it
 N = 13
 RIBS = 12
 
@@ -86,7 +88,6 @@ def build(w):
     seat = [int((j + 0.5) / N * n) for j in range(N)]
     k = 0
     spots = []
-    teams = T.share([(172, 122, 146, 98, 158)[j % 5] ** 2 for j in range(N)])
     for j, i in enumerate(seat):                                # first the pumpkins, to one side and the other
         p, g = path[i], W.unit(path[min(n - 1, i + 1)] - path[i - 1])
         d = W.unit(p)
@@ -103,9 +104,8 @@ def build(w):
             c = W.unit(c) * (T.FLOOR + R * flat + 6)
         spots.append((c, R))
         up = W.unit(W.unit(c) + T.round_about(W.unit(c), j * 2.2) * 0.42 * (j % 3 != 0))
-        dom = teams[j]
         doors = [(j * 1.3, 0.62, 0.42), (j * 1.3 + 2.7, 0.42, 0.34)] + ([(j * 1.3 + 4.4, 0.55, 0.25)] if R > 130 else [])
-        pumpkin(w, c, up, R, flat, dom, T.after(dom, 1 + (j // 3) % 2), j, doors)
+        pumpkin(w, c, up, R, flat, SKIN, PULP, j, doors)
     for j, d in enumerate(T.spread(9, 737, jitter=0.4)):          # some climbed: they hang from the roof on ropes of vine
         R = (104, 132, 88)[j % 3]
         c = d * (1000 - R * 0.9 - 40 * (j % 2))
@@ -116,7 +116,7 @@ def build(w):
         spots.append((c, R))
         d = W.unit(c)
         dom = W.TEAMS[(j + 1) % 3]
-        pumpkin(w, c, d, R, 1.05, dom, T.after(dom, 1 + j % 2), j + 20, [(j * 1.7, 0.66, 0.44), (j * 1.7 + 3, 0.45, 0.36)])
+        pumpkin(w, c, d, R, 1.05, SKIN, PULP, j + 20, [(j * 1.7, 0.66, 0.44), (j * 1.7 + 3, 0.45, 0.36)])
         for q in range(3):                                      # and the vine that holds each runs on under the roof
             o = T.round_about(d, q * math.tau / 3 + j)
             top = c + d * R * 1.32
@@ -155,6 +155,8 @@ def build(w):
             if clear(b, 26):
                 w.sow(b, b, W.BED)
         k += 1
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, leaf=W.TEAMS[0], vine=W.TEAMS[0], tendril=W.TEAMS[0], rope=PULP, stem=PULP)
 
 
 SHOTS = {"whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48}}

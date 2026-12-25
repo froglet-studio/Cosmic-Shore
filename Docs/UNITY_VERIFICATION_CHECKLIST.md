@@ -2436,6 +2436,14 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: Nothing Sticks, and eleven cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Sticks**: follow the clean road up behind the rolling drop, go in at its back and out at its front. Is the road easy to see from a ship?
+2. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges**
+   (recoloured, no form changed): does each kind of thing read as one thing from across the cell?
+
 ## 🔴 Cell kit: Two Metres, and eight cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.

@@ -150,6 +150,8 @@ def build(w):
         tails(w, k, *h)
     star(w)
     roads(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, dust=W.TEAMS[2], ice=W.TEAMS[0], road=W.TEAMS[1], flare=W.TEAMS[1], ion=W.TEAMS[1])
 
 
 def by(k, a, b, c, ta, tb, tc, fov=86):
