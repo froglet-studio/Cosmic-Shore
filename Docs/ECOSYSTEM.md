@@ -14608,6 +14608,14 @@ And three that are in no hurry:
 
 They ask for a creature that is slow until it has warmed itself at the core, for a sleeper that everything else can live round, and for a surface that light creatures stand on and feel ripples through.
 
+And three that are each very good at one thing:
+
+- **It Has All Day**: a shoebill is standing among the papyrus with its enormous bill over the core, not moving.
+- **It Lets Go on Purpose**: a gibbon is hanging from a branch by one hand with the core in its feet, and its other arm is already on its way to the next branch.
+- **All Night, Every Night**: a cricket has put up its wings and is singing, with the core between them. The clear panes in the wings can be flown through, and its feelers go right round the cell.
+
+They ask for a hunter that waits in one place and moves once, for a swinger that goes from spindle to spindle by its hands, and for a singer that its own kind can hear across the cell.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -1840,6 +1840,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has All Day, It Lets Go on Purpose and All Night, Every Night (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has All Day**: from the start, does the bill read as a shoebill's? Fly along its edge to the hook and up between the eyes.
+2. **It Lets Go on Purpose**: fly up the arm to the hand on the branch, then along the other arm. Does the face read?
+3. **All Night, Every Night**: fly in through a pane of one wing and out through the other. Do you fit?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Ten More Minutes, Not Before Thursday and It Has Never Got Its Feet Wet (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

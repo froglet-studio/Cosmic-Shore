@@ -15,7 +15,7 @@ import world as W
 KEY = "pondskater"
 SEED = 719
 NAME = "It Has Never Got Its Feet Wet"
-DESCRIPTION = "A pond skater is standing on the water with the core under it. It is listening with its feet, and it knows you are here. Fly under the arches of its legs, down one of them to the dent it makes, and low across the water between the willow leaves. Try not to splash."
+DESCRIPTION = "A pond skater is standing on the water with the core under it. It is listening with its feet, and it knows you are here. Fly under the arches of its legs, down one of them to the dent it makes, and low across the water between the willow leaves. Then go under, where every foot throws a dark spot with a bright ring round it on the floor of the pond."
 PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living pond skater and a very still evening",
@@ -111,6 +111,29 @@ def skater(w):
         w.rod([hold(e + z * q + Z * m * q * 0.3, 480, 1125) for q in (20, 56, 92)], 17, 15, 34, WATER, normal=Y)
 
 
+def bottom(w):
+    """The floor of the pond. A dent in the water is a lens the wrong way round: under each foot a dark patch with a bright ring."""
+    spots = [at((f @ X) * 0.50 + 40, 0, (f @ Z) * 0.50 - 30) for f in FEET]
+    st = 52.0
+    for i in range(-13, 14):
+        for j in range(-13, 14):
+            x, z = (i + 0.5 * (j % 2)) * st, j * st
+            p = at(x, -925 + 9 * math.sin(0.03 * x) * math.cos(0.026 * z), z)
+            if np.linalg.norm(p) > 1130:
+                continue
+            d = min(math.hypot(x - s @ X, z - s @ Z) for s in spots)
+            if d > 172:
+                w.part = "floor"
+                w.plate(p, Y, X, (45, 16, 45), LEAF if (3 * i + j) % 7 else W.BLUE)
+    for f, s in zip(FEET, spots):
+        w.part = "bright"
+        w.ring(s - Y * 905, Y, 136, 46, 24, 19, SKATER, face="axis")
+        for k in range(5):                                                 # and the light on its way there
+            d = X * math.cos(k * math.tau / 5) + Z * math.sin(k * math.tau / 5)
+            a, b = f + Y * (FLAT - 40) + d * 150, s - Y * 860 + d * 136
+            w.rod([a + (b - a) * t for t in (0.06, 0.24, 0.42, 0.60, 0.78, 0.94)], 9, 8, 60, W.BLUE, normal=Z)
+
+
 def leaves(w):
     """Willow leaves, come down since this morning. Each one is a boat until it isn't."""
     for k, (x, z, a, L) in enumerate(((20, 760, 0.3, 480), (60, -820, 2.5, 430), (-880, 0, 1.4, 420), (930, 40, 1.8, 430), (290, 470, -0.7, 330))):
@@ -133,7 +156,8 @@ def build(w):
     skater(w)
     leaves(w)
     water(w)
-    B.first(w, "eye", "beak", "head", "feeler", "arm", "foot", "tail", "keel", "knee", "leg", "back", "silver", "leaf", "ring", "water")
+    bottom(w)
+    B.first(w, "eye", "beak", "head", "feeler", "arm", "foot", "tail", "keel", "knee", "leg", "back", "silver", "leaf", "ring", "bright", "water", "floor")
     B.plots(w, W.BED, 9, air=(430, 460))
     B.plots(w, W.LEDGE, 4, air=(700, 1080))
     B.plots(w, W.CLIMB, 5, air=(430, 470))
@@ -144,7 +168,7 @@ def build(w):
 SHOTS = {
     "whole": {"pos": at(-40, 160, 1140).tolist(), "target": at(0, 20, 0).tolist(), "fov": 110},
     "face": {"pos": at(-1000, 560, 420).tolist(), "target": at(-420, 560, 40).tolist(), "fov": 92},
-    "above": {"pos": at(300, 1100, 200).tolist(), "target": at(0, 0, 0).tolist(), "fov": 108},
+    "under": {"pos": at(380, -640, 860).tolist(), "target": at(-60, -860, -40).tolist(), "fov": 108},
     "water": {"pos": at(-620, -260, 1000).tolist(), "target": at(100, -380, 0).tolist(), "fov": 100},
 }
 FLORA = [
