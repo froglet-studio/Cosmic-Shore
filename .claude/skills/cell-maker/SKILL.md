@@ -456,6 +456,8 @@ Lessons from the pictures so far:
   have, fixed it and looked better than either (The Crooked Wood). `paint` takes a function of (where, index).
 - **A building wrapped round the core is a strong whole:** a few floors, winding walls between them, and corridors that run its full length (Rise and Sink).
   Leave it open at the end the camera sees, so that the storeys show.
+- **`w.plate` takes the full width, thickness and length, never halves.** Halves turn rings, arches and wheels into dotted beads.
+- **Keep the line behind each camera clear:** no tree within about 0.7 radians of the camera's bearing. One trunk near the lens hides the whole subject.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
