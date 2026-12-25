@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A floor that never repeats, giant yo-yos and a refinery** (2026-12-25), three cells:
+
+- **Never the Same Floor Twice**: six great round floors laid with the two rhombs of a Penrose tiling, some dished and one flat, each with an open five-petalled rose in the middle to fly through.
+- **Asleep on Its String**: nine giant yo-yos and ten giant hands in eight tricks, among them the sleeper, rock the baby, walk the dog and round the world.
+- **It Takes a Week to Start**: five refineries, each with two columns wrapped in stairs and landings, round gas tanks on legs, a furnace, floating-lid tanks and a flare, joined by racks of pipe.
+
 **Stone towers, thirteen solids and wind chimes** (2026-12-25), three cells:
 
 - **Slightly Sour Rain**: thirty or so ribbed towers of rain-worn stone, narrow at the foot and wooded on top, beside one river that goes all the way round, with rafts on it and long scarves of mist at two heights.

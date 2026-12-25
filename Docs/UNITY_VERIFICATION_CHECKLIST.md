@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Never the Same Floor Twice, Asleep on Its String and It Takes a Week to Start (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A floor that never repeats, giant yo-yos and a refinery". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Never the Same Floor Twice**: skim one floor from the rim to the middle and go through the rose. Can you tell the two tiles apart at speed?
+2. **Asleep on Its String**: follow a string down from a finger and go through the gap between the two halves. Is the gap wide enough for every vessel?
+3. **It Takes a Week to Start**: go from the furnace up round the tall column and down between the tanks. Does any pipe catch you out?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Slightly Sour Rain, Thirteen and No More and Any Breath at All (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Stone towers, thirteen solids and wind chimes". Never run in Unity. Toy Box, Cell Selector.
