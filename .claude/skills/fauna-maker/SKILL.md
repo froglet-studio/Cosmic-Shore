@@ -499,6 +499,8 @@ named in at least one round):
 - **Lay a standing part flat.** A stegosaur's plates seen from above are a line. Laid out to each side, as if pressed in a book, both readers named it at once, 5 out of 5.
 - **Side limbs near a tail's end take no sway of their own.** The tail already carries them; with the tail's sway as well, the four spikes swung through each other.
 - **A thing it carries can name it.** A round beetle is any beetle; a round beetle with a ball held in its hind legs is a dung beetle. Leave a gap, or the ball is its abdomen.
+- **A spar limb is a zigzag up close.** A folding arm drawn as `design="spar"` read as a curled horn; as two ribs with clean edges it was a jack-knife. Use spar for thorns and tails.
+- **Width names a bug.** A water scorpion with a wide shield and a wide leaf was a horseshoe crab; the same limbs on a body a quarter narrower were named at once.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten

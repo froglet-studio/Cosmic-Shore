@@ -1581,6 +1581,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eadc1ab7482c4a92ec60db47d52ccba0, type: 2}
     - {fileID: 11400000, guid: c75b850c40180f3492de9b2593b12452, type: 2}
     - {fileID: 11400000, guid: f8d55a378957c27aa167dc010a74fe36, type: 2}
+  - Name: Ichthyosaur
+    ElementConfigs:
+    - {fileID: 11400000, guid: d1309bda03cda7c835187a03f305f88d, type: 2}
+    - {fileID: 11400000, guid: 984ea43093cf7550b76723669dcde6b7, type: 2}
+    - {fileID: 11400000, guid: ff8677937b6e670167faa1b80d8f8672, type: 2}
+    - {fileID: 11400000, guid: 5cad71e239fea688190592f710a4060d, type: 2}
+  - Name: Wobbegong
+    ElementConfigs:
+    - {fileID: 11400000, guid: d0ff74f439608f06fa15d6c3d0673ffe, type: 2}
+    - {fileID: 11400000, guid: 64312e1b2edc3d83b51126f57c0661bc, type: 2}
+    - {fileID: 11400000, guid: 903b7512333e5b6ea6eda4ee053dc3d7, type: 2}
+    - {fileID: 11400000, guid: e87650b12fa70ac133f254350da1a4d5, type: 2}
+  - Name: Waterscorpion
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0d474211061529d6aefd4c848da7ae56, type: 2}
+    - {fileID: 11400000, guid: cddc724e4965133bfffc7691dc081961, type: 2}
+    - {fileID: 11400000, guid: a5eb6350a813cd8a29707260a8150595, type: 2}
+    - {fileID: 11400000, guid: 704684d6f1d6e7cb1ff50030eaa9cae2, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3197,6 +3215,12 @@ MonoBehaviour:
     Description: "A back like an upturned boat, two files of tall kites standing off it, and four spikes at the end of the tail. It is all at the back."
   - Species: Dungbeetle
     Description: "A face like a rake, two digging arms, and a ball twice its own size held behind it. It walks backwards in a perfectly straight line. Do not ask what is in the ball."
+  - Species: Ichthyosaur
+    Description: "A long toothed beak, eyes like dinner plates and a crescent for a tail. It used to walk. It thought better of it."
+  - Species: Wobbegong
+    Description: "A wide flat shark with a fringe of leafy tassels where its face should stop. You were about to say there was nothing there."
+  - Species: Waterscorpion
+    Description: "A dead leaf with folding knives in front and a breathing straw behind, as long as the rest of it. Something always comes to look at a leaf."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

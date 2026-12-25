@@ -2039,6 +2039,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 55. **Goose, Cordylus** (an armadillo girdled lizard): ride each in all four elements. Does the Goose beat from the shoulder while its neck stays still, do the wingtip feathers stay joined to the wing, and do the Cordylus's rows of tiles follow its body as it bends without crossing?
 56. **Gharial, Catfish, Kabuto** (a Japanese rhinoceros beetle): ride each in all four elements. Does the Gharial's tail do the swimming while its snout stays straight, do the Catfish's whiskers feel about without crossing its face, and does the Kabuto walk with three limbs down at a time?
 57. **Lyrebird, Stegosaur, Dungbeetle** (a dung beetle with its ball): ride each in all four elements. Does the Lyrebird's tail follow late without its two curls crossing, do the Stegosaur's four spikes stay spread as the tail swings, and does the Dungbeetle's ball stay round and joined to its hind legs?
+58. **Ichthyosaur, Wobbegong, Waterscorpion**: ride each in all four elements. Does the Ichthyosaur swim with its tail while its front stays stiff, do the Wobbegong's tassels drift without crossing its face, and do the Waterscorpion's knives open and shut without passing through its face?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
