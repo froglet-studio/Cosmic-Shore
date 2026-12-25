@@ -105,8 +105,8 @@ def house(w, c):
     for i in range(16):
         q = math.tau * i / 16
         w.plate(P(52, q, -10), c.d(0, 0, 1), c.d(math.cos(q), -math.sin(q)), (38, 4, 18), W.BLUE)
-    hour = k * 2 + 1
-    for q, long, wide in ((math.tau * hour / 12, 44, 12), (0.04, 68, 8)):
+    hour = k * 2 + 1                                             # x runs to the left of whoever is looking, so the hands are turned back
+    for q, long, wide in ((-math.tau * hour / 12, 44, 12), (-0.04, 68, 8)):
         w.part = "hand"
         w.plate(P(long * 0.5, q, 9 if long < 50 else 34), c.d(0, 0, 1), c.d(math.sin(q), math.cos(q)), (wide, 6, long), light)
         w.plate(P(long * 0.72, q, 17 if long < 50 else 42), c.d(0, 0, 1), c.d(math.sin(q + 0.785), math.cos(q + 0.785)), (wide * 1.7, 7, wide * 1.7), light)

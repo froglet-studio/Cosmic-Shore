@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A crossword to fly through, a wormhole and a drive-in cinema** (2026-12-25), three cells:
+
+- **Four Down, Five Letters**: forty-six real words crossing in three directions through a lattice of open cubes, over a round crossword grid, with pencils and rubbers left lying about.
+- **Both Clocks Are Right**: two wormholes drawn as grids of hoops, wide at the mouths and narrow at the throat, with bent light going through, a convoy of ships in each and a clock beside every mouth telling a different time.
+- **Nobody Is Watching the Film**: three big screens showing a saucer, a monster and a sunset, rows of parked cars in front of each, projector huts with their beams, a kiosk with a giant bucket of popcorn and a lamp-lit arrow.
+
 **Ski slopes, endless roadworks and a salt works** (2026-12-25), three cells:
 
 - **Pizza, Not Chips**: six mountains round the world, each with a run winding down it between gates, skiers, chairlifts from foot to summit, fir woods in the valleys and two ski jumps with somebody in the air.

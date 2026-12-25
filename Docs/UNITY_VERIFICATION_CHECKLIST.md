@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Four Down, Five Letters, Both Clocks Are Right and Nobody Is Watching the Film (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A crossword to fly through, a wormhole and a drive-in cinema". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Four Down, Five Letters**: fly along a word reading it, then turn at a shared letter and read the next. Do the letters read the right way round from the front?
+2. **Both Clocks Are Right**: go in at one mouth, keep with the convoy through the throat, and come out at the other. Is the throat wide enough at full speed?
+3. **Nobody Is Watching the Film**: come in down a projector's beam to its screen, then weave back between the rows. Can you tell what each film is from the back row?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Pizza, Not Chips, Expect Delays Until Spring and Pass It Down, Would You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Ski slopes, endless roadworks and a salt works". Never run in Unity. Toy Box, Cell Selector.
