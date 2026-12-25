@@ -683,7 +683,7 @@ def main(argv):
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1
-    print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells")
+    print(f"\n{'OK' if all(ok) else 'FAIL'} - {sum(ok)} of {len(ok)} cells passed")
     return 0 if all(ok) else 1
 
 

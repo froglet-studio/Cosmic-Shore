@@ -393,6 +393,14 @@ Lessons from the pictures so far:
   better with one team to a tree.
 - **Two simple things that hold each other beat one complicated thing.** Hitching a Ride is hooks and loops and was right on the first drawing: each
   loop is also a gate to fly through, and the picture explains itself. Then pick the wall that belongs to the subject (hairs, for a fleece).
+- **From forty forests** (the forest thread, 2026-12-25):
+  - One familiar made thing, hollow, wrapped once round the core, reads at a glance: a snowman, a pram, a bell, a watering can. Flat stacked pages
+    never read, after three redraws.
+  - Subject in one team, its trim in a second, what grows round it in the third. Where several like parts stand side by side (nine reeds, the panels of
+    a parachute), alternate two teams, or they melt into a wall.
+  - A hole shows the core only if it lies on the straight line from the camera to the middle: work out its direction from the camera's position.
+  - Balancing thins the heaviest team to a fifth at most, so give that team plates 10 to 15 thick from the start and they stay solid.
+  - Turn a rod's wide face to the camera with `normal=`, or a thinned trunk vanishes edge-on. Keep trees and tall grass 330 to 560 from every shot.
 - **A coil of coils gives a long flight with something to look at.** One small part repeated along a line that itself winds round the core (Two Metres:
   thread on a spool, spools in a tunnel, tunnel round the core) reads at all three sizes. Break it once: the stretch let down is what people remember.
 - **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,
