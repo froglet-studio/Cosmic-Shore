@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import bodies as B
 import detail as D
 import room
@@ -207,6 +208,7 @@ def build(w):
     water(w)
     reeds(w)
     hearts(w)
+    detail.paint(w, ripple=W.BLUE, reed=W.BLUE, blade=W.TEAMS[0], wing=W.TEAMS[2], **{"small heart": W.TEAMS[2], "his body": W.TEAMS[0], "her body": W.TEAMS[1]})
     B.first(w, "blade")
     B.plots(w, W.BASKET, 9, air=(600, 820))
     B.plots(w, W.WATER, 9, air=(700, 1080))

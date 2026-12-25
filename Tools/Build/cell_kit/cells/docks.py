@@ -85,7 +85,7 @@ def ship(w, k):
         for j in range(3):
             for q in range(max(1, tall - (j == 1) * int(rng.integers(0, 2)))):
                 c = at(f, (j - 1) * (BW + 2), 34 + BH * q + BH / 2)
-                box(w, c, W.unit(c), go, W.TEAMS[int(rng.integers(3))])
+                box(w, c, W.unit(c), go, W.TEAMS[int(rng.integers(3)) % 2])
     w.sow(at(-0.80, 0, 232), d, W.BASKET)
     return base
 
@@ -163,7 +163,7 @@ def yard(w, k):
             g = W.unit(go - up * (go @ up))
             tall = int(rng.integers(1, 6))
             for q in range(tall):
-                box(w, up * (470 + BH * (q + 0.5)), up, g, W.TEAMS[int(rng.integers(3))])
+                box(w, up * (470 + BH * (q + 0.5)), up, g, W.TEAMS[int(rng.integers(3)) % 2])
             if i == 1 and r == 0:
                 w.sow(up * (474 + BH * tall), up, W.BASKET)
 
@@ -207,6 +207,8 @@ def build(w):
         crane(w, k)
         yard(w, k)
     ground(w)
+    gold, iron = W.TEAMS[2], W.TEAMS[1]
+    detail.paint(w, crane=gold, boom=gold, mast=gold, cab=gold, trolley=gold, quay=gold, hull=iron, bridge=iron, bollard=iron)
 
 
 def shot(k, f, s, z, f2, s2, z2, fov=86):
