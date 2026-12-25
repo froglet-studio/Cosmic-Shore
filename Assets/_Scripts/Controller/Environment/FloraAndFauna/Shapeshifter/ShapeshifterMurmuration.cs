@@ -118,6 +118,10 @@ namespace CosmicShore.Gameplay
             /// Roll x its turn cap a step, so its thinnest axis follows the field's surface normal at level RLev (or its
             /// own level + Sl when RLev is negative). Drawing only: 0 leaves every place and heading exactly as before.</summary>
             public float Roll = 0f, RLev = -1f;
+            /// <summary>Conveyor (2026-12-25, whole-body travel): each member keeps a direction along the colony's medial line and
+            /// streams that way over the surface until it is within CEnd (share of the body's length) of the head or tail, then
+            /// turns back, so members travel the whole body. Conv blends it with the side-axis stream: 0 = as before.</summary>
+            public float Conv = 0f, CEnd = 0.12f;
             public int Style = 1, Cycle = 240;
 
             /// <summary>The lab's "balanced" recipe (stage 2, plain pull seed 2; the ecology page's recipe.json).</summary>
@@ -141,6 +145,7 @@ namespace CosmicShore.Gameplay
                     case "sl": Sl = v; return true; case "pa0": Pa0 = v; return true; case "tilt": Tilt = v; return true;
                     case "wc": Wc = v; return true; case "eps": Eps = v; return true; case "mmin": MMin = v; return true;
                     case "roll": Roll = v; return true; case "rlev": RLev = v; return true;
+                    case "conv": Conv = v; return true; case "cend": CEnd = v; return true;
                     case "mmax": MMax = v; return true; case "style": Style = (int)v; return true; case "cycle": Cycle = (int)v; return true;
                 }
                 return false;
@@ -164,6 +169,8 @@ namespace CosmicShore.Gameplay
             public readonly float Area;
             public float Cx, Cy, Cz, X0, X1, Len, Vox;
             public byte[][][] Lev;          // [level][phase][voxel], 0..255
+            /// <summary>The medial line per phase (school.js makeField F.med): the ends along x and a unit tangent per x slice.</summary>
+            public float[] MedX0, MedX1; public float[][] MedT;
             byte[][][] _max;                // the largest value within two voxels, per level and phase (built lazily)
             readonly byte[][] _occ;         // [phase][voxel] 0/1 (the target)
             readonly float[][] _spine;      // [phase][stations x 3] (station places along the body, sorted by x)
@@ -208,9 +215,42 @@ namespace CosmicShore.Gameplay
                         for (int ww = 0; ww < W; ww++)
                             if (o[(dd * Hh + hh) * W + ww] != 0) { cx += ww; cy += hh; cz += dd; m++; if (ww < x0) x0 = ww; if (ww > x1) x1 = ww; }
                 Cx = (float)(cx / m); Cy = (float)(cy / m); Cz = (float)(cz / m); X0 = x0; X1 = x1; Len = x1 - x0 + 1; Vox = (float)m;
+                Medial();
                 _max = new byte[Sig.Length][][];
                 for (int l = 0; l < Sig.Length; l++) _max[l] = new byte[K][];
                 Built = true;
+            }
+
+            // centroid (y, z) of every x slice of the target solid, gaps filled, smoothed over 9 slices; tangent from 5 slices apart
+            void Medial()
+            {
+                MedX0 = new float[K]; MedX1 = new float[K]; MedT = new float[K][];
+                var cy = new float[W]; var cz = new float[W]; var cnt = new float[W]; var sy = new float[W]; var sz = new float[W];
+                for (int k = 0; k < K; k++)
+                {
+                    var o = _occ[k]; int m0 = W, m1 = 0;
+                    Array.Clear(cy, 0, W); Array.Clear(cz, 0, W); Array.Clear(cnt, 0, W);
+                    for (int d = 0; d < D; d++)
+                        for (int h = 0; h < Hh; h++)
+                            for (int w = 0; w < W; w++)
+                                if (o[(d * Hh + h) * W + w] != 0) { cy[w] += h; cz[w] += d; cnt[w]++; }
+                    for (int w = 0; w < W; w++) if (cnt[w] > 0) { cy[w] /= cnt[w]; cz[w] /= cnt[w]; if (w < m0) m0 = w; if (w > m1) m1 = w; }
+                    for (int w = 0; w < W; w++)
+                    {
+                        if (cnt[w] > 0) continue;
+                        int a = w, b = w; while (a > 0 && cnt[a] == 0) a--; while (b < W - 1 && cnt[b] == 0) b++;
+                        float ya = cnt[a] > 0 ? cy[a] : cy[b], yb = cnt[b] > 0 ? cy[b] : ya, za = cnt[a] > 0 ? cz[a] : cz[b], zb = cnt[b] > 0 ? cz[b] : za, f = b > a ? (float)(w - a) / (b - a) : 0;
+                        cy[w] = ya + (yb - ya) * f; cz[w] = za + (zb - za) * f;
+                    }
+                    for (int w = 0; w < W; w++) { float a = 0, b = 0; for (int q = -4; q <= 4; q++) { int u = Math.Max(0, Math.Min(W - 1, w + q)); a += cy[u]; b += cz[u]; } sy[w] = a / 9; sz[w] = b / 9; }
+                    var t = new float[W * 3];
+                    for (int w = 0; w < W; w++)
+                    {
+                        int a = Math.Max(0, w - 2), b = Math.Min(W - 1, w + 2); float dx = b - a, dy = sy[b] - sy[a], dz = sz[b] - sz[a], l = MathF.Sqrt(dx * dx + dy * dy + dz * dz);
+                        if (l == 0) l = 1; t[w * 3] = dx / l; t[w * 3 + 1] = dy / l; t[w * 3 + 2] = dz / l;
+                    }
+                    MedX0[k] = m0; MedX1[k] = m1; MedT[k] = t;
+                }
             }
 
             void Tube(byte[] occ, float[] st, float r)
@@ -343,6 +383,7 @@ namespace CosmicShore.Gameplay
         public readonly bool[] ThinUp;
         readonly float[] _hl, _hw, _rr, _lam, _vcap, _tcap, _acap, _ux, _uy, _uz, _bulk;
         readonly byte[] _far;
+        readonly sbyte[] _cdir;     // the conveyor's direction per member: +1 toward the head, -1 toward the tail
         int _t;
 
         // vacancy: a coarse grid (cells of two voxels) of the shape minus the members' own bulk
@@ -371,6 +412,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < n; i++) ThinUp[i] = true;
             _hl = new float[n]; _hw = new float[n]; _rr = new float[n]; _lam = new float[n]; _vcap = new float[n]; _tcap = new float[n]; _acap = new float[n];
             _ux = new float[n]; _uy = new float[n]; _uz = new float[n]; _bulk = new float[n]; _far = new byte[n];
+            _cdir = new sbyte[n]; for (int i = 0; i < n; i++) _cdir[i] = (sbyte)(i % 2 == 1 ? -1 : 1);
             for (int i = 0; i < n; i++)
             {
                 _hl[i] = halfLength[i] / UnitsPerVoxel; _hw[i] = halfWidth[i] / UnitsPerVoxel; _rr[i] = MathF.Sqrt(_hl[i] * _hw[i]);
@@ -536,6 +578,16 @@ namespace CosmicShore.Gameplay
                         float gx = _a2[1] / q, gy = _a2[2] / q, gz = _a2[3] / q;
                         tx = gy * az - gz * ay; ty = gz * axl - gx * az; tz = gx * ay - gy * axl;
                         if (P.TFull > 0) { float tl = MathF.Sqrt(tx * tx + ty * ty + tz * tz), k2 = Math.Min(1, tl / P.TFull) / (tl > 0 ? tl : 1); tx *= k2; ty *= k2; tz *= k2; }
+                    }
+                    if (P.Conv > 0 && q > 1e-4f)
+                    {
+                        int mk = (int)MathF.Round(ph, MidpointRounding.AwayFromZero) % K, xi = Math.Max(0, Math.Min(F.W - 1, (int)MathF.Round(x, MidpointRounding.AwayFromZero)));
+                        float at = Math.Max(0, Math.Min(1, (x - F.MedX0[mk]) / Math.Max(1, F.MedX1[mk] - F.MedX0[mk])));
+                        if (at > 1 - P.CEnd) _cdir[i] = -1; else if (at < P.CEnd) _cdir[i] = 1;
+                        float gx = _a2[1] / q, gy = _a2[2] / q, gz = _a2[3] / q, mx = F.MedT[mk][xi * 3], my = F.MedT[mk][xi * 3 + 1], mz = F.MedT[mk][xi * 3 + 2], dn = mx * gx + my * gy + mz * gz;
+                        float cx = (mx - dn * gx) * _cdir[i], cy = (my - dn * gy) * _cdir[i], cz = (mz - dn * gz) * _cdir[i], cl = MathF.Sqrt(cx * cx + cy * cy + cz * cz);
+                        if (cl == 0) cl = 1;
+                        tx = tx * (1 - P.Conv) + P.Conv * cx / cl; ty = ty * (1 - P.Conv) + P.Conv * cy / cl; tz = tz * (1 - P.Conv) + P.Conv * cz / cl;
                     }
                     float on = Math.Min(1, _a[0] / 0.1f) * Math.Min(1, q / 0.004f), cv = P.Circ * _vcap[i] * on;
                     dx = nx + tx * cv; dy = ny + ty * cv; dz = nz + tz * cv;
