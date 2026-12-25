@@ -2416,6 +2416,15 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Strainer, and ships, kites and a typewriter in one colour each (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, The Strainer.
+
+1. Enter a pipe under the dome and ride its loop right round. Is the pipe wide enough at speed, and can you leave through a gap?
+2. Fly between the pipes and the core. Do the purple and orange fingers read as two hands meshed together?
+3. **Ship Graveyard**, **Full Sail**, **Kite Day**: does each ship and each kite read as one thing from across the cell?
+4. **Carriage Return**: skim the keys. Do you see at once that you are inside a typewriter?
+
 ## 🔴 Cell kit: The Clutch and Hanging Balance (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector, The Clutch.

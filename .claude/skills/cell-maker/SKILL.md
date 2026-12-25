@@ -360,6 +360,12 @@ Lessons from the pictures so far:
   metal's colour. A wall that is itself a crowd (Plumage, Ripples) hides flowers the same way; Veins does not.
 - **A manufactured thing is one colour and white.** A carousel's canvas, a snow globe's base or a thread's beads in all three teams is confetti;
   in one team with pale stripes it is recognised at once, and the next ride along takes the next team.
+- **Colour a machine by material**: keys, ink and brass each took one team in Carriage Return, and steel and paper stayed pale. Of many like
+  things (ships, kites), each takes one team from end to end. The ground under them goes pale, with a coloured line here and there.
+- **Two teams meshed on a third** (The Strainer: purple and orange fingers round a blue pipe) stay clear at any distance, because each team
+  keeps to its own strip. A pipe reads from outside by what grips it, and from inside by its rings: 110 u across is the least to fly.
+- **Cover a bright core that fights the subject** with a casing the subject would really have, rather than trying other cores.
+- **An even step picks one kind of site.** `(A, B)[k % 2]` in a loop that steps by 8 sows only A; use `k // 8 % 2`.
 - **`bodies.first(w, "eye", "tooth", ...)`**, called once after the subject is built and before `plots`, moves small parts to the front of the
   list, so the hide gives way to them. Parts fanned from one root (feathers, toes) still crush each other: start each a little way out.
 - **A ring of moments is a flip book.** One Throw sets twelve stages of one movement round the core, so the pilot's own flight plays it.
