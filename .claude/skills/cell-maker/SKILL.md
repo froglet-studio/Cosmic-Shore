@@ -353,6 +353,9 @@ Lessons from the pictures so far:
 - **Tall pairs that lean in and almost meet make a tunnel you can leave.** The slot overhead is the way out, and the row of tips draws the line ahead.
 - **Repaint before you rebuild.** Of 200 older cells looked at together, the ten weakest all had a good form dealt out in three teams. One
   `detail.paint` line each, thing by thing (dragon gold, roofs purple, walls cyan), fixed all ten; no form was changed.
+- **One great round sheet behind the core reads from any distance.** All Bluff, a frilled lizard, holds the core in its open mouth with the frill
+  spread behind it, and needs only about 6,000 prisms.
+- **Give the ground the team its subject uses least.** An anteater vanished on orange ground that matched its tongue, and stood out on violet.
 - **The dark sky is worn out as an answer.** `Abyss` is on more than a third of all cells. Take it when the form is made of thin lines; under big solid
   bodies choose one of the other skies, or the cells start to look like one another.
 - **Two sides are two colours, and the ground is the third.** Endgame's chessmen had gold collars on blue and purple bodies and read as jars; one
