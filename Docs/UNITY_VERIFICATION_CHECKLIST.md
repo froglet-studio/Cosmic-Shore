@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Anything Blue, Leave Some and All Bluff (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Anything Blue**: fly through the avenue between the stick walls and the core, then low over the blue things. Do the walls read as separate sticks up close?
+2. **Leave Some**: follow the tongue in its spiral round the core, down to the nose, then out under the curtain of the tail. Is there room between the tongue and the body?
+3. **All Bluff**: fly at the open mouth, out across the ribs of the frill, and round behind. Does the frill read from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Special Delivery, Open Wide and Somebody's Coming (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
