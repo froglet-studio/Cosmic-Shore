@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, It Depends on the Soil to He Was Told Any Flower Would Do (2026-12-25, `claude/forest-cells-75`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hydrangeas,cauliflower,edelweiss}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Depends on the Soil: in where the flowers have been cut, along the thin stalks, round the core, and out by the other colour.
+- [ ] It Has Been to College: in where the front has been cut away, up under the lumps, round the core, and out along a leaf.
+- [ ] He Was Told Any Flower Would Do: in along one of the points, over the small round heads, round the core, and out over the drop.
+
 ## 🔴 Three forests, It Has Thought About You to Everybody Knows How This Ends (2026-12-25, `claude/forest-cells-74`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{pansyface,dragonfruit,bananaskin}.py`.
