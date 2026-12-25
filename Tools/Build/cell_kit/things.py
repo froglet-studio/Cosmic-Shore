@@ -72,3 +72,25 @@ def line(d, f):
     """A direction across the ground at d, turned by f."""
     u, v = W.tangent_pair(d)
     return u * math.cos(f) + v * math.sin(f)
+
+
+def tube(w, pts, wide, deep, across, colour, course=42, pane=44, thick=11):
+    """A hollow cloth tube along a path. `wide` and `deep` give its half sizes at t in 0..1, `across` points along its width."""
+    pts = np.array(pts)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+    n = max(1, int(round(s[-1] / course)))
+    for j in range(n):
+        t = (j + 0.5) / n
+        c, a, b = (np.array([np.interp(s[-1] * x, s, pts[:, k]) for k in range(3)]) for x in (t, max(0, t - 0.04), min(1, t + 0.04)))
+        go = W.unit(b - a)
+        x = W.unit(across - go * float(across @ go))
+        y = np.cross(go, x)
+        A, B = wide(t), deep(t)
+        ph = np.linspace(0, math.tau, 181)
+        q = np.stack([A * np.cos(ph), B * np.sin(ph)], 1)
+        L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))])
+        m = max(5, int(round(L[-1] / pane)))
+        for i in range(m):
+            f = float(np.interp(L[-1] * (i + 0.5 * (j % 2)) / m, L, ph))
+            o = W.unit(x * math.cos(f) / A + y * math.sin(f) / B)
+            w.plate(c + x * A * math.cos(f) + y * B * math.sin(f), o, go, (L[-1] / m * 0.92, thick, s[-1] / n * 0.93), colour(t, f))

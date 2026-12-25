@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Odd Sock and Sweet Tooth (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Odd Sock** (a washing machine): fly up a trouser leg and out at the waist, in at a shirt's hem and out at the collar, and look for the one striped sock. Is a leg wide enough for a wing? Is the round door clear to see from the far side?
+2. **Sweet Tooth** (a sweet jar): fly through a doughnut, along the inside of a toffee, and between the two faces of a gingerbread man. Is there room in each? Do the pale stripes on the candy canes show against the wall?
+
 ## 🔴 Nobody Looking and The Bottom Drawer (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
