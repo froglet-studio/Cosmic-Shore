@@ -1443,6 +1443,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ff541f45154be111034e35480794caf5, type: 2}
     - {fileID: 11400000, guid: 7f208034591a2d672d65a6ad31b48079, type: 2}
     - {fileID: 11400000, guid: 045da975369ad5e9a89e142a21d41ad6, type: 2}
+  - Name: Duskbat
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0f1acf31fe58c126197d65c71cbfb8f7, type: 2}
+    - {fileID: 11400000, guid: 160262b3c82e0af4ab9d6b7eef030143, type: 2}
+    - {fileID: 11400000, guid: fd4dabc92cd70cfd2c1cccf999c389f7, type: 2}
+    - {fileID: 11400000, guid: ae479fb4d0a4de0ddb650f7f6d3ba227, type: 2}
+  - Name: Solifuge
+    ElementConfigs:
+    - {fileID: 11400000, guid: 70e61df429c0ea768817b887adfe4399, type: 2}
+    - {fileID: 11400000, guid: c32f268aef8a3e088d7304767ac1cb1c, type: 2}
+    - {fileID: 11400000, guid: f39651b725e15786891d887e388836b8, type: 2}
+    - {fileID: 11400000, guid: 2e7eb46158c13b506f9484383370864f, type: 2}
+  - Name: Chelifer
+    ElementConfigs:
+    - {fileID: 11400000, guid: 50e4ea2f3c6e93a903b1acd07a35e848, type: 2}
+    - {fileID: 11400000, guid: 30af0c8d2c3c1d786b4c36006c1dfb14, type: 2}
+    - {fileID: 11400000, guid: ccb8c4864d734bae15d88f8becb5e98e, type: 2}
+    - {fileID: 11400000, guid: 4ca1267f7f6a783159c1ca49eed55e09, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3013,6 +3031,12 @@ MonoBehaviour:
     Description: "A stout shield, fat fangs, eight short thick limbs. There was a door here a moment ago."
   - Species: DesertLocust
     Description: "Two narrow banded vanes, two wide pleated fans, and no reason to stop. It has crossed three countries since breakfast."
+  - Species: Duskbat
+    Description: "Two ribbed ears as long as its whole body, and short wide wings that hardly need to hurry. It heard you before you saw it."
+  - Species: Solifuge
+    Description: "Two jaws bigger than its head, on the front of a long soft body that never stops running. It saws with one jaw, then the other."
+  - Species: Chelifer
+    Description: "Two great pincers on bent arms, a flat ringed pear of a body, and no tail at all. It gets about by holding on to somebody else."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
