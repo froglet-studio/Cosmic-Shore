@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Sun above the clouds, counting sheep and a treasure map** (2026-12-25), three cells:
+
+- **It Is Lovely Up Here**: It is raining on a small town on the core, under a complete lid of cloud, and ten tall buildings go up through it to roofs with deckchairs and parasols in the sun. One or two people have taken a boat out on the cloud, and somebody is watering the flowers over the edge.
+- **Start Again from One**: The core is somebody in bed in a nightcap, counting sheep. The sheep wind round the whole room in one long line and jump a gate every time round. One has stopped dead, and one is a goat.
+- **Ten Paces from the Dead Tree**: An old map rolled into a hoop, with the things drawn on it standing up out of the paper. There are mountains, palms, a serpent, a ship, a dead tree, and a row of dashes to a large X with somebody in the hole. The core is the compass.
+
 **Ten drawbridges, clouds behind an island and a broken giant** (2026-12-25), three cells:
 
 - **The Bridge Is Up Again**: A road goes right round the core on ten drawbridges, and they open one after another round the world to let tall ships through. The traffic waits at the barriers, except for one car, which is in the air.

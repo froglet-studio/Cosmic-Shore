@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Lovely Up Here, Start Again from One, and Ten Paces from the Dead Tree (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sun above the clouds, counting sheep and a treasure map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Lovely Up Here**: Drop through one of the holes in the cloud, from the sun into the rain.
+2. **Start Again from One**: Fly along the line and jump the gates with them, then find the goat.
+3. **Ten Paces from the Dead Tree**: Follow the dashes from the ship to the X.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Bridge Is Up Again, Ever Since the Island, and The Rest of Him Is Somewhere (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Ten drawbridges, clouds behind an island and a broken giant". Never run in Unity. Toy Box, Cell Selector.
