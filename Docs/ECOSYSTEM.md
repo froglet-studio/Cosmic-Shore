@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A stadium wave, a car park and paper chains** (2026-12-25), three cells:
+
+- **Here It Comes Again**: A stadium with the core as the ball, one bowl of people above it and one below, doing the wave. The people who are up are in colour and the ones sitting down are pale. One man has gone too soon.
+- **Level Four, I Think**: A car park that winds up round the core as one long road, with cars on both sides, pillars and painted lines. Somebody is holding a key in the air, and one car is flashing its lights.
+- **Not Along the Fold**: Three chains of paper people holding hands right round the core, a pair of scissors as tall as a tree, and the core cut out as a snowflake. In one place the chain has been cut through.
+
 **Falling bricks, a bridge being painted and a supermarket** (2026-12-25), three cells:
 
 - **Waiting for the Long One**: Six wells on the core with bricks of four squares packed in the bottom and more coming down, turning. Each has one slot kept clear down the side.

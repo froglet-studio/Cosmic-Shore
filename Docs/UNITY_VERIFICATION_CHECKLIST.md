@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Here It Comes Again, Level Four, I Think, and Not Along the Fold (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A stadium wave, a car park and paper chains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Here It Comes Again**: Ride along the wave, then go between the two bowls.
+2. **Level Four, I Think**: Drive up it from the barrier to the top, and find the car that is flashing.
+3. **Not Along the Fold**: Go in and out between the people, under the arms, and find the two empty hands.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Waiting for the Long One, By Then the Other End Wants Doing, and The One with the Funny Wheel (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Falling bricks, a bridge being painted and a supermarket". Never run in Unity. Toy Box, Cell Selector.
