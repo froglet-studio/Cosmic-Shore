@@ -14186,9 +14186,8 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
-**Shapes made of themselves, a minute of pendulums and a giant's breakfast** (2026-12-25), three cells:
+**A minute of pendulums and a giant's breakfast** (2026-12-25), two cells:
 
-- **And So On**: eight shapes made of smaller copies of themselves, among them a triangle pyramid, rings packed in rings, a snowflake at five ages, a branching tree and one line that visits every room of a cube, over a ball laid in the same triangles.
 - **All Together in a Minute**: seven frames of fifteen pendulums, each frame showing a different second of the same minute by the real law of a pendulum's length, with a clock on the ground under each.
 - **Before It Goes Cold**: a breakfast in eight places, with cereal hoops falling into a bowl, eggs in a pan, toast in a rack, honey coiling into a jar, pancakes, a boiled egg, juice and berries on a checked cloth.
 

@@ -13,26 +13,26 @@ MonoBehaviour:
   m_Name: And So On Cell Config
   m_EditorClassIdentifier:
   CellName: And So On
-  Description: Eight huge shapes are each made of small copies of themselves, which are made of smaller copies still. One is a ring packed with rings, with a smaller ring in every gap. One is a single line that visits every room of a cube, and one is a snowflake at five ages that you can fly down the middle of.
+  Description: Pyramids made of pyramids, trees made of squares, dragons made by folding one strip in half nine times. Fly in at the largest door and there is a smaller one behind it, and a smaller one, for as long as you still fit.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
   MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
-  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
   CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
-  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 81e02f8bd4e0b3e80d43fda11d367acd, type: 2}
-  EnvironmentPrefab: {fileID: 5270000000000103, guid: 025415f384fda370d848c1252742f699, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 949df6160a7d22de007838d21298bc97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05252fec025ac934d42c8d59f420d297, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 11900
-    RestlessExit: 11700
-    FrenzyEnter: 22100
-    FrenzyExit: 21500
-    RestlessEnterVolume: 14925200
-    RestlessExitVolume: 14922000
-    FrenzyEnterVolume: 14974600
-    FrenzyExitVolume: 14965000
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 10287200
+    RestlessExitVolume: 10284000
+    FrenzyEnterVolume: 10336600
+    FrenzyExitVolume: 10327000
