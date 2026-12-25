@@ -14386,7 +14386,7 @@ Three more, each keeping the core in its own way:
 
 What they ask of the game: creatures that play, parents that brood their young, and plants that lean away from whatever passes over them.
 
-And three more:
+And five more:
 
 - **The Acorn**: a squirrel sits up on an oak bough with the core for its acorn, cup and all, and its tail goes up behind as big as the rest of it.
 - **Held Breath**: a pufferfish has blown itself up round the core. It is a round hollow room with spines outside, and the way in is the mouth.
@@ -14395,7 +14395,7 @@ And three more:
 What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
 what brushes against it.
 
-And three more:
+And five more:
 
 - **Two Long Necks**: two giraffes have wound their necks round the core and each other, and their heads meet at the top.
 - **Hatching**: a crocodile comes out of its egg, still wound round the core inside. The rest of the clutch lies round about in the nest.
@@ -14413,7 +14413,7 @@ And three whose subject is bent round the core as a shell, so it is seen from in
 
 What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
 
-And three more:
+And five more:
 
 - **The Crown**: a stag carries the core in his antlers, velvet hanging off them in strips and webs strung between the tines.
 - **Into the Wind**: a lion looks at you round the core. His face is a shell behind it and his mane blows out to the walls.
@@ -14437,13 +14437,15 @@ And eleven more:
 
 What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, a pod that meets, does one thing together and leaves, a trail that remembers how a creature moved, a road a creature lays and a vessel can ride, a struggle neither side is winning, one string under tension through the whole cell, and bones that small creatures will not go near.
 
-And three more:
+And five more:
 
 - **Long Grass**: a tiger stalks over the top of the core, and the grass on the wall is combed over the way it went.
 - **First Light**: a cockerel crows on a rail with the core coming up behind it, and its tail goes over the world in one fountain.
 - **Keep It Up**: a sea lion balances the core on its nose, with rings going out over the water under it.
+- **A Good Mouthful**: a pelican has the core in its pouch, and the last of the water is running out over the edge.
+- **Held**: an orangutan sits in its nest with the core in its arms.
 
-What the three ask for that the game does not have: a hunter that comes on only while nobody is looking, a cell that is dark until something in it calls, and a creature that plays with a loose crystal and never eats it.
+What the five ask for that the game does not have: a hunter that comes on only while nobody is looking, a cell that is dark until something in it calls, a creature that plays with a loose crystal and never eats it, one that scoops a crystal up and drops it when startled, and one that takes up a core that is being fought over and is slow to put it down.
 
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
