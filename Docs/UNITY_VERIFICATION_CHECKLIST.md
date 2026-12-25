@@ -1832,13 +1832,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
-## 🔴 The Answer and Fifty Times Its Weight (2026-12-25)
+## 🔴 The Answer, Fifty Times Its Weight and Bill to Bill (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
 1. **The Answer**: fly up inside the rings of the call from the wolf's mouth to the far side. Is it wide enough all the way? Can you find the three small wolves?
 2. **Fifty Times Its Weight**: fly between the jaws, then under the body between the legs. Does the ant look as if it is holding the core?
-3. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+3. **Bill to Bill**: fly the neck of one bird from breast to bill, cross to the other and come down. Does the heart read from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
 ## 🔴 Long Grass, First Light, Keep It Up, A Good Mouthful and Held (2026-12-25)
 
