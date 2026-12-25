@@ -54,7 +54,7 @@ def plate(w):
         for i in range(n):
             p, g, f = at(math.tau * (i + 0.5 * (j % 2)) / n, r, lift)
             w.part = "rim" if j >= rows - 2 else "plate"
-            hue = ((A, W.BLUE)[i % 2] if j == rows - 2 else A) if j >= rows - 2 else W.BLUE
+            hue = ((B, W.BLUE)[i % 2] if j == rows - 2 else B) if j >= rows - 2 else W.BLUE
             w.plate(p, Y - g * (0.30 if j >= rows - 2 else 0), f, ((OUT - IN) / rows * 0.95, 12, math.tau * r / n * 0.96), hue)
             if j in (0, 8) and i % 8 == 3:
                 w.sow(p - Y * 8, -Y, W.LEDGE)
@@ -235,16 +235,13 @@ def ball(w, rows, size, hue, lift=0.0):
 def core(w):
     """A sprout. The leaves go over one another and the veins branch."""
     def hue(lat, q):
-        if abs((q / math.tau * 5 + 0.5 * (lat > 0)) % 1.0 * 2 - 1) > 0.80 and abs(lat) < 1.1:
+        x = q / math.tau * 6 + 0.5 * (lat > 0)
+        leaf, back = x % 1.0 * 2 - 1, int(x) % 2                 # every other leaf shows its paler back
+        vein = abs(leaf) < 0.15 or (int((lat + math.pi / 2) / math.pi * 36) % 5 == 2 and abs(leaf) < 0.62)
+        if abs(lat) > 1.36 or abs(leaf) > 0.86:
             return W.BLUE, 0
-        leaf = (q / math.tau * 5 + 0.5 * (lat > 0)) % 1.0 * 2 - 1
-        t = (lat + math.pi / 2) / math.pi
-        if abs(lat) > 1.36:
-            return W.BLUE, 0
-        if abs(leaf) < 0.15 or (int(t * 36) % 5 == 2 and abs(leaf) < 0.62):
-            return W.BLUE, 5
-        return A, 0
-    ball(w, 36, 20, hue)
+        return (A, 5) if vein == bool(back) else (W.BLUE, 0)
+    ball(w, 36, 24, hue)
 
 
 def build(w):
