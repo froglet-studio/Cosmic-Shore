@@ -473,6 +473,8 @@ Lessons from the pictures so far:
   smooth ones, each going from one colour at the root to another at the tip over one pale floor, read at once (An Hour After Lunch).
 - **A tree reads as a tree when each fork sends one bough in and one out.** Forks spread evenly at one distance from the core made a birdcage and crushed half the twigs;
   letting one child keep to the core and the other stray into the room gave depth, and nothing was lost (A Fair Trade).
+- **One great shape with an outline of its own, on a dark sky behind a thin wall, needs very few prisms.** Someone Stirred the Sea has under 5,000 and reads from every side.
+  A busy wall (Ripples) nearly lost it; Veins with the Abyss sky gave it back.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
