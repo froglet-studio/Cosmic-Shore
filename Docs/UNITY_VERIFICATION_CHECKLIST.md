@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Midnight Snack and Packed for Ever (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Midnight Snack** (inside a fridge): fly into the cut face of the half melon, through the missing slice of a cake, and down the neck of a milk bottle and out at its side window. Is there room between the wires of a shelf for a wing? Do the sausages and the fish bones read from across the fridge?
+2. **Packed for Ever** (a pharaoh's tomb): fly past an open coffin and its lid, loop through an ankh, and pass between the oars of a hanging boat. Do the jackals read as jackals? Are the doors in the wall clear to see from the middle?
+
 ## 🔴 The Band Room and Lost Property (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
