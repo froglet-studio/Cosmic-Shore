@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Three Generations Cell Config
+  m_EditorClassIdentifier:
+  CellName: Three Generations
+  Description: A greenfly on a rose stem, minding her own business. The core is her daughter, who has not been born yet, and who has a daughter of her own started already, which is how there come to be so many by Thursday. The large person on her back is an ant. It is not eating her. It has come about the milk. Go in by a window in her side, once round the baby, out by the back and down the stem past all the others.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d06c7ec76375cb5e50350c960178af58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1fb19c6836789a94a284fbdcf654e3c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 28464200
+    RestlessExitVolume: 28461000
+    FrenzyEnterVolume: 28511600
+    FrenzyExitVolume: 28502000

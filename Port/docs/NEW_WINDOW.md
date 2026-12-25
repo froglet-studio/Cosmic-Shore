@@ -5,6 +5,13 @@ engine plays one level, silent, and the window around it holds everything else. 
 `Page.Focus`, `--page focus`, the FOCUS chat scope) and opens on the layout last used, or the one named:
 `--page focus:theater|duet|reel`. The rest of the launcher stays one click away (**All pages**).
 
+Amoebius opens here (Shombith, 2026-12-22): with no page named, and for `--page play`, which is what the Froglet Hub's
+Play button sends. So does a level's or the whole game's link (`amoebius://play/MODE`, `amoebius://start`) whose game
+has to be built first, because the build is over a day old or another commit's: the view shows the build's steps and then
+the link's level, with sound (2026-12-25; a link whose game is ready still starts it with no Amoebius window). The classic
+pages still open first for another page by name, a refused link, `--auto`, a docs screenshot, and the first start on a PC
+(`LauncherApp.OpensNewWindow`).
+
 ## What the person sees
 
 - **The bar**: the mark (Nucleus, Mitosis, Pseudopod A, Hex membrane: click to pick), the branch, the **level** (every
@@ -84,3 +91,24 @@ Checked on Linux under Xvfb with real clicks and keys (2026-12-20): all three la
 (software GL, 3 to 9 frames a second there), START pressed in the game through the window, Reel's two engines side by
 side, point and ask, Ctrl+1/2/3, keys reaching the engine's input file. Not yet run: on Windows, a real Claude request
 becoming a turn and its undo in the window (the turn store itself is unit-tested), and a Reel take applied by Claude.
+
+## How an engine starts quickly
+
+- `MetaIndex` (`Port/src/CosmicShore.Content`) keeps what a start needs from the project's metas in
+  `<temp>/amoebius-index/`, and opens only the metas whose time or size changed.
+- `ReadAhead` keeps the pictures and models the last boot used in the same folder, and reads them on up to four other
+  threads until the main menu loads. The loading thread still makes every texture and mesh, in its own order.
+- Both are only a help: delete the folder and the next start reads everything as before, and writes it again.
+- One warm start builds at a time (`LauncherJobs.BuildTurn`), and a warm start whose host window has closed starts no
+  engine.
+
+## Several games and an update side by side
+
+- A build never writes into a folder a game runs from: it takes the first free one of `bin/Release/net10.0`,
+  `net10.0-2`, `-3` and `-4` (`PlayerFolders`), and `bin/Release/current.txt` names the newest. A tool that starts the
+  player itself reads that file; no file means `net10.0`.
+- A warm start beside another running game opens on the build that is there, and one whose build fails opens on the
+  last build.
+- A player started with `AMOEBIUS_HOST_PID` closes when that process ends, and is ended 15 s later if it is stuck
+  (`HostProcess`). Amoebius sets it for the hidden engines of its new window, and for the Hub's warm engine.
+- Hidden engines an older Amoebius window left running are closed before a warm build (`LeftGames`).

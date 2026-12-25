@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-24-on-a-voyage-and-the-arkway-the-corridor-9293d9",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T17:21:06+00:00",
+  "area": "voyages",
+  "summary": "On a voyage and the Arkway, the corridor (CellConveyor) now shows each world's own sky (CellConfigDataSO.Sky) as the camera crosses its wall, and the scene's sky in the open water between. Worlds with no sky change nothing.",
+  "why": "Garrett asked for each cell to be a unique experience; a world's sky only showed in the Cell Selector and modes.",
+  "branch": "claude/voyage-skies",
+  "commit": "e06ab2d9b",
+  "paths": [
+    "Assets/_Scripts/Controller/Toys/CellConveyor.cs",
+    "Assets/_Scripts/System/Platform/SkyPassage.cs"
+  ]
+}

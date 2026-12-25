@@ -160,8 +160,22 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
+# Updates on request too: POST /v1/update (the Cosmic-Shore workflow "Analytics update") leaves
+# $BASE/update-requested and this unit runs the same update. self-update.sh writes the same unit on a VM set up before it.
+sudo tee /etc/systemd/system/froglet-analytics-update.path >/dev/null <<UNIT
+[Unit]
+Description=Froglet Analytics update on request (POST /v1/update, from the Analytics update workflow)
+
+[Path]
+PathExists=$BASE/update-requested
+Unit=froglet-analytics-update.service
+
+[Install]
+WantedBy=multi-user.target
+UNIT
 sudo systemctl daemon-reload
 sudo systemctl enable --now froglet-analytics-update.timer >/dev/null
+sudo systemctl enable --now froglet-analytics-update.path >/dev/null
 
 say "8/8 the nightly backup (04:40 UTC, after the self-update and before Oracle's 05:00 boot-volume backup)"
 # A consistent, gzipped snapshot of events.db and aggregates.db in $BASE/data/backups/ (14 kept). Off the VM, the

@@ -296,8 +296,13 @@ namespace CosmicShore.Player
                     Finish(p, done, extra);
                     return;
                 }
+                case "toybox":
+                    // the game's Toy Box, set up as an amoebius://toybox link asks and handed over flying (ToyBoxRun)
+                    if (!(arg == "options" ? ToyBoxRun.PrintOptions() : ToyBoxRun.Begin(arg))) { Finish(p, false, null); return; }
+                    break;
                 case "menu":
                     ArcadeAutoStart.Cancel();
+                    ToyBoxRun.Leave();
                     if (!ArcadeAutoStart.ReturnToMenu()) { Finish(p, false, null); return; }
                     break;
                 case "quit":
@@ -312,7 +317,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, menu, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, toybox, menu, quit)");
                     Finish(p, false, null);
                     return;
             }
@@ -330,6 +335,9 @@ namespace CosmicShore.Player
             ["frameMs"] = Math.Round(FrameMs?.Invoke() ?? 0, 1),
             // Where a `play` (or --arcade) stands: idle, menu (waiting for the menu), card (its modal is open), started.
             ["arcade"] = ArcadeAutoStart.Phase,
+            // Where a `toybox` stands (ToyBoxRun.Phase; `flying` is set up and handed over), and what it could not set.
+            ["toybox"] = ToyBoxRun.Phase,
+            ["toyboxNotes"] = ToyBoxRun.Notes,
             // What this player was built from, as its launcher said (COSMIC_SHORE_BRANCH, COSMIC_SHORE_COMMIT): the Froglet
             // Hub compares it with the branch's newest commit to say how far behind the warm engine is.
             ["branch"] = Environment.GetEnvironmentVariable("COSMIC_SHORE_BRANCH") ?? "",

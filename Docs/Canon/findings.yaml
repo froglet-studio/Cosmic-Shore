@@ -788,3 +788,58 @@ findings:
       decides.
     check: null
     resolution: {state: met, at: '2026-12-13', note: 'Garrett, 2026-12-13: ''this all looks good. we will refine the etherion physics as we use it. do what feels right and consistent for now.'' Gadgets ignore the contraption rules but always pay in crystals (before-the-sky VISION.md 9.4).', prs: []}
+
+  - id: finding:tide-signal-reach
+    title: Under the Tide a Charge-line call outruns the Ark eightfold; "no signal outruns a ship" needs a reach
+    kind: question
+    law: law:change-is-news
+    severity: medium
+    says: >-
+      Law VI (the Tide, adopted 2026-12-19) gives expanded sight a speed, c_e = k f c, eight times the Ark's average.
+      The canon line "no signal outruns a ship; news crosses the galaxy only as cargo" (Garrett, 2026-10-28) rested on
+      light crawling. Without a limit on how far expanded sight reaches, relays could give a port, or the Terminal, a
+      galactic present.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/THE_TIDE.md, at: '2026-12-19', says: 'Decision 3: Garrett asked for more detail; two readings set out.'}
+      - {id: f:Docs/Lore/HyperSea/LORE_BIBLE.md, at: '2026-11-07', says: 'No signal outruns a ship; there is no galactic present.'}
+    targets: [lore:the-tide, lore:light-and-news]
+    suggest: >-
+      The sea is murky: Space under tension scatters light more (2023 canon), so expanded sight fades within about 4
+      cells (the Manta's Ark leash, 30 s at c_e); only laid magnetic channels go further, and they leak. Garrett decides.
+    check: null
+
+  - id: finding:fact-sheet-before-tide
+    title: Three Fact Sheet lines predate the Tide
+    kind: stale
+    law: law:continuity
+    severity: low
+    says: >-
+      The Fact Sheet says the ratio to light is the same in every frame (frames disagree about anything faster than
+      light), tags "a pilot keeps their own speed" as an assumption (it now follows from the Ledger in a still sea), and
+      tags "time is not compressed" as an assumption without saying it sets every speed limit (c_e = k c).
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/FACT_SHEET.md, at: '2026-11-06', says: 'The ratio to light is the same in every frame.'}
+      - {id: f:Docs/Lore/HyperSea/THE_TIDE.md, at: '2026-12-19', says: 'Decision 5: the three lines and proposed wording; Garrett asked for more context.'}
+    targets: [lore:compression, lore:the-tide]
+    suggest: >-
+      Edit the three lines in the Fact Sheet doc and re-export FACT_SHEET.md, with the wording in THE_TIDE.md. Garrett
+      decides.
+    check: null
+
+  - id: finding:gadget-rewind-vs-tide
+    title: Before the Sky's gadget effect "rewind a body" must not reach an earlier sea time
+    kind: question
+    law: law:continuity
+    severity: low
+    says: >-
+      Before the Sky's engine plan lists "rewind a body" among aphysical gadget effects. The hard limits, now backed by
+      Law VI, say nothing anywhere reaches the past. Both hold if a rewind restores one body's earlier state, paid in
+      crystals, while the world's one clock moves on and nothing is sent to an earlier tick.
+    evidence:
+      - {id: f:Docs/Lore/HyperSea/ETHERION_LAWS.md, at: '2026-12-19', says: 'Time changes rate, never direction; Law VI makes it hold for loops.'}
+      - {id: f:Docs/BeforeTheSky/README.md, at: '2026-12-13', says: 'Terminal gadgets are magic items that break the contraption rules but pay in crystals.'}
+    targets: [lore:the-tide, lore:before-the-sky]
+    suggest: >-
+      A rewind is a state restore of one body, never a step back of the world clock. Written into before-the-sky
+      ENGINE.md F6 as a rule; Garrett may overrule.
+    check: null

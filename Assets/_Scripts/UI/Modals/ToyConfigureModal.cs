@@ -222,6 +222,7 @@ namespace CosmicShore.UI
         /// </summary>
         public void Bind(IToyShellSurface surface)
         {
+            _previewOff = false;
             BindInternal(surface, restoreRemembered: true);
         }
 
@@ -244,6 +245,7 @@ namespace CosmicShore.UI
         public void BindToPath(IToyShellSurface surface, IReadOnlyList<string> path,
                                Action onApplied = null)
         {
+            _previewOff = false;
             BindInternal(surface, restoreRemembered: false);
 
             var leaf = DescendPath(path);
@@ -387,6 +389,8 @@ namespace CosmicShore.UI
             // not fire on close and cannot be used for this.)
             OnModalClosed -= HandleSelfClosed;
             OnModalClosed += HandleSelfClosed;
+            OnModalOpened -= HandleSelfOpened;
+            OnModalOpened += HandleSelfOpened;
 
             // A cell swap tears the toybox down and builds it again, which destroys the very
             // surface this window is bound to - and it is THIS window that fires the swap now, so
@@ -472,6 +476,7 @@ namespace CosmicShore.UI
             if (backButton) backButton.onClick.RemoveListener(OnBackPressed);
             if (layerBackButton) layerBackButton.onClick.RemoveListener(OnBackPressed);
             OnModalClosed -= HandleSelfClosed;
+            OnModalOpened -= HandleSelfOpened;
             ToyShellRegistry.OnChanged -= HandleRegistryChanged;
 
             // The freestyle handoff is deliberately NOT cancelled here. A modal normally closes
@@ -484,8 +489,28 @@ namespace CosmicShore.UI
 
         void OnDestroy() => CancelHandoff();
 
+        // The window is closed, so redrawing its rows must not start the preview: the rows are redrawn on close and on
+        // every toybox rebuild after it, and each redraw built a model and set the preview camera rendering 30 times a
+        // second behind the closed window for the rest of the session. Cleared by a bind, and by the window opening.
+        bool _previewOff;
+
+        void HandleSelfOpened()
+        {
+            if (!_previewOff) return;   // bound for this open: the bind already set the picture
+            _previewOff = false;
+            if (_selected >= 0 && _selected < _rows.Count) ShowRowPreview(_selected);
+            else PreviewWhileUnpicked();
+        }
+
+        /// <summary>Show row <paramref name="index"/>'s model, unless the window is closed.</summary>
+        void ShowRowPreview(int index)
+        {
+            if (preview && !_previewOff) preview.ShowVariant(_rows[index].BuildPreview);
+        }
+
         void HandleSelfClosed()
         {
+            _previewOff = true;
             if (preview) preview.Hide();
 
             // Come back to the toy's own top layer, so a re-bind never lands the player inside a
@@ -658,7 +683,7 @@ namespace CosmicShore.UI
                 if (_rows[i].IsCurrent) { pick = i; break; }
                 if (pick < 0) pick = i;
             }
-            if (pick >= 0) preview.ShowVariant(_rows[pick].BuildPreview);
+            if (pick >= 0) ShowRowPreview(pick);
         }
 
         /// <summary>
@@ -754,7 +779,7 @@ namespace CosmicShore.UI
             if (committable != 1) return;
 
             _selected = lone;
-            if (preview) preview.ShowVariant(_rows[lone].BuildPreview);
+            ShowRowPreview(lone);
             if (lone < _variantCards.Count && _variantCards[lone])
                 _variantCards[lone].Bind(_rows[lone], true);
         }

@@ -3885,7 +3885,7 @@ which is the starvation behaviour and therefore never a lost crystal.
   (`WormSegmentFauna.WitherHuskCoroutine`). A kaiju-scale skeleton would be a wall, and its capital
   segments carry **danger prisms** — leaving those standing would strew permanent hazards through
   the cell on every colony death. Revisit only with a decision about what happens to danger prisms
-  in a skeleton.
+  in a skeleton. (A shapeshifter giant does leave its body standing since 2026-12-23: section 26.11.)
 
 ### 26.7 Collider budget — the real cost, stated
 
@@ -4023,6 +4023,35 @@ ties. A lifeform whose limbs form no tree at all (every depth 0) sorts exactly a
 descendants and heart-outward never spends a child before its parent, both on a tree whose geometry
 folds back past the heart; the negative controls are the two retired distance sorts, each of which
 fails that tree. Nothing here was run in the Editor — see `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+
+### 26.11 A giant leaves its body standing (Garrett, 2026-12-23)
+
+> Asked "Let a giant's body stay standing when its crystals are taken?", with the stings withering or staying:
+> **"Yes, bodies stay, stingers too."**
+
+A shapeshifter colony (Big, Giant, Kaiju) is many members with one crystal each, and before this a jousted member was
+consumed and the rest closed ranks, so a hunted giant shrank to nothing and left nothing. Now
+(`ShapeshifterColony.Remains.cs`, `ShapeshifterMember.LetTheLimbGo` / `LayDown`):
+
+- **A joust takes a crystal, not a station.** The crystal goes to the pilot as before. The member's limb withers and its
+  prisms stay at their station, carried by the living body. The body does not close ranks round a jousted member.
+- **When the last crystal is taken the whole body is laid down** where it is: every prism in its place, a sting still a
+  sting, in the cell's mass for grazers and vessels (`Fauna.LeaveSkeleton`, the section 26.2 rule). Nothing times it out.
+- **Until then it is the giant's own tissue**: it moves with it, no grazer eats it, and it is not in the targeting grids.
+  Shooting its prisms away works as on the living.
+- **A body that must change shape lays its dead down first**: a member shot to pieces (the living close ranks, as
+  before), or the ecology breaking it apart. A giant carrying dead takes in no free shapeshifter, because its dead hold
+  their stations. A Kaiju that leaves its cell takes its dead with it.
+- **On the stream** there is no new word: the topology stops naming the member, in the jousted style, with the layout
+  unchanged, and a guest's copy carries it the same way. A guest who joins after a joust sees that station empty.
+
+**Colliders:** none are added; the body's prisms are already under the proximity collider LOD, and now they persist, as
+section 26.7 says of every skeleton. **Volume:** a Big or Giant inside its cell leaves mass that counts, so a cell full of
+dead giants climbs its phase ladder until something eats them. A Kaiju circles outside the membrane, where no cell's
+grazers reach: its body stands there until a vessel takes it apart. Watch that in play first.
+
+**Not changed:** the worm colony (its chain splits at a kill, so there is no body to hold; section 26.6), and swarms,
+which have no body prisms of their own. Never run in Unity: hand tests in `UNITY_VERIFICATION_CHECKLIST.md`.
 
 ---
 
@@ -13974,7 +14003,7 @@ simulation owns).
 layout file, prefab, plant configs, spawn profile, cell config and Cell Selector entry; `cell.py --check` is a ship gate.
 In the game one class, `SpawnableAuthoredWorld`, reads any such layout (the `PrismLayoutBakeFormat` file of §62.2b,
 referenced by its prefab rather than looked up). The process is the `/cell-maker` skill; the concepts not built yet are
-`cell_kit/lineup.py`.
+`cell_kit/lineup.py` and `cell_kit/lineup_next.py`.
 
 - **Flush, balanced, clear of the nucleus by construction.** `World.settle` makes the later prism of a clashing pair
   yield, `World.balance` thins the heavier teams until all three have one volume, `World.add` refuses a prism outside
@@ -13986,5 +14015,644 @@ referenced by its prefab rather than looked up). The process is the `/cell-maker
   hexagon that closes. Open crowns make it one loop to thread. 10,970 prisms.
 - **Combwild**: four stands of three combs, one of each team, with a flying lane between and a waggle dance hanging
   between every two stands. Two bee hives work it. 5,397 prisms.
+- **Sea Fans** (2026-12-22): twelve fans grown by space colonisation, all square to one swirl round the core, two windows
+  in each. 5,349 prisms. **Nautilus**: one shell widening tenfold in 1.3 turns, two rooms in three open on one side, a
+  door through every wall. 8,128 prisms. **Whale Fall**: one skeleton curled round the core, 26 pairs of ribs to fly
+  down. 2,064 prisms. **Orb Webs**: six webs joined by twelve lines, each with one open sector. 7,588 prisms.
+
+**The setting pass** (Garrett, 2026-12-24: "I want them intricate"). `richness.py` flies 240 places and measures what a pilot sees;
+over the first 35 cells the middle view was 14 per cent full and nothing passed the wing. Each cell is given the ground its subject
+would lie in and a middle size between the big things (`detail.py`). The first six: Whale Fall (rippled ooze, loose bones, bone
+worms, marine snow), Nautilus (now a horn that widens 25 fold with flames on a pale shell; scallops, turret shells, bubbles), Orb Webs (funnels,
+young webs, wrapped prey, a tangle), Thistledown (grass combed by the wind, buds, lost seeds), Cones (young pines, litter, beards of
+lichen) and Peacock (nested teardrops, crests, down). The next six: Anemones (barnacles feeding, sea stars, young jellies), Fiddleheads (the
+heart-shaped first life of a fern, fallen fronds, sprung spore cases), Plumes (a coat of small feathers, moulted ones in the air), Double
+Helix (thread wound on beads over the whole core, loose rungs), Sea Fans (coral rubble, feather stars standing and swimming) and Curtains
+(sea ice cracked into floes, corkscrews of light down the field lines, ice needles). The last seven: Combwild (the meadow the nest was made from, pollen), Lotus (rings on
+the water from every stalk, duckweed, fallen petals), Glass Sponge (a felt of glass thread), Snowfall (frost ferns that branch until they
+meet, small snow of three habits), Frogspawn (drowned leaves, caddis grubs, tadpoles in schools), Radiolaria (ooze of helmets, wheels and
+splints) and Diatoms (the core set with mirrored rosettes). Then the cells of fallen giants: Moth Court (bark, cocoons open at the top), Volvox
+(green threads and desmids), Urchins (sand dollars on edge in the current, shed spines), Kraken (curls of ink over a midden of clams)
+and Siphonophore (a fleet of by-the-wind sailors; its own parts thinned from 15,099 prisms so a voyage lays it whole). Bracket
+Wood is engraved by bark beetles under falling leaves and spores, and Fairy Rings has clover and dancing midges. Medusae stands over a nursery of polyps budding young, Trumpets over spore prints, Lantern Cages over eggs at every age. Every world stays under 11,000 prisms, so a voyage can lay it whole.
+
+**A scaled plant stands at the size it was drawn** (2026-12-24). `HealthPrism.Initialize` files a prism with its plant a second time,
+after `Prism.ResetState` has closed the scale window the first filing opened. `PhyllotacticFlora` had stated the prism's own size only once,
+so the second filing stamped the plain leaf cross-section over it: a Peacock stood at 4% of its drawn mass, as specks along its lines. Now
+`FileAtSize` states it for both, for every config that states a `PlantScale` (1 included). `check_flora_live_growth.py` compares the standing
+mass with the drawn mass. The Tandava cell's reef states scales too, so its plants also grow to full size there. **Still open, not changed:**
+a plant with no `PlantScale` keeps the chip look its gardens and volume ladders were judged on, and `MandelbulbFlora` and `NestedGyroidFlora`
+state each size once in the same way.
+
+**A subject stands soon, and wears its own parts** (2026-12-24). `"pace"` on a plant in a cell file is that cell's share of the
+species' own `GrowPeriod` (0.1 to 2); the element's law still applies on top. Thistledown, Anemones, Radiolaria and Peacock set it for
+the Space plant that is their subject, which took 141 to 335 seconds to stand and now takes 72 to 84. Twenty-five of the showcase cells
+name a nucleus, a membrane and motes (`Docs/CELL_PARTS.md`) from their subject's own life: cilia round the jellyfish, wicker round the webs,
+sand ripples over the whale.
+
+**Every cell states its origin** (Garrett, 2026-12-22: start "with what looks beautiful and then work backwards from that
+to how it could come to be"). `ORIGIN` in each file says what made the subject, which rule does that today and what the
+game lacks; `cell.py origins` prints them. They are authored worlds until the rule exists. What the six ask for (only the first is
+decided and built):
+
+- **A colony's death leaves its body standing** (Medusae, Whale Fall). **Built 2026-12-23**, stings and all: section 26.11.
+- **A plant that grows into a form the size of a cell's subject** (sixteen of the first 24 cells). This is the rule that carries most. **Begun 2026-12-23 with the Peacock**, whose four fans are living
+  plants, about 1,050 units across and 366 prisms each. It took no new kind of plant, only a new way to stand the shoots of
+  `PhyllotacticFlora`: `shootLayout` Cone (as every plant before it), Fan (side by side in one plane) or Ball (over a
+  whole sphere), `rootStandoff` so neighbouring roots do not refuse each other's ground, and `terminalWhorlInPlane` so a
+  fan's blooms face the way the fan does. `PlantScale` makes the garden plant the cell's subject. Species:
+  `Tools/Build/author_drawn_flora_assets.py`. **Thistledown** (Ball) and **Anemone** (Cone) followed, each with its cell.
+  **Quill, Fiddlehead and Snowflake** (cells Plumes, Fiddleheads, Snowfall) needed three more dials, all neutral on every
+  other plant: `leafArrangement` (leaves in opposite pairs, across the plane a shoot curls in or in it, a second pair
+  standing on the ends of the first), `whorlBelly` (leaf length follows a vane: short, long, short) and `curlDegrees` (a turn
+  that grows with the square of the depth, so a stem ends in a coil). And one rule, `holdsForm`, on all six: a plant that is
+  one figure **stops when its shoots are full length** and then only grows back what was eaten, where it was eaten. Before
+  it, a finished figure went on sprouting stray shoots from its limbs until its budget was spent, which the offline pictures
+  could not show, because the preview stops when the shoots do. A finished figure's reproduction maturity is measured
+  against the figure, not the budget. **Lotus, Conifer and Radiolarian** (cells Lotus, Cones, Radiolaria; 2026-12-24) added
+  one layout, Dome (shoots evenly over the cap of a sphere, which also gives the Anemone its mouth), and `layoutStretch`,
+  which makes the body the roots stand on longer than wide. **Diatom and Navicula** (cell Diatoms) and **Frogspawn** took no new
+  dial. The forms a stem and a leaf cannot make are `FigureFlora`'s (section 73): **VenusBasket, TwinHelix and Aurora** (cells
+  Glass Sponge, Double Helix, Curtains) and **SeaFan**, which brought half of Sea Fans to life. With them every one of the
+  first 24 concepts is a cell, and every living subject in them grows.
+- **Figures are now watched living, not only drawn.** `Tools/Build/check_flora_live_growth.py` grows every drawn species
+  with the shipped code in Amoebius's running loop, waits, bites it three ways and watches it mend. Its first run failed 18
+  of 24 plants, and these rules came from it. A shoot of a figure that is refused a site waits there, turning aside for
+  nothing, and gives up by the clock, not by ticks. Nothing grows from a limb that is fading out (`Spindle.IsLeaving`). A
+  limb from the pool is a new node, whatever it was before. A stem prism eaten from a limb that its children hold up is
+  laid again. A figure is finished when a whole round over its nodes adds nothing, because a birth that waits too long in
+  the queue is dropped. A mending tick passes over many whole nodes, so a bite closes in seconds, not minutes.
+  A shoot eaten to the ground starts again at the crystal, for as long as any other prism of the plant still stands; the
+  last prism eaten still frees the crystal, as for every plant.
+- **The origins of all 24 drawn forms**, agreed with
+  Garrett on 2026-12-23: fallen fauna are 1 Nautilus, 3 Whale Fall, 12 Moth Court, 15 Urchins, 19 Kraken and
+  21 Siphonophore; 4 Orb Webs is built by living spiders; 8 Volvox is living fauna; the rest are living flora.
+- **A builder with no last prism** (Combwild, Orb Webs). The hive of §66 stops at 57 cells, and no creature spins.
+- **A giant with a shell** (Nautilus): the Big nautilus has at most ten crystals.
+
+**The fallen fauna and Volvox** (2026-12-24, the five fauna rows of the lineup). In four of them the standing thing is a dead
+giant with its stings still live, so the danger prisms are part of the drawing, and the living kind is in the cell too:
+
+- **Moth Court**: six luna moths, wings open, each with four eyespots cut right through. Silkmoths fly among them and a
+  living Luna Moth circles outside. 8,400 prisms.
+- **Kraken**: one dead octopus holds the core in eight arms; its mantle is hollow. Octopuses inside, a living Kraken
+  outside. 9,829 prisms.
+- **Siphonophore**: one dead animal wound three and a half times round the core, bells first. A living one outside. 10,955 prisms.
+- **Urchins**: eleven dead shells of three kinds, every spine's outer third a sting; two are broken open, and their jaws hang
+  inside. Living urchins (the Diadem) walk among them. 8,730 prisms.
+- **Volvox**: eight burst mothers, open nets at the corners of a cube, and between them six LIVING globes of thirty crystals.
+  8,692 prisms, and 534 more in each globe.
+
+**The second lineup's first five** (2026-12-24):
+
+- **Shed Skin**: a serpent's whole skin wound round the core, a tunnel of scales with the mask of the head on its end and four
+  tears in the belly. 6,361 prisms.
+- **Jaws**: twelve open pairs of jaws along one winding lane, each bigger than the last; the front teeth sting. 5,688 prisms.
+- **Puffer Circles**: six ridged rings a small fish ploughed, with a furrow leading from each to the next. 7,800 prisms.
+- **Brain Coral**: folded walls right round the core, canyons between, doors through the walls and open mouths in the floor. 8,433 prisms.
+- **Rose**: one bloom of fifteen petals with the core in its heart. 7,941 prisms.
+
+**Its second five**, each redesigned as one great subject (2026-12-24):
+
+- **World Turtle**: the core floats inside the shell. Scutes laid as growth rings, eight of them open wells; the hall beneath,
+  bowed struts, flippers, a garden on the back and eleven young. 7,577 prisms.
+- **Weaver Nests**: twelve nests on one thorned bough, from a first ring to a home with eggs, every strand over one and under
+  the next. 10,396 prisms.
+- **Egg Ribbon**: one ruffled ribbon in a spiral from pole to pole, eggs in its skin, a hall between its turns. 5,381 prisms.
+- **Slime Mould**: nine chambers joined by hollow arteries that thin to threads, after the shortest routes to its food. 10,449 prisms.
+- **Contrails**: three trails braided round a trefoil knot, with stolen lengths, boost cones and bursts. 7,467 prisms.
+
+Brain Coral and Rose are living flora whose world is laid, because no plant can yet take the core for its heart; the Rose and
+BrainCoral plants (section 73) grow the same forms at garden size inside them. Each cell's `ORIGIN` says what it asks for.
+
+**The first landscapes** (2026-12-24). Each is one kind of ground, drawn as what shapes it, and shares `cell_kit/land.py`
+(level lines over a ball, wind lines, even dealing along a line):
+
+- **Dunes** (redrawn the same day): nine great ridges run from pole to pole on one height field, slow and rippled on the windward side,
+  steep and combed downhill on the lee, and wind together into a star at each pole. A ridge has one colour and its lee another, so the
+  swing of the brinks reads from anywhere; pits in the streets drain to the core, and small crescents march along them.
+- **Great Wave**: six waves, each smooth at one end, a barrel in the middle and foam at the other, so one flight along the
+  crest sees a wave's whole life. 9,594 prisms.
+- **Dust Devils**: eight hollow funnels between the sand and the sky, each turning against its neighbours. The lines on the
+  sand and overhead are the wind those eight make together. 9,224 prisms.
+- **Arches**: fins of one banded stone worn through by windows, with pillars and balanced rocks beside them. The bands are
+  level right through the cell, so one colour can be followed all the way round. 9,703 prisms.
+
+**Four more landscapes** (2026-12-24):
+
+- **Splash**: one splash at six moments round the core, each a quarter turn from the last: the falling drop, the first ring,
+  the crown, the crown closing to a dome with four tears, the jet, the jet in beads. Their ripples meet between them. 9,474 prisms.
+- **Lightning Glass**: six hollow, kinked bolts from sky to ground, each with a fern burned into the ground until it meets its
+  neighbours' (`land.ferns`), another under the sky, and sparks that leap between bolts. About 7,800 prisms.
+- **Black Smokers**: six hollow chimneys on pillow lava. Their smoke is billows, the chimney's colour above and blue shade below,
+  that lean over and stream away round the core on one current. About 9,500 prisms.
+- **Icefall**: half the core is roofed with ice, and the roof's edge is one frozen waterfall that winds right round the world
+  like the seam of a ball, falling to a ledge and then to a banded glacier. The gallery behind it never ends. About 8,850 prisms.
+
+**Weather, a star and a map** (2026-12-24):
+
+- **Hurricane**: six hollow rainbands on lines that cross every meridian at one angle, so they wind from a wide eye to a narrow one
+  at the far pole. The cloud tops stop at 958, under the sky pilots start in. 9,625 prisms.
+- **Solar Flare**: three arcades of loops, each three tunnels one inside another, the low loops slanted and the high ones square;
+  three ropes flung between dark spots; the floor is threads laid along the field. One third to a team. 10,433 prisms.
+- **Skylands**: nine islands over the pits they came out of, each pair one coastline drawn twice, with falls that drop all the way
+  back, vines between them, and ploughed fields below. 8,703 prisms.
+- **Contour Peaks**: a range drawn only in lines of equal height (`land.lines`), with rivers, beacons and shading strokes. Each
+  line is as wide as the slope leaves room for, so steep ground stays clean. 7,030 prisms.
+
+The first four landscapes now wear parts and a sky of their own (`PARTS`, `Docs/CELL_PARTS.md`), and Marram, Welwitschia and
+Ocotillo grow in Dunes and Arches.
+
+**Water, stairs, rings and spirals** (2026-12-24):
+
+- **Riverrun**: one river that winds round the whole world and closes on itself, with a cliff outside each bend and a beach inside,
+  five side streams that step down from springs, and five falls that drop to pools on the core. The bed is unbroken strands of water.
+- **Travertine**: six staircases of scalloped hot-spring basins, each pouring into the next, over a floor of pools. The stairs run
+  from axis to axis a quarter turn on from each other, so no side of the world is bare.
+- **Shepherd Moons**: sixteen rings, each leaning a little further than the one inside it, so a flat subject becomes a twisted bowl.
+  Four kinds of ring, and ten cratered moons that raise a wave in the ring beside them. The core is a cratered moon.
+- **Tidal Tails**: four spiral galaxies whose arms run from heart to heart. The arms are laid straight, then `land.wind` turns the
+  space round each heart, so they spiral and never cross. The core carries the lines of equal pull.
+
+Sidewinder, Jerboa, FrilledLizard, Deathstalker, Tumbleweed, CenturyPlant, Baobab and DragonTree now live in Dunes, Dust Devils and
+Arches.
+
+**Water carried, water thrown, and two castles** (2026-12-24), six cells:
+
+- **Aqueducts**: three lines of arches on arches, each at its own height, so where two cross the taller strides over. Two are broken and the
+  water falls there.
+- **Comets**: every tail points away from the core, whichever way its comet is going: straight threads, and a broad sheet that lags behind.
+- **Mainboard**: chips on legs, coils to fly through, and copper tracks side by side that turn by half a corner together.
+- **Balloon Fiesta**: thirteen balloons, each open at the mouth and at the crown, over a quilt of fields.
+- **Two Keeps**: two castles on one round hill, three rings of wall each, with bridges over the dry moat between them.
+- **Geyser Field**: ten geysers caught at every stage of going up, each a hollow column to climb.
+
+**Missing parts put back** (2026-12-24), eight cells. Where two prisms clip, the later one gives way, so a small part laid after the mass it stands on can
+vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
+ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
+
+**A station, a town, a harbour and a camp** (2026-12-24), four cells:
+
+- **The Station**: a space station closed into two crossing rings, with a corridor to fly, solar wings and shuttles docked along it.
+- **Canal Town**: three canals that run right round the ball, each lined with houses in a colour of its own, with arched bridges and boats.
+- **The Docks**: cranes over ships being loaded, and stacks of containers with lanes between them.
+- **The Caravan Rests**: four oases in a sea of dunes, with great tents open underneath, two walled inns, palms and camels.
+
+
+**Sand, rain, a tune and a fair** (2026-12-24), four cells:
+
+- **Hourglasses**: six hourglasses, each a different way through its hour, with a pit in the sand above and a dune growing below.
+- **Rainy Day**: twenty umbrellas in the rain. Every thread of rain stops at whatever canopy is under it, so each keeps a dry room.
+- **Music Box**: three pinned drums turning against their combs, rings spreading from the notes just played, and three dancers.
+- **Night at the Fair**: four big wheels whose cabins hang level, and four helter-skelters with a slide wound round each.
+
+**Dragons, pinball, tea and snow** (2026-12-24), four cells:
+
+- **Dragon Festival**: seven hollow pagodas, and a paper dragon that winds between them all and can be flown from the inside.
+- **Multiball**: a pinball table round the whole ball, with bumpers, flippers, three wire ramps and every ball in play.
+- **Tea for Giants**: four teapots pouring at once, the tea hung in the air on its way to the cup, and four cakes with a slice gone.
+- **Snow Globes**: five globes just shaken, each with a small world inside and glass that is only its hoops and ribs.
+
+**Sails, telescopes, keys, horses and trains** (2026-12-24), five cells:
+
+- **Full Sail**: nine tall ships on one long swell, every sail bellied by the same wind.
+- **Observatories**: eight domes slit open to the sky, each with a telescope to fly down, and what it watches drawn above it.
+- **Carriage Return**: the inside of a typewriter, with rows of keys, a fan of type bars and a ribbon between two spools.
+- **Carousel**: five carousels under striped roofs. Every horse is the same horse a little further on in its stride.
+- **Grand Junction**: four railways round one world, each at its own height, with two trains on each and two great station halls.
+
+**Cards, wrecks, chess and books** (2026-12-24), six cells:
+
+- **House of Cards**: card houses five storeys high with a way through every tent, and packs springing in arcs from one to the next.
+- **Two Cities**: one city stands on the core and the other hangs from the sky, and their towers reach for each other.
+- **Ship Graveyard**: four great ships on one sea floor, with gun decks, bare ribs and anchor chains to fly along.
+- **Endgame**: chess pieces as tall as towers on a board that goes right round the ball. Hoops mark the move each side is thinking of, and the
+  pieces already taken drift above.
+- **The Stacks**: bookcases that curve round the ball, with one shelf in eleven empty right through. The missing books fly overhead in flocks.
+- **Badlands**: spires cut from the same level beds, so every colour is at one height on all of them, each spire kept by a hard cap.
+
+Dunes and The Gorge have desert life now: Joshua trees and prickly pears in Dunes with fennecs, cobras and scarabs, and a thorny devil in
+The Gorge.
+
+**Gorge, crystals and a day out** (2026-12-24), nine cells:
+
+- **The Gorge**: one river cut down through six hundred units of beds. Each bed keeps its colour all the way round, so depth can be read.
+- **Hopper Crystals**: every face of every block is a square stair going down, and the colour changes with the depth of the step.
+- **Kite Day**: one wind, twelve lines, and diamonds, box kites, soft wings and ribbed dragons on them, all facing into it.
+- **Eight Lights**: banded towers on a rolling night sea, each with two hollow beams that widen as they go.
+- **Switchback**: one closed coaster track with six loops, trestles wherever nothing is in their way, three great wheels and striped tents.
+- **The Great Organ**: seven fronts of pipes, the widest open from mouth to top, over eleven rings of keys.
+- **Three Downs**: landings on the squares of one colour of a board in three dimensions, joined corner to corner by stairs. A face has the
+  colour of the axis it looks along, so each colour is the floor for one of three downs.
+- **Mills and Tulips**: fourteen mills facing one wind over fields in strips, tulips as tall as their doors, and skeins of geese.
+- **Hanging Balance**: twelve mobiles, each arm hung from the point where its loads balance, over nine standing sculptures.
+
+**Glass, fire, ice and rope** (2026-12-24):
+
+- **Rose Windows**: twelve great windows on the faces of a round hall, from five petals to sixteen. Each floor tile takes the colour of
+  the glass that light would have crossed to reach it, so every window is there twice.
+- **Fireworks**: eighteen bursts of six kinds, held still, each with the trail it rose on. Sparks slow down and fall as they go out.
+- **Pack Ice**: floes cut from one sheet, so facing edges still fit, with ridges and keels where they were driven together and hanging
+  ice, brine tubes and slanted light underneath. Penguin, Walrus, Narwhal, Squid, FrostFlower and CottonGrass live there.
+- **Rope Bridges**: 22 spires joined by hanging bridges and strings of pennants over walled fields, with Edelweiss, Gentian and Groundsel.
+
+**Sound, paper, cloth and clockwork** (2026-12-24), six cells of things that look made, each with one clear way of working:
+
+- **Resonance**: a held sound drawn as one skin that swells and dips in five-fold order, in lines of equal height, with pale ridges
+  where nothing moves and twelve columns of standing sound.
+- **Paperfold**: six sheets in the fold that shuts in one pull, open at one end and packed at the other. A pane's colour is the way it faces.
+- **The Loom**: plain weave, twill and herringbone, each running out into parted warp threads that a pilot flies between.
+- **Clockwork**: 32 gear wheels on two shells. Big wheels only meet small ones, and the tooth counts (40 and 24, 28 and 24) follow from
+  the angles between a cube's faces, corners and edges, so every tooth sits in a gap and the whole train could turn without locking.
+- **Topple**: two long rows of slabs with a push caught at 27 places along them.
+- **Marble Run**: six open gutters, each a helter-skelter, two loops, a banked sweep and a funnel.
+
+**Fire, gravel, reef and reflection** (2026-12-24):
+
+- **Eruption**: a hollow volcano with a hall of fire under its crater, an anvil cloud built of domes, bombs on long arcs, and five
+  lesser cones with fountains. Lava runs in unbroken ropes down the gullies and round the core.
+- **Raked Garden**: a stone garden on a band with three half turns, so it has one side and one edge. Raked lines break into rings
+  round every boulder, and each boulder stands out of both faces. Small round gardens float over the two open sides.
+- **Atoll**: six hollow reefs under one sea. Coral fins with sand chutes between them, table corals on the ledges, a swell that bends
+  round every reef (level lines of the distance to the nearest rim), and a blue hole from each lagoon down into the reef.
+- **Mirror Flat**: a net of salt ridges halfway out. `both` lays every prism above it and again below in the next team's colour, so
+  rainbows close into rings.
+
+**A colony a cell is made for** (`ShapeshifterColony.Seat.cs`; `COLONIES` in a cell file; `NAMED` in
+`author_shapeshifter_cell.py`). Three dials on the colony prefab, neutral on every colony there was: `bornAs` (always this
+giant), `seatRadius` (it swims a circle INSIDE its cell instead of outside the membrane) and `wearsItsTeam`. Up to six seated
+colonies share three circles square to one another at one phase (`ShapeshifterSeats`), so no two centres come nearer than one
+circle radius (harness bar B29), and the eight cube-corner directions stay free for the cell's own world. A lost giant is
+replaced by the population rule, into the lowest free seat. **A known cost:** a seated giant that dies stands on a circle the
+others swim (section 26.11), so they pass through its body until it is eaten or broken.
 
 Not run in Unity: everything here is held offline. The hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.
+
+**The third five of the second lineup** (2026-12-24), again one subject round the core rather than several copies:
+- **Lantern Husk**: the core is the fruit in a husk of nine ribs, side veins and a honeycomb of fine veins, with six torn
+  holes. 10,827 prisms.
+- **Pearl**: one giant clam, open; the core is its pearl. Rows of fluted scales, a patterned mantle, gills, two cords you
+  can fly down, and terraces of nacre on the core. 9,053 prisms.
+- **Bait Ball**: about three thousand fish turning as one, and four sailfish, each in the hollow it has opened. 10,783 prisms.
+- **Phages**: six on the core with the thread spooled in their open heads, and the core's own thread, torn loose, as a
+  closed ladder that winds through all eight corners between them. 10,514 prisms.
+- **Pitcher**: the core lies in the belly of one jug, behind clear windows, with a rippling pool round it. 6,841 prisms.
+
+What they ask of the game: a creature that coats what it holds; one that counts as one but is drawn as a thousand; one
+that spends its mass on the core to raise young; a plant whose skin withers before its veins; a plant that is a room.
+
+**The fourth five** (2026-12-24), filled out by the cockpit measure (`richness.py`) as well as by eye:
+- **The Lunge** (from the sketch Bubble Net): a whale's mouth closed round the core, pleated pouch below, baleen down both
+  sides, herring bursting out and the spiral of bubbles still rising. 9,376 prisms.
+- **Trilobite**: rolled up round the core, thirteen hinged segments, feathered legs in the round hall inside, and its own
+  track ploughed round the core. 6,784 prisms.
+- **Sunflower**: the core is the seed head; twenty-one spiral arms, forty-two petals, a hollow stem. 7,117 prisms.
+- **Centipede**: two turns round the core on 122 legs, an arcade beneath her, eggs held halfway, dead leaves about her.
+  8,737 prisms.
+- **Seahorse**: his tail wound round the core, his head bowed over it, his young drifting through the eelgrass. 8,427 prisms.
+
+What they ask of the game: a hunter that pens its prey in light prisms, a creature that rolls up when hurt, a plant that
+takes the core for its heart, a long creature that walks and guards a clutch, and one that anchors itself by its tail.
+
+**Five beyond the lineup** (2026-12-24):
+- **Passion Flower**: a hundred and seventy filaments striped in rings round the core, a column of anthers and stigmas
+  overhead, corkscrew tendrils behind.
+- **Basket Star**: five arms that fork five times into curls, closed round the core; one open room inside.
+- **Under the Wing**: the core as an egg in a woven nest, two wings of forty flight feathers and three ranks of coverts over it.
+- **Ant Bridge**: chains of linked ants along the thirty edges of an icosahedron, soldiers at the knots, leaf carriers below.
+- **Manta Cyclone**: thirty-six mantas feeding in a rising spiral, plankton combed into thirty streams.
+
+What they ask of the game: a plant that opens and shuts, arms that fork and curl, a creature that shelters what is under it,
+small creatures that link into a chain that heals, and a flock that settles into a ring round food.
+
+**Built houses and long sleepers** (2026-12-24):
+- **Wentletrap**: an open spiral shell of ribs, wide at the mouth and tight at the top, to be flown up the inside.
+- **Spiral Worms**: sixteen pairs of feathered corkscrews standing on a coral of small cups.
+- **Chrysalis**: a hanging case split down the front, two crumpled wings, feathered antennae and a coiled tongue coming out.
+- **Pangolin**: a scaled sleeper curled once and a third round the core, scales raised along its back, a pup on its tail, its
+  tongue out among the anthills. Its claws are danger prisms.
+
+What they ask of the game: a creature that adds to its own shell, a rooted worm
+that snaps into its tube, a creature that waits in a shell and comes out as another, and a giant that sleeps curled up.
+
+**Hunters, fighters and hoverers** (2026-12-24):
+- **Lionfish**: a banded hunter arched over the core, thirty fin rays spread round it, a shoal of glass fish penned beneath. The
+  dorsal spines are danger prisms.
+- **Venus Comb**: a spired shell with the core in its last whorl, three combs of spines down its length, sand dollars on the floor.
+- **Stag Beetles**: two beetles with their jaws locked above the core, one with its wings thrown open, oak leaves falling.
+- **Huntsman**: a spider on eight hollow banded legs over the core, young on her back, an egg sac beneath, peeling bark below.
+- **Hummingbirds**: four birds hovering at one vine, each wing drawn at five moments of its beat, rings of air under them.
+
+What they ask of the game: a hunter that pens prey with its fins, a shell that grows in stages, rivals that wrestle for a place,
+a spider that hunts on foot and carries its young, and a bird that hovers and leaves rings of air that push.
+
+**Forces, bones and nerves** (2026-12-24):
+- **Linked Rings**: 35 whole rings and the arcs of 36 wider ones, the circles of the Hopf fibration, so each whole ring passes once
+  through every other.
+- **Serpent Knot**: a snake's skeleton tied in a trefoil round the core, its tail in its mouth, with eggs and skeletons of its young
+  in the bends. Its longest fangs are danger prisms.
+- **Smoke Ring**: one sheet rolled two and a half times and bent into a hoop round the core; the corridor between the rolls has no end.
+- **The Horsefly**: a head with the core inside, two banded eyes made of open six-sided cells. The tips of its blades are danger prisms.
+- **Nerves**: three cables threaded through strings of hollow barrels, forked arms with thorns, and grains hanging in the gap where a
+  cable ends.
+
+What they ask of the game: a trail that closes into a ring and holds, a blast that rolls what it throws and leaves it standing, a
+creature whose eyes follow the nearest vessel, and a pulse that runs from prism to prism when one is struck.
+
+**Four more great subjects** (2026-12-24):
+- **One Side**: one broad band with three half turns in it, so its two faces are one and its rims are one line; ants march the whole of it.
+- **Great Heart**: the core beats in a chamber walled by two sheets of crossed muscle, with a hung valve, a pocket valve, the arch
+  above and frilled ears.
+- **The Chameleon**: it holds a bough round the core, tail in a flat coil, and its tongue runs a third of the way round the cell.
+  Colour goes by part (hide, bough, foliage), which is what makes the animal stand out of its tree.
+- **Long Legs**: a crowd of wading birds stands on the core, so their legs make a forest and their bodies a roof.
+
+What they ask of the game: a heart that pulls and pushes every vessel near it as it beats, and a creature that changes team
+band by band.
+
+**Held on to** (2026-12-24):
+- **The Raft**: an otter floats on its back with the core in its paws, rolled in kelp, and the rest of the raft floats in pairs, paw in paw.
+- **Lights Out**: a bat hangs asleep with its wings wrapped round the core, and the colony hangs round about, wrapped the same way.
+- **Not a Flower**: an orchid mantis stands on its flower with the core between its toothed arms. One bloom in three round it is a mantis too.
+
+What they ask of the game: two creatures that hold on to each other, night and day in a cell, and a creature that looks like a plant
+until something comes close.
+
+Three more, each keeping the core in its own way:
+
+- **Ball of Yarn**: a kitten lies over the core, which is wound in yarn. The loose end wanders off in curls past the smaller balls.
+- **Midwinter**: an emperor penguin has the core for its egg. Its coat is a hollow room with a fold down the front, and the colony stands all round.
+- **Without a Sound**: an owl closes its feet on the core over a field of barley that bows away from its wings.
+
+What they ask of the game: creatures that play, parents that brood their young, and plants that lean away from whatever passes over them.
+
+And five more:
+
+- **The Acorn**: a squirrel sits up on an oak bough with the core for its acorn, cup and all, and its tail goes up behind as big as the rest of it.
+- **Held Breath**: a pufferfish has blown itself up round the core. It is a round hollow room with spines outside, and the way in is the mouth.
+- **Twenty-Two Fingers**: a star-nosed mole breaks into a tunnel. The core is the tip of its nose, with the soft fingers of the star all round.
+
+What they ask of the game: carriers that bury a seed and forget it, a creature that swells when it is chased, and a hunter that knows only
+what brushes against it.
+
+And five more:
+
+- **Two Long Necks**: two giraffes have wound their necks round the core and each other, and their heads meet at the top.
+- **Hatching**: a crocodile comes out of its egg, still wound round the core inside. The rest of the clutch lies round about in the nest.
+- **The Berry**: a toucan holds the core in its bill, one half arched over it and one under.
+
+Small living penguins now stand in Midwinter, and small living owls fly in Without a Sound.
+
+What they ask of the game: creatures that lock together and let go, eggs that open from the inside, and fruit that a creature carries off.
+
+And three whose subject is bent round the core as a shell, so it is seen from inside:
+
+- **The Dance**: a peacock spider at the top of his dance, his fan standing round the back of the core and two legs thrown up beside it.
+- **The Hood**: a king cobra wound round the core on a nest of leaves, neck up, hood bent round over it.
+- **What She Remembers**: an old elephant with the core before her brow. Her face and ears are a shell round the back and sides of the cell.
+
+What they ask of the game: courtship, a parent that guards what it laid, and creatures that go back to a place they remember.
+
+And five more:
+
+- **The Crown**: a stag carries the core in his antlers, velvet hanging off them in strips and webs strung between the tines.
+- **Into the Wind**: a lion looks at you round the core. His face is a shell behind it and his mane blows out to the walls.
+- **The Lamp**: an anglerfish uses the core for her light. Her open mouth is a bowl round it, with teeth as long as towers.
+
+What they ask of the game: a creature that sheds a great part of itself whole, a wind the whole cell agrees on, and a light that is a lure.
+
+And eleven more:
+
+- **The Shade**: a heron holds its wings over the core like an umbrella and waits for the fish that come into the dark.
+- **Standing Together**: eight musk oxen in a ring on the core, horns out and calves in the middle.
+- **The Skirt**: a Spanish dancer, a sea slug whose ruffled skirt sweeps nearly the whole way round.
+- **Both Horns**: a ram meets the core head on. Each horn is a road that winds in on itself, with an eye in the middle of it.
+- **The Rival**: a fighting fish flares at its own reflection, and the core lies between the two of them.
+- **Crossed Tusks**: six narwhals stand upright round the core and cross their tusks over it.
+- **Twelve Moments**: a zoetrope. One galloping horse is drawn twelve times in a ring, so flying along beside it makes it run. A bird beats its wings above it and a hare runs the other way below.
+- **No Hurry**: a snail with the core inside its shell, and its silver road behind it.
+- **The Old Quarrel**: a sperm whale with its jaw open round the core, and the giant squid wound round its head.
+- **Cat's Cradle**: two hands hold one loop of string, with the core caught in the figure.
+- **The Old King**: the skeleton of a tyrant dinosaur, still standing, with the core inside its ribs.
+
+What they ask of the game: shade that draws small creatures in, a herd that rings its young, a body that is all wave, a shove that passes through what it hits, a mirror that answers with your own moves, a pod that meets, does one thing together and leaves, a trail that remembers how a creature moved, a road a creature lays and a vessel can ride, a struggle neither side is winning, one string under tension through the whole cell, and bones that small creatures will not go near.
+
+And five more:
+
+- **Long Grass**: a tiger stalks over the top of the core, and the grass on the wall is combed over the way it went.
+- **First Light**: a cockerel crows on a rail with the core coming up behind it, and its tail goes over the world in one fountain.
+- **Keep It Up**: a sea lion balances the core on its nose, with rings going out over the water under it.
+- **A Good Mouthful**: a pelican has the core in its pouch, and the last of the water is running out over the edge.
+- **Held**: an orangutan sits in its nest with the core in its arms.
+
+What the five ask for that the game does not have: a hunter that comes on only while nobody is looking, a cell that is dark until something in it calls, a creature that plays with a loose crystal and never eats it, one that scoops a crystal up and drops it when startled, and one that takes up a core that is being fought over and is slow to put it down.
+
+And three more:
+
+- **The Answer**: a wolf howls beside the core as if it were the moon. The call goes over the world in rings, and three more wolves answer from the far ridges.
+- **Fifty Times Its Weight**: an ant has picked up the core and is carrying it home, with a line of leaf carriers behind it round the wall.
+- **Bill to Bill**: two flamingos stand face to face, and their necks make a heart round the core.
+
+They ask for a call that carries across a cell and turns others of a kind towards it, for a core that can be carried, very slowly, and for a courtship: two of a kind that mirror each other and hold still in a shape while it lasts.
+
+And three that hold on to it:
+
+- **Low Tide**: a crab holds the core up between its claws, on a beach it has covered in rays of rolled sand.
+- **Feet First**: an eagle has the core in its talons and its wings thrown open to stop, over a ring of peaks.
+- **The Hammock**: a sloth hangs from a bough by its claws, with the core asleep on its belly.
+
+They ask for a grazer that leaves a pattern of rolled leavings round its hole, for a hunter that circles high out by the wall and falls the whole height of the cell for one chance, and for a creature that grips one bough and carries a core in its lap while others feed in its fur.
+
+And three at their own business:
+
+- **Mad in March**: two hares are up on their hind legs, boxing over the core, with fur flying and three more watching from the edge of the wheat.
+- **By Feel**: a raccoon arches over the core and washes it in a stream with both hands, its ringed tail out behind.
+- **Second Breakfast**: a panda sits in a bamboo grove with the core in its lap and a cane across its mouth.
+
+They ask for a bout, where two of a kind trade blows over a core and part with nobody eaten, for a creature that carries what it finds to water and turns it over before it eats, so that there is time to take it back, and for a sitter that eats one grove at the speed it grows.
+
+And three that carry it or clear it:
+
+- **Nearly Time**: a kiwi walks through ferns with the core for its egg, drawn open on both sides so that you can fly in and round it.
+- **The Last Straw**: a camel kneels in rippled sand with the core roped between its humps, over a woven blanket.
+- **Clean Over**: a dolphin, her calf and a third one leap the core, from the splash they came out of to the water ahead.
+
+They ask for a bearer whose young grow inside it where everyone can see, for a carrier that kneels to be loaded with a core and then gets up and walks, and for play: a creature that has eaten enough and goes over the core for no reason, with others copying it.
+
+And three about looking after something:
+
+- **Special Delivery**: a stork flies in over the roofs of a sleeping town with the core in a cloth sling, knotted in its bill.
+- **Open Wide**: five blind chicks stretch up out of a woven nest with their mouths open at the core.
+- **Somebody's Coming**: six meerkats stand round the core with their backs to it, each watching a different way, over the burrows they came out of.
+
+They ask for a bringer that carries something small and new right across a cell and sets it down where there is room, for a brood that cannot move and that a parent must bring crystals to before it fledges, and for a sentry whose alarm sends its whole group down their holes at once.
+
+And three about what a creature wants the core for:
+
+- **Anything Blue**: a bowerbird has built its avenue of sticks round the core, the bluest thing it has ever found, and laid out the rest of its collection in front.
+- **Leave Some**: a giant anteater curls once round the core with its tongue wound three times about it, and the ants run along the tongue the wrong way.
+- **All Bluff**: a frilled lizard has opened its mouth round the core and put up its frill. From behind you can see how small it is.
+
+They ask for a collector that carries home loose things of one colour and builds round the best of them, for a grazer that takes a little from each colony and comes back when it has mended, and for a bluffer that can look three times its size for a few seconds.
+
+And two that close themselves round the core:
+
+- **Not at Home**: a hedgehog has rolled itself up round the core, with its nose tucked over it, its paws showing below and dead leaves stuck on its spines.
+- **Inside Out**: a vampire squid is pulling its cloak over its own head with the core inside. Eight arms hold the web open like the ribs of an umbrella, lit at the hem and the tips.
+
+They ask for a creature that can close, soft and grazing when open and all spines when something comes near, and for a creature of the poorest water that hunts nothing, lives on what drifts down, and hides by turning its lining outward.
+
+And three about what a creature can do that no other can:
+
+- **It Can Do You**: a lyrebird has put up its tail on its mound, and the core hangs in the middle of the lyre, with a veil of thread-thin feathers behind it.
+- **Never Grew Up**: an axolotl curls right round the core with its tail over the top, its six feathered gills up and a smile, because its face is that shape.
+- **Look Into My Eyes**: a cuttlefish holds the core still in eight banded arms while the stripes run down its back.
+
+They ask for a mimic that takes on the movements of whichever kind it last met, for a creature that mends, so that a prism shot off it grows back, and for a hunter that sends bands of colour down its own prisms and holds still whatever is facing it.
+
+And three that hold on, to a meal, to a place in the line, or to themselves:
+
+- **It Can Wait**: a starfish has all five arms round the core and hundreds of small feet on it, and is waiting for it to open. The mussels below are next.
+- **Room for One More**: seven geese in a V behind the core, bellies to the pilot, over an estuary, with one place left empty.
+- **Hold That Thought**: a small armoured lizard has curled into a ring round the core and has its own tail in its teeth.
+
+They ask for a patient hunter that climbs on to something shut and is still there when it opens, for a skein in which each flyer is quicker for the one ahead and a stranger can take the empty place, and for a creature that makes a closed ring of armour of itself and opens again when it is left alone.
+
+And three known by one feature, the eyes, the bill and the tusks:
+
+- **Up All Night**: a tarsier has the core in its long fingers and is looking at it with both enormous eyes, in a stand of bamboo.
+- **Already Too Late**: a kingfisher is coming straight down on the core as the first rings go out across the water, and the fish below have all turned away at once.
+- **Long in the Tooth**: an old walrus has come up behind the core and hung its tusks down in front, one on each side.
+
+They ask for a night hunter that sees far when the cell is dark and never touches the ground, for a diver that waits outside its prey's world and comes through the surface of it at one point, and for a heavy creature that hooks its longest prisms into something solid and pulls the rest of itself after.
+
+And three known by their mouths:
+
+- **That Is Not a Yawn**: a hippopotamus has opened its mouth as far as it goes, with the core on its tongue, and the others are watching from the water.
+- **Mouth Full**: a puffin is standing at the door of its burrow with the core in its bill, so it cannot tell you about it.
+- **Mostly Plankton**: a whale shark has gone nearly all the way round the core, with its followers under its chin.
+
+They ask for a creature that warns, plainly and from a long way off, before it attacks, for a carrier that takes what it finds home in its bill and can be made to drop it, and for a gentle giant that lives on motes and never on prisms, which small creatures shelter under and a pilot can ride.
+
+And three that are not quite what they look like:
+
+- **Only Weed**: some weed has drifted round the core, and one end of it has an eye. It is a leafy sea dragon.
+- **Where One Stops**: two zebras are resting with their necks crossed over the core, so that each can watch the other's back.
+- **Drawn from a Letter**: a rhinoceros as drawn by somebody who had only read about one, riveted together, with a spare horn, on ground made of pen strokes.
+
+They ask for a creature that passes for a plant until it moves, for a herd whose bands run together so that a hunter can only pick out one that is alone, and for a creature made of what others say of it, which takes on a plate or a horn each time somebody new sees it.
+
+Forty-three of these animal cells were first stocked with the same few beetles, swallows and clover, even on the sea bed. Each now holds what its animal lives among, eats or fears, with small living ones of its own kind where the game has them: hippos under the hippo, ants round the ant, flying fish by the dolphins.
+
+And three that are telling you something:
+
+- **That Is Not Its Face**: a stingray going up past the core with its pale side to the pilot, smiling. The eyes are its nostrils. The real ones are on the other side.
+- **Room Service**: a hornbill has walled herself up in a hollow tree to sit on the core, and all that shows of her is the end of her bill. He has brought a fig.
+- **You Were Told Twice**: a spotted skunk standing on its hands with its tail up and the core against its chest, which is the last of its three warnings.
+
+They ask for a creature with two sides, one that its prey sees and trusts and one that is watching, for a pair where one shuts itself in and the other does nothing but feed it, and for a creature with three warnings, each plainer than the last, before the thing it is warning about.
+
+**Kept warm, carried and lived in** (2026-12-24):
+- **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
+- **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
+- **Next in Line**: a giant hermit crab has the core for its shell, and the others queue by size for the one it left.
+
+What they ask of the game: sleep, a creature that picks up what it finds and guards it, and an empty shell that the next creature
+can move into. **Contrails** and **Basket Star** were redrawn with bigger shapes and one team to a part.
+
+**The core put to use** (2026-12-24):
+- **The Call**: the core is the blown-out throat of a giant tree frog, its call goes out ahead of it in rings, and small frogs answer.
+- **The Roller**: a scarab has the core for its ball, wound in straw, and steers by a river of stars overhead.
+- **The Wheel**: two dragonflies joined into a heart round the core, with small pairs in hearts of their own.
+
+What they ask of the game: a call that every creature of one kind turns toward and answers, a core that can be pushed, and two of a
+kind that find each other before there is a brood.
+
+**Koi and clams** (2026-12-24):
+- **Two Koi**: two giant koi circle the core on tipped rings, nose to tail, among lily stems bent the way they turn.
+- **Giant Clams**: folded shells gape all over the core, each with a broad mantle in its own colour, and a pearl in some of the largest.
+
+What they ask of the game: a pair of creatures that stays a pair, and a shell that shuts slowly when something is inside it.
+
+**The Great Eye, and three crowds** (2026-12-24):
+- **Garden Eels**: over a hundred eels in their burrows, all facing one smooth current. A great ray crosses, and under it they have
+  ducked: a bare patch the shape of its shadow.
+- **The Long Walk**: elephants in one line, trunk to tail, winding round the core from the leader down to the smallest calf.
+- **The Great Eye**: the core is the pupil of an open eye, with an iris of folded fibres on two levels, lids, lashes and a nerve.
+- **Barnacles**: ribbed craters crowd the core, half of them open with their feathered legs out, with goose barnacles between.
+
+What they ask of the game: a rooted lifeform that ducks when a vessel comes near and rises behind it, a herd with a leader that
+closes up when one is lost, and something great that turns to face whoever holds the most of the cell.
+
+## 73. Plants that grow a drawn form: FigureFlora, and the glowing fungi (Garrett, 2026-12-24)
+
+Fourteen glowing fungi were designed in the ecology lab and one shipped (Veil Lantern). The rest are forms a stem-and-leaf
+rule does not make: a cap over gills, a cage, a funnel. `FigureFlora` grows a form that was drawn prism by prism.
+
+- **The figure is a table** (`FloraFigure`, `_SO_Assets/Lifeforms/Figures/<Species>.bytes`): each prism's pose, size, the prism its
+  limb grows from, and its ring. It is drawn in Python (`Tools/Build/flora_figure.py`; the fungi in `fungi_figures.py`),
+  where the clip test, the crystal's room and the pictures read the same numbers the game grows.
+  `author_figure_flora_assets.py` writes the table, the prefab and the four configs. A new plant needs no C#.
+- **Growth is the law of 26.10.** The builder finds each prism's limb: the shortest-step path from the crystal through its
+  neighbours. In the game a prism is laid only while the one its limb grows from stands, one ring a grow tick, through the
+  growth pump. A finished plant stops, and regrows only what was eaten, from the heart outward.
+- **One drawing serves four elements**, because none of the changes can make two prisms meet. Time is the drawing. Charge is
+  the drawing, all danger. Mass is the box x0.64 on sites x1.92, which is exactly what its shield reaches. Space is sites x2
+  with prisms twice as long and thinner at the same volume, so it out-spans Mass.
+- **A form with a front says so** (`FloraFigure.Faces`, a flag in the table; `Figure.faces` in the drawing): it stands with its
+  local z level, square to its axis, as a fan of `PhyllotacticFlora` does. Every other figure is turned at random. That is
+  how a cell lays curtains along a ring. A long thin form has many rings, so its drawing may also set `pace`.
+- **The crystal is the light inside**: under the cap, in the throat, in the middle of the cage. Each drawing leaves it at least
+  6.5 u, which is what the Mass crystal's swing needs after the spread. `Plant` lifts the plant by the crystal's height, so
+  a planting site is still where the foot stands.
+- **Limbs are cloned, not pooled**: each is stretched to its own bond, which `SpindlePool` does not undo.
+- `Spindle.IsLeaving` says a limb is fading. It still stands in the hierarchy then, so growth asks before using it.
+
+Species: LanternCap, GreatCap, LatticeCage, Morel, Trumpet, DevilsFingers, Pagoda, GhostBells, ShelfStair, Earthstar (176 to
+516 prisms, 30 to 85 u across). Not drawn: coral spire (the Coral plant is one), jelly ear, and fairy ring and mycelium
+web, which are a way of standing plants together and became a cell.
+
+Two more, drawn in `bloom_figures.py` (2026-12-24): **Rose** (489 prisms, a cupped bloom on a thorned stem) and **BrainCoral** (543, a
+dome of winding walls). The same growth check passed for both on all four elements.
+
+**Plants of the dunes, forests, caves and vents** (`Tools/Build/wild_figures.py`, 2026-12-24), asked for by the threads that build
+those cells: **Marram** (532 prisms, dune grass laid over by the wind), **Welwitschia** (570, two leaves torn to ribbons),
+**TubeWorm** (821, plumed vent worms), **LeafSpray** (81, a bough's end: what a crown is made of, so it is kept small),
+**Ivy** (366, a creeper), and three that HANG: **Wisteria** (629), **Willow** (667) and **GlowThreads** (658); and **CaveFlower** (635, a
+gypsum flower). A hanging plant is drawn growing along +y like any other, and a cell sows it with `up` pointing down. A plant's
+turn about its `up` is random, so Ivy is a mat that reads the same any way round, bowed to hug a trunk 140 u across at scale 1
+(the trunk's width goes up with the plant's scale). All 36 forms grow, rest and mend in the live-growth check. Not run in Unity.
+
+**Plants for the gaps between the giants** (`Tools/Build/ground_figures.py`, 2026-12-24): Clover and Sundew are ground cover, Ocotillo and
+Horsetail stand between the ground and a giant, and AirPlant grows on every side of its crystal, so it needs no ground at all and can
+hang anywhere along the line to fly.
+
+**Plants that read from far away** (`Tools/Build/bold_figures.py`, 2026-12-24): DragonTree, Protea, Monstera and BirdOfParadise are 265 to 479
+prisms each, a third of what the plants above spend, in few, large, plain shapes. Past about 300 units fine detail closes up, so the
+outline comes first and the detail after.
+
+**Plants that make a landscape** (`Tools/Build/land_figures.py`, 2026-12-24): Baobab and CenturyPlant (dry ground), Mangrove (a flood: its stilts are
+wide enough to fly between) and Rafflesia (a dark floor). 221 to 489 prisms. The Baobab holds its crystal inside, behind a doorway two staves wide.
+
+**Plants of rivers and still water** (`Tools/Build/river_figures.py`, 2026-12-24): GiantPad (floating trays with a notch and a rim), Papyrus and Cattail
+(the shallows) and TravellersPalm (the bank: one flat fan, almost nothing edge-on). 359 to 655 prisms. They go with the Koi, Crayfish, Crocodile and Turtle.
+
+**Plants that are one crown on one stem** (`Tools/Build/crown_figures.py`, 2026-12-24): TreeFern (wet forest), TableCoral (a reef: fly between its tables),
+Groundsel (high cold ground) and Foxglove (a clearing). 350 to 541 prisms.
+
+**Plants of ice and high cold ground** (`Tools/Build/cold_figures.py`, 2026-12-24): FrostFlower (new ice), CottonGrass (all bent by one wind), Edelweiss and Gentian
+(rock). 336 to 543 prisms. They go with the Penguin, Walrus and Narwhal.
+
+Cells (cell kit, section 72): **Gill Hall** (twenty great mushrooms roof the core), **Fairy Rings** (six rings of mushrooms, each
+round a tiered tower), **Lantern Cages** (cages to fly into, each with a smaller one inside), **Bracket Wood** (trunks two
+plants high with shelves winding up them) and **Trumpets** (funnels to dive into). Their husks, cords and mist are laid by the
+world; what each asks of the game is in its `ORIGIN`.
+
+**Subjects of a cell** (`Tools/Build/subject_figures.py`, drawn at a fifth of the size they are planted): **VenusBasket** (687
+prisms, a woven basket with its crystal in the foot; cell Glass Sponge), **TwinHelix** (284, climbs and leans over to ride the
+core's curve; cell Double Helix) and **Aurora** (361, a folded curtain with a gate at its crystal; cell Curtains)
+and **SeaFan** (502, a lace fan; six of the twelve in Sea Fans are alive now, and the old six between them are skeleton).
+`check_flora_live_growth.py VenusBasket TwinHelix Aurora SeaFan` grows, bites and mends them whole in all four elements.
+
+Held offline: the growth code grew, rested and mended all forty plants (ten species, four elements) after three
+bites each. Not run in Unity: the hand tests are in `UNITY_VERIFICATION_CHECKLIST.md`.

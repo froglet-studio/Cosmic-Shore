@@ -1,0 +1,58 @@
+# Swim lanes for the Froglet Hub (Shombith, 2026-12-23): every hour, write what people did on the Hub's Changes page
+# (claims, hand-offs, test answers, approvals) into the repo, then read the board again and publish it for the Hub.
+#   swimlanes-inbox    Docs/Handoffs and Docs/Approvals files only; /swimlanes and /approve read it like any branch
+#   swimlanes-status   board.json, one commit, replaced every run; the Atlas server reads it from there
+# Neither branch ever merges. It runs here and not in froglet-tools because this repo is public, where a run is free.
+# The Atlas server knows this workflow by the token GitHub signs for the run (id-token), so there is no secret to set;
+# it accepts this file on bleeding-edge only. How it works: .claude/skills/swimlanes/SKILL.md section 6.
+name: Swim lanes
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swim-lanes
+  cancel-in-progress: false
+
+jobs:
+  board:
+    if: github.ref == 'refs/heads/bleeding-edge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      pull-requests: read
+      id-token: write
+    env:
+      ATLAS: https://froglet-atlas.bitter-dew-611f.workers.dev
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: bleeding-edge
+          fetch-depth: 1
+          lfs: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Every branch, the last 60 days (as far back as hand-offs and approvals are read)
+        run: git fetch -q --prune --shallow-since="$(date -u -d '60 days ago' +%F)" origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Write what was done on the Hub into the repo
+        # the board is still worth reading when the server does not answer; nothing is lost, the next run collects it
+        continue-on-error: true
+        run: python3 Tools/Build/swimlanes_hub.py collect --atlas "$ATLAS"
+      - name: Read the board
+        run: python3 .claude/skills/swimlanes/page_data.py --board "$RUNNER_TEMP/board.json"
+      - name: Publish it
+        run: |
+          mkdir "$RUNNER_TEMP/status" && cd "$RUNNER_TEMP/status"
+          git init -q -b swimlanes-status
+          cp ../board.json .
+          git add board.json
+          git -c user.name=swim-lanes -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "chore: the swim lanes board, $(date -u '+%F %H:%M') UTC [skip ci]"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" swimlanes-status

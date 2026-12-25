@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using CosmicShore.Core;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEditor;
 using UnityEditor.Recorder;
+using UnityEngine;
 
 namespace CosmicShore.Editor
 {
@@ -43,9 +45,22 @@ namespace CosmicShore.Editor
         /// <summary>True while a match is being recorded to video.</summary>
         public static bool IsRecording => _recorder != null;
 
+        /// <summary>
+        /// Whether a match is filmed while it is played. Only on a machine with a server and a key, the rule
+        /// <see cref="ReplayUploadPump.AutoRenderAfterPlay"/> already follows: an editor that was never set up cannot
+        /// upload the video, and was paying a second 1080p picture, its read-back and an encode on every frame for it
+        /// (1.8 ms of main thread alone, bugledger/bidipta Skim Race, 2026-12-24). A GPU built into the CPU has no
+        /// room for it either, so there the replay is rendered after Play instead. Pure, so the tests drive it.
+        /// </summary>
+        public static bool RecordsLive(bool recordWhilePlaying, bool configured, bool renderAfterPlay, bool integratedGpu) =>
+            recordWhilePlaying && configured && !(integratedGpu && renderAfterPlay);
+
         static void OnRecordingStarted()
         {
-            if (!EditorApplication.isPlaying || !ReplayUploaderSettings.instance.RecordVideoWhilePlaying) return;
+            if (!EditorApplication.isPlaying) return;
+            var settings = ReplayUploaderSettings.instance;
+            if (!RecordsLive(settings.RecordVideoWhilePlaying, settings.IsConfigured, settings.RenderVideoAfterPlay,
+                    SettingsAutoDetector.IsIntegratedGpu(SystemInfo.graphicsDeviceName))) return;
             if (ReplayVideoRenderer.IsBusy || ReplayMatch.IsActive) return;
             StopCapture();
             string folder = Path.Combine(TheaterConfigSO.Resolve().ResolveOutputFolder(), "Videos");

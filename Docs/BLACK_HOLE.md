@@ -794,6 +794,11 @@ record of how a behaviour was first tried, not a way to reach it today.
 
 - **A vessel inside a horizon is held, not destroyed.** The pull is capped (90 u/s) so the game stays
   playable; a boost gets a ship out. Vessel death by singularity is a design decision, not taken here.
+- **A fast prism can cross the horizon uncaught.** §2 says a body crossing the horizon is captured on that step, but
+  `BlackHolePhysics.Step` tests that only where a substep starts. A prism that jumps the whole horizon in one substep
+  comes out the far side faster than it went in, and how often depends on the frame rate: at the Stoat's swing hole
+  none do at 120 fps, but at 60 fps 6% do at Mass 0 and 35% at Mass 10 (2026-12-23; method and numbers in #3055).
+  Testing each substep's path against the horizon would close it, and would make holes keep more.
 - **Lifeforms are not bodies yet.** A `HealthPrism` (fauna body, flora limb) is excluded from
   admission: the simple version would tear it off its rig. A creature or plant under gravity is a
   whole-body force on its locomotion — an ecology change (`/ecology`, the LOCKED principles) for a

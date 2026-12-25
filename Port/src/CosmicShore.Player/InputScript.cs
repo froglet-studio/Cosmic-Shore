@@ -24,6 +24,13 @@ namespace CosmicShore.Player
     ///   stick SIDE X,Y N      hold the left or right gamepad stick at X,Y (each -1..1, y up) for N frames
     ///   scroll X,Y N   turn the mouse wheel N notches at a point (negative: towards the user)
     ///   drag X,Y X,Y F press at the first point, move to the second over F frames, release
+    ///   camera MODE[:k=v,...]  the film camera from now on (FilmCamera: follow, side, orbit, wide, front, rise, arena, cell, game)
+    ///   toybox QUERY           sets up the menu's Toy Box as an amoebius://toybox link asks (vessel=Squirrel&mass=5&cell=Lotus)
+    ///   levels ELEMENT=N ...    the local pilot's element levels, 0 to 15 (a level 5 upgrade, in a match)
+    ///   bring omni|rival N [S]  the nearest omni crystal, or rival vessel, N units ahead of the local pilot's nose, S to its right
+    ///   straight pilot|rival N [V]  its AI holds the heading it has for N frames, at V units a second or more
+    ///   ability NAME [N]       the local pilot's vessel fires an ability (rt, lt, a, b, x, y, rb, lb) and holds it N
+    ///                          frames (default 45), straight to its actions: the AI pilot flying it keeps flying
     /// </summary>
     public sealed class InputScript
     {
@@ -226,6 +233,19 @@ namespace CosmicShore.Player
                         break;
                     case "markers": MarkerReport.Run(arg); break;
                     case "console": Inspector.HudCommand(arg.Trim()); break;
+                    case "camera":
+                        if (!FilmCamera.Set(arg)) Console.WriteLine($"[input] camera expects follow, side, orbit, wide, front, rise, arena, cell or game, with optional :key=value,..., got '{arg}'");
+                        break;
+                    // toybox QUERY: the menu's Toy Box, set up as the control port's own toybox does it (ToyBoxRun), on a known frame
+                    case "toybox":
+                        if (!ToyBoxRun.Begin(arg.Trim())) Console.WriteLine($"[input] toybox did not start with '{arg}'");
+                        break;
+                    case "levels": Inspector.Levels(arg); break;
+                    case "bring": Inspector.Bring(arg); break;
+                    case "straight":
+                        if (Inspector.Straight(arg, out int straight) is { } release) _releases.Add((frame + straight, release));
+                        break;
+                    case "ability": Ability(arg, frame); break;
                     case "eval":
                         // eval Type.StaticMember[.member…] — read a static chain, this frame.
                         Inspector.PrintStatic(arg);
@@ -235,6 +255,41 @@ namespace CosmicShore.Player
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// Presses an ability on the local pilot's vessel the way the AI pilots do (its action handler), not through a
+        /// device: a device press counts as the person's input and ends the idle autopilot that flies a filmed match.
+        /// </summary>
+        void Ability(string arg, int frame)
+        {
+            var p = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            int frames = p.Length > 1 && int.TryParse(p[1], out int n) ? Math.Max(1, n) : 45;
+            CosmicShore.Data.InputEvents? ev = (p.Length > 0 ? p[0].ToLowerInvariant() : "") switch
+            {
+                "rt" => CosmicShore.Data.InputEvents.RightStickAction,
+                "lt" => CosmicShore.Data.InputEvents.LeftStickAction,
+                "x" => CosmicShore.Data.InputEvents.Button1Action,
+                "a" => CosmicShore.Data.InputEvents.Button2Action,
+                "b" => CosmicShore.Data.InputEvents.Button3Action,
+                "y" => CosmicShore.Data.InputEvents.Button4Action,
+                "rb" => CosmicShore.Data.InputEvents.PayloadAction,
+                "lb" => CosmicShore.Data.InputEvents.LeftShoulderAction,
+                _ => null,
+            };
+            if (ev == null) { Console.WriteLine($"[input] ability expects rt, lt, a, b, x, y, rb or lb, got '{arg}'"); return; }
+            foreach (var v in CosmicShore.Engine.Object.FindObjectsByType<CosmicShore.Gameplay.VesselController>(FindObjectsSortMode.None))
+            {
+                var status = v.VesselStatus;
+                if (status?.Player == null || !status.Player.IsLocalPilot || status.ActionHandler == null) continue;
+                var handler = status.ActionHandler;
+                var e = ev.Value;
+                handler.PerformShipControllerActions(e);
+                _releases.Add((frame + frames, () => { if (handler) handler.StopShipControllerActions(e); }));
+                Console.WriteLine($"[input] {v.name} fires {e} for {frames} frames");
+                return;
+            }
+            Console.WriteLine("[input] ability: no local pilot's vessel yet");
         }
 
         void Tap(ButtonControl c, int frame, int frames)

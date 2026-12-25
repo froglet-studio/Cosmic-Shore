@@ -65,6 +65,48 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A sky for each world on a voyage (`claude/voyage-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (an escort flown past a River and a Nursery world), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+- [ ] Set sail on a voyage whose open sea has Snowfall, Combwild, Thistledown or Lotus (or give any corridor world a `Sky`). Crossing the wall, the scene's sky goes down and the world's own comes up, with no jump; leaving, the scene's returns.
+- [ ] In a world with no `Sky`, and for the whole of a voyage that has none, the sky never changes.
+- [ ] Leave the voyage from inside such a world: the menu has its own sky.
+- [ ] Change the colour set in a world with a sky: it repaints, half way through a crossing too.
+- [ ] On the Low preset (baked sky) the baked sky stays throughout.
+- [ ] Test Runner, EditMode: `CellPartsTests` passes, with `ASkyBeginsOutsideTheWallAndIsWholeInside` and `ASkyPassageIsEachSkyAtItsEndsAndDarkBetween`.
+
+### 🔴 Cell skies and the second set of cell parts (`claude/cell-skies`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] EditMode: `CellPartsTests` green (`EverySkyIsTheGamesOwnSkyInItsOwnColours` is new).
+- [ ] Toy Box, Cell Selector: Snowfall (many stars), Combwild (a warm heart on one side), Thistledown (a wide torn galaxy), Lotus (lit water). Then any cell without a sky: the usual sky is back.
+- [ ] Leave the Toy Box from Lotus for a game and come back: each scene has its own sky, not Lotus's.
+- [ ] In Lotus, put on another colour set: the sky changes with it, and changes back.
+- [ ] Settings: Low preset in Lotus draws the baked sky; High brings Lotus's sky back.
+- [ ] Frame rate in Snowfall (more stars) and Thistledown (a wide band) against a cell with the usual sky, on a PC and a phone.
+
+### 🔴 Cell parts: ten nuclei, ten membranes, ten motes, four layouts (`claude/cell-parts`, 2026-12-24, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS (Snowfall, Combwild, Thistledown, Lotus), NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+`Docs/CELL_PARTS.md` says what each part is.
+
+- [ ] EditMode: `CellPartsTests` green in the Test Runner.
+- [ ] Toy Box, Cell Selector: Snowfall (geode, crystal teeth), Combwild (radiolarian, honeycomb), Thistledown (dandelion clock, leaves), Lotus (bud, roots). The nucleus, the wall and the motes are drawn, and nothing is magenta.
+- [ ] In Combwild and Thistledown the wall moves (a slow lean; gusts through the leaves).
+- [ ] Hold the nucleus: it takes your domain's colour, and you can see through it well enough to fly and lay prisms inside.
+- [ ] The motes still point at the crystal after it moves, in Lotus (strands) as in any other cell.
+- [ ] Frame rate in Snowfall and Lotus against Glass Sponge (shared parts), on a PC and a phone. The walls are the thing to suspect.
+- [ ] A cell without parts (Whale Fall) looks exactly as before: same dust, same wall.
+
+### 🔴 Two moving shielded prisms bounce off each other once, not twice (`cece/dreamy-knuth-tcqflb`, 2026-12-21, Garrett) — THE REAL `BlackHoleGravityField.Tick` RUN OUTSIDE UNITY WITH AND WITHOUT THE FIX (Amoebius's engine), `PrismBounceTests` 15/15 THERE, REFERENCE COMPILE INCOMPLETE (packages.unity.com blocked; 0 errors in changed files), NOT COMPILED IN UNITY, NOT PLAYED
+
+`BlackHoleGravityField.ApplyContacts` receives one contact per mover, so two bodies that met, a shield on either side, were
+bounced twice from the same step: they parted at 2.2 times their closing speed instead of 0.6. Each pair is now resolved
+once per step (`PrismBounce.PairKey`, `Docs/PRISM_MOTION.md` 1a). At low Mass a hole therefore keeps more of the shielded
+prisms it pulls in; with none shielded nothing changes.
+- [ ] EditMode: `PrismBounceTests` green in the Test Runner (three are new).
+- [ ] Settings: frame cap 120, VSync off (the FPS counter must read above 90). Toybox: as the Squirrel, hold LT and drift
+      through one spot about six times (its drift trail is shielded). Switch to the Stoat at Mass 0 and lay a hole in the
+      tangle: nearly all of it falls in. Run outside Unity, 3 to 16 of about 216 prisms flew back out; with the old bounce
+      52 to 100 did. At 60 fps and below the hole throws many out by itself (`Docs/BLACK_HOLE.md` §8), so this says little there.
+- [ ] The same hole in plain prisms looks exactly as before (they still destroy each other).
+
 ### 🔴 Amoebius particle trails: no overrun at 256 points, ribbon ratio, lingering trails, speed and inherit fixes (`claude/amoebius-particle-trail-fixes`, 2026-12-22, Yash) — ENGINE BUILT, PARTICLE TESTS PASS (15, the 7 new ones fail on the old code), NOT PLAYED
 
 **What landed.** `Port/src/CosmicShore.Engine/Rendering/ParticleSystem.cs` (Amoebius only; Unity is untouched). A
@@ -1585,6 +1627,20 @@ body after the heart is provisioned (one line). Reference compile: 0 errors in c
 4. **A pooled body** that comes back as another element sheds the last one's armour (it did in the harness's
    Time and Space controls; not tested through the pool).
 
+### 🔴 The Spanish dancer (`SpanishDancer`), four element prefabs (`claude/shapeshifter-craft-skills`, 2026-12-21, Garrett) — NOT EDITOR-VERIFIED
+
+Made by `Tools/Build/fauna_kit/unity_port.py spanish_dancer`. Not opened in Unity and not run in Amoebius.
+**Where:** Cell Selector > Barren > Spawn Matrix > "Spanish Dancer".
+
+1. Each element draws as its own form (compare `Docs/Studios/FaunaLab.html`), with no missing mesh or pink material.
+2. The mantle's wave travels along the skirt, and the body answers its turns without wobbling.
+3. Under a Jewel Wasp, RT at a vessel whips the limbs and they return to rest.
+4. Mass and Time from a distance: the kit measures them close to the Rhino's and the Scarab's outline. Can you tell
+   them apart in play?
+5. Shapeshifters cell: a shapeshifter can take this form and convert to the species.
+6. The Atlas beetle (a Big colony of shapeshifters, 2026-12-22): when a crowd forms one, the swarm takes a three-horned
+   beetle's shape before it merges, and the merged body opens its shell and closes its horns without gaps at the joints.
+
 ### 🔴 Four more grown creatures in Unity: Plume, Lantern, Ammon, Nettle, each as four element prefabs (`cece/peaceful-babbage-tsg0kd`, 2026-11-21, Garrett) — NOT EDITOR-VERIFIED
 
 Made exactly as the Ray was (`Tools/Build/fauna_kit/unity_port.py <name>` from `specs/<name>.py`; the Ray's entry
@@ -1728,6 +1784,1212 @@ and beats at its joints on the CPU.
 Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern, Ammon) have their four forms in the
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
+
+## 🔴 Last Train, House Lights, Big Cheese, and four caves with their missing pieces back (2026-12-24)
+
+Never opened in Unity; Last Train, House Lights, Big Cheese, Narrows and Paper Nest flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Last Train**: in at the back of a carriage and out at the front, then on through the tunnel. Is there room for a big vessel, and does a train read as a train from across the hall?
+2. **Narrows** (terraces outside the canyon), **Boxwork** (rims round the outer blades), **Paper Nest** (litter on the core), **Glow-worm Grotto** (the whole roof): these pieces are new to the game. Does anything get in the way of a start?
+3. **House Lights**: along the front of a balcony, round the painted moon, between the rings of a chandelier, and out through a curtain. Does the hall feel like one great room, and is the scenery easy to dodge at speed?
+4. **Big Cheese**: down through a hole in a wheel, then the long tunnel from side to side. Is there room for a big vessel, and do the mice read as mice?
+
+## 🔴 The Clay Army, The Great Cellar and Evening Flight; hanging plants in the caves (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **The Clay Army**: down a trench at shoulder height, between the spears. Do the soldiers read as soldiers from the side and from above?
+2. **The Great Cellar**: straight through an open barrel on the wall, then a smaller one on the floor. Is there room for a big vessel in both?
+3. **Evening Flight**: join the river of bats low on the far side and follow it out through the great hole. Does each bat read as a bat from beside it and from behind?
+4. **Hanging plants**: root curtains (Dripstone, Cenotes, The Clay Army, Bone Beds), moss beards (The Great Cellar, Painted Cave, The Hoard) and ferns (Cenotes, Glow-worm Grotto, Evening Flight) fall away from the roof, not into it.
+5. **Painted Cave, Bone Beds, Glow-worm Grotto**: the ground on the core is whole; it was partly missing before.
+
+## 🔴 Bone Beds and Stone Sleepers (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Bone Beds**: fly through a rib cage from end to end, then follow the footprints round the core. Can you tell the sea lizards, fish, ferns and ammonites apart at speed?
+2. **Stone Sleepers**: in at a doorway, round a lotus pillar, then right up to a face. Do the faces look peaceful from every side?
+
+## 🔴 Painted Cave, The Hoard, and four caves reworked (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Painted Cave**: fly low over the floor and look up, then climb through a scaffold. Can you name each beast at speed?
+2. **The Hoard**: through a crown, through a ring, into a goblet and out. Is each one wide enough for a big vessel?
+3. **Geode, Moulin, Glow-worm Grotto, Paper Nest**: bigger pieces and one colour to a wall. Are they easier to read than before, and is anything you liked gone?
+
+## 🔴 Beetle and Twin Harrier redrawn (2026-12-24, not opened in Unity)
+
+- [ ] Spawn Matrix, Beetle in each of the four elements: a ground beetle seen from above, with ridged shells, a shield, six limbs and two feelers. The shells part a little and close without a tear along the seam. Its plates are the same nine, the same sizes.
+- [ ] Beetle Galleries cell: its beetles are 60 units across now, 43 before. Do they still fit the galleries?
+- [ ] Ride the Beetle: its attack is still the lunge.
+- [ ] A shapeshifter that becomes the Twin Harrier: a hawk with fingered wings, a barred tail and two claws held out ahead.
+
+## 🔴 Two more cave cells, fifth batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Kaleidoscope**: in at a star, down to the core, then look back up. Is the pattern a delight, or does it make you lose your way?
+2. **Old Workings**: ride the rails right round one gallery, then drop down a shaft into another. Do the posts leave room to turn?
+
+## 🔴 Four more cave cells, fourth batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Winding Stairs**: down the well of a tower between the rails, out at an arch, along a bridge. Do the bridges line up with the arches?
+2. **Shell Grotto**: circle a room close to its wall. Can you tell a fan, a snail, a star and a sand dollar apart at speed?
+3. **Crystal Giants**: roll round one crystal from foot to roof. Is the way between two of them always wide enough?
+4. **Lace Rock**: down a pit, through a window into the next. Do the bands of colour help you or hide the edges?
+
+## 🔴 Six more cave cells, third batch (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Woven Roads**: along one tunnel, out at a hatch, into the tunnel that crosses under it.
+2. **Dovecote**: circle inside a bowl of lit niches. Do the bats stay in the bowls?
+3. **Square Halls**: down a great hall, turn into a gold passage. Is a passage (about 138 across) wide enough?
+4. **Belfry**: in at a crown past the clapper's crossbar, out under the lip. Does the bar catch a wing?
+5. **Inner Ear**: up one side of the shelf, round the tip, down the other side. Do the hairs feel fair?
+6. **Honeycomb Domes**: in through the star at the top, spiral down the tiers, out over the tiled floor. Do the hanging points catch a wing?
+
+## 🔴 Linked Rings, Serpent Knot, Smoke Ring, The Horsefly and Nerves (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Linked Rings**: follow one ring all the way round. Does it bring you back, and can you tell it from its neighbours?
+2. **Serpent Knot**: the hall of ribs for a whole lap, ending at the skull. The long fangs hurt; do they look it?
+3. **Smoke Ring**: in under the lip and round the inside of the roll. Is the corridor wide enough at speed?
+4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
+5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
+
+## 🔴 That Is Not Its Face, Room Service and You Were Told Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **That Is Not Its Face**: does the smile read from the start? Fly round the edge of a wing to the back: are the real eyes a surprise?
+2. **Room Service**: fly between the two bills. Can you tell that there is somebody inside the tree?
+3. **You Were Told Twice**: fly between the arms and up behind the core. From the start, is it plain that the skunk is upside down?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 New plants and creatures in forty-three animal cells (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **That Is Not a Yawn**, **Where One Stops**, **Cat's Cradle**, **Mostly Plankton**: do small living hippos, zebras, kittens and whale sharks move about round the great one, and is the great one still the first thing seen?
+2. **Second Breakfast**, **Somebody's Coming**, **Anything Blue**: after two minutes, have the plants stood up, and do any of them block the way to the core?
+3. In any three of the others: does the frame rate hold after five minutes, when every plant and creature is at its cap?
+
+## 🔴 Only Weed, Where One Stops and Drawn from a Letter (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Only Weed**: fly in and out of the leaves along the whole body to the eye. How long does it take to see that it is a creature?
+2. **Where One Stops**: fly from tail to nose along one zebra, over the crossing and down the other. Do the two heads read from the start?
+3. **Drawn from a Letter**: fly from plate to plate over the shoulders and off the end of the great horn. Do the strokes read as a drawing of the ground?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 That Is Not a Yawn, Mouth Full, Mostly Plankton, and new dress for forty-five cells (2026-12-25)
+
+Drawn as the game draws them; the three new cells and three of the others were also seen in Amoebius. None opened in Unity. Toy Box, Cell Selector.
+
+1. **That Is Not a Yawn**: fly in between the tusks, round behind the core and out at the corner of the jaw. Is there room behind the core?
+2. **Mouth Full**: fly round the core between the two halves of the bill. Does it read as a puffin from the start?
+3. **Mostly Plankton**: fly the length of the back, then under the chin with the followers. Does the shark read whole from the start?
+4. **The forty-five from Low Tide to Long in the Tooth** used to wear the same core, wall and sky. Look at a few: does any wall or sky now hide its animal?
+5. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Up All Night, Already Too Late and Long in the Tooth (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Up All Night**: fly in under the chin, through the fingers and up between the eyes, then out through the bamboo. Do the eyes hold you from the start?
+2. **Already Too Late**: fly down the bird to the tip of its bill, out over the ripples, then under the water. Is it clear underneath which way the fish are going?
+3. **Long in the Tooth**: fly in between the tusks and up over the face. Does the walrus read as one, or only as two tusks, from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Can Wait, Room for One More and Hold That Thought (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Wait**: fly between an arm and the core, along the rows of feet, then out over the back. Is there room under the arms?
+2. **Room for One More**: from the start, do the geese read as a V with one place empty on the left? Fly from wing tip to wing tip and take that place.
+3. **Hold That Thought**: fly right round the inside of the ring, then to the head. Does it read as a lizard biting its own tail?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Can Do You, Never Grew Up and Look Into My Eyes (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Can Do You**: fly up one long plume to where it curls over, then down behind the core through the veil. Do the thin feathers of the veil still show from the start?
+2. **Never Grew Up**: fly in over the nose, between the gills, and along the fin to the tip of the tail. Does the face read as a smile?
+3. **Look Into My Eyes**: fly between the arms and the core, then along the rippling fin. Is there room under the arms?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Not at Home and Inside Out (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Not at Home**: fly in past the nose to the soft side, then outside, low over the spines. Is there anywhere a vessel gets stuck among them? This is a full cell (about 9,900 prisms), so watch the frame rate.
+2. **Inside Out**: fly in under the web from below, from arm to arm, and out over the lit hem. Do the soft spikes leave room beside the core?
+3. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Anything Blue, Leave Some and All Bluff (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Anything Blue**: fly through the avenue between the stick walls and the core, then low over the blue things. Do the walls read as separate sticks up close?
+2. **Leave Some**: follow the tongue in its spiral round the core, down to the nose, then out under the curtain of the tail. Is there room between the tongue and the body?
+3. **All Bluff**: fly at the open mouth, out across the ribs of the frill, and round behind. Does the frill read from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Special Delivery, Open Wide and Somebody's Coming (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Special Delivery**: fly into the sling at the open front, up a fold to the knot, along the bill and out over the wings. Is there room between the cloth and the core?
+2. **Open Wide**: fly from one mouth to the next round the ring, then down between the necks. Do the mouths read from the start?
+3. **Somebody's Coming**: fly between the meerkats at head height, then low over the burrows. This is the fullest of the three (about 9,200 prisms), so watch the frame rate.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nearly Time, The Last Straw and Clean Over (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nearly Time**: fly in through the kiwi's side, all the way round the egg and out the other side, then down the bill. Is there room between the egg and the bird?
+2. **The Last Straw**: fly under the ropes, along the blanket and up the neck. Do the ropes sit clear of the core, and can you tell the humps from the neck?
+3. **Clean Over**: fly the leap from the splash, along the big dolphin's back and down to the water. Do all three dolphins read, and is the sea clear of the way in?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Mad in March, By Feel and Second Breakfast (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Mad in March**: fly between the raised paws, up one pair of ears and low along the rows of wheat. Do both hares read from the start, and can you find the three that are watching?
+2. **By Feel**: fly under the arch of the back, down an arm to the fingers, then along the ringed tail. Is the way in clear of the stones?
+3. **Second Breakfast**: fly in between the soles of the feet and up past the chin, then out through the bamboo. Is there room between the canes?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Low Tide, Feet First and The Hammock (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Low Tide**: fly in through one open claw, between the eyes, and out under the legs. Do the rays of rolled sand read from above?
+2. **Feet First**: fly up between the talons, then out along one great feather to its tip. Does it read as an eagle from the start? Are the peaks clear of the way in?
+3. **The Hammock**: fly between the arms, up to the claws on the bough, and down behind the hanging fur. Can you find its face, and does it look like a sloth?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Answer, Fifty Times Its Weight and Bill to Bill (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **The Answer**: fly up inside the rings of the call from the wolf's mouth to the far side. Is it wide enough all the way? Can you find the three small wolves?
+2. **Fifty Times Its Weight**: fly between the jaws, then under the body between the legs. Does the ant look as if it is holding the core?
+3. **Bill to Bill**: fly the neck of one bird from breast to bill, cross to the other and come down. Does the heart read from the start?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Long Grass, First Light, Keep It Up, A Good Mouthful and Held (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Long Grass**: go under the tiger's belly between its four legs, then along its back to the head. Is it a tiger from every side? Is the grass clear of the way in?
+2. **First Light**: follow one tail feather over the top and down the far side, then fly in between the two halves of the open beak.
+3. **Keep It Up**: fly between the nose and the core. Is the gap wide enough to be fun and narrow enough to be a dare?
+4. **A Good Mouthful**: go in under the upper bill, round between the core and the pouch, and out over the edge. Is there room to turn in there?
+5. **Held**: fly between the face and the core, then down through the hair under an arm. Does the face read from the front and the side?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 The Shade, Standing Together, The Skirt, Both Horns, The Rival, Crossed Tusks, Twelve Moments, No Hurry, The Old Quarrel, Cat's Cradle and The Old King (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Shade**: fly up inside along the quills and out between two feathers of the rim. Is there room?
+2. **Standing Together**: race the ring under the horns, then drop in where the calves are.
+3. **The Skirt**: ride along one fold, then dive under the hem.
+4. **Both Horns**: ride one horn from the crown to its tip. Then look back from in front: do both eyes show inside the horns?
+5. **The Rival**: go through the ripples between the two fish. Is it clear that one is the other's reflection?
+6. **Crossed Tusks**: thread the star of tusks from below. Are the tusks seen in time?
+7. **Twelve Moments**: fly along outside the horses, the way they face, at a steady speed. Does the horse gallop? Which speed looks best?
+8. **No Hurry**: go in at the open side of the shell and wind out between the turns. Is there room?
+9. **The Old Quarrel**: follow one arm of the squid round the whale's head. Is it clear which animal is which?
+10. **Cat's Cradle**: go through three diamonds of the string without touching it.
+11. **The Old King**: fly the rib cage from end to end between the ribs and the core, then in at a window of the skull and out at the mouth.
+
+## 🔴 The Crown, Into the Wind and The Lamp (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Crown**: thread the tines on one side from the face up to the top. Are the webs seen in time to dodge them?
+2. **Into the Wind**: fly out along a lock of the mane. From in front, is it a lion before you are told so?
+3. **The Lamp**: in between two teeth, round the inside of the mouth and out. Is there room between the teeth and the core?
+
+## 🔴 The Dance, The Hood and What She Remembers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Dance**: from in front, does it read as a spider under a raised fan? Fly through the slits between the bands of the fan.
+2. **The Hood**: run the groove between two coils, then climb behind the hood. Do its two rings read from the core?
+3. **What She Remembers**: look her in the eye from beside the core, then ride the trunk down and round. Leave by the tear in her ear.
+
+## 🔴 Two Long Necks, Hatching and The Berry; small penguins and owls (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Long Necks**: follow one neck from the shoulder up to the head. Do the patches read as giraffe at speed?
+2. **Hatching**: in through the broken top, round the coil and out by the crack. Is there room between the coil and the shell?
+3. **The Berry**: fly the gap between the two halves of the bill, in at the tip. Does it read as a toucan from the side?
+4. **Midwinter** and **Without a Sound**: find the small penguins and the small owls. Do they stay clear of the great ones?
+
+## 🔴 The Acorn, Held Breath and Twenty-Two Fingers (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Acorn**: look from one side first. Does it read as a squirrel? Then climb the tail and come down between the ears.
+2. **Held Breath**: in at the mouth, once round the core, out by a gill. Is the mouth wide enough for a wide vessel?
+3. **Twenty-Two Fingers**: go round the ring of fingers in front, then behind it. Can you get between two fingers at speed?
+
+## 🔴 Ball of Yarn, Midwinter and Without a Sound (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Ball of Yarn**: come up from the side the kitten looks to. Does the face read? Then follow the loose end of the yarn below.
+2. **Midwinter**: in through the fold of the coat, once round the core and out again. Is there room for a wide vessel inside?
+3. **Without a Sound**: meet the owl from in front, then dive into the barley. Is the barley thin enough to fly through?
+
+## 🔴 Giant Clams reworked; small elephants and cranes (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Giant Clams**: drop into a gape and out over the lip. Does the mantle read as one soft sheet?
+2. **The Long Walk** and **Long Legs**: find the small elephants and the small cranes. Do they stay clear of the great ones?
+
+## 🔴 The Raft, Lights Out and Not a Flower (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Raft**: look from above one side first. Does it read as an otter on its back? Then go under the paws along the belly.
+2. **Lights Out**: in where the wings nearly meet, once round behind the skin, out under the hem. Is the gap wide enough?
+3. **Not a Flower**: look at it from in front, then fly between the toothed arms. Can you tell the small mantises from the blooms?
+
+## 🔴 Fast Asleep, The Swan and Next in Line; Contrails and Basket Star redrawn (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Fast Asleep**: look down from over the pole first. Does it read as a fox? Then fly between the brush and the chin.
+2. **The Swan**: up the neck from in front, then into the cup of the wings. Can a wide vessel get in between two feathers?
+3. **Next in Line**: find the end of the queue and follow it to the giant. Do they read as crabs, and in order of size?
+4. **Contrails**: down the middle of the braid. Can you tell the three trails apart at speed?
+5. **Basket Star**: in between two arms, once round inside, out through the curls.
+
+## 🔴 The Call, The Roller and The Wheel (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Call**: look at the frog from the front, then ride out through the rings. Do the small frogs read as frogs?
+2. **The Roller**: under the belly between the six legs, then up between the wing cases. Does the river of stars read as a band?
+3. **The Wheel**: look at it from in front first. Does it read as a heart? Then through the missing panes of a wing.
+
+## 🔴 Two Koi and Giant Clams (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Two Koi**: ride one flank, then slip between the nose of one and the tail of the other. Do they read as a pair from outside?
+2. **Giant Clams**: into the largest shell and round the pearl. Is there room to turn inside?
+
+## 🔴 Garden Eels, The Long Walk, The Great Eye and Barnacles (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Garden Eels**: flat out through the eels, then find the ray's shadow. Can you read which way the current runs?
+2. **The Long Walk**: from the last calf to the leader between the legs, then back along the line of their backs.
+3. **The Great Eye**: look at it from in front first. Then skim the iris and go through a gap to the veins behind.
+4. **Barnacles**: dive into an open crater and out through the feathers. Is the well wide enough to turn round in?
+
+## 🔴 One Side, Great Heart, The Chameleon and Long Legs (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **One Side**: follow the band for two laps without crossing its rim. Do you come back on the other face?
+2. **Great Heart**: in through the cords of one valve, once round the chamber, out by the other valve and over the arch.
+3. **The Chameleon**: along the tongue to the fly, then round the coil of the tail. Does it read as an animal from outside?
+4. **Long Legs**: weave the legs near the core, then come up between the bodies. Is there room for a wide vessel?
+
+## 🔴 Lionfish, Venus Comb, Stag Beetles, Huntsman and Hummingbirds (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lionfish**: slalom the fin rays, then under to the shoal. The tall back spines hurt; do they look it?
+2. **Venus Comb**: up the aisle between two combs, in at the mouth, once round the core inside the shell.
+3. **Stag Beetles**: through the window between the jaws, then under one belly between the legs.
+4. **Huntsman**: weave the eight legs, then look up from beneath. Do the eight eyes read?
+5. **Hummingbirds**: between the strokes of one wing, then through the rings of air. Does the wing read as moving?
+
+## 🔴 Wentletrap, Spiral Worms, Chrysalis and Pangolin (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Wentletrap**: in at the mouth and up the inside to the top. Is the last turn too tight?
+2. **Spiral Worms**: down one plume from tip to foot, up the next. Do the plumes read as spirals, or as trees?
+3. **Chrysalis**: in at the split, round between case and core. Can you see the way out?
+4. **Pangolin**: along the back under the raised scales, then the hollow by the belly. The claws hurt.
+5. In Broadside with nine seats, pick Wentletrap or Pangolin as the World: every pilot starts in clear air.
+
+
+## 🔴 Eight more cave cells (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_Main, Toy Box, Cell Selector.
+
+1. **Airways**: in between two ribs, down a windpipe, a side at each fork. Is the last branch, about 116 across, wide enough?
+2. **Long Burrow**: a whole coil at speed. Does the camera stay with the vessel? Cut across the hollow through a window.
+3. **Labyrinth**: follow violet to gold to teal to a shaft down. Do the colours read as a clue? Is a doorway (148 across) wide enough?
+4. **Firefalls**: into the crater, down a tunnel, out over the fall. The river stays under the vessel all the way.
+5. **Stepwells**: through a doorway from one well to the next. Do the thin stairs catch a wing?
+6. **Cenotes**: dive beside the roots, level out over the water, through an arch.
+7. **Puzzle Ball**: straight down the road where the doors line up, then between two shells.
+8. **Pomegranate**: in at a split, through a torn place in a skin.
+9. Each wears its own core, wall, motes and sky (`PARTS`). With 4, 6, 8 or 9 pilots some start close to the core in Labyrinth and Puzzle Ball: is that fair?
+
+## 🔴 Twenty creatures of the dunes, forests and caves (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each: Flittermouse, BarnOwl, Ant, Olm, Stag,
+Sidewinder, Tumbleweed, Deathstalker, TreeFrog, Gecko, SugarGlider, Harvestman, Jerboa, FrilledLizard, WhipSpider, Toucan, PeacockSpider, Hummingbird, Hornet, Turtle.
+
+1. Each moves, bites and dies like the other creatures, and its four elements are told apart at a glance.
+2. **Sidewinder**: the body throws loops as it travels and the diamonds stay on it. **Tumbleweed**: it seems to roll.
+3. **BarnOwl** met head-on: two round eyes. **Stag**: the crown does not tangle with his forelimbs at full stride.
+4. Possess each in turn. Is the bat too quick to steer, the olm too slow to be fun?
+5. Six Ants at once: does the frame rate hold? The Mass forms are close to the vertex bar.
+6. **WhipSpider** and **Harvestman**: can you still see their thin limbs from 200 units? **SugarGlider**: the sail ripples and does not tear at its edge.
+7. **Hummingbird**: each wing is drawn three times. Does it read as a blur, or as six wings? **Hornet** and **Hummingbird** replace older lab bodies.
+
+## 🔴 Penguin, Walrus and Narwhal (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
+
+1. **Penguin**: both flippers beat together and the body stays straight. **Walrus**: slow and heavy; the whiskers do not flicker. **Narwhal**: the tusk stays level.
+2. **FrostFlower**, **CottonGrass**, **Edelweiss**, **Gentian** (`cold_figures.py`): each opens from its crystal and stops. Do two patches of CottonGrass bend different ways?
+3. **Seahorse**, **Anglerfish**, **Hammerhead**, **Squid**, **Axolotl**, **Eurypterid** (older lab bodies): spawn each in all four elements. Does the crystal sit clear, does the body swim without tearing, and does a shapeshifter in that form now convert to it?
+4. **Mola**, **Crab**, **Rhamphorhynchus**, **Tardigrade** (older lab bodies): the same three questions as point 3.
+5. **Horsefly**, **BoneSnake**: does the fly hold nearly still between moves, and do the snake's ribs ride its wave without parting from the spine?
+6. **Phage**, **Vorticella**, **Tripos**, **Krill**, **Samara**, **Umbrel**, **Butterfly**, **Marlin** (older lab bodies; the marlin is redrawn): the same three questions as point 3. The Samara's Space form is 4.6 times its Time size: is that too big for a cell?
+7. **Firefly**, **Eel**: does the glow travel down the bars of the firefly's lamp, and does the eel swim in one smooth wave with its fin a beat behind?
+8. **Firefish**, **Manis**, **Gorgon** (the small lionfish, pangolin and basket star): do the quills open one after another, do the scales stay overlapped as the pangolin rolls, and does the basket's bowl breathe without its forks parting?
+9. **Flytrap**, **Heliconia**, **Bamboo**, **JugVine** (`glade_figures.py`): each opens from its crystal and stops. Do the flytrap's teeth and the bamboo's joints still show from 200 units, and do the pitcher plant's jugs hang clear of the ground it is sown on?
+10. **Mantid** (the praying mantis), **Peafowl** (the peacock), **Fennec**, **Cobra**, **Scarab**: does the peacock's train shiver without its eyes parting from their feathers, does the cobra's hood stay level while its body waves, and does the scarab's ball stay round between its hind limbs?
+11. **PricklyPear**, **TitanArum**, **SeaLily**, **JoshuaTree** (`stark_figures.py`): each opens from its crystal and stops. Does the titan arum's skirt look closed from above, and does the sea lily's crown stay fine rather than turning to dark blocks past 300 units?
+12. **Cuttlefish**, **Isopod**, **Porcupine**: does the wave run smoothly down the cuttlefish's frill, do the isopod's plates stay overlapped as it turns, and do the porcupine's quills keep apart when it moves?
+13. **FeatherStar**, **Moloch**, **SeaSpider**: do the feather star's two sets of plumes beat by turns, do the thorny devil's thorns read as thorns up close, and do the sea spider's stilts tread one after another?
+14. **Centipede**, **Trilobite**, **StagBeetle**: does the wave run down the centipede's limbs without crossing them, does the trilobite's ribbed hem stay closed as it ripples, and is the beetle's crystal easy to see and take between its jaws?
+15. Plants **Allium**, **SeaPen**, **Elkhorn**, **StranglerFig**: spawn each in all four elements. Is the allium's globe light enough to see through, and can a small vessel fly inside the strangler fig's net in its Mass and Space forms?
+16. **Anomalocaris**, **Plesiosaur**, **Draco** (the flying lizard): does one wave run down the anomalocaris's flaps, do the plesiosaur's back oars beat after the front pair, and do the flying lizard's sails stay whole between the ribs?
+17. **Glaucus** (blue dragon), **HorseshoeCrab**, **Ladybird**: do the slug's fans open one pair after another, does the crab's hinge bend without the shield tearing, and do the ladybird's wings beat while its spotted shells hold still?
+18. **FrilledLizard** (redrawn): from in front the ruff is one whole scalloped disc. Is there a seam at top or bottom, and does the ruff hide too much of the crystal?
+19. Seven old lab sketches redrawn as whole animals and new to the game: Cicada, Lacewing, Swallow, Flyingfish, Pterosaur, Albatross, Grasshopper. Ride each from the Spawn Matrix in all four elements: the wings are one skin with no torn webs, the wing tips move last, and in Charge the front edge of the wings carries the danger prisms. The Albatross is 164 units across: check that it turns inside a small cell without its wings passing through the wall. The Grasshopper is not the Locust that swarms in the substrate cells; both should be in the list.
+20. **Elephant**, **Triceratops**, **Ankylosaur**: do the elephant's ears fan as one round sail each, does the triceratops's frill read as one shield from the front, and does the club swing while the ankylosaur's body stays still?
+21. **Crane** (redrawn), **Stingray**, **Starfish**: do the crane's open fingers bend last, does the ripple run round the ray's edge from front to back, and do the star's five arms curl one after another?
+22. Plants **Acacia**, **MonkeyPuzzle**, **Poppy**, **TubeSponge**: spawn each in all four elements. Does the acacia read as a flat-topped tree from far off, and can you fly down a sponge's tube?
+23. Hanging plants **RootCurtain**, **MossBeard**, **FallFern**: sow each on a roof with up pointing down. Do they fall away from the roof, does the root curtain read as a doorway from about 200 units, and does the sway look right hanging?
+24. **CaveFish** (new) and **BarnOwl** (redrawn, same nineteen prisms): ride each in four elements. Do the ribs show through the cave fish's skin, and from ahead, edge on, is the owl still an owl?
+25. Four old lab sketches redrawn and new to the game: **Gull**, **Egret**, **Puffin**, **Mayfly**. Ride each in four elements. Do the wings beat up and down, and do the mayfly's three hairs trail the turn?
+26. Seventeen creatures had wings, fins or oars that slid along themselves and now beat: Albatross, Anomalocaris, Crane, Draco, Elephant (ears), Glaucus, Grasshopper, Lacewing, Ladybird, Peafowl, Plesiosaur, Pterosaur, Swallow, Cobra, Centipede, Flyingfish, Isopod. Watch a few fly: is the stroke deep enough, too deep?
+27. Four more lab sketches redrawn and new to the game: **Wolf**, **Gazelle**, **Pike**, **Daphne** (a water flea). Ride each in four elements. Does the wolf lunge and the pike charge, and do the gazelle's limbs gather and throw without crossing its horns?
+28. **Dumbo** (a dumbo octopus): ride it in four elements. Do the flaps row, and does the skirt ripple as one sheet?
+29. **Lupin, PampasGrass, CobraLily, Orchid, Ginkgo**: grow each to full size. Do the orchid's faces all look one way, does each cobra lily keep its forked tongue, and is a ginkgo's fan notched from close by?
+30. **Lion, Pelican, Hare, Scallop, Owl** and the Wolf redrawn: ride each. Does the scallop clap and glide, do the hare's ears stream when it bounds, and does the owl hold still well enough to look asleep?
+31. **Giraffe, Raccoon, Beaver, Rhino, Anteater**: ride each. Do the limbs step in turn, does the beaver's tail rise and fall as one blade, and can you tell the giraffe's patches from the hull of a ship at a hundred units?
+32. **Osprey, Dart, Arrow, Stooper, Hopper, Hydra** (old shapeshifter forms redrawn, now creatures): ride each. Does the osprey's catch swing behind it, do the hopper's hind limbs push together, and do the hydra's arms open without crossing?
+33. **Tiger, Ram, Hippo, Sloth, Bear**: ride each. Do the limbs step in turn, do the tiger's stripes hold together as it bends, and do the sloth's strands sway behind it instead of through it?
+34. **Skua, Waxwing, Starling, Siphon** (a man o' war), **Minnow** (a school of three), all old lab sketches redrawn: ride each. Do the wings beat from the root, do the man o' war's lines ripple one after another, and do the three fish turn together?
+35. **Camel, Badger, Warthog, Squirrel, Moose, Orca**: ride each. Does the squirrel's brush swing behind the turn, do the moose's palms stay level, and can you see the orca's pale patches from fifty units?
+36. **Skunk, Seal, Bison, Panda, Spoonbill**: ride each. Does the skunk's plume swing whole, does the seal scull from its hind fan, and does the spoon stay flat at the end of the spoonbill's front?
+37. **Zebra, Leopard, Salamander, Koala, Swan**: ride each. Do the zebra's bars read as solid from thirty units, do the leopard's rings stay open, and does the swan's long front hold still while its wings beat?
+38. **Cinder** (a frigatebird), **Comet** (a long-tailed hummingbird), **Hobby** (a falcon): old sketches redrawn. Do the Comet's ribbons follow late through a turn, and does a sting ride the end of each?
+39. **Tern**, already in the game, redrawn on its six prisms: ride it beside the Gull and the Swallow. Can you tell the three apart from fifty units, and does a sting ride each streamer?
+40. **Otter, Lemur, Kingfisher, Macaw, WhaleShark, Chameleon**: ride each. Does the lemur's ringed tail swing round last, do the chameleon's two coils tighten and let go without crossing, and can you count the whale shark's spots from fifty units?
+41. **Manatee, Vulture, SeaDragon, MantisShrimp, AntLion, MuskOx, Kitten, Mouse**: ride each. Does the musk ox's coat swing a moment after its limbs, do the sea dragon's blades drift without crossing its body, and is the mouse still a mouse from fifty units, tail and all?
+42. **Moth** (a tiger moth), **Kestrel**, **Mote** (a herring), **Midge** (a mosquito): old sketches redrawn on their own prism counts. Put forty Motes together: do they flash as one shoal? Does the Moth's flutter stay a flutter and not a blur, and can you still see the Midge from thirty units?
+43. **Fox**, **Monitor**, **Angelfish**, **Paramecium**, **Rotifer**, **VelvetWorm**: ride each. Does the fox's brush trail its body and not wag it, do the angelfish's sails bend without folding, and do the hairs of the Paramecium and the Rotifer run as a wave round the body and not all beat at once? Does the VelvetWorm's walk run up its feet one fold at a time?
+44. **Hedgehog**: ride it. Do the three rows of spines stay sharp from fifty units, and do its feet step under a coat that hardly moves?
+45. **Kangaroo, Ostrich, Earwig, Weevil, Longhorn, Silverfish**: ride each. Do both of the kangaroo's hind feet push together, do the ostrich's plumes lift with its stride, do the earwig's pincers open and close without crossing, and can you still see the longhorn's feelers from a hundred units?
+46. **StickInsect, MoleCricket, Polliwog** (a tadpole), **Backswimmer, Scutiger** (a house centipede): ride each. Does the wave run up the Scutiger's limbs without them crossing, do the Backswimmer's oars pull and then rest, and does the Polliwog's head hold still while its tail works?
+48. **Siskin, Wasp** (a mud dauber), **Trapdoor** (a trapdoor spider), **DesertLocust**: ride each. Does the wasp's pod dip on its thin waist without parting from it, do the locust's fans beat a little after its vanes, and is it clear in the Spawn Matrix that DesertLocust and Locust are two different fauna?
+
+## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
+
+Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all four elements of each.
+
+1. **WeaverBird**: the nest swings behind the bird and its winding strands stay on the globe. **Koi**: the long fins arrive late, and do not tear.
+2. **FanWorm**: the crown opens and folds. It swims with its tube; it is not rooted. The Charge and Mass forms are close to the vertex bar.
+3. **Crocodile**: only the tail swings, the snout stays still. **Crayfish**: the pincers gape and the long feelers do not cross the crystal.
+4. **WaterStrider**: the rings stay at the ends of its oars as it rows. **Platypus**: the paddles row by turns. **Sawfish**: only the tail bends.
+5. **StarMole**: the hands dig by turns and the star keeps moving. **LeafInsect**: the whole leaf rocks. **Armadillo**: the bands stay clear of one another.
+6. **GiantPad**, **Papyrus**, **Cattail**, **TravellersPalm** (`river_figures.py`): each opens from its crystal and stops. Can you fly between the papyrus stems?
+7. **TreeFern**, **TableCoral**, **Groundsel**, **Foxglove** (`crown_figures.py`): each opens from its crystal and stops. Is there room to fly between the coral's tables?
+
+## 🔴 Twelve cave cells (2026-12-24)
+
+Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`) from each cell's own viewpoints. Menu_Main, Toy Box, Cell Selector: Dripstone,
+Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto, Boxwork, Fan Vault, Paper Nest.
+
+1. Each builds, and a vessel can enter from the rim without touching a wall: the fallen roof (Dripstone), a well (Columns, Moulin, Formicary), a mouth
+   (Two Caves, Glow-worm Grotto), a broken bubble (Pumice), the open rim (Narrows), a crack (Geode), a round door (Boxwork), between scales (Paper Nest).
+2. Inside: does the camera stay with the vessel in a passage, or do wall prisms stand between them? These are the first cells with a roof.
+3. Narrows: fly one lap. Is the slot wide enough at speed, about 116 units at its narrowest? Formicary: climb a ramp, then drop down a well (160 across).
+4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
+5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
+
+## 🔴 Four shade and water plants: Anthurium, Cocoa, Lavender, WaterHyacinth (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/curl_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Anthurium**: do the hearts read as hearts from the front, and does the spike stand clear of its heart?
+3. **Lavender** (the heaviest here): plant ten. Do they hold the frame rate?
+4. **WaterHyacinth**: sow it on a flat floor. Its roots hang below its foot: do they sink into the floor in a way that looks wrong?
+
+## 🔴 Five plants of one plain shape: Tulip, DesertRose, Mistletoe, Banksia, PassionFlower (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/still_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **DesertRose**: the crystal sits inside the bottle, behind a hollow in its side. Can a pilot see it and fly in to it?
+3. **Mistletoe**: sow it on a bough and on a cell wall. Does the foot grip, and does the ball stand clear of what it sits on?
+4. **Banksia** (the heaviest here): plant ten. Do they hold the frame rate?
+5. **PassionFlower**: from a hundred units, do the ring of threads and the hammers stand out from the petals behind them?
+
+## 🔴 Five border plants: Daffodil, Columbine, Honesty, Hibiscus, Muguet (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/border_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Daffodil** and **Hibiscus**: do the trumpet and the beaded column stand out from the petals behind them at a hundred units?
+3. **Columbine**: do the five spurs over each nodding flower read, or do they tangle with the stem?
+4. **Honesty**: does the thin pane inside each rim flicker against the rim or the seeds?
+5. **Muguet** (lily of the valley): fly along the row of bells. Do they hang clear of the thread and of each other?
+
+## 🔴 Five plants known by their heads: Hydrangea, Artichoke, Bromeliad, Hops, Cholla (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/showy_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Hydrangea**: do the florets read as closed domes from a hundred units, or as loose chips?
+3. **Hops**: fly up between the two bines. Is there room, and do the cones hang clear of the leaves?
+4. **Bromeliad**: sow it on a bough and on a wall. Does the urn sit on the surface, with the spike standing away from it?
+5. **Cholla** (806 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
+## 🔴 Five plants of the garden and the hedge: Pumpkin, Fuchsia, Cyclamen, Dahlia, Teasel (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/garden_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Pumpkin**: does the great globe keep its grooves from a hundred units, and does it sit on the ground and not in it?
+3. **Fuchsia**: fly in under an arch. Do the flowers hang clear, and can you pass between their threads?
+4. **Teasel** (768 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
+## 🔴 Five plants built from one repeated part: Pineapple, Maize, Boojum, Snowdrop, TorchLily (2026-12-24)
+
+Drawn prism by prism (`Tools/Build/crop_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Maize**: sow a dozen close together. Can you fly the rows, or do the leaves close them?
+3. **Boojum**: does the tall mast's droop clear the ground and its neighbours when several stand together?
+4. **Snowdrop**: from forty units, are they bells or claws?
+
+## 🔴 Six plants known by their outline: WindPine, Saguaro, SpiralAloe, Banana, Grapevine, Halimeda (2026-12-24)
+
+Drawn in `Tools/Build/shape_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Saguaro** (829 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and do the raised arms read from three hundred units?
+2. **WindPine**: a plant's turn is random in the game, so each tree leans its own way. Does a row of them still look like one wind, or does it need a set turn?
+3. **SpiralAloe**: look straight down on it. Do the five arms turn, and can you see the crystal in the middle?
+4. **Banana**, **Grapevine**: fly under. Is there room, and do you see the hanging bunch and the clusters?
+5. **Halimeda**: when a coin low in a chain is bitten off, do the coins above it go with it?
+
+## 🔴 Six plants with one sign each: Blowball, PaperLantern, SpiderLily, Gunnera, Cypress, Fritillary (2026-12-24)
+
+Drawn in `Tools/Build/sign_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Blowball**: are the globes round from every side, and do the drifting seeds stay with the plant when it is bitten at the stalk?
+2. **PaperLantern**: can you see the berry inside the lowest bag of each cane?
+3. **SpiderLily**, **Fritillary**: do the rolled ribbons and the chequers survive at fifty units?
+4. **Gunnera** (888 prisms in Time): fly under the leaves. Is there room, and do the ribs show from below?
+5. **Cypress**: plant a row on a skyline. Does each read as one flame, with no gaps through it?
+
+## 🔴 Six graceful plants: Palm, Calla, BleedingHeart, Staghorn, Barley, Magnolia (2026-12-24)
+
+Drawn in `Tools/Build/grace_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Palm** (920 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate, and can you fly under the crown between the trunks?
+2. **Calla**: is each flower one wound sheet with a long lip, with no gaps between its staves?
+3. **BleedingHeart**: from the side, do you read hearts at fifty units?
+4. **Staghorn**: do the antlers fork cleanly, with no tine cutting through another?
+5. **Barley**: does a patch all bow the same way? Each plant is turned at random about up, so it may not.
+6. **Magnolia**: are the boughs bare and the cups closed at the bottom?
+
+## 🔴 Six plain plants: Lithops, MermaidCup, Sunflower, Thistle, Iris, Cycad (2026-12-24)
+
+Drawn in `Tools/Build/plain_figures.py`; checked offline only. Toybox > Spawn Matrix, each in four elements, grown to full size.
+
+1. **Lithops**: fly low over a patch. Is each stone a pair with a slit, and does it read as ground cover and not as rubble?
+2. **MermaidCup**: from under it, do the cups show their ribs, and do the stems stay thin at every element?
+3. **Sunflower**: do all three faces look the same way, and do the seeds read as spirals from fifty units?
+4. **Thistle**, **Iris**: can you tell each from its outline at a hundred units?
+5. **Cycad**: does the cone stand clear of the crown, and is there room under the leaves to fly?
+
+## 🔴 Fourteen wild plants: dunes, forests, caves, vents, and the ground between (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity; the shipped growth code was run offline. Toy Box, Spawn Matrix, all four elements of each:
+Marram, Welwitschia, TubeWorm, LeafSpray, Wisteria, Willow, Ivy, GlowThreads, CaveFlower, Clover, Ocotillo, Horsetail, AirPlant, Sundew.
+
+1. Each opens from its crystal outward, stops, and mends after a bite.
+2. Can you see into TubeWorm and CaveFlower, or are they a solid lump from the cockpit? Does LeafSpray read as leaves at speed?
+3. In the Spawn Matrix the three hanging plants stand upright. In a cell that hangs them (sown with up pointing down) they fall.
+4. Horsetail has 1,066 prisms, the most of the fourteen: watch the frame rate with six of them. Does Clover read as hearts at speed?
+5. DragonTree, Protea, Monstera and BirdOfParadise (`bold_figures.py`) are meant to read from 300 units and more: do they?
+6. Baobab, CenturyPlant, Mangrove, Rafflesia (`land_figures.py`): can a vessel take the Baobab's crystal through its doorway, and fly between the Mangrove's stilts?
+
+## 🔴 Passion Flower, Basket Star, Under the Wing, Ant Bridge and Manta Cyclone (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Passion Flower**: the ring between the crown and the anthers, then down a corkscrew tendril. Do the stripes read as rings?
+2. **Basket Star**: in between two arms, round inside the net, out by a gap in the curls.
+3. **Under the Wing**: in by a gap between two feathers, out at the breast. Is it too dark or too tight inside?
+4. **Ant Bridge**: thread the triangles. Do the chains read as ants at speed? The soldiers' jaws hurt.
+5. **Manta Cyclone**: climb the spiral in the line of rays. Is there room between their wings?
+
+## 🔴 The Lunge, Trilobite, Sunflower, Centipede and Seahorse (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Lunge**: in with the herring, along the baleen, out at the corner of the jaw. Can you find the way out?
+2. **Trilobite**: in between two ribs, once round the hall past the legs, out under the chin.
+3. **Sunflower**: skim a spiral arm from the middle out, slip between two petals, then up the hollow stem by a gap in its wall.
+4. **Centipede**: the arcade beneath her from tail to head. Is it wide enough? The two fangs hurt.
+5. **Seahorse**: down through the coil, up his back, under his snout.
+
+## 🔴 Lantern Husk, Pearl, Bait Ball, Phages and Pitcher (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lantern Husk**: in at a torn hole, once round between the lace and the core, out at another. Do the holes read as holes?
+2. **Pearl**: in over the lip, down the hollow of one of the two cords behind the core, out past the gills.
+3. **Bait Ball**: join the turn, then follow a sailfish down its hollow. The pink bills hurt. Frame rate in the thick of the shoal.
+4. **Phages**: fly along the ladder for a lap, then through an open face of a head. Is there room beside the coil?
+5. **Pitcher**: drop in over the lip (the pink teeth under it hurt), through a gap in the pool, out by a torn door.
+
+## 🔴 World Turtle, Weaver Nests, Egg Ribbon, Slime Mould and Contrails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
+
+1. **World Turtle**: drop through one of the eight open scutes, circle the hall between shell and core, leave past the neck.
+2. **Weaver Nests**: up a sleeve, round the chamber, out again. The white thorns on the bough hurt. Frame rate beside a home.
+3. **Egg Ribbon**: follow the hall from one pole to the other. Do the tears read as doors?
+4. **Slime Mould**: enter a chamber and fly an artery to where it narrows. Is it wide enough?
+5. **Contrails**: fly the middle of the braid for a whole lap, through the six boost cones.
+
+## 🔴 Kit worlds in voyages, arena and arcade (2026-12-24)
+
+Compiled by the reference compile and played in Amoebius; no kit cell has been opened in Unity. Design: `Docs/WORLDS_IN_MODES.md`.
+
+1. **Broadside, picker.** Open its card. A dark line reading `World  Home arena` sits in the preview's top left corner, between two arrows, over nothing else. Pressing an arrow changes the word and the preview, and does not start a flight. Fail if it covers the flying hint or a corner bracket. With a gamepad, the stick reaches both arrows and a sky-blue bar shows under the focused one.
+2. **Broadside in Medusae**, four seats with AI. Everybody starts clear of the jellyfish, facing the core, the crystals float in the core, plants and creatures grow, and the match ends normally. Play again returns to Medusae.
+3. **Broadside, Surprise me**, twice. A world is drawn each time. Then `Home arena`: the Boneyard as always.
+4. **Brood Rush in Nautilus.** The shell stands, no plants grow, the 30 s brood clock runs and a held nucleus scores.
+5. **Two machines, Dog Fight in Orb Webs.** Guest and host stand in the same world and see each other in the same places.
+6. **A voyage to Keeper's Rest or The Lattice Pens.** The destination is Medusae or Combwild, drawn whole and not as scattered prisms. Watch the frame rate as the cell streams in, on a phone too.
+7. **A replay** of the match in step 2 stands Medusae.
+
+## 🔴 Shed Skin, Jaws, Puffer Circles, Brain Coral and Rose (2026-12-24)
+
+`Docs/ECOSYSTEM.md` sections 72 and 73. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Shed Skin**: fly in at the open mouth and ride to the tail. Is the tunnel wide enough at speed? Leave by a tear in the belly.
+2. **Jaws**: thread all twelve. The pink front teeth hurt, the pale row behind them does not. Is the smallest pair fair?
+3. **Puffer Circles**: skim a ridge from rim to heart, then follow the furrow to the next ring.
+4. **Brain Coral**: race a canyon, go through a door in a wall, and drop down a polyp's mouth to the core. Can you find the way out?
+5. **Rose**: slide in over a lip and follow the hall between two petals. Is it wide enough? Does the bloom read as a rose from inside?
+6. Frame rate in each with the plants grown, Brain Coral and Rose above all.
+7. Spawn Matrix: Rose and BrainCoral, all four elements. The bloom opens from the crystal outward; a bitten one mends.
+
+## 🔴 Dunes redrawn; Dust Devils, Lightning Glass, Icefall and Shepherd Moons polished (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** is a new layout: run a street between two ridges, drop off a brink, and dive through a pit to the core. Is it still open enough?
+2. In the other four only colours, walls and loose detail changed. Is each clearer than before?
+
+## 🔴 Eight landscapes with their missing parts back (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Badlands**: does every spire carry a pale cap?
+2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
+3. **Geyser Field**: are there terraces round the foot of each geyser?
+4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
+5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
+
+## 🔴 The Station, Canal Town, The Docks and The Caravan Rests (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "A station, a town, a harbour and a camp". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Station**: fly the corridor through one whole ring. Is it wide enough at full speed?
+2. **Canal Town**: follow a canal under its bridges. Does each canal keep one colour?
+3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
+4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sand, rain, a tune and a fair". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hourglasses**: in through the ribs of the glass, then skim the dune below the neck.
+2. **Rainy Day**: duck under a canopy. Is it clear from below that the rain has stopped there?
+3. **Music Box**: fly through a drum from end to end. Do the open middles of its wheels let the vessel out?
+4. **Night at the Fair**: fly round a big wheel between its rims, then ride a slide to the ground.
+5. Frame rate in each with the plants grown.
+
+## 🔴 Dragon Festival, Multiball, Tea for Giants and Snow Globes (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Dragons, pinball, tea and snow". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dragon Festival**: fly the length of the dragon from the inside. Is it wide enough at full speed?
+2. **Multiball**: ride a wire ramp all the way round. Do the hoops leave room?
+3. **Tea for Giants**: in at a teapot's lid, out through the spout. Does the spout let the vessel through?
+4. **Snow Globes**: in between two ribs of glass and out the other side.
+5. Frame rate in each with the plants grown.
+
+## 🔴 Full Sail, Observatories, Carriage Return, Carousel and Grand Junction (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sails, telescopes, keys, horses and trains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Full Sail**: cut between two masts, then skim the hollow of a sail.
+2. **Observatories**: fly down a telescope from the open end. Is there room to turn under the dome?
+3. **Carriage Return**: follow the ribbon from one spool to the other.
+4. **Carousel**: join the outer ring of horses. Is there room between the poles at speed?
+5. **Grand Junction**: fly the length of a station hall, then in through the open end of a carriage.
+6. Frame rate in each with the plants grown.
+
+## 🔴 Aqueducts, Comets, Mainboard, Balloon Fiesta, Two Keeps and Geyser Field (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water carried, water thrown, and two castles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Aqueducts**: slalom through the lowest arches. Is each wide enough at full speed?
+2. **Comets**: go in at the front of a head and out at the back.
+3. **Mainboard**: fly through a coil, then under a chip between its legs.
+4. **Balloon Fiesta**: in at a mouth, out at the crown. Does the flame catch the wing?
+5. **Two Keeps**: shoot a gate, then dive down a tower with no roof.
+6. **Geyser Field**: climb the inside of a tall geyser to its crown.
+7. Frame rate in each with the plants grown.
+
+## 🔴 Desert life in Dunes and The Gorge (2026-12-24)
+
+Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes** and **The Gorge**: do the new animals walk the ground and not float over it?
+2. **Dunes**: do the Joshua trees and prickly pears stand on the sand?
+
+## 🔴 House of Cards, Two Cities, Ship Graveyard, Endgame, The Stacks and Badlands (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Cards, wrecks, chess and books". Never run in Unity. Toy Box, Cell Selector.
+
+1. **House of Cards**: fly through a tower between two leaning pairs. Is the gap wide enough?
+2. **Two Cities**: fly down a street, then roll over into the other city. Is it clear which way is which?
+3. **Ship Graveyard**: go in at a broken stern and out between the ribs.
+4. **Endgame**: follow one line of hoops from end to end. Does it feel like a move?
+5. **The Stacks**: slip through an empty shelf, then fly inside a flock of books.
+6. **Badlands**: weave a row of spires at speed. Is there room to turn between them?
+7. Frame rate in each with the plants grown.
+
+## 🔴 The Gorge to Hanging Balance, nine cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Gorge, crystals and a day out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Gorge**: follow the river at the bottom through three bends, then climb out. Is there room to turn low down?
+2. **Hopper Crystals**: drop into a face and come out of the opposite one. Is the middle wide enough?
+3. **Kite Day**: fly through a box kite, then along a dragon. Do the thin lines catch a wing unfairly?
+4. **Eight Lights**: fly down the inside of a beam to its lamp and leave before the tower.
+5. **Switchback**: ride between the rails through a loop. Can the camera follow it?
+6. **The Great Organ**: go in at the mouth of the widest pipe and out at its top.
+7. **Three Downs**: is it a pleasure or a tangle at speed?
+8. **Mills and Tulips**: pass between two sails.
+9. **Hanging Balance**: is it too empty, or is the calm welcome?
+10. Frame rate in each with the plants grown.
+
+## 🔴 Rose Windows, Fireworks, Pack Ice and Rope Bridges (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Glass, fire, ice and rope". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Rose Windows**: fly out through an open light of a window and in by the next. Can you see the windows lying on the floor?
+2. **Fireworks**: follow a rising trail into the heart of a burst and out along a spark. Is there room in the falling hair of a willow?
+3. **Pack Ice**: skim the floes, then drop through a crack. Do penguins and walruses keep clear of the ice, and is there room below?
+4. **Rope Bridges**: fly along a bridge between its ropes, then under the next. Are the ropes wide enough apart?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Resonance, Paperfold, The Loom, Clockwork, Topple and Marble Run (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Sound, paper, cloth and clockwork". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Resonance**: ride a column of rings outward, then follow a pale ridge. Can you tell a swelling from a hollow?
+2. **Paperfold**: fly the zigzag valleys towards the packed end. Is there room to turn before it closes?
+3. **The Loom**: fly between the parted threads past the shuttle, and out over the beam.
+4. **Clockwork**: go through the spokes of an outer wheel, and past a place where two wheels mesh. Do the teeth interlock?
+5. **Topple**: follow a high row. Does the fall read as one push running along it?
+6. **Marble Run**: fly inside a gutter from its gate to the bottom of the funnel. Is it wide enough?
+7. Frame rate in each with the plants grown.
+
+## 🔴 Eruption, Raked Garden, Atoll and Mirror Flat (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Fire, gravel, reef and reflection". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eruption**: dive through the crater into the hall, and leave by one of the three open gullies. Climb between the cloud's domes.
+2. **Raked Garden**: follow the band for two laps and check that you come back to where you began. Fly a round gate.
+3. **Atoll**: go in through a pass, down the blue hole, and out between the fins. Is the hall wide enough to turn in?
+4. **Mirror Flat**: fly one rainbow all the way round, through the plain twice. Does the lower world read as a reflection?
+5. Frame rate in each with the plants grown.
+
+## 🔴 Riverrun, Travertine, Shepherd Moons and Tidal Tails (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Water, stairs, rings and spirals". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Riverrun**: follow the river all the way round to where you began. Is there room to turn in every bend? Climb a side stream.
+2. **Travertine**: skim a staircase from the top basin to the floor, then come back up behind the curtains of water.
+3. **Shepherd Moons**: race an outer ring as a road, over the wave beside a moon, and cross inward through the gaps.
+4. **Tidal Tails**: leave one heart along an arm and stay on it over the bridge into the next heart.
+5. Dunes, Dust Devils and Arches: the desert creatures and plants are there and at a sensible size.
+6. Frame rate in each with the plants grown.
+
+## 🔴 Hurricane, Solar Flare, Skylands and Contour Peaks (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Weather, a star and a map". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hurricane**: drop down the great eye, take a lane between two bands all the way to the far eye. Then fly inside a band. Is the
+   lane wide enough at full speed?
+2. **Solar Flare**: race the length of an arcade in each of its three tunnels, then climb a rope from spot to spot, inside it.
+3. **Skylands**: go over an island's edge beside its waterfall and up again underneath. Do the fields read as fields from the islands?
+4. **Contour Peaks**: dive in at a summit and out through the side. Do the lines still read as a mountain close up?
+5. Dunes, Great Wave, Dust Devils and Arches again: each should now have its own nucleus, wall, motes and sky.
+6. Frame rate in each with the plants grown.
+
+## 🔴 Splash, Lightning Glass, Black Smokers and Icefall (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Four more landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Splash**: follow the rain from the falling drop round to the beads. Can you tell the order of the six from the cockpit? Go in
+   at a tear in the dome and out by another.
+2. **Lightning Glass**: dive down the inside of a great bolt. Are the corners fair at full speed? Follow a leaping spark across.
+3. **Black Smokers**: in at a chimney's breach, up the flue and on along the inside of the smoke. Is the bend at the top open enough?
+4. **Icefall**: fly the gallery behind the falls for a whole lap, upper and lower. Then drop through a melt shaft.
+5. Frame rate in each with the plants grown, Icefall above all.
+
+## 🔴 Dunes, Great Wave, Dust Devils and Arches (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "The first landscapes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Dunes**: run a street between two crescents, skim up a back, drop off the brink into the lee. Does the back read as sand
+   you can skim? Go down a drain to the crawl under the ripples and find the way out.
+2. **Great Wave**: ride one barrel from the smooth end to the foam. Is it wide enough at full speed, and do the claws of the
+   lip look as if they are falling?
+3. **Dust Devils**: climb the eye of a funnel and leave by its top. Is the small kind wide enough? Follow the lines overhead to
+   the next one.
+4. **Arches**: thread the arches in a row, then slip between a fin and its balanced rocks. Do the windows show from far enough
+   away to aim for?
+5. Frame rate in each with the plants grown.
+
+## 🔴 The fallen fauna cells and Volvox (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector, the last five entries.
+
+1. **Volvox**: do six living globes swim round the core without touching each other or the eight torn nets? Two should be of each
+   team. Joust one globe down to nothing: its body stands where it died, and a new globe takes its seat. How bad is it when the
+   others swim through that body? Frame rate, with all six in view.
+2. **Volvox with a guest** (two machines or MPPM): the globes have the same colours and places on both screens.
+3. **Moth Court, Kraken, Siphonophore**: one living giant of the same kind circles outside. Can you see it from inside?
+4. **Urchins**: the red outer third of each spine hurts. Is it fair to fly between them? Fly into a broken shell.
+5. **Kraken**: the hooks under the arms hurt. **Siphonophore**: only the tip of each hanging thread hurts. **Moth Court**: only the point of each abdomen.
+6. Spawn Matrix: Silkmoth, Octopus and Diadem, all four elements: they move, bite and die like the other creatures.
+7. Shapeshifters cell: its Kaiju is still born as a random one and circles outside, as before.
+
+## 🔴 The Peacock plant and cell (2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 72. Never run in Unity. The shipped growth code was run offline and lays the fan as drawn.
+
+1. Test Runner, Edit Mode: run `PhyllotacticShootLayoutTests`.
+2. Toy Box, Cell Selector, last entry: Peacock. Four seats, each growing three fans one behind the other. Watch one grow for
+   two minutes: stalks first, then a round eye at the end of each, all flat in one plane.
+3. The shortest fan of each seat is the Charge one: all of it is dangerous.
+4. Frame rate with every fan grown, and while threading the eyes. Is it too crowded, or too empty between the fans?
+5. Spawn Matrix: Peacock, all four elements, garden sized. An old plant (Rosette, Reed, Arbor) looks as it did.
+6. Graze or shoot a fan: it regrows; its last prism frees its crystal.
+7. Cell Selector: Thistledown and Anemones. Do the seed heads grow round, with the small dangerous
+   head in the middle? Do both crowns of an anemone grow from its mouth without choking each other? Frame rate as above.
+8. Cell Selector: Fiddleheads, Plumes and Snowfall. Do the feathers' barbs open in pairs, do the ferns
+   end in a clean coil, are the flakes flat? Fly down a fern's root and down a snow column.
+9. Cell Selector: Lotus, Cones and Radiolaria. Can a vessel drop into a lotus and leave between two petals? Do a cone's scales
+   run in spirals both ways? Is a globe's lattice wide enough to slip through at speed, and the smaller globe inside it?
+10. Cell Selector: Diatoms and Frogspawn. Do the great discs stand flat, and does a vessel fit down the filaments of barrels? Is
+   there something curled in every egg, and can you see it from outside?
+11. Cell Selector: Glass Sponge, Double Helix, Curtains and Sea Fans. Do the curtains stand along a ring round each pole, side on
+   to nobody, and do all seven twists lean the same way round? Can you dive to the crystal in a basket's foot and slip out
+   between two ribs? In Sea Fans, do the six living fans stand square to the same current as the six old ones?
+12. The polished cells (2026-12-24): Whale Fall, Nautilus, Orb Webs, Thistledown, Cones, Peacock, Anemones, Fiddleheads,
+   Plumes, Double Helix, Sea Fans, Curtains, Combwild, Lotus, Glass Sponge, Snowfall, Frogspawn, Radiolaria, Diatoms, Moth Court, Volvox, Urchins,
+   Kraken, Siphonophore, Bracket Wood, Fairy Rings, Medusae, Trumpets, Lantern Cages. Each has two to ten times the prisms it had.
+   Fly low over the core: does the frame rate hold, and does the ground read as ooze, scallops, silk, grass, litter, teardrops, barnacles, fern hearts, feathers, beads, rubble, ice, water, frost? Does the
+   subject still lead, or does the ground fight it? In Nautilus, can you still fly in at the mouth and through the doors?
+13. In any of these fifteen cells, wait until the plants stop growing. Does a finished one stay as it is, with no stray shoots? Then
+   break a stalk half way up: does it grow on from the break, and only there? Spawn Matrix thumbnails: all sixteen draw.
+14. Living plants at full size (2026-12-24). In Peacock the fans stand as long star blades, and in Plumes as whole feathers, not as specks
+    along thin lines. The Tandava cell's corals, fronds, reeds and lanterns are bigger too: does the serpent still hunt and eat as it did?
+15. Pace and parts (2026-12-24). In Thistledown, Anemones, Radiolaria and Peacock the big plants stand within a minute and a half. Twenty-five
+    showcase cells have a core, a wall and motes of their own: is the core bright without drowning the subject, and is any wall too heavy?
+
+## 🔴 A giant leaves its body standing (Garrett, 2026-12-23)
+
+`Docs/ECOSYSTEM.md` section 26.11. Never run in Unity: no scene was played and no edit-mode test was run.
+
+1. Test Runner, Edit Mode: run `ShapeshifterTests`.
+2. Toy Box, Spawn Matrix or the Shifting Sea cell: find a Big colony (3 to 10 crystals). Joust one member's heart with a
+   faster vessel. The crystal comes to you, that member's skin fades, its prisms keep their place and go on swimming with
+   the body. The others do not close ranks.
+3. Take every crystal. The body stops and stands, whole, with its stings still dangerous. The omni heart of a Giant is freed.
+4. Leave it. Grazers come and eat it; nothing removes it by itself.
+5. On a second colony, joust one member, then shoot another member to pieces. The living close ranks and swim on; the
+   jousted member's prisms are left standing where they were.
+6. With a guest: the guest sees the same body carried and left standing.
+7. Console: no "was destroyed with its heart unreleased", no missing-reference error.
+8. Shapeshifters cell: joust part of the kaiju. Its dead part rides on outside the membrane; watch the frame rate.
+
+## 🔴 Cell kit: nine reworked cells (Garrett, 2026-12-24)
+
+1. **Nautilus** has a new shell, five times wider at the mouth than at the heart. Fly in and keep going: does the hull fit every door, and
+   does the shell fill the cell without crowding it?
+2. **Double Helix**: the loose rungs are now short twisted lengths. Can you still tell the great twists from them?
+3. Cones, Glass Sponge, Fiddleheads, Siphonophore, Combwild, Trumpets and Orb Webs only changed wall, core or sky: does the subject lead?
+
+## 🔴 Cell kit: Stringwork, Paper Cranes and Wingbeat (Garrett, 2026-12-24)
+
+Three new cells, seen in the preview and in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Stringwork**: fly the tunnel all the way round. Does the hull fit the narrow waists? Can you slip out between two strings without a hit?
+2. **Paper Cranes**: can you tell the four stages of the folding as you pass them? Dive between a crane's wings and under its neck.
+3. **Wingbeat**: fly along the bird's back at speed. Do the still wings seem to beat? Slide out between two of them.
+4. In each, stay five minutes. The creatures eat the thickest place first (a sixth of Stringwork in five minutes): is the cell still good then?
+5. Frame rate in a waist of the tunnel, over the creased ground, and between two wings.
+
+## 🔴 Cell kit: twenty eight cells repainted by kind of thing (Garrett, 2026-12-24)
+
+Seahorse, Phages, Weaver Nests, Pitcher, Pangolin, Huntsman, Lionfish, Hummingbirds, Manta Cyclone, Centipede, The Lunge, Stag Beetles, Nerves,
+Wentletrap, Ant Bridge, Linked Rings, Trilobite, Chrysalis, Under the Wing, Siphonophore, Sunflower,
+Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glasswing. Never opened in Unity since.
+
+1. In each, from the start: do you know what the animal or plant is before you reach it?
+2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
+3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
+
+## 🔴 Cell kit: thirty-five cells with empty skies, filled (Garrett, 2026-12-25)
+
+Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It Found, The Crown, Jaws, Observatories, The Docks, Snow Globes, House of Cards, Night at the Fair, Dragon Festival, Music Box, Next in Line, Ship Graveyard, Comets, Full Sail, Tea for Giants, Balloon Fiesta, Nothing Sticks, Marble Run, The Caravan Rests, One Drop of Rain, Glasswing, Eruption, Peacock, Rise and Sink, Endgame, Canal Town, The Wheel, Travertine, Huntsman and The Dance. Not opened in Unity. Toy Box, Cell Selector.
+
+1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
+2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
+
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, Breathing Room, Don't Pick at It, One Eye Is Plenty, Exactly Half of It, Three Generations, Signed, Sealed, Something in My Eye, Six Houses a Day, It Started with One, Dry Days Only, Down in One, Mind the Vase, Anywhere but Here, Whichever Way It Falls, She Left Something Behind, Sixteen, Please, Small Things Go Straight Through, Ten Years Old at Most, Heartstrings, As Old as You Are, It Jumps the Gaps, Excuse Me, Coming Through, Is It Warm in Here, Down the Wrong Way, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Nothing Sticks**: follow the clean road up behind the rolling drop, go in at its back and out at its front. Is the road easy to see from a ship?
+2. **Hitching a Ride**: fly from one loop of wool to the next. Are the loops wide enough to take at speed, and do the hooks read as holding them?
+3. **Back from Holiday**: race the clear ring between the brushes and the germs all the way round, then dive in among the brushes. Is the ring easy to
+   see, and is there room between the strings of spores?
+4. **Rising**: go from room to room through the gold rims until you meet the core. Are the doorways wide enough to take at speed, and do you ever get
+   stuck in a room?
+5. **A Pinch of Salt**: fly a straight lane from one side of the grain to the other, then follow a loose ball with its ring of water. Do the lanes stay open
+   at speed?
+6. **Rise and Sink**: follow one corridor from the open end of the bone to the other, then drop through a hole in the floor. Are the corridors wide enough
+   for the largest ship?
+7. **Only One of These**: ride one valley all the way round a whorl, then take the scar straight across. Does it read as a fingerprint from the middle?
+8. **Four Minutes Later**: fly the bottom of the cut all the way round, then climb through the net. Is there room under the threads for the largest ship?
+9. **What the Breath Is For**: weave from one end to the other, round the open end of each shelf in turn. Is it clear which way to go next?
+10. **This Might Pinch**: come in at the tip of a root, fly up to the core and leave by the hole in the top. Is the tip wide enough for the largest ship?
+11. **An Hour After Lunch**: fly the valleys at the roots of the fingers, then up inside an open one. Do the fingers stay easy to tell apart at speed?
+12. **Standing on End**: fly up the middle of the hair and out of the cut end, then back down between the hair and its pocket. Is there room for the largest ship in both?
+13. **We Have Met Before**: fly under the arms of each Y, from spike to spike, then down into the open mouth. Can you tell which Y to go to next?
+14. **A Fair Trade**: fly in at the open side, up between the boughs and round behind the core. Is there room between the boughs for the largest ship?
+15. **Someone Stirred the Sea**: race round the groove at its waist beside the rippling whip, then follow the trail of light. Is there room in the groove for the largest ship?
+16. **Ten Thousand Oars**: follow lunch down the groove, in at the mouth and out by the big window. Is the throat wide enough for the largest ship?
+17. **Pulled, Not Pushed**: go into the pipe at the top of the sac and follow it to the tap, then ride inside the net of threads as it closes into a rope. Is the last bend wide enough for the largest ship?
+18. **Something Landed**: fly in at the cut side between two layers and follow the gap round to where the foot presses. Is the squeezed place still wide enough to pass, and does the dent read from inside?
+19. **Stay for Supper**: fly in through a window in the body, pick an arm and ride the gold current to its tip. Is there room to turn at the end, and can you find the slots to get out?
+20. **Once Every Turn**: follow one open way between two strips from the tail round to the mouth, then slip inside. Is the way wide enough at speed, and is there room among the green plates?
+21. **Not Today, Thank You**: ride the current in over the rim, go once round the crown of oars, then drop out through the side between two stripes. Is there room beside the core, and does the pondweed outside leave you a way through at speed?
+22. **Come a Little Closer**: weave between the rays all the way round, then rest inside the great empty bubble. Are the gaps between rays wide enough at speed, and can you tell the three meals from the rays that hold them?
+23. **One Size Fits All**: fly through the open loops one after another along the thread, then in at the worm's mouth and out at a gap in its side. Is a loop wide enough at speed, and can you turn inside the worm?
+24. **Home by Dark**: go in at the great mouth and fly down through the doorways, room by room. How many rooms can you get through before you no longer fit, and can you turn round in the last one?
+25. **Bless You**: go in by the great round door, follow the coiled tube once round the core, and come out among the hairs. Is there room inside the grain at speed, and can you tell the four other sorts of pollen apart?
+26. **Safety in Numbers**: fly the streets between the towers, go up inside the hollow one and out of its roof with the swimmers. Is the stalk wide enough, and do the towers read as crowds of single bacteria?
+27. **Wrong Coat**: ride the waves of the frill from the tail to the whip, then slip in through one of the long openings in its side. Can you see where the old coat ends and the new one begins, and is there room inside?
+28. **Room for One**: go in by the hole the winner made, follow the running edge round between the egg and its rising wall, and come out where the wall has not lifted yet. Does the gap narrow gently enough to judge at speed?
+29. **Word for Word**: follow the tape of letters into the slot, pass the three carriers, then climb the chain of beads through the roof to what it has made. Can you read the tape as letters from a moving ship, and find the way up?
+30. **Lodgers**: go in at one of the doors in its back, round the core, and out down the ringed tail by a window. Does it read as one animal walking on a lash, and is the way in easy to find from a moving ship?
+31. **Mind Your Backs**: fly down the inside of the road from one end to the other, out through a gap, and between a porter's feet. Can you tell that the porters are walking and that the core is what they carry?
+32. **Overdressed**: fly in at the bell of a trumpet and out by the stem, then along under the rims of the wheels to the place where one has dropped off. Do the wheels read as wheels, each tucked over the next?
+33. **Tell the Next One**: come down inside the wire into the swelling, pass through the crowd of bags, and cross the gap through one of the burst mouths to the gates on the other side. Is it clear which way the message is going?
+34. **Breathing Room**: fly in at the mouth of the leaf, between the two cells and past the core, and through the rooms behind. Can you see the green lamps through the walls, and is there always a way on from one room to the next?
+35. **Don't Pick at It**: fly through the tear in the wall, under the net and out between two of the ropes. Can you get out again without feeling stuck, and does the net look like ropes rather than strips?
+36. **One Eye Is Plenty**: go in between the hoops of its back, round the core, out underneath among the paddles and along a feeler to the tip. Does it read as one animal from the front, and are the small green rafts in the way of a fast ship?
+37. **Exactly Half of It**: fly the long cut at the waist in to the core, out over the face, and down one of the branches between two arms. Can you tell the two halves apart, and is the cut wide enough to fly at speed?
+38. **Three Generations**: go in by a window in her side, round the core, out by the back and down the stem past the others. Does she read as one striped insect from far off, and is the ant on her back easy to see?
+39. **Signed, Sealed**: go in between two of the curved shelves, along to a hole, up through it to the next, then out by the open side down a road with the parcels. Is there room for a fast ship between the shelves, and do the four shelves stay apart in colour?
+40. **Something in My Eye**: go in by the round gap at the front, along between the outer ferns and the inner ones, and out through a branch. Do the ferns still look like ferns from the far wall, and can a fast ship find a way out between the arms?
+41. **Six Houses a Day**: come in at a barred window, fly down between the two sheets of one net, round under the animal, and out past the tail by the back door. Is there room between the two sheets, and do the thin seams of the house show without getting in the way?
+42. **It Started with One**: go in from underneath, where the new boxes are half built, up past the core, and out through somebody's roof between the crowns. Do the boxes read as rooms from the far wall, and are the beaks easy to tell from the crowns?
+43. **Dry Days Only**: fly out along the inside of a great ribbon to the spoon at its end, across to a small spore that is half uncurled, and under the purple shields. Is a ribbon wide enough to follow at speed, and do the small ones read as the same thing as the big one?
+44. **Down in One**: drop in from outside at a pit in the roof, out between two struts of its cage, and through a window of the great football round the core. Is a window wide enough at speed, and can you tell the five stages of the pits apart?
+45. **Mind the Vase**: go in by a window in the belly of the vase, up between the glass and its owner, and out over the lip between two oars. Is there room between glass and core, and is the crown clear to steer through?
+46. **Anywhere but Here**: come up between the prongs of the fork, under the belly, round the back of the neck and off along a feeler. Does the animal read from the far wall, and is there room between the legs?
+47. **Whichever Way It Falls**: drop in where the wall is open, down through the stone rooms, out by the ragged end and back up between the hairs. Is there a way through the rooms at speed, and do the loose stones read as lying on the floor?
+48. **She Left Something Behind**: go down between the straps round the core, into the groove past the barbs, and out under the skin. Is there room beside the two saws, and do the bees read as bees?
+49. **Sixteen, Please**: go in at a round window of the inner ring, from room to room through the doors, and out between two horns to a bag where the next wheel is still a crowd. Can you get from room to room at speed?
+50. **Small Things Go Straight Through**: go in past the arms, through the ring beside the core, and out between the bars of the basket. Is there room between the ring and the core, and does the ring read as eight of everything?
+51. **Ten Years Old at Most**: come in by the open side, circle behind the diggers, and leave down the rings past the blood vessel. Do the rings read as steps, one inside another, and can you find the builders walled in between them?
+52. **Heartstrings**: come down through the ring with the blood, between the two sails, and out through the strings. Do the strings read as holding the sails, and is there room to pass between them?
+53. **As Old as You Are**: fly in through the slice, then follow one long cell from the front of the eye to the back. Do the three skins read one inside another, and can you see the letter Y on the front?
+54. **It Jumps the Gaps**: follow the purple nerve in under its wrapping on the open side, come out at the gap, and jump to the other sleeve along a gold arc. Do the turns of the wrapping read as steps?
+55. **Excuse Me, Coming Through**: go in by the open side of the white cell, round the core, and out along the arm that went first. Does it read as something big squeezing through a small hole?
+56. **Is It Warm in Here**: fly in at the slot along the teal tube, follow it into the gold half, find the corkscrew and come out under the drop. Is the tube wide enough to fly, and can you follow it?
+57. **Down the Wrong Way**: come in by the open side and ride up the wall between the hairs and the slime. Can you see the waves going up the hairs, and is there room under the slime?
+58. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+   Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
+   Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
+   (recoloured, no form changed): does each kind of thing read as one thing from across the cell?
+
+## 🔴 Cell kit: Two Metres, and eight cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Two Metres**: fly the tunnel of spools from one pole to the ladder, slip through the reader's jaws and go on to the other pole. Is there room at speed?
+2. **Stone Sleepers, The Docks, The Wheel, Banyan Court, Conkers, Cork Oaks, Banksias, Amber** (recoloured, no form changed): does each kind of thing
+   read as one thing from across the cell?
+
+## 🔴 Cell kit: No Loose Ends, Side Two and Mended (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **No Loose Ends**: ride the band of hairs up an arm, round the tip and down again, all the way round the larva. Can you hold the line at the tips?
+2. **Side Two**: go in at the weight behind the post, fly the hollow arm down to the needle, then ride the groove to the label. Is the arm wide enough?
+3. **Mended**: follow one gold seam from the foot to the rim, then slip out through the gap where the three loose pieces float. Does it read as a bowl?
+
+## 🔴 Cell kit: Miles Downwind, Everything It Found and One Drop of Rain, and 32 cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Miles Downwind**: run the groove of an antenna from the moth's brow to its tip. Is the comb open enough to fly between its teeth?
+2. **Everything It Found**: go in at the narrow end, fly the whole tube round the core and come out over the larva's shoulder. Is there room there?
+3. **One Drop of Rain**: run the arcade between the legs, slip into the bag through a tear, and go up through the hole at the top. Does a ship fit?
+4. **Under the Lilies, The Coppice** (reworked): do the pads and the woven hurdles look whole?
+5. **Redwoods, Kapok, Nurse Logs, Castle, Silk Trees, Hogweed, Window Leaves** and 25 more (recoloured, no form changed): can you tell bark from leaf,
+   and wall from roof, from across the cell?
+
+## 🔴 Cell kit: Held Note, One Way Out, Two Winds, By One Candle and Light Bones, parts put back in 27 cells, and five cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Held Note**: race a lane between two banks of sand, drop through a burst place in the plate, then slip between a bow and its hair. Is there room?
+2. **One Way Out**: dive in at a mouth, run down the body and leave by the hole in the middle of the flower. Is the mouth easy to find from outside?
+3. **Two Winds**: follow the gold leaf in round a scroll, turn at the eye and come out along the blue. Can you take the last turn at speed?
+4. **By One Candle**: come in over the pool of wax, turn up between the blue and the gold, and leave at the tip. Is the gap wide enough all the way?
+5. **Light Bones**: go in at a knuckle and race the whole bend between the two rows of struts. Do you see each strut in time?
+6. **Rainy Day, Mistletoe, Cenotes, The Call, Peapods, Stepwells**: umbrella tips, berries, arches, a whale's lip, caps and doors that had gone
+   missing are back. Do they look right, and does any of them close a way you used to fly?
+7. **Cloud Wood, Staghorns, Bamboo Path, Spiral Worms, Three Downs** (recoloured): does each kind of thing read as one thing from across the cell?
+
+## 🔴 Cell kit: First One In, The Long Drink, Six Taps, Due North and A Thousand Teeth, and ten cells coloured by what a thing is (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **First One In**: follow a pollen tube from its grain down to the seed. Is the way in clear, and is the tube wide enough at speed?
+2. **The Long Drink**: race round inside the coiled tongue. Do you see the turns coming, and can you tell which way is out?
+3. **Six Taps**: climb between the threads to where they meet, then go down the inside of the rope. Is the mouth of the rope easy to find?
+4. **Due North**: thread the row of crystals from one end to the core. Does your vessel fit through them? Then ride between two rails of the field.
+5. **A Thousand Teeth**: one full lap down the groove. Is it wide enough, and can you leave through the slot above at speed?
+6. **Atoll, Falling Aspens, Hop Garden, Nautilus, The Caravan Rests, Nerves, Leaf Skeletons, Dragon Festival, Phages, Multiball**: does each kind of thing
+   read as one thing from across the cell?
+
+## 🔴 Cell kit: Two Wheels, Where Light Lands and Something Sweet, and a clearer Station and Cobra Lilies (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Two Wheels**: corkscrew round the rim of a wheel, then dive down the throat between the hammers. Does your vessel fit through?
+2. **Two Wheels**: fly inside the thread the animal holds, all the way round. Do you see the joints coming?
+3. **Where Light Lands**: go in at a cone's foot, through the round room and out along the rings. Is the tunnel wide enough at speed?
+4. **Where Light Lands**: weave between the pale rods. Is there room, or do you clip them?
+5. **Something Sweet**: dive in at the door between the bristles. Can you tell it is the way in? Then leave through a gap in the leaves.
+6. **Something Sweet**: race inside the rope under the bud. Do the pale sleeves pass at a good beat?
+7. **The Station** and **Cobra Lilies**: does each wing, module and lily read as one thing?
+
+## 🔴 Cell kit: Preened, Mind the Gap and Hold On, and a clearer Loom and Endgame (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector.
+
+1. **Preened**: race down the vault inside the feather. Is it wide enough at speed, and do you see the open stretches coming?
+2. **Mind the Gap**: race round the slot between the two nerves. Then climb through a burst bubble into the room above. Does your vessel fit?
+3. **Mind the Gap**: drop through a five-sided gate. Do the pale tips show it is a way through?
+4. **Hold On**: fly up the underside of a toe, between the hairs. Is there a line through them, or is it a thicket?
+5. **Hold On**: from outside, do you see at once that a foot has hold of the core?
+6. **Endgame** and **The Loom**: can you tell the two sides apart from across the cell, and does the weave stand out from the sky?
+
+## 🔴 Cell kit: Every Breath, a calmer Nursery sky, and four cells coloured by material (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, Every Breath.
+
+1. Fly in between the lips of an open pore. Is the gap wide enough at speed, and does the round room under it feel like a room?
+2. Take a hollow arm and keep going from cell to cell. Can you turn into the next arm where they meet?
+3. **Medusae**, **The Docks**, **Balloons**: the sky behind them is fainter now. Is there still enough cloud in it?
+4. **Tea for Giants**, **Grand Junction**, **Mainboard**, **Fairground**: does each pot, train, chip and ride read as one thing?
+
+## 🔴 Cell kit: Hair Trigger, and dominoes, cards, telescopes and hourglasses in one colour each (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, Hair Trigger.
+
+1. Slip into a loaded capsule between its staves and wind down the coil. Is there room between the coil and the shaft?
+2. Dive into the mouth of a fired thread and ride it across the cell. Can you hold the line, and do the barbs read as barbs?
+3. **Topple**, **House of Cards**, **Observatories**, **Hourglasses**, **The Great Cellar**: does each run, house, dome, glass and barrel read as one thing?
+
+## 🔴 Cell kit: The Strainer, and ships, kites and a typewriter in one colour each (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, The Strainer.
+
+1. Enter a pipe under the dome and ride its loop right round. Is the pipe wide enough at speed, and can you leave through a gap?
+2. Fly between the pipes and the core. Do the purple and orange fingers read as two hands meshed together?
+3. **Ship Graveyard**, **Full Sail**, **Kite Day**: does each ship and each kite read as one thing from across the cell?
+4. **Carriage Return**: skim the keys. Do you see at once that you are inside a typewriter?
+
+## 🔴 Cell kit: The Clutch and Hanging Balance (Garrett, 2026-12-25)
+
+Not opened in Unity. Toy Box, Cell Selector, The Clutch.
+
+1. Spiral up a ribbed dome, then drop into a barrel whose lid is off. Can your vessel turn round inside it?
+2. Weave through the beads on threads. Are the threads easy enough to see before you hit them?
+3. Find the caterpillar. Does it read as one, halfway out of its egg?
+4. **Hanging Balance** (reworked): start under a cascade and spiral up through its leaves. Is there room between two leaves at speed?
+
+## 🔴 Cell kit: Chalk Wheels, One Throw, and one colour to a thing in three older cells (Garrett, 2026-12-24)
+
+Not opened in Unity. Open Menu_Main, the Toy Box, the Cell Selector.
+
+1. **Chalk Wheels**: fly in through a wheel's hub. Is the hole wide enough at speed? Then turn and race between the two shields.
+2. **Chalk Wheels**: under the globe, do the trumpets leave room to turn? Leave by the gap, past the two long whips.
+3. **Snow Globes**: each globe should read as one thing, with a base of one colour. Fly into the village: gold walls, snowy roofs.
+4. **Double Helix**: follow one thread of beads over the ground by its colour.
+5. **Carousel**: each ride is one colour and white. Can you tell the five apart from the middle of the fairground?
+6. **One Throw**: fly the big ring round the core. Does the fern's catapult seem to crack, bend back and throw as you go?
+
+## 🔴 Cell kit: One More Room, Whistling Thorns and Two Cities (Garrett, 2026-12-24)
+
+One More Room was photographed in the running game on Amoebius; the other two are drawn only. None has run in Unity. Toy Box, Cell Selector.
+
+1. **One More Room** (new): in at the great gold arch, then down through every door to the smallest room. How far can your vessel go before a door is too tight? Is the turn from room to room fair at speed?
+2. **One More Room**: skim the outside between the spines. Frame rate among them.
+3. **Whistling Thorns**: gold thorns, ruby ant globes, jade roofs. Can you tell a branch from a gap in time?
+4. **Two Cities**: jade and gold districts stand below, a ruby city hangs above. From the streets, is it clear which way is which?
+
+## 🔴 Cell kit: The Avenue's roof, Old Workings' vein, and parts put back in seven more cells (Garrett, 2026-12-24)
+
+Drawn from the real assets, never run in Unity. Toy Box, Cell Selector.
+
+1. **The Avenue**: one road runs under gold trees, the other under ruby ones. Race the gold road to a crossing. Does the jade roof close overhead, and can you still climb out through it? Frame rate under it.
+2. **Old Workings**: follow the jade vein along the wall of a gallery. Do the posts keep clear of your wings?
+3. **Mills and Tulips**, **The Clay Army**: jade towers with gold sails; one colour to each trench of soldiers. Does each read from across the cell?
+4. **Mangrove Creek**: the crowns hold nearly twice the leaves. Is there still a way through under them?
+5. **Skylands, Pitcher, Curtains, Fiddleheads, Somersault, Radiolaria**: rivers, healed rims, ice needles, hearts, stings and wheels are whole again. Does anything now stand in a lane you used to fly?
+
+## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector.
+
+1. **Weaver Nests**: the nests are a third bigger. Fly up a sleeve, round the eggs and out: is there room for a large vessel?
+2. **Pitcher**, **Mangrove Creek**, **Skylands**, **Splash**: coloured by part. Can you name each at once?
+3. **Ant Bridge**: the ants are half as big again. Do the triangles between the chains still let a large vessel through at speed?
+
+## 🔴 Cell kit: Wing Dust, and the cells whose missing pieces came back (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector. The kit used to measure a long prism as a ball and refuse it near the core
+or the wall, so about thirty cells stood without some of their floors, walls or crowns. They are laid now.
+
+1. **Wing Dust**: fly the street beneath one row of scales, then come up between two. Is there room for a large vessel?
+2. **Bracket Wood**, **Plumes**, **The Bat**: do the crowns, the highest feathers and the bough stop short of the wall?
+3. **Palm Gates**, **Box Work**, **Glow Worms**, **Garden Eels**, **Bramble**: each now lays a little over 11,000 prisms. Does the frame rate hold?
+4. **Lace Rock** and **Marble Run** are recoloured: rock in thick beds, one colour to a run. Can you tell the parts apart at speed?
+5. **The Pull**: fly up the middle of the resting fibre and down the middle of the tight one. Are the round doors in the walls wide enough? Do the rooms feel closer?
+6. **Labyrinth**, **Paper Nest**, **Pumice**, **Formicary**: their walls close all the way round again, so each has windows cut for the start. Start a game with nine pilots: is everyone clear?
+
+## 🔴 Cell kit: The Light Works (Garrett, 2026-12-24)
+
+Not opened in Unity; photographed in the running game on Amoebius.
+
+1. Drop down the gold shaft of a stack, all six discs. Does the shaft hold every vessel, or only the small ones?
+2. Slip out between two discs at speed. Is the gap wide enough to choose on purpose?
+3. Wind up a ramp and cross a bridge. Is the bridge easy to find from the ramp?
+
+## 🔴 Cell kit: The Smallest Motor, Somersault, The Haul, two cells recoloured (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **The Smallest Motor**: come up through the drum, pass between the wheel and the studs, then rise through the bearing into the hook. Is each gap wide enough for a large vessel?
+2. **Somersault**: fly the ring in the hydra's direction. Do the eight animals read as one movement? Then dive in at a mouth and out at a gap in the skin.
+3. **The Haul**: one lap inside the great track, then out through a missing plate and between a walker's legs. Does it read as walking?
+4. **Wisteria Walk** and **Travertine**: wood gold, blossom violet, leaves blue; stone gold, water blue. Can you tell the parts apart at speed?
+5. **After the Fire** and **Slime Mould**: dead wood gold, flowers violet; arteries gold, threads blue, chambers violet. Same question.
+6. **Fireworks**, **Icefall**, **Moth Court**, **Mirror Flat**, **Riverrun**, **Whale Fall**, **Contour Peaks** and **Old Workings**: one colour to a burst, a kind of thing, a mountain or a gallery. Can you name what you are looking at from across the cell?
+
+## 🔴 Cell kit: Water Flea, The Fold, Great Heart reworked (Garrett, 2026-12-24)
+
+Never opened in Unity. Toy Box, Cell Selector:
+1. **Water Flea**: enter by the open front, between the combs. Can a large vessel follow the gut round her back without catching the young?
+2. **The Fold**: dive down the barrel of arrows, then fly through a coil from end to end. Is the coil wide enough for a large vessel?
+3. **Great Heart**: from a distance, is it a heart at once? The muscle is gold, the great vessel violet and the smaller vessels blue.
+
+## 🔴 Cell kit: The Division, Spring Bells, Water Bear (Garrett, 2026-12-24)
+
+Built and photographed outside Unity. In Menu_Main, Toy Box, Cell Selector (after the next listing):
+
+1. **The Division**: fly from one pole to the other inside the spindle. The gold and purple halves must read as two sets, and the belt as one ring.
+2. **Spring Bells**: dive into an open bell, leave by a slit, and follow the coil down. Is the slit wide enough for a large vessel?
+3. **Water Bear**: enter at the mouth and fly the whole body to the tail. Watch the frame rate inside.
+4. **The Bloodstream**: one lap inside the artery through the three valves. Is the gap in a valve wide enough for a large vessel?
+5. **Spirogyra**: one lap inside a tube. The ribbon must read as one spiral, and the eggs as banded balls.
+
+## 🔴 Cell kit: The Living Cell (Garrett, 2026-12-24)
+
+Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been listed.
+
+1. Ride a road from the pair of barrels out to the wall. Is there room to pass the walkers and their loads?
+2. Slip between the folded sheets on the side where they are cut open, and through the window of a power plant. Do both feel wide enough?
+3. Stay two minutes by the stack of bowls. In our engine the creatures had opened it up after 90 seconds. Does it still look good?
+4. Frame rate by the sheets: this is the fullest part of the cell.
+
+## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
+
+Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
+in the list yet, run `python3 Tools/Build/cell_kit/cell.py list` in your own tree.
+
+1. **Glasswing**: fly along a dragonfly's back, then out through the open panes of a wing. Can you see which panes are open before you reach them?
+2. **Metamorphosis**: skim the paved court, climb the wall as the slabs turn into birds, and leave with the flock. Then dive down inside the spout.
+   Does each step of the change read at flying speed?
+3. Stay two minutes in Metamorphosis. In our engine the creatures had eaten a hole through the wall of birds after 90 seconds. Does it still look good?
+
+## 🔴 Cell kit: Nautilus, Orb Webs, Sea Fans and Whale Fall (Garrett, 2026-12-22)
+
+Made offline the same way as the two cells below; never opened in Unity. In the Toy Box's Cell Selector they are the last
+four entries, after Medusae and Combwild.
+
+1. Test Runner, Edit Mode: run `SpawnableAuthoredWorldTests`. All six worlds load.
+2. **Nautilus**: fly in at the great mouth and on through the door in every wall. Say at which room the hull stops fitting.
+3. **Orb Webs**: skim a spiral from rim to hub, leave through the open sector, ride a line to the next web.
+4. **Sea Fans**: dive through a gap in a fan, then turn side on and slalom. A Spanish dancer swims among them.
+5. **Whale Fall**: in at the jaws, down the hall of ribs, out along the tail. The skull is hollow and open at the back.
+6. In each, wait two minutes: plants stand on the world and grow, every creature of the cast appears, the frame rate holds
+   in the densest place (a Nautilus room; a web's hub).
 
 ## 🔴 Cell kit: the Medusae and Combwild cells (Garrett, 2026-12-21)
 
@@ -3203,7 +4465,6 @@ clean 0.5 of the mouth, redhot 0.8 of full Soar, redline 1362 u/s; flare 1.6x / 
 
 ---
 
-
 ## 🔴 Live flags: remote kill switches and the update-required screen (2026-11-06, Shombith, NOT RUN IN EDITOR)
 `LaunchFlags` / `LaunchFlagsService` (the `launch-flags` Cloud Code script read once after sign-in through `UgsRequestPolicy`, saved in PlayerPrefs `LaunchFlags.Json` / `LaunchFlags.FetchedAtUnix`), each server gate's `IsActive` (compiled `Enabled` AND not killed), `UpdateNoticeOverlay`, `Resources/LaunchFlagsConfig.asset`. Why: `Docs/LAUNCH/LIVE_FLAGS.md`; READINESS.md §10 #6 (second half) and #11. Affects: Yash's Cloud Code.
 Verified: `node Tools/UGS/CloudCode/launch-flags.test.cjs` 14 passed, with three negative controls (bad semver, kill-switch typo, unknown mode) failing as they should; every other UGS script test passes; `unity_refcompile` (player) RESULT OK. Not compiled or run in a Unity editor; `LaunchFlagsTests` (EditMode) has not run. Nothing deployed to UGS.
@@ -3307,7 +4568,6 @@ reaper laps a wheel in its plane, climbs the axle and dives down it. Offline: `-
     dives along the axle. Watch whether it ever gets stuck at the axle point.
 
 ---
-
 
 ## 🔴 In-app account deletion: Settings > Account > Delete account (2026-11-06, Shombith, NOT RUN IN EDITOR)
 
@@ -20065,7 +21325,6 @@ sprite-swapping the missile icon — but confirm no ammo readout was actually in
 `InputDeviceIconSetSwitcher` (they are standalone prefabs, not variants of `VesselHUDPrefab`).
 Authoring one on each is the real fix and is the open follow-up.
 
-
 ## 🔴 Ability Lockup — fleet control chips + row frame — NOT EDITOR-VERIFIED
 
 **Chips are DRAWN by the lockup now**, from `Resources/ControlGlyphSet`, derived per card as
@@ -21295,7 +22554,6 @@ counts, same effects fire), the logging and conditional-compilation gates.
 2. Temporarily make one effect SO throw (or use an unwired slot): expect ONE red console line naming the effect and
    the impactor, and the rest of that contact's effects still running - the same as before.
 
-
 ## 🔴 2026-10-16 — Menu rev 3, Home (`claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
 No editor in the session. Checked offline: `unity_refcompile` (no project errors), the logging / conditional / using
@@ -21451,7 +22709,6 @@ What ran instead of `/verify-unity`: `unity_refcompile --config editor` (0 error
 5. Grizzly Charge (or any mode with a Grizzly): Scene view off, then check the capture's `cameras` line lists only the
    player camera (no `PipCamera`); the Grizzly and Dolphin hull parts still lean and bank as before.
 6. Any mode: the turn still ends when its end condition is met (TurnMonitorController loop replaced LINQ Any).
-
 
 ## 🔴 2026-10-17 — Garrett's perf items, done by Yash's session: AOE pool + morph build, instanced snow, Charge half-rate (unverified: no Unity CLI in the session)
 
@@ -22057,7 +23314,6 @@ collapsed in every mode). `/verify-unity` was not run. Checked offline:
    - the stats show;
    - Play again / Main menu are on screen and work (mouse and pad).
 3. **Another mode** (a gate race or Skim Race) shows the same full board.
-
 
 ## 🔴 2026-10-17 — Rev 7: the sky-blue glowing selection (`claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
@@ -22979,7 +24235,6 @@ of `/verify-unity`: `unity_refcompile` player RESULT OK, editor 0 errors in chan
 4. Switchback I4: an AI that misses a mouth turns straight back instead of flying away.
 5. Any crystal mode or Dog Fight with AI Sparrows: their rocket still fires on its timer.
 
-
 ## Rev 13: four tabs, profile from the pilot, Voyage, brighter sea (2026-10-25, `claude/new-session-76hnyc`) - NOT EDITOR-VERIFIED
 
 No Unity editor in the cloud session; `/verify-unity` could not run. Proven offline: refcompile player config clean,
@@ -23797,8 +25052,6 @@ forks as drift, as it already did before this change (two generators write those
 7. Tandava Severing: cut the Great Serpent through its middle. **Pass:** the piece crawls off as the Severed; the
    Ten-Headed Serpent rolled up at a plant is never parted without a cut (`SeverLink` 32.7).
 
-
-
 ## 🔴 2026-10-27 — Mass creatures grown to hold their crystal's swing (`cece/keen-feynman-unrdda`) - NOT EDITOR-VERIFIED
 
 No Unity editor in the session (`/verify-unity` could not run). `LightFauna.cs` compiles in Amoebius's `CosmicShore.Live`
@@ -24219,7 +25472,6 @@ were compiled and run offline over 400 seeds. Nothing has been opened in Unity.
 5. Run the edit-mode tests `ScarabRallyCourseTests`, `SerpentTimeCourseTests`, `BrittleStarTimeCourseTests`,
    `ModeGenreTests` and `EnumIntegrityTests`.
 
-
 ## 🔴 2026-10-27 — The Port: faction messages (Vivox) and the weekly leaderboard (unverified: no Unity editor in the session)
 
 `Docs/MENU_REDESIGN_B.md` section 90; the Rev 27 boards. **First:** switch Vivox on for the project (`Tools/UGS/README.md`,
@@ -24428,7 +25680,6 @@ Design: `Docs/Pilots/ARTIFACTS.md` §4. The reference compile has no errors in t
 7. Quit and re-enter Play. **Pass:** the levels are kept (device) and the crystals are what the profile saved.
 8. Reset Every Artifact Track. **Pass:** every level reads 0 again.
 
-
 ## 🔴 2026-10-27 — Each vessel its own pilot and artifact; no artifacts in arena (unverified: no Unity editor in the session)
 
 **Files:** `SavedSquad.cs` (`KeepCardsOwn`, `FillPilots`), `SquadsPage.cs` (no empty pilot chip; a picked pilot swaps,
@@ -24468,7 +25719,6 @@ nothing here was compiled.
    (the layout re-runs once the card has a size).
 6. If the fill line sits off the rocket's tail or nose, change `bayRocketTail01` / `bayRocketNose01` on the HUD
    prefab's `SparrowHUDView`.
-
 
 ## Rhino Charge card: the katana that follows the sword (2026-10-28) - NOT EDITOR-VERIFIED
 
@@ -24833,7 +26083,6 @@ squirrel". This undoes 622e271ca's swap; the 2026-10-28 Meerkat entry above is s
 5. Vessel Changer toy -> Meerkat, then back to Squirrel. **Pass:** both swaps work; the Meerkat still forms tunnels.
 6. `LavalampWormholeLab.unity` still flies the Meerkat.
 
-
 ## 🔴 2026-10-29 — Analytics events fired twice: stale subscriptions torn down on lazy-singleton re-construction (unverified: no Unity editor in the session)
 
 **PR:** #1639. **Files:** `System/Instrumentation/AnalyticsServiceFacade.cs`, `System/ApplicationStateMachine.cs`,
@@ -25084,7 +26333,6 @@ compile (player and editor) and the gates pass; the Amoebius edit-mode suite has
    errors, and no prism from the old world is left floating where it was.
 3. Swap to the same cell twice in a row (the reset). **Pass:** both complete; the second swap is not refused.
 
-
 ## Flight recordings name the Switchback fun type (2026-10-29) - NOT EDITOR-VERIFIED
 
 **Updated 2026-10-29:** Switchback is Blast Run only, so every Switchback flight records `"funType":"BlastRun"`, and the
@@ -25216,7 +26464,6 @@ session); reference compile (player and editor) and the gates pass.
    `ArgumentNullException ... Parameter name: key` from `MiniGameHUD.ResolveAIAvatarSprite`; the domain panels still
    draw every teammate's icon.
 2. Note whether the rejoiner logs `Double initialization not allowed!` (B47) and whether its name shows on the others.
-
 
 ## Lantern Run (75): the Angler's Time race - two mass clusters a leg, paint, throw, dash (`claude/intelligent-lovelace-ynskrg`, 2026-11-01) - NOT EDITOR-VERIFIED
 
@@ -25587,7 +26834,6 @@ the entry above; that entry's steps 1, 5 and 7 still hold. Compiled with `unity_
 5. **Check the words fit:** the 88-point name for the longest set name, and four pigment pairs on one row.
 6. **Readable and level (126.1):** the name, pigments and rail sit on a dark band; the cell shows dimmed behind the
    page; RECORD and COLOUR SETS sit level with the LB / RB keycaps.
-
 
 ## 🟡 Portrait menus (`claude/ui-portrait`, 2026-11-06) — COMPILED (unity_refcompile), NOT RUN IN EDITOR
 
@@ -26417,7 +27663,6 @@ editor: 0 errors in project code). No Unity editor ran. Compare against Frogma's
 8. **Look:** no part overflows its column at 1920x1080 or at the phone's aspect. The text is the game's face, and the
    labels are Chakra Petch in capitals.
 
-
 ## 🔴 Flatline, the Brittle Star's charge game (GameModes 84) (2026-11-09, re-laid as an open scattered field 2026-11-10, Shombith, NOT RUN IN EDITOR)
 
 Branch `claude/great-rubin-rur3xs`. Everything is generated by `Tools/Build/author_flatline_assets.py` (`--check`):
@@ -26469,7 +27714,6 @@ rail and are always free).
 5. **Look for anything left behind** (a panel still navy on a bronze theme): it is a colour that is not a theme token, or
    a view that paints only when its data changes. Note the screen and object.
 6. **Settings > General > COLOUR SETS** opens the Profile on Contrast, in the right rail.
-
 
 ## 🔴 Waystation's Lantern Towers, the Tiger Moth's Time game (2026-11-11, Yash, NOT COMPILED BY UNITY, NOT RUN IN EDITOR)
 
@@ -28938,7 +30182,6 @@ Not opened in the editor: built in a cloud session (unity_refcompile: 0 errors i
 - [ ] Locked card: the lock and LOCKED read in the middle of the picture.
 - [ ] Card pictures: the cell's pane wall and the dust read at grid size, no blue wash (`Docs/MENU_REDESIGN_B.md` 222.1).
 
-
 ## Spearline: the Swordfish's Time AI on I1-I4 (2026-11-23, elemental loop step 3, Plan step: time-arcade)
 
 Not opened in the editor. Measured in Amoebius headless only (`time_ladder_judge.py --mode Spearline --hull Swordfish`,
@@ -29026,7 +30269,6 @@ in the changed files; `RetentionPayTests` were not run.
 - [ ] Fresh account: win the Scurry quest's intensity-2 goal (rank first at I2): the quest is ready to claim at once.
       Playing I3 later still opens I4 on its goal.
 - [ ] Run the edit-mode tests: `RetentionPayTests` passes, and the progression tests still pass.
-
 
 ## The breath between rounds (P5, 2026-11-21)
 
@@ -29678,7 +30920,6 @@ Refcompile: 0 errors in the changed files (the run's 29 pre-existing errors are 
 - [ ] Hangar: the line over each vessel's name reads its role, its archetypes primary first, then Owned / Locked (Squirrel: CULTIVATOR · PUMPER / HARRASER · OWNED). A vessel the board leaves out still reads VESSEL · OWNED.
 - [ ] Run the edit-mode tests `VesselArchetypesTests`.
 
-
 ## Voyages UI, Rev 146 A "Seat asks", and the live map in the small chart (2026-11-26)
 
 🔴 unverified in Unity: built from code and checked in Amoebius with screenshots beside the Frogma boards
@@ -29894,7 +31135,6 @@ against the real code (the two new ones fail on the old code), and a flight simu
 - [ ] Start a voyage, fly along the round Ark's hull at a slant and down the tube boosting: the vessel slides along and never sticks or stops dead.
 - [ ] Fly into the steps between the hull's head and the first deck and into the front gate: the vessel stops at the face and turns away freely.
 - [ ] The squad's AI vessels that meet the Ark slide off it and keep flying.
-
 
 ## Voyages pick screens, Rev 149: Vessels, Pilots and Every archetype (2026-11-29, claude/project-thread-h7g5q8)
 
@@ -30364,7 +31604,6 @@ Intended to keep the same game while doing less work. Tests on the final commit:
 - [ ] A possessed Boid, LightFauna or Worm still eats at its usual reach; AI vessels using the nose lead still steer as before; the voyage map keeps its width.
 - [ ] Sprite-sheet UI/sprites show the right frame; gamepad focus returns to a panel's first control when its selected row is rebuilt.
 
-
 ## 2026-12-04 HangarUpgradeStore.GetLevel adoption loop (E-7ce2c75c91)
 - [ ] Not compiled (the sweep's cloud box has no .NET runtime for `unity_refcompile`). Open Menu_Main with a legacy `hangar.upgrade.*` PlayerPrefs level above 5 and check the Arcade grid draws without a StackOverflow.
 
@@ -30717,7 +31956,6 @@ Not run in the editor; `unity_refcompile` reports 0 errors in the changed files 
 - [ ] The rounded sprites: a 34-tall pill and a 46-tall tile are clean capsules (no stretched corners); the selection light on the picked difficulty reads on the round plate.
 - [ ] Gamepad: left / right and up / down reach the seats, the tiles and the difficulty choices, each showing focus.
 - [ ] Phone upright: the card widens and the lineup takes the width.
-
 
 ## Scoreboard: one Play again, and the toast feed's lines aligned (2026-12-02, Shombith's thread)
 
@@ -31207,7 +32445,6 @@ changed files. Needs a party of at least two machines; three for every squad.
 - [ ] End board: podium cards; people named on their rows (you, friends, people of other squads); "N aboard" per card.
 - [ ] Other voyages in a party: still one Ark domain for everyone (the host's pick), votes still work.
 
-
 ## The Lamplighter at Lastlight (2026-12-08, claude/project-thread-8nt104)
 
 Not run in Unity. Reference compile (`Tools/Build/unity_refcompile`): no error in the changed files. The new EditMode
@@ -31344,7 +32581,6 @@ approved the offline side by side (`/mnt/project-files/world-look/crystal-captur
 5. Every other vessel's own omni morph (Squirrel ring, Scarab ball, Dolphin, Honeyguide ...) is unchanged.
 6. Phone tier (Low): the shards still read; Profiler shows no allocation per pickup beyond the fusion's spark.
 
-
 ## 🔴 Swordfish blade tracers R2: five faceted volumes in place of the hairline ribbons (2026-12-09, branch claude/project-thread-uuy8st)
 
 Not run in Unity (no editor in the cloud session; `unity_refcompile` player and editor configs: 0 errors in the changed
@@ -31442,7 +32678,6 @@ Not run in the editor. What ran is in the PR body.
 - [ ] Mass falls to 4: the next stone is plainly shielded again, and the super stones already laid stay super.
 - [ ] At Mass 5 the trail laid after a swing is NOT shielded any more (Armoured Wake is retired).
 - [ ] The Hangar's Stoat ability row: the Mass upgrade reads "Neutron Star" with its description.
-
 
 ## 🔴 Stoat Neck Latch and Big Game (2026-12-10, branch claude/stoat-latch-build)
 
@@ -32237,6 +33472,11 @@ files; DXC compiles `SpindleGrownSway.hlsl`; `author_showcase_cell.py --check`, 
 - [ ] (2026-12-19, claude/showcase-cell-6) Spare crystals drop as lime: when a swarm merges, each crystal a body minted that the colony has no room for fades in beside that body as a collectable lime crystal, a few spaced round it, none inside another. Also when a colony takes in a free shapeshifter, when two merge past four carried crystals, and when a shapeshifter dies. Skim one: it collects like any heart.
 - [ ] (2026-12-19) A merged Big or Giant is born the size its swarm's mass pays for (often smaller than its own) and grows as it eats: watch its members take mouthfuls of the meadow as it circles, the body swelling in steps, then stop eating at its own size. A Kaiju still grows to its full size over about 10 s and leaves. A colony that breaks before it is full gives its free shapeshifters fewer prisms. Judge `biteSeconds` (1) and `biteReach` (60) on `ShapeshifterColony.prefab` (via `author_shapeshifter_cell.py`).
 - [ ] (2026-12-19, claude/showcase-cell-8) A lionfish, mantis shrimp or seadragon mimic: flat members roll about their heading to lie along the fins and spines instead of across them, turning smoothly (no flips). Other mimics face as before.
+- [ ] (2026-12-24, claude/showcase-cell-8) No hitch at the first swarm of a session: the murmuration bank (about 13 MB unpacked) is read on a worker thread when the first shapeshifter is born, not on the main thread at the first converge. Profiler: no ~frame-long `Bank.Parse` spike on the main thread when the first crowd gathers.
+- [ ] (2026-12-24, claude/showcase-cell-8) With more than 10 shapeshifters near the camera, every one bends through its turns, taking turns with the others (each about every few frames), instead of the same 10 bending and the rest swimming stiff.
+- [ ] (2026-12-24, for the ecology model) While watching Shifting Sea, note roughly how often a free shapeshifter takes a mouthful of the meadow (mouthfuls per minute for one body you follow) next to a merged Big or Giant that is still growing (it takes one prism a second). The ecology model needs this ratio; it cannot be read from code.
+- [ ] (2026-12-24, now the default) Shifting Sea runs the re-tuned shapeshifter ecology (`ecologyTuned20261224` on, on `Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset`): more merges and Kaiju than before, meadow held nearer its target. To compare with the old controller, untick it.
+- [ ] Guests see the lime crystals (protocol 59): host Shifting Sea with a guest. When a swarm merges into a colony, a shapeshifter is eaten by another, or one dies carrying minted crystals, the same lime crystals appear on the guest's screen as on the host's, and the guest can skim them. Wire round trip: ShapeshifterTests.TheMintedCrystalsRoundTripSoAGuestFreesTheSameLime (edit mode, not run).
 - [ ] Profiler: GrownLimbDriver.Update, ShapeshifterFauna.LateUpdate; the first mimic of each colony builds its field on a worker thread (up to ~3 s, no frame hitch). Collider overlay: under 1,200 with the vessel inside the meadow.
 
 ## 🔴 Replay Uploader no longer takes Play mode from a person (2026-12-19, claude/adoring-bohr-gbl7kx, NOT RUN IN EDITOR)
@@ -32445,3 +33685,231 @@ Amoebius, never in Unity: if the message still shows in the editor it has anothe
 - [ ] Same match: every missile that hits mass still explodes and disappears right after its blast. None hangs in the air, and none vanishes without exploding.
 - [ ] Let a round end while a missile is mid-explosion: no error, the missile is gone, and missiles fire as usual in the next round.
 - [ ] Grizzly charged shot (the other round the detonator returns): it explodes and disappears as before.
+
+## 🔴 The glowing fungi and their five cells (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 73. Never run in Unity: no scene was played and no edit-mode test was run. The shipped growth code was
+run offline: every species grew whole, stayed still when finished and mended after being bitten.
+
+1. Test Runner, Edit Mode: run `FloraFigureTests` and `SpawnableAuthoredWorldTests`.
+2. Toy Box, Cell Selector: Gill Hall. Twenty mushrooms unfold from the light under each cap, ring by ring, then stop. Can you
+   fly under the caps and between the gills? Is each crystal easy to see?
+3. The frame rate in Gill Hall while everything grows, and again when it has stopped. It is the heaviest of the five.
+4. Lantern Cages: fly in by one window and out by another. Both crystals show, the big cage's in the middle and the small
+   cage's above it. Do the long thin limbs from the crystal get in the way?
+5. Trumpets: dive to the light and climb out. Bracket Wood: spiral up the shelves, then drop down the hollow trunk (about 100 u
+   wide). Fairy Rings: lap a ring, then climb the tower's eaves.
+6. In any of them, shoot or graze a hole in a cap. It fills in again from the inside outward, and nothing grows out of place.
+7. Spawn Matrix: the ten fungi, all four elements, garden sized. Mass wears its shields without them overlapping, Charge is all
+   danger, Space is wide and thin. Thumbnails draw.
+8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.
+
+## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
+
+Before (Bidipta's PC, Ryzen 5 7530U with built-in Radeon, 1080p, High, commit d5af87a426, `bugledger/bidipta`): Skim
+Race 31.4 fps, GPU 31.4 ms, CPU busy 4.0 ms, with the live match recorder running; Menu_Main 38.3 fps, GPU 25.7 ms.
+No "after" number exists yet. Verified outside Unity only.
+- [ ] On a PC with built-in graphics whose graphics settings were never changed by hand: press Play. **Pass:** Settings
+      shows render scale 79% (at 1080p), FXAA, and the same quality preset as before.
+- [ ] Same PC, Skim Race for a minute, then `diag`. **Pass:** `avgGpuMs` is well under 31.4 and no
+      `VideoMediaEncoder.AddVideoFrame` row is in the `prof`. Record both numbers in `Docs/PERFORMANCE_OPTIMIZATION.md`.
+- [ ] Judge the picture on that PC: prism edges and text stay readable (the UI is drawn at full resolution).
+- [ ] On a PC with a graphics card: render scale and AA are what they were.
+- [ ] Toy Box: open a toy, close it, fly. **Pass:** the Hierarchy has no model under `ToyPreviewStage`, and the
+      Profiler shows no `ToyPreviewCamera.LateUpdate` render. Open the same toy and another one: each shows its model.
+- [ ] With an upload server and key set and a graphics card: a match is still filmed live (RECORDING THIS MATCH).
+- [ ] `HiddenWorldCrop`, frame rate: menu, Arcade > Skim Race (Bidipta's PC: 60 fps in the lava lamp, 30-35 here).
+      **Pass:** clearly closer to the lava lamp's number. Write both down.
+- [ ] Same window, picture: the world behind the top bar is the same size and place as before the window opened (it
+      must not jump, stretch or shimmer), and nothing but the window shows below the bar.
+- [ ] Close the window (Back, B, and START into a match), and press FLY then stop. **Pass:** the whole lava lamp is back
+      from the first frame of the close; no black or frozen area.
+- [ ] The preview picture is the same framing as before, sharp to both edges; FULL SCREEN while flying still opens wide.
+- [ ] Repeat at 4:3 or a tall Game view, and with an Arena card and the Maelstrom.
+
+## 🔴 The first six forest cells (2026-12-24, `claude/forest-cells-1`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{shycrowns,strangler,scaletrees,redwoods,dragonsblood,mangrove}.py`. Judged from
+offline pictures.
+
+- [ ] Toy Box, Cell Selector: each of Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees and Mangrove Creek
+      builds, and nothing stands inside the core or outside the membrane.
+- [ ] Shy Crowns: the gaps between the crowns are wide enough to fly at speed, and the blue edge leaves mark them.
+- [ ] Strangler Figs: up the hollow of a tower and out through a window; along a root bridge to the next tower.
+- [ ] Hollow Redwoods: in one door of a trunk and out the other (the mushrooms inside leave room); through a fallen log.
+- [ ] Dragon Trees: over one roof and under the next. Mangrove Creek: follow the blue water low for a whole lap.
+- [ ] Coal Forest: the diamonds of the bark read as bark at speed and do not shimmer at a distance.
+- [ ] Frame rate in the densest place of Shy Crowns (15,000 prisms, the heaviest) and of Dragon Trees.
+
+## 🔴 The second six forest cells (2026-12-24, `claude/forest-cells-3`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{leaflitter,wisteria,aspens,treeferns,bamboo,windbent}.py`. Flown in Amoebius
+with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Leaf Skeletons, Wisteria Walk, Falling Aspens, Fern Wheels, Bamboo Path and Windbent builds
+      with its own sky, core, wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Wisteria Walk: fly the tunnel a whole lap with the blossom hanging in; it leaves room for the widest hull.
+- [ ] Bamboo Path: the path is clear from pole to pole, and the joints of the stems give the speed.
+- [ ] Falling Aspens: fly down a turning column of leaves to the core. Windbent: follow the trees and you go with the wind.
+- [ ] Leaf Skeletons: through the holes of a leaf without clipping a vein. Fern Wheels: the wheels read from below and above.
+- [ ] Frame rate inside the tunnel of Wisteria Walk and in the thickest of Bamboo Path.
+
+## 🔴 Four more forest cells, and skies for the first six (2026-12-24, `claude/forest-cells-4`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{kelpforest,afterfire,onetree,cloudwood}.py`. Flown in Amoebius with `fly.py`,
+never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Kelp Forest, After the Fire, One Tree and Cloud Wood builds with its own sky, core, wall and
+      motes, and nothing stands inside the core or outside the membrane.
+- [ ] Kelp Forest: fly up a lane between the stalks to the roof. One Tree: along a bough from the trunk to the outermost leaves.
+- [ ] After the Fire: the burnt trunks read against the sky, and the new flowers at their feet. Cloud Wood: down through a hole in
+      the cloud to the arches under it.
+- [ ] The first six forests (Shy Crowns, Strangler Figs, Coal Forest, Hollow Redwoods, Dragon Trees, Mangrove Creek) show their new
+      sky, core, wall and motes. Shy Crowns: the light comes through the leaves of the wall.
+
+## 🔴 Five more forest cells (2026-12-24, `claude/forest-cells-5`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{galleries,saguaro,bramble,baobab,airplants}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of Beetle Galleries, Night Cactus, Bramble, Baobabs and Air Plants builds with its own sky, core,
+      wall and motes, and nothing stands inside the core or outside the membrane.
+- [ ] Beetle Galleries: along the mother tunnel and out through a side one. Bramble: through the hoops of a cane without a snag.
+- [ ] Baobabs: in at the door, round the hollow room and out at the crown. Night Cactus: between the arms.
+- [ ] Air Plants: along a chain of plants, through the open middle of each burst.
+
+## 🔴 Weeping Willows, Sapwood, Moss Giants, Hedge Maze, Traveller's Fans (2026-12-24, `claude/forest-cells-6`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{willows,sapwood,mosses,hedgemaze,travellers}.py`. Flown in Amoebius with
+`fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the five builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Weeping Willows: in through the gap in a curtain, round the trunk, out through the gap opposite.
+- [ ] Sapwood: a whole pipe from end to end at speed; the widest hull fits the narrowest pipe.
+- [ ] Moss Giants: in between the teeth of an urn and out through the split in its side.
+- [ ] Hedge Maze: every lane can be flown, and a pilot who is lost can pop over the hedge and see the spires.
+- [ ] Traveller's Fans: down the row, the fans open and close; the gaps between two leaf stalks take a hull.
+
+## 🔴 Birch Scrolls, Logjam, Twisted Junipers, Hoarfrost (2026-12-24, `claude/forest-cells-7`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{birchbark,logjam,deadwood,hoarfrost}.py`. Flown in Amoebius with `fly.py`, never
+in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Birch Scrolls: in along the open edge of a scroll and out of its end. Logjam: through a hollow log from end to end.
+- [ ] Twisted Junipers: in at the roots, up inside the open strands and out among the antlers.
+- [ ] Hoarfrost: from the lee the trees are bare forks, from windward they are all plumes.
+
+## 🔴 Spruce Towers, First Green, Banyan Court (2026-12-24, `claude/forest-cells-8`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{spruces,firstgreen,banyan}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Spruce Towers: round a trunk between two storeys without snagging the fringe. Banyan Court: through the halls, then up through
+      a gap in the leaves into the light.
+- [ ] First Green: through a hoop, between a pair of opening leaves, and in and out of a cracked seed.
+
+## 🔴 Twelve forests, Espaliers to Under the Garden (2026-12-24, `claude/forest-cells-9`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{espaliers,growthrings,cloudpruned,kapok,leafhairs,sundews,palmgates,meadow,leaffall,
+tendrils,cypress,undergarden}.py`. Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Growth Rings: the narrowest lane between two walls can be flown at speed, and the burnt scar is a way in.
+- [ ] Tendrils: down the middle of a coil without touching it. Espaliers: between two uprights, and down a cup.
+- [ ] Drowned Cypress: under the rings among the knees, then up through the surface. Palm Gates: the road of gates once round.
+- [ ] Palm Gates (12,706 prisms) in a voyage: it is over 11,000, so it is thinned there. Check that the crowns still read.
+
+## 🔴 Eight forests, Pixie Cups to The Avenue (2026-12-24, `claude/forest-cells-10`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pixiecups,liverworts,pollengrove,thorns,umbrellaleaves,twoleaves,mistletoe,avenue}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Avenue: both roads can be raced once round under the boughs, and both crossings are open.
+- [ ] Two Leaves: through the loops. Pixie Cups: into a cup and out again. Umbrella Leaves: up between two rims.
+- [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
+      are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rainbowgums,titanarums,corkoaks,artichokes,rookery,sargasso,banksias,crookedwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Titan Arums: down between the vase and the tower, and out by a hole at the bottom. Cork Oaks: through a pipe, out by its seam.
+- [ ] Banksias: in at one mouth of a cone and out at another. Artichokes: in between the scales of an open head.
+- [ ] Rainbow Gums: under a ribbon slung between two trees. The Crooked Wood: under the knees, low, right round the core.
+- [ ] The Rookery: into the biggest nest, and along the wheel of birds. The Sargasso: into a burst float.
+- [ ] In a voyage: Banksias. Over 11,000 prisms, so thinned there. Check that it still reads.
+
+## 🔴 Eight forests, Tank Plants to the Hop Garden (2026-12-24, `claude/forest-cells-14`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tankplants,monkeyladders,tornbanners,pumpkinpatch,peapods,foxglovewood,staghorns,hopgarden}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Pumpkin Patch: in at one gnawed door and out at another. Foxglove Spires: into a bell and out again.
+- [ ] Monkey Ladders: along one ladder from tree to tree. Torn Banners: through a rip in a leaf.
+- [ ] Hop Garden: an alley once round the core at speed. Pea Pods: down a pod between the hull and the peas.
+- [ ] In a voyage: Tank Plants, Torn Banners, Pumpkin Patch, Pea Pods, Foxglove Spires, Staghorns, Hop Garden. All are over 11,000 prisms, so they are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Poppy Heads to Stone Forest (2026-12-24, `claude/forest-cells-13`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{poppyheads,amber,goldenfans,barley,cobralilies,windthrow,slipperorchids,stoneforest}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Poppy Heads: in at a window under the lid. Amber: into a drop and round what is caught in it.
+- [ ] Cobra Lilies: up by the mouth and down the pipe. Slipper Orchids: in at the pouch's mouth and out by the heel.
+- [ ] Barley: through a mouse nest, and between bowed ears. Golden Fans: down between the falling leaves.
+- [ ] Windthrow: through the spokes of a root plate. Stone Forest: a broken log from end to end, drum after drum.
+- [ ] Poppy Heads and Amber in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Hogweed to Walking Palms (2026-12-24, `claude/forest-cells-12`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{umbels,rootruin,acorngranary,windowleaves,silktrees,lilyunder,treehouses,walkingpalms}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Hogweed: into a cage between the ribs. Root and Ruin: in at one shrine door and out at another.
+- [ ] Acorn Granary: up the inside of a trunk and out through an empty hole. Window Leaves: through a leaf's window.
+- [ ] Silk Trees: up under the hem and out by the tear. Under the Lilies: between the ribs of a pad.
+- [ ] Treehouses: in at a door, once round the trunk, and out; along a bridge. Walking Palms: between the legs, tent after tent.
+- [ ] Hogweed, Acorn Granary and Under the Lilies in a voyage: over 11,000 prisms, so they are thinned there. Check that they still read.
+
+## 🔴 Eight forests, Living Bridges to Boojums (2026-12-24, `claude/forest-cells-11`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{livingbridges,nurselogs,conkers,catkins,honesty,coppice,needles,boojums}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Living Bridges: along a deck between the rails, and between two storeys. Boojums: the ring of hoops once round.
+- [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
+- [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
+
+## 🔴 Hedge Maze, Barnacles, Gill Hall, Fiddleheads, Thistledown, Lotus, Plumes, Fairy Rings, Snowfall, Sea Fans and Anemones, reworked (2026-12-25)
+
+Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
+
+1. **Hedge Maze**: race between two hedges and out under an arch. Do the hedges read as clipped walls, and is there room to turn?
+2. **Barnacles**: fly past an open shell. Can you tell shell, feelers and stalk apart by colour?
+3. **Gill Hall**: wait two minutes for the mushrooms to grow, then follow the purple spores from cap to cap. Do husk, cord and spore read apart?
+4. **Fiddleheads**: wait two minutes, then follow a fern round its coil. Does the gold root read apart from the ferns?
+5. **Thistledown**: ride the gold seeds from head to head. Is the stream clear against the dark sky?
+6. **Lotus**: wait two minutes, then drop into a bowl. Do teal pads, purple petals and gold pods read apart?
+7. **Plumes**: wait two minutes, then fly between the standing feathers. Do they show against the dark sky?
+8. **Fairy Rings**: wait two minutes, then follow a gold rope from pagoda to pagoda. Can you see the next one from each?
+9. **Snowfall**: fly down through a hollow column. Do the teal columns, purple snow and gold frost read apart?
+10. **Sea Fans**: wait two minutes, then fly between the standing fans. Do they show against the dark water?
+11. **Anemones**: wait two minutes, then dive at an open mouth. Do the tentacles stand out from the gold column?

@@ -268,6 +268,20 @@ namespace CosmicShore.Tests
             Assert.IsEmpty(member.GetComponentsInChildren<HealthPrism>(true), "a member's prisms are made at run time from its part");
         }
 
+        /// <summary>A jousted member's limb withers (its spindle's object is destroyed) while its prisms ride on at its root
+        /// (Docs/ECOSYSTEM.md section 26.11), so the spindle must be an object of its own under the root.</summary>
+        [Test]
+        public void AMembersLimbCanWitherAwayFromTheBodyItLeaves()
+        {
+            var colony = OnPrefab<ShapeshifterColony>(ColonyPrefabPath);
+            var member = new SerializedObject(colony).FindProperty("memberPrefab").objectReferenceValue as ShapeshifterMember;
+            Assert.IsNotNull(member, "no member prefab");
+            var limb = new SerializedObject(member).FindProperty("body").objectReferenceValue as Spindle;
+            Assert.IsNotNull(limb, "a member's body is a spindle");
+            Assert.AreNotSame(member.gameObject, limb.gameObject, "the limb is the member's root: its wither would take the prisms with it");
+            Assert.IsTrue(limb.transform.IsChildOf(member.transform));
+        }
+
         [Test]
         public void EverySpeciesAShapeshifterCanBecomeIsARealOne()
         {
@@ -444,6 +458,30 @@ namespace CosmicShore.Tests
             Assert.IsFalse(ShapeshifterFormState.TryRead(new byte[ShapeshifterFormState.Size - 1], out _));
             Assert.IsTrue(ShapeshifterFormState.IsNewer(0, 65535), "the epoch wraps");
             Assert.AreEqual(0.5f, new ShapeshifterFormState { Form = 1, Target = 2, StartTime = 10f, Seconds = 4f }.ProgressAt(12f), 1e-5f);
+        }
+
+        [Test]
+        public void TheMintedCrystalsRoundTripSoAGuestFreesTheSameLime()
+        {
+            var sent = new System.Collections.Generic.List<int> { 0, 15, 7, 7 };
+            var bytes = new byte[ShapeshifterMintedWire.MaxSize];
+            int n = ShapeshifterMintedWire.Write(sent, bytes);
+            Assert.AreEqual(6, n);
+            Assert.LessOrEqual(ShapeshifterMintedWire.MaxSize, FaunaExtraState.MaxPayload);
+            var got = new System.Collections.Generic.List<int> { 3 };
+            Assert.IsTrue(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, n), got, ShapeshifterRecipes.Tokens));
+            CollectionAssert.AreEqual(sent, got, "every token survives the wire, in order");
+
+            n = ShapeshifterMintedWire.Write(new int[0], bytes);
+            Assert.IsTrue(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, n), got, ShapeshifterRecipes.Tokens));
+            Assert.AreEqual(0, got.Count, "an empty set clears what the puppet carried");
+
+            bytes[0] = 99;   // another version: refused, and the puppet keeps what it had
+            got.Add(5);
+            Assert.IsFalse(ShapeshifterMintedWire.TryRead(new System.ReadOnlySpan<byte>(bytes, 0, 2), got, ShapeshifterRecipes.Tokens));
+            Assert.AreEqual(1, got.Count);
+            Assert.IsFalse(ShapeshifterMintedWire.TryRead(new byte[] { ShapeshifterMintedWire.Version, 3, 1 }, got, ShapeshifterRecipes.Tokens),
+                "a count past its bytes is refused");
         }
 
         [Test]

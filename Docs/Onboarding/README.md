@@ -23,6 +23,14 @@ it; the words are in the glossary's "Learning on the atlas" group (`Docs/LoopAtl
   one row above the deepest thing it needs, so the bottom row needs nothing; an arrow points down to each prerequisite.
 - Each node has a **subject** (its colour) and a **source** (`src`), the doc or asset it was read from. Assets and code
   win over docs; when the game changes, the source is where to look.
+- The rows are the **rungs** of a ladder (Shombith, 2026-12-23: "the first thing should be how they install Unity and
+  everything ... And then they go up above"). The bottom rungs are the subject `setup` (accounts, the Froglet Hub,
+  Unity, the code, the first Play, Claude Code); the first concepts of the game need them. `rungs` at the top of
+  `concepts.yaml` names each row, bottom first; a new concept that adds a row needs one more name there (the check
+  says so).
+- Everything is open from the first visit: nothing is locked, dimmed or hidden by a test not taken. Testing is
+  optional and starts easy: a quick check of three questions, the answer shown after each, that records nothing; the
+  full test below is the pass.
 
 ## Questions that never run out
 

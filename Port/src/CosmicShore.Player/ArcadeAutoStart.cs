@@ -31,7 +31,7 @@ namespace CosmicShore.Player
         /// <summary>True when this run was asked to start an arcade card (<c>--arcade MODE</c>).</summary>
         public static bool Wanted => !string.IsNullOrWhiteSpace(Mode);
 
-        const string MenuScene = "Menu_Main";
+        internal const string MenuScene = "Menu_Main";
         const int SettleFrames = 90, StartAfter = 45;   // let the menu finish building; let the card's modal open
         static int _menuSince = -1, _cardAt = -1;
         static bool _done, _configured, _held;
@@ -65,6 +65,7 @@ namespace CosmicShore.Player
         /// </summary>
         public static void Begin(string mode, int intensity, int players, bool hold = false)
         {
+            ToyBoxRun.Leave();
             Mode = mode; Intensity = intensity; Players = players; Guest = false; Hold = hold;
             _cardAt = -1; _done = false; _configured = false; _held = false;
             Console.WriteLine($"[arcade] {(hold ? "lobby" : "play")} {mode}{(intensity > 0 ? " I" + intensity : "")}{(players > 0 ? $", {players} seats" : "")}");
@@ -79,6 +80,7 @@ namespace CosmicShore.Player
         /// </summary>
         public static void Follow(string mode, bool hold = false)
         {
+            ToyBoxRun.Leave();
             Mode = mode; Intensity = 0; Players = 0; Guest = true; Hold = hold;
             _cardAt = -1; _done = false; _configured = true; _held = false; _shutSince = -1;
             _waitLobby = CosmicShore.Gameplay.ArcadeConfigSyncManager.Instance;
@@ -144,7 +146,7 @@ namespace CosmicShore.Player
             }
             if (_cardAt < 0)
             {
-                if (_menuSince < 0 || frame - _menuSince < SettleFrames) return;
+                if (_menuSince < 0 || frame - _menuSince < SettleFrames || ToyBoxRun.Leaving) return;
                 Console.WriteLine($"[arcade] {Mode}: opening the card");
                 Inspector.Arcade(Mode);
                 _cardAt = frame;
