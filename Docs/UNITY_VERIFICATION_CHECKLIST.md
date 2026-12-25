@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Big Top, The Long Line and The Break (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A circus, a power line and a break". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Big Top**: go in under the canvas, through the hoops, and out by the crown. Does the largest vessel fit the crown?
+2. **The Long Line**: follow the wires for five towers, passing under the arms of each. Do the wires read as wires from a tower away?
+3. **The Break**: fly through a ball from end to end, then down a pocket. Can you tell which way each ball is running?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 The Night Market, Carry the One and Pass It On (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A market, a sum and a knock". Never run in Unity. Toy Box, Cell Selector.
