@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Mind the Oven to It Fits (2026-12-25, `claude/forest-cells-33`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gingerbread,redcloak,slipper}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Mind the Oven: in at the door, round behind the core and out through the bite in the end wall, then over the roof and round the chimney.
+- [ ] Keep to the Path: in under the hood, round behind the core, down through the cloak and out by the hem, then between the trees.
+- [ ] It Fits: in over the heel, round the core and out where the toe has chipped, then under the arch and up the steps.
+
 ## 🔴 Three forests, Finders Keepers to The Drummer Went Home (2026-12-25, `claude/forest-cells-32`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lostcrown,sundial,drum}.py`.
