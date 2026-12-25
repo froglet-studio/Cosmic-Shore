@@ -189,6 +189,7 @@ def build(w):
     herd(w)
     ground(w)
     egrets(w)
+    B.first(w, "tusk", "trunk", "head")
     B.plots(w, W.LEDGE, 8, parts=("hide",))
     B.plots(w, W.BASKET, 9, air=(560, 760))
     B.plots(w, W.WATER, 9, air=(850, 1090))
