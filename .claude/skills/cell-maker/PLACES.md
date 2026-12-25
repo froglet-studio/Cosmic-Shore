@@ -92,6 +92,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   eyes, is seen from most starts and gives the room a scale nothing inside it can. Keep weed and bubbles off the line to it.
 - **Wrap one long body round the core** (Any Day Now, 2026-12-25): a creature that goes once round and a bit over is its own cave, and is seen from
   every start. Give the belly a second colour or the coils merge, and make the head half as big again as looks right.
+- **Let the motes be the weather** (It Lives, Not Like That, 2026-12-25): `("Drop", "clumps")` reads as rain through a broken roof and `("Drop", "even")`
+  as a spray, for no prisms at all. Pick the mote for what the room is doing, not only for its colour.
+- **Clear glass is bars** (It Lives): twelve pale staves with every third left out make a jar that shows what is in it and can be flown into.
 - **Lay a slanting fin in level courses** (Master Plan): slanting rods stacked by height sit closer than they look, and half of them were cut.
 - **A cave can be a tube in the open** (One More Lap): bars for a wall let the whole sky in, and the enclosure is the run of pipe, half size 94,
   with a pane left out here and there so nobody is lost inside.

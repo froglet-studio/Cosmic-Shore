@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 It Lives and Not Like That (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **It Lives** (a laboratory): fly into each of the six jars by the gaps in the glass. Can you tell what is in each? Does the lightning between the coils read as dangerous? Does the figure on the table read from its feet?
+2. **Not Like That** (a dishwasher): fly between the plates, up inside a mug, and out by the open door. Are the jets of water avoidable at speed? Is the row of plates wide enough apart?
+
 ## 🔴 Any Day Now and Master Plan (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
