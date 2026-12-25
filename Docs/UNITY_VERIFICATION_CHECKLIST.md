@@ -33397,6 +33397,19 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eight forests, Rainbow Gums to the Crooked Wood (2026-12-24, `claude/forest-cells-15`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{rainbowgums,titanarums,corkoaks,artichokes,rookery,sargasso,banksias,crookedwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Titan Arums: down between the vase and the tower, and out by a hole at the bottom. Cork Oaks: through a pipe, out by its seam.
+- [ ] Banksias: in at one mouth of a cone and out at another. Artichokes: in between the scales of an open head.
+- [ ] Rainbow Gums: under a ribbon slung between two trees. The Crooked Wood: under the knees, low, right round the core.
+- [ ] The Rookery: into the biggest nest, and along the wheel of birds. The Sargasso: into a burst float.
+- [ ] In a voyage: Banksias. Over 11,000 prisms, so thinned there. Check that it still reads.
+
 ## 🔴 Eight forests, Tank Plants to the Hop Garden (2026-12-24, `claude/forest-cells-14`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{tankplants,monkeyladders,tornbanners,pumpkinpatch,peapods,foxglovewood,staghorns,hopgarden}.py`.

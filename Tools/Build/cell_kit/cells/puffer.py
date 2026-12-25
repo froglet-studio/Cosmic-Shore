@@ -185,6 +185,7 @@ def sea(w):
 def build(w):
     fish(w)
     sea(w)
+    B.first(w, "tail")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 5, air=(860, 1080))

@@ -220,6 +220,7 @@ def build(w):
     hood(w)
     head(w)
     nest(w)
+    B.first(w, "eye", "nostril", "tongue", "rib")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 7, air=(640, 1050))

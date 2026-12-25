@@ -207,6 +207,7 @@ def build(w):
     water(w)
     reeds(w)
     hearts(w)
+    B.first(w, "blade")
     B.plots(w, W.BASKET, 9, air=(600, 820))
     B.plots(w, W.WATER, 9, air=(700, 1080))
     B.plots(w, W.LEDGE, 6, parts=("reed",))
