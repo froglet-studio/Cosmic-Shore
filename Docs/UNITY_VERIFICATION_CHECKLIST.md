@@ -2436,7 +2436,7 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
-## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2465,7 +2465,8 @@ Not opened in Unity. Toy Box, Cell Selector.
 19. **Stay for Supper**: fly in through a window in the body, pick an arm and ride the gold current to its tip. Is there room to turn at the end, and can you find the slots to get out?
 20. **Once Every Turn**: follow one open way between two strips from the tail round to the mouth, then slip inside. Is the way wide enough at speed, and is there room among the green plates?
 21. **Not Today, Thank You**: ride the current in over the rim, go once round the crown of oars, then drop out through the side between two stripes. Is there room beside the core, and does the pondweed outside leave you a way through at speed?
-22. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+22. **Come a Little Closer**: weave between the rays all the way round, then rest inside the great empty bubble. Are the gaps between rays wide enough at speed, and can you tell the three meals from the rays that hold them?
+23. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
    Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
    Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
    (recoloured, no form changed): does each kind of thing read as one thing from across the cell?
