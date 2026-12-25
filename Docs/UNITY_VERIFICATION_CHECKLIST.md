@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Has Everybody Gone, There Is No Such Thing as Tourists, He Has Promised, It Is Only Once a Month, No, Don't Tell Me, It Is Always the Same Note, Nobody Is Getting Out First and Is Somebody There (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Has Everybody Gone** (a box that should not have been opened): follow the footprints up the wall and out under the lid. Can you get out?
+2. **There Is No Such Thing as Tourists** (the bottom of a lake): fly up the neck to the head. Is the boat on the ceiling clear?
+3. **He Has Promised** (a crocodile's mouth): fly in and out between the teeth. Is there room?
+4. **It Is Only Once a Month** (a cellar): does the moon read as a moon behind the bars?
+5. **No, Don't Tell Me** (a sphinx in a tomb): follow the queue down the wall to the front. Do the people read as people with a hand up?
+6. **It Is Always the Same Note** (a jack-in-the-box): start in the corner in front of Jack, then dive under him to the spring. Is it too tight?
+7. **Nobody Is Getting Out First** (a hot spring): fly round over the water. Do the heads read as monkeys?
+8. **Is Somebody There** (a drowned cave): follow the olm from his head to his tail. Then find the man with the lamp.
+
 ## 🔴 Four Hundred and Eleven, The First Thing She Ever Made, Nobody Likes to Take the Last One, It Has Got Six Legs, As Far As Anybody Knows, Not the Good Chair, She Has a Lovely Speaking Voice and Still Nothing (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

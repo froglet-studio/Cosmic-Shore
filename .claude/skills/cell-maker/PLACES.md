@@ -202,6 +202,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   it. Bold beasts of twenty letters across read from the far side of the room; finer drawing does not.
 - **A bent beak or trunk opens at the bend** (As Far As Anybody Knows, 2026-12-25). The outside of a sharp bend has gaps that you can see through. Put a
   `ball` of the same team inside the bend, before the `limb`.
+- **Look a subject up by what its text would say** (2026-12-25). A gorgon, a cyclops and a crypt of vampires were all drawn a second time, because the
+  first ones never use the word in the name. Search the descriptions for the props and the event (a mirror, sheep, a lid), and read every hit.
+- **In a square room, stand in a corner** (Has Everybody Gone, It Is Always the Same Note). The core fills a box, so a view along a wall has no room. Turn
+  the core to face a corner, start the player there, and put the best things on the two far walls.
+- **A head can leave the core** (There Is No Such Thing as Tourists). With the core as a body and a long neck to a small head up in the light, the whole
+  outline changes, and the player has somewhere to climb.
 - **Balance the teams with the back of the core.** The colour of the plates that the player sees last moves the volumes more than anything else does. Four
   cells went from the thinnest plates allowed to nearly full ones by giving the back half to the team that had least.
 - **The same thing in every hole, and one that is not** (Still Nothing). Twenty-three holes with one head each are a pattern, and the odd one out is a joke
