@@ -1832,6 +1832,14 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Not at Home and Inside Out (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Not at Home**: fly in past the nose to the soft side, then outside, low over the spines. Is there anywhere a vessel gets stuck among them? This is a full cell (about 9,900 prisms), so watch the frame rate.
+2. **Inside Out**: fly in under the web from below, from arm to arm, and out over the lit hem. Do the soft spikes leave room beside the core?
+3. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Anything Blue, Leave Some and All Bluff (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

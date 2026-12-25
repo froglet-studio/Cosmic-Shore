@@ -14495,6 +14495,13 @@ And three about what a creature wants the core for:
 
 They ask for a collector that carries home loose things of one colour and builds round the best of them, for a grazer that takes a little from each colony and comes back when it has mended, and for a bluffer that can look three times its size for a few seconds.
 
+And two that close themselves round the core:
+
+- **Not at Home**: a hedgehog has rolled itself up round the core, with its nose tucked over it, its paws showing below and dead leaves stuck on its spines.
+- **Inside Out**: a vampire squid is pulling its cloak over its own head with the core inside. Eight arms hold the web open like the ribs of an umbrella, lit at the hem and the tips.
+
+They ask for a creature that can close, soft and grazing when open and all spines when something comes near, and for a creature of the poorest water that hunts nothing, lives on what drifts down, and hides by turning its lining outward.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
