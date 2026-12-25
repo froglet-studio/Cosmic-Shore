@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Moves When You Do, They Will Settle Down and Oh, Was That Yours (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Sliding screens, metronomes and croquet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Moves When You Do**: fly slowly past a screen and watch the bands, then go through the hole in its middle and down a tunnel. Do the bands slide as you move, and is it comfortable to look at?
+2. **They Will Settle Down**: fly from the end where the arms disagree to the end where they agree, then follow a ribbon the same way. Can you see the change without being told?
+3. **Oh, Was That Yours**: start at one peg and follow a track through every hoop in order to the other peg. Is the next hoop always easy to find?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Back to the First One, Upstairs Only and Nobody Remembers Why (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Spinning plates, a drowned town and six climbed mountains". Never run in Unity. Toy Box, Cell Selector.

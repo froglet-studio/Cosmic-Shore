@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Sliding screens, metronomes and croquet** (2026-12-25), three cells:
+
+- **It Moves When You Do**: sixteen round screens, each two sets of thin bars one behind the other, so that broad bands appear where they nearly match, with three tunnels of double hoops and a floor of two sets of rings.
+- **They Will Settle Down**: twenty-two metronomes on one floor, their arms at odds at one end of the world and all alike at the other, under three ribbons of eight threads that tangle and then draw together.
+- **Oh, Was That Yours**: a croquet game round the world, twenty tall hoops in a spiral between two striped pegs, the tracks of four balls, five mallets in mid swing and parasols with chairs.
+
 **Spinning plates, a drowned town and six climbed mountains** (2026-12-25), three cells:
 
 - **Back to the First One**: thirty painted plates on tall thin poles, the fast ones level, the slow ones leaning, two of them caught falling off, with crooked towers of teacups standing between.
