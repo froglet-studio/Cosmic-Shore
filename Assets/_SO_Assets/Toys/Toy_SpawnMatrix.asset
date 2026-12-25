@@ -2822,6 +2822,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 61c87b5395d2f34c3f774cde4996cf68, type: 2}
     - {fileID: 11400000, guid: 28117dcac306061ff2dfb9f761e437ff, type: 2}
     - {fileID: 11400000, guid: 05c5f89eae8c5a041d7aeedf91928163, type: 2}
+  - Name: DollsEyes
+    ElementConfigs:
+    - {fileID: 11400000, guid: a48104e66f5c3e5cc6a5c5abd8b3cdb3, type: 2}
+    - {fileID: 11400000, guid: a1de201316d399edf75c8d0cc8a55a32, type: 2}
+    - {fileID: 11400000, guid: 172f27a315be0afb5558b6a63c2b2fe0, type: 2}
+    - {fileID: 11400000, guid: 4a8cb578ab8758ce513e537dfe7569c9, type: 2}
+  - Name: BuddhasHand
+    ElementConfigs:
+    - {fileID: 11400000, guid: a4f70290af7aa7beda39d3473975748e, type: 2}
+    - {fileID: 11400000, guid: 6a0317862cc461160996c9c464f0e3a2, type: 2}
+    - {fileID: 11400000, guid: ac9a34c82d6621223bd4b985021fe32d, type: 2}
+    - {fileID: 11400000, guid: fefddbe9a231ab2853afcb118f32b32d, type: 2}
+  - Name: OrganPipe
+    ElementConfigs:
+    - {fileID: 11400000, guid: 9d8cccd5c8653f49e2ab5a141e9e5159, type: 2}
+    - {fileID: 11400000, guid: a519e09f8a126095f37ddf8013a479a7, type: 2}
+    - {fileID: 11400000, guid: 2af7be5eebcf45aa17ab3dad18af9f7b, type: 2}
+    - {fileID: 11400000, guid: c6eec0aa839bee6c03b68c37b9927cd3, type: 2}
+  - Name: DevilsClaw
+    ElementConfigs:
+    - {fileID: 11400000, guid: 8cef7bd965eabdef1373a9944512c1cc, type: 2}
+    - {fileID: 11400000, guid: c1e004491b59ce9cd2a925d95fd3ad41, type: 2}
+    - {fileID: 11400000, guid: c0b4fa4e89128d44e72c63fd3b023b00, type: 2}
+    - {fileID: 11400000, guid: a271b07386f6044fab6fd9001fce8378, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3795,6 +3819,14 @@ MonoBehaviour:
     Description: "There is somebody standing in it, about to say something. He has been about to since spring. Each element is its own plant."
   - Species: SeaGrapes
     Description: "It looks like fruit, and it is one single cell. Best not to think about that. Each element is its own plant."
+  - Species: DollsEyes
+    Description: "All of them were looking the other way until just now. Each element is its own plant."
+  - Species: BuddhasHand
+    Description: "It has been about to take hold of something for years. Each element is its own plant."
+  - Species: OrganPipe
+    Description: "It knows one very long chord and it is still on it. Each element is its own plant."
+  - Species: DevilsClaw
+    Description: "It does not chase anybody. It waits by the path with its arms open. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
