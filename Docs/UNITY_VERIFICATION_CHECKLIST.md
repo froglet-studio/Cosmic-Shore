@@ -33377,6 +33377,18 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Four forests, The Wishing Well to Root Over Rock (2026-12-25, `claude/forest-cells-27`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wishingwell,tyreswing,treetop,rootrock}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the four builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] The Wishing Well: in past the bucket, down round the core to the pennies, out by a gap in the stones and up through the roots.
+- [ ] The Tyre Swing: round the inside of the tyre from the open rim, then through the hole and out over the water.
+- [ ] The Treetop: in under the hood, down between the core and the quilt, and out by the foot.
+- [ ] Root Over Rock: between the roots, up the lean of the trunk and through the clouds of leaf.
+
 ## 🔴 Three forests, The Moon in the Oak to The Sleigh (2026-12-25, `claude/forest-cells-26`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{moonoak,windchimes,sleigh}.py`.
