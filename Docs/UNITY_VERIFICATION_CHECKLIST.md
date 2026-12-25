@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Out of Reach and Window Seat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Out of Reach** (a dungeon): find the ring of keys, and the window whose bars have been sawn. Do the skeletons read as friendly? The hearts of the torches are dangerous: is that plain?
+2. **Window Seat** (an airliner's cabin): fly out through one window and in by the next. Do the seats read as seats from every start? Is the trolley wide enough to fly through?
+
 ## 🔴 Still Falling and Behind the Eyes (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

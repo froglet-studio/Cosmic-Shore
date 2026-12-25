@@ -85,6 +85,9 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Use the weightlessness** (Still Falling, 2026-12-25): household things turned every way and hung at four heights fill the middle of a room better
   than anything standing on the floor, and one shelf wound round the wall ties them together. Two big round windows side by side read as eyes
   from inside (Behind the Eyes); with half the dials and cables taken out they read from every start.
+- **Fewer and larger, once more** (Window Seat, 2026-12-25): twenty-seven seats were a litter of small parts; nineteen of them a third larger
+  read as seats with people in them. Skeletons (Out of Reach) read when the skull is panes, the ribs are whole hoops and one stands with its arms up.
+  Never call a shot "game" in SHOTS: `fly.py` uses that name for its own sheet.
 - **Build a rounded thing in even courses, never from scattered points** (Bath Night, Nearly Gold): a duck and a skull made of evenly spread
   points came out as rubble; the same shapes in courses read at once. `things.py` has `turned()` for anything off a wheel, `hull()` for a
   longer body, and `choose()` to place things clear of each other.
