@@ -14560,6 +14560,14 @@ And three with something on their minds:
 
 They ask for a creature that settles beside whoever is weakest and only waits, for a creature with nothing sharp on it that lifts a foot where everybody can see it and then stamps, and for a creature with a field: lines that stand in the space round it and bend when a pilot flies through them.
 
+And three that nobody would have made up:
+
+- **It Was Only Sitting There**: an archerfish has just put its nose out of the water and shot a beetle off a leaf, right over the top of the core. Three others saw it too.
+- **Somebody Sewed This Together**: a platypus curled round the core, made of the bill, coat and tail of three other animals, with big stitches where they join and a label on its ankle.
+- **It Is a No**: a porcupine has turned its back and put up every quill, with the core in the middle of them. It is looking over its shoulder to see whether you have understood.
+
+They ask for a creature that throws a mouthful of what it lives in at whatever sits out of reach, for a patchwork that comes apart along its seams, and for a creature that is all edges when it is worried and all fur when it is not.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

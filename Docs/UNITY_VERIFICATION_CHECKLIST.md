@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was Only Sitting There, Somebody Sewed This Together and It Is a No (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was Only Sitting There**: fly up the jet from the fish to the leaf, then drop under the water. Does the surface read as water from both sides?
+2. **Somebody Sewed This Together**: from the start, is it plain that this is a platypus, and that the bill and tail were sewn on?
+3. **It Is a No**: fly in and out between two rows of quills. Is there room, and does the face over the top read as a face?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 No Hurry on My Account, Not That One and It Is Not Even Angry (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
