@@ -1635,6 +1635,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad93bc476a72dcd6c6a6df67fe1e3dfb, type: 2}
     - {fileID: 11400000, guid: c302117ab75e58872fe9413c7841a628, type: 2}
     - {fileID: 11400000, guid: 87743b6d038de5ee0e7812a361be0132, type: 2}
+  - Name: SeaAngel
+    ElementConfigs:
+    - {fileID: 11400000, guid: 971ebb3a371dd3f45410907a16f4830f, type: 2}
+    - {fileID: 11400000, guid: 4ad1616de711124d7f613e86731f6713, type: 2}
+    - {fileID: 11400000, guid: 3311487360ef282d7f6c9e6f770aefc4, type: 2}
+    - {fileID: 11400000, guid: 85fe5fa9118205787626f375b67a4ef2, type: 2}
+  - Name: Microraptor
+    ElementConfigs:
+    - {fileID: 11400000, guid: cf8b7ddaf2a535986f708cc32a0692f0, type: 2}
+    - {fileID: 11400000, guid: ead6f52476ad21c499e9957661244c01, type: 2}
+    - {fileID: 11400000, guid: f09d0a5e48d1309ea72fa5242556c92b, type: 2}
+    - {fileID: 11400000, guid: 20aec2377465efa500e4ba425853f07b, type: 2}
+  - Name: SlipperLobster
+    ElementConfigs:
+    - {fileID: 11400000, guid: a38913c9dc9f25bfca6ad46fee1f6413, type: 2}
+    - {fileID: 11400000, guid: 8b51a4699715ca4fc0d6d4c9d508444a, type: 2}
+    - {fileID: 11400000, guid: cb36bd312eb98fe01edeca315b3c4943, type: 2}
+    - {fileID: 11400000, guid: 94b98dc9cc87fd883b1807a810d1aa5c, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3269,6 +3287,12 @@ MonoBehaviour:
     Description: "A box with horns. It hums when it is worried. It is quite often worried."
   - Species: Shieldbug
     Description: "A walking shield, green in summer and bronze by autumn. It would rather you did not pick it up. You will know why."
+  - Species: SeaAngel
+    Description: "A clear little bell with sleeves, rowing up through the dark. Everything it ate today is on show."
+  - Species: Microraptor
+    Description: "A small black hunter with four wings and a diamond on its tail. It has never seen the need for the ground."
+  - Species: SlipperLobster
+    Description: "A flat stone with four shovels for a face. It will clear the path. It did not ask whether you were using it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

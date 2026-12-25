@@ -2042,6 +2042,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 58. **Ichthyosaur, Wobbegong, Waterscorpion**: ride each in all four elements. Does the Ichthyosaur swim with its tail while its front stays stiff, do the Wobbegong's tassels drift without crossing its face, and do the Waterscorpion's knives open and shut without passing through its face?
 59. **Mosasaur, Cephalaspis, Gulper**: ride each in all four elements. Does the Mosasaur's tail do the swimming while its jaws ride steady, does the Cephalaspis's shield stay stiff while its back half swings, and does the Gulper's crystal sit clear inside the open jaws?
 60. **Orthocone, Cowfish, Shieldbug**: ride each in all four elements. Does the Orthocone's shell stay straight while its arms move one by one, does the Cowfish's box stay stiff between a whirring pair of fins and a sculling tail, and do the Shieldbug's six legs step in threes?
+61. **SeaAngel, Microraptor, SlipperLobster**: ride each in all four elements. Do the SeaAngel's bands stay inside its flaps through a whole stroke, do the Microraptor's front and back pairs beat a little apart without crossing, and does the SlipperLobster's back curl as one piece with its fan?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

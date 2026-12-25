@@ -507,6 +507,8 @@ named in at least one round):
 - **A round body with fins is a turtle.** The cowfish drawn as an oval was one; square shoulders, straight sides that widen to the back and a long bare tail stalk made it a box.
 - **Tiles are two zigzags.** A row of closed six-sided rings needs a wire out to each and reads as scribble. Two zigzag limbs down the back, one the mirror of the other, close clean cells between them.
 - **Sharp things need thin wire.** At girth 1.4 a horn ends in a square strap; at 0.8, with its two edges meeting at one point, it ends in a point.
+- **Pick animals with one thing nothing else has.** Four wings, four shovels for a face, sleeves on a bell: a sea angel, a Microraptor and a slipper lobster were each named at 4 or 5 out of 5 on the first drawing. Choose the subject by asking what a stranger would count or point at.
+- **Keep a cross band short of the far edge.** A band that runs from a flap's front edge to its hem follows the front edge only, so it pokes out behind on the back stroke. End it three quarters of the way.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
