@@ -1,236 +1,259 @@
-"""Socks only, please.
-"""
+"""A soft play centre, with a party in it, at the end."""
 import math
 
 import numpy as np
 
-import land
+import quilt as Q
 import room
 import world as W
+from things import angle, box, choose, line, turned
 
 KEY = "shoesoff"
-SEED = 2503
-NAME = "Shoes Off, Please"
-DESCRIPTION = "The core is wearing a bouncy castle. It goes all the way round like a brim, all fat stripes and fat towers, and on the top of it a party of small people are bouncing. A very large one has just got on as well, against the rules, and the floor has gone down under it like a pudding and everybody else has gone up. Their shoes are standing in pairs along the edge. Underneath there is another one the other way up, where nobody large has been let on. Fly through the people while they are still in the air."
+SEED = 601
+NAME = "Shoes Off"
+DESCRIPTION = "A soft play centre, at the end of somebody's party. There are tubes and nets and rollers and a slide that goes round twice, and at the bottom are nine thousand balls and one sock. All the others have had their cake and been taken home. There is one more in here somewhere. He was told five minutes, a quarter of an hour ago, and he can see everybody's shoes from where he is, and is not coming out."
 ORIGIN = {
-    "maker": "a village fete with a very strong fan",
-    "today": "nobody here has ever stood on the ground to begin with",
-    "needs": "a pump, some rope, and a sign about shoes",
+    "maker": "bolted together out of padded poles by a man who had no children and then had three",
+    "today": "a cave in a cell was made by water or by hunger; this one was made for going round and round in",
+    "needs": "soft walls, that push a pilot gently back into the middle when they have got it wrong",
 }
-G0 = 456.0
-H = W.frame([0.42, 0.80, 0.44], [-0.62, 0.60, -0.50])
-X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
-A, B, C = W.TEAMS
-IN, OUT = 500.0, 1040.0
-N = 28                                                           # tubes in the floor
-DAD = 0.30                                                       # which way round the large one is
+JADE, RUBY, GOLD = W.TEAMS                                       # cyan, violet, orange
+WALL, FLOOR = 1118.0, 440.0
+AXIS = W.unit(np.array([0.0, 1.0, 0.0]))
+_x, _y = W.tangent_pair(AXIS)
 
 
-def at(e, r, h=0.0):
-    g = X * math.cos(e) + Z * math.sin(e)
-    return g * r + Y * h, g, Z * math.cos(e) - X * math.sin(e)
+def at(lat, lon):
+    return AXIS * math.sin(lat) + (_x * math.cos(lon) + _y * math.sin(lon)) * math.cos(lat)
 
 
-def dip(p):
-    """How far the floor has gone down, at a place on it."""
-    c = at(DAD, 790)[0]
-    d = np.linalg.norm(p - c)
-    return -118 * math.exp(-(d / 150) ** 2) + 26 * math.exp(-((d - 300) / 90) ** 2)
+rest = lambda d, a, *lots: all(angle(d, x) > a for lot in lots for x in lot)
 
-
-def floor(w):
-    w.part = "floor"
-    for up in (1, -1):
-        for k in range(N):
-            hue = (A, W.BLUE, B, W.BLUE)[k % 4]
-            for j in range(9):
-                r = IN + (OUT - IN) * (j + 0.5) / 9
-                wide = math.tau * r / N
-                for i in range(3):                               # a tube is three strips over a curve
-                    a = (i - 1) * 0.72
-                    p, g, f = at(math.tau * (k + 0.5) / N + math.sin(a) * 0.46 * wide / r, r)
-                    h = 34 + 26 * math.cos(a)
-                    if up > 0:
-                        q = dip(p)
-                        slope = np.array([(dip(p + g * 8) - q) / 8, (dip(p + f * 8) - q) / 8])
-                        n = W.unit(Y - g * slope[0] - f * slope[1] + f * math.sin(a) * 0.8)
-                        w.plate(p + Y * (h + q), n, g + Y * slope[0], (wide * 0.36, 11, (OUT - IN) / 9 * 0.98), hue)
-                    else:
-                        w.plate(p - Y * h, W.unit(-Y + f * math.sin(a) * 0.8), g, (wide * 0.36, 11, (OUT - IN) / 9 * 0.98), hue)
-
-
-def tower(w, e, r, up, hue, tip, K=1.0):
-    c, g, f = at(e, r)
-    u = Y * up
-    m, rows = 12, 6
-    w.part = "tower"
-    for j in range(rows):
-        h = 60 + 46 * K * (j + 0.5)
-        q = (52 + 6 * math.sin(math.pi * (j + 0.5) / rows * 3) ** 2) * K
-        for i in range(m):
-            a = math.tau * i / m
-            d = g * math.cos(a) + f * math.sin(a)
-            w.plate(c + d * q + u * h, d, u, (math.tau * q / m * 0.94, 9, 44 * K), hue if j % 2 else W.BLUE)
-    for j in range(5):
-        q = (66 - 13 * j) * K
-        n = (12, 10, 8, 6, 4)[j]
-        for i in range(n):
-            a = math.tau * i / n
-            d = g * math.cos(a) + f * math.sin(a)
-            w.plate(c + d * q + u * (60 + 46 * K * rows + (13 + 24 * j) * K), W.unit(d + u * 0.5), u - d * 0.5, (math.tau * max(q - 7, 5) / n * 0.9, 9, 25 * K), tip)
-    w.sow(c + u * (60 + 46 * K * rows + 140 * K), u, W.LEDGE)
-
-
-def walls(w):
-    for up in (1, -1):
-        for k in range(8):
-            e = math.tau * (k + 0.5) / 8
-            tower(w, e, OUT + 6, up, (A, B, C)[k % 3], (C, C, A)[k % 3], 1.0)
-            w.part = "wall"
-            for j in range(3):                                   # fat rolls between them, low enough to look over
-                for i in range(8):
-                    p, g, f = at(e + math.tau / 8 * (i + 1.5) / 10, OUT + 6)
-                    w.plate(p + Y * up * (40 + 34 * j), g, f, (31, 26, math.tau * OUT / 80 * 0.95), (C, W.BLUE, C)[j])
-
-
-def jumper(w, c, u, f, hue, hat, K, how):
-    """In the air: 0 a star, 1 a ball, 2 on the way down head first."""
-    if how == 2:
-        u = W.unit(-u + f * 0.4)
-    f = W.unit(f - u * (f @ u))
-    s = np.cross(u, f)
-    P = lambda a, b, h: c + (s * a + f * b + u * h) * K
-    w.plate(P(0, 0, 0), f, u, (29 * K, 17 * K, 34 * K), hue)
-    w.plate(P(0, 0, 28), f, u, (19 * K, 19 * K, 19 * K), W.BLUE)
-    w.plate(P(0, -1, 42), u, f, (24 * K, 8 * K, 26 * K), hat)
-    for z in (-1, 1):
-        arm = W.unit(s * z + u * (0.8 if how != 1 else -0.6) + f * (0.0 if how != 1 else 0.9))
-        w.plate(P(z * 17, 0, 12) + arm * 17 * K, f if how != 1 else s, arm, (9 * K, 9 * K, 34 * K), hue)
-        leg = W.unit(s * z * 0.8 - u) if how != 1 else W.unit(f + s * z * 0.2 + u * 0.2)
-        w.plate(P(z * 8, 0, -17) + leg * 19 * K, f if how != 1 else s, leg, (12 * K, 12 * K, 38 * K), W.BLUE)
-
-
-def people(w):
-    w.part = "people"
-    c, g, f = at(DAD, 790)
-    person(w, c + Y * (60 + dip(c)), Y, g, C, B, (2.5, 2.5), 2.9)                    # the large one
-    n = 0
-    for ring, (q, h, m) in enumerate(((210, 330, 6), (330, 250, 9), (470, 180, 9))):
-        for i in range(m):
-            a = math.tau * (i + 0.5 * (ring % 2)) / m + 0.2
-            p = c + (g * math.cos(a) + f * math.sin(a)) * q
-            r = np.linalg.norm(p)
-            if not 560 < r < 980:
+def ball_of(w, c, r, up, colour, pane=30, thick=11, skip=None, tall=1.0):
+    """A ball in level courses. `tall` stretches it along `up`."""
+    u, v = W.tangent_pair(up)
+    rows = max(4, int(round(math.pi * r * (0.5 + tall / 2) / pane)))
+    for a in range(rows):
+        la = -math.pi / 2 + math.pi * (a + 0.5) / rows
+        n = max(3, int(round(math.tau * math.cos(la) * r / pane)))
+        for b in range(n):
+            f = math.tau * (b + 0.5 * (a % 2)) / n
+            across = v * math.cos(f) - u * math.sin(f)
+            side = u * math.cos(f) + v * math.sin(f)
+            o = up * math.sin(la) + side * math.cos(la)
+            if skip and skip(o):
                 continue
-            jumper(w, p + Y * (h + 40 * math.sin(3 * a)), Y, W.unit(c - p), (A, B)[n % 2], (B, C, A)[n % 3], 1.5, (0, 2, 1)[n % 3])
-            n += 1
-    for i in range(7):                                           # further off, and only bouncing
-        e = DAD + 0.95 + 0.72 * i
-        p, g2, f2 = at(e, 700 + 170 * (i % 2))
-        jumper(w, p + Y * (170 + 60 * (i % 3)), Y, f2, (A, B, C)[i % 3], (C, A, B)[i % 3], 1.5, (0, 1)[i % 2])
-    for i in range(11):                                          # and the other side
-        e = math.tau * i / 11
-        p, g2, f2 = at(e, 690 + 180 * (i % 2))
-        jumper(w, p - Y * (150 + 55 * (i % 3)), -Y, f2, (B, C, A)[i % 3], (A, B, C)[i % 3], 1.5, (1, 0, 0)[i % 3])
+            go = side * -math.sin(la) + up * math.cos(la) * tall
+            w.plate(c + side * r * math.cos(la) + up * r * tall * math.sin(la), W.unit(np.cross(across, go)), across,
+                    (math.pi * r / rows * np.linalg.norm(go) * 0.93, thick, math.tau * math.cos(la) * r / n * 0.93), colour(o) if callable(colour) else colour)
+
+
+def limb(w, pts, r, colour, step=34):
+    """A round arm or leg along a bent line."""
+    p = np.array(pts, float)
+    for a, b in zip(p, p[1:]):
+        g, L = W.unit(b - a), np.linalg.norm(b - a)
+        n = max(1, int(round(L / step)))
+        for k in range(n):
+            w.ring(a + g * L * (k + 0.5) / n, g, r, L / n * 0.92, 11, max(6, int(r / 4.4)), colour, fill=0.93)
+
+
+DOOR = at(-0.02, 5.55)
+
+
+def tube(w, pts, r, tones, holes=(), step=74):
+    """Rings of padding, big enough to fly down, with a window here and there."""
+    pts = W.resample(np.array(pts, float), step)
+    w.part = "tube"
+    for k in range(len(pts) - 1):
+        g = W.unit(pts[k + 1] - pts[k])
+        if k in holes:
+            continue
+        w.ring((pts[k] + pts[k + 1]) / 2, g, r, step * 0.82, 20, int(r / 5.4), tones[(k // 2) % len(tones)], fill=0.94)
+    w.part = "collar"
+    for q, g in ((pts[0], pts[1] - pts[0]), (pts[-1], pts[-1] - pts[-2])):
+        w.ring(q, W.unit(g), r + 22, 32, 34, int(r / 5), GOLD, fill=0.95)
+
+
+def slide(w):
+    """Twice round. The queue for it is over there."""
+    w.part = "slide"
+    c, turns = at(0.0, 2.1) * 700, 2.0
+    n = 44
+    for k in range(n):
+        t = (k + 0.5) / n
+        f = math.tau * turns * t + 0.6
+        o = _x * math.cos(f) + _y * math.sin(f)
+        g = np.cross(AXIS, o) * math.tau * turns * 168 - AXIS * 900
+        long = np.linalg.norm(g) / n
+        g = W.unit(g)
+        q = c + o * 168 + AXIS * (470 - 900 * t)
+        up = np.cross(g, o)
+        up = up if float(up @ AXIS) > 0 else -up
+        for z in (-1, 0, 1):
+            w.plate(q + o * z * 60 + up * abs(z) * 24, W.unit(up - o * z * 0.75), g, (58, 14, long * 0.94), RUBY)
+        if k % 2 == 0:
+            w.rod([q + o * 92 + up * 58 - g * long, q + o * 92 + up * 58 + g * long * 0.8], 26, 26, long * 0.95, GOLD, normal=o, fill=0.95)
+    w.part = "pole"
+    w.rod([c - AXIS * 480, c + AXIS * 520], 46, 46, 60, JADE, normal=_x, fill=0.95)
+
+
+def roller(w, lo, y, i):
+    """Two of these, turning, and a person goes between them flat."""
+    d = at(0, lo)
+    s = W.unit(np.cross(AXIS, d))
+    w.part = "roller"
+    for e in (-1, 1):
+        c = d * 770 + AXIS * (y + e * 96)
+        for k in range(5):
+            w.ring(c + s * (k - 2) * 66, s, 62, 60, 18, 12, (RUBY, GOLD)[k % 2] if e > 0 else (GOLD, RUBY)[k % 2], fill=0.94)
+        w.rod([c - s * 200, c - s * 172], 26, 26, 28, JADE, normal=d, fill=0.95)
+        w.rod([c + s * 172, c + s * 200], 26, 26, 28, JADE, normal=d, fill=0.95)
+    for e in (-1, 1):
+        w.rod([d * 770 + s * e * 214 + AXIS * (y - 190), d * 770 + s * e * 214 + AXIS * (y + 190)], 38, 38, 52, JADE, normal=d, fill=0.95)
+
+
+def net(w, lo0, lo1, r0, r1, y0, y1):
+    """For climbing, or for lying in and shouting."""
+    w.part = "net"
+    N = 9
+    p = lambda u, v: at(0, lo0 + (lo1 - lo0) * u) * (r0 + (r1 - r0) * v) + AXIS * (y0 + (y1 - y0) * v - 70 * math.sin(math.pi * u))
+    for k in range(N + 1):
+        for j in range(N):
+            a, b = p(j / N, k / N), p((j + 1) / N, k / N)
+            w.rod([a, b], 13, 13, 200, GOLD, normal=AXIS, fill=0.88)
+            a, b = p(k / N, j / N), p(k / N, (j + 1) / N)
+            w.rod([a, b], 13, 13, 200, JADE, normal=AXIS, fill=0.88)
+
+
+def bag(w, d, i):
+    """Hung in a doorway, to be run at."""
+    w.part = "bag"
+    c = d * 800
+    turned(w, c - AXIS * 150, AXIS, [(0, 40), (24, 62), (270, 62), (300, 34)], lambda t, g: (RUBY, GOLD, JADE)[int(t * 4.99 + i) % 3], course=54, pane=38, thick=13)
+    w.rod([c + AXIS * 154, c + AXIS * 330], 13, 13, 40, GOLD, normal=d, fill=0.92)
+
+
+def boy(w, c, d, f):
+    """Not coming out."""
+    s = np.cross(d, f)
+    p = lambda x, y, z=0.0: c + f * x + d * y + s * z
+    w.part = "boy"
+    turned(w, p(0, 0), d, [(0, 50), (84, 44), (96, 24)], lambda t, g: RUBY if int(t * 6) % 2 else JADE, course=17, pane=28, thick=11)
+    h = p(8, 146)
+    ball_of(w, h, 50, d, GOLD, 25, 11)
+    for k in range(9):                                         # hair, that nobody has done anything about
+        o = W.unit(d * 0.8 + line(d, 0.7 * k) * (0.35 + 0.1 * (k % 3)))
+        w.rod([h + o * 50, h + o * 82], 22, 12, 32, RUBY, normal=f, taper=lambda t: 1 - 0.5 * t, fill=0.95)
+    for e in (-1, 1):
+        o = W.unit(f + s * e * 0.38 + d * 0.1)
+        w.ring(h + o * 54, o, 7, 10, 10, 6, JADE, fill=0.95)
+        limb(w, [p(0, 74, e * 46), p(44, 30, e * 76), p(84, 26, e * 44)], 14, GOLD, 25)
+        limb(w, [p(20, 6, e * 30), p(96, 32, e * 40), p(120, -44, e * 40)], 18, JADE, 28)
+    ball_of(w, p(130, -72, 40), 24, f, GOLD, 18, 9)
+    ball_of(w, p(130, -72, -40), 24, f, RUBY, 18, 9)              # one sock on
 
 
 def shoes(w):
+    """In a row, where they can be seen."""
     w.part = "shoe"
-    for up in (1, -1):
-        for i in range(24):
-            e = math.tau * (i + 0.5) / 24
-            for z in (-1, 1):
-                p, g, f = at(e + z * 0.012, 1096, up * 12)
-                w.plate(p, Y * up, g, (15, 12, 38), (A, B, C)[i % 3])
-                w.plate(p - g * 11 + Y * up * 11, Y * up, g, (14, 12, 15), (A, B, C)[i % 3])
-    w.part = "step"
-    for i in range(72):
-        p, g, f = at(math.tau * (i + 0.5) / 72, 1086)
-        w.plate(p, Y, f, (58, 10, math.tau * 1086 / 72 * 0.95), W.BLUE)
-        if i % 6 == 0:
-            w.sow(p + Y * 6 - g * 16, Y, W.BED)
+    m = at(-0.52, 5.2)
+    a = line(m, 1.4)
+    f = np.cross(m, a)
+    for k in range(4):
+        for e in (-1, 1):
+            c = m * (FLOOR + 32) + a * ((k - 1.5) * 134 + e * 29)
+            tone = (JADE, RUBY, GOLD, JADE)[k]
+            w.rod([c - f * 50, c + f * 14, c + f * 62], 46, 40, 40, tone, normal=m, fill=0.95)
+            w.ring(c - f * 28 + m * 34, m, 20, 25, 11, 8, tone, fill=0.95)
 
 
-def ball(w, rows, size, hue, lift=0.0):
-    """The core in courses; hue(lat, q) says what colour a place is."""
-    w.part = "core"
-    for j in range(rows):
-        lat = math.pi / 2 - math.pi * (j + 0.5) / rows
-        r = G0 * math.cos(lat)
-        n = max(6, size * max(1, round(math.tau * r / 60 / size)))
-        for i in range(n):
-            q = math.tau * (i + 0.5) / n
-            d = Y * math.sin(lat) + (X * math.cos(q) + Z * math.sin(q)) * math.cos(lat)
-            t, up = hue(lat, q)
-            w.plate(d * (G0 - 14 + up), d, Z * math.cos(q) - X * math.sin(q), (math.pi * G0 / rows * 0.94, 9, math.tau * r / n * 0.94), t)
-            if (3 * i + 5 * j) % 11 == 0 and abs(lat) > 0.3:
-                w.sow(d * (G0 - 4), d, (W.BED, W.CLIMB, W.LEDGE)[(i + j) % 3])
+SLIDE = at(-0.42, 2.1)
+POOL = choose(46, 0.225, lambda d: True, 2100)
 
 
-def core(w):
-    ball(w, 28, 12, lambda lat, q: ((C, 5) if abs(lat) > 1.2 else ((A, B)[int(q / math.tau * 12) % 2], 0) if int(q / math.tau * 24) % 2 else (W.BLUE, 0)))
-    for up in (1, -1):
-        for k in range(4):
-            tower(w, math.tau * k / 4 + 0.4, 190, up, (A, B)[k % 2], C, 0.8) if False else None
-        w.part = "tower"
-        tower_on_top(w, up)
-
-
-def tower_on_top(w, up):
-    u = Y * up
-    for j in range(4):
-        q, n = 96, 14
-        for i in range(n):
-            a = math.tau * i / n
-            d = X * math.cos(a) + Z * math.sin(a)
-            if j == 3 and i % 2:
-                continue
-            w.plate(d * q + u * (G0 + 8 + 44 * j), d, u, (math.tau * q / n * 0.94, 11, 42), C if j % 2 else W.BLUE)
-    w.sow(u * (G0 + 6), u, W.CLIMB)
+def cut(d, more=0.0):
+    up = W.unit(AXIS - DOOR * float(AXIS @ DOOR))
+    z = float(d @ DOOR)
+    return z > 0.5 and abs(float(d @ np.cross(up, DOOR))) / z < 0.27 + more and -0.36 - more < float(d @ up) / z < 0.44 + more
 
 
 def build(w):
-    people(w)
-    core(w)
+    slide(w)
+    a = [at(0.66, 3.3) * 850, at(0.52, 3.75) * 900, at(0.18, 4.05) * 880, at(-0.12, 4.3) * 850, at(-0.32, 4.75) * 840, at(-0.30, 5.15) * 860]
+    tube(w, a, 108, (JADE, RUBY), holes=(5, 6))
+    b = [at(0.80, 1.75) * 900, at(0.92, 1.0) * 880, at(0.80, 0.35) * 880, at(0.52, -0.05) * 880, at(0.25, -0.2) * 870]
+    tube(w, b, 108, (JADE, GOLD), holes=(4, 9))
+    roller(w, 0.85, -40, 0)
+    roller(w, 3.15, -230, 1)
+    net(w, 4.35, 5.35, 600, 1000, 330, 560)
+    for i, d in enumerate((at(0.0, 0.42), at(-0.12, 1.32), at(0.05, 2.72), at(0.05, 5.05))):
+        bag(w, d, i)
+    boy(w, at(0.98, 3.0) * 850, W.unit(at(0.98, 3.0) * 0.5 + AXIS * 0.5), W.unit(np.cross(AXIS, at(0.98, 3.0)) * 0.6 - at(0.98, 3.0) + AXIS * 0.6))
     shoes(w)
-    walls(w)
-    floor(w)
-    land.first(w, "people", "shoe", "tower", "core", "floor", "wall", "step")
+    for i, d in enumerate(POOL):                               # the pool of balls, all over the floor
+        if rest(d, 0.40, [at(-0.52, 5.2)]) and rest(d, 0.16, [SLIDE]):
+            w.part = "ball"
+            ball_of(w, d * (FLOOR + 40 + 15 * (i % 4)), 38, d, (RUBY, JADE, GOLD, W.BLUE)[(i * 3) % 4], 27, 10)
+    w.part = "frame"
+    up = W.unit(AXIS - DOOR * float(AXIS @ DOOR))
+    s = np.cross(up, DOOR)
+    ed = [(-0.31, -0.36), (-0.31, 0.48), (0.31, 0.48), (0.31, -0.36)]
+    for (x0, y0), (x1, y1) in zip(ed, ed[1:]):
+        w.rod([W.unit(DOOR + s * (x0 + (x1 - x0) * t) + up * (y0 + (y1 - y0) * t)) * (WALL - 24) for t in np.linspace(0.03, 0.97, 13)], 60, 52, 60, RUBY, normal=DOOR, fill=0.95)
+    w.part = "pad"                                             # buttoned padding, with the frame of it showing between
+    for k in range(12):
+        lo = math.tau * k / 12
+        if not any(cut(at(x, lo), 0.1) for x in np.linspace(-0.4, 0.5, 9)):
+            w.rod([at(x, lo) * 1084 for x in np.linspace(-1.25, 1.25, 38)], 40, 40, 64, JADE if k % 2 else RUBY, normal=lambda q: q, fill=0.92)
+    rows = 25
+    for r in range(rows):
+        la = -math.pi / 2 + math.pi * (r + 0.5) / rows
+        n = max(4, int(round(math.tau * math.cos(la) * WALL / 142)))
+        for b_ in range(n):
+            d = at(la, math.tau * (b_ + 0.5 * (r % 2)) / n)
+            if not cut(d, 0.05):
+                w.plate(d * (WALL + 22), d, W.unit(np.cross(AXIS, d)), (math.pi / rows * WALL * 0.90, 22, math.tau * math.cos(la) * WALL / n * 0.91), W.BLUE)
+    w.part = "floor"
+    for la in np.arange(-1.5, 1.51, 0.15):
+        n = max(3, int(round(math.tau * math.cos(la) * FLOOR / 66)))
+        for b in range(n):
+            d = at(la, math.tau * (b + 0.5 * (round(la / 0.15) % 2)) / n)
+            w.plate(d * (FLOOR - 8), d, W.unit(np.cross(AXIS, d)), (60, 8, math.tau * math.cos(la) * FLOOR / n * 0.93), W.BLUE)
+    clear = [d for d in W.fibonacci(300) if rest(d, 0.15, POOL) and rest(d, 0.40, [at(-0.52, 5.2)])]
+    for k, j in enumerate(Q.spaced(np.array(clear) * FLOOR, 80)):
+        w.sow(clear[j] * (FLOOR + 1), clear[j], (W.BED, W.LEDGE, W.CLIMB)[k % 3])
+    for d in [x for x in W.fibonacci(240) if not cut(x, 0.16)][:36]:
+        w.sow(d * (WALL - 2), -d, W.WATER)
+    Q.first(w, "boy", "net", "shoe")
     room.open_starts(w)
 
 
-def person(w, c, u, f, hue, hat, arms=(0.5, 0.5), K=1.0):
-    f = W.unit(f - u * (f @ u))
-    s = np.cross(u, f)
-    P = lambda x, y, z: c + (s * x + f * y + u * z) * K
-    w.plate(P(0, 0, 20), f, u, (24 * K, 15 * K, 38 * K), W.BLUE)
-    w.plate(P(0, 0, 55), f, u, (30 * K, 17 * K, 29 * K), hue)
-    w.plate(P(0, 1, 81), f, u, (18 * K, 18 * K, 18 * K), W.BLUE)
-    w.plate(P(0, -2, 94), u, f, (24 * K, 8 * K, 30 * K), hat)
-    for z, a in zip((-1, 1), arms):
-        v = W.unit(-u * math.cos(a) + f * math.sin(a) + s * z * 0.3)
-        w.plate(P(z * 19, 0, 64) + v * 18 * K, s, v, (9 * K, 9 * K, 34 * K), hue)
+def eye(at, to, up=None, fov=84):
+    out = {"pos": np.asarray(at, float).tolist(), "target": np.asarray(to, float).tolist(), "fov": fov}
+    return out if up is None else {**out, "up": np.asarray(up, float).tolist()}
 
 
-def look(p, t, fov=82, up=None):
-    p, t = np.array(p, float), np.array(t, float)
-    return {"pos": p.tolist(), "target": t.tolist(), "fov": fov, "up": (Y if up is None else np.asarray(up)).tolist()}
+def front(d, f, r, back, aim, across=60.0):
+    q = line(d, f)
+    return eye(d * r + q * back + np.cross(d, q) * across, d * aim, d, 84)
 
 
 SHOTS = {
-    "whole": look(Y * 800 + at(DAD + 0.6, 700)[0], at(DAD, 300)[0], 96),
-    "large": look(at(DAD - 0.62, 900, 300)[0], at(DAD, 790, 100)[0], 92),
-    "flight": look(at(DAD - 0.55, 760, 240)[0], at(DAD + 0.1, 790, 260)[0], 92),
-    "shoes": look(at(DAD + 1.75, 1010, 250)[0], at(DAD + 2.1, 1096, 10)[0], 90),
-    "under": look(at(3.6, 860, -430)[0], at(4.3, 780, -110)[0], 94, -Y),
-    "towers": look(at(DAD + 3.2, 560, 480)[0], at(DAD + 3.9, 960, 200)[0], 92),
+    "whole": eye(at(0.45, 1.30) * 780, at(0.10, 2.55) * 720, AXIS, 106),
+    "slide": eye(at(0.32, 1.42) * 960, at(0.02, 2.1) * 720, AXIS, 92),
+    "tube": eye(at(0.70, 3.15) * 815, at(0.52, 3.75) * 900, AXIS, 96),
+    "boy": eye(at(0.98, 3.0) * 850 + W.unit(np.cross(AXIS, at(0.98, 3.0)) * 0.6 - at(0.98, 3.0) + AXIS * 0.6) * 330 + np.cross(AXIS, at(0.98, 3.0)) * 120, at(0.98, 3.0) * 850 + AXIS * 60, AXIS, 84),
+    "net": eye(at(0.12, 4.3) * 640, at(0.45, 4.95) * 900, AXIS, 98),
+    "shoes": eye(at(-0.12, 5.6) * 800, at(-0.52, 5.2) * 480, AXIS, 88),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Foam", "cytoplasm": ("Petal", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Windings", "cytoplasm": ("Dust", "clumps"), "sky": "River"}
 FLORA = [
-    {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.35},
-    {"species": "Lupin", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.35},
-    {"species": "Blowball", "element": "Space", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "GlowThreads", "element": "Space", "count": 6, "cap": 9, "sites": W.WATER, "scale": 1.0},
+    {"species": "StarMoss", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},
+    {"species": "LanternCap", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "Morel", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.9},
 ]
-FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Swallow", "Space", 5), ("Hare", "Time", 4), ("Firefly", "Charge", 5), ("Beetle", "Mass", 3))]
+FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
+    ("Copepod", "Charge"), ("Firefly", "Mass"), ("Isopod", "Time"), ("Silkmoth", "Time"), ("Harvestman", "Charge"))]
 HIVES = []

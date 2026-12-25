@@ -84,7 +84,7 @@ def floor(w, rng):
         length = 150 + 110 * rng.random()
         go = lie(d)
         if n < 34 and all(room.free(W.unit(d * 440 + go * length * x) * 468, 16, 34) for x in (-0.5, -0.25, 0, 0.25, 0.5)):
-            frond(w, d, go, length, W.TEAMS[n % 3])
+            frond(w, d, go, length, W.TEAMS[1])
             n += 1
     room.see()
     for k, d in enumerate(D.scatter(rng, 520, 0.068, tries=9000)):
@@ -92,15 +92,15 @@ def floor(w, rng):
         if room.free(d * 444, size * 0.62, size + 8):
             u, v = W.tangent_pair(d)
             a = rng.uniform(0, math.tau)
-            heart(w, d, u * math.cos(a) + v * math.sin(a), size, W.BLUE if k % 4 == 0 else W.TEAMS[k % 3])
+            heart(w, d, u * math.cos(a) + v * math.sin(a), size, W.BLUE if k % 4 == 0 else W.TEAMS[0])
     room.see()
     n = 0
     for _ in range(600):
         d = W.unit(rng.normal(size=3))
         size = 9 + 13 * rng.random()
         p = d * rng.uniform(560, 1120)
-        if n < 105 and room.free(p, size + 24):
-            spore(w, p, W.unit(rng.normal(size=3)), size, W.TEAMS[n % 3])
+        if n < 105 and room.free(p, size * 1.5 + 24):
+            spore(w, p, W.unit(rng.normal(size=3)), size * 1.5, W.TEAMS[n % 2])
             room.see()
             n += 1
 
@@ -124,7 +124,7 @@ def build(w):
     for k in range(RINGS):
         c, along, up, side, bore, near = ring(k)
         crown = k // step
-        dom = W.TEAMS[((k + step // 2) // step) % 3]
+        dom = W.TEAMS[2]
         # the root is a rope: strands twisted along it, bound by a hoop at every fourth ring
         if k % 4 == 0:
             w.part = "hoop"
@@ -175,7 +175,7 @@ SHOTS = {
 }
 _a, _b = seam(0.045) * R0, seam(0.075) * R0
 SHOTS["root"] = {"pos": [float(x) for x in _a], "target": [float(x) for x in _b], "fov": 88}
-PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.6},
     {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 18, "sites": W.BASKET, "scale": 4.6},

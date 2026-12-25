@@ -1,130 +1,95 @@
-"""Gilt Siskin: a tiny bright seed-eater of the HyperSea that mobs in chattering flocks, all flutter and no glide.
+"""The Siskin: a finch, small and round, with a sharp cone of a bill, short blunt wings crossed by two bars, and a short square tail with a small notch.
 
-THE REAL ANIMAL (Spinus spinus, the Eurasian siskin): 1. a child draws a round little ball, a short cone of a beak
-and two rounded wings held wide in a blur. 2. It moves by FLUTTERING: fast shallow beats, never a long glide.
-3. No vessel is a siskin; the Starling creature is swept crescents and a fork, this is round, open and stubby.
-4. With no up, the stubby cone beak goes ON the axis (four short lobes closing to a seed-cracker ahead), and the
-pair of rounded wings becomes FOUR broad round fans held straight out, an X seen from ahead, each fan ending in a
-bright fluttering tuft. A notched little tail sits behind.
-THE HYPERSEA'S: body plan "four round fluttering fans in an X": a stubby core, each fan a forward and a hind spar
-held almost square to the axis with a membrane between, a tuft line flung out from the fan tip, a cone prow.
+THE REAL ANIMAL (Spinus spinus): it bounds, a burst of beats and then a drop with the wings shut, and feeds in chattering flocks.
+THE HYPERSEA'S: N = 2, seen from above. Redrawn 2026-12-25 from a four-fanned sketch, on the same thirteen prisms.
+
+PRISMS: 2 on the wing's front, 2 on its bars, 1 on the flank and 1 on the tail a side, + 1 sting = 13.
+MOTION (science): a burst of quick beats, then a rest.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 4
+N, LONG = 2, 22.0
+FORE = {"dir": [0, 0, 1], "amp": 3.0, "waves": 0.2, "pow": 1.4}
+HIND = {"dir": [0, 0, 1], "amp": 3.0, "waves": 0.2, "pow": 1.4, "phase": 2.6}
+SWING = {"dir": [0, 1, 0], "amp": 3.0, "waves": 0.5, "pow": 1.8}
 
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -5.0], [0, 0, -9.0]], girth=(1.2, 0.4), design="core")
-tail = K.grown("Tail", "Core", [[0, 0, -9.0], [0, 0, -13.5], [0, 0, -18.0]], girth=(0.3, 0.08), design="whip",
-               sway={"dir": [0, 1, 0], "amp": 1.2, "waves": 1.0})
+
+def loop(r, z, rr, rz, n=10):
+    """A closed ring of (r, z) round a centre, starting at the side nearest the axis."""
+    return [(r - rr * math.cos(2 * math.pi * i / n), z + rz * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
+
+
+def rib(name, parent, points, girth=(0.9, 0.7), step=1.8, **own):
+    return K.grown(name, parent, points, girth=girth, design="rib", section=2, step=step, **own)
+
+
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -8.0], [0, 0, -15.0], [0, 0, -LONG]], girth=(1.6, 0.9), design="core", step=2.8)
+
+FLAP = {"dir": [1, 0, 0], "amp": 7.0, "waves": 0.3, "pow": 1.6}
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 8.0], [0, 0, -LONG - 15.0]], girth=(0.8, 0.4), design="spar", step=2.0, sway=SWING)
 limbs, membranes, prisms = [], [], []
-for k, a in enumerate(K.angles(N, phase=45.0)):
+
+for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    flutter = {"dir": [0, 0, 1], "amp": 3.0, "waves": 0.5, "pow": 1.3, "phase": 0.25 * k}
-    cone = K.grown(f"Cone{k}", "Core", [P(1.2, -1.8), P(2.4, 0.6), P(1.8, 2.6), P(0.7, 3.8)], girth=(0.6, 0.15),
-                   design="spar", sway={"dir": "radial", "amp": 0.3, "waves": 0.3})
-    fore = K.grown(f"Fore{k}", "Core", [P(1.1, -2.4), P(7.0, -2.0), P(13.0, -3.0), P(18.0, -5.0), P(21.0, -8.0)],
-                   girth=(0.7, 0.2), design="spar", sway=flutter)
-    hind = K.grown(f"Hind{k}", "Core", [P(1.1, -6.5), P(6.0, -9.0), P(11.0, -11.0), P(16.0, -11.5), P(20.0, -10.0)],
-                   girth=(0.5, 0.15), design="vein", sway=dict(flutter, amp=2.4))
-    tuft = K.grown(f"Tuft{k}", f"Fore{k}", [P(21.0, -8.0), P(25.0, -8.5), P(28.5, -10.5), P(31.0, -13.5)],
-                   girth=(0.3, 0.05), design="tendril", sway=dict(flutter, amp=3.5, waves=1.2))
-    limbs += [cone, fore, hind, tuft]
-    membranes.append({"name": f"Fan{k}", "a": f"Fore{k}", "b": f"Hind{k}", "across": 6})
-    for tag, limb, t in (("a", tuft, 0.6), ("b", fore, 0.85), ("c", hind, 0.8)):
-        at, axis = K.along(limb, t)
-        prisms.append({"name": f"Plate{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at,
-                       "size": [0.5, 1.2, 2.4], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -20.5],
-               "size": [0.5, 0.5, 4.5], "axis": [0, 0, 1]})
-
-
-def _at(name, t):
-    return K.rz(K.along(K.find(limbs, name), t)[0])
-
-
-def chatter():
-    """TIME, the chatter: glee. A ribbon whirls off every tuft, swept round like a pinwheel, so the flock looks
-    like a shower of spinning sparks."""
-    add = []
-    for k, a in enumerate(K.angles(N, phase=45.0)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        r, z = _at(f"Tuft{k}", 1.0)
-        add.append(K.grown(f"Whirl{k}", f"Tuft{k}", [P(r, z), P(r + 6.0, z - 1.0, 0.12), P(r + 11.0, z - 2.0, 0.28),
-                                                    P(r + 15.0, z - 3.0, 0.46), P(r + 17.0, z - 3.8, 0.64)],
-                           girth=(0.2, 0.03), design="whip", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 2.0, "pow": 1.3, "phase": 0.25 * k}))
-    return {"feeling": "the chatter: glee. A shower of spinning sparks.", "add": add}
-
-
-def needle():
-    """CHARGE, the needle: a beautiful danger. Every fan's leading spar runs on into one long hooked spur raked
-    forward, thorned along its edge, so the round little ball becomes a four-pointed star."""
-    add = []
-    for k, a in enumerate(K.angles(N, phase=45.0)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        r, z = _at(f"Fore{k}", 1.0)
-        add.append(K.grown(f"Spur{k}", f"Fore{k}", [P(r, z), P(r + 6.0, z + 3.0, -0.04), P(r + 11.0, z + 6.5, -0.08),
-                                                   P(r + 14.5, z + 10.0, -0.14), P(r + 15.0, z + 11.5, -0.2)],
-                           girth=(0.4, 0.04), design="spar", step=1.5,
-                           barbs={"count": 4, "length": [1.8, 0.6], "angle": 55.0, "sides": 1, "dir": [0, 0, 1], "flutter": 0.1}))
-    return {"feeling": "the needle: beautiful and dangerous. A four-pointed star.", "add": add}
-
-
-def hearth():
-    """MASS, the hearth: calm. Each fan is braced to the next by a heavy hoop, so the X closes into a square frame,
-    and a short broad fan spreads behind the body; the flutter slows to a beat."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N, phase=45.0)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        nxt = (k + 1) % N
-        p, q = K.along(K.find(limbs, f"Fore{k}"), 0.75)[0], K.along(K.find(limbs, f"Fore{nxt}"), 0.75)[0]
-        r, z = K.rz(p)
-        hoop = K.grown(f"Frame{k}", f"Fore{k}", [p, P(r * 0.86, z - 1.5, 0.7853981633974483), q], girth=(0.45, 0.35), design="rib", step=2.0)
-        hoop["to_limb"] = f"Fore{nxt}"
-        add.append(hoop)
-        add.append(K.grown(f"FanA{k}", "Core", [[0, 0, -8.5], P(4.0, -11.5, 0.5), P(8.0, -13.0, 0.55)], girth=(0.4, 0.2), design="spar", step=2.0))
-        add.append(K.grown(f"FanB{k}", "Core", [[0, 0, -8.5], P(4.0, -11.5, 1.05), P(8.0, -13.0, 1.0)], girth=(0.4, 0.2), design="spar", step=2.0))
-        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 4})
-    return {"feeling": "the hearth: calm. Its X closed into a square, the flutter a slow beat.", "add": add, "membranes": webs}
-
-
-def lantern():
-    """SPACE, the lantern: loneliness. Long threads drift out and away from every tuft and every hind spar, a gap
-    between each, so the little ball is lost in a wide thin halo."""
-    add = []
-    for k, a in enumerate(K.angles(N, phase=45.0)):
-        P = lambda r, z, d=0.0, a=a: K.polar(r, a + d, z)
-        for i, (limb, d0, out, drop) in enumerate(((f"Tuft{k}", -0.08, 18.0, 4.0), (f"Hind{k}", -0.3, 18.0, 7.0))):
-            r, z = _at(limb, 1.0)
-            add.append(K.grown(f"Halo{k}{i}", limb, [P(r, z), P(r + out * 0.4, z - drop * 0.35, d0 * 0.4), P(r + out * 0.75, z - drop * 0.7, d0 * 0.75),
-                                                     P(r + out, z - drop, d0)],
-                               girth=(0.12, 0.02), design="vein", sway={"dir": [0, 0, 1], "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 0.6 * k + i}))
-    return {"feeling": "the lantern: loneliness. A tiny light lost in a thin halo.", "add": add}
+    U = lambda r, z, a=a: K.lifted(r, a, z, 0.10 * r)
+    crown = rib(f"Crown{k}", None, [P(0.3, -1.8), P(0.3, 3.4), P(1.8, 3.2), P(3.1, 1.2), P(3.3, -1.6), P(3.8, -5.8)], (1.2, 1.0), 1.4)
+    bill = rib(f"Bill{k}", f"Crown{k}", [K.along(crown, 0.50)[0], P(1.5, 4.8), P(0.8, 7.0), P(0.2, 8.6)], (1.3, 1.0), 0.9)
+    lamp = rib(f"Lamp{k}", f"Crown{k}", [K.along(crown, 0.64)[0]] + [P(*q) for q in loop(2.2, 0.9, 0.6, 0.7, 7)], (1.0, 1.0), 0.8)
+    side = rib(f"Side{k}", "Core", [P(0.6, -4.8), P(5.0, -6.8), P(6.2, -11.0), P(5.2, -17.0), P(3.0, -LONG)], (1.1, 0.8), 1.8)
+    lead = rib(f"Lead{k}", "Core", [P(0.6, -6.4), U(7.0, -4.0), U(12.0, -2.4), U(17.4, -4.4), U(23.2, -9.0), U(27.0, -16.4)], (1.6, 0.7), 2.4, sway=FLAP)
+    pts = [P(0.6, -14.0)]
+    for r, z in ((8.6, -15.4), (12.4, -16.4), (16.0, -18.0), (19.6, -20.2), (23.2, -21.4), (26.4, -20.6)):          # each feather a round end
+        pts += [U(r - 1.8, z + (0.8 if r < 15 else 2.8)), U(r, z)]
+    hem = rib(f"Hem{k}", "Core", pts + [U(26.9, -17.0)], (1.0, 0.6), 1.9, sway=FLAP)
+    limbs += [crown, bill, lamp, side, lead, hem]
+    membranes.append(K.web(lead, hem, 6))
+    bars = []
+    for j, f in enumerate((0.36, 0.60)):          # the two bars
+        row = []
+        for s in (0.30, 0.42, 0.54, 0.66, 0.78):
+            u = (s - 0.30) / 0.48
+            p, q = K.along(lead, s)[0], U(9.0 + 16.0 * u, -15.0 - 4.0 * u)
+            row.append([p[i] + (q[i] - p[i]) * f for i in range(3)])
+        start = K.along(lead, 0.26)[0]
+        bars.append(rib(f"Bar{k}_{j}", f"Lead{k}", [start] + row, (2.0, 1.6), 2.0, sway=FLAP))
+    limbs += bars
+    rods = []          # a short straight tail with a small notch
+    for j, (r0, r1, L) in enumerate(((0.4, 0.8, 12.4), (1.5, 2.9, 13.6), (2.6, 5.0, 14.6))):
+        rods.append(rib(f"Rod{k}_{j}", f"Side{k}" if j == 2 else "Core", [K.along(side, 1.0)[0] if j == 2 else P(r0, -LONG + 0.8), P((r0 + r1) / 2, -LONG - 0.5 * L), P(r1, -LONG - L)], (1.0, 1.0), 2.0, sway=SWING))
+    limbs += rods
+    membranes += [K.web(rods[j], rods[j + 1], 2) for j in range(2)]
+    prisms += K.plates(lead, (0.52, 0.76), (0.5, 1.5, 3.0)) + K.plates(bars[0], (0.60,), (0.5, 1.4, 2.8)) + K.plates(bars[1], (0.60,), (0.5, 1.4, 2.8)) + K.plates(side, (0.46,), (0.5, 1.4, 3.0)) + K.plates(rods[2], (0.56,), (0.5, 1.4, 3.0))
+membranes += [K.web("Side0", "Side1", 3), K.web("Crown0", "Crown1", 2), K.web("Rod0_0", "Rod1_0", 2)]
+prisms.append(K.sting(tail, -LONG - 14.8, 4.6))
+SKIN = ["Side{k}", "Crown{k}", "Bill{k}", "Lamp{k}", "Hem{k}"] + [f"Rod{{k}}_{j}" for j in range(3)] + ["Bar{k}_0", "Bar{k}_1"]
+FORMS = {
+    "Time": K.form(limbs, N, "up, up, up, and let go.", grow=[("stream", "Lead{k}", 0.97, (0.5, 0.0, -1.0), 20.0)]),
+    "Charge": K.form(limbs, N, "fifty small voices, all about you.", grow=[("blade", "Hem{k}", 0.5, (1.0, 0.0, -0.3), 8.0)], thorns=["Lead{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "a crop full of seed.", grow=[("prop", "Hem{k}", 0.3, (1.0, 0.0, -0.2), 5.0)]),
+    "Space": K.form(limbs, N, "one call, from the top of the highest tree.", grow=[("thread", "Lead{k}", 0.97, (1.0, 0.0, 0.3), 22.0)]),
+}
 
 
 SPEC = {
     "species": "Siskin",
-    "premise": "A Gilt Siskin: a tiny bright ball grown round its Etherion, a seed-cracker cone ahead and four round "
-               "fans held out in an X, fluttering. Alone it is nothing; a flock of them mobs anything that comes near.",
+    "premise": "A small round finch with a sharp cone of a bill, short blunt wings crossed by two bars, and a short notched tail.",
     "role": "herbivore",
     "symmetry": N,
-    "lead": 4.0,
-    "sway_hz": 2.2,
+    "lead": 8.8,
+    "sway_hz": 2.4,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "Spinus spinus (the siskin) and its mobbing flocks",
-              "kept": ["a stubby cone beak", "rounded wings held wide", "fast shallow fluttering"],
-              "changed": ["four round fans in an X: no up", "the cone beak closes round the Etherion",
-                          "bright tufts flung from each fan tip; a short sting in the tail"],
-              "vessel": "no hull is a siskin; the Starling creature is swept crescents and a fork"},
+    "clade": {"real": "Eurasian siskin (Spinus spinus)", "kept": ["the cone of a bill", "two bars across each wing", "the notched tail", "the bounding flight"],
+              "changed": ["no up: two faces the same", "a sting out of the notch"], "vessel": "no hull bounds"},
     "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": chatter(), "Charge": needle(), "Mass": hearth(), "Space": lantern()},
-    "possession": {"top_speed": 24.0, "mouth_reach": 31.0, "attack": "whip", "turn_rate": 8.0, "speed_ease": 4.0,
-                   "feel": "Tiny and jittery: it stops and starts on a seed. Stay in the flock and mob together."},
+    "forms": FORMS,
+    "possession": {"top_speed": 34.0, "mouth_reach": 14.0, "attack": "whip", "turn_rate": 8.0, "speed_ease": 1.4, "feel": "A burst of beats throws it up, then it folds and falls. You steer it in hops."},
 }

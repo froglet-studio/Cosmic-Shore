@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -173,6 +174,8 @@ def build(w):
                 w.rod([p + s * q * 27 + W.unit(p) * 36 for p in path], 7, 5, 36, roof, normal=W.unit)
             if m > 12:
                 lamp(w, path[m // 2] - W.unit(path[m // 2]) * 4, W.unit(path[m // 2]), dom, 22) if np.linalg.norm(path[m // 2]) > 500 else None
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], bough=W.TEAMS[1], root=W.TEAMS[1], strut=W.TEAMS[1], leaf=W.TEAMS[0], roof=W.TEAMS[0], floor=W.TEAMS[2], wall=W.TEAMS[2], stair=W.TEAMS[2], plank=W.TEAMS[2], rail=W.TEAMS[2], cord=W.TEAMS[2], lamp=W.TEAMS[2])
 
 
 D0 = T.spread(N, 641, jitter=0.25)[4]

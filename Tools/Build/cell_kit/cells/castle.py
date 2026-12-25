@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "castle"
@@ -215,6 +216,8 @@ def build(w):
                 wall(w, pole, lat, l0, l1, foot, top, team, trim, k % 3 == r % 3)
                 n += 1
     yards(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, tower=W.TEAMS[0], wall=W.TEAMS[1], keep=W.TEAMS[1], yard=W.TEAMS[2], roof=W.TEAMS[2], gate=W.TEAMS[2], walk=W.TEAMS[2], teeth=W.TEAMS[2], bridge=W.TEAMS[2], flag=W.TEAMS[2])
     land.first(w, "gate")
 
 

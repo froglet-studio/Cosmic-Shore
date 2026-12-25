@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has a Lovely Speaking Voice Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has a Lovely Speaking Voice
+  Description: A cave in the rocks, on the way to nearly everywhere. Three sirens live in it. They sit, and they sing, and sailors who hear them forget their wives and steer straight on to the stones. That is how it has always gone. The core is the youngest. She started on Monday. There has not been a wreck since. The ships still come in close, and then they put the oars out and go round at a very good speed, and wave. Her sisters have been kind. They have asked if she has ever thought of the harp. She has shut her eyes, and she is going for the high one. Down in the boat a man has taken the wax out of his ears, to be polite, and is putting it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e517d4769584c3a63479c4c7362b955, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbbe37c45ece984dd96ba99ed3463950, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 294028200
+    RestlessExitVolume: 294025000
+    FrenzyEnterVolume: 294082600
+    FrenzyExitVolume: 294073000

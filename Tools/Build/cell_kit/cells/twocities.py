@@ -95,9 +95,9 @@ def lower(w, R):
                 kind = int(rng.integers(3))
                 if rng.random() < 0.22 and tall < 260:           # a pair of low houses instead
                     for sx in (-1, 1):
-                        tower(w, W.unit(d * 455 + a * sx * 33), a, b, 455, tall * (0.6 if sx > 0 else 0.42), 46 * k, 96 * k, W.TEAMS[(f + i) % 3], W.TEAMS[(f + i + 1) % 3], 0)
+                        tower(w, W.unit(d * 455 + a * sx * 33), a, b, 455, tall * (0.6 if sx > 0 else 0.42), 46 * k, 96 * k, (W.JADE, W.GOLD)[f % 2], W.BLUE, 0)
                     continue
-                top = tower(w, d, a, b, 455, tall, 98 * k, 98 * k, W.TEAMS[(f // 2 + (i + j) % 2) % 3], W.TEAMS[(f // 2 + 2) % 3], kind)
+                top = tower(w, d, a, b, 455, tall, 98 * k, 98 * k, (W.JADE, W.GOLD)[f % 2], W.BLUE, kind)        # the standing city, a district to a colour
                 tops.append((d, top))
                 if kind == 0:
                     w.sow(d * (top + 12), d, (W.LEDGE, W.CLIMB)[(i + j) % 2])
@@ -134,7 +134,7 @@ def upper(w, R):
                     tall = min(tall, 1140 - np.linalg.norm(over, axis=1).max() - 95)
                 if tall < 60:
                     continue
-                tower(w, d, a, b, 1140, tall, 88, 88, W.TEAMS[(f // 2 + 1) % 3], W.TEAMS[(f // 2) % 3], 1 + (i * j) % 2, True)
+                tower(w, d, a, b, 1140, tall, 88, 88, W.RUBY, W.BLUE, 1 + (i * j) % 2, True)        # the hanging one, all ruby
                 if (i * 3 + j) % 4 == 0:
                     w.sow(d * (1132 - tall * 0.2) + a * 52, a, W.BASKET)
 

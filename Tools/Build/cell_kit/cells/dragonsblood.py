@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -88,6 +89,8 @@ def build(w):
     order = sorted(range(18), key=lambda k: k % 3)
     for k in order:
         tree(w, TREES[k], k, W.TEAMS[(k // 3 + k) % 3])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, trunk=W.TEAMS[1], root=W.TEAMS[1], fork=W.TEAMS[2], spike=W.TEAMS[0])
 
 
 D0 = TREES[0]

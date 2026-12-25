@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import setting
 import world as W
 
 KEY = "marblerun"
@@ -152,9 +153,20 @@ def ground(w):
             w.sow(d * 448, d, W.BED if i % 2 else W.CLIMB)
 
 
+def spare(w):
+    """The rest of the bag, tipped out: glass marbles with a twist in each, some big enough to go through."""
+    e = setting.Empty(w, W.unit(np.array([math.cos(math.radians(26)) * 0.5, math.sin(math.radians(26)), math.cos(math.radians(26)) * 0.866])), 330)
+    w.part = "marble"
+    for k, p in enumerate(e.places(23, 115, 330)):
+        q = W.unit(p)
+        n = W.unit(q * math.cos(2.2 * k) + W.tangent_pair(q)[k % 2] * math.sin(2.2 * k))
+        setting.marble(w, p, n, min(108, 0.80 * float(e.clear(p)[0])), W.TEAMS[k % 3])
+
+
 def build(w):
     for k in range(6):
         gutter(w, k)
+    spare(w)
     ground(w)
 
 

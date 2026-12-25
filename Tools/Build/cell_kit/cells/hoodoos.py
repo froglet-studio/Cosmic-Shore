@@ -167,7 +167,7 @@ def build(w):
         spire(w, d, top, along, k)
     fins(w, S)
     ground(w, S)
-    land.first(w, "cap", "spire")
+    land.first(w, "fin", "cap", "spire")
 
 
 def down(i, r, j, r2, side=0.0, fov=88):

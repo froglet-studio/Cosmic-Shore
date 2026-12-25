@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not a Cloud Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not a Cloud
+  Description: It went off with a small dry crack and this came out, five handfuls of it, much more than could possibly have been in there. It is not a cloud. It is not snow, or a sheep, though people have told travellers that it was a sheep. It is what a seed wears so as to be carried off by the wind, and it has been a good deal luckier than that. Fly in between two soft ones, round the core, behind them where the case is still sharp, and out. You are wearing some.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2256e65ba5bf6913d92406cb3167ce1d, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a942e5582fa6a4913d279a19d192933c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c04a84326df24184c0940278c0defd13, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 79446200
+    RestlessExitVolume: 79443000
+    FrenzyEnterVolume: 79493600
+    FrenzyExitVolume: 79484000

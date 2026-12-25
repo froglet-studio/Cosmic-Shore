@@ -9,6 +9,7 @@ import numpy as np
 import bodies as B
 import detail as D
 import ground as G
+import land
 import world as W
 
 KEY = "thehaul"
@@ -176,6 +177,7 @@ def build(w):
         if i % 3 == 0:
             w.sow(d * 428, d, (W.BED, W.CLIMB)[i // 3 % 2])
     B.plots(w, W.LEDGE, 10, parts=("track",))
+    land.first(w, "hub")
 
 
 _T = Track(MAIN, 1030, 94, 0.13, 0.4)

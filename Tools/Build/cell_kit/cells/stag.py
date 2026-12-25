@@ -10,6 +10,7 @@ import numpy as np
 import bodies as B
 import detail as D
 import room
+import setting
 import world as W
 
 KEY = "stag"
@@ -195,11 +196,21 @@ def bracken(w):
         n += 1
 
 
+def wood(w):
+    """The edge of the wood he has walked out of: boughs let down all round him, the first leaves turning."""
+    e = setting.Empty(w, Z, 640)
+    way = lambda p: np.cross(Y, p) - Y * 380 + 260 * X * math.sin(p @ Y / 200)
+    for k, L in enumerate(e.lines(20, way, 560, 125, 330)):
+        setting.bough(w, L, W.BLUE, HIDE, VELVET, 20, seed=k)
+
+
+
 def build(w):
     face(w)
     for m in (-1, 1):
         webs(w, antler(w, m))
     bracken(w)
+    wood(w)
     B.first(w, "eye", "nostril", "ear")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Won Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Won
+  Description: They began when the ice went. The core is Nought. Cross lives on the other side of the cave, and Cross goes first, and they play one game every morning on whatever bit of the wall is left. Nobody has ever won. If you both know what you are doing then nobody can. There are sixteen ways for it to come out like that, and they have had all of them, and they are all up here if you want to look. They do not say much. Cross says, your go. Nought says, well, well. This morning Cross made a mistake. It is the first one in nine thousand years. There is a game up there with one square still empty, and it is hers, and it would be three in a row. Nought saw it at once. She has been looking the other way for an hour now, and saying that it is ever so hard, and could she have a bit longer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e557f641d979490167940aeebab7772, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 443ee5a36ab35d7ccefbe49e2692fb94, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 326537200
+    RestlessExitVolume: 326534000
+    FrenzyEnterVolume: 326588600
+    FrenzyExitVolume: 326579000

@@ -7,9 +7,11 @@ import math
 
 import numpy as np
 
+import detail
 import bodies as B
 import detail as D
 import room
+import setting
 import world as W
 
 KEY = "wheel"
@@ -202,15 +204,24 @@ def hearts(w):
             break
 
 
+def around(w):
+    """The rest of the pond, tipped up on every side of them: pads, with a bud here and there."""
+    e = setting.Empty(w, N, 460)
+    for k, p in enumerate(e.places(24, 120, 300)):
+        setting.lilypad(w, p, W.unit(W.unit(p) + 0.5 * W.unit(np.array([math.sin(1.9 * k), math.cos(2.7 * k), math.sin(0.8 * k + 1)]))), 96 + 40 * ((k * 0.618) % 1), W.TEAMS[k % 2], W.BLUE, W.TEAMS[2] if k % 3 == 0 else None, 1.7 * k)
+
+
 def build(w):
     pair(w)
     water(w)
     reeds(w)
     hearts(w)
+    detail.paint(w, ripple=W.BLUE, reed=W.BLUE, blade=W.TEAMS[0], wing=W.TEAMS[2], **{"small heart": W.TEAMS[2], "his body": W.TEAMS[0], "her body": W.TEAMS[1]})
     B.first(w, "blade")
     B.plots(w, W.BASKET, 9, air=(600, 820))
     B.plots(w, W.WATER, 9, air=(700, 1080))
     B.plots(w, W.LEDGE, 6, parts=("reed",))
+    around(w)
     room.open_starts(w)
 
 

@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -110,6 +111,8 @@ def build(w):
                     if np.linalg.norm(c) < 1080:
                         w.add(c + AXIS * lift + o * lift * 0.9, W.frame(o, AXIS), (20, 7, 59), W.TEAMS[(i + (z > 0) - (z < 0)) % 3] if j % 4 else W.BLUE)
             w.sow(o * 760 + AXIS * (z + 38), AXIS, W.LEDGE)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, pits=W.TEAMS[0], ladder=W.TEAMS[2], rings=W.TEAMS[2], net=W.TEAMS[1], spiral=W.TEAMS[1], ray=W.TEAMS[1])
 
 
 A0 = (2 + 0.13 * math.sin(5.4)) * math.tau / 8

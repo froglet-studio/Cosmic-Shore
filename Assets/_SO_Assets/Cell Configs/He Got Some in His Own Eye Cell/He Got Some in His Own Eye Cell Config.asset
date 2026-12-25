@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Some in His Own Eye Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Some in His Own Eye
+  Description: The cave where the sand comes from. It is ten past eight in the evening, and all over the world people are lying in bed with their eyes open. The core is the sandman. He was filling the sack, and there was a draught. He went down in the middle of a word. He is having a lovely time. The sheep are all here. They come in at the back and go round by the wall, and jump the gate, and somebody a long way off is supposed to be counting. The first one has jumped. Nobody said one. It has gone back to the gate to ask. The one behind it has jumped as well, because it had got itself ready. That one is still in the air. It has been in the air for a while.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdde8e6343428cf58889f5585afe4ede, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36a6b1ca3d9f651a1e11aa02f974a51e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 319733200
+    RestlessExitVolume: 319730000
+    FrenzyEnterVolume: 319787600
+    FrenzyExitVolume: 319778000

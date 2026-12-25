@@ -13,7 +13,7 @@ import world as W
 
 KEY = "snowfall"
 SEED = 17
-PARTS = {"nucleus": "Druse", "membrane": "Fangs", "cytoplasm": ("Snowflake", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Snowflake", "streams"), "sky": "Abyss"}
 NAME = "Snowfall"
 DESCRIPTION = "A snowfall held still. Shoot down the hollow six-sided columns and dart between the arms of the great crystals. The smallest ones sting."
 ORIGIN = {
@@ -44,14 +44,14 @@ def column(w, at, axis, radius, length, dom, accent):
                 x = ((j + 0.5 + 0.5 * (r % 2)) / n - 0.5) * length
                 if abs(x) > length / 2 - 8 or (j + 2 * r + k) % 5 == 0:
                     continue
-                w.plate(at + p + axis * x, out, axis, (radius / (rows + 1) * 0.62, 4, length / n * 0.8), accent if j in (1, n - 2) else dom)
+                w.plate(at + p + axis * x, out, axis, (radius / (rows + 1) * 0.62, 1.2, length / n * 0.8), accent if j in (1, n - 2) else dom)
     w.part = "cap"                      # the plate: six sectors, each two bars that echo the hexagon, and a rib
     for end in (-1, 1):
         o = at + axis * end * (length / 2 + 6)
         for k in range(6):
             for q, (f, wide) in enumerate(((1.16, 9), (1.42, 7), (1.68, 9))):
                 a, b = corner(k) * radius * f, corner(k + 1) * radius * f
-                w.rod([o + a + (b - a) * 0.10, o + a + (b - a) * 0.90], wide, 4, 24, dom if q != 1 else accent, normal=axis)
+                w.rod([o + a + (b - a) * 0.10, o + a + (b - a) * 0.90], wide, 1.6, 24, dom if q != 1 else accent, normal=axis)
             w.rod([o + corner(k) * radius * 1.06, o + corner(k) * radius * 1.95], 7, 5, 22, W.BLUE, normal=axis, taper=lambda t: 1.2 - 0.5 * t)
             if end > 0 and k % 2 == 0:
                 w.sow(o + corner(k) * radius * 2.0, corner(k), W.BED)
@@ -105,7 +105,7 @@ def frost(w, rng):
         a0 = rng.uniform(0, math.tau)
         for k in range(3):
             a = a0 + k * math.tau / 3
-            tips.append((d, u * math.cos(a) + v * math.sin(a), W.TEAMS[i % 3], ()))
+            tips.append((d, u * math.cos(a) + v * math.sin(a), W.TEAMS[2], ()))
     for order, long, apart in ((0, 13, 0.10), (1, 8, 0.050), (2, 3, 0.034)):
         nxt = []
         for d, go, dom, parent in tips:
@@ -124,7 +124,7 @@ def crystal(w, at, axis, size, habit, dom):
     if habit == 1:
         w.rod([at - axis * size, at + axis * size], 5, 5, size, W.BLUE)
         for m in (-1, 1):
-            w.ring(at + axis * m * size * 1.1, axis, size * 0.42, 4, 3, 6, dom)
+            w.ring(at + axis * m * size * 1.1, axis, size * 0.42, 6, 5, 6, dom)
         return
     for k in range(6):
         a = k * math.tau / 6
@@ -133,9 +133,9 @@ def crystal(w, at, axis, size, habit, dom):
             w.rod([at + o * size * 0.15, at + o * size], 4, 3, size * 0.44, W.BLUE, normal=axis)
             for m in (-1, 1):
                 b = o * 0.5 + np.cross(axis, o) * 0.866 * m
-                w.rod([at + o * size * 0.55 + b * 2, at + o * size * 0.55 + b * size * 0.36], 3.4, 2.6, size * 0.36, dom, normal=axis)
+                w.rod([at + o * size * 0.55 + b * 2, at + o * size * 0.55 + b * size * 0.36], 6.4, 6.4, size * 0.36, dom, normal=axis)
         else:
-            w.plate(at + o * size * 0.5, axis, np.cross(axis, o), (size * 0.36, 2.6, size * 0.5), dom)
+            w.plate(at + o * size * 0.5, axis, np.cross(axis, o), (size * 0.40, 13, size * 0.5), dom)
             w.plate(at + o * size * 0.86, axis, np.cross(axis, o), (size * 0.12, 3.4, size * 0.94), W.BLUE)
 
 
@@ -147,7 +147,7 @@ def flurry(w, rng):
         size = 13 + 24 * rng.random() ** 1.8
         p = d * rng.uniform(490, 1130)
         if n < 140 and clear.free(p, size + 14) and all(np.linalg.norm(p - s) > r + size for s, r in w.flakes):
-            crystal(w, p, W.unit(rng.normal(size=3) + d), size, n % 5 % 3, W.TEAMS[n % 3])
+            crystal(w, p, W.unit(rng.normal(size=3) + d), size, n % 5 % 3, W.TEAMS[1])
             clear.see()
             n += 1
 
@@ -159,7 +159,7 @@ def build(w):
         lean = W.unit(np.cross(d, dirs[(i + 4) % 9]))
         r = (72, 60, 84)[i % 3]
         # each tube points at a flake: they are the straight runs between the crystals
-        column(w, d * (690 + 60 * math.sin(i * 2.4)), W.unit(lean + d * 0.25), r, (330, 420, 270)[i % 3], W.TEAMS[i % 3], W.TEAMS[(i + 1) % 3])
+        column(w, d * (690 + 60 * math.sin(i * 2.4)), W.unit(lean + d * 0.25), r, (330, 420, 270)[i % 3], W.TEAMS[0], W.TEAMS[2])
     # greatest first: each takes the first place, of many tried, where its whole disc hangs clear
     for kind, count, reach, shell in ((W.WATER, 7, 47 * 1.35 * 3.3, 860.0), (W.BASKET, 6, 47 * 3.6, 760.0), (W.CLIMB, 9, 47 * 1.7, 560.0)):
         left = count
