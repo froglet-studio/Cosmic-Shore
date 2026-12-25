@@ -33631,3 +33631,12 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Living Bridges: along a deck between the rails, and between two storeys. Boojums: the ring of hoops once round.
 - [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
 - [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
+
+## 🔴 Hedge Maze, Barnacles, Gill Hall and Fiddleheads, reworked (2026-12-25)
+
+Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
+
+1. **Hedge Maze**: race between two hedges and out under an arch. Do the hedges read as clipped walls, and is there room to turn?
+2. **Barnacles**: fly past an open shell. Can you tell shell, feelers and stalk apart by colour?
+3. **Gill Hall**: go up a stem and out between two gills. Is the gap wide enough, and do the plants stay clear of the six great mushrooms?
+4. **Fiddleheads**: follow a great fern head round its coil to the middle. Does it read as a fern from the far wall?
