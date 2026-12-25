@@ -89,7 +89,7 @@ def modules(w):
             c = p + d * 134
             node = R == 58
             w.part = "module"
-            A, B = W.TEAMS[(g + j) % 3 if not node else 2], W.TEAMS[(g + 1) % 3]
+            A, B = (W.TEAMS[2], W.TEAMS[2]) if node else (W.BLUE, W.TEAMS[k])     # white, with its ring's own colour at the ends; nodes gold
             drum(w, c, go, d, L, R, 12, 2 if node else 4, A, B, None if node else (0, 3), 17 if not node else 0)
             w.part = "strut"
             for q in (-1, 1):
@@ -101,7 +101,7 @@ def modules(w):
                         e = math.tau * (i + 0.5) / (8 - 2 * q)
                         v = go * math.cos(e) + a * math.sin(e)
                         w.plate(c + d * h + v * r, W.unit(v * math.cos(tilt) + d * math.sin(tilt)), np.cross(d, v), (22, 6, 2 * r * math.tan(math.pi / (8 - 2 * q)) * 0.9), W.BLUE)
-                dish(w, c + a * 132, W.unit(a + d * 0.5), 62, W.TEAMS[(g + 1) % 3])
+                dish(w, c + a * 132, W.unit(a + d * 0.5), 62, W.TEAMS[1 - k])
                 w.part = "strut"
                 w.rod([c + a * 60, c + a * 126], 8, 8, 33, W.BLUE)
                 w.sow(c - a * 64, -a, W.CLIMB)
@@ -148,7 +148,7 @@ def wings(w):
                             c = p + mast * (104 + 37 * q) + x * u * (30 + 40 * h)
                             if not 440 < np.linalg.norm(c) < 1130:
                                 continue
-                            w.plate(c, n, mast, (37, 5, 34), W.TEAMS[(j + k) % 3] if (q + h) % 2 else W.TEAMS[(j + k + 1) % 3])
+                            w.plate(c, n, mast, (37, 5, 34), W.BLUE if q % 4 == 3 else W.TEAMS[2])     # gold, with a pale fold every fourth row
 
 
 def shuttle(w):

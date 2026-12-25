@@ -30,8 +30,8 @@ def lily(w, d, o, H, R, dom, tongue, k):
     way = lambda t: foot + d * H * t + o * (-0.10 * H * math.sin(math.pi * t))
     n = 12
     rad = lambda t: R * (0.26 + 0.52 * t ** 1.3)
-    w.part = "pipe"                                             # staves turn half round on the way up; every third stands proud
-    T.stem(w, [way(t) for t in np.linspace(0, 1, 26)], rad, n, 40, lambda j, i: tongue if i % 4 == 0 else dom, thick=6, twist=math.pi, furrow=0.10)
+    w.part = "pipe"                                             # staves turn half round on the way up; pale veins between them
+    T.stem(w, [way(t) for t in np.linspace(0, 1, 26)], rad, n, 40, lambda j, i: W.BLUE if i % 5 == 0 else dom, thick=6, twist=math.pi, furrow=0.10)
     c = way(1.0) + d * R * 0.46 + o * R * 0.34                   # the hood: a dome, open below in front
     door = W.unit(o * 0.80 - d * 0.62)
     w.part = "hood"
@@ -120,7 +120,7 @@ SHOTS = {
     "mouth": {"pos": (D0 * 790 + O0 * 330).tolist(), "target": (D0 * 960).tolist(), "fov": 88},
     "inside": {"pos": (D0 * 780 - O0 * 40).tolist(), "target": (D0 * 1000 + O0 * 60).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Sundew", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "CottonGrass", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},
