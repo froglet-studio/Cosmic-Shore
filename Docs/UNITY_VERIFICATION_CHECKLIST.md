@@ -33636,7 +33636,7 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Nurse Logs: down a hollow log, and along a colonnade where the log is gone. Catkins: up the inside of a tassel.
 - [ ] Conkers: between a split husk and its seed. Honesty: through a torn moon. The Coppice: down the middle of a tall ring.
 
-## 🔴 Hedge Maze, Barnacles, Gill Hall, Fiddleheads, Thistledown and Lotus, reworked (2026-12-25)
+## 🔴 Hedge Maze, Barnacles, Gill Hall, Fiddleheads, Thistledown, Lotus, Plumes and Fairy Rings, reworked (2026-12-25)
 
 Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 
@@ -33646,3 +33646,5 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 4. **Fiddleheads**: wait two minutes, then follow a fern round its coil. Does the gold root read apart from the ferns?
 5. **Thistledown**: ride the gold seeds from head to head. Is the stream clear against the dark sky?
 6. **Lotus**: wait two minutes, then drop into a bowl. Do teal pads, purple petals and gold pods read apart?
+7. **Plumes**: wait two minutes, then fly between the standing feathers. Do they show against the dark sky?
+8. **Fairy Rings**: wait two minutes, then follow a gold rope from pagoda to pagoda. Can you see the next one from each?
