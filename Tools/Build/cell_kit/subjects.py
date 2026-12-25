@@ -71,6 +71,8 @@ GROUPS = (
     ("chloroplast", "thylakoid", "light works"),
     ("pluteus", "urchin"),
     ("magnetotactic", "due north"),
+    ("nuclear pore", "importin", "gate in the wall"),
+    ("osteon", "osteoclast", "inside of a bone"),
 )
 
 
