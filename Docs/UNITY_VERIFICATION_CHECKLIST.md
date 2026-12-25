@@ -2024,6 +2024,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 39. **Tern**, already in the game, redrawn on its six prisms: ride it beside the Gull and the Swallow. Can you tell the three apart from fifty units, and does a sting ride each streamer?
 40. **Otter, Lemur, Kingfisher, Macaw, WhaleShark, Chameleon**: ride each. Does the lemur's ringed tail swing round last, do the chameleon's two coils tighten and let go without crossing, and can you count the whale shark's spots from fifty units?
 41. **Manatee, Vulture, SeaDragon, MantisShrimp, AntLion, MuskOx, Kitten, Mouse**: ride each. Does the musk ox's coat swing a moment after its limbs, do the sea dragon's blades drift without crossing its body, and is the mouse still a mouse from fifty units, tail and all?
+42. **Moth** (a tiger moth), **Kestrel**, **Mote** (a herring), **Midge** (a mosquito): old sketches redrawn on their own prism counts. Put forty Motes together: do they flash as one shoal? Does the Moth's flutter stay a flutter and not a blur, and can you still see the Midge from thirty units?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

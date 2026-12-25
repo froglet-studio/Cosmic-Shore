@@ -1287,6 +1287,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 824492891dc93d54cec94e35c2a558ae, type: 2}
     - {fileID: 11400000, guid: c4b8f580570e272ae40fb60804159bae, type: 2}
     - {fileID: 11400000, guid: 798ec3a92fe309adf48daacfa8d38c53, type: 2}
+  - Name: Moth
+    ElementConfigs:
+    - {fileID: 11400000, guid: 344c3a3951a3df85b2603e81adbb4aa2, type: 2}
+    - {fileID: 11400000, guid: b13131f5dc3aaf9b37dc8cd053583014, type: 2}
+    - {fileID: 11400000, guid: 46cfceae6283186e5c6092b7c6e4a692, type: 2}
+    - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}
+  - Name: Kestrel
+    ElementConfigs:
+    - {fileID: 11400000, guid: 540ed58b7b308bc55a08378e25ed5e27, type: 2}
+    - {fileID: 11400000, guid: bb49e5ba4f2fac4ec1a817f6a111d893, type: 2}
+    - {fileID: 11400000, guid: 2749af851ad711ce85e6cfbac388fd16, type: 2}
+    - {fileID: 11400000, guid: faf68df6c77a66f11a7a1bc6b99635e7, type: 2}
+  - Name: Mote
+    ElementConfigs:
+    - {fileID: 11400000, guid: c99b1bea12606c189563205e6a5f7646, type: 2}
+    - {fileID: 11400000, guid: d8ffe30b86a2476ba250da5b10a0307a, type: 2}
+    - {fileID: 11400000, guid: 24e132efbca06216242a1926f34fb263, type: 2}
+    - {fileID: 11400000, guid: 0c48fcbfa434d1356517f3fc12efdd78, type: 2}
+  - Name: Midge
+    ElementConfigs:
+    - {fileID: 11400000, guid: bb17269dfb7b3c22b72cc75ee42fbf57, type: 2}
+    - {fileID: 11400000, guid: dd3097d18a1b7f338ecff2019c42fc11, type: 2}
+    - {fileID: 11400000, guid: 2166e591a8aa61b1b06b146809b91815, type: 2}
+    - {fileID: 11400000, guid: b5c61171524e4c237cd2c37b09e82099, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2631,6 +2655,14 @@ MonoBehaviour:
     Description: "A head too big for it, two sharp triangles, long whiskers. Everything that moves is a toy. You are moving."
   - Species: Mouse
     Description: "Two round lobes as big as its face, and a tail as long as the rest of it. You heard it before you saw it."
+  - Species: Moth
+    Description: "A fat furred body, wavy bands on its sails and a comb on each feeler. It is not lost. It is looking for a light."
+  - Species: Kestrel
+    Description: "Long pointed blades, and a tail spread to a full fan with a dark band along the end. It hangs still. Something below should not."
+  - Species: Mote
+    Description: "A bright slip of a fish, all scales and one deep fork. Alone it is nothing. It is never alone."
+  - Species: Midge
+    Description: "Six bent hairs, two glass blades and one long needle. You will hear it before you find it."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
