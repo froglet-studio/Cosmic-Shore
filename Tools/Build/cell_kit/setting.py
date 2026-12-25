@@ -7,7 +7,7 @@
 
 and a few things to put there, each with the colours handed in: `feather`, `pondweed`, `eddy`, `page`, `waveform`, `bough`, `shoal`,
 `scale`, `gull`, `swell`, `flake`, `card`, `burst`, `lantern`, `punched`, `seagrass`, `bubbles`, `meteor`, `cloud`, `sugar`, `biscuit`, `kite`,
-`drop`, `marble`, `camel`, `reed`, `parasol`, `ink`, `clock`. They are made for
+`drop`, `marble`, `camel`, `reed`, `parasol`, `ink`, `clock`, `bell`, `lilypad`, `maple`, `moth`, `blossom`. They are made for
 the cells that first needed them. Choose what the subject itself would leave in the air, and never the same for two neighbours.
 """
 from __future__ import annotations
@@ -614,3 +614,100 @@ def clock(w, c, face, up, size, case, hand, tick=W.BLUE, seed=0):
         for a, long, fat in ((0.9 * seed + m, 0.30, 0.055), (2.6 * seed - m, 0.20, 0.075)):
             d = up * math.cos(a) + s * math.sin(a)
             w.plate(o + d * size * long * 0.5, face, d, (size * fat, size * 0.05, size * long), hand)
+
+
+def bell(w, c, up, swing, size, dom, clapper, sound=W.BLUE):
+    """A bell caught at the top of its swing, mouth out, with its clapper against the lip and the sound just leaving it."""
+    a = W.unit(-up + swing)
+    x, y = W.tangent_pair(a)
+    for h, r, long, lean in ((-0.42, 0.24, 0.20, 0.9), (-0.22, 0.34, 0.26, 0.25), (0.06, 0.39, 0.28, 0.12), (0.34, 0.47, 0.28, 0.35), (0.56, 0.62, 0.20, 0.75)):
+        n = max(7, int(math.tau * r * size / 34))
+        w.part = "bell"
+        for j in range(n):
+            f = math.tau * j / n
+            o = x * math.cos(f) + y * math.sin(f)
+            w.plate(c + a * h * size + o * r * size, W.unit(o - a * lean), W.unit(a + o * lean), (math.tau * r * size / n * 0.88, 9, long * size * 0.95), dom)
+    s = W.unit(swing - a * (swing @ a)) if abs(W.unit(swing) @ a) < 0.99 else x
+    w.part = "clapper"
+    w.rod([c - a * size * 0.25, c + a * size * 0.25 + s * size * 0.18, c + a * size * 0.62 + s * size * 0.40], 13, 13, 30, clapper, normal=y)
+    w.part = "peal"
+    for k in (1, 2):
+        for j in range(5 + 2 * k):
+            f = (j - (4 + 2 * k) / 2) * 0.17
+            o = a * math.cos(f) + s * math.sin(f)
+            w.plate(c + a * size * 0.3 + o * size * (0.75 + 0.36 * k), np.cross(o, np.cross(a, s)), np.cross(np.cross(a, s), o), (7, 26, size * 0.17 * (0.75 + 0.36 * k) * 0.8), sound)
+
+
+def lilypad(w, c, up, R, dom, rim, flower=None, turn=0.0):
+    """A lily pad with its notch and a turned-up edge, trailing its stalk; every so often a bud beside it."""
+    x, y = W.tangent_pair(up)
+    for r, n, part in ((0.22, 6, "pad"), (0.50, 11, "pad"), (0.79, 17, "pad"), (0.98, 21, "pad rim")):
+        for j in range(n):
+            f = math.tau * (j + 0.5) / n
+            if min(f, math.tau - f) * r < 0.17:
+                continue
+            o = x * math.cos(f + turn) + y * math.sin(f + turn)
+            w.part = part
+            lift = 0.06 * R if r > 0.9 else 0
+            w.plate(c + o * R * r + up * lift, W.unit(up - o * (0.9 if r > 0.9 else 0)), o, (math.tau * R * r / n * 0.90, 7, R * (0.27 if r < 0.9 else 0.13)), rim if r > 0.9 else dom)
+    w.part = "stalk"
+    w.rod([c - up * (14 + 30 * i) + x * 26 * math.sin(0.55 * i + turn) for i in range(5)], 11, 10, 27, W.BLUE, normal=y, taper=lambda t: 1.1 - 0.4 * t)
+    if flower:
+        w.part = "bud"
+        q = c + (x * math.cos(turn) + y * math.sin(turn)) * R * 0.75 + up * 26
+        for j in range(7):
+            f = math.tau * j / 7
+            o = x * math.cos(f) + y * math.sin(f)
+            w.plate(q + o * 24 + up * 14, W.unit(o - up * 0.5), W.unit(up + o * 0.5), (18, 7, 58), flower)
+
+
+def maple(w, c, n, up, R, dom, vein=W.BLUE):
+    """A maple leaf coming down: five points, a vein up each, and the stalk it let go by."""
+    up = W.unit(up - n * (up @ n))
+    s = np.cross(n, up)
+    w.part = "maple leaf"
+    for a, long, fat in ((0.0, 1.0, 0.40), (0.95, 0.86, 0.36), (-0.95, 0.86, 0.36), (1.95, 0.55, 0.26), (-1.95, 0.55, 0.26)):
+        d = up * math.cos(a) + s * math.sin(a)
+        e = np.cross(n, d)
+        w.plate(c + d * R * (0.12 + long / 2), n, d, (R * 0.045, 9, R * long * 0.94), vein)
+        for m in (-1, 1):
+            for t, k in ((0.40, 1.0), (0.66, 0.70), (0.90, 0.36)):           # each side of a point is three blades, clear of the vein
+                w.plate(c + d * R * (0.12 + long * t) + e * m * R * (0.035 + fat * k * 0.36), W.unit(n - e * m * 0.22), W.unit(d + e * m * 0.10), (R * fat * k * 0.66, 6, R * long * 0.23), dom)
+    w.rod([c - up * R * 0.10, c - up * R * 0.40 + s * R * 0.05, c - up * R * 0.72 + s * R * 0.17], 8, 8, 24, vein, normal=n)
+
+
+def moth(w, c, ahead, up, size, wing, body, beat=0.4):
+    """A moth, broad in the wing, with a spot on each, and feelers like combs."""
+    up = W.unit(up - ahead * (up @ ahead))
+    s = np.cross(up, ahead)
+    w.part = "moth body"
+    for i in range(6):
+        w.ring(c + ahead * size * (0.26 - 0.14 * i), ahead, size * (0.05, 0.085, 0.09, 0.07, 0.055, 0.035)[i], size * 0.12, 7, 6, body, face="out")
+    w.part = "moth"
+    for m in (-1, 1):
+        d = W.unit(s * m * math.cos(beat) + up * math.sin(beat))
+        n = W.unit(np.cross(ahead, d))
+        for sweep, long, wide, k in ((0.42, 0.92, 0.17, 5), (-0.55, 0.62, 0.17, 4)):
+            for i in range(k):
+                a = sweep + (i - (k - 1) / 2) * 0.24
+                e = W.unit(d * math.cos(a) + ahead * math.sin(a))
+                long_ = long * (1 - 0.10 * abs(i - k + 1.5)) if sweep > 0 else long
+                for t in (0.30, 0.60, 0.88):
+                    w.plate(c + e * size * (0.10 + long_ * t), n, e, (size * wide * (0.45 + 0.85 * t), 6, size * long_ * 0.27), wing if not (t == 0.60 and i == k // 2) else W.BLUE)
+        b = c + ahead * size * 0.34 + s * m * size * 0.05
+        w.rod([b, b + W.unit(ahead + s * m * 0.7) * size * 0.20, b + W.unit(ahead + s * m * 1.0) * size * 0.42], size * 0.06, 5, size * 0.09, body, normal=up, taper=lambda t: 1.2 - 0.8 * t)
+
+
+def blossom(w, c, up, R, dom, cup, tip=W.BLUE):
+    """Gum blossom: a wooden cup, and out of it nothing but threads, each with a bead on the end."""
+    x, y = W.tangent_pair(up)
+    w.part = "gum cup"
+    for h, r, lean in ((-0.34, 0.17, 0.7), (-0.12, 0.27, 0.2)):
+        w.ring(c + up * h * R, up, r * R, R * 0.22, 8, 8, cup, face="out")
+    w.part = "gum blossom"
+    for k in range(26):
+        t = (k + 0.5) / 26
+        a, b = 2.39996 * k, 1.35 * math.sqrt(t)
+        d = up * math.cos(b) + (x * math.cos(a) + y * math.sin(a)) * math.sin(b)
+        w.plate(c + (x * math.cos(a) + y * math.sin(a)) * R * 0.20 * math.sqrt(t) + d * R * 0.55, W.tangent_pair(d)[0], d, (8, 8, R * 0.82), dom)
+        w.plate(c + (x * math.cos(a) + y * math.sin(a)) * R * 0.20 * math.sqrt(t) + d * R * 1.04, d, W.tangent_pair(d)[0], (15, 11, 15), tip)
