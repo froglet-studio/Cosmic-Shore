@@ -100,7 +100,9 @@ class Config7:
     damage_per_form: int = 1
     reseed_p: float = 0.34       # 1.0 = hybrid3d's policy (worst always reseeded: pool age ~2 draws, overgrowth past ~300 steps untrained)
     damage_p: float = 0.5
-    policy_switch_step: int = 0  # record only: the step a run switched from the old reseed policy (0 = from the start)
+    form_norm: bool = True       # weigh each animal's shape loss by 1 / (error of an empty grid on it): faint animals
+    norm_switch_step: int = 0    # (dragonfly, nettle) otherwise learn that dying costs almost nothing; m1/m2 switched mid-run
+    policy_switch_step: int = 0  # before this step the old policy (always reseed + damage) is used; m1 switched at 1150, m2 at 900
     pool_per_form: int = 96
     period: int = 8
     window: int = 5
@@ -140,6 +142,8 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
     k = 2 * cfg.dust_dilate + 1
     near = F.max_pool3d(union[:, None], k, 1, cfg.dust_dilate)[:, 0]
     outside = 1.0 - near                                                # where the animal never is
+    e0 = (fr ** 2).flatten(2).mean(-1).min(1).values                     # [F] empty-grid error per animal
+    fw = e0.mean() / e0                                                  # dragonfly x12, nettle x6, jelly x0.45
     ca = CA3D(16, 128, cfg.fire_rate)
     if resume:
         ca.load_state_dict(torch.load(os.path.join(out_dir, "model.pt")))
@@ -196,10 +200,11 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                     e = frame_mse(x0[sl], fr[f]).min(1).values
                     o = torch.argsort(e, descending=True).numpy() + j * cfg.per_form
                     x0[sl], idx[sl] = x0[o].clone(), idx[o]
-                    if rng.random() < cfg.reseed_p:                     # worst -> seed (not always: samples must AGE
+                    old_policy = step < cfg.policy_switch_step
+                    if old_policy or rng.random() < cfg.reseed_p:                     # worst -> seed (not always: samples must AGE
                         x0[j * cfg.per_form] = seeds[f]                 # or long-horizon growth is never trained)
                         seeded[j] = True
-                    if cfg.damage_per_form and rng.random() < cfg.damage_p:
+                    if cfg.damage_per_form and (old_policy or rng.random() < cfg.damage_p):
                         d = cfg.damage_per_form
                         x0[(j + 1) * cfg.per_form - d:(j + 1) * cfg.per_form] *= sphere_damage(d, *GRID, rng)
             n = int(rng.integers(cfg.min_iter, cfg.max_iter + 1))
@@ -248,7 +253,10 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                 free = cost[torch.arange(cost.shape[0]), cost.detach().argmin(1)]
                 lf = torch.cat([seed_cost[:1], free[1:]]) if seeded[j] else free
             losses.append(lf)
-        shape_loss = torch.cat(losses).mean()
+        if cfg.form_norm and step >= cfg.norm_switch_step:
+            shape_loss = torch.cat([l * fw[f] for f, l in zip(fsel, losses)]).mean()
+        else:
+            shape_loss = torch.cat(losses).mean()
         gl = torch.zeros(()); dl = torch.zeros(()); sp = torch.zeros(()); hz = torch.zeros(())
         out_b = outside[form]
         for s in snaps:
