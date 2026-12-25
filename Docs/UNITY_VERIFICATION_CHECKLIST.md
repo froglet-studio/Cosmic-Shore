@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Still Falling and Behind the Eyes (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Still Falling** (a deep hole): follow the shelf round and down, then leave by a door that stands open. Can the three open doors be told from the shut ones? Is there room between the falling things at full speed?
+2. **Behind the Eyes** (inside a robot's head): do the two windows read as eyes and the bars as a mouth? The glow in each glass valve is dangerous: is that plain?
+
 ## 🔴 Nobody Home and A Little Wider (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
