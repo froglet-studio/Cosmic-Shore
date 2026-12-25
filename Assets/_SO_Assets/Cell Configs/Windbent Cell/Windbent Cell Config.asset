@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Windbent Cell Config
   m_EditorClassIdentifier:
   CellName: Windbent
-  Description: Twenty four old trees, all bowed the same way by one wind. Fly with it from crown to crown, or turn into it and thread the bare side of the trunks.
+  Description: Old trees at the edge of where trees can stand, all bowed the same way by one wind. Fly with it from crown to crown, or turn into it and thread the bare side of the trunks.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
   Difficulty: 1
   CellEndGameScore: 0
@@ -28,11 +28,11 @@ MonoBehaviour:
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 28500
-    RestlessExit: 28300
-    FrenzyEnter: 63800
-    FrenzyExit: 63200
-    RestlessEnterVolume: 9515200
-    RestlessExitVolume: 9512000
-    FrenzyEnterVolume: 9817600
-    FrenzyExitVolume: 9808000
+    RestlessEnter: 25800
+    RestlessExit: 25600
+    FrenzyEnter: 61000
+    FrenzyExit: 60400
+    RestlessEnterVolume: 9053200
+    RestlessExitVolume: 9050000
+    FrenzyEnterVolume: 9355600
+    FrenzyExitVolume: 9346000

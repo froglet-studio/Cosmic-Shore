@@ -70,22 +70,21 @@ def row(w, line, r, gap, wide, thick, tall, waves, teams, tag):
         side = np.cross(up, go)
         turn = s / long * waves
         a = lean(turn)
+        team = teams[int(turn / waves * len(teams))]             # whoever set out that stretch used one set
         h = tall * (1 + 0.16 * math.exp(-((turn % 1) - 0.5) ** 2 / 0.02))
         stand = up * math.cos(a) + go * math.sin(a)
         face = go * math.cos(a) - up * math.sin(a)
-        team = teams[int(turn) % len(teams)]
-        next_team = teams[(int(turn) + 1) % len(teams)]
         foot = q + go * thick * 0.5
         w.plate(foot + stand * h * 0.36, face, stand, (wide, thick, h * 0.66), team)
-        w.plate(foot + stand * h * 0.86, face, stand, (wide, thick, h * 0.24), W.BLUE if i % 2 else next_team)
-        if tag == "high":                                       # its number, on both faces, cut out of the neighbour's colour
+        w.plate(foot + stand * h * 0.86, face, stand, (wide, thick, h * 0.24), W.BLUE)
+        if tag == "high":                                       # its number, on both faces, in white
             w.part = "pip"
             for x, y in PIPS[(i // 4) % 5 + 1]:
                 for sgn in (-1, 1):
-                    w.plate(foot + stand * h * (0.37 + 0.17 * y) + side * x * wide * 0.27 + face * sgn * (thick / 2 + 4), face, stand, (16, 5, 16), W.BLUE if i % 4 else next_team)
+                    w.plate(foot + stand * h * (0.37 + 0.17 * y) + side * x * wide * 0.27 + face * sgn * (thick / 2 + 4), face, stand, (16, 5, 16), W.BLUE)
             w.part = tag
         if a > 0.9 or i % 3 == 0:                                # the road under them
-            w.plate(q - up * 9, up, go, (wide * 1.16, 7, gap * (0.92 if a > 0.9 else 2.7)), next_team if a > 0.9 else W.BLUE)
+            w.plate(q - up * 9, up, go, (wide * 1.16, 7, gap * (0.92 if a > 0.9 else 2.7)), W.BLUE)
         if i % 37 == 5:
             p = q + side * wide * 0.78
             w.sow(p, up, W.LEDGE if tag == "high" else W.CLIMB)
@@ -109,11 +108,11 @@ def towers(w):
             a, b = (u, v) if f % 2 else (v, u)
             size = 74 - 2.6 * f
             c = d * (462 + 27 * f)
-            team = W.TEAMS[(laid + f // 3) % 3]
+            team = W.GOLD
             for s in (-1, 1):                                   # two on edge, then a floor across them
                 w.plate(c + a * s * size * 0.36, a, b, (18, 9, size), team if s > 0 else W.BLUE)
             if f % 2:
-                w.plate(c + d * 13, d, a, (size * 0.8, 6, size), W.TEAMS[(laid + 1 + f // 3) % 3])
+                w.plate(c + d * 13, d, a, (size * 0.8, 6, size), W.GOLD)
         w.sow(d * (462 + 27 * floors), d, W.BASKET)
         room.see()
         laid += 1
@@ -129,7 +128,7 @@ def ground(w):
         g, s = u * math.cos(a) + v * math.sin(a), v * math.cos(a) - u * math.sin(a)
         for half in (-1, 1):
             c = d * 446 + g * half * 21
-            w.plate(c, d, g, (42, 7, 36), W.TEAMS[(i + (half > 0)) % 3])
+            w.plate(c, d, g, (42, 7, 36), W.GOLD if half > 0 else W.BLUE)
             for x, y in PIPS[(i * 3 + half) % 5 + 1]:
                 w.plate(c + d * 7 + g * x * 10 + s * y * 11, d, g, (7, 5, 7), W.BLUE)
         if i % 9 == 0:
@@ -137,8 +136,8 @@ def ground(w):
 
 
 def build(w):
-    row(w, coil, lambda t: 600 + 45 * math.sin(math.tau * 6 * t * 0.5), 27, 66, 9, 92, 15, [W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]], "low")
-    row(w, seam, lambda t: 890 + 70 * math.sin(math.tau * 3 * t), 42, 120, 12, 165, 12, [W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]], "high")
+    row(w, coil, lambda t: 600 + 45 * math.sin(math.tau * 6 * t * 0.5), 27, 66, 9, 92, 15, [W.JADE], "low")
+    row(w, seam, lambda t: 890 + 70 * math.sin(math.tau * 3 * t), 42, 120, 12, 165, 12, [W.RUBY] * 7 + [W.GOLD] * 5, "high")
     ground(w)
     towers(w)
 

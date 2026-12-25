@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -132,6 +133,8 @@ def build(w):
             c = T.ground(d, o, 235, 58)
             if max(float(W.unit(c) @ e) for q, e in enumerate(feet) if q != i) < 0.93 and (i + j) % 2:
                 cone(w, c, W.unit(np.cross(W.unit(c), o) + o * 0.4), 52, 170, fruit, lip, i * 3 + j)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, scale=W.TEAMS[1], trunk=W.TEAMS[1], bough=W.TEAMS[0], lip=W.TEAMS[2], candle=W.TEAMS[2], hook=W.TEAMS[2], leaf=W.TEAMS[0], cap=W.TEAMS[0])
 
 
 D0 = T.spread(N, 821, jitter=0.35)[2]

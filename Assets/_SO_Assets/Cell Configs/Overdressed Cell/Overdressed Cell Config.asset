@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Overdressed Cell Config
+  m_EditorClassIdentifier:
+  CellName: Overdressed
+  Description: A single cell in a suit of armour it made itself, out of wheels. Every wheel is grown inside, spokes and all, pushed out through the skin and tucked over the rim of its neighbour. Some of them are trumpets. Nobody has ever found out what the suit is for. Fly down a trumpet to the hub, along under the rims, and out by the place where one has dropped off. The rest of it is on its way to being a white cliff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d28fadfb9f11dfdbba68d92f62d4fd74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faa9ef3b72d710440167439e87855654, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 33349200
+    RestlessExitVolume: 33346000
+    FrenzyEnterVolume: 33396600
+    FrenzyExitVolume: 33387000

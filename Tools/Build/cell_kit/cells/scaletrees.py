@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -141,6 +142,8 @@ def build(w):
         for j in range(2):
             o = T.round_about(d, k + j * 2.6)
             horsetail(w, W.unit(d * T.FLOOR + o * (30 + 62 * j)), 420 - 130 * j - 25 * (k % 3), 17 - 4 * j, dom, k + j)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, bark=W.TEAMS[1], root=W.TEAMS[1], fork=W.TEAMS[0], leaf=W.TEAMS[0], reed=W.TEAMS[2], whorl=W.TEAMS[2])
 
 
 D0 = OLD[2]

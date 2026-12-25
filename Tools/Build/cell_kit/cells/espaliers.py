@@ -7,6 +7,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -113,6 +115,9 @@ def tree(w, d, k, kind, dom):
 def build(w):
     for k, d in enumerate(FEET):
         tree(w, d, k, KINDS[k], DOMS[k])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, shoot=W.TEAMS[1], leaf=W.TEAMS[0], trunk=W.TEAMS[2], post=W.TEAMS[2], hoop=W.TEAMS[2], pear=W.TEAMS[2])
+    land.first(w, "pear")
 
 
 D0, D1 = FEET[0], FEET[3]

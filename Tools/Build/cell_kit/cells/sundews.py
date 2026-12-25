@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -107,6 +108,8 @@ def plant(w, d, k, dom):
 def build(w):
     for k, d in enumerate(PLANTS):
         plant(w, d, k, DOMS[k])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, dew=W.TEAMS[2], bud=W.TEAMS[2], blade=W.TEAMS[0], petiole=W.TEAMS[0], stalk=W.TEAMS[1], rosette=W.TEAMS[1], scape=W.TEAMS[1])
 
 
 D0 = PLANTS[2]

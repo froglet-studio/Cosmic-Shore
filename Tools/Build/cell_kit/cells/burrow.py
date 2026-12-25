@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import land
 import quilt as Q
 import world as W
 
@@ -127,6 +128,7 @@ def build(w):
     for k, j in enumerate(Q.spaced(P[order], 175, 150)):
         p, n = seats[order[j]]
         w.sow(p + n * 5, n, (W.BASKET, W.CLIMB, W.WATER)[k % 3])
+    land.first(w, "sill")
 
 
 def eye(at, to, fov=84):

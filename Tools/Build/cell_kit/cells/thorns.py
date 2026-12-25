@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -70,7 +71,7 @@ def tree(w, d, k, dom):
                     v = W.unit(sp * q + s * z * 0.75 + h * 0.1)
                     spine(w, e + v * (30 if fat else 6), v, 66 + 26 * rng.random(), wood, h)
                 if fat:
-                    gall(w, e, h, 34, arms, i + j)
+                    gall(w, e, h, 37, arms, i + j)
                 if j % 2 == 0 and n:
                     w.sow(e + d * 11, d, W.LEDGE)
                 c, r = e, r * 0.93
@@ -83,14 +84,14 @@ def tree(w, d, k, dom):
     w.part = "leaf"
     for i, c in enumerate(ends):                                # flat roofs of leaflets, feathered from the twig
         o = W.unit(c - d * np.dot(c, d))
-        for z in range(5):
-            g = W.unit(T.round_about(d, z * math.tau / 5 + i))
+        for z in range(4):
+            g = W.unit(T.round_about(d, z * math.tau / 4 + i))
             x = np.cross(d, g)
             for j in range(3):
                 p = c + d * 16 + g * (18 + 31 * j)
                 for q in (-1, 1):
-                    l = 34 * (1.05 - 0.17 * j)
-                    w.plate(p + (x * q + g * 0.5) * l * 0.52, d + x * q * 0.12, x * q + g * 0.5, (20, 3.5, l), W.BLUE if (i * 5 + z * 3 + j + q) % 41 == 0 else dom)
+                    l = 41 * (1.05 - 0.17 * j)
+                    w.plate(p + (x * q + g * 0.5) * l * 0.52, d + x * q * 0.12, x * q + g * 0.5, (25, 6, l), W.BLUE if (i * 5 + z * 3 + j + q) % 41 == 0 else dom)
     w.part = "root"
     for j in range(5):
         o = T.round_about(d, j * math.tau / 5 + k)
@@ -120,12 +121,14 @@ def build(w):
     for k, d in enumerate(TREES):
         tree(w, d, k, DOMS[k])
     mounds(w)
+    wood, ants, leaf = W.GOLD, W.RUBY, W.JADE                    # one colour to a kind of thing: the tree, its lodgers and its roof
+    detail.paint(w, trunk=wood, branch=wood, spine=wood, root=wood, gall=ants, mound=ants, leaf=leaf)
 
 
 D0 = TREES[2]
 O0 = T.round_about(D0, 0.9)
 SHOTS = {
-    "whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 58, "elevation": 34, "radius": 1080, "distance": 0.90, "centreOrigin": True, "fov": 48},
     "tree": {"pos": (D0 * 700 + O0 * 470).tolist(), "target": (D0 * 730).tolist(), "fov": 86},
     "spines": {"pos": (D0 * 800 + O0 * 210).tolist(), "target": (D0 * 790 - O0 * 40).tolist(), "fov": 90},
     "roof": {"pos": (D0 * 1130 + O0 * 260).tolist(), "target": (D0 * 780).tolist(), "fov": 86},
