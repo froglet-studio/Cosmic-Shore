@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 import wood as T
 
@@ -128,6 +129,8 @@ def build(w):
         for z in range(j % 3):
             p = T.ground(c, o, 74 + 42 * z, 28)
             T.stem(w, [p - o * 17, p + o * 17], lambda t: 17, 6, 40, dom, thick=9, spin=z)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, root=W.TEAMS[1], trunk=W.TEAMS[1], stone=W.TEAMS[2], frame=W.TEAMS[2], step=W.TEAMS[2], pillar=W.TEAMS[2], roof=W.TEAMS[0], bough=W.TEAMS[0], leaf=W.TEAMS[0])
     land.first(w, "step", "roof")
 
 

@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 import wood as T
 
@@ -111,6 +112,8 @@ def build(w):
             b = T.ground(d, go * math.cos(z) + s * math.sin(z), 168, 2)
             w.sow(b, b, W.BED)
         w.sow(axis(0.5) - s * 20, -s, W.LEDGE) if i % 2 else None
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, leg=W.TEAMS[2], wedge=W.TEAMS[0], rachis=W.TEAMS[0], trunk=W.TEAMS[1], shaft=W.TEAMS[1], fruit=W.TEAMS[1], trail=W.TEAMS[1], prickle=W.TEAMS[1])
     land.first(w, "prickle")
 
 

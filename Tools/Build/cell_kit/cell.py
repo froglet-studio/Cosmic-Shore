@@ -167,6 +167,24 @@ MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and
 MOST_CRUSHED = 0.75   # and this share to clipping what was laid before it: past here the part is simply not in the world
 
 
+BY_TURN = 0.25        # a part in which every team holds at least this share was handed its colours in rotation
+
+
+def by_turn(w, least=60):
+    """The parts whose prisms are shared out between all three teams. In a crowd of trees, towers or soldiers that is confetti: the eye finds
+    neither the kind of thing nor the one thing. It is only a note, because some parts mean it (a striped tent, three rival swarms)."""
+    teams = {}
+    for tag, dom in zip(w.tag, w.dom):
+        if dom != W.BLUE:
+            teams.setdefault(tag, []).append(dom)
+    return [part for part, d in teams.items() if part and len(d) >= least and min(d.count(t) for t in W.TEAMS) >= BY_TURN * len(d)]
+
+
+def turn_note(w):
+    parts = by_turn(w)
+    return f"  NOTE shared out between all three teams: {', '.join(parts)}. Unless that is the point, give each one team (detail.paint)\n" if parts else ""
+
+
 def problems(m, w, flora, fauna, Lad):
     out = []
     if len(w.clips()):
@@ -382,7 +400,7 @@ def run(m, check):
             bad += [f"{s} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})" for s in unlisted(m)]
     for b in bad:
         print("  FAIL " + b)
-    print(crush_note(w), end="")
+    print(crush_note(w) + turn_note(w), end="")
     if len(w.c) > WHOLE:
         print(f"  NOTE over {WHOLE:,} prisms, so a voyage and the mode preview lay only some of them "
               "(PrismLayDecimation.StrideFor). Look at it thinned before shipping it.")
@@ -636,7 +654,7 @@ def main(argv):
         w, _fit = build(m)
         if w.refused:
             print(refusals(w))
-        print(crush_note(w), end="")
+        print(crush_note(w) + turn_note(w), end="")
         out = os.environ.get("CELL_LOOK_DIR", os.path.join(L.tempfile.gettempdir(), "cell_looks"))
         only = argv[2].split(",") if len(argv) > 2 else None
         paths, grown = look.shoot(w, m.SHOTS, out, m.KEY, m.FLORA, m.FAUNA, only=only, colonies=giants(m), parts=cell_parts.chosen(m), game=argv[0] == "look")

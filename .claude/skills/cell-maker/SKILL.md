@@ -381,9 +381,17 @@ Lessons from the pictures so far:
   before, 58 after, in the Cabbage Patch).
 - **`wood.sheet(w, f, us, vs, dom, skip)` lays any surface as one grid**, so nothing in it overlaps: a bract, a sail, a torn banner, a bowl. `skip` leaves out
   the windows and doors. Prefer it to scattering plates over a curve.
+- **Let the subject wear the core.** The core is the brightest thing in every cell, so ask what it could BE before asking what goes round it: a black
+  hole with its disc (No Way Back), the spores in an earthstar's bag (One Drop of Rain). Leave two or three windows so it shows.
+- **A body made of different stuffs reads by its bands.** Everything It Found is one tube, but stone, reed, sand and shell each have their own team,
+  size and lay, so the ride through it changes every few seconds.
 - **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
-  timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow.
-  Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
+  timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow. Thirty more woods and towns were cured by one
+  `detail.paint` line each on 2026-12-25, with no form changed: bark, leaf and fruit in a wood; wall, tower and roof in a town. `cell.py look` and
+  `write` now print a NOTE naming every part that is shared out between all three teams. Before painting, add up each part's volume: the smallest
+  team needs about a fifth of the largest, or the volumes cannot be made equal. The cure fails where the plants are thin and tangled (Bramble):
+  there, one team to a whole plant reads better than one to a leaf.
+- **`cell.py muddle` scores how mixed the colours are inside each part.** Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
 - **When one thing is the subject, let nothing else wear its team.** A lost aeroplane was a grey tube among trees until no tree had the
   metal's colour. A wall that is itself a crowd (Plumage, Ripples) hides flowers the same way; Veins does not.

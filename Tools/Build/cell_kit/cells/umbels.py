@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -121,6 +122,8 @@ def build(w):
         for z in range(3):
             b = T.ground(d, T.round_about(d, z * math.tau / 3 + i), 92, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, strut=W.TEAMS[0], stem=W.TEAMS[1], floret=W.TEAMS[1], seed=W.TEAMS[2], leaf=W.TEAMS[2], sheath=W.TEAMS[2])
 
 
 FEET = T.spread(N, 613, jitter=0.45)
