@@ -1917,6 +1917,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f85606f1530f7908c6d52fa16277e3e9, type: 2}
     - {fileID: 11400000, guid: 51b8b43f038d802f3e8600210d1b0b92, type: 2}
     - {fileID: 11400000, guid: f384f10cf7c1a1558bc1920bf2832bde, type: 2}
+  - Name: SwordBill
+    ElementConfigs:
+    - {fileID: 11400000, guid: d751ff93815589a9cbc8288f9861712a, type: 2}
+    - {fileID: 11400000, guid: 228122674cde1b444b334e2d4ff92a68, type: 2}
+    - {fileID: 11400000, guid: 2bb28b9a78f0d56bc285a3210cbdfbe7, type: 2}
+    - {fileID: 11400000, guid: 8df03a6c54c0b9820fbeea7cd139484d, type: 2}
+  - Name: LaceBug
+    ElementConfigs:
+    - {fileID: 11400000, guid: e9da8fc27bd12d24231f8789c864b4f0, type: 2}
+    - {fileID: 11400000, guid: 06da3e61c2c19c77ff04a8509a9ba301, type: 2}
+    - {fileID: 11400000, guid: e565863766526e6e5d7482b261faa105, type: 2}
+    - {fileID: 11400000, guid: 6da4a05ef82227131d4fc267391069bc, type: 2}
+  - Name: AngelShark
+    ElementConfigs:
+    - {fileID: 11400000, guid: d58afb81e70b636a87d9960127fb7f03, type: 2}
+    - {fileID: 11400000, guid: adb3fec7bb93db2c97201f3850f65c64, type: 2}
+    - {fileID: 11400000, guid: f4b5dddf16d6a80763c636302caddc9c, type: 2}
+    - {fileID: 11400000, guid: 7f767b8fd2c52d4842f1404b669d0f61, type: 2}
+  - Name: Owlfly
+    ElementConfigs:
+    - {fileID: 11400000, guid: 21173348b2ad212075a529eaf16a960f, type: 2}
+    - {fileID: 11400000, guid: 670c8d2901ae9d031db86406e4fd5968, type: 2}
+    - {fileID: 11400000, guid: d04464520c7e896d2a63e0f55d19d47e, type: 2}
+    - {fileID: 11400000, guid: 882e8d3dae9080c7fbedf4f4ba5ebf89, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3645,6 +3669,14 @@ MonoBehaviour:
     Description: "A small round bird with two streamers on its brow, hung with little flags. Those are its eyebrows. It knows."
   - Species: Shoebill
     Description: "Broad slow wings and a bill like a wooden clog with a hook on it. It has been staring since before you came in."
+  - Species: SwordBill
+    Description: "A small swept-winged bird behind a bill longer than the rest of it. It has never once scratched its own nose."
+  - Species: LaceBug
+    Description: "A lace hood, a lace frill and wide lace panels. It dressed for a much better party than this one."
+  - Species: AngelShark
+    Description: "A shark somebody ironed: square wings, a notch behind the head, a plain shark's tail. You flew over it twice."
+  - Species: Owlfly
+    Description: "Four veined wings and two long drumsticks. You thought it was a dragonfly. It gets that a lot."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
