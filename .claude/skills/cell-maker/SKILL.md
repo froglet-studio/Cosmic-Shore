@@ -518,6 +518,8 @@ Lessons from the pictures so far:
 - **Show one thing at several stages.** A dozen small spores from shut to open tell what the big one is doing, with no words.
 - **Fewer, longer struts make a cage; many short ones make a rash.** Down in One's great cage had 180 corners and read as litter round the core. With 60 corners (a football) and solid struts it reads at a glance in the running game, and its windows are doors. Leave out the bright hubs: a pale dot at every corner hides the lines.
 - **A pot wants its coil.** Mind the Vase was a flat orange shape in the game until every fifth course went pale: the bands bend with the belly and the neck and show the curve from any side. The same goes for any hollow turned thing.
+- **Give the part the story is about a colour nothing near it wears.** The fork in Anywhere but Here is why the animal is in the air, and it vanished against a leaf of its own colour. With the leaf purple and the rest of the animal gold, the one teal thing is the thing to look at.
+- **Cut a hollow thing open toward the first view, with a pale ragged edge.** Whichever Way It Falls shows its pipes, core and stone rooms all at once through one long wedge, and the wedge is also the way in. Keep loose things out of the line from the camera to it.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
