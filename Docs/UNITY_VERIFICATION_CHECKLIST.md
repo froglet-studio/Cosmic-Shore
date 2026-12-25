@@ -2028,6 +2028,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 43. **Fox**, **Monitor**, **Angelfish**, **Paramecium**, **Rotifer**, **VelvetWorm**: ride each. Does the fox's brush trail its body and not wag it, do the angelfish's sails bend without folding, and do the hairs of the Paramecium and the Rotifer run as a wave round the body and not all beat at once? Does the VelvetWorm's walk run up its feet one fold at a time?
 44. **Hedgehog**: ride it. Do the three rows of spines stay sharp from fifty units, and do its feet step under a coat that hardly moves?
 46. **StickInsect, MoleCricket, Polliwog** (a tadpole), **Backswimmer, Scutiger** (a house centipede): ride each. Does the wave run up the Scutiger's limbs without them crossing, do the Backswimmer's oars pull and then rest, and does the Polliwog's head hold still while its tail works?
+48. **Siskin, Wasp** (a mud dauber), **Trapdoor** (a trapdoor spider), **DesertLocust**: ride each. Does the wasp's pod dip on its thin waist without parting from it, do the locust's fans beat a little after its vanes, and is it clear in the Spawn Matrix that DesertLocust and Locust are two different fauna?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 

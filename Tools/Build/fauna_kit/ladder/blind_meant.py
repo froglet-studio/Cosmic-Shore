@@ -62,7 +62,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "rhino": ("a rhino", ["rhino"], ["triceratops"]), "anteater": ("an anteater", ["anteater"], ["armadillo", "tamandua"]),
     "lion": ("a lion", ["lion"], ["cat", "tiger", "bear"]), "pelican": ("a pelican", ["pelican"], ["bird", "stork", "duck"]), "hare": ("a hare", ["hare", "rabbit", "bunny"], []), "scallop": ("a scallop", ["scallop"], ["clam", "shell", "bivalve", "oyster"]),
     "elephant": ("an elephant", ["elephant", "mammoth"], []), "triceratops": ("a triceratops", ["triceratops", "ceratopsian"], ["dinosaur"]), "ankylosaur": ("an ankylosaur", ["ankylosaur"], ["armoured dinosaur", "dinosaur"]),
-    "grasshopper": ("a grasshopper", ["grasshopper", "locust"], ["cricket", "insect"]), "locust": ("a locust", ["locust", "grasshopper"], ["insect"]), "lurker": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
+    "grasshopper": ("a grasshopper", ["grasshopper", "locust"], ["cricket", "insect"]), "desertlocust": ("a locust", ["locust", "grasshopper"], ["insect"]), "trapdoor": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
     "manta": ("a manta ray", ["manta", "ray"], ["kite"]), "mantis": ("a mantis shrimp", ["mantis"], ["shrimp", "lobster"]),
     "marlin": ("a marlin", ["marlin", "swordfish", "sailfish"], ["fish"]), "mayfly": ("a mayfly", ["mayfly"], ["insect", "moth"]),
     "medusa": ("a jellyfish", ["jellyfish", "medusa"], []), "midge": ("a midge", ["midge", "gnat", "mosquito"], ["insect", "fly"]),
