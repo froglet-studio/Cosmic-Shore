@@ -194,7 +194,7 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Arms change an outline more than anything** (Could Somebody Do My Nose, 2026-12-25). Two thick arms from the core up to the roof turn a ball into a
   giant, and give the player two arches to fly through.
-- **A picture on the wall is a mosaic, and it reads from anywhere** (We Preferred the Rabbit, Up a Bit, No, Left a Bit, 2026-12-25). Seven to twelve
+- **A picture on the wall is a mosaic, and it reads from anywhere** (Up a Bit, No, Left a Bit, 2026-12-25). Seven to twelve
   letters across at 44 to 52 units each, one team, `on_wall` at 1080. A shadow, a signature or a child's drawing costs forty prisms.
 - **A cave does not have to have a face in it** (It Has Never Heard of Down and the seven after it, 2026-12-25). After a long run of cores with eyes, a set
   with none reads as new at once. What carries it is one form, repeated at many sizes and all in motion: curtains, tunnels, petals, twigs, ladders.
