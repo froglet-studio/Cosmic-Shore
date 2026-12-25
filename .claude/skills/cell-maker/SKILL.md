@@ -250,7 +250,7 @@ rich with it in one day. What worked:
   rosettes (Diatoms), bark and cocoons (Moth Court), pond threads and desmids (Volvox), sand dollars on edge (Urchins), curls of ink over a
   midden (Kraken), by-the-wind sailors (Siphonophore), beetle galleries (Bracket Wood), clover (Fairy Rings), budding polyps (Medusae), spore prints
   (Trumpets), stinkhorn eggs (Lantern Cages), curve-stitched stars (Stringwork), a creased globe of paper peaks (Paper Cranes), ripples combed by a
-  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), a wall pierced by eight-sided pores (The Living Cell). Add yours.
+  wingbeat (Wingbeat), panes fallen from a wing (Glasswing), the court in small (Metamorphosis), spirals that throw off spirals (Curl on Curl), a wall pierced by eight-sided pores (The Living Cell). Add yours.
 - **A coat lies one way.** Lay small repeats along what they grew by: a wind, a current, rings, contours, strands (`wander`, `streams`). The
   same tiles placed evenly by `fibonacci` read as confetti, and so do colours dealt out in turn. Colour by region or by vein.
 - **Three sizes.** Something as tall as a third of the way to the subject (turret shells, young pines, scrolls), something the size of a

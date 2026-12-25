@@ -14514,7 +14514,8 @@ Wing and Diadem**, 254 to 300 prisms. Each is a few limbs that carry the same fe
 transform, read as a plant. The [plant maker](https://claude.ai/artifact/GHr8NgFXBa363zgjfcVj8f) (froglet-tools `research/fractal-transform/flora/`) is the page
 where one is shaped by hand, bred, or read from a picture; its table goes in `Tools/Build/plant_maker/` with one row in
 `limb_figures.py`, and no code. The limbs come with the table, so they are not searched for. All 36 (nine species, four
-elements) grow, rest and mend in the live-growth check. Not run in Unity.
+elements) grow, rest and mend in the live-growth check. Not run in Unity. Their cell is **Curl on Curl** (`cells/curls.py`): one line wound
+into a coil, the coil into a greater coil, and that closed into a ring, with the Ringlet alive at both poles.
 
 **Plants of ice and high cold ground** (`Tools/Build/cold_figures.py`, 2026-12-24): FrostFlower (new ice), CottonGrass (all bent by one wind), Edelweiss and Gentian
 (rock). 336 to 543 prisms. They go with the Penguin, Walrus and Narwhal.
