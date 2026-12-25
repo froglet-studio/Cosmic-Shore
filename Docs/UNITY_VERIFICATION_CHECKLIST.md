@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somewhere in Here, Lean Into It and Out of the Sun (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An atom's cloud, bobsleigh runs and biplanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somewhere in Here**: fly in through one petal and out by the point where they meet. Is the gap at the point wide enough?
+2. **Lean Into It**: ride inside a run from the tower to the bottom. Does the lean of the ice help you steer, and is the gutter wide enough?
+3. **Out of the Sun**: fly between the wings of one, then follow its smoke round a loop. Do the struts leave room?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Open All Night, Mind the Chimneys and From the Top (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Neon signs, rooftops and sheet music". Never run in Unity. Toy Box, Cell Selector.

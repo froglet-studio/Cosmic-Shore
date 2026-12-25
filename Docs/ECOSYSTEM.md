@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**An atom's cloud, bobsleigh runs and biplanes** (2026-12-25), three cells:
+
+- **Somewhere in Here**: sixteen electron clouds as big as buildings (pairs of drops, clovers, six petals, eight buds, drops through a ring, nested shells) over a ground that rings in the same way.
+- **Lean Into It**: three bobsleigh runs falling round the world, with walls that lean in the bends, sleds, lamp arches, start towers and firs in the snow.
+- **Out of the Sun**: seven dogfights between biplanes and triplanes, each path drawn in smoke, over ploughed fields with hedges and two airfields.
+
 **Neon signs, rooftops and sheet music** (2026-12-25), three cells:
 
 - **Open All Night**: twelve neon signs in rings of bulbs over an empty paved street, lamps on wires between them, and each sign lying broken in the wet ground below it.
