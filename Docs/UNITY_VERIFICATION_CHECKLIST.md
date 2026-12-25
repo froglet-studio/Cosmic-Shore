@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Nobody Home and A Little Wider (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Nobody Home** (a haunted hall): fly up inside a ghost from below. Do the ghosts look friendly? A third of the chandelier flames are dangerous: is that fair?
+2. **A Little Wider** (inside a mouth): follow the stripe of toothpaste round, then go out between the lips. Is the hanging thing at the back fun to dodge? Can the small miners on the core be made out?
+
 ## 🔴 The Wrong Chimney and After Hours (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
