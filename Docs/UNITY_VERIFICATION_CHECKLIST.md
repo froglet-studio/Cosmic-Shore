@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hand the Mat Back at the Bottom**: Fly down the slide from the turret to the bottom without going over the side.
+2. **He Has Caught the Tree Again**: Fly in through a loop and out along the line, and see what is on the end.
+3. **One of Us Is Still Clean**: Fly in between the boards and find the one who has not been hit.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs". Never run in Unity. Toy Box, Cell Selector.

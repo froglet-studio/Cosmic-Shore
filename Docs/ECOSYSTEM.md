@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hand the Mat Back at the Bottom, He Has Caught the Tree Again, and One of Us Is Still Clean** (2026-12-25), three cells:
+
+- **Hand the Mat Back at the Bottom**: The core is inside a helter skelter. The slide starts at a little turret at the top of the sky and comes down round and round, getting wider as it goes. One person has stopped half way with a queue behind, one is walking up it, and one has gone a good deal further than the sand.
+- **He Has Caught the Tree Again**: Ten people are standing up to their knees in the core, which is a pond, and every one of them has just cast a line in one long loop across the sky. One has caught the tree, one a boot, one somebody else, and one a hat with the person still in it. A very large fish has jumped out to have a look.
+- **One of Us Is Still Clean**: It is the last ten minutes of the paintball. The core and the boards and the crates and the tyres are covered in splats, and so is everybody. Except for one person, standing perfectly still behind the last board.
+
 **It All Leads Back to the Same Man, The Net Is Over There, and Somebody Lives Downstairs** (2026-12-25), three cells:
 
 - **It All Leads Back to the Same Man**: Somebody has been working on this for nineteen years. There are pictures pinned up all round the sky and orange string pulled tight from each one to the next, and every string leads in the end to one big picture of a man with a hat and a moustache. He is standing just underneath it, with the coffee.
