@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Human towers, champagne towers and a paper dragon** (2026-12-25), three cells:
+
+- **The Smallest One Goes Last**: Six towers made of people standing on each other's shoulders in a stone square, with the smallest on top putting a hand up, and the crowd leaning in round the bottom. One tower wobbles and one is coming down.
+- **Who Took One from the Bottom**: Six towers of champagne glasses on trays round a table with the cloth on, five with a huge bottle pouring in at the top and running over from rim to rim. The sixth has a gap at the bottom and is going over, and somebody is walking away with a glass.
+- **Thirty Pairs of Feet**: A paper dragon more than half as long again as the way round the world, held up on poles by thirty people, chasing a pearl on a stick, with drums and lanterns in the street. It is hollow from the mouth to the tail.
+
 **Hang gliders, stilt walkers and swimmers** (2026-12-25), three cells:
 
 - **Do What the Buzzard Does**: Hang gliders wheel upward in four warm columns of air over patchwork farms, each under its own cloud with a buzzard at the top. One has landed on the target, one is in a tree, and three are running off the hills.

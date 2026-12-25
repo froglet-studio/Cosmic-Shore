@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Smallest One Goes Last, Who Took One from the Bottom, and Thirty Pairs of Feet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Human towers, champagne towers and a paper dragon". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Smallest One Goes Last**: Fly up a tower from the crowd to the raised hand, then find the one that is falling.
+2. **Who Took One from the Bottom**: Fly between the stems under a floor of glasses, then go and look at the one with the gap.
+3. **Thirty Pairs of Feet**: Fly in at the mouth over the tongue and come out at the tail.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Do What the Buzzard Does, How Is the Weather Up There, and Noses Pinched, and Smile (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Hang gliders, stilt walkers and swimmers". Never run in Unity. Toy Box, Cell Selector.
