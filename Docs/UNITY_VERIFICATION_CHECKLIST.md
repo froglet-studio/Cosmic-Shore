@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Came In on the Tide to Not Until the Fire (2026-12-25, `claude/forest-cells-66`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{coconut,hibiscus,protea}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Came In on the Tide: in over the hairy edge, down the white, round the core, and up the green shoot.
+- [ ] Behind the Left Ear: in along the brush, between the yellow beads, down the dark throat, round the core, and out over one great petal.
+- [ ] Not Until the Fire: in over the silk points, down inside the crown, right round the core, and out between two spears of it.
+
 ## 🔴 Three forests, All in One Piece to Slept in Its Clothes (2026-12-25, `claude/forest-cells-65`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{orangepeel,peanut,poppyflower}.py`.
