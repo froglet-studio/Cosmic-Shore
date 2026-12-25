@@ -13,7 +13,8 @@ What changes from hybrid3d.py (the incumbent, h1 step 4000):
       cost ~40x a misplaced one).
     * speck: alpha^2 on every cell of a connected component (alpha > 0.03, 26-connected) smaller than
       `speck_cells`, at every checked snapshot; target-free, so it also applies to hybrids (below).
-- HYBRID HYGIENE (`hyg_per_step`, default 0 = off): extra samples grown from MIXED genome seeds, trained with the
+- HYBRID HYGIENE (`hyg_per_step`, default 0 = off): extra samples from a pool of hybrids (`hyg_pool`; each starts as
+  a blended seed or a graft of two grown animals and ages across steps, 1 in 4 draws replaced), trained with the
   speck penalty only (and, if `hyg_size_w`, a penalty on growing past 1.6x the bigger parent). Their SHAPE is
   never trained: whatever the rule makes of a mix is still its own answer; only dust and runaway growth cost.
 
@@ -93,6 +94,7 @@ class Config7:
     speck_cells: int = 16
     hyg_per_step: int = 0
     hyg_size_w: float = 0.0
+    hyg_pool: int = 48
     forms_per_step: int = 4
     per_form: int = 2
     damage_per_form: int = 1
@@ -148,6 +150,8 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
     J, Pd = cfg.window, cfg.period
     shift = torch.arange(J)
     log, rollbacks, good = [], 0, None
+    hpool = hpa = hpb = None
+    cells_t = (fr[:, 0, ..., 3] > 0.1).flatten(1).sum(1).float().numpy()
     t0 = time.time()
     if resume:
         st = json.load(open(os.path.join(out_dir, "state.json")))
@@ -194,19 +198,32 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                         x0[(j + 1) * cfg.per_form - d:(j + 1) * cfg.per_form] *= sphere_damage(d, *GRID, rng)
             n = int(rng.integers(cfg.min_iter, cfg.max_iter + 1))
         H = cfg.hyg_per_step if not clock else 0
-        if H:                                                           # mixed-genome seeds: hygiene only
-            pa = rng.integers(0, NF, H); pb = (pa + rng.integers(1, NF, H)) % NF
-            t = rng.uniform(0.25, 0.75, H).astype(np.float32)
-            mix = (1 - t[:, None]) * codes_np[pa] + t[:, None] * codes_np[pb]
-            xh = make_seed(mix)
-            if rng.random() < 0.5:                                      # or a graft: half of each parent's body
-                with torch.no_grad():
-                    xa = pool[torch.from_numpy(pa * P + rng.integers(0, P, H))].float()
-                    xb = pool[torch.from_numpy(pb * P + rng.integers(0, P, H))].float()
-                    xh = xa.clone(); xh[:, :, :, GRID[2] // 2:] = xb[:, :, :, GRID[2] // 2:]
+        if H:                                                           # mixed-genome bodies: hygiene only
+            def fresh(k):                                               # k new hybrids: a blended seed or a graft
+                pa = rng.integers(0, NF, k); pb = (pa + rng.integers(1, NF, k)) % NF
+                t = rng.uniform(0.25, 0.75, k).astype(np.float32)
+                xh = make_seed((1 - t[:, None]) * codes_np[pa] + t[:, None] * codes_np[pb])
+                g = rng.random(k) < 0.5
+                if g.any():
+                    with torch.no_grad():
+                        xa = pool[torch.from_numpy(pa[g] * P + rng.integers(0, P, int(g.sum())))].float()
+                        xb = pool[torch.from_numpy(pb[g] * P + rng.integers(0, P, int(g.sum())))].float()
+                        xa[:, :, :, GRID[2] // 2:] = xb[:, :, :, GRID[2] // 2:]
+                        xh[torch.from_numpy(g)] = xa
+                return xh, pa, pb
+            if hpool is None:                                           # a pool, so hybrids AGE across steps:
+                hpool, hpa, hpb = fresh(cfg.hyg_pool)                   # runaway growth takes hundreds of steps
+                hpool = hpool.half()
+            hidx = rng.choice(cfg.hyg_pool, H, replace=False)
+            xh = hpool[hidx].float()
+            pa, pb = hpa[hidx].copy(), hpb[hidx].copy()
+            new = rng.random(H) < 0.25
+            if new.any():
+                xn, na, nb = fresh(int(new.sum()))
+                xh[torch.from_numpy(new)] = xn; pa[new] = na; pb[new] = nb
+                hpa[hidx[new]] = na; hpb[hidx[new]] = nb
             x0 = torch.cat([x0, xh])
-            cap = torch.from_numpy(np.maximum(fr[pa, 0, ..., 3].gt(0.1).flatten(1).sum(1).numpy(),
-                                              fr[pb, 0, ..., 3].gt(0.1).flatten(1).sum(1).numpy()) * 1.6)
+            cap = torch.from_numpy(np.maximum(cells_t[pa], cells_t[pb]) * 1.6)
 
         checks = [n - (J - 1 - j) * Pd for j in range(J)]
         x, snaps = rollout_checkpointed(ca, x0, n, set(checks))
@@ -278,6 +295,14 @@ def train(cfg: Config7, out_dir: str, resume: bool = False):
                 pool[pick] = xd[j * cfg.per_form + rng.integers(0, cfg.per_form, len(pick))].half()
         else:
             pool[idx] = xd.half()
+            if H:
+                xh_ = x.detach()[B:]
+                dead = ~torch.isfinite(xh_).flatten(1).all(1) | (xh_.abs().flatten(1).amax(1) > 50) | ~(xh_[..., 3] > 0.1).flatten(1).any(1)
+                xh_ = xh_.clone(); xh_[dead] = 0
+                hpool[torch.from_numpy(hidx)] = xh_.half()
+                if bool(dead.any()):                                    # a dead hybrid is replaced next time it is drawn
+                    dd = hidx[dead.numpy()]
+                    xn, na, nb = fresh(len(dd)); hpool[torch.from_numpy(dd)] = xn.half(); hpa[dd] = na; hpb[dd] = nb
             if cfg.pool_cache and step % 100 == 0:
                 torch.save(pool, cfg.pool_cache + ".tmp"); os.replace(cfg.pool_cache + ".tmp", cfg.pool_cache)
         log.append(L)
