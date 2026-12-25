@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 That Is Not Its Face, Room Service and You Were Told Twice (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **That Is Not Its Face**: does the smile read from the start? Fly round the edge of a wing to the back: are the real eyes a surprise?
+2. **Room Service**: fly between the two bills. Can you tell that there is somebody inside the tree?
+3. **You Were Told Twice**: fly between the arms and up behind the core. From the start, is it plain that the skunk is upside down?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 New plants and creatures in forty-three animal cells (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
