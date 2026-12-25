@@ -550,6 +550,9 @@ Lessons from the pictures so far:
 - **A cage reads best in one colour with the odd things in another.** The ribs of `hesaysnot` are one team and everything that was swallowed is another, so the key and the coins are found at once through ten pairs of bones.
 - **If one team is a cage or a shell and another is a few small things, the shell must be thin from the start** (ribs 8 thick, the key 60). The balance can take a team down to a fifth and no further.
 - **Do not let a double helix, a rope or a tube leave the middle as one thick line of plates**: `twoofeverything` was dropped because the ladder read as a heap. A line needs a rod with `normal=` and at least three times its own width of empty air on each side.
+- **Wait for the answer to `cell.py names` before you draw.** A washing machine was drawn while the search was still running, and the caves already had one (`The Odd Sock`). Run the search alone, read it, then write the file.
+- **Leave the way in empty.** Loose bits scattered by `setting.Empty` can stand a hand's width in front of the first view, and one plate then fills a quarter of the picture. Skip any that lie towards the first shot (`shakewell.build`).
+- **Machines read by their one odd part, so make that part half as big again as it is**: the chain of a cistern, the slotted wheel of a mouse, the wavy cage of a bearing. Drawn to scale, `jigglethehandle` was a box with a ball in it.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
