@@ -462,6 +462,9 @@ Lessons from the pictures so far:
   and leaves the middle free to fly (Only One of These). Trace such ridges as level lines of one smooth function on the sphere, and close each ring.
 - **Many copies of one long shape should all lean the same way.** Stacks of blood cells set at random angles crossed in X shapes and hid each other; all swept one
   way round the core they became a wheel (Four Minutes Later). A big flat wall wants the layers of the real thing, one colour rule for each course.
+- **A folded or layered thing needs its cut edge drawn.** Cut it open on one side and run one bold line, in one colour, along the whole edge: shelves that read as
+  floors became a fold at a glance (What the Breath Is For). Give the two faces of a sheet different colours, so you know which side you are on.
+- **Read the result of `cell.py names` before writing the cell, not beside it.** A second bacterium's motor was drawn in full before the first one was noticed.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
