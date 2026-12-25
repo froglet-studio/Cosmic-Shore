@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Mostly It Is Pots, It Goes Off Every Hour and Somebody's Turned Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An archaeological dig, giant cuckoo clocks and a class's paper planes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Mostly It Is Pots**: drop into each trench in turn, follow the steps to the floor and climb out along the ladder. Is there room to turn round at the bottom?
+2. **It Goes Off Every Hour**: fly the ring between the clocks and the core, then under a clock between its chains and its pendulum. Does each bird read as a bird?
+3. **Somebody's Turned Round**: get behind one plane and follow its line through its loop, then come in low over the desks. Can you follow one line without losing it?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Nothing Taller Than Your Boot, Slurp and New Balls, Please (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A frozen tundra, a bowl of noodles and twelve tennis rallies". Never run in Unity. Toy Box, Cell Selector.

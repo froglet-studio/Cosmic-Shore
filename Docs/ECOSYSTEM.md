@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**An archaeological dig, giant cuckoo clocks and a class's paper planes** (2026-12-25), three cells:
+
+- **Mostly It Is Pots**: a world being dug up in five stepped trenches, with a sun mosaic, a house with its doorway, a hoard of jars, a stone face and a buried ship at the bottoms, and tents, heaps and barrows on top.
+- **It Goes Off Every Hour**: six cuckoo clocks as big as churches in a ring round a core hung with cog wheels, with carved leaves, stags and hares on the roofs, three birds out on folding arms, pendulums, chains and hanging cones.
+- **Somebody's Turned Round**: a classroom wrapped round a world, with the teacher at the board and twenty-seven paper planes of three kinds in the air, each with its flight dashed out behind it.
+
 **A frozen tundra, a bowl of noodles and twelve tennis rallies** (2026-12-25), three cells:
 
 - **Nothing Taller Than Your Boot**: frost-cracked ground in raised plots round pools, seven split hills with ice inside, a line of reindeer walking right round the world, and skeins of geese overhead.
