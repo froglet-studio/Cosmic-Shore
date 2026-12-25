@@ -2177,6 +2177,15 @@ Never run in Unity. Toy Box, Cell Selector.
 3. **The Docks**: fly between a crane's legs, then down a lane between the containers.
 4. **The Caravan Rests**: in under the skirt of a great tent and out by its ropes. Does the sand read as dunes?
 5. Frame rate in each with the plants grown.
+## 🔴 Eight landscapes with their missing parts back (2026-12-24)
+
+`Docs/ECOSYSTEM.md` section 72, "Missing parts put back". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Badlands**: does every spire carry a pale cap?
+2. **Two Keeps**: fly in through a gate. Is the arch whole and the way clear?
+3. **Geyser Field**: are there terraces round the foot of each geyser?
+4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
+5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
 ## 🔴 Hourglasses, Rainy Day, Music Box and Night at the Fair (2026-12-24)
 

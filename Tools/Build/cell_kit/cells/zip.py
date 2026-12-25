@@ -88,7 +88,7 @@ def teeth(w):
                 continue
             open_ = gape(t) > 0.012
             w.part = "tape"
-            tile(w, t, s * 0.052, dt, 0.030, 9, W.BLUE)
+            tile(w, t, s * 0.0605, dt, 0.024, 9, W.BLUE)
             w.part = "tooth"
             p = cloth(t, s * (0.016 if open_ else 0.0125))
             q = cloth(t, s * 0.06)
@@ -96,7 +96,7 @@ def teeth(w):
             up = W.unit(np.cross(along, q - p))
             up = up * math.copysign(1.0, up @ p)
             reach = W.unit(q - p)
-            w.plate(p + reach * 8, up, reach, (13, 26, 40), W.TEAMS[2])
+            w.plate(p + reach * 8, up, reach, (13, 26, 38), W.TEAMS[2])
             w.plate(p - reach * 17, up, reach, (14, 34, 9), W.TEAMS[2])         # its head
 
 
@@ -193,10 +193,10 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Feather", "streams"), "sky": "Starfield"}
 FLORA = [
-    {"species": "Thistle", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Lupin", "element": "Charge", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Blowball", "element": "Space", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Moth", "Space", 6), ("Beetle", "Mass", 5), ("Firefly", "Charge", 6), ("Hare", "Time", 4), ("Ram", "Mass", 3), ("Swallow", "Time", 4))]
+    ("Silkmoth", "Space", 6), ("Beetle", "Mass", 5), ("Firefly", "Charge", 6), ("Hare", "Time", 4), ("Ram", "Mass", 3), ("Swallow", "Time", 4))]
 HIVES = []
