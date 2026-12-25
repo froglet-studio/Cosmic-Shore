@@ -146,7 +146,7 @@ def horse(w, foot, up, face, H, coat, trim):
 
 
 def ranks():
-    """[(foot, up, facing, kind, division)]: five trenches round the wall, all marching one way, and a guard round the core."""
+    """[(foot, up, facing, kind, regiment)]: five trenches round the wall, all marching one way, and a guard round the core."""
     out = []
     for t, lat in enumerate((0.98, 0.50, 0.0, -0.50, -0.98)):
         n = int(round(math.tau * math.cos(lat) * WALL / 490))
@@ -155,7 +155,7 @@ def ranks():
             if any(angle(c, m) < a + 0.13 for m, a in MOUTHS):
                 continue
             kind = "horse" if t in (1, 3) and k % 4 == 2 else "general" if (k + t) % 7 == 4 else "spear"
-            out.append((c * 1084, -c, np.cross(AXIS, c), kind, (t + k // 4) % 3))
+            out.append((c * 1084, -c, np.cross(AXIS, c), kind, (0, 1, 2, 0, 1)[t]))        # a trench is one regiment, in one colour
     for k, c in enumerate(W.fibonacci(10) @ W.frame(AXIS, _x).T):
         out.append((c * 440, c, c * 0 + W.unit(np.cross(AXIS, c)) + 0.2 * AXIS, "general" if k % 5 == 2 else "spear", k % 3))
     return out
@@ -167,7 +167,7 @@ RANKS = ranks()
 def build(w):
     w.part = "army"
     for foot, up, face, kind, d in RANKS:
-        coat, trim = W.TEAMS[d], W.TEAMS[(d + 1) % 3]
+        coat, trim = W.TEAMS[d], W.BLUE if d == 2 else GOLD
         if kind == "horse":
             horse(w, foot, up, face, 285.0, coat, trim)
         else:

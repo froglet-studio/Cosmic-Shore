@@ -147,3 +147,16 @@ def plots(w, kind, count, parts=None, apart=130.0, air=None):
             have.append(p)
             laid += 1
     return laid
+
+
+def first(w, *parts):
+    """Moves the prisms of `parts` to the front, in that order. Where two prisms clip, the later one yields, so an eye, a tooth or
+    an ear laid after the hide it sits on is the one that goes. Call it once the subject is built, before `plots`."""
+    rank = {p: i for i, p in enumerate(parts)}
+    missing = [p for p in parts if p not in w.tag]
+    if missing:
+        raise ValueError(f"first: the world has no part called {', '.join(missing)}")
+    order = sorted(range(len(w.c)), key=lambda i: rank.get(w.tag[i], len(parts)))
+    for name in ("c", "R", "s", "dom", "kind", "tag"):
+        col = getattr(w, name)
+        setattr(w, name, [col[i] for i in order])

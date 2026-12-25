@@ -181,6 +181,7 @@ def build(w):
     bill(w)
     bird(w)
     fig_tree(w)
+    B.first(w, "eye", "tooth", "foot")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1050))

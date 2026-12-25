@@ -41,7 +41,7 @@ def heart(w, d, up_to, size, dom):
     side = np.cross(d, up_to)
     w.part = "heart"
     for m in (-1, 1):
-        for j, (x, y, wide, long) in enumerate(((0.26, -0.18, 0.40, 0.78), (0.62, 0.16, 0.38, 0.70))):
+        for j, (x, y, wide, long) in enumerate(((0.24, -0.18, 0.36, 0.78), (0.66, 0.16, 0.34, 0.70))):
             at = d * (432 + size * (0.22 + 0.16 * j)) + side * m * x * size + up_to * y * size
             w.plate(at, W.unit(d - side * m * 0.34 - up_to * 0.28), W.unit(up_to + side * m * 0.30 + d * 0.25), (wide * size, 2.6, long * size), dom)
     w.rod([d * 431 - up_to * size * 0.62, d * (433 + size * 0.1) - up_to * size * 0.05], 4, 3, size * 0.5, W.BLUE)

@@ -184,6 +184,7 @@ def build(w):
         n += 1
         if n >= 26:
             break
+    B.first(w, "tooth")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, parts=("petal",))
     B.plots(w, W.LEDGE, 5, parts=("abdomen", "lobe"))
