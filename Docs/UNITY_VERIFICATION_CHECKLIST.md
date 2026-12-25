@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Late in the Day, Under One and Over the Next and Still Wet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Rose windows, maypoles and painted pots". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Late in the Day**: fly down a shaft of light from a window to its picture on the floor, then back out through the glass. Do the two match?
+2. **Under One and Over the Next**: fly up from between the dancers, inside the ribbons, to the flowers. Is there room between two ribbons?
+3. **Still Wet**: dive into a pot at the lip, circle inside and climb out. Can the key pattern be read as you pass?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Every Way It Went, Give or Take a Moon and Needs a Pencil (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A river delta, a model of the planets and seven cassettes". Never run in Unity. Toy Box, Cell Selector.
