@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, It Has Only Gone Out to They Had Enough Drums (2026-12-25, `claude/forest-cells-54`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{diverhelmet,thimble,tambourine}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] It Has Only Gone Out: in at the open front window, round the core, up past the little top window, and out along the air pipe.
+- [ ] Nearly Mended: in at the open end, round the core, out where the tip has worn through, then along the thread.
+- [ ] They Had Enough Drums: in through the hoop, round the core, along between the jingles, and out by the ribbons.
+
 ## 🔴 Three forests, A Bit Further Away to Nobody Said When (2026-12-25, `claude/forest-cells-53`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{saxophone,rollerskate,cannon}.py`.
