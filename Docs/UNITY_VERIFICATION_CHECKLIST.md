@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Long Grass, First Light and Keep It Up (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Long Grass**: go under the tiger's belly between its four legs, then along its back to the head. Is it a tiger from every side? Is the grass clear of the way in?
+2. **First Light**: follow one tail feather over the top and down the far side, then fly in between the two halves of the open beak.
+3. **Keep It Up**: fly between the nose and the core. Is the gap wide enough to be fun and narrow enough to be a dare?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 The Shade, Standing Together, The Skirt, Both Horns, The Rival, Crossed Tusks, Twelve Moments, No Hurry, The Old Quarrel, Cat's Cradle and The Old King (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72. Never run in Unity. Toy Box, Cell Selector.
