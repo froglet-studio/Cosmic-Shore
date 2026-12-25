@@ -2036,6 +2036,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Five plants of the garden and the hedge: Pumpkin, Fuchsia, Cyclamen, Dahlia, Teasel (2026-12-25)
+
+Drawn prism by prism (`Tools/Build/garden_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.
+
+1. Toy Box, Spawn Matrix: grow each in all four elements. Does it stand whole, with nothing floating?
+2. **Pumpkin**: does the great globe keep its grooves from a hundred units, and does it sit on the ground and not in it?
+3. **Fuchsia**: fly in under an arch. Do the flowers hang clear, and can you pass between their threads?
+4. **Teasel** (768 prisms in Time, the heaviest here): plant ten. Do they hold the frame rate?
+
 ## 🔴 Five plants built from one repeated part: Pineapple, Maize, Boojum, Snowdrop, TorchLily (2026-12-24)
 
 Drawn prism by prism (`Tools/Build/crop_figures.py`), checked offline for growth and for the crystal's room, never opened in Unity.

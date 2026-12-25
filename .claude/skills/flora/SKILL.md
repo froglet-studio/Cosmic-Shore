@@ -683,6 +683,10 @@ Each of these was wrong in the first picture and right after the change named.
   drawing: one part, a profile for the row, half a step's turn between rows. Then one odd thing on top (a tuft, a tassel, a droop) names it.
 * **A hanging bell is seen from beside, so it needs length.** The snowdrop's splayed petals were banana skins until each went straight down and closed at the tip, a third
   longer and half as wide again, six flowers instead of eight.
+* **One hero, not three equals.** Three pumpkins of like size read as loose balls; one great globe beside a small one read as a pumpkin at once. The
+  same went for the fuchsia: ten big flowers read, eighteen small ones were lace.
+* **A ribbed globe is bars with grooves between, not a tiled ball.** One thick bar to a rib (0.6 of its share of the girth, 0.3 of the radius deep),
+  flat overall and dimpled at both ends. Join a globe to the plant with its own runner, or `finish` finds it out of the body's reach.
 * **A thin ruffled sheet is not for flat prisms.** Lettuce coral was drawn as closed rings, deeper rings and separate fans, and stayed a tiled basket each time. Dropped.
 * **Its row carries the player's words** (third entry), so a new `*_figures.py` file joins every list by itself.
 
