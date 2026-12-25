@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 There Is One Left, He Never Asks About Me, Yes, but What Is It For, It Might Be the Same One, This One Is Round, She Has Asked Them to Wait, It Has a Great Deal of Character and He Comes on Wednesdays (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Is One Left** (Father Christmas, asleep): find the two elves, and what they have found in the sack.
+2. **He Never Asks About Me** (a reflection): do the two faces read as the same boy? Find the girl.
+3. **Yes, but What Is It For** (the first wheel): find the square one, and the plans on the wall.
+4. **It Might Be the Same One** (paths on tiles): follow one path as far as it goes. Does any of them stop short?
+5. **This One Is Round** (cats that fit together): do the cats read as cats from the way in? Look for a gap.
+6. **She Has Asked Them to Wait** (a dragon and a princess): does the board read as a game of draughts? Find the knights.
+7. **It Has a Great Deal of Character** (a cave to let): find the small door with the light on, and the sign beside it.
+8. **He Comes on Wednesdays** (outlaws and a baron): find the pie, the bag and the target.
+
 ## 🔴 It Had Only Just Settled, Have You Tried Holding It, He Has a Note from His Doctor, There Was a Bump Once, It Is Not That Sort of Cushion, There Were Only Three Things to Remember, It Is Not the Moon and She Is Not On Until Nine (2026-12-25)
 
 Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

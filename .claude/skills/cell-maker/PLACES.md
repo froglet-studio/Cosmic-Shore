@@ -210,6 +210,14 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **One wandering outline, used again and again, is a cave with no face in it** (There Was a Bump Once, 2026-12-25). Take a ring round the line of
   sight, let its radius wander with the angle, and draw it at every size in an uneven run of colours, stepped back three to a stair.
   Four or five small round eyes that cut across the bands are what make it an agate and not a target.
+- **Any wallpaper can be the wall of a cave, and it frames the core by itself** (It Might Be the Same One and This One Is Round, 2026-12-25). Think of the
+  pattern on a flat sheet of squares, so many to a turn, and roll it up round the line of sight with
+  `a = 2 * atan(exp(start + side * y))` as the angle from the middle of the back wall. Squares stay square and get smaller towards the back, so it reads as a deep
+  round tunnel, and nothing is stretched. `roll()` in `things.py` does it.
+  - Tiles with two bends, put on at random, always join into loops: give each loop one team, found by joining up the ends.
+  - A shape that fits itself: take a square of small squares, cut bits from the bottom and put them back on the top (that is how the cats
+    got ears), and it will cover a wall. Teams by `(i + j) % 3`, so no two neighbours match.
+- **One creature of the crowd as the core, and different from it in one way**, is a whole story in one picture.
 - **A flight that loops and comes back is another** (It Is Not the Moon). The curves of a small wheel rolling inside a ring, laid on the wall from the far side
   to the way in, one team to a line. Raise a line a little where it goes over an earlier one.
 - **A cloth wants a wave, a border, a middle and a fringe** (It Is Not That Sort of Cushion). Flat tiles in seven by eleven, bent along a
