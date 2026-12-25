@@ -88,6 +88,8 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
  "ichneumon": ("an ichneumon wasp", "a parasitoid wasp", "a wasp with a long ovipositor"),
  "flyingfrog": ("a flying frog", "a gliding tree frog", "a frog with webbed feet"),
  "giraffeweevil": ("a giraffe weevil", "a long-necked weevil"),
+ "bigfinsquid": ("a bigfin squid", "Magnapinna", "a deep-sea squid with long filaments"),
+ "blanketoctopus": ("a blanket octopus", "an octopus with a cloak"),
  "trapdoor": ("an antlion or trapdoor spider", ["antlion", "spider"], []),
     "manta": ("a manta ray", ["manta", "ray"], ["kite"]), "mantis": ("a mantis shrimp", ["mantis"], ["shrimp", "lobster"]),
     "marlin": ("a marlin", ["marlin", "swordfish", "sailfish"], ["fish"]), "mayfly": ("a mayfly", ["mayfly"], ["insect", "moth"]),

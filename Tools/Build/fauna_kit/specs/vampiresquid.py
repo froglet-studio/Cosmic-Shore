@@ -60,8 +60,8 @@ for k, a in enumerate(K.angles(N)):
         bow = (0.0, 1.0, 2.4, 4.0)[j]
         arm = rib(f"Arm{k}_{j}", f"Side{k}" if j == 3 else "Core", [root if j == 3 else [0, 0, -13.0 - S], root if j < 3 else P(9.6, -17.0), P(r0 + 0.40 * (r - r0) + bow, -14.0 + 0.36 * (z + 14.0)), P(r0 + 0.76 * (r - r0) + bow, -14.0 + 0.72 * (z + 14.0)), P(r, z)], (1.6, 0.8), 2.2, sway=dict(CLOAK, phase=0.2 * j))
         arms.append(arm)
-        for i in range(4):          # the soft spikes
-            s = 0.36 + 0.13 * i
+        for i in range(3):          # the soft spikes
+            s = 0.38 + 0.17 * i
             c, d = K.along(arm, s)[0], K.along(arm, s + 0.14)[0]
             q, e = K.rz(c), K.rz(d)
             l = math.hypot(e[0] - q[0], e[1] - q[1])
@@ -75,9 +75,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Hem{k}_{j}", f"Arm{k}_{j}", [p, up, q], (1.1, 0.8), 2.2, sway=STILL))
     membranes += [K.web(arms[j], arms[j + 1], 2) for j in range(3)]
     prisms += K.plates(arms[3], (0.30, 0.50, 0.70), (0.5, 1.6, 3.6)) + K.plates(side, (0.55,), (0.5, 1.6, 3.2))
-membranes += [K.web("Side0", "Side1", 2), K.web("Dome0", "Dome1", 2)]
+membranes += [K.web("Side0", "Side1", 2), K.web("Dome0", "Dome1", 2), K.web("Arm0_0", "Arm1_0", 2)]
 prisms.append(K.sting(tail, -LONG - 46.6, 5.0))
-SKIN = ["Pupil{k}", "Lamp{k}"] + [f"Spike{{k}}_{j}_{i}" for j in range(4) for i in range(4)] + [f"Hem{{k}}_{j}" for j in range(3)]
+SKIN = ["Pupil{k}", "Lamp{k}"] + [f"Spike{{k}}_{j}_{i}" for j in range(4) for i in range(3)] + [f"Hem{{k}}_{j}" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "the ears do the work. The cloak just comes along.", grow=[("stream", "Arm{k}_2", 0.9, (0.5, 0.0, -1.0), 18.0)]),
     "Charge": K.form(limbs, N, "inside out, it is all teeth. They're soft.", grow=[("blade", "Side{k}", 0.5, (1.0, 0.0, -0.3), 5.0)], thorns=["Flap{k}"], bare=SKIN),
