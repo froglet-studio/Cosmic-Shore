@@ -537,9 +537,9 @@ def names():
         return "\n".join(sorted(lines))
 
     def line_of(path, text):
-        name = re.search(r'(?m)^NAME = ["\'](.+?)["\']', text)
+        name = re.search(r'(?m)^NAME = (["\'])(.+)\1', text)
         about = re.match(r'\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', text, re.S)
-        return f"  {name.group(1) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
+        return f"  {name.group(2) if name else path:<22} {' '.join(about.group(1).split())[:150] if about else ''}"
 
     out("git", "fetch", "-q", "origin", "bleeding-edge")
     trunk = [p for p in out("git", "ls-tree", "--name-only", "origin/bleeding-edge", here + "/").split("\n") if p.endswith(".py")]
