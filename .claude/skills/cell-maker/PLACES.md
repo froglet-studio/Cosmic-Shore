@@ -88,6 +88,7 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   - Room starts 416 units out: raise the ground before digging into it, and give a square pit on a ball a sloping bank round its rim.
   - A path up a mountain reads as one winding line, not as tight zigzags. People read at about 100 units tall, with their props a third larger than life.
   - A word search misses twins. Read the names and descriptions by meaning as well.
+  - The game's space is left-handed. Looking along `f` with up `u`, right is `cross(u, f)`. Letters, dials and pictures laid out the usual way come out mirrored, and nothing in the kit catches it.
 
 ## The core, the wall, the air and the sky
 

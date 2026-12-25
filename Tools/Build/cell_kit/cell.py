@@ -598,8 +598,14 @@ def names(words=()):
     print(f"bleeding-edge, {len(trunk)} cells")
     print(show("origin/bleeding-edge", trunk))
     repo = re.sub(r"(\.git)?/?$", "", "/".join(out("git", "remote", "get-url", "origin").strip().replace(":", "/").split("/")[-2:]))
-    pulls = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100", "--jq", '.[]|"\\(.number) \\(.title)"')
-    pulls = [line.split(" ", 1) for line in pulls.splitlines()]
+    pulls, page = [], 1
+    while True:                                             # a hundred to a page, and there have been more: the oldest were left out without a word
+        got = out("gh", "api", f"repos/{repo}/pulls?state=open&base=bleeding-edge&per_page=100&page={page}", "--jq", '.[]|"\\(.number) \\(.title)"').splitlines()
+        pulls += [line.split(" ", 1) for line in got]
+        if len(got) < 100:
+            break
+        page += 1
+    print(f"and {len(pulls)} open pull requests")
     if pulls:
         out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
     told_of = set(trunk)                                    # one pull request is often built on another: a cell is told once, under the first that has it

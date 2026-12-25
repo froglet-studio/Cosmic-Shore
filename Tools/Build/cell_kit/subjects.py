@@ -29,6 +29,7 @@ GROUPS = (
     ("greenfly", "aphid", "honeydew", "cornicle", "blackfly"),
     ("golgi", "vesicle", "cisterna", "sorting office", "secretory"),
     ("tear", "ferning", "dendrite", "salt crystal", "dried drop", "eyelash"),
+    ("larvacean", "oikopleura", "filter house", "appendicularian"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
