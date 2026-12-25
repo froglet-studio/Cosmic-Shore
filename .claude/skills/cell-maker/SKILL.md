@@ -450,6 +450,8 @@ Lessons from the pictures so far:
 - **Rooms that open into rooms: overlapping balls, not a frame of struts.** Straps along the edges of a foam read as scaffolding, and torn panes as
   confetti (Rising, three tries). Draw each room as a ball in hoops round its widest doorway, leave out every plate inside a neighbour, and put a thick
   rim of another team round each doorway: the rims say where to fly. Then count the doorways and swell any room with fewer than two.
+- **Order needs lines, not only things in rows.** A grid of balls read as a cloud until thin pale bars joined each ball to the next, and until every ball
+  of a kind was the same ball turned the same way (A Pinch of Salt). Aim the main camera straight down the rows.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.

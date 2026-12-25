@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import land
+import detail
 import world as W
 
 KEY = "lighthouses"
@@ -177,6 +178,8 @@ def build(w):
         beams(w, i)
     boats(w)
     sea(w)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, beam=W.TEAMS[2], lamp=W.TEAMS[2], tower=W.TEAMS[1], skerry=W.TEAMS[1], hull=W.TEAMS[1], sail=W.TEAMS[1], trough=W.TEAMS[0], crest=W.TEAMS[0])
 
 
 def at(i, x, y, z, tx, ty, tz, fov=84):

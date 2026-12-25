@@ -8,6 +8,7 @@ import math
 import numpy as np
 from scipy.spatial import SphericalVoronoi
 
+import detail
 import world as W
 import wood as T
 
@@ -160,6 +161,8 @@ def build(w):
         for i in range(2):
             b = T.ground(d, T.round_about(d, r + i * math.pi), 48, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, topiary=W.TEAMS[0], hedge=W.TEAMS[1], top=W.TEAMS[1], shoot=W.TEAMS[1], arch=W.TEAMS[2])
 
 
 R0 = ROOMS[7]
