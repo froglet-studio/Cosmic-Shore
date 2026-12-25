@@ -300,6 +300,7 @@ def build(w):
     ground(w)
     vines(w)
     swarm(w)
+    B.first(w, "casque")
     B.plots(w, W.BASKET, 7, parts=("tongue", "twig"))
     B.plots(w, W.WATER, 9, air=(700, 1090))
     room.open_starts(w)

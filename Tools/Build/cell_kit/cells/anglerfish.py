@@ -167,6 +167,7 @@ def build(w):
     teeth(w)
     lamp(w)
     prey(w)
+    B.first(w, "eye", "tooth")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.WATER, 9, air=(560, 1080))
