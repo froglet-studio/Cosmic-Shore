@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 There Goes the Cow and You Keep the Hat (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **There Goes the Cow** (inside a tornado): fly round with the cow. Do the bands read as wind at speed? Does the knitting get in the way?
+2. **You Keep the Hat** (inside a Christmas cracker): fly out through the tear and back, then out by one end. Do the small things read at speed?
+
 ## 🔴 Any Minute Now, Try Turning It Off First and Cross My Palm (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

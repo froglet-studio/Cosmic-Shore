@@ -120,6 +120,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Clear the glass in front of whoever is outside** (Try Turning It Off First, Cross My Palm): leave no panes between the room and the moth, or the face.
 - **A face in closed lines a street wide** (Cross My Palm) reads from the far side of the cell; keep mist, letters and people out of the cone before it.
 - **A square room fights a round floor**: a lift with four passengers was dropped, because people who stand on the core stand at every angle to the walls.
+- **A wall of bands** (There Goes the Cow, 2026-12-25): eight bands of panes wound up a funnel, with as much night between them as band. It reads as wind, and
+  everything carried in it can be seen against sky. Fewer turns make wider gaps: 1.15 turns closed the wall, 0.72 opened it.
+- **Tear the wall open round the middle** (You Keep the Hat): a ragged gap with a coloured edge says what has just happened, and lets the sky in where the
+  small things are.
+- **Count a wall's prisms by height before judging it**: this funnel was first drawn as a flat disc, by a missing term, and looked almost right from above.
 - **Put somebody outside** (the same cell): one eye as wide as a street, looking in through the glass, gives the scale of everything at once.
 - **Hang the wall in rows** (One More Swing): fringe that leans in and overlaps, with one row in five coloured, reads as paper and leaves the middle
   of the room to the sweets.
