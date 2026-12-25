@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Could You Take Your Hat Off, Anything to Declare, Nobody Touch Anything and The Good Earring (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Could You Take Your Hat Off** (a picture house): fly down the beam from the projector to the screen, over the hat. Does the core read as a hat, and can you make out the monster?
+2. **Anything to Declare** (a suitcase): fly round the coconut, find the monkey, then out past the officer. Does the coconut look pleased?
+3. **Nobody Touch Anything** (a diving bell over a mine): fly between the horns and out through a window. Is there room at speed?
+4. **The Good Earring** (the bag of a vacuum cleaner): go round with everything else, find the earring, and leave by the hose. Does the core read as a rabbit made of dust?
+
 ## 🔴 It Was Number Sixty-Four, Nobody Mentioned the Cat, Eyes in the Back of Her Head and It Started Quite Small (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

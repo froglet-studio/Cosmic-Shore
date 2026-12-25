@@ -150,6 +150,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Tangled strands must lie down**: spaghetti wound over the core hid it. Flattened below the rim of the bowl, it is a nest with the core in the middle.
 - **Things stuck on the core make a clear outline** (It Started Quite Small, 2026-12-25): stand them round the core's edge as seen from the main view, turned
   to face the pilot. The same things scattered over the core, facing up, could not be read at all.
+- **Give the core one thing that sticks out and it becomes somebody** (The Good Earring, Could You Take Your Hat Off, Nobody Touch Anything, 2026-12-25):
+  ears, a brim, or horns change its outline, and that is read long before any marking on it.
+- **A picture on a wall can be pixels**: 28 by 16 panes drew a monster holding a tram, legible from across the hall. Write it as rows of letters.
+- **Inside a loop, never write `w = Big(w, c, k)`**: each pass is larger than the last. Two thirds of the shirts in the suitcase fell outside the
+  cell. Keep the cell under another name. `write` named the part that was lost, which is how it was found.
 - **A globe is the cheapest core with a meaning** (Eyes in the Back of Her Head): colour the floor's own panes by a rule for land and sea.
 - **Writing needs something plain behind it**: chalk against the open sky was lost in the glare. On the wall, in strokes 34 wide, it reads.
 - **When one team's volume is too large, thin its edges first**: `write` refused the snowball cell until its cyan rims went from 15 thick to 11.
