@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Lick Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Lick
+  Description: There is always one at the edge of the wood with its hood up, not saying anything. It is being polite. Every bit of it is poison, the root and the leaf and the honey too, and it has dressed as plainly as it can so that nobody will be tempted, and then it had to go and be that colour. Fly in under the hood, round the core, up to the two little hooks at the top where only the bumblebees go, and out past the cheeks. Look all you like. Do not lick anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b3ae020833408ee5c251ec1a45f0aa2c, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2e7fc034b9dac9e62f49a091c4a7808, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfe6543c5fad41b063a7f4ee743c1a92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 58292200
+    RestlessExitVolume: 58289000
+    FrenzyEnterVolume: 58338600
+    FrenzyExitVolume: 58329000

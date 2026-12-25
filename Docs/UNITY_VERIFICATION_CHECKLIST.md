@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, One for the Basket to Do Not Lick (2026-12-25, `claude/forest-cells-61`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{raspberry,irisflower,monkshood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] One for the Basket: in at the open end, round the core, along the white lining, and out over the beads.
+- [ ] Follow the Yellow Carpet: in along a carpet, under the roof, round the core, up inside the three tall petals, and down another carpet.
+- [ ] Do Not Lick: in under the hood, round the core, up to the two hooks at the top, and out past the cheeks.
+
 ## 🔴 Three forests, Just a Little on Top to Five Doves (2026-12-25, `claude/forest-cells-60`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{nutmeg,snapdragon,columbine}.py`.
