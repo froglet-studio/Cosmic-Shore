@@ -14186,6 +14186,18 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom** (2026-12-25), three cells:
+
+- **The One at the Back Is Slowing Down**: Twenty-two plates are spinning on poles all over the core and two people are trying to be everywhere. The ones that have been seen to stand flat, the ones that have been left lean and wobble, one is in pieces and one is on its way down.
+- **Nobody Will Say Whose Hand It Is**: Somebody leaned on the office copier and it has not stopped. The copies come out of the machine on top of the core and go round and round the sky, all with the same hand on them, and there is less of the hand each time.
+- **I Thought It Would Stop at the Bottom**: People have been pushed down a hill inside clear balls, but the hill is the core and the core is round. They are upright, sideways and on their heads, and each has rolled a flat path through the grass that goes round and round.
+
+**The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom** (2026-12-25), three cells:
+
+- **The One at the Back Is Slowing Down**: Twenty-two plates are spinning on poles all over the core and two people are trying to be everywhere. The ones that have been seen to stand flat, the ones that have been left lean and wobble, one is in pieces and one is on its way down.
+- **Nobody Will Say Whose Hand It Is**: Somebody leaned on the office copier and it has not stopped. The copies come out of the machine on top of the core and go round and round the sky, all with the same hand on them, and there is less of the hand each time.
+- **I Thought It Would Stop at the Bottom**: People have been pushed down a hill inside clear balls, but the hill is the core and the core is round. They are upright, sideways and on their heads, and each has rolled a flat path through the grass that goes round and round.
+
 **It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog** (2026-12-25), three cells:
 
 - **It Is Mostly Air**: The core is a hot drum with sugar flying off it, and all over it people are standing with candy floss as big as trees. Each one is a single thread wound round and round a stick, and you can see in between the turns. One has been left out in the rain, and it is now a stick with somebody looking at it.

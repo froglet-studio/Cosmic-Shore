@@ -2178,6 +2178,24 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The One at the Back Is Slowing Down**: Fly between the poles under the plates and decide which one you would run to.
+2. **Nobody Will Say Whose Hand It Is**: Follow the paper from the machine to the last sheet, and find the one that went through upside down.
+3. **I Thought It Would Stop at the Bottom**: Fly along a path until you catch the ball, and then go up to the top and see who is next.
+4. Frame rate in each with the plants grown.
+
+## 🔴 The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The One at the Back Is Slowing Down, Nobody Will Say Whose Hand It Is, and I Thought It Would Stop at the Bottom". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The One at the Back Is Slowing Down**: Fly between the poles under the plates and decide which one you would run to.
+2. **Nobody Will Say Whose Hand It Is**: Follow the paper from the machine to the last sheet, and find the one that went through upside down.
+3. **I Thought It Would Stop at the Bottom**: Fly along a path until you catch the ball, and then go up to the top and see who is next.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog". Never run in Unity. Toy Box, Cell Selector.
