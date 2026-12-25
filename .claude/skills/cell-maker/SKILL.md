@@ -481,6 +481,7 @@ Lessons from the pictures so far:
   heap of tiles. Trace lines along the pattern and lay plates down each line (The Horsefly's striped eyes).
 - **Put the event at the edge of the cut.** A dent, a bite or a break in nested layers shows only where the cut crosses it (Something Landed). Move the cause there and every rim draws it again.
 - **Make the arms of one animal uneven.** Eight equal arms read as a flower; the same eight with different lengths, girths and spacing read as something alive that is reaching (Stay for Supper).
+- **Open the skin along its own pattern.** Ten wound strips with ways between them show the core from every side, give ten long lines to fly, and still read as one body (Once Every Turn). A hole cut in a skin does only one of those.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
