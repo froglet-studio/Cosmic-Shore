@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Fencing bouts, coloured glass lamps and a surprise party** (2026-12-25), three cells:
+
+- **On Your Guard**: six fencing bouts on long strips hung round a mask as big as a world, every blade leaving a fan of where it has just been, with referees, lamps that light on a hit and wires running back to their reels.
+- **I Was Reading That**: eight coloured glass lamps standing on a polished table, their shades pieced from hundreds of bits of glass in dragonflies, poppies, scales and peacock eyes, with a book face down, a cup going cold and somebody's spectacles.
+- **Everybody Hide**: a present with a ribbon and a bow, and eight party poppers going off round it at once with corkscrew streamers, confetti, unrolled squeakers and paper hats.
+
 **Embroidery hoops, nesting dolls and a sushi belt round the world** (2026-12-25), three cells:
 
 - **Unpick It and Start Again**: six embroidery hoops as wide as fields round a patchwork cushion, every stitch a little cross: a heart, a house, a bird, a flower, a boat and a cat left unfinished, with a needle on its thread, cotton reels, scissors and pins.

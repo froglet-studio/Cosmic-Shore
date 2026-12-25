@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 On Your Guard, I Was Reading That and Everybody Hide (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fencing bouts, coloured glass lamps and a surprise party". Never run in Unity. Toy Box, Cell Selector.
+
+1. **On Your Guard**: fly down a strip between the two points, then in through the mesh of the great mask. Can you tell who is lunging and who is parrying?
+2. **I Was Reading That**: fly up inside a shade, once round the bulb, and look out through the pattern. Does the pattern read from outside as well?
+3. **Everybody Hide**: pick a streamer and fly down the inside of its curl to the popper. Is the confetti fun to weave through, or in the way?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Unpick It and Start Again, There Is Always One More Inside and That One Has Been Round Twice (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Embroidery hoops, nesting dolls and a sushi belt round the world". Never run in Unity. Toy Box, Cell Selector.
