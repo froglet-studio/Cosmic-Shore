@@ -1754,6 +1754,19 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Four Hundred and Eleven, The First Thing She Ever Made, Nobody Likes to Take the Last One, It Has Got Six Legs, As Far As Anybody Knows, Not the Good Chair, She Has a Lovely Speaking Voice and Still Nothing (2026-12-25)
+
+Never opened in Unity; all eight flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Four Hundred and Eleven** (an orchestra pit): start in front of the triangle player. Is it clear at once what the player is waiting for?
+2. **The First Thing She Ever Made** (a kiln): find the little hole in the door, with an eye at it. Do the vases read as very pleased with themselves?
+3. **Nobody Likes to Take the Last One** (a biscuit tin): fly between the two hands. Is it clear that both have stopped?
+4. **It Has Got Six Legs** (a painted cave): fly along the paintings. Do they read as animals, with too many legs?
+5. **As Far As Anybody Knows** (a cave of extinct animals): find the dodo, the tiger with a cold, and the two rhinoceroses at the way in. Are they all clear?
+6. **Not the Good Chair** (a phoenix at home): follow the line of newts. Do the wings read as wings and as fire?
+7. **She Has a Lovely Speaking Voice** (a sea cave): start in front of the siren, then fly down to the boat. Is it clear that the men are leaving?
+8. **Still Nothing** (a meerkat burrow): fly round and look into the holes. How long does it take you to find the eagle?
+
 ## 🔴 Another Ninety Years, That Was Not the Word, It Wants Salt and It Came with the House (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

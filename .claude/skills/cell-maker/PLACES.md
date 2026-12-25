@@ -196,6 +196,16 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   the whole cave hangs. Give the sleepers one colour and her another.
 - **Give the cave its own people** (Another Ninety Years, 2026-12-25). A stalactite and a stalagmite with a face and two arms each make a limestone
   cave that nobody has seen before, out of the plainest parts there are.
+- **One person among a crowd who are all busy** (Four Hundred and Eleven, 2026-12-25). An orchestra pit full of instruments is a pattern; it becomes a story
+  when the core is the one player with nothing to do. Keep the crowd in two colours and give the third to the core.
+- **Paintings on a cave wall are rows of letters** (It Has Got Six Legs). `mosaic` with `on_wall` hangs a picture written as text, and the rock yields to
+  it. Bold beasts of twenty letters across read from the far side of the room; finer drawing does not.
+- **A bent beak or trunk opens at the bend** (As Far As Anybody Knows, 2026-12-25). The outside of a sharp bend has gaps that you can see through. Put a
+  `ball` of the same team inside the bend, before the `limb`.
+- **Balance the teams with the back of the core.** The colour of the plates that the player sees last moves the volumes more than anything else does. Four
+  cells went from the thinnest plates allowed to nearly full ones by giving the back half to the team that had least.
+- **The same thing in every hole, and one that is not** (Still Nothing). Twenty-three holes with one head each are a pattern, and the odd one out is a joke
+  that the player finds alone.
 - **One long thing all the way round the room** (the beard in That Was Not the Word) is a road for the player. Put what it picked up on top of it, and
   work out where each lap passes before placing anybody, or the cat ends up inside the sleeve.
 - **Small faces sit on the skin, not in it.** On a ball of radius r, eyes and noses go at r + 6 or more, or the ball's own plates remove them.
