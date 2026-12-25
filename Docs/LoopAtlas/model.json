@@ -606,13 +606,13 @@
    "holes": [
     {
      "on": "np",
-     "q": "Nothing sends a player to a new world. The Cell Selector lists 47 cells since 2026-12-24, 27 of them made with the cell kit in four days (PRs #3038 to #3077) and each added at the end of the list, so the newest world is the one furthest down. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one, the shuffle can only land on one by chance, and the list does not say which worlds are new. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
-     "fill": "The newest cell is offered once as the day's activity, with its description as the thing to do there ('thread their open crowns'), and the list marks the worlds a player has not entered. A new cell then gives the toy-only player a reason to come back, as a new painting does."
+     "q": "Nothing sends a player to a new world, and the list has outgrown itself. The Cell Selector is one flat list of 330 cells since 2026-12-25 (47 the day before), 310 of them made with the cell kit, each added at the end, so the newest world is the one furthest down. There is no group, search or mark for new. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
+     "fill": "Open on a handful, not on 330: the newest world, one the player has not entered, and the day's pick, each with its description as the thing to do there ('follow the tape of letters into the slot'), and the full list behind them in groups by what the world is (forests, caves, creatures, made things). The newest cell is offered once as the day's activity. A new cell then gives the toy-only player a reason to come back, as a new painting does."
     }
    ],
    "src": [
     "Docs/ToySystem/ARCHITECTURE.md (Spawn Matrix, Cell Selector)",
-    "Docs/ECOSYSTEM.md section 72 (the cell kit); Assets/_Scripts/System/Toys/DailyToyActivity.cs; PR #3038"
+    "Docs/ECOSYSTEM.md section 72 (the cell kit); Assets/_Scripts/Controller/Toys/CellSelectorToy.cs; Assets/_Scripts/System/Toys/DailyToyActivity.cs; Menu_Main CellConfigs (330, 2026-12-25)"
    ],
    "prop": {
     "s": "change",
@@ -746,13 +746,14 @@
    "holes": [
     {
      "on": "n",
-     "q": "The new cells joined the corridor without being judged there. Wander_WithArk.asset authors no cell list, so the Arkway draws from the Cell Selector's own rotation, and 27 cell-kit worlds entered it between 2026-12-21 and 2026-12-24 (PRs #3038 to #3077), more than half of the 47 it can draw. It builds each cell at prismStride 4, about one prism in four, with half the life (populationScale 0.5). Where the subject is itself alive, half the life is half the subject: Peacock's four Space fans become two, and Volvox's six living globes become three. Where it is a dead giant (Moth Court, Kraken, Siphonophore, Urchins), one prism in four is one sting in four and a body full of gaps. All 27 were judged only whole, and their hand tests cover the Cell Selector and the Spawn Matrix only.",
-     "fill": "Give the cell kit a corridor picture (cell.py look with the Arkway's stride and half the plants) beside its whole-cell shots, and add an Arkway leg through each new cell to its hand tests. Let a cell name the plants, creatures or bodies that are its subject, so the corridor thins the undergrowth and keeps them. A world that still does not hold stays out of the corridor through the toy's own cell list."
+     "q": "Half of this is answered: since 2026-12-24 (PR #3079) the corridor lays a kit world whole up to 11,000 prisms instead of one prism in four, so a dead giant keeps its body. The life is still halved (populationScale 0.5 in Wander_WithArk.asset), and where the subject is alive, half the life is half the subject: Peacock's four Space fans become two and Volvox's six living globes three. The toy authors no cell list, so it draws from the Cell Selector's 330 worlds, 310 of them from the cell kit and none judged from the Ark's lane. With that many, a player will rarely meet the same world twice, and a weak one is as likely as a great one.",
+     "fill": "Let a cell name the plants, creatures or bodies that are its subject, so the corridor thins the undergrowth and keeps them. Give the toy its own cell list, a few dozen worlds a person has kept (idea cell-flythrough), so a wander is a chosen run of good places and not a draw from everything."
     }
    ],
    "src": [
     "Docs/ToySystem/ARKWAY_PLAN.md",
-    "Docs/Voyages/VOYAGES.md section 1"
+    "Docs/Voyages/VOYAGES.md section 1",
+    "Docs/WORLDS_IN_MODES.md; Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs (ThinsOnlyToBudget)"
    ]
   },
   {
@@ -802,7 +803,7 @@
    "repsOf": "rounds per arcade run",
    "now": {
     "s": "part",
-    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals, so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53)."
+    "note": "The four categories and the filter landed 2026-11-17. About 80 hull-locked cards exist; most were built headless and never flown. One step is signed off by a person: Dolphin Time, fun. Since 2026-11-29 a round pays no crystals, so the result shows placing only. Since 2026-12-02 every Arcade and Arena game except Maelstrom plays its own four-beat intro that teaches its objective (IntroCameraLibrarySO modeIntros), and since 2026-12-03 the host can remove every AI; modes that cannot end with one team hold Start until a pilot is on a second team (39e12db53). Since 2026-12-24 (PR #3079) the host can play nine combat modes (Dog Fight, Dustup, Larder and more) in any cell-kit world from a World line on the launch panel; the mode's own arena stays the default (Docs/WORLDS_IN_MODES.md; not opened in Unity)."
    },
    "plan": {
     "note": "Every vessel has at least a Time game, a Charge game and a Mass-Space game. Time trains for Regatta, Charge for Broadside, Mass-Space for Brood Rush. Party games train for nothing."
@@ -1214,7 +1215,7 @@
    "repsOf": "matches per arena set",
    "now": {
     "s": "part",
-    "note": "Regatta, Broadside, Brood Rush and Astro League are on the roster. Regatta's course-pool search is the first environment creator and waits on a playtest. Broadside and Brood Rush have not started steps 4 and 5."
+    "note": "Regatta, Broadside, Brood Rush and Astro League are on the roster. Regatta's course-pool search is the first environment creator and waits on a playtest. Broadside and Brood Rush have not started steps 4 and 5. Since 2026-12-24 (PR #3079) the host can play Broadside and Brood Rush in any cell-kit world from a World line on the launch panel; the mode's own arena stays the default (Docs/WORLDS_IN_MODES.md; not opened in Unity)."
    },
    "plan": {
     "note": "Three polished arena games, one per element pair, each with an environment creator trained against a fixed pool of elemental AIs. No artifacts in the Arena."
@@ -1243,12 +1244,18 @@
      "on": "np",
      "q": "In Garrett's progression design (Docs/PROGRESSION_REWARDS.md, 2026-12-16) an arena game pays achievements only, and Steam achievements are planned, not built (Docs/ECONOMY_MAP.yaml), so today an arena match leaves nothing behind but its result. The arena's own daily and tournament modes are designed to reward discovery and teamwork against AI, but what they pay is not set.",
      "fill": "Mirror the arcade where the design already points: an arena daily pays omnicrystals like the daily challenge, and an arena match won as a squad of two or more people against AI pays every seat like a team Maelstrom, scaled by the AI's difficulty; the competitive match keeps achievements only."
+    },
+    {
+     "on": "np",
+     "q": "The world a match is played in is now a choice, and the choice does not scale. The launch panel's World line steps one world at a time through the mode's own arena, \"Surprise me\" and every world in WorldLibrary.asset: 35 worlds when it was built, 310 on 2026-12-25, so the far side of the ring is 156 presses away. \"Surprise me\" draws from all 310, none of them opened in Unity or judged as an arena, and Docs/WORLDS_IN_MODES.md warns that their cover stands far wider than the Boneyard's and that the combat numbers are not retuned for it. A guest does not see the pick until the world loads.",
+     "fill": "Give each mode a short list of worlds a person has fought in and kept, about eight, and let the line and \"Surprise me\" use only those. The card of the week (The Tide) brings one new world into that list, so a new cell arrives as an event with a reason to try it. The Toy Box keeps the full set."
     }
    ],
    "src": [
     "Docs/PROGRESSION_REWARDS.md",
     "Docs/ElementalLoop/STATUS.md section 2",
-    "Docs/ArcadeRestructure/PLAN.md rulings 3 and 11"
+    "Docs/ArcadeRestructure/PLAN.md rulings 3 and 11",
+    "Docs/WORLDS_IN_MODES.md; Assets/_Scripts/ScriptableObjects/WorldLibrarySO.cs (Step); Assets/Resources/WorldLibrary.asset"
    ]
   },
   {
@@ -2752,7 +2759,9 @@
     "note": "Proposal P6. It gives the long game's empty last phase a rhythm built from systems that already tick."
    },
    "src": [
-    "proposal"
+    "proposal",
+    "Docs/UI/specs/tide-home.md",
+    "Docs/Lore/HyperSea/THE_TIDE.md (Law VI, 2026-12-19)"
    ],
    "build": {
     "s": "building",
@@ -2760,7 +2769,14 @@
     "by": "Garrett",
     "at": "2026-11-20",
     "branch": "claude/build-era.tide"
-   }
+   },
+   "holes": [
+    {
+     "on": "npx",
+     "q": "Two things are now called the Tide. This loop's six-week season has shown its name to players on Home since it was built (the strip's eyebrow reads \"The Tide\", Docs/UI/specs/tide-home.md). On 2026-12-19 Garrett adopted Law VI of the HyperSea, also the Tide: the sea keeps one now (Docs/Lore/HyperSea/THE_TIDE.md, PR #3093). A season that comes in and goes out is close to the opposite of a sea with one steady clock, and nothing says which one the word means in the game, or whether they are the same thing.",
+     "fill": "Join them instead of renaming one: Law VI gives the galaxy one shared sea time, so the season is the turn of that clock that every port can agree on, and Home's line says so in a few words. If Garrett wants the law's name kept for the law, the season is the one to rename, while it is only a strip on Home."
+    }
+   ]
   },
   {
    "id": "sys.petals",
@@ -12134,28 +12150,28 @@
    "id": "cell-lineup-pick",
    "name": "Pick what the next cells need",
    "area": "art",
-   "is": "Choose which new rule of growth or building comes next, and which of the 14 cells left in the lineup follow it.",
+   "is": "The lineup is built. Choose which one rule of growth, building or behaviour the cell worlds get next, out of the 325 the cells now ask for.",
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "Twenty-one of the 24 drawn cells are built (PRs #3048 to #3077; the eleven newest landed on 2026-12-24), four more fungus cells joined them (PR #3077), and three are left: Curtains, Double Helix and Glass Sponge, all living plants. So the open choice is the next rule, and the \"needs\" lines of cell.py origins now point at two. Seven cells show a dead giant and lack the living one that would leave it (Medusae, Nautilus, Whale Fall, Moth Court, Kraken, Siphonophore, Urchins). Volvox already has the missing half: since PR #3076 a giant can swim in a seat inside its cell, so letting the Luna Moth, the Kraken and the Siphonophore come in from outside the membrane is the shortest step. Four more want a plant that spreads by itself, along a line, at the edge of its patch or underground (Plumes, Fiddleheads, Fairy Rings, Gill Hall). A new rule is Garrett's to decide: put these two in front of him with the cells each would let the game make by itself, and build the one he picks through /ecology. None of the 27 kit cells has been opened in Unity, so fly them first (idea cell-flythrough)."
+    "note": "All 24 cells of the first lineup are built, and 325 cell files stand on bleeding-edge on 2026-12-25 (more wait in open pull requests), so which cell comes next is no longer the question. Which rule comes next is. Every cell states what would leave it behind and what the game lacks for that (cell.py origins), and every one of the 325 still lacks something. A keyword read of those lines (rough, and a line can fall in two groups) finds a few rules asked for again and again: something that answers a vessel passing through, by leaning, ringing or keeping its wake (about 27), a creature that builds or digs (about 21), a creature that carries something off and drops it (about 17), a shell or body left standing when its owner goes (about 15), and a giant living inside the cell (about 12). Recommended first: the answer to a passing vessel. It is the one a pilot causes and sees at once, and it serves the most worlds. Garrett picks; the one he picks is built through /ecology and tried in three cells before it spreads."
    },
    "src": [
-    "Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/lineup.py; cell.py origins; .claude/skills/cell-maker/SKILL.md; PRs #3038, #3048, #3054, #3056, #3057"
+    "Docs/ECOSYSTEM.md section 72; Tools/Build/cell_kit/cell.py origins (325 ORIGIN lines read 2026-12-25); Tools/Build/cell_kit/lineup.py; .claude/skills/cell-maker/SKILL.md; PRs #3038 to #3187"
    ]
   },
   {
    "id": "cell-flythrough",
-   "name": "A short film of every new cell from the running game",
+   "name": "A first cut of the cell worlds, from the running game",
    "area": "tooling",
-   "is": "One clip per cell-kit world, filmed in Amoebius, so a person can judge 27 cells in one sitting and fly only the ones in doubt.",
+   "is": "One page of short clips from the running game, so a person can sort 310 worlds into keep, change and drop, and fly only the best.",
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "Fifteen cells landed on 2026-12-24 alone and none of the 27 cell-kit worlds has been opened in Unity: their hand tests wait in UNITY_VERIFICATION_CHECKLIST.md, and the pictures that judged them are drawn offline, which is how plants that never mended passed until the shipped growth code was run (18 of 24 failed, PR #3073). Since 2026-12-24 the running engine can do the looking: a film script sets up any cell on a known frame (--do FRAME:toybox cell=Volvox, PR #3084) and the film cameras run on Linux with software rendering. Film each cell twice, just stood up and again when its plants have stopped growing, from outside and along its flying line, and lay the clips on one page with the cell's Description and its hand-test questions. Garrett marks each one keep, change or fly it, and the checklist shrinks to the doubtful ones. It does not replace Unity: frame rate, stings and touch still need the editor."
+    "note": "The Cell Selector went from 47 cells to 330 between 2026-12-24 and 2026-12-25, 310 of them made with the cell kit. Docs/WORLDS_IN_MODES.md says none has been opened in Unity, and their hand tests are more than one person can fly: at two minutes each, 310 worlds are over ten hours. So the need is no longer a film of each cell but a way to choose. Most of it exists: fly.py flies a list of cells in the real game on Linux and photographs each from its own viewpoints, cell.py atlas puts every cell's first picture on one page and shows which look alike, and cell.py muddle and lost find mixed colours and missing parts. What is missing is the page that joins them, with keep, change or drop beside each world, and somewhere for the answer to go. A kept world goes on a short Unity list, a changed one goes back to its thread with the reason, and a dropped one leaves the lists. Start with one of each look-alike group. Frame rate, stings and touch still need Unity."
    },
    "src": [
-    "PRs #3067, #3073, #3084; Port/CLAUDE.md (toybox QUERY); Docs/ECOSYSTEM.md sections 72 and 73; Docs/UNITY_VERIFICATION_CHECKLIST.md"
+    "Tools/Build/cell_kit/fly.py; cell.py atlas, muddle, lost; Docs/WORLDS_IN_MODES.md; PRs #3067, #3073, #3079, #3084, #3184, #3187; Docs/UNITY_VERIFICATION_CHECKLIST.md"
    ]
   }
  ],
