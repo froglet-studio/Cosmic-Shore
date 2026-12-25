@@ -2402,6 +2402,18 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4f90bb4916082516ad1af377e5519994, type: 2}
     - {fileID: 11400000, guid: 446285e74dd090873b7c7f59432ede14, type: 2}
     - {fileID: 11400000, guid: c19ed84d1f48729c3ad92b4a01e2afeb, type: 2}
+  - Name: StiltPalm
+    ElementConfigs:
+    - {fileID: 11400000, guid: bc2c0cdf30bce2e315f504336060abad, type: 2}
+    - {fileID: 11400000, guid: 0b8a0e8acf42081676324e59a1099a26, type: 2}
+    - {fileID: 11400000, guid: 13c91231e24bb54ca3ff9c8343570e80, type: 2}
+    - {fileID: 11400000, guid: 7e59399b3668df352f4658ff395b0cea, type: 2}
+  - Name: Hogweed
+    ElementConfigs:
+    - {fileID: 11400000, guid: ba4c3cff6c2a44f56ef74841f0a36afc, type: 2}
+    - {fileID: 11400000, guid: 20295ff763ffd563fe58ca59eb9d6a1b, type: 2}
+    - {fileID: 11400000, guid: e4b46367eceb98bf51199bb093d6b0c1, type: 2}
+    - {fileID: 11400000, guid: 1f79fb59e5e2fe883f076a73e0fea5f2, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3235,6 +3247,10 @@ MonoBehaviour:
     Description: "A spiny cone in a stiff ruff, dressed for a portrait. Do not adjust its collar. Each element is its own plant."
   - Species: Birch
     Description: "Slim pale trunks with dark bands, and boughs so fine that they trail. Every scar looks a little like an eye. Each element is its own plant."
+  - Species: StiltPalm
+    Description: "A palm on a tent of stilts. They say it walks. Look away and look back. Each element is its own plant."
+  - Species: Hogweed
+    Description: "An umbrella made of umbrellas, twice as tall as it needs to be. Don't touch the sap. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
