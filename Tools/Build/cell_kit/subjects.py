@@ -27,6 +27,7 @@ GROUPS = (
     ("daphnia", "water flea"),
     ("copepod", "cyclops", "one eye is plenty", "no longer than a comma"),
     ("greenfly", "aphid", "honeydew", "cornicle", "blackfly"),
+    ("golgi", "vesicle", "cisterna", "sorting office", "secretory"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
