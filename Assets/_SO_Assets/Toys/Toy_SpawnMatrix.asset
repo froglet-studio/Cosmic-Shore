@@ -1707,6 +1707,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b09442b32786dce7304e8965deb4f0a6, type: 2}
     - {fileID: 11400000, guid: f5a330297d4c47eddd8a849219406c09, type: 2}
     - {fileID: 11400000, guid: f1f9f0a13eb124fbda278d00503072b3, type: 2}
+  - Name: HornWeaver
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5dc862f0dc07d504a5fb3c6646a4bc48, type: 2}
+    - {fileID: 11400000, guid: 47b40446b3b479051440de907c2a48bb, type: 2}
+    - {fileID: 11400000, guid: 87199f529e1426d5f27e1e7306c7d6b3, type: 2}
+    - {fileID: 11400000, guid: 22e9dce07e617dfb49ad35b6bf0d415f, type: 2}
+  - Name: Walliserops
+    ElementConfigs:
+    - {fileID: 11400000, guid: 514c1e427d3dc46d8f748b8c46e987a8, type: 2}
+    - {fileID: 11400000, guid: 6bb0d28dfbda9fd8f42ecdba4be03a61, type: 2}
+    - {fileID: 11400000, guid: 1f2371518a794ee51b01f5e3e6b44b8f, type: 2}
+    - {fileID: 11400000, guid: 2f7942f1553d40868def3dd24af99fcc, type: 2}
+  - Name: Gurnard
+    ElementConfigs:
+    - {fileID: 11400000, guid: 85ab1b2780f6e8e75de8567b97949c63, type: 2}
+    - {fileID: 11400000, guid: 56a7f5facd576e2155a22832299a7bd3, type: 2}
+    - {fileID: 11400000, guid: fc10a457c34e4aae35f34af58c2ad2b0, type: 2}
+    - {fileID: 11400000, guid: 96932ade41511031f01673ee17a28944, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3365,6 +3383,12 @@ MonoBehaviour:
     Description: "It has a week, no mouth and two very long tails. It has decided not to waste any of them."
   - Species: Nightjar
     Description: "Two small birds are chasing a larger one through the dusk. Look again. There is only the one."
+  - Species: HornWeaver
+    Description: "A small polite spider, and then the horns. They are not for anything. They are for you."
+  - Species: Walliserops
+    Description: "It came to dinner four hundred million years early and brought its own fork."
+  - Species: Gurnard
+    Description: "It walks along the bottom like a brick, and then it opens. Nobody has told it that it can't fly."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
