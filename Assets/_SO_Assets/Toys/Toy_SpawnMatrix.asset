@@ -2720,6 +2720,24 @@ MonoBehaviour:
     - {fileID: 11400000, guid: fa180b239a9d05dad6213b0bd23e7566, type: 2}
     - {fileID: 11400000, guid: b950d6979989a0b060383ecedb674f75, type: 2}
     - {fileID: 11400000, guid: e901d623bf20b8327eb0e37fdeaf5319, type: 2}
+  - Name: Liverwort
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4653370eaadf552e6007ff5d39df09ff, type: 2}
+    - {fileID: 11400000, guid: 9a25db6e4a2f786e8cbcbbe59744fdcb, type: 2}
+    - {fileID: 11400000, guid: 7bb33c94439f2fe02de82587aed7bc1e, type: 2}
+    - {fileID: 11400000, guid: 4695b85dd8084793591593938f28d4e3, type: 2}
+  - Name: LadderLichen
+    ElementConfigs:
+    - {fileID: 11400000, guid: 14e9d249e6945de12442a9b38b48cc28, type: 2}
+    - {fileID: 11400000, guid: dc8eddea86ba1f3e5342c357da6a5549, type: 2}
+    - {fileID: 11400000, guid: 588aca2f9cefcc47c02404c92d2637c9, type: 2}
+    - {fileID: 11400000, guid: 49a6d52f84f5cbad6562998b7c932f86, type: 2}
+  - Name: NoddingMoss
+    ElementConfigs:
+    - {fileID: 11400000, guid: 47d131dddd51b0d2fb0cadbfc45e4c82, type: 2}
+    - {fileID: 11400000, guid: 6ed49ae955e4e68c43609a996ea3e912, type: 2}
+    - {fileID: 11400000, guid: 3b65fbed43c2072643834800128a0bb3, type: 2}
+    - {fileID: 11400000, guid: 0245cd927a722412a9de16ab1bd016b1, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3659,6 +3677,12 @@ MonoBehaviour:
     Description: "A tree hung with sausages. They are not sausages. Mind your canopy all the same. Each element is its own plant."
   - Species: Spruce
     Description: "A straight spire in seven drooping skirts, dressed for snow that hasn't come. Each element is its own plant."
+  - Species: Liverwort
+    Description: "A crowd of umbrellas that would keep nobody dry. It has been on land longer than nearly anything, and it is still ankle high. Not here. Each element is its own plant."
+  - Species: LadderLichen
+    Description: "A goblet with goblets on its rim, and goblets on those. It is waiting for rain. Each element is its own plant."
+  - Species: NoddingMoss
+    Description: "A small green star with a lamp on a wire. The hood comes off when it is ready, and not before. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

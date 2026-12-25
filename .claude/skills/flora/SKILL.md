@@ -731,6 +731,9 @@ Each of these was wrong in the first picture and right after the change named.
   three separate points, were a ruff at 559. Give a band of bark the same care: shorten the drum under it, or the band overlaps and is dropped.
 * **Structure reads, contents do not.** A tent of stilts and an umbrella made of umbrellas were right on the first drawing; peas inside a pod, twice redrawn, stayed a grey slab.
   Choose plants whose outline is the idea, and leave the ones whose idea is inside something.
+* **Small things made large are the richest seam.** A liverwort, a ladder lichen and a nodding moss all read on the first drawing, because a small plant is
+  mostly one bold shape. Look at the forest floor and through a hand lens before drawing another tree. Search the whole
+  roster for the common name first: the game already had a PixieCup and a Haircap from the alpine set.
 * **Legs that meet delete each other.** Two of a tree's three roots vanished below the joint because they ran into one another. Stop them a
   prism short, start the trunk above them, and compare the printed count of the part with the count you drew.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.

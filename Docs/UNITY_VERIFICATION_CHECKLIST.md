@@ -2215,6 +2215,14 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 The forest floor made large: Liverwort, LadderLichen, NoddingMoss (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Liverwort**: can you fly under the umbrellas without touching a finger?
+2. **LadderLichen**: do the small goblets look as if they grow out of the rims, with no gap you notice?
+3. **NoddingMoss**: do the wires still read as thin lines from across a cell, or do the capsules seem to float?
+
 ## 🔴 Three trees by their outline: Cedar, SausageTree, Spruce (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
