@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 She Only Said Hello, All the Better, For Keeping Dry and He Might Not Be Called Kevin (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **She Only Said Hello** (the gorgon's cave): fly between her guests to the door. Is the visitor with the mirror easy to read as walking backwards?
+2. **All the Better** (inside a four-poster): start at the foot of the bed, then fly round behind the curtains. Is the wolf plainly a wolf in a nightcap?
+3. **For Keeping Dry** (the mermaid's cave): go under the umbrella and up past the bicycle. Do the things from the ship read as what they are?
+4. **He Might Not Be Called Kevin** (a beetle in a matchbox): look up at the eye in the open roof. Does the box feel small, or does the eye feel large?
+
 ## 🔴 Come In, Come In, Down the Back, Nobody Did It and More Wishes Is Not Allowed (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

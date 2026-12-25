@@ -190,6 +190,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **One big eye beats two small ones** (Nobody Did It): five rings, dished forward, under a single brow. Keep it under 150 across, or it swallows the nose.
 - **Folded arms** (More Wishes Is Not Allowed): each arm goes shoulder, elbow well outside, hand past the middle, and the lower one 70 below the other.
 - **Eyes on a neutral face** vanish in the game when they are neutral too: give the ring a team colour (the genie's are gold).
+- **Tell a well-known story from the other side** (She Only Said Hello, All the Better, 2026-12-25): the gorgon is lonely and the wolf is out of its depth. The
+  people come first and everybody knows the place already, so the first picture needs no explaining.
+- **Search the other threads' newest branches again on the day you draw**, not from this morning's copy. A ghost train and a crypt were both drawn
+  twice within hours of each other. The crypt became a cave of bats before it was built (Is Anybody Else Awake).
 - **Things carried under other things** (the men beneath the sheep) are only seen from low down. Put one camera there, and say so in the hand test.
 - **Pale things may stay the colour of the wall** (He Does the Half Past As Well): a ghost in wall blue reads by its red eyes and mouth, its scalloped hem
   and its arms. The empty wall round it does the rest.
