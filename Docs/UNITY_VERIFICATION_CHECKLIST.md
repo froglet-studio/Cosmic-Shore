@@ -2443,7 +2443,7 @@ Side Two, Carriage Return, Light Bones, Miles Downwind, Two Winds, Everything It
 1. Fly once round the outside of each. Is there something to steer by and through wherever you look, and does the main subject still stand out?
 2. Each holds one to five thousand more prisms than before, all inside the kit's budget. Is the frame rate as good as before?
 
-## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
+## 🔴 Cell kit: Nothing Sticks, Hitching a Ride, Back from Holiday, Rising, A Pinch of Salt, Rise and Sink, Only One of These, Four Minutes Later, What the Breath Is For, This Might Pinch, An Hour After Lunch, Standing on End, We Have Met Before, A Fair Trade, Someone Stirred the Sea, Ten Thousand Oars, Pulled, Not Pushed, Something Landed, Stay for Supper, Once Every Turn, Not Today, Thank You, Come a Little Closer, One Size Fits All, Home by Dark, Bless You, Safety in Numbers, Wrong Coat, Room for One, Word for Word, Lodgers, Mind Your Backs, Overdressed, Tell the Next One, and 30 cells coloured by what a thing is (Garrett, 2026-12-25)
 
 Not opened in Unity. Toy Box, Cell Selector.
 
@@ -2482,7 +2482,9 @@ Not opened in Unity. Toy Box, Cell Selector.
 29. **Word for Word**: follow the tape of letters into the slot, pass the three carriers, then climb the chain of beads through the roof to what it has made. Can you read the tape as letters from a moving ship, and find the way up?
 30. **Lodgers**: go in at one of the doors in its back, round the core, and out down the ringed tail by a window. Does it read as one animal walking on a lash, and is the way in easy to find from a moving ship?
 31. **Mind Your Backs**: fly down the inside of the road from one end to the other, out through a gap, and between a porter's feet. Can you tell that the porters are walking and that the core is what they carry?
-32. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
+32. **Overdressed**: fly in at the bell of a trumpet and out by the stem, then along under the rims of the wheels to the place where one has dropped off. Do the wheels read as wheels, each tucked over the next?
+33. **Tell the Next One**: come down inside the wire into the swelling, pass through the crowd of bags, and cross the gap through one of the burst mouths to the gates on the other side. Is it clear which way the message is going?
+34. **Pumpkin Patch, Slipper Orchids, Torn Banners, Monkey Ladders, One Tree, The Sargasso, Titan Arums, Barnacles, Aqueducts, Comets, Rope Bridges,
    Mainboard, Bone Beds, Pea Pods, Garden Eels, Birch Scrolls, First Green, Windthrow, Long Legs, Mistletoe, Fallen Needles,
    Dragon Trees, Last Train, Switchback, Eight Lights, Hedge Maze, The Crooked Wood, The Long Walk, Resonance, House Lights**
    (recoloured, no form changed): does each kind of thing read as one thing from across the cell?
