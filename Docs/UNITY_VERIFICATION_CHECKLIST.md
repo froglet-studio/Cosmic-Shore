@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Last Word, Heavier Than It Looks, Second Left, Then Left Again and It Came Out Blurred (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Last Word** (an echo in its cave): start at the door and follow the word round until it is too small to read. Does it read the right way round?
+2. **Heavier Than It Looks** (underneath a pillow): fly between the pillow and the sheet from the coin to the bear. Is it low enough to feel like a bed?
+3. **Second Left, Then Left Again** (the minotaur's labyrinth): follow the red thread along the walls. Can you keep to the corridors?
+4. **It Came Out Blurred** (a yeti's cave): fly past the photographs, then out at the door past the climber. Do they read as photographs that have gone wrong?
+
 ## 🔴 Is Anybody Else Awake, He Says He Is Looking, Nearly Out and Only Moving the Furniture (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

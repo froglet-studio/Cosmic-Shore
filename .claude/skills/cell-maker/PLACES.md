@@ -194,6 +194,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
   the whole cave hangs. Give the sleepers one colour and her another.
+- **A sound can be a thing** (The Last Word, 2026-12-25): one word in block letters, laid round the wall six times and a size smaller each time, is an echo
+  that everybody can read. Start it at the door, where it was said.
+- **A row of the same picture gone wrong in different ways** (It Came Out Blurred, That One Moved) costs little and gives a reason to fly the whole wall.
+- **A muzzle hides its own face.** Bring its end no farther than 610 out and 130 down, or the first picture is all nose (the minotaur, the goat).
+- **`cell.py write` answers `FAIL - 1 of 4 cells` when one cell passed**, not when one failed, and writes nothing for the rest. Read each cell's own line.
+  `fly.py` now ends with an error when the selector does not offer a cell; before, a cell that was never written looked flown.
 - **Scatter with two numbers that have nothing to do with each other.** A height from `k * 0.618` and a bearing from `k * 2.4` are the same golden angle, so
   the stalagmites stood in spiral queues. `(k * 0.7549) % 1` and `math.tau * k * 0.5698` scatter evenly.
 - **Weather makes a good cave** (Only Moving the Furniture): soft balls for walls and no shell behind them let the sky in everywhere. Keep them away from
