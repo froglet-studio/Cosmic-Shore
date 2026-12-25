@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A seaside pier, paper darts and snowmen** (2026-12-25), three cells:
+
+- **We Are Here Now**: a pier on iron legs right round the world above the waves, with five domed halls, lamps and a zigzag of bulbs, and at each end of the world a beach with huts, deckchairs and an ice cream as tall as a lighthouse.
+- **Eyes on the Board**: nine paper darts with the dotted lines of their flights, loops and all, over a page of ruled paper where one sheet is folded in six steps, with a wire bin and crumpled paper at each end.
+- **Until About Thursday**: twelve snowmen with hats, scarves and carrots, one of them melting, five streams of snowballs in the air, a new body being rolled with its track behind it, a round snow house and small pines.
+
 **Pyramids, a wind drawn in ribbons and clipped hedges** (2026-12-25), three cells:
 
 - **Twenty Years, Give or Take**: four hollow pyramids at different stages, one with smooth casing and a hanging point, two with ramps winding round them, a great stone lion in scaffolding, an obelisk being hauled upright on ropes and eight more standing, over combed dunes.

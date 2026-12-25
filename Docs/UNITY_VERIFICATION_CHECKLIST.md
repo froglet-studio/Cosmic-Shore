@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 We Are Here Now, Eyes on the Board and Until About Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A seaside pier, paper darts and snowmen". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Are Here Now**: fly under the boards between the legs for a whole lap, then along the top and through the halls. Is there room under the boards?
+2. **Eyes on the Board**: chase one dotted line through its loops to its dart. Can you follow one line where several cross?
+3. **Until About Thursday**: dodge along a stream of snowballs from one snowman to the other, then go in and out of the snow house. Can you find its door?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Twenty Years, Give or Take, The Easiest Way Past and Just a Bit More Off the Left (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Pyramids, a wind drawn in ribbons and clipped hedges". Never run in Unity. Toy Box, Cell Selector.
