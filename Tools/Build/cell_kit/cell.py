@@ -598,9 +598,11 @@ def names(words=()):
     pulls = [line.split(" ", 1) for line in pulls.splitlines()]
     if pulls:
         out("git", "fetch", "-q", "--no-tags", "origin", *(f"+pull/{number}/head:refs/cells/pr{number}" for number, _title in pulls))
-    for number, title in pulls:
+    told_of = set(trunk)                                    # one pull request is often built on another: a cell is told once, under the first that has it
+    for number, title in sorted(pulls, key=lambda pull: int(pull[0])):
         ref = f"refs/cells/pr{number}"
-        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in trunk]
+        new = [p for p in out("git", "ls-tree", "--name-only", ref, here + "/").split("\n") if p.endswith(".py") and p not in told_of]
+        told_of.update(new)
         found = show(ref, new) if new else ""
         if found:
             print(f"#{number} {title}")

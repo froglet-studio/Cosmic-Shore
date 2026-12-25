@@ -467,6 +467,8 @@ Lessons from the pictures so far:
 - **Search for the subject by every word it could go by, and read the answer before writing a line:** `cell.py names mitosis divid chromosome spindle`. It looks in
   the whole of what each cell says of itself, where the plain list shows one line. A second bacterium's motor and a second dividing cell were drawn in full because
   the search ran beside the drawing. If a double does get drawn, give the older cell whatever the new one did better (The Division's skin).
+- **One everyday object, cut open, with the core as the part that is alive.** A tooth reads at first sight because of its outline, and every straw in its wall points
+  at the core (This Might Pinch). Lay what runs down a tunnel in a spiral against the wall: it draws the eye along and leaves the middle to fly.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
