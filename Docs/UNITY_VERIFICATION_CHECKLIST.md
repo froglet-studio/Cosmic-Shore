@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Old Light, Playtime and Which Way the Wind Blows (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A burst star, a playground and a town of weathervanes". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Old Light**: fly out from the core through the net, between two fingers, to the blast front. Does it read as one explosion?
+2. **Playtime**: fly through a play tube and between the swings. Are the seats and chains easy to see in time?
+3. **Which Way the Wind Blows**: follow the wind through a windsock and past a vane. Do they all seem to agree on the wind?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Snakes and Ladders, Cable Cars and The Drop (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A board game, a cable car and a parachute drop". Never run in Unity. Toy Box, Cell Selector.

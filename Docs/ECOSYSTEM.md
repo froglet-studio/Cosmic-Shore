@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A burst star, a playground and a town of weathervanes** (2026-12-25), three cells:
+
+- **Old Light**: what an exploded star leaves behind: a net of thick threads, thirty fingers of gas with caps like mushrooms, eight fast lumps with bow waves, and the torn front of the blast out by the wall.
+- **Playtime**: a playground round the whole world: helter-skelter slides, swings caught mid-swing, seesaws, roundabouts, climbing domes, two play tubes to fly through and two beaded skipping ropes.
+- **Which Way the Wind Blows**: nine steeples with weathervanes (cockerel, whale, ship, fish and hare), windsocks to fly through and wind cups, all turned by one wind over slate roofs.
+
 **A board game, a cable car and a parachute drop** (2026-12-25), three cells:
 
 - **Snakes and Ladders**: a chequered board round the whole world, with eight arching ladders and four hollow snakes that can be entered at the jaws.
