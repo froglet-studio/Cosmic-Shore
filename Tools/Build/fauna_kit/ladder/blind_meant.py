@@ -142,6 +142,7 @@ MEANT = {   # key: (what it is meant to be, hit words, near words)
     "colony:atlas_beetle": ("an atlas beetle", ["beetle"], ["insect", "bug", "scorpion"]),
     "mouse": ("a mouse", ["mouse"], ["rat", "rodent", "jerboa"]),
     "fox": ("a red fox", ["fox"], ["fennec", "wolf", "coyote"]), "velvetworm": ("a velvet worm", ["velvet worm"], ["caterpillar"]),
+    "hedgehog": ("a hedgehog", ["hedgehog"], ["porcupine", "echidna"]),
     "monitor": ("a monitor lizard", ["monitor", "komodo", "goanna"], ["lizard"]), "angelfish": ("an angelfish", ["angelfish", "angel fish"], ["fish"]),
     "paramecium": ("a paramecium", ["paramecium", "ciliate"], ["single cell", "protozoan"]), "rotifer": ("a rotifer", ["rotifer"], ["microscopic"]),
     "manatee": ("a manatee", ["manatee", "dugong", "sea cow"], ["seal", "beaver"]), "hoopoe": ("a hoopoe", ["hoopoe"], ["bird", "cockatoo"]),

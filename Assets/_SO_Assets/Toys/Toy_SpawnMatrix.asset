@@ -1347,6 +1347,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e53c70cd8a44cbd1ed0d60913b07d102, type: 2}
     - {fileID: 11400000, guid: 0683b5bb31b08065ad49b0f51b29225f, type: 2}
     - {fileID: 11400000, guid: 274524b1476b0963ce5775f1bc0eccc3, type: 2}
+  - Name: Hedgehog
+    ElementConfigs:
+    - {fileID: 11400000, guid: 4fd608ea7c2efa13299145481c218e6d, type: 2}
+    - {fileID: 11400000, guid: 28ed5329d97460509c27589c9e55114d, type: 2}
+    - {fileID: 11400000, guid: c1188f7649c3af7d5fbab498b372fa02, type: 2}
+    - {fileID: 11400000, guid: 582356a26d78c83f0f905ec7a5f2216c, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -2711,6 +2717,8 @@ MonoBehaviour:
     Description: "Two wheels of hairs on a clear trumpet, and a mill grinding away inside. The wheels are not turning. Look again."
   - Species: VelvetWorm
     Description: "Soft rings, stump feet with two hooks each, and two thick feelers. It walks as quietly as cloth, and it carries glue."
+  - Species: Hedgehog
+    Description: "A dome of spines with a small pointed face let into the front. It trundles, it snuffles, and it has already made up its mind about you."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
