@@ -83,12 +83,12 @@ def build(w):
         t = 0.16 + (math.pi - 0.32) * k / 26
         p, q = hood(lifts[-1], t, 6), hood(lifts[-1] - 0.12, t, -10)
         h = W.unit(q - p)
-        w.plate(p + h * 40, W.unit(p - HINGE), h, (30, 12, 38), brass)
+        w.plate(p + h * 40, W.unit(p - HINGE), h, (58, 12, 74), brass)
     for z in (-1, 1):                                           # the hinge, a brass star
         c = HINGE + G * z * 566
         for k in range(8):
             h = T.round_about(G, math.tau * k / 8)
-            w.plate(c + h * 44, G, h, (16, 15, 40), brass)
+            w.plate(c + h * 44, G, h, (28, 15, 74), brass)
         path = [c + P(40 + 240 * t, 20 + 330 * t * (1 - 0.35 * t), 14 * z) for t in np.linspace(0, 1, 8)]
         w.rod(path, 15, 15, 46, brass, normal=lambda p: G)
     # the beads strung across
@@ -134,8 +134,8 @@ def build(w):
                 o = S * math.cos(a) + U * math.sin(a)
                 p = c + o * r
                 if np.linalg.norm(p) < 1158:
-                    w.plate(p, o, np.cross(G, o), (17, 15, 21), coach)
-                    w.plate(p - o * 26, o, np.cross(G, o), (13, 9, 18), brass)
+                    w.plate(p, o, np.cross(G, o), (32, 16, 41), coach)
+                    w.plate(p - o * 26, o, np.cross(G, o), (24, 10, 34), brass)
             for k in range(12):
                 a = math.tau * k / 12
                 o = S * math.cos(a) + U * math.sin(a)
