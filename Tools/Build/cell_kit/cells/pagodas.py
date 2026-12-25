@@ -278,6 +278,8 @@ def build(w):
         pagoda(w, k)
     dragon(w)
     ground(w)
+    wall, tile, paper = W.TEAMS                              # one dragon in one colour, or it is lost among the roofs
+    detail.paint(w, eave=tile, spire=tile, scale=paper, fin=paper, head=paper, leg=paper, room=wall, corner=wall, rail=wall, terrace=wall, step=wall, lantern=wall)
 
 
 def look(i, back, up, side, ahead, fov=88):
@@ -301,7 +303,7 @@ SHOTS = {
     "tower": tower_shot(3, 420, 760, 740),
     "well": {**tower_shot(0, 6, 930, 500, 96), "up": W.tangent_pair(SPOTS[0])[1].tolist()},
 }
-PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.WATER, "scale": 0.5},
