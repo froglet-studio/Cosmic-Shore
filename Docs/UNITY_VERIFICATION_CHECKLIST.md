@@ -33377,6 +33377,20 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Eight forests, The Gall Wood to The Herbarium (2026-12-25, `claude/forest-cells-18`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gallwood,seventeen,insidefig,milkweed,beaverworks,climbers,chollabones,herbarium}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the eight builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Beaver Works: along the lake to the lodge, in by a low door, and up into the dry room. Then over the dam.
+- [ ] Cholla Bones: the whole length of a fallen one, inside it. The Herbarium: from page to page through the four eaten holes.
+- [ ] Inside a Fig: out through the ring of scales. Seventeen Years: in by the split down the back of an empty suit.
+- [ ] The Climbers: under the leaves at the ants' height, then down along the road. Milkweed: into an open pod.
+- [ ] The Gall Wood: into an oak apple by its door.
+- [ ] In a voyage: The Climbers and Milkweed are over 11,000 prisms, so thinned there. Check that they still read.
+
 ## 🔴 Fifteen forests, Monkey Puzzles to the Struck Oak, and eighteen repaired (2026-12-25, `claude/forest-cells-17`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{monkeypuzzle,bottlegourds,reedbed,craneflowers,bladderworts,theflinch,cannonballs}.py`
