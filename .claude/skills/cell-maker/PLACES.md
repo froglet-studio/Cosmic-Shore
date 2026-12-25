@@ -185,6 +185,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   refused. Start it at `W.unit(X * e * 0.95 + front * 0.42 - UP * 0.22) * 500`, bend it at an elbow well outside, and bring the hand back in front.
 - **A skeleton makes the best tunnel** (Do Not Tell the Museum, 2026-12-25): a spine laid as one wavy line round the wall, with a pair of hooped ribs at
   every second bone, is a road that everybody recognises at once. Leave a gap between nose and tail and put the first camera in it.
+- **A wall can be a net** (Come In, Come In, 2026-12-25): two sets of leaning cords and a few hoops, 1,700 prisms, make a round room that is open on every
+  side. With a bright sky behind it (River) it is the clearest change from the usual brick wall. Give the hoops a colour that nothing inside has.
+- **One big eye beats two small ones** (Nobody Did It): five rings, dished forward, under a single brow. Keep it under 150 across, or it swallows the nose.
+- **Folded arms** (More Wishes Is Not Allowed): each arm goes shoulder, elbow well outside, hand past the middle, and the lower one 70 below the other.
+- **Eyes on a neutral face** vanish in the game when they are neutral too: give the ring a team colour (the genie's are gold).
+- **Things carried under other things** (the men beneath the sheep) are only seen from low down. Put one camera there, and say so in the hand test.
 - **Pale things may stay the colour of the wall** (He Does the Half Past As Well): a ghost in wall blue reads by its red eyes and mouth, its scalloped hem
   and its arms. The empty wall round it does the rest.
 - **Somebody looking in from above** (Can You Guess): a face laid flat as tiles in the mouth of a sack, lit by the sky behind it, needs a hundred prisms.

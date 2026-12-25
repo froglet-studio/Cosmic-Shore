@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Come In, Come In, Down the Back, Nobody Did It and More Wishes Is Not Allowed (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Come In, Come In** (a lobster pot): fly in by one round door and out by the other. Does the net read as open, and can you get out between the cords?
+2. **Down the Back** (inside a sofa): fly between the springs, then up past the hand and out between the cushions. What is the hand about to find?
+3. **Nobody Did It** (the cyclops's cave): fly low behind the sheep. Can you see who is underneath them? Then leave by the door.
+4. **More Wishes Is Not Allowed** (inside a genie's lamp): follow the carpet round to the bath, then go up the spout. Do the folded arms leave room to fly?
+
 ## 🔴 Can You Guess, Do Not Tell the Museum, Is It Time and He Does the Half Past As Well (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
