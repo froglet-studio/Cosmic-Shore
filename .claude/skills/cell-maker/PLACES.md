@@ -83,6 +83,11 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   - Draw mountains as columns that run straight up, with a seam kept on every ridge. Rows offset like bricks turned them into cones.
   - Following a contour, skip any stretch already drawn, or lines are laid twice and taken away as overlaps.
   - A big area in one team is thinned hard to balance the three, so give most of it to neutral blue.
+  - Clouds and dust read when plates cover the joined surface of several balls in courses. Light is ribs down a cone; sound is whole hoops widening down a cone; wind is threads that part round a thing.
+  - Hanks of parallel strands that share one wave never tangle, so noodles or cables can lie close.
+  - Room starts 416 units out: raise the ground before digging into it, and give a square pit on a ball a sloping bank round its rim.
+  - A path up a mountain reads as one winding line, not as tight zigzags. People read at about 100 units tall, with their props a third larger than life.
+  - A word search misses twins. Read the names and descriptions by meaning as well.
 
 ## The core, the wall, the air and the sky
 
