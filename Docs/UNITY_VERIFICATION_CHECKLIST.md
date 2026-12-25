@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, A Bit Further Away to Nobody Said When (2026-12-25, `claude/forest-cells-53`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{saxophone,rollerskate,cannon}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] A Bit Further Away: down the neck, in along the keys, round the bow at the bottom, and up out of the bell past the core.
+- [ ] The Other One Went On: in over the tongue, round the core, down to the toes, and out between the laces, or underneath by the wheels.
+- [ ] Nobody Said When: in at the muzzle past the core, down the barrel, and out at the touch hole.
+
 ## 🔴 Three forests, Ready for About an Hour to Got It (2026-12-25, `claude/forest-cells-52`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{avocado,trafficlight,ballglove}.py`.
