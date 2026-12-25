@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 An Island in a Lake on an Island, Two Stones in a Pond and Even the Cheap Seats (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Drowned volcanoes, crossing ripples and stone theatres". Never run in Unity. Toy Box, Cell Selector.
+
+1. **An Island in a Lake on an Island**: go in at the gap, once round the island, and down into the pool. Is there room to turn inside the cliffs?
+2. **Two Stones in a Pond**: follow a still lane from the splash to the rim. Do the still lanes stand out from the crests at speed?
+3. **Even the Cheap Seats**: come in through an arch at the back, down over the rows and across the stage. Are the players easy to see?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 All Together in a Minute and Before It Goes Cold (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A minute of pendulums and a giant's breakfast". Never run in Unity. Toy Box, Cell Selector.

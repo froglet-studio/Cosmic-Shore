@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Drowned volcanoes, crossing ripples and stone theatres** (2026-12-25), three cells:
+
+- **An Island in a Lake on an Island**: five drowned volcanoes, each a ring of banded cliffs with a gap where the sea got in, a lake with an island in it, and a pool in the top of the island with steam going up from it.
+- **Two Stones in a Pond**: six tilted ponds showing one, two, three or four stones' rings adding up by the real rule for waves, with the still lanes coloured and paper boats sitting in them.
+- **Even the Cheap Seats**: six open stone theatres with stepped rows, a two-storey stage house, a masked chorus and a winged player let down on a crane.
+
 **A minute of pendulums and a giant's breakfast** (2026-12-25), two cells:
 
 - **All Together in a Minute**: seven frames of fifteen pendulums, each frame showing a different second of the same minute by the real law of a pendulum's length, with a clock on the ground under each.
