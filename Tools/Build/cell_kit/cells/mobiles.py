@@ -53,9 +53,9 @@ def hang(w, i):
     turn = 1.7 * i
     hand = 1 if i % 2 else -1
     load = [a * b for a, b in SIZES]
-    hub = d * 1098.0
+    hub = d * 965.0                                              # low enough that the longest arm clears the wall
     w.part = "wire"
-    w.rod([d * 1150, hub], 5, 5, 26, W.BLUE)
+    w.rod([d * 1150, hub], 6, 6, 34, W.BLUE)
     for k in range(len(SIZES) - 1):
         g = turn + hand * SWING * k
         a = u * math.cos(g) + v * math.sin(g)
@@ -70,7 +70,7 @@ def hang(w, i):
             leaf(w, pts[0] - a * 4, -a, d, SIZES[k + 1], PAINT[i])
             break
         w.part = "wire"
-        low = pts[0] - d * 74 * 0.94 ** k
+        low = pts[0] - d * 60 * 0.95 ** k
         w.rod([pts[0], low], 5, 5, 24, W.BLUE)
         hub = low
     w.sow(d * 1090 + u * 40, -d, W.BASKET)
@@ -146,7 +146,7 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Petal", "streams"), "sky": "Starfield"}
 FLORA = [
-    {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.LEDGE, "scale": 0.6},
+    {"species": "Marram", "element": "Time", "count": 5, "cap": 6, "sites": W.LEDGE, "scale": 0.6},
     {"species": "RockJasmine", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},
     {"species": "Fiddlehead", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 7, "sites": W.BASKET, "scale": 0.4},
