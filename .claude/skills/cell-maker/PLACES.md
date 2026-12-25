@@ -94,6 +94,10 @@ Pianos, gyroscopes, fountains, magnets, a skate park: the landscape work of 2026
   two pieces are equally near, laid first so the tiles are trimmed to it, came out as gold.
 - For something natural and worn, move the whole surface with slow noise and let the colour fade in from the end the light is on. Fast noise
   moves single tiles, and the shape turns to rubble.
+- **Strokes that cross trim each other to crumbs.** Lay a drawing (crop circles) stroke by stroke and stop each one a few units short of any
+  already laid. The gap reads as one line passing under the other.
+- **Clear the ground round the drawing.** Corn cut low inside the figure showed the rings from the cockpit; tall corn between them hid it.
+- Put the maker beside its work, not above it. Ships moved about 25 degrees off, each with one narrow beam, uncovered what they were drawing.
 
 ## The core, the wall, the air and the sky
 

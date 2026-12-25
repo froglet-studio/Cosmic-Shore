@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Pipework, The Stars with Names and Nobody Saw (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Pipes, constellations and crop circles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Pipework**: fly in at a broken place and ride the pipe round two bends. Is there room to turn inside?
+2. **The Stars with Names**: fly along the swan from beak to tail, then round the ring of moons. Can you tell the figures from the lines of the chart behind them?
+3. **Nobody Saw**: skim a figure along its outer ring, then climb the beam to the ship. Do the rings read from low down?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Where Stars Begin, Rush Hour and Once Upon a Page (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Pillars of dust, motorways and pop-up books". Never run in Unity. Toy Box, Cell Selector.

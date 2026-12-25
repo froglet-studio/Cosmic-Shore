@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Pipes, constellations and crop circles** (2026-12-25), three cells:
+
+- **Pipework**: eight great pipes that wander round the core turning square corners and never touch, with valves, gauges, leaks and broken places to climb in by.
+- **The Stars with Names**: 10 constellations of stars and lines as big as they were drawn, over a turning dial, with eight moons showing the month.
+- **Nobody Saw**: seven crop circles in a field that covers the core, a ship beside each with a beam on its outer ring, two mother ships as wide rings, and small scouts.
+
 **Pillars of dust, motorways and pop-up books** (2026-12-25), three cells:
 
 - **Where Stars Begin**: thirteen gnarled pillars of dust reaching in from the wall toward the core, with lit heads and fingers, and new stars between them with rings and two jets each.
