@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Special Delivery, Open Wide and Somebody's Coming (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Special Delivery**: fly into the sling at the open front, up a fold to the knot, along the bill and out over the wings. Is there room between the cloth and the core?
+2. **Open Wide**: fly from one mouth to the next round the ring, then down between the necks. Do the mouths read from the start?
+3. **Somebody's Coming**: fly between the meerkats at head height, then low over the burrows. This is the fullest of the three (about 9,200 prisms), so watch the frame rate.
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nearly Time, The Last Straw and Clean Over (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

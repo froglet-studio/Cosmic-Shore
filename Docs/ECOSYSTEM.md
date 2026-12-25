@@ -14479,6 +14479,14 @@ And three that carry it or clear it:
 
 They ask for a bearer whose young grow inside it where everyone can see, for a carrier that kneels to be loaded with a core and then gets up and walks, and for play: a creature that has eaten enough and goes over the core for no reason, with others copying it.
 
+And three about looking after something:
+
+- **Special Delivery**: a stork flies in over the roofs of a sleeping town with the core in a cloth sling, knotted in its bill.
+- **Open Wide**: five blind chicks stretch up out of a woven nest with their mouths open at the core.
+- **Somebody's Coming**: six meerkats stand round the core with their backs to it, each watching a different way, over the burrows they came out of.
+
+They ask for a bringer that carries something small and new right across a cell and sets it down where there is room, for a brood that cannot move and that a parent must bring crystals to before it fledges, and for a sentry whose alarm sends its whole group down their holes at once.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
