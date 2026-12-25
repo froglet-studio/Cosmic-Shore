@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Fjords, a total eclipse and the newspaper presses** (2026-12-25), three cells:
+
+- **What the Ice Left**: sheer banded mountains cut through by winding arms of the sea, with rivers falling from hanging valleys and boats under sail far below.
+- **Two Minutes of Night**: the moon over the sun, with eight pointed helmets of nested loops, plumes at both poles, red flames on the rim and one last bead of daylight.
+- **Hold the Front Page**: five newspaper presses with one sheet each running truly tight over and under eleven rollers, papers flapping off the end and giant type in the air.
+
 **Maypoles and painted pots** (2026-12-25), two cells:
 
 - **Under One and Over the Next**: seven maypoles with a ring of dancers round each, their ribbons truly braided down the pole, and flags strung between.

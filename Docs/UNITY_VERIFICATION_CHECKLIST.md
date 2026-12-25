@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 What the Ice Left, Two Minutes of Night and Hold the Front Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Fjords, a total eclipse and the newspaper presses". Never run in Unity. Toy Box, Cell Selector.
+
+1. **What the Ice Left**: fly down the middle of a fjord at low height, then climb out over the snow. Is there room to turn in the narrow parts?
+2. **Two Minutes of Night**: fly into a helmet along its loops, as through a tunnel, and out up its point. Does it read as an eclipse from the wall?
+3. **Hold the Front Page**: follow a sheet up from its reel and over the top. Can you see which way the paper runs?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Under One and Over the Next and Still Wet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Maypoles and painted pots". Never run in Unity. Toy Box, Cell Selector.
