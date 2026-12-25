@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was a Lake Once, Stand Well Clear and Mum, Watch This (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A dried-up lake, lightning towers and trampolines". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was a Lake Once**: drop off a slab into a crack and follow the cracks until you find the pool. Is there room to turn where the cracks meet?
+2. **Stand Well Clear**: fly between two towers under the arc that joins them, then into the cage by its open door. Does the lightning read as lightning when it stands still?
+3. **Mum, Watch This**: fly up beside a jumper, over the top and down again to the bed. Can you see that it is one person and not six?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Something Just Went Through, Give or Take a Feather and Sorry We Missed You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A cloud chamber, balances and conveyor belts". Never run in Unity. Toy Box, Cell Selector.

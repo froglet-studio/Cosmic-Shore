@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A dried-up lake, lightning towers and trampolines** (2026-12-25), three cells:
+
+- **It Was a Lake Once**: a lake bed split into forty slabs with curled edges and cracks between them deep enough to fly in, with nine boats lying where the water left them, jetties and one last pool.
+- **Stand Well Clear**: nine towers of wound copper with metal rings on top, forked lightning between them, down to the floor and up into nothing, and a cage with a chair in it.
+- **Mum, Watch This**: fourteen giant trampolines, each with one jumper drawn at six moments of the same jump, most of them turning over at the top, with shoes in pairs and somebody watching from a bench.
+
 **A cloud chamber, balances and conveyor belts** (2026-12-25), three cells:
 
 - **Something Just Went Through**: a cloud chamber round the world, with straight trails crossing it and seven bursts of curls, all turning about one great magnet of two coils over a floor of wound copper.
