@@ -344,6 +344,16 @@ Lessons from the pictures so far:
   time, and the wide views hid it. Turn a head along the wall or over the shoulder, never at the wall: the camera has no room to step back.
 - **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
 - **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+- **`cell.py lost <key>` finds the parts that are not there.** Of two prisms that clip, the kit shrinks and then removes the later one.
+  A survey on 2026-12-24 found a woodpecker with no wings, an owl without most of its eyes and an avenue with a third of its leaves. `look`, `form` and
+  `write` print a NOTE for any part that loses a quarter. The usual cures: lay the small telling part (eye, tooth, ear) BEFORE the hide it sits on, or
+  lift it off the surface by half its thickness; give overlapping leaves a layer each (offset along the normal by more than their thickness);
+  make nested petals and leaves patches of one bowl round a shared middle, with angles that add up to less than a full turn (3,206 prisms lost
+  before, 58 after, in the Cabbage Patch).
+- **`wood.sheet(w, f, us, vs, dom, skip)` lays any surface as one grid**, so nothing in it overlaps: a bract, a sail, a torn banner, a bowl. `skip` leaves out
+  the windows and doors. Prefer it to scattering plates over a curve.
+- **Colour a crowd by material, not by turn.** Trees, soldiers or mills that take the three teams in rotation dissolve into confetti. One team to the
+  timber, one to the rock, one to the ore: Old Workings became a mine with a vein to follow.
   Over 0.2, look at the picture. Bands that are the subject may stay (Arches 0.35, Paperfold 0.60); stripes across a body may not: Moth Court's
   moths, Whale Fall's ribs and Contour Peaks' mountains all appeared once each wing, half ribcage or mountain had one colour and pale lines.
 - **Parts of very different weight cannot each have a team**: the balance step thins the heavy one to a fifth. Give each whole plant, burst or

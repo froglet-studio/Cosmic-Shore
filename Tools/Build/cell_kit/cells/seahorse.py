@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import ground as G
+import bodies as B
 import world as W
 
 KEY = "seahorse"
@@ -239,6 +240,7 @@ def build(w):
     body(w)
     pouch(w)
     grass(w)
+    B.first(w, "pouch")
 
 
 _n = neck_frame()

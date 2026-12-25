@@ -197,6 +197,7 @@ def build(w):
     ripples(w, feet)
     arriving(w)
     feathers(w)
+    B.first(w, "head", "tail")
     B.plots(w, W.BASKET, 9, parts=("neck", "body"))
     B.plots(w, W.WATER, 9, air=(560, 1090))
     room.open_starts(w)

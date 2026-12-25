@@ -123,6 +123,16 @@ def even(run, n):
     return W.unit(p[1:] + p[:-1]), W.unit(go), np.linalg.norm(go, axis=1)
 
 
+def first(w, *parts):
+    """Put these parts at the head of the world, so that where two prisms clip it is the other one that gives way. For the small telling part
+    (a cap, a flame, a sail) that stands on a mass laid before it."""
+    rank = {p: i for i, p in enumerate(parts)}
+    order = sorted(range(len(w.tag)), key=lambda i: rank.get(w.tag[i], len(parts)))
+    for name in ("c", "R", "s", "dom", "kind", "tag"):
+        col = getattr(w, name)
+        setattr(w, name, [col[i] for i in order])
+
+
 def ferns(roots, goals, step, near, stop=400):
     """Ferns that spread over the sphere from each root until every goal is reached or another fern has it: the figure
     lightning, frost and rivers draw. `goals` are directions to reach, `step` how far a fern grows at a time and `near`

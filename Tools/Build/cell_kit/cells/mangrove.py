@@ -84,7 +84,7 @@ def tree(w, s, m, k, dom, rng):
     for j, (q, v) in enumerate(T.ends(g)):
         for x in range(4):
             o = T.round_about(d, x * math.tau / 4 + j)
-            T.leaf(w, q + v * 5 + o * 5, W.unit(o + d * 0.55), d, 40, 27, dom, fold=0.35, thick=8)
+            T.leaf(w, q + v * 5 + o * 15 + d * 4 * (x % 2), W.unit(o + d * 0.55), d, 40, 25, dom, fold=0.35, thick=8)
         if j % 6 == 2:
             w.sow(q + d * 9, d, W.LEDGE)
         if j % 6 == 5:                                         # a seed that sprouted on the tree, about to drop like a dart

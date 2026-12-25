@@ -207,6 +207,7 @@ def build(w):
     fan(w)
     leaf(w)
     heath(w)
+    B.first(w, "eye", "jaw", "palp")
     B.plots(w, W.BED, 9, air=(430, 470))
     B.plots(w, W.CLIMB, 9, air=(430, 480))
     B.plots(w, W.BASKET, 6, air=(640, 1050))

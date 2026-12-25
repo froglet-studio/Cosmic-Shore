@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import detail
+import land
 import world as W
 
 KEY = "balloons"
@@ -81,7 +82,7 @@ def balloon(w, k, d, a, b, mid, R):
     for g in range(5):
         e = math.tau * g / 5
         o = a * math.cos(e) + b * math.sin(e)
-        w.plate(mouth - d * R * 0.20 + o * R * 0.060, W.unit(o + d * 0.2), W.unit(d - o * 0.2), (R * 0.07, 6, R * 0.30), W.TEAMS[2] if g % 2 else W.TEAMS[1])
+        w.plate(mouth - d * R * 0.20 + o * R * 0.092, W.unit(o + d * 0.2), W.unit(d - o * 0.2), (R * 0.066, 5, R * 0.30), W.TEAMS[2] if g % 2 else W.TEAMS[1])
     # the basket: woven, open at the top
     w.part = "basket"
     s = R * 0.17
@@ -162,6 +163,7 @@ def build(w):
         balloon(w, k, *p)
     quilt(w)
     lines(w)
+    land.first(w, "flame")
 
 
 def by(k, x, y, z, tz, fov=86):

@@ -137,7 +137,7 @@ def ship(w, n):
             nn = W.unit(np.cross(b - a, c - a))
             for h in range(max(1, round(wide / 46))):
                 t = (h + 0.5) / max(1, round(wide / 46))
-                w.plate(l + (q - l) * (0.1 + 0.8 * t) + nn * 13 * math.sin(math.pi * v), nn, q - l, (np.linalg.norm(b - a) / rows * 0.88, 5, wide / max(1, round(wide / 46)) * 0.94), W.TEAMS[(n + 2) % 3] if s else team)
+                w.plate(l + (q - l) * (0.1 + 0.8 * t) + nn * (1 if s else -1) * (9 + 13 * math.sin(math.pi * v)), nn, q - l, (np.linalg.norm(b - a) / rows * 0.88, 5, wide / max(1, round(wide / 46)) * 0.94), W.TEAMS[(n + 2) % 3] if s else team)
     w.part = "wake"
     for s in (-1, 1):
         pts = []
@@ -185,6 +185,7 @@ def build(w):
     for n in range(len(SHIPS)):
         ship(w, n)
     swell(w)
+    land.first(w, "jib")
 
 
 def by(n, f, s, z, tf, tz, fov=86):

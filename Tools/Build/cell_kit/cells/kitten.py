@@ -202,6 +202,7 @@ def curls(w, rng):
 def build(w):
     kitten(w)
     yarn(w)
+    B.first(w, "eye", "muzzle", "ear")
     B.plots(w, W.BED, 9, air=(560, 640))
     B.plots(w, W.CLIMB, 9, air=(560, 700))
     B.plots(w, W.BASKET, 6, air=(700, 1050))
