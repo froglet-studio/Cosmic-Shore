@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Eleventh for Take-Off, Can You Hear Me at the Back and Keep Your Arms Inside (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "An airport, walls of loudspeakers and a ghost train". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eleventh for Take-Off**: come down the glide path of one runway behind the others, then find the circling stack underneath. Do the planes read as planes from far off?
+2. **Can You Hear Me at the Back**: fly down a tunnel of rings into the loudspeaker it comes from. Is there room to turn away at the end?
+3. **Keep Your Arms Inside**: follow the rails for a whole lap, through the skull and the webs. Can you always see where the track goes next?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Did You Shut the Window, Mostly Gaps and Every Room Is the Middle One (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A sandstorm, an asteroid belt and a four-dimensional solid". Never run in Unity. Toy Box, Cell Selector.

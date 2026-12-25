@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**An airport, walls of loudspeakers and a ghost train** (2026-12-25), three cells:
+
+- **Eleventh for Take-Off**: a round terminal with six piers and airliners at every gate, three runways with planes landing, leaving and queueing on the taxiway, patchwork fields, clouds, and a stack of twelve late arrivals circling under the world.
+- **Can You Hear Me at the Back**: six walls of loudspeakers and six curved strings of them hanging from the sky, each sending out a widening tunnel of rings, over a crowd with its arms up and one person at a mixing desk.
+- **Keep Your Arms Inside**: a ghost train on trestles, twice round the world, through a great skull and four spiders' webs, past ghosts, opening coffins, hands out of the ground, gravestones and crooked houses.
+
 **A sandstorm, an asteroid belt and a four-dimensional solid** (2026-12-25), three cells:
 
 - **Did You Shut the Window**: a wall of dust made of billows heaped on one another, right round the world, rolling over a village of flat roofs, bent palms, loose shutters and people running, with long lines of flying sand behind it.
