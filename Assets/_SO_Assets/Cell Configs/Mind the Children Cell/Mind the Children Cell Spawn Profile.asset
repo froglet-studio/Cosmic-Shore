@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Mind the Children Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 483f4d4fcd5c0530edd16d8a936edefb, type: 2}
+  - {fileID: 11400000, guid: 8dddbeb2e3c46d6877d48ec81254d6fb, type: 2}
+  - {fileID: 11400000, guid: 4fa66b579a1a0bb378ea5ebad0dfbedc, type: 2}
+  - {fileID: 11400000, guid: e23aac8f7a9700a9bba96d4a2db70892, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e8b95090ccf384373d569ba4147a25e3, type: 2}
+  - {fileID: 11400000, guid: 570a8bd6599cf0bd7decd09dc1ce7e33, type: 2}
+  - {fileID: 11400000, guid: 588fb28630894b88d49a5df0e2526e2a, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
