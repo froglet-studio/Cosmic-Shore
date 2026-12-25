@@ -71,6 +71,8 @@ GROUPS = (
     ("chloroplast", "thylakoid", "light works"),
     ("pluteus", "urchin"),
     ("magnetotactic", "due north"),
+    ("heart valve", "mitral", "chordae", "heartstrings"),
+    ("lens of an eye", "crystallin", "cataract"),
     ("nuclear pore", "importin", "gate in the wall"),
     ("osteon", "osteoclast", "inside of a bone"),
 )

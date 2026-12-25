@@ -524,6 +524,8 @@ Lessons from the pictures so far:
 - **Outline a great part by colour, not by a pale edge on every piece.** With pale rims on all 24 cells Sixteen, Please was a grey fan; one solid colour a ring, and pale only round the windows, made a cogwheel.
 - **Choose parts from the rare end.** Run `cell_parts.py list` first: it says who wears what, and of two that suit, take the rarer (cell parts thread; Veins and Abyss are on far too many). A mote can be a thing from the cell's own subject.
 - **Cut nested shells back in steps.** Ten Years Old at Most first had every ring cut at the same angle, and the inmost hid the rest. With each one cut further back than the one outside it, all four show, and what lives between them does too.
+- **Put the join in the colour of what pulls on it.** The hem of each sail in Heartstrings is gold like the strings, so that the eye follows a string up to what it holds.
+- **Lines that fan together take the width of the room they have.** In As Old as You Are cells of one width lost four in ten to overlaps. `shell` in `clearlens.py` draws each cell as a line with a line either side, and gives every plate the distance to the nearer one; nothing is lost and the skin closes.
 - **A shape that points at the pilot is not seen.** Ys whose tails stood straight out from the core looked like Vs from everywhere. Laid over on one side, so
   that the whole letter faces outward, they read at once (We Have Met Before). The same goes for hands, flowers on stalks and anything with a stem.
 - **A cell that failed `cell.py write` still flies as its last good version.** Read the OK before believing a photograph from the running game.
