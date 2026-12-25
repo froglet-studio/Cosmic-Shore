@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -94,6 +95,8 @@ def build(w):
             continue
         lift = 21 + 12 * max(0, math.sin(9 * float(d @ NORTH) + 3 * math.sin(4 * float(d @ T.round_about(NORTH, 0)))))
         w.plate(d * (T.FLOOR + lift), d, s, (30, 6, 44), W.TEAMS[int(3 * (0.5 + 0.499 * math.sin(3.1 * float(d @ NORTH) + 2 * float(d[0]))))])
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell; a pine's bark is dark at the foot and orange above
+    detail.paint(w, trunk=lambda c, _i: W.TEAMS[2] if (c @ c) ** 0.5 > 740 else W.TEAMS[1], needle=W.TEAMS[0], bough=W.TEAMS[2], root=W.TEAMS[2], moss=W.TEAMS[0])
 
 
 _f = T.spread(N, 823, jitter=0.35)

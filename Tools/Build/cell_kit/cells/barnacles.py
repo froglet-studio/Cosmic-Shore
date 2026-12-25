@@ -17,7 +17,7 @@ KEY = "barnacles"
 SEED = 94
 NAME = "Barnacles"
 DESCRIPTION = "Ribbed craters crowd the whole core, and half of them have just opened. Dive into a well, burst out through the feathers, and weave the long stalks between."
-PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "DesertRose", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
 ORIGIN = {
     "maker": "a living crust of drifters that each chose a spot once, glued itself down by the head and never moved again",
     "today": "a hive opens and shuts for no one",
@@ -51,7 +51,7 @@ def cone(w, d, R, H, team, open_, k, rng):
                 if np.linalg.norm(c) < 446:
                     c = W.unit(c) * 446
                 slope = R * 1.45 * (1 - t) ** 0.45 * 0.5 / H
-                w.plate(c, o + d * slope, d - o * slope, (math.tau / n * r / ribs * 0.88, 13, H * top / rows * 0.9 * math.hypot(1, slope)), W.BLUE if i == rows - 1 and m % 2 == 0 else team)
+                w.plate(c, o + d * slope, d - o * slope, (math.tau / n * r / ribs * 0.88, 11, H * top / rows * 0.9 * math.hypot(1, slope)), W.BLUE if i == rows - 1 and m % 2 == 0 else team)
     # the doors: four plates that meet in a beak, or stand apart
     w.part = "door"
     for m in range(4):
@@ -201,6 +201,8 @@ def build(w):
     ground(w, spots, heads)
     larvae(w)
     B.plots(w, W.WATER, 9, air=(760, 1090))
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    D.paint(w, plate=W.TEAMS[2], cirrus=W.TEAMS[0], door=W.TEAMS[1], larva=W.TEAMS[0], stalk=W.TEAMS[1], mussel=W.TEAMS[1], **{"goose head": W.TEAMS[1]})
     room.open_starts(w)
 
 

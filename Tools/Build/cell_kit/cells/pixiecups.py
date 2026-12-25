@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 import wood as T
 
@@ -107,6 +108,8 @@ def build(w):
         for i in range(2):
             b = T.ground(d, T.round_about(d, i * math.pi + k + 0.8), 156, 2)
             w.sow(b, b, W.BED)
+    # one team to a kind of thing, not to a plant: bark, leaf and fruit tell themselves apart from across the cell
+    detail.paint(w, cup=W.TEAMS[0], stalk=W.TEAMS[0], fruit=W.TEAMS[2], lip=W.TEAMS[1], scale=W.TEAMS[1])
 
 
 D0 = STANDS[5]

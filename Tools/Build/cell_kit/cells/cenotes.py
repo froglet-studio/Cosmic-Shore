@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 
 KEY = "cenotes"
@@ -117,6 +118,7 @@ def build(w):
         w.plate(x * (FLOOR + 5 * math.cos(a / 46 * math.pi)), W.unit(x + o * 0.13 * math.sin(a / 46 * math.pi)), o, (47, 7, 47), W.BLUE if wave == 0 else LOWER)
         if a < 60 or 210 < a < 250:
             w.sow(x * (FLOOR + 6), x, (W.BED, W.LEDGE)[int(a) % 2])
+    land.first(w, "arch")
 
 
 def eye(at, to, fov=84):

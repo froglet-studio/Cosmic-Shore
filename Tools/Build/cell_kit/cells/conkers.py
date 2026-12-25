@@ -8,6 +8,8 @@ import math
 
 import numpy as np
 
+import land
+import detail
 import world as W
 import wood as T
 
@@ -133,6 +135,9 @@ def build(w):
             seed(w, d * (T.FLOOR + R + 10), R, W.unit(o + d * 0.4 * math.sin(k)), teams[(k // 3 + k) % 3], k)
         b = T.ground(d, o, 116, 2)
         w.sow(b, b, W.BED)
+    # one team to a kind of thing, never handed out by turn, so each kind can be told from across the cell
+    detail.paint(w, husk=W.TEAMS[0], prickle=W.TEAMS[0], leaf=W.TEAMS[0], seed=W.TEAMS[2], bough=W.TEAMS[1], stalk=W.TEAMS[1])
+    land.first(w, "patch")
 
 
 P0 = sky_line(0, 0.46)
