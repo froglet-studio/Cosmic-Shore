@@ -33640,5 +33640,5 @@ Seen in Amoebius, not opened in Unity. Toy Box, Cell Selector.
 
 1. **Hedge Maze**: race between two hedges and out under an arch. Do the hedges read as clipped walls, and is there room to turn?
 2. **Barnacles**: fly past an open shell. Can you tell shell, feelers and stalk apart by colour?
-3. **Gill Hall**: go up a stem and out between two gills. Is the gap wide enough, and do the plants stay clear of the six great mushrooms?
-4. **Fiddleheads**: follow a great fern head round its coil to the middle. Does it read as a fern from the far wall?
+3. **Gill Hall**: wait two minutes for the mushrooms to grow, then follow the purple spores from cap to cap. Do husk, cord and spore read apart?
+4. **Fiddleheads**: wait two minutes, then follow a fern round its coil. Does the gold root read apart from the ferns?

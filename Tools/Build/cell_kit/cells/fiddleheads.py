@@ -1,7 +1,7 @@
 """Fern crowns uncurl along one creeping rootstock, a hollow ribbed tube that winds once round the core.
 
-Six great croziers are laid by the world and stand from the first moment; the rest are plants (Fiddlehead,
-Tools/Build/author_drawn_flora_assets.py) that come up between them. The world is also the rootstock they rise from: rings of plates open enough to see out of and wide enough to fly down. The ground under it is a fern's first life,
+The croziers are plants (Fiddlehead, Tools/Build/author_drawn_flora_assets.py). The world is the rootstock they rise
+from: rings of plates open enough to see out of and wide enough to fly down. The ground under it is a fern's first life,
 the little green hearts that spores grow into, with last year's fronds fallen over them and new spores in the air.
 """
 import math
@@ -99,44 +99,10 @@ def floor(w, rng):
         d = W.unit(rng.normal(size=3))
         size = 9 + 13 * rng.random()
         p = d * rng.uniform(560, 1120)
-        if n < 70 and room.free(p, size * 1.5 + 24):
-            spore(w, p, W.unit(rng.normal(size=3)), size * 1.5, W.TEAMS[1])
+        if n < 105 and room.free(p, size * 1.5 + 24):
+            spore(w, p, W.unit(rng.normal(size=3)), size * 1.5, W.TEAMS[n % 2])
             room.see()
             n += 1
-
-
-def crozier(w, foot, up, along, size, k):
-    """A fern's head half unrolled: a hollow stalk that rises, leans and winds up in a flat coil, with its leaflets still folded."""
-    up = W.unit(up)
-    along = W.unit(along - up * (along @ up))
-    side = np.cross(up, along)
-    c = foot + up * size * 1.62 + along * size * 0.52
-    turns = 1.75
-    P = [foot + up * size * 1.62 * t - along * size * 0.52 * math.sin(math.pi * t * 0.5) for t in np.linspace(0, 1, 26)[:-1]]
-    for t in np.linspace(0, 1, 90):
-        a = math.pi - t * turns * math.tau
-        r = size * 1.04 * (1 - 0.80 * t ** 0.85)
-        P.append(c + (along * math.cos(a) + up * math.sin(a)) * r + side * 26 * t)
-    P = W.resample(np.array(P), 30)
-    n = len(P) - 1
-    for i in range(n):
-        t = i / n
-        g = W.unit(P[i + 1] - P[i])
-        o = np.cross(side, g)
-        r = size * (0.170 - 0.115 * t)
-        m = 8
-        p = (P[i] + P[i + 1]) / 2
-        for j in range(m):
-            f = math.tau * (j + 0.5 * (i % 2)) / m
-            q = o * math.cos(f) + side * math.sin(f)
-            w.part = "crozier"
-            w.plate(p + q * r, q, g, (math.tau * r / m * 0.88, 7, 27), W.BLUE if i % 6 == 5 else W.TEAMS[0])
-        if i % 2 == 0 and t > 0.22:                               # folded leaflets, down both sides of the coil, each with a curl of its own
-            for s in (-1, 1):
-                long = size * (0.30 - 0.18 * t)
-                w.part = "leaflet"
-                w.rod([p + side * s * (r + 6), p + side * s * (r + long * 0.55) - o * long * 0.16, p + side * s * (r + long * 0.80) - o * long * 0.52, p + side * s * (r + long * 0.52) - o * long * 0.72],
-                      17, 7, 22, W.TEAMS[1], normal=g, taper=lambda x: 1.2 - 0.6 * x)
 
 
 def build(w):
@@ -194,10 +160,7 @@ def build(w):
         if k % step == 0:
             top = c + up * (bore + 2)
             big = crown % 2 == 0
-            if big:
-                crozier(w, top + along * 20, W.unit(up + side * 0.12), along, (205, 180, 192)[crown // 2 % 3], crown)
-            else:
-                w.sow(top + along * 62, W.unit(up + along * 0.10), W.BASKET)
+            w.sow(top + along * 62, W.unit(up + along * 0.10), W.WATER if big else W.BASKET)
             w.sow(top - along * 62 + side * 26, W.unit(up - along * 0.30 + side * 0.25), W.BASKET)
             w.sow(top - along * 58 - side * 34, W.unit(up - along * 0.35 - side * 0.5), W.CLIMB)
     floor(w, np.random.default_rng(SEED))
@@ -214,7 +177,8 @@ _a, _b = seam(0.045) * R0, seam(0.075) * R0
 SHOTS["root"] = {"pos": [float(x) for x in _a], "target": [float(x) for x in _b], "fov": 88}
 PARTS = {"nucleus": "Rootball", "membrane": "Veins", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 12, "cap": 12, "sites": W.BASKET, "scale": 3.4},
+    {"species": "Fiddlehead", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.6},
+    {"species": "Fiddlehead", "element": "Time", "count": 18, "cap": 18, "sites": W.BASKET, "scale": 4.6},
     {"species": "Fiddlehead", "element": "Charge", "count": 12, "cap": 12, "sites": W.CLIMB, "scale": 2.6},
     {"species": "MossCampion", "element": "Time", "count": 16, "cap": 22, "sites": W.BED, "scale": 2.4},
     {"species": "Frond", "element": "Time", "count": 12, "cap": 16, "sites": W.BED, "scale": 1.2},

@@ -1,9 +1,8 @@
 """Twenty mushrooms stand round the core so close that their caps make a second sky, and the hall is the space under it.
 
-Six of them are laid by the world and stand from the first moment: a hollow stem, a cap of overlapping scales, and gills hung under it
-like the leaves of a book, with room to fly between. The other fourteen are plants (GreatCap, Tools/Build/fungi_figures.py) that grow in
-between them. The rest of the world is what they fruit from: the split husk at each foot, the cords that join the feet, and the spores
-falling from the gills, which drift from cap to cap and are the line to fly.
+The mushrooms are plants (GreatCap, Tools/Build/fungi_figures.py): twelve tall ones hold the roof, four of them airy
+Space ones, and eight shorter armoured ones stand between; each is lit by the crystal under its cap. The world laid here is what they fruit from: the split husk at each foot, the white cords that
+join the feet, and the spores falling from the gills, which drift from cap to cap and are the line to fly.
 """
 import math
 
@@ -24,7 +23,6 @@ ORIGIN = {
 FEET = W.fibonacci(20)
 TALL = [i for i in range(20) if i % 5 not in (1, 3)]
 SHORT = [i for i in range(20) if i % 5 in (1, 3)]
-GREAT = [i for n, i in enumerate(TALL) if n % 2 == 0]                         # the six that are always here
 UNDER = 800.0                     # just below the gills
 
 
@@ -39,59 +37,12 @@ def spore(w, at, turn, size, dom):
         w.plate(at + o * 8.5 * size - d * 3 * size, W.unit(d + o * 0.5), W.unit(o - d * 0.5), (5 * size, 1.8, 10 * size), dom)
 
 
-def great(w, d, wide, high, k):
-    """A mushroom as big as a square: stem, ring, gills and cap."""
-    x, y = W.tangent_pair(d)
-    o = lambda a: x * math.cos(a) + y * math.sin(a)
-    foot, neck = FLOOR + 12, high - wide * 0.34
-    rows = int((neck - foot) / 42)
-    for i in range(rows):                                         # the stem, swollen at the foot, in twisted courses
-        t = i / (rows - 1)
-        r = 78 - 34 * math.sin(math.pi * min(1, 0.55 * t + 0.12)) + 22 * t ** 4
-        n = 11
-        for j in range(n):
-            a = math.tau * (j + 0.35 * i) / n + k
-            if i in (2, 3) and j < 4:                             # a door
-                continue
-            w.part = "stem"
-            w.plate(d * (foot + 42 * (i + 0.5)) + o(a) * r, o(a), d, (math.tau * r / n * 0.90, 9, 39), W.BLUE if i % 5 == 4 else W.TEAMS[0])
-    w.part = "skirt"
-    w.ring(d * (neck - 58), d, 92, 40, 9, 16, W.TEAMS[0], face="axis")
-    dome = lambda q: (wide * math.sin(q), neck + wide * 0.62 * math.cos(q) - wide * 0.17)    # q 0 at the crown, a quarter turn and more at the rim
-    n = 30
-    for j in range(n):                                            # the gills: every other one stops short of the stem
-        a = math.tau * j / n + 0.1 * k
-        inner = 0.36 if j % 2 == 0 else 0.62
-        L = [d * (dome(q)[1] - 26 - 0.13 * wide * math.sin(math.pi * min(1, (s - 0.2) / 0.8))) + o(a) * wide * s for s in np.linspace(inner, 0.94, 7) for q in (math.asin(min(1, s)),)]
-        w.part = "gill"
-        for p, q in zip(L[:-1], L[1:]):
-            s = np.linalg.norm((p + q) / 2 - d * ((p + q) / 2 @ d)) / wide
-            deep = wide * 0.30 * math.sin(math.pi * min(0.96, max(0.10, (s - 0.12) / 0.92))) ** 0.7
-            w.plate((p + q) / 2 - d * deep * 0.42, np.cross(o(a), d), q - p, (deep, 6, np.linalg.norm(q - p) * 0.94), W.BLUE if j % 6 == 0 else W.TEAMS[1])
-    for i, q in enumerate(np.linspace(0.14, 1.72, 11)):           # the cap, in scales that shed the rain outward
-        r, z = dome(q)
-        m = max(5, int(math.tau * r / 62))
-        slope = W.unit(np.array([math.cos(q), -0.62 * math.sin(q)]))
-        for j in range(m):
-            a = math.tau * (j + 0.5 * (i % 2)) / m
-            along = o(a) * slope[0] + d * slope[1]
-            out = W.unit(-o(a) * slope[1] + d * slope[0])
-            w.part = "wart" if (i * 5 + j * 3) % 13 == 0 else "cap"
-            w.plate(d * z + o(a) * r + out * (12 if w.part == "wart" else 0), W.unit(out + along * 0.10), along, (math.tau * r / m * 0.92, 16 if w.part == "wart" else 10, wide * 0.153), W.BLUE if w.part == "wart" or i == 10 else W.TEAMS[2])
-
-
 def build(w):
-    for k, i in enumerate(GREAT):
-        great(w, FEET[i], (300, 250, 275)[k % 3], (985, 900, 940)[k % 3], k)
     for i, d in enumerate(FEET):
-        if i in GREAT:
-            continue
         husk(w, d, W.TEAMS[0], i * 1.7, 1.0 if i in TALL else 0.6)
-        w.sow(d * FLOOR, d, W.CLIMB if i in SHORT else W.WATER)
+        w.sow(d * FLOOR, d, W.CLIMB if i in SHORT else W.BASKET if TALL.index(i) % 3 == 0 else W.WATER)
     for k, (i, j) in enumerate(neighbours(FEET, 2)):
-        cord(w, FEET[i], FEET[j], W.TEAMS[0], k)
-    for i, d in enumerate(W.fibonacci(26)):
-        w.sow(d * FLOOR, d, W.BED if i % 2 else W.LEDGE)
+        cord(w, FEET[i], FEET[j], W.TEAMS[2], k)
     w.part = "spore"
     order = [TALL[i] for i in tour(FEET[TALL])]
     for k in range(12):
@@ -102,7 +53,7 @@ def build(w):
         for j in range(n):                                # two rows, an open lane between them, sinking between caps
             t = (j + 0.5) / n
             at = arc(a, b, t) * (UNDER - 90 * math.sin(math.pi * t)) + side * (62 + 12 * math.sin(j * 1.9)) * (1 if j % 2 else -1)
-            spore(w, at, j * 0.7, 1.5 + 0.6 * ((j * 7) % 5) / 4, W.TEAMS[1])
+            spore(w, at, j * 0.7, 1.5 + 0.6 * ((j * 7) % 5) / 4, W.TEAMS[1])                      # one colour, and big enough to follow from cap to cap
 
 
 def eye(i, j, t, r):
@@ -118,7 +69,8 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Abyss"}
 FLORA = [
-    {"species": "GreatCap", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 4.2},
+    {"species": "GreatCap", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": 6.4},
+    {"species": "GreatCap", "element": "Space", "count": 4, "cap": 4, "sites": W.BASKET, "scale": 3.2},
     {"species": "GreatCap", "element": "Mass", "count": 8, "cap": 8, "sites": W.CLIMB, "scale": 1.95},
     {"species": "LanternCap", "element": "Time", "count": 14, "cap": 20, "sites": W.BED, "scale": 2.0},
     {"species": "GhostBells", "element": "Time", "count": 12, "cap": 18, "sites": W.LEDGE, "scale": 2.2},
