@@ -179,6 +179,13 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   Put the words he has written on the wall beside the face, not behind it, where the core hides them.
 - **Keep the first sight line clear before anything else** (Everything Falls Through): two piles in the middle of the front turned a good pier into a thicket.
   Moving four piles to the corners was the whole repair. A ball in wedges shows them only when its pole is turned to the first camera.
+- **A core can stand in something** (Worth Their Salt, 2026-12-25): a turned cup round the lower half of the core, from its waist to the floor, makes a ball
+  into a boiled egg and joins it to the room. The same trick would give it a saucer, a nest or a pair of trousers.
+- **Limbs make a core a person faster than a face does** (Nobody Knows I Am Here): arms with bent elbows and something in the hands read from any side,
+  and a face only from the front. Keep the nose small, or it hides the eyes from the one view that matters.
+- **Shutters, lids and doors standing open at different angles** (Twenty-Three Already) break up a round wall better than anything fixed to it, and each
+  one frames a small picture. Twenty-three of them cost 1,400 prisms.
+- **Leave room for the cameras in anything strewn about** (Second Class): falling letters keep clear of three directions, listed at the top of the file.
 - **A net is knots and single sticks** (Called It): rods run from knot to knot lost 1,118 of 1,352 prisms where they met. One prism between each two
   knots, 46 shorter than the gap, loses none.
 - **Let the core lie across the edge of two rooms** (Called It): half above the table in the open, half below it in the net. Both sides belong to it.

@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Second Class, Twenty-Three Already, Worth Their Salt and Nobody Knows I Am Here (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Second Class** (a pillar box): weave down through the falling letters. Do they read as letters from both sides? Then leave by the slot, past the hand.
+2. **Twenty-Three Already** (an advent calendar): fly once round and look in every door. Can you see that the 24 is still shut, and that the core is a mouse?
+3. **Worth Their Salt** (a salt cathedral): fly up the stairs, through a chandelier and down to the floor. Find the three brothers and the horse.
+4. **Nobody Knows I Am Here** (behind a waterfall): start beside the kettle, fly over his shoulder and out through the thin place in the water. Is the boat there?
+
 ## 🔴 That One's a Horse, Two of Everything, Please Use the Bell and Everything Falls Through (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
