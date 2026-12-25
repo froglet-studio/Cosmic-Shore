@@ -1,7 +1,7 @@
 """Sixteen great manta rays feeding nose to tail in a spiral round the core, and the sea drawn into it.
 
 They wind up from below in a widening column, each banked into the turn with its mouth open. The plankton they chase is
-combed into long curved streams, so the whole cell turns one way. Two have broken off to turn alone, one over each pole.
+combed into long curved streams, so the whole cell turns one way.
 """
 import math
 
@@ -24,7 +24,7 @@ ORIGIN = {
 }
 AXIS = W.unit(np.array([0.28, 0.93, -0.24]))
 _U, _V = W.tangent_pair(AXIS)
-RAYS, TURNS = 14, 2.15
+RAYS, TURNS = 16, 2.3
 
 
 def around(a):
@@ -90,10 +90,7 @@ def rays(w):
         t = (k + 0.5) / RAYS
         c, go = line(t), line(t + 0.004) - line(t - 0.004)
         out = W.unit(c - AXIS * float(c @ AXIS))
-        manta(w, c, go, W.unit(AXIS * 0.75 - out * 0.66), 1.85 + 0.10 * math.sin(k * 2.2), k, math.sin(k * 1.35))
-    for m in (-1, 1):                                            # and one alone over each pole
-        c = AXIS * 860 * m + around(0.8 * m) * 60
-        manta(w, c, around(0.8 * m + math.pi / 2), AXIS * m, 1.5, 40 + m, 0.7)
+        manta(w, c, go, W.unit(AXIS * 0.75 - out * 0.66), 1.72 + 0.10 * math.sin(k * 2.2), k, math.sin(k * 1.35))
 
 
 def plankton(w):
@@ -151,7 +148,7 @@ def build(w):
 
 _t = 0.42
 SHOTS = {
-    "whole": {"pos": (AXIS * 1120 + around(1) * 330).tolist(), "target": (AXIS * 250).tolist(), "fov": 112},
+    "whole": {"pos": (AXIS * 1160 + around(1) * 130).tolist(), "target": (AXIS * 100).tolist(), "fov": 104},
     "line": {"pos": (W.unit(line(_t) + AXIS * 190) * 1130).tolist(), "target": (line(_t + 0.10) * 0.96).tolist(), "fov": 96},
     "face": {"pos": (line(0.62) * 1.0 + AXIS * -60).tolist(), "target": line(0.53).tolist(), "fov": 96},
     "side": {"pos": (W.unit(around(0.6) + AXIS * 0.75) * 1172).tolist(), "target": [0, 0, 0], "fov": 108},
