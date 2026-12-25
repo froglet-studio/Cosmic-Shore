@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Mostly Air**: Fly round inside the threads and find the one with a bite out of it.
+2. **Who Is Leading This**: Fly along beside them and find the person who has sat down for a minute.
+3. **That One Is Meant to Be a Dog**: Fly under the dog and out between the giraffe's knees.
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You". Never run in Unity. Toy Box, Cell Selector.

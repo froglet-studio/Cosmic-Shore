@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Mostly Air, Who Is Leading This, and That One Is Meant to Be a Dog** (2026-12-25), three cells:
+
+- **It Is Mostly Air**: The core is a hot drum with sugar flying off it, and all over it people are standing with candy floss as big as trees. Each one is a single thread wound round and round a stick, and you can see in between the turns. One has been left out in the rain, and it is now a stick with somebody looking at it.
+- **Who Is Leading This**: Everybody at the party has joined the back of the line, and then the person at the front took hold of the last one. So now a hundred people are going all the way round the core with no front and no back, and every fourth one is kicking.
+- **That One Is Meant to Be a Dog**: The core has a crowd of balloon animals standing all over it, each two or three houses high. There is a dog, a giraffe, a rabbit, a snake and a flower. One went bang, and one was let go before the knot was tied and is still going round the sky.
+
 **Is There Any More Gravy, It Caught the Edge, and There Is a Queue Behind You** (2026-12-25), three cells:
 
 - **Is There Any More Gravy**: A Sunday roast is going round the core on a plate like a brim, with hills of mash that have gravy lakes in the top, roast potatoes, beef, puddings and peas that have got away. The core is a sprout that nobody has touched. Underneath are the sprouts that were dropped for the dog, and the dog does not want them either.
