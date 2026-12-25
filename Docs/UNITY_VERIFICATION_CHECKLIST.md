@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Night Market, Carry the One and Pass It On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A market, a sum and a knock". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Night Market**: fly a street low, under the lanterns. Is there room between the counters? Go inside a great lantern by a gap in its side.
+2. **Carry the One**: thread a rod of beads from top to bottom. Can the largest vessel fit, and do counted beads stand out from idle ones?
+3. **Pass It On**: fly through a row of balls from end to end. Can you tell which ball is swinging?
+4. Frame rate in each with the plants grown. The Night Market is the heaviest, at about 8,000 prisms.
+
 ## 🔴 Mill Race, Under Lock and Key and Still Spinning (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Water wheels, padlocks and tops". Never run in Unity. Toy Box, Cell Selector.

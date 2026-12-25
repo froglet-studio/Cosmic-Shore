@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A market, a sum and a knock** (2026-12-25), three cells:
+
+- **The Night Market**: two streets of striped stalls round the whole world, wares piled the way each kind piles, and lanterns strung over the way.
+- **Carry the One**: six counting frames, each holding twice the number of the last in hollow beads to thread.
+- **Pass It On**: six cradles of hanging balls, each at another part of the swing, with the knock on its way through the balls that never move.
+
 **Water wheels, padlocks and tops** (2026-12-25), three cells:
 
 - **Mill Race**: one stream round the world turns six water wheels, along a flume, over the full buckets and away on the ground to the next.
