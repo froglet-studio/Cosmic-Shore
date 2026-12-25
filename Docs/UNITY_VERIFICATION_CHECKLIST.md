@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Until Midnight, Forty-Three Quintillion and And So On (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Carnival masks, puzzle cubes and shapes made of themselves". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Until Midnight**: fly in by one eye of a mask and out by the other. Are the eyes wide enough at speed?
+2. **Forty-Three Quintillion**: fly through the gap of a half turned layer and in among the blocks of the burst cube. Do the plain and the four-tile stickers read as different sides?
+3. **And So On**: fly in at the lowest square of a tree and through the rings of a snowflake. Do the smallest pieces still read as shapes?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Lighter Than Air, Sun Coming Through and Twenty-Four a Second (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Airships, a storm with rainbows and a film". Never run in Unity. Toy Box, Cell Selector.

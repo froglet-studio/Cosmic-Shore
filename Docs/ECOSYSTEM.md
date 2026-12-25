@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Carnival masks, puzzle cubes and shapes made of themselves** (2026-12-25), three cells:
+
+- **Until Midnight**: eight carnival masks as big as houses (moon, sun, cat, fool, two half masks with plumes, two with long beaks and hats), paper streamers and a harlequin floor.
+- **Forty-Three Quintillion**: eleven puzzle cubes, one solved, some stopped with a layer half way round and one burst apart, arrows for the next turn, and small patterns over the ground.
+- **And So On**: pyramids made of pyramids, trees made of squares, snowflake coasts and dragon curves, each from one rule repeated, over a ground packed with circles.
+
 **Airships, a storm with rainbows and a film** (2026-12-25), three cells:
 
 - **Lighter Than Air**: seven airships over a landing field, one still bare ribs and one half covered, with mooring masts, hangars and small biplanes.
