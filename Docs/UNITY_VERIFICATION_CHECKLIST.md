@@ -1832,6 +1832,15 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 You Missed a Bit, I Know You Are Under There and This Is a Good One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **You Missed a Bit**: fly in over the moray's lower jaw, round behind the shrimp and out. Is there room, and can you tell what the shrimp is doing?
+2. **I Know You Are Under There**: from the start, can you tell it is a hammerhead? How many of the seven rays do you find?
+3. **This Is a Good One**: fly up one arm, behind the head and down the other. Do the rings read as sound?
+4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was Only Sitting There, Somebody Sewed This Together and It Is a No (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
