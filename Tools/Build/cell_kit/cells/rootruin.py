@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -127,6 +128,7 @@ def build(w):
         for z in range(j % 3):
             p = T.ground(c, o, 74 + 42 * z, 28)
             T.stem(w, [p - o * 17, p + o * 17], lambda t: 17, 6, 40, dom, thick=9, spin=z)
+    land.first(w, "step", "roof")
 
 
 D0 = T.spread(N, 617, jitter=0.32)[5]

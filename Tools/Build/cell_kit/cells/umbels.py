@@ -65,8 +65,8 @@ def cage(w, c, g, L, dom, tuft, k):
         e = rim(0.93)
         w.part = "seed"
         for j in range(5):
-            m = W.unit(-o * 0.4 + T.round_about(g, j * math.tau / 5 + i) * 0.8 + g * 0.9)
-            w.plate(e + m * 21, np.cross(m, s + 0.1 * o), m, (12, 5, 27), tuft)
+            m = W.unit(o * (0.55 * j - 0.7) + g * (1.0 - 0.1 * j))           # a fan off the end of its own rib
+            w.plate(e + m * 30, s, m, (12, 5, 27), tuft)
     w.part = "strut"
     for z, f in ((0.34, 1.0), (0.66, 1.0)):                     # what holds the ribs apart
         r = L * 0.66 * math.sin(math.pi * z * 0.95) ** 0.75 - 9

@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -113,6 +114,7 @@ def tree(w, d, k, kind, dom):
 def build(w):
     for k, d in enumerate(FEET):
         tree(w, d, k, KINDS[k], DOMS[k])
+    land.first(w, "pear")
 
 
 D0, D1 = FEET[0], FEET[3]

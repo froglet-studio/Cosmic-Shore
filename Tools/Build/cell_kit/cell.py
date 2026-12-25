@@ -164,6 +164,7 @@ def crush_note(w):
 
 
 MOST_LOST = 0.25      # a part may lose this share of its prisms to the core and the wall before the cell fails
+MOST_CRUSHED = 0.75   # and this share to clipping what was laid before it: past here the part is simply not in the world
 
 
 def problems(m, w, flora, fauna, Lad):
@@ -175,6 +176,9 @@ def problems(m, w, flora, fauna, Lad):
         if lost >= 10 and lost > MOST_LOST * whole and part not in getattr(m, "CUT", ()):
             out.append(f"{lost} of the {whole} prisms of '{part}' do not fit between the core and the wall, so it is not there to see: move it, "
                        f"or name it in CUT if the ball is meant to slice it")
+    for _share, part, n, laid in crushed(w, MOST_CRUSHED):
+        out.append(f"{n} of the {laid} prisms of '{part}' clip what was laid before them and were removed, so it is not there to see: move it, "
+                   f"or lay it first with land.first(w, '{part}') at the end of build")
     C, R, s, _d, _k = w.arrays()
     reach = np.array([W.span(*box) for box in zip(C, R, s)])
     if reach[:, 0].min() < 392 or reach[:, 1].max() > 1200:

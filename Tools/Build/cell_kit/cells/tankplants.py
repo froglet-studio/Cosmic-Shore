@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -110,6 +111,7 @@ def build(w):
             else:
                 b = T.ground(d, h, 160, 2)
                 w.sow(b, b, W.BED)
+    land.first(w, "pond")
 
 
 D0 = T.spread(N, 709, jitter=0.3)[3]

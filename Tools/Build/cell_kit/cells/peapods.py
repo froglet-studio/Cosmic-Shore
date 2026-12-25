@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -153,6 +154,7 @@ def build(w):
                 o = T.round_about(d, v * math.tau / m + z)
                 n = d * math.cos(bm) + o * math.sin(bm)
                 w.plate(c + n * r, n, np.cross(o, d), (r * 0.98, 6, r * math.sin(bm) * math.tau / m * 0.88), dom)
+    land.first(w, "cap")
 
 
 SHOTS = {"whole": {"azimuth": 30, "elevation": 20, "radius": 1080, "distance": 0.82, "centreOrigin": True, "fov": 48}}

@@ -370,6 +370,9 @@ Lessons from the pictures so far:
   by plate (a raccoon's mask, a panda's patches) with a stepped snout in front. Animals patched or ringed by nature read at any distance.
 - **Keep the cone in front of the main view empty** of branches, plants and wind. It did more for two animals than any change to the animal.
 - **`cell.py muddle <key>` measures it**: how often neighbours in one part wear different teams (0 is one colour to a region, 0.67 is chance).
+- **A small part on a big one needs `land.first(w, "eye", ...)` as the last line of `build`** (before `room.open_starts`). A sweep of all 348 cells
+  found a fox with no eye, umbrellas with no tips and a mistletoe with no berries, twenty-six cells in all, and that one line mended most. A part
+  that loses three quarters of itself now fails the cell. Parts that crush each other (petals, seeds, toes from one root) must start further out.
 - **`cell.py lost <key>` finds the parts that are not there.** Of two prisms that clip, the kit shrinks and then removes the later one.
   A survey on 2026-12-24 found a woodpecker with no wings, an owl without most of its eyes and an avenue with a third of its leaves. `look`, `form` and
   `write` print a NOTE for any part that loses a quarter. The usual cures: lay the small telling part (eye, tooth, ear) BEFORE the hide it sits on, or

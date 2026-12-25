@@ -51,7 +51,7 @@ def catch(w, c, up, S, kind, dom, k):
             for v in range(3):
                 h = W.unit(g + f * 0.30 * (v - 1))
                 for u in range(2):
-                    w.plate(c + f * S * 0.08 + up * S * 0.17 + s * q * S * 0.08 + h * S * (0.26 + 0.38 * u), W.unit(up - s * q * 0.4), h, (S * (0.10 + 0.05 * u), 3, S * 0.36), W.BLUE if u and v == 1 else dom)
+                    w.plate(c + f * S * 0.08 + up * S * 0.17 + s * q * S * 0.08 + h * S * (0.38 + 0.38 * u), W.unit(up - s * q * 0.4), h, (S * (0.10 + 0.05 * u), 3, S * 0.36), W.BLUE if u and v == 1 else dom)
     if kind == "ant":
         w.part = "leg"
         for q in (-1, 1):

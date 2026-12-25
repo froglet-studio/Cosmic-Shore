@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -133,6 +134,7 @@ def build(w):
             seed(w, d * (T.FLOOR + R + 10), R, W.unit(o + d * 0.4 * math.sin(k)), teams[(k // 3 + k) % 3], k)
         b = T.ground(d, o, 116, 2)
         w.sow(b, b, W.BED)
+    land.first(w, "patch")
 
 
 P0 = sky_line(0, 0.46)

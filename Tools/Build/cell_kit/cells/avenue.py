@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -129,6 +130,7 @@ def build(w):
         if i % 4 == 0:
             b = T.ground(d, s, 40, 2)
             w.sow(b, b, W.BED)
+    land.first(w, "root")
 
 
 def V(n, a, h):

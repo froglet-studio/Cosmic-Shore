@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import land
 import world as W
 import wood as T
 
@@ -110,6 +111,7 @@ def build(w):
             b = T.ground(d, go * math.cos(z) + s * math.sin(z), 168, 2)
             w.sow(b, b, W.BED)
         w.sow(axis(0.5) - s * 20, -s, W.LEDGE) if i % 2 else None
+    land.first(w, "prickle")
 
 
 D0 = T.spread(N, 643, jitter=0.45)[6]

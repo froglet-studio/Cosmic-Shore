@@ -43,7 +43,7 @@ def globe(w, c, R, k, dom, berry):
                 w.plate(e + h * 17, np.cross(h, s), h, (13, 4.5, 31), W.BLUE if rng.random() < 0.02 else dom)
             if rng.random() < 0.42:
                 w.part = "berry"
-                w.plate(e + g * 8, g, s, (12, 12, 12), berry)
+                w.plate(e + g * 27, g, s, (12, 12, 12), berry)
             continue
         for q in (-1, 1):
             todo.append((e, W.unit(g + s * q * 0.66), s, n + 1))
