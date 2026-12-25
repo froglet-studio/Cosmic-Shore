@@ -484,6 +484,11 @@ named in at least one round):
   until the front is inside a quarter of the body's length. The camel spider (S 5) and the book scorpion (S 7.5) kept their proportions and passed at once;
   shrinking the part that names the animal is the wrong fix. Prisms must still sit behind the crystal, so put them on the arm, not on the pincer.
 - **Loose threads near the front read as limbs.** The tadpole shrimp's three bent feelers were called crab limbs by both readers; thin, straight and few, they are feelers.
+- **Skin only the part that has the shape.** A web between the left and right halves of a swept part fills the notch: the diplocaulus's boomerang became a tent.
+  Web the front edge to a seam inside the same half (`K.web(horn, seam, 5)`) and leave the notch open.
+- **Few, large fins.** A guitarfish with four small pairs down its tail was read as a prawn. One broad pair by the disc, one small pair and a short tail fin: named by both.
+- **A sting needs a limb with no children.** For a tufted or feathered tail, put the long tail in `limbs` and hang a short `Tip` on its end for the sting (tarsier, archaeopteryx).
+- **Extinct animals work well.** The archaeopteryx, diplocaulus, opabinia, hallucigenia and marrella were all named by both readers on the first showing: each has one part no living animal has.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
