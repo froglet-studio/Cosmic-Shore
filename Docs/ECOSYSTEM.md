@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Ice skates, a telephone exchange and a ghost town** (2026-12-25), three cells:
+
+- **Lean and Hold It**: six great ice skates leaning into the figures they are cutting, eights, loops and roses, with fans of shavings behind them, two more in the air inside the ribbons of their turns, and lanterns strung between six poles.
+- **Hold the Line, Please**: a world of round sockets with fourteen long cords leaping between them, a plug on each end, and four dial telephones with handset, curly cord and ten finger holes.
+- **Nobody Since Thursday**: a street right round the world with wooden shops down both sides, tall fronts, porches, missing boards and roofs, with water towers, wind pumps, giant cacti and tumbleweeds at every bounce.
+
 **A caged star, a water park and a piece of knitting** (2026-12-25), three cells:
 
 - **Every Last Ray**: a star with six rings of mirrors round it, each at its own distance and tilt so that none can touch, the first six-sided plates of a shell, four wheels where people live, and small tugs carrying plates.

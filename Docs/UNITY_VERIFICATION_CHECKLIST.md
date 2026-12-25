@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Lean and Hold It, Hold the Line, Please and Nobody Since Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Ice skates, a telephone exchange and a ghost town". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Lean and Hold It**: go in at one end of a jump's ribbons and out at the other. Can you see which skate cut which figure?
+2. **Hold the Line, Please**: ride one cord from plug to plug. Can you keep track of it where others cross?
+3. **Nobody Since Thursday**: go in at a door and out through the roof. Is there room to turn inside a shop?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Every Last Ray, No Running by the Pool and Drop One, Start Again (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A caged star, a water park and a piece of knitting". Never run in Unity. Toy Box, Cell Selector.
