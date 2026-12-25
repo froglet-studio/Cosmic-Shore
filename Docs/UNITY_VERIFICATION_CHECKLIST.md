@@ -2044,6 +2044,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four odd-habit plants: Bottlebrush, Cannonball, LadySlipper, Bladderwrack (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Bottlebrush**: do the bristles read as round brushes, not as noise, when you fly past close?
+2. **Cannonball**: do the fruit hang clear of the trunk and of one another, with the crystal in plain sight?
+3. **LadySlipper**: can you see into the pouch from above, and do the two ribbons hang free of it?
+4. **Bladderwrack**: do the bubbles sit in pairs on the edges of the straps, and do the fronds fan apart?
+
 ## 🔴 Four plants of the wood: InkCap, NestCup, Chilli, Chestnut (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

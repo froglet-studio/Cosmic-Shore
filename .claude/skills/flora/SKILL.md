@@ -724,6 +724,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **A heart leaf or a round one wants a middle.** Two curved lobes alone draw a hoop; lay a wide tapering strap between them.
 * **Three big fruits beat five small ones.** A chestnut with five boughs, fifteen fans of leaves and five burrs was a bush of noise at 793 prisms; three boughs, a fan at
   each end and three burrs a third larger were a chestnut at 542. When a plant tangles, cut the count and grow the part that names it.
+* **Lay the part that names it first, or beside the rest.** `finish` drops a prism that overlaps an earlier one. Bladderwrack's bubbles, drawn on its straps after the straps,
+  were all gone without a word; read the `parts` count the drawing prints. Set on the edges of the strap they stayed.
+* **Fan flat fronds wide and draw three.** Four upright fans of forked straps stood as the walls of a box; three leaning out at about 40 degrees were a seaweed.
 * **What lies in a cup goes three quarters of the way up.** Eggs at the true depth of a bird's nest fungus were never seen; raise the bed until a side view shows them.
 * **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
   `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.

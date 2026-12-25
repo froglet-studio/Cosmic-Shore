@@ -2360,6 +2360,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8c1b7eaf72c6e022e937c5bcb2cdea0d, type: 2}
     - {fileID: 11400000, guid: 811003538c335fc1d76a5df88b266d83, type: 2}
     - {fileID: 11400000, guid: 45da5ec88ddb2f525d8ec4e616382bda, type: 2}
+  - Name: Bottlebrush
+    ElementConfigs:
+    - {fileID: 11400000, guid: ec4e2fe93b5f8373435f6b89adc9a551, type: 2}
+    - {fileID: 11400000, guid: 29d830ff1e2417b4b434efb985221ce6, type: 2}
+    - {fileID: 11400000, guid: 835579284a8b363c3f861fdecbeb6081, type: 2}
+    - {fileID: 11400000, guid: c10b07150dab89f6a1800437821f2e14, type: 2}
+  - Name: Cannonball
+    ElementConfigs:
+    - {fileID: 11400000, guid: cb0b1a73c759d5e3400c4eec2658d7e8, type: 2}
+    - {fileID: 11400000, guid: 4332374d2aafff33b5a50080f9b46502, type: 2}
+    - {fileID: 11400000, guid: 9eb2865d217ba37805d291f025e6c577, type: 2}
+    - {fileID: 11400000, guid: 36ce918e23faf56228e58be36306f0a7, type: 2}
+  - Name: LadySlipper
+    ElementConfigs:
+    - {fileID: 11400000, guid: ebb537232f51d6bc460a02830c3dedf0, type: 2}
+    - {fileID: 11400000, guid: bfa6a4fa1ace5962044d35163624305d, type: 2}
+    - {fileID: 11400000, guid: 81d84aa189a8900ab6bd62d7e25e3101, type: 2}
+    - {fileID: 11400000, guid: 7d5d0dc813623ca70b2d4dd8d01e4f87, type: 2}
+  - Name: Bladderwrack
+    ElementConfigs:
+    - {fileID: 11400000, guid: 60af842e201d10998abe42b4d08b149d, type: 2}
+    - {fileID: 11400000, guid: d6041dc672f5f1e8b93c6fc30d5e752b, type: 2}
+    - {fileID: 11400000, guid: 1caa43c21f007a33d0f50a56dbbed9ca, type: 2}
+    - {fileID: 11400000, guid: a6fb12a17e78d4aefd9790dc4b2a59b2, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3179,6 +3203,14 @@ MonoBehaviour:
     Description: "A small bush hung with long curved peppers. It is quite safe to look. Each element is its own plant."
   - Species: Chestnut
     Description: "A stout little tree hung with spiny burrs. The ripe ones have split, and there is something good in the middle. Mind your hull. Each element is its own plant."
+  - Species: Bottlebrush
+    Description: "Arching boughs, each ending in a brush. It has never cleaned a bottle and doesn't intend to. Each element is its own plant."
+  - Species: Cannonball
+    Description: "A bare trunk hung with heavy round fruit, flowers and all, straight out of the bark. Don't linger underneath. Each element is its own plant."
+  - Species: LadySlipper
+    Description: "A flower with a pouch for a lip and a ribbon at each side. Somebody small lost a shoe. Each element is its own plant."
+  - Species: Bladderwrack
+    Description: "Flat straps that fork, and fork again, held up by bubbles in pairs. Every one of them wants to be popped. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
