@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 from lineup import surface
@@ -15,6 +16,8 @@ KEY = "sunflower"
 SEED = 34
 NAME = "Sunflower"
 DESCRIPTION = "The core is the seed head of one enormous sunflower. Skim the spiral arms of seeds, slip out between two petals, and fly up the hollow stem behind."
+PARTS = {"nucleus": "SeedHead", "membrane": "Honeycomb", "cytoplasm": ("Samara", "streams"),
+         "sky": "River"}
 ORIGIN = {
     "maker": "a living sunflower that opened with the core at its heart and is setting seed on it",
     "today": "a plant grows a drawn form from its own crystal (ECOSYSTEM 73); none can take the core for its middle",
@@ -175,6 +178,9 @@ def build(w):
     stem(w)
     seeds(w)
     pollen(w)
+    a, b, c = W.TEAMS
+    ring = lambda at, _i: b if np.linalg.norm(at - FACE * float(at @ FACE)) < 680 else c      # a dark ring at the foot of gold petals
+    D.paint(w, petal=ring, seed=b, floret=b, pollen=c, bract=a, stem=a, leaf=a, bud=a, hair=a)
 
 
 SHOTS = {

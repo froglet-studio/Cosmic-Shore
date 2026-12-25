@@ -166,6 +166,8 @@ def build(w):
         w.sow(p + o * 16, o, W.CLIMB)
         w.sow(p - o * 16, -o, W.BASKET)
     fleet(w, np.random.default_rng(SEED))
+    swim, cover, feed = W.TEAMS
+    D.paint(w, bell=swim, float=swim, sailor=swim, bract=cover, mouth=feed, tentacle=feed)      # one colour to each kind of member
 
 
 SHOTS = {
@@ -175,6 +177,7 @@ SHOTS = {
     "along": {"pos": [1150, 200, 520], "target": [500, 60, 700], "fov": 72},
     "coil": {"azimuth": 120, "elevation": -20, "radius": 1050, "distance": 0.55, "centreOrigin": True, "fov": 62},
 }
+PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Helix", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 12, "cap": 18, "sites": W.WATER, "scale": 0.8},
     {"species": "VeilLantern", "element": "Space", "count": 14, "cap": 20, "sites": W.WATER, "scale": 3.5},

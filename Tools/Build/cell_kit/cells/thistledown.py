@@ -14,7 +14,7 @@ import world as W
 
 KEY = "thistledown"
 SEED = 5
-PARTS = {"nucleus": "SeedHead", "membrane": "Canopy", "cytoplasm": ("Pappus", "streams"), "sky": "River"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "River"}
 NAME = "Thistledown"
 DESCRIPTION = "Six seed heads as wide as your turn. Burst through the bristles to the bright heart, then ride the stream of loose seeds to the next one."
 ORIGIN = {
@@ -161,7 +161,7 @@ SHOTS = {
     "meadow": {"pos": [420, 330, 90], "target": [240, 420, -330], "fov": 84},
 }
 FLORA = [
-    {"species": "Thistledown", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
+    {"species": "Thistledown", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0, "pace": 0.25},
     {"species": "Thistledown", "element": "Charge", "count": 6, "cap": 6, "sites": W.BASKET, "scale": 2.3},
     {"species": "Spire", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 0.7},
     {"species": "Rosette", "element": "Time", "count": 10, "cap": 16, "sites": W.BED, "scale": 1.2},

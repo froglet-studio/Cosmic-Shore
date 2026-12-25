@@ -7,13 +7,17 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
+import bodies as B
 import world as W
 
 KEY = "trilobite"
 SEED = 251
 NAME = "Trilobite"
 DESCRIPTION = "Something frightened this trilobite, so it rolled up round the core and stayed that way. Slip in between the ribs or under its chin, and fly the round hall past its feathered legs."
+PARTS = {"nucleus": "DesertRose", "membrane": "Strata", "cytoplasm": ("Grain", "clumps"),
+         "sky": "Murk"}
 ORIGIN = {
     "maker": "fallen fauna: a giant that rolled up in danger and died so, its armour whole",
     "today": "a dead giant leaves its body standing (ECOSYSTEM 26.11); no creature rolls up",
@@ -184,6 +188,11 @@ def build(w):
     tail(w)
     legs(w)
     burrow(w)
+    a, b, c = W.TEAMS
+    # three lobes give it its name: the middle one is gold from chin to tail
+    lobes = lambda side: lambda at, _i: c if abs(math.asin(max(-1.0, min(1.0, float(W.unit(at) @ SIDE))))) < 0.325 else side
+    D.paint(w, head=lobes(a), segment=lobes(b), tail=lobes(a), rib=c, horn=c, wart=c, eye=b, leg=a, gill=a, track=a, feeler=b)
+    B.first(w, "wart", "rib")
 
 
 SHOTS = {

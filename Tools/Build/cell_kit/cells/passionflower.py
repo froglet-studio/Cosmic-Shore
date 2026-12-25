@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 from lineup import surface
@@ -15,6 +16,8 @@ KEY = "passionflower"
 SEED = 510
 NAME = "Passion Flower"
 DESCRIPTION = "A passion flower has opened round the core. Fly the ring between its striped crown and the anthers hanging above, climb the column, and spin down a corkscrew tendril behind."
+PARTS = {"nucleus": "SeedHead", "membrane": "Wicker", "cytoplasm": ("Helix", "even"),
+         "sky": "Spiral"}
 ORIGIN = {
     "maker": "a living passion flower, open for one day, with the core where its nectar should be",
     "today": "a plant grows a drawn form (ECOSYSTEM 73) and stands on its own crystal",
@@ -146,6 +149,9 @@ def build(w):
     petals(w)
     crown(w)
     tendrils(w)
+    a, b, c = W.TEAMS
+    # flat sky-coloured petals, a gold crown ringed in white, and everything that holds the flower up in purple
+    D.paint(w, petal=a, stalk=a, crown=c, fringe=c, bract=b, tendril=b, anther=b, column=b, ovary=b, stigma=b)
     for k in range(18):
         a, th = k * W.GOLDEN, 0.42 + 0.012 * k
         d = FACE * math.cos(th) + around(a) * math.sin(th)

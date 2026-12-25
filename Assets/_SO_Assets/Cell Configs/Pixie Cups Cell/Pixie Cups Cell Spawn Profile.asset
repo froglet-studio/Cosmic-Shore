@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Pixie Cups Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: df6aa337f2755f2fc347b3df726dbbac, type: 2}
+  - {fileID: 11400000, guid: 758d12c4a129f8c93bae7b7c43d01b78, type: 2}
+  - {fileID: 11400000, guid: df99d6917afb3589e4cc007a28300143, type: 2}
+  - {fileID: 11400000, guid: e2e92853154319d264bca434fc5ffd70, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
+  - {fileID: 11400000, guid: 9129c6ec808bceeccaba3fc5bd891996, type: 2}
+  - {fileID: 11400000, guid: d20da3afebb77a5c9393b6a6e11daf5f, type: 2}
+  - {fileID: 11400000, guid: b9df0b02ae869b3d4c58eea1201f3ae9, type: 2}
+  - {fileID: 11400000, guid: e2fb01cef47273f4755429140cce4ab1, type: 2}
+  - {fileID: 11400000, guid: b629653eb21cec345dce7e9c0a4ff814, type: 2}
+  - {fileID: 11400000, guid: 97bacb3ef8e23e8ef0bedecb5357cb3c, type: 2}

@@ -13,6 +13,8 @@ KEY = "basketstar"
 SEED = 325
 NAME = "Basket Star"
 DESCRIPTION = "Five arms, each forking until its tips are curls of lace, have closed into a basket round the core. Dive in between two arms, circle inside the net, and find a gap in the curls."
+PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Spore", "even"),
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "one living basket star, arms up in the current at night, feeding",
     "today": "a plant forks as it grows (the limb rules of ECOSYSTEM 26); no creature has arms that branch",
@@ -21,7 +23,7 @@ ORIGIN = {
 AXIS = W.unit(np.array([0.33, 0.90, -0.28]))
 _U, _V = W.tangent_pair(AXIS)
 LONG = (330, 255, 205, 165, 135, 112)                            # how far an arm runs before each fork
-WIDE = (44, 32, 23, 16, 11, 8)
+WIDE = (56, 42, 31, 30, 21, 15)
 OPEN = (0.0, 0.42, 0.44, 0.44, 0.46, 0.50)
 
 
@@ -42,7 +44,7 @@ def arm(w, d, go, r, climb, level, own, rng):
         go = W.unit(go - d2 * float(go @ d2))
         d, r = d2, min(1075, max(560, r + climb * step))
         pts.append(d * r)
-    own2 = W.TEAMS[own]
+    own2 = (W.TEAMS[0], W.TEAMS[0], W.TEAMS[0], W.TEAMS[1], W.TEAMS[1], W.TEAMS[2])[level]           # the arm, its twigs, and the curls
     w.part = "arm" if level < 3 else "twig"
     if level < 3:                                                # the thick arms are jointed: a tile above, a tile below, a knob each side
         P = W.resample(pts, 25 - 2 * level)
@@ -53,11 +55,11 @@ def arm(w, d, go, r, climb, level, own, rng):
             t = np.linalg.norm(P[i + 1] - P[i])
             band = W.BLUE if i % 4 == 3 else own2
             w.plate(c + o * wide * 0.34, o, f, (wide * 0.72, wide * 0.24, t * 0.86), band)
-            w.plate(c - o * wide * 0.34, o, f, (wide * 0.72, wide * 0.24, t * 0.86), W.TEAMS[(own + 1) % 3])
+            w.plate(c - o * wide * 0.34, o, f, (wide * 0.72, wide * 0.24, t * 0.86), own2)
             for m in (-1, 1):
-                w.plate(c + s * m * wide * 0.52, s, f, (wide * 0.5, wide * 0.22, t * 0.7), own2 if i % 2 else W.BLUE)
+                w.plate(c + s * m * wide * 0.52, s, f, (wide * 0.5, wide * 0.22, t * 0.7), own2)
                 if i % 2 == 0:                                   # little hooks underneath
-                    w.plate(c - o * wide * 0.70 + s * m * wide * 0.35, f, -o + s * m * 0.6 + f * 0.4, (4, 4, wide * 0.55), W.TEAMS[(own + 2) % 3])
+                    w.plate(c - o * wide * 0.70 + s * m * wide * 0.35, f, -o + s * m * 0.6 + f * 0.4, (6, 6, wide * 0.55), W.TEAMS[2])
     else:
         w.rod(pts, wide, wide * 0.8, 25, lambda i, m: W.BLUE if i % 4 == 3 else own2, normal=lambda p: p, taper=lambda t: 1.1 - 0.25 * t)
     if level == 5:                                               # and at the end, a curl
@@ -66,10 +68,10 @@ def arm(w, d, go, r, climb, level, own, rng):
         s = np.cross(go, o) * (1 if rng.random() < 0.5 else -1)
         lean = W.unit(o * rng.uniform(-1.0, 0.5) + s * 0.8)
         lean = W.unit(lean - go * float(lean @ go))
-        R = rng.uniform(30, 46)
+        R = rng.uniform(40, 60)
         c = d * r + lean * R
         curl = [c + (-lean * math.cos(b) + go * math.sin(b)) * R * (1 - 0.75 * b / 8.2) for b in np.linspace(0, 8.2, 40)]
-        w.rod(curl, 7, 6, 17, lambda i, m: W.BLUE if i % 5 == 4 else own2, normal=np.cross(lean, go), taper=lambda t: 1.15 - 0.6 * t)
+        w.rod(curl, 16, 10, 22, lambda i, m: W.BLUE if i % 5 == 4 else own2, normal=np.cross(lean, go), taper=lambda t: 1.15 - 0.6 * t)
         return
     if level == 2 or (level == 3 and rng.random() < 0.3):
         w.sow(d * r - W.unit(d) * (wide + 8), -d, W.WATER)
@@ -95,8 +97,8 @@ def disc(w):
                 continue
             d = c0 * math.cos(th) + around(a) * math.sin(th)
             rib = max(0, math.cos(5 * a)) ** 10
-            for deep, dom in ((612 + 26 * math.cos(th * 3.2) + 16 * rib, W.BLUE if rib > 0.55 else W.TEAMS[int(a / math.tau * 5 + 0.5) % 5 % 3] if j % 4 else W.TEAMS[(j // 4) % 3]),
-                              (566, W.TEAMS[(j // 2 + 1) % 3])):
+            for deep, dom in ((612 + 26 * math.cos(th * 3.2) + 16 * rib, W.BLUE if rib > 0.55 else W.TEAMS[2] if j == 8 else W.TEAMS[0]),
+                              (566, W.TEAMS[1])):
                 if deep == 566 and (j < 3 or j > 9):             # the mouth is open, on the side toward the core
                     continue
                 w.plate(d * deep, d, np.cross(d, c0), (24, 5, math.tau * math.sin(th) * deep / n * 0.85), dom)
@@ -110,7 +112,7 @@ def disc(w):
 def polyps(w):
     """The coral it has settled on covers the core: soft stars, thickest where the light falls."""
     w.part = "polyp"
-    for k, d in enumerate(W.fibonacci(330)):
+    for k, d in enumerate(W.fibonacci(170)):
         if d @ AXIS < -0.80:
             continue
         x, y = W.tangent_pair(d)
@@ -118,11 +120,11 @@ def polyps(w):
         if k % 5 == 0:
             w.sow(d * 424, d, (W.BED, W.CLIMB, W.BASKET)[k // 5 % 3])
             continue
-        dom = W.TEAMS[int(2.5 * math.sin(3 * d[0]) + 2.5 * math.cos(2.6 * d[2] + 1) + 6) % 3]
+        dom = W.TEAMS[1 + k % 2]
         for q in range(6):
             a = q * math.tau / 6 + k
             o = x * math.cos(a) + y * math.sin(a)
-            w.plate(d * 434 + o * 15 * big, d - o * 0.6, o + d * 0.7, (11 * big, 4, 27 * big), dom)
+            w.plate(d * 434 + o * 20 * big, d - o * 0.6, o + d * 0.7, (15 * big, 5, 36 * big), dom)
         w.add(d * 434, W.frame(d), (9, 9, 24), W.BLUE)
 
 
@@ -158,5 +160,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Space", "count": 5, "cap": 6, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Time"), ("Brittlestar", "Time"), ("Salp", "Time"), ("Glasscud", "Mass"), ("Nettle", "Time"), ("Ray", "Space"))]
+    ("Copepod", "Time"), ("Brittlestar", "Time"), ("Salp", "Time"), ("Glasscud", "Mass"), ("Gorgon", "Space"), ("Gorgon", "Charge"), ("Ray", "Space"))]
 HIVES = []

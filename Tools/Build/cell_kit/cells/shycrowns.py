@@ -145,11 +145,12 @@ def build(w):
 
 A = TREES[3]
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 1130, "distance": 0.86, "centreOrigin": True, "fov": 48},
+    "whole": {"pos": (W.unit(TREES[3] + TREES[8]) * 1160).tolist(), "target": (np.cross(TREES[3], TREES[8]) * 260).tolist(), "fov": 96},
     "river": {"pos": (W.unit(TREES[3] + TREES[8]) * 1175).tolist(), "target": (W.unit(TREES[8] + TREES[3] * .4 + np.cross(TREES[3], TREES[8]) * .8) * 1060).tolist(), "fov": 80},
     "hall": {"pos": (W.unit(TREES[12] + TREES[9] * .8) * 740).tolist(), "target": (W.unit(TREES[13] + TREES[12]) * 640).tolist(), "fov": 84},
     "up": {"pos": (W.unit(TREES[5] + TREES[8]) * 560).tolist(), "target": (W.unit(TREES[5] * 1.3 + TREES[8]) * 1100).tolist(), "fov": 86},
 }
+PARTS = {"nucleus": "Bud", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "Fiddlehead", "element": "Time", "count": 30, "cap": 40, "sites": W.BED, "scale": 1.6},
     {"species": "Rosette", "element": "Space", "count": 20, "cap": 30, "sites": W.CLIMB, "scale": 1.5},
@@ -160,5 +161,5 @@ FLORA = [
     {"species": "LanternCap", "element": "Mass", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.7},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Silkmoth", "Time"), ("Silkmoth", "Space"), ("Swift", "Time"), ("Beetle", "Mass"), ("Weaver", "Space"), ("Wisp", "Charge"))]
+    ("SugarGlider", "Time"), ("Toucan", "Space"), ("Silkmoth", "Space"), ("Swift", "Time"), ("Beetle", "Mass"), ("Wisp", "Charge"))]
 HIVES = [("Bee Hive", "Time")]

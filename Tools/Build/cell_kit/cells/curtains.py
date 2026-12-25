@@ -100,7 +100,7 @@ def glints(w, rng):
             for k in range(2):
                 a = n + k * math.pi / 2
                 o = u * math.cos(a) + v * math.sin(a)
-                w.add(p, W.frame(W.unit(o + d * 0.3), d), (3, 7, size * 0.9), W.TEAMS[n % 3])
+                w.add(p + np.cross(d, o) * (7 if k else -7), W.frame(W.unit(o + d * 0.3), d), (3, 7, size * 0.9), W.TEAMS[n % 3])
             room.see()
             n += 1
 
@@ -148,12 +148,13 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"azimuth": 24, "elevation": 14, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 41, "elevation": 17, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
     "folds": {"pos": [820, 560, 420], "target": [250, 560, -80], "fov": 72},
     "ring": {"azimuth": 60, "elevation": 62, "radius": 1010, "distance": 0.80, "centreOrigin": True, "fov": 48},
     "ice": {"pos": [520, 60, 120], "target": [330, 60, -420], "fov": 84},
     "line": {"pos": [900, 60, -420], "target": [500, 420, 200], "fov": 76},
 }
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Splinter", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Aurora", "element": "Time", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.0},
     {"species": "Frond", "element": "Space", "count": 7, "cap": 11, "sites": W.CLIMB, "scale": 1.6},

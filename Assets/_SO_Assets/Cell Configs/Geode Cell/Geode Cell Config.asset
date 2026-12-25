@@ -11,30 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
   m_Name: Geode Cell Config
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   CellName: Geode
-  Description: A crystal cathedral cracked open to the void
+  Description: Plain stone outside, and inside a hollow lined with crystal teeth. Beams as long as a street cross it from wall to wall. Dive in where the rind is cracked and thread between them.
   Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
-  Difficulty: 2
+  Difficulty: 1
   CellEndGameScore: 0
-  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5,
-    type: 3}
-  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a,
-    type: 3}
-  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20,
-    type: 3}
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
   CellModifiers:
   - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
-  SpawnProfile: {fileID: 11400000, guid: 4c06f97afbda28c4ea70d435976318d2, type: 2}
-  EnvironmentPrefab: {fileID: 5260000000000103, guid: 82aaf2df58474a78b9b4e870dab41a55, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ddaf8c12e1d9a4e9ac85bf4c46b22b3e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d64fe2ae46c7f2a1f246d00f138f0bd, type: 3}
   EnvironmentIntensity: 1
   SenseRadiusOverride: 0
   PhaseThresholds:
-    RestlessEnter: 35067
-    RestlessExit: 34867
-    FrenzyEnter: 37967
-    FrenzyExit: 37367
-    RestlessEnterVolume: 514429
-    RestlessExitVolume: 511229
-    FrenzyEnterVolume: 560829
-    FrenzyExitVolume: 551229
+    RestlessEnter: 18500
+    RestlessExit: 18300
+    FrenzyEnter: 40500
+    FrenzyExit: 39900
+    RestlessEnterVolume: 346829200
+    RestlessExitVolume: 346826000
+    FrenzyEnterVolume: 347286600
+    FrenzyExitVolume: 347277000

@@ -8,17 +8,21 @@ import math
 import numpy as np
 
 import ground as G
+import bodies as B
 import world as W
 
 KEY = "seahorse"
 SEED = 77
 NAME = "Seahorse"
 DESCRIPTION = "A seahorse holds on to the core with his tail while his young drift out of the pouch. Fly down through the coil, up his ridged back, and under his long bowed snout."
+PARTS = {"nucleus": "Meander", "membrane": "Kelp", "cytoplasm": ("Helix", "clumps"),
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "one living seahorse that took the core for something to hold on to",
     "today": "a colony of members keeps a body's shape (the giants of ECOSYSTEM 26); none holds on to anything",
     "needs": "a creature that anchors itself to the core or a plant by its tail, and one that carries its young",
 }
+WEED, YOUNG, HIDE = W.TEAMS                              # one colour to a kind of thing: striped in all three, he could not be told from the grass
 AXIS = W.unit(np.array([0.24, 0.93, 0.27]))
 _U, _V = W.tangent_pair(AXIS)
 # (turn, latitude, distance from the middle, half width) from the tip of the tail to the back of the head
@@ -65,11 +69,11 @@ def body(w):
             for i in range(n):
                 t = 0.15 + 0.70 * (i + 0.5) / n
                 q = (a + (b - a) * t) * (0.86 + 0.16 * math.sin(math.pi * t))
-                w.plate(p + q, W.unit(a + b), go, (np.linalg.norm(b - a) * 0.70 / n * 0.86, 4, L * 0.80), W.TEAMS[(own + (c % 2)) % 3])
+                w.plate(p + q, W.unit(a + b), go, (np.linalg.norm(b - a) * 0.70 / n * 0.86, 3, L * 0.80), W.BLUE if c == 2 or own == 0 and h < 90 else HIDE)     # a pale belly, and pale bands down the tail
         w.part = "ridge"
         for c in range(4):
             o = W.unit(corners[c])
-            w.plate(p + corners[c] * 0.98, o, go, (8 + h * 0.10, 6, L * 0.9), W.BLUE if k % 2 else W.TEAMS[(own + 2) % 3])
+            w.plate(p + corners[c] * 0.98, o, go, (8 + h * 0.10, 6, L * 0.9), W.BLUE)
             if k % 2 and h > 24:
                 w.plate(p + corners[c] + o * (6 + 0.13 * h), side, o - go * 0.35, (5 + 0.05 * h, 5, 12 + 0.26 * h), W.BLUE)
         if h > 90 and k % 2 == 0:
@@ -84,7 +88,7 @@ def body(w):
         p, h, go, out, side = at(s)
         tall = 125 * math.sin(math.pi * (i + 1.5) / 26) ** 0.6
         lean = out + side * 0.42 * math.sin(i * 0.75) + go * 0.25
-        w.rod([p + out * h * 1.10 + W.unit(lean) * tall * q for q in (0.0, 0.5, 1.0)], 10, 3.5, 36, W.TEAMS[i // 3 % 3] if i % 3 else W.BLUE, normal=go)
+        w.rod([p + out * h * 1.10 + W.unit(lean) * tall * q for q in (0.0, 0.5, 1.0)], 10, 3.5, 36, YOUNG if i % 3 else W.BLUE, normal=go)
 
 
 def neck_frame():
@@ -103,24 +107,24 @@ def head(w):
     c = p + fwd * 26
     w.part = "head"
     line = [c - fwd * 60 + top * 6, c, c + fwd * 60, c + fwd * 104, c + fwd * 150, c + fwd * 235, c + fwd * 270]
-    G.loft(w, line, (52, 84, 74, 42, 31, 29, 40), lambda i, k, m, n: W.BLUE if i % 5 == 4 else W.TEAMS[(i // 5 + k * 3 // n) % 3], step=17, pane=19, thick=4, ref=top, squash=0.78)
+    G.loft(w, line, (52, 84, 74, 42, 31, 29, 40), lambda i, k, m, n: W.BLUE if i % 5 == 4 else HIDE, step=17, pane=19, thick=4, ref=top, squash=0.78)
     w.ring(c + fwd * 276, fwd, 34, 9, 9, 10, W.BLUE, face="axis")
     w.part = "eye"
     for m in (-1, 1):                                            # turrets that look two ways at once
         e = c + fwd * 34 + side * m * 66 + top * 16
         o = W.unit(side * m + fwd * 0.4 * m + top * 0.2)
         for j, r in enumerate((32, 27, 20, 11)):
-            w.ring(e + o * 9 * j, o, r, 7, 7, (12, 10, 8, 5)[j], (W.TEAMS[0], W.BLUE, W.TEAMS[1], W.TEAMS[2])[j], face="axis")
+            w.ring(e + o * 9 * j, o, r, 7, 7, (12, 10, 8, 5)[j], (HIDE, W.BLUE, YOUNG, W.BLUE)[j], face="axis")
         w.add(e + o * 36, W.frame(o, top), (13, 13, 8), W.BLUE)
-        w.plate(c - fwd * 30 + side * m * 70, side * m, top - fwd * 0.6, (44, 4, 54), W.TEAMS[2])                       # a small fin at each cheek
+        w.plate(c - fwd * 30 + side * m * 70, side * m, top - fwd * 0.6, (44, 4, 54), YOUNG)                       # a small fin at each cheek
         for j in range(5):
-            w.plate(c - fwd * (52 + 5 * j) + side * m * (72 + 9 * j) + top * (14 * j - 26), top, side * m - fwd * 0.7, (12, 3, 44), W.TEAMS[(j + (m > 0)) % 3])
+            w.plate(c - fwd * (52 + 5 * j) + side * m * (72 + 9 * j) + top * (14 * j - 26), top, side * m - fwd * 0.7, (12, 3, 44), YOUNG)
     w.part = "crown"
     for k in range(5):
         a = k * math.tau / 5
         o = fwd * math.cos(a) + side * math.sin(a)
         b = c - fwd * 26 + top * 76 + o * 24
-        w.rod([b, b + top * 34 + o * 10, b + top * 62 + o * 34], 13, 10, 24, W.TEAMS[k % 3], normal=np.cross(top, o), taper=lambda t: 1.2 - 0.5 * t)
+        w.rod([b, b + top * 34 + o * 10, b + top * 62 + o * 34], 13, 10, 24, HIDE, normal=np.cross(top, o), taper=lambda t: 1.2 - 0.5 * t)
         for j in (-1, 0, 1):
             w.plate(b + top * 72 + o * 40 + np.cross(top, o) * 11 * j, o, top + o * 0.6 + np.cross(top, o) * 0.6 * j, (6, 5, 26), W.BLUE)
     for j in range(7):                                           # spines down the back of the neck
@@ -130,7 +134,7 @@ def head(w):
 
 def young(w, c, fwd, top, size, k):
     side = np.cross(fwd, top)
-    dom, two = W.TEAMS[k % 3], W.TEAMS[(k + 1) % 3]
+    dom, two = YOUNG, HIDE
     pts = [c + (top * y + fwd * x) * size for x, y in ((6, 56), (-10, 44), (-14, 24), (2, 4), (4, -16), (-6, -34), (-18, -46), (-14, -60), (0, -58))]
     P = G.smooth(np.array(pts), 40)
     R = np.interp(np.linspace(0, 1, 40), (0, .3, .5, 1), (7, 11, 10, 2.5)) * size
@@ -151,7 +155,7 @@ def pouch(w):
     w.part = "pouch"
     rim = p + front * (h * 1.22) + go * 40
     w.ring(rim, W.unit(front + go * 0.8), 40, 14, 9, 14, W.BLUE, face="axis")
-    w.ring(rim - W.unit(front + go * 0.8) * 13, W.unit(front + go * 0.8), 52, 14, 9, 16, W.TEAMS[1], face="axis")
+    w.ring(rim - W.unit(front + go * 0.8) * 13, W.unit(front + go * 0.8), 52, 14, 9, 16, HIDE, face="axis")
     w.part = "young"
     base = at(LONG * 0.835)
     for k in range(26):                                          # out of the pouch and away round the core, growing as they go
@@ -184,7 +188,7 @@ def grass(w):
             root = W.unit(d + (u * math.cos(a) + v * math.sin(a)) * 0.035) * 426
             tall = 150 + 120 * ((k * 7 + j * 3) % 10) / 10
             line = [root + d * tall * q + flow * tall * 0.62 * q ** 2 + np.cross(d, flow) * 12 * math.sin(5 * q + k) for q in np.linspace(0.02, 1, 14)]
-            w.rod(line, 13, 3.5, 30, W.TEAMS[(k + j) % 3] if j else W.BLUE if k % 4 == 0 else W.TEAMS[k % 3], normal=np.cross(d, flow), taper=lambda t: 1.15 - 0.75 * t ** 2)
+            w.rod(line, 13, 3.5, 30, (YOUNG if k % 3 == 0 else WEED) if j or k % 4 else W.BLUE, normal=np.cross(d, flow), taper=lambda t: 1.15 - 0.75 * t ** 2)
         e = W.unit(d + u * 0.09)
         w.sow(e * 424, e, (W.BED, W.CLIMB, W.BASKET)[tufts % 3])
 
@@ -223,11 +227,11 @@ def eelgrass(w):
             x = W.unit(cross * math.cos(a) + np.cross(go, cross) * math.sin(a))
             for m in (-1, 1):
                 wide = 23 * (1.1 - 0.7 * t ** 2)
-                w.plate((P[i] + P[i + 1]) / 2 + x * m * wide * 0.56, np.cross(go, x) + x * m * 0.25, go, (wide, 4, 29), W.BLUE if i % 6 == 5 else W.TEAMS[(k + (m > 0)) % 3])
+                w.plate((P[i] + P[i + 1]) / 2 + x * m * wide * 0.56, np.cross(go, x) + x * m * 0.25, go, (wide, 4, 29), W.BLUE if i % 6 == 5 else YOUNG)
         w.part = "squirt"
         for q in (0.35, 0.55, 0.75):
             c = P[int(q * (len(P) - 1))]
-            w.ring(c, W.unit(P[int(q * (len(P) - 1)) + 1] - c), 32, 9, 12, 9, W.TEAMS[(k + 2) % 3])
+            w.ring(c, W.unit(P[int(q * (len(P) - 1)) + 1] - c), 32, 9, 12, 9, WEED)
 
 
 def build(w):
@@ -236,12 +240,13 @@ def build(w):
     body(w)
     pouch(w)
     grass(w)
+    B.first(w, "pouch")
 
 
 _n = neck_frame()
 _b = at(LONG * 0.86)
 SHOTS = {
-    "whole": {"pos": place(8.45, 0.30, 2250).tolist(), "target": (AXIS * 130).tolist(), "fov": 52},
+    "whole": {"pos": place(8.95, 0.42, 1120).tolist(), "target": (AXIS * 190).tolist(), "fov": 84},
     "head": {"pos": (_n[0] + _n[2] * 190 + _n[4] * 640 + _n[3] * 130).tolist(), "target": (_n[0] + _n[2] * 170).tolist(), "fov": 66},
     "young": {"pos": place(12.2, 0.85, 960).tolist(), "target": place(13.1, 0.60, 760).tolist(), "fov": 84},
     "coil": {"pos": place(3.2, -0.15, 640).tolist(), "target": place(4.1, -0.32, 520).tolist(), "fov": 88},
@@ -256,5 +261,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Time", "count": 5, "cap": 6, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Copepod", "Time"), ("Ray", "Time"), ("Glasscud", "Mass"), ("Salp", "Time"), ("Clawfish", "Time"), ("Nettle", "Space"))]
+    ("Copepod", "Time"), ("Ray", "Time"), ("Glasscud", "Mass"), ("Salp", "Time"), ("Seahorse", "Space"), ("Seahorse", "Charge"), ("Nettle", "Space"))]
 HIVES = []

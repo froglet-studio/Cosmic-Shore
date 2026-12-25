@@ -116,7 +116,7 @@ def wheel(w, at, up, size, dom, turn):
         o = u * math.cos(a) + v * math.sin(a)
         w.rod([at + o * size * 0.2, at + o * size * 0.84], 4, 3.4, size * 0.62, dom, normal=up)
         w.plate(at + o * size * 0.96, up, np.cross(up, o), (size * 0.17, 3.4, size * 0.60), W.BLUE)
-    w.ring(at, up, size * 0.5, size * 0.12, 3, 8, dom, face="axis")
+    w.ring(at + up * 4.5, up, size * 0.5, size * 0.12, 3, 8, dom, face="axis")     # it lies on the spokes
 
 
 def splint(w, at, up, size, dom, turn):
@@ -177,8 +177,9 @@ SHOTS = {
     "inside": {"pos": [860, 150, 170], "target": [780, -30, -40], "fov": 88},
     "bell": {"pos": [330, 560, 720], "target": [560, 500, 470], "fov": 76},
 }
+PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Ring", "layers"), "sky": "Abyss"}
 FLORA = [
-    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4},
+    {"species": "Radiolarian", "element": "Space", "count": 6, "cap": 6, "sites": W.WATER, "scale": 5.4, "pace": 0.5},
     {"species": "Thistledown", "element": "Charge", "count": 6, "cap": 6, "sites": W.CLIMB, "scale": 0.9},
     {"species": "Snowflake", "element": "Time", "count": 8, "cap": 8, "sites": W.BASKET, "scale": 1.8},
     {"species": "StarMoss", "element": "Time", "count": 8, "cap": 12, "sites": W.BED, "scale": 1.8},

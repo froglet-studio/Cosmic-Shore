@@ -8,12 +8,15 @@ import math
 
 import numpy as np
 
+import detail as D
 import world as W
 
 KEY = "underthewing"
 SEED = 222
 NAME = "Under the Wing"
 DESCRIPTION = "The core lies in a nest like an egg, and a pair of great barred wings has closed over it. Slip up between two feathers, circle the warm dark inside, and burst out at the breast."
+PARTS = {"nucleus": "Windings", "membrane": "Plumage", "cytoplasm": ("Feather", "even"),
+         "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living bird, large enough to sit on the core and take it for an egg",
     "today": "fliers flock and hunt; none builds a nest, broods or spreads a wing over anything",
@@ -145,6 +148,8 @@ def build(w):
     nest(w)
     egg(w)
     down(w)
+    a, b, c = W.TEAMS
+    D.paint(w, flight=b, covert=c, scale=a, arm=a, nest=a, down=a)      # long feathers, short feathers, and what they shelter
 
 
 SHOTS = {

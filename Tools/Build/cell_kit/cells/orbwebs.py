@@ -214,6 +214,7 @@ SHOTS = {
     "door": {"pos": [560, 330, 640], "target": [60, 120, 800], "fov": 74},
     "tangle": {"pos": [330, 560, 400], "target": [-120, 330, -300], "fov": 82},
 }
+PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Pappus", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.0},
     {"species": "StarMoss", "element": "Time", "count": 10, "cap": 14, "sites": W.LEDGE, "scale": 1.3},

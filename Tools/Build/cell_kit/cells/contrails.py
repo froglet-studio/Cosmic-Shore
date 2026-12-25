@@ -13,6 +13,8 @@ KEY = "contrails"
 SEED = 7
 NAME = "Contrails"
 DESCRIPTION = "Three pilots chased each other here and their trails never faded. Fly down the middle of the braid, through the boost cones and past the bursts, and learn how they flew."
+PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Barb", "streams"),
+         "sky": "Starfield"}
 ORIGIN = {
     "maker": "three vessels, one of each team, that flew one unbroken chase",
     "today": "a trail is mass and stays until it is stolen, broken or eaten, and a stolen prism takes the thief's colour",
@@ -40,19 +42,19 @@ def frame(t):
 
 def wide(t):
     """How far from the lead line each pilot flies: tight in the scissors, wide on the breaks."""
-    return 96 + 34 * (0.5 - 0.5 * math.cos(t * math.tau * 9)) ** 1.4
+    return 118 + 52 * (0.5 - 0.5 * math.cos(t * math.tau * 9)) ** 1.4
 
 
 def pilot(i, t):
     c, x, y, _z = frame(t)
-    a = i * math.tau / 3 + t * math.tau * 17 + 0.5 * math.sin(t * math.tau * 5)
+    a = i * math.tau / 3 + t * math.tau * 11 + 0.5 * math.sin(t * math.tau * 5)
     return c + (x * math.cos(a) + y * math.sin(a)) * wide(t)
 
 
 def trail(w, i):
     pts = np.array([pilot(i, t) for t in np.linspace(0, 1, 16000)])
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
-    n = int(d[-1] / 27)
+    n = int(d[-1] / 36)
     at = np.interp(np.arange(n) * d[-1] / n, d, np.linspace(0, 1, 16000))
     for k in range(n):
         t = at[k]
@@ -61,17 +63,17 @@ def trail(w, i):
         out = W.unit(out - z * float(out @ z))
         side = np.cross(z, out)
         fast = 0.5 + 0.5 * math.sin(t * math.tau * 9 + i * 2.1)
-        gap, wd = 17 + 7 * fast, 15 - 4 * fast
-        stolen = (k // 11 + 5 * i) % 13 == 4                     # a length the pilot behind took
+        gap, wd = 25 + 9 * fast, 25 - 6 * fast
+        stolen = (k // 14 + 5 * i) % 17 == 4                     # a length the pilot behind took
         dom = W.TEAMS[(i + 1) % 3] if stolen else W.TEAMS[i]
         w.part = "trail"
         for m in (-1, 1):
-            w.plate(p + side * m * gap, W.unit(out + side * m * 0.55), z, (wd, 3.6, 22), dom)
+            w.plate(p + side * m * gap, W.unit(out + side * m * 0.55), z, (wd, 5.5, 31), dom)
         w.part = "wake"
-        if k % 2 == 0:                                           # chevrons down the middle point the way it flew
+        if k % 3 == 0:                                           # chevrons down the middle point the way it flew
             for m in (-1, 1):
                 q = W.unit(z - side * m * 0.75)
-                w.plate(p + side * m * 5.6 - out * 4, out, q, (4.2, 2.6, 15), W.BLUE if k % 8 == 0 else dom)
+                w.plate(p + side * m * 9 - out * 4, out, q, (7, 4, 24), W.BLUE)
         if k % 58 == 10 + 9 * i:
             w.sow(p + out * 16, out, W.LEDGE)
         if k % 58 == 40 + 5 * i:
@@ -83,8 +85,8 @@ def cone(w, t, k):
     w.part = "cone"
     for j in range(6):
         c, _x, _y, z = frame(t - 0.0034 * j)
-        r = 168 + 13 * j
-        w.ring(c, z, r, 9 - j, 4, 38 - 3 * j, W.BLUE if j == 0 else W.TEAMS[(k + (j > 2)) % 3], fill=0.82 - 0.09 * j, face="axis")
+        r = 232 + 20 * j
+        w.ring(c, z, r, 17 - 2 * j, 6, 52 - 4 * j, W.BLUE if j == 0 else W.TEAMS[k % 3], fill=0.82 - 0.09 * j, face="axis")
 
 
 def burst(w, k):
@@ -93,10 +95,10 @@ def burst(w, k):
     a = (k + 0.5) * math.tau / 6
     out = _U * math.cos(a) + _V * math.sin(a)
     o = out * RING
-    for q, d in enumerate(W.fibonacci(92)):
+    for q, d in enumerate(W.fibonacci(70)):
         L = (30, 20, 13)[q % 3]
         r = (46, 70, 90)[q % 3] + 5 * math.sin(q * 1.7)
-        w.plate(o + d * r, W.tangent_pair(d)[0], d, (6.5, 3, L), W.TEAMS[(k + q % 2) % 3] if q % 3 else W.BLUE)
+        w.plate(o + d * r, W.tangent_pair(d)[0], d, (13, 6, L * 1.5), W.TEAMS[k % 3] if q % 3 else W.BLUE)
     w.sow(o + out * 4, out, W.BASKET)
 
 

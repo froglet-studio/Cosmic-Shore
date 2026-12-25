@@ -77,7 +77,7 @@ def wing(w, s, m, form, own, other, rise):
             if la < 4 or lb < 4:
                 continue
             band = 0.70 < v < 0.79 or 0.17 < v < 0.24
-            dom = other if d < hole + 58 else W.BLUE if j == rows - 1 else other if band else own
+            dom = other if d < hole + 58 else W.BLUE if j == rows - 1 or band else own
             w.plate(at(u, v), normal, a, (lb * 0.86, 2.2, la * 0.88), dom)
     # the leading edge, a stout rod that a wing hangs from
     w.part = "edge"
@@ -167,7 +167,7 @@ def bark(w, rng):
             dom = W.TEAMS[i % 3] if (i + k) % 7 == 0 else W.BLUE
             w.part = "bark"
             for s in (-1, 1):                               # the two faces of a ridge, bent to the trunk
-                face = [q * 439 + s * wide * 0.27 * W.unit(np.cross(q, line[k + m] - line[k])) for q in line[k:k + m + (s > 0)]]
+                face = [q * 443 + s * wide * 0.27 * W.unit(np.cross(q, line[k + m] - line[k])) for q in line[k:k + m + (s > 0)]]
                 if len(face) > 1:
                     w.rod(face, wide * 0.50, 4, 40, dom, normal=lambda q, s=s, t=line[k + m] - line[k]: W.unit(W.unit(q) + s * 0.42 * W.unit(np.cross(q, t))), fill=0.96)
             k += m + 1
@@ -186,12 +186,13 @@ def build(w):
 
 
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 22, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "front": {"pos": [1650, 120, 260], "target": [800, 0, 0], "fov": 52},
+    "whole": {"azimuth": 34, "elevation": 22, "radius": 1010, "distance": 0.92, "centreOrigin": True, "fov": 48},
     "bark": {"pos": [360, 330, 340], "target": [-40, 400, -60], "fov": 84},
     "wing": {"pos": [1080, -330, 420], "target": [820, 60, -60], "fov": 74},
     "eye": {"pos": [1020, 420, 420], "target": [900, 180, 60], "fov": 78},
 }
+PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Ash", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Rosette", "element": "Time", "count": 10, "cap": 16, "sites": W.BED, "scale": 1.3},
     {"species": "MossCampion", "element": "Mass", "count": 10, "cap": 16, "sites": W.BED, "scale": 1.6},

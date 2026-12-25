@@ -45,7 +45,7 @@ def roots(w, d, dom, turn):
 def crown(w, d, dom, turn):
     """Where the trunk broke: long splinters standing at different heights round an open mouth."""
     u, v = W.tangent_pair(d)
-    top = FIRST + 2 * FLIGHT + 6
+    top = min(FIRST + 2 * FLIGHT + 6, 1126)          # the tallest splinter still clears the wall
     w.part = "crown"
     for k in range(18):
         a = turn + k * math.tau / 18
@@ -161,6 +161,7 @@ SHOTS = {
     "hollow": {"pos": (C0 * 1050 + U0 * 8).tolist(), "target": (C0 * 600 + U0 * 20).tolist(), "fov": 88},
     "floor": {"pos": [560, 330, 40], "target": [350, 330, 400], "fov": 84},
 }
+PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Spore", "layers"), "sky": "River"}
 FLORA = [
     {"species": "ShelfStair", "element": "Time", "count": 8, "cap": 8, "sites": W.WATER, "scale": SCALE},
     {"species": "ShelfStair", "element": "Space", "count": 8, "cap": 8, "sites": W.CLIMB, "scale": SCALE / 2},

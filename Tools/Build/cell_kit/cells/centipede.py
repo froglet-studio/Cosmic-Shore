@@ -7,13 +7,17 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
+import bodies as B
 import world as W
 
 KEY = "centipede"
 SEED = 100
 NAME = "Centipede"
 DESCRIPTION = "A giant centipede circles the core twice on more than a hundred legs. Race the arcade beneath her from tail to head, weave round the eggs she guards, and mind the fangs at the end."
+PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Burr", "layers"),
+         "sky": "Starfield"}
 ORIGIN = {
     "maker": "one living centipede, stopped to guard her eggs",
     "today": "a colony of members in a line follows its head (the serpent colonies); no creature lays or guards a clutch",
@@ -211,6 +215,9 @@ def build(w):
         for m in (-1, 1):
             leg(w, k, m)
     tracks(w)
+    a, b, c = W.TEAMS
+    D.paint(w, back=b, belly=b, leg=lambda at, _i: c if np.linalg.norm(at) > 600 else W.BLUE, leaf=a, track=a, head=c, tail=c, feeler=c)      # pale from the knee down
+    B.first(w, "spine")
 
 
 def under(q, ahead, drop, fov, side=0.0):
@@ -235,5 +242,5 @@ FLORA = [
     {"species": "BeardLichen", "element": "Mass", "count": 6, "cap": 8, "sites": W.WATER, "scale": 0.3},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Beetle", "Time"), ("Beetle", "Charge"), ("Spore", "Time"), ("Weaver", "Time"), ("Rootvole", "Mass"), ("Wisp", "Space"))]
+    ("Beetle", "Time"), ("Centipede", "Charge"), ("Centipede", "Mass"), ("Spore", "Time"), ("Weaver", "Time"), ("Rootvole", "Mass"), ("Wisp", "Space"))]
 HIVES = []

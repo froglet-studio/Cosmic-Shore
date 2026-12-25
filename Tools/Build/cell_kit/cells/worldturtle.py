@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 
+import detail as D
 import ground as G
 import world as W
 from lineup import surface
@@ -15,6 +16,8 @@ KEY = "worldturtle"
 SEED = 41
 NAME = "World Turtle"
 DESCRIPTION = "A turtle carries the core inside its shell and a garden on its back. Drop through a well in the shell, circle the hidden hall below, and come out past its neck."
+PARTS = {"nucleus": "Basalt", "membrane": "Scales", "cytoplasm": ("Spore", "layers"),
+         "sky": "Spiral"}
 ORIGIN = {
     "maker": "one living giant that grew its shell round the core and has carried it ever since",
     "today": "giants circle outside a cell (ShapeshifterColony) and their bodies are mass; plants root only on what stands still",
@@ -84,7 +87,7 @@ def scute(w, at, k, centres, edge, rings, own, high, open_below=0.0, step=30):
         line = np.array(line)
         tall = np.linalg.norm(at(*(c + (rim[0] - c) * f))[0] - at(*(c + (rim[0] - c) * (f - 0.13)))[0])
         mid = at(c[0], c[1])[1]
-        dom = W.BLUE if j == 0 else W.TEAMS[(own + (j in (3, 4))) % 3]
+        dom = W.BLUE if j == 0 else W.TEAMS[own]
         w.rod(line, min(26, max(12, tall * 0.62)), 5, step, dom, closed=True, normal=mid * 2 + W.unit(line.mean(0)), fill=0.84)
 
 
@@ -163,7 +166,7 @@ def build(w):
     for k in range(len(everything)):
         big = k < len(BACK)
         well = 0.60 if 5 <= k < 13 else 0.0                      # the costals have lost their middles
-        own = (k % 3) if k < 5 else ((k - 5) % 4 + (1 if k < 9 else 2)) % 3 if big else (k - len(BACK)) % 3
+        own = 2 if big else 0                                    # gold scutes over the back, a cyan rim, purple limbs
         scute(w, shell, k, everything, 0.985, rings if big else rings[:6:1], own, 58 if big and not well else 30, well)
         c = everything[k]
         a, n = shell(c[0], c[1], 64)
@@ -211,6 +214,8 @@ def build(w):
         x = 0.30 * math.sin(k * 1.9)
         d = W.unit(p(x, math.sin(a), math.cos(a)))
         baby(w, d * r, p(0.4 * math.cos(k * 1.9), math.cos(a), -math.sin(a)), k % 3, 0.95 + 0.25 * (k % 3) / 2)
+    a, b, c = W.TEAMS
+    D.paint(w, flipper=b, head=b, tail=b, young=b, belly=a, bridge=a)
 
 
 SHOTS = {
@@ -230,5 +235,5 @@ FLORA = [
     {"species": "Trumpet", "element": "Time", "count": 6, "cap": 8, "sites": W.BASKET, "scale": 1.2},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
-    ("Swift", "Time"), ("Dragonfly", "Time"), ("Glasscud", "Mass"), ("Copepod", "Space"), ("Beetle", "Time"), ("Ray", "Charge"))]
+    ("Swift", "Time"), ("Turtle", "Time"), ("Glasscud", "Mass"), ("Copepod", "Space"), ("Beetle", "Time"), ("Ray", "Charge"))]
 HIVES = []

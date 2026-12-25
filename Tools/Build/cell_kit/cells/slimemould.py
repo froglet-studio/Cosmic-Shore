@@ -7,12 +7,15 @@ import math
 
 import numpy as np
 
+import detail
 import world as W
 
 KEY = "slimemould"
 SEED = 21
 NAME = "Slime Mould"
 DESCRIPTION = "One living net has spread over the whole core in search of food. Fly inside its arteries from chamber to chamber, or skim the web of threads between them."
+PARTS = {"nucleus": "Gyroid", "membrane": "Foam", "cytoplasm": ("Spore", "streams"),
+         "sky": "Abyss"}
 ORIGIN = {
     "maker": "a slime mould that spread from one spore, kept every vein that carried food and let the rest thin",
     "today": "flora grow outward from a crystal and wither from the tips (ECOSYSTEM 26.10); no plant joins itself again",
@@ -122,7 +125,7 @@ def tube(w, run, k):
         for i in range(min(last, m) - 1):
             mid, go = (line[i] + line[i + 1]) / 2, line[i + 1] - line[i]
             o = mid - (at[i] + at[i + 1]) / 2
-            w.plate(mid, o, go, (min(19, 1.9 * r[i] * math.sin(math.pi / n)), 4, np.linalg.norm(go) * 0.86), team(k) if j % 4 else team(k + 1))
+            w.plate(mid, o, go, (min(19, 1.9 * r[i] * math.sin(math.pi / n)), 3, np.linalg.norm(go) * 0.86), team(k) if j % 4 else team(k + 1))
     for i in range(2, m - 1, 4):
         if r[i] > 26:
             w.ring(at[i], Z[i], r[i] + 8, 7, 4, max(8, int(r[i] / 3.4)), W.BLUE)
@@ -201,8 +204,9 @@ def build(w):
         d = W.unit(p)
         x, y = W.tangent_pair(d)
         r0 = np.linalg.norm(p)
-        w.rod([d * (r0 - 14 - (r0 - 440) * q) + (x * math.cos(5 * q + k) + y * math.sin(5 * q + k)) * 18 * q for q in np.linspace(0, 0.9, 16)], 5, 4, 24,
+        w.rod([d * (r0 - 14 - (r0 - 440) * q) + (x * math.cos(5 * q + k) + y * math.sin(5 * q + k)) * 18 * q for q in np.linspace(0, 0.9, 16)], 8, 6, 24,
               W.TEAMS[k % 3], taper=lambda q: 1.2 - 0.5 * q)
+    detail.paint(w, artery=W.TEAMS[2], vein=W.TEAMS[0], thread=W.TEAMS[0], chamber=W.TEAMS[1], fruit=W.TEAMS[1])
 
 
 def inside(i, s, ahead):
@@ -213,7 +217,7 @@ def inside(i, s, ahead):
 _long = max(range(len(arteries())), key=lambda q: NET[6][arteries()[q][1]])
 _h = NET[3][2]
 SHOTS = {
-    "whole": {"azimuth": 34, "elevation": 20, "radius": 930, "distance": 0.98, "centreOrigin": True, "fov": 48},
+    "whole": {"azimuth": 34, "elevation": 20, "radius": 930, "distance": 1.24, "centreOrigin": True, "fov": 88},
     "artery": inside(_long, 0.27, 0.42),
     "chamber": {"pos": (NET[1][_h] + NET[0][_h] * 330 + W.tangent_pair(NET[0][_h])[0] * 220).tolist(), "target": NET[1][_h].tolist(), "fov": 66},
     "skim": {"pos": (NET[1][_h] + NET[0][_h] * 130 + W.tangent_pair(NET[0][_h])[1] * 420).tolist(), "target": (NET[1][_h] - W.tangent_pair(NET[0][_h])[1] * 200).tolist(), "fov": 76},

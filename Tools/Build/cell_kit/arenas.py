@@ -221,24 +221,36 @@ def shipped_starts(text, m):
     return [(float(a), float(b)) for a, b in re.findall(r"- \{x: ([-\d.]+), y: ([-\d.]+)\}", block)]
 
 
+def room_at(job):
+    """The least room any pilot has at each of a cell's shipped starts."""
+    layout, ring = job
+    room = Room(layout)
+    return [min(room.distance(p) for p in track(turned(formation(n), t), r)) for n, (r, t) in enumerate(ring, 1)]
+
+
 def check():
     """The shipped library against the shipped layouts: every number re-measured exactly, nothing searched again."""
     text = read_library()
     if text is None:
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
-    rows = []
+    rows, later = [], []
     for m, layout in layouts():
         ring = shipped_starts(text, m)
+        if not ring and m.KEY in cell.waiting.folders():
+            later.append((m, layout))
+            continue
         if not ring or len(ring) != PILOTS:
             bad.append(f"{m.NAME}: not in {LIBRARY} with starts for 1 to {PILOTS} pilots (cell.py write {m.KEY})")
             continue
         rows.append((m, layout, ring))
-        room = Room(layout)
-        for n, (r, t) in enumerate(ring, 1):
-            least = min(room.distance(p) for p in track(turned(formation(n), t), r))
-            if least < CLEAR:
-                bad.append(f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism")
+    with cell.workers(len(rows)) as each:
+        for (m, _layout, _ring), spare in zip(rows, each(room_at, [(layout, ring) for _m, layout, ring in rows])):
+            bad += [f"{m.NAME}: with {n} pilots one starts {least:.0f} units from a prism" for n, least in enumerate(spare, 1) if least < CLEAR]
+    if later:                       # not in the library yet, but it must be able to join it
+        with cell.workers(len(later)) as each:
+            for (m, _layout), ring in zip(later, each(starts, [layout for _m, layout in later])):
+                bad += [f"{m.NAME}: no ring has room for {ring.index(None) + 1} pilots"] if None in ring else []
     if not bad and asset(rows, text) != text:
         bad.append(f"{LIBRARY} differs from what arenas.py writes")
     return bad
@@ -247,14 +259,26 @@ def check():
 def write(keys=None):
     """Author the library. `keys`: search again for these cells only and keep the others' starts."""
     old = read_library()
-    rows = []
+    rows, found = [], {}
     for m, layout in layouts():
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
-        ring = ring if ring and len(ring) == PILOTS else starts(layout)
-        if None in ring:
+        found[m.KEY] = ring if ring and len(ring) == PILOTS else None
+        rows.append((m, layout))
+    search = [(m.KEY, layout) for m, layout in rows if found[m.KEY] is None]
+    if search:
+        with cell.workers(len(search)) as each:
+            found.update(zip((k for k, _layout in search), each(starts, [layout for _k, layout in search])))
+    rows, made, ok = [], rows, True
+    for m, layout in made:
+        ring = found[m.KEY]
+        if None in ring:                                        # keep its old starts, and still save everyone else's new ones
             print(f"  FAIL {m.NAME}: no ring has room for {ring.index(None) + 1} pilots")
-            return False
-        rows.append((m, layout, ring))
+            ok = False
+            ring = shipped_starts(old, m) if old else None
+            if not ring or len(ring) != PILOTS:
+                continue
+        if m.KEY not in cell.waiting.folders():
+            rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
     path = os.path.join(cell.REPO, LIBRARY)
     text = asset(rows, old)
@@ -263,7 +287,7 @@ def write(keys=None):
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as fh:
         fh.write(cell.arboretum.META % cell.guid("arenas", "library"))
     print(f"  wrote {LIBRARY}: {len(rows)} worlds, {len(MODES)} modes")
-    return True
+    return ok
 
 
 def main(argv):

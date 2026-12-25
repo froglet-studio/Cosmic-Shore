@@ -1,125 +1,84 @@
-"""Arrow Worm: a transparent dart of the HyperSea with a crown of grasping hooks round its mouth; it ambush-lunges.
+"""The Arrow: a glass needle with hooks round its mouth, two pairs of clear vanes and a tail like a paddle.
 
-THE REAL ANIMAL (Sagitta): a child draws a glass arrow, a crown of curved spines at the front, and flat fins at the
-back. It hangs motionless, then darts forward in one flick and closes its hooks on what it hit.
-THE HYPERSEA'S: (1) an arrow shaft, a claw crown, fletching. (2) still, then a single lunge. (3) the hulls are hard
-deltas; this is a glass shaft with a crown. (4) with no up, N=3: the shaft stays on the axis, the hook crown is three
-huge sickles flung out and curling back in round the crystal (an X end-on), and the fins become three wide fletch
-vanes, a pair of ribs with a web between, so the long thin body still has a wide outline.
+THE REAL ANIMAL (Chaetognatha, the arrow worms): a body as clear and stiff as glass, two dark lamps, a fan of grasping hooks each side of the mouth, two pairs of side vanes and one
+flat tail vane. It hangs dead still in the water and then is on its prey faster than you can follow.
+THE HYPERSEA'S: N = 2, as the real one is from above.
+(Until 2026-12-24 it was three bows round a stick.)
+
+PRISMS: 1 on each of the two side vanes, 1 on the tail vane = 3 a side, + 1 sting = 7, the count it always had.
+MOTION (science): still, still, one flick of the tail; the body bends side to side and the vanes only steer.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
+N, LONG = 2, 62.0
+BEND = {"dir": [0, 1, 0], "amp": 3.4, "waves": 0.7, "pow": 1.8}
+GRASP = {"dir": [0, 0, 1], "amp": 2.0, "waves": 0.2, "pow": 1.4}
 
-core = K.grown("Shaft", None, [[0, 0, -1.6], [0, 0, -10.0], [0, 0, -20.0], [0, 0, -28.0]], girth=(1.3, 0.5),
-               design="core", sway={"dir": [1, 0, 0], "amp": 0.5, "waves": 0.5})
-tail = K.grown("Tail", "Shaft", [[0, 0, -28.0], [0, 0, -32.0], [0, 0, -36.0], [0, 0, -39.0]], girth=(0.4, 0.12),
-               design="spar", sway={"dir": [0, 1, 0], "amp": 1.2, "waves": 0.8})
-limbs, prisms, membranes = [], [], []
+def loop(r, z, rr, rz, n=10, start=0.0):
+    """A closed ring of (r, z) round a centre, starting at the side nearest the axis."""
+    return [(r - rr * math.cos(start + 2 * math.pi * i / n), z + rz * math.sin(start + 2 * math.pi * i / n)) for i in range(n + 1)]
+
+
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -22.0], [0, 0, -42.0], [0, 0, -LONG]], girth=(1.5, 0.7), design="core", step=3.4)
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 7.0], [0, 0, -LONG - 14.0]], girth=(0.5, 0.15), design="spar", step=3.0, sway=BEND)
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    # the hook: a great sickle flung out from beside the mouth and curling back in, a grasping claw
-    hook = K.grown(f"Hook{k}", None, [P(2.0, -0.3), P(14.0, -1.0), P(25.0, -5.0), P(29.0, -12.0), P(24.0, -18.0)],
-                   girth=(0.7, 0.15), design="spar", sway={"dir": "radial", "amp": 2.5, "waves": 0.5, "phase": 0.0})
-    # the fletch: two ribs swept out from the shaft with a glassy web between them
-    lead = K.grown(f"VaneLead{k}", "Shaft", [P(1.0, -16.0), P(6.0, -18.0), P(12.0, -22.0), P(15.0, -28.0)],
-                   girth=(0.6, 0.18), design="spar", sway={"dir": "tangent", "amp": 1.0, "waves": 0.5})
-    trail = K.grown(f"VaneTrail{k}", "Shaft", [P(1.0, -24.0), P(5.0, -27.0), P(10.0, -30.0), P(13.0, -34.0)],
-                    girth=(0.5, 0.15), design="spar", sway={"dir": "tangent", "amp": 1.0, "waves": 0.5})
-    membranes.append({"name": f"Fletch{k}", "a": f"VaneLead{k}", "b": f"VaneTrail{k}", "across": 6})
-    limbs += [hook, lead, trail]
-    at, axis = K.along(hook, 0.75)
-    prisms.append({"name": f"Claw{k}", "spindle": hook["name"], "kind": "health", "at": at, "size": [0.5, 1.2, 3.0], "axis": axis})
-    at, axis = K.along(lead, 0.8)
-    prisms.append({"name": f"Fin{k}", "spindle": lead["name"], "kind": "health", "at": at, "size": [0.5, 1.4, 2.6], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -42.0],
-               "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
+    hood = K.grown(f"Hood{k}", None, [P(0.4, -1.8), P(0.4, 7.6), P(2.6, 6.8), P(4.8, 3.0), P(5.0, -1.6), P(3.4, -6.0), P(2.6, -8.6)], girth=(1.1, 0.8), design="rib", section=2, step=1.7)
+    lamp = K.grown(f"Lamp{k}", f"Hood{k}", [K.along(hood, 0.02)[0]] + [P(*q) for q in loop(2.3, -1.0, 0.9, 0.9, 7)], girth=(1.0, 1.0), design="rib", section=2, step=0.8)
+    limbs += [hood, lamp]
+    for j in range(6):                                                             # the grasping hooks, a fan of sickles
+        base = K.along(hood, 0.46 + 0.052 * j)[0]
+        out, front = 8.6 + 0.9 * j, 9.2 - 2.5 * j
+        limbs.append(K.grown(f"Hook{k}_{j}", f"Hood{k}", [base, P(out, front - 1.6), P(out + 0.8, front + 2.0), P(out - 2.6 - 0.2 * j, front + 4.6 - 0.3 * j)], girth=(0.8, 0.1), design="spar", section=2, step=1.8, sway=GRASP))
+    side = K.grown(f"Side{k}", "Core", [P(0.6, -7.6), P(3.4, -11.0), P(4.0, -24.0), P(3.6, -40.0), P(2.4, -54.0), P(0.5, -LONG - 0.4)], girth=(0.9, 0.6), design="rib", section=2, step=3.0)
+    limbs.append(side)
+    for name, z0, z1, w in (("Vane", -20.0, -34.0, 11.4), ("Oar", -38.0, -54.0, 13.0)):
+        m = z0 + 0.62 * (z1 - z0)
+        t0 = min((s / 100 for s in range(101)), key=lambda s: abs(K.along(side, s)[0][2] - z0))
+        t1 = min((s / 100 for s in range(101)), key=lambda s: abs(K.along(side, s)[0][2] - z1))
+        vane = K.grown(f"{name}{k}", f"Side{k}", [K.along(side, t0)[0], P(w * 0.62, z0 - 3.6), P(w, m), P(w * 0.80, z1 - 0.6), K.along(side, t1)[0]], girth=(0.9, 0.6), design="rib", section=2, step=2.0)
+        inner = K.grown(f"{name}Root{k}", f"Side{k}", [K.along(side, t0 + (t1 - t0) * i / 4)[0] for i in range(5)], girth=(0.4, 0.4), design="rib", section=2, step=3.0)
+        limbs += [vane, inner]
+        membranes.append(K.web(vane, inner, 2))
+        for j in range(5):                                                         # the rays of the vane
+            q = K.along(inner, 0.14 + 0.18 * j)[0]
+            e = K.along(vane, 0.26 + 0.14 * j)[0]
+            limbs.append(K.grown(f"{name}Ray{k}_{j}", f"{name}Root{k}", [q, K.lerp(q, e, 0.5), e], girth=(0.3, 0.2), design="vein", section=2, step=4.0))
+        prisms += K.plates(vane, (0.56,), (0.5, 1.5, 3.4))
+    fan = K.grown(f"Fan{k}", "Core", [P(0.6, -55.0), P(4.6, -59.4), P(9.6, -67.0), P(10.4, -73.0), P(5.4, -74.6), P(0.4, -73.6)], girth=(0.9, 0.6), design="rib", section=2, step=2.0, sway=BEND)
+    limbs.append(fan)
+    prisms += K.plates(fan, (0.42,), (0.5, 1.5, 3.4))
+membranes += [K.web("Fan0", "Fan1", 5), K.web("Hood0", "Hood1", 2)]
+prisms.append(K.sting(tail, -LONG - 14.4, 5.0))
+FORMS = {
+    "Time": K.form(limbs, N, "hung in the light: ribbons off the vanes.", grow=[("stream", "Oar{k}", 0.60, (0.5, 0.0, -1.0), 24.0)]),
+    "Charge": K.form(limbs, N, "the strike: hooks behind the hooks.", grow=[("blade", "Vane{k}", 0.60, (0.9, 0.0, -0.7), 10.0)], thorns=["Vane{k}", "Oar{k}"], bare=["Side{k}", "Hood{k}", "Fan{k}", "Lamp{k}", "VaneRoot{k}", "OarRoot{k}"] + [f"Hook{{k}}_{j}" for j in range(6)] + [f"{n}Ray{{k}}_{j}" for n in ("Vane", "Oar") for j in range(5)]),
+    "Mass": K.form(limbs, N, "the still one: braced vane to vane.", grow=[("prop", "Oar{k}", 0.56, (1.0, 0.0, -0.3), 8.0)]),
+    "Space": K.form(limbs, N, "glass in dark water: threads trail from its tail.", grow=[("thread", "Fan{k}", 0.62, (0.3, 0.0, -1.0), 28.0)]),
+}
 
-# ---- THE FOUR ELEMENT FORMS (elements.py, /fauna-maker step 6.5): the Arrow's own anatomy for each element ----
-hooks = [K.find(limbs, f"Hook{k}") for k in range(N)]
-vanes = [K.find(limbs, f"VaneLead{k}") for k in range(N)]
-trails = [K.find(limbs, f"VaneTrail{k}") for k in range(N)]
-
-
-def dart():
-    """TIME, the dart: glee. A streamer flies from the bend of each sickle, flung out and back past the fletching."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        r, z = K.rz(K.along(hooks[k], 0.72)[0])
-        add.append(K.grown(f"Stream{k}", hooks[k]["name"], [P(r, z), P(r + 4.0, z - 7.0), P(r + 6.5, z - 15.0), P(r + 9.0, z - 22.0)],
-                           girth=(0.18, 0.03), design="whip", sway={"dir": "tangent", "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 1.2}))
-    return {"feeling": "the dart: glee. Gone in one flick, three streamers writing where it was.", "add": add}
-
-
-def gaff():
-    """CHARGE, the gaff: a barbed hook spur runs out from each sickle's point, thorns along it turned back."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        r, z = K.rz(hooks[k]["path"][-1])
-        add.append(K.grown(f"Gaff{k}", hooks[k]["name"], [P(r, z), P(r + 6.0, z - 4.0), P(r + 13.0, z - 5.0), P(r + 19.0, z - 2.0), P(r + 21.0, z + 2.0)],
-                           girth=(0.4, 0.06), design="spar",
-                           barbs={"count": 7, "length": [2.2, 0.6], "angle": 60.0, "sides": 1, "dir": [0, 0, -1], "flutter": 0.2}))
-    return {"feeling": "the gaff: beauty with a hook in it. Every sickle ends in a barbed spur.", "add": add}
-
-
-def keel():
-    """MASS, the keel: braces lock each sickle to its fletch, and a short broad fan stands behind the vanes."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        p, q = K.along(hooks[k], 0.85)[0], K.along(vanes[k], 0.85)[0]
-        brace = K.grown(f"Brace{k}", hooks[k]["name"], [p, [(p[c] + q[c]) / 2 for c in range(3)], q], girth=(0.4, 0.3), design="rib", step=2.0)
-        brace["to_limb"] = vanes[k]["name"]
-        add.append(brace)
-        r, z = K.rz(trails[k]["path"][-1])
-        add.append(K.grown(f"FanA{k}", trails[k]["name"], [P(r, z), K.polar(r + 6.0, a + 0.3, z - 1.5), K.polar(r + 10.0, a + 0.45, z - 2.5)],
-                           girth=(0.5, 0.25), design="spar", step=2.0))
-        add.append(K.grown(f"FanB{k}", trails[k]["name"], [P(r, z), K.polar(r + 6.0, a - 0.3, z - 1.5), K.polar(r + 10.0, a - 0.45, z - 2.5)],
-                           girth=(0.5, 0.25), design="spar", step=2.0))
-        webs.append({"name": f"Fan{k}", "a": f"FanA{k}", "b": f"FanB{k}", "across": 5})
-    return {"feeling": "the keel: patience. Braced sickles, broad fans, it waits like stone.", "add": add, "membranes": webs}
-
-
-def drift():
-    """SPACE, the drift: from each fletch tip a pair of threads hangs far out, a torn pennant between them, and a third
-    thread falls from the sickle's point; gaps between all of them."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        for i, (limb, out, drop) in enumerate(((vanes[k], 16.0, 9.0), (trails[k], 14.0, 5.0))):
-            r, z = K.rz(limb["path"][-1])
-            add.append(K.grown(f"Thread{k}{i}", limb["name"], [P(r, z), P(r + out * 0.4, z - drop * 0.3), P(r + out * 0.75, z - drop * 0.7), P(r + out, z - drop)],
-                               girth=(0.14, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.0, "waves": 1.2, "pow": 1.2, "phase": 0.7 * i}))
-        webs.append({"name": f"Pennant{k}", "a": f"Thread{k}0", "b": f"Thread{k}1", "across": 4})
-        r, z = K.rz(hooks[k]["path"][-1])
-        add.append(K.grown(f"Thread{k}2", hooks[k]["name"], [P(r, z), P(r + 5.0, z - 3.0), P(r + 10.0, z - 4.0), P(r + 15.0, z - 6.0)],
-                           girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.5, "waves": 1.4, "pow": 1.2, "phase": 1.6}))
-    return {"feeling": "the drift: loneliness. Torn pennants trailing a crown far from home.", "add": add, "membranes": webs}
 
 SPEC = {
     "species": "Arrow",
-    "premise": "An Arrow Worm: a glass dart grown round its Etherion, crowned with three great grasping sickles and "
-               "fletched with three wide vanes. It is for the ambush: stillness, then one strike from nowhere.",
+    "premise": "A glass needle with hooks round its mouth and two pairs of clear vanes. It is for the moment before the strike, which is all you will see of it.",
     "role": "predator",
     "symmetry": N,
-    "sway_hz": 0.6,
+    "lead": 14.0,
+    "sway_hz": 0.8,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "Chaetognatha (Sagitta)", "kept": ["the glass shaft", "the crown of grasping spines",
-                                                         "the flat fins", "the ambush dart"],
-              "changed": ["three sickles flung wide round the mouth, not a tight crown", "three fletch vanes, not two pairs of fins"],
-              "vessel": "no hull is a glass arrow with a claw crown"},
+    "clade": {"real": "Chaetognatha (arrow worms)", "kept": ["the stiff clear needle of a body", "the fan of grasping hooks", "two pairs of side vanes and a tail vane"],
+              "changed": ["a sting past the tail vane"], "vessel": "no hull is an arrow worm"},
     "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": dart(), "Charge": gaff(), "Mass": keel(), "Space": drift()},
-    "possession": {"top_speed": 30.0, "mouth_reach": 40.0, "attack": "whip", "turn_rate": 5.0, "speed_ease": 4.5,
-                   "feel": "Hangs dead still, then strikes: quick to full speed, heavy in the turn. RT whips the vanes."},
+    "forms": FORMS,
+    "possession": {'top_speed': 30.0, 'mouth_reach': 40.0, 'attack': 'whip', 'turn_rate': 5.0, 'speed_ease': 4.5, 'feel': 'Hangs dead still, then strikes: quick to full speed, heavy in the turn. RT whips the vanes.'},
 }
