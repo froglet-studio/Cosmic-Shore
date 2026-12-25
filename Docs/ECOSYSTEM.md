@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Wallpaper, a hoopla stall and a needle in a haystack** (2026-12-25), three cells:
+
+- **It Nearly Lines Up**: The inside of a great hoop is being papered with big flowers on a running stem. Six strips meet as they should, the seventh was hung too high, and every stem after it is wrong as well. The last strip has come away at the top and is folding over the person on the ladder. The core is the lampshade.
+- **Every One a Winner**: The core is a striped fairground stall with a teapot, ducks, clocks, bears and jars standing on nine pegs. Three people lean over their ropes at the edge and their rings are in the air, one has landed over a prize, one is leaning, and one went round the whole stall.
+- **It Is in Here Somewhere**: The core is a haystack tied with rope, and people are going through it with pitchforks for a lost needle. The needle goes right through the middle and sticks out of both sides, with an eye big enough to fly through, and its thread goes twice round the world.
+
 **A desert in flower, a sand picture and tulips below the sea** (2026-12-25), three cells:
 
 - **It Rained Once**: A desert after one hour of rain. The dunes are covered in flowers in broad bands of colour that follow the ridges of the sand, six of the flowers are as tall as towers, and the cloud that did it is still over one side with the last of the rain coming out of it.
