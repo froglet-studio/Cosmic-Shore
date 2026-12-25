@@ -2044,6 +2044,16 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Five garden plants: Hyacinth, Cabbage, CorkscrewHazel, MorningGlory, Coneflower (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Hyacinth**: do the open stars stand apart from one another, with the stem seen between the rings?
+2. **Cabbage**: is the round heart plain to see above its open leaves, and does it sit on the ground, not in it?
+3. **CorkscrewHazel**: do the twigs read as springs, and do the catkins hang down?
+4. **MorningGlory**: does the coil stand up with nothing inside it, and can you see into the funnels?
+5. **Coneflower**: do the petals hang round the spiked dome without touching the stem?
+
 ## 🔴 Three ancient plants: ScaleTree, Cooksonia, Dinomischus (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

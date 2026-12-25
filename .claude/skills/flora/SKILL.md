@@ -718,6 +718,12 @@ Each of these was wrong in the first picture and right after the change named.
   short `stalk` from beside the crystal to under the body.
 * **Flowers do not show on a textured barrel.** A cycadeoid (star flowers set into a trunk of leaf bases) was a brick pot with small flowers and a heap of boxes with
   large ones. Put flowers on stems, on a crown or on a smooth surface; a tiled trunk is a pattern of its own and wants nothing on it.
+* **On a packed spire, four flowers to a ring and a gap between rings.** A hyacinth with 54 stars was a corn cob; with 16, each a third larger and held off the stem on
+  its tube, it was a hyacinth. Two-lipped mouths (a snapdragon) never read at any size: a flower on a spire must be a star, a bell, a cup or a hanging petal.
+* **A curl needs short prisms.** Wind a line round its direction (`wind` in `bed_figures.py`) with at least ten prisms to a turn; at six the hazel was a zigzag.
+* **A heart leaf or a round one wants a middle.** Two curved lobes alone draw a hoop; lay a wide tapering strap between them.
+* **Look past the figure list for doubles.** Some plants come from other tools: a Lotus was drawn here before anyone saw `LotusFlora.prefab`. Search
+  `Assets/_Prefabs/FloraAndFauna` for every name the plant could have, first.
 
 ## 10. Checklist for a new or reworked species
 
