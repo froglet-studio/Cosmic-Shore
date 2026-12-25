@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 As Little As It Takes, Only From Here and A Good Year (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Soap films, impossible shapes and a vineyard". Never run in Unity. Toy Box, Cell Selector.
+
+1. **As Little As It Takes**: slide through the waist of one, then into a round room and out by another door. Do the films read as thin skins?
+2. **Only From Here**: fly through a ring looking at its shape, then on past it. Does the shape close, and does it come apart?
+3. **A Good Year**: fly along an arch between the leaves and the bunches. Is there enough room to turn?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Two or Three Neighbours, Nothing Touching and One Bump at a Time (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Towers grown by a rule, floating poles and toy blocks". Never run in Unity. Toy Box, Cell Selector.

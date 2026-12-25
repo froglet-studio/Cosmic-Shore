@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Soap films, impossible shapes and a vineyard** (2026-12-25), three cells:
+
+- **As Little As It Takes**: twelve films stretched on bent wires, each worked out from the real law of the smallest sheet: waists, ramps, saddles, folded petals and a maze of round rooms.
+- **Only From Here**: nine shapes that cannot exist, such as a triangle of three square corners and stairs that climb for ever, with a ring in the air at the one place where each closes.
+- **A Good Year**: vines on seven great arches over striped hills, with bunches of grapes as big as houses, and three old houses with towers and barrels.
+
 **Towers grown by a rule, floating poles and toy blocks** (2026-12-25), three cells:
 
 - **Two or Three Neighbours**: ten towers that are the whole history of Conway's game of life, one turn to a floor, coloured where a square was born and where it died, over a ground made by a one-row rule.
