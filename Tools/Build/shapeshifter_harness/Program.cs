@@ -243,6 +243,7 @@ public static class Program
                Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "choose_reference.json"));
         Ragdoll(lib, genome, Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ragdoll_reference.json"));
         Murmuration(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_reference.json"));
+        Patrol(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "murmuration_patrol_reference.json"));
         Ecology(Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "ecology_reference.json"));
         TurnField(Path.Combine(Path.GetDirectoryName(args[0]) ?? ".", "../Fauna Turn Fields/FaunaTurnFields.bytes"),
                   Path.Combine(Path.GetDirectoryName(args[1]) ?? ".", "turn_field_reference.json"));
@@ -337,6 +338,70 @@ public static class Program
         // quarter turn away) may go the other way in single precision than in the lab's double: 95% must agree to 0.01 rad
         Bar("B27 a thin-spined mimic rolls its members as the lab's does", agree >= 0.95f * samples && placeWorst < 0.01f && rolled > 0,
             $"{agree} of {samples} member rolls within 0.01 rad of the lab's after 1 / 10 / 40 steps (worst {rollWorst:0.000} rad, a knife-edge member); {rolled} rolled; worst place {100f * placeWorst:0.00}% of the body (drawing only)");
+    }
+
+    // B30. SPINE PATROL (thin-spined recipes on 10-16 bodies, 2026-12-25) against school.js with patrol on: a spiny
+    // synthetic fish (three dorsal spines and a tail filament); its thin parts at every phase (count, centroid, axis, half
+    // length), which members patrol, and every member's place after 1, 10 and 40 steps; and a recipe "at10:" key that
+    // holds only from 10 bodies.
+    static void Patrol(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var r = doc.RootElement;
+        int D = r.GetProperty("dims")[0].GetInt32(), H = r.GetProperty("dims")[1].GetInt32(), W = r.GetProperty("dims")[2].GetInt32(), K = r.GetProperty("K").GetInt32();
+        int n = D * H * W, per = (n + 7) / 8;
+        var packed = Convert.FromBase64String(r.GetProperty("occ").GetString());
+        var occ = new byte[K][];
+        for (int k = 0; k < K; k++) { occ[k] = new byte[n]; for (int i = 0; i < n; i++) occ[k][i] = (byte)((packed[k * per + (i >> 3)] >> (7 - (i & 7))) & 1); }
+        var field = new ShapeshifterMurmuration.Field(D, H, W, K, (float)r.GetProperty("h").GetDouble(), (float)r.GetProperty("area").GetDouble(), occ, null, 0f);
+        field.Build();
+        field.BuildParts();
+        int partsBad = 0, partCount = 0; float partWorst = 0;
+        var rp = r.GetProperty("parts");
+        for (int k = 0; k < K; k++)
+        {
+            if (field.Parts[k].Length != rp[k].GetArrayLength()) { partsBad++; continue; }
+            for (int q = 0; q < field.Parts[k].Length; q++)
+            {
+                var p = field.Parts[k][q]; var e = rp[k][q]; partCount++;
+                if (p.N != e.GetProperty("n").GetInt32()) partsBad++;
+                float[] want = { (float)e.GetProperty("c")[0].GetDouble(), (float)e.GetProperty("c")[1].GetDouble(), (float)e.GetProperty("c")[2].GetDouble(),
+                                 (float)e.GetProperty("a")[0].GetDouble(), (float)e.GetProperty("a")[1].GetDouble(), (float)e.GetProperty("a")[2].GetDouble(), (float)e.GetProperty("L").GetDouble() };
+                float[] got = { p.Cx, p.Cy, p.Cz, p.Ax, p.Ay, p.Az, p.L };
+                for (int c = 0; c < 7; c++) partWorst = MathF.Max(partWorst, MathF.Abs(got[c] - want[c]));
+            }
+        }
+        var set = new ShapeshifterMurmuration.Settings();
+        foreach (var kv in r.GetProperty("settings").EnumerateObject()) set.Set(kv.Name, (float)kv.Value.GetDouble());
+        float[] F(string key) { var a = r.GetProperty(key); var o = new float[a.GetArrayLength()]; for (int i = 0; i < o.Length; i++) o[i] = (float)a[i].GetDouble(); return o; }
+        var hl = F("halfLength"); var hw = F("halfWidth"); var pr = new int[hl.Length]; for (int i = 0; i < pr.Length; i++) pr[i] = r.GetProperty("prisms")[i].GetInt32();
+        var sw = new ShapeshifterMurmuration(field, set, hl, hw, pr);
+        int slotBad = 0, patrolling = 0;
+        for (int i = 0; i < sw.Count; i++) { if (sw.Patrol(i) != r.GetProperty("slot")[i].GetInt32()) slotBad++; if (sw.Patrol(i) >= 0) patrolling++; }
+        void Load(JsonElement e, string key, float[] dst) { var a = e.GetProperty(key); for (int i = 0; i < dst.Length; i++) dst[i] = (float)a[i].GetDouble(); }
+        var init = r.GetProperty("init");
+        Load(init, "px", sw.Px); Load(init, "py", sw.Py); Load(init, "pz", sw.Pz); Load(init, "vx", sw.Vx); Load(init, "vy", sw.Vy); Load(init, "vz", sw.Vz);
+        Load(init, "hx", sw.Hx); Load(init, "hy", sw.Hy); Load(init, "hz", sw.Hz);
+        float len = (float)r.GetProperty("len").GetDouble(), worst1 = 0, worst10 = 0, worst40 = 0;
+        foreach (var st in r.GetProperty("steps").EnumerateArray())
+        {
+            int t = st.GetProperty("t").GetInt32();
+            while (sw.Time < t) sw.Step();
+            float w = 0; var x = new float[sw.Count]; var y = new float[sw.Count]; var z = new float[sw.Count];
+            Load(st, "px", x); Load(st, "py", y); Load(st, "pz", z);
+            for (int i = 0; i < sw.Count; i++) w = MathF.Max(w, MathF.Sqrt((sw.Px[i] - x[i]) * (sw.Px[i] - x[i]) + (sw.Py[i] - y[i]) * (sw.Py[i] - y[i]) + (sw.Pz[i] - z[i]) * (sw.Pz[i] - z[i])) / len);
+            if (t == 1) worst1 = w; else if (t == 10) worst10 = w; else worst40 = w;
+        }
+        // a recipe "at10:" key: the plain recipe below 10 bodies, the larger swarm's from 10 on
+        var entry = new ShapeshifterMurmuration.Bank.Entry { SettingNames = new[] { "theta", "at10:slots", "at10:theta", "at12:theta" }, SettingValues = new[] { 0.5f, 0.25f, 0.7f, 0.9f } };
+        var s6 = entry.NewSettings(6); var s10 = entry.NewSettings(10); var s16 = entry.NewSettings(16); var s0 = entry.NewSettings();
+        bool atOk = s6.Theta == 0.5f && s6.Slots == 0f && s10.Theta == 0.7f && s10.Slots == 0.25f && s16.Theta == 0.9f && s16.Slots == 0f
+                    && s0.Theta == 0.5f && entry.UsesPatrol;
+        Bar("B30 a spiny mimic patrols its spines as the lab's does", partsBad == 0 && partCount > 0 && partWorst < 1e-3f && slotBad == 0 && patrolling > 0
+            && worst1 < 1e-4f && worst10 < 1e-3f && worst40 < 0.01f && atOk,
+            $"{partCount} thin parts over {K} phases, {partsBad} unlike the lab's (worst number off {partWorst:0.000000}); {patrolling} members patrol, " +
+            $"{slotBad} slots unlike; worst member {100f * worst1:0.0000}% / {100f * worst10:0.000}% / {100f * worst40:0.00}% of the body after 1 / 10 / 40 steps; " +
+            $"recipe by swarm size {(atOk ? "right" : "WRONG")}");
     }
 
     // B24. The learned turn field (FaunaTurnField, as it ships, reading FaunaTurnFields.bytes) against the bench

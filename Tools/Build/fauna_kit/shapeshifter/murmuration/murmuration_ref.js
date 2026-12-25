@@ -43,3 +43,29 @@ fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration
   for (let t = 1; t <= 40; t++) { rs.step(); if (t === 1 || t === 10 || t === 40) rsteps.push({ t, roll: Array.from(rs.roll), px: Array.from(rs.px), py: Array.from(rs.py), pz: Array.from(rs.pz) }); }
   fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_roll_reference.json'), JSON.stringify({ thinUp, steps: rsteps })); }
 console.log('m', sw.m.toFixed(4), 'far after 40:', Array.from(sw.far).reduce((a, b) => a + b, 0), 'of', sw.N);
+// SPINE PATROL (thin-spined recipes on 10-16 bodies, 2026-12-25): a spiny fish of its own (a body, three dorsal spines and
+// a long tail filament, swaying through six phases), its thin parts at every phase, and every member's place and patrol
+// slot after 1, 10, 40 steps. Bar B30 holds the game's patrol to it.
+{ const D2 = 26, H2 = 18, W2 = 44, n2 = D2 * H2 * W2, occ2 = [];
+  for (let k = 0; k < K; k++) {
+    const o = new Uint8Array(n2), ph = 2 * Math.PI * k / K;
+    for (let z = 0; z < D2; z++) for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+      const r = 4.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - 12) / 28))), dy = y - 8.5, dz = z - 9;
+      let on = dy * dy + dz * dz * 1.3 <= r * r;
+      for (const sx of [20, 27, 34]) { const lean = 2 * Math.sin(ph + sx * 0.3) * (z - 12) / 12; if (z >= 12 && z <= 24 && Math.abs(x - sx - lean) < 1.1 && Math.abs(dy) < 1.6) on = true; }
+      const ty = 8.5 + 2.5 * Math.sin(ph - x * 0.4); if (x >= 1 && x <= 13 && Math.abs(y - ty) < 1.6 && Math.abs(dz) < 1.1) on = true;
+      if (on) o[(z * H2 + y) * W2 + x] = 1; }
+    occ2.push(o); }
+  const per2 = Math.ceil(n2 / 8), b2 = Buffer.alloc(per2 * K);
+  for (let k = 0; k < K; k++) for (let i = 0; i < n2; i++) if (occ2[k][i]) b2[k * per2 + (i >> 3)] |= 0x80 >> (i & 7);
+  let area2 = 0; for (let i = 0; i < n2; i++) area2 += occ2[0][i]; area2 *= h * h * 0.9;
+  const G2 = { dims: [D2, H2, W2], K, h, area: area2, occ: b2.toString('base64'), stations: [] };
+  const FP = S.makeField(G2, { parts: true }), PP = Object.assign({}, P, { slots: 0.3, spick: 1, sroot: 0.3, sinset: 1, spull: 0.2, spat: 0.5 });
+  const ps = S.makeSchool(FP, G2, BODIES, list, PP, S.mulberry(7)), psteps = [];
+  const pinit = { px: Array.from(ps.px), py: Array.from(ps.py), pz: Array.from(ps.pz), vx: Array.from(ps.vx), vy: Array.from(ps.vy), vz: Array.from(ps.vz), hx: Array.from(ps.hx), hy: Array.from(ps.hy), hz: Array.from(ps.hz) };
+  for (let t = 1; t <= 40; t++) { ps.step(); if (t === 1 || t === 10 || t === 40) psteps.push({ t, px: Array.from(ps.px), py: Array.from(ps.py), pz: Array.from(ps.pz) }); }
+  const parts = FP.parts.map((pl) => pl.map((p) => ({ c: p.c, a: p.a, L: p.L, n: p.n })));
+  fs.writeFileSync(path.join(__dirname, '../../../shapeshifter_harness/murmuration_patrol_reference.json'),
+    JSON.stringify({ dims: [D2, H2, W2], K, h, area: area2, occ: G2.occ, settings: PP, halfLength: hls, halfWidth: hws, prisms: ns,
+      m: ps.m, len: FP.len, init: pinit, slot: Array.from(ps.slot), parts, steps: psteps }));
+  console.log('patrol: parts per phase', parts.map((p) => p.length).join(','), 'slots', Array.from(ps.slot).join(',')); }

@@ -234,9 +234,11 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// The colony's built murmuration field and recipe. The first ask starts building it on a worker thread (blur
         /// levels and local maxima, 0.2 to 2.5 s) and answers false; ask again each frame until it is ready. The last
-        /// <see cref="FieldsKept"/> fields stay built for the next swarm.
+        /// <see cref="FieldsKept"/> fields stay built for the next swarm. <paramref name="bodies"/>: the swarm's size, which
+        /// picks a recipe learned for swarms that large where the colony has one (<see cref="ShapeshifterMurmuration.Bank.Entry.NewSettings"/>).
         /// </summary>
-        public bool TryMimicField(string colonyKey, out ShapeshifterMurmuration.Field field, out ShapeshifterMurmuration.Settings settings)
+        public bool TryMimicField(string colonyKey, out ShapeshifterMurmuration.Field field, out ShapeshifterMurmuration.Settings settings,
+                                  int bodies = 0)
         {
             field = null; settings = null;
             if (!HasMimic(colonyKey)) return false;
@@ -251,12 +253,15 @@ namespace CosmicShore.Gameplay
                     _fields.Remove(_fieldOrder[i]);
                     _fieldOrder.RemoveAt(i);
                 }
-                var recipe = entry.NewSettings();
+                // the local maxima are read by any recipe of it with Rel (the plain one, or one for a larger swarm)
+                bool localMax = entry.NewSettings().Rel > 0f || entry.NewSettings(int.MaxValue).Rel > 0f;
+                bool patrol = entry.UsesPatrol;
                 task = System.Threading.Tasks.Task.Run(() =>
                 {
                     var f = entry.NewField();
                     f.Build();
-                    if (recipe.Rel > 0f) f.BuildLocalMax();
+                    if (localMax) f.BuildLocalMax();
+                    if (patrol) f.BuildParts();
                     return f;
                 });
                 _fields[colonyKey] = task;
@@ -270,7 +275,7 @@ namespace CosmicShore.Gameplay
                 return false;
             }
             field = task.Result;
-            settings = entry.NewSettings();
+            settings = entry.NewSettings(bodies);
             return true;
         }
 

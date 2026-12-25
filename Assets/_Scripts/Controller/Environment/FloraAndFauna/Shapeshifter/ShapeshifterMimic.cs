@@ -60,7 +60,7 @@ namespace CosmicShore.Gameplay
         public bool TryStart(System.Collections.Generic.IReadOnlyList<ShapeshifterFauna> swarm)
         {
             if (_sim != null) return true;
-            if (!_shapes.TryMimicField(ColonyKey, out var field, out var settings) || swarm.Count == 0) return false;
+            if (swarm.Count == 0 || !_shapes.TryMimicField(ColonyKey, out var field, out var settings, swarm.Count)) return false;
             int n = swarm.Count;
             var hl = new float[n]; var hw = new float[n]; var pr = new int[n];
             for (int i = 0; i < n; i++)
