@@ -712,6 +712,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Something round and soft is many small tufts on a ball, never four big lumps.** Cotton's bolls were crates at four locks of three plates; rings of 6, 7, 5 and 1
   small plates that each face outward read as a ball at once, for the same volume.
 * **A crown of single arching boughs is a palm.** For any other tall tree let each bough climb, fork in two and end level, with flat hands of leaves only past the fork.
+* **Spines hide whatever grows among them.** The barrel cactus's flowers vanished until the two top rows of spines went and each petal gained an outer half that
+  opens past the ball. Give the flower its own clear air, and thin the spines before you enlarge the flower.
+* **A big body beside the crystal needs a root to it.** The drawing tool says "out of the body's reach" for every prism when nothing stands within 12 units: run a
+  short `stalk` from beside the crystal to under the body.
 
 ## 10. Checklist for a new or reworked species
 

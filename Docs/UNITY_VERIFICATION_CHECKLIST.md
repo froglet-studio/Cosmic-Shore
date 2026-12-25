@@ -2044,6 +2044,15 @@ Columns, Formicary, Two Caves, Moulin, Pumice, Narrows, Geode, Glow-worm Grotto,
 4. Two Caves: follow the lamps. Colour changes from the rim inwards. Creatures do not pile up against a wall.
 5. Plants grow off walls and ceilings and none stands through a wall. Frame rate in the densest places: Dripstone between two columns, Geode at the core.
 
+## 🔴 Four plants of wings, claws, fruit and spines: BatFlower, JadeVine, Pomegranate, BarrelCactus (2026-12-25)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BatFlower**: from in front, do the two wings stand up behind the bells, and do the whiskers fall in clean separate lines?
+2. **JadeVine**: sow it with up pointing down, off a bough. Do the claws hang in tiers with their tips turned back up?
+3. **Pomegranate**: find the split fruit. Can you see the rows of seeds inside it?
+4. **BarrelCactus**: from above, do the open flowers on its crown stand clear of the spines?
+
 ## 🔴 Four plants for heights and ledges: Kapok, AngelTrumpet, BeadString, Cotton (2026-12-25)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

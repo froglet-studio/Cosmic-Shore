@@ -2264,6 +2264,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2ba6c453478cf2848eeb49194fecec60, type: 2}
     - {fileID: 11400000, guid: 13454fff747bfedf2075386080b50586, type: 2}
     - {fileID: 11400000, guid: 68a4449271fa63d32794c7d0be4d3866, type: 2}
+  - Name: BatFlower
+    ElementConfigs:
+    - {fileID: 11400000, guid: 0c4d874320353f5f01d3c2faee726233, type: 2}
+    - {fileID: 11400000, guid: 0978511d114b3cc768823720eff7eb5c, type: 2}
+    - {fileID: 11400000, guid: 9418ec6536d8a59bf4e5676a64ee5e9a, type: 2}
+    - {fileID: 11400000, guid: cad16b09527f08748fec8cac3d942e6b, type: 2}
+  - Name: JadeVine
+    ElementConfigs:
+    - {fileID: 11400000, guid: dd8e32ba74df9ed173d44f7ab818a42f, type: 2}
+    - {fileID: 11400000, guid: 7edd37cdc5d04fdcb67c70cfadfa36bf, type: 2}
+    - {fileID: 11400000, guid: e749d19fad2b3fadcd12d686d7f9a9b7, type: 2}
+    - {fileID: 11400000, guid: c481954906f232a83086c970d339643b, type: 2}
+  - Name: Pomegranate
+    ElementConfigs:
+    - {fileID: 11400000, guid: 90427897ce6e9fe8ef55ad7fda0d8d23, type: 2}
+    - {fileID: 11400000, guid: a4c33e8ff90e8813ffe7ed416a781aa2, type: 2}
+    - {fileID: 11400000, guid: 6b2911562b2750afd9c37d508d056441, type: 2}
+    - {fileID: 11400000, guid: 4a7ee1a8963f13ad624d03de7c125116, type: 2}
+  - Name: BarrelCactus
+    ElementConfigs:
+    - {fileID: 11400000, guid: 7b5d0efa658d922d72994f37420bb858, type: 2}
+    - {fileID: 11400000, guid: b251cfaad37863a6dd7e07f70d51543e, type: 2}
+    - {fileID: 11400000, guid: 1cac44eda859251499d4e77ef2205f1b, type: 2}
+    - {fileID: 11400000, guid: 8be98112815b8831f022d30e201c833c, type: 2}
   - Name: Nested Gyroid
     ElementConfigs:
     - {fileID: 11400000, guid: 6e701b36d4cf67162c0c8be83591d947, type: 2}
@@ -3051,6 +3075,14 @@ MonoBehaviour:
     Description: "Threads strung with round beads, pouring over an edge. Each bead has one thin window in it to let the light in. Each element is its own plant."
   - Species: Cotton
     Description: "Pods that have split and let out the softest thing in the cell, each still sitting in its dry star. Each element is its own plant."
+  - Species: BatFlower
+    Description: "A flower with two wide wings and whiskers as long as its stem. It is not a bat, and it would like that understood. Each element is its own plant."
+  - Species: JadeVine
+    Description: "Long ropes that hang from high up, packed with curved claws. They hold nothing and have never scratched anyone. Each element is its own plant."
+  - Species: Pomegranate
+    Description: "A crooked tree with crowned round fruit, one of them split and packed with seeds. How many you take is up to you. Each element is its own plant."
+  - Species: BarrelCactus
+    Description: "A great ribbed ball, armed on every edge, that puts all its flowers on top where only the polite can reach. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
