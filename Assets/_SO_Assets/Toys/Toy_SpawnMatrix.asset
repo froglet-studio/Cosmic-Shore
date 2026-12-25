@@ -1785,6 +1785,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 45bd7c27e22c7ab2a4d819c1f4d4b7a8, type: 2}
     - {fileID: 11400000, guid: fad44a424973721b836660601f6ff0b6, type: 2}
     - {fileID: 11400000, guid: 1eeacd725db0324adc763d800a3541c8, type: 2}
+  - Name: SpiderCrab
+    ElementConfigs:
+    - {fileID: 11400000, guid: 97b018bd17e9c87899da6b56488147b0, type: 2}
+    - {fileID: 11400000, guid: 68d14e46a30b764a7c675690c5126005, type: 2}
+    - {fileID: 11400000, guid: 0e932207085671d794bd1b107d851410, type: 2}
+    - {fileID: 11400000, guid: 6b2bfeaf05061e71f1c8f9f431c6f26e, type: 2}
+  - Name: Ichneumon
+    ElementConfigs:
+    - {fileID: 11400000, guid: fd5bbdd43b306866cfee515141b5e52e, type: 2}
+    - {fileID: 11400000, guid: 87800a6ed2e1d4181dad7dd413d6ab1c, type: 2}
+    - {fileID: 11400000, guid: c807e7abb4e59de808a5232c9b82e964, type: 2}
+    - {fileID: 11400000, guid: a6d1b8f48dbd553143369c3802bca0c9, type: 2}
+  - Name: FlyingFrog
+    ElementConfigs:
+    - {fileID: 11400000, guid: f23d8fe30caf909498252830de6ab344, type: 2}
+    - {fileID: 11400000, guid: db519a725ebf91c6168c1234b6679813, type: 2}
+    - {fileID: 11400000, guid: fd08292190eef39a312efaf46b44d2c5, type: 2}
+    - {fileID: 11400000, guid: 251e01a505b487fe7c876d34f25220ad, type: 2}
+  - Name: GiraffeWeevil
+    ElementConfigs:
+    - {fileID: 11400000, guid: 5cc1c818b8d7bc62d7ad3584ab2121b0, type: 2}
+    - {fileID: 11400000, guid: 9ca373c4c361e6b6e61c2e52ee52f143, type: 2}
+    - {fileID: 11400000, guid: 9eff991a20625158365685e56c121350, type: 2}
+    - {fileID: 11400000, guid: a2ca1ffa5a10035a778c294431dbd1f7, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3469,6 +3493,14 @@ MonoBehaviour:
     Description: "Somebody gave a fly the front of a cobra. It has never once apologised."
   - Species: CombJelly
     Description: "It is mostly water and it is entirely covered in oars. It is never in a hurry and it is never still."
+  - Species: SpiderCrab
+    Description: "A small thorny shell and ten very long arguments for keeping your distance."
+  - Species: Ichneumon
+    Description: "It is a thin wasp for one third of its length. The other two thirds are what it came to do."
+  - Species: FlyingFrog
+    Description: "It opened its hands on the way down and decided not to land yet."
+  - Species: GiraffeWeevil
+    Description: "The head arrives, looks round, and sends word back to the box."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP

@@ -2212,6 +2212,7 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 68. **Colugo** (a gliding kite of skin), **Matamata** (a leaf-like turtle), **Snakefly**: ride each in all four elements. Does the Colugo's sheet stay in one piece at its four corners while it ripples, do the Matamata's flaps drift without crossing its shell, and does the Snakefly's neck stay straight while its wings beat?
 69. **Lacewing** (wings redrawn as an open net): ride it in all four elements. Do the zigzag veins stay between the edges of each wing as it beats?
 70. **CombJelly** (a sea gooseberry): ride it in all four elements. Do its combs stay on the egg, and do its two long lines stream behind without crossing?
+71. **SpiderCrab, Ichneumon, FlyingFrog, GiraffeWeevil**: ride each in all four elements. Do the crab's ten limbs stay apart as they step? Does the wasp's long drill trail straight behind, with the sting at its very end? Do the frog's four webbed feet stay open? Does the weevil's box follow its neck without a gap?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
