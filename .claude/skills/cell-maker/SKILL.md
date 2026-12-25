@@ -79,6 +79,10 @@ that lives and divides is living fauna (Volvox).
 a funnel) is a figure plant: draw it as in `Tools/Build/fungi_figures.py` or `bloom_figures.py`, look at it there, and `author_figure_flora_assets.py`
 ships it with its four elements. `cells/gillhall.py` plants them; `ground.py` has the husks and cords that lie under them.
 
+**A form that repeats itself** (a curl of curls, a dragon curve, a coil, a branching star) is quickest in the plant maker
+(https://claude.ai/artifact/GHr8NgFXBa363zgjfcVj8f): shape it, breed it, or read it from a picture, then put its table in
+`Tools/Build/plant_maker/` with a row in `Tools/Build/limb_figures.py`. It is a figure plant like the others.
+
 **Grow the subject, do not lay it.** When the subject is living flora, make it a species and plant it, as `cells/peacock.py`
 does; the world then holds only what lies under it. The steps:
 
