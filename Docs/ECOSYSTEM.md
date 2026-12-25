@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A building site, whirlpools and a world in layers** (2026-12-25), three cells:
+
+- **Going Up**: seven steel towers half built, each with a tower crane swinging a load over it, scaffolding, glass on the lower floors, diggers and helicopters carrying beams.
+- **Down the Plughole**: six whirlpools that drain the sea into the core, with ships, barrels and planks going round in them and a grate at the foot of each.
+- **Some Assembly Required**: a world pulled apart, with nine slabs of crust that carry mountains, towns, woods and fields on layered edges, loops of slow rock under them and the core in the middle.
+
 **Sandcastles, soap bubbles and satellites** (2026-12-25), three cells:
 
 - **Before the Tide**: six sandcastles with keeps, moats and flags on a rippled beach, buckets and spades as tall as houses, beach balls in the air and a line of surf coming in.

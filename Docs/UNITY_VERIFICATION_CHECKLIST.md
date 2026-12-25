@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Going Up, Down the Plughole and Some Assembly Required (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A building site, whirlpools and a world in layers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Going Up**: fly in at the bottom of a tower and up through the open middle, then out along a crane's arm. Is there room between the beams?
+2. **Down the Plughole**: go in over the rim and ride a thread of water down to the grate. Can you pass a ship in the throat?
+3. **Some Assembly Required**: come in where the slabs are missing, then out along a crack between two of them. Do the layers read as layers?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 Before the Tide, Blow Gently and Always Missing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Sandcastles, soap bubbles and satellites". Never run in Unity. Toy Box, Cell Selector.
