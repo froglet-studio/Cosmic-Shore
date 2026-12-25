@@ -64,11 +64,13 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(oar)
         for i in range(5):          # the fringe on the back of each
             p = K.along(oar, 0.50 + 0.105 * i)[0]
-            q = K.along(oar, min(1.0, 0.50 + 0.105 * i + 0.05))[0]
-            d = [q[c] - p[c] for c in range(3)]
+            q, back = K.along(oar, min(1.0, 0.50 + 0.105 * i + 0.06))[0], K.along(oar, 0.44 + 0.105 * i)[0]
+            d = [q[c] - back[c] for c in range(3)]
             n = math.sqrt(sum(c * c for c in d)) or 1
-            m = -1 if k == 0 else 1
-            out = [d[0] / n * 0.75 + d[2] / n * m, 0, d[2] / n * 0.75 - d[0] / n * m]
+            u = [math.cos(a), math.sin(a)]
+            run, down = (d[0] * u[0] + d[1] * u[1]) / n, d[2] / n
+            side = run * 0.75 + down          # half along the oar, half off its inner edge, in the plane the bug lies in
+            out = [side * u[0], side * u[1], down * 0.75 - run]
             L = 4.2 if j else 3.6
             limbs.append(rib(f"Hair{k}_{j}_{i}", f"Oar{k}_{j}", [p, [p[c] + out[c] * L for c in range(3)]], (0.9, 0.4), 1.6, sway=HAIR))
     prisms += K.plates(shell, (0.18, 0.36, 0.54, 0.72), (0.5, 1.8, 4.0))

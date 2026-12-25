@@ -1893,6 +1893,30 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 7083cbd070129e278fc868b1a36b4369, type: 2}
     - {fileID: 11400000, guid: f7be9700f31d51f09bcebbb0840d3462, type: 2}
     - {fileID: 11400000, guid: 2e9568a81375d87457b5baa842b5db44, type: 2}
+  - Name: Leatherback
+    ElementConfigs:
+    - {fileID: 11400000, guid: 28d45d096dbbdee6b4c7ba02a43ea30c, type: 2}
+    - {fileID: 11400000, guid: 46080d472014ab7302a5adcc363884d0, type: 2}
+    - {fileID: 11400000, guid: 6eaf131a396353d96713f8b662bbd7af, type: 2}
+    - {fileID: 11400000, guid: 6a099cca4c4d6386b8028928afa856da, type: 2}
+  - Name: Deinopis
+    ElementConfigs:
+    - {fileID: 11400000, guid: 2b835bdf18dbddf27afe0a4bee2767da, type: 2}
+    - {fileID: 11400000, guid: 0c999bd686e78c9573a6a3190c2d58e1, type: 2}
+    - {fileID: 11400000, guid: 3923f42fc3089b155fa9789447cf417a, type: 2}
+    - {fileID: 11400000, guid: dc66bb5037b9b89e9ef9f25939d8391f, type: 2}
+  - Name: Pteridophora
+    ElementConfigs:
+    - {fileID: 11400000, guid: d46a7fa134bcc9dce6d73c3cf5484d76, type: 2}
+    - {fileID: 11400000, guid: a49cd8f083930227cf42de2e29f9bbc7, type: 2}
+    - {fileID: 11400000, guid: 350bc3245c7c68caef1b084ee1e0a3e6, type: 2}
+    - {fileID: 11400000, guid: ddf27e916ae941fc879c26e73380e606, type: 2}
+  - Name: Shoebill
+    ElementConfigs:
+    - {fileID: 11400000, guid: ee12fdc1193fba4c63829961b20cbf71, type: 2}
+    - {fileID: 11400000, guid: f85606f1530f7908c6d52fa16277e3e9, type: 2}
+    - {fileID: 11400000, guid: 51b8b43f038d802f3e8600210d1b0b92, type: 2}
+    - {fileID: 11400000, guid: f384f10cf7c1a1558bc1920bf2832bde, type: 2}
   floraSpecies:
   - Name: Gyroid
     ElementConfigs:
@@ -3613,6 +3637,14 @@ MonoBehaviour:
     Description: "Great claws, thick pointed limbs and a round plated end. It has opened harder things than you."
   - Species: WaterBug
     Description: "A leaf with crossed wing cases, fringed oars and two folding arms. It grew the arms because it wanted yours."
+  - Species: Leatherback
+    Description: "A ridged teardrop with flippers as wide as it is long. It has crossed an ocean, and it was not looking for you."
+  - Species: Deinopis
+    Description: "A twig of a spider holding a woven net between four limbs. It made you something."
+  - Species: Pteridophora
+    Description: "A small round bird with two streamers on its brow, hung with little flags. Those are its eyebrows. It knows."
+  - Species: Shoebill
+    Description: "Broad slow wings and a bill like a wooden clog with a hook on it. It has been staring since before you came in."
   - Species: Gyroid
     Description: "A colony of 30-prism tiles of a saddle-shaped minimal surface, budding a neighbour about every 30s into one endless lattice. Space grows needles."
   - Species: SchwarzP
