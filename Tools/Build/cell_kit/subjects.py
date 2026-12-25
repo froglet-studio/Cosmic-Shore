@@ -32,6 +32,8 @@ GROUPS = (
     ("larvacean", "oikopleura", "filter house", "appendicularian"),
     ("bryozoan", "sea mat", "moss animal", "avicularia", "lace coral"),
     ("horsetail", "equisetum", "elater", "walking spore"),
+    ("clathrin", "triskelion", "endocytosis", "coated pit", "swallows", "football", "fives and sixes"),
+    ("tintinnid", "lorica", "loricate", "glass vase", "vase"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
