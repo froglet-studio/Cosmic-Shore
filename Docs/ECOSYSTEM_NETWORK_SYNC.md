@@ -239,6 +239,12 @@ keeps the latest payload for each channel and sends it to late joiners right aft
   `ShieldBody` (3, 0 bytes; its presence is the state), `HeartPassedOn` (4, 0 bytes; protocol 55): the
   host's `Fauna.PassHeartOn()` puts a creature's own heart away when it passes into another body (a
   shapeshifter merging into a colony, being absorbed, or converting), and every peer puts its copy away.
+- `ShapeshifterMinted` (19, 2 + 1 byte a token; protocol 59, 2026-12-25): the crystals a free shapeshifter minted by
+  eating and still carries (`ShapeshifterMintedWire`). The host publishes the set each time it changes, and BEFORE any
+  death that should free some of them (a swarm merging into a colony leaves only the spares on the body; a pairwise
+  merge leaves only what the eater has no room for), on the same ordered event stream as the death, so every peer's
+  `OnDeath` frees the same lime crystals (Garrett, 2026-12-19: "spare crystals drop as lime"). Collection stays local
+  per peer, as for every heart.
 - **Shipped by S4 (2026-12-13, protocol 53):**
   - `ShapeshifterForm` (16): `ShapeshifterFormState`, 16 bytes - version, epoch, the form it rests at or
     is leaving, the form it is going to, its live prisms, the change's start (server time) and seconds.
