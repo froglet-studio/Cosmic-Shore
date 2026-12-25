@@ -119,9 +119,9 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Splinter", "clumps"), "sky": "Starfield"}
 FLORA = [
-    {"species": "Haircap", "element": "Charge", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.5},
-    {"species": "StarMoss", "element": "Time", "count": 6, "cap": 10, "sites": W.BED, "scale": 0.5},
-    {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
+    {"species": "Haircap", "element": "Charge", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.5},
+    {"species": "StarMoss", "element": "Time", "count": 4, "cap": 5, "sites": W.BED, "scale": 0.5},
+    {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Hummingbird", "Time"), ("Hummingbird", "Mass"), ("Beetle", "Space"), ("Wisp", "Charge"), ("LeafInsect", "Mass"), ("Gecko", "Space"))]
