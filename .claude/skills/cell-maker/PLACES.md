@@ -183,6 +183,12 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   into a boiled egg and joins it to the room. The same trick would give it a saucer, a nest or a pair of trousers.
 - **Arms start at the shoulder on their own side** (Up a Bit, 2026-12-25): an arm that starts on the far side of the core runs straight through it and is
   refused. Start it at `W.unit(X * e * 0.95 + front * 0.42 - UP * 0.22) * 500`, bend it at an elbow well outside, and bring the hand back in front.
+- **A skeleton makes the best tunnel** (Do Not Tell the Museum, 2026-12-25): a spine laid as one wavy line round the wall, with a pair of hooped ribs at
+  every second bone, is a road that everybody recognises at once. Leave a gap between nose and tail and put the first camera in it.
+- **Pale things may stay the colour of the wall** (He Does the Half Past As Well): a ghost in wall blue reads by its red eyes and mouth, its scalloped hem
+  and its arms. The empty wall round it does the rest.
+- **Somebody looking in from above** (Can You Guess): a face laid flat as tiles in the mouth of a sack, lit by the sky behind it, needs a hundred prisms.
+  Keep the farthest corner of it inside 1,176, or its hat is refused.
 - **Something looking in** (Up a Bit): a big round window with an eye in the space behind it gives a closed room an outside. Rings behind a round
   hole are enough for an eye, and need no wall round them.
 - **Machines make good faces out of their own parts** (It Always Does That): two pressure dials for eyes, a furnace door for the mouth with its leaves

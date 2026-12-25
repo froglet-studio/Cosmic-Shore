@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Can You Guess, Do Not Tell the Museum, Is It Time and He Does the Half Past As Well (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Can You Guess** (Santa's sack): fly up to the mouth of the sack and look at who is counting. Then find the bicycle. Is the football easy to guess?
+2. **Do Not Tell the Museum** (a dinosaur dig): fly the whole length of her, inside the ribs, from the nose to the tail. Is there room between the ribs?
+3. **Is It Time** (the king under the hill): fly round the ring of sleeping knights, then find the horn and read the notice under it.
+4. **He Does the Half Past As Well** (a ghost train): follow the rails once round. Do the riders, the skeleton and the way out read while moving?
+
 ## 🔴 Up a Bit, Good Boys, They All Live in There and It Always Does That (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
