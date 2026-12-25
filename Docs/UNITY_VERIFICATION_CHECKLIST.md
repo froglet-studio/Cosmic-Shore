@@ -1754,6 +1754,13 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 Hold Still and A Lighter Touch (2026-12-25)
+
+Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **Hold Still** (inside an old camera): fly in through the iris. Does the picture on the back wall read as a family in front of a house, upside down? Do the folds in the wall read as bellows?
+2. **A Lighter Touch** (a trapped temple): fly down the track ahead of the stone and under the blades to the door. Do the blade edges and the darts read as dangerous? Is there room to leave under the door?
+
 ## 🔴 Nearly Had It and Exact Change (2026-12-25)
 
 Never opened in Unity; both flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

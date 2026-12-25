@@ -96,6 +96,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   as a spray, for no prisms at all. Pick the mote for what the room is doing, not only for its colour.
 - **A round body needs level courses** (Nearly Had It, 2026-12-25): balls tiled from a spiral of points looked smashed; the same balls laid in rows look
   sewn. Limbs as short rings, not blocks. Eight toys at 1.6 times the size read where fifteen did not.
+- **Tell the whole story in one opening** (A Lighter Touch, 2026-12-25): a hat, the sky behind it and a slab coming down say more than the rest of the
+  room. Put the one thing that matters in the gap where the light comes in.
+- **Fold the wall** (Hold Still): rings of plates that step 60 units in and out make bellows, and a plain neutral wall becomes the room's own.
+- **A picture made of tiles** reads at 52 units a tile on the far wall, one colour to a thing, and the text map in the cell file is easy to redraw.
 - **A coil is a cave** (Exact Change): one rod wound at half size 100 with a pitch of 104 is a tunnel you can see out of, for 180 prisms.
 - **Clear glass is bars** (It Lives): twelve pale staves with every third left out make a jar that shows what is in it and can be flown into.
 - **Lay a slanting fin in level courses** (Master Plan): slanting rods stacked by height sit closer than they look, and half of them were cut.
