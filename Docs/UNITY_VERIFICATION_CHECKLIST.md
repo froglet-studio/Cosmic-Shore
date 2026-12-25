@@ -2436,6 +2436,16 @@ Spiral Worms, Passion Flower, Pearl, World Turtle, Shed Skin, Eruption and Glass
 2. **Weaver Nests**: bigger nests, and eight birds weaving them. Can you still fly up a sleeve into the round chamber?
 3. **Phages**: the heads have solid faces now. Can you still find the three open ones to dive through?
 
+## 🔴 Cell kit: The Avenue's roof, Old Workings' vein, and parts put back in seven more cells (Garrett, 2026-12-24)
+
+Drawn from the real assets, never run in Unity. Toy Box, Cell Selector.
+
+1. **The Avenue**: one road runs under gold trees, the other under ruby ones. Race the gold road to a crossing. Does the jade roof close overhead, and can you still climb out through it? Frame rate under it.
+2. **Old Workings**: follow the jade vein along the wall of a gallery. Do the posts keep clear of your wings?
+3. **Mills and Tulips**, **The Clay Army**: jade towers with gold sails; one colour to each trench of soldiers. Does each read from across the cell?
+4. **Mangrove Creek**: the crowns hold nearly twice the leaves. Is there still a way through under them?
+5. **Skylands, Pitcher, Curtains, Fiddleheads, Somersault, Radiolaria**: rivers, healed rims, ice needles, hearts, stings and wheels are whole again. Does anything now stand in a lane you used to fly?
+
 ## 🔴 Cell kit: seven older cells reworked (Garrett, 2026-12-24)
 
 Never opened in Unity. Toy Box, Cell Selector.
