@@ -460,6 +460,8 @@ Lessons from the pictures so far:
 - **Keep the line behind each camera clear:** no tree within about 0.7 radians of the camera's bearing. One trunk near the lens hides the whole subject.
 - **A pattern belongs on the outer wall, facing in.** A fingerprint wrapped round the core showed one ring at a time; turned inside out it fills every view
   and leaves the middle free to fly (Only One of These). Trace such ridges as level lines of one smooth function on the sphere, and close each ring.
+- **Many copies of one long shape should all lean the same way.** Stacks of blood cells set at random angles crossed in X shapes and hid each other; all swept one
+  way round the core they became a wheel (Four Minutes Later). A big flat wall wants the layers of the real thing, one colour rule for each course.
 - **Many colours are right when the things really differ** (books on a shelf): one team to a kind is for bodies, trees and buildings.
 - **Glass is a few hoops and ribs, never panes.** Panes hide what is inside.
 - **Moments of one motion, side by side.** The Pull shows one contraction as five fibres, each a little shorter: a lap of the world is the movement.
