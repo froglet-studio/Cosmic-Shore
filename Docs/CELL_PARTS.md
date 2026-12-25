@@ -73,7 +73,11 @@ Of two parts that suit, take the rarer: on 2026-12-25, 129 of 325 cells had the 
 
 Motes: Splinter, Leaf, Samara, Pappus, Snowflake, Grain, Spore, Barb, Helix, Ring, Petal, Feather, Minnow, Drop, Ash, Burr,
 Confetti, Dart (a paper plane), Star, Note (a quaver), Button, Whelk, Bee, Spark, and `Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs). The count of motes is the same
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and four that draw one
+figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
+`whorl` (two arms winding out, like a galaxy's). Those four draw their motes 1.8 times
+the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
+broad walls the figure is hidden. The count of motes is the same
 in each, and the emptiest place still gets some.
 
 | Sky | What it is | Good for |

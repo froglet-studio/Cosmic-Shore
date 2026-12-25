@@ -219,9 +219,15 @@ def mesh(name):
 
 # ── how they are strewn: the twin of CytoplasmLayout.Density in the game ──────────────────────
 
-LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3}
+LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7}
+FIGURES = ("rings", "rays", "braid", "whorl")         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
+KEEP_FIGURE = 0.025
 TRIES = 20
+TRIES_FIGURE = 48
+SIZE_FIGURE = 1.8                                    # and need larger motes, or the figure is lost at a cell's distances
+HOOPS = ((0.4319, 0.8639, 0.2592, 0.56), (-0.8536, 0.2988, 0.4268, 0.72), (0.2261, -0.3618, 0.9044, 0.88))
+AXIS, ACROSS_A, ACROSS_B = (0.379, 0.7581, 0.5307), (0.8945, -0.4472, 0.0), (0.2373, 0.4747, -0.8476)
 
 
 def density(layout, p):
@@ -238,16 +244,36 @@ def density(layout, p):
     elif layout == "clumps":
         c = np.sin(7.1 * x + 1.3 * np.sin(3 * y)) * np.sin(6.3 * y + 1.3 * np.sin(3 * z)) * np.sin(6.9 * z + 1.3 * np.sin(3 * x))
         d = np.clip((c - 0.35) / 0.35, 0, 1) ** 2
+    elif layout == "rings":                          # three great hoops, each leaning its own way
+        d = np.zeros(len(p))
+        for hx, hy, hz, r in HOOPS:
+            h = hx * x + hy * y + hz * z
+            off = np.sqrt(np.maximum((p * p).sum(1) - h * h, 0)) - r
+            d = np.maximum(d, np.exp(-(h * h * 420 + off * off * 260)))
+    elif layout == "rays":                           # beams from the core out to the wall
+        u, v, w = (p / (np.linalg.norm(p, axis=1, keepdims=True) + 1e-6)).T
+        c = np.sin(6.1 * u + 1.1 * np.sin(4 * v)) * np.sin(5.7 * v + 1.3 * np.sin(3.7 * w)) * np.sin(6.5 * w + 1.2 * np.sin(4.3 * u))
+        d = np.clip((np.abs(c) - 0.3) / 0.35, 0, 1) ** 2
+    elif layout in ("braid", "whorl"):
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r = np.hypot(a, b)
+        if layout == "braid":                        # one great ring plaited from three strands
+            tube = np.hypot(r - 0.62, h) - 0.24
+            strand = np.cos(3 * np.arctan2(h, r - 0.62) - 7 * np.arctan2(b, a))
+            d = np.clip((strand - 0.1) / 0.6, 0, 1) * np.exp(-tube ** 2 * 160)
+        else:                                        # two arms winding out, like a galaxy's
+            d = np.clip((np.cos(2 * np.arctan2(b, a) - 10 * r) - 0.2) / 0.6, 0, 1) ** 2 * np.exp(-h * h * 9)
     else:
         return np.ones(len(p))
-    return KEEP + (1 - KEEP) * d
+    keep = KEEP_FIGURE if layout in FIGURES else KEEP
+    return keep + (1 - keep) * d
 
 
 def field(layout, count, seed=1, radius=1200.0):
     rng = np.random.default_rng(seed)
     out = np.zeros((count, 3))
     open_ = np.arange(count)
-    for _ in range(TRIES):
+    for _ in range(TRIES_FIGURE if layout in FIGURES else TRIES):
         v = rng.normal(size=(len(open_), 3))
         q = v / np.linalg.norm(v, axis=1, keepdims=True) * rng.random((len(open_), 1)) ** (1 / 3)
         out[open_] = q
@@ -270,6 +296,6 @@ def laid(name, layout="even", crystal=(0, 0, 0), spacing=120, radius=1200.0):
     x /= np.linalg.norm(x, axis=1, keepdims=True)
     F = np.stack([x, np.cross(z, x), z], 2)
     xy = d * 10 / 3 + 0.25
-    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy - 0.0])
+    size = np.column_stack([xy, xy, d * 10 + 0.25 + xy]) * (SIZE_FIGURE if layout in FIGURES else 1)
     s = mesh(name)
     return (np.einsum("nij,tcj,nj->ntci", F, s, size) + p[:, None, None]).reshape(-1, 3, 3)

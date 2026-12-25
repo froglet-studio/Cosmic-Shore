@@ -65,6 +65,14 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Shards that draw a figure: rings, rays, braid, whorl (`claude/cell-parts-4`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
+
+- [ ] Toy Box, Cell Selector: Fireworks and Flare (beams out from the core), Linked Rings and Clockwork (three leaning hoops), Serpent Knot and Smoke Ring (one plaited ring), Dust Devils and the galaxies cell (two winding arms).
+- [ ] The shards still point at the crystal in each, and you can still find it by them.
+- [ ] A cell with another layout (Whale Fall) and one with no parts look as before: same shards, same size.
+- [ ] A dying plant's limbs still turn into shards in Fireworks, at that cell's larger size.
+- [ ] EditMode: `CellPartsTests` green (`EveryLayoutStaysInTheCellAndLeavesNoPlaceEmpty` now covers eight layouts).
+
 ### 🔴 The third set of cell parts (`claude/cell-parts-3`, 2026-12-25, Garrett) — SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
 - [ ] Toy Box, Cell Selector: The Smallest Motor (toothed wheels, circuit wall), Labyrinth (brickwork), Orb Webs (webs, soap froth), Curtains (folded paper, bead curtains, bees), Linked Rings (constellations, a galaxy edge on), Contrails (a flock, girders, paper planes), Whale Fall (ribs, whelks), Fireworks (sparks, a level horizon).

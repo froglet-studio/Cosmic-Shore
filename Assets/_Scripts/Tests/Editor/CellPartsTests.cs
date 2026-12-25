@@ -88,7 +88,7 @@ namespace CosmicShore.Tests
                         Vector3 p = CytoplasmLayouts.Place(layout, 1200f);
                         Assert.LessOrEqual(p.magnitude, 1200.1f, layout.ToString());
                         float d = CytoplasmLayouts.Density(layout, p / 1200f);
-                        Assert.IsTrue(d >= CytoplasmLayouts.Keep && d <= 1f, $"{layout}: density {d}");
+                        Assert.IsTrue(d >= CytoplasmLayouts.KeepOf(layout) && d <= 1f, $"{layout}: density {d}");
                         octants[(p.x > 0 ? 1 : 0) | (p.y > 0 ? 2 : 0) | (p.z > 0 ? 4 : 0)]++;
                     }
                     foreach (int n in octants) Assert.Greater(n, 80, $"{layout}: an eighth of the cell is nearly bare");

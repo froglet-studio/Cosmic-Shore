@@ -16,7 +16,7 @@ KEY = "linkedrings"
 SEED = 71
 NAME = "Linked Rings"
 DESCRIPTION = "Dozens of great rings, each one threaded once through all the others. Follow any ring and it carries you round the core and back to where you began, through the middle of every other ring on the way."
-PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Star", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Armillary", "membrane": "Constellation", "cytoplasm": ("Star", "rings"), "sky": "Edge"}
 ORIGIN = {
     "maker": "a school of vessels that each flew one lap and closed it, no two crossing",
     "today": "a trail is laid behind a vessel and stays (contrails); nothing yet closes it into a ring",

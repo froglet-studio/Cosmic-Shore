@@ -180,7 +180,7 @@ SHOTS = {
     "saturn": by(next(i for i, s in enumerate(SHELLS) if s[2] == "saturn"), 1.6, 0.5, 0),
     "heart": by(next(i for i, s in enumerate(SHELLS) if s[2] == "crossing"), 0.7, -1.2, 0.1, 92),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Constellation", "cytoplasm": ("Spark", "layers"), "sky": "Horizon"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Constellation", "cytoplasm": ("Spark", "rays"), "sky": "Horizon"}
 FLORA = [
     {"species": "Haircap", "element": "Space", "count": 9, "cap": 13, "sites": W.BED, "scale": 0.9},
     {"species": "Marram", "element": "Time", "count": 8, "cap": 12, "sites": W.CLIMB, "scale": 0.8},

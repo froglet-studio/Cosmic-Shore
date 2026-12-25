@@ -329,7 +329,8 @@ def cytoplasm_prefab(mote, layout):
     file, g = DUST if mote == "Dust" else (IDS["go"], guid(f"Shard {mote}"))
     t = t.replace("m_Name: SnowChanger", f"m_Name: Cytoplasm {mote} {layout}")
     t, k = re.subn(r"(?m)^  snow: .*$", f"  snow: {{fileID: {file}, guid: {g}, type: 3}}", t)
-    t, j = re.subn(r"(?m)^  shardDistance: (.*)$", rf"  shardDistance: \g<1>\n  layout: {SH.LAYOUTS[layout]}", t)
+    size = f"\n  shardSize: {SH.SIZE_FIGURE}" if layout in SH.FIGURES else ""      # the others keep the field's own 1
+    t, j = re.subn(r"(?m)^  shardDistance: (.*)$", rf"  shardDistance: \g<1>\n  layout: {SH.LAYOUTS[layout]}{size}", t)
     if k != 1 or j != 1:
         raise SystemExit("SnowChanger.prefab changed: no snow or shardDistance line")
     return t
