@@ -1876,12 +1876,12 @@ Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 3. **Second Breakfast**: fly in between the soles of the feet and up past the chin, then out through the bamboo. Is there room between the canes?
 4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
-## 🔴 Low Tide, The Strike and The Hammock (2026-12-25)
+## 🔴 Low Tide, Feet First and The Hammock (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
 1. **Low Tide**: fly in through one open claw, between the eyes, and out under the legs. Do the rays of rolled sand read from above?
-2. **The Strike**: fly up between the talons, then out along one great feather to its tip. Does it read as an eagle from the start? Are the peaks clear of the way in?
+2. **Feet First**: fly up between the talons, then out along one great feather to its tip. Does it read as an eagle from the start? Are the peaks clear of the way in?
 3. **The Hammock**: fly between the arms, up to the claws on the bough, and down behind the hanging fur. Can you find its face, and does it look like a sloth?
 4. In each: does the round start with every pilot in clear air, with one pilot and with nine?
 
