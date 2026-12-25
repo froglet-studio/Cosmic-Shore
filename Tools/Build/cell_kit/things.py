@@ -257,3 +257,29 @@ def eye(at, to, up=None, fov=84):
     """One entry of SHOTS."""
     out = {"pos": np.asarray(at, float).tolist(), "target": np.asarray(to, float).tolist(), "fov": fov}
     return out if up is None else {**out, "up": np.asarray(up, float).tolist()}
+
+
+def stare(w, front, up, x, y, rings, lift=484.0, lid=None, colour=None):
+    """An eye on the core's face, `x` to the side and `y` up in radians from `front`, looking `front`. rings = [(radius, team, wide)]
+    from the pupil out, each a little lower than the last; `lid` is how much of it is shut (0 to 1), in `colour`."""
+    side = W.unit(np.cross(up, front))
+    n = W.unit((front * math.cos(y) + up * math.sin(y)) * math.cos(x) + side * math.sin(x))
+    look = W.unit(n + front * 0.8)
+    v = W.unit(up - look * float(up @ look))
+    s = np.cross(v, look)
+    top = rings[-1][0] + rings[-1][2] / 2
+    for j, (r, team, wide) in enumerate(rings):
+        many = max(5, int(round(math.tau * r / 30)))
+        for k in range(many):
+            g = math.tau * (k + 0.5 * (j % 2)) / many
+            o = s * math.cos(g) + v * math.sin(g)
+            shut = lid is not None and r * math.sin(g) > top * (1 - 2 * lid)
+            w.plate(n * lift + look * (24 - 7 * j) + o * r, look, o, (math.tau * r / many * 0.9, 20, wide), colour if shut else team)
+    return n * lift, look
+
+
+def arc(w, front, up, points, wide, thick, team, step=34, lift=490.0):
+    """A line drawn on the core's face, a mouth or a brow, through (x, y) in radians from `front`."""
+    side = W.unit(np.cross(up, front))
+    pts = [W.unit((front * math.cos(y) + up * math.sin(y)) * math.cos(x) + side * math.sin(x)) * lift for x, y in points]
+    w.rod(pts, wide, thick, step, team, normal=lambda q: W.unit(q), fill=0.93)

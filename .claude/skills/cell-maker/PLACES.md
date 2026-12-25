@@ -194,6 +194,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
   people come first and everybody knows the place already, so the first picture needs no explaining.
 - **Hang the core upside down** (Is Anybody Else Awake, 2026-12-25): one face the wrong way up, with its feet on the roof, tells you at once which way
   the whole cave hangs. Give the sleepers one colour and her another.
+- **The same face ten times is a room** (That One Moved, 2026-12-25). Draw one mosaic, stretch it, squash it, turn one upside down, and change
+  one thing in one of them. Players find the odd one by themselves.
+- **A curved frame of plates wants even steps along its rim**, not even steps of angle: a squarish oval comes apart at its corners otherwise.
+- **`things.stare` and `things.arc`** draw an eye, a lid and a mouth on the core. Use them instead of writing the rings again.
 - **A sound can be a thing** (The Last Word, 2026-12-25): one word in block letters, laid round the wall six times and a size smaller each time, is an echo
   that everybody can read. Start it at the door, where it was said.
 - **A row of the same picture gone wrong in different ways** (It Came Out Blurred, That One Moved) costs little and gives a reason to fly the whole wall.

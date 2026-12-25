@@ -1754,6 +1754,15 @@ Not built: a Codex page. The other four grown creatures (Nettle, Plume, Lantern,
 lab and port by one command each (`unity_port.py <name> --dry` passes); they wait for this entry's check 0 to 4.
 
 
+## 🔴 The Oracle Is Unwell, Whose Turn Is It to Sing, There Is Somebody in Here and That One Moved (2026-12-25)
+
+Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.
+
+1. **The Oracle Is Unwell** (a goat standing in for an oracle): fly along the queue, then up through the smoke. Can you see past the smoke?
+2. **Whose Turn Is It to Sing** (a dwarf mine): fly along the rails under the truck, then round the six dwarves. Do the diamonds read as cut stones?
+3. **There Is Somebody in Here** (a hero in a telephone box): fly in and out between the panes. Is there room to turn inside?
+4. **That One Moved** (a hall of mirrors): fly round past all ten mirrors. Do you notice the seventh without being told?
+
 ## 🔴 The Last Word, Heavier Than It Looks, Second Left, Then Left Again and It Came Out Blurred (2026-12-25)
 
 Never opened in Unity; all flown in Amoebius. Menu_Main, Toy Box, Cell Selector.

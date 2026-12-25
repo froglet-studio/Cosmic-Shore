@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whose Turn Is It to Sing Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whose Turn Is It to Sing
+  Description: The bottom of a mine, at a minute to five. The core is the head dwarf. There are six more, round the walls, and they have found a great many diamonds, which is a nuisance, because it is coal that they are after. At five o'clock they put it all in the truck and go home up the hill in a line, singing. They only know the one song. They have sung it twice a day since they were ninety. Nobody will say so, but none of them can stand it any more. The head dwarf has looked at the watch. He has breathed in. All round the mine there is a very small sound, of six people pretending to look for a boot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1485893cb8a29fdcc74d0cad8d61340d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a01c0a6963637b6d2fe46cc1ddf7803, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 228063200
+    RestlessExitVolume: 228060000
+    FrenzyEnterVolume: 228115600
+    FrenzyExitVolume: 228106000
