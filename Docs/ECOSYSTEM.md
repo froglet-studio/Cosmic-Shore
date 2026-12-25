@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**A jigsaw, a launch, a toy and a band** (2026-12-25), four cells:
+
+- **Last Piece**: a jigsaw of the sky round the whole core, with four gaps, and every missing piece afloat with its own bit of the picture.
+- **Countdown**: six hollow rockets beside their towers, each at its own second of the count, and eight satellites over them.
+- **Down the Stairs**: seven great springs walking down seven flights of stairs, each an arch of coils to fly through from foot to foot.
+- **Fanfare**: nine brass horns mid-note, sound coming out of each bell as rings, over a ground ruled with staves and notes.
+
+`land.tube` (Tools/Build/cell_kit/land.py) draws a hollow pipe along any line, as wide at each place as it is told: the horns and the rockets use it.
+
 **Bridges, dishes, lights and a coat** (2026-12-25), four cells:
 
 - **Great Spans**: three suspension bridges, each closed into a ring right round the world, one road over another above a rolling sea.

@@ -2178,6 +2178,16 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Last Piece, Countdown, Down the Stairs and Fanfare (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "A jigsaw, a launch, a toy and a band". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Last Piece**: go in by a gap and out by another. Can you tell which floating piece fits where?
+2. **Countdown**: climb the inside of a rocket, in by the open panels low on its side. Is it wide enough?
+3. **Down the Stairs**: fly a spring from one foot to the other. Does the turn at the top fit a vessel?
+4. **Fanfare**: fly down the rings into a bell and turn back out. Is there room?
+5. Frame rate in each with the plants grown.
+
 ## 🔴 Great Spans, The Array, The Ballroom and Undone (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Bridges, dishes, lights and a coat". Never run in Unity. Toy Box, Cell Selector.
