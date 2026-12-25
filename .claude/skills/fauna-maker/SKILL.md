@@ -489,6 +489,13 @@ named in at least one round):
 - **Few, large fins.** A guitarfish with four small pairs down its tail was read as a prawn. One broad pair by the disc, one small pair and a short tail fin: named by both.
 - **A sting needs a limb with no children.** For a tufted or feathered tail, put the long tail in `limbs` and hang a short `Tip` on its end for the sting (tarsier, archaeopteryx).
 - **Extinct animals work well.** The archaeopteryx, diplocaulus, opabinia, hallucigenia and marrella were all named by both readers on the first showing: each has one part no living animal has.
+- **Pick the relative whose mark shows from above.** A Hercules beetle's one long horn, seen from above, is a weevil's snout (both readers, sure of it).
+  The Japanese rhinoceros beetle's horn forks at the end: same body, new tip, named exactly by both. If the mark only shows from the side, change the species, not the drawing.
+- **Whiskers go forwards; feelers curl back.** A catfish whose long whiskers swept back past the fins was a lobster to one reader and a sea scorpion to the other.
+  Spread them ahead and to the sides, and run the face into the body as one outline: a cross bar behind the face reads as a carapace.
+- **No wire down the middle of a face.** The goose's head was a tangle because its outline started at the crystal and ran up the axis to the bill. Start two limbs at the
+  crystal's side instead, one forwards round the face and one back down the neck, and the bill is clean.
+- **Do not pinch the wingtip.** Feathers that all leave one point read as a hand or a vulture. Root them along the last quarter of the leading edge, wide from the start.
 - **Search the roster for the name before drawing.** The game had a swarming Locust, so the redrawn body is `grasshopper`.
 
 - **Draw the whole shelf on one sheet before choosing.** Forty finished lab bodies had no creature in the game. Seen side by side in two views, about ten
