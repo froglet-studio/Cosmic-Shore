@@ -58,6 +58,10 @@ it wrong first, in the cave, forest, landscape and lineup work of 2026-12-24. Ad
 - **Bulky small pieces come back as flat chips** when their team has the most volume, because the kit thins the heaviest team. Thicken the other
   teams' panes and they return.
 - Two sets of crossing rods need about 24 units between them, or the overlap check takes most of the second set and leaves loose bits.
+- **Give each thing its own colour in life where the three teams allow it** (Midnight Snack, 2026-12-25): eggs, carrots, sausages and melon flesh in orange, grapes and cake in violet, glass and rind in cyan. The first draft had orange grapes and violet carrots, and both had to be looked at twice.
+- **Big quiet shapes beat accurate ones** (Packed for Ever): a coffin in thirteen even courses reads from anywhere; a jackal needed a body a third larger, and ears larger still, before it stopped being a box on a box.
+- **Find the pictures by search, not by hand.** For each subject, try 24 bearings and count the prisms in the cone between camera and subject; the lowest count is the clear view. Cameras turned by guess had something in front of them in half of the first pictures.
+- **A file of small walkers does not rescue a busy maze** (Formicary, tried and dropped): forty ants among spiral floors only added clutter. Give a moving crowd one plain surface.
 
 ## Forests
 
@@ -100,7 +104,3 @@ A cell branch that is green alone can break `cell.py --check` once another branc
 the merged tree, just before merging. One cell merge at a time. With 81 cells `merge_trunk.py` takes about 7 minutes: give it 10. If it is
 cut off after the lists are written, the merge is still staged, so run only the checks that are left.
 Rebuild the player (`dotnet build Port/src/CosmicShore.Player -c Release`) after a merge, or `fly.py` films only the ship's own camera.
-- **Give each thing its own colour in life where the three teams allow it** (Midnight Snack, 2026-12-25): eggs, carrots, sausages and melon flesh in orange, grapes and cake in violet, glass and rind in cyan. The first draft had orange grapes and violet carrots, and both had to be looked at twice.
-- **Big quiet shapes beat accurate ones** (Packed for Ever): a coffin in thirteen even courses reads from anywhere; a jackal needed its body half as large again, and ears twice the size, before it stopped being a box on a box.
-- **Find the pictures by search, not by hand.** For each subject, try 24 bearings and count the prisms in the cone between camera and subject; the lowest count is the clear view. Turning a camera by guess put a column in front of it four times out of six.
-- **A file of small walkers does not rescue a busy maze** (Formicary, tried and dropped): forty ants among spiral floors only added clutter. Give a moving crowd one plain surface.
