@@ -33377,6 +33377,17 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Three forests, Counting to Twenty to The Wrong Way Across (2026-12-25, `claude/forest-cells-76`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flytrap,honeysuckle,starfruit}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
+      outside the membrane.
+- [ ] Counting to Twenty: in between the teeth, past the six hairs, round the core, and out at the end of the hinge.
+- [ ] Mostly After Dark: in at any trumpet, over the lip that is let down, along the tube to the core, and out by another.
+- [ ] The Wrong Way Across: in at the face of the star, down one of its five valleys, round the core, and up from slice to slice.
+
 ## 🔴 Three forests, It Depends on the Soil to He Was Told Any Flower Would Do (2026-12-25, `claude/forest-cells-75`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{hydrangeas,cauliflower,edelweiss}.py`.
@@ -33410,14 +33421,13 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] It Said Mild: in at the slit, along the rows of seeds, round the core, and out over the thin end.
 - [ ] Three of Everything: in between two petals, down past the three pairs of stamens, round the core, and out under a leaf.
 
-## 🔴 Three forests, It Would Like to Come Too to They Do Not Travel (2026-12-25, `claude/forest-cells-72`, NOT RUN IN EDITOR)
+## 🔴 Two forests, Not Ripe Until You Have Been Told Off and They Do Not Travel (2026-12-25, `claude/forest-cells-72`, NOT RUN IN EDITOR)
 
-Data only, no new C#: `Tools/Build/cell_kit/cells/{burdock,gooseberry,mangosteen}.py`.
+Data only, no new C#: `Tools/Build/cell_kit/cells/{gooseberry,mangosteen}.py`.
 Flown in Amoebius with `fly.py`, never in Unity.
 
 - [ ] Toy Box, Cell Selector: each of the three builds with its own sky, core, wall and motes, and nothing stands inside the core or
       outside the membrane.
-- [ ] It Would Like to Come Too: in between the hooks, over the green scales, round the core, and out through the wool.
 - [ ] Not Ripe Until You Have Been Told Off: in between the veins, along a row of pips, round the core, and out by the hat.
 - [ ] They Do Not Travel: in under the lid, between two of the pieces, round the core, and out over the wall.
 
