@@ -31,6 +31,7 @@ GROUPS = (
     ("tear", "ferning", "dendrite", "salt crystal", "dried drop", "eyelash"),
     ("larvacean", "oikopleura", "filter house", "appendicularian"),
     ("bryozoan", "sea mat", "moss animal", "avicularia", "lace coral"),
+    ("horsetail", "equisetum", "elater", "walking spore"),
     ("desmid", "micrasterias", "closterium", "exactly half of it", "green star"),
     ("euglena", "rolling toward the light"),
     ("amoeba", "stay for supper"),
