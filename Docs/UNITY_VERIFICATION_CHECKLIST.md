@@ -2178,6 +2178,15 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Back to the First One, Upstairs Only and Nobody Remembers Why (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Spinning plates, a drowned town and six climbed mountains". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Back to the First One**: slide between the poles under the plates, then come up past a leaning rim. Can you tell the slow plates from the fast ones?
+2. **Upstairs Only**: dive through a gap in the waves, fly a street at door height, and come up beside a steeple. Does it feel like two places, above and below?
+3. **Nobody Remembers Why**: follow one rope from the ice to the top, through the cloud, then along the flags to the next summit. Can you follow the rope all the way?
+4. Frame rate in each with the plants grown.
+
 ## 🔴 We Are Here Now, Eyes on the Board and Until About Thursday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "A seaside pier, paper darts and snowmen". Never run in Unity. Toy Box, Cell Selector.

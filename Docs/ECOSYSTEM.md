@@ -14186,6 +14186,12 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Spinning plates, a drowned town and six climbed mountains** (2026-12-25), three cells:
+
+- **Back to the First One**: thirty painted plates on tall thin poles, the fast ones level, the slow ones leaning, two of them caught falling off, with crooked towers of teacups standing between.
+- **Upstairs Only**: a town under water up to the bedroom windows, with roofs, two steeples, rowing boats and floating furniture above the surface, and lit streets, front doors and fish below it.
+- **Nobody Remembers Why**: six sharp mountains back to back, each with climbers on a zigzag rope, two camps of tents and rings of cloud, and lines of small flags swooping from summit to summit.
+
 **A seaside pier, paper darts and snowmen** (2026-12-25), three cells:
 
 - **We Are Here Now**: a pier on iron legs right round the world above the waves, with five domed halls, lamps and a zigzag of bulbs, and at each end of the world a beach with huts, deckchairs and an ice cream as tall as a lighthouse.
